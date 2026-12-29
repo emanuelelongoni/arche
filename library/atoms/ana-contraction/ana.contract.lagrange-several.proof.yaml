@@ -1,0 +1,58 @@
+id: ana.contract.lagrange-several.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Otherwise all values can be prescribed
+gist: If the derivatives are independent, the value can be raised while all conditions are kept.
+body: |
+  *The idea*
+
+  The functions $f,g_1,\ldots,g_m$ together are a map to a space of dimension $m+1$. If their derivatives at $a$ are linearly independent, this map takes all values near $(f(a),0,\ldots,0)$. So all conditions can be kept while $f$ becomes a little larger, or a little smaller.
+
+  *The argument*
+
+  *Step 1.* If $Df(a)$ is not a linear combination of the $Dg_i(a)$, there are $v_0,\ldots,v_m\in\mathbb R^n$ that the linear map $T=(Df(a),Dg_1(a),\ldots,Dg_m(a)):\mathbb R^n\to\mathbb R^{m+1}$ sends to the standard basis. The $m+1$ linear forms are then linearly independent. If the image of $T$ were not the whole space, a nonzero linear form $(c_0,\ldots,c_m)$ would vanish on it, and $c_0Df(a)+\sum c_iDg_i(a)=0$ would contradict the independence. So $T$ is surjective.
+
+  *Step 2.* There are $\lambda_1,\ldots,\lambda_m$ as claimed. Otherwise take the vectors of the first step and let
+  $$\Phi(t_0,\ldots,t_m)=(f,g_1,\ldots,g_m)(a+t_0v_0+\cdots+t_mv_m)$$
+  for small $t$. The map $\Phi$ is continuously differentiable, and its derivative at $0$ is the identity. By [[ana.contract.inverse-function]] it takes all values in some open set around $\Phi(0)=(f(a),0,\ldots,0)$, in particular $(f(a)+\varepsilon,0,\ldots,0)$ and $(f(a)-\varepsilon,0,\ldots,0)$ for some $\varepsilon>0$. So there are points at which all conditions hold and $f$ is larger than $f(a)$, and others at which it is smaller. This contradicts the hypothesis.
+
+  *Step 3.* The numbers $\lambda_i$ are determined. The difference of two such sums is a linear combination of the $Dg_i(a)$ that is $0$. Since these are linearly independent, all its coefficients are $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/implicit.yaml
+  original: true
+references: []
+proves: ana.contract.lagrange-several
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: All values near the given one are reached, so the conditions can be kept while the value changes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Enough directions
+  output: If $Df(a)$ is not a linear combination of the $Dg_i(a)$, there are $v_0,\ldots,v_m$ that the $m+1$ derivatives
+    together send to the standard basis.
+- id: s2
+  title: Reach a better value
+  output: There are $\lambda_1,\ldots,\lambda_m$ with $Df(a)=\sum\lambda_iDg_i(a)$.
+  after:
+  - s1
+- id: s3
+  title: Only one choice
+  output: The numbers $\lambda_i$ are determined.
+hypotheses:
+- hypothesis: The $Dg_i(a)$ are linearly independent.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f$ and the $g_i$ are continuously differentiable.
+  used_in:
+  - s2
+- hypothesis: $f(a)$ is an extreme value under the conditions.
+  used_in:
+  - s2

@@ -1,0 +1,24 @@
+id: ana.linearise.second-order
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The formula of second order
+gist: Near a point a function is a constant, a linear form and half a quadratic form, up to an error smaller than the
+  square of the step.
+body: |
+  Let $V$ be a real normed space, let $U\subseteq V$ be open, and let $f:U\to\mathbb R$ be differentiable at every point of $U$. Suppose that $Df:U\to L(V,\mathbb R)$ is differentiable at $a\in U$, and write $D^2f(a)(h,k)=\bigl(D(Df)(a)h\bigr)k$. Then for all $h$ with $a+h\in U$
+  $$f(a+h)=f(a)+Df(a)h+\tfrac12D^2f(a)(h,h)+r(h),\qquad\frac{|r(h)|}{\|h\|^2}\to0\ \text{ for }h\to0.$$
+
+  It is not assumed that $Df$ is differentiable at other points.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative at a point is a bounded linear map, and the map Df takes values in a normed space.
+relations:
+- relation: illuminates
+  target: ana.deriv.taylor
+  reason: For functions of one variable this is the step of order two.

@@ -1,0 +1,100 @@
+owner: ana.linearise.level-point
+piles:
+- name: three-kinds
+  title: Which kind is it?
+  show: 2
+  place: after the table of examples
+  note: '*First level, then the form.* Check that the derivative is $0$. Then complete the square, or calculate $ac - b^2$.'
+  items:
+  - id: ana.linearise.level-point/find-and-name
+    marks:
+      purpose: find-and-classify
+      capability: apply
+      about:
+      - ana.linearise.level-point
+      needs: []
+      world: plane
+      load: 2
+      belief: If $f_{xx} = 0$, the test says nothing.
+    form: numbers
+    question: The function $f(x, y) = x^2y - x^2 - 2y^2$ has a level point with $x > 0$. Which one? What is $f_{xx}f_{yy} - f_{xy}^2$ there?
+    rows:
+    - $x$
+    - $y$
+    - the number
+    answer:
+    - 2
+    - 1
+    - -16
+    explanation: 'We have $f_x = 2x(y - 1)$ and $f_y = x^2 - 4y$. For $x > 0$ this gives $y = 1$ and $x = 2$. The second derivatives are $2(y - 1) = 0$,
+      $2x = 4$ and $-4$. So the number is $0 \cdot (-4) - 16 = -16$: a pass.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.linearise.level-point/three-variables
+    marks:
+      purpose: sign-of-a-form
+      capability: apply
+      about:
+      - ana.linearise.level-point
+      needs: []
+      world: space
+      load: 2
+      belief: All squares have positive factors, so it is a pit.
+    form: choice
+    question: What has $x^2 + y^2 + z^2 + 2xy + yz$ at $(0, 0, 0)$?
+    options:
+    - a strict local minimum
+    - a strict local maximum
+    - neither
+    notes:
+    - Try $(-2, 2, -1)$.
+    - Try $(1, 0, 0)$.
+    - ''
+    answer: 2
+    explanation: 'Complete the squares: $(x + y)^2 + z^2 + yz = (x + y)^2 + \left(z + \frac y2\right)^2 - \frac{y^2}4$. This is negative for $y = 2$, $x
+      = -2$, $z = -1$, and positive for $(1, 0, 0)$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: what-falls
+  title: What was used?
+  show: 2
+  place: after the remark on the bowl
+  note: '*The form must win against the error.* It does so if it has a margin on the unit sphere.'
+  items:
+  - id: ana.linearise.level-point/margin
+    marks:
+      purpose: margin-of-a-form
+      capability: apply
+      about:
+      - ana.linearise.level-point
+      needs: []
+      world: plane
+      load: 2
+      belief: The margin is the least of the numbers in the matrix.
+    form: numbers
+    question: What is the largest $m$ with $2x^2 + 2xy + 2y^2 \ge m(x^2 + y^2)$ for all $x$ and $y$?
+    answer: 1
+    explanation: We have $2x^2 + 2xy + 2y^2 = (x^2 + y^2) + (x + y)^2$. So $m = 1$ works, and for $y = -x$ no larger one does. It is the least eigenvalue
+      of the matrix $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.linearise.level-point/one-direction
+    marks:
+      purpose: what-one-line-shows
+      capability: explain
+      about:
+      - ana.linearise.level-point
+      needs: []
+      world: space
+      load: 1
+      belief: One direction does not matter if all others go up.
+    form: yesno
+    question: At a level point $a$ of a function of three variables $D^2f(a)(h, h) < 0$ for some vector $h$. Can $f$ have a local minimum at $a$?
+    answer: false
+    explanation: On the line through $a$ in the direction $h$ the function is lower than $f(a)$ near $a$. One line is enough to refute a minimum.
+    lean:
+      status: open
+      scope: To be written.

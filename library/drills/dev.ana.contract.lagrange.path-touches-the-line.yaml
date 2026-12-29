@@ -1,0 +1,222 @@
+owner: dev.ana.contract.lagrange.path-touches-the-line
+piles:
+- name: touch
+  title: One is a multiple of the other
+  show: 1
+  place: after the eigenvalue
+  note: '*Write both derivatives side by side.* Then ask for which points one is a multiple of the other, and use the condition at the end.'
+  items:
+  - id: dev.ana.contract.lagrange.path-touches-the-line/largest-on-ellipse
+    marks:
+      purpose: candidates-under-a-condition
+      capability: apply
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 2
+      belief: The largest value is where one variable is largest.
+    form: numbers
+    question: What are the largest values of these functions under the condition $x^2 + 4y^2 = 8$?
+    rows:
+    - $x + 2y$
+    - $xy$
+    answer:
+    - 4
+    - 2
+    explanation: For $x + 2y$ the derivatives are $(1, 2)$ and $(2x, 8y)$. So $8y = 2 \cdot 2x$, which means $x = 2y$, and $8y^2 = 8$. At $(2, 1)$ the value
+      is $4$. For $xy$ they are $(y, x)$ and $(2x, 8y)$. So $8y^2 = 2x^2$, hence $x = \pm2y$, and again $y = \pm1$. The largest value is $2$. Largest values
+      exist, since the ellipse is closed and bounded.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.contract.lagrange.path-touches-the-line/crossing-or-touching
+    marks:
+      purpose: touching-lines
+      capability: explain
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 1
+      belief: The highest point can be anywhere on a contour line.
+    form: yesno
+    question: At the point $a$ of a path the ground is not level, and the path crosses the contour line through $a$ from its lower to its higher side. Can
+      $a$ be the highest point of the path?
+    answer: false
+    explanation: On the higher side of the line the path has points that are higher than $a$. At the highest point the path stays on one side of the line,
+      or it runs along it.
+    lean:
+      status: open
+      scope: To be written.
+- name: suspects
+  title: Is the list complete?
+  show: 2
+  place: after the three parts of a solution
+  note: '*Existence, list, comparison.* The equations do one of three things. Ask who does the other two.'
+  items:
+  - id: dev.ana.contract.lagrange.path-touches-the-line/what-is-missing
+    marks:
+      purpose: what-the-method-proves
+      capability: explain
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: any
+      load: 2
+      belief: The best suspect is the best point.
+    form: choice
+    question: Somebody looks for the least value of $f$ under the condition $g = 0$. All solutions of the equations have been found, and the least value
+      of $f$ on them is $3$. Which of these can still be true?
+    many: true
+    options:
+    - $f$ has no least value under the condition.
+    - The least value is taken at a point where $Dg = 0$, and it is less than $3$.
+    - One of the solutions has a value less than $3$.
+    notes:
+    - ''
+    - ''
+    - $3$ was the least of them.
+    answer:
+    - 0
+    - 1
+    explanation: There need not be a least value at all, as for $x + y$ on $xy = 1$. And the least value can be taken where $Dg = 0$, as at a cusp. If the
+      least value exists and is taken at a point with $Dg \ne 0$, it is on the list. The third would say that a point on the list has a smaller value than
+      all points on the list.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.contract.lagrange.path-touches-the-line/candidates-on-line
+    marks:
+      purpose: candidates-under-a-condition
+      capability: apply
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 1
+      belief: The numbers must be equal, by symmetry.
+    form: numbers
+    question: What is the least value of $x^2 + y^2$ under the condition $3x + 4y = 10$? At which point?
+    rows:
+    - least value
+    - $x$
+    - $y$
+    answer:
+    - 4
+    - 6/5
+    - 8/5
+    explanation: The derivatives are $(2x, 2y)$ and $(3, 4)$, so $(x, y) = t\,(3, 4)$. From $25t = 10$ we get $t = \frac25$ and the point $\left(\frac65,
+      \frac85\right)$ with the value $\frac{36 + 64}{25} = 4$. There is a least value, since only the points in some large disc matter. There is no largest
+      one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.contract.lagrange.path-touches-the-line/where-the-derivative-is-zero
+    marks:
+      purpose: hypothesis-of-the-condition
+      capability: recognise
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 2
+      belief: It only matters what the curve looks like.
+    form: choice
+    question: For which conditions $g = 0$ are there points on the curve with $Dg = 0$, which must be added to the list?
+    many: true
+    options:
+    - $y^2 - x^3 = 0$
+    - $x^2 + y^2 - 1 = 0$
+    - $(x - y)^2 = 0$
+    - $x - y = 0$
+    notes:
+    - ''
+    - Does this point lie on the circle?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'For $y^2 - x^3$ the derivative $(-3x^2, 2y)$ is $0$ at $(0, 0)$, which lies on the curve. For $x^2 + y^2 - 1$ it is $0$ only at $(0, 0)$,
+      which does not. For $(x - y)^2$ it is $0$ at each point of the curve: the same line, written badly. For $x - y$ it is never $0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: fences
+  title: Which fence holds you back?
+  show: 2
+  place: after the example without a point to spare
+  note: '*Price zero or no room.* For each fence either you stand at it or its price is $0$. A price is never negative.'
+  items:
+  - id: dev.ana.contract.lagrange.path-touches-the-line/prices
+    marks:
+      purpose: prices-of-inequalities
+      capability: apply
+      about:
+      - ana.optimisation.kkt
+      needs: []
+      world: plane
+      load: 2
+      belief: Every condition has a price.
+    form: numbers
+    question: You look for the least value of $(x - 3)^2 + (y - 1)^2$ under the conditions $x \le 1$ and $y \le 2$. What are the best point and the prices
+      of the two fences?
+    rows:
+    - $x$
+    - $y$
+    - price of $x \le 1$
+    - price of $y \le 2$
+    answer:
+    - 1
+    - 1
+    - 4
+    - 0
+    explanation: The best point is $(1, 1)$. There the derivative is $(-4, 0)$. The fence $x - 1 \le 0$ has the derivative $(1, 0)$, so its price is $4$.
+      The point is not at the other fence, and its price is $0$. If the first fence moves from $1$ to $1.01$, the least value sinks from $4$ to about $3.96$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.contract.lagrange.path-touches-the-line/negative-price
+    marks:
+      purpose: prices-of-inequalities
+      capability: explain
+      about:
+      - ana.optimisation.kkt
+      needs: []
+      world: any
+      load: 2
+      belief: Only the size of the price matters.
+    form: yesno
+    question: All functions are convex. At a permitted point $a$ the equation $Df(a) + \lambda\,Dg(a) = 0$ holds for the one fence $g \le 0$, with $g(a)
+      = 0$, $Dg(a) \ne 0$ and $\lambda = -2$. Can $f(a)$ be the least value among the permitted points?
+    answer: false
+    explanation: We have $Df(a) = 2\,Dg(a)$, and this is not $0$. A step $h$ with $Dg(a)h < 0$ leads into the permitted region and also makes $f$ smaller.
+      The fence does not hold you back. You should walk away from it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.contract.lagrange.path-touches-the-line/budget
+    marks:
+      purpose: price-as-a-slope
+      capability: apply
+      about:
+      - ana.contract.lagrange
+      needs: []
+      world: plane
+      load: 1
+      belief: The multiplier is only an aid for the calculation.
+    form: numbers
+    question: With $c$ metres of fence one encloses a rectangle, and the largest area is $\frac{c^2}{16}$. What is the multiplier for the condition “the
+      length of the border is $c$” at $c = 40$? By about how much does the largest area grow with one more metre?
+    rows:
+    - multiplier
+    - growth, about
+    answer:
+    - 5
+    - 5
+    explanation: The multiplier is the slope of the best value, $\frac c8 = 5$. So one more metre gives about $5$ square metres. Exactly it is $\frac{41^2
+      - 40^2}{16} = 5.0625$.
+    lean:
+      status: open
+      scope: To be written.

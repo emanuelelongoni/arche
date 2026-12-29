@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: linkage
+  title: Four rods and a crank
+  question: |-
+    Four rods of the lengths $a, b, c, d$ are joined at their ends to a closed chain that can move in the plane. The rod of length $d$ is fixed. The rod of length $a$ is turned at one end of it, like a crank. The joint between the other two rods then has to follow.
+
+    1. Choose coordinates, and write down what the lengths say about the positions of the two free joints. How many unknowns and how many equations are there?
+    2. At which positions does the angle of the crank determine the rest nearby? Decide it from a derivative, and then say in one sentence, without any formula, what these positions look like.
+    3. How fast does the third rod turn compared with the crank? Find a formula for it at the positions of the second part. What happens to it near the others?
+    4. Choose lengths for which the crank can make a full turn, and prove that it can. Choose others for which it cannot. What happens at the place where it stops?
+    5. Four rods with $a = c$, $b = d$ and $a \ne b$ can lie flat, all on one line. Describe all motions that begin there. What does the theorem say about this position, and what does it not say?
+  good:
+    - "The unknowns, the equations and what is given are named before any derivative is taken."
+    - "The exceptional positions are described by what one sees: which joints lie on one line."
+    - "The speed is found from the equations, without solving them, and it is tested at one position."
+    - "In the last part the different motions are written down, and it is shown that there are no others."
+  why: |-
+    *Mechanics and analysis.* A machine is a set of equations that one can hold in the hand. Where the theorem says nothing, the machine jams, or it chooses.
+- id: roots-as-coordinates
+  title: A polynomial and its roots
+  question: |-
+    A polynomial $t^n + c_{n-1}t^{n-1} + \cdots + c_0$ can be given by its coefficients. It can also be given by its roots, if there are $n$ of them. How do these two descriptions fit together?
+
+    1. Let $f$ take $n$ real numbers $r_1, \dots, r_n$ to the coefficients of $(t - r_1)\cdots(t - r_n)$. Calculate the determinant of its derivative for $n = 2$ and $n = 3$. Guess the general formula, and prove it.
+    2. What does the inverse function theorem say now? Conclude that polynomials near one with $n$ different real roots have $n$ different real roots too.
+    3. How fast does a root move when one coefficient changes? Compare the polynomial $(t - 1)(t - 2)\cdots(t - 20)$. Which root is moved most by a small change of $c_{19}$, and how much?
+    4. The roots of a polynomial are the eigenvalues of a matrix. Change a symmetric matrix by a small symmetric one. Can its eigenvalues move as fast as the roots in the third part? Try it, make a conjecture, and prove what you can.
+    5. If you had to calculate the eigenvalues of a large symmetric matrix, would you go through the coefficients of a polynomial?
+  good:
+    - "The formula for the determinant is proved for all $n$, for instance by looking at where it vanishes and at its degree."
+    - "The numbers in the third part are calculated exactly, or it is said how large the error can be."
+    - "The conjecture about symmetric matrices contains a constant, and it was tested on examples with eigenvalues that are equal."
+  note: |-
+    For the fourth part you may use that the largest eigenvalue of a symmetric matrix $A$ is the largest value of $\langle Ax, x\rangle$ on the unit sphere.
+  why: |-
+    *Algebra and calculation.* In exact algebra the roots and the coefficients contain the same information. With numbers that are known only nearly this is not so.
+- id: price
+  title: What is one more unit worth?
+  question: |-
+    A bakery makes bread and cake. A loaf needs $2$ units of flour and $1$ unit of time in the oven, a cake needs $1$ unit of flour and $2$ of time. There are $100$ units of each. If $x$ loaves and $y$ cakes are made, they sell for $12\sqrt x + 12\sqrt y$ altogether. Parts of loaves are allowed.
+
+    1. Find the best plan, and prove that it is the best.
+    2. How much should the bakery pay at most for a little more flour? For a little more time? Test your answer by calculating the best plan for $101$ units of flour.
+    3. Change the numbers so that one of the two is not used up. What is it worth then? Is there a case in which both prices are $0$?
+    4. Another baker offers to buy or to sell any amounts of flour and time at these prices. Show that the bakery gains nothing by this: whatever plan it makes, if it buys what is missing and sells what is left over, it does not end with more than the best plan earns. Formulate your statement for any concave earnings and any number of linear conditions, and prove it.
+    5. Write down a case in which earnings are not concave, and in which the prices mislead.
+  good:
+    - "It is proved that a best plan exists, or the proof that the plan is the best makes this unnecessary."
+    - "The price is compared with a real change by a whole unit, and the difference is explained."
+    - "The statement in the fourth part says for which plans it holds, also for those that break the conditions."
+  why: |-
+    *Economics and geometry.* A multiplier looks like an aid for calculating. It is a number that two people could agree on.

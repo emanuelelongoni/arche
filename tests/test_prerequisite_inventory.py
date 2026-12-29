@@ -61,3 +61,12 @@ def test_conflicting_versions_need_an_integrator():
     result = inventory.reconcile({}, {answer["path"]: "grp.a"}, [], records)
     assert result["problems"] == [dict(problem="conflicting prior decisions", source="grp.a",
                                        packets=["p003", "p004"])]
+
+
+def test_hint_dependencies_checked_separately():
+    atoms = {"a": dict(kind="proof", source={"path": "test"},
+                       task={"hints": [{"requires": ["b"]}]}),
+             "b": dict(kind="refuted-claim", source={"path": "test"})}
+    with pytest.raises(ValueError, match="a hint 1: refuted-claim"):
+        inventory.check_prerequisites(atoms, {"a"})
+    assert "requires" not in atoms["a"]

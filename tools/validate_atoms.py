@@ -45,6 +45,16 @@ def check_prerequisites(catalog, mapped):
         cycle = " -> ".join(error.args[1])
         raise ValueError(f"Circular prerequisites: {cycle}") from error
 
+    # Optional hints have their own prerequisites. Never make these
+    # prerequisites of the question itself.
+    for key in sorted(readings):
+        for number, hint in enumerate(catalog[key].get("task", {}).get("hints", []), 1):
+            if isinstance(hint, dict):
+                for edge in hint.get("requires", []):
+                    target = edge.get("atom") if isinstance(edge, dict) else edge
+                    if target in refuted:
+                        raise ValueError(f"{key} hint {number}: refuted-claim cannot be a prerequisite: {refuted[target]}")
+
 
 def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
@@ -174,16 +184,6 @@ def check(emit_lean_checks=False, report=False):
                 raise ValueError(f"{key}: exercises an unknown atom {row['atom']}")
 
     check_prerequisites(catalog, mapped)
-
-    # Optional hints have their own prerequisites. Never make these
-    # prerequisites of the question itself.
-    for key in sorted(readings):
-        for number, hint in enumerate(catalog[key].get("task", {}).get("hints", []), 1):
-            if isinstance(hint, dict):
-                for edge in hint.get("requires", []):
-                    target = edge.get("atom") if isinstance(edge, dict) else edge
-                    if target in refuted:
-                        raise ValueError(f"{key} hint {number}: refuted-claim cannot be a prerequisite: {refuted[target]}")
 
     technique_edges = set()
     relations = (dict(edge, source=key) for key, atom in catalog.items() for edge in atom.get("relations", []))

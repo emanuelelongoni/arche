@@ -66,6 +66,33 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.commutators.order-of-factors/results-of-orders
+    marks:
+      purpose: count-the-results-of-all-orders
+      capability: apply
+      about:
+      - grp.solvable.abelian-quotient-criterion
+      needs: []
+      world: several
+      load: 2
+      belief: With $n$ factors one gets $n!$ results.
+    form: numbers
+    question: The factors are given. Multiply them in all orders. How many different results are there?
+    rows:
+    - $i, j$ in the quaternion group
+    - $(1\,2), (3\,4)$ in $S_4$
+    - $(1\,2), (1\,3), (2\,3)$ in $S_3$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: 'Two factors give one result if they commute and two if they do not. The three exchanges are odd, so all
+      results are odd. Conjugating one exchange of $S_3$ with another gives the third. So $abc = b$ for three different ones:
+      $ab = bc$, hence $abc = bcc = b$. The one in the middle is the result, and each can stand there. These are three results
+      from six orders.'
+    lean:
+      scope: To be written.
+      status: open
 - name: maps
   title: Count the homomorphisms
   show: 2
@@ -125,6 +152,38 @@ piles:
     answer: 0
     explanation: $f$ must send all commutators to $e$. This is so if the *image* is commutative. The identity $S_3 \to S_3$
       does not send $(1\,2\,3)$ to $e$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.commutators.order-of-factors/what-the-quotient-says
+    marks:
+      purpose: read-off-a-commutative-quotient
+      capability: explain
+      about:
+      - grp.solvable.abelian-quotient-criterion
+      needs: []
+      world: any group
+      load: 2
+      belief: If $G/N$ is commutative, $N$ is commutative.
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of $G$, and $G/N$ is commutative. What follows?
+    options:
+    - $N$ contains every commutator.
+    - Every subgroup of $G$ that contains $N$ is normal.
+    - $N$ is commutative.
+    - Every subgroup of $N$ is normal in $G$.
+    notes:
+    - ''
+    - ''
+    - Take $A_4$ in $S_4$.
+    - Take $A_4$ in $S_4$ and a subgroup with three elements.
+    answer:
+    - 0
+    - 1
+    explanation: '$G/N$ is commutative exactly if $N$ contains all commutators. A subgroup $H$ that contains $N$ belongs to
+      a subgroup of $G/N$. There every subgroup is normal, so $H$ is normal in $G$. Nothing is said about the inside of $N$:
+      $S_4/A_4$ has two elements, and $A_4$ does not commute.'
     lean:
       scope: To be written.
       status: open

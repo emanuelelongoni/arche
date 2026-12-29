@@ -132,6 +132,12 @@ For $x$ in $G$ we have $x[a, b]x^{-1} = [xax^{-1}, xbx^{-1}]$, since conjugating
 Let $N$ be normal. The cosets $aN$ and $bN$ commute exactly if $abN = baN$, that is, if $ab(ba)^{-1} = [a, b]$ lies in $N$. (Here $abN = baN$ means $ab = ban$ with $n$ in $N$, and $ban = (ban(ba)^{-1})ba$, where the bracket lies in $N$.) So $G/N$ is commutative exactly if $N$ contains all commutators. As $N$ is a subgroup, this holds exactly if it contains the subgroup $G'$ that they generate.
 :::
 
+:::recall guess
+This was your guess about what decides:
+:::
+
+It is the coset of $G'$. For the quaternion group $G' = \{1, -1\}$. So a product of as many quaternions as you like has at most two results, and they differ only in the sign. Take four of the eight elements and try to get both.
+
 ## What to take with you
 
 :::pause

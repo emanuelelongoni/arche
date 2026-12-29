@@ -56,7 +56,7 @@ test("both rings of beads turn when the element is squared", async ({ page }) =>
 test("an irreducible rule need not be the longest", async ({ page }) => {
   await open(page, "/read/dev.fld.power.longest-sequence.five-cards");
   const plate = page.locator(".plate").first();
-  await expect(plate).toContainText("It repeats after 5 cards, and not after 15.");
+  await expect(plate).toContainText("It repeats after only 5 cards. The longest possible would be 15.");
   await plate.getByRole("button", { name: "5 places back" }).click();
   await plate.getByRole("button", { name: "1 before" }).click();
   await plate.getByRole("button", { name: "3 before" }).click();

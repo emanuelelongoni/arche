@@ -209,7 +209,7 @@ piles:
     - ''
     - Multiply out and replace $a^3$ and $a^4$.
     - The product is $a^3+a^2+a+1=a^2$.
-    - Then $a^4=1$ would follow. What is $a^4$?
+    - Its square is $a^4+1$. For this to be $1$, $a^4$ would have to be $0$.
     answer: 0
     explanation: $a(a^2+1)=a^3+a=a+1+a=1$. So the inverse is $a$, and therefore $a^2+1=a^6$.
     lean:
@@ -225,15 +225,14 @@ piles:
       load: 2
       belief: Every power of a sum can be taken term by term.
     form: fault
-    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, someone calculates the fourth power of $1+i$. Which is the
-      first line that is wrong?
+    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, someone calculates powers of $1+i$. Which is the first line
+      that is wrong?
     lines:
     - $(1+i)^3=1+i^3=1-i$
-    - $(1+i)^4=1+i^4$
-    - $1+i^4=1+1=2$
-    - So $(1+i)^4=2=-1$, and $(1+i)^8=1$.
+    - $(1+i)^2=1+i^2$
+    - So $(1+i)^2=1-1=0$.
+    - So $1+i=0$, although $i\ne-1$.
     answer: 1
-    explanation: The third power can be taken term by term, because $3\cdot1=0$. The fourth cannot. The right calculation is $(1+i)^4=(1+i)^3(1+i)=(1-i)(1+i)=1-i^2=2$.
-      The result is right by accident, but the reason in the second line is not one.
+    explanation: 'The third power can be taken term by term, because $3\cdot1=0$. The square cannot: $(1+i)^2=1+2i+i^2=2i=-i$, and this is not $0$.'
     lean:
       status: open

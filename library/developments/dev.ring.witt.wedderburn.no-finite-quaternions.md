@@ -28,7 +28,7 @@ So $1+i+j$ [has no inverse][^noinverse]. Perhaps $3$ is too small. Take $7$, and
 [^noinverse]: Let $\alpha\beta=0$ and $\beta\ne0$. If $\alpha$ had an inverse, then $\beta=\alpha^{-1}\alpha\beta=0$.
 
 :::write guess line
-Will some larger prime do it? Or some quite different finite system, in which one can add, multiply and divide by everything except $0$, but $ab$ and $ba$ are not always equal? What do you believe?
+Will some larger prime do it? Or some quite different finite system, with all the usual rules for adding, multiplying and dividing, except that $ab$ and $ba$ are not always equal? What do you believe?
 :::
 
 ## Every prime fails
@@ -195,7 +195,7 @@ Look back at the way. The question was about a system in which $ab$ and $ba$ may
 :::pause
 Where was it used that $D$ is finite? What happens at these places for Hamilton's quaternions?
 +++
-At every count. Hamilton's quaternions have the centre $\mathbb{R}$ and the dimension $4$ over it. The element $i$ commutes with the $x+yi$, which have the dimension $2$. So $n=4$ and $d=2$ do occur. But there are infinitely many elements in each class and infinitely many classes, and the equation says nothing.
+At every count. Hamilton's quaternions have the centre $\mathbb{R}$ and the dimension $4$ over it. The element $i$ commutes with the $x+yi$, which have the dimension $2$. So $n=4$ and $d=2$ do occur. But each class outside the centre has infinitely many elements, there are infinitely many classes, and the equation says nothing.
 :::
 
 ::drills whole
@@ -227,7 +227,7 @@ But $|\Phi_n(q)|=\prod|q-\zeta|$ over the complex numbers $\zeta$ of order $n$. 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a finite system one can divide by everything except $0$ only if $ab=ba$ for all elements. No finite quaternions exist.
+- In a finite ring one can divide by everything except $0$ only if $ab=ba$ for all elements. No finite quaternions exist.
 - The centre is a field, and all the sizes are powers of its size. This turns the structure into arithmetic.
 - $\Phi_n$ is the part of $X^n-1$ that no $X^d-1$ with a smaller $d$ contains. So $\Phi_n(q)$ divides each class size.
 - To exclude an equation of whole numbers, look for a number that divides all terms but one, and is too large for that one.

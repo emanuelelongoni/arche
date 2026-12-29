@@ -39,7 +39,7 @@ export default function Rule() {
           </text>
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
-          <p className="big">{u.length === most ? `${most} cards, the longest possible.` : `It repeats after ${u.length} cards, and not after ${most}.`}</p>
+          <p className="big">{u.length === most ? `${most} cards, the longest possible.` : `It repeats after only ${u.length} cards. The longest possible would be ${most}.`}</p>
           <p>
             The polynomial is {written(bits(f), "X")}.{" "}
             {parts.length === 1 ? "It is irreducible." : `It is the product of ${parts.map((p) => `(${written(bits(p), "X")})`).join("")}.`}

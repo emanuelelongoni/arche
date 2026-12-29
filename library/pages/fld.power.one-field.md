@@ -124,12 +124,12 @@ Not if it is reducible with a factor of degree $3$, such as $X(X^3+X+1)$. The de
 
 ## Two ways to make it
 
-- *All roots of one polynomial.* Take a field in which $X^q-X$ splits. Its $q$ roots are different, as the derivative is $-1$. They form a field, because $(x+y)^q=x^q+y^q$.
+- *All roots of one polynomial.* Take a field that contains $\mathbb{F}_p$ and in which $X^q-X$ splits. Its $q$ roots are different, as the derivative is $-1$. They form a field, because $(x+y)^q=x^q+y^q$.
 - *One root of one polynomial.* Show by counting that there is an irreducible polynomial of degree $n$ modulo $p$. Adjoin a root of it.
 
 ::proofs one-field-two-ways
 
-The first way gives at once that the field is the only one. The second gives a field in which one can calculate. For large $n$ one needs both: the first to know, the second to work.
+The first way also shows that there is only one, because two splitting fields of the same polynomial are isomorphic. The second gives a field in which one can calculate. For large $n$ one needs both: the first to know, the second to work.
 
 ## Why these conditions?
 

@@ -63,6 +63,7 @@ export default function Steps() {
                 ? `They are ${list.slice(0, -1).map((e) => name(f, e)).join(", ")} and ${name(f, list[list.length - 1])}.`
                 : ""}
           </p>
+          <p>Here {f.n === 4 ? "a⁴ = a + 1" : f.n === 5 ? "a⁵ = a² + 1" : "a⁶ = a + 1"}.</p>
         </div>
       </div>
     </>

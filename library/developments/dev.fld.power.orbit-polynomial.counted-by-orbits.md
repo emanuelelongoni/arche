@@ -82,7 +82,7 @@ Now polynomials can be counted by counting elements. For our field with $64$ ele
   The $64$ elements of the field, joined by squaring. Each ring is an irreducible polynomial modulo $2$, and the number of its dots is the degree.
 
 :::pause no
-"Every element of $K$ has six conjugates, so there are $\frac{64}6$ polynomials." The number $\frac{64}6$ is not a whole one. Is it at least the number of polynomials of degree $6$ if one rounds it up or down?
+"Every element of $K$ lies in a ring of six, so there are $\frac{64}6$ polynomials." The number $\frac{64}6$ is not a whole one. Is it at least the number of polynomials of degree $6$ if one rounds it up or down?
 +++
 $\frac{64}6=10.67$, and there are $9$. The mistake is that elements of smaller fields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
 :::
@@ -227,7 +227,7 @@ For $f=X^4+X+1$: modulo $f$ we have $X^4=X+1$, $X^8=X^2+1$ and $X^{16}=X^4+1=X$.
 
 For $f=X^4+X^2+1$: modulo $f$ we have $X^4=X^2+1$, $X^6=X^4+X^2=1$, so $X^{16}=X^4\ne X$ modulo $f$. The first condition fails, and $f$ is not irreducible. In fact $f=(X^2+X+1)^2$.
 
-(c) Begin with $X$ and raise to the power $q$, $n$ times, and after each multiplication replace the result by its remainder modulo $f$. So one never needs a polynomial of degree larger than $2n-2$.
+(c) Begin with the remainder of $X$ modulo $f$ and raise to the power $q$, $n$ times, and after each multiplication replace the result by its remainder modulo $f$. So one never needs a polynomial of degree larger than $2n$.
 :::
 
 :::write random proof | How many tries?

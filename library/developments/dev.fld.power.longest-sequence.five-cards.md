@@ -59,8 +59,6 @@ Take the rule $u_{k+3}=u_{k+1}+u_k$ modulo $2$ and begin with $0,0,1$. After how
 The first gives $0,0,1,0,1,1,1$ and then $0,0,1$ again. The period is $7=2^3-1$, the largest possible. The second gives $0,0,1,1$ and then $0,0,1$ again. The period is $4$.
 :::
 
-::live fld-finite/rule
-
 ::drills machine
 
 ## One question instead of many windows
@@ -76,6 +74,10 @@ Test the guess with $u_{k+4}=u_{k+3}+u_{k+2}+u_{k+1}+u_k$ modulo $2$. The polyno
 +++
 Begin with $0,0,0,1$. The next terms are $1,0,0,0,1,1,\dots$. The sequence repeats after $5$ steps. So an irreducible polynomial is not enough.
 :::
+
+Look for other rules, good and bad:
+
+::live fld-finite/rule
 
 Something else must decide. Let us see what an irreducible polynomial gives us: [a field][^adjoin]. Let $K$ be the field that arises from $F$ when one adjoins a root $a$ of $f$. It has $q^n$ elements, and $1,a,\dots,a^{n-1}$ is a basis over $F$. In $K$ we have
 
@@ -154,10 +156,10 @@ And the next four cards? I calculate them. The rule gives me the next colours, a
 :::pause yes
 Is it possible to put the black card from my pocket back, somewhere, so that all $32$ windows of the ring are different?
 +++
-Yes. Somewhere on the ring stand four black cards in a row. Put the fifth among them. Then the window $00000$ occurs once. All the other windows are still there, each once. But the rule is broken at this place, since after $00000$ it demands black for ever. So I must keep one exception in mind.
+Yes. Somewhere on the ring stand four black cards in a row. Put the fifth among them. Then the window $00000$ occurs once. All the other windows are still there, each once. But now the rule is broken twice. After $10000$ it demands red, and after $00000$ it demands black for ever. So I must keep two exceptions in mind.
 :::
 
-What about the red cards alone? Without the field one can already see that five answers never agree at two places. If they did, the pack would be the same after a rotation by fewer than $31$ places. As $31$ is a prime, all cards would then have the same colour. All black is excluded, and all red breaks the rule. But this does not tell why such a pack exists. The field does.
+Can one see without the field that five answers never agree at two places? Yes. If they did, the pack would be the same after a rotation by fewer than $31$ places. As $31$ is a prime, all cards would then have the same colour. All black is excluded, and all red breaks the rule. But this does not tell why such a pack exists. The field does.
 
 ::drills cards
 
@@ -187,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A linear rule that looks $n$ places back over a field with $q$ elements, and really uses the oldest term, repeats after at most $q^n-1$ steps.
 - If its polynomial is irreducible, each sequence is a linear shadow of the powers of a root $a$. The period is the order of $a$.
 - So an irreducible polynomial is not enough for the longest period. The root must generate the whole group.
-- To show that a shadow hides nothing, ask on which elements it vanishes. In a field that is all or almost nothing.
+- To show that a shadow hides nothing, ask whether it can vanish on all multiples of one element $z$. In a field, if $z\ne0$, these multiples are everything.
 :::
 
 ## Problems

@@ -97,7 +97,7 @@ Which numbers $q$ can occur? In a finite field the sums $1,1+1,1+1+1,\dots$ must
 
 ## From the equation back to the field
 
-Now turn it round. Take a prime $p$ and a power $q=p^n$. We want a field with $q$ elements. We do not know one yet, but we know the equation that all its elements would have to satisfy. So take a field $L$ in which $X^q-X$ splits into factors of degree $1$, and collect its roots:
+Now turn it round. Take a prime $p$ and a power $q=p^n$. We want a field with $q$ elements. We do not know one yet, but we know the equation that all its elements would have to satisfy. So take a field $L$ that contains the field with $p$ elements, so that $p\cdot1=0$ in $L$, and in which $X^q-X$ splits into factors of degree $1$. Collect its roots:
 
 $$R=\{x\in L: x^q=x\} .$$
 

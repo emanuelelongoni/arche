@@ -16,23 +16,23 @@ export default function Cut() {
   return (
     <>
       <p>
-        An irreducible polynomial of degree <Scrub value={n} min={1} max={12} label="The degree" on={setN} /> over a field with q elements. Now the larger field has q
+        An irreducible polynomial of degree <Scrub value={n} min={1} max={9} label="The degree" on={setN} /> over a field with q elements. Now the larger field has q
         <sup>
-          <Scrub value={m} min={1} max={12} label="The exponent m" on={setM} />
+          <Scrub value={m} min={2} max={12} label="The exponent m" on={setM} />
         </sup>{" "}
         elements.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 360 260" className="art" role="img" aria-label={`${n} roots on a ring, in ${g} colours`}>
+        <svg viewBox="0 0 360 260" className="art" role="img" aria-label={`${n} roots on a ring, in ${g} ${g === 1 ? "ring" : "rings"}`}>
           <circle cx={cx} cy={cy} r={r} className="fin__ring" />
           {Array.from({ length: n }, (_, k) => {
             if (m % n === 0) return null;
             const [[x, y], [u, v]] = [at(k), at(k + m)];
-            return <path key={k} d={`M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}`} className={`fin__way fin__way--${(k % g) % 6}`} />;
+            return <path key={k} d={`M${x.toFixed(1)} ${y.toFixed(1)}L${u.toFixed(1)} ${v.toFixed(1)}`} className={`fin__way fin__way--${k % g}`} />;
           })}
           {Array.from({ length: n }, (_, k) => {
             const [x, y] = at(k);
-            return <circle key={k} cx={x.toFixed(1)} cy={y.toFixed(1)} r={11} className={`fin__root fin__root--${(k % g) % 6}`} />;
+            return <circle key={k} cx={x.toFixed(1)} cy={y.toFixed(1)} r={11} className={`fin__root fin__root--${k % g}`} />;
           })}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>

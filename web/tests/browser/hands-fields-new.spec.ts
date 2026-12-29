@@ -35,3 +35,39 @@ test("a plane over a small field is full after p + 1 lines", async ({ page }) =>
   for (const at of ["1, 0", "0, 1"]) await plate.getByRole("button", { name: `The point ${at}` }).press("Enter");
   await expect(plate).toContainText("3 lines fill the plane.");
 });
+
+test("the solutions of a power equation are a field only sometimes", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.one-field.eight-elements");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("4 solutions. They are no field.");
+  await plate.getByRole("button", { name: "8 elements" }).click();
+  await expect(plate).toContainText("They form a field.");
+});
+
+test("both rings of beads turn when the element is squared", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.digits.beads-on-a-ring");
+  const plate = page.locator(".plate").first();
+  const digits = plate.getByRole("group", { name: "The digits of the exponent" });
+  await expect(digits).toHaveText("100");
+  await plate.getByRole("button", { name: "Square it" }).click();
+  await expect(digits).toHaveText("010");
+});
+
+test("an irreducible rule need not be the longest", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.longest-sequence.five-cards");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("It repeats after only 5 cards. The longest possible would be 15.");
+  await plate.getByRole("button", { name: "5 places back" }).click();
+  await plate.getByRole("button", { name: "1 before" }).click();
+  await plate.getByRole("button", { name: "3 before" }).click();
+  await expect(plate).toContainText("31 cards, the longest possible.");
+});
+
+test("no classes use up a division ring with 64 elements", async ({ page }) => {
+  await open(page, "/read/dev.ring.witt.wedderburn.no-finite-quaternions");
+  const plate = page.locator(".plate").first();
+  for (let i = 0; i < 2; i++) await plate.getByRole("button", { name: "One class of 21 more" }).click();
+  for (let i = 0; i < 2; i++) await plate.getByRole("button", { name: "One class of 9 more" }).click();
+  await expect(plate).toContainText("2 left over.");
+  await expect(plate).toContainText("Each size is a multiple of 3. But 62 is not.");
+});

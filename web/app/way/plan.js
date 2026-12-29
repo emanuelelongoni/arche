@@ -1,3 +1,5 @@
+import { Way } from "./way.js";
+
 // Several goals at once: one plan, in which each reading stands once, however many goals it serves. Nothing here touches the page.
 const Plan = {};
 {
@@ -19,41 +21,12 @@ const Plan = {};
     });
     const run = live.filter((l) => l.state === "open"),
       on = live.filter((l) => l.state !== "rest");
-    const all = new Set(on.flatMap((l) => l.left)),
-      serves = (i) => on.filter((l) => l.want.has(i));
-    // Taking turns: the goal that has waited longest is next; a chapter is kept together for about three readings, and no
-    // one or two of it are left behind. What serves several comes first, but after three such readings one of the goal's own.
-    const done = new Set(),
-      out = [],
-      waited = new Map(run.map((l, k) => [l, run.length - k])),
-      open = (i) => all.has(i) && !done.has(i) && R[i].n.every((j) => done.has(j) || !all.has(j));
-    let lane = null,
-      streak = 0,
-      common = 0;
-    const ready = (l) => l.left.filter(open);
-    while (out.length < all.size) {
-      const able = run.filter((l) => l.left.some((i) => !done.has(i)));
-      const last = out.at(-1),
-        rest3 = lane ? lane.left.filter((i) => !done.has(i) && last !== undefined && R[i].q === R[last].q) : [],
-        stay = lane && able.includes(lane) && rest3.some(open) && (streak < 3 || rest3.length <= 2);
-      if (!stay) {
-        const was = lane;
-        lane = one ? able[0] : able.reduce((a, b) => (waited.get(b) > waited.get(a) ? b : a));
-        streak = 0;
-        void was;
-      }
-      const l = ready(lane),
-        same = l.filter((i) => last !== undefined && R[i].q === R[last].q),
-        from = stay || (one && same.length) ? same : l;
-      const n = (i) => serves(i).length,
-        own = common > 2 && !one ? from.filter((i) => n(i) === 1) : [],
-        i = own.length ? own[0] : from.reduce((a, b) => (n(b) > n(a) ? b : a));
-      common = run.length > 1 && n(i) > 1 ? common + 1 : 0;
-      out.push(i);
-      done.add(i);
-      streak++;
-      run.forEach((x) => waited.set(x, x.want.has(i) ? 0 : waited.get(x) + 1));
-    }
+    // Fix the suggested traversal before applying completion marks. Checking
+    // the current item, or revisiting a later one, cannot change its neighbours.
+    const route = goals.filter((l) => !rest.includes(l.id));
+    const sequence = route.length <= 1 ? route[0]?.order ?? [] : walk(R, route, one);
+    const out = sequence.filter((i) => !has(i));
+    const serves = (i) => on.filter((l) => l.want.has(i));
     // When each is reached, if everything goes on in this order.
     let sum = 0;
     const at = new Map();
@@ -72,8 +45,47 @@ const Plan = {};
     });
     const twice = out.filter((i) => serves(i).length > 1),
       sole = on.reduce((a, l) => a + l.minutes, 0);
-    return { lanes, run, order: out, serves: (i) => serves(i).map((l) => l.id), minutes: sum, saved: sole - sum, shared: twice };
+    return { lanes, run, sequence, order: out, serves: (i) => serves(i).map((l) => l.id), minutes: sum, saved: sole - sum, shared: twice };
   };
+  function walk(R, goals, one) {
+    const run = goals.filter((l, k) => !goals.some((h, j) =>
+      h !== l && (h.order.length > l.order.length || (h.order.length === l.order.length && j < k)) && l.order.every((i) => h.want.has(i))));
+    const all = new Set(run.flatMap((l) => l.order));
+    const serves = (i) => goals.filter((l) => l.want.has(i));
+    // Taking turns: the goal that has waited longest is next; a chapter is kept together for about three readings, and no
+    // one or two of it are left behind. What serves several comes first, but after three such readings one of the goal's own.
+    const done = new Set(),
+      out = [],
+      waited = new Map(run.map((l, k) => [l, run.length - k])),
+      open = (i) => all.has(i) && !done.has(i) && Way.before(R[i]).every((j) => done.has(j) || !all.has(j));
+    let lane = null,
+      streak = 0,
+      common = 0;
+    const ready = (l) => l.order.filter(open);
+    while (out.length < all.size) {
+      const able = run.filter((l) => l.order.some(open));
+      const last = out.at(-1),
+        rest3 = lane ? lane.order.filter((i) => !done.has(i) && last !== undefined && R[i].q === R[last].q) : [],
+        stay = lane && able.includes(lane) && rest3.some(open) && (streak < 3 || rest3.length <= 2);
+      if (!stay) {
+        lane = one ? able[0] : able.reduce((a, b) => (waited.get(b) > waited.get(a) ? b : a));
+        streak = 0;
+      }
+      const l = ready(lane),
+        same = l.filter((i) => last !== undefined && R[i].q === R[last].q),
+        from = stay || (one && same.length) ? same : l;
+      const n = (i) => serves(i).length,
+        own = common > 2 && !one ? from.filter((i) => n(i) === 1) : [],
+        i = own.length ? own[0] : from.reduce((a, b) => (n(b) > n(a) ? b : a));
+      common = run.length > 1 && n(i) > 1 ? common + 1 : 0;
+      out.push(i);
+      done.add(i);
+      streak++;
+      run.forEach((x) => waited.set(x, x.want.has(i) ? 0 : waited.get(x) + 1));
+    }
+    return out;
+  }
+
   /** The order in rows: readings of one chapter that follow one another, and all the goals they serve. */
   Plan.rows = (R, plan) => {
     const rows = [];

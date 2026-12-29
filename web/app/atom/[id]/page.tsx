@@ -9,7 +9,8 @@ import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
-import { Header } from "../../../components/Mark";
+import { ReadingBar } from "../../../components/study/ReadingBar";
+import { Header, TextTools } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
 import { Ready, Routes } from "../../../components/study/Routes";
@@ -238,27 +239,23 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Header map={crown}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
-          {reading && (
-            <>
-              <i aria-hidden="true" className="crumbs__last" />
-              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
-            </>
-          )}
-        </nav>
-      </Header>
-      {parts.length > 1 && <Way title={title} parts={parts} />}
+      <Header map={crown} />
       <main className={page ? "page page--reading page--taught" : "page page--folio"} id="top">
         <header className="folio__head">
+          <nav className="crumbs" aria-label="Where you are">
+            <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
+            {reading && (
+              <>
+                <i aria-hidden="true" className="crumbs__last" />
+                <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
+              </>
+            )}
+          </nav>
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
-          {["definition","statement","object","construction","technique","representation"].includes(a.kind) && (
-            <p className="quiet">
-              <a href={`/way#atom-${id}`}>How to get here</a> · <a href="/way#journey">Your journey</a>
-            </p>
-          )}
+          <TextTools map={crown} path={["definition", "statement", "object", "construction", "technique", "representation"].includes(a.kind) ? `/way#atom-${id}` : undefined}>
+            {parts.length > 1 && <Way title={title} parts={parts} />}
+          </TextTools>
           {situation && (
             <p className="assumes">
               For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>
@@ -273,6 +270,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         </header>
         <Veil />
         {again.size ? <ComeBack>{taught}</ComeBack> : taught}
+        <ReadingBar text={id} />
         {page?.reading && (
           <p className="taught__from">
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />

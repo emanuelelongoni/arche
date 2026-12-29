@@ -39,6 +39,7 @@ const fits: Record<Field, (x: unknown) => boolean> = {
   began: (x) => x === null || isTime(x),
   ended: (x) => x === null || isTime(x),
   journey: (x) => x === null || typeof x === "string",
+  places: (x) => isRaw(x) && Object.values(x).every((p) => isRaw(p) && typeof p.title === "string" && typeof p.kind === "string"),
   goal: (x) => x === null || typeof x === "string",
   also: isTexts,
   rest: isTexts,

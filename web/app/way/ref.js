@@ -49,7 +49,7 @@ const Ref = {};
   Ref.index = (D) => {
     if (Ref.made) return Ref.made;
     const E = D.entries,
-      named = E.flatMap((e, i) => (e[1].endsWith("…") || (/^[^\p{L}]/u.test(e[1]) && e[1].length > 40) ? [] : [i])),
+      named = E.flatMap((e, i) => (D.families[e[7]][1] === null || e[1].endsWith("…") || (/^[^\p{L}]/u.test(e[1]) && e[1].length > 40) ? [] : [i])),
       heads = new Map();
     const head = (key, text) => {
       let h = heads.get(key);
@@ -90,7 +90,8 @@ const Ref = {};
           }
         }
       }
-    D.families.forEach(([t], f) => {
+    D.families.forEach(([t, subject], f) => {
+      if (subject === null) return;
       const w = words(Ref.name(t));
       if (w.length < 4 && !w.every((v) => LIGHT.has(v))) {
         const k = w.join(" ");
@@ -109,7 +110,9 @@ const Ref = {};
       const f = k.split(" ")[0];
       first.set(f, [...(first.get(f) ?? []), k]);
     });
-    D.families.forEach(([t], f) => head(words(Ref.name(t)).join(" "), Ref.name(t)).themes.push(f));
+    D.families.forEach(([t, subject], f) => {
+      if (subject !== null) head(words(Ref.name(t)).join(" "), Ref.name(t)).themes.push(f);
+    });
     for (const i of named) {
       const t = Ref.name(E[i][1]),
         w = words(t),
@@ -172,11 +175,11 @@ const Ref = {};
         .filter((x) => x[0] === t)
         .map(([, h, l]) => ({
           h,
-          themes: l.filter((f) => size.get(f)).map((f) => ({ f, text: D.families[f][0], n: size.get(f) })),
+          themes: l.map((f) => ({ f, text: D.families[f][0], n: size.get(f) ?? 0 })),
           chapters: [],
         })),
       filed = new Set(parts.flatMap((p) => p.themes.map((x) => x.f)));
-    const rest = D.families.flatMap((x, f) => (x[1] === t && size.get(f) && !filed.has(f) ? [{ f, text: x[0], n: size.get(f) }] : []));
+    const rest = D.families.flatMap((x, f) => (x[1] === t && !filed.has(f) ? [{ f, text: x[0], n: size.get(f) ?? 0 }] : []));
     // A chapter stands where most of what it tells is filed.
     const vote = D.inquiries.map(() => new Map());
     E.forEach((e) => {

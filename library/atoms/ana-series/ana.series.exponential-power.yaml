@@ -1,0 +1,32 @@
+id: ana.series.exponential-power
+kind: statement
+cluster: ana-series
+status: draft
+title: The exponential series is a power
+gist: The series with the reciprocal factorials gives the powers of one number, for fractions as exponents and then for
+  all real numbers.
+body: |-
+  For real $x$ let $E(x)=\sum_{k=0}^\infty\frac{x^k}{k!}$, and let $e=E(1)$.
+
+  (a) The series converges absolutely for every real $x$. The function $E$ is continuous and strictly increasing, all its values are positive, and $E(x+y)=E(x)E(y)$ for all real $x,y$.
+
+  (b) For integers $p$ and $q\ge1$ the number $E(\frac pq)$ is the only positive real number whose $q$th power is $e^p$. So $E(\frac pq)=e^{p/q}$.
+
+  (c) $E$ is the only continuous function from $\mathbb R$ to $\mathbb R$ that has the value $e^r$ at every fraction $r$, and it is also the only increasing one.
+
+  So $E(x)=e^x$ for every real $x$, whether one defines the powers with real exponents by continuity or by the order.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.series.cauchy-product
+  capability: read
+  reason: Know how two series are multiplied.
+relations:
+- relation: uses
+  target: ana.series.cauchy-product
+  reason: The rule for sums in the exponent is the product of two series.
+- relation: illuminates
+  target: ana.exchange.eg-exponential
+  reason: There the same series is the limit of compound interest.

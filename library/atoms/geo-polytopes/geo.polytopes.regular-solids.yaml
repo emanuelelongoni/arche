@@ -1,0 +1,32 @@
+id: geo.polytopes.regular-solids
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: The five regular solids
+gist: Up to position and size there are exactly five convex solids whose sides are equal regular polygons, the same number
+  at each corner.
+body: |-
+  A *regular solid of the kind $(p,q)$* is a polytope of dimension $3$ whose facets are congruent regular polygons with $p$ corners, and in which every vertex lies on exactly $q$ facets.
+
+  (a) The kind of a regular solid is one of $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$, $(5,3)$.
+
+  (b) There is a regular solid of each of these kinds. With the notation of [[grp.linear.rotation-groups-of-the-solids]] the convex hulls of the sets $\mathsf T$, $\mathsf O$, $\mathsf C$, $\mathsf I$, $\mathsf D$ are regular solids of the kinds $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$, $(5,3)$, in this order.
+
+  (c) Any two regular solids of the same kind are similar: one of them is the image of the other under an isometry followed by a change of size.
+
+  So every regular solid is a tetrahedron, an octahedron, a cube, an icosahedron or a dodecahedron.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know the vertices and facets of a polytope.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: Take the coordinates of the five sets of vertices from there.
+relations:
+- relation: uses
+  target: grp.reflections.platonic
+  reason: The inequality for the two numbers has five solutions.

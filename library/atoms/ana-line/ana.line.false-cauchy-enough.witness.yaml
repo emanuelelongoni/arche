@@ -1,0 +1,51 @@
+id: ana.line.false-cauchy-enough.witness
+kind: witness
+cluster: ana-line
+status: draft
+title: Series with an infinitely small variable
+gist: In the field of Laurent series with an infinitely small variable all Cauchy sequences converge, but the natural
+  numbers have no least upper bound.
+body: |-
+  Let $K$ be the set of all expressions $f=\sum_{n\ge m}a_nt^n$ with an integer $m$ and real coefficients $a_n$. So infinitely many positive exponents may occur, but only finitely many negative ones. Add and multiply them like polynomials. Each coefficient of a product is a finite sum. Call the coefficient of $f\ne0$ that belongs to the smallest exponent the *first coefficient* of $f$.
+
+  *A field with an order*
+
+  $K$ is a commutative ring. If $f\ne0$, then $f=at^m(1-g)$ with $a\ne0$, where in $g$ only positive exponents occur. In $g^k$ no exponent below $k$ occurs, so $1+g+g^2+\cdots$ is defined, since each coefficient is a finite sum. Its product with $1-g$ is $1$. So $f$ has an inverse, and $K$ is a field.
+
+  Call $f\ne0$ positive if its first coefficient is positive. Of $f$ and $-f$ exactly one is positive. The first coefficient of a product is the product of the first coefficients. The first coefficient of a sum of two positive elements is one of their first coefficients or the sum of both. So sums and products of positive elements are positive, and $K$ is an ordered field, where $f<g$ means that $g-f$ is positive.
+
+  *Every Cauchy sequence converges*
+
+  Below every positive element there is a power of $t$: if $f$ is positive and $k$ is its smallest exponent, then $t^{k+1}<f$. Moreover, if $|d|<t^N$, then $d$ has no exponent below $N$, for otherwise the first coefficient of $|d|-t^N$ would be that of $|d|$, and it is positive.
+
+  Let $f_1,f_2,\ldots$ be a Cauchy sequence. For each $N$ there is an index $i_N$ with $|f_i-f_j|<t^N$ for all $i,j\ge i_N$. So for $i\ge i_N$ the coefficients of $f_i$ that belong to exponents below $N$ no longer change. Let $f$ be the series with these final coefficients. From $i_0$ on the coefficients for negative exponents do not change, so only finitely many of them are different from $0$ in $f$, and $f\in K$. For $i\ge i_N$ no exponent below $N$ occurs in $f_i-f$, so $|f_i-f|<t^{N-1}$. Hence $f_i\to f$.
+
+  *A bounded set without a least upper bound*
+
+  For each natural number $n$ the first coefficient of $t^{-1}-n$ is $1$. So $t^{-1}$ is an upper bound of the natural numbers. Let $s$ be any upper bound. Then $n+1\le s$ for all natural numbers $n$, so $s-1$ is an upper bound too. So there is no least one.
+
+  *What is true*
+
+  If in addition every element of $K$ is below some natural number, the claim holds, by [[ana.line.equivalent-forms]].
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+refutes: ana.line.false-cauchy-enough
+requires:
+- atom: ana.line.false-cauchy-enough
+  capability: read
+  reason: Find an ordered field where all Cauchy sequences converge and some bounded set has no least upper bound.
+relations:
+- relation: contrasts-with
+  target: ana.line.equivalent-forms
+  reason: With the condition on natural numbers the convergence of Cauchy sequences is enough.
+parts:
+- id: a-field-with-an-order
+  title: A field with an order
+- id: every-cauchy-sequence-converges
+  title: Every Cauchy sequence converges
+- id: a-bounded-set-without-a-least-upper-bound
+  title: A bounded set without a least upper bound
+- id: what-is-true
+  title: What is true

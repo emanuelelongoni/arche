@@ -1,0 +1,24 @@
+id: ana.series.logarithm
+kind: statement
+cluster: ana-series
+status: draft
+title: The series of the logarithm
+gist: The logarithm near one is a power series, which still tells the truth at one end of its interval.
+body: |-
+  For $-1<x\le1$
+  $$\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}n\,x^n=x-\frac{x^2}2+\frac{x^3}3-\cdots.$$
+  For $0\le x\le1$ the sum of the first $n$ terms differs from $\ln(1+x)$ by at most $\frac{x^{n+1}}{n+1}$. In particular
+  $$1-\frac12+\frac13-\frac14+\cdots=\ln2.$$
+  For all other real $x$ the series diverges.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know what the value of a series is.
+relations:
+- relation: contrasts-with
+  target: ana.second-proofs.rearrangement
+  reason: In another order the terms for $x=1$ can have another sum.

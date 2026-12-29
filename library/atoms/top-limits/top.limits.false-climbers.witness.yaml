@@ -1,0 +1,41 @@
+id: top.limits.false-climbers.witness
+kind: witness
+cluster: top-limits
+status: draft
+title: A plateau against smaller and smaller waves
+gist: While one climber passes waves that become smaller and smaller, the other would have to cross a plateau infinitely
+  often in a finite time.
+body: |-
+  Let $f$ have a plateau at the height $\frac12$: $f(s)=\frac{3s}2$ for $0\le s\le\frac13$, $f(s)=\frac12$ for $\frac13\le s\le\frac23$, and $f(s)=\frac{3s-1}2$ for $\frac23\le s\le1$. Let $g(t)=t$ for $\frac12\le t\le1$, and
+  $$g(t)=\frac12-\Bigl(\frac12-t\Bigr)\cos\frac\pi{\frac12-t}\qquad\text{for }0\le t<\frac12.$$
+  Both are continuous, since $|g(t)-\frac12|\le\frac12-t$ for $t<\frac12$. This also shows that $g$ has its values in $[0,1]$. Further $g(0)=\frac12-\frac12\cos2\pi=0$, and $g(1)=f(1)=1$.
+
+  Suppose that there are $p$ and $q$ as claimed. Let $\lambda$ be the first time with $q(\lambda)=\frac12$. For $n\ge3$ let $t_n=\frac12-\frac1n$. Since $q$ goes from $0$ to $\frac12$, there is a time $\lambda_n<\lambda$ with $q(\lambda_n)=t_n$. The times $\lambda_n$ tend to $\lambda$. For if infinitely many of them stayed away from $\lambda$, some of these would converge to a time $\mu<\lambda$, and $q(\mu)=\lim t_n=\frac12$, although $\lambda$ is the first such time.
+
+  At the time $\lambda_n$ the height is $g(t_n)=\frac12-\frac1n\cos n\pi=\frac12-\frac{(-1)^n}n$. For even $n$ it is less than $\frac12$, so $p(\lambda_n)<\frac13$. For odd $n$ it is greater than $\frac12$, so $p(\lambda_n)>\frac23$. But $p(\lambda_n)$ converges to $p(\lambda)$. This is a contradiction.
+
+  *Where the argument breaks*
+
+  For slopes with finitely many straight pieces one walks along a path with finitely many edges. Here infinitely many waves have to be passed before the time $\lambda$, and for each of them the other climber crosses the whole plateau.
+
+  *What is true*
+
+  If both slopes consist of finitely many straight pieces and have no level piece, the claim holds, by [[top.limits.climbers]].
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+refutes: top.limits.false-climbers
+requires:
+- atom: top.limits.false-climbers
+  capability: read
+  reason: Find two slopes on which the climbers cannot stay at the same height.
+relations:
+- relation: contrasts-with
+  target: top.limits.climbers
+  reason: There finitely many pieces without a plateau make the walk possible.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

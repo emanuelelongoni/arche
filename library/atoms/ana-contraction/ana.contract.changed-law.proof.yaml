@@ -1,0 +1,59 @@
+id: ana.contract.changed-law.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The distance has two sources
+gist: The distance grows because the states differ and because the laws differ, and the second part is at most a constant
+  times the time.
+body: |-
+  *The idea*
+
+  At each moment the speeds differ for two reasons: the two laws differ, and the two states differ. Between the two speeds put the speed that the first law gives to the second state.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.integral.antiderivative]] in each coordinate
+  $$x(t)-y(t)=x(a)-y(a)+\int_a^t\bigl(F(s,x(s))-F(s,y(s))\bigr)ds+\int_a^t\bigl(F(s,y(s))-G(s,y(s))\bigr)ds.$$
+  Let $u(t)=|x(t)-y(t)|$, and fix $t_1\in[a,b]$. For $a\le t\le t_1$ this gives
+  $$u(t)\le u(a)+\varepsilon(t_1-a)+L\int_a^tu(s)\,ds.$$
+  By [[ana.contract.gronwall]] on $[a,t_1]$ we get $u(t_1)\le(u(a)+\varepsilon(t_1-a))e^{L(t_1-a)}$.
+
+  *Step 2.* For $|v|\le1$ and $a\le t\le b$ we have $|Y(t)v|\le e^{(\Lambda+\varepsilon)(b-a)}$. The function $y(t)=Y(t)v$ satisfies $y'=B(t)y$ and $\|B(t)\|\le\Lambda+\varepsilon$. So $|y(t)|\le|v|+(\Lambda+\varepsilon)\int_a^t|y(s)|\,ds$, and [[ana.contract.gronwall]] gives the bound.
+
+  *Step 3.* Part (b) holds. Let $|v|\le1$ and $R=e^{(\Lambda+\varepsilon)(b-a)}$. By Step 2 the function $y(t)=Y(t)v$ stays in the ball $D$ with the centre $0$ and the radius $R$, and $x(t)=X(t)v$ stays there too, since the same argument applies to it with $\Lambda$ in place of $\Lambda+\varepsilon$. On $D$ let $F(t,x)=A(t)x$ and $G(t,x)=B(t)x$. Then $|F-G|\le\varepsilon R$, and $F$ satisfies the condition in (a) with $L=\Lambda$. As $x(a)=y(a)=v$, part (a) gives $|X(b)v-Y(b)v|\le\varepsilon R(b-a)e^{\Lambda(b-a)}$, and this is the bound. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.contract.changed-law
+techniques:
+- atom: tech.go-through-a-third-point
+  citation: The speed that the first law gives to the second state stands between the two speeds.
+  distance: 2
+  span:
+  - s1
+requires:
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Turn a bound by the past into a bound by an exponential function.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Write the difference of the solutions as an integral of the difference of the speeds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two laws and two states
+  output: Part (a) holds.
+- id: s2
+  title: The second motion is bounded
+  output: For $|v|\le1$ and $a\le t\le b$ we have $|Y(t)v|\le e^{(\Lambda+\varepsilon)(b-a)}$.
+- id: s3
+  title: Linear laws
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2

@@ -1,0 +1,70 @@
+id: ana.series.exponential-power.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: First whole numbers, then fractions, then all
+gist: A product of two series gives the rule for sums, the rule gives the fractions, and the fractions lie so densely
+  that nothing is left to choose.
+body: |-
+  *The idea*
+
+  A power turns sums into products. The series does this too, by the binomial theorem. This settles all whole numbers and all fractions. Between the fractions there is no room for a second continuous or increasing function.
+
+  *The argument*
+
+  *Step 1.* The series converges absolutely, and $E(x+y)=E(x)E(y)$. For $k\ge2|x|$ the term with the number $k+1$ has at most half the absolute value of the term with the number $k$. So the series converges absolutely. By [[ana.series.cauchy-product]] $E(x)E(y)$ is the sum of the terms
+  $$\sum_{k=0}^n\frac{x^k}{k!}\cdot\frac{y^{n-k}}{(n-k)!}=\frac1{n!}\sum_{k=0}^n\binom nkx^ky^{n-k}=\frac{(x+y)^n}{n!}.$$
+
+  *Step 2.* All values of $E$ are positive, and $E$ is strictly increasing. By Step 1 $E(x)E(-x)=E(0)=1$, so $E(x)\ne0$, and $E(x)=E(\frac x2)^2>0$. For $h>0$ all terms of $E(h)$ are positive, so $E(h)>1$. Hence $E(x+h)=E(x)E(h)>E(x)$.
+
+  *Step 3.* $E$ is continuous. For $|h|\le1$
+  $$|E(h)-1|\le|h|\sum_{k=1}^\infty\frac{|h|^{k-1}}{k!}\le e\,|h|.$$
+  So $E(x+h)-E(x)=E(x)(E(h)-1)$ tends to $0$ for $h\to0$.
+
+  *Step 4.* Part (b) holds. By Step 1 $E(\frac pq)^q=E(p)$. For $p\ge0$ we have $E(p)=E(1)^p=e^p$, and $E(-p)=\frac1{E(p)}=e^{-p}$ by $E(p)E(-p)=1$. So $E(\frac pq)$ is a positive number with the $q$th power $e^p$. There is only one, since $s<t$ implies $s^q<t^q$ for positive $s,t$.
+
+  *Step 5.* Part (c) holds. By Steps 2, 3 and 4 $E$ is continuous and increasing and has the right values at the fractions. Let $f$ be another function with these values, and let $x$ be real. By [[ana.line.dense]] there are fractions $r_n<x<s_n$ with $r_n\to x$ and $s_n\to x$. If $f$ is continuous, $f(x)=\lim f(r_n)=\lim E(r_n)=E(x)$. If $f$ is increasing, $E(r_n)=f(r_n)\le f(x)\le f(s_n)=E(s_n)$, and both ends tend to $E(x)$. So $f(x)=E(x)$ in both cases. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+proves: ana.series.exponential-power
+requires:
+- atom: ana.series.cauchy-product
+  capability: apply
+  reason: Multiply the series for two exponents.
+- atom: ana.line.dense
+  capability: apply
+  reason: Find fractions on both sides of a real number, as near as one likes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Sums become products
+  output: The series converges absolutely, and $E(x+y)=E(x)E(y)$.
+- id: s2
+  title: Positive and increasing
+  output: All values of $E$ are positive, and $E$ is strictly increasing.
+  after:
+  - s1
+- id: s3
+  title: No jumps
+  output: $E$ is continuous.
+  after:
+  - s1
+- id: s4
+  title: Fractions
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+- id: s5
+  title: All real numbers
+  output: Part (c) holds.
+  after:
+  - s2
+  - s3
+  - s4

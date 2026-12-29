@@ -55,6 +55,7 @@ export default function Summand() {
             <Choose names={all.map((v) => `${v}`)} at={all.indexOf(m)} on={(i) => set([n, all[i]])} label="Hours of the module" />
           </div>
           <p>
+            {m === 1 ? "Modulo 1 there is only one remainder, 0, and so every number lies over 1. " : ""}
             Over 1 {l === 1 ? "lies the hour" : "lie the hours"} {over.length > 6 ? `${over.slice(0, 4).join(", ")}, … , ${over.at(-1)}` : and(over)}. The first row holds what {m} kills.
           </p>
           {e >= 0 ? (

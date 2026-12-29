@@ -53,7 +53,7 @@ Let $M$ be a left $R$-module with generators $x_1, \dots, x_n$, and let the rows
 
 $$r_{i1}a_1 + \dots + r_{in}a_n = 0 \quad\text{for all } i .$$
 
-(a) $u \mapsto (u(x_1), \dots, u(x_n))$ is a bijection from the set $\operatorname{Hom}(M, A)$ of all linear maps $M \to A$ to $S(A)$, and it respects sums.
+(a) $u \mapsto (u(x_1), \dots, u(x_n))$ is a bijection from the set $\operatorname{Hom}(M, A)$ of all linear maps $M \to A$ to $S(A)$, and it respects sums. Both are abelian groups.
 
 (b) A linear map $f : A \to B$ carries solutions in $A$ to solutions in $B$. If $u$ belongs to a solution, then $fu$ belongs to its image under $f$.
 :::
@@ -70,7 +70,7 @@ Let $A$ be a submodule of $B$, and $C = B/A$. More generally let
 
 $$0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$$
 
-be a [short exact sequence][^short]. Which solutions does one find in the three modules?
+be a [short exact sequence][^short]. Then $f$ matches $A$ with the submodule $f(A)$ of $B$, and we say "$A$" for this submodule too, whenever $f$ is injective. Which solutions does one find in the three modules?
 
 [^short]: $f$ is injective, $g$ is surjective, and $g$ sends to $0$ exactly the elements of $f(A)$. [More about exact sequences](/read/dev.mod.sequences.ends.twice-on-four-hours).
 
@@ -83,8 +83,10 @@ Let $M$ be a module and $0 \to A \xrightarrow{f} B \xrightarrow{g} C$ exact. The
 
 $$\begin{aligned} 0 &\to \operatorname{Hom}(M, A) \\ &\to \operatorname{Hom}(M, B) \\ &\to \operatorname{Hom}(M, C) \end{aligned}$$
 
-is exact, where the maps are $u \mapsto fu$ and $v \mapsto gv$.
+is an exact sequence of abelian groups, where the maps are $u \mapsto fu$ and $v \mapsto gv$.
 :::
+
+Of abelian groups, and not of $R$-modules: one may add linear maps, but if $R$ is not commutative, a multiple $m \mapsto r\,u(m)$ of a linear map need not be linear.
 
 There is no $0$ at the right end, even if $g$ is surjective. For $M = \mathbb{Z}/4$ and the sequence $0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0$ one gets $0 \to 0 \to 0 \to \mathbb{Z}/4$.
 
@@ -94,20 +96,20 @@ Prove the theorem without equations, for any module $M$. Let $v : M \to B$ be li
 In the kernel of $g$, and this is $f(A)$. As $f$ is injective, for each $m$ there is exactly one $u(m)$ in $A$ with $f(u(m)) = v(m)$. This $u$ is linear, because $f(u(m + m'))$ and $f(u(m) + u(m'))$ are both $v(m + m')$, and in the same way with scalars. So $v = fu$. Conversely $g(fu) = 0$ always. And if $fu = 0$, then $u = 0$, because $f$ is injective.
 :::
 
-The proof has one idea. *A map that becomes zero on the right has its values in the kernel, and the kernel is $A$.*
+The proof has one idea. *A map that becomes zero on the right has its values in the kernel, and the kernel is $f(A)$, a copy of $A$.*
 
 ::drills survive
 
 ## The other way round
 
-Now fix the target. Let $N$ be a module, and look at the linear maps from $A$, from $B$ and from $C$ *to* $N$. The arrows turn round, since a map $B \to N$ can be restricted to $A$, and a map $C \to N$ gives one on $B$ by first applying $g$.
+Now fix the target. Let $N$ be a module, and look at the linear maps from $A$, from $B$ and from $C$ *to* $N$. The arrows turn round, since a map $B \to N$ gives one on $A$ by first applying $f$ (if $f$ is injective, this is the restriction to the copy of $A$), and a map $C \to N$ gives one on $B$ by first applying $g$.
 
 :::atom mod.exact.hom | Maps to a fixed module
 Let $N$ be a module and $A \xrightarrow{f} B \xrightarrow{g} C \to 0$ exact. Then
 
 $$\begin{aligned} 0 &\to \operatorname{Hom}(C, N) \\ &\to \operatorname{Hom}(B, N) \\ &\to \operatorname{Hom}(A, N) \end{aligned}$$
 
-is exact, where the maps are $u \mapsto ug$ and $v \mapsto vf$.
+is an exact sequence of abelian groups, where the maps are $u \mapsto ug$ and $v \mapsto vf$.
 :::
 
 If $C = B/A$, this says that a linear map from $B/A$ is a linear map from $B$ that is $0$ on $A$. That is [how one makes maps on a quotient](/read/dev.mod.first.cyclic.one-element). Again there is no $0$ at the right end. A linear map from $A$ need not extend to $B$.
@@ -115,7 +117,7 @@ If $C = B/A$, this says that a linear map from $B/A$ is a linear map from $B$ th
 :::pause
 Let $A = 2\mathbb{Z}$ be the even numbers in $B = \mathbb{Z}$. Which homomorphisms $2\mathbb{Z} \to \mathbb{Z}$ extend to all integers? And which homomorphisms $2\mathbb{Z} \to \mathbb{Q}$?
 +++
-A homomorphism on $2\mathbb{Z}$ is known from its value $c$ at $2$. If $v$ extends it, then $2v(1) = c$. In $\mathbb{Z}$ this is possible only if $c$ is even. So "take half", with $2 \mapsto 1$, does not extend. In $\mathbb{Q}$ one can always take $v(1) = \frac c2$.
+A homomorphism on $2\mathbb{Z}$ is known from its value $c$ at $2$. If $v$ extends it, then $2v(1) = c$. In $\mathbb{Z}$ this is possible only if $c$ is even. And if $c = 2d$, then $v(k) = kd$ extends it, for $v(2k) = 2kd = kc$. So exactly the homomorphisms with an even value at $2$ extend, and "take half", with $2 \mapsto 1$, does not extend. In $\mathbb{Q}$ one can always take $v(1) = \frac c2$.
 :::
 
 So this too is an equation, $2x = c$. But now it has a right side that need not be $0$, and the question is whether it has a solution at all.
@@ -125,9 +127,9 @@ So this too is an equation, $2x = c$. But now it has a right side that need not 
 | maps from $M$ | what lies in the submodule | maps to the quotient that do not lift |
 | maps to $N$ | what vanishes on the submodule | maps on the submodule that do not extend |
 
-If the sequence [splits][^split], nothing is lost at either end.
+If the *short* exact sequence $0 \to A \to B \to C \to 0$ [splits][^split], nothing is lost at either end.
 
-[^split]: Let $s : C \to B$ be linear with $gs = 1$. Then $w : M \to C$ lifts to $sw$. Let $r : B \to A$ be linear with $rf = 1$. Then $w : A \to N$ extends to $wr$. If one of the two maps exists, [so does the other](/read/dev.mod.sequences.sections.two-small-clocks).
+[^split]: Let $s : C \to B$ be linear with $gs = 1$. Then $w : M \to C$ lifts to $sw$. Let $r : B \to A$ be linear with $rf = 1$. Then $w : A \to N$ extends to $wr$. For a short exact sequence, if one of the two maps exists, [so does the other](/read/dev.mod.sequences.sections.two-small-clocks).
 
 ## Two halves do not make a whole
 
@@ -174,7 +176,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Linear maps from a module are the solutions of its relations.
 - Solutions in a submodule are solutions in the whole module that lie there. Solutions in a quotient may be new.
-- To test a solution in a quotient, take an element over it, put it in, and look at the miss.
+- To test whether an element of a quotient solves $nx = 0$, take an element $b$ over it. The miss $nb$ has to lie in the submodule. To test whether the solution comes from above, look at the miss up to $n$ times the elements of the submodule: another choice of $b$ may remove it. For several equations one choice has to remove all the misses at once.
 - Maps on a quotient are maps on the whole module that vanish on the submodule. Maps on a submodule need not extend.
 - That injective and surjective maps are kept does not say that exact sequences are.
 :::

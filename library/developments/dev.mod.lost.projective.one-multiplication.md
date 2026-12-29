@@ -59,7 +59,7 @@ Nothing of this kind exists for $\mathbb{Z}/4$. There $0$ and $1$ are the only $
 Where does the $5$ come from? [Sort the numbers modulo $10$][^ten] by their remainders modulo $2$ and modulo $5$. The ring falls apart into two pieces, $\{0, 5\}$ and $\{0, 2, 4, 6, 8\}$, and every element is in exactly one way a sum of one from each. So $P$ is a *summand* of $\mathbb{Z}/10$, and the ring itself has the basis $1$.
 
 [^ten]: ![ten]
-  Left the ten numbers, with one row for each remainder modulo $5$. The row of $0$ is $\{0, 5\}$, and the column of the even numbers is the other summand. Right the clock with four hours. $\{0, 2\}$ sits at the bottom, and it has no partner.
+  Left the ten numbers, with one row for each remainder modulo $5$. The row of $0$ is $\{0, 5\}$, and the column of the even numbers is the other summand. Right the clock with four hours. $\{0, 2\}$ is the diameter from the top to the bottom, and it has no partner.
 
 *This is the general reason.* To lift a map from $P$, extend it to a larger module with a basis, by $0$ on the other summand. Lift it there, where one may choose freely. Then restrict it to $P$.
 
@@ -72,7 +72,7 @@ For a module $P$ over a ring with $1$ the following say the same.
 
 (a) Every linear map from $P$ to a module $N$ can be lifted along every surjective linear map $M \to N$.
 
-(b) For every short exact sequence $0 \to A \to B \to C \to 0$ also
+(b) For every short exact sequence $0 \to A \to B \to C \to 0$ of modules also the sequence of abelian groups
 $$\begin{aligned} 0 &\to \operatorname{Hom}(P, A) \\ &\to \operatorname{Hom}(P, B) \\ &\to \operatorname{Hom}(P, C) \to 0 \end{aligned}$$
 is exact.
 
@@ -85,7 +85,7 @@ If this is so, $P$ is called *projective*.
 
 [^split]: There is a linear map $s : P \to B$ that is a way back: first $s$ and then $B \to P$ gives the identity. Then $B$ is the direct sum of $A$ and $P$. [When does the middle fall apart into the two ends?](/read/dev.mod.sequences.sections.two-small-clocks)
 
-That (d) implies (a) we have just seen. Statements (a) and (b) say the same, because the sequence in (b) is always exact except perhaps at its right end, and there exactness says that every map to $C$ can be lifted to $B$.
+That (d) implies (a) we have just seen. Statements (a) and (b) say the same. For the sequence in (b) [is always exact except perhaps at its right end](/read/dev.mod.lost.solutions.four-on-the-circle), and there exactness says that every map to $C$ can be lifted to $B$. And every surjective linear map $B \to C$ stands in such a sequence, with its kernel as $A$.
 
 :::pause
 Show that (a) implies (c). Which map do you lift?
@@ -117,7 +117,7 @@ $$0 \to \mathbb{Z}/l \xrightarrow{m} \mathbb{Z}/n \to \mathbb{Z}/m \to 0 .$$
 
 If $\mathbb{Z}/m$ is projective, the sequence splits. If it splits, $\mathbb{Z}/m$ is a summand of $\mathbb{Z}/n$, which has the basis $1$, and so it is projective. So the question is when a clock with $lm$ hours comes apart into two small clocks. [We know the answer][^coprime].
 
-[^coprime]: Exactly if $l$ and $m$ have no common factor larger than $1$. A way back has to send $1$ to an hour that is a multiple of $l$ and has the remainder $1$ modulo $m$. [More about it](/read/dev.mod.sequences.sections.two-small-clocks).
+[^coprime]: Exactly if $l$ and $m$ have no common factor larger than $1$. A way back has to send $1$ to an hour $e$ that is a multiple of $l$ and for which $m$ divides $e - 1$. [More about it](/read/dev.mod.sequences.sections.two-small-clocks).
 
 :::atom mod.lost.residues-projective | Which clocks are projective over $\mathbb{Z}/n$?
 Let $n \ge 1$.
@@ -139,7 +139,7 @@ The first part is a vector space over $\mathbb{Z}/2$, so it has a basis over thi
 
 With more prime factors [one does the same with more parts][^primes].
 
-[^primes]: Let $n = p_1 \cdots p_s$ with different primes, and $q_i = \frac n{p_i}$. The $q_i$ have no common prime factor, so $1 = c_1q_1 + \dots + c_sq_s$ with integers $c_i$. Then $x = \sum c_iq_ix$, and $p_i$ kills the $i$-th summand.
+[^primes]: Let $n = p_1 \cdots p_s$ with different primes, and $q_i = \frac n{p_i}$. The $q_i$ have no common prime factor, so $1 = c_1q_1 + \dots + c_sq_s$ with integers $c_i$. Then $x = \sum c_iq_ix$, and $p_i$ kills the $i$-th summand. The parts are independent: let $\sum x_i = 0$, where $p_i$ kills $x_i$. Multiply by $c_jq_j$. This kills all $x_i$ with $i \ne j$, and it leaves $x_j$ as it is, since $c_jq_j$ is $1$ modulo $p_j$. So $x_j = 0$. For $n = 1$ there are no primes, and the only module is $0$. [The whole proof](/atom/mod.lost.residues-projective).
 
 ::drills clocks
 
@@ -151,7 +151,7 @@ A module with a basis is projective. The converse is false, as $\{0, 5\}$ over $
 
 Between these two cases there are rings that do not fall apart and still have projective modules without a basis. Some of them come from geometry, where a strip may be twisted like that of Möbius.
 
-Projective modules have nothing to lose. If $P$ is projective, the maps from $P$ keep every exact sequence, whatever stands in it. One has to work with the other modules too, of course. But as every module is a quotient of a module with a basis, there is always a projective module near.
+Projective modules have nothing to lose. If $P$ is projective, the maps from $P$ keep every exact sequence, whatever stands in it. For let $A \xrightarrow{f} B \xrightarrow{g} C$ be exact at $B$, and let $v : P \to B$ satisfy $gv = 0$. Then $v$ has its values in $f(A)$, and it can be lifted along the surjective map $A \to f(A)$. And $gf = 0$ gives the other direction. One has to work with the other modules too, of course. But as every module is a quotient of a module with a basis, there is always a projective module near.
 
 :::write whole-proof proof | From a summand to every lift
 Let $R$ be a ring with $1$ and $P$ an $R$-module, and let $Q$ be a module such that $P \oplus Q$ has a basis. Let $\mu : M \to N$ be a surjective linear map and $u : P \to N$ linear. Construct a linear map $\tilde u : P \to M$ with $\mu\tilde u = u$. Then show with an example that it is not enough that $P$ is a *quotient* of a module with a basis.
@@ -168,7 +168,7 @@ Every module is a quotient of a module with a basis. The group $\mathbb{Z}/2$ is
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- On a basis one may choose, on generators one may not. The difference is in the relations.
+- On a basis one may choose freely. On generators the choices have to satisfy the relations between them.
 - A summand inherits lifts: extend by $0$, lift on the whole, restrict.
 - To see that something splits, lift an identity.
 - If you know nothing about a module, take all its elements as generators.

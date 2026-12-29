@@ -68,7 +68,9 @@ piles:
     - 2
     explanation: $\mathbb{Z}^2$ has a basis, and so has $2\mathbb{Z}$, with the basis element $2$. The identity of $\mathbb{Z}/6$
       cannot be lifted along $\mathbb{Z} \to \mathbb{Z}/6$, because every homomorphism from $\mathbb{Z}/6$ to $\mathbb{Z}$
-      is $0$. In the same way $\mathbb{Z} \oplus \mathbb{Z}/2$ is not projective.
+      is $0$. $\mathbb{Z} \oplus \mathbb{Z}/2$ is not projective either. Take the map
+      to $\mathbb{Z}/2$ that sends $(a, b)$ to $b$. A lift along $\mathbb{Z} \to \mathbb{Z}/2$ would send $(0, 1)$ to an odd number, but every homomorphism to
+      $\mathbb{Z}$ sends it to $0$, since its double is $0$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Projective.lean

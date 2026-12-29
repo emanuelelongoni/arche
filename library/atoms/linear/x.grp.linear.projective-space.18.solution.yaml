@@ -17,14 +17,14 @@ source:
 solves: x.grp.linear.projective-space.18
 techniques:
 - atom: tech.duality-by-transpose
-  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
-    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means the
+    subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
-    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means the
+    subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
 - atom: tech.stabilise-a-flag
-  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
-    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means the
+    subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
 references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.eg-heisenberg-over-f2-is-d4
@@ -39,9 +39,15 @@ references:
 - tech.stabilise-a-flag
 annotations:
   technique_note:
-  - '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means
-    the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+  - '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means the subgroup
+    lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
   related_uses:
-  - For every $q$ the unitriangular group is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$ and the Sylow
-    $p$-subgroups correspond to the complete flags ([[grp.sylow.sylow-of-gl]], [[grp.linear.flag-action]]);
-    that a $p$-subgroup fixes a point at all is [[grp.linear.p-subgroups-fix-a-vector]].
+  - For every $q$ the unitriangular group is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$ and the Sylow $p$-subgroups
+    correspond to the complete flags ([[grp.sylow.sylow-of-gl]], [[grp.linear.flag-action]]); that a $p$-subgroup
+    fixes a point at all is [[grp.linear.p-subgroups-fix-a-vector]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B35.lean
+  declaration: Arche.Lessons.Sol.L4.B35.flagStabiliser
+  scope: D has order 8 and is isomorphic to the dihedral group of order 8, fixes exactly one point and one line
+    (lines given as kernels of non-zero forms), and GL_3(F_2) has 21 Sylow 2-subgroups. The count uses that D is
+    its own normaliser; the flag-by-flag description of the Sylow subgroups is not stated.

@@ -17,8 +17,8 @@ source:
 solves: x.grp.linear.borel-and-bruhat.18
 techniques:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
-  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an
-    abelian normal subgroup and the quotient $F^\ast \times GL_2(F)$.'
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an abelian
+    normal subgroup and the quotient $F^\ast \times GL_2(F)$.'
 references:
 - grp.linear.eg-lines-over-f2-and-f3
 - grp.linear.false-sl2-always-perfect
@@ -31,9 +31,16 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 annotations:
   technique_note:
-  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an abelian
-    normal subgroup and the quotient $F^\ast \times GL_2(F)$.'
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: solvability of $P$ is decided from an abelian normal subgroup
+    and the quotient $F^\ast \times GL_2(F)$.'
   related_uses:
   - '[[grp.linear.triangular-group-solvable]] uses the same pattern for $B$ with $U$ and $T$; [[grp.linear.point-stabiliser-structure]]
-    gives the structure of $P_{\lbrace 2 \rbrace}$ in every dimension; [[grp.linear.false-sl2-always-perfect]]
-    is why $q = 2, 3$ behave differently.'
+    gives the structure of $P_{\lbrace 2 \rbrace}$ in every dimension; [[grp.linear.false-sl2-always-perfect]] is
+    why $q = 2, 3$ behave differently.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B17.lean
+  declaration: Arche.Lessons.Sol.L4.B17.proper_overgroups
+  scope: 'Over every field: B_3 is solvable, the proper subgroups containing it are B_3, P_1 and P_2, and each of
+    P_1 and P_2 maps onto GL_2 x F^* with abelian kernel and is solvable iff GL_2 is. Both verdicts for every field
+    with 3 resp. 4 elements, with the order of the centre of GL_2(F_3), PGL_2(F_3) isomorphic to S_4, and SL_2(F_4)
+    perfect and non-trivial.'

@@ -15,8 +15,8 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.07
 techniques:
 - atom: tech.work-in-a-quotient
-  citation: '[[tech.work-in-a-quotient]]: the inclusion $D'' \le Z$ is obtained by showing that the quotient
-    by $Z$ is abelian.'
+  citation: '[[tech.work-in-a-quotient]]: the inclusion $D'' \le Z$ is obtained by showing that the quotient by
+    $Z$ is abelian.'
 references:
 - grp.pgroups.order-p-cubed
 - grp.solvable.derived-subgroup
@@ -24,8 +24,13 @@ references:
 - tech.work-in-a-quotient
 annotations:
   technique_note:
-  - '[[tech.work-in-a-quotient]]: the inclusion $D'' \le Z$ is obtained by showing that the quotient by
-    $Z$ is abelian.'
+  - '[[tech.work-in-a-quotient]]: the inclusion $D'' \le Z$ is obtained by showing that the quotient by $Z$ is abelian.'
   related_uses:
-  - For $Q_8$ the same argument gives $Q_8' = Z(Q_8)$ ([[grp.zoo.q8]]); for every non-abelian group of
-    order $p^3$ the derived subgroup is the centre ([[grp.pgroups.order-p-cubed]]).
+  - For $Q_8$ the same argument gives $Q_8' = Z(Q_8)$ ([[grp.zoo.q8]]); for every non-abelian group of order $p^3$
+    the derived subgroup is the centre ([[grp.pgroups.order-p-cubed]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B16.lean
+  declaration: Arche.Lessons.Sol.L8.B16.orderOfLines
+  scope: Each claim of lines B, F, D, A, C (with the general facts used), falsity of line E with rs and sr as corner
+    permutations, and that B, F, D, A, C is the only order of the five lines meeting the five stated precedence
+    constraints. That these constraints are the logical dependencies of the prose is not formalised.

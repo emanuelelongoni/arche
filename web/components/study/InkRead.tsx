@@ -1,14 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { inkOf, isRead } from "../../lib/handwriting/lines";
 import type { Hand, ReadLine } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 import { HandView } from "./Pad";
+import { Typed } from "./parts";
 import type { TypedHandle } from "./Typed";
-
-const Typed = dynamic(() => import("./Typed"), { ssr: false });
 
 function Line({ hand, line, n, onChange }: { hand: Hand; line: ReadLine; n: number; onChange: (l: ReadLine) => void }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +17,7 @@ function Line({ hand, line, n, onChange }: { hand: Hand; line: ReadLine; n: numb
       {ink.length > 0 && <HandView hand={hand} only={ink} label={`Line ${n} of your handwriting`} />}
       {open ? (
         <div onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setOpen(false)}>
-          <Typed value={line.text} onChange={(text) => onChange({ ...line, text, unsure: false })} onDone={() => setOpen(false)} placeholder="What stands here" label={`Line ${n}, in words and LaTeX`} focus lines={1} hold={hold} />
+          <Typed.Show value={line.text} onChange={(text) => onChange({ ...line, text, unsure: false })} onDone={() => setOpen(false)} placeholder="What stands here" label={`Line ${n}, in words and LaTeX`} focus lines={1} hold={hold} />
         </div>
       ) : (
         <button type="button" className="inkread__text" title="Change this line" onClick={() => setOpen(true)}>

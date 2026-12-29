@@ -20,3 +20,13 @@ source:
   last: 162
 references:
 - grp.homs.characteristic-subgroup
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The theorem follows this subgroup through homomorphisms.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The images are taken under homomorphisms.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The first consequence says that the derived subgroup is characteristic.

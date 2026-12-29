@@ -2,9 +2,9 @@ id: x.grp.zoo.rationals-and-pruefer-groups.15.solution
 kind: solution
 cluster: zoo
 status: draft
-body: The order of each $w \in H$ divides $n$ ([[grp.cosets.lagrange]]), so $w^n = 1$ and $H \subseteq
-  \mu_n$. By [[grp.zoo.roots-of-unity-cyclic]], $\mu_n$ has exactly $n$ elements, as does $H$. So $H =
-  \mu_n$, which is cyclic. A subgroup isomorphic to $V_4$ would be a finite subgroup that is not cyclic.
+body: The order of each $w \in H$ divides $n$ ([[grp.cosets.lagrange]]), so $w^n = 1$ and $H \subseteq \mu_n$. By
+  [[grp.zoo.roots-of-unity-cyclic]], $\mu_n$ has exactly $n$ elements, as does $H$. So $H = \mu_n$, which is cyclic.
+  A subgroup isomorphic to $V_4$ would be a finite subgroup that is not cyclic.
 source:
   path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
   first: 821
@@ -24,6 +24,11 @@ annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: one inclusion between two sets of $n$ elements.'
   related_uses:
-  - Part 2 of [[grp.zoo.q-mod-z-torsion]] and of [[grp.zoo.circle-finite-subgroups]] use the same count;
-    over an arbitrary field it becomes [[grp.abelian.finite-subgroup-of-field-cyclic]], where $x^n - 1$
-    has at most $n$ roots.
+  - Part 2 of [[grp.zoo.q-mod-z-torsion]] and of [[grp.zoo.circle-finite-subgroups]] use the same count; over an
+    arbitrary field it becomes [[grp.abelian.finite-subgroup-of-field-cyclic]], where $x^n - 1$ has at most $n$
+    roots.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B29.lean
+  declaration: Arche.Lessons.Sol.L8.B29.finite_subgroups_of_units
+  scope: Every finite subgroup of the non-zero complex numbers of order n is the group of n-th roots of unity and
+    is cyclic, and no subgroup is isomorphic to the Klein four-group.

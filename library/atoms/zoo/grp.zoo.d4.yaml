@@ -61,3 +61,10 @@ relations:
   target: grp.zoo.q8
   reason: D_4 and Q_8 share order 8, class sizes 1, 1, 2, 2, 2, a centre of order 2 and a central quotient
     V_4, and differ in the number of elements of order 2 (5 against 1) and of subgroups (10 against 6).
+requires:
+- atom: grp.zoo.dn
+  capability: recognise
+  reason: The square is the regular polygon with four vertices.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The symmetries are written as permutations of the corners.

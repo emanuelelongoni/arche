@@ -27,3 +27,16 @@ relations:
   target: grp.foundations.order-of-commuting-product
   reason: Part 1 says that a product of commuting elements of finite order has finite order, which is
     the closure under products of the torsion elements of an abelian group.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A torsion element is an element of finite order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second part is about the quotient by the torsion subgroup.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The third part says that certain groups are free abelian.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The last part follows the torsion subgroup through homomorphisms.

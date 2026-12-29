@@ -1366,6 +1366,7 @@ import Arche.Lessons.Astra.ProbLine3.Weighings
 import Arche.Lessons.Astra.ProbLine4.Line
 import Arche.Lessons.Astra.ProbWalksChanceAndNets1.Comb
 import Arche.Lessons.Astra.ProbWalksChanceAndNets2.Witness
+import Arche.Lessons.Astra.ProbWalksChanceAndNets3.Passages
 import Arche.Lessons.Astra.ProbWalksChanceAndNets4.PlacesAlike
 import Arche.Lessons.Astra.ProductsCrt1.Pair
 import Arche.Lessons.Astra.ProductsCrt1.Product

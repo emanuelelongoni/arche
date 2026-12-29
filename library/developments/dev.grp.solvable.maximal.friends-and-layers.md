@@ -32,6 +32,8 @@ Let $G$ act on at least two points and bring each to every other one. The points
 
 [^maximal]: A subgroup $M \ne G$ is maximal if no subgroup lies strictly between $M$ and $G$.
 
+Such an action, on at least two points, is called *primitive*.
+
 So the question is: *how large can the index of a maximal subgroup of a finite solvable group be?*
 
 A quick answer would be this. [A finite solvable group has a chain with quotients of prime order](/atom/grp.solvable.solvable-equivalent-definitions), so the last step to $G$ should have prime index too.
@@ -137,6 +139,12 @@ We may therefore replace $G$ by $G/K$ and suppose that $M$ contains no normal su
 
 Let $D = M \cap N$. For $m$ in $M$ we have $mDm^{-1} = D$, since $m$ carries $M$ and $N$ to themselves. For $n$ in $N$ and $d$ in $D$ we have $ndn^{-1} = d$. So $D$ is normal in $MN = G$. As $D \subseteq M$, it is $\{e\}$. So $|G| = |M| \cdot |N|$, and the index of $M$ is $|N|$.
 :::
+
+:::recall guess
+These were your numbers:
+:::
+
+Only powers of primes are possible, so $6$ and $10$ drop out. And each of them occurs: take the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with so many elements. For $8$ and $9$ its elements are the triples modulo $2$ and the pairs modulo $3$.
 
 ## What to take with you
 

@@ -139,6 +139,12 @@ Where do the conjugates of $N$ lie?
 Let $g$ be in $G$, and write $g = ba$ with $b$ in $B$ and $a$ in $A$. As $N$ is normal in $A$, we have $gNg^{-1} = b(aNa^{-1})b^{-1} = bNb^{-1}$. This lies in $B$, since $N \subseteq B$. Let $R$ be the subgroup that all $gNg^{-1}$ generate. Conjugating with an element of $G$ permutes these subgroups, so $R$ is normal in $G$. It contains $N \ne \{e\}$, and it lies in $B \ne G$. So $R$ is a normal subgroup different from $\{e\}$ and $G$.
 :::
 
+:::recall guess
+This was what you expected of a group with a complement for every prime:
+:::
+
+It is solvable. And more: by Hall's theorem it then has a subgroup not only for each prime but for each set of primes.
+
 ## What to take with you
 
 :::pause

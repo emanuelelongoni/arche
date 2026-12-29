@@ -114,7 +114,7 @@ Let $R$ be a Noetherian ring, and let $S$ be any set of polynomials in $R[x_1, \
 
 [^larger]: The finitely many equations do not depend on where one looks for solutions. Integer equations that the dice write have the same finite part for solutions in the integers, in the real and in the complex numbers.
 
-So after finitely many throws of the dice nothing new is said. But [nobody can tell when][^when]. The proof finds no bound, and there is none that holds for all games. The dice may write $x^{100} = 0$, then $x^{99} = 0$, and so on.
+So after finitely many throws of the dice nothing new is said. But [nobody can tell when][^when]. The proof finds no bound, and there is none that holds for all games. The dice may write $x^{100} = 0$, then $x^{99} = 0$, and so on. [The equations may also come from something that does not look like numbers at all](/read/dev.ring.noether.words.two-codes).
 
 [^when]: *Solutions and ideals.* The equations $x^{100} = 0$ and $x = 0$ have the same solutions in the numbers. But they generate different ideals, and in some larger ring $x^{100}$ is $0$ and $x$ is not.
 
@@ -135,6 +135,12 @@ $$g = f_{m+1} - \sum_{i=1}^m r_iX^{d_{m+1} - d_i}f_i .$$
 
 Then $g$ lies in $J$. It does not lie in $(f_1, \dots, f_m)$, because the sum does and $f_{m+1}$ does not. In particular $g \ne 0$. The coefficient of $X^{d_{m+1}}$ in $g$ is $a_{m+1} - \sum r_ia_i = 0$, and there are no higher terms. So $g$ has a smaller degree than $f_{m+1}$. This contradicts the choice of $f_{m+1}$.
 :::
+
+:::recall guess
+This was your guess about the dice:
+:::
+
+Finitely many of the equations are always enough. How many, nobody can say before the dice have been thrown. *There is a last one that matters, and one does not notice when it has come.*
 
 ## What to take with you
 

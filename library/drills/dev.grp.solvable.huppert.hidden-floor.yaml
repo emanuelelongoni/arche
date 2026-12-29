@@ -126,3 +126,38 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.huppert.hidden-floor/must-keep-a-direction
+    marks:
+      purpose: find-an-eigenvector-from-an-equation
+      capability: apply
+      about:
+      - grp.solvable.huppert-converse
+      needs: []
+      world: the field with 5 elements
+      load: 3
+      belief: Every map with a finite order keeps a direction.
+    form: choice
+    many: true
+    question: $\alpha$ is a linear map of the plane over the field with $5$ elements, and only the equation given here is
+      known. In which cases must $\alpha$ keep a direction?
+    options:
+    - $\alpha^4 = 1$
+    - $\alpha^2 = 1$
+    - $\alpha^3 = 1$
+    - $\alpha^5 = 1$
+    notes:
+    - ''
+    - ''
+    - Take $(x, y) \mapsto (-y, x - y)$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The numbers $1, 2, 3, 4$ are the solutions of $x^4 = 1$. So $\alpha^4 = 1$ gives $(\alpha - 1)(\alpha - 2)(\alpha
+      - 3)(\alpha - 4) = 0$, and one of the factors is not injective. $\alpha^2 = 1$ is a special case. From $\alpha^5 = 1$
+      follows $(\alpha - 1)^5 = 0$, so $\alpha - 1$ is not injective. But $\alpha^3 = 1$ also holds for the map $(x, y) \mapsto
+      (-y, x - y)$. A direction with the factor $c$ would need $c^2 + c + 1 = 0$, and no $c$ modulo $5$ does this.
+    lean:
+      scope: To be written.
+      status: open

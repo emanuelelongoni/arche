@@ -25,7 +25,7 @@ All prime ideals that occur would contain $(4, X)$, so all would be equal to $P$
 So $(4, X)$ must be accepted as a building block of its own. Which kind of ideals would you accept as blocks?
 :::
 
-All rings on this page are commutative and have a $1$.
+All rings here are commutative and have a $1$.
 
 ## What is a block?
 
@@ -150,6 +150,12 @@ For $n \ge 1$ let $A_n$ be the ideal of all $c$ with $cb^n = 0$. Then $A_1 \subs
 
 Let $y$ lie in $(a)$ and in $(b^n)$. From $y = ra$ we get $yb = rab = 0$. From $y = db^n$ we get $db^{n+1} = yb = 0$. So $d$ lies in $A_{n+1} = A_n$, and $y = db^n = 0$. Hence $(a) \cap (b^n) = 0$. As $(a) \ne 0$, the assumption on $R$ gives $(b^n) = 0$.
 :::
+
+:::recall guess
+These were the ideals that you would accept as blocks:
+:::
+
+Hold your kind against two examples. Does it admit $(4, X)$? And does it keep out $(xy)$ in $K[x, y]$, which is the intersection of $(x)$ and $(y)$?
 
 ## What to take with you
 

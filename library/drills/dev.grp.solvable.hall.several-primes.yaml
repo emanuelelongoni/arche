@@ -91,3 +91,35 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.hall.several-primes/how-many-conjugates
+    marks:
+      purpose: count-hall-subgroups
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: 60 elements
+      load: 3
+      belief: The number leaves the remainder $1$ modulo $12$.
+    form: choice
+    many: true
+    question: A solvable group has $60$ elements. How many subgroups with $12$ elements can it have?
+    options:
+    - $1$
+    - $3$
+    - $5$
+    - $12$
+    notes:
+    - ''
+    - The number divides $5$.
+    - ''
+    - The number divides $5$.
+    answer:
+    - 0
+    - 2
+    explanation: 'They are Hall subgroups for $\{2, 3\}$, so all are conjugate. Their number is the index of the normaliser
+      $N(H)$ of one of them. As $H \subseteq N(H)$, this index divides $60 / 12 = 5$. Both occur: $1$ in the cyclic group,
+      and $5$ in the product of $C_3$ with the $20$ maps $x \mapsto ax + b$ modulo $5$, one for each point.'
+    lean:
+      scope: To be written.
+      status: open

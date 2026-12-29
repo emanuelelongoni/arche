@@ -126,3 +126,38 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.ring.noether.words.two-codes/forced-agreement
+    marks:
+      purpose: what-agreement-forces
+      capability: apply
+      about:
+      - ring.climb.test-words
+      needs: []
+      world: two codes
+      load: 3
+      belief: Codes that agree on $ab$ and on $ba$ agree on all words with as many $a$ as $b$.
+    form: choice
+    many: true
+    question: Two codes agree on $ab$ and on $ba$. On which words must they agree?
+    options:
+    - $abba$
+    - $aabb$
+    - $baab$
+    - $baba$
+    - $a$
+    notes:
+    - ''
+    - Take the codes $1, 010$ and $101, 0$.
+    - ''
+    - ''
+    - Take the codes $1, 010$ and $101, 0$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Whoever knows the pictures of $ab$ and of $ba$ can put them together: $abba$, $baab$ and $baba$ are made
+      of these two pieces. $aabb$ is not. The codes with $1, 010$ and with $101, 0$ for $a, b$ agree on $ab$ and on $ba$,
+      and they write $11010010$ and $10110100$ for $aabb$.'
+    lean:
+      scope: To be written.
+      status: open

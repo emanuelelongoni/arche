@@ -163,6 +163,12 @@ Let $B$ be as described, and choose values $b_1, \dots, b_n$ in $B$ for the lett
 Let $A$ have at least one and at most $n$ elements, and let the laws hold in $A$. Choose $a_1, \dots, a_n$ such that all elements of $A$ occur. Let $f(c)$ be the value of $t_c$ at $a_1, \dots, a_n$. By the laws of the second kind $f$ is a homomorphism, and by those of the first kind $f(x_i) = a_i$. So $f$ is onto.
 :::
 
+:::recall guess
+This was your answer about the groups with $32$ and with $3$ elements:
+:::
+
+A group with $32$ elements breaks at most the first four laws. The group with $3$ breaks them all. A finite algebra that obeys every second law and breaks the others is outside as well. *Only the long run counts.*
+
 ## What to take with you
 
 :::pause

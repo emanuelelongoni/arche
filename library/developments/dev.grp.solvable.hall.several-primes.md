@@ -134,7 +134,7 @@ Let $G$ be a finite solvable group and $K$ a subgroup such that all prime factor
 Every finite group has a Hall subgroup for every set of primes.
 :::
 
-This is false, as $A_5$ shows with $15$ and $20$. For one prime it is true in every finite group, but our proof shows this only for solvable ones.
+This is false, as $A_5$ shows with $15$ and $20$. [And it is false for every group that is not solvable](/read/dev.grp.solvable.complements.locked-up). For one prime it is true in every finite group, but our proof shows this only for solvable ones.
 
 ## What the conjugacy is good for
 
@@ -161,6 +161,12 @@ For $g$ in $L$ the set $gS$ is again a choice, and $d(gS, gT) = g\,d(S, T)\,g^{-
 
 Fix a choice $S$, and let $H$ be the subgroup of the $g$ in $L$ for which $gS$ is of the kind of $S$. Then $M \cap H = \{e\}$. For $g$ in $L$ let $a$ in $M$ be such that $aS$ is of the kind of $gS$. Then $a^{-1}gS$ is of the kind of $S$, so $a^{-1}g$ lies in $H$ and $g$ in $MH$.
 :::
+
+:::recall guess
+This was your guess about the thirteenth group:
+:::
+
+It is $A_5$. It has a subgroup with $12$ elements, and none with $15$ or $20$. The other twelve are solvable, so Hall's theorem gives all three at once, and nobody has to look at them one by one.
 
 ## What to take with you
 

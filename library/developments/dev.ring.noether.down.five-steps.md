@@ -162,6 +162,12 @@ Let $L_0 = R$ and $L_k = M_1 \cdots M_k$, so $L_n = 0$. As $M_kL_{k-1} = L_k$, t
 Let $I_1 \subseteq I_2 \subseteq \cdots$ be ideals. For each $k$ the subspaces $((I_j \cap L_{k-1}) + L_k)/L_k$ grow with $j$. As the dimension is finite, they are constant from some $j$ on. Let $j_0$ be so large that this holds for all $k$, and let $j \ge j_0$. We show $I_j \cap L_k \subseteq I_{j_0}$ for $k = n, n - 1, \dots, 0$. For $k = n$ it is clear, since $L_n = 0$. Let it hold for $k$, and let $x$ lie in $I_j \cap L_{k-1}$. Then $x = y + z$ with $y$ in $I_{j_0} \cap L_{k-1}$ and $z$ in $L_k$. So $z = x - y$ lies in $I_j \cap L_k \subseteq I_{j_0}$, and $x$ lies in $I_{j_0}$. For $k = 0$ this says $I_j \subseteq I_{j_0}$.
 :::
 
+:::recall guess
+This was your guess about a ring in which every way down ends and some way up does not:
+:::
+
+There is no such ring, as long as it has a $1$. Suppose somebody brings you the example without a $1$ from the beginning and says that the theorem is false. Which line of the proof would you show them?
+
 ## What to take with you
 
 :::pause

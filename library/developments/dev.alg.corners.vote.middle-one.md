@@ -186,6 +186,12 @@ Let $n \ge 3$, and suppose that the claim is true for rows of length $n - 1$. Le
 Look at $m(r^1, r^2, r^3)$, which belongs to $R$. In each place at most one of the three rows can differ from $a$. So at least two entries are those of $a$, and the value of $m$ is the entry of $a$. So $m(r^1, r^2, r^3) = a$.
 :::
 
+:::recall guess
+This was your answer about the lamps:
+:::
+
+The stretches have a vote: from any three points a rule makes one that lies wherever two of the three do. The sets of states of the lamps allow no such rule. Did you look for a difference between line and lamps, or between two sets and three?
+
 ## What to take with you
 
 :::pause

@@ -109,6 +109,12 @@ And the finite test itself? [The proof does not find it.][^nofind] It says that 
 
 [^nofind]: It does not even say how large $T$ must be. For a set like $a^nb^n$ one finds a test by thinking about the words. For a set without a rule there may be nothing to think about.
 
+:::pause
+Think of two codes that agree on $ab$ and on $ba$, for example your own from the beginning. On which of the words $abba$, $abab$ and $aabb$ must they agree? The first code may write $1$ for $a$ and $010$ for $b$, the second $101$ and $0$.
++++
+$abba$ is $ab$ and then $ba$, and $abab$ is $ab$ twice. On these they must agree. For $aabb$ the two codes write $11010010$ and $10110100$. So $ab$ and $ba$ are no test for $aabb$.
+:::
+
 ::drills tests
 
 :::write whole-proof proof | From words to equations, with nothing in front of you
@@ -122,6 +128,12 @@ The set of all polynomials in all $E_w$ with $w$ in $S$ has a finite part with t
 
 Let $g$ and $h$ be codes that agree on $T$. Put the entries of $\mu(g(a)), \mu(g(b)), \mu(h(a)), \mu(h(b))$ for the unknowns in $X_a, X_b, Y_a, Y_b$. Then $X_w$ becomes $\mu(g(w))$ and $Y_w$ becomes $\mu(h(w))$. For $w$ in $T$ these are equal, so all polynomials in $E_w$ with $w$ in $T$ are $0$ at this point. Then all polynomials in $E_w$ with $w$ in $S$ are $0$ there. So $\mu(g(w)) = \mu(h(w))$ for all $w$ in $S$, and $g(w) = h(w)$, because $\mu$ is one to one.
 :::
+
+:::recall guess
+This was your guess about a set of words without a rule:
+:::
+
+There is always a finite test. If your reason spoke about the words in the set, compare it with the proof. There the set is never looked at.
 
 ## What to take with you
 

@@ -126,6 +126,8 @@ If $DL = D$, then $L = D \cap E$. If $DL = P$, then $L = P \cap E = E$. So nothi
 
 So $E/(D \cap E)$ is a minimal normal subgroup of the supersolvable group $EQ/(D \cap E)$. It has a prime number of elements, and this is $p$. Hence the index of $M$ is $p$. In all cases the index of a maximal subgroup is a prime, and $G$ is supersolvable. $\blacksquare$
 
+::drills diamond
+
 ## Where a group fails
 
 The proof says more than the theorem. Take a group that is not supersolvable, and in it a smallest subgroup $H$ that is not supersolvable. Then all smaller subgroups of $H$ are supersolvable. So $H$ itself lacks a divisor, and [we know where to look][^two].
@@ -151,6 +153,12 @@ $D$ is normal, so $DL$ is a subgroup. It contains $D$ and lies in $DE = P$. Clea
 
 If $DL = DL'$, then $L = DL \cap E = DL' \cap E = L'$.
 :::
+
+:::recall guess
+These were your groups with at most $24$ elements:
+:::
+
+Exactly four of them fail: $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices with entries modulo $3$ and determinant $1$. In each of them there is a layer with four elements that no normal subgroup divides.
 
 ## What to take with you
 

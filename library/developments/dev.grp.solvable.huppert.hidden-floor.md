@@ -176,6 +176,12 @@ Compare the maximal subgroups of $G$ with those of $G/\Phi(G)$.
 Let $M$ be a maximal subgroup of $G$. It contains $\Phi(G)$, so $M/\Phi(G)$ is a maximal subgroup of $G/\Phi(G)$ with the same index. As $G/\Phi(G)$ is supersolvable, this index is a prime. So every maximal subgroup of $G$ has prime index, and by the other direction $G$ is supersolvable.
 :::
 
+:::recall guess
+This was what you would have tried first:
+:::
+
+The first step was to count the Sylow subgroups for the largest prime. That $G$ is solvable was nowhere among the assumptions, and it came out on the way. What remained was a single layer.
+
 ## What to take with you
 
 :::pause

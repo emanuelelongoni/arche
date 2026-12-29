@@ -122,7 +122,8 @@ Compute $(a\,b\,d)(a\,c\,e)(a\,b\,d)^{-1}(a\,c\,e)^{-1}$. The factor on the righ
 So the result is $(a\,b\,c)$.
 :::
 
-*Every cycle of three books is a commutator of two such cycles.* So if one begins with the right cycles, there are cycles again after each round. You can choose them backwards: decide which cycle you want at the end, write it as a commutator of two cycles, each of these again as a commutator, and so on. No number of rounds brings the books back for certain.
+*Every cycle of three books is a commutator of two such cycles.* So if one begins with the right cycles, there are cycles again after each round. You can choose them backwards: decide which cycle you want at the end, write it as a commutator of two cycles, each of these again as a commutator, and so on. No number of rounds brings the books back for certain. [Five books can therefore keep a long account in few steps](/read/dev.grp.solvable.five-objects.four-switches). And [every group with fewer than $60$ elements is solvable](/read/dev.grp.solvable.orders.harmless-numbers).
+
 
 :::atom grp.solvable.an-perfect | A round that changes nothing
 Let $n \ge 5$. Every cycle of three letters is a commutator of two such cycles. So the group $A_n$ of the even permutations is equal to its derived subgroup, and $S_n$ and $A_n$ are not solvable.
@@ -153,6 +154,12 @@ For $i = m$ this says that $\pi$ sends $G^{(m)}$ to the neutral element. So $G^{
 
 If $H \subseteq K$ are subgroups, then $H' \subseteq K'$, because commutators of elements of $H$ are commutators of elements of $K$. From $G^{(m)} \subseteq N$ we get $G^{(m+1)} \subseteq N'$, and after $k$ such steps $G^{(m+k)} \subseteq N^{(k)} = \{e\}$.
 :::
+
+:::recall guess
+This was your guess about five books:
+:::
+
+There is no such number of rounds. With four books there was one. *Look at your own eight arrangements of four books again: after the first round all four commutators lie in $A_4$, after the second both lie in $V$, and in $V$ everything commutes.*
 
 ## What to take with you
 

@@ -105,6 +105,8 @@ This holds [even if one may also act when a switch is off][^off]. *Four results 
 A friend has a plan with rearrangements that all commute. The books are back if only the first switch is on, and if only the second is on, and if both are off. What do you tell them about the case where both are on, and why?
 :::
 
+::drills shifts
+
 ## How much can one do in this way?
 
 With the plan for “and” one also gets “or”: some switch is on exactly if not all are off. So one asks for off instead of on. At the end one undoes the cycle in any case, whatever the switches say. Then the books have moved exactly if some switch is on. So one can build up more complicated questions. David Barrington found in $1989$ [what one gets in the end][^barr].
@@ -132,6 +134,12 @@ Let $P$ be a list for the first $m$ switches and $\alpha$, and $Q$ one for the o
 
 If all switches are on, its product is $\alpha\beta\alpha^{-1}\beta^{-1} = \sigma$. If one of the first $m$ is off, $P$ and $P^{-1}$ have the product $e$. Then $Q$ and $Q^{-1}$ are left, and their products are inverse to each other. So the product is $e$. If one of the other $m$ is off, $Q$ and $Q^{-1}$ have the product $e$, and $P$ and $P^{-1}$ cancel.
 :::
+
+:::recall guess
+This was your plan for two switches:
+:::
+
+If it works, both switches occur in it twice, and three books would have been enough. Take it as the plan $P$ for the first two switches, and look for a plan $Q$ for the other two. When can you join them?
 
 ## What to take with you
 

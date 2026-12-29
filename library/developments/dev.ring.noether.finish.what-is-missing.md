@@ -25,7 +25,7 @@ What do you think? Can I go on for ever after $X$?
 
 ## A climb
 
-All rings on this page are commutative and have a $1$. A list $a_1, \dots, a_k$ *generates* the ideal of all sums $r_1a_1 + \cdots + r_ka_k$ with $r_i$ in the ring. We write $(a_1, \dots, a_k)$ for it. If something is missing and joins the list, the ideal becomes larger. So a long game is a climb of ideals
+All rings here are commutative and have a $1$. A list $a_1, \dots, a_k$ *generates* the ideal of all sums $r_1a_1 + \cdots + r_ka_k$ with $r_i$ in the ring. We write $(a_1, \dots, a_k)$ for it. If something is missing and joins the list, the ideal becomes larger. So a long game is a climb of ideals
 
 $$I_1 \subset I_2 \subset I_3 \subset \cdots .$$
 
@@ -86,7 +86,7 @@ This is false, and the integers show it already. The climb
 
 $$(2^{100}) \subset (2^{99}) \subset \cdots \subset (2) \subset (1)$$
 
-has $100$ steps, and for $100$ one can take any number. Each climb ends, but there is no common bound. Note also that [each of these ideals has a single generator][^stairs]. *Short lists do not mean short climbs.*
+has $100$ steps, and for $100$ one can take any number. Each climb ends, but there is no common bound. Note also that [each of these ideals has a single generator][^stairs]. *Short lists do not mean short climbs.* And going down in the integers does not even end. [Where every way down ends, there is a bound](/read/dev.ring.noether.down.five-steps).
 
 [^stairs]: ![stairs]
   Three climbs in the integers, from $(8)$, $(32)$ and $(128)$ up to $(1)$. Every staircase ends, and there is always a higher one.
@@ -152,6 +152,12 @@ Let $U$ be the union of all $I_n$. It is an ideal. It contains $0$. If $a$ and $
 
 By assumption $U = (a_1, \dots, a_k)$. Each $a_i$ lies in some $I_{n_i}$. Let $n$ be the largest of the numbers $n_1, \dots, n_k$, or $1$ if the list is empty. Then all $a_i$ lie in $I_n$, so $U \subseteq I_n$. For every $m \ge n$ we get $U \subseteq I_n \subseteq I_m \subseteq U$. So $I_m = I_n$.
 :::
+
+:::recall guess
+This was your guess about the game after $X$:
+:::
+
+I cannot go on for ever. But nobody can tell you after your first move how long you will have to wait. Did your guess keep these two apart?
 
 ## What to take with you
 

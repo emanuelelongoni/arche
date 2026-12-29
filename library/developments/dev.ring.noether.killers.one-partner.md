@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Calculate modulo $6$. The number $2$ kills $3$, since $2 \cdot 3 = 0$. The number $3$ kills $2$. But only $0$ is killed by both. This is no surprise, for $2 + 3 = 5$ kills nothing but $0$.
+Calculate modulo $6$. The number $2$ kills $3$, since $2 \cdot 3 = 0$. The number $3$ kills $2$. An element of a ring that kills something other than $0$ is called a *zero divisor*. But only $0$ is killed by both. This is no surprise, for $2 + 3 = 5$ kills nothing but $0$.
 
 So let us be careful and take a set that is closed under sums and multiples, an *ideal* $I$. Suppose that *each* element of $I$ kills something other than $0$. Is there one thing other than $0$ that all of them kill?
 
@@ -22,7 +22,7 @@ Here is a case. Take infinite sequences of zeros and ones, and calculate modulo 
 Can the same happen in a ring that is made of polynomials in finitely many variables?
 :::
 
-All rings on this page are commutative and have a $1$.
+All rings here are commutative and have a $1$.
 
 ## Sums are what counts
 
@@ -134,6 +134,12 @@ Let $ab$ lie in $P$ and $b$ not. Then $bz \ne 0$, and $\operatorname{ann}(bz)$ c
 
 As $M \ne 0$, there is some $y \ne 0$, and this gives a $z$ with a prime annihilator. If $a$ kills some $y \ne 0$, then $a$ lies in $\operatorname{ann} y$, and hence in such a prime ideal.
 :::
+
+:::recall guess
+This was your guess about polynomials in finitely many variables:
+:::
+
+There it cannot happen. And it is not because one can calculate a partner. It is because one can choose something that is killed by as much as possible.
 
 ## What to take with you
 

@@ -63,6 +63,40 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.supersolvable.every-divisor/what-keeps-it
+    marks:
+      purpose: constructions-that-keep-supersolvable
+      capability: state
+      about:
+      - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Whatever keeps solvable groups also keeps supersolvable ones.
+    form: choice
+    many: true
+    question: All given groups are finite and supersolvable. Which new groups are supersolvable for certain?
+    options:
+    - a subgroup of $G$
+    - a quotient of $G$
+    - $G \times H$
+    - a group with the normal subgroup $G$ and the quotient $H$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Take $A_4$ with $V$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'Cut a chain of $G$ down to $U$, or send it to $G/N$: the terms stay normal, and a layer keeps its prime
+      order or disappears. For $G \times H$ take a chain of $G$ and then one of $H$. But $A_4$ has the normal subgroup $V$
+      and the quotient $A_4/V$ with three elements. Both are supersolvable, and $A_4$ is not, because $V$ has no subgroup
+      with two elements that is normal in $A_4$.'
+    lean:
+      scope: To be written.
+      status: open
 - name: sort
   title: Sort the tower
   show: 2

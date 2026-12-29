@@ -11,7 +11,7 @@ test("a die is found from its sums, and hides when only even and odd are told", 
   await press(first, "Take them away");
   await expect(first).toContainText("So 1 stands on 3 faces.");
   await press(first, "Take them away");
-  await expect(first).toContainText("Nothing is left, and I know your die.");
+  await expect(first).toContainText("Nothing is left, and I know the six numbers on your die.");
   await expect(plates(page).nth(1)).toContainText("18 of the 36 sums are even.");
   await press(plates(page).nth(1), "1 1 3 3 5 5");
   await expect(plates(page).nth(1)).toContainText("36 of the 36 sums are even.");

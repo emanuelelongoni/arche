@@ -136,7 +136,10 @@ with equality exactly if $p - 2a = p - 2b = p - 2c$. *The equilateral triangle e
 
 One more look at $D$. If one multiplies out, only even powers are left. So $D$ is a formula in the squares $x = a^2$, $y = b^2$, $z = c^2$:
 
-$$D = 2xy + 2yz + 2zx - x^2 - y^2 - z^2 = (x + y + z)^2 - 2(x^2 + y^2 + z^2) .$$
+$$\begin{aligned}
+D &= 2xy + 2yz + 2zx - x^2 - y^2 - z^2 \\
+&= (x + y + z)^2 - 2(x^2 + y^2 + z^2) .
+\end{aligned}$$
 
 Take $(x, y, z)$ as a point of space. Its distance from $0$ has the square $x^2 + y^2 + z^2$, and $x + y + z$ is $\sqrt3$ times the length of its shadow on the line $x = y = z$. So $D > 0$ says that the arrow from $0$ to the point is less than $\sqrt{\frac32}$ times as long as its shadow. [This is a round cone][^cone] around the line $x = y = z$.
 

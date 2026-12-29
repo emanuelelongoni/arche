@@ -91,7 +91,10 @@ Let $a', b', c'$ be the lengths of the sides of a triangle with the circumradius
 +++
 Let $O = 0$. Then $|a|^2 = |b|^2 = |c|^2 = R^2$. For the side between $a$ and $b$ we have $|a - b|^2 = 2R^2 - 2\langle a, b\rangle$. So the three squares of the sides add up to $6R^2 - 2\big(\langle a, b\rangle + \langle b, c\rangle + \langle c, a\rangle\big)$. And
 
-$$|a + b + c|^2 = 3R^2 + 2\big(\langle a, b\rangle + \langle b, c\rangle + \langle c, a\rangle\big) = 3R^2 + 6R^2 - (a'^2 + b'^2 + c'^2) .$$
+$$\begin{aligned}
+|a + b + c|^2 &= 3R^2 + 2\big(\langle a, b\rangle + \langle b, c\rangle + \langle c, a\rangle\big) \\
+&= 3R^2 + 6R^2 - (a'^2 + b'^2 + c'^2) .
+\end{aligned}$$
 
 Equality means $a + b + c = 0$. Then $|a + b|^2 = |c|^2$ gives $2\langle a, b\rangle = -R^2$, so $|a - b|^2 = 3R^2$, and the same holds for the other sides.
 :::

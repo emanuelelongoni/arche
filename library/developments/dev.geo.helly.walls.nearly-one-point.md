@@ -61,7 +61,11 @@ This is right, but it does not help the person who wants to check. The wall spea
 :::pause
 The region $D$ has its upper tip at $(0.9,\ t)$ with $t = \sqrt{0.19} \approx 0.436$. Draw the tangents of the first two circles at the tip. Look at the three functions
 
-$$f_a = 1 - 0.9x - ty, \qquad f_b = 1 + 0.9\,(x - 1.8) - ty, \qquad f_c = 2t\left(y - \tfrac12\right) .$$
+$$\begin{gathered}
+f_a = 1 - 0.9x - ty, \\[2pt]
+f_b = 1 + 0.9\,(x - 1.8) - ty, \\[2pt]
+f_c = 2t\left(y - \tfrac12\right) .
+\end{gathered}$$
 
 What sign has each of them on its own disc? Now add them.
 +++
@@ -114,11 +118,16 @@ Try it with three intervals on a line, $C_1 = [0, 1]$, $C_2 = [2, 3]$ and $C_3 =
 
 In general let $M$ be the set of all lists $(y_1 - y_k,\ \dots,\ y_{k-1} - y_k)$ with $y_i \in C_i$. It is compact and convex, and it does not contain $0$. So there is an affine function that is positive on $M$ and negative at $0$. It has the form
 
-$$l_1(z_1) + \dots + l_{k-1}(z_{k-1}) + \gamma, \qquad \gamma < 0 ,$$
+$$\begin{gathered}
+l_1(z_1) + \dots + l_{k-1}(z_{k-1}) + \gamma, \quad \gamma < 0 ,
+\end{gathered}$$
 
 with linear functions $l_i$ on $\mathbb{R}^n$. Put in $z_i = y_i - y_k$, and collect what belongs to $y_k$ in $l_k = -(l_1 + \dots + l_{k-1})$. Then
 
-$$l_1 + \dots + l_k = 0 \qquad\text{and}\qquad l_1(y_1) + \dots + l_k(y_k) > -\gamma > 0$$
+$$\begin{gathered}
+l_1 + \dots + l_k = 0 \\[2pt]
+\text{and}\quad l_1(y_1) + \dots + l_k(y_k) > -\gamma > 0
+\end{gathered}$$
 
 for all $y_i \in C_i$. *One wall in a large space has fallen apart into $k$ functions, one for each set.*
 
@@ -200,7 +209,11 @@ What does an affine function look like that is not negative on a whole half-plan
 :::write half-planes proof | Half-planes without a common point
 Three half-planes are given by $f_i \ge 0$ with affine functions
 
-$$f_1 = 2x + y - 5, \qquad f_2 = -x + y + 2, \qquad f_3 = -x - 2y + 1 .$$
+$$\begin{gathered}
+f_1 = 2x + y - 5, \\[2pt]
+f_2 = -x + y + 2, \\[2pt]
+f_3 = -x - 2y + 1 .
+\end{gathered}$$
 
 (a) Show that they have no common point.
 

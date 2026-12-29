@@ -76,7 +76,11 @@ Let $h = a + b + c$. By the same calculation as before $h - a = b + c$ is perpen
 
 A second point has been known for longer. The lines from the corners to the middles of the opposite sides, the medians, meet in the centroid $g = \frac{a + b + c}3$.
 
-$$\text{circumcentre } 0, \qquad \text{centroid } \frac{a + b + c}3, \qquad \text{orthocentre } a + b + c .$$
+$$\begin{gathered}
+\text{circumcentre } 0, \\[2pt]
+\text{centroid } \frac{a + b + c}3, \\[2pt]
+\text{orthocentre } a + b + c .
+\end{gathered}$$
 
 *Three points on one line, and the distances are as $1$ to $2$.* If the triangle is not equilateral, the points are different. Leonhard Euler found this in 1765 with long calculations with the sides. They are long because he did not choose the origin in this way.
 

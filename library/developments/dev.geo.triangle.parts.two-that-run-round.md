@@ -42,7 +42,11 @@ In coordinates $\omega = -\frac12 + \frac{\sqrt3}2i$, and $\omega^2 = \bar\omega
 
 An equilateral triangle around $0$, with its letters against the clock, is $(Q, \, \omega Q, \, \omega^2 Q)$ with one number $Q$, its first corner. If the letters run with the clock, it is $(P, \, \omega^2 P, \, \omega P)$. So the claim is that every triangle can be written as
 
-$$a = g + Q + P, \qquad b = g + \omega Q + \omega^2 P, \qquad c = g + \omega^2 Q + \omega P .$$
+$$\begin{gathered}
+a = g + Q + P, \\[2pt]
+b = g + \omega Q + \omega^2 P, \\[2pt]
+c = g + \omega^2 Q + \omega P .
+\end{gathered}$$
 
 Three numbers are given and three are looked for. So we can hope.
 
@@ -54,7 +58,11 @@ The sum is $3g$, because $1 + \omega + \omega^2 = 0$. So $g$ is the centroid.
 For $Q$ undo its turns before adding: $a + \omega^2 b + \omega c$. Then $Q$ has the factor $1 + \omega^3 + \omega^3 = 3$, while $g$ has the factor $1 + \omega^2 + \omega = 0$ and $P$ has $1 + \omega^4 + \omega^2 = 1 + \omega + \omega^2 = 0$. In the same way $a + \omega b + \omega^2 c = 3P$.
 :::
 
-$$g = \frac{a + b + c}3, \qquad Q = \frac{a + \omega^2 b + \omega c}3, \qquad P = \frac{a + \omega b + \omega^2 c}3 .$$
+$$\begin{gathered}
+g = \frac{a + b + c}3, \\[2pt]
+Q = \frac{a + \omega^2 b + \omega c}3, \\[2pt]
+P = \frac{a + \omega b + \omega^2 c}3 .
+\end{gathered}$$
 
 If one puts these numbers into the three equations, they hold. For example $g + Q + P$ contains $a$ with the factor $\frac{1 + 1 + 1}3$ and $b$ with the factor $\frac{1 + \omega^2 + \omega}3 = 0$. *So the two parts always exist, and there is only one choice.*
 
@@ -82,7 +90,10 @@ The area can be found in the same way. For a triangle with a corner at $0$ and t
 :::atom geo.shapes.parts | Two sizes know the squares and the area
 Let $Q$ and $P$ be the parts of $a, b, c$. Then
 
-$$|b - c|^2 + |c - a|^2 + |a - b|^2 = 9\,\bigl(|Q|^2 + |P|^2\bigr), \qquad F = \frac{3\sqrt3}4\,\bigl(|Q|^2 - |P|^2\bigr) .$$
+$$\begin{gathered}
+|b - c|^2 + |c - a|^2 + |a - b|^2 = 9\,\bigl(|Q|^2 + |P|^2\bigr), \\[2pt]
+F = \frac{3\sqrt3}4\,\bigl(|Q|^2 - |P|^2\bigr) .
+\end{gathered}$$
 
 Here $F$ is the area, with a plus if $a, b, c$ run against the clock and with a minus if they run with it.
 :::

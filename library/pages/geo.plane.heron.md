@@ -78,7 +78,10 @@ Conversely let the product be positive. As $s > 0$, an even number of the three 
 
 **With a scalar product.** Let $u$ and $v$ be the arrows from one corner to the two others, with the lengths $a$ and $b$. Then $2F = |\det(u, v)|$, and
 
-$$\det(u, v)^2 + \langle u, v\rangle^2 = |u|^2|v|^2, \qquad 2\langle u, v\rangle = a^2 + b^2 - |u - v|^2 = a^2 + b^2 - c^2 .$$
+$$\begin{gathered}
+\det(u, v)^2 + \langle u, v\rangle^2 = |u|^2|v|^2, \\[2pt]
+2\langle u, v\rangle = a^2 + b^2 - |u - v|^2 = a^2 + b^2 - c^2 .
+\end{gathered}$$
 
 So $16F^2 = (2ab)^2 - (a^2 + b^2 - c^2)^2$. This is a difference of squares, so it is $\big((a + b)^2 - c^2\big)\big(c^2 - (a - b)^2\big)$, and both factors are differences of squares again.
 
@@ -184,7 +187,10 @@ Let $\beta$ and $\delta$ be the angles between $a, b$ and between $c, d$. Repeat
 +++
 As before $2F = ab\sin\beta + cd\sin\delta$, and the diagonal gives $a^2 + b^2 - c^2 - d^2 = 2ab\cos\beta - 2cd\cos\delta$. Square $4F = 2ab\sin\beta + 2cd\sin\delta$ and add the square of the second equation:
 
-$$16F^2 + (a^2 + b^2 - c^2 - d^2)^2 = 4a^2b^2 + 4c^2d^2 - 8abcd\,(\cos\beta\cos\delta - \sin\beta\sin\delta) .$$
+$$\begin{aligned}
+16F^2 + (a^2 + b^2 - &c^2 - d^2)^2 = 4a^2b^2 + 4c^2d^2 \\
+&- 8abcd\,(\cos\beta\cos\delta - \sin\beta\sin\delta) .
+\end{aligned}$$
 
 The bracket is $\cos(\beta + \delta)$. It is at least $-1$, and it is $-1$ exactly for $\beta + \delta = 180^\circ$, since both angles are between $0^\circ$ and $180^\circ$. So $F$ is largest exactly if two opposite angles add up to $180^\circ$. For a convex quadrilateral this means that its corners lie on a circle.
 :::

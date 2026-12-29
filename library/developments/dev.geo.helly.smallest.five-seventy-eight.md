@@ -164,7 +164,11 @@ Then take for $x$ one of the points.
 +++
 Let $c$ be the centre and $R$ the radius of the smallest disc, and $c = \sum t_is_i$ with $k \le 3$ of the points, $|s_i - c| = R$, $t_i > 0$ and $\sum t_i = 1$. For every $x$ we have
 
-$$\sum t_i|x - s_i|^2 = \sum t_i\bigl(|x - c|^2 - 2(x - c) \cdot (s_i - c) + |s_i - c|^2\bigr) = |x - c|^2 + R^2 ,$$
+$$\begin{aligned}
+&\sum t_i|x - s_i|^2 \\
+&\quad= \sum t_i\bigl(|x - c|^2 - 2(x - c) \cdot (s_i - c) + |s_i - c|^2\bigr) \\
+&\quad= |x - c|^2 + R^2 ,
+\end{aligned}$$
 
 because $\sum t_i(s_i - c) = 0$. For $x = s_j$ the right side is $2R^2$. On the left the term with $i = j$ is $0$, and the others are at most $t_id^2$. So $2R^2 \le (1 - t_j)d^2$. Add this for all $j$: $2kR^2 \le (k - 1)d^2$. Hence
 
@@ -225,7 +229,10 @@ $$|p - c_k|^2 = |b - a|^2 = |a|^2 + |b|^2 - 2\,a \cdot b \le |a|^2 + R^2 - 2\,a 
 
 So $a \cdot b \le 0$. Now $(k + 1)(c_{k+1} - c) = ka + b$, and therefore
 
-$$(k + 1)^2\,|c_{k+1} - c|^2 = k^2|a|^2 + |b|^2 + 2k\,a \cdot b \le k^2\,|c_k - c|^2 + R^2 .$$
+$$\begin{aligned}
+(k + 1)^2\,|c_{k+1} - c|^2 &= k^2|a|^2 + |b|^2 + 2k\,a \cdot b \\
+&\le k^2\,|c_k - c|^2 + R^2 .
+\end{aligned}$$
 
 So the number $k^2|c_k - c|^2$ grows by at most $R^2$ in each step. For $k = 1$ it is at most $R^2$, because $c_1$ lies in the ball. Hence $k^2|c_k - c|^2 \le kR^2$, which is the claim.
 

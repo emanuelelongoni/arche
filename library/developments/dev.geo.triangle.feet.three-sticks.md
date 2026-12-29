@@ -35,7 +35,11 @@ It fixes $b$, because $bc\bar b = c$, and it fixes $c$. A map that keeps distanc
 
 The foot is the middle between a point and its mirror image. So
 
-$$d = \tfrac12(p + b + c - bc\bar p), \qquad e = \tfrac12(p + c + a - ca\bar p), \qquad f = \tfrac12(p + a + b - ab\bar p) .$$
+$$\begin{gathered}
+d = \tfrac12(p + b + c - bc\bar p), \\[2pt]
+e = \tfrac12(p + c + a - ca\bar p), \\[2pt]
+f = \tfrac12(p + a + b - ab\bar p) .
+\end{gathered}$$
 
 :::pause
 Compute $e - d$, and write it as a product. How long is it?
@@ -48,7 +52,11 @@ $e - d = \frac12\bigl(a - b - c\bar p(a - b)\bigr) = \frac12(a - b)(1 - c\bar p)
 :::atom geo.shapes.feet | The sides of the triangle of the feet
 Let $A, B, C$ be the corners of a triangle with the circumradius $R$, and let $D, E, F$ be the feet of the perpendiculars from a point $P$ to $BC$, $CA$, $AB$. Then
 
-$$|EF| = \frac{|BC| \cdot |PA|}{2R}, \qquad |FD| = \frac{|CA| \cdot |PB|}{2R}, \qquad |DE| = \frac{|AB| \cdot |PC|}{2R} .$$
+$$\begin{gathered}
+|EF| = \frac{|BC| \cdot |PA|}{2R}, \\[2pt]
+|FD| = \frac{|CA| \cdot |PB|}{2R}, \\[2pt]
+|DE| = \frac{|AB| \cdot |PC|}{2R} .
+\end{gathered}$$
 :::
 
 If the triangle is equilateral, the three factors are the same. *The triangle of the sticks is the triangle of the feet, enlarged.* It was in the picture all the time.
@@ -121,7 +129,10 @@ $$c \cdot |PC| \ge b\,x + a\,y .$$
 :::pause
 Divide by $c$. Write down the two inequalities like it, add all three, and collect what belongs to $x$. What do you know about $t + \frac1t$ for $t > 0$?
 +++
-$$|PA| + |PB| + |PC| \ge x\Bigl(\frac cb + \frac bc\Bigr) + y\Bigl(\frac ca + \frac ac\Bigr) + z\Bigl(\frac ba + \frac ab\Bigr) \ge 2(x + y + z),$$
+$$\begin{aligned}
+|PA| + |PB| + |PC| &\ge x\Bigl(\frac cb + \frac bc\Bigr) + y\Bigl(\frac ca + \frac ac\Bigr) + z\Bigl(\frac ba + \frac ab\Bigr) \\
+&\ge 2(x + y + z),
+\end{aligned}$$
 since $t + \frac1t - 2 = \frac{(t - 1)^2}t \ge 0$.
 :::
 

@@ -126,7 +126,11 @@ Now let there be a pond in the field, with lattice points as corners of its shor
 Let $P$ be a polygon as above, and let $h$ such polygons lie inside it, no two with a common point and none touching the boundary of $P$. Remove their interiors. Let $I$ lattice points lie inside the region that is left, and $B$ on all its boundaries together. Then its area is $I + \frac B2 - 1 + h$.
 +++
 Let $P$ have the numbers $I_0, B_0$ and the holes $I_j, B_j$ for $1 \le j \le h$. Then $I = I_0 - \sum(I_j + B_j)$ and $B = B_0 + \sum B_j$. The area is
-$$\Bigl(I_0 + \tfrac{B_0}2 - 1\Bigr) - \sum_{j=1}^h\Bigl(I_j + \tfrac{B_j}2 - 1\Bigr) = I + \sum B_j + \tfrac{B_0}2 - \sum\tfrac{B_j}2 - 1 + h = I + \tfrac B2 - 1 + h .$$
+$$\begin{aligned}
+&\Bigl(I_0 + \tfrac{B_0}2 - 1\Bigr) - \sum_{j=1}^h\Bigl(I_j + \tfrac{B_j}2 - 1\Bigr) \\
+&\quad= I + \sum B_j + \tfrac{B_0}2 - \sum\tfrac{B_j}2 - 1 + h \\
+&\quad= I + \tfrac B2 - 1 + h .
+\end{aligned}$$
 :::
 
 *So the $-1$ in the formula is not an accident.* Without a pond it is $-1$, with one pond it is $0$, with two it is $+1$. It counts the holes.

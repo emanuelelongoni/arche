@@ -80,7 +80,10 @@ The points $b$, $c$ and $j$ have the same distance from $m_a$. The point $2m_a -
 
 The equal distances one can compute: with square roots $u, v, w$ of $a, b, c$ such that $m_a = -vw$, $m_b = -wu$, $m_c = -uv$ one has $j = -(uv + vw + wu)$, and
 
-$$|m_a - j| = |uv + wu| = |v + w|, \qquad |m_a - b| = |vw + v^2| = |v + w| .$$
+$$\begin{gathered}
+|m_a - j| = |uv + wu| = |v + w|, \\[2pt]
+|m_a - b| = |vw + v^2| = |v + w| .
+\end{gathered}$$
 
 ## Cut a chord in two ways
 

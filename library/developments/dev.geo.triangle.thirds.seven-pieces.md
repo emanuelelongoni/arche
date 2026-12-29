@@ -129,7 +129,11 @@ The angles $2\beta$ and $2\gamma$ are between $0^\circ$ and $120^\circ$, so neit
 
 Now compute the fixed points. The fixed point of $z \mapsto uz + v$ is $\frac v{1 - u}$. Use $a_1a_2a_3 = \omega$ and $x^2 + x + 1 = (x - \omega)(x - \omega^2)$. The result is
 
-$$p = t\,\omega\,a_2^2\,(a_3 - \omega^2), \qquad q = -t\,a_2\,(a_2a_3 + a_2 + 1), \qquad r = -t\,a_2\,(a_2 - \omega^2) .$$
+$$\begin{gathered}
+p = t\,\omega\,a_2^2\,(a_3 - \omega^2), \\[2pt]
+q = -t\,a_2\,(a_2a_3 + a_2 + 1), \\[2pt]
+r = -t\,a_2\,(a_2 - \omega^2) .
+\end{gathered}$$
 
 In the sum $p + \omega q + \omega^2r$ take out $ta_2$. What remains is $\omega a_2a_3 - a_2 - \omega a_2a_3 - \omega a_2 - \omega - \omega^2a_2 + \omega = -a_2(1 + \omega + \omega^2) = 0$.
 

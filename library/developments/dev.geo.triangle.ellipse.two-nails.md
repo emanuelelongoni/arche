@@ -31,7 +31,11 @@ An [affine map](/read/dev.geo.affine.determined.three-points) carries the corner
 
 No tangent had to be computed. But is the image of the circle an *ellipse*, a curve with two nails? For this we need the map in a good form. We have it already. [Each triangle is $g$ and two equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round) that run around in opposite directions:
 
-$$a = g + Q + P, \qquad b = g + \omega Q + \bar\omega P, \qquad c = g + \bar\omega Q + \omega P .$$
+$$\begin{gathered}
+a = g + Q + P, \\[2pt]
+b = g + \omega Q + \bar\omega P, \\[2pt]
+c = g + \bar\omega Q + \omega P .
+\end{gathered}$$
 
 :::pause
 Find a formula $\varphi(z)$ with $\varphi(1) = a$, $\varphi(\omega) = b$, $\varphi(\bar\omega) = c$.
@@ -57,7 +61,7 @@ Measure the time from a moment in which both arrows point in the same direction 
 
 $$e^{i\kappa}\,(A\cos s + iB\sin s) .$$
 
-This is an ellipse with the half axes $A$ and $B$, turned by $\kappa$. [Its foci](/read/dev.geo.conics.two-ways.thread-and-cone) have the distance $\sqrt{A^2 - B^2}$ from the centre, on the longer axis.
+This is an ellipse with the half axes $A$ and $B$, turned by $\kappa$. [Its foci](/read/dev.geo.conics.cone.same-at-both-ends) have the distance $\sqrt{A^2 - B^2}$ from the centre, on the longer axis.
 
 :::pause
 Compute $A^2 - B^2$. Then compute the square of the complex number $\sqrt{A^2 - B^2}\,e^{i\kappa}$, which leads from $g$ to a focus.

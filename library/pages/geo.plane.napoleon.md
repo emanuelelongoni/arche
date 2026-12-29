@@ -82,7 +82,10 @@ if the equilateral triangles stand outside, and $\frac{a^2 + b^2 + c^2}6 - \frac
 +++
 Look from the corner $A$, with the angle $\alpha$, at the centres on the sides $b$ and $c$. A centre has the distance $\frac c{\sqrt3}$ from the ends of the side $c$, and it is seen from $A$ in a direction that is turned by $30^\circ$ from this side. So the two arrows from $A$ to the centres have the lengths $\frac b{\sqrt3}$ and $\frac c{\sqrt3}$. The angle between them is $\alpha + 60^\circ$ if the triangles stand outside and $\alpha - 60^\circ$ if they stand inside (perhaps with the other sign). So the square of the distance is
 
-$$\frac{b^2 + c^2}3 - \frac{2bc}3\cos(\alpha \pm 60^\circ) = \frac{b^2 + c^2}3 - \frac{2bc}3\Bigl(\frac12\cos\alpha \mp \frac{\sqrt3}2\sin\alpha\Bigr) .$$
+$$\begin{aligned}
+&\frac{b^2 + c^2}3 - \frac{2bc}3\cos(\alpha \pm 60^\circ) \\
+&\quad= \frac{b^2 + c^2}3 - \frac{2bc}3\Bigl(\frac12\cos\alpha \mp \frac{\sqrt3}2\sin\alpha\Bigr) .
+\end{aligned}$$
 
 This holds also if the angle is $180^\circ$ or more, for it is the rule $|u - v|^2 = |u|^2 + |v|^2 - 2|u||v|\cos$. Now $2bc\cos\alpha = b^2 + c^2 - a^2$ and $bc\sin\alpha = 2F$. So we get
 

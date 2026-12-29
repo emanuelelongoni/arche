@@ -36,7 +36,10 @@ For the rhombus the tangents are $x = \pm4$ and $y = \pm3$. They form a rectangl
 Let two tangents of the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ be perpendicular, and let $T$ be their common point. The line with the unit normal $(u, v)$ through $T$ is a tangent exactly if $\langle T, (u, v)\rangle^2 = a^2u^2 + b^2v^2$. What does this give for the two tangents together?
 +++
 The second one has the unit normal $(-v, u)$. So
-$$\langle T, (u, v)\rangle^2 = a^2u^2 + b^2v^2, \qquad \langle T, (-v, u)\rangle^2 = a^2v^2 + b^2u^2 .$$
+$$\begin{gathered}
+\langle T, (u, v)\rangle^2 = a^2u^2 + b^2v^2, \\[2pt]
+\langle T, (-v, u)\rangle^2 = a^2v^2 + b^2u^2 .
+\end{gathered}$$
 The left sides are the squares of the two coordinates of $T$ in turned axes. Their sum is $|T|^2$. The sum of the right sides is $a^2 + b^2$.
 :::
 

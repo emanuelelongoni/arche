@@ -84,7 +84,10 @@ Both have the length $bc$. So they are two sides of a rhombus, and the diagonal 
 
 So $w_A = \frac{|bU + cV|}{b + c}$. The scalar product is known from the sides, $2\langle U, V\rangle = b^2 + c^2 - a^2$, and
 
-$$|bU + cV|^2 = 2b^2c^2 + bc(b^2 + c^2 - a^2) = bc\bigl((b + c)^2 - a^2\bigr), \qquad w_A^2 = bc - \frac{a^2bc}{(b + c)^2} .$$
+$$\begin{gathered}
+|bU + cV|^2 = 2b^2c^2 + bc(b^2 + c^2 - a^2) = bc\bigl((b + c)^2 - a^2\bigr), \\[2pt]
+w_A^2 = bc - \frac{a^2bc}{(b + c)^2} .
+\end{gathered}$$
 
 :::pause
 Do not ask when $w_A = w_B$. Ask instead what happens if $a < b$. Which bisector is longer? Write both squares under each other.
@@ -104,7 +107,10 @@ The second sentence follows from the first: $a < b$ is impossible, and $b < a$ i
 
 One can also compute. If $a = b$, then $w_A^2 - w_B^2$ is $0$. So this expression should contain the factor $b - a$, and it does:
 
-$$w_A^2 - w_B^2 = (b - a) \cdot \frac{c\,(a + b + c)\,Q}{(a + c)^2(b + c)^2}, \qquad Q = ab(a + b) + 3abc + (a + b)c^2 + c^3 .$$
+$$\begin{gathered}
+w_A^2 - w_B^2 = (b - a) \cdot \frac{c\,(a + b + c)\,Q}{(a + c)^2(b + c)^2}, \\[2pt]
+Q = ab(a + b) + 3abc + (a + b)c^2 + c^3 .
+\end{gathered}$$
 
 [Multiplying out proves it](/atom/geo.triangles.steiner-lehmus.proof-by-factoring-the-difference). The fraction is a product of positive numbers. So the difference is zero only for $a = b$.
 

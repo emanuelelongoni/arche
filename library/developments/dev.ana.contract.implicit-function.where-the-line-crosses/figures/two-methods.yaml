@@ -1,0 +1,41 @@
+# Two proofs that an equation can be solved for its unknown near a known solution (web/lib/proofmap.ts).
+alt: >-
+  Two proofs of one statement, drawn as two stems. The statement is that near a known solution the unknown is a function of the parameter. The first uses signs above and below, for one unknown.
+  The second adds the parameters to the values and inverts the larger map, for any number of unknowns. The first rests on the fact that a continuous function skips no value, the second on the fixed point of a contraction.
+caption: 'The stem on the left holds one unknown only. The one on the right holds as many as there are equations.'
+height: {wide: 640, narrow: 760}
+ground: {wide: 524, narrow: 640}
+rooms:
+  goal:
+    text: 'near a solution the unknown<br>is a function of the parameters'
+    wide: [50, 50, 50, 84]
+    narrow: [50, 54, 88, 92]
+    tone: goal
+  box:
+    text: '**A rectangle**<br>above positive, below negative,<br>and rising between'
+    wide: [25, 230, 42, 116]
+    narrow: [25, 240, 47, 150]
+  remember:
+    text: '**Remember $x$**<br>invert the map<br>$(x, y) \mapsto (x, F(x, y))$'
+    wide: [75, 230, 40, 116]
+    narrow: [75, 240, 47, 136]
+  value:
+    text: 'a continuous function<br>skips no value'
+    wide: [25, 420, 34, 88]
+    narrow: [25, 446, 45, 110]
+  fixed:
+    text: 'corrections with one matrix<br>come to rest'
+    wide: [75, 420, 40, 88]
+    narrow: [75, 446, 47, 126]
+  ground:
+    text: 'the derivative in the unknown<br>is invertible and continuous'
+    wide: [50, 588, 50, 84]
+    narrow: [50, 704, 84, 92]
+    tone: ground
+struts:
+  - [box, goal, 14, -40]
+  - [remember, goal, 14, 40]
+  - [value, box, 14, 0]
+  - [fixed, remember, 14, 0]
+  - [ground, value, 12, -60]
+  - [ground, fixed, 12, 60]

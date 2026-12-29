@@ -1,0 +1,29 @@
+id: ana.linearise.level-point
+kind: statement
+cluster: ana-linearise
+status: draft
+title: What the second derivative decides at a level point
+gist: If the first derivative is zero, a definite second derivative gives a strict extreme value nearby, and one with
+  both signs gives none.
+body: |
+  Let $n\ge1$, let $U\subseteq\mathbb R^n$ be open, let $f:U\to\mathbb R$ be differentiable at every point, and let $a\in U$ with $Df(a)=0$. Suppose that $Df$ is differentiable at $a$, and write $q(h)=D^2f(a)(h,h)$.
+
+  (a) If $q(h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. More exactly, there are $c>0$ and $\delta>0$ with $f(a+h)\ge f(a)+c|h|^2$ for $|h|<\delta$.
+
+  (b) If $q(h)<0$ for all $h\ne0$, then $f$ has a strict local maximum at $a$.
+
+  (c) If $q$ takes a positive and a negative value, then $f$ has neither a local minimum nor a local maximum at $a$.
+
+  If $q\ge0$ everywhere and $q(h)=0$ for some $h\ne0$, the second derivative does not decide whether $f$ has a local minimum at $a$: at $(0,0)$ the functions $x^2+y^4$, $x^2-y^4$ and $x^2+y^3$ have the same second derivative, and only the first has a local minimum there. The same holds for maxima if $q\le0$.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.second-order
+  capability: read
+  reason: The quadratic form of the statement is the one of this formula.
+relations:
+- relation: illuminates
+  target: top.morse.lemma
+  reason: Under stronger hypotheses new coordinates turn the function into a sum of squares with signs.

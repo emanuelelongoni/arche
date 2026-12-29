@@ -1,0 +1,58 @@
+id: ana.linearise.convex-test.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Look along each line
+gist: Both sides speak of one line at a time, and on a line the test in one variable decides.
+body: |
+  *The idea*
+
+  The inequality of convexity compares three points of one segment. So a function is convex exactly if it is so along each line. There the test in one variable applies.
+
+  *The argument*
+
+  For $x\in U$ and $h\in\mathbb R^n$ let $J$ be the set of all real $t$ with $x+th\in U$, and $\varphi(t)=f(x+th)$ for $t\in J$. Since $U$ is open and convex, $J$ is an open interval that contains $0$.
+
+  *Step 1.* The function $f$ is convex if and only if all functions $\varphi$ are. If $f$ is convex, use its inequality for two points $x+sh$ and $x+th$. If all $\varphi$ are convex and $x,y\in U$, take $h=y-x$. Then $0,1\in J$, and the inequality for $\varphi$ between $0$ and $1$ is the one for $f$ between $x$ and $y$.
+
+  *Step 2.* The function $\varphi$ is twice differentiable with $\varphi''(t)=D^2f(x+th)(h,h)$. By [[ana.linearise.chain]] $\varphi'(t)=Df(x+th)h$. Now $t\mapsto Df(x+th)$ has the derivative $D(Df)(x+th)h$, again by the chain rule, and evaluation at $h$ is linear.
+
+  *Step 3.* The claim holds. By [[ana.deriv.convex]] $\varphi$ is convex if and only if $\varphi''\ge0$ on $J$. If $D^2f$ is nowhere negative, so is every $\varphi''$, and $f$ is convex. Conversely let $f$ be convex, $x\in U$ and $h\in\mathbb R^n$. Then $D^2f(x)(h,h)=\varphi''(0)\ge0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+proves: ana.linearise.convex-test
+requires:
+- atom: ana.deriv.convex
+  capability: apply
+  reason: The test in one variable, used along each line.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The second derivative along a line is a value of the form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One line at a time
+  output: The function $f$ is convex if and only if all functions $\varphi$ are.
+- id: s2
+  title: The second derivative along a line
+  output: The function $\varphi$ is twice differentiable with $\varphi''(t)=D^2f(x+th)(h,h)$.
+- id: s3
+  title: Use the test in one variable
+  output: The function $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x$ and $h$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $U$ is convex and open.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is twice differentiable.
+  used_in:
+  - s2

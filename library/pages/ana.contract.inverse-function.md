@@ -1,11 +1,6 @@
 ---
 id: ana.contract.inverse-function
 status: draft
-reading:
-  - id: dev.ana.contract.inverse-function.arm-on-a-table
-    says: How one finds the proof, by correcting the position of an arm, and what happens when the arm is stretched.
-  - id: dev.ana.contract.implicit-function.where-the-line-crosses
-    says: What it gives for equations with more unknowns than equations.
 says: |-
   Let $U$ be an open set in $\mathbb R^n$, and let $f : U \to \mathbb R^n$ have a continuous derivative. Let the linear map $Df(a)$ be **invertible** at a point $a$ of $U$.
 
@@ -63,7 +58,7 @@ neighbours:
 ## Ask the linear map
 
 :::note
-![squares]
+![inverse-squares]
 *A square of angles.* Above, a small square of positions becomes nearly a parallelogram, and one can go back. Below it is pressed almost flat.
 :::
 

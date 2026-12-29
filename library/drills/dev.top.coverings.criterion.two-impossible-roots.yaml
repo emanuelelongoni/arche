@@ -1,0 +1,192 @@
+owner: dev.top.coverings.criterion.two-impossible-roots
+piles:
+- name: shuffle
+  title: Shuffle the points
+  show: 2
+  place: after the theorem on loops and fibres
+  note: '*Lift the loop from each point and note where it ends.* First $\gamma$, then $\delta$: from left to right. A loop
+    above is a loop below that brings its point back.'
+  items:
+  - id: dev.top.coverings.criterion.two-impossible-roots/index-of-powers
+    marks:
+      purpose: loops-on-fibre
+      capability: apply
+      about:
+      - top.coverings.fibre-action
+      needs: []
+      world: plane without 0
+      load: 1
+      belief: The number of sheets divides every number of turns.
+    form: numbers
+    question: Let $p(z) = z^6$, from the plane without $0$ to itself. The loops at $1$ below are counted by their turns around
+      $0$.
+    rows:
+    - How many sheets has $p$?
+    - What is the least number of turns $k \ge 1$ such that the loop with $k$ turns has a closed lift from $1$?
+    - The loop with $4$ turns moves the six points over $1$. After how many repetitions are they all back for the first time?
+    answer:
+    - '6'
+    - '6'
+    - '3'
+    explanation: One turn below moves each point by a sixth of a turn. Four turns move it by $\frac46$, and $3 \cdot 4 = 12$
+      is the first multiple of $4$ that $6$ divides.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.criterion.two-impossible-roots/three-sheets
+    marks:
+      purpose: loops-on-fibre
+      capability: apply
+      about:
+      - top.coverings.fibre-action
+      needs: []
+      world: permutations
+      load: 1
+      belief: The order of the loops does not matter for the ends.
+    form: choice
+    many: true
+    question: A covering has the points $1, 2, 3$ over $x$. The loop $a$ exchanges $1$ and $2$, the loop $b$ exchanges $2$
+      and $3$. The third point stays each time. Which statements are true?
+    options:
+    - $1 \cdot (ab) = 3$
+    - $1 \cdot (ba) = 3$
+    - the loop $a$ has a closed lift from $3$
+    - the loop $aa$ has a closed lift from every point
+    - the loop $ab$ has a closed lift from some point
+    notes:
+    - ''
+    - First $b$, then $a$.
+    - ''
+    - ''
+    - Follow all three.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $1$ goes along $a$ to $2$ and along $b$ to $3$. Along $ba$ it goes to $1$ and then to $2$. The loop $ab$
+      moves $1 \to 3$, $2 \to 1$, $3 \to 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.criterion.two-impossible-roots/injective
+    marks:
+      purpose: loops-on-fibre
+      capability: recognise
+      about:
+      - top.coverings.fibre-action
+      needs: []
+      world: coverings
+      load: 1
+      belief: A map can always destroy loops.
+    form: yesno
+    question: $p$ is a covering, and $\alpha$ is a loop above that cannot be pulled to its base point. Can its image $p \circ
+      \alpha$ below be pulled to its base point?
+    answer: false
+    explanation: A deformation below could be lifted, and it would pull $\alpha$ to its base point. This is why $p_*$ is injective.
+    lean:
+      status: open
+      scope: To be written.
+- name: choose-a-root
+  title: Is there a root without a jump?
+  show: 2
+  place: after the theorem on roots and logarithms
+  note: '*Find the loops of the space, and count turns of the function.* For a product the turns are added. It is enough to
+    test loops from which all others are made.'
+  items:
+  - id: dev.top.coverings.criterion.two-impossible-roots/ring-roots
+    marks:
+      purpose: continuous-root
+      capability: apply
+      about:
+      - top.sheets.roots-and-logarithms
+      needs: []
+      world: plane without a disc
+      load: 2
+      belief: A root exists only for squares of polynomials.
+    form: choice
+    many: true
+    question: Which functions have a continuous square root on the plane without the closed disc with centre $0$ and radius
+      $1$?
+    options:
+    - $z^2$
+    - $z$
+    - $z^2 - \frac14$
+    - $\frac{2z - 1}{2z + 1}$
+    - $z^3 - \frac18$
+    notes:
+    - ''
+    - Go around once.
+    - ''
+    - ''
+    - How many zeros lie in the disc?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Along a loop that turns $k$ times the functions make $2k$, $k$, $2k$, $k - k = 0$ and $3k$ turns. The zeros
+      of numerator and denominator are all inside the disc.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.criterion.two-impossible-roots/simply-connected-log
+    marks:
+      purpose: continuous-root
+      capability: apply
+      about:
+      - top.sheets.roots-and-logarithms
+      needs: []
+      world: sphere
+      load: 1
+      belief: Logarithms exist only on parts of the plane.
+    form: yesno
+    question: $f$ is a continuous complex function without zeros on the surface of a ball. Has it a continuous logarithm?
+    answer: true
+    explanation: The surface of a ball is simply connected and locally path connected. So every loop has an image that makes
+      no turns.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.criterion.two-impossible-roots/log-implies-roots
+    marks:
+      purpose: continuous-root
+      capability: apply
+      about:
+      - top.sheets.roots-and-logarithms
+      needs: []
+      world: path connected space
+      load: 2
+      belief: Infinitely many roots do not give a logarithm.
+    form: yesno
+    question: $f$ has a continuous $n$-th root for every $n \ge 1$ on a path connected and locally path connected space. Has
+      it a continuous logarithm?
+    answer: true
+    explanation: Along each loop the number of turns is divisible by every $n$. Only $0$ has this property. So the theorem
+      gives a logarithm.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.criterion.two-impossible-roots/half-sum
+    marks:
+      purpose: continuous-root
+      capability: reconstruct
+      about:
+      - top.sheets.roots-and-logarithms
+      needs: []
+      world: plane without 0
+      load: 2
+      belief: Roots on two overlapping parts can always be fitted together.
+    form: fault
+    question: Someone shows that $z$ has a continuous square root on the plane without $0$. Which is the first line that does
+      not follow?
+    lines:
+    - On the plane without the numbers $\le 0$ there is a continuous square root $g_1$ of $z$.
+    - On the plane without the numbers $\ge 0$ there is a continuous square root $g_2$ of $z$.
+    - Where both are defined, $g_1 = g_2$ or $g_1 = -g_2$. By changing the sign of $g_2$ one can reach that $g_1 = g_2$ wherever
+      both are defined.
+    - Together they are a continuous square root on the plane without $0$.
+    answer: 2
+    explanation: Both are defined on the upper and on the lower half plane, two separate pieces. In one of them they agree,
+      and then in the other they have opposite signs. One sign cannot repair both.
+    lean:
+      status: open
+      scope: To be written.

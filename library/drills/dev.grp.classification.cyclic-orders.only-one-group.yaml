@@ -19,7 +19,7 @@ piles:
     - $C_{10} \times C_{10}$
     - $C_{20} \times C_5$
     notes:
-    - Do $4$ and $25$ have a common divisor?
+    - Do $4$ and $25$ have a common divisor greater than $1$?
     - ''
     - ''
     - ''
@@ -28,21 +28,18 @@ piles:
     - 2
     - 3
     explanation: If $m$ and $n$ have no common divisor except $1$, then $C_m \times C_n$ is cyclic, and this is so for $4$
-      and $25$. In $C_2 \times C_{50}$ and in $C_{10} \times C_{10}$ and in $C_{20} \times C_5$ every element $x$ has $x^{50}
-      = e$, $x^{10} = e$ and $x^{20} = e$ in turn. So no element has order $100$.
+      and $25$. Every element $x$ of $C_2 \times C_{50}$ has $x^{50} = e$. In $C_{10} \times C_{10}$ always $x^{10} = e$, and in $C_{20} \times C_5$ always $x^{20} = e$. So in these three groups no element has order $100$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OnlyOneGroup.lean
       declaration: Arche.Drills.Items.OnlyOneGroup.products_with_hundred
       scope: 'For all cyclic groups with the orders named: the four products have 100 elements, C_4 x C_25 is cyclic and
-        the three others are not. In these every x has x^50 = e, x^10 = e and x^20 = e in turn, and no element has order
-        100. A product of two finite cyclic groups is cyclic exactly if the two orders have no common divisor except 1.'
+        the three others are not. Every x has x^50 = e in C_2 x C_50, x^10 = e in C_10 x C_10 and x^20 = e in C_20 x C_5, and no element of these has order 100. A product of two finite cyclic groups is cyclic exactly if the two orders have no common divisor except 1.'
 - name: decide
   title: Decide from the factors
   show: 3
   place: after the neighbours
-  note: '*Factorise first.* The size of the number does not matter. A prime that occurs twice, or a prime that divides another
-    one less $1$, decides at once. For the greatest common divisor calculate $\varphi$ from the prime factors.'
+  note: '*Factorise first.* The size of the number does not matter. A prime $p$ that occurs at least twice, or that divides $q - 1$ for another prime factor $q$, decides at once. For the greatest common divisor calculate $\varphi$ from the prime factors.'
   items:
   - id: dev.grp.classification.cyclic-orders.only-one-group/common-divisors-with-phi
     marks: {purpose: order-and-totient, capability: apply, about: [grp.classification.cyclic-orders], needs: [], world: Z/n,
@@ -61,9 +58,7 @@ piles:
     - 1
     - 9
     explanation: $\varphi(65) = 4 \cdot 12 = 48$, $\varphi(57) = 2 \cdot 18 = 36$, $\varphi(85) = 4 \cdot 16 = 64$ and $\varphi(63)
-      = 6 \cdot 6 = 36$. The greatest common divisor is $1$ exactly for those $n$ for which there is only one group with
-      $n$ elements up to isomorphism. For $57$ the prime $3$ divides $19 - 1$. For $63$ the square of $3$ divides $n$, and
-      $3$ also divides $7 - 1$.
+      = 6 \cdot 6 = 36$. Compare the prime factors. $65 = 5 \cdot 13$ and $48 = 2^4 \cdot 3$ share none, and neither do $85 = 5 \cdot 17$ and $64 = 2^6$. $57 = 3 \cdot 19$ and $36 = 2^2 \cdot 3^2$ share $3$ once. $63 = 3^2 \cdot 7$ and $36$ share $3^2$. The greatest common divisor is $1$ exactly for those $n$ for which there is only one group with $n$ elements up to isomorphism. For $57$ the prime $3$ divides $19 - 1$. For $63$ the square of $3$ divides $n$, and $3$ also divides $7 - 1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OnlyOneGroup.lean
@@ -92,8 +87,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: In $435$ the primes less $1$ are $2$, $4$ and $28$, and none of them is divisible by $3$, $5$ or $29$.
-      In $1001$ they are $6$, $10$ and $12$, and none is divisible by $7$, $11$ or $13$. In $165$ the prime $5$ divides
+    explanation: In each case subtract $1$ from the prime factors. For $435$ this gives $2$, $4$ and $28$, and none of them is divisible by $3$, $5$ or $29$. For $1001$ it gives $6$, $10$ and $12$, and none is divisible by $7$, $11$ or $13$. No prime is repeated. In $165$ the prime $5$ divides
       $11 - 1$. In $147$ the square of $7$ occurs. And in $273$ the prime $3$ divides $7 - 1$ and also $13 - 1$.
     lean:
       status: certified
@@ -107,9 +101,7 @@ piles:
     form: yesno
     question: Suppose that every group with $n$ elements is commutative. Must any two groups with $n$ elements be isomorphic?
     answer: false
-    explanation: For $n = 4$ every group is commutative, but there are two of them. One is cyclic, and in the other every
-      square is $e$. For the square of any prime $p$ there are two groups as well, both commutative. In the one that is
-      not cyclic every $p$-th power is $e$.
+    explanation: Take $n = 4$. If no element generates the group, every square is $e$. Then $ab = (ab)^{-1} = b^{-1}a^{-1} = ba$. So every group with $4$ elements is commutative, but up to isomorphism there are two of them, $C_4$ and $C_2 \times C_2$. For the square of any prime $p$ there are two groups as well, $C_{p^2}$ and $C_p \times C_p$, both commutative. In the second every $p$-th power is $e$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OnlyOneGroup.lean
@@ -143,8 +135,7 @@ piles:
     - 35
     explanation: There are $\frac nm$ conjugates, one for each left coset of $M$, and each contains $m - 1$ elements other
       than $e$. This gives $7 \cdot 2$, $4 \cdot 2$, $5 \cdot 3$ and $7 \cdot 5$. In general it is $n - \frac nm$. For $m
-      \ge 2$ this is at least half of $n$. So a group has no room for two such families, from subgroups with at least two
-      elements each, that share no element but $e$.
+      \ge 2$ this is at least half of $n$. So a group has no room for two such families, from subgroups with at least two elements each, that share no element but $e$. They would need $n$ elements other than $e$, and there are only $n - 1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OnlyOneGroup.lean
@@ -164,15 +155,10 @@ piles:
       cyclic.
     - If $x$ lies in two different maximal subgroups, it commutes with all elements of both, and these generate $G$. So
       $x = e$.
-    - A maximal subgroup $M$ with $m$ elements is not normal. So it has $\frac nm$ conjugates, where $n$ is the order of
-      $G$.
-    - These contain at least $\frac n2$ elements other than $e$, but not all $n - 1$. The conjugates of another maximal
-      subgroup give as many again. This is too much.
+    - No maximal subgroup is normal. So every maximal subgroup $M$ has $\frac nm$ conjugates, where $m$ is the order of $M$ and $n$ that of $G$.
+    - These contain at least $\frac n2$ elements other than $e$, but not all $n - 1$. Choose a maximal subgroup that contains a missing one. Its conjugates give at least $\frac n2$ new elements other than $e$. This is too much.
     answer: 2
-    explanation: A maximal subgroup can be normal, and then it has only one conjugate. The permutations of three things
-      refute the claim. All smaller subgroups are cyclic, and only $e$ commutes with everything. But the three permutations
-      that move all things or none form a maximal subgroup that is normal. If $n$ and $\varphi(n)$ have no common divisor
-      except $1$, one can show that a smallest non-cyclic group of such an order has no normal subgroup besides $\lbrace
+    explanation: A maximal subgroup can be normal, and then it has only one conjugate. The permutations of three things refute the claim. All smaller subgroups have $1$, $2$ or $3$ elements, so they are cyclic. Only $e$ commutes with everything, since conjugation carries each exchange of two things to another one, and each of the two permutations that move all three to the other. But the three permutations that move all things or none form a subgroup. It is half of the group, so it is maximal and normal. Now suppose that there were groups that are not cyclic and for whose order $n$ the numbers $n$ and $\varphi(n)$ have no common divisor except $1$. One can show that a smallest one among all these has no normal subgroup besides $\lbrace
       e \rbrace$ and itself. But $6$ and $\varphi(6) = 2$ have the common divisor $2$.
     lean:
       status: certified

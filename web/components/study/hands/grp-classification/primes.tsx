@@ -48,7 +48,7 @@ export default function Primes() {
             <Up>i</Up>x + k modulo {q} are {p * q} in number, and they do not all commute.{n > BigInt(p * q) && ` The product with a cyclic group of ${spaced(n / BigInt(p * q))} elements has n elements.`}
           </p>
         ) : (
-          <p>{n === 1n ? "The trivial group." : "Every group with n elements is cyclic."} {free.length ? `Without a line one can still add ${list(free)}.` : "None of the other primes in the row can be added without a line."}</p>
+          <p>{n === 1n ? "The trivial group." : "Every group with n elements is cyclic."} {free.length ? free.length === 1 ? `Without a line one can still add ${list(free)}.` : `Each of these primes alone can be added next without a line: ${free.join(", ")}. Then look again.` : "None of the other primes in the row can be added without a line."}</p>
         )}
         <p>
           {!one && `In the way ${squares.length + lines.length === 1 ? "is" : "are"} ${[squares.length && count(squares.length, "square"), lines.length && count(lines.length, "line")].filter(Boolean).join(" and ")}. `}

@@ -8,13 +8,13 @@ gist: If the claim were false, there would be a smallest case in which it fails.
 body: |-
   *What one sees*
 
-  Something is claimed for all things of a kind, or it is claimed that some thing does not exist. No direct way is in sight. But one can see what one could do with an exception: cut it into two pieces, or change it into another one. A round trip that passes some place twice, for example, consists of two shorter round trips.
+  Something is claimed for all things of a kind, or it is claimed that some thing does not exist. No direct way is in sight. But one can see what one could do with an exception: cut it into two pieces, or change it into another one. For example, a round trip that comes back to some place on the way, and not only at its end, consists of two shorter round trips.
 
   *The move*
 
   (a) Suppose that the claim is false. Give each exception a size. The sizes should be natural numbers, or be ordered in some other way in which every nonempty set has a minimal element.
 
-  (b) Take an exception of the smallest size. By this choice the claim is true for everything smaller.
+  (b) Take an exception of the smallest size, or, if not all sizes can be compared, one of a minimal size. By this choice the claim is true for everything of a smaller size.
 
   (c) Make something smaller from it, to which the claim applies: a piece, a quotient, a transformed copy.
 
@@ -26,22 +26,22 @@ body: |-
 
   | | An exception would be | Its size | Why there would be a smaller one |
   |---|---|---|---|
-  | [[set.size.calkin-wilf.proof|A tree that contains no fraction twice]] | a fraction $\frac ab$ at two places | $a+b$ | the fraction above it is at two places too |
-  | [[comb.heights.loops.proof|Round trips in a graph whose cycles have the sum $0$]] | a closed walk whose sum is not $0$ | its length | it splits, and one part has a sum other than $0$ |
-  | [[ring.factors.quadratic-descent.proof|Factorisation in $\mathbb Z[\sqrt{-5}]$]] | an element that is no product of irreducible ones | its norm | it is a product, and one factor is bad too |
+  | [[set.size.calkin-wilf.proof|A tree that contains no fraction twice]] | a fraction $\frac ab$ at two places | $a+b$ | the fraction above it is at two places too, since $\frac ab$ determines it |
+  | [[comb.heights.loops.proof|Round trips in a graph whose cycles have the sum $0$]] | a closed walk whose sum is not $0$ | its length | it is no cycle, so it splits, and one part has a sum other than $0$ |
+  | [[ring.factors.quadratic-descent.proof|Factorisation in $\mathbb Z[\sqrt{-5}]$]] | an element that is no product of irreducible ones | its norm | it is a product of two elements that are not invertible, and one of them is bad too |
   | [[nt.squares.fermat-four.proof|No solution of $x^4+y^4=z^2$]] | a solution in positive integers | $z$ | the formula for right triangles gives a new solution |
-  | [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple|Groups with fewer than 60 elements]] | such a group that is not solvable | its order | a proper nontrivial normal subgroup or its quotient would be bad |
-  | [[logic.automata.higman.proof|Endless lists of words]] | a list in which no word arises from a later one by deleting letters | the lengths, compared one after another | first letters are removed from some words |
+  | [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple|Groups with fewer than 60 elements]] | such a group that is not solvable | its order | if it has a proper nontrivial normal subgroup, that subgroup or its quotient is bad |
+  | [[logic.automata.higman.proof|Endless lists of words over a finite alphabet]] | a list in which no word arises from a later one by deleting letters | the length of the next word, after a fixed beginning | first letters are removed from some words |
 
-  In the third row, "element" means one that is neither $0$ nor invertible. In the rows two, three and five the thing falls into two parts, and if both parts were good, the whole would be good. In the first and the fourth row it is not cut but changed. The group row does not finish the proof. One must know in addition that a group with fewer than $60$ elements and no such normal subgroup is commutative. In the last row the sizes are endless lists of numbers, among which there need not be a smallest one. Here there is one, because every fault in a list shows in a finite beginning of it.
+  In the third row, "element" means one that is neither $0$ nor invertible. Its norm is then at least $2$. Norms are multiplied, so both factors have a smaller one. In the second row walking along an edge and back always gives $0$, and so a bad walk that is no cycle comes back to some place on the way. In the rows two, three and five the thing falls into two parts, and if both parts were good, the whole would be good. In the first and the fourth row it is not cut but changed. The group row does not finish the proof, since a group may have no such normal subgroup. One must know in addition that such a group with fewer than $60$ elements is commutative, and so solvable. In the last row there is no single size. One chooses the words one after another, each as short as possible such that the beginning still belongs to a bad list. The list that arises is bad, because two words that fit together would already stand in a finite beginning of it.
 
   *Where it fails*
 
-  *The smaller cases may not help.* Is a finite group solvable if all its proper subgroups are? No: the group $A_5$ of the $60$ even permutations of five things is not solvable, and all its proper subgroups are. To carry solvability back in (d) one needs a proper nontrivial normal subgroup and its quotient, and $A_5$ has none. See [[grp.solvable.false-solvable-proper-subgroups-imply-solvable.witness]].
+  *The smaller cases may not help.* Is a finite group solvable if all its proper subgroups are? No: the group $A_5$ of the $60$ even permutations of five things is not solvable, and all its proper subgroups are. To carry solvability back in (d) one uses a proper nontrivial normal subgroup and its quotient, and $A_5$ has no such subgroup. See [[grp.solvable.false-solvable-proper-subgroups-imply-solvable.witness]].
 
-  *The new thing may be an exception to another claim.* For $x^4+y^4=z^4$ the same calculation gives $X^4+Y^4=Z^2$, where $Z$ need not be a square. Nothing contradicts the choice. So one proves the stronger claim with $z^2$.
+  *The new thing may be an exception to another claim.* For $x^4+y^4=z^4$ the same calculation gives $X^4+Y^4=Z^2$, and it does not show that $Z$ is a square. So one has no smaller exception to the claim about $z^4$, and nothing contradicts the choice. So one proves the stronger claim with $z^2$.
 
-  *There may be no smallest size.* Take all functions that are sums of multiples of $\cos\frac{nt}{2^k}$ and $\sin\frac{nt}{2^k}$ with whole $n,k\ge0$. In this ring $\sin t=2\sin\frac t2\cos\frac t2$, and so on. No element is irreducible, and so $\sin t$ is not a product of irreducible ones. The frequencies $1,\frac12,\frac14,\ldots$ of the factors have no least one. See [[ring.circle.half-angles]].
+  *There may be no smallest size.* Take all functions of a real variable $t$ that are finite sums of real multiples of $\cos\frac{nt}{2^k}$ and $\sin\frac{nt}{2^k}$ with whole $n,k\ge0$. In this ring $\sin t=2\sin\frac t2\cos\frac t2$, and so on. One can show that every function in it that is not constant is a product of two others that are not constant. The invertible elements are the constants other than $0$. So no element is irreducible, and $\sin t$ is not a product of irreducible ones. The frequencies $1,\frac12,\frac14,\ldots$ of the factors have no least one. See [[ring.circle.half-angles]].
 
   *Not the same*
 

@@ -1211,6 +1211,7 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.LogicComplexityHardQuestions1.Writer
 import Arche.Lessons.Astra.LogicComplexityHardQuestions2.SquareAgain
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products

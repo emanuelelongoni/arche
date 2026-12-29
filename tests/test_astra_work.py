@@ -128,6 +128,59 @@ def test_of_two_that_ask_at_once_the_earlier_gets_it(desk, github):
     assert [c["name"] for c in w.board()] == ["N1"]
 
 
+def continue_board(monkeypatch):
+    """Simulate a full issue without moving any of its comments."""
+    earlier = w.BOARD
+    monkeypatch.setattr(w, "BOARD", earlier + 10000)
+    monkeypatch.setattr(w, "BOARDS", (*w.BOARDS, w.BOARD))
+    return earlier
+
+
+def test_board_continuation_keeps_the_old_claims_and_checks_them_for_conflicts(desk, github, monkeypatch):
+    for _ in range(100):
+        astra.gh(f"issues/{w.BOARD}/comments", {"body": "coordination note"})
+    claim = {"name": "First", "kind": "certify", "units": ["atom:grp.a.p"], "sol_lane": "proofs",
+             "state": "working", "at": w.now().isoformat()}
+    assert w.take(claim.copy())
+    old = continue_board(monkeypatch)
+    assert not w.take({**claim, "name": "Duplicate"})
+    assert w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"]})
+    assert len(github[old]) == 101 and len(github[w.BOARD]) == 1
+    first, second = w.board()
+    assert first["sol_lane"] == "proofs"
+    assert [first["name"], second["name"]] == ["First", "Second"]
+    assert first["comment"] < second["comment"]
+
+
+def test_board_continuation_preserves_a_handoff_and_its_next_round(desk, github, monkeypatch, tmp_path):
+    w.main(["next", "certify"])
+    original = w.board()[0]["comment"]
+    old = continue_board(monkeypatch)
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} certificates: COne1\ngrp.a.p and grp.b.p need a correction.\n")
+    w.main(["finish", "COne1", "--report", str(report)])
+    first = w.board()[0]
+    assert first["comment"] == original and first["place"] == w.BOARD
+    assert len(github[old]) == 1 and len(github[w.BOARD]) == 1
+    previous = continue_board(monkeypatch)
+    report.write_text("## Opus 5.6 answer: COne1\nPlease check again.\n")
+    w.main(["answer", "COne1", "--report", str(report)])
+    answered = w.board()[0]
+    assert answered["comment"] == original and answered["turn"] == w.ASTRA
+    assert answered["place"] == w.BOARD and answered["said"] == github[w.BOARD][0]["html_url"]
+    assert len(github[previous]) == 1
+    w.main(["next", "certify"])
+    first, second = w.board()
+    assert second["round"] == 2 and second["after"] == original
+    assert not w.holds(first, w.board()) and w.holds(second, w.board())
+    certificate(desk, "COne1", ["grp.a.p", "grp.b.p"])
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report.write_text(f"## {astra.NAME} certificates: COne1\nBoth now covered.\n")
+    w.main(["finish", "COne1", "--report", str(report)])
+    assert w.board()[-1]["place"] == 77 and "Next: Opus 5.6" in github[77][0]["body"]
+
+
 def test_a_piece_left_behind_goes_on_from_its_branch(desk, github, capsys):
     w.main(["next", "certify"])
     certificate(desk, "COne1", ["grp.a.p"])

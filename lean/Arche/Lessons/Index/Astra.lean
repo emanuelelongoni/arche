@@ -724,6 +724,8 @@ import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Fac
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Paradox
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Zero
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Cutoff
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Gain
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Smooth
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.WalkEnergy
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Risk
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Cut

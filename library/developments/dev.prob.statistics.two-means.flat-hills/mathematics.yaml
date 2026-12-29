@@ -18,7 +18,11 @@
 - id: m4
   place: '"Nothing for two", the last pause'
   claim: 'Let d = 3, and let G be the gain (for variance 1) of a rule that is never worse than X. Then the integral of G over the unit ball is at most 16 pi.'
-  lean: {status: open, scope: 'To be written. It needs the atom on the gain and functions u that are 1 on the unit ball with an energy as near to 4 pi as one likes, for example min(1, 1/|x|) cut off far away and smoothed.'}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills1/Gain.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Gain.certificate
+    scope: "For every measurable rule with finite risk at most three at every mean, the gain is integrable over either the open or closed unit ball. Its integral is at most 4π and hence at most 16π, by nonnegativity of squared loss and the volume of the ball."
 - id: m5
   place: '"How much three can hope for", the margin note'
   claim: 'Let d = 3 and let X have independent normal coordinates with the variance 1 and the means t. Then |t|^2 E(1/|X|^2) tends to 1 for |t| to infinity.'
@@ -34,4 +38,8 @@
 - id: m7
   place: '"The case of the plane", part (b), and the sentences on corners'
   claim: 'For every k >= 1 and e > 0 there is a function on R^2 with continuous partial derivatives that is 1 on the unit disc and 0 outside a bounded set, with values from 0 to 1 and an energy less than 3 pi/k + e.'
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills1/Smooth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Smooth.certificate
+    scope: "For each positive integer k and ε > 0, averaging nested rescaled smooth cutoffs gives a C¹ function valued in [0,1], equal to one on the closed unit disc and zero outside a bounded set. Its gradient energy is less than 3π/k + ε. The construction uses disjoint derivative supports."

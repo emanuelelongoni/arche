@@ -43,7 +43,7 @@ export default function Dust() {
             The glass makes everything <Scrub value={k} min={1} max={16} label="The strength of the glass" show={(v) => 2 ** (v - 1)} on={setK} /> times as large.
           </p>
           <p className="big">{(100 * part).toFixed(part > 0.999 ? 3 : 1)} percent of what you see is dust.</p>
-          <p>{which ? "One half of the picture is the gap. The other half fills up." : k > 9 ? "The gaps are still there. They are too thin to see." : "Make the glass stronger."}</p>
+          <p>{k === 1 ? "Make the glass stronger." : which ? "One half of the picture is the gap. The other half fills up." : k > 9 ? "The gaps are still there. They are too thin to see." : "Make the glass stronger."}</p>
         </Said>
       </div>
       <p className="lab">Above lies the whole stick, below what the glass shows of it. The dust is dark.</p>

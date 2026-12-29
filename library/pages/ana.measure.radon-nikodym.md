@@ -26,7 +26,7 @@ neighbours:
         says: 'Without the condition there is a rest: $\nu$ is a part with a density and a part that sits on a set of $\mu$-measure $0$.'
       - atom: ana.density.signed
         name: Measures with a sign
-        says: 'The measure $\nu$ may also take negative values. Then so does the density.'
+        says: 'The measure $\nu$ may also take negative values. Then so does the density: split $\nu$ into its two parts, and use the theorem for each.'
   weaker:
     items:
       - name: Countably many points
@@ -40,7 +40,7 @@ neighbours:
       - atom: ana.lebesgue.absolutely-continuous
         name: Absolutely continuous functions
         how: the same on the line
-        says: 'A function is the integral of its derivative exactly if its growth gives nothing to sets of length $0$.'
+        says: 'A continuous increasing function is the integral of its derivative exactly if its growth gives nothing to sets of length $0$.'
       - atom: ana.measure.riesz
         name: Each measurement is a product
         how: what the proof rests on
@@ -135,5 +135,5 @@ For (a) look at sets with a single point.
 +++
 (a) Only the empty set has no points, and it has the length $0$. Suppose that $\mu(A) = \int_Ah\,d\nu$. For $A = \{x\}$ this gives $0 = h(x)$. So $h = 0$, and $\mu = 0$, which is false. The counting measure is not finite, and $[0, 1]$ is not a countable union of finite sets.
 
-(b) One may take these sets $X_1, X_2, \dots$ disjoint, by removing from each the ones before it. On $X_k$ the theorem gives a density $h_k$. Let $h = h_k$ on $X_k$. For each measurable $A$, by increasing limits, $\nu(A) = \sum_k\nu(A \cap X_k) = \sum_k\int_{A \cap X_k}h\,d\mu = \int_Ah\,d\mu$.
+(b) One may take these sets $X_1, X_2, \dots$ disjoint, by removing from each the ones before it. On $X_k$ the theorem gives a density $h_k$. Let $h = h_k$ on $X_k$. For each measurable $A$, by increasing limits, $\nu(A) = \sum_k\nu(A \cap X_k) = \sum_k\int_{A \cap X_k}h\,d\mu = \int_Ah\,d\mu$. Two densities agree $\mu$-almost everywhere on each $X_k$, so they agree almost everywhere.
 :::

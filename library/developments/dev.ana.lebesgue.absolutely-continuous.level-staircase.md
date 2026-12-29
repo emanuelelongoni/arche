@@ -10,7 +10,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-There is a staircase that rises from $0$ to $1$ and has no step. Nowhere does it jump. And yet it is level almost everywhere: its level pieces have together the length $1$, which is the length of the whole staircase.
+There is a staircase that rises from $0$ to $1$ and has no step. Nowhere does it jump. And yet it is level almost everywhere: its level pieces have together the length $1$, and the whole staircase is only $1$ wide.
 
 Somebody walks along it. They are on level ground all the time, except for a set of moments of length zero. At the end they stand one metre higher.
 
@@ -86,7 +86,7 @@ $$\frac{f(b) - f(a)}C .$$
 This is the inequality for disjoint balls again, in another dress.
 :::
 
-So the points with an infinite slope to the right have length $0$: take $C$ larger and larger. And if the slopes at $x$ do not settle down, then there are two numbers $c < C$ such that the function is flatter than $c$ again and again on the one side, and steeper than $C$ again and again on the other. The flat points lie in the shade of $f(x) - cx$ when the sun shines from the left. In each of these intervals the steep points lie in the shade from the right. Together the second intervals have at most $\frac cC$ of the length of the first. Now repeat this inside of them, again and again. What remains is a set of length $0$.
+So the points with an infinite slope to the right have length $0$: take $C$ larger and larger. And if the slopes at $x$ do not settle down, then there are two numbers $c < C$ such that the function is flatter than $c$ again and again on the one side, and steeper than $C$ again and again on the other. Let the flat side be the left one, since the other case is the mirror image. The flat points lie in the shade of $f(x) - cx$ when the sun shines from the left. In each of these intervals the steep points lie in the shade from the right. Together the second intervals have at most $\frac cC$ of the length of the first. Now repeat this inside of them, again and again. What remains is a set of length $0$.
 
 :::atom ana.lebesgue.monotone | Slopes almost everywhere
 Let $f$ be continuous and increasing on $[a, b]$. Then $f$ has a finite slope at almost every point, and
@@ -129,17 +129,17 @@ For the staircase take the $2^n$ intervals of round $n$ that remain. Their total
 Now let $f$ be increasing with (1). Let $B$ be a set of length $0$, and let $\varepsilon > 0$. Take $\delta$ from (1). There is an open set $O$ around $B$ that is shorter than $\delta$. It consists of disjoint intervals. The growth on finitely many of them is at most $\varepsilon$, so it is at most $\varepsilon$ on all of them. So $\nu(B) \le \varepsilon$, for each $\varepsilon$, and $\nu(B) = 0$. By the theorem of Radon and Nikodym $\nu$ has a density $g$. This is (2), with $[a, x]$ as the set.
 :::
 
-That $g$ is the slope almost everywhere, we know from [small averages](/read/dev.ana.lebesgue.differentiation.grain-of-dust): the slope of $f$ over a short interval is the average of $g$ on it.
+That $g$ is the slope almost everywhere, we know from [small averages](/read/dev.ana.lebesgue.differentiation.grain-of-dust): the slope of $f$ over a short interval is the average of $g$ on it. (The interval has $x$ at its end and not in its middle, but it is half of one around $x$. This is enough, as we shall see at the end.)
 
 So every continuous increasing function is a sum of two: the integral of its slope, and a rest that has the slope $0$ almost everywhere and grows on a set of length $0$.
 
 ## Up and down
 
-What about functions that go up and down? Think of a hiker. Let $f(x)$ be the height after $x$ hours. The *way in height* until $x$, up and down added, is the largest possible value of
+What about functions that go up and down? Think of a hiker. Let $f(x)$ be the height after $x$ hours. The *way in height* until $x$, up and down added, is the least upper bound of the sums
 
 $$\sum|f(x_i) - f(x_{i-1})|$$
 
-for divisions of $[a, x]$, or infinite. It is called the **variation**.
+for all divisions of $[a, x]$, or infinite. It is called the **variation**.
 
 :::pause
 Suppose that the variation $V(x)$ until $x$ is finite. Write $f$ as a difference of two increasing functions.

@@ -172,7 +172,7 @@ One can turn the question round once more. A map changes the area. Is there a we
 
 $$\varphi(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \text{ real}, \quad ad - bc = 1 .$$
 
-These are the [motions of the hyperbolic plane](/atom/geo.hyperbolic.half-plane). The derivative of $\varphi$ is $\frac1{(cz + d)^2}$. As a map of the plane it turns and stretches by the factor $\frac1{|cz + d|^2}$, so areas are multiplied by $\frac1{|cz + d|^4}$. And the height of $\varphi(z)$ is $\frac y{|cz + d|^2}$.
+These are [motions of the hyperbolic plane](/atom/geo.hyperbolic.half-plane). The derivative of $\varphi$ is $\frac1{(cz + d)^2}$. As a map of the plane it turns and stretches by the factor $\frac1{|cz + d|^2}$, so areas are multiplied by $\frac1{|cz + d|^4}$. And the height of $\varphi(z)$ is $\frac y{|cz + d|^2}$.
 
 :::pause
 Find a weight $w(y)$ such that the measure $w(y)\,dx\,dy$ is carried to itself by all these maps.

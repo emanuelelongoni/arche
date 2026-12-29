@@ -36,10 +36,10 @@ The part is $\frac1{1 + 2^{-n}}$. It tends to $1$. After ten rounds more than $9
 
 So the closer one looks, the less empty is the picture. This is strange, since at the first glance half of the stick was empty. The gaps that are still to come are too small to matter.
 
-Not every grain sees this. Stand on a grain at [the edge of a gap][^edge]. Then half of the picture is the gap, however strong the glass is. But there are only countably many gaps, so only countably many such grains. Together they have the length $0$.
+Not every grain sees this. Stand on a grain at [the edge of a gap][^edge]. Then half of the picture is the gap, as soon as the glass is strong enough, and it stays so. But there are only countably many gaps, so only countably many such grains. Together they have the length $0$.
 
 [^edge]: ![edge]
-  The dust near a grain at the edge of a gap, seen with stronger and stronger glasses. The left half always stays empty.
+  The dust near a grain at the edge of a gap, seen with stronger and stronger glasses. The left half stays empty.
 
 Is this a property of this dust, which is so regular? Or is it so for every set?
 

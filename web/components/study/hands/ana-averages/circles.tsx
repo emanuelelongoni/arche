@@ -26,7 +26,7 @@ export default function Circles() {
         </svg>
         <Said tall="12em">
           <p className="big">{left ? `${left} of ${all.length} discs are left.` : `${taken.length} discs are chosen, and they are disjoint.`}</p>
-          <p>{!k ? "Take the largest one, and throw away all that meet it." : left ? "Thrown away: the dashed ones. Each of them meets a chosen disc that is not smaller." : `Made three times as large, they cover all ${all.length}. So all together have at most 9 times the area of the chosen ones.`}</p>
+          <p>{!k ? "Take the largest one, and throw away all that meet it." : left ? "Thrown away: the dashed ones. Each of them meets a chosen disc that is not smaller." : `Made three times as large, they cover all ${all.length}. So the region that all of them cover has at most 9 times the area of the chosen ones.`}</p>
           <p className="hands__acts">
             <Act on={() => setK(k + 1)} off={next === undefined}>
               Take the largest

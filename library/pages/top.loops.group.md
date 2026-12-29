@@ -8,7 +8,7 @@ reading:
   says: Spaces with the same group, and what the place of one loop in it can still tell.
 says: |-
   A **loop** at the point $b$ of a space $X$ is a continuous map $\alpha$ from $[0, 1]$ to $X$ with $\alpha(0) = \alpha(1) = b$. Two loops at $b$ are *homotopic* if one can be deformed into the other while both ends stay at $b$: there is a continuous map $H$ from the square $[0, 1] \times [0, 1]$ to $X$ with
-  $$H(s, 0) = \alpha(s), \quad H(s, 1) = \beta(s), \quad H(0, t) = H(1, t) = b.$$
+  $$\begin{aligned} H(s, 0) &= \alpha(s), \quad H(s, 1) = \beta(s), \\ H(0, t) &= H(1, t) = b. \end{aligned}$$
   The classes of homotopic loops at $b$ form the **fundamental group** $\pi_1(X, b)$. The product of $[\alpha]$ and $[\beta]$ is the class of the loop that runs first through $\alpha$ and then through $\beta$, each at double speed.
 
   A space is *simply connected* if any two points are joined by a path and this group has only one element.

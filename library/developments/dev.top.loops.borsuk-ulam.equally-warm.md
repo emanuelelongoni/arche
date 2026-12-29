@@ -92,7 +92,7 @@ Suppose that the wind is never $0$. Make all arrows of length $1$. We draw [two 
 In each picture the arrows are never $0$ on the whole disc. So their direction [makes no turns](/read/dev.top.turns.zero-inside.dog-at-the-tree) along the rim. Both rims show the same places, the equator, and the same wind. How do the two pictures differ there?
 
 A place $z$ of the equator is a complex number with $|z| = 1$. East is the direction $iz$ in both pictures. North is $-z$ in the northern one, inwards, and $z$ in the southern one, outwards. Let the wind have the part $a$ to the east and the part $b$ to the north. Then the two pictures show
-$$a \, iz - b \, z = z \, (ia - b) \qquad \text{and} \qquad a \, iz + b \, z = z \, (ia + b).$$
+$$\begin{aligned} a \, iz - b \, z &= z \, (ia - b) \\ \text{and} \quad a \, iz + b \, z &= z \, (ia + b). \end{aligned}$$
 Let $w = ia - b$, and suppose that $w$ makes $k$ turns when $z$ goes round once. Then the first picture makes $1 + k$ turns.
 
 :::pause
@@ -139,7 +139,7 @@ Let $f$ be a continuous map from the surface of a ball to the plane. Prove that 
 Suppose not, and look at the direction from $f(-x)$ to $f(x)$ along the equator.
 +++
 Suppose $f(x) \ne f(-x)$ for all $x$. Let $g(x)$ be the unit vector in the direction $f(x) - f(-x)$. It is continuous with values in the circle, and $g(-x) = -g(x)$. Let $\theta(s)$, for $0 \le s \le 1$, be the angle of $g$ in full turns along the equator, where $s$ and $s + \frac12$ belong to opposite places. For $0 \le s \le \frac12$ the number $\theta(s + \frac12) - \theta(s) - \frac12$ is whole, because the directions are opposite. It is continuous in $s$, so it is a constant $k$. So
-$$\theta(1) - \theta(0) = \bigl( \theta(1) - \theta(\tfrac12) \bigr) + \bigl( \theta(\tfrac12) - \theta(0) \bigr) = 2k + 1.$$
+$$\begin{aligned} \theta(1) - \theta(0) &= \bigl( \theta(1) - \theta(\tfrac12) \bigr) + \bigl( \theta(\tfrac12) - \theta(0) \bigr) \\ &= 2k + 1. \end{aligned}$$
 So $g$ makes an odd number of turns on the equator. But the closed northern hemisphere is homeomorphic to the closed disc, by looking at it from above, and $g$ is defined on all of it. So $g$ makes no turns on the equator, a contradiction.
 :::
 

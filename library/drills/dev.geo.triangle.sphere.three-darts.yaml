@@ -64,6 +64,27 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/real-and-positive
+    marks: {purpose: find-the-point, capability: recognise, about: [geo.shapes.sphere], needs: [], world: a triangle with two equal sides, load: 2}
+    form: choice
+    question: A shape has the point $(\zeta, h)$ with $\zeta$ real, $0 < \zeta < 1$ and $h > 0$. Which triangles are these?
+    options:
+    - The sides at $a$ are equal, and the third side is shorter.
+    - The sides at $a$ are equal, and the third side is longer.
+    - They have a right angle at $a$.
+    - They are equilateral.
+    notes:
+    - ''
+    - Compute $\frac x{x + y + z}$ and compare with $\frac13$.
+    - This is $\operatorname{Re}\zeta = -\frac12$.
+    - This is the pole $\zeta = 0$.
+    answer: 0
+    explanation: '$\zeta$ is real, so $y = z$. And $\frac x{x + y + z} = \frac{1 - \zeta}3 < \frac13$, so $x$ is smaller than $y$ and $z$. Walk along this
+      circle: from the equator, where $b = c$, over thin triangles to the equilateral one at the pole, and on over flatter and flatter ones to the equator
+      again, where $a$ is the middle of $bc$.'
+    lean:
+      status: open
+      scope: To be written.
 - name: caps
   title: Chance and area
   show: 2

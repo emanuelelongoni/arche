@@ -23,7 +23,7 @@ Is there one place for the coin, or are there several, or a whole circle of them
 
 A triangle has two circles of its own. The *circumcircle* goes through its corners. The *incircle* touches its sides from inside, and its centre, the **incentre**, is the common point of the three bisectors of the angles. Their centres are easy to define and hard to compare. The circumcentre knows only the corners. The incentre knows the angles.
 
-So we need a good way to speak of angles on a circle. Take the circumcircle as the unit circle, with its centre at $0$, and the corners as complex numbers $a$, $b$, $c$ with the absolute value $1$. For such numbers $\bar x = \frac1x$. This is a small thing, and it is everything that we need.
+So we need a good way to speak of angles on a circle. Take the circumcircle as the unit circle, with its centre at $0$, and the corners as [complex numbers](/read/dev.geo.triangle.parts.two-that-run-round) $a$, $b$, $c$ with the absolute value $1$. For such numbers $\bar x = \frac1x$. This is a small thing, and it is everything that we need.
 
 :::pause
 Let $x \ne y$ be on the unit circle. Two chords are parallel or perpendicular if the quotient of their arrows is real or a real multiple of $i$. Compute $\frac{x - y}{\overline{x - y}}$.
@@ -34,10 +34,10 @@ $\overline{x - y} = \frac1x - \frac1y = -\frac{x - y}{xy}$. So the quotient is $
 :::atom geo.shapes.chords | Directions of chords
 Let $x \ne y$ and $z \ne w$ be complex numbers of absolute value $1$. The chords $xy$ and $zw$ are parallel (or on one line) if and only if $xy = zw$, and perpendicular if and only if $xy = -zw$.
 
-If $\theta$ is the angle under which one sees the chord $bc$ from the point $a$ of the circle, then $\frac cb = e^{2i\theta}$.
+Let $a, b, c$ be three different points of the circle. If $\theta$ is the angle by which one must turn the arrow from $a$ to $b$, against the clock, to give it the direction of the arrow from $a$ to $c$, then $\frac cb = e^{2i\theta}$.
 :::
 
-The second part follows in the same way: the number $\frac{c - a}{b - a}$ divided by its mirror image is $\frac{-ca}{-ba} = \frac cb$. *From the circle one sees a chord under half the angle under which one sees it from the centre.* So a triangle with the circumradius $R$ and the angle $A$ at $a$ has the opposite side $2R\sin A$.
+The second part follows in the same way: the number $\frac{c - a}{b - a}$ divided by its mirror image is $\frac{-ca}{-ba} = \frac cb$. *From the circle one sees a chord under half the angle under which one sees it from the centre.* (From a point of the shorter arc one must take the other angle at the centre, that is, $360^\circ$ minus the first one.) So a triangle with the circumradius $R$ and the angle $A$ at $a$ has the opposite side $2R\sin A$.
 
 ::drills chords
 

@@ -153,7 +153,7 @@ Both are described by the same two numbers $P$ and $Q$. The middles come from th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A property that affine maps keep needs a proof only for the most beautiful case. The others follow.
+- For triangles, a property that affine maps keep needs a proof only for the most beautiful case. The others follow.
 - Two arrows that turn in opposite directions draw an ellipse. The sum and the difference of their lengths are the half axes.
 - The foci of the ellipse and the zeros of the derivative satisfy the same equation, $z^2 = PQ$.
 - To solve a cubic equation, look for two numbers with a known product and a known sum of cubes.

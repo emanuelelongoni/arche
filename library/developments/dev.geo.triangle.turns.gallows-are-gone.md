@@ -139,7 +139,7 @@ The angles at the tips are $90^\circ$, and three quarter turns make $270^\circ$.
 
 ::drills tips
 
-What did the proof use? Only reflections in three lines, and that a product of turns with the full sum is a shift. For the calculation with six mirrors one does not even need to know that the angles of a triangle add up to $180^\circ$. It holds in the same words on a sphere.
+What did the proof use? Only reflections in three lines, and that a product of turns with the full sum is a shift. For the calculation with six mirrors one does not even need to know that the angles of a triangle add up to $180^\circ$. This calculation holds in the same words on a sphere. Napoleon's theorem does not: for there a product of turns with the full sum may be a proper turn.
 
 :::write whole-proof proof | Napoleon, from memory
 Let $A, B, C$ be, against the clock, the corners of a triangle, and let $P, Q, R$ be the centres of the equilateral triangles put outside on $BC$, $CA$, $AB$. Show without looking back that the triangle $PQR$ is equilateral. You may use that the turns by $2\alpha, 2\beta, 2\gamma$ about the corners of a triangle with the angles $\alpha, \beta, \gamma$ cancel in the right order.

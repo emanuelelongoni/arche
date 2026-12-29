@@ -33,7 +33,7 @@ neighbours:
   weaker:
     items:
       - name: Two equal sides
-        says: 'Then the line is the axis of the triangle, and there is nothing to prove.'
+        says: 'If exactly two sides are equal, the line is the axis, by symmetry. Only the ratio is left to prove.'
   elsewhere:
     items:
       - name: In space
@@ -72,9 +72,9 @@ Find the three points. The circumcentre has the first coordinate $3$. (Why?) The
 $G = (\frac83, \frac43)$. For $O = (3, y)$: $9 + y^2 = 1 + (4 - y)^2$ gives $y = 1$, so $O = (3, 1)$, because the points with the same distance from $(0, 0)$ and $(6, 0)$ have the first coordinate $3$. The altitude through $(6, 0)$ is perpendicular to $(2, 4)$, so its points satisfy $2(x_1 - 6) + 4x_2 = 0$. For $x_1 = 2$ this gives $x_2 = 2$, and $H = (2, 2)$.
 :::
 
-From $O$ to $H$ the arrow is $(-1, 1)$. From $O$ to $G$ it is $(-\frac13, \frac13)$. *A third of it.* The three people did not know of each other, and yet their points lie on one line, at the same distances in every triangle.
+From $O$ to $H$ the arrow is $(-1, 1)$. From $O$ to $G$ it is $(-\frac13, \frac13)$. *A third of it.* The three people did not know of each other, and yet their points lie on one line, and their distances have the same ratio in every triangle.
 
-Leonhard Euler published this in 1767. That the Greeks do not mention it is astonishing, for they knew all three points.
+Leonhard Euler published this in 1767. That no Greek text that we have mentions it is astonishing, for medians, altitudes and the circle through three points were well known.
 
 ::drills line
 
@@ -149,18 +149,20 @@ The point is named after Gaspard Monge. *In the plane the sum of the corners is 
 
 ## Problems
 
-:::write four-orthocentres proof | Four points of a circle
-Four different points $a, b, c, d$ lie on a circle. Leave out each one in turn, and take the common point of the altitudes of the triangle of the three others.
-
-(a) Show that the four new points form a figure that arises from the four old ones by half a turn. About which point?
-
-(b) Show that the four circles of the nine points of the four triangles have a common point.
+:::write through-a-corner proof | Where the line goes through a corner
+For which triangles that are not equilateral does the line through $O$ and $H$ contain a corner?
 +++ hint
-Take the centre of the circle as origin.
+Take $O$ as origin, and let the corner be $a$. Then $a$ and $b + c$ lie on one line through $0$.
++++ hint
+What do you know about the angle between $b + c$ and $b - c$?
 +++
-(a) Let the centre be $0$ and $q = a + b + c + d$. Without $d$ one gets $a + b + c = q - d$, and so on. The map $x \mapsto q - x$ is half a turn about $\frac q2$. It carries $a, b, c, d$ to the four new points.
+Let $O = 0$. The line contains $0$ and $a + b + c$, and $a \ne 0$. So it contains $a$ exactly if $b + c$ is a multiple of $a$.
 
-(b) The circle of the nine points of $a, b, c$ has the centre $\frac{a + b + c}2 = \frac{q - d}2$ and the radius $\frac R2$. Its centre has the distance $\left|\frac d2\right| = \frac R2$ from $\frac q2$. So $\frac q2$ is on this circle, and by the same argument on the other three.
+If $b + c = 0$, then $bc$ is a diameter, and the angle at $a$ is right. Then $H = a$.
+
+If $b + c \ne 0$ is a multiple of $a$, then $a$ is perpendicular to $b - c$, because $b + c$ is. So $\langle a, b\rangle = \langle a, c\rangle$, and $|a - b|^2 = 2R^2 - 2\langle a, b\rangle = |a - c|^2$. The two sides at $a$ are equal. Conversely, if they are equal, then $a$ and $b + c$ are both perpendicular to $b - c \ne 0$, so in the plane they lie on one line through $0$.
+
+*So these are exactly the triangles with a right angle and those with two equal sides.*
 :::
 
 :::write altitude-mirror proof | Where the line is parallel to a side

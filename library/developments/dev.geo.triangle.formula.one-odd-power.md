@@ -103,7 +103,7 @@ There is no polynomial in $a, b, c, \bar a, \bar b, \bar c$ with complex coeffic
 
 ## What the root hides
 
-With square roots there is a formula, $-(uv + vw + wu)$. So the obstacle is the square root, and one may ask what is so bad about it. A number other than $0$ has *two* square roots, and no rule prefers one of them all the way around the circle.
+With square roots there is a formula, $-(uv + vw + wu)$. So the obstacle is the square root, and one may ask what is so bad about it. A number other than $0$ has *two* square roots, and no rule without a jump chooses one of them all the way around the circle.
 
 Let the corner $a$ walk once around the circle, and let its root $u$ go along without a jump. When $a$ is back, $u$ has gone only half around. It has become $-u$.
 
@@ -115,9 +115,11 @@ $uv - vw + wu$. This is the excentre opposite to $a$.
 
 ::live geo-triangle/own-walk
 
-*The triangle has returned, and the point has not.* It has become another of the four points that have the same distance from the three side lines. Only after a second round is it back. A formula in $a$ and $\bar a$ alone returns after one round. So it can never follow the incentre, if the corner goes on through the others.
+*The triangle has returned, and the point has not.* It has become another of the four points that have the same distance from the three side lines. Only after a second round is it back.
 
-(The incentre itself does not become an excentre, of course. When $a$ passes through $b$ there is no triangle for a moment, and from there on the point that moves without a jump is the other one.)
+Now take a polynomial in $a$ and $\bar a$ that gives the incentre at the beginning of the walk. It agrees with our point for infinitely many places of $a$, so it agrees with it on the whole walk, by the argument with the coefficients. But the polynomial returns after one round, and the point does not. *So there is no such polynomial.*
+
+(The incentre itself does not become an excentre, of course. When $a$ passes through $b$ there is no triangle for a moment, and both points come to $b$. There the incentre turns a corner. The point that goes on smoothly with the root $u$ is the other one.)
 
 This does not mean that one cannot construct the incentre. The compass takes square roots, and halving angles is one of the first things that one learns with it. *"No polynomial" means that a choice is needed, and that the choice depends on the whole triangle.*
 

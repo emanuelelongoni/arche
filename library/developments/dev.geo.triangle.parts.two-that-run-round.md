@@ -140,7 +140,7 @@ For $P$: $u\omega^2 + v\omega = \frac{\omega^2 - \omega^2}{1 - \omega} = 0$. For
 
 So the three centres are $g - Q$, $g - \omega Q$, $g - \omega^2 Q$. *The outer triangle of Napoleon is the larger part, turned by half a turn.* If the triangles are put inside, $Q$ disappears instead, and the smaller part is left. Both parts can be drawn with compass and ruler.
 
-The two proofs of the theorem do different things. The turns explain why the triangle in the middle drops out, and they also work for tips with unequal angles, and with the same six mirrors on a sphere. The parts explain what remains, and how large it is.
+The two proofs of the theorem do different things. The turns explain why the triangle in the middle drops out, and they also work for tips with unequal angles. The parts explain what remains, and how large it is.
 
 ::drills effects
 

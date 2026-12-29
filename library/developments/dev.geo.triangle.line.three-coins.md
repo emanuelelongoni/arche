@@ -54,7 +54,7 @@ Take the arrow from the corner $x + y$ to $0$ and the opposite side, from $z + x
 The first arrow is $-(x + y)$ and the second is $y - x$. The product is $-\langle x + y, y - x\rangle = |x|^2 - |y|^2 = 0$.
 :::
 
-So the line from each corner through $0$ is perpendicular to the opposite side. (If $0$ is itself a corner, there is nothing to draw at this corner.) *The marked point lies on all three altitudes.*
+So the line from each corner through $0$ is perpendicular to the opposite side. ($0$ is not itself a corner, because no two of the centres are opposite to each other.) *The marked point lies on all three altitudes.*
 
 :::atom geo.shapes.three-coins | Three equal circles through one point
 Let $x, y, z$ be three different points with $|x| = |y| = |z| = R > 0$, no two of them opposite to each other. The circles of radius $R$ around them meet, besides $0$, in the points $x + y$, $y + z$, $z + x$. These lie on the circle of radius $R$ around $x + y + z$, and $0$ is the common point of the altitudes of their triangle.
@@ -82,7 +82,7 @@ $$\begin{gathered}
 \text{orthocentre } a + b + c .
 \end{gathered}$$
 
-*Three points on one line, and the distances are as $1$ to $2$.* If the triangle is not equilateral, the points are different. Leonhard Euler found this in 1765 with long calculations with the sides. They are long because he did not choose the origin in this way.
+*Three points on one line, and the distances are as $1$ to $2$.* If the triangle is not equilateral, the points are different. Leonhard Euler published this in 1767, with long calculations with the sides. They are long because he did not choose the origin in this way.
 
 ::drills add-corners
 
@@ -103,6 +103,18 @@ It becomes a line through $\sigma(a)$, the middle of the side $bc$, perpendicula
 *The altitudes meet because the perpendiculars in the middles meet.* And the ratio $1 : 2$ on the line is the factor $\frac12$ of the map.
 
 ::proofs altitudes
+
+There is also a test for any three lines from the corners, [the theorem of Ceva](/read/dev.geo.affine.ceva.masses-and-water). Each line cuts the opposite side into two pieces. Go around the triangle and multiply the three quotients, the first piece by the second. The lines meet if the product is $1$.
+
+:::pause
+Test it for the medians, for the bisectors, and for the altitudes of a triangle with acute angles. (The bisector from $A$ cuts the side $a$ in the ratio $c : b$.) Let the sides be $a, b, c$ and the angles $\alpha, \beta, \gamma$.
++++
+For the medians all quotients are $1$. For the bisectors they are $\frac cb$, $\frac ac$, $\frac ba$. The altitude from $A$ cuts the side $a$ into $c\cos\beta$ and $b\cos\gamma$. So for the altitudes the product is
+
+$$\frac{c\cos\beta}{b\cos\gamma} \cdot \frac{a\cos\gamma}{c\cos\alpha} \cdot \frac{b\cos\alpha}{a\cos\beta} = 1 .$$
+:::
+
+One test for all three. It says *that* the lines meet. The map $\sigma$ says more: *where* the point lies.
 
 ## Nine points
 

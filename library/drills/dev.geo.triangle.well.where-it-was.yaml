@@ -160,3 +160,49 @@ piles:
     lean:
       status: open
       scope: To be written.
+- name: find
+  title: From the tip to the corner
+  show: 2
+  note: '*Which segment is as long as the three roads together?*'
+  items:
+  - id: dev.geo.triangle.well.where-it-was/one-segment
+    marks: {purpose: find-the-well, capability: apply, about: [geo.shapes.find-the-well], needs: [], world: a triangle with coordinates, load: 1}
+    form: numbers
+    question: Three towns lie at $(-1, 0)$, $(1, 0)$ and $(1, 3\sqrt3)$. All angles are smaller than $120^\circ$. How long are the shortest three roads
+      together?
+    rows:
+    - the sum
+    answer:
+    - 7
+    explanation: 'The equilateral triangle outside on the side from $(-1, 0)$ to $(1, 0)$ has the tip $(0, -\sqrt3)$. The distance to the third town is
+      $\sqrt{1 + (4\sqrt3)^2} = \sqrt{49} = 7$. One need not find the well for this. As a check with the formula: $\frac{4 + 27 + 31}2 + 2\sqrt3 \cdot 3\sqrt3
+      = 31 + 18 = 49$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/tips-or-centres
+    marks: {purpose: find-the-well, capability: recognise, about: [geo.shapes.find-the-well], needs: [], world: equilateral triangles on the sides, load: 2,
+      belief: 'The tips form an equilateral triangle, too.'}
+    form: choice
+    many: true
+    question: Equilateral triangles stand outside on the sides of a crooked triangle with angles smaller than $120^\circ$. What is always true?
+    options:
+    - Their centres form an equilateral triangle.
+    - Their tips form an equilateral triangle.
+    - The segments from the tips to the opposite corners are equally long.
+    - The segments from the tips to the opposite corners have a common point.
+    notes:
+    - ''
+    - The tips are the ends of isosceles triangles with the angle $60^\circ$. Three such angles make half a turn, not a full one.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the centres the angles at the tips are three times $120^\circ$, a full turn, and this is Napoleon's theorem. For the tips themselves
+      the turns do not cancel. But each segment from a tip to the opposite corner is as long as the three shortest roads together, and all pass through
+      the well. One easily mixes up the two theorems, because the same three triangles are drawn.
+    lean:
+      status: open
+      scope: To be written.

@@ -138,6 +138,34 @@ So one can say how long the roads are without knowing where the well is. In the 
 
 ::drills lengths
 
+## Find the well
+
+We know when there is a well, and how long the roads are. *But where is it?* So far we have only a smallest value of a function, and nobody can dig there.
+
+Look at the bound once more: $3Q = a + \omega^2b + \omega c$. Write it as an arrow, $3Q = a - t$ with $t = -\omega^2b - \omega c$.
+
+:::pause
+Which point is $t$? Compute $t + \omega c + \omega^2 b$.
++++
+It is $0$. So $t$, $c$, $b$ are, against the clock, [the corners of an equilateral triangle](/read/dev.geo.triangle.parts.two-that-run-round). As $a, b, c$ run against the clock, too, $t$ lies on the other side of $bc$. *It is the tip of the equilateral triangle that stands outside on this side.*
+:::
+
+At the best place $f$ all three turned roads have the direction of their sum, and the first one is not turned. So the arrow from $f$ to $a$ has the direction of the arrow from $t$ to $a$, and it is not longer. That means:
+
+:::atom geo.shapes.find-the-well | Where the well is
+Let all angles of a triangle be smaller than $120^\circ$. The best place lies on the segment from each corner to the tip of the equilateral triangle that stands outside on the opposite side. These three segments are equally long, and their length is the shortest sum of the roads.
+:::
+
+:::pause
+We looked only at the corner $a$. Why does the same hold for $b$ and $c$, and how does one find $f$ with a ruler and a compass?
++++
+The names were given at will. The three towns may be called $b, c, a$, and the best place does not know of this. So $f$ is on all three segments, and two of them are enough to find it. Draw equilateral triangles outside on two sides and join each tip with the opposite corner.
+:::
+
+So the three lines from the tips to the opposite corners meet in one point. Put the tips and the *centres* of the same three triangles side by side: the centres form [Napoleon's equilateral triangle](/read/dev.geo.triangle.turns.gallows-are-gone), and the tips show the way to the well.
+
+::drills find
+
 :::write whole-proof proof | The bound, from memory
 Three points $a, b, c$ and a point $f$ are given. The arrows of length $1$ from $f$ to the three points have the sum $0$. Show without looking back that $S(p) > S(f)$ for every $p \ne f$, where $S(p)$ is the sum of the distances from $p$ to the three points. (You need not use complex numbers.)
 +++ hint

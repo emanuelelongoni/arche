@@ -32,7 +32,7 @@ export default function OwnStretch() {
       ? "The centroid went along with the map, as it always does."
       : similar
         ? "This triangle is equilateral again, only larger. Nothing can separate the two points."
-        : `Here the image of the old centre is the ${name} of the new triangle.`
+        : "In this position the two points agree."
     : `The old centre was carried to the full dot. The ${name} of the new triangle is the ring, ${dec(gone, 2)} away.`;
   return (
     <>

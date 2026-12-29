@@ -45,7 +45,7 @@ All the congruences are right. The mistake is in the last line, which looks as i
 
 ::live geo-triangle/own-drawing
 
-Pull the corners. In the drawing of the proof the point $K$ is inside the triangle. In truth it is outside whenever $|AB| \ne |AC|$. The circle through the corners shows why: the point that halves the arc from $B$ to $C$ away from $A$ is on the bisector, because equal arcs are seen from $A$ under equal angles, and it is equally far from $B$ and $C$. So $K$ is this point.
+Pull the corners. In the drawing of the proof the point $K$ is inside the triangle. In truth it is outside whenever $|AB| \ne |AC|$. The circle through the corners shows why: the point that halves the arc from $B$ to $C$ away from $A$ is on the bisector, because equal arcs are seen from $A$ under equal angles, and it is equally far from $B$ and $C$. So $K$ is this point. (From [these middles of the arcs](/read/dev.geo.triangle.arcs.ring-and-coin) one can later compute the centre of the inscribed circle.)
 
 :::pause
 Can you see this without a drawing? Suppose that $E$ is between $A$ and $B$ and that $F$ is between $A$ and $C$. What does the proof then show?

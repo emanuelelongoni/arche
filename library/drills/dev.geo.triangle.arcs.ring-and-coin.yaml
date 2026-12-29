@@ -52,6 +52,28 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.geo.triangle.arcs.ring-and-coin/middles-of-arcs
+    marks: {purpose: halve-the-arcs, capability: apply, about: [geo.shapes.chords], needs: [], world: three points of the unit circle, load: 2, belief: The
+        middle of an arc is the average of the two angles.}
+    form: numbers
+    question: 'The corners $a, b, c$ of a triangle lie on the unit circle at $20^\circ$, $100^\circ$ and $240^\circ$. At which angles between $0^\circ$
+      and $360^\circ$ are the middles of the arcs that do not contain the third corner: $m_c$ between $a$ and $b$, $m_a$ between $b$ and $c$, $m_b$ between
+      $c$ and $a$?'
+    rows:
+    - $m_c$
+    - $m_a$
+    - $m_b$
+    answer:
+    - 60
+    - 170
+    - 310
+    explanation: 'The first two are the averages $60^\circ$ and $170^\circ$. The average of $240^\circ$ and $20^\circ$ is $130^\circ$, but there one is
+      on the arc with $b$. The other arc runs from $240^\circ$ to $380^\circ$, and its middle is $310^\circ$, exactly opposite. These are the two square
+      roots of $ca$, and here one has to choose the right one. As a check: $60 + 170 + 310 = 540$, so the product of the three is $-1 = e^{i540^\circ}$,
+      and $-abc$ has the angle $360^\circ + 180^\circ$, too.'
+    lean:
+      status: open
+      scope: To be written.
 - name: radii
   title: Ring and coin
   show: 2

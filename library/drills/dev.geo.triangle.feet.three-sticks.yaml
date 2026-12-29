@@ -18,8 +18,9 @@ piles:
     - 3
     - 4
     - 5
-    explanation: $R = 5$, and $|PA| = |PB| = |PC| = 5$. So each side is multiplied by $\frac5{10}$. The feet are the middles of the sides. It is an accident
-      of this triangle that $|EF|$, $|FD|$, $|DE|$ come out as $3, 4, 5$ from $6, 8, 10$. For another point the three factors would be different.
+    explanation: '$R = 5$, and $|PA| = |PB| = |PC| = 5$. So each side is multiplied by $\frac5{10}$. The feet are the middles of the sides. This is due
+      to the point and not to the triangle: the circumcentre has the distance $R$ from all three corners, so in every triangle all sides are halved. For
+      any other point the three factors are not all equal.'
     lean:
       status: open
       scope: To be written.
@@ -91,6 +92,29 @@ piles:
     answer: true
     explanation: The four corners of a rectangle lie on one circle, so $P$ is on the circumcircle of $ABC$. The feet on $AB$ and $BC$ are $A$ and $C$, and
       the third one is on $AC$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/line-turns
+    marks: {purpose: follow-the-line-of-the-feet, capability: apply, about: [geo.triangles.simson], needs: [], world: a point on the circumcircle, load: 2,
+      belief: The line of the feet turns as fast as the point.}
+    form: choice
+    question: A point $p$ of the circumcircle walks on by $60^\circ$ against the clock. What does the line of its three feet do? (Remember that its direction
+      is given by the quotient $\frac{abc}p$ of the arrow $e - d$ and its mirror image.)
+    options:
+    - It turns by $30^\circ$ with the clock.
+    - It turns by $30^\circ$ against the clock.
+    - It turns by $60^\circ$ against the clock.
+    - It keeps its direction.
+    notes:
+    - ''
+    - The number $p$ stands in the denominator.
+    - The quotient of a number and its mirror image has twice the angle of the number.
+    - Only $abc$ stays as it is.
+    answer: 0
+    explanation: An arrow with the angle $\varphi$, divided by its mirror image, gives $e^{2i\varphi}$. So twice the angle of the line is the angle of $abc$
+      minus that of $p$. If the angle of $p$ grows by $60^\circ$, that of the line shrinks by $30^\circ$. When the point has gone around once, the line
+      has made half a turn, and so it is back.
     lean:
       status: open
       scope: To be written.

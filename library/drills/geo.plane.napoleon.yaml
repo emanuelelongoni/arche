@@ -67,13 +67,21 @@ piles:
     lean:
       status: open
       scope: To be written.
-  - id: geo.plane.napoleon/weitzenboeck-test
-    marks: {purpose: read-the-inequality, capability: recognise, about: [geo.plane.napoleon], needs: [], world: numbers for a triangle, load: 2}
-    form: yesno
-    question: Somebody says that a certain triangle has sides with $a^2 + b^2 + c^2 = 60$ and the area $9$. Is this possible?
-    answer: false
-    explanation: $4\sqrt3 \cdot 9 \approx 62.4$ is more than $60$. For the square of the side of the inner triangle one would get $10 - \frac{18}{\sqrt3}
-      \approx -0.39$, a negative number. With the area $8.6$ it would be possible, and the triangle would be nearly equilateral.
+  - id: geo.plane.napoleon/shape-from-inner
+    marks: {purpose: read-the-inequality, capability: recognise, about: [geo.plane.napoleon], needs: [], world: numbers for a triangle, load: 2, belief: The
+        inner triangle of centres says nothing about the given triangle.}
+    form: numbers
+    question: A triangle has sides with $a^2 + b^2 + c^2 = 48$ and the area $3\sqrt3$. Find the squares of the sides of the outer and of the inner triangle
+      of centres.
+    rows:
+    - the outer one
+    - the inner one
+    answer:
+    - 14
+    - 2
+    explanation: $\frac{48}6 = 8$ and $\frac{2 \cdot 3\sqrt3}{\sqrt3} = 6$, so $8 + 6$ and $8 - 6$. With the area $4\sqrt3$ the inner number would be $0$,
+      and the triangle would be equilateral with the side $4$. A larger area is not possible for this sum of squares. So the inner triangle measures how
+      far the given one is from being equilateral.
     lean:
       status: open
       scope: To be written.

@@ -25,7 +25,7 @@ From $P$ drop the perpendiculars to the three side lines. Their feet are $D$ on 
 
 ::live geo-triangle/own-feet
 
-To compute them, let the circle through the corners be the unit circle, and let small letters be the complex numbers of the points. So $\bar a = \frac1a$, and so on.
+To compute them, let the circle through the corners be the unit circle, and let small letters be the [complex numbers](/read/dev.geo.triangle.parts.two-that-run-round) of the points. So $\bar a = \frac1a$, and so on.
 
 :::pause
 The map $z \mapsto b + c - bc\bar z$ turns, shifts and reflects. Which points does it leave where they are? What does it do with $p$?
@@ -167,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If three lengths always satisfy the triangle inequality, look for the triangle.
 - A foot is the middle between a point and its mirror image, and mirrors have short formulas.
-- A polynomial of small degree is known from its zeros and one value. This can replace a computation.
+- Sometimes a polynomial of small degree is known from its zeros and one value, as here from the zeros on a whole circle. This can replace a computation.
 - An inequality with a sum often hides a shadow: the direct way is not shorter than its projection.
 :::
 

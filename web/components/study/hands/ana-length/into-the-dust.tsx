@@ -37,7 +37,7 @@ export default function IntoTheDust() {
         <p className="big">{i === 0 ? `${dec(now * 100, now > 0.99 ? 2 : 1)} per cent of this stick are dust.` : "No part of its length is dust."}</p>
         <p>
           {i === 1
-            ? "Here every stick looks like the first one. However deep you go, the cuts take a third each time, and in the end they take everything."
+            ? "Here every stick looks like the first one. However deep you go, the cuts take a third each time, and in the end they take the whole length. The points that are never cut out have together the length 0."
             : n === 0
               ? "Half of it. Now go in."
               : n < 5

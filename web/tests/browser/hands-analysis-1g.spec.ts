@@ -10,7 +10,7 @@ const pull = async (at: ReturnType<typeof plate>, name: string, key: string, tim
 test("half a stick: the price of the cuts, and the way into the dust", async ({ page }) => {
   await open(page, "/read/dev.ana.length.dust.half-a-stick");
   const price = plate(page, "The number of steps");
-  await expect(price).toContainText("Together 0.6250.");
+  await expect(price).toContainText("Together 0.625.");
   await price.getByRole("button", { name: "cover the cuts" }).click();
   await pull(price, "The number of steps", "ArrowRight", 3);
   await expect(price).toContainText("Together 1.");

@@ -13,7 +13,10 @@ test("the sticks, the cuts and the dust", () => {
     near(thirds.stick(n), 2 * thirds.stick(n + 1) + thirds.cut(n + 1));
     const sticks = left(dust, 0, n);
     assert.equal(sticks.length, 2 ** n);
-    near(sticks.reduce((s, [a, b]) => s + b - a, 0), 0.5 + 2 ** -(n + 1));
+    // Exactly: the page writes these sums without rounding.
+    const rest = sticks.reduce((s, [a, b]) => s + b - a, 0);
+    assert.equal(rest, 0.5 + 2 ** -(n + 1));
+    assert.equal(rest + sticks.slice(1).reduce((s, [a], i) => s + a - sticks[i][1], 0), 1);
     for (let i = 1; i < sticks.length; i++) assert.ok(sticks[i][0] > sticks[i - 1][1]);
   }
 });

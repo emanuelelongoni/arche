@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { dec } from "../numbers";
 import { DUSTS, left } from "./dusts";
 import "./length.css";
 
@@ -16,7 +15,8 @@ export default function Price() {
   const sticks = left(DUST, 0, n);
   const gaps = sticks.slice(1).map(([a], i) => [sticks[i][1], a]);
   const [cuts, rest] = [gaps, sticks].map((list) => list.reduce((s, [a, b]) => s + b - a, 0));
-  const bar = ([a, b]: number[], name: string, y: number, i: number) => <rect key={`${name}${i}`} className={name} x={L + a * S} width={Math.max(0.8, (b - a) * S)} y={y} height={26} />;
+  // All these lengths are multiples of 1/2^15, so nothing is rounded, neither in the sums nor in what is written.
+  const bar = ([a, b]: number[], name: string, y: number, i: number) => <rect key={`${name}${i}`} className={name} x={L + a * S} width={(b - a) * S} y={y} height={26} />;
   return (
     <>
       <p>
@@ -28,16 +28,16 @@ export default function Price() {
         {sticks.map((s, i) => bar(s, "bought bought-whole", 72, i))}
         {what === 1 && gaps.map((s, i) => bar(s, "bought", 72, i))}
       </svg>
-      <p className="cap">Above the stick after these steps, below what you buy.</p>
+      <p className="cap">Above the stick after these steps, below what you buy. The smallest cuts are too narrow to be seen here.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.5em" } as React.CSSProperties}>
         <p>
-          You buy {sticks.length} whole {sticks.length === 1 ? "stick" : "sticks"} for {dec(rest, 4)}{what === 1 && n > 0 && `, and ${gaps.length} ${gaps.length === 1 ? "cut" : "cuts"} for ${dec(cuts, 4)}`}.
+          You buy {sticks.length} whole {sticks.length === 1 ? "stick" : "sticks"} for {String(rest)}{what === 1 && n > 0 && `, and ${gaps.length} ${gaps.length === 1 ? "cut" : "cuts"} for ${String(cuts)}`}.
         </p>
-        <p className="big">Together {dec(what === 1 ? 1 : rest, what === 1 ? 0 : 4)}.</p>
+        <p className="big">Together {String(what === 1 ? rest + cuts : rest)}.</p>
         <p>
           {what === 0
             ? "With every step it becomes cheaper, and the price goes down to one half."
-            : "However many steps you look at, the price stays 1. What you save on the sticks you pay for the cuts. Only somebody who buys all the cuts one by one, without end, gets away with one half."}
+            : "However many steps you look at, the price stays 1. What you save on the sticks you pay for the cuts. To get away with one half, one needs a sequence of intervals without end, for example all the cuts one by one."}
         </p>
       </div>
     </>

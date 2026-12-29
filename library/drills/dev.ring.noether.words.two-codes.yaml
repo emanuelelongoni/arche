@@ -126,3 +126,37 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.ring.noether.words.two-codes/forced-agreement
+    marks:
+      purpose: what-agreement-forces
+      capability: apply
+      about:
+      - ring.climb.test-words
+      needs: []
+      world: two codes
+      load: 3
+      belief: Two words never determine the codes.
+    form: choice
+    many: true
+    question: Two codes agree on $ab$ and on $aab$. On which words must they agree?
+    options:
+    - $a$
+    - $b$
+    - $ba$
+    - $aabb$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 1
+    - 2
+    - 3
+    explanation: 'The code of $aab$ is the code of $a$ followed by the code of $ab$. Both codes write the same for $aab$,
+      and the same for $ab$ at its end. So they write the same in front of it, for $a$. Now take $a$ away from the beginning
+      of $ab$: they agree on $b$. So they agree on every word. With $ab$ and $ba$ it was different.'
+    lean:
+      scope: To be written.
+      status: open

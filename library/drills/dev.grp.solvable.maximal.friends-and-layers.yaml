@@ -131,3 +131,39 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.maximal.friends-and-layers/numbers-of-points
+    marks:
+      purpose: primitive-solvable-degrees
+      capability: state
+      about:
+      - grp.solvable.maximal-subgroup-prime-power-index
+      needs: []
+      world: solvable groups
+      load: 2
+      belief: The number of points must be a prime.
+    form: choice
+    many: true
+    question: For which numbers of points is there a finite solvable group that brings every point to every other one and
+      keeps no sets of friends?
+    options:
+    - $8$
+    - $12$
+    - $16$
+    - $15$
+    - $27$
+    notes:
+    - ''
+    - It is no power of a prime.
+    - ''
+    - It is no power of a prime.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The number of points is the index of a maximal subgroup, so it is a power of a prime. And for each power
+      $q$ of a prime the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with $q$ elements do it: they bring every pair
+      of different points to every other pair.'
+    lean:
+      scope: To be written.
+      status: open

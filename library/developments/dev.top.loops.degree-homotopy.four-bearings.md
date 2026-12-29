@@ -29,6 +29,10 @@ If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. This chan
 
 ## What is the angle along the way?
 
+:::note
+If you have read [why a certain integral takes only whole numbers as values](/read/dev.ana.complex.winding.never-a-half), you have already followed an angle along a wire. New here is the question *how many notes* are enough.
+:::
+
 "From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* It may have gone $240^\circ$ in the time between two notes, or $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
 
 The question who is right has a meaning only if we say what the angle *along the way* is. It should be a continuous function $\tilde\alpha$ of the time with real values, such that at each time $e(\tilde\alpha(s)) = \alpha(s)$. At the end of the voyage we then read off how much it has grown.
@@ -50,6 +54,8 @@ The quotient is the direction as it is seen from the old one, and it is never $-
 Let $\alpha$ be a continuous map from $[0, 1]$ to the circle, and let $x$ be a number with $e(x) = \alpha(0)$. There is exactly one continuous real function $\tilde\alpha$ on $[0, 1]$ with $\tilde\alpha(0) = x$ and $e(\tilde\alpha(s)) = \alpha(s)$ for all $s$.
 :::
 
+The function $\tilde\alpha$ is called a *lift* of $\alpha$.
+
 :::note
 ![staircase]
 The line winds over the circle like a spiral staircase. The voyage takes place below, and its angle climbs above. When the boat is home, the angle may be some floors higher.
@@ -61,14 +67,16 @@ For a round trip $\alpha(1) = \alpha(0)$. So $\tilde\alpha(1) - \tilde\alpha(0)$
 This whole number is called the *degree* of the loop $\alpha$. For a continuous map $f$ of the circle to itself, $\deg f$ is the degree of the loop $s \mapsto f(e(s))$. For $f(z) = z^n$ it is $n$. The degree of a product $f(z) g(z)$ is $\deg f + \deg g$.
 :::
 
+For a closed way around a point one also says *winding number*: it is the degree of the direction in which one sees the walker from this point.
+
 ::drills count-turns
 
 ## Back to the lighthouse
 
-Now we can say when the notes are enough. Between two notes let the direction never be opposite to the last one that was noted. Then the angle, counted from the last note, begins at $0$ and is never $\frac12$ or $-\frac12$. So it stays between these two, and at the next note [it is the short angle][^sum].
+Now we can say when the notes are enough. From one note up to the next, with this one included, let the direction never be opposite to the one that was noted first. Then the angle, counted from the last note, begins at $0$ and is never $\frac12$ or $-\frac12$. So it stays between these two, and at the next note [it is the short angle][^sum].
 
 :::atom top.turns.notes | Enough notes
-Note a direction $\alpha(s)$ at the times $0 = s_0 < s_1 < \dots < s_N = 1$. If between $s_{k - 1}$ and $s_k$ the direction is never opposite to $\alpha(s_{k - 1})$, for each $k$, then the angle grows in all by the sum of the short angles from note to note.
+Note a direction $\alpha(s)$ at the times $0 = s_0 < s_1 < \dots < s_N = 1$. If from $s_{k - 1}$ up to and including $s_k$ the direction is never opposite to $\alpha(s_{k - 1})$, for each $k$, then the angle grows in all by the sum of the short angles from note to note.
 
 Without such an assumption, no number of notes is enough: for every round trip there is another one that agrees with it at all the noted times and makes one turn more.
 :::
@@ -99,7 +107,7 @@ Now bend the whole voyage a little, and then a little more. For each $t$ from $0
 
 [^free]: The beginning of the round trip may move during the deformation. Only at each single $t$ the beginning and the end must agree.
 
-Follow the angle on the square as we did on the interval. From one corner walk straight to each point $(s, t)$, always in the same number $N$ of steps. If $N$ is large enough, no step reaches the opposite direction, for all points of the square at once. The angle at the point is the sum of $N$ short angles, and each of them depends continuously on the point. So there is *one continuous angle $\tilde H$ on the whole square*.
+Follow the angle on the square as we did on the interval. From one corner walk straight to each point $(s, t)$, always in the same number $N$ of steps. If $N$ is large enough, no step reaches the opposite direction, for all points of the square at once. The angle at the point is an angle at the corner plus $N$ short angles, and each of these depends continuously on the point. So there is *one continuous angle $\tilde H$ on the whole square*.
 
 :::pause
 What is $\tilde H(1, t) - \tilde H(0, t)$, and why does it not depend on $t$?
@@ -107,7 +115,7 @@ What is $\tilde H(1, t) - \tilde H(0, t)$, and why does it not depend on $t$?
 It is the number of turns of the round trip with the number $t$. So it is a whole number. It is also continuous in $t$. A continuous function with only whole numbers as values is constant on an interval.
 :::
 
-*A whole number cannot change little by little.* This is the most important sentence of the page. The converse is true as well.
+*A whole number cannot change little by little.* So round trips that can be deformed into each other have the same number of turns. And this number is the only obstacle: if two round trips turn equally often, one can be deformed into the other.
 
 :::atom top.loops.degree-homotopy | What the number of turns decides
 Two continuous maps of the circle to itself can be deformed into each other if and only if they have the same degree.
@@ -126,7 +134,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The angle along a path is a continuous function of time. One finds it in steps so short that the direction has no time to reach the opposite one.
 - After a round trip the angle has grown by a whole number, the number of turns.
-- Notes are enough if between two of them the direction is never opposite to the last note. For a single voyage some number of notes is enough, for all voyages none.
+- Notes are enough if from each note up to and including the next one the direction is never opposite to that note. For a single voyage some number of notes is enough, for all voyages none.
 - During a deformation the number of turns does not change, because it is a whole number and continuous.
 - Two maps of the circle can be deformed into each other exactly if they turn equally often.
 :::

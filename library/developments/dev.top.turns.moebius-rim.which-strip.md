@@ -115,7 +115,7 @@ The last sentence is new. *Why can the band not be pulled to its rim?* Suppose t
 :::
 
 :::recall guess
-This was your guess about the two pieces of information.
+The group alone does not tell, for both strips have the same. The rim does. Along the ring it goes once around, and along the twisted strip twice.
 :::
 
 ::drills where-does-it-lie

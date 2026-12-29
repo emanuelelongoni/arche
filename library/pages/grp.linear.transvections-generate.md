@@ -160,7 +160,7 @@ So a half turn takes four, since $-1 \ne 1$ for real numbers. And a turn by near
 
 *It is enough to look at shears.* Do you want to know that all matrices of determinant $1$ keep the volume? It is enough to see it for a shear, and that is a matter of shifting layers. Do you want to lead a real matrix of determinant $1$ to the identity without leaving these matrices? Let the number $c$ in each factor $E_{ij}(c)$ go to $0$.
 
-*A homomorphism is known by its values at shears.* A homomorphism from the group of *all* invertible matrices to an abelian group sends every shear to the identity, if there are more than two numbers in the field. For $E_{ij}((d - 1)a)$ is the [commutator](/read/dev.grp.linear.slides.turned-square) of a diagonal matrix with the entry $d$ in place $i$ and ones elsewhere, and $E_{ij}(a)$.
+*A homomorphism from the group of the matrices of determinant $1$ is known by its values at shears.* And a homomorphism from the group of *all* invertible matrices to an abelian group sends every shear to the identity, if there are more than two numbers in the field. For $E_{ij}((d - 1)a)$ is the [commutator](/read/dev.grp.linear.slides.turned-square) of a diagonal matrix with the entry $d$ in place $i$ and ones elsewhere, and $E_{ij}(a)$.
 
 :::pause
 In the last sentence the diagonal matrix has the determinant $d$. So it does not lie in the group of the matrices of determinant $1$. What would you take instead, if you want to stay in this group? How many elements must the field have?

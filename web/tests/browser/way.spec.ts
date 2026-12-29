@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+
+test("the landscape, reference and paths lead to real pages", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/way");
+  await expect(page.locator("#main canvas")).toBeVisible();
+  await page.locator("#q").fill("Sylow");
+  await expect(page.locator("#hits .hit").first()).toBeVisible();
+  await page.locator("#top a[href='#reference']").click();
+  await page.getByRole("link", { name: "A to Z", exact: true }).click();
+  await page.locator("[data-shelf]").selectOption("groups");
+  await expect(page).toHaveURL(/#az-groups-/);
+  await page.locator(".index a[href^='#entry-']").first().click();
+  const entry = page.getByRole("link", { name: "Open the entry", exact: true });
+  await expect(entry).toHaveAttribute("href", /^\/atom\//);
+  await page.getByRole("link", { name: "Get here", exact: true }).first().click();
+  await expect(page.locator("#pane")).toBeVisible();
+  await page.locator("[data-go]").first().click();
+  await expect(page).toHaveURL(/#journey$/);
+  expect(errors).toEqual([]);
+});
+
+test("two subjects share progress and keep their order and rest after reload", async ({ page }) => {
+  await page.goto("/way#subjects");
+  for (const name of ["groups", "linear"]) await page.locator('[data-pick="subject-' + name + '"]').click();
+  await page.locator("[data-together]").click();
+  await page.locator('[data-order="one"]').click();
+  await page.locator('[data-rest="subject-linear"]').click();
+  await page.reload();
+  await page.locator('[data-wake="subject-linear"]').click();
+  await expect(page.locator('[data-order="one"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".next [data-know]").first().click();
+  await expect(page.locator(".bar").first()).not.toContainText(/^0 of/);
+  await page.locator('[data-drop="subject-linear"]').click();
+  await expect(page.locator("#main h1")).toHaveText("Groups");
+  await page.locator(".next a[href^='#read-']").first().click();
+  await expect(page.getByRole("link", { name: "Open the text" })).toHaveAttribute("href", /^\/read\/dev\./);
+});
+
+test("a narrow screen offers a journey by chapter", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/way");
+  await expect(page.locator("#main canvas")).toBeVisible();
+  await page.locator('#tabs [href="#subjects"]').click();
+  await page.locator('.tiles a[href="#subject-groups"]').click();
+  await page.locator('[data-go="subject-groups"]').first().click();
+  await expect(page.locator("#pane")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("an entry outside the readings can be a goal and keeps its own progress", async ({ page }) => {
+  const response = await page.request.get("/way-data.json");
+  const catalogue = await response.json();
+  const entry = catalogue.entries.find((e: unknown[]) => !(e[5] as number[]).length && !(e[6] as number[]).length && e[9]);
+  expect(entry).toBeTruthy();
+  await page.goto("/way#atom-" + entry[0]);
+  await expect(page.getByText(/Some prerequisites are missing/).first()).toBeVisible();
+  await page.locator("[data-go]").first().click();
+  await expect(page).toHaveURL(/#journey$/);
+  await page.locator("[data-met]").first().click();
+  await page.reload();
+  await expect(page.locator("[data-met]").first()).toHaveText("Mark unread");
+});

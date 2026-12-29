@@ -254,6 +254,11 @@ export default async function AtomPage({ params, searchParams }: Props) {
         <header className="folio__head">
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
+          {["definition","statement","object","construction","technique","representation"].includes(a.kind) && (
+            <p className="quiet">
+              <a href={`/way#atom-${id}`}>How to get here</a> · <a href="/way#journey">Your journey</a>
+            </p>
+          )}
           {situation && (
             <p className="assumes">
               For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>

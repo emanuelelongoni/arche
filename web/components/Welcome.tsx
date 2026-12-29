@@ -74,7 +74,7 @@ export function Welcome({ facts: f, date, alone = false }: { facts: Facts; date:
           <h3>It finds out where you stand</h3>
           <p>Some questions, each chosen by what you answered before, show how far you have come in each subject. After that there is something fitting to do every day. It is a proposal and never an order: every page is open to everybody.</p>
           <p>
-            <Link href="/next" prefetch={false} className="welcome__do">
+            <Link href="/way" prefetch={false} className="welcome__do">
               Find where to begin
             </Link>
           </p>

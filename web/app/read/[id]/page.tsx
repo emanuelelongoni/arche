@@ -67,6 +67,11 @@ export default async function Read({ params }: Props) {
       <main className="page page--reading" id="top">
         <header className="page__head">
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
+          {dev && place && (
+            <p className="quiet">
+              <a href={`/way#text-${id}`}>How to get here</a> · <a href="/way#journey">Your journey</a>
+            </p>
+          )}
         </header>
         {plan && (
           <div className="prose">

@@ -1,0 +1,99 @@
+owner: dev.grp.solvable.orders.harmless-numbers
+piles:
+- name: orders
+  title: Harmless or not?
+  show: 2
+  place: before "Large sets of harmless numbers"
+  note: '*Ask the divisors.* Up to $1000$ it is enough to look for $60$ and $168$.'
+  items:
+  - id: dev.grp.solvable.orders.harmless-numbers/harmless
+    marks:
+      purpose: is-the-order-harmless
+      capability: apply
+      about:
+      - grp.layers.orders
+      needs: []
+      world: all finite groups
+      load: 2
+      belief: Only the orders of simple groups allow groups that are not solvable.
+    form: choice
+    many: true
+    question: For which numbers is every group with so many elements solvable?
+    options:
+    - $300$
+    - $336$
+    - $200$
+    - $570$
+    - $999$
+    notes:
+    - $60$ divides it.
+    - $168$ divides it.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: $300$ is a multiple of $60$, and $336$ of $168$. The others are multiples of neither, and they are below
+      $1000$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/construct
+    marks:
+      purpose: fill-up-with-a-cyclic-group
+      capability: apply
+      about:
+      - grp.layers.orders
+      needs: []
+      world: all finite groups
+      load: 2
+      belief: A group with a multiple of 60 elements is never solvable.
+    form: choice
+    question: $60$ divides $n$. What follows?
+    options:
+    - At least one group with $n$ elements is not solvable.
+    - No group with $n$ elements is solvable.
+    - Every group with $n$ elements contains $A_5$.
+    notes:
+    - ''
+    - What about the cyclic one?
+    - What about the cyclic one?
+    answer: 0
+    explanation: $A_5 \times C_{n/60}$ is not solvable. The cyclic group with $n$ elements is.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/closed-sets
+    marks:
+      purpose: is-the-set-closed-under-divisors
+      capability: recognise
+      about:
+      - grp.solvable.solvable-orders-reduce-to-simple
+      needs: []
+      world: the positive integers
+      load: 2
+      belief: Any set of orders without simple groups will do.
+    form: choice
+    many: true
+    question: Which sets contain with each number all its divisors?
+    options:
+    - the odd numbers
+    - the numbers up to $59$
+    - the powers of $2$
+    - all numbers except $60, 168, 360, 504, 660$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $120$ belongs to it, and $60$ does not.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: A divisor of an odd number is odd, one of a power of $2$ is a power of $2$, and a divisor is never larger.
+      But $60$ divides $120$.
+    lean:
+      scope: To be written.
+      status: open

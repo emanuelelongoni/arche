@@ -1,0 +1,159 @@
+owner: dev.ana.flux.region.wheel-that-knows
+piles:
+- name: small
+  title: Curl
+  show: 2
+  place: after the small paddle wheel
+  note: '*How does the upper component grow to the right, minus how the right one grows upwards.*'
+  items:
+  - id: dev.ana.flux.region.wheel-that-knows/curls
+    marks:
+      purpose: curl-of-a-field
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: A field whose arrows are all parallel has the curl $0$.
+    form: numbers
+    question: What is the curl of $(-y, x)$, of $(x, y)$ and of $(y, 0)$?
+    rows:
+    - $(-y, x)$
+    - $(x, y)$
+    - $(y, 0)$
+    answer:
+    - 2
+    - 0
+    - -1
+    explanation: 'It is $1 - (-1)$, then $0 - 0$, then $0 - 1$. The second field flows outwards and does not turn. The third one is a stream whose layers
+      slide on each other: it is straight, and still it turns a small wheel.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.region.wheel-that-knows/rectangle
+    marks:
+      purpose: work-round-a-rectangle
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: The curl is $y - 2x$.
+    form: numbers
+    question: What is the work of $(x^2, xy)$ round the rectangle $0 \le x \le 2$, $0 \le y \le 3$, counterclockwise?
+    answer: 9
+    explanation: 'The curl is $y$. Its integral over the rectangle is $2 \cdot \frac92 = 9$. On the sides one sees the same: $x^2$ cancels on the horizontal
+      ones, and the right side gives $\int_0^32y\,dy = 9$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: area
+  title: Areas without going in
+  show: 2
+  place: after the surveyor
+  note: '*Take a field with the curl $1$.* Often one side gives nothing if one chooses it well.'
+  items:
+  - id: dev.ana.flux.region.wheel-that-knows/surveyor
+    marks:
+      purpose: area-of-a-polygon
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: One must cut the field into triangles.
+    form: numbers
+    question: A field has the corners $(0, 0)$, $(4, 1)$, $(5, 5)$, $(1, 3)$ in this order. What is its area?
+    answer: 25/2
+    explanation: The sum $x_iy_{i+1} - x_{i+1}y_i$ is $0 + (20 - 5) + (15 - 5) + 0 = 25$, so the area is $12.5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.region.wheel-that-knows/direction
+    marks:
+      purpose: orientation-of-the-border
+      capability: explain
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: An area cannot be negative, so the field was wrong.
+    form: choice
+    question: Somebody calculates $\int_\gamma x\,dy$ round a pond and gets $-7$. What is right?
+    options:
+    - The calculation is wrong, since an area is positive.
+    - The pond lies on the left of the $y$ axis.
+    - They walked with the pond on the right, and the area is $7$.
+    notes:
+    - A sign can tell a direction.
+    - A shift adds $c\int dy$, which is $0$ on a closed way.
+    - ''
+    answer: 2
+    explanation: The value is the area times $+1$ or $-1$. A negative one means that the pond was on the right.
+    lean:
+      status: open
+      scope: To be written.
+- name: holes
+  title: Is all of the inside good?
+  show: 2
+  place: after the ring
+  note: '*First look inside.* Is there a point at which the field is not smooth? Then compare with a small circle round it.'
+  items:
+  - id: dev.ana.flux.region.wheel-that-knows/ring-work
+    marks:
+      purpose: region-with-a-hole
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 2
+      belief: It is the curl times the area of the disc, so $12\pi$.
+    form: numbers
+    question: A smooth field on the plane without the origin has the curl $3$ everywhere. Its work on the unit circle is $10\pi$. On the circle with the
+      radius $2$, also counterclockwise, it is $c\pi$. What is $c$?
+    answer: 19
+    explanation: The ring has the area $3\pi$. So the difference of the two works is $9\pi$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.region.wheel-that-knows/two-whirls
+    marks:
+      purpose: count-the-whirls
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 2
+      belief: Only the whirl in the centre of the circle counts.
+    form: numbers
+    question: A field is the sum of $\frac1{|z - p|^2}$ times $z - p$ turned by a right angle to the left, for $p = (0, 0)$, $(2, 0)$ and $(5, 0)$. What
+      is its work on the circle with the centre $(0, 0)$ and the radius $3$, divided by $\pi$?
+    answer: 4
+    explanation: Two of the three points lie inside, and each gives $2\pi$. The third one gives $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.region.wheel-that-knows/pole-inside
+    marks:
+      purpose: where-the-planimeter-stands
+      capability: explain
+      about:
+      - ana.flux.eg-planimeter
+      needs: []
+      world: plane
+      load: 1
+      belief: The place of the pole does not matter.
+    form: yesno
+    question: A planimeter stands with its pole in the middle of the lake, and the pin is led round the shore. Is the area still the length of the arm times
+      the roll of the wheel?
+    answer: false
+    explanation: Now both arms make a full turn. The formula needs a further term, which depends on the instrument and not on the lake.
+    lean:
+      status: open
+      scope: To be written.

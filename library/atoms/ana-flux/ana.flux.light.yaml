@@ -1,0 +1,31 @@
+id: ana.flux.light
+kind: statement
+cluster: ana-flux
+status: draft
+title: Without charges and currents the fields are waves
+gist: Where there are neither charges nor currents, each component of the electric and of the magnetic field satisfies
+  the wave equation, with a speed made of the two constants.
+body: |
+  Let $\varepsilon_0,\mu_0>0$ and $c=\frac1{\sqrt{\varepsilon_0\mu_0}}$. Let $\Omega\subseteq\mathbb R\times\mathbb R^3$ be open, and let $E,B:\Omega\to\mathbb R^3$ be functions of the time $t$ and the place $(x,y,z)$ with continuous partial derivatives up to the second order. Divergence and curl are taken for $(x,y,z)$, and $\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$.
+
+  (a) Suppose that on $\Omega$
+  $$\operatorname{div}E=0,\qquad\operatorname{div}B=0,\qquad\operatorname{curl}E=-\frac{\partial B}{\partial t},\qquad\operatorname{curl}B=\varepsilon_0\mu_0\frac{\partial E}{\partial t}.$$
+  Then each component $u$ of $E$ and of $B$ satisfies the wave equation $\dfrac{\partial^2u}{\partial t^2}=c^2\Delta u$.
+
+  (b) Let $f:\mathbb R\to\mathbb R$ have a continuous second derivative. Then
+  $$E=(0,\ f(x-ct),\ 0),\qquad B=\Bigl(0,\ 0,\ \frac1cf(x-ct)\Bigr)$$
+  satisfy the four equations on $\mathbb R\times\mathbb R^3$: a wave of any shape that moves with the speed $c$, with the two fields at right angles to each other and to the direction in which it moves.
+
+  (c) The converse of (a) is false. If $f$ is not constant, the components of $E=(f(x-ct),0,0)$ and $B=0$ satisfy the wave equation, but $\operatorname{div}E\ne0$ at some points.
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+requires:
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: The curl and the divergence of a field in space.
+relations:
+- relation: illuminates
+  target: ana.pde.wave
+  reason: In one dimension of space the solutions of the wave equation are known explicitly.

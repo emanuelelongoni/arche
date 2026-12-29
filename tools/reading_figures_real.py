@@ -746,3 +746,94 @@ with Fig("boxes", 130) as f:
     f.box(10 + 13 * 4, 26 + 13 * 3, 13, 13, "a", r=0)
     f.path(run((4, 3), (5, 3)) + run((5, 3), (5, 4)).replace("M", "L") + run((5, 4), (4, 4)).replace("M", "L") + run((4, 4), (4, 3)).replace("M", "L") + "Z", "a")
     f.arrow(100, 65, 132, 65)
+
+# ---------------------------------------------------------------- When does the work depend on the way?
+reading("dev.ana.flux.work.wind-owes-nothing")
+
+with Fig("step", 150) as f:
+    X, Y = lambda t: 20 + 216 * t, lambda t: 112 - 62 * math.sin(2.4 * t) + 34 * t * t
+    f.path("M" + "L".join(f"{n1(X(i / 40))} {n1(Y(i / 40))}" for i in range(41)), "l")
+    t, d = .42, .16
+    x, y = X(t), Y(t); u, v = 216, -62 * 2.4 * math.cos(2.4 * t) + 68 * t
+    l = math.hypot(u, v); u, v = u / l, v / l
+    F = (52, -58); s = F[0] * u + F[1] * v
+    f.arrow(x, y, x + 46 * u, y + 46 * v, k="h", head=5)
+    f.arrow(x, y, x + F[0], y + F[1]); f.raw(f'<path class="h" stroke-dasharray="4 4" d="M{n1(x + F[0])} {n1(y + F[1])}L{n1(x + s * u)} {n1(y + s * v)}"/>')
+    f.dot(x, y, "a"); f.text(x + F[0] + 12, y + F[1] + 4, "_F_"); f.text(x + 30 * u, y + 30 * v + 24, "_h_")
+
+with Fig("back", 130) as f:
+    f.path("M30 100C70 10 170 10 226 70", "l"); f.path("M30 100C90 130 180 124 226 70", "l")
+    z = lambda q, t: tuple((1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t ** 3 * d for a, b, c, d in zip(*q))
+    up, down = ((30, 100), (70, 10), (170, 10), (226, 70)), ((30, 100), (90, 130), (180, 124), (226, 70))
+    f.arrow(*z(up, .5), *z(up, .54), cut=(0, 0)); f.arrow(*z(down, .54), *z(down, .5), cut=(0, 0))
+    f.dot(30, 100, "a"); f.dot(226, 70, "a"); f.text(18, 96, "_p_"); f.text(240, 68, "_q_")
+
+with Fig("spiral", 170) as f:
+    P = lambda w, r=1: (128 + 84 * r * math.cos(w), 116 + 38 * r * math.sin(w) - 6 * (w + math.pi / 2))
+    seg = [(-math.pi / 2 + 2 * math.pi * i / 60) for i in range(61)]
+    for r in (1, .45): f.path("M" + "L".join(f"{n1(P(w, r)[0])} {n1(P(w, r)[1])}" for w in seg), "l" if r == 1 else "h")
+    for w in seg[::3]: f.line(*P(w), *P(w, .45), "h")
+    a, b = P(seg[0]), P(seg[-1])
+    f.raw(f'<path class="h" stroke-dasharray="4 4" d="M{n1(a[0])} {n1(a[1])}V{n1(b[1])}"/>'); f.dot(*a, "a"); f.dot(*b, "a"); f.text(b[0] + 18, (a[1] + b[1]) / 2 + 5, "2π", "start", 13)
+
+# ---------------------------------------------------------------- What does a walk round a field know about its inside?
+reading("dev.ana.flux.region.wheel-that-knows")
+
+with Fig("cancel", 120) as f:
+    f.box(24, 18, 208, 84, "wash", r=0); f.raw('<path class="l" d="M24 18H232V102H24Z"/>')
+    f.arrow(119, 88, 119, 34, k="h"); f.arrow(137, 32, 137, 86, k="h"); f.raw('<path class="h" d="M128 18V102"/>')
+    for x in (70, 186): f.arrow(x - 14, 102, x + 14, 102); f.arrow(x + 14, 18, x - 14, 18)
+    f.arrow(232, 74, 232, 46); f.arrow(24, 46, 24, 74)
+
+with Fig("graphs", 170) as f:
+    X, Y = lambda x: 40 + 176 * x, lambda y: 140 - 120 * y
+    lo, hi = lambda x: .12 + .3 * (x - .4) ** 2, lambda x: .72 + .18 * math.sin(4 * x)
+    f.path("M" + "L".join(f"{n1(X(i / 30))} {n1(Y(lo(i / 30)))}" for i in range(31)) + "L" + "L".join(f"{n1(X(i / 30))} {n1(Y(hi(i / 30)))}" for i in range(30, -1, -1)) + "Z", "wash")
+    curve(f, lo, X, Y, 0, 1); curve(f, hi, X, Y, 0, 1); f.line(X(0), Y(lo(0)), X(0), Y(hi(0))); f.line(X(1), Y(lo(1)), X(1), Y(hi(1)))
+    f.arrow(X(.45), Y(lo(.5)), X(.6), Y(lo(.6))); f.arrow(X(.6), Y(hi(.6)), X(.45), Y(hi(.45)))
+    f.line(24, 152, 232, 152, "h"); f.text(X(0), 168, "_a_"); f.text(X(1), 168, "_b_"); f.text(X(.24), Y(hi(.24)) - 8, "_h_"); f.text(X(.24), Y(lo(.24)) + 18, "_g_")
+
+with Fig("rod", 150) as f:
+    E, u = (40, 128), (math.cos(.12), -math.sin(.12)); n = (-math.sin(.12), -math.cos(.12))
+    b, r, w = 176, 34, .3
+    p = (E[0] + b * u[0], E[1] + b * u[1]); E2 = (E[0] + r * n[0], E[1] + r * n[1]); p2 = (p[0] + r * n[0], p[1] + r * n[1])
+    u3 = (math.cos(.12 + w), -math.sin(.12 + w)); p3 = (E2[0] + b * u3[0], E2[1] + b * u3[1])
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (E, p, p2, E2)) + "Z", "wash")
+    f.path(f"M{n1(E2[0])} {n1(E2[1])}L{n1(p2[0])} {n1(p2[1])}A{b} {b} 0 0 0 {n1(p3[0])} {n1(p3[1])}Z", "wash")
+    f.line(*E, *p); f.line(*E2, *p2, "h"); f.line(*E2, *p3); f.arrow(*E, *E2, k="h", cut=(4, 5))
+    f.dot(*E, "a"); f.dot(*E2, "o"); f.dot(*p, "b"); f.dot(*p3, "b"); f.text(E[0] - 4, E[1] + 20, "_E_"); f.text(E[0] + 6, E[1] - 12, "d_r_", "start", 13)
+    f.text(E2[0] + 88 * math.cos(.27), E2[1] - 88 * math.sin(.27) + 5, "d_φ_", size=13)
+
+# ---------------------------------------------------------------- Why does the Earth pull as if it were a point?
+reading("dev.ana.flux.shell.far-stones")
+
+with Fig("count", 184) as f:
+    cx, cy, R = 104, 92, 62
+    disc(f, cx, cy, R); disc(f, cx, cy, R, "l")
+    q = (cx - 14, cy + 10)
+    for k in range(8):
+        w = math.pi * k / 4 + .2; f.arrow(q[0] + 92 * math.cos(w), q[1] + 80 * math.sin(w), q[0] + 8 * math.cos(w), q[1] + 8 * math.sin(w), k="h", head=4)
+    f.dot(*q, "a")
+    s = (228, 60); f.dot(*s, "b")
+    for w in (2.86, 3.1): f.raw(f'<path class="l" d="M{n1(s[0] + 218 * math.cos(w))} {n1(s[1] + 218 * math.sin(w))}L{n1(s[0] + 8 * math.cos(w))} {n1(s[1] + 8 * math.sin(w))}" stroke-dasharray="5 4"/>')
+
+# ---------------------------------------------------------------- How do four laws about edges give a wave?
+reading("dev.ana.flux.light.two-numbers")
+
+with Fig("curl", 150) as f:
+    # the axes: x to the lower left, y to the right, z upwards
+    P = lambda x, y, z: (118 - 34 * x + 66 * y, 96 + 26 * x - 66 * z)
+    for a in ((1.7, 0, 0), (0, 1.75, 0), (0, 0, 1.35)): f.arrow(*P(0, 0, 0), *P(*a), k="h")
+    f.text(P(1.7, 0, 0)[0] - 10, P(1.7, 0, 0)[1] + 8, "_x_", size=13); f.text(P(0, 1.75, 0)[0] + 8, P(0, 1.75, 0)[1] + 16, "_y_", size=13); f.text(P(0, 0, 1.35)[0] + 14, P(0, 0, 1.35)[1] + 8, "_z_", size=13)
+    for a, b, name in (((1, 0, 0), (0, 1, 0), "3"), ((0, 1, 0), (0, 0, 1), "1"), ((0, 0, 1), (1, 0, 0), "2")):
+        c = [P(*[.2 * (a[i] + b[i]) + .75 * (s * a[i] + t * b[i]) for i in range(3)]) for s, t in ((0, 0), (1, 0), (1, 1), (0, 1))]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "wash")
+        for i in range(4): f.arrow(*c[i], *c[(i + 1) % 4], head=4)
+        f.text(sum(x for x, _ in c) / 4, sum(y for _, y in c) / 4 + 5, name, size=13)
+
+with Fig("plates", 150) as f:
+    f.line(8, 76, 128, 76); f.line(178, 76, 248, 76)
+    f.box(128, 48, 5, 56, "a", r=0); f.box(173, 48, 5, 56, "a", r=0)
+    for y in (56, 76, 96): f.arrow(137, y, 169, y, k="h", head=4)
+    f.raw('<path class="wash" d="M70 34C200 4 200 148 70 118A12 42 0 0 0 70 34Z"/><path class="h" d="M70 34C200 4 200 148 70 118"/><ellipse class="wash" cx="70" cy="76" rx="12" ry="42"/><ellipse class="l" cx="70" cy="76" rx="12" ry="42"/>')
+    f.arrow(20, 76, 44, 76); f.text(28, 66, "_I_")

@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+import { open } from "./plates";
+
+test("two polynomials break each other into equally many pieces", async ({ page }) => {
+  await open(page, "/read/dev.fld.adjoin.reciprocity.three-and-three");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("3 numbers, so 3 pieces on both sides.");
+  await plate.getByRole("group", { name: "The polynomial for the columns" }).getByRole("button").first().click();
+  await expect(plate).toContainText("The common divisor 2 of the degrees would have allowed help.");
+});
+
+test("exchanging two numbers leads to another island", async ({ page }) => {
+  await open(page, "/read/dev.fld.adjoin.all-roots.numberings-that-obey");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("2 islands of 3. All roots cost 3.");
+  for (const n of [1, 2]) await plate.getByRole("button", { name: `The root with the number ${n}` }).press("Enter");
+  await expect(plate).toContainText("Now you are on another island");
+});
+
+test("a real sum does not always give a real factor", async ({ page }) => {
+  await open(page, "/read/dev.ana.complex.fundamental-algebra.unseen-roots");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("One real factorisation.");
+  await plate.getByRole("button", { name: "a trap" }).click();
+  await expect(plate).toContainText("But their product is not real");
+  await plate.getByRole("button", { name: "four real roots" }).click();
+  await expect(plate).toContainText("Three real factorisations.");
+});
+
+test("a plane over a small field is full after p + 1 lines", async ({ page }) => {
+  await open(page, "/read/dev.fld.adjoin.one-root-each.one-round");
+  const plate = page.locator(".plate").first();
+  await plate.getByRole("button", { name: "2 numbers" }).click();
+  await expect(plate).toContainText("One line, and 2 points are missed.");
+  for (const at of ["1, 0", "0, 1"]) await plate.getByRole("button", { name: `The point ${at}` }).press("Enter");
+  await expect(plate).toContainText("3 lines fill the plane.");
+});
+
+test("the solutions of a power equation are a field only sometimes", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.one-field.eight-elements");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("4 solutions. They are no field.");
+  await plate.getByRole("button", { name: "8 elements" }).click();
+  await expect(plate).toContainText("They form a field.");
+});
+
+test("both rings of beads turn when the element is squared", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.digits.beads-on-a-ring");
+  const plate = page.locator(".plate").first();
+  const digits = plate.getByRole("group", { name: "The digits of the exponent" });
+  await expect(digits).toHaveText("100");
+  await plate.getByRole("button", { name: "Square it" }).click();
+  await expect(digits).toHaveText("010");
+});
+
+test("an irreducible rule need not be the longest", async ({ page }) => {
+  await open(page, "/read/dev.fld.power.longest-sequence.five-cards");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("It repeats after only 5 cards. The longest possible would be 15.");
+  await plate.getByRole("button", { name: "5 places back" }).click();
+  await plate.getByRole("button", { name: "1 before" }).click();
+  await plate.getByRole("button", { name: "3 before" }).click();
+  await expect(plate).toContainText("31 cards, the longest possible.");
+});
+
+test("no classes use up a division ring with 64 elements", async ({ page }) => {
+  await open(page, "/read/dev.ring.witt.wedderburn.no-finite-quaternions");
+  const plate = page.locator(".plate").first();
+  for (let i = 0; i < 2; i++) await plate.getByRole("button", { name: "One class of 21 more" }).click();
+  for (let i = 0; i < 2; i++) await plate.getByRole("button", { name: "One class of 9 more" }).click();
+  await expect(plate).toContainText("2 left over.");
+  await expect(plate).toContainText("Each size is a multiple of 3. But 62 is not.");
+});
+
+test("ruler and compass: the circle answers to the keyboard, and doubling joins corners", async ({ page }) => {
+  await open(page, "/read/dev.fld.draw.criterion.what-a-stroke-solves");
+  await page.getByRole("button", { name: "x² − 2x + 1 = 0" }).click();
+  await expect(page.getByText("The circle touches the axis at 1.")).toBeVisible();
+  await page.getByRole("slider", { name: "The end of the diameter" }).press("ArrowUp");
+  await expect(page.getByText("The circle misses the axis. There is no real solution.")).toBeVisible();
+  await open(page, "/read/dev.geo.constructions.seventeen.which-corners-belong-together");
+  await expect(page.getByText("8 of 16 corners belong together.")).toBeVisible();
+  await page.getByRole("button", { name: "13 corners" }).click();
+  await expect(page.getByText("12 of 12 corners belong together.")).toBeVisible();
+});

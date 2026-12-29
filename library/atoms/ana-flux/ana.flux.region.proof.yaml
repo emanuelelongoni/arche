@@ -1,0 +1,76 @@
+id: ana.flux.region.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: One whirl for each place
+gist: A field is a sum of whirls around single points, up to a gradient, and the work of one whirl is a winding number.
+body: |
+  *The idea*
+
+  The field $V(z)=\frac1{2\pi|z|^2}(-y,x)$ is a whirl around the origin. Its work round $\gamma$ is the winding number. A field that vanishes far away is a sum of such whirls with the strength $\operatorname{curl}$ at each place, up to a gradient, and a gradient does no work round a closed curve.
+
+  *The argument*
+
+  *Step 1.* The function $w$ and the set $\Gamma$. By [[ana.forms.winding]], moved by $\zeta$, we have $w(\zeta)=\int_\gamma V(z-\zeta)\cdot dz$ for $\zeta\notin\Gamma$. This is an integer that depends continuously on $\zeta$, so it is constant on each component of $\mathbb R^2\setminus\Gamma$. It tends to $0$ for $|\zeta|\to\infty$. So it is $0$ in the unbounded component, and in particular outside of each disc that contains $\Gamma$. Each piece of $\gamma$ satisfies $|\gamma(s)-\gamma(t)|\le L|s-t|$ with some $L$. So for each $N$ it is covered by $N$ discs with the radius $\frac LN$, whose areas add up to $\frac{\pi L^2}N$. Hence $\Gamma$ has the area $0$. Let $\Delta$ be a disc with the radius $\varrho$ that contains $\Gamma$. For each $z\in\Gamma$ we have $\int_\Delta|V(z-\zeta)|\,d\zeta\le\int_{|\zeta|<2\varrho}\frac{d\zeta}{2\pi|\zeta|}=2\varrho$. So by [[ana.measure.fubini]] $\int|w(\zeta)|\,d\zeta\le2\varrho\int_0^1|\gamma'(t)|\,dt$ is finite.
+
+  *Step 2.* A field with a given curl. Let $c$ be a smooth function on $\mathbb R^2$ that is $0$ outside of some disc, and let $G(z)=\int c(z-\zeta)\,V(\zeta)\,d\zeta=\int c(\zeta)\,V(z-\zeta)\,d\zeta$. Since $|V|$ is integrable on discs, one may differentiate the first integral under the integral sign, and $G$ is smooth. With $\zeta=r\theta$, $|\theta|=1$, we have $V_2(\zeta)=\frac{\theta_1}{2\pi r}$ and $-V_1(\zeta)=\frac{\theta_2}{2\pi r}$. In polar coordinates
+  $$\operatorname{curl}G(z)=\frac1{2\pi}\int_0^{2\pi}\int_0^\infty\langle\operatorname{grad}c(z-r\theta),\theta\rangle\,dr\,ds=\frac1{2\pi}\int_0^{2\pi}c(z)\,ds=c(z),$$
+  where $\theta=(\cos s,\sin s)$, because the inner function is $-\frac d{dr}c(z-r\theta)$ and $c(z-r\theta)=0$ for large $r$.
+
+  *Step 3.* Part (a) holds. Let $\chi$ be a smooth function that is $1$ on a disc $\Delta$ containing $\Gamma$ and $0$ outside of a larger one. If one replaces $P$ and $Q$ by $\chi P$ and $\chi Q$, the left side does not change, and the right side does not change either, because $w=0$ outside of $\Delta$. So we may suppose that $F=(P,Q)$ is $0$ outside of a disc. Let $c=\operatorname{curl}F$ and let $G$ be the field of the second step. Then $\operatorname{curl}(F-G)=0$ on $\mathbb R^2$. By [[ana.forms.poincare]] the field $F-G$ is a gradient, and by [[ana.flux.work]] its integral along $\gamma$ is $0$. So
+  $$\int_\gamma F=\int_\gamma G=\int_0^1\int c(\zeta)\,\langle V(\gamma(t)-\zeta),\gamma'(t)\rangle\,d\zeta\,dt=\int c(\zeta)\,w(\zeta)\,d\zeta.$$
+  The order may be exchanged by [[ana.measure.fubini]], since $c$ is bounded and the estimate of the first step holds.
+
+  *Step 4.* A small step across the curve. Let $\gamma$ be injective as in (b), let $t_0$ be in the interior of a piece with $\gamma'(t_0)\ne0$, and choose coordinates with $\gamma(t_0)=0$ and $\gamma'(t_0)=(\lambda,0)$, $\lambda>0$. Such a $t_0$ exists, because $\gamma$ is not constant. Let $q_\pm=(0,\pm s)$ with $s>0$. For small $s$ we claim that $q_\pm\notin\Gamma$ and $w(q_+)-w(q_-)=1$. For a small interval $I=[t_1,t_2]$ around $t_0$ the points $\gamma(t)=(x,y)$ with $t\in I$ satisfy $|y|\le\frac12|x|$, with $x<0$ for $t<t_0$ and $x>0$ for $t>t_0$. The rest of $\Gamma$ is compact and does not contain $0$. So $q_\pm\notin\Gamma$ for small $s$, and the integrals of $V(z-q_+)$ and of $V(z-q_-)$ over the rest differ by an amount that tends to $0$ for $s\to0$. The part of $\Gamma$ for $t\in I$ does not meet the half-line from $q_+$ upwards. On the plane without this half-line there is a continuous angle around $q_+$ with values in $(-\frac{3\pi}2,\frac\pi2)$. So $2\pi\int_IV(z-q_+)\cdot dz$ is the angle at $\gamma(t_2)$ minus the one at $\gamma(t_1)$. In the same way for $q_-$, with the half-line downwards and an angle with values in $(-\frac\pi2,\frac{3\pi}2)$. For $s\to0$ the two angles at $\gamma(t_2)$ have the same limit, and at $\gamma(t_1)$ the limit of the second one is larger by $2\pi$ than that of the first. So the difference of the integrals over $I$ tends to $1$. Hence $w(q_+)-w(q_-)$ tends to $1$, and it is an integer.
+
+  *Step 5.* Part (b) holds. By [[top.second-proofs.jordan]] the complement of $\Gamma$ has two components, $D$ and an unbounded one, on which $w=0$. By the fourth step $w$ takes two values that differ by $1$ at the points $q_+$ and $q_-$. So one of the two points lies in $D$, and the value $w_0$ of $w$ on $D$ is $1$ if this is the left point $q_+$, and $-1$ if it is $q_-$. This holds at each point $t_0$ of this kind with the same $w_0$. Now let $w_0=1$, and let $P$ and $Q$ be smooth on an open set $O$ that contains $D\cup\Gamma$. This set is closed and bounded. So there is a smooth function $\chi$ that is $1$ on an open set containing it and $0$ outside of a closed bounded subset of $O$. With $\chi P$ and $\chi Q$, continued by $0$, part (a) gives the claim. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+proves: ana.flux.region
+requires:
+- atom: ana.forms.winding
+  capability: apply
+  reason: The work of one whirl is a winding number.
+- atom: ana.flux.work
+  capability: apply
+  reason: A gradient does no work round a closed curve.
+- atom: ana.forms.poincare
+  capability: apply
+  reason: A field without curl on the whole plane is a gradient.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the walk along the curve with the sum over the places.
+- atom: top.second-proofs.jordan
+  capability: apply
+  reason: A simple closed curve has an inside.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The winding number
+  output: $w$ is integrable and $0$ far away, and $\Gamma$ has the area $0$.
+- id: s2
+  title: A sum of whirls
+  output: A smooth field $G$ with $\operatorname{curl}G=c$.
+- id: s3
+  title: Part (a)
+  output: $\int_\gamma F=\int w\,\operatorname{curl}F$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Across the curve
+  output: $w$ jumps by $1$ from the right to the left.
+  after:
+  - s1
+- id: s5
+  title: Part (b)
+  output: $w=\pm1$ inside, and the formula for a field that is smooth only near the region.
+  after:
+  - s3
+  - s4

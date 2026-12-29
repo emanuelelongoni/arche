@@ -126,7 +126,7 @@ In [the first case][^round] the formula of the opening is a machine. Put in $a$,
 Half of it is right: if $b$ is not real, it does not lie in the real field $\mathbb{Q}(a)$. But three real roots are not enough. The roots of $x^3-7x+5$ are all real, and there is no formula.
 :::
 
-The same theorem explains both. It holds over every field of characteristic other than $2$. Over the *real* numbers the question is whether $D$ is a square in $\mathbb{R}$, that is, whether $D>0$. There it says that conjugation exchanges no two roots, so that all roots are real. Over $\mathbb{Q}$ the question is whether $D$ is the square of a fraction. This is a much stronger demand.
+The theorem on the discriminant explains both. It needs no irreducible polynomial, and it holds over every field of characteristic other than $2$. Over the *real* numbers the question is whether $D$ is a square in $\mathbb{R}$, that is, whether $D>0$. There it says that conjugation exchanges no two roots, so that all roots are real. Over $\mathbb{Q}$ the question is whether $D$ is the square of a fraction. This is a much stronger demand.
 
 :::pause
 Over which field do $x^3-7x+5$ and $x^3-2$ get such a formula? Find the smallest one that contains $\mathbb{Q}$.

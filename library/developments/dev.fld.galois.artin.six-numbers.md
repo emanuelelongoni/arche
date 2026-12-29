@@ -180,7 +180,7 @@ Why these six functions? Take four different points on a line and a photograph o
 :::pause
 You see two sets of four points, without names. When is one a photograph of the other? Which number would you calculate?
 +++
-Not $\lambda$, since it depends on the names. A number that is the same for all six values is needed: $j(\lambda)$. It is enough, because $j(\lambda)=j(\mu)$ only if $\mu$ is one of the six values of $\lambda$: the equation $(T^2-T+1)^3=j(\lambda)T^2(T-1)^2$ has no more than six roots.
+Not $\lambda$, since it depends on the names. A number that is the same for all six values is needed: $j(\lambda)$. It is enough, because $j(\lambda)=j(\mu)$ only if $\mu$ is one of the six values of $\lambda$. For the polynomial $(T^2-T+1)^3-j(\lambda)\,T^2(T-1)^2$ is the product of the six factors $T-\lambda'$, where $\lambda'$ runs through the six values, each counted as often as it occurs. So it has no other roots.
 :::
 
 :::atom fld.between.four-points | When can four points be carried to four points?

@@ -56,7 +56,7 @@ This looks like the end of the story. But we can ask: which permutations of the 
 
 ## An expression is a question
 
-Let us keep two things apart. An *expression* is a polynomial $P$ in letters $x_1,\dots,x_n$. Its *value* is the number that one gets by putting $\alpha_i$ for $x_i$. A permutation $\pi$ acts on the expression: $\pi P$ arises if every $x_i$ is replaced by $x_{\pi(i)}$.
+Let us keep two things apart. An *expression* is a polynomial $P$ in letters $x_1,\dots,x_n$ whose coefficients lie in the field $K$ of the equation, for example in $\mathbb{Q}$. Its *value* is the number that one gets by putting $\alpha_i$ for $x_i$. A permutation $\pi$ acts on the expression: $\pi P$ arises if every $x_i$ is replaced by $x_{\pi(i)}$.
 
 The permutations with $\pi P=P$ form a subgroup $H$. It *keeps* $P$. The different expressions among all $\pi P$ correspond to [the cosets of $H$][^cosets], so there are $[S_n:H]$ of them.
 
@@ -66,7 +66,7 @@ The permutations with $\pi P=P$ form a subgroup $H$. It *keeps* $P$. The differe
 | --- | --- | --- |
 | $x_1x_2+x_3x_4$ | $8$ of $24$ permutations | $3$ |
 | $x_1+x_2$ (four letters) | $4$ | $6$ |
-| $(x_1-x_2)(x_1-x_3)(x_2-x_3)$ | $3$ of $6$ | $2$ |
+| $(x_1-x_2)(x_1-x_3)(x_2-x_3)$, if $2\ne0$ | $3$ of $6$ | $2$ |
 | $x_1$ ($n$ letters) | $(n-1)!$ | $n$ |
 
 :::pause
@@ -90,7 +90,7 @@ $\sigma$ fixes the coefficients of $P$. So $\sigma(P(\alpha_1,\dots,\alpha_n))=P
 This is the whole proof of the next theorem: *a symmetry moves the value as it moves the expression.*
 
 :::atom fld.equation.resolvent | What one expression asks the group
-Let $P_1,\dots,P_k$ be the different expressions that arise from $P$ by permuting the letters, and let $v_1,\dots,v_k$ be their values at the roots. Let $r=(y-v_1)\cdots(y-v_k)$.
+Let $P$ be a polynomial in $x_1,\dots,x_n$ with coefficients in $K$. Let $P_1,\dots,P_k$ be the different expressions that arise from $P$ by permuting the letters, and let $v_1,\dots,v_k$ be their values at the roots. Let $r=(y-v_1)\cdots(y-v_k)$.
 
 (a) $r$ has its coefficients in $K$.
 
@@ -111,7 +111,7 @@ For $x^4+8x+12$ the cubic $y^3-48y-64$ has no rational root. So $G$ carries each
 :::pause
 The product $\delta$ of the differences of three roots is a question of this kind. What are $H$, $k$ and $r$? What does part (b) say?
 +++
-$H$ consists of the even permutations, $k=2$, the values are $\delta$ and $-\delta$, and $r=y^2-D$. If $2\ne0$ in $K$, the two values are different. So (b) says that $D$ is a square in $K$ exactly if all symmetries are even. This is the theorem on the discriminant.
+Let $2\ne0$ in $K$. Then $H$ consists of the even permutations, $k=2$, the values are $\delta$ and $-\delta$, and $r=y^2-D$. The two values are different. So (b) says that $D$ is a square in $K$ exactly if all symmetries are even. This is the theorem on the discriminant.
 :::
 
 ::drills keep
@@ -128,7 +128,7 @@ It is wrong. The value of $x_1+x_3$ is $c-c=0$, a rational number. But the quart
 "If the value of $P$ at the roots lies in $K$, then $\sigma P=P$ for all $\sigma$ in the group." This is false.
 :::
 
-It goes wrong because [two different expressions][^square] have the same value. So before one reads the answer one must check that the values are different. If they are not, one can take another expression that is kept by the same permutations.
+It goes wrong because [two different expressions][^square] have the same value. So before one reads the answer one must check that the values are different. If they are not, and $K$ is infinite, one can take another expression that is kept by the same permutations and has different values. (We only report this here.)
 
 [^square]: ![square]
   The roots of $x^4-2$ and the middles of the six segments between them. A middle is half of the sum of two roots. The middles of the two diagonals fall together.

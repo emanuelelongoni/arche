@@ -66,7 +66,7 @@ And over $M=KL^p$ things are simple, since all $p$th powers lie in $M$. Each new
 In such a field there is a notion of independence, as for vectors. Call elements of $L$ *independent over $M$* if none of them lies in the field that the others generate over $M$. For vectors one proves that all bases have the same length by exchanging one vector after the other. Here one can exchange too:
 
 :::atom fld.layers.exchange | Exchange
-Let $M\subseteq L$ contain all $p$th powers of elements of $L$, and let $T\subseteq L$. If $y$ lies in $M(T\cup\{x\})$ but not in $M(T)$, then $x$ lies in $M(T\cup\{y\})$.
+Let $L$ be a field of characteristic $p>0$, let the subfield $M\subseteq L$ contain all $p$th powers of elements of $L$, and let $T\subseteq L$. If $y$ lies in $M(T\cup\{x\})$ but not in $M(T)$, then $x$ lies in $M(T\cup\{y\})$.
 :::
 
 :::pause
@@ -125,7 +125,7 @@ Let $R$ be the field that the square roots generate over $K$. The cube of a squa
 
 The exchange works for vectors, for elements over the $p$th powers, and once more for *free parameters*, that is, for elements that satisfy no algebraic equation. In all these cases all bases have the same number of elements. This number is the dimension of the space, the $n$ of this page, and the number of parameters. One can study [the exchange itself][^matroid] and forget what the elements are.
 
-[^matroid]: A finite set with a notion of independence for which the exchange holds is called a matroid.
+[^matroid]: A finite set with a notion of independence is called a *matroid* if the empty set is independent, each part of an independent set is independent, and the exchange holds.
 
 :::recall guess
 This was your guess about thirteen roots. What had you counted?
@@ -148,7 +148,7 @@ By multiplying the degrees we get $p^m=[L:K]\le p^r$. So $r\ge m$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In characteristic $p$ a finite extension needs as many generators as it has independent infinitely small directions, and at least one.
+- In characteristic $p$ a finite extension $L\ne K$ needs as many generators as it has independent infinitely small directions, and at least one.
 - The number is $n$ with $[L:KL^p]=p^n$. It does not depend on a list of generators.
 - Independence over the $p$th powers behaves as for vectors, because a step of a prime degree leaves no room between.
 - The separable part can be hidden in one of the other generators. It costs nothing.

@@ -55,7 +55,7 @@ $$t_1^3+t_2^3+t_3^3=s_1^3-3s_1s_2+3s_3 .$$
 For our equation this gives $0-0+3=3$.
 :::
 
-Does this always end? Here is a rule for the game. Order the terms as in a dictionary: first compare the exponents of $t_1$, then those of $t_2$, and so on. The term that comes first is the *leading term*. In a symmetric polynomial its exponents never increase from left to right, since otherwise an exchange of two letters would give a term that comes earlier.
+Does this always end? Here is a rule for the game. Order the terms as in a dictionary: first compare the exponents of $t_1$, then those of $t_2$, and so on. At the first difference the larger exponent comes first. The term that comes first of all is the *leading term*. In a symmetric polynomial its exponents never increase from left to right, since otherwise an exchange of two letters would give a term that comes earlier.
 
 So one can draw the leading term [as a staircase][^stairs], one column for each letter. Now read the staircase by *rows*. For a row of length $k$ write the factor $s_k$. The product of these factors has exactly this leading term.
 
@@ -139,9 +139,9 @@ Let $f$ be a polynomial with whole coefficients and leading coefficient $1$, and
 In general the left side is $m^p$ with $m=\alpha_1+\dots+\alpha_n$, and $m^p$ and $m$ leave the same remainder, by Fermat's theorem. So a statement about unknown complex numbers has become one about coefficients that a prime divides.
 
 :::pause no
-The proof shows: if $n$ is a prime, $n$ divides $P(n)$. In the table the converse holds as well. Is it a theorem?
+The proof shows: if $n$ is a prime, $n$ divides $P(n)$. In the table the converse holds as well for $n>1$. Is it a theorem?
 +++
-No, and one can search for a long time before one notices it. The smallest exception is $271441=521^2$. It divides $P(271441)$ and is not a prime. (This was found by a computer and is only reported here.) The proof goes in one direction, and nothing in it can be read backwards.
+No, and one can search for a long time before one notices it. The smallest exception with $n>1$ is $271441=521^2$. It divides $P(271441)$ and is not a prime. (This was found by a computer and is only reported here.) The proof goes in one direction, and nothing in it can be read backwards.
 :::
 
 :::recall guess

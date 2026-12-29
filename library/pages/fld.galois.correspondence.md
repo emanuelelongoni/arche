@@ -130,7 +130,7 @@ No. $\mathbb{Q}(\sqrt[3]2)$ and $\mathbb{Q}(\omega\sqrt[3]2)$ with $\omega=e^{2\
 | $L$ is finite over $K$, but not Galois | From a group over and back still works. A field $M$ can come back larger. |
 | $L$ is Galois over $M$, but not over $K$ | Then the theorem holds for the fields between $M$ and $L$. Below $M$ it says nothing. |
 | the extension is infinite | A subgroup can come back larger. In the field of all $\mathbb{F}_{p^n}$ together the powers of $x\mapsto x^p$ are not all automorphisms, but only the elements of $\mathbb{F}_p$ are fixed by them. |
-| one asks for the group of $M$ over $K$ | It is not $H$, but the group of $L$ over $M$ is. Only if $H$ is normal, $M$ is Galois over $K$, and its group is $G/H$. |
+| one asks for the group of $M$ over $K$ | It is not $H$: that is the group of $L$ over $M$. The group of $M$ over $K$ is $N/H$, where $N$ is the normaliser of $H$ in $G$. $M$ is Galois over $K$ only if $H$ is normal, and then its group is $G/H$. |
 
 ## Techniques
 

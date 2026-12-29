@@ -20,7 +20,7 @@ techniques:
   - name: Take a power until one cycle is left
     says: 'If the lengths are $2,3,5$, the $15$th power is an exchange of two roots. Exchanges and cycles of length three are what one wants most.'
   - name: Two primes for irreducibility
-    says: 'A factor over $\mathbb{Q}$ has a degree that one gets by adding some of the $n_i$, for every prime. If two primes leave no common degree, $f$ is irreducible.'
+    says: 'A factor over $\mathbb{Q}$ has a degree that one gets by adding some of the $n_i$, for every prime. If two primes leave no common degree between $1$ and $n-1$, $f$ is irreducible.'
   - name: A letter for each root
     atom: fld.equation.places-modulo-p
     says: 'To find *one* symmetry that serves all roots, compare two maps on $\prod_\sigma\bigl(T-\sum_iu_i\sigma(\alpha_i)\bigr)$.'
@@ -112,10 +112,10 @@ Nothing follows for $\mathbb{Q}$. The polynomial is irreducible: its roots are $
 
 | What if … | What happens |
 | --- | --- |
-| $f$ has a multiple root modulo $p$ | Two complex roots have the same image, and the degrees need not be cycle lengths. $x^2-2$ is $x^2$ modulo $2$, but its group contains no cycles that one could read from this. |
+| $f$ has a multiple root modulo $p$ | Two complex roots have the same image, and the degrees need not be cycle lengths. The polynomial $x^4-2x^2+9$ has the root $\sqrt2+i$. Modulo $3$ it is $x^2(x^2+1)$, with the degrees $1,1,2$. But its group consists of the identity and the three double exchanges. |
 | the leading coefficient is not $1$ | One may multiply the roots by it. For primes that do not divide it the theorem still holds. |
 | $f$ is reducible over $\mathbb{Q}$ | This is allowed. The group is then not transitive. |
-| one wants *all* elements of the group | For this one needs infinitely many primes, and Chebotarev's theorem. |
+| one wants *each* element of the group to be shown by a prime | This theorem does not promise it. Chebotarev's theorem does: each element is shown by infinitely many primes, up to conjugation. |
 
 ## Techniques
 
@@ -150,9 +150,9 @@ Let $f$ have degree $n$ and be as in the theorem. For each of the primes $p$ and
 
 (a) Modulo $p$ let $f$ have an irreducible factor of degree $n-1$, and modulo $q$ no root. Show that $f$ is irreducible over $\mathbb{Q}$.
 
-(b) Let moreover $n\ge4$, and modulo a third prime let $f$ have the degrees $2,1,\dots,1$. Show that the group of $f$ consists of all permutations.
+(b) Let moreover $n\ge4$, and let there be a third prime modulo which $f$ has no multiple root and irreducible factors of the degrees $2,1,\dots,1$. Show that the group of $f$ consists of all permutations.
 
-(c) Show that the group of $f$ cannot be cyclic if there is a prime for which $f$ has irreducible factors of different degrees and $f$ is irreducible over $\mathbb{Q}$.
+(c) Let $f$ be irreducible over $\mathbb{Q}$, and let there be a prime modulo which $f$ has no multiple root and irreducible factors of different degrees. Show that the group of $f$ is not cyclic.
 +++ hint
 For (b), conjugate the exchange. For (c), what does a power of a symmetry do that fixes one root?
 +++

@@ -77,7 +77,7 @@ $(\sqrt[3]2+u\varepsilon)^3=2+3\sqrt[3]4\,u\varepsilon$. This is $2$ only for $u
 
 ## How many directions are there?
 
-Let us now assume that *all* $p$th powers of elements of $L$ lie in $M$, and that $[L:M]$ is finite. Then no embedding over $M$ moves anything. Which derivations are there?
+Let now $L$ be a field of characteristic $p>0$. We assume that *all* $p$th powers of elements of $L$ lie in $M$, and that $[L:M]$ is finite. Then no embedding over $M$ moves anything. Which derivations are there?
 
 Begin with $L=M(x)$ and $x\notin M$. The minimal polynomial of $x$ is $X^p-x^p$, and the degree is $p$. So every element is $g(x)$ with a polynomial $g$ over $M$. If $D(x)=y$, then the rules give $D(g(x))=g'(x)\,y$. So $D$ is known if one knows $y$. But may $y$ be *any* element?
 
@@ -92,7 +92,7 @@ So everything hangs on the derivative of $X^p-x^p$ being $0$. It is the same fac
 If one element is not enough to generate $L$, one adjoins several, one after the other: $x_1$ from outside $M$, then $x_2$ from outside $M(x_1)$, and so on. Each step has the degree $p$. The $p^n$ products $x_1^{k_1}\cdots x_n^{k_n}$ with exponents $k_i<p$ form a basis of $L$ over $M$.
 
 :::atom fld.inseparable.derivations | As many directions as steps
-Let all $p$th powers of elements of $L$ lie in the subfield $M$, and let $[L:M]$ be finite.
+Let $L$ be a field of characteristic $p>0$. Let all $p$th powers of elements of $L$ lie in the subfield $M$, and let $[L:M]$ be finite.
 
 (a) Then $[L:M]=p^n$, and there are $x_1,\dots,x_n\in L$ such that the products $x_1^{k_1}\cdots x_n^{k_n}$ with $0\le k_i<p$ are a basis of $L$ over $M$.
 

@@ -41,7 +41,7 @@ So we do not reduce numbers. *We map a ring into a field of characteristic $p$*,
 
 ## The ring of the roots
 
-Let $f$ be a polynomial with whole coefficients, leading coefficient $1$ and different complex roots $\alpha_1,\dots,\alpha_n$. Let $R=\mathbb{Z}[\alpha_1,\dots,\alpha_n]$ be the ring of all numbers that one gets from the roots by adding, subtracting and multiplying. There are no denominators in it. Let $p$ be a prime for which $f$ has no multiple root modulo $p$. And let $\Omega$ be an algebraically closed field of characteristic $p$, a place large enough for everything.
+Let $f$ be a polynomial with whole coefficients, leading coefficient $1$ and different complex roots $\alpha_1,\dots,\alpha_n$. Let $R=\mathbb{Z}[\alpha_1,\dots,\alpha_n]$ be the ring of all numbers that one gets from the roots and the whole numbers by adding, subtracting and multiplying. There are no denominators in it. Let $p$ be a prime for which $f$ has no multiple root modulo $p$. And let $\Omega$ be an algebraically closed field of characteristic $p$, a place large enough for everything.
 
 *There is a ring homomorphism $\varphi\colon R\to\Omega$.* For this we need that $1$ is not a multiple of $p$ in $R$.
 
@@ -138,7 +138,7 @@ What does one learn from *all* primes? A theorem of Chebotarev says that every e
 
 ## From below and from above
 
-A prime gives an element. So primes show that the group is *at least* so large. They can never show that it is not larger, no matter how many of them one tries. For this one needs a bound from above.
+A prime gives an element. So primes show that the group is *at least* so large. By this theorem alone they never show that it is not larger, no matter how many of them one tries. For this one needs a bound from above.
 
 Take $f=x^5+20x+16$.
 

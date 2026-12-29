@@ -81,7 +81,7 @@ is a subfield of $L$ with $[L:M]=r$, and $A$ consists of all maps that are linea
 
 [No symmetry, no characteristic, no roots.][^nothing] A dimension upstairs is a degree downstairs.
 
-[^nothing]: The theorem also holds if there are no automorphisms and no derivations at all, for example for $\mathbb{Q}\subset\mathbb{Q}(\sqrt[3]2)$. The ring of all linear maps is always there.
+[^nothing]: The theorem also holds if there is no automorphism except the identity and no derivation except $0$, for example for $\mathbb{Q}\subset\mathbb{Q}(\sqrt[3]2)$. The ring of all linear maps is always there.
 
 ## Every value is a constant
 
@@ -183,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Not every space of derivations comes from a field. With $D$ and $E$ it must contain $D^p$ and $DE-ED$.
 - Automorphisms and derivations generate rings of maps, together with the multiplications.
-- Such a ring of dimension $r$ belongs to exactly one subfield, $r$ steps below. This is the common core.
+- Such a ring of dimension $r$ belongs to exactly one subfield $M$, and $[L:M]=r$. This is the common core.
 - In the proof a dual basis is chosen, and each of its values turns out to be a constant.
 - If two theorems look alike, search for the object that both produce.
 :::

@@ -51,7 +51,7 @@ The field $\mathbb{Q}(\zeta)$ has the degree $6$, and it is Galois over $\mathbb
 Let $\zeta=e^{2\pi i/n}$. The field $\mathbb{Q}(\zeta)$ is Galois over $\mathbb{Q}$. For each unit $k$ modulo $n$ there is exactly one automorphism with $\zeta\mapsto\zeta^k$, and there are no others. So the group is isomorphic to the group of the units modulo $n$.
 :::
 
-[We quote this.][^quoted] The corners are not turned or reflected here. They are *multiplied*: corner $a$ goes to the corner $ka$ modulo $n$. As a movement of the polygon this looks wild.
+[We quote this.][^quoted] The corners are not turned here. They are *multiplied*: corner $a$ goes to the corner $ka$ modulo $n$. For $k=-1$ this is the reflection in the real axis. For the other $k\ne1$ it usually looks wild as a movement of the polygon.
 
 [^quoted]: For a prime number $n$ it follows from Eisenstein's criterion: the polynomial $1+X+\dots+X^{n-1}$ is irreducible.
 
@@ -158,7 +158,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The symmetries of the field of a regular polygon multiply the numbers of the corners.
 - A sum of corners has a small degree if many multiplications keep the set.
 - For a prime number $p$ of corners there is one square root, that of $p$ or $-p$. One finds it with the squares modulo $p$.
-- For eight corners there are three, because each unit has the square $1$.
+- For eight corners there are three, because there are four units and each has the square $1$.
 - Counting subgroups tells how many square roots there are, before one calculates any.
 :::
 

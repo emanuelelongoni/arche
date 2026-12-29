@@ -156,13 +156,12 @@ piles:
       load: 2
       belief: A larger subgroup belongs to a larger field.
     form: fault
-    question: Let $L$ be Galois over $K$ with the group $G$, $|G|=24$, and let $M$ be a field in between with $[M:K]=6$. Which line contains the mistake?
+    question: Let $L$ be Galois over $K$ with the group $G$, $|G|=24$, and let $M$ be a field in between with $[M:K]=4$. Which line contains the mistake?
     lines:
-    - The group $H$ of $M$ has $4$ elements.
-    - $H$ contains a subgroup $U$ with $2$ elements.
-    - So between $K$ and $M$ there is a field of degree $3$ over $K$.
+    - The group $H$ of $M$ has $6$ elements.
+    - $H$ contains a subgroup $U$ with $3$ elements.
+    - So between $K$ and $M$ there is a field of degree $2$ over $K$.
     answer: 2
-    explanation: The field of $U$ lies *above* $M$ and has the degree $12$ over $K$. For a field below $M$ one needs a group that contains $H$. It need
-      not exist.
+    explanation: The field of $U$ lies *above* $M$ and has the degree $8$ over $K$. For a field of degree $2$ below $M$ one needs a group with $12$ elements that contains $H$. It need not exist. For $G=S_4$ and $H=S_3$ there is none.
     lean:
       status: open

@@ -68,7 +68,7 @@ For part (c) one climbs from $S$ to $L$ by steps of the degree $p$. If $M$ is a 
 
 [^step]: If it were $(X-c)^j$ with $j<p$, the coefficient $-jc$ would lie in $M$. As $j$ is invertible modulo $p$, $c$ would lie in $M$.
 
-*Finding $S$ is easy if $L=K(a)$.* Write the minimal polynomial as $g(X^q)$ with $q$ as large as possible. Then $S=K(a^q)$. For $X^6-t$ modulo $2$ we have $q=2$ and $S=K(a^2)$, of the degree $3$. For $X^4+sX^2+t$ we have $q=2$ again, and $a^2$ is a root of $Y^2+sY+t$. Its derivative is $s\ne0$. So $S=K(a^2)$ has the degree $2$.
+*Finding $S$ is easy if $L=K(a)$.* Write the minimal polynomial as $g(X^q)$ with $q$ as large as possible. Then $S=K(a^q)$. For $K(a^q)\subseteq S$ has the degree $\deg g$, and $[S:K]$ is the number of embeddings, so the number of different roots of $g(X^q)$. This is $\deg g$ too. For $X^6-t$ modulo $2$ we have $q=2$ and $S=K(a^2)$, of the degree $3$. For $X^4+sX^2+t$ we have $q=2$ again, and $a^2$ is a root of $Y^2+sY+t$. Its derivative is $s\ne0$. So $S=K(a^2)$ has the degree $2$.
 
 ::live fld-layers/powers
 
@@ -95,7 +95,7 @@ Square this equation. Note that the square of every element $u+vb$ of $K(b)$ lie
 $a^4+s'^2a^2+t'^2=0$, and $s'^2,t'^2\in K$. So this is an equation of the degree $4$ over $K$ with leading coefficient $1$. The minimal polynomial of $a$ is the only one of this kind. So $s'^2=s$ and $t'^2=t$. The field $K(b)$ contains a square root of $s$ *and* a square root of $t$.
 :::
 
-But $K(b)$ has only the degree $2$, and the square roots of two independent variables generate [a field of the degree $4$][^four]. This is a contradiction. So there is no such $b$.
+But $K(b)$ has only the degree $2$, and the square roots of two independent variables generate [a field of the degree $4$][^four]. This is a contradiction. So there is no such $b$. Then there is also no $x\notin K$ with a power $x^{2^k}$ in $K$: the last of $x,x^2,x^4,\dots$ outside $K$ would be such a $b$.
 
 [^four]: $K(\sqrt s)$ is the field of the rational functions in $\sqrt s$ and $t$, and $t$ is not a square in it.
 
@@ -143,7 +143,7 @@ The proof is short, because the group does the work. An element of $P$ stays in 
 
 [^carry]: [Which permutations of the roots are symmetries?](/read/dev.fld.symmetry.relations.which-permutations)
 
-[^artin]: The field that a finite group $G$ of automorphisms fixes lies exactly $|G|$ steps below, and the extension is Galois. [What remains of the symmetry when the base grows?](/read/dev.fld.symmetry.larger-base.what-is-left)
+[^artin]: The field $F$ that a finite group $G$ of automorphisms of $L$ fixes satisfies $[L:F]=|G|$, and the extension is Galois. [What remains of the symmetry when the base grows?](/read/dev.fld.symmetry.larger-base.what-is-left)
 
 :::pause
 Prove the first half of (c): why is an element of $S\cap P$ in $K$?

@@ -51,7 +51,7 @@ neighbours:
     items:
       - atom: fld.inverse-galois.discriminant
         name: The discriminant
-        says: '$\prod_{i<j}(t_i-t_j)^2$ is symmetric. Whether its value is a square tells whether all symmetries of the equation are even.'
+        says: '$\prod_{i<j}(t_i-t_j)^2$ is symmetric. If $2\ne0$ and the roots are different, its value is a square exactly if all symmetries of the equation are even.'
       - atom: fld.equation.resolvent
         name: Asking with expressions
         says: 'An expression with few images under the permutations is a question to the group of the equation.'

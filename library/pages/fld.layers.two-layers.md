@@ -47,7 +47,7 @@ neighbours:
         says: 'They see what embeddings do not see, at least the top step of the hidden layer.'
       - atom: fld.layers.generators
         name: Generators
-        says: 'The separable layer can always be hidden in one of the other generators.'
+        says: 'If $L$ is not separable over $K$, the separable layer can be hidden in one of the other generators.'
 ---
 
 ## Six, and only three places
@@ -116,7 +116,7 @@ No. For $a^4+sa^2+t=0$ over $\mathbb{F}_2(s,t)$ there is no such element, althou
 | What if … | What happens |
 | --- | --- |
 | the characteristic is $0$ | Then $S=L$, and there is nothing to separate. |
-| $L$ is algebraic but not finite | The first two parts stay true if one says "a field over which all minimal polynomials split". The third loses its meaning if $[L:S]$ is infinite. |
+| $L$ is algebraic but not finite | Part 1 stays true, and so does the unique continuation in part 2, if one says "a field over which all minimal polynomials split". The number in part 2 need not be $[S:K]$ if this degree is infinite: an algebraic closure of $\mathbb{F}_p$ has countable degree over $\mathbb{F}_p$, but uncountably many automorphisms. The third part loses its meaning if $[L:S]$ is infinite. |
 | one wants the hidden layer first | It works for normal extensions, and in general not. |
 | $\Omega$ is too small | There may be fewer embeddings. $\mathbb{F}_p(\sqrt[3]t)$ has only one into itself over $\mathbb{F}_p(t)$ for $p=5$. |
 
@@ -149,7 +149,7 @@ For (b), what is the minimal polynomial of $a$ over $K(a^p)$, if $a$ does not li
 :::write perfect-below proof | When the small field is perfect
 A field $K$ of characteristic $p$ is called perfect if each element is a $p$th power.
 
-(a) Show with the theorem that every finite extension of a perfect field is separable.
+(a) Show that every finite extension of a perfect field is separable. You may use that a minimal polynomial has the form $g(X^q)$ with a separable $g$ and a power $q$ of $p$.
 
 (b) Show that a finite extension of a perfect field is perfect.
 

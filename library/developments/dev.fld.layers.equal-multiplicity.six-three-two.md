@@ -45,7 +45,7 @@ It is wrong. With $c^9=t$ we have $X^9-t=(X-c)^9$. So there is one root, and it 
 
 And the other way round: $X^9+tX^3+t$ is also irreducible modulo $3$ and has the derivative $0$. Here $g=Y^3+tY+t$ has the derivative $t\ne0$, so $g$ has three different roots. The polynomial of degree $9$ has three different roots, each three times.
 
-So $9$ and $3$ can occur. Can a polynomial also have one root twice and another one five times?
+So $9$ and $3$ can occur. Can an *irreducible* polynomial also have one root twice and another one five times?
 
 ## Two lines with a symmetry
 

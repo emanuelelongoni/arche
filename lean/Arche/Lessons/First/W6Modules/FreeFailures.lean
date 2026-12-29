@@ -15,7 +15,7 @@ open Module Submodule
 
 universe u w
 
-/-! ### A largest independent set -/
+/-! ### An independent set that lies in no larger one -/
 
 /-- `{2}` is independent, since `c · 2 = 0` only for `c = 0`. -/
 theorem twoIndependent : LinearIndepOn ℤ id ({2} : Set ℤ) := by

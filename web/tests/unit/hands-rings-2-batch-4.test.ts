@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { gcd, lcm, mod, upTo } from "../../components/study/hands/ring-quotient/integers.ts";
 import { lap, period, REACH, spin, turns, type Pair } from "../../components/study/hands/mod-first/acts.ts";
-import { det, onCoins, patterns, payable, room, shorter } from "../../components/study/hands/mod-free/free.ts";
+import { det, onCoins, onLine, patterns, payable, room, shorter } from "../../components/study/hands/mod-free/free.ts";
 import { decide, hits, loops, over1, passes, pieces, piled, ratio, whirls, WIRES, type Wire } from "../../components/study/hands/mod-seq/seq.ts";
 
 const small = upTo(9).map((i) => i - 4);
@@ -53,6 +53,19 @@ test("quarter turns, walks, and pairs of walks on clocks", () => {
 
 test("the number of linear maps between two clocks", () => {
   for (const n of upTo(13).slice(1)) for (const m of upTo(25).slice(1)) assert.equal(upTo(m).filter((x) => mod(n * x, m) === 0).length, gcd(n, m));
+});
+
+test("two coins on one line: what they pay, and a second way to pay nothing", () => {
+  for (const a of near) for (const b of near) for (const c of near) for (const d of near) {
+    const [u, v]: Pair[] = [[a, b], [c, d]];
+    if (det(u, v)) continue;
+    const line = onLine(u, v);
+    if (!line) { assert.ok(!a && !b && !c && !d); continue; }
+    const { step: [x, y], zero: [p, q] } = line;
+    assert.ok(p || q);
+    assert.deepEqual([p * a + q * c || 0, p * b + q * d || 0], [0, 0]);
+    for (const w of small.flatMap((i) => small.map((j): Pair => [i, j]))) assert.equal(payable(u, v, w), small.some((k) => k * x === w[0] && k * y === w[1]));
+  }
 });
 
 test("which bills two coins pay, by trying", () => {

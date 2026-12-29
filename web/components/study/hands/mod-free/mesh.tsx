@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Choose, Grip, signed } from "../kit";
 import { clamp } from "../numbers";
 import { gcd, upTo } from "../ring-quotient/integers";
-import { det, names, payable, type Pair } from "./free";
+import { det, names, onLine, payable, type Pair } from "./free";
 
 const GIVEN: { name: string; u: Pair; v: Pair }[] = [
   { name: "(3, 1) and (1, 1)", u: [3, 1], v: [1, 1] },
@@ -29,6 +29,7 @@ export default function Mesh() {
   const cut = (x: number, y: number): Pair => [clamp(Math.round(x), -5, 5), clamp(Math.round(y), -4, 4)];
   const grip = (z: Pair, on: (z: Pair) => void, kind: "a" | "b", label: string) => <Grip svg={svg} x={px(z[0])} y={py(z[1])} now={z[0]} min={-5} max={5} says={at(z)} kind={kind} label={label} move={(x, y) => on(cut((x - X0) / U, (Y0 - y) / U))} nudge={(d, up) => on(cut(z[0] + (up ? 0 : d), z[1] + (up ? d : 0)))} />;
   const whole = Math.abs(D) === 1;
+  const line = D ? null : onLine(u, v);
   return (
     <>
       <p>Pull the two coins, the dark points, and the bill, the ringed one. Or begin with</p>
@@ -48,7 +49,9 @@ export default function Mesh() {
           <p className="big">{!D ? "The two coins are no basis." : whole ? "The two coins are a basis." : "They leave gaps."}</p>
           <p>
             {!D
-              ? "They lie on one line with (0, 0). So (0, 0) can be paid in more than one way, and what is not on the line cannot be paid."
+              ? line
+                ? `They lie on one line with (0, 0). What is paid are the multiples of ${at(line.step)}. The bill (0, 0) is also ${signed(line.zero[0])} times the first and ${signed(line.zero[1])} times the second, so nothing that is paid is paid in one way only.`
+                : "Both are worth (0, 0). So only (0, 0) is paid, and any number of the two coins pays it."
               : whole
                 ? "Every pair is paid, in exactly one way."
                 : "The filled points are paid, each in one way. The hollow ones are not paid at all."}

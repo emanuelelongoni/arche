@@ -39,7 +39,7 @@ export default function Patterns() {
         <p className="big">{seen.length === 8 ? "All 8 patterns occur." : `Only ${seen.length} of the 8 patterns occur${seen.length === 1 ? "s" : ""}.`}</p>
         <p>
           {no === undefined
-            ? "So with one eye closed nothing stands in the way. Whether the triples generate all triples of integers is not decided by this."
+            ? "So with one eye closed nothing stands in the way. Whether the triples generate all triples of integers is not decided by this. For (1, 2, 3), (4, 5, 6), (7, 8, 8) all patterns occur, but the sum of the first two entries is always a multiple of 3, so (1, 0, 0) is no combination. For (1, 0, 0), (0, 1, 0), (0, 0, 1) all patterns occur too, and these generate everything."
             : `No combination has the pattern ${word(no).join(", ")}. So a triple like (${[4, 2, 1].map((b) => (no & b ? 1 : 0)).join(", ")}) is not a combination, and these triples do not generate everything.`}
         </p>
         {rows.length === 2 && <p>Whatever the two triples are, there are never more than 4.</p>}

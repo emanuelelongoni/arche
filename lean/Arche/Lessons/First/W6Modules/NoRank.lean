@@ -84,7 +84,7 @@ theorem noRank (e : Basis ℕ K V) :
         Nonempty ((Fin n → Module.End K V) ≃ₗ[Module.End K V] (Fin (n + 1) → Module.End K V)) ∧
         Nonempty (Module.End K V ≃ₗ[Module.End K V] (Fin n → Module.End K V)) ∧
         Nonempty (Basis (Fin n) (Module.End K V) (Module.End K V))) ∧
-      -- a map out of `V` is the same as two maps, and each half is a copy of `V`
+      -- a linear map `f` from `V` to `V` corresponds to the pair `f s`, `f t`, and `s`, `t` map `V` onto the two halves
       (∀ g h : Module.End K V, ∃! f : Module.End K V, f * s = g ∧ f * t = h) ∧
       (Injective s ∧ LinearMap.range s = span K (Set.range fun i => e (2 * i))) ∧
       (Injective t ∧ LinearMap.range t = span K (Set.range fun i => e (2 * i + 1))) ∧

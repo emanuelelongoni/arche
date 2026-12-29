@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose } from "../kit";
 import { upTo } from "../ring-quotient/integers";
-import { room, shorter } from "./free";
+import { room, shorter, survivor } from "./free";
 import "../ring-quotient/cells.css";
 
 const GIVEN = ["sp", "pt", "tsq", "pps"];
@@ -51,9 +51,9 @@ export default function Hotel() {
               ? "Somewhere pt or qs occurs in it, perhaps after shortening. All guests are sent to the zero vector."
               : left === w
                 ? /[pq]/.test(w)
-                  ? "Nothing can be shortened. Some guests are sent to the zero vector, and the others get rooms of their own."
+                  ? "Nothing can be shortened. Some guests are sent to the zero vector, and the others get rooms of their own. Only the rooms 0 to 7 are shown. The first guest who gets a room is the one in room " + survivor(w) + "."
                   : "Nothing can be shortened. Every guest has a room of their own, but some rooms stay empty."
-                : "Wherever ps or qt occurs, it can be left out, for a move and its way back are 1."}
+                : "Wherever ps or qt occurs, it can be left out, for ps = qt = 1: one moves by s and goes back by p, or moves by t and goes back by q. The other order, sp or tq, is not 1."}
         </p>
       </div>
     </>

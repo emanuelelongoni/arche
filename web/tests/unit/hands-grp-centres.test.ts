@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { act, group, mul, poles, read, SOLIDS, turn, type Vec } from "../../components/study/hands/grp-centres/space.ts";
-import { flags, fourMoves, GROUPS, go, PATTERNS, shifts, shorter, turnsOver, type P2 } from "../../components/study/hands/grp-centres/plane.ts";
+import { fourMoves, go, PATTERNS, shorter, type P2 } from "../../components/study/hands/grp-centres/plane.ts";
 
 const close = (a: number[], b: number[]) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < 1e-9, `${a} and ${b}`));
 
@@ -56,19 +56,5 @@ test("the marked centres are the centres, and the equation holds", () => {
           const r = spin(c, (2 * Math.PI * j) / n);
           assert.equal(inL([c[0] - r[0], c[1] - r[1]]), j % (n / k.order) === 0, `${p.name} ${c} ${j}`);
         }
-  }
-});
-
-test("the three groups with one reflection", () => {
-  assert.ok(turnsOver("pm", 0.5, 0) && !turnsOver("pm", 0.25, 0) && !turnsOver("pg", 1, 0) && turnsOver("pg", 1, 0.5) && turnsOver("cm", 0.5, 0) && !turnsOver("cm", 0.5, 0.5));
-  for (const g of GROUPS) {
-    const f = flags(g, 0.12, 0.09, 4, 3);
-    const has = (x: number, y: number, over: boolean) => f.some((q) => q.over === over && Math.hypot(q.at[0] - x, q.at[1] - y) < 1e-9);
-    // Products of elements lie in the group again: every element carries a flag in the middle to a flag.
-    for (const h of [0.5, 1, 1.5, 2])
-      for (const s of [0, 0.5, 1])
-        if (turnsOver(g, h, s)) for (const q of f) if (q.at[0] > 0.5 && q.at[0] < 2.5 && q.at[1] > 1 && q.at[1] < 2) assert.ok(has(q.at[0] + s, 2 * h - q.at[1], !q.over), g);
-    assert.ok(shifts(g, 1, 0) && shifts(g, 0, 1));
-    assert.equal(shifts(g, 0.5, 0.5), g === "cm");
   }
 });

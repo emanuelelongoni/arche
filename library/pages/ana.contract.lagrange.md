@@ -1,9 +1,6 @@
 ---
 id: ana.contract.lagrange
 status: draft
-reading:
-  - id: dev.ana.contract.lagrange.path-touches-the-line
-    says: How one finds the condition on a map, what the multiplier costs, and what becomes of it for fences.
 says: |-
   Let $f$ and $g$ be real functions with continuous derivatives on an open set of $\mathbb R^n$. Let $a$ be a point with $g(a) = 0$ and $Dg(a) \ne 0$. Suppose that $f(a)$ is the largest, or the least, value of $f$ among all points with $g = 0$.
 
@@ -20,8 +17,7 @@ techniques:
 neighbours:
   stronger:
     items:
-      - atom: ana.contract.lagrange-several
-        name: Several conditions
+      - name: Several conditions
         says: 'If the derivatives of the conditions are linearly independent at the best point, then $Df(a)$ is a sum of multiples of them, one multiplier for each condition.'
       - atom: ana.variations.euler-lagrange
         name: Best curves
@@ -58,7 +54,7 @@ neighbours:
 ## Two maps on one sheet
 
 :::note
-![touch]
+![lagrange-touch]
 *The path and the lines.* The path crosses the lower contour lines. The highest one that it meets it only touches.
 :::
 

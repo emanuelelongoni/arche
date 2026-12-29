@@ -1,0 +1,174 @@
+owner: dev.geo.incidence.distance.root-sixty-five
+piles:
+- name: arrows
+  title: Arrows in a grid
+  show: 2
+  note: '*An arrow $(a, b)$ fits $(k - |a|)(k - |b|)$ times* into a square of $k$ by $k$ crossings. And an arrow and its opposite give the same pairs.'
+  items:
+  - id: dev.geo.incidence.distance.root-sixty-five/fit-in-ten
+    marks: {purpose: count-the-room, capability: apply, about: [geo.incidence.grid-distances.proof], needs: [], world: a grid of ten by ten, load: 1}
+    form: numbers
+    question: In a square of $10$ by $10$ crossings, how many pairs have these distances?
+    rows:
+    - the distance $1$
+    - the distance $\sqrt5$
+    answer:
+    - 180
+    - 288
+    explanation: For $1$ there are two kinds of arrows up to sign, $(1, 0)$ and $(0, 1)$, and each fits $9 \cdot 10$ times. For $\sqrt5$ there are four
+      kinds, $(1, 2)$, $(2, 1)$, $(1, -2)$, $(2, -1)$, and each fits $9 \cdot 8 = 72$ times.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/how-many-arrows
+    marks: {purpose: count-the-arrows, capability: apply, about: [nt.q-series.two-squares], needs: [], world: sums of two squares, load: 2, belief: Larger
+        numbers have more arrows.}
+    form: numbers
+    question: How many arrows with whole coordinates have these lengths?
+    rows:
+    - $\sqrt{25}$
+    - $\sqrt{26}$
+    - $\sqrt{27}$
+    answer:
+    - 12
+    - 8
+    - 0
+    explanation: $25 = 0 + 25 = 9 + 16$ gives $4 + 8$. $26 = 1 + 25$ gives $8$. And $27$ is no sum of two squares, for it leaves the remainder $3$ on division
+      by $4$, and squares leave $0$ or $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/product-of-lengths
+    marks: {purpose: count-the-arrows, capability: explain, about: [nt.q-series.two-squares], needs: [], world: complex numbers, load: 2}
+    form: choice
+    question: From $5 = 1^2 + 2^2$ and $13 = 2^2 + 3^2$ one finds the ways to write $65$. Which products of complex numbers give the two essentially different
+      ways?
+    options:
+    - $(1 + 2i)(2 + 3i)$ and $(1 + 2i)(2 - 3i)$
+    - $(1 + 2i)(2 + 3i)$ and $(2 + 3i)(1 + 2i)$
+    - $(1 + 2i)(1 - 2i)$ and $(2 + 3i)(2 - 3i)$
+    - $(1 + 2i)^2$ and $(2 + 3i)^2$
+    notes:
+    - ''
+    - Does the order matter?
+    - These are $5$ and $13$ themselves.
+    - What are their absolute values?
+    answer: 0
+    explanation: $(1 + 2i)(2 + 3i) = -4 + 7i$ and $(1 + 2i)(2 - 3i) = 8 + i$. The square of the absolute value is $65$ both times.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/large-square
+    marks: {purpose: arrows-against-room, capability: explain, about: [geo.incidence.grid-distances], needs: [], world: large grids, load: 3, belief: The
+        most frequent distance of a grid is always the one with the most arrows.}
+    form: choice
+    question: The number $m$ has twice as many arrows as $65$, but they are longer. What is true for a square of $k$ by $k$ crossings?
+    options:
+    - If $k$ is large enough, $\sqrt m$ occurs more often than $\sqrt{65}$.
+    - $\sqrt m$ always occurs twice as often.
+    - $\sqrt{65}$ always occurs more often, since its arrows are shorter.
+    - For each $k$ the two occur equally often.
+    notes:
+    - ''
+    - Do the arrows fit equally often?
+    - How often does a fixed arrow fit if $k$ is huge?
+    - What happens for $k = 9$?
+    answer: 0
+    explanation: A fixed arrow fits $(k - |a|)(k - |b|)$ times, and this divided by $k^2$ tends to $1$. So for large $k$ only the number of the arrows counts,
+      and for small $k$ the room.
+    lean:
+      status: open
+      scope: To be written.
+- name: repair
+  title: Which rule is left?
+  show: 2
+  note: '*Ask two questions.* On how many of the curves can two points lie together? And how often can two of the curves meet?'
+  items:
+  - id: dev.geo.incidence.distance.root-sixty-five/arcs-count
+    marks: {purpose: cut-circles, capability: apply, about: [geo.incidence.unit-distances.proof], needs: [], world: circles through given points, load: 1}
+    form: choice
+    question: Six unit circles around the given points contain $5, 4, 3, 2, 1, 0$ of these points. The circles with fewer than three points are left out,
+      and the others are cut into arcs. How many arcs are there?
+    options:
+    - $12$
+    - $9$
+    - $15$
+    - $14$
+    notes:
+    - ''
+    - Cutting a line with $k$ points gives $k - 1$ pieces. And a circle?
+    - Which circles are left out?
+    - Which circles are left out?
+    answer: 0
+    explanation: $5 + 4 + 3 = 12$. A circle that is cut at $k$ points falls into $k$ arcs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/sphere-rule
+    marks: {purpose: which-rule-is-used, capability: recognise, about: [comb.incidence.unit-distances], needs: [], world: equal distances in other spaces,
+      load: 2, belief: The simple count works in every space.}
+    form: choice
+    question: Someone wants to use the simple count for unit distances among $n$ points *on a sphere* in space, where the distance is measured straight
+      through space. What is true?
+    options:
+    - 'It works if $1$ is smaller than the diameter: two different points of the sphere have at most two common partners on it, or all points of a circle
+      if they are opposite to each other.'
+    - It works word for word for every sphere, since two points have at most two common partners.
+    - It does not work, because on a sphere there are no circles.
+    - It gives a bound of the order $n$.
+    notes:
+    - ''
+    - Take two opposite points. Which points of the sphere can have the distance $1$ from both?
+    - The points at the distance $1$ from a point form a circle on the sphere.
+    - Why should it be better than in the plane?
+    answer: 0
+    explanation: The partners of $q$ on the sphere form a circle, and two different circles have at most two common points. But for two opposite points
+      the two circles can be the same one, if all points at the distance $1$ from $q$ have the distance $1$ from the opposite point, too. This happens for
+      the diameter $\sqrt2$. So this case needs an extra word.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/fourth-item
+    marks: {purpose: count-independent-pairs, capability: explain, about: [geo.incidence.crossing.proof], needs: [], world: a graph with chosen pairs of
+        edges, load: 2}
+    form: choice
+    many: true
+    question: Which facts does the proof of the general crossing lemma use about the set $X$ of pairs of edges?
+    options:
+    - The two edges of a pair in $X$ have four different ends.
+    - If no pair of $X$ is left among some edges, there are at most three times as many edges as vertices.
+    - Two edges cross at most once.
+    - The edges are pieces of circles or lines.
+    notes:
+    - ''
+    - ''
+    - This is needed later, to show that $X$ is small.
+    - Nothing about a drawing is used.
+    answer:
+    - 0
+    - 1
+    explanation: The first gives the probability $p^4$, and the second is the weak bound for all parts. That $X$ is small is another matter, and only there
+      does one use how the curves meet.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.distance.root-sixty-five/other-size
+    marks: {purpose: change-the-unit, capability: apply, about: [geo.incidence.unit-distances], needs: [], world: any distance, load: 1}
+    form: choice
+    question: How often can the distance $7$ occur among $n$ points of the plane at most?
+    options:
+    - just as often as the distance $1$ can
+    - at most $\frac17$ as often as the distance $1$ can
+    - $7$ times as often as the distance $1$ can
+    - this depends on whether $7$ is a sum of two squares
+    notes:
+    - ''
+    - What happens if you stretch the whole plane?
+    - What happens if you stretch the whole plane?
+    - The points need not have whole coordinates.
+    answer: 0
+    explanation: Divide all coordinates by $7$. Then the pairs at the distance $7$ become the pairs at the distance $1$, and the number of points stays
+      the same.
+    lean:
+      status: open
+      scope: To be written.

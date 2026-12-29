@@ -1,0 +1,174 @@
+owner: dev.geo.incidence.meet.thousand-and-nine
+piles:
+- name: pairs
+  title: Pairs of points
+  show: 2
+  note: '*What does each pair know?* A pair of points knows its line. A pair of lines knows at most one point.'
+  items:
+  - id: dev.geo.incidence.meet.thousand-and-nine/twelve-points
+    marks: {purpose: count-pairs, capability: apply, about: [comb.incidence.lines.proof], needs: [], world: any plane, load: 2}
+    form: choice
+    question: Twelve points and some lines are given, and each of the lines contains at least four of the points. What is the largest number of lines that
+      the count of pairs allows?
+    options:
+    - $11$
+    - $12$
+    - $33$
+    - $66$
+    notes:
+    - ''
+    - How many pairs are there, and how many does a line contain at least?
+    - Do you count the pairs on a line in the same way as all pairs?
+    - These are the pairs.
+    answer: 0
+    explanation: There are $\frac{12 \cdot 11}2 = 66$ pairs, and each line contains at least $\frac{4 \cdot 3}2 = 6$ of them. So there are at most $11$
+      lines. The count does not say that there are twelve points with $11$ such lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/only-the-rule
+    marks: {purpose: which-rule-is-used, capability: recognise, about: [comb.incidence.lines], needs: [], world: other figures than lines, load: 2, belief: Counting
+        pairs is a method for straight lines.}
+    form: choice
+    many: true
+    question: In which cases does the same count of pairs of points give a bound of the order $n^{3/2}$ for $n$ points and $n$ figures?
+    options:
+    - circles of radius $1$, since at most two of them pass through two given points
+    - circles of any size
+    - planes in space
+    - parabolas $y = x^2 + bx + c$
+    notes:
+    - ''
+    - How many circles pass through two given points?
+    - How many planes pass through two given points?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: One needs that two points lie together on at most a fixed number of the figures. Two points with different first coordinates lie on exactly
+      one parabola $y = x^2 + bx + c$, and points one above the other on none. But arbitrarily many circles of all sizes pass through two points, and many
+      planes contain one line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/all-lines-of-five
+    marks: {purpose: count-in-a-finite-plane, capability: apply, about: [comb.incidence.false-real.witness], needs: [], world: the plane modulo five, load: 1}
+    form: numbers
+    question: Take all points and all lines of the plane modulo $5$.
+    rows:
+    - the number of points
+    - the number of lines
+    - the number of meetings
+    answer:
+    - 25
+    - 30
+    - 150
+    explanation: There are $5^2$ points. For the lines there are six directions with five parallel lines each. Each line has five points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/what-does-the-example-say
+    marks: {purpose: test-in-a-finite-plane, capability: explain, about: [comb.incidence.false-real], needs: [], world: planes over any field, load: 2,
+      belief: 'If a proof uses only the rule on two points, one can still make it better on paper.'}
+    form: choice
+    question: 'Somebody says: "I can show, only from the rule that two points have at most one line, that $n$ points and $n$ lines meet at most $100\,n^{1.4}$
+      times." What do you answer?'
+    options:
+    - There must be a mistake, since the planes modulo large primes obey the rule and have more meetings.
+    - This may be right, since on paper even $n^{4/3}$ is possible.
+    - This is right for small $n$ and wrong for large $n$ on paper.
+    - The bound is true, but one needs the rule on two lines, too.
+    notes:
+    - ''
+    - On paper more is known than the rule.
+    - On paper the bound with $\frac43$ holds for all $n$.
+    - The small planes obey this rule, too.
+    answer: 0
+    explanation: Modulo $q$ there are about $q^2$ points and lines and about $q^3 = (q^2)^{3/2}$ meetings. For large $q$ this is more than $100\,q^{2.8}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: coins
+  title: What is left
+  show: 2
+  note: '*Count the ends.* Something with $k$ different ends survives with the probability $p^k$.'
+  items:
+  - id: dev.geo.incidence.meet.thousand-and-nine/means
+    marks: {purpose: means-in-a-random-part, capability: apply, about: [comb.probabilistic.crossing.proof], needs: [], world: a drawing, load: 1}
+    form: numbers
+    question: A drawing has $20$ vertices, $60$ edges and $40$ crossings, and edges with a common end do not cross. Each vertex is kept with the probability
+      $\frac12$. What are the means of the numbers that are left?
+    rows:
+    - vertices
+    - edges
+    - crossings
+    answer:
+    - 10
+    - 15
+    - 5/2
+    explanation: $20 \cdot \frac12$, $60 \cdot \frac14$ and $40 \cdot \frac1{16}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/six-points
+    marks: {purpose: remove-one-edge-each, capability: apply, about: [comb.probabilistic.crossing], needs: [], world: six points joined in all ways, load: 2}
+    form: choice
+    question: Six points are joined in all $15$ ways. Edges with a common end do not cross. Euler's formula allows $3n - 6$ edges without crossings. What
+      is the largest number of crossings that you can be sure of by removing one edge for each crossing?
+    options:
+    - $3$
+    - $1$
+    - $12$
+    - $15$
+    notes:
+    - ''
+    - Remove one edge. Are few enough left?
+    - This is the number of edges without crossings.
+    - Six points on a circle, with all diagonals, have $15$ crossings. Must there be so many in every drawing?
+    answer: 0
+    explanation: Without crossings at most $3 \cdot 6 - 6 = 12$ edges are possible. So one must remove at least three edges, and there are at least three
+      crossings. This is even the true smallest number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/another-p
+    marks: {purpose: choose-the-size, capability: apply, about: [comb.probabilistic.crossing.proof], needs: [], world: a drawing, load: 3}
+    form: choice
+    question: In a drawing with $n$ vertices and $e = 100\,n$ edges you keep each vertex with the probability $p = \frac1{50}$. What does $p^4\,\mathrm{cr}
+      \ge p^2e - 3pn$ say about the crossings?
+    options:
+    - nothing, because the right side is negative
+    - $\mathrm{cr} \ge 100\,n$
+    - $\mathrm{cr} \ge \frac{e^3}{64n^2}$
+    - that there is no crossing
+    notes:
+    - ''
+    - Compute $p^2e$ and $3pn$.
+    - This comes out for $p = \frac{4n}e = \frac1{25}$.
+    - A lower bound never says this.
+    answer: 0
+    explanation: $p^2e = \frac{100n}{2500} = \frac n{25}$ and $3pn = \frac{3n}{50}$. The part is so small that it has fewer than three edges for each vertex,
+      and then nothing has to cross.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.meet.thousand-and-nine/four-ends
+    marks: {purpose: find-the-step, capability: explain, about: [comb.probabilistic.crossing.proof], needs: [], world: drawings with crossings at every
+        place, load: 3, belief: A crossing always survives with the fourth power.}
+    form: choice
+    question: Why does the proof need that edges with a common end do not cross?
+    options:
+    - Such a crossing would survive with the probability $p^3$, which is larger than $p^4$.
+    - Such a crossing would survive with the probability $p^2$.
+    - Euler's formula is false for such drawings.
+    - Without this one could not remove an edge from each crossing.
+    notes:
+    - ''
+    - How many different ends have two edges with one common end?
+    - Euler's formula is about drawings without any crossing.
+    - One could remove it as well.
+    answer: 0
+    explanation: Two such edges have three different ends. For $p < 1$ is $p^3 > p^4$, and the inequality for the means would be weaker.
+    lean:
+      status: open
+      scope: To be written.

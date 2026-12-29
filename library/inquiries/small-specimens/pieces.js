@@ -1,0 +1,194 @@
+// The things the reader works with. Each gets an empty <figure> and fills it.
+import { el, S, picture, line, buttons, choice, press, grip, focused } from "../draw.js";
+import * as X from "./math.js";
+
+const side = (...nodes) => {
+  const d = el('<div class="side"></div>');
+  d.append(...nodes);
+  return d;
+};
+const text = (parent, [x, y], cls, words) => (S("text", { x: x.toFixed(1), y: y.toFixed(1), class: cls }, parent).textContent = words);
+const spot = (parent, [x, y], r, cls) => S("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r, class: cls }, parent);
+const seg = (parent, [a, b], [c, d], cls) => S("line", { x1: a.toFixed(1), y1: b.toFixed(1), x2: c.toFixed(1), y2: d.toFixed(1), class: cls }, parent);
+/** A line [point, direction], long enough for every picture. */
+const long = (parent, [p, d], cls) => {
+  const l = Math.hypot(...d) || 1, k = 2000 / l;
+  seg(parent, [p[0] - k * d[0], p[1] - k * d[1]], [p[0] + k * d[0], p[1] + k * d[1]], cls);
+};
+const poly = (parent, list, cls) => S("polyline", { points: list.map((p) => p.map((x) => x.toFixed(1)).join()).join(" "), class: cls }, parent);
+const held = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+export const pieces = {
+  box(box) {
+    const svg = picture(box, "0 0 470 470", "Eight letters, and for each two of them how often their product must be repeated until it is nothing"), sheet = picture(box, "-110 -330 440 440", "The sheet of paper, still empty"), says = line();
+    const n = X.box.length, table = X.boxTable(), guess = X.box.map(() => ""), at = (i) => 52 + i * 52;
+    let shown = false;
+    const draw = () => {
+      const f = svg.contains(focused(svg)) && focused(svg).dataset.at;
+      svg.replaceChildren();
+      table.forEach((row, i) => row.forEach((k, j) => {
+        if (i === j) return;
+        S("rect", { x: at(j) + 1, y: at(i) + 1, width: 50, height: 50, class: `cell ${k === 2 ? "cell--two" : k < 99 ? "cell--more" : ""}` }, svg);
+        text(svg, [at(j) + 26, at(i) + 34], "cell__num", k > 99 ? "∞" : k);
+      }));
+      X.box.forEach((m, i) => {
+        text(svg, [at(i) + 26, 36], `head head--${guess[i]}`, m.letter);
+        const g = S("g", { "data-at": i }, svg);
+        S("rect", { x: 2, y: at(i) + 4, width: 46, height: 44, rx: guess[i] === "point" ? 22 : 4, class: `tag tag--${guess[i]}` }, g);
+        text(g, [25, at(i) + 35], `head ${guess[i] ? "head--on" : ""}`, m.letter);
+        press(g, `Letter ${m.letter}, ${guess[i] || "not decided"}`, () => ((guess[i] = { "": "point", point: "line", line: "" }[guess[i]]), (shown = false), draw()));
+      });
+      if (f) svg.querySelector(`[data-at="${f}"]`)?.focus({ preventScroll: true });
+      const open = guess.filter((g) => !g).length, wrong = guess.filter((g, i) => g && g !== X.box[i].kind).length;
+      sheet.replaceChildren();
+      S("rect", { x: -108, y: -328, width: 436, height: 436, class: "sheet" }, sheet);
+      if (shown && !open && !wrong) {
+        const to = ([x, y]) => [x * 110, -y * 110];
+        X.box.forEach((m) => m.kind === "line" && seg(sheet, to([m.at[0] - m.way[0] * 9, m.at[1] - m.way[1] * 9]).map((v, i) => held(v, i ? -320 : -100, i ? 100 : 320)), to([m.at[0] + m.way[0] * 9, m.at[1] + m.way[1] * 9]).map((v, i) => held(v, i ? -320 : -100, i ? 100 : 320)), "mirror"));
+        X.box.forEach((m) => {
+          if (m.kind === "point") spot(sheet, to(m.at), 19, "spot"), text(sheet, [to(m.at)[0], to(m.at)[1] + 8], "spot__name", m.letter);
+        });
+        for (const [l, p] of [["k", [2.55, 2.75]], ["p", [-0.22, 2.7]], ["t", [2.75, -0.3]], ["z", [1.78, 2.7]]]) text(sheet, to(p), "mirror__name", l);
+      } else text(sheet, [110, -104], "sheet__ask", "?");
+      says.textContent = shown && !open && !wrong ? "This is the paper. It may lie differently, and it may be larger or smaller. Nobody can say more." : shown && open ? `Decide for all letters first. ${open === 1 ? "One is" : `${open} are`} still open.` : shown ? "Something does not fit yet. Which products can two half turns have, and which two reflections?" : "Press a letter at the left: once for a point, twice for a line.";
+    };
+    box.append(side(says, buttons([["Show the paper", () => ((shown = true), draw())], ["Begin again", () => (guess.fill(""), (shown = false), draw())]])));
+    draw();
+  },
+
+  bisectors(box) {
+    const svg = picture(box, "0 0 720 440", "A triangle and the three lines in the middle between two corners"), under = S("g", {}, svg), says = line();
+    const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [];
+    const draw = () => {
+      under.replaceChildren();
+      const { P, Q, R } = at, u = X.middleLine(P, Q), v = X.middleLine(Q, R), O = X.crossing(u, v), apart = Math.min(X.far(P, Q), X.far(Q, R), X.far(P, R)) > 12;
+      poly(under, [P, Q, R, P], "tri");
+      const flat = Math.abs((Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0])) < 1500;
+      if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), long(under, X.middleLine(P, R), "mid mid--w");
+      if (O && apart && !flat) long(under, [O, [P[0] - O[0], P[1] - O[1]]], "mid mid--d"), spot(under, O, 9, "centre");
+      const name = (l, w, p, q) => {
+        const d = Math.hypot(...l[1]) || 1, s = (l[1][0] * ((p[0] + q[0]) / 2 - 360) + l[1][1] * ((p[1] + q[1]) / 2 - 220)) > 0 ? 1 : -1;
+        text(under, [held(l[0][0] + (s * 34 * l[1][0]) / d + 14, 14, 700), held(l[0][1] + (s * 34 * l[1][1]) / d, 24, 430)], "mid__name", w);
+      };
+      if (apart) name(u, "u", P, Q), name(v, "v", Q, R), name(X.middleLine(P, R), "w", P, R);
+      grips.forEach((g) => g.draw());
+      says.textContent = !apart ? "Two corners lie on each other." : flat || !O ? "The corners lie on one line, or nearly. Then the lines in the middle are parallel, or meet very far away." : O[0] < 0 || O[0] > 720 || O[1] < 0 || O[1] > 440 ? "The three lines meet in one point, outside the picture." : "u carries P to Q, v carries Q to R, and w carries P to R. All three meet in one point.";
+    };
+    for (const k of ["P", "Q", "R"]) {
+      const g = grip(svg, { cls: "grip--corner", step: 12, label: () => `Corner ${k}`, at: () => at[k], to: ([x, y]) => ((at[k] = [held(x, 20, 700), held(y, 20, 420)]), draw()) });
+      text(g, [0, 8], "grip__name", k);
+      grips.push(g);
+    }
+    box.append(side(says));
+    draw();
+  },
+
+  middles(box) {
+    const svg = picture(box, "0 0 720 480", "Midpoints, and a way that goes round by half turns"), under = S("g", {}, svg), says = line();
+    const five = [[250, 130], [440, 110], [530, 240], [390, 350], [210, 290]], four = [[230, 130], [480, 120], [520, 310], [300, 360]];
+    let list = five.map((p) => [...p]), A = [120, 250];
+    const g = grip(svg, { cls: "grip--start", step: 6, label: () => "First corner", at: () => A, to: ([x, y]) => ((A = [held(x, 16, 704), held(y, 16, 464)]), draw()) });
+    const draw = () => {
+      under.replaceChildren();
+      const way = X.round(A, list), end = way.at(-1), gap = X.far(A, end), shut = gap < 5;
+      poly(under, way, shut ? "way way--shut" : "way");
+      if (!shut) seg(under, A, end, "gap"), spot(under, end, 10, "end");
+      list.forEach((m, i) => (spot(under, m, 15, "middle"), text(under, [m[0], m[1] + 6], "middle__num", i + 1)));
+      g.draw();
+      const out = way.some(([x, y]) => x < 0 || x > 720 || y < 0 || y > 480) ? " Part of the way lies outside the picture." : "";
+      says.textContent = (shut ? "The way closes. All the points are the midpoints of its sides." : list.length === 5 ? "The way does not close. The dashed line shows what is missing." : "The way does not close. Pull the first corner, and look at the dashed line.") + out;
+    };
+    const kinds = choice([[5, "Five midpoints"], [4, "Four midpoints"]], 5, (k) => ((list = (k === 5 ? five : four).map((p) => [...p])), (A = [120, 250]), draw()));
+    box.append(side(says, kinds, buttons([["Go to the middle of the gap", () => ((A = X.mid(A, X.round(A, list).at(-1))), (A = [held(A[0], 16, 704), held(A[1], 16, 464)]), draw())], ["Move the last midpoint into place", () => {
+      if (list.length === 4) list[3] = [list[0][0] - list[1][0] + list[2][0], list[0][1] - list[1][1] + list[2][1]];
+      draw();
+    }]])));
+    const last = box.querySelectorAll(".buttons")[1].children[1], old = draw;
+    kinds.addEventListener("click", () => (last.disabled = list.length !== 4));
+    last.disabled = true;
+    old();
+  },
+
+  other(box) {
+    const svg = picture(box, "0 0 760 390", "The paper on the left, and on the right the same points after the change of the sign"), says = line(), where = line();
+    const A = [[0, 0], [0, 0]], B = [[1, 0], [-1, 1]];
+    let C = [[0, 1], [2, 0]];
+    const to = (k) => ([x, y]) => [k * 380 + 190 + 38 * x, 195 - 38 * y];
+    const draw = () => {
+      svg.replaceChildren();
+      const F = X.foot(A, B, C), M = X.half(B, C);
+      for (const k of [0, 1]) {
+        const flip = (p) => (k ? p.map(X.other) : p), g = S("svg", { x: k * 380 + 4, y: 4, width: 372, height: 382, viewBox: `${k * 380 + 4} 4 372 382` }, svg), pt = (p) => to(k)(X.see(p));
+        S("rect", { x: k * 380 + 5, y: 5, width: 370, height: 380, class: "sheet" }, g);
+        for (let i = -4; i <= 4; i++) seg(g, to(k)([i, -4.8]), to(k)([i, 4.8]), i ? "net" : "net net--axis"), seg(g, to(k)([-4.8, i]), to(k)([4.8, i]), i ? "net" : "net net--axis");
+        // everything on each side is drawn from the three points of that side
+        const [a, b, c] = [A, B, C].map(flip), f = X.foot(a, b, c), m = X.half(b, c), pa = pt(a), pb = pt(b), pc = pt(c), pf = pt(f), pm = pt(m);
+        long(g, [pa, [pb[0] - pa[0], pb[1] - pa[1]]], "mid mid--u");
+        seg(g, pc, pf, "drop");
+        seg(g, pb, pc, "drop drop--thin");
+        // the carried points, as rings
+        for (const p of [F, M]) spot(g, pt(flip(p)), 12, "ringed");
+        spot(g, pf, 6, "small");
+        spot(g, pm, 6, "small");
+        for (const [p, w] of [[pa, "A"], [pb, "B"], [pc, "C"]]) spot(g, p, 14, "spot"), text(g, [p[0], p[1] + 7], "spot__name", w);
+      }
+      where.textContent = `Left C = (${C.map(X.say).join(", ")}), right C = (${C.map(X.other).map(X.say).join(", ")}).`;
+      says.textContent = "The rings are the foot of the perpendicular and the midpoint, carried over from the left. The dots are drawn anew on each side. They fit.";
+    };
+    const move = (i, d) => () => {
+      const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));
+      if (ok) (C = D), draw();
+      else says.textContent = "This step would carry C off one of the two sheets. Try another one.";
+    };
+    const row = (i, w) => buttons([[`${w} + 1`, move(i, [1, 0])], [`${w} − 1`, move(i, [-1, 0])], [`${w} + √2`, move(i, [0, 1])], [`${w} − √2`, move(i, [0, -1])]]);
+    where.classList.add("where");
+    box.append(side(where, says, row(0, "x"), row(1, "y")));
+    draw();
+  },
+
+  star(box) {
+    const svg = picture(box, "0 0 760 390", "A regular polygon on the left, and on the right where its corners are carried"), says = line();
+    let n = 5, k = 2, seen = 5;
+    const names = { 5: "pentagon", 7: "polygon with seven corners", 9: "polygon with nine corners" };
+    const draw = () => {
+      svg.replaceChildren();
+      for (const j of [0, 1]) {
+        const at = (i) => {
+          const [x, y] = X.corner(n, j ? k * i : i);
+          return [j * 380 + 190 + 152 * x, 195 - 152 * y];
+        };
+        for (let i = 0; i < seen; i++) seg(svg, at(i), at(i + 1), `edge ${i === seen - 1 && seen < n ? "edge--new" : ""}`);
+        for (let i = 0; i < n; i++) spot(svg, at(i), 18, "spot"), text(svg, [at(i)[0], at(i)[1] + 8], "spot__name", i);
+      }
+      says.textContent = `${seen < n ? `${seen} of ${n} sides are drawn.` : "All sides are drawn."} The ${names[n]} goes in steps of one corner on the left, and in steps of ${k} on the right.`;
+    };
+    const kinds = el("<div></div>"), again = () => {
+      const all = X.steps(n).filter((x) => x > 1);
+      if (!all.includes(k)) k = all[0];
+      kinds.replaceChildren(choice(all.map((x) => [x, `Steps of ${x}`]), k, (x) => ((k = x), draw())));
+      draw();
+    };
+    box.append(side(says, choice([[5, "Five corners"], [7, "Seven"], [9, "Nine"]], 5, (x) => ((n = seen = x), again())), kinds, buttons([["One side after another", () => ((seen = seen < n ? seen + 1 : 1), draw())], ["All sides", () => ((seen = n), draw())]])));
+    again();
+  },
+
+  dials(box) {
+    const svg = picture(box, "0 0 760 330", "Two pointers that are turned step by step"), says = line();
+    let d = X.dials.fifth, k = 0;
+    const draw = () => {
+      svg.replaceChildren();
+      for (const j of [0, 1]) {
+        const c = [j * 380 + 190, 160], part = j ? d.right : d.left, to = (i, r) => [c[0] + r * Math.sin(2 * Math.PI * part * i), c[1] - r * Math.cos(2 * Math.PI * part * i)];
+        spot(svg, c, 128, "dial");
+        seg(svg, [c[0], c[1] - 128], [c[0], c[1] - 112], "dial__home");
+        for (let i = 1; i < k; i++) seg(svg, to(i, 104), to(i, 122), "dial__old");
+        seg(svg, c, to(k, 118), "dial__hand");
+        spot(svg, c, 8, "small");
+        text(svg, [c[0], 318], "dial__name", `${d.names[j]}${d.home[j] ? " of a turn" : " turns"}`);
+      }
+      says.textContent = X.sayDials(d, k);
+    };
+    box.append(side(says, buttons([["One step", () => ((k = k < 60 ? k + 1 : 0), draw())], ["Back to the start", () => ((k = 0), draw())]]), choice([["fifth", "1/5 and 2/5"], ["sixth", "1/6 and 1/3"], ["mixed", "1/8 and 3/8"], ["root", "√2 and √3"]], "fifth", (x) => ((d = X.dials[x]), (k = 0), draw()))));
+    draw();
+  },
+};

@@ -77,6 +77,8 @@ Let $D$ be a set, and let $\beta D$ be the set of all ultrafilters on $D$, with 
 For each map $f$ from $D$ to a compact Hausdorff space $K$ there is exactly one continuous map $\bar f : \beta D \to K$ with $\bar f = f$ on $D$.
 :::
 
+The space $\beta D$ is called the *Stone-Čech compactification* of $D$.
+
 *Two ultrafilters can be separated.* If they are different, some set $A$ belongs to one and not to the other. Then $\widehat A$ and $\widehat{D \setminus A}$ separate them.
 
 *The space is compact.* Every open set is a union of sets $\widehat A$, so it is enough to look at coverings by such sets. Suppose that some sets $\widehat{A_i}$ cover $\beta D$, and no finitely many of them do. Take finitely many. Some ultrafilter lies in none of these $\widehat{A_i}$, so it contains the complements of all these $A_i$, and therefore their intersection. So the intersection is not empty. *Any finitely many of the sets $D \setminus A_i$ have a common point.* Then some ultrafilter contains all of them. It lies in none of the sets $\widehat{A_i}$. This is a contradiction.
@@ -138,11 +140,11 @@ Now let $E = A_2 \cup A_4 \cup A_6 \cup \cdots$. The terms $\mathcal U_{k_2}, \m
 :::pause
 The space $\beta \mathbb N$ is compact. In the interval $[0, 1]$ each sequence has a convergent subsequence. Has the sequence $1, 2, 3, \dots$ one in $\beta \mathbb N$?
 +++
-No. A subsequence consists of different points, so it never stands still. In spaces with a distance, compact means that every sequence has a convergent subsequence. This is false in general, and so the open sets in $\beta \mathbb N$ do not come from any distance.
+No. A subsequence consists of different points, so it never stands still. In spaces with a distance, compact means that every sequence has a convergent subsequence. This is false in general, and so the open sets in $\beta \mathbb N$ do not come from any distance. [When do they?](/read/dev.top.functions.countable-distance.half-of-the-half)
 :::
 
 :::recall guess
-This was your first guess about the number of new points.
+There is such a space, and it needs at least as many new points as there are real numbers. No list of new points is enough. If you said "infinitely many", you were right, and it was not enough yet.
 :::
 
 ## What to take with you

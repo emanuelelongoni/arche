@@ -1,5 +1,35 @@
 owner: dev.grp.solvable.every-divisor.diamond
 piles:
+- name: diamond
+  title: Opposite sides
+  show: 1
+  place: before "Where a group fails"
+  note: '*Opposite sides are equal.* The index of $D$ in $P$ is the one of $D \cap E$ in $E$.'
+  items:
+  - id: dev.grp.solvable.every-divisor.diamond/bottom-of-the-diamond
+    marks:
+      purpose: calculate-in-the-diamond
+      capability: apply
+      about:
+      - grp.solvable.supersolvable-subgroups-of-every-order
+      needs: []
+      world: finite groups
+      load: 2
+      belief: The bottom has $|P| / (|D| \cdot |E|)$ elements.
+    form: numbers
+    question: $D$ and $E$ are normal subgroups with $P = DE$. How many elements has $D \cap E$?
+    rows:
+    - $|P| = 81$, $|D| = |E| = 27$
+    - $|P| = 72$, $|D| = 24$, $|E| = 18$
+    - $|P| = 64$, $|D| = 16$, $|E| = 8$
+    answer:
+    - 9
+    - 6
+    - 2
+    explanation: $P/D$ is a copy of $E/(D \cap E)$. So $|P| / |D| = |E| / |D \cap E|$, and $|D \cap E| = |D| \cdot |E| / |P|$.
+    lean:
+      scope: To be written.
+      status: open
 - name: fail
   title: Pass or fail?
   show: 2
@@ -86,6 +116,40 @@ piles:
     answer: 0
     explanation: The smallest prime is $2$ and the largest is $7$. So there is none of index $2$, that is, with $28$ elements,
       or none of index $7$, that is, with $8$. The second exists by Sylow.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.every-divisor.diamond/passes-on
+    marks:
+      purpose: what-passes-on-the-test
+      capability: apply
+      about:
+      - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+      needs: []
+      world: finite groups
+      load: 3
+      belief: A quotient need not pass, because the test speaks only of subgroups.
+    form: choice
+    many: true
+    question: Every subgroup of the finite group $G$ has a subgroup for every divisor of its order. Which other groups then
+      have the same property for certain?
+    options:
+    - every subgroup of $G$
+    - every quotient of $G$
+    - $G \times C_5$
+    - every finite group that contains $G$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $S_3$ lies in $S_4$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'By the theorem $G$ is supersolvable, and this passes to subgroups and quotients. It also passes to $G \times
+      C$ with a cyclic group $C$: take a chain for $G$ and then one for $C$. All terms are normal, and all layers have prime
+      order. A larger group can be anything: $S_4$ contains $S_3$.'
     lean:
       scope: To be written.
       status: open

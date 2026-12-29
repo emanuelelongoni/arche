@@ -78,6 +78,8 @@ Let open sets $U_i$ cover a space with a distance. There are continuous function
 - near each point only finitely many of the $\rho_i$ are at work: it has an open set around it on which all others are $0$.
 :::
 
+Such weights are called a *partition of unity*. Here it is *subordinate* to the covering by the sets $U_i$.
+
 If there are finitely many sets, we have just proved it. If the space is compact, finitely many of the $U_i$ already cover it, and the others get the weight $0$. For all other spaces with a distance one first needs [smaller open sets of which only finitely many come near each point](/atom/top.metrisation.paracompact). They exist for every covering, and we use this without a proof.
 
 ::drills weights-at-a-point
@@ -103,7 +105,7 @@ At each $x$ at most three weights are positive, and the sum of all is $1$. At $\
 :::
 
 :::recall guess
-This was your line about the difference between the two tasks.
+It is not the shape of the corridor and not the shape of the circle that decides. The average of two allowed heights is allowed, and the average of two roots is not.
 :::
 
 ::drills may-one-average

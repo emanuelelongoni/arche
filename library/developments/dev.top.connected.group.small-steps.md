@@ -35,7 +35,7 @@ Let us first use what we know about rotations. Every rotation $n$ of space aroun
 A rotation $g$ can carry the axis to any other line through the centre, and there are infinitely many. Rotations about different lines are different, if they do something. So if $n$ is in a normal subgroup and does something, the subgroup is infinite. Hence a finite normal subgroup contains only the rotation that does nothing.
 
 :::recall guess
-This was your guess.
+There is none. A rotation that does something has infinitely many conjugates, at least one for each axis, and a normal subgroup contains all of them. In the plane it is different, as you will see. There all rotations around a point commute.
 :::
 
 The question is answered. But the proof has used lines and axes. What could we do in a group for which we have no picture?

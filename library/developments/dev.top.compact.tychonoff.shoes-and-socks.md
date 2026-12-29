@@ -49,12 +49,12 @@ If every product of compact spaces is compact, then the axiom of choice holds: f
 So whoever wants the theorem has to pay with the axiom of choice. (This proof is due to John Kelley, 1950.) Is this enough? Does the axiom give the theorem?
 
 :::recall guess
-This was your guess.
+The theorem never goes through the sets one after another. It gives one point of the product that grants all wishes together, and the elements are its coordinates. Was this your line?
 :::
 
 ## Strips
 
-What is an open set in a product? We allow only conditions on [finitely many coordinates](/read/dev.top.built.product-map.all-coordinates) at a time. The simplest open sets look at one coordinate $i$, and ask that $x_i$ lies in some open set $U$ of $X_i$. Let us call them *strips*. All other open sets are made of strips: one intersects finitely many strips, and then takes unions.
+What is an open set in a product? We allow only conditions on [finitely many coordinates](/read/dev.top.built.product-map.all-coordinates) at a time. The simplest open sets look at one coordinate $i$, and ask that $x_i$ lies in some open set $U$ of $X_i$. Let us call them *strips*. All other open sets are made of strips: one intersects finitely many strips, and then takes unions. This is the *product topology*.
 
 Suppose first that a product of compact spaces is covered *by strips*. In a square there are upright strips and lying ones.
 

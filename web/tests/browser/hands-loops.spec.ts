@@ -6,6 +6,9 @@ const read = (id: string) => `/read/dev.top.${id}`;
 test("a hurried round is overlooked if the notes are too few", async ({ page }) => {
   await open(page, read("loops.degree-homotopy.four-bearings"));
   const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("True turns: −2. The keeper’s sum: 1.");
+  await plate.getByRole("button", { name: "once around" }).click();
+  await plate.getByRole("button", { name: "12 notes" }).click();
   await expect(plate).toContainText("True turns: 1. The keeper’s sum: 1.");
   await plate.getByRole("button", { name: "there and back" }).click();
   await plate.getByRole("button", { name: "3 notes" }).click();
@@ -18,7 +21,7 @@ test("a hurried round is overlooked if the notes are too few", async ({ page }) 
 });
 
 test("the number of turns falls when the image passes through 0", async ({ page }) => {
-  await open(page, read("turns.zero-inside.dog-at-the-tree"));
+  await open(page, read("turns.zero-inside.five-rounds"));
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("Radius 1.50: the image turns 5 times around 0");
   await plate.getByRole("slider", { name: "The radius" }).focus();

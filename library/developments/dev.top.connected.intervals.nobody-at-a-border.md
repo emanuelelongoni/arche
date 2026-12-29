@@ -54,7 +54,7 @@ Let $T$ consist of all numbers $t$ from $1$ to $2$ such that *everything* from $
 But $2$ was to be red. It cannot be done.
 
 :::recall guess
-This was your guess.
+If your guess was that somewhere a last blue number must be followed by a first red one, look again. No number is followed by another one. What decides is the place $s$ at which the blue numbers pile up, and that a real number lives there.
 :::
 
 :::pause

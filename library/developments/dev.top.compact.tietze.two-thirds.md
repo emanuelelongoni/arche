@@ -95,7 +95,7 @@ A space with a distance is compact if and only if every continuous real function
 :::
 
 :::recall guess
-This was your guess about the plane.
+The answer is yes, whatever the function does. If you thought of $\frac1x$ as an example of what can go wrong, look at its domain: the point $0$ is missing, so it is not a closed part of the line.
 :::
 
 ::drills targets-and-bounds

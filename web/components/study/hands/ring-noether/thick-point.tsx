@@ -12,7 +12,7 @@ const N = 210;
 /** A polynomial, an arrow that leaves the line x = 0 at the origin, and which of the three ideals contain the polynomial. */
 export default function ThickPoint() {
   const [f, set] = useState(START["xy + x²"]);
-  const [c, turn] = useState(1);
+  const [c, turn] = useState(-2);
   const has = membership(f, c);
   const names = Object.keys(START);
   const long = 120 / Math.hypot(1, c);

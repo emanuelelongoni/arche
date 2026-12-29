@@ -13,7 +13,7 @@ body: |-
 
   (c) $d(x,y)\le d(x,a)+d(a,y)$, the *triangle inequality*.
 
-  A set with a metric is a *metric space*. For $x\in X$ and a real number $r>0$ the *ball* $B(x,r)$ is the set of all $y\in X$ with $d(y,x)<r$. In the *metric topology* a set $U\subseteq X$ is open if for each $x\in U$ there is $r>0$ with $B(x,r)\subseteq U$. A metric space always carries this topology unless another one is named. Its balls are open. So every open set that contains $x$ contains a ball centred at $x$, and this ball is itself an open set that contains $x$.
+  A set with a metric is a *metric space*. For $x\in X$ and a real number $r>0$ the *ball* $B(x,r)$ is the set of all $y\in X$ with $d(y,x)<r$. In the *metric topology* a set $U\subseteq X$ is open if for each $x\in U$ there is $r>0$ with $B(x,r)\subseteq U$. A metric space always carries this topology unless another one is named. Its balls are open: if $y\in B(x,r)$, then $B(y,r-d(y,x))\subseteq B(x,r)$ by the triangle inequality. So every open set that contains $x$ contains a ball centred at $x$, and this ball is itself an open set that contains $x$.
 source:
   path: library/evidence/countable-base.md
   original: true

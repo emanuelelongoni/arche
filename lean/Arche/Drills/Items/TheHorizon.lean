@@ -138,7 +138,7 @@ theorem missing_zero : closure {x : ℝ | x ≠ 0} \ {x | x ≠ 0} = {0} := by
 /-- Drill `dev.ana.near.completion.the-horizon/how-many-are-added`. The completion adds `0` points to the
 whole numbers (with or without the negative ones), `2` to the numbers `0 < x < 1`, `1` to
 `1, ½, ⅓, …`, and `1` to the numbers `x ≠ 0`. A sequence of whole numbers that settles stands still from
-some place on. On the line the three other sets lack exactly `0` and `1`, `0`, and `0`. In every completion
+some place on. The limits on the line that are not in the three other sets are exactly `0` and `1`, `0`, and `0`. In every completion
 of the numbers `x ≠ 0` there is one new point to which all sequences lead that go to `0` on the line, such
 as `1, ½, ⅓, …` from the right and `-1, -½, -⅓, …` from the left. -/
 theorem how_many_are_added.{u} :
@@ -383,7 +383,7 @@ theorem CanBeContinued.value {f : ℝ → ℝ} (h : CanBeContinued f) :
   have h2 := (cF 0 (left_mem_Icc.2 zero_le_one)).tendsto.comp h1
   simpa only [Function.comp_def, fun n => hF _ (hu n)] using h2
 
-/-- The places `1/(2π(n+1) + c)`, at which `sin(1/x) = sin c`. -/
+/-- The places `1/(2π(n+1) + c)`, at which `sin(1/x) = sin c`, used for `c ≥ -2`. -/
 noncomputable def way (c : ℝ) (n : ℕ) : ℝ := 1 / (c + (n + 1 : ℕ) * (2 * Real.pi))
 
 theorem way_spec {c : ℝ} (hc : -2 ≤ c) :

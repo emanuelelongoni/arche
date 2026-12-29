@@ -16,22 +16,22 @@ const COUNT = 60;
 function Say({ rule, first }: { rule: number; first: number[] }) {
   const r = RULES[rule];
   const odd = first.some((v, i) => Math.abs(v - r.f(i + 1)) > 1e-9);
-  const early = odd ? " What you did with the first six changes nothing: only the lamps far away decide." : "";
+  const early = odd ? " What you did with the first six changes nothing here: whether there is a limit, and which one, only the lamps far away decide." : "";
   if (r.limit !== null)
     return (
       <>
         <p className="big">The horizon must be {r.limit ? "bright" : "dark"}.</p>
         <p>
-          {r.f(7) === r.limit ? `All lamps from the seventh on are ${r.limit ? "bright" : "dark"}.` : "The light of the lamps tends to 0."} With this value the function is continuous on the whole road, horizon included.{early}
+          {r.f(7) === r.limit ? `All lamps from the seventh on are ${r.limit ? "bright" : "dark"}.` : "The light of the lamps tends to 0."} With this value the function is continuous at every lamp and at the horizon.{early}
         </p>
       </>
     );
   const why = [
     "",
-    <>Lamp <i>n</i> and lamp <i>n</i> + 1 come as close to each other as you like, and one is bright and the other dark. So no δ serves for all lamps.</>,
-    "Most lamps are dark. But however near the horizon you look, there is a bright one, and right beside it a dark one.",
+    <>Lamp <i>n</i> and lamp <i>n</i> + 1 come as close to each other as you like, and from the seventh lamp on one is bright and the other dark. So for ε = 1 no δ serves for all lamps.</>,
+    "From the seventh lamp on only every tenth is bright. But however near the horizon you look, there is a bright one, and right beside it a dark one.",
     "",
-    <>Neighbours differ less and less. But lamp <i>n</i> and lamp 2<i>n</i> come close to each other too, and whenever <i>n</i> is a power of 2, one of them is bright and the other dark.</>,
+    <>The difference between neighbours goes to 0. But lamp <i>n</i> and lamp 2<i>n</i> come as close to each other as you like too, and when <i>n</i> is 8, 16, 32 or a later power of 2, one of them is bright and the other dark.</>,
   ][rule];
   return (
     <>

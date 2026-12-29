@@ -6,6 +6,8 @@ export interface Rule {
   /** The limit, or null. */
   limit: number | null;
 }
+// The slow wave: neighbours differ by at most π log2(1 + 1/n)/2, which goes to 0. From n to 2n the angle grows by π, so the light v
+// becomes 1 - v, and at the powers of 2 it is 1 and 0 in turn, while the distance of the lamps n and 2n is 1/(2n).
 export const RULES: Rule[] = [
   { name: "all bright", f: () => 1, limit: 1 },
   { name: "bright and dark in turn", f: (n) => n % 2, limit: null },
@@ -23,12 +25,13 @@ export interface Walk {
   /** 1 / the lamp in the limit: 0 for the horizon, null if the walk does not settle. */
   goal: (k: number) => number | null;
 }
+// In these three 1 divided by the nth lamp is at most 1/n, so all of them go to the horizon.
 export const WALKS: Walk[] = [
   { name: "1, 2, 3, 4, …", at: (n) => n, goal: () => 0 },
   { name: "2, 4, 6, 8, …", at: (n) => 2 * n, goal: () => 0 },
   { name: "1, 4, 9, 16, …", at: (n) => n * n, goal: () => 0 },
 ];
-/** Stay at lamp k; go to and fro between 1 and k. */
+/** Stay at lamp k; go to and fro between 1 and k. For k > 1 every tail of the second has two terms at the distance 1 - 1/k. */
 export const stay = (k: number): Walk => ({ name: `stay at ${k}`, at: () => k, goal: () => 1 / k });
 export const fro = (k: number): Walk => ({ name: `1, ${k}, 1, ${k}, …`, at: (n) => (n % 2 ? 1 : k), goal: () => (k === 1 ? 1 : null) });
 export const all = (k: number) => [...WALKS, stay(k), fro(k)];

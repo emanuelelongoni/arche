@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { dec } from "../numbers";
+import { some } from "../numbers";
 import { all } from "./lamps";
 import "./near.css";
 
@@ -19,7 +19,7 @@ export default function Wishes() {
   const walks = all(k);
   const [a, b] = [walks[i], walks[j]];
   const [p, q] = [a.goal(k), b.goal(k)];
-  const apart = (n: number) => dec(Math.abs(1 / a.at(n) - 1 / b.at(n)), 3);
+  const apart = (n: number) => some(Math.abs(1 / a.at(n) - 1 / b.at(n)));
   const y = 112;
   const dots = (at: (n: number) => number) => Array.from({ length: 30 }, (_, n) => X(1 / at(n + 1)));
   const none = p === null || q === null;
@@ -62,7 +62,7 @@ export default function Wishes() {
         </p>
         <p>
           The distance between their <i>n</i>th lamps is {apart(1)} for <i>n</i> = 1, {apart(10)} for <i>n</i> = 10 and {apart(1000)} for <i>n</i> = 1000.{" "}
-          {none ? "A walk that goes to and fro for ever has no place to arrive at." : p === q ? (p ? `This point is no new one. It is lamp ${k}.` : "So the two sequences count as one new point.") : "This is how far the horizon is from the lamp."}
+          {none ? `The walk to and fro comes to lamp 1 and to lamp ${k} again and again, and these two always have the same distance. So its terms do not come close to each other.` : p === q ? (p ? `This point is no new one. It is lamp ${k}.` : "In both walks 1 divided by the lamp goes to 0, so both go to the horizon. The two sequences count as one new point.") : `This is how far the horizon is from lamp ${k}.`}
         </p>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Choose, Grip, Scrub, kept } from "../kit";
-import { clamp, dec } from "../numbers";
+import { about, clamp, some } from "../numbers";
 import { area, evening, lastArea, lastGap, light, peak, type Ramp } from "./ramps";
 import "./near.css";
 
@@ -19,10 +19,6 @@ const X = (m: number) => L + ((m + 30) / 60) * (R - L);
 const Y = (v: number) => LOW - v * (LOW - HIGH);
 const line = ({ s, t }: Ramp) => `M${X(-30)} ${Y(0)}H${X(s)}${s === t ? "M" : "L"}${X(t)} ${Y(1)}H${X(30)}`;
 const when = (m: number) => (m === 0 ? "at eight" : `${Math.abs(m)} ${Math.abs(m) === 1 ? "minute" : "minutes"} ${m < 0 ? "before" : "after"} eight`);
-/** Says whether the number is rounded. */
-const about = (v: number, places: number) => (Math.abs(v * 10 ** places - Math.round(v * 10 ** places)) < 1e-9 ? "" : "about ") + dec(v, places);
-/** Never says 0 for something that is not. */
-const some = (v: number) => (v > 0 && v < 0.0005 ? "less than 0.001" : about(v, 3));
 
 /** A curve for the last evening, proposed by the reader, measured with the area between the curves or with the largest gap. */
 export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {

@@ -23,7 +23,7 @@ noncomputable def eye : Space := !₂[0, 0, 1]
 /-- The point of the ground `s` ahead and `a` to the right. -/
 noncomputable def ground (a s : ℝ) : Space := !₂[a, s, 0]
 
-/-- Its image on the pane. -/
+/-- Its image on the pane, for `s ≥ 1`. (For `s = 0` there is none, and the formula means nothing.) -/
 noncomputable def image (a s : ℝ) : Space := !₂[a / s, 1, 1 - 1 / s]
 
 /-- The claim `m1`. -/
@@ -33,7 +33,7 @@ theorem certificate :
       (q ∈ segment ℝ eye (ground a s) ∧ q 1 = 1) ↔ q = image a s) ∧
     -- the image of the `n`th lamp is `1/n` below the height of the eye
     (∀ (a : ℝ) (n : ℕ), 1 ≤ n → eye 2 - image a n 2 = 1 / n) ∧
-    -- the distance of two images on the pane
+    -- the distance of two images on the pane (the formula holds for all `s` and `t`, and means this for `s, t ≥ 1`)
     (∀ a s t : ℝ, dist (image a s) (image a t) = √(a ^ 2 + 1) * |1 / s - 1 / t|) ∧
     -- straight ahead it is the difference of the depths
     (∀ s t : ℝ, dist (image 0 s) (image 0 t) = |1 / s - 1 / t|) := by

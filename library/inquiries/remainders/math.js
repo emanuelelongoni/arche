@@ -53,7 +53,7 @@ export const check = (d) => d.reduce((s, x, i) => s + (10 - i) * x, 0);
 export const digit = (x) => (x === 10 ? "X" : `${x}`);
 export const bookWords = (d) => {
   const s = check(d), same = d.every((x, i) => x === good[i]);
-  return `The sum is $${s} = 11 \\cdot ${Math.floor(s / 11)}${s % 11 ? ` + ${s % 11}` : ""}$. ${s % 11 ? "The clock notices that something is wrong." : same ? "This number is in order." : "The clock notices nothing, but this is not the number we began with."}`;
+  return `The sum is $${s} = 11 \\cdot ${Math.floor(s / 11)}${s % 11 ? ` + ${s % 11}` : ""}$. ${s % 11 ? "The clock notices that something is wrong." : same ? "This number is in order." : "The clock notices nothing, although this is not the number we began with."}`;
 };
 
 /** From y on the clock p^e to the clock p^(e+1), for the square a. The candidates and what is left of each. */
@@ -73,6 +73,36 @@ export const binom = (n, k) => {
   let r = 1n;
   for (let i = 1n; i <= BigInt(k); i++) r = (r * (BigInt(n) - i + 1n)) / i;
   return r;
+};
+/** All hits and near misses (3 or less) from x = from to x = to. */
+export const close = (k, from, to) => {
+  const hits = [], near = [];
+  for (let x = Math.max(from, least(k)); x <= to; x++) {
+    const [, d] = nextSquare(x ** 3 + k);
+    if (d === 0) hits.push(x);
+    else if (Math.abs(d) <= 3) near.push(x);
+  }
+  return { hits, near };
+};
+export const closeWords = (seen, hits, near) => `Up to $x = ${seen}$. ${hits.length ? `Hits: $${hits.map(sign).join(", ")}$.` : "No hit."}${near.length ? ` Misses by $3$ or less: $${near.map(sign).join(", ")}$.` : ""}`;
+
+/** For a list of points on the clock p: how many choices of j points have the sum (0,0), for all j. */
+export const choices = (P, p) => {
+  let T = new Map([["0,0,0", 1]]);
+  for (const [a, b] of P) {
+    const U = new Map(T);
+    for (const [key, c] of T) {
+      const [n, u, v] = key.split(",").map(Number), to = [n + 1, (u + a) % p, (v + b) % p].join();
+      U.set(to, (U.get(to) ?? 0) + c);
+    }
+    T = U;
+  }
+  return Array.from({ length: P.length + 1 }, (_, j) => T.get(`${j},0,0`) ?? 0);
+};
+export const tallyWords = (P) => {
+  if (P.length < 9) return `${P.length} of nine points.`;
+  const c = choices(P, 3), a = 1 - c[3] + c[6] - c[9], b = c[2] - c[5] + c[8], d = 3 - 2 * c[2] - 2 * c[3] + c[5] + c[6];
+  return `$1 - [3] + [6] - [9] = ${a}$, $[2] - [5] + [8] = ${b}$, $3 - 2[2] - 2[3] + [5] + [6] = ${d}$. All three are multiples of $3$.`;
 };
 export const countWords = (n) => `There ${n === 1 ? "is $1$ solution" : `are $${n}$ solutions`}.`;
 

@@ -1,6 +1,6 @@
 # Notes on "What a clock can know"
 
-Written by Opus 5.6, 29 and 30 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 29 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 
@@ -44,10 +44,10 @@ The others have no atom and are listed in `mathematics.yaml`.
 
 ## On trust
 
-In the main line, each with a link or said openly: Euler's criterion, Hasse's bound, that there are more than $37\,000\,000\,000$ primes below $10^{12}$ (there are $37\,607\,912\,018$), the theorem of Minkowski and Hasse, and Selmer's theorem. None of them is used in the proof of a law of the text except Euler's criterion. The last two problems of "Still open" report results that are not proved here: that nineteen points in space are enough for three, and that the solutions of $y^2 = x^3 + k$ in whole numbers can be found for each $k$.
+In the main line, each with a link or said openly: Euler's criterion, Hasse's bound, that there are more than $37\,000\,000\,000$ primes below $10^{12}$ (there are $37\,607\,912\,018$), Legendre's theorem on $ax^2 + by^2 + cz^2 = 0$, and Selmer's theorem. None of them is used in the proof of a law of the text except Euler's criterion. The last two problems of "Still open" report results that are not proved here: that nineteen points in space are enough for three, and that the solutions of $y^2 = x^3 + k$ in whole numbers can be found for each $k$.
 
 ## Checked, and not
 
 `check.mjs` tests every number of the text and the sentences of the pieces: no square $11$ more than a cube up to $x = 100\,000$; every clock below $200$ for every $k$; the count, its remainder and Hasse's bound for all primes below $80$; the family $M^3 - N^2$ for small $M$ and $N$; the congruences of Reiher's proof on random lists for $p = 3$ and $p = 5$; that nine points on the clock $3$ never avoid three; every single mistake in the book number.
 
-Not checked: the proofs, by anybody but the writer and one reader of the same model.
+An Opus 5.6 subagent that had not written the page rederived every law, task and answer and compared the page with `diophantine`, `fixed-points` and the seven readings. Its findings were worked in: the opening with two equations, the order of the chapters, the step to $+16$, the sign in the proof for $11$, the table of counts for nine points. No other reader has seen the proofs.

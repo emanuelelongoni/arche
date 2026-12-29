@@ -8,31 +8,30 @@ const ring = (m, r, c = 250) => Array.from({ length: m }, (_, i) => [c + r * Mat
 
 export const pieces = {
   hunt(box) {
-    let k = 11, x = 3, best = null, seen = X.least(k) - 1, going = 0;
+    let k = 11, x = 3, begun = false, hits = [], near = [], seen = X.least(k) - 1, going = 0;
     const says = line(), far = line();
     const show = () => say(says, X.huntWords(k, x));
-    const stop = () => going++;
-    const tell = () => say(far, best ? `The machine has gone up to $${seen}$. ${best[1] === 0 ? `It found a square at $x = ${X.sign(best[0])}$.` : `Nearest so far: $x = ${X.sign(best[0])}$, where ${Math.abs(best[1]) === 1 ? "only $1$ is" : `$${Math.abs(best[1])}$ are`} missing.`}` : "The machine has not begun.");
+    const tell = () => say(far, begun ? X.closeWords(seen, hits, near) : "The machine has not begun.");
+    const clear = () => (going++, (begun = false), (hits = []), (near = []), (seen = X.least(k) - 1), tell());
     const move = (d) => () => ((x += d), show());
     const run = async (to) => {
+      if (to < seen) clear();
       const me = ++going;
+      begun = true;
       while (seen < to) {
-        const end = Math.min(to, seen + Math.max(10, Math.ceil(seen / 12)));
-        while (seen < end) {
-          seen++;
-          const [, d] = X.nextSquare(seen ** 3 + k);
-          if (!best || Math.abs(d) < Math.abs(best[1]) || (d === 0 && best[1] === 0)) best = [seen, d];
-        }
+        const end = Math.min(to, seen + Math.max(10, Math.ceil(seen / 12))), c = X.close(k, seen + 1, end);
+        hits.push(...c.hits);
+        near.push(...c.near);
+        seen = end;
         tell();
         await new Promise((r) => setTimeout(r, 60));
         if (me !== going || !box.isConnected) return;
       }
     };
-    const which = choice([[11, "$x^3 + 11$"], [17, "$x^3 + 17$"]], k, (v) => {
-      stop();
-      (k = v), (best = null), (seen = X.least(k) - 1);
+    const which = choice([[17, "$x^3 + 17$"], [11, "$x^3 + 11$"]], k, (v) => {
+      k = v;
+      clear();
       show();
-      tell();
     });
     box.append(which, says, buttons([["$x - 10$", move(-10)], ["$x - 1$", move(-1)], ["$x + 1$", move(1)], ["$x + 10$", move(10)]]), far, buttons([["Let it go to $1000$", () => run(1000)], ["Let it go to $100\\,000$", () => run(100000)]]));
     show();
@@ -72,8 +71,9 @@ export const pieces = {
     });
     const act = (f) => () => {
       if (pick < 0) return says.replaceChildren("First press one of the digits.");
-      f();
+      const word = f();
       draw();
+      if (typeof word === "string") says.replaceChildren(word);
     };
     const draw = () => {
       cells.forEach((b, i) => {
@@ -85,9 +85,10 @@ export const pieces = {
       say(says, X.bookWords(d));
     };
     box.append(row, buttons([
-      ["One more", act(() => (d[pick] = (d[pick] + 1) % 10))],
+      ["One more", act(() => (d[pick] = (d[pick] + 1) % (pick === 9 ? 11 : 10)))],
       ["Exchange with the next", act(() => {
         const j = pick < 9 ? pick + 1 : pick - 1;
+        if (d[9] === 10 && (pick === 9 || j === 9)) return "X stands only at the end, so this exchange cannot happen by a slip of the pen.";
         [d[pick], d[j]] = [d[j], d[pick]];
         pick = j;
       })],
@@ -150,7 +151,7 @@ export const pieces = {
     const load = () => {
       kinds.replaceChildren(...Array.from({ length: p }, (_, i) => {
         const b = el(`<button type="button" aria-label="k = ${i}">${i}</button>`);
-        b.addEventListener("click", () => ((k = i), draw()));
+        b.addEventListener("click", () => ((k = i), (shown = false), draw()));
         return b;
       }));
       draw();
@@ -162,7 +163,7 @@ export const pieces = {
 
   divisors(box) {
     let a = 1, n = 0, seen = new Set();
-    const ps = X.primes(100), says = line(), grid = el('<div class="found"></div>');
+    const ps = X.primes(100), says = line(), grid = el('<div class="lights"></div>');
     const cells = ps.map((p) => {
       const c = el(`<span>${p}</span>`);
       grid.append(c);
@@ -222,17 +223,49 @@ export const pieces = {
         S("polygon", { points: T.map(([x, y]) => `${at(x)},${at(y)}`).join(" "), class: "tri" }, over);
         S("circle", { cx: c[0], cy: c[1], r: 27, class: "centre" }, over);
       }
-      say(says, X.planeWords(P));
+      say(says, `${X.planeWords(P)}${hit ? " Take one back to go on." : ""}`);
     };
     side.append(says, buttons([["Take back", () => (P.pop(), draw())], ["Empty the board", () => ((P = []), draw())]]));
     box.append(side);
     draw();
   },
 
+  tally(box) {
+    const all = Array.from({ length: 9 }, (_, i) => [i % 3, 2 - Math.floor(i / 3)]), first = [2, 0, 1, 0, 2, 0, 2, 0, 2];
+    let m = [...first];
+    const board = el('<div class="nine"></div>'), side = el('<div class="side"></div>'), says = line(), sizes = el('<div class="sizes"></div>');
+    const cells = all.map(([a, b], i) => {
+      const cell = el(`<div><small>(${a}, ${b})</small></div>`), less = el('<button type="button">−</button>'), n = el("<b></b>"), more = el('<button type="button">+</button>');
+      less.setAttribute("aria-label", `One less at (${a}, ${b})`);
+      more.setAttribute("aria-label", `One more at (${a}, ${b})`);
+      less.addEventListener("click", () => {
+        if (m[i]) m[i]--;
+        draw();
+      });
+      more.addEventListener("click", () => {
+        if (m.reduce((s, v) => s + v) >= 9) return says.replaceChildren("There are nine already. Take one away first.");
+        m[i]++;
+        draw();
+      });
+      cell.append(less, n, more);
+      board.append(cell);
+      return n;
+    });
+    const draw = () => {
+      cells.forEach((n, i) => (n.textContent = m[i]));
+      const P = all.flatMap((a, i) => Array(m[i]).fill(a)), c = P.length === 9 ? X.choices(P, 3) : null;
+      sizes.replaceChildren(...[2, 3, 5, 6, 8, 9].map((j) => el(`<span><span>${inline(`$[${j}]$`)}</span><b>${c ? c[j] : "?"}</b></span>`)));
+      say(says, X.tallyWords(P));
+    };
+    side.append(sizes, says, buttons([["Begin again", () => ((m = [...first]), draw())], ["All in one place", () => ((m = [0, 0, 0, 0, 9, 0, 0, 0, 0]), draw())]]));
+    box.append(board, side);
+    draw();
+  },
+
   cole(box) {
     const ps = X.primes(59);
     let n = 0;
-    const says = line(), row = el('<div class="found"></div>');
+    const says = line(), row = el('<div class="lights"></div>');
     const cells = ps.map((p) => {
       const c = el(`<span>${p}</span>`);
       row.append(c);

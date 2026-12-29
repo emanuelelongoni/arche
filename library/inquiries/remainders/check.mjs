@@ -20,6 +20,9 @@ const N = (p, k) => X.points(p, k).length;
   assert.deepEqual(hits, [-2, -1, 2, 4, 8, 43, 52, 5234]);
   assert(Math.abs(1 / Math.sqrt(1e5) - 0.003) < 2e-4);
   for (let x = -40; x < 40; x++) for (const k of [11, 17, -5]) assert(!/NaN|undefined/.test(X.huntWords(k, x)));
+  assert.deepEqual(X.close(11, -9, 100000), { hits: [], near: [-2, -1, 0, 1, 2, 3, 6, 13, 40, 46] });
+  assert.equal(47 ** 2, 2209);
+  assert.deepEqual(X.close(17, -9, 100000).hits, hits);
 }
 // 2028
 for (const [n, s, m] of [[2, 2, 9], [3, 2, 9], [5, 3, 11], [4, 11, 16], [6, 4, 7]]) assert(!X.sums(n, s, m).has(2028 % m));
@@ -48,8 +51,8 @@ for (const p of X.primes(60)) for (const n of [2, 3, 4, 5, 6]) if ((p - 1) % n =
   assert.equal(mod(1 * 1 + 3 * 6 - (1 * 6 + 3 * 1), 10), 0);
 }
 // the table, and every clock for every k
-const table = { 2: [0, 1], 3: [1, 0], 4: [1, 0], 5: [0, 1], 6: [1, 0], 7: [0, 2], 8: [1, 2], 9: [2, 1], 10: [0, 1], 11: [0, 0], 12: [1, 0], 13: [1, 5], 1000: [5, 56] };
-for (const m in table) assert.equal(mod(table[m][1] ** 2 - table[m][0] ** 3 - 11, +m), 0, m);
+for (const [m, x, y] of [[7, 0, 2], [9, 2, 1], [13, 1, 5]]) assert.equal(mod(y * y - x ** 3 - 11, m), 0);
+for (let m = 2; m < 14; m++) assert([0, 1, 2].some((x) => range(m).some((y) => mod(y * y - x ** 3 - 11, m) === 0)));
 for (let m = 1; m < 200; m++) {
   const S = new Set(range(m).map((y) => (y * y) % m)), C = [...new Set(range(m).map((x) => (((x * x) % m) * x) % m))];
   for (const k of range(m)) assert(C.some((c) => S.has((c + k) % m)));
@@ -66,6 +69,8 @@ for (const [a, p] of [[11, 5], [11, 7], [12, 13], [2, 7]]) {
 }
 // sums of powers
 for (const p of [3, 5, 7, 11, 13]) for (let j = 1; j < 30; j++) assert.equal(range(p).reduce((s, x) => (s + X.powmod(x, j, p)) % p, 0), j % (p - 1) ? 0 : p - 1);
+// for p = 13 the remainder and the size leave two numbers
+assert(mod(-15 * 16, 13) === 7 && [7, 20].every((n) => Math.abs(n - 13) < 2 * Math.sqrt(13)));
 // the count, its remainder, six classes
 for (const p of X.primes(80).slice(2)) for (const k of range(p)) {
   const n = N(p, k);
@@ -126,6 +131,13 @@ for (const p of [7, 13]) for (const k of range(p)) for (let c = 1; c < p; c++) a
     }
     return (j) => T.get(`${j},0,0`) ?? 0n;
   };
+  assert.equal(X.choices(range(9).map(() => [0, 0]), 3)[3], 84);
+  for (let round = 0; round < 500; round++) {
+    const P = range(9).map(() => [rnd(3), rnd(3)]), f = tally(P, 3), c = X.choices(P, 3);
+    for (const j of range(10)) assert.equal(BigInt(c[j]), f(j));
+    const w = X.tallyWords(P).match(/= (-?\d+)\$/g).map((s) => parseInt(s.slice(2)));
+    assert(w.length === 3 && w.every((n) => n % 3 === 0));
+  }
   for (const p of [3, 5]) for (let round = 0; round < 40; round++) {
     const P = range(4 * p - 3).map(() => [rnd(p), rnd(p)]), z = (n) => assert.equal(((n % BigInt(p)) + BigInt(p)) % BigInt(p), 0n);
     const f = tally(P, p);

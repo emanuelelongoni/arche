@@ -1,0 +1,18 @@
+id: ana.grid.fast-fall
+kind: statement
+cluster: ana-grid
+status: draft
+title: Smooth in the complex direction, exact on few points
+gist: If a periodic function can be continued into a strip of the complex plane, each further pair of points on the grid
+  multiplies the bound for the error by a fixed number less than one.
+body: |-
+  Let $a>0$, let $f$ be holomorphic in the strip $|\operatorname{Im}z|<a$ with $|f(z)|\le M$ and $f(z+2\pi)=f(z)$ there. Then the Fourier coefficients of $f$ on the real line satisfy $|c_j|\le Me^{-a|j|}$. For $N=2n+1$ points let $F$ be as in [[ana.grid.aliasing]]. For all real $x$
+  $$|f(x)-F(x)|\le\frac{4M}{e^a-1}\,e^{-an}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.aliasing
+  capability: apply
+  reason: Bound the error by the coefficients beyond n.

@@ -1,0 +1,75 @@
+id: ana.pieces.layer.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: A recursion with a negative number
+gist: On equal pieces the condition is a recursion of the second order. One of its two powers is one, and the other
+  becomes negative if the pieces are too long.
+body: |-
+  *The idea*
+
+  Subtract the simple part $x$. What remains solves an equation without a right side, in truth and on the grid.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The given function is $0$ at both ends. For $w=e^{x/\varepsilon}$ we have $-\varepsilon w''+w'=0$, and $x$ gives $1$. The solution is unique, since the homogeneous equation has only the solutions $\alpha+\beta e^{x/\varepsilon}$, and one that is $0$ at $0$ and $1$ is $0$.
+
+  *Step 2.* With $U_j=u_V(jh)$ the condition on $u_V$ says
+  $$-\frac\varepsilon h(U_{j+1}-2U_j+U_{j-1})+\frac12(U_{j+1}-U_{j-1})=h\qquad(0<j<m).$$
+  Take for $v$ the function that is $1$ at $jh$ and $0$ at all other multiples of $h$. Its slope is $\pm\frac1h$ on the two pieces beside $jh$, and its integral over each of them is $\frac h2$. These functions form a basis of $V$.
+
+  *Step 3.* Part (b) holds. $U_j=jh$ satisfies the equations of the second step. The rest $d_j=jh-U_j$ satisfies them with $0$ on the right side, and $d_0=0$, $d_m=1$. Put $d_j=z^j$ with $z\ne0$ and divide by $z^{j-1}$. This gives $(z-1)\bigl(\frac12(z+1)-\frac\varepsilon h(z-1)\bigr)=0$, so $z=1$ or $z=q$. For $h\ne2\varepsilon$ we have $q\ne0$, $|q|>1$ and $q^m\ne1$. So $d_j=\frac{q^j-1}{q^m-1}$ satisfies everything. For $h=2\varepsilon$ the equations are $d_j-d_{j-1}=0$ for $0<j<m$, so $d_j=0$ for $j<m$. The solution is unique, because $\int(\varepsilon v'^2+v'v)=\varepsilon\int v'^2$ for $v\in V$.
+
+  *Step 4.* Part (c) holds. We have $d_j-d_{j-1}=q^{j-1}\frac{q-1}{q^m-1}$. For $h>2\varepsilon$ the number $q$ is negative. For $h<2\varepsilon$ it is greater than $1$.
+
+  *Step 5.* Part (d) holds. For $v\in H^1_0(0,1)$ we have $\int v'v=0$, so $a(v,v)=\varepsilon\|v'\|^2$. As $|v(x)|\le\int_0^1|v'|\le\|v'\|$, also $\|v\|\le\|v'\|$, and $|a(v,w)|\le\varepsilon\|v'\|\|w'\|+\|v'\|\|w\|\le(1+\varepsilon)\|v'\|\|w'\|$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.layer
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The true solution
+- id: s2
+  output: |-
+    With $U_j=u_V(jh)$ the condition on $u_V$ says
+    $$-\frac\varepsilon h(U_{j+1}-2U_j+U_{j-1})+\frac12(U_{j+1}-U_{j-1})=h\qquad(0<j<m).$$
+    Take for $v$ the function that is $1$ at $jh$ and $0$ at all other multiples of $h$.
+  title: The equations on the grid
+- id: s3
+  output: Part (b) holds.
+  title: Their solution
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The sign
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: The two constants
+hypotheses:
+- hypothesis: $\varepsilon>0$
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: All pieces have the same length
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Layer.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Layer.certificate
+  scope: All four parts. Solves the classical ODE using an integrating factor, evaluates affine test integrals in
+    local coordinates, derives both grid regimes and signs, and proves the form bounds on absolutely continuous
+    zero-trace representatives with L2 derivatives.

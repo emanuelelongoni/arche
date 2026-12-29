@@ -1,0 +1,24 @@
+id: ana.pieces.question
+kind: statement
+cluster: ana-pieces
+status: draft
+title: What one question costs
+gist: 'The error in the answer to one question is a product of two errors: one from the problem, and one from the function
+  that asks the question.'
+body: |-
+  Let $H$, $a$, $f$, $u$, $V$, $u_V$ and $0<c\le C$ be as in [[ana.pieces.galerkin]], and let $\ell:H\to\mathbb R$ be linear and continuous. There is exactly one $z\in H$ with $a(v,z)=\ell(v)$ for all $v\in H$.
+
+  (a) For each $w\in V$
+  $$\ell(u)-\ell(u_V)=a(u-u_V,\,z-w),\qquad\text{so}\qquad|\ell(u)-\ell(u_V)|\le C\,\|u-u_V\|\,\|z-w\|.$$
+
+  (b) If $z\in V$, then $\ell(u_V)=\ell(u)$.
+
+  (c) If $a$ is symmetric, then $f(u)-f(u_V)=\|u-u_V\|_a^2$. So $f(u_V)\le f(u)$, with equality only for $u_V=u$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pieces.cea
+  capability: read
+  reason: Know that the error is perpendicular to V.

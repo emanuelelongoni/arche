@@ -1,0 +1,54 @@
+id: x.ana.grid.hot-point.solution
+kind: solution
+cluster: ana-grid
+status: draft
+title: Below zero after one step
+gist: The new value at the hot place is two divided by a root, less one.
+body: |-
+  *The answer*
+
+  (b) $q=\frac{1+s-\sqrt{1+2s}}s$ and $C=\frac1{\sqrt{1+2s}}$. (c) Exactly for $s>\frac32$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $D$ for the map $v_j\mapsto v_{j+1}-2v_j+v_{j-1}$. The equation is $(1-\frac s2D)w=(1+\frac s2D)v$. With $(1-\frac s2D)y=v$ we get $(1-\frac s2D)(2y-v)=2v-v+\frac s2Dv=(1+\frac s2D)v$.
+
+  A bounded solution is unique in each case. The difference $d$ of two solutions satisfies $\frac s2(d_{j+1}+d_{j-1})=(1+s)d_j$. So $d_j=\alpha q^j+\beta q^{-j}$, where $q$ and $\frac1q$ are the zeros of $\frac s2z^2-(1+s)z+\frac s2$. One of them is greater than $1$ and the other lies between $0$ and $1$. If $d$ is bounded for $j\to\infty$ and for $j\to-\infty$, then $\alpha=\beta=0$.
+
+  *Step 2.* Part (b) holds. For $j\ne0$ the equation says that $q$ is a zero of $\frac s2z^2-(1+s)z+\frac s2$. The one below $1$ is $\frac{1+s-\sqrt{(1+s)^2-s^2}}s$. For $j=0$ we need $C\,(1+s-sq)=1$, and $1+s-sq=\sqrt{1+2s}$.
+
+  *Step 3.* Part (c) holds. By the first two steps $w_0=\frac2{\sqrt{1+2s}}-1$. This is negative if and only if $1+2s>4$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.grid.hot-point
+requires:
+- atom: ana.grid.heat-implicit
+  capability: read
+  reason: The implicit step, here with half the step size.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Twice the implicit half step
+- id: s2
+  output: Part (b) holds.
+  title: The shape
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The sign
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation4/Hot.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation4.Hot.certificate
+  scope: Both bounded solutions exist uniquely, with the geometric half-step and w = 2y − v. The origin goes negative
+    exactly for s > 3/2. Uniqueness by contraction.

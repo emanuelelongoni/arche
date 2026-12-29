@@ -1,0 +1,21 @@
+id: ana.grid.reach
+kind: statement
+cluster: ana-grid
+status: draft
+title: A grid must hear as far as the truth
+gist: If the place from which the true value comes lies outside the stretch that the calculated value uses, no refinement
+  helps.
+body: |-
+  (Courant, Friedrichs, Lewy) Let $c$ be a real number. The function $u(x,t)=f(x-ct)$ is the solution of $u_t+cu_x=0$ with the start $f$. Let $p,q\ge0$ be integers and $\lambda>0$. For each $h>0$ let a step of the length $k=\lambda h$ be given by
+  $$(S_hv)(x)=\sum_{m=-p}^{q}a_m(h)\,v(x-mh)$$
+  with real numbers $a_m(h)$, and let $r=c\lambda=\frac{ck}h$.
+
+  (a) For $t=nk$ the calculated value $(S_h^nf)(x)$ depends only on the values of $f$ in the interval
+  $$\Bigl[x-\tfrac q\lambda t,\ x+\tfrac p\lambda t\Bigr].$$
+
+  (b) Suppose that there are $x$ and $t>0$ such that the calculated values $(S_h^nf)(x)$ with $h=\frac t{n\lambda}$ converge to $f(x-ct)$ for $n\to\infty$, for every infinitely differentiable $f$ that is $0$ outside a bounded interval. Then $-p\le r\le q$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []

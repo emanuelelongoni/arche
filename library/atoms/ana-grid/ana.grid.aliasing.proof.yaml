@@ -1,0 +1,80 @@
+id: ana.grid.aliasing.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: Add up what the grid confuses
+gist: Put the series of the function into the finite sum. Each wave beyond the border appears as one inside.
+body: |-
+  *The idea*
+
+  At the grid points $e^{\mathrm i(j+mN)x_l}=e^{\mathrm ijx_l}$, since $Nx_l$ is a multiple of $2\pi$.
+
+  *The argument*
+
+  *Step 1.* For all $x$ we have $f(x)=\sum_jc_je^{\mathrm ijx}$. The series converges uniformly to a continuous function with the same coefficients as $f$, so it is $f$ by [[ana.fourier.unique]].
+
+  *Step 2.* Part (a) holds. The mean $\frac1N\sum_le^{\mathrm i(i'-j)x_l}$ is $1$ if $N$ divides $i'-j$, and $0$ otherwise, because then it is a finite geometric series over all powers of a root of unity other than $1$. Put the series for $f(x_l)$ into $\gamma_j$ and exchange the finite sum with the series. The terms with $i'=j+mN$ remain.
+
+  *Step 3.* Part (b) holds. $\sum_{|j|\le n}\gamma_je^{\mathrm ijx_l}=\sum_{l'}f(x_{l'})\frac1N\sum_{|j|\le n}e^{\mathrm ij(x_l-x_{l'})}$, and the inner mean is $1$ for $l'=l$ and $0$ otherwise. So the $N$ numbers $\gamma_j$ give the values $f(x_l)$. The linear map from $N$ coefficients to $N$ values is therefore onto, hence injective.
+
+  *Step 4.* Part (c) holds. By (a)
+  $$f(x)-F(x)=\sum_{|j|>n}c_je^{\mathrm ijx}-\sum_{|j|\le n}\ \sum_{m\ne0}c_{j+mN}\,e^{\mathrm ijx}.$$
+  Each frequency beyond $n$ is $j+mN$ for exactly one $j$ with $|j|\le n$ and one $m\ne0$. So both sums are at most $\sum_{|j|>n}|c_j|$.
+
+  *Step 5.* Part (d) holds. The series may be differentiated term by term, since the series of the derivatives converges uniformly. In the difference $f'-F'$ the coefficient $c_i$ with $|i|>n$ occurs once with the factor $\mathrm ii$ and once with the factor $\mathrm ij$, where $|j|\le n<|i|$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.aliasing
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: A continuous function is determined by its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $x$ we have $f(x)=\sum_jc_je^{\mathrm ijx}$.
+  title: The function is its series
+- id: s2
+  output: Part (a) holds.
+  title: Frequencies that agree on the grid
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The values fix the coefficients
+- id: s4
+  output: Part (c) holds.
+  title: The error
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (d) holds.
+  title: The derivative
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The coefficients have a finite sum of absolute values
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: N is odd
+  used_in:
+  - s3
+  - s4
+- hypothesis: The sum with the factor |j| is finite, for (d)
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation1/Aliasing.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation1.Aliasing.certificate
+  scope: All four parts including continuous derivative. Uses Fourier reconstruction and finite orthogonality to
+    recover coefficients directly, regrouping by centered residues.

@@ -1,0 +1,88 @@
+id: ana.grid.lax.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: Errors that travel, and starts that add up
+gist: If the steps do not enlarge, the errors of all steps only add up. If they do, the principle of uniform boundedness
+  finds one start for which the results explode.
+body: |-
+  *The idea*
+
+  An error made in one step is carried along by all later steps. If those cannot enlarge it beyond a fixed factor, one only has to add. For the converse, suppose that the steps enlarge more and more. Each start might still escape, each for its own reason. The principle of uniform boundedness says that not all of them can.
+
+  *The argument*
+
+  *Step 1.* The number $M=\sup_{0\le t\le T}\|E(t)\|$ is finite. For each $x$ the function $t\mapsto\|E(t)x\|$ is continuous on $[0,T]$ and so bounded. By [[ana.fourier.uniform-boundedness]] the norms $\|E(t)\|$ are bounded together.
+
+  *Step 2.* Let the scheme be stable and consistent, with $K$, $k_1$ and $D$ as in the definitions. For $x\in D$ the errors tend to $0$. Let $\omega(k)=\frac1k\sup_t\|S_kE(t)x-E(k)E(t)x\|$. For $nk\le T$ and $0<k\le k_1$ we have
+  $$S_k^nx-E(nk)x=\sum_{j=0}^{n-1}S_k^{\,n-1-j}\bigl(S_k-E(k)\bigr)E(jk)x,$$
+  since neighbouring terms of the sum cancel. Each term has at most the norm $K\,k\,\omega(k)$. So the error is at most $nk\,K\,\omega(k)\le TK\,\omega(k)$, and $\omega(k)\to0$.
+
+  *Step 3.* Then the errors tend to $0$ for each $x\in X$. Let $\varepsilon>0$ and choose $y\in D$ with $\|x-y\|\le\varepsilon$. For $nk\le T$ and $0<k\le k_1$
+  $$\|S_k^nx-E(nk)x\|\le\|S_k^n(x-y)\|+\|S_k^ny-E(nk)y\|+\|E(nk)(y-x)\|\le(K+M)\varepsilon+\|S_k^ny-E(nk)y\|.$$
+  By the second step the last term is less than $\varepsilon$ for all small $k$ and all $n$ with $nk\le T$.
+
+  *Step 4.* A convergent scheme is stable. Suppose that it is not. Then for each $i\ge1$ there are $k_i\le\frac1i$ and $n_i$ with $n_ik_i\le T$ and $\|S_{k_i}^{n_i}\|>i$. Let $x\in X$. By convergence $\|S_{k_i}^{n_i}x\|\le\|E(n_ik_i)x\|+1\le M\|x\|+1$ for all large $i$. So the maps $S_{k_i}^{n_i}$ are bounded at each single $x$. By [[ana.fourier.uniform-boundedness]] their norms are bounded, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The second step shows more: for $x\in D$ the error is at most $TK\,\omega(k)$. If one step is wrong by at most a constant times $k^{p+1}$ along the solution, the result is wrong by at most a constant times $k^p$.
+
+  Completeness of $X$ is used in the steps 1 and 4, through the principle of uniform boundedness.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.lax
+requires:
+- atom: ana.grid.scheme
+  capability: apply
+  reason: Use the three definitions.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Get one bound for all maps from bounds at each vector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $M=\sup_{0\le t\le T}\|E(t)\|$ is finite.
+  title: The true motions are bounded together
+- id: s2
+  output: Let the scheme be stable and consistent, with $K$, $k_1$ and $D$ as in the definitions.
+  title: Good starts
+- id: s3
+  output: Then the errors tend to $0$ for each $x\in X$.
+  title: All starts
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A convergent scheme is stable.
+  title: Convergence forces stability
+  after:
+  - s1
+hypotheses:
+- hypothesis: The scheme is consistent
+  used_in:
+  - s2
+- hypothesis: The scheme is stable, in one direction
+  used_in:
+  - s2
+  - s3
+- hypothesis: The scheme is convergent, in the other direction
+  used_in:
+  - s4
+- hypothesis: X is complete
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation1/Lax.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation1.Lax.certificate
+  scope: Full equivalence and necessity without consistency. Uses uniform epsilon-delta limits and arbitrary extensions
+    of the operator families outside their intervals.

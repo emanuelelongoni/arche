@@ -1,0 +1,58 @@
+id: ana.pieces.triangle.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: Along each side the error stands still once
+gist: Along a side the error is zero at both ends, so its slope in this direction vanishes somewhere. Two sides
+  that meet under a good angle control every direction.
+body: |-
+  *The idea*
+
+  Look at the error only along the sides. This is a question about functions of one variable.
+
+  *The argument*
+
+  *Step 1.* Let $e=u-\ell$, and let $a$ be the unit vector along one of the two sides that enclose $\gamma$. Then $|\partial_ae(x)|\le Mh$ for all $x\in T$. Along this side $e$ is $0$ at both ends. By Rolle's theorem $\partial_ae(z)=0$ at a point $z$ of the side. Since the second derivative of $\ell$ is zero, $|\partial_ae(x)-\partial_ae(z)|\le M|x-z|\le Mh$ along the segment from $z$ to $x$, which lies in $T$.
+
+  *Step 2.* Part (b) holds. Let $a$ and $b$ be the unit vectors along the two sides, with the angle $\gamma$ between them. Let $a^*$ and $b^*$ be the vectors with $a^*\cdot a=b^*\cdot b=1$ and $a^*\cdot b=b^*\cdot a=0$. They have the length $\frac1{\sin\gamma}$, and every vector $g$ is $(g\cdot a)a^*+(g\cdot b)b^*$. For $g=\nabla e(x)$ both coefficients are at most $Mh$ by the first step.
+
+  *Step 3.* Part (a) holds. On a side of the length $L$ we have $|e|\le\frac M8L^2$ by [[ana.approx.interpolation]]. Let $x\in T$ be different from the first corner. The line from this corner through $x$ meets the opposite side at a point $y$, where $|e(y)|\le\frac M8h^2$. On the segment from the corner to $y$ compare $e$ with the chord of its two end values. The difference is at most $\frac M8h^2$ again, and the chord is at most $\frac M8h^2$ in absolute value. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.triangle
+requires:
+- atom: ana.approx.interpolation
+  capability: apply
+  reason: The error of a chord.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $e=u-\ell$, and let $a$ be the unit vector along one of the two sides that enclose $\gamma$.
+  title: One direction
+- id: s2
+  output: Part (b) holds.
+  title: Two directions give all
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The height
+hypotheses:
+- hypothesis: The bound M for the second derivative
+  used_in:
+  - s1
+  - s3
+- hypothesis: The angle γ lies between 0 and 180 degrees
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Triangle.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Triangle.correctedEstimate
+  scope: Both pointwise estimates on the closed triangle by Rolle and the chord error bound, with the plane represented
+    by complex numbers.

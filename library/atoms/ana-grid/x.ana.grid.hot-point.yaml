@@ -1,0 +1,26 @@
+id: x.ana.grid.hot-point
+kind: problem
+cluster: ana-grid
+status: draft
+title: One hot point and a very exact rule
+gist: A rule that takes the average of the old and the new exchange with the neighbours can turn heat into cold.
+body: |-
+  Let $s>0$. All places are integers $j$, and at the beginning $v_0=1$ and $v_j=0$ for $j\ne0$. One step of the rule of Crank and Nicolson gives the bounded numbers $w_j$ with
+  $$\begin{aligned}&w_j-\tfrac s2(w_{j+1}-2w_j+w_{j-1})\\&\qquad=v_j+\tfrac s2(v_{j+1}-2v_j+v_{j-1}).\end{aligned}$$
+
+  (a) Show that $w=2y-v$, where $y$ is the bounded solution of $y_j-\frac s2(y_{j+1}-2y_j+y_{j-1})=v_j$.
+
+  (b) Find $y$. Try $y_j=Cq^{|j|}$ with $0<q<1$.
+
+  (c) For which $s$ is $w_0<0$?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []
+exercises:
+- atom: ana.grid.heat-implicit
+  capability: apply
+cue: hinted
+difficulty:
+- length

@@ -1,0 +1,18 @@
+id: ana.grid.false-reach
+kind: refuted-claim
+cluster: ana-grid
+status: draft
+title: Hearing far enough is enough
+gist: If the calculated value uses the start on both sides of the true place, one may hope that it converges.
+body: |-
+  Let $r$ be fixed with $0<r\le1$, and let $u(x,t)=f(x-t)$. Use the rule
+  $$(Sv)(x)=v(x)-\frac r2\bigl(v(x+h)-v(x-h)\bigr)$$
+  with steps of the length $k=rh$ in time. The true place $x-t$ always lies in the interval that the calculated value uses. So for every infinitely differentiable function $f$ with period $2\pi$ and for $h=\frac{2\pi}N$ the largest error $|(S^nf)(x)-f(x-nk)|$, over all $x$ and all $n$ with $nk\le2\pi$, tends to $0$ for $N\to\infty$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.reach
+  capability: read
+  reason: Know why the interval must contain the place.

@@ -1,0 +1,57 @@
+id: ana.grid.waves-test.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: One number for each wave
+gist: In the coordinates of the pure waves the rule is diagonal. A power stays bounded exactly if the factor exceeds
+  one by no more than a multiple of the step.
+body: |-
+  *The idea*
+
+  A shift only multiplies a pure wave by a number, and the rule is a sum of shifts.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $e_j(x-mh)=e^{-\mathrm imjh}e_j(x)$, which gives the first claim. If $v$ has the coefficients $c_j$, then $S^nv$ has the coefficients $g(jh)^nc_j$, since a shift by $mh$ multiplies the coefficient $c_j$ by $e^{-\mathrm imjh}$. The equation of [[ana.fourier.parseval]] extends from the continuous functions to all of $L^2$, since they are dense there and each coefficient depends continuously on the function. By this equation $\|S^nv\|^2=\sum_j|g(jh)|^{2n}|c_j|^2$. This is at most $\sup_j|g(jh)|^{2n}\,\|v\|^2$, and $v=e_j$ gives each single factor.
+
+  *Step 2.* The condition suffices. If $|g_k(jh)|\le1+Ck$ for all $j$, then for $nk\le T$ by (a) $\|S_k^n\|\le(1+Ck)^n\le e^{Cnk}\le e^{CT}$.
+
+  *Step 3.* It is necessary. Let $\|S_k^n\|\le K$ for $0<k\le k_1$ and $nk\le T$. We may take $K\ge1$ and $k_1\le T$. Let $n$ be the greatest whole number with $nk\le T$. Then $n\ge1$ and $n>\frac Tk-1$, so $n\ge\frac T{2k}$. By (a) $|g_k(jh)|\le K^{1/n}\le K^{2k/T}$ for each $j$. The function $s\mapsto K^{2s}$ is convex on $[0,1]$, so $K^{2k/T}\le1+\frac kT(K^2-1)$. So $C=\frac{K^2-1}T$ will do. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.waves-test
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Compute the norm of a function from its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rule in the coordinates of the waves
+- id: s2
+  output: The condition suffices.
+  title: A little more than one is allowed
+  after:
+  - s1
+- id: s3
+  output: It is necessary.
+  title: No more is allowed
+  after:
+  - s1
+hypotheses:
+- hypothesis: The rule has the same numbers at every place
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation2/Test.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation2.Test.certificate
+  scope: Full normalized L² on the circle of length 2π, with functions identified almost everywhere. Proves the
+    stencil, eigenwaves, least upper bound for every operator power and both stability implications by Parseval,
+    the floor estimate and convexity.

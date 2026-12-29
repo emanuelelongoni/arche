@@ -1,0 +1,28 @@
+id: x.ana.grid.string
+kind: problem
+cluster: ana-grid
+status: draft
+title: A string on squared paper
+gist: There is one step for which a grid gives the exact motion of a string.
+body: |-
+  For the string $u_{tt}=c^2u_{xx}$ with $c>0$ one calculates with $r=\frac{ck}h$ and
+  $$\begin{aligned}v^{n+1}_j&=2v^n_j-v^{n-1}_j\\&\quad+r^2\bigl(v^n_{j+1}-2v^n_j+v^n_{j-1}\bigr).\end{aligned}$$
+
+  (a) Let $r=1$ and let $u$ be of the form $u(x,t)=F(x-ct)+G(x+ct)$. Show that the true values $u(jh,nk)$ satisfy the rule exactly.
+
+  (b) Let the first row $v^1_j$ be calculated in some way from the values of the start at the places $j-1$, $j$ and $j+1$. Why can the rule with a fixed $r>1$ not be right in the limit for all smooth starts without speed?
+
+  (c) Try $v^n_j=z^ne^{\mathrm ij\theta}$ with $z\in\mathbb C$. Show that for $0<r\le1$ both possible $z$ have the absolute value $1$, for each real $\theta$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []
+exercises:
+- atom: ana.grid.reach
+  capability: apply
+- atom: ana.grid.waves-test
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

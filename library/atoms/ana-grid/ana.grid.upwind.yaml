@@ -1,0 +1,22 @@
+id: ana.grid.upwind
+kind: statement
+cluster: ana-grid
+status: draft
+title: Reading between two points
+gist: The value to be calculated is read off between two neighbours on the side from which the news comes. This averages
+  if the step is short enough, and exaggerates if it is too long.
+body: |-
+  Let $c$ be a real number, $h,k>0$ and $r=\frac{ck}h$. For $v:\mathbb R\to\mathbb R$ let
+  $$(Sv)(x)=(1-r)\,v(x)+r\,v(x-h).$$
+
+  (a) Let $0\le r\le1$. If $m\le v\le M$ everywhere, then $m\le Sv\le M$. For $r=1$ the step is exact: $(Sv)(x)=v(x-ck)$.
+
+  (b) Let $0\le r\le1$, and let $f$ be twice differentiable with $|f''|\le M$. Then for all $x$ and all $n\ge0$, with $t=nk$,
+  $$|(S^nf)(x)-f(x-ct)|\le\frac M2\,(1-r)\,h\,ct.$$
+
+  (c) Let $r<0$ or $r>1$. For $f(x)=\cos\frac{\pi x}h$ we have $S^nf=(1-2r)^nf$, and $|1-2r|>1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []

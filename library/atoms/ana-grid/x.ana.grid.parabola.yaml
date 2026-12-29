@@ -1,0 +1,27 @@
+id: x.ana.grid.parabola
+kind: problem
+cluster: ana-grid
+status: draft
+title: A parabola instead of a chord
+gist: Three neighbours give a better guess for a moving shape than two. Find out what it costs.
+body: |-
+  A shape moves to the right with the speed $1$, so $u(x,t)=f(x-t)$. Let $k=rh$ with $0<r\le1$.
+
+  (a) Put a parabola through the values $v(x-h)$, $v(x)$, $v(x+h)$ and read its value at $x-rh$. Which rule comes out?
+
+  (b) By which number is a wave multiplied whose phase changes by $\theta$ from one grid point to the next? Show that its absolute value is at most $1$.
+
+  (c) Let the shape be a front: $v=1$ for $x\le0$ and $v=0$ for $x>0$. Calculate one step at the place $0$ for $r=\frac12$. What do you see, and why could no choice of weights that is exact for parabolas avoid it?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires: []
+exercises:
+- atom: ana.grid.no-order
+  capability: apply
+- atom: ana.grid.waves-test
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -1,0 +1,29 @@
+id: ana.grid.aliasing
+kind: statement
+cluster: ana-grid
+status: draft
+title: Two waves with the same values
+gist: On a grid with N points two waves agree if their frequencies differ by a multiple of N. So the waves that the grid
+  cannot tell apart are added, and nothing else goes wrong.
+body: |-
+  Let $f:\mathbb R\to\mathbb C$ be continuous with period $2\pi$ and with Fourier coefficients $c_j$ for which $\sum_{j\in\mathbb Z}|c_j|<\infty$. Let $N=2n+1$ be odd, $x_l=\frac{2\pi l}N$ and
+  $$\gamma_j=\frac1N\sum_{l=0}^{N-1}f(x_l)\,e^{-\mathrm ijx_l}\qquad(j\in\mathbb Z).$$
+
+  (a) $\gamma_j=\sum_{m\in\mathbb Z}c_{j+mN}$ for each $j$.
+
+  (b) $F(x)=\sum_{|j|\le n}\gamma_je^{\mathrm ijx}$ is the only sum of this kind, with frequencies from $-n$ to $n$, that has the value $f(x_l)$ at each $x_l$.
+
+  (c) $|f(x)-F(x)|\le2\sum_{|j|>n}|c_j|$ for all $x$.
+
+  (d) If $\sum_j|j||c_j|<\infty$, then $f$ has a continuous derivative, and $|f'(x)-F'(x)|\le2\sum_{|j|>n}|j||c_j|$ for all $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know Fourier coefficients.
+- atom: ana.finfourier.transform
+  capability: read
+  reason: The numbers γ are a finite Fourier transform.

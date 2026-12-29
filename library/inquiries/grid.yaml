@@ -1,0 +1,59 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: front-that-stands
+  title: A front that stands still
+  question: |-
+    Until now every news travelled with the same speed. Now let the height itself be the speed: high places run faster than low ones. For a function $u(t, x)$ this law can be written in two ways,
+    $$u_t + u\,u_x = 0 \qquad\text{and}\qquad u_t + \bigl(\tfrac12u^2\bigr)_x = 0 .$$
+
+    1. Show that the two laws say the same if $u$ has continuous derivatives.
+    2. Make a rule from each of them. Let $u_j^n \ge 0$, let $\lambda$ be the time step divided by the distance of two places, and look only to the left:
+    $$u_j^{n+1} = u_j^n - \lambda\,u_j^n\,(u_j^n - u_{j-1}^n),$$
+    $$u_j^{n+1} = u_j^n - \tfrac\lambda2\bigl((u_j^n)^2 - (u_{j-1}^n)^2\bigr) .$$
+    Start with $1$ at all places $j \le 0$ and $0$ at all places $j > 0$. Calculate a few steps with $\lambda = \frac12$. What do the two rules say?
+    3. For the second rule the sum of $u_j^{n+1} - u_j^n$ over all places can be calculated without knowing the heights. Do it. How fast does the front move, whatever its shape is?
+    4. Both rules have an error that goes to zero for smooth $u$. Why does this not decide between them here?
+    5. Which other start has the same two values far to the left and far to the right, and no front that stands still under the first rule? Does the first rule give the right speed for it?
+  good:
+    - "In part 3 the sum is finite in each step, and it is said why."
+    - "Part 4 names the place where the derivatives in part 1 were needed."
+    - "Part 5 keeps apart what was calculated and what is proved."
+  note: |-
+    Two checks. With $\lambda = \frac12$ the first rule changes nothing at all. The second one gives $\frac14$ at the place $1$ after one step, and $\frac{31}{64}$ there and $\frac1{64}$ at the place $2$ after two steps. In both steps the sum has grown by $\frac14$.
+  why: |-
+    *A law about an amount must be calculated as a law about an amount.* Where a function jumps, two ways of writing the same law are no longer the same. The second rule only moves amounts from one place to the next one, and so it cannot lose the front. Peter Lax and Burton Wendroff made this into a theorem in 1960.
+- id: crowd-in-a-corridor
+  title: A crowd in a corridor
+  question: |-
+    The rule $u_j^{n+1} = \frac12\bigl(u_{j-1}^n + u_{j+1}^n\bigr)$ for a rod can be read in another way. A person stands in a corridor with the places $0, 1, \dots, m$. In each step they toss a coin and go one place to the left or to the right. At the two ends there are doors, and who reaches a door is gone.
+
+    1. Let $f(j)$ be given for the places inside, and let $f$ be $0$ at the doors. Show that $u_j^n$ is the mean value of $f$ at the place where a person who began at $j$ is after $n$ steps.
+    2. Conclude, without any calculation, that the numbers $u^n$ never leave the interval from the least to the greatest of the numbers $0$ and $f(j)$.
+    3. Which walk belongs to the rule $u_j^{n+1} = u_j^n + r\,(u_{j-1}^n - 2u_j^n + u_{j+1}^n)$? For which $r$ is there one?
+    4. Let the start be $u_j^0 = 1$ inside. What does $u_j^n$ mean now? How long does a person who begins at $j$ stay in the corridor on the average?
+    5. Toss coins for a hundred people, by hand or with a computer. How near do you come to the numbers of the rule? When would you rather toss than calculate? Think of a corridor with ten dimensions.
+  good:
+    - "Part 1 is proved by looking at the first step of the walk, not at the last one, or it is said why both work."
+    - "In part 4 the mean time satisfies an equation with neighbours, and the solution is checked at the doors."
+    - "Part 5 says how the error of the tossing depends on the number of people."
+  note: |-
+    Two checks. For $m = 4$ the numbers inside are $1, 1, 1$, then $\frac12, 1, \frac12$, then $\frac12, \frac12, \frac12$. A person who begins in the middle of this corridor stays there for $4$ steps on the average.
+  why: |-
+    *Heat is what a crowd does when nobody has a plan.* The condition $r \le \frac12$, which looked like a matter of calculation, says that no probability may be negative. The two ways of seeing the rule help each other: one calculates with the grid what happens to a crowd, and with a crowd what a grid cannot hold.
+- id: chance-that-must-not-leak
+  title: Chance that must not leak
+  question: |-
+    In quantum mechanics a particle on a line is described by complex numbers $u(t, x)$, and $|u|^2$ says how probable it is to find it near $x$. Without forces the law is $u_t = i\,u_{xx}$, which looks like heat with an $i$ in it. Put the wave $u_j^n = g^n e^{i\theta j}$ into three rules, with $r$ the time step divided by the square of the distance of two places: the new slope in time is taken from the old picture, from the new picture, or from the mean of both.
+
+    1. Calculate the three factors $g(\theta)$.
+    2. Show that the first rule makes nearly all waves grow, however small $r > 0$ is. Is it useless for a fixed time, if the time step is made small fast enough?
+    3. What does the second rule do to the total probability $\sum_j|u_j|^2$? What does the third one do?
+    4. On a wheel with $m$ places the third rule is a matrix $U = (1 - iA)^{-1}(1 + iA)$ with a real symmetric $A$. Show that $U$ keeps all lengths, without calculating a single wave.
+    5. The third rule keeps the sizes of all waves exactly. Does it keep their speeds? Draw the angle of $g(\theta)$ and compare it with the true one.
+  good:
+    - "Part 2 says for which $\\theta$ the size of $g$ is $1$."
+    - "Part 4 shows that $1 - iA$ can be inverted."
+    - "Part 5 ends with a sentence about what goes wrong although nothing leaks."
+  note: |-
+    Two checks. With $s = 4r\sin^2\frac\theta2$ the factors are $1 - is$, $\frac1{1 + is}$ and $\frac{1 - \frac i2s}{1 + \frac i2s}$. For the shortest wave, $\theta = \pi$, and $r = \frac12$ their sizes are $\sqrt5$, $\frac1{\sqrt5}$ and $1$.
+  why: |-
+    *A calculation should keep what the law keeps.* The map from $A$ to $U$ is Cayley's: it turns real numbers into points on a circle, and symmetric matrices into motions that keep lengths. A rule that is built in this way cannot lose probability, not even by a long calculation with large steps.

@@ -1,0 +1,25 @@
+id: ana.pieces.galerkin
+kind: definition
+cluster: ana-pieces
+status: draft
+title: The calculated solution in a subspace
+gist: Instead of all test functions one uses only those of a small space, and one looks for the solution in the same space.
+body: |-
+  Let $H$ be a real Hilbert space, $a:H\times H\to\mathbb R$ bilinear, and $f:H\to\mathbb R$ linear and continuous. Let $0<c\le C$ be such that $|a(v,w)|\le C\|v\|\|w\|$ and $a(v,v)\ge c\|v\|^2$ for all $v,w\in H$. Let $u\in H$ be the element with
+  $$a(u,v)=f(v)\qquad\text{for all }v\in H,$$
+  which exists and is unique by [[ana.hilbert.lax-milgram]].
+
+  Let $V\subseteq H$ be a subspace of finite dimension. The *Galerkin solution* in $V$ is the element $u_V\in V$ with
+  $$a(u_V,v)=f(v)\qquad\text{for all }v\in V.$$
+
+  In a basis $\varphi_1,\dots,\varphi_m$ of $V$ let $u_V=\sum_jU_j\varphi_j$. Then the condition is the system of linear equations $\sum_ja(\varphi_j,\varphi_i)U_j=f(\varphi_i)$ for $i=1,\dots,m$.
+
+  If $a$ is symmetric, $\|v\|_a=\sqrt{a(v,v)}$ is called the *energy norm*. It comes from the inner product $a$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.lax-milgram
+  capability: read
+  reason: Know that the solution in the whole space exists.

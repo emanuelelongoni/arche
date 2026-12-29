@@ -1,0 +1,96 @@
+id: ana.pieces.mesh.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: One reference triangle for all
+gist: A function with mean zero along one side is controlled by its slopes. On other triangles the same inequality
+  holds, because both sides of it are stretched in the same way.
+body: |-
+  *The idea*
+
+  By [[ana.pieces.cea]] nothing in $V$ is nearer to $u$ than $u_V$, in the norm $\|\nabla v\|$. So it suffices to find one good function in $V$. Take the one with the values of $u$ at all corners. As in [[ana.pieces.triangle]], its error is looked at along the sides. The slope of the error along a side now has mean zero there, and this takes the place of the point where it vanishes.
+
+  *The argument*
+
+  *Step 1.* Let $\hat T$ be the triangle of all $(s,t)$ with $s,t\ge0$ and $s+t\le1$, and let $w$ be continuously differentiable on $\hat T$ with $\int_0^1w(s,0)\,ds=0$. Then $\|w\|^2\le20\,\|\nabla w\|^2$ in $L^2(\hat T)$. For $z\in\hat T$ we have $w(z)=\int_0^1\bigl(w(z)-w(r,0)\bigr)dr$, so $\|w\|^2\le\int_{\hat T}\int_0^1|w(z)-w(r,0)|^2\,dr\,dz$. Let $z_\varrho=(1-\varrho)z+\varrho\,(r,0)$ for $0\le\varrho\le1$. The way from $z$ to $(r,0)$ has at most the length $\sqrt2$. So by the inequality of Cauchy and Schwarz with the weight $(1-\varrho)^{1/2}$
+  $$|w(z)-w(r,0)|^2\le2\int_0^1\frac{d\varrho}{\sqrt{1-\varrho}}\int_0^1\sqrt{1-\varrho}\,|\nabla w(z_\varrho)|^2d\varrho=4\int_0^1\sqrt{1-\varrho}\,|\nabla w(z_\varrho)|^2d\varrho.$$
+  Integrate over $z=(s,t)$ and $r$. For $\varrho\le\frac12$ and fixed $r$ the map $z\mapsto z_\varrho$ multiplies areas by $(1-\varrho)^2\ge\frac14$, so the integral over $z$ is at most $4\|\nabla w\|^2$. For $\varrho>\frac12$ and fixed $s$ the map $(r,t)\mapsto z_\varrho=((1-\varrho)s+\varrho r,(1-\varrho)t)$ multiplies areas by $\varrho(1-\varrho)\ge\frac{1-\varrho}2$, so the integral over $r$ and $t$ is at most $\frac2{1-\varrho}\|\nabla w\|^2$. Together
+  $$\|w\|^2\le4\Bigl(\int_0^{1/2}4\,d\varrho+\int_{1/2}^1\frac{2\,d\varrho}{\sqrt{1-\varrho}}\Bigr)\|\nabla w\|^2=4\,(2+2\sqrt2)\,\|\nabla w\|^2\le20\,\|\nabla w\|^2.$$
+
+  *Step 2.* Let $T$ be a triangle with the sides $\alpha a$ and $\beta b$ at one corner, where $a,b$ are unit vectors and $0<\alpha,\beta\le h$. Let $w$ be continuously differentiable on $T$, with mean zero along one of these two sides. Then $\|w\|^2\le20h^2\bigl(\|\partial_aw\|^2+\|\partial_bw\|^2\bigr)$ in $L^2(T)$. Put $\hat w(s,t)=w(p+s\alpha a+t\beta b)$, where $p$ is the corner. Then $\partial_s\hat w$ is $\alpha\,\partial_aw$ and $\partial_t\hat w$ is $\beta\,\partial_bw$. In the first step, or in the same statement with $s$ and $t$ exchanged, all integrals over $\hat T$ are integrals over $T$ divided by the same number.
+
+  *Step 3.* Let $\gamma$ be the angle between $a$ and $b$. For $u$ twice continuously differentiable on a neighbourhood of $T$, and $\ell$ as in [[ana.pieces.triangle]], $\|\nabla(u-\ell)\|_{L^2(T)}\le\frac{13h}{\sin\gamma}\|D^2u\|_{L^2(T)}$. Let $e=u-\ell$. The function $w=\partial_ae$ has mean zero along the side in the direction of $a$, since $e$ is $0$ at both ends. Its derivatives are $\partial_a\partial_au$ and $\partial_b\partial_au$, and each is at most $|D^2u|$. So $\|\partial_ae\|\le\sqrt{40}\,h\,\|D^2u\|$ by the second step, and the same holds for $\partial_be$. As in [[ana.pieces.triangle]], $|\nabla e|\le\frac1{\sin\gamma}(|\partial_ae|+|\partial_be|)$, and $2\sqrt{40}<13$.
+
+  *Step 4.* The inequality of the third step holds on each triangle $T$ for the function $u$ of the theorem. Choose the origin inside $T$. For $0<\varrho<1$ the function $u(\varrho x)$ is defined on a neighbourhood of $T$. It becomes infinitely differentiable near $T$ if one takes averages over a small disc around each point, with a smooth weight that is not negative, has the integral $1$ and is $0$ near the edge of the disc. For each $\varrho$ choose the disc so small that this changes the function on $T$, and its first and second derivatives in $L^2(T)$, by at most $1-\varrho$. As $\varrho\to1$, these functions converge to $u$ uniformly on $T$, and their first and second derivatives converge in $L^2(T)$ to those of $u$. Their values at the corners converge, so the functions $\ell$ converge too.
+
+  *Step 5.* The theorem holds. Let $w$ be the function that has on each triangle the values of $u$ at its corners. It is continuous, because it is straight along each common side. The border consists of sides of triangles, and at their ends $u$ is $0$. So $w$ is $0$ on the border. Hence $w\in V$. Each function in $V$, continued by $0$ outside $\Omega$, is continuous and straight on finitely many pieces of every segment, with slopes that are at most the greatest slope on a triangle. So it satisfies a Lipschitz condition and is $0$ on the border, and therefore it lies in $H^1_0(\Omega)$. By [[ana.pieces.cea]], for the symmetric form $\int\nabla v\cdot\nabla w$, we have $\|\nabla(u-u_V)\|\le\|\nabla(u-w)\|$. Choose in each triangle the angle with the sine at least $\sigma$ and add the squares of the third step over all triangles. $\blacksquare$
+
+  *Remarks*
+
+  If $\Omega$ is convex, the assumptions on $u$ hold for each $f\in L^2(\Omega)$, and $\|D^2u\|\le\|f\|$. This is a theorem of its own, which is not proved here (P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, 1985). At a corner of $\Omega$ whose inner angle is greater than $180$ degrees the second derivatives need not be square integrable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.mesh
+requires:
+- atom: ana.pieces.cea
+  capability: apply
+  reason: Nothing in the space is nearer in the norm of the slopes.
+- atom: ana.pieces.triangle
+  capability: read
+  reason: The same idea with bounds at each point.
+- atom: ana.sobolev.dirichlet
+  capability: read
+  reason: The weak solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\hat T$ be the triangle of all $(s,t)$ with $s,t\ge0$ and $s+t\le1$, and let $w$ be continuously
+    differentiable on $\hat T$ with $\int_0^1w(s,0)\,ds=0$.
+  title: The reference triangle
+- id: s2
+  output: Let $T$ be a triangle with the sides $\alpha a$ and $\beta b$ at one corner, where $a,b$ are unit vectors
+    and $0<\alpha,\beta\le h$.
+  title: Every triangle
+  after:
+  - s1
+- id: s3
+  output: Let $\gamma$ be the angle between $a$ and $b$.
+  title: The plane through three points
+  after:
+  - s2
+- id: s4
+  output: The inequality of the third step holds on each triangle $T$ for the function $u$ of the theorem.
+  title: Functions with weak derivatives
+  after:
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: All triangles together
+  after:
+  - s4
+hypotheses:
+- hypothesis: Each triangle has an angle whose sine is at least σ
+  used_in:
+  - s3
+  - s5
+- hypothesis: u has square integrable second derivatives
+  used_in:
+  - s3
+  - s4
+- hypothesis: Two triangles meet only in whole sides or corners
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Mesh.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Mesh.certificate
+  scope: Full gradient estimate for conforming finite triangulations with chosen angle, h any positive upper bound
+    on its incident lengths. Uses zero extensions for V, test closure for H¹₀, weak Hessian rows and smooth averages
+    on shrinking interior triangles. Reparametrizes the reference paths to prove 16 ≤ 20.

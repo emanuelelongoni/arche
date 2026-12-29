@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "What a rule does to a wave"
+  ask: >-
+    A rule that moves a sine wave correctly explodes after many steps. Where does the wave come from that grows?
+  say: >-
+    From the rounding, which leaves a trace of all waves. The rule multiplies each pure wave by a number, here by $1 - \mathrm ir\sin\theta$. For four
+    columns to a period and $r = \frac12$ this has the absolute value $1.118$, and $1.118^{200}$ is about five billion.
+- part: "All rules at once"
+  ask: >-
+    How does one see whether a rule that is the same everywhere is stable?
+  say: >-
+    By its factor $g(\theta)$ for each pure wave. For all waves $|g|$ must be at most $1 + Ck$, where $k$ is the length of a step. If the numbers in
+    the rule stay fixed, the curve of all $g(\theta)$ must not leave the unit circle.
+- part: "Two demands, and nothing else"
+  ask: >-
+    Why is it enough that one step is nearly right and that the steps enlarge nothing much?
+  say: >-
+    Exchange the true steps for the calculated ones one after the other. The error becomes a sum with one term for each step: the error of this step,
+    carried on by a power of the rule. With the bound $K$ for the powers the sum is at most $TK\omega$.
+- part: "A start that finds the fault"
+  ask: >-
+    Is an unstable rule harmless if one never rounds?
+  say: >-
+    No. There is always a start for which it fails without any rounding, by the principle of uniform boundedness. For single starts, such as one pure
+    sine wave, it can still converge.

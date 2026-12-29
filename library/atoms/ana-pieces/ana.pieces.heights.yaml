@@ -1,0 +1,21 @@
+id: ana.pieces.heights
+kind: statement
+cluster: ana-pieces
+status: draft
+title: Heights are better known than slopes
+gist: If every load gives a solution with square integrable second derivatives, the heights are wrong only by a multiple
+  of the square of the mesh width.
+body: |-
+  Let $\Omega$, the triangles, $h$, $\sigma$, $V$, $f$, $u$ and $u_V$ be as in [[ana.pieces.mesh]]. Suppose that there is a number $B$ such that for each $g\in L^2(\Omega)$ the weak solution $z$ of $-\Delta z=g$ is continuous on the closure of $\Omega$, is $0$ on the border, and has weak second derivatives with $\|D^2z\|_{L^2}\le B\,\|g\|_{L^2}$. Then
+  $$\|u-u_V\|_{L^2}\le\Bigl(13\,B\,\frac h\sigma\Bigr)^2\|f\|_{L^2}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pieces.mesh
+  capability: apply
+  reason: The error of the slopes.
+- atom: ana.pieces.question
+  capability: read
+  reason: A question costs a product of two errors.

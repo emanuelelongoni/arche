@@ -1,0 +1,26 @@
+id: ana.grid.waves-test
+kind: statement
+cluster: ana-grid
+status: draft
+title: A rule is tested by pure waves
+gist: A rule that is the same at every place only multiplies each pure wave by a number. These numbers decide whether the
+  rule is stable in the mean of squares.
+body: |-
+  (von Neumann) Let $X$ be the space of the complex functions with period $2\pi$ whose square is integrable over a period, with the norm $\|v\|^2=\frac1{2\pi}\int_0^{2\pi}|v|^2$. Let $h$ be a real number, and let $(Sv)(x)=\sum_ma_mv(x-mh)$ with finitely many complex numbers $a_m$. Let
+  $$g(\theta)=\sum_ma_me^{-\mathrm im\theta}.$$
+
+  (a) For each integer $j$ the function $e_j(x)=e^{\mathrm ijx}$ satisfies $Se_j=g(jh)\,e_j$. For each $n\ge0$ we have $\|S^n\|=\sup_{j\in\mathbb Z}|g(jh)|^n$.
+
+  (b) Let $T>0$. For each $k$ with $0<k\le T$ let a rule $S_k$ of this kind be given, with $h=h(k)$ and the function $g_k$. The scheme $(S_k)$ is stable on $[0,T]$ if and only if there are $C\ge0$ and $k_1>0$ such that
+  $$|g_k(jh(k))|\le1+Ck\qquad\text{for all }j\in\mathbb Z\text{ and }0<k\le k_1.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.scheme
+  capability: read
+  reason: Know when a scheme is stable.
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know that the coefficients give the norm.

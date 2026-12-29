@@ -303,7 +303,7 @@ theorem fieldsSix (P : Ideal (ZMod 6)) [hP : P.IsPrime] : IsField (Localization 
   · obtain ⟨e, -⟩ := (atThree P h).2.1
     exact e.toMulEquiv.isField (Field.toIsField (ZMod 3))
 
-/-- *What is true*: an element is `0` if it becomes `0` at every maximal ideal. -/
+/-- *What is true*: an element is `0` if it becomes `0` in the localization at every maximal ideal. -/
 theorem zeroLocally {R : Type*} [CommRing R] (x : R)
     (h : ∀ (P : Ideal R) [P.IsMaximal], mk x (1 : P.primeCompl) = 0) : x = 0 := by
   refine (Arche.Lessons.CommutativeRings.LocalZero.element R x).mpr fun P _ => ?_

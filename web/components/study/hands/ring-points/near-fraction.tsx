@@ -50,14 +50,14 @@ export default function NearFraction() {
         </p>
         <p>
           {!a ? (
-            `However often one divides 0 by ${p}, 0 is left.`
+            `0 = ${p}ᵏ · 0 for every k ≥ 0. So 0 is a multiple of every power of ${p}, and no k belongs to it.`
           ) : k < 0 ? (
             <>
-              In lowest terms {p} divides the denominator. So the number does not lie in the ring {ring}, and it has no value at {p}.
+              This equation holds in ℚ. In lowest terms {p} divides the denominator. So the number does not lie in the ring {ring}, and it has no value at {p}.
             </>
           ) : k > 0 ? (
             <>
-              It lies in the ring {ring} and is zero at {p}, {k === 1 ? "once" : k === 2 ? "twice" : `${k} times`}. It has no inverse there. What is left, {v}, has one.
+              It lies in the ring {ring} and is zero at {p}, {k === 1 ? "once" : k === 2 ? "twice" : `${k} times`}: it is a multiple of {p}<sup>{k}</sup> in the ring, and not of {p}<sup>{k + 1}</sup>. It has no inverse there. What is left, {v}, has one.
             </>
           ) : (
             <>

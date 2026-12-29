@@ -33,7 +33,9 @@ export default function InView() {
   const name = `(${minus(x)}, ${minus(y)})`;
   return (
     <>
-      <p>Pull the point. Or begin with</p>
+      <p>
+        Each of the polynomials Y, X − 1, Y − X² and X² + Y² − 2 has a curve, and its multiples form a prime ideal. Let <i>P</i> be the ideal of the polynomials that are zero at the point. Pull the point. Or begin with
+      </p>
       <Choose names={GIVEN.map((g) => `(${g.x}, ${g.y})`)} at={GIVEN.findIndex((g) => g.x === x && g.y === y)} on={(i) => set(GIVEN[i])} label="A point to begin with" />
       <div className="duo">
         <svg ref={svg} viewBox="0 0 560 400" className="art art--square near-plane" role="group" aria-label={`The point ${name}, two lines, a parabola and a circle`}>
@@ -60,11 +62,11 @@ export default function InView() {
           </p>
           <p>
             {seen.length
-              ? `${and(seen.map((s) => s.name))} ${seen.length > 1 ? "are" : "is"} zero at the point. So the multiples of ${seen.length > 1 ? "each" : "it"} form a prime ideal inside P.`
+              ? `${and(seen.map((s) => s.name))} ${seen.length > 1 ? "are" : "is"} zero at the point. So the prime ideal of its multiples lies in P${seen.length > 1 ? ", for each of them" : ""}.`
               : "Each of the four polynomials has a value other than 0 at the point."}
           </p>
           <p>
-            {`${and(out.map((s) => s.name))} may ${out.length > 1 ? "each " : ""}stand in a denominator here, for ${out.length > 1 ? "they are" : "it is"} not zero at the point.`} The ideal {"{0}"}, whose figure is the whole plane, stays in view everywhere.
+            {`${and(out.map((s) => s.name))} may ${out.length > 1 ? "each " : ""}stand in a denominator here, for ${out.length > 1 ? "they are" : "it is"} not zero at the point.`} The prime ideal {"{0}"}, whose figure is the whole plane, lies in every P, so it stays in view everywhere.
           </p>
         </div>
       </div>

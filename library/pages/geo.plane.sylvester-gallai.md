@@ -29,7 +29,7 @@ neighbours:
     items:
       - atom: comb.algebraic.lines
         name: At least as many lines as points
-        says: 'This is true in every plane, and even for clubs with any two people in exactly one common club.'
+        says: 'If the points do not all lie on one line, this is true in every plane. It is even true for clubs, if any two people are in exactly one common club and no club has everybody.'
   elsewhere:
     items:
       - name: Circles through exactly three points
@@ -69,7 +69,7 @@ Now the gardener is proud and wants more. *Whenever two trees are chosen, a thir
 
 There are $36$ pairs of trees, and each row of three takes three of them. The ten rows take $30$. Six pairs are left, and each of them has a line of its own. Perhaps one can move the trees, or plant more of them?
 
-It cannot be done, with nine trees or with nine thousand. Whatever the gardener does, some line has exactly two trees, unless all trees stand in a single row. *With nine trees one would need twelve rows of three, and [modulo three](/atom/geo.incidence.eg-nine-points) there are twelve. But a garden is not a small plane.*
+It cannot be done, with nine trees or with nine thousand. Whatever the gardener does, some line has exactly two trees, unless all trees stand in a single row. *With nine trees and no longer rows one would need twelve rows of three, and [modulo three](/atom/geo.incidence.eg-nine-points) there are twelve. But a garden is not a small plane.*
 
 :::pause
 The gardener has only seven trees. How many rows of three would be needed such that each pair is in a row? And how many rows can one really get?

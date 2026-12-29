@@ -13,7 +13,7 @@ Take the numbers from $1$ to $10$ and add any two of them, a number with itself 
 
 Take the powers $1, 2, 4, \dots, 512$ instead. Now there are only $19$ products, but $55$ sums.
 
-*Is there a set of ten numbers that has fewer than $45$ of each?*
+*Is there a set of ten numbers that has fewer than $42$ of each?*
 
 ::live geo-incidence/own-numbers
 
@@ -94,14 +94,14 @@ For ten numbers the bound says nothing that you did not know: $\frac{10^{5/4}}{1
 
 ## Where are the real numbers?
 
-The points and the lines make sense over every field. But [modulo a prime $q$ take all remainders][^all]. They have $q$ sums and $q$ products, as few as there are numbers. So the result is false there.
+The points and the lines make sense over every field. But [modulo a prime $q$ take all remainders][^all]. They have $q$ sums and $q$ products, as few as there are numbers. So for $q > 10\,000$ the result is false there, because then $q < \frac{q^{5/4}}{10}$.
 
 [^all]: Here the grid is the whole plane, with $q^2$ points, and it does contain $q(q - 1)$ lines with $q$ points each. Nothing is wrong with the lines.
 
 :::pause
 Which step of the proof fails for the remainders modulo $q$?
 +++
-Not the choice of the lines, and not the arithmetic at the end. It is the theorem on points and lines. Its proof *draws* the lines and counts crossings, and nobody can draw the plane modulo $q$.
+Not the choice of the lines, and not the arithmetic at the end. It is the theorem on points and lines. Its proof *draws* the lines and counts crossings, and nobody can draw the plane modulo $q$ for $q \ge 3$.
 :::
 
 So a statement about whole numbers, that adding and multiplying do not go together, was proved by looking at crossings in a drawing. It is not clear at all that this had to be so.

@@ -33,7 +33,7 @@ The mean of the $k_\ell$ is $\frac Im$. *The square of a mean is at most the mea
 
 $$\frac{I^2}{m} \le \sum_\ell k_\ell^2 \le n^2 + I .$$
 
-For large numbers the last $I$ hardly counts, and we get about $I \le n\sqrt m$. With $n$ points and $n$ lines this is $n^{3/2}$, instead of the $n^2$ that one might fear.
+If $n$ and $m$ are large and $m$ is much smaller than $n^2$, the last $I$ hardly counts, and we get about $I \le n\sqrt m$. With $n$ points and $n$ lines this is $n^{3/2}$, instead of the $n^2$ that one might fear.
 
 :::atom comb.incidence.lines | In every plane
 Let $P$ be a finite set of points and $\mathcal{L}$ a finite set of lines in the plane $F^2$ over a field $F$. Let $I$ be the number of pairs $(p, \ell)$ with $p \in P$, $\ell \in \mathcal{L}$ and $p \in \ell$. Then

@@ -23,7 +23,7 @@ neighbours:
     items:
       - atom: x.geo.incidence.rich-lines
         name: Few lines are rich
-        says: 'At most about $\frac{n^2}{k^3} + \frac nk$ lines contain $k$ or more of $n$ points, up to a constant factor.'
+        says: 'For $k \ge 2$ at most about $\frac{n^2}{k^3} + \frac nk$ lines contain $k$ or more of $n$ points, up to a constant factor.'
   stronger:
     items:
       - name: Curves in place of lines
@@ -88,7 +88,7 @@ For the plane modulo $q$ with a small prime $q$ the count says nothing. For whic
 +++
 $q^3$ must be larger than $4q^{8/3} + 5q^2$. Without the last term this means $q^{1/3} > 4$, or $q > 64$. The last term moves this to about $q > 80$. For $q = 101$ it works.
 
-For small $q$ there is no drawing either, by the theorem of Sylvester and Gallai. *The two theorems complement each other: one sees that something is missing, and the other sees how much.*
+For small $q \ge 3$ there is no drawing either, by the theorem of Sylvester and Gallai, since each line has $q$ points. (For $q = 2$ there is one: four points and their six lines.) *The two theorems complement each other: one sees that something is missing, and the other sees how much.*
 :::
 
 ::drills use

@@ -132,7 +132,7 @@ If $b < n$, each fraction of the first kind is greater than the one of the secon
 Let $V$ be a set of $n \ge 2$ points, and let $\mathcal{L}$ be a set of subsets of $V$, called lines, such that every line has at least two points and is different from $V$, and any two different points lie together in exactly one line. Then $|\mathcal{L}| \ge n$.
 :::
 
-*Two proofs, and each knows something the other does not.* The first needs the real plane, and it shows by the way that a line with two points is there to be removed. The second needs no paper at all. It holds for clubs and members just as well: if any two people belong together to exactly one club, and no club has all people, there are at least as many clubs as people.
+*Two proofs, and each knows something the other does not.* The first needs the real plane, and it shows by the way that a line with two points is there to be removed. The second needs no paper at all. It holds for clubs and members just as well, if there are at least two people: if any two people belong together to exactly one club, and no club has all people, there are at least as many clubs as people.
 
 ::drills counting
 

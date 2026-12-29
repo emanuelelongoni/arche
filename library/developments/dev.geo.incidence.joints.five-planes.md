@@ -103,7 +103,7 @@ A hundred lines have at most $2828$ joints, and this is much less than the $161\
 :::pause
 The theorem holds for every field. Over a field in which $1 + 1 + \dots + 1 = 0$, with $p$ summands, one step of the proof needs more care. Which one?
 +++
-"All partial derivatives are zero, so $f$ is a constant." There $x^p$ has the derivative $p\,x^{p-1} = 0$. If all three derivatives of $f$ are zero, all exponents in $f$ are multiples of $p$. Enlarge the field such that all coefficients are $p$-th powers. Then $f = g^p$ for a polynomial $g$. It vanishes in all joints, too, and has a smaller degree. So this is impossible again.
+"All partial derivatives are zero, so $f$ is a constant." There $x^p$ has the derivative $p\,x^{p-1} = 0$. If all three derivatives of $f$ are zero, all exponents in $f$ are multiples of $p$. Enlarge the field such that all coefficients are $p$-th powers. Then $f = g^p$ for a polynomial $g$. It vanishes in all joints, too, and has a smaller degree. (The larger field does not help $f$: whether there is such a polynomial of a given degree is decided by linear equations with coefficients in the old field.) So this is impossible again.
 :::
 
 *The bound has the right exponent, by the planes and by the grid.* And even the planes are the best possible for large numbers: Hung-Hsun Yu and Yufei Zhao proved that [the factor $\frac{\sqrt2}3$ cannot be improved][^yu]. This is quoted.
@@ -121,7 +121,7 @@ A turn is given by its centre and its angle. These are three numbers. *So the tu
 :::pause
 Which turns carry $p$ to $q$? Where are their centres?
 +++
-The centre has the same distance from $p$ and from $q$, so it lies on the middle line of the two points. Each point of this line is the centre of exactly one such turn, if $p \ne q$. The half turn has its centre in the middle between $p$ and $q$. If the centre moves away, the angle becomes smaller. The triangle of the centre, $p$ and the middle point shows that the distance of the centre from the middle is $\frac{|q - p|}2 \cot\frac\theta2$. *So with $t = \cot\frac\theta2$ as height, these turns form a straight line in space.*
+The centre has the same distance from $p$ and from $q$, so it lies on the middle line of the two points. Each point of this line is the centre of exactly one such turn, if $p \ne q$. The half turn has its centre in the middle between $p$ and $q$. If the centre moves away to one side, the angle goes to $0$, and to the other side it goes to $360^\circ$. The triangle of the centre, $p$ and the middle point shows that the distance of the centre from the middle is $\frac{|q - p|}2 \left|\cot\frac\theta2\right|$. The sign of the cotangent says on which side the centre lies. *So with $t = \cot\frac\theta2$ as height, these turns form a straight line in space.*
 :::
 
 :::atom geo.incidence.turns-are-lines | Turns that carry one point to another are a line

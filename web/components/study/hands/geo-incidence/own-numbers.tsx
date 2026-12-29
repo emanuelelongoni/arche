@@ -36,7 +36,7 @@ export default function OwnNumbers() {
         </p>
         <p>
           You have {a.length} {a.length === 1 ? "number" : "numbers"}, so there could be up to {full} of each.{" "}
-          {a.length === 10 && (s < 45 && p < 45 ? "Fewer than 45 of each: you have solved it." : s < 45 ? "There are too many products." : p < 45 ? "There are too many sums." : "There are too many of both.")}
+          {a.length === 10 && (s < 42 && p < 42 ? "Fewer than 42 of each: you have solved it." : s < 42 ? "There are too many products." : p < 42 ? "There are too many sums." : "There are too many of both.")}
           {a.length > 10 && `Take away ${a.length - 10}.`}
           {a.length < 10 && a.length > 0 && `Take ${10 - a.length} more.`}
         </p>

@@ -47,7 +47,7 @@ It seems a good idea to put the points as close together as the unit allows, lik
 [^comb]: ![comb]
   At most six partners for each point. In the grid of the beginning a point far from the edge has sixteen.
 
-That is less than half of what the grid has. *The honeycomb is best if no two points may be closer than $1$. But nobody has forbidden this.*
+That is less than half of the sixteen that a point far from the edge of the grid has. *The honeycomb is best if no two points may be closer than $1$. But nobody has forbidden this.*
 
 ::drills arrows
 

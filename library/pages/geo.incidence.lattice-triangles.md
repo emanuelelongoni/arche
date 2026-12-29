@@ -123,7 +123,7 @@ Areas add up in the same way. For triangles the formula holds. Any other such po
 Now let there be a pond in the field, with lattice points as corners of its shore. The trees on the shore count as trees on the boundary.
 
 :::claim ponds | A field with ponds
-Let $P$ be a polygon as above, and let $h$ such polygons lie inside it, without touching each other or the boundary of $P$. Remove their interiors. Let $I$ lattice points lie inside the region that is left, and $B$ on all its boundaries together. Then its area is $I + \frac B2 - 1 + h$.
+Let $P$ be a polygon as above, and let $h$ such polygons lie inside it, no two with a common point and none touching the boundary of $P$. Remove their interiors. Let $I$ lattice points lie inside the region that is left, and $B$ on all its boundaries together. Then its area is $I + \frac B2 - 1 + h$.
 +++
 Let $P$ have the numbers $I_0, B_0$ and the holes $I_j, B_j$ for $1 \le j \le h$. Then $I = I_0 - \sum(I_j + B_j)$ and $B = B_0 + \sum B_j$. The area is
 $$\Bigl(I_0 + \tfrac{B_0}2 - 1\Bigr) - \sum_{j=1}^h\Bigl(I_j + \tfrac{B_j}2 - 1\Bigr) = I + \sum B_j + \tfrac{B_0}2 - \sum\tfrac{B_j}2 - 1 + h = I + \tfrac B2 - 1 + h .$$

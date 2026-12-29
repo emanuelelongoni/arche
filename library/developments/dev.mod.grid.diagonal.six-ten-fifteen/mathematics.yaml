@@ -1,0 +1,99 @@
+# The mathematics that the reading and its tools state in their own words and that no atom holds (R16).
+- id: m1
+  place: The opening
+  claim: If one adds integer multiples of the entries of $(6, 10, 15)$ at two chosen places to each other, again and again, these two entries stay multiples
+    of $2$, of $3$ or of $5$, for the places with $6, 10$, with $6, 15$ and with $10, 15$. With all three entries one gets $(0, 0, -1)$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m1
+    scope: "For each pair of places, every row reached from (6,10,15) by adding integer multiples within that pair keeps both entries divisible by 2, 3 or 5; with all places, (0,0,-1) is reached."
+- id: m2
+  place: Rows and columns
+  claim: A square matrix over a commutative ring $R$ has an inverse with entries in $R$ if and only if its determinant is a unit of $R$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m2
+    scope: "A square matrix over any commutative ring has a two-sided inverse over the ring exactly if its determinant is a unit."
+- id: m3
+  place: A matrix in the place of division
+  claim: Let $R$ be a principal ideal domain, let $a \ne 0$ and $b$ be in $R$, and let $d = ua + vb$ be a greatest common divisor of $a$ and $b$. The matrix
+    with the rows $(u, v)$ and $(-\frac bd, \frac ad)$ has entries in $R$ and the determinant $1$, and it sends the column $(a, b)$ to $(d, 0)$. If $a$
+    does not divide $b$, then $d$ has fewer prime factors than $a$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m3
+    scope: "Over a PID, with d a common divisor of a (nonzero) and b and d = ua+vb, the stated matrix has ring entries, determinant 1 and sends (a,b) to (d,0); if a does not divide b, d has strictly fewer prime factors than a, counted with multiplicity."
+- id: m4
+  place: Diagonal is not enough; What no operation can change
+  claim: Over the integers the diagonal matrices with the entries $2, 3$ and $1, 6$ are equivalent, and those with $2, 2$ and $1, 4$ are not.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m4
+    scope: "Over the integers diag(2,3) is equivalent to diag(1,6), and diag(2,2) is not equivalent to diag(1,4)."
+- id: m5
+  place: What no operation can change
+  claim: The integer matrix with the rows $(1, 2, 3)$ and $(3, 2, 1)$ is equivalent to the $2 \times 3$ diagonal matrix with the entries $1, 4$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m5
+    scope: "The integer matrix with rows (1,2,3) and (3,2,1) is equivalent to the 2x3 diagonal matrix with entries 1, 4."
+- id: m6
+  place: What no operation can change; the tool
+  claim: Let $R$ be a commutative ring and $A$, $B$ equivalent matrices over $R$. An element of $R$ divides all $k \times k$ minors of $A$ if and only if
+    it divides all $k \times k$ minors of $B$, for every $k \ge 1$ for which there are such minors.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m6
+    scope: "For equivalent matrices over any commutative ring and each k from 1 to min(m,n), an element divides all k x k minors (distinct rows and columns) of one exactly if it does so for the other."
+- id: m7
+  place: Polynomials
+  claim: Let $K$ be a field. Over $K[t]$ the matrix with the rows $(t, 0), (0, t)$ is not equivalent to the one with the rows $(t, 1), (0, t)$, and the
+    second is equivalent to the diagonal matrix with the entries $1, t^2$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m7
+    scope: "Over K[t], K any field, tI is not equivalent to the matrix with rows (t,1),(0,t), and the latter is equivalent to diag(1,t^2)."
+- id: m8
+  place: Back to the row
+  claim: Let $R$ be a principal ideal domain and $n \ge 1$. A row in $R^n$ is the first row of an $n \times n$ matrix that is invertible over $R$ if and
+    only if its entries have no common divisors except units.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m8
+    scope: "Over any PID and for every n at least 1, a row is the first row of an invertible n x n matrix exactly if every common divisor of its entries is a unit."
+- id: m9
+  place: Problems, A row with a given determinant
+  claim: Let $n \ge 2$, and let $a \ne 0$ be a row of $n$ integers with the greatest common divisor $g$. The integers that are the determinant of an $n
+    \times n$ integer matrix with the first row $a$ are exactly the multiples of $g$. The matrix with the rows $(10, 14, 35)$, $(1, -2, 0)$, $(0, 1, 1)$
+    has the determinant $1$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m9
+    scope: "For n at least 2 and a nonzero integer row, the determinants of integer matrices with that first row are exactly the multiples of the gcd; the displayed 3x3 matrix has determinant 1."
+- id: m10
+  place: Problems, When is the determinant enough?
+  claim: Let $d \ge 1$ be an integer. Any two integer matrices of size $2 \times 2$ with the determinant $d$ are equivalent over the integers if and only
+    if no square larger than $1$ divides $d$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m10
+    scope: "For d at least 1, all integer 2x2 matrices of determinant d are equivalent exactly if the only square dividing d is 1."
+- id: m11
+  place: Problems, Two numbers on the diagonal
+  claim: Let $K$ be a field and $\alpha, \beta$ in $K$. The matrices with the rows $(t - \alpha, 0), (0, t - \beta)$ and $(t - \alpha, 1), (0, t - \beta)$
+    are equivalent over $K[t]$ if and only if $\alpha \ne \beta$.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB1.lean
+    declaration: Arche.Lessons.Claims.PidB1.m11
+    scope: "Over K[t], diag(t-alpha, t-beta) is equivalent to the same matrix with 1 above the diagonal exactly if alpha differs from beta."

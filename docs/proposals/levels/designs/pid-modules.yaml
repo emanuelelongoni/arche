@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it takes a sentence of linear algebra whose proof divides and asks what replaces it over a principal ideal domain. What a commutative group is made of and how its subgroups are counted belongs with finitely generated abelian groups. Normal forms of one operator belong with canonical forms, and rings whose ideals are only locally principal with Dedekind domains.
 readings:
   - id: which-matrices-equivalent-over-integers
+    exists: dev.mod.grid.diagonal.six-ten-fifteen
     question: How far does elimination get if it may not divide?
     role: spine
     answer: >-
@@ -33,6 +34,7 @@ readings:
       The first wrong turn is to stop when the matrix is diagonal. The diagonals $2,3$ and $1,6$ belong to equivalent matrices. Add the second row of the first one to the first row, and the entries $2$ and $3$ stand in one row and make a $1$. The second wrong turn is that the determinant decides. The diagonals $2,2$ and $1,4$ have the same determinant, but modulo $2$ only the first matrix is $0$. The proof that teaches most is mod.pid.smith.proof-by-prime-factors. It takes a corner entry with the fewest prime factors, and a matrix of size two with determinant $1$ stands in the place of division. Where there is a division with remainder, as for the integers and for polynomials over a field, row and column operations are enough. The proof for all principal ideal domains uses these matrices of size two, and the page says that there are such domains without a division with remainder. The picture is the list of prime factors of the corner entry, which gets shorter each time the corner is replaced by a greatest common divisor, until the entry divides everything. Close with x.mod.pid.extend-to-basis, which returns to the row $(6,10,15)$.
 
   - id: when-whole-numbers-solve-system
+    exists: dev.mod.grid.solve.a-hidden-half
     question: What prevents a system from having a solution in whole numbers?
     role: spine
     answer: >-
@@ -60,6 +62,7 @@ readings:
       The wrong turn is that nothing can be in the way if there is a solution in fractions and one modulo every prime. The single equation $4x=2$ refutes it, and the opening hides it in a system. The proof that teaches most is the one of mod.grid.certificate. The certificate is a row of the matrix that did the elimination, divided by the entry that could not be divided out. Over a field only the rows that give $0$ on the left count, and over the integers they need not be mentioned, because a fraction of such a row does the same. From the certificate the theorem on all moduli follows in two lines. If the coefficients of the row have the common denominator $N$, there is no solution modulo $N$. The library has two other proofs of it, by the diagonal form and by characters, and a line compares them. The picture shows the points of the plane that the matrix of the opening reaches. They lie on the parallel lines on which $\frac{p+q}4$ is an integer, and $(1,1)$ lies halfway between two of them. Close with x.mod.grid.count-modulo, whose last part shows that no proper divisor of the modulus is enough for every right side.
 
   - id: which-rings-keep-bases
+    exists: dev.mod.grid.bases.four-and-six
     question: Does a subspace still have a basis?
     role: spine
     answer: >-
@@ -87,6 +90,7 @@ readings:
       The wrong turn is to throw away superfluous generators until the rest is independent. With $4$ and $6$ no generator is superfluous and they are not independent. The repair is not to choose among the generators. Look at the last coordinates of all elements of the submodule. They form an ideal, and an element whose last coordinate generates this ideal is taken into the basis, if the ideal is not $0$. The proof that teaches most is mod.pid.submodule-free.proof. It uses that an ideal has one generator exactly once for each coordinate. Then mod.grid.bases says that this is no accident. Two elements $e$ and $f$ of an ideal always satisfy $f\cdot e=e\cdot f$, so a basis has at most one of them. Answer the opening with it. Torsion is explained here, by the elements that some $a\ne0$ kills. Of the remark on what is true in mod.pid.false-domain.witness say only that it exists. The picture is a lattice in the plane with the points on the horizontal axis and one point in the lowest row above it. Close with x.mod.grid.bases.
 
   - id: what-modules-over-principal-ideal
+    exists: dev.mod.grid.boxes.two-moves
     question: How does a submodule lie in a free module?
     role: spine
     answer: >-
@@ -100,8 +104,8 @@ readings:
     needs:
       pid-modules/which-rings-keep-bases: The kernel of a linear function on a free module has a basis.
       pid-modules/which-matrices-equivalent-over-integers: The same theorem for matrices, and the uniqueness by minors.
-      noetherian/what-finite-generation-give: In a Noetherian ring every nonempty set of ideals has a member that lies in no larger one of the set.
     helps:
+      noetherian/what-finite-generation-give: In a Noetherian ring every nonempty set of ideals has a member that lies in no larger one of the set.
       fg-abelian/why-every-finite-abelian-group: The theorem for finite commutative groups, by an element of the largest order.
     atoms: [mod.pid.smith, mod.pid.structure]
     shows:
@@ -115,6 +119,7 @@ readings:
       The first wrong turn is to take a basis of $N$ and to complete it, as for a subspace. The two moves of the opening are independent, and yet nothing can be added to them. The second one is to read the first direction off the coordinates. In the submodule that is generated by $(2,0)$ and $(0,3)$ the coordinates have the values $2\mathbb Z$ and $3\mathbb Z$, and the best function is neither of them. The function $q-p$ has the value $1$ on this submodule. The proof that teaches most is mod.pid.smith.proof-by-functionals. Among all linear functions on $F$ choose one whose values on $N$ form an ideal that is as large as possible. It splits off the first axis from both modules at once, and it says what $a_1$ is, where the matrix proof only finds it. Compare the two proofs in a few lines. Then the structure of modules is one step, since a finitely generated module is a quotient of some $R^n$ and the relations form a submodule. For the uniqueness count dimensions of $p^jM/p^{j+1}M$. The second proof of the structure theorem by large orders is told for abelian groups, and a line names it. The picture shows the pattern of the opening twice, with the usual axes and with $y_1$ and $y_2$. Close with x.mod.grid.boxes, where a leaper on an infinite board reaches everything or half of it.
 
   - id: how-many-free-constants
+    exists: dev.mod.grid.constants.no-constant-left
     question: How many constants does a linear system of differential equations leave free?
     role: bridge
     joins: [exponential, annihilate, exact]
@@ -144,6 +149,7 @@ readings:
       The wrong turn is to add the orders. For $x''=y$ and $y''=x$ this gives four, and it is right. In the opening it is wrong. What counts is the matrix up to equivalence over the polynomials, and in the opening three row operations and a change of sign give the identity matrix. Say also when adding is right. In mod.grid.highest-terms the highest coefficients form a matrix of numbers, and the orders add up exactly if its determinant is not $0$. In the opening it is $0$, so the highest terms cancel and fewer than four constants are free. That none is left is seen from the whole determinant, which is $-1$. In x.mod.grid.differential one sign is changed, and two constants stay. The proof that teaches most is mod.grid.constants.proof. All analysis is in the single equations with one unknown, and the rest is the diagonal form. Begin with sequences and the shift, where the recurrence shows over every field that a polynomial $p\ne0$ of degree $d$ can be divided out and that $d$ constants are free. Then do functions with complex values, where one integrates once for each linear factor. That every polynomial splits over the complex numbers is quoted. The words mean here that $D$ is a scalar and a function is a vector. Say it in this way, since the reader is used to the opposite, in which the numbers divide. Also say that fractions with $D$ in the denominator make no sense for functions, because $D$ kills the constants. The picture has two boxes, scalars that cannot be divided and unknowns that can, and the arrow $D-\lambda$, which reaches everything and forgets one constant. For real functions the counts are the same if the coefficients are real, since the real and the imaginary part of a solution are solutions. Close with x.mod.grid.differential and x.mod.grid.recurrences. In the second one a determinant has another degree over the field with two elements.
 
   - id: one-theorem-two-uses-abelian
+    exists: dev.mod.grid.similar.one-basis-or-two
     question: When do two matrices describe the same operator?
     role: bridge
     joins: [canonical, annihilate, fg-abelian]
@@ -177,6 +183,7 @@ readings:
       The wrong turn is to compare characteristic polynomials, and then the minimal polynomials as well. This is enough up to size three. The last diagonal entry is the minimal polynomial $\mu$ and the product is the characteristic one $\chi$, so the entries before the last have the product $\chi/\mu$. In size three $\mu$ and $\chi/\mu$ leave only one list. In size four $\mu$ and $\chi/\mu$ can both have degree two, and then $\chi/\mu$ can be one entry or a product of two. Take the matrices with the blocks $N,N$ and $N,0,0$, where $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. For both the minors of size $4$ and $3$ have the divisors $t^4$ and $t^2$. For size $2$ the divisor is $1$ for one matrix and $t$ for the other. The proof that teaches most is mod.grid.similar.proof. A question with one basis becomes a question with two independent ones, at the price of a variable. The columns of $tI-A$ are the relations that say that $t$ acts as $A$. Then a matrix and its transpose have the same minors, up to transposing, and the opening is answered in a line. The matrix $S$ is hidden in the proof. If $U(tI-A)V=tI-B$ with $U=\sum_it^iU_i$, then $P=\sum_iB^iU_i$ satisfies $PA=BP$. For the opening one need not find the diagonal matrix again, since $P$ depends on the choice of $U$ and $V$. The structure theorem is not used in the proof. It only stands behind the table. Show the table with the two columns, integers and polynomials, finite group and space of finite dimension, exponent and minimal polynomial, number of elements and characteristic polynomial. One theorem carries both columns. Close with x.mod.grid.similar-minors.
 
   - id: are-integer-matrices-similar
+    exists: dev.mod.grid.integers.smallest-parallelogram
     question: Are integer matrices similar over the integers if they are over the fractions?
     role: tangent
     joins: [binary-forms, dedekind]

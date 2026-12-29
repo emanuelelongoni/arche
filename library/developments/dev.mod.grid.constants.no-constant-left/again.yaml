@@ -1,0 +1,22 @@
+- part: Differentiation as a number
+  ask: What are the scalars and what are the vectors, if a linear system with constant coefficients is written as a matrix?
+  say: The scalars are the polynomials in $D$, the vectors are functions. The matrix has polynomials as entries, and it can
+    be brought to a diagonal. Then each equation has one unknown.
+- part: One equation, one unknown
+  ask: Let $p \ne 0$ be a polynomial of degree $d$. How many solutions has $p(D)y = f$ among the smooth functions with complex
+    values?
+  say: There is a solution for each $f$, and those of $p(D)y = 0$ form a space of dimension $d$. For $D - \lambda$ one integrates
+    once, and $p$ is a product of $d$ such factors and a constant.
+- part: Count along the diagonal
+  ask: How many constants are free in the solutions of $n$ linear equations with constant coefficients for $n$ functions,
+    if the determinant is not $0$?
+  say: As many as the determinant has degree. For the diagonal form has the entries $a_i$ with $\deg a_i$ constants each,
+    and their product is the determinant up to a constant factor.
+- part: When the orders add up
+  ask: When is the number of free constants the sum of the orders?
+  say: 'If the determinant of the matrix is not $0$: exactly if the matrix of the highest coefficients, row by row, is invertible.
+    Otherwise highest terms cancel, and there are fewer constants.'
+- part: With a right side
+  ask: When has a system $Ay = f$ a solution, if one can divide by every scalar except $0$ among the unknowns?
+  say: Exactly if $uf = 0$ for every row $u$ of scalars with $uA = 0$. In the diagonal form each equation with a coefficient
+    other than $0$ can be solved, and the others say $0 = 0$.

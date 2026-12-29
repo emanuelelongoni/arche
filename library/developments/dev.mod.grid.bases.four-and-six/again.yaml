@@ -1,0 +1,15 @@
+- part: The last coordinate
+  ask: Let $R$ be a principal ideal domain. How do you find a basis of a submodule $N$ of $R^n$?
+  say: The last coordinates of all elements of $N$ form an ideal $(a)$. If $a \ne 0$, take one $y$ in $N$ with the last coordinate
+    $a$. Each element of $N$ is a multiple of $y$ plus an element with the last coordinate $0$. Go on with these. There are
+    at most $n$ basis elements.
+- part: Which rings allow this?
+  ask: Why does every ideal of a commutative ring with $1 \ne 0$ have at most one element in a basis, if it has a basis? What
+    follows?
+  say: For two different elements $e$ and $f$ we have $f \cdot e - e \cdot f = 0$, and $0$ is in no basis. So if every ideal
+    has a basis, every ideal has one generator, and there are no zero divisors. The ring is a principal ideal domain.
+- part: Without coordinates
+  ask: When does a finitely generated module over a principal ideal domain have a basis, and why?
+  say: Exactly if $ax = 0$ holds only for $a = 0$ or $x = 0$. Take as many independent generators as possible. A common multiple
+    $a \ne 0$ brings everything into the free module $F$ that they generate. Multiplication by $a$ loses nothing, so the module
+    is a submodule of $F$. The rational numbers are not finitely generated over $\mathbb{Z}$ and have no basis.

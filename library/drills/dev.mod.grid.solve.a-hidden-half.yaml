@@ -1,0 +1,158 @@
+owner: dev.mod.grid.solve.a-hidden-half
+piles:
+- name: certificates
+  title: Find the certificate
+  show: 2
+  place: before "All moduli together"
+  note: '*Two things to check.* A certificate makes *every* coefficient on the left whole, and the right side not. If one
+    of the two fails, it says nothing about whole solutions.'
+  items:
+  - id: dev.mod.grid.solve.a-hidden-half/which-rows-prove-it
+    marks: {purpose: recognise-a-certificate, capability: recognise, about: [mod.grid.certificate], needs: [], world: integers,
+      load: 2, belief: Every combination with a fraction on the right is a certificate.}
+    form: choice
+    many: true
+    question: Consider $3x + 6y = 4$, $x + 4y = 2$. Which rows $(u_1, u_2)$, multiplied with the two equations and added,
+      are certificates that there is no whole solution?
+    options:
+    - $(\frac13, 0)$
+    - $(\frac12, \frac12)$
+    - $(0, \frac14)$
+    - $(\frac16, \frac12)$
+    notes:
+    - ''
+    - Look at the right side.
+    - Are all coefficients on the left whole?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The four rows give $x + 2y = \frac43$, then $2x + 5y = 3$, then $\frac14x + y = \frac12$, and $x + 3y =
+      \frac53$. In the second the right side is whole. In the third a coefficient on the left is not whole.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.which_rows
+      scope: "All four options and the four equations of the explanation."
+  - id: dev.mod.grid.solve.a-hidden-half/from-the-elimination
+    marks: {purpose: build-a-certificate, capability: apply, about: [mod.grid.certificate], needs: [], world: integers,
+      load: 2, belief: A certificate is a row of the elimination without any division.}
+    form: numbers
+    question: For the matrix with the rows $(1, 2, 3)$ and $(3, 2, 1)$ an elimination $PAQ = D$ has the row $p = (3, -1)$
+      of $P$ belong to the diagonal entry $4$. Let $b = (1, 1)$. Then $\frac14p$ gives the equation $kx + ly + mz = c$.
+      Find $k, l, m$ and $c$, and write $c$ as a fraction.
+    rows:
+    - $k$
+    - $l$
+    - $m$
+    - $c$
+    answer:
+    - '0'
+    - '1'
+    - '2'
+    - 1/2
+    explanation: The row $pA$ is $(3 - 3, 6 - 2, 9 - 1) = (0, 4, 8)$, and $pb = 2$. Divided by $4$ this is $y + 2z = \frac12$,
+      a certificate.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.from_elimination
+      scope: "Existence of such an elimination, the values of k, l, m, c, the row pA, pb, and that this is a certificate."
+  - id: dev.mod.grid.solve.a-hidden-half/how-many-right-sides
+    marks: {purpose: decide-one-equation, capability: apply, about: [mod.grid.certificate], needs: [], world: integers,
+      load: 1, belief: An equation with more unknowns than equations always has a whole solution.}
+    form: numbers
+    question: For how many numbers $c$ from $1$ to $60$ has the equation a whole solution?
+    rows:
+    - $6x + 15y = c$
+    - $6x + 10y + 14z = c$
+    - $12x + 18y = c$
+    answer:
+    - 20
+    - 30
+    - 10
+    explanation: The equation can be solved exactly if the greatest common divisor of the coefficients divides $c$. These
+      divisors are $3$, $2$ and $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.how_many_right_sides
+      scope: "The three counts, the gcd criterion for any number of coefficients, and the three gcds."
+- name: moduli
+  title: Ask the right modulus
+  show: 2
+  place: before "Equations of higher degree"
+  note: '*A number, not only its primes.* A solution modulo $2$ says nothing about $4$. And one modulus decides for all
+    those right sides for which there is a solution in fractions.'
+  items:
+  - id: dev.mod.grid.solve.a-hidden-half/one-equation-modulo
+    marks: {purpose: solve-modulo, capability: recognise, about: [mod.pid.solve-integers], needs: [], world: integers, load: 2,
+      belief: What cannot be solved in whole numbers cannot be solved modulo any number.}
+    form: choice
+    many: true
+    question: Modulo which numbers has $12x = 18$ a solution?
+    options:
+    - $4$
+    - $5$
+    - $6$
+    - $8$
+    - $9$
+    notes:
+    - What are the values of $12x$ modulo $4$?
+    - ''
+    - ''
+    - What are the values of $12x$ modulo $8$?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: Modulo $N$ it has a solution exactly if the greatest common divisor of $12$ and $N$ divides $18$. For $4,
+      5, 6, 8, 9$ these divisors are $4, 1, 6, 4, 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.one_equation_modulo
+      scope: "All five options, the gcd criterion for every N, and the five gcds."
+  - id: dev.mod.grid.solve.a-hidden-half/the-deciding-modulus
+    marks: {purpose: find-the-modulus, capability: apply, about: [mod.grid.certificate], needs: [], world: integers, load: 2,
+      belief: 'One must take the product of all entries, or test all prime numbers.'}
+    form: numbers
+    question: Suppose that the system $Ax = b$ has a solution in fractions. Find the smallest $N \ge 1$ such that a solution
+      modulo $N$ always leads to a whole solution, whatever $b$ is.
+    rows:
+    - $A = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$
+    - $A = \begin{pmatrix} 1 & 2 & 3 \\ 3 & 2 & 1 \end{pmatrix}$
+    - $A = \begin{pmatrix} 6 & 10 \end{pmatrix}$
+    answer:
+    - 6
+    - 4
+    - 2
+    explanation: It is the last entry other than $0$ of the diagonal form in which each entry divides the next. For the
+      first matrix the form is $1, 6$, for the second $1, 4$, and for the row it is $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.deciding_modulus
+      scope: "The smallest modulus for the three matrices, their diagonal forms, and that it is in general the absolute value of the last entry."
+  - id: dev.mod.grid.solve.a-hidden-half/from-two-and-three
+    marks: {purpose: solve-modulo, capability: reconstruct, about: [mod.grid.certificate], needs: [], world: integers, load: 2,
+      belief: A solution modulo $N$ gives one modulo each multiple of $N$.}
+    form: fault
+    question: A system $Ax = b$ of integers has a solution modulo $2$, one modulo $3$, and one in fractions. The last entry
+      other than $0$ of the diagonal form of $A$ is $12$. Someone concludes that there is a whole solution. Which is the first line that does
+      not follow?
+    lines:
+    - The numbers $2$ and $3$ have no common divisor larger than $1$.
+    - So the solutions modulo $2$ and modulo $3$ can be put together to one modulo $6$.
+    - The number $6$ is a divisor of $12$.
+    - So there is also a solution modulo $12$.
+    - Since there is a solution in fractions and one modulo the last entry, there is a whole solution.
+    answer: 3
+    explanation: A solution modulo $6$ need not lead to one modulo $12$. The other direction is right. For $12x = 6$ everything
+      in the assumption holds, and there is no whole solution.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.from_two_and_three
+      scope: "Lines 1 to 3 and 5 hold in general, the example 12x = 6 refutes line 4, and a solution modulo 12 gives one modulo 6."

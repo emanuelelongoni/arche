@@ -1,0 +1,20 @@
+- part: A combination asks for a half
+  ask: What is a certificate that an integer system $Ax = b$ has no whole solution, and why does it prove this?
+  say: A row $u$ of fractions such that $uA$ is whole and $ub$ is not. If $x$ were a whole solution, then $ub = (uA)x$ would
+    be whole. In the example a quarter of the sum of the equations says $x + y + z = \frac12$.
+- part: One unknown in each equation
+  ask: Why is there always a certificate, if an integer system has no whole solution?
+  say: Bring $A$ to a diagonal form $PAQ = D$. Then some equation $a_iy_i = c_i$ cannot be solved in whole numbers. If $a_i
+    \ne 0$, the row $i$ of $P$, divided by $a_i$, is a certificate. If the row of $D$ is $0$ and $c_i \ne 0$, take the row
+    of $P$ divided by $2c_i$.
+- part: All moduli together
+  ask: How does a certificate lead to a modulus for which there is no solution?
+  say: Take a common denominator $N$ of the certificate $u$. If $Ax = b + Nw$ with whole $x$ and $w$, multiply by $u$. Then
+    $ub$ would be whole. So a system that has a solution modulo every $N$ has a whole solution. The prime numbers alone are
+    not enough, as $4x = 2$ shows.
+- part: One modulus is enough
+  ask: Let $A \ne 0$ be an integer matrix, and let $Ax = b$ have a solution in fractions. Which single modulus decides whether there is a whole
+    one, and why?
+  say: The last entry $a_r$ other than $0$ of the diagonal form in which each entry divides the next. A solution modulo $a_r$
+    is one modulo each $a_i$ in the $i$-th equation, and so $a_i$ divides $c_i$ for each $i \le r$. The equations $0 = c_i$
+    are true, because there is a solution in fractions.

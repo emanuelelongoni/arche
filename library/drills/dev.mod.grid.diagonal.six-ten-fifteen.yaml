@@ -1,0 +1,162 @@
+owner: dev.mod.grid.diagonal.six-ten-fifteen
+piles:
+- name: one-step
+  title: One step at the corner
+  show: 2
+  place: before "Diagonal is not enough"
+  note: '*Check the determinant.* A step is allowed if it can be undone with entries of the same kind. For the integers
+    this means that its matrix has the determinant $1$ or $-1$.'
+  items:
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/bring-the-divisor
+    marks: {purpose: matrix-for-division, capability: apply, about: [mod.pid.smith.proof-by-prime-factors], needs: [], world: integers,
+      load: 2, belief: One has to divide the row by something.}
+    form: numbers
+    question: The integer matrix $\begin{pmatrix} -1 & 1 \\ x & y \end{pmatrix}$ has the determinant $1$ and sends the column
+      $(14, 21)$ to $(d, 0)$. Find $d$, $x$ and $y$.
+    rows:
+    - $d$
+    - $x$
+    - $y$
+    answer:
+    - 7
+    - -3
+    - 2
+    explanation: $d = -14 + 21 = 7$ is the greatest common divisor. For the second row take $x = -\frac{21}7$ and $y = \frac{14}7$.
+      Then $-3 \cdot 14 + 2 \cdot 21 = 0$, and the determinant is $-1 \cdot 2 - 1 \cdot (-3) = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.bringTheDivisor
+      scope: "The only d, x, y with determinant 1 and image (d,0) are 7, -3, 2, and 7 is the gcd of 14 and 21."
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/allowed-steps
+    marks: {purpose: invertible-over-the-integers, capability: recognise, about: [mod.grid.equivalent], needs: [], world: integers,
+      load: 2, belief: An invertible matrix is one whose determinant is not $0$.}
+    form: choice
+    many: true
+    question: An integer matrix has two rows $r_1$ and $r_2$. Which replacements can be undone with integers, whatever the
+      rows are?
+    options:
+    - $r_1 + 5r_2$ and $r_2$
+    - $2r_1$ and $r_2$
+    - $r_2$ and $r_1$
+    - $2r_1 + r_2$ and $r_1 + r_2$
+    - $r_1 + r_2$ and $r_1 - r_2$
+    notes:
+    - ''
+    - What must one do to come back?
+    - ''
+    - ''
+    - Add the two new rows. What do you get?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The matrices of the replacements have the determinants $1$, $2$, $-1$, $1$ and $-2$. Exactly those with
+      $1$ or $-1$ have an inverse with integer entries. From $2r_1$ and $r_2$ one would have to halve a row. From $r_1 +
+      r_2$ and $r_1 - r_2$ one gets back only $2r_1$ and $2r_2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.allowedSteps
+      scope: "Among the five replacements exactly the first, third and fourth can be undone with fixed integers for all rows of any length; the determinants are 1, 2, -1, 1, -2, an integer inverse exists exactly for determinant 1 or -1, and sum and difference of r1+r2, r1-r2 give 2r1 and 2r2. The remark about halving a row is covered by the non-existence."
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/undo-a-step
+    marks: {purpose: invertible-over-the-integers, capability: apply, about: [mod.grid.equivalent], needs: [], world: integers,
+      load: 1, belief: 'One cannot get back, because a row was doubled.'}
+    form: numbers
+    question: Two rows $r_1, r_2$ of integers have been replaced by $s_1 = 2r_1 + r_2$ and $s_2 = r_1 + r_2$. Then $r_1
+      = xs_1 + ys_2$ and $r_2 = zs_1 + ws_2$ for all rows. Find the integers.
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    - $w$
+    answer:
+    - 1
+    - -1
+    - -1
+    - 2
+    explanation: $s_1 - s_2 = r_1$, and $r_2 = s_2 - r_1 = -s_1 + 2s_2$. The step can be undone with integers.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.undoAStep
+      scope: "For rows of any positive length, the identities hold for all rows exactly if x, y, z, w are 1, -1, -1, 2."
+- name: minors
+  title: Read the diagonal off
+  show: 2
+  place: before "Polynomials"
+  note: '*First the entries, then the determinants.* The greatest common divisor of the entries is $a_1$. That of the $2
+    \times 2$ minors is $a_1a_2$, and so not yet $a_2$. The last one must be divided.'
+  items:
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/two-by-two
+    marks: {purpose: diagonal-from-minors, capability: apply, about: [mod.pid.smith-unique], needs: [], world: integers,
+      load: 2, belief: The last entry is the determinant.}
+    form: numbers
+    question: Each integer matrix is equivalent to a diagonal one with entries $a_1, a_2 \ge 1$, where $a_1$ divides $a_2$.
+      Find $a_2$.
+    rows:
+    - $\begin{pmatrix} 4 & 0 \\ 0 & 6 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 4 \\ 6 & 8 \end{pmatrix}$
+    - $\begin{pmatrix} 5 & 0 \\ 0 & 6 \end{pmatrix}$
+    answer:
+    - 12
+    - 4
+    - 30
+    explanation: The entries have the greatest common divisors $2$, $2$ and $1$, and the determinants are $24$, $-8$ and
+      $30$ up to the sign. So $a_2 = \frac{24}2 = 12$, $\frac82 = 4$ and $30$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.twoByTwo
+      scope: "For each of the three matrices an equivalent positive diagonal with a1 dividing a2 exists and is unique, with a2 equal to 12, 4, 30; the stated gcds of entries and determinants are proved."
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/three-on-the-diagonal
+    marks: {purpose: diagonal-from-minors, capability: apply, about: [mod.pid.smith-unique], needs: [], world: integers,
+      load: 2, belief: 'The entry $a_2$ is the greatest common divisor of the $2 \times 2$ minors, whatever $a_1$ is.'}
+    form: numbers
+    question: The diagonal matrix with the entries $6, 10, 15$ is equivalent over the integers to a diagonal matrix with
+      entries $a_1, a_2, a_3 \ge 1$, each of which divides the next. Find them.
+    rows:
+    - $a_1$
+    - $a_2$
+    - $a_3$
+    answer:
+    - 1
+    - 30
+    - 30
+    explanation: The entries have the greatest common divisor $1$. The $2 \times 2$ minors are $0$ and $60$, $90$, $150$,
+      with the greatest common divisor $30$. The determinant is $900$. So $a_1 = 1$, $a_1a_2 = 30$ and $a_1a_2a_3 = 900$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.threeOnTheDiagonal
+      scope: "The positive divisor-chain diagonal of diag(6,10,15) exists and is unique, namely 1, 30, 30; the gcd of the entries, the set of 2x2 minors, their gcd 30 and the determinant 900 are proved."
+  - id: dev.mod.grid.diagonal.six-ten-fifteen/same-class
+    marks: {purpose: which-are-equivalent, capability: recognise, about: [mod.grid.equivalent], needs: [], world: integers,
+      load: 2, belief: Two diagonal matrices with the same determinant are equivalent.}
+    form: choice
+    many: true
+    question: Which of these diagonal matrices can be turned into the one with the entries $4, 6$ by invertible integer
+      changes of rows and columns?
+    options:
+    - $1, 24$
+    - $2, 12$
+    - $3, 8$
+    - $-6, 4$
+    - $2, 6$
+    notes:
+    - Can a matrix with even entries get an odd one?
+    - ''
+    - Can a matrix with even entries get an odd one?
+    - ''
+    - Compare the determinants.
+    answer:
+    - 1
+    - 3
+    explanation: For $4, 6$ the entries have the greatest common divisor $2$, and the determinant is $24$. The same holds
+      for $2, 12$. For $-6, 4$ the determinant is $-24$, which differs from $24$ only by the unit $-1$. For $1, 24$ and $3, 8$ the entries have no common divisor larger than $1$. And $2, 6$
+      has the determinant $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.sameClass
+      scope: "Of the five diagonal matrices exactly diag(2,12) and diag(-6,4) are equivalent to diag(4,6); the gcds of the entries and the determinants used in the explanation are proved."

@@ -1,0 +1,145 @@
+owner: dev.mod.grid.similar.one-basis-or-two
+piles:
+- name: similar
+  title: Similar or not?
+  show: 2
+  place: before "One theorem in two languages"
+  note: '*Use what is quick.* If the characteristic polynomials differ, all is said. If they agree, and
+    for both matrices this is also the minimal polynomial, the matrices are similar.'
+  items:
+  - id: dev.mod.grid.similar.one-basis-or-two/pairs-of-two
+    marks: {purpose: decide-similarity, capability: recognise, about: [mod.grid.similar-minors], needs: [], world: matrices,
+      load: 2, belief: The same characteristic polynomial is enough.}
+    form: choice
+    many: true
+    question: Which pairs of matrices are similar over $\mathbb{Q}$?
+    options:
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix}$, $\begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$, $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
+    notes:
+    - ''
+    - What is similar to the identity matrix?
+    - ''
+    - ''
+    - What is similar to twice the identity matrix?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For size two compare the characteristic polynomials, and whether a matrix is a multiple of the identity
+      matrix. The first, third and fourth pair have $(t - 1)(t - 2)$, $t^2 - 2$ and $t^2 - 1$, and no multiple of the identity
+      matrix is among them. In the second and the last pair exactly one matrix is such a multiple.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB6.lean
+      declaration: Arche.Lessons.Claims.PidB6.pairs_of_two
+      scope: "All five pairs decided over Q, the size-two criterion in both directions, the characteristic polynomials and which matrices are multiples of the identity. The hint notes are left out."
+  - id: dev.mod.grid.similar.one-basis-or-two/degrees-of-divisors
+    marks: {purpose: compute-the-divisors, capability: apply, about: [mod.grid.similar-minors], needs: [], world: matrices,
+      load: 2, belief: The divisor for size $k$ has the degree $k$.}
+    form: numbers
+    question: Let $A$ be the diagonal matrix with the entries $2, 2, 3$ over $\mathbb{Q}$, and $d_k$ the greatest common
+      divisor of the $k \times k$ minors of $tI - A$. Find the degrees of $d_1, d_2, d_3$.
+    rows:
+    - $d_1$
+    - $d_2$
+    - $d_3$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The entries $t - 2$ and $t - 3$ have no common divisor of positive degree. The $2 \times 2$ minors are
+      $0$, $(t - 2)^2$ and $(t - 2)(t - 3)$, with the common divisor $t - 2$. The determinant is $(t - 2)^2(t - 3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB6.lean
+      declaration: Arche.Lessons.Claims.PidB6.degrees_of_divisors
+      scope: "The three divisors of the minors, their degrees 0, 1, 3, coprimality of t-2 and t-3, and the list of the 2 by 2 minors taken with rows and columns in increasing order, and the determinant (t-2)^2(t-3) of tI - A."
+  - id: dev.mod.grid.similar.one-basis-or-two/what-is-enough
+    marks: {purpose: decide-similarity, capability: select, about: [mod.grid.similar-minors, mod.grid.similar], needs: [],
+      world: matrices, load: 2, belief: Characteristic and minimal polynomial together are always enough.}
+    form: choice
+    many: true
+    question: Let $A$ and $B$ be $4 \times 4$ matrices over $\mathbb{Q}$. What implies that they are similar over $\mathbb{Q}$?
+    options:
+    - They have the same characteristic polynomial.
+    - They have the same characteristic and the same minimal polynomial.
+    - They have the same characteristic polynomial, and for both it is the minimal polynomial.
+    - $tI - A$ and $tI - B$ are equivalent over $\mathbb{Q}[t]$.
+    - They are similar over $\mathbb{C}$.
+    notes:
+    - Compare $0$ with a nilpotent matrix other than $0$.
+    - Try blocks of size two and one.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: The blocks $N, N$ and $N, 0, 0$ refute the first two. If the minimal polynomial has degree $4$, all entries
+      of the diagonal before the last are $1$. Equivalence of $tI - A$ and $tI - B$ is the theorem, and a larger field changes
+      nothing.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB6.lean
+      declaration: Arche.Lessons.Claims.PidB6.what_is_enough
+      scope: "Options 0 and 1 refuted by the blocks N,N and N,0,0, options 2, 3, 4 proved, and a minimal polynomial of degree 4 forces the first three diagonal entries to be 1; the blocks have equal characteristic and minimal polynomials and are not similar."
+- name: translate
+  title: Translate
+  show: 2
+  place: before "From two bases to one"
+  note: '*Elements and dimensions.* The number of elements of a group becomes the characteristic polynomial. Its degree
+    is the dimension of the space. A prime number becomes an irreducible polynomial.'
+  items:
+  - id: dev.mod.grid.similar.one-basis-or-two/no-square-factor
+    marks: {purpose: translate-a-sentence, capability: select, about: [mod.pid.structure], needs: [], world: operators,
+      load: 2, belief: The number of elements becomes the minimal polynomial.}
+    form: choice
+    question: '"If no square of a prime number divides the number of elements of a finite commutative group, the group is
+      cyclic." What is the sentence about an operator $T$ on a space $V$ of finite dimension?'
+    options:
+    - If no square of an irreducible polynomial divides the characteristic polynomial, then $V$ is spanned by $v, Tv, T^2v,
+      \dots$ for some $v$.
+    - If no square of an irreducible polynomial divides the minimal polynomial, then $V$ is spanned by $v, Tv, T^2v, \dots$
+      for some $v$.
+    - If no square of a prime number divides the dimension of $V$, then $V$ is spanned by $v, Tv, T^2v, \dots$ for some
+      $v$.
+    notes:
+    - ''
+    - Which number of a group corresponds to the minimal polynomial?
+    - The dimension corresponds to the logarithm of the number of elements.
+    answer: 0
+    explanation: 'The number of elements becomes the characteristic polynomial, a prime number an irreducible polynomial,
+      and a cyclic group a space that is spanned by $v, Tv, T^2v, \dots$ for some $v$. The version with the minimal polynomial
+      is false: take the identity on a space of dimension two.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB6.lean
+      declaration: Arche.Lessons.Claims.PidB6.no_square_factor
+      scope: "Option 0 over every field, options 1 and 2 refuted by the identity on a 2-dimensional space, which is not cyclic although no square of an irreducible divides its minimal polynomial and no square of a prime divides 2, and that a finite abelian group of squarefree order is cyclic. The dictionary between groups and operators is a translation and is not itself a theorem."
+  - id: dev.mod.grid.similar.one-basis-or-two/read-the-list
+    marks: {purpose: read-the-list, capability: apply, about: [mod.pid.structure], needs: [], world: operators, load: 2,
+      belief: The number of entries is the dimension.}
+    form: numbers
+    question: The module of an operator $T$ on a space over $\mathbb{Q}$ is the direct sum of the $\mathbb{Q}[t]/(a_i)$
+      with $a_1 = t$, $a_2 = t(t - 1)$, $a_3 = t^2(t - 1)$. Find three numbers.
+    rows:
+    - the dimension of the space
+    - the degree of the minimal polynomial
+    - the dimension of the kernel of $T$
+    answer:
+    - 6
+    - 3
+    - 3
+    explanation: The dimension is the sum of the degrees, $1 + 2 + 3$. The minimal polynomial is the last entry. In each
+      $\mathbb{Q}[t]/(a_i)$ for which $t$ divides $a_i$ the vectors that are killed by $t$ form a space of dimension $1$,
+      and this holds for all three.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB6.lean
+      declaration: Arche.Lessons.Claims.PidB6.read_the_list
+      scope: "On the direct sum of the Q[t]/(a_i) with t acting by multiplication: dimension 6, minimal polynomial of degree 3 equal to the last entry, kernel of dimension 3, one from each summand."

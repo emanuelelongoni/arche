@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-polytopes
 status: draft
 title: Put a lid on the corner
-gist: Cut off the corner; the triangles around it and the polygon of the cut have angles that can be compared at every
-  corner of the cut.
+gist: Cut off the corner; the triangles around it and the polygon of the cut have angles that can be compared at
+  every corner of the cut.
 body: |-
   *The idea*
 
@@ -42,10 +42,15 @@ parts:
 steps:
 - id: s1
   title: Three rays
-  output: If three rays from a point do not lie in one plane, each of the three angles between them is less than the
-    sum of the other two.
+  output: If three rays from a point do not lie in one plane, each of the three angles between them is less than
+    the sum of the other two.
 - id: s2
   title: Two ways to add the angles
   output: The theorem holds.
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPolytopesOSmallGapsAnalysis3/CornerAngles.lean
+  declaration: Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis3.CornerAngles.certificate
+  scope: Every vertex of every three-dimensional polytope in a finite-dimensional real inner product space. Proves
+    strict three-ray comparison, the cut polygon angle sum, the bound for all incident facets, and both square examples.

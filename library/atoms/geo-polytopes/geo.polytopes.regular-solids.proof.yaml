@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-polytopes
 status: draft
 title: The gap, the coordinates, and the rigidity
-gist: The angles at a corner leave five kinds, coordinates show that each exists, and Cauchy's theorem shows that each
-  has only one form.
+gist: The angles at a corner leave five kinds, coordinates show that each exists, and Cauchy's theorem shows that
+  each has only one form.
 body: |-
   *The idea*
 
@@ -72,8 +72,8 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: When a list of facets is complete
-  output: If at least one facet of a polytope of dimension $3$ is given, and each edge of a given facet is an edge of another
-    given one, the given facets are all the facets.
+  output: If at least one facet of a polytope of dimension $3$ is given, and each edge of a given facet is an edge
+    of another given one, the given facets are all the facets.
 - id: s3
   title: Tetrahedron, octahedron, cube
   output: The convex hulls of $\mathsf T$, $\mathsf O$, $\mathsf C$ are regular solids of the kinds $(3,3)$, $(3,4)$,
@@ -98,3 +98,12 @@ steps:
 - id: s7
   title: One form for each kind
   output: Part (c) holds.
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPolytopesOSmallGapsAnalysis1/Five.lean
+  declaration: Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis1.Five.certificate
+  scope: All three parts for three-dimensional solids. The angular gap follows from the equal defects summing to
+    4π, then the reciprocal inequality gives the five kinds. Both versions of the corrected facet test are proved.
+    Exact checks on all signed coordinates give the five specified hulls, their vertex sets, sides, angles and incidences,
+    the dual supporting values and the pentagon fifth-turn calculation. Common side length and regular interior
+    angles express congruent regular facets. After rescaling, the pattern bijection preserves distances in either
+    cyclic orientation and Cauchy gives similarity in any finite-dimensional real inner-product space. No part omitted.

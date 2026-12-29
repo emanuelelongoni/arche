@@ -103,6 +103,7 @@ import Arche.Lessons.Astra.AnaLengthAnalysis3.Simplex
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Small
 import Arche.Lessons.Astra.AnaLineOSmallGapsAnalysis1.Laurent
 import Arche.Lessons.Astra.AnaNearOSmallGapsAnalysis1.Circle
+import Arche.Lessons.Astra.AnaNearOSmallGapsAnalysis2.Between
 import Arche.Lessons.Astra.AnaOdeOSmallGapsAnalysis1.Ring
 import Arche.Lessons.Astra.AnaRates1.Damped
 import Arche.Lessons.Astra.AnaRates1.Lag
@@ -1139,8 +1140,11 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
+import Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis1.Five
 import Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis1.Pattern
 import Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis2.Bipyramid
+import Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis3.CornerAngles
+import Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis3.Flags
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LinMultilinearLMissingAlgebra1.Schur

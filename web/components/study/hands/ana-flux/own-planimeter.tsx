@@ -5,7 +5,7 @@ import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
 import "../ana-rates/rates.css";
 import "./lake.css";
-import { area, inside, roll, shore } from "./planimeters";
+import { area, inside, parts, reach, roll, shore } from "./planimeters";
 import type { P } from "./loops";
 
 /** One square of the paper is one unit. */
@@ -30,7 +30,9 @@ export default function OwnPlanimeter() {
   const rolled = useMemo(() => roll(pole, line, A, B, C), [pole, line]);
   const size = area(line);
   const n = line.length;
-  const i = Math.round((at / 100) * n);
+  const way = useMemo(() => parts(line), [line]);
+  // The corner that is nearest to this part of the length.
+  const i = way.reduce((best, w, k) => (Math.abs(w - at / 100) < Math.abs(way[best] - at / 100) ? k : best), 0);
   const pin = line[i % n];
   const within = inside(pole, line);
   const stretch = (k: number, v: number) => set({ far: far.map((r, j) => (j === k ? clamp(half(v * 2) / 2, 0.75, 4) : r)) });
@@ -67,13 +69,13 @@ export default function OwnPlanimeter() {
         <div>
           <label className="zoom">
             Pin
-            <input type="range" min={0} max={100} value={at} aria-valuetext={`${at} percent of the shore`} onChange={(e) => set({ at: Number(e.target.value) })} />
+            <input type="range" min={0} max={100} value={at} aria-valuetext={`about ${at} percent of the shore`} onChange={(e) => set({ at: Number(e.target.value) })} />
           </label>
           <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
             {!rolled ? (
               <>
                 <p className="big">The pin does not get round.</p>
-                <p>{Math.min(...line.map(([x, y]) => Math.hypot(x - pole[0], y - pole[1]))) <= B - A ? "Some of the shore is too near to the pole: arm and rod would be folded into one line." : "Some of the shore is too far from the pole for arm and rod."} Put the pole somewhere else.</p>
+                <p>{reach(pole, line)[0] <= Math.abs(B - A) ? "Some of the shore is too near to the pole: arm and rod would be folded into one line." : "Some of the shore is too far from the pole for arm and rod."} Put the pole somewhere else.</p>
               </>
             ) : (
               <>
@@ -88,7 +90,7 @@ export default function OwnPlanimeter() {
                       : ""
                     : i < n
                       ? "Lead the pin on, until it is back."
-                      : `The two agree${dec(all, 1) === dec(size, 1) ? "" : " up to rounding"}. Now move the pole, but leave it outside the lake: the wheel rolls in another way, and ends at the same number.`}
+                      : `The two agree${dec(all, 1) === dec(size, 1) ? "" : " up to the last digit"}. (The travel is added up here in small steps, so the last digit may differ.) Now move the pole, but leave it outside the lake: the wheel rolls in another way, and ends at the same area.`}
                 </p>
               </>
             )}

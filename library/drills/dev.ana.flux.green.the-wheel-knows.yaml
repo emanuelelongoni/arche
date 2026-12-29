@@ -4,8 +4,8 @@ piles:
   title: Border and inside
   show: 3
   place: after the coloured squares
-  note: '*What is left when neighbours cancel.* Go round with the inside on your left. A field whose curl is the same everywhere
-    then counts this curl times the area inside, however crooked the border is.'
+  note: '*What is left when neighbours cancel.* Go round with the inside on your left. A field with continuous first derivatives
+    whose curl is the same everywhere then counts this curl times the area inside, however crooked the border is.'
   items:
   - id: dev.ana.flux.green.the-wheel-knows/work-from-area
     marks: {purpose: work-from-curl, capability: apply, about: [ana.flux.green], needs: [], world: area ten, load: 1, belief: One
@@ -40,9 +40,11 @@ piles:
     - always
     - if the field is defined at the centre and on the circle
     answer: 1
-    explanation: The theorem adds up the curl over the *inside*. So the field must be defined, with continuous derivatives,
-      on an open set that contains the whole disc and its border. The whirl $\frac{(-y, x)}{x^2 + y^2}$ is in order on the
-      unit circle and near it, and its work there is $2\pi$.
+    explanation: The theorem adds up the curl over the *inside*. So the work is certainly $0$ if the field is defined, with
+      continuous derivatives, on an open set that contains the whole disc and its border. The whirl $\frac{(-y, x)}{x^2 + y^2}$
+      is in order on the unit circle and near it, and its work there is $2\pi$. For the last answer take the whirl only at
+      distances between $\frac34$ and $2$ from the centre, and the field $0$ at distances less than $\frac12$. This field is
+      defined at the centre and on the circle, its curl is $0$, and its work is still $2\pi$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Island.lean
@@ -101,7 +103,8 @@ piles:
     form: choice
     many: true
     question: A planimeter with the pole outside of the lake is led once round the shore. Arm and rod are never in one line.
-      What may be changed without changing the travel of the wheel at the end?
+      The run is repeated in the same direction, with one thing changed. Again the pin gets round, the pole is outside, and
+      arm and rod are never in one line. What may be changed without changing the travel of the wheel at the end?
     options:
     - the place of the pole, still outside of the lake
     - the length of the arm
@@ -131,8 +134,9 @@ piles:
     - no travel at all
     - the travel for the area outside
     answer: 1
-    explanation: Every small movement is made in the opposite direction, so the wheel rolls back by the same amount. A sum
-      over the border changes its sign if the border is run through the other way.
+    explanation: If the pin goes back along the same way, every small movement is made in the opposite direction, so the wheel
+      rolls back by the same amount. Any other run with the lake on the right gives the same, as long as arm and rod are never
+      in one line, for the sum over the border changes its sign if the border is run through the other way.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaFluxGreenTheWheelKnows2/Wheel.lean

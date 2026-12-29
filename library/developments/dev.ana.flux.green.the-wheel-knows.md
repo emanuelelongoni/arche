@@ -38,17 +38,17 @@ Would the field $(-y, 0)$ do as well? And $\left(-\frac y2, \frac x2\right)$? An
 The first gives the area too, from the two level sides: on the lower one, going east, $-c\,(b - a)$, on the upper one, going west, $d\,(b - a)$. The second is half of the sum of $(-y, 0)$ and $(0, x)$, so it also gives the area. The third gives twice the area.
 :::
 
-What do these fields have in common? Each time it is the difference between opposite sides that counts. For a field $F = (P, Q)$ the work on the right side minus the left one is $\int_c^d \big(Q(b, y) - Q(a, y)\big)\,dy$, and the difference is what $Q$ gains on the way from the left to the right, $\int_a^b \frac{\partial Q}{\partial x}\,dx$. The two level sides give the same with $P$, and with the opposite sign. So
+What do these fields have in common? Each time it is the difference between opposite sides that counts. Let $F = (P, Q)$ have continuous first derivatives on an open set that contains the rectangle. The work on the right side minus the left one is $\int_c^d \big(Q(b, y) - Q(a, y)\big)\,dy$, and the difference is what $Q$ gains on the way from the left to the right, $\int_a^b \frac{\partial Q}{\partial x}\,dx$. The two level sides give the same with $P$, and with the opposite sign. So
 
 $$\text{work round the rectangle} = \int_c^d\!\!\int_a^b \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dx\,dy .$$
 
 What stands in the bracket is the [curl][^curl]. For $(0, x)$, for $(-y, 0)$ and for $\left(-\frac y2, \frac x2\right)$ it is $1$ everywhere, and that is why they measure area.
 
-[^curl]: The curl told us whether a field can be the slope of a hill near a place. Now we see what it measures if it is not $0$: the work round a small rectangle, divided by its area, tends to it when the rectangle shrinks to the place.
+[^curl]: The curl told us whether a field with continuous first derivatives can be the slope of a hill near a place: exactly if it is $0$ in a whole neighbourhood of the place. Now we see what it measures: the work round a small rectangle, divided by its area, tends to the curl at a place when the rectangle shrinks to this place.
 
 ## Neighbours cancel
 
-A lake is no rectangle. But put two rectangles side by side, so that they have a side in common, and [walk round each of them][^neighbours]. The common side is walked twice, once up and once down. The two parts cancel. What is left is a walk round the outer border of both together.
+A lake is no rectangle. But put two rectangles side by side, so that they have a whole side in common and do not overlap, and [walk round each of them][^neighbours]. The common side is walked twice, once up and once down. The two parts cancel. What is left is a walk round the outer border of both together.
 
 [^neighbours]: ![neighbours]
   Two walks. On the side between them they go in opposite directions, so there everything cancels, whatever the field is.
@@ -65,7 +65,7 @@ The outer border is walked with the coloured region on the left, so counterclock
 
 For a shore that is not made of steps, one would like to take finer and finer paper. For the area this works well. [For the work it is not so easy][^stairs], since a staircase along a slanting shore does not get shorter when the steps get smaller. But there is a proof that needs no squares at all.
 
-[^stairs]: Between the staircase and the shore lies a thin strip, and in it the work of the difference goes to $0$, because the field hardly changes there. For a shore of finitely many smooth pieces this can be made exact with some patience. The proof [behind the name of the theorem](/atom/ana.flux.green) goes another way. It writes each function as a sum of the functions $\frac1{z - \zeta}$, whose integral round a closed path counts turns.
+[^stairs]: That the staircase is close to the shore is not enough, for a path near the shore might make many small extra circles. One has to cut both into short pieces that belong together and have the same ends. Along such a piece the field is nearly constant, and for a constant field only the ends matter. So the error is small in comparison with the length of both, and the staircases must not become longer and longer. For a shore of finitely many smooth pieces this can be made exact with some patience. The proof [behind the name of the theorem](/atom/ana.flux.green) goes another way. It lets the field fade to $0$ far away, and writes it as an integral, over all places $\zeta$ and with weights, of the functions $\frac1{z - \zeta}$. The integral of such a function round a closed path that does not meet $\zeta$ is $2\pi i$ times the number of turns round $\zeta$.
 
 :::atom ana.flux.green | What a walk round a region counts
 Let $D$ be a bounded open region whose border is one closed path $\gamma$ of finitely many smooth pieces, which does not cross itself and is run through once with the inside on the left. Let $F = (P, Q)$ have continuous first derivatives on an open set that contains $D$ and its border. Then
@@ -86,24 +86,24 @@ Now back to the instrument. An arm of the length $a$ turns about a fixed point, 
 
 While the pin runs along the shore, the rod sweeps over the paper. A rod that is moved sideways by $w$ sweeps the area $b\,w$. If it is moved back, the area is counted negatively. If it turns by a small angle $d\theta$ about the elbow, it sweeps the thin sector $\frac{b^2}2\,d\theta$.
 
-What does the rod sweep in all, when the pin has run once round the lake and everything is back in its place? The other end of the rod, the elbow, only runs to and fro on a piece of its circle. Every bit of paper between the elbow's arc and the lake is swept as often in one direction as in the other. The lake remains, swept once.
+What does the rod sweep in all, when the pin has run once round the lake and everything is back in its place? The other end of the rod, the elbow, runs to and fro on its circle, and in the end it has not gone round it. So count with the sign. Then every bit of paper outside the lake is swept as often in one direction as in the other. The lake remains, swept once.
 
-And what does the wheel tell? Let its travel be $W$. If it sits at the elbow, $W$ is the sum of all sideways movements. If it sits further along the rod, it also turns when the rod turns, but [the rod comes back to its first direction][^turning]. All the turning together is $0$, so it adds nothing, neither for the wheel nor for the swept area. What remains is
+And what does the wheel tell? Let its travel be $W$. If it sits at the elbow, $W$ is the sum of all sideways movements. If it sits further along the rod, it also turns when the rod turns, but [the rod comes back to its first direction, without a full turn in all][^turning]. All the turning together is $0$, so it adds nothing, neither for the wheel nor for the swept area. What remains is
 
 $$\text{area of the lake} = b\,W .$$
 
-[^turning]: This is where the pole must lie outside the lake. If it lies inside, arm and rod make one full turn each, and the turning does not add up to $0$.
+[^turning]: That the rod has its first direction again would not be enough, for this is so after a full turn too. Here the pole must lie outside the lake. Then the direction from the pole to the pin makes no full turn in all. The elbow stays on the same side, so the angles of arm and rod differ from the angle of this direction only by amounts that depend on the distance between pole and pin. At the end this distance is what it was, and so are both angles. If the pole lies inside, arm and rod make one full turn each, and the turning does not add up to $0$.
 
 :::atom ana.flux.planimeter | How a wheel measures a lake
 Let the pin run once along the border of $D$ with the inside on its left. The border consists of finitely many smooth pieces and does not cross itself. Let the pole lie outside of $D$, and suppose that arm and rod are never in one line, so that the elbow stays on the same side all the time. Then the area of $D$ is the length of the rod times the travel of the wheel.
 :::
 
 :::pause
-Show it by calculation. Let $J$ be the elbow, $e$ the direction of the rod, $n$ the direction across it, a quarter of a turn to the left, and $\theta$ the angle of $e$. The pin is $p = J + b\,e$. Calculate $\frac12\det(p, p')$, the rate at which the border collects area.
+Show it by calculation. Put the origin at the pole. Let $J$ be the elbow, $e$ the direction of the rod, $n$ the direction across it, a quarter of a turn to the left, and $\theta$ the angle of $e$. The pin is $p = J + b\,e$. Calculate $\frac12\det(p, p')$, the rate at which the border collects area.
 +++
 We have $p' = J' + b\,\theta'n$. Since $\det(e, v) = \langle n, v\rangle$ and $\det(v, n) = \langle v, e\rangle$,
 $$\tfrac12\det(p, p') = \tfrac12\det(J, J') + \tfrac b2\langle J', n\rangle + \tfrac b2\langle J, e\rangle\,\theta' + \tfrac{b^2}2\theta' .$$
-The slope of $\langle J, n\rangle$ is $\langle J', n\rangle - \langle J, e\rangle\,\theta'$. So the two terms in the middle are $b\,\langle J', n\rangle$ minus half of $b$ times this slope. Over a closed way slopes add up to $0$. The first term is $\frac{a^2}2$ times the rate of the angle of the arm, and the last one $\frac{b^2}2$ times that of the rod. Both angles come back to their beginning. What is left is $b\int\langle J', n\rangle\,dt$, and $\langle J', n\rangle$ is how fast the elbow moves across the rod.
+The slope of $\langle J, n\rangle$ is $\langle J', n\rangle - \langle J, e\rangle\,\theta'$. So the two terms in the middle are $b\,\langle J', n\rangle$ minus half of $b$ times this slope. Over a closed way slopes add up to $0$. As $J$ runs on a circle of the radius $a$ round the origin, the first term is $\frac{a^2}2$ times the rate of the angle of the arm, and the last one is $\frac{b^2}2$ times that of the rod. The pole lies outside, so both angles come back to their beginning, without a full turn. What is left is $b\int\langle J', n\rangle\,dt$, and $\langle J', n\rangle$ is how fast the elbow moves across the rod.
 :::
 
 ::live ana-flux/own-planimeter
@@ -111,7 +111,9 @@ The slope of $\langle J, n\rangle$ is $\langle J', n\rangle - \langle J, e\rangl
 :::pause
 What if the pole lies in the lake? Then arm and rod make one full turn. For which circle does the wheel not turn at all?
 +++
-One gets $b\,W + \pi\,(a^2 + b^2 - 2bc)$, where $c$ is the distance of the wheel from the elbow, measured along the rod towards the pin. If the wheel is nearer to the elbow than the pole is, $c < a$, the pin can run on the circle round the pole with the radius $\sqrt{a^2 + b^2 - 2bc}$. There the second term is the whole area, so $W = 0$. When the pin is on this circle, the line from the pole to the wheel is at a right angle to the rod. So the wheel moves along its own axis and only slides. If $c \ge a$, there is no such circle.
+Let $c$ be the distance of the wheel from the elbow, on the rod, so $0 \le c \le b$. Now both angles grow by $2\pi$. The wheel rolls by $W = \int\langle J', n\rangle\,dt + 2\pi c$, and in the calculation above the first and the last term give $\pi a^2 + \pi b^2$. So the area is
+$$b\,(W - 2\pi c) + \pi a^2 + \pi b^2 = b\,W + \pi\,(a^2 + b^2 - 2bc) .$$
+If the wheel is nearer to the elbow than the pole is, $c < a$, then $\sqrt{a^2 + b^2 - 2bc}$ lies strictly between $|a - b|$ and $a + b$, and the pin can run on the circle round the pole with this radius. There the second term is the whole area, so $W = 0$. When the pin is on this circle, the line from the pole to the wheel is at a right angle to the rod. So the wheel moves along its own axis and only slides. If $c \ge a$, there is no such circle.
 :::
 
 :::recall guess
@@ -121,13 +123,13 @@ This was your guess about the wheel.
 It may turn forwards on one stretch of the shore and back on another. Only what is left at the end counts, and that is the lake.
 
 :::note
-*Try it without an instrument.* Draw a lake on squared paper. Choose about thirty points on its shore, read off their coordinates, and add up $\frac12(x_iy_{i+1} - x_{i+1}y_i)$ round the shore, with the lake on your left. This is the exact area of the polygon through the points, if it does not cross itself. Then count the squares, and compare.
+*Try it without an instrument.* Draw a lake on squared paper. Choose about thirty points on its shore, read off their coordinates, and add up $\frac12(x_iy_{i+1} - x_{i+1}y_i)$ round the shore. If the polygon through the points does not cross itself, this is its exact area, with a minus sign if you had the polygon on your right. Then count the squares, and compare.
 :::
 
 ::drills wheel
 
 :::write whole-proof proof | The rectangle, with nothing in front of you
-Let $F = (P, Q)$ have continuous first derivatives on an open set that contains the rectangle $a \le x \le b$, $c \le y \le d$. Show that the work of $F$ round the rectangle, with the inside on the left, is the integral of $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ over it. Then explain why the same follows for two rectangles that have a whole side in common.
+Let $F = (P, Q)$ have continuous first derivatives on an open set that contains the rectangle $a \le x \le b$, $c \le y \le d$. Show that the work of $F$ round the rectangle, with the inside on the left, is the integral of $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ over it. Then let two rectangles lie side by side, with a whole side in common and without overlapping, and let $F$ be as above on an open set that contains both. Explain why the same follows for their union.
 +++ hint
 The two upright sides together, and the two level sides together.
 +++
@@ -137,7 +139,7 @@ On the lower side the walk goes east, on the upper side west. They give
 $$\int_a^b \big(P(x, c) - P(x, d)\big)\,dx = -\int_a^b\!\!\int_c^d \frac{\partial P}{\partial y}\,dy\,dx .$$
 The functions are continuous, so the order of the integrations does not matter, and the sum is the claim.
 
-For two rectangles with a common side add the two equations. The common side is run through once in each direction, so its work cancels. The walk that is left runs round the union, and the integrals add up to the one over the union.
+For the two rectangles add the two equations. They lie on different sides of the common side, and each is on the left of its own walk. So the common side is run through once in each direction, and its work cancels. The walk that is left runs round the union, and the integrals add up to the one over the union.
 :::
 
 ## What to take with you
@@ -167,7 +169,9 @@ Somebody walks a figure of eight. The left loop has the area $5$ and is run thro
 +++ hint
 Take the two loops one by one.
 +++
-At the crossing cut the walk into two closed walks. The first gives $5$, the second, with the inside on the right, $-3$. Together $2$. So for somebody who leads the pin across its own way, each region counts as often as the walk goes round it, with a minus sign if it is on the right. Here this makes a difference of areas. A region that is run round twice in the same direction counts twice.
+At the crossing cut the walk into two closed walks. The first gives $5$, the second, with the inside on the right, $-3$. Together $2$. So for the field each region counts as often as the walk goes round it, with a minus sign if it is on the right. Here this makes a difference of areas. A region that is run round twice in the same direction counts twice.
+
+A planimeter whose pin is led across its own way shows the same sum, as $b$ times the travel, if the pole lies outside both loops and arm and rod are never in one line. If the pole lies in one of the loops, the turning must be put right as before: for each turn of the pin round the pole, counted with its sign, one has to add $\pi\,(a^2 + b^2 - 2bc)$.
 :::
 
 ::problem x.ana.forms.polygon

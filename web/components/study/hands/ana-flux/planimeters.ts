@@ -1,4 +1,4 @@
-import { area, type P } from "./loops.ts";
+import { area, clear, type P } from "./loops.ts";
 
 /** A smooth closed shore through points at equal angles round a middle, as a polygon with many corners. */
 export function shore(middle: P, far: readonly number[], n = 30): P[] {
@@ -35,10 +35,27 @@ const gain = (from: number, to: number) => {
   return d - 2 * Math.PI * Math.round(d / (2 * Math.PI));
 };
 
+/** The least and the greatest distance of the pole from the whole shore, its straight pieces included. */
+export const reach = (pole: P, line: readonly P[]): [near: number, far: number] => {
+  const seen = line.map(([x, y]): P => [x - pole[0], y - pole[1]]);
+  return [clear(seen), Math.max(...seen.map(([x, y]) => Math.hypot(x, y)))];
+};
+/** Where the pin is after each corner of the shore, as a part of the whole length. */
+export const parts = (line: readonly P[]) => {
+  const long = [0];
+  line.forEach(([x, y], i) => {
+    const [u, v] = line[(i + 1) % line.length];
+    long.push(long[i] + Math.hypot(u - x, v - y));
+  });
+  return long.map((l) => l / long[line.length]);
+};
+
 /** Each straight piece of the shore is run through in so many steps. */
 const FINE = 8;
 /** The pin runs along the shore: how far a wheel at the distance c from the elbow has rolled after each step, or null if the arms do not reach every place. */
 export function roll(pole: P, line: readonly P[], a: number, b: number, c: number) {
+  const [near, away] = reach(pole, line);
+  if (near <= Math.abs(a - b) || away >= a + b) return null;
   const joints = [...line, line[0]].map((p) => elbow(pole, p, a, b));
   if (joints.some((j) => !j)) return null;
   const J = joints as P[];

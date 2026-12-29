@@ -78,10 +78,12 @@ At the moment $s$ the path is on the wall, at a definite height $y(s)$. And $y$ 
 [^ivt]: The interval from $s$ to $b$ is connected, so its image under $x$ contains with $0$ and $x(b)$ everything between them.
 
 :::atom top.trace.obstruction | Nobody gets off the wall
-No path in $K$ leads from a point of the wall to a point of the curve.
+No path in $K$ leads from $(0, 0)$ to $(1, \sin 1)$.
 :::
 
-So being in one piece is less than being crossed by paths. A path connected space is connected, but a connected space need not be path connected.
+The proof did not use which point of the wall it was, nor which point of the curve. So no path leads from any point of the wall to any point of the curve.
+
+So being in one piece is less than being crossed by paths. A space is *path connected* if it has a point and a path leads between any two of its points. Then it is connected, since along a path [the colour cannot change](/read/dev.top.connected.countable-holes.more-routes-than-holes). But a connected space need not be path connected.
 
 :::recall guess
 This was your guess.

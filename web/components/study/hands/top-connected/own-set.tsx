@@ -70,7 +70,7 @@ function Alone({ s }: { s: Cells }) {
     <>
       <p className="big">Not in one piece.</p>
       <p>
-        {gone(hole)} missing. Below it is green, above it is orange, and nobody lives at the border.{p.length > 2 && " There are more gaps, but one is enough."}
+        {gone(hole)} missing. Below the gap all is green, above it all is orange, and nobody lives at the border.{p.length > 2 && " There are more gaps, but one is enough."}
       </p>
     </>
   );

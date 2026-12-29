@@ -64,7 +64,7 @@ These open sets form a topology on the positive whole numbers. Every row $B(a, b
 [^apart2]: Otherwise $x$ and $y$ would leave the same remainder after division by $p$, and $p$ would divide $y - x$. But $0 < y - x < p$. A space in which any two points lie in disjoint open sets is called a *Hausdorff* space. [When are there enough opens to tell points apart?](/read/dev.top.separation.compact.enough-opens)
 
 :::note
-*Where it comes from.* The space is named after Solomon Golomb, who studied it in 1959. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
+*Where it comes from.* The space is named after Solomon Golomb, who studied it in 1959. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions) (there on all whole numbers, with rows that go on in both directions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
 :::
 
 ::drills rows

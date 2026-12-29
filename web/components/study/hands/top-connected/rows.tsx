@@ -8,7 +8,7 @@ import "./rows.css";
 
 const GIVEN = [
   { name: "7 and 4", v: [7, 10, 4, 15, 7] },
-  { name: "1 and 2", v: [1, 4, 2, 9, 5] },
+  { name: "1 and 2", v: [1, 6, 2, 9, 5] },
   { name: "two rows that meet", v: [5, 6, 2, 9, 7] },
 ];
 

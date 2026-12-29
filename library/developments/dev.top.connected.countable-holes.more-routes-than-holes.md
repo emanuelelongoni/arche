@@ -61,7 +61,7 @@ So let us not look for a path around the holes. Let us [offer many paths at once
 [^fan]: ![fan]
   Some of the routes. They share the two ends and nothing else.
 
-Now comes the thought on which everything rests. *Two different routes have only $p$ and $q$ in common.* For a point other than $p$ and $q$ on a route determines the route. If it lies in the half of $p$, draw the line from $p$ through this point, and it hits the middle line at $m$. If it lies in the half of $q$, use the line from $q$.
+Now comes the thought on which everything rests. *Two different routes have only $p$ and $q$ in common.* For if a point of a route is neither $p$ nor $q$, it determines the route. If it lies in the half of $p$, draw the line from $p$ through this point, and it hits the middle line at $m$. If it lies in the half of $q$, use the line from $q$.
 
 A hole is neither $p$ nor $q$. So **each hole spoils at most one route.**
 

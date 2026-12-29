@@ -11,7 +11,7 @@ assumes: []
 
 Three people stand at three different places. They may move, but no two of them may ever be at the same place. We call two arrangements *of the same kind* if one can be changed into the other. How many kinds are there?
 
-On a line there are six, one for each order, for nobody can overtake. On a circular track there are two: going round once, one meets either Anna, then Ben, then Clara, or Anna, Clara, Ben. In a field there is only one kind. If two people want to change places, they walk around each other.
+On a line there are six, one for each order, for nobody can overtake. On a circular track there are two: going round once from Anna, against the clock, one meets either Ben and then Clara, or Clara and then Ben. In a field there is only one kind. If two people want to change places, they walk around each other.
 
 ::live top-connected/three-people
 
@@ -45,7 +45,7 @@ Every point $x$ of a space lies in a largest connected part, its *component*. Tw
 
 A component is closed, because one may add all the points that it touches, and it stays connected. But it is already the largest connected part. So nothing was added.
 
-A path component is connected, because one can walk across it, and it contains $x$. So it lies in $C(x)$.
+A path component is connected, because [one can walk across it](/read/dev.top.connected.countable-holes.more-routes-than-holes), and it contains $x$. So it lies in $C(x)$.
 
 :::pause
 The curve $y = \sin \frac1x$ for $0 < x \le 1$ and the wall of all $(0, y)$ with $-1 \le y \le 1$ form a space. How many components has it, and how many path components?
@@ -202,5 +202,5 @@ A component is an order. Write it as a list of names from left to right.
 +++
 A component consists of the arrangements in which the names, read from left to right, form a fixed list. Renaming changes the entries of the list. For two lists of the same $n$ names there is exactly one way to rename the first into the second: the first entry must become the first entry, and so on. So the components are as many as the permutations, $n!$. One says that the group of the permutations acts [simply transitively](/read/dev.grp.actions.torsor.points-without-origin) on the components.
 
-On the circle one can still get from each component to each other one, but not in one way only. Rename everybody as their next neighbour in the positive sense. This keeps the cyclic order. The $n$ renamings that go on in this way keep each component, and $n! / n = (n - 1)!$.
+On the circle one can still get from each component to each other one, but not in one way only. Fix a component, that is, a cyclic order. Rename everybody as their next neighbour in this order. This keeps the component, and so do the $n$ renamings that one gets by repeating it. No others do, for as soon as the new name of one person is known, the cyclic order gives all the others. For another component the $n$ renamings are in general different ones, but there are $n$ again. So there are $n! / n = (n - 1)!$ components.
 :::

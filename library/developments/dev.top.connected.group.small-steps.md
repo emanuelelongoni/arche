@@ -54,7 +54,7 @@ The rotations of space around a point are such a group. Write each of them as [a
 
 [^nine]: The columns are the images of the three unit vectors. The nine numbers form a point of $\mathbb R^9$, and the group is a part of this space. The inverse of a rotation is its transpose.
 
-This group is in one piece, because one can walk in it. Take a rotation about some axis through some angle, keep the axis, and let the angle go down to $0$. This is a path to the rotation that does nothing.
+This group is in one piece, because [one can walk in it](/read/dev.top.connected.countable-holes.more-routes-than-holes). Take a rotation about some axis through some angle, keep the axis, and let the angle go down to $0$. This is a path to the rotation that does nothing.
 
 Now let $G$ be any topological group in one piece, and let $N$ be a normal subgroup whose points stand apart. This means that [each element of $N$ has a neighbourhood that contains no other element of $N$][^discrete]. For the rotations this holds for every finite subgroup.
 
@@ -120,9 +120,9 @@ Now we can prove the theorem on normal subgroups [a second time][^second]. Let $
 [^o2]: ![o2]
   Two circles, the rotations and the reflections. The three marked rotations form a normal subgroup. Conjugation by any reflection exchanges the last two.
 
-*With points apart.* In the rotations of space take $N$ to be everything. This is a normal subgroup, and its elements do not commute. Its points do not stand apart.
+*With points apart.* In the rotations of space take $N$ to be everything. This is a normal subgroup, and not all of its elements commute. Its points do not stand apart.
 
-Is "finite" enough in place of "with points apart"? If the topology can keep points apart, yes. But take the six permutations of three things, and call only the empty set and the whole group open. Every map into this group is continuous, so it is a topological group. It is connected, since it cannot be divided into two nonempty open sets. The three rotations of a triangle form a normal subgroup with three elements that do not commute with everything. In this topology they do not stand apart.
+Is "finite" enough in place of "with points apart"? If the topology can keep points apart, yes. But take the six permutations of three things, and call only the empty set and the whole group open. Every map into this group is continuous, so it is a topological group. It is connected, since it cannot be divided into two nonempty open sets. The three permutations that do nothing or pass the things round in a ring form a normal subgroup with three elements, and two of them do not commute with everything. In this topology they do not stand apart.
 
 *Normal.* Without it the element $g n g^{-1}$ leaves $N$, and then nothing holds it. The half turn about a fixed line, together with the rotation that does nothing, is a finite subgroup of the rotations of space, and it is not normal.
 

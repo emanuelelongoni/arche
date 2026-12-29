@@ -13,8 +13,8 @@ needs: What it means that a space is [connected](/atom/top.connected.in-one-piec
 techniques:
 - name: Reachable and not reachable
   says: Fix a point, and call a point good if it can be reached. Show that near a good point all points are good, and near
-    a bad point all are bad. Then the good points are a whole component. This works for any property that spreads in this
-    way.
+    a bad point all are bad. Then the good points are a whole component. Any other property that spreads in this way, together
+    with its absence, holds on the whole component of a point if it holds at this point.
 - atom: top.connected.places
   name: Divide by signs, and walk inside
   says: To find the components, divide the space into open parts by the signs of functions that are nowhere $0$. Then show

@@ -34,7 +34,8 @@ export default function Fan() {
     go(Math.abs(near - v) < 1.5 ? near : v);
   };
   const met = holes.filter((_, i) => bad[i] !== null && Math.abs(bad[i]! - m) < 1e-6);
-  const move = (i: number, x: number, y: number) => put(holes.map((h, j) => (j === i ? { x: clamp(x, 20, 620), y: clamp(y, 20, 300) } : h)));
+  // A hole at p or q itself would stop every route.
+  const move = (i: number, x: number, y: number) => [P, Q].every((e) => Math.hypot(x - e.x, y - e.y) > 16) && put(holes.map((h, j) => (j === i ? { x: clamp(x, 20, 620), y: clamp(y, 20, 300) } : h)));
   const free = () => {
     // The middle of the widest stretch between spoilt places.
     const s = [LO, ...seen.sort((a, b) => a - b), HI];

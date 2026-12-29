@@ -115,7 +115,7 @@ Yes. Turn the plane. The rotation through the angle $\varphi$ has determinant $1
 
 The definition says "a continuous map from $[0, 1]$", and each word has its reason.
 
-- *From an interval.* The time has no gaps. With the fractions from $0$ to $1$ as time one could jump over $\sqrt 2$, for the fractions are not in one piece.
+- *From an interval.* The time has no gaps. With the fractions from $0$ to $1$ as time one could jump at $\frac{1}{\sqrt 2}$, for this number is missing among them.
 - *Continuous.* Without this word any two points are joined, by standing at $x$ and then being at $y$.
 - *With both ends.* A walk that only comes nearer and nearer to $y$ does not count. If one allowed it, one could get to the wall along the curve $y = \sin \frac1x$, or rather, one would come near to all its points and arrive at none.
 
@@ -156,5 +156,5 @@ In the real case look at $b^2 - 4c$.
 +++
 If the roots are $r$ and $s$, then $b = -(r + s)$ and $c = rs$. These depend continuously on $r$ and $s$. Let two polynomials be given, with the roots $r \ne s$ and $r' \ne s'$. Choose two different numbers $u$ and $v$ that are different from all four. Move the first root from $r$ to $u$ while the second waits at $s$. One can walk around $s$, and it is not in the way at the ends. Then move the second from $s$ to $v$ while the first waits at $u$. In the same way one gets from $r', s'$ to $u, v$. So any two points of $P$ are joined by a path.
 
-For real $b$ and $c$ the two roots are different exactly if $b^2 - 4c \ne 0$. This is continuous and takes both signs. So there are at least two path components. The points with $b^2 - 4c > 0$ are those below the parabola $c = \frac{b^2}4$. From each of them one can go straight down to a point with $c = -1$ or lower, if necessary, and along the line $c = -1$, or a lower one, sideways. So they form one path component. The points with $b^2 - 4c < 0$ lie above the parabola. From each one can go straight up as far as one likes, and then sideways to $b = 0$. So they form one too.
+For real $b$ and $c$ the two roots are different exactly if $b^2 - 4c \ne 0$. This is continuous and takes both signs. So there are at least two path components. The points with $b^2 - 4c > 0$ are those below the parabola $c = \frac{b^2}4$. Let two of them be given, and choose $c_0 < 0$ below both. Go from each straight down to the height $c_0$, and there sideways. The line $c = c_0$ lies below the parabola. So they form one path component. The points with $b^2 - 4c < 0$ lie above the parabola. Let two of them be given, and choose $c_0$ greater than both values of $c$ and both values of $\frac{b^2}4$. Go from each straight up to the height $c_0$, and there sideways. So they form one too.
 :::

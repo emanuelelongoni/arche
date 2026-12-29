@@ -2,7 +2,7 @@ id: ana.series.harmonic.proof-by-blocks
 kind: proof
 cluster: ana-series
 status: draft
-title: Blocks that are worth one half
+title: Blocks that are worth at least one half
 gist: Each block from one power of two to the next adds at least one half.
 body: |-
   *The idea*
@@ -37,7 +37,7 @@ steps:
   output: For every $k\ge0$ we have $\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$.
   title: Estimate a block
 hypotheses:
-- hypothesis: The terms decrease.
+- hypothesis: The terms are the numbers $\frac1n$, and they decrease.
   used_in:
   - s1
 lean:

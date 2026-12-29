@@ -18,10 +18,12 @@ given by the places `r k` of the right ends of its books.
 
 open Finset
 
-/-- The centre of the book with number `i`: half a length behind its right end. -/
+/-- The centre of gravity of the book with number `i`. It is taken to be in the middle, half a length
+behind the right end. -/
 noncomputable def centre (r : ℕ → ℝ) (i : ℕ) : ℝ := r i - 1 / 2
 
-/-- The mean of the centres of the books `1, …, k`: their common centre of gravity. -/
+/-- The mean of the centres of the books `1, …, k`: their common centre of gravity, since the weights
+are equal. -/
 noncomputable def meanCentre (r : ℕ → ℝ) (k : ℕ) : ℝ := (∑ i ∈ Icc 1 k, centre r i) / k
 
 /-- The pile of the text: the right end of book `n` is `1/(2n)` beyond the edge `t` of the table,
@@ -55,7 +57,7 @@ theorem certificate :
       r 1 = t + 1 / 2 * ∑ i ∈ Icc 1 n, 1 / (i : ℝ)) ∧
     -- there is such a pile for every `n`
     (∀ (n : ℕ) (t : ℝ), ∃ r, Pile n t r) ∧
-    -- conversely, one more book under a pile whose mean is at its right end
+    -- one more book under a pile whose mean is at the right end of the new book
     (∀ (n : ℕ) (r : ℕ → ℝ), 2 ≤ n → meanCentre r (n - 1) = r n →
       meanCentre r n = r n - 1 / (2 * (n : ℝ))) ∧
     -- (the first book has no pile above it)

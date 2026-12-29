@@ -26,7 +26,7 @@ export default function Pile() {
   const centre = (n: number) => right.slice(0, n).reduce((s, r) => s + r - LONG / 2, 0) / n;
   return (
     <>
-      <p>Push the books by their right ends. Whatever lies on a book goes with it.</p>
+      <p>Push the books by their right ends. Whatever lies on a book goes with it. Only the balance counts here.</p>
       <svg ref={svg} viewBox="0 0 960 320" className="art" role="group" aria-label="Four books on the edge of a table">
         <path className="table-top" d={`M20 ${T + 4 * H}H${EDGE}V310`} />
         <path className="guide" d={`M${EDGE} 20V${T + 4 * H}`} />
@@ -40,15 +40,15 @@ export default function Pile() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p>
-          The top book ends <Part v={right[0]} /> beyond the edge{right[0] > LONG ? ", so it lies wholly in the air" : right[0] === LONG ? ", so it just touches the line above the edge" : ""}.
+          The top book ends <Part v={right[0]} /> beyond the edge{right[0] > LONG ? ", so no part of it is above the table" : right[0] === LONG ? ", so it just touches the line above the edge" : ""}.
         </p>
-        <p className="big">{k === 0 ? "The pile stands." : k === 1 ? "The top book tips over." : `The upper ${["", "", "two", "three", "four"][k]} books tip over together.`}</p>
+        <p className="big">{k === 0 ? "The pile stands." : k === 1 ? "The top book is not in balance." : `The upper ${["", "", "two", "three", "four"][k]} books are not in balance.`}</p>
         <p>
           {k === 0
             ? d.every((v, i) => v === BEST[i])
-              ? "Not one of them can be pushed any farther. This is the pile of the opening."
+              ? "No other pile of four, always one book on another, reaches so far. This is the pile of the opening."
               : "But this is not the best pile yet. There is one that reaches farther."
-            : `Their common centre, the thick line through them, lies beyond the edge of ${k === 4 ? "the table" : "the book below them"}.`}
+            : `${k === 1 ? "Its centre, the thick line through it" : "Their common centre, the thick line through them"}, lies beyond the edge of ${k === 4 ? "the table" : `the book below ${k === 1 ? "it" : "them"}`}.${k < 4 ? " Counted from the top, this is the first place where it goes wrong." : ""}`}
         </p>
       </div>
     </>

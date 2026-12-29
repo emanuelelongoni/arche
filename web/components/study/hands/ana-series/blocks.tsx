@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import { Scrub } from "../kit";
 import { atMost } from "../at-most";
-import { dec } from "../numbers";
+import { about, dec } from "../numbers";
 import { block } from "./books";
 import "./series.css";
 
 const [L, B, W, N] = [40, 320, 88, 10];
 
-/** The blocks of 1/n^s, each between two powers of one number. The reader moves the exponent over the border. */
+/** The blocks of 1/n^s. Block k lies between q^k/2^s and q^k, with q = 2^(1-s). The reader moves the exponent over the border. */
 export default function Blocks() {
   const [tenths, set] = useState(12);
   const s = tenths / 10;
@@ -35,14 +35,14 @@ export default function Blocks() {
       </svg>
       <p className="cap">Below each column stands the number of terms in the block. The dark lines are what the first term and the next block’s first term give as bounds.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.5em" } as React.CSSProperties}>
-        <p>From block to block the bounds are multiplied by 2<sup>1−<i>s</i></sup> = {dec(q, 3)}.</p>
+        <p>From block to block the bounds are multiplied by 2<sup>1−<i>s</i></sup>, that is, by {about(q, 3)}.</p>
         <p className="big">{s > 1 ? `The sum has a value, at most ${atMost(1 / (1 - q), 2)}.` : "The sum passes every bound."}</p>
         <p>
           {s > 1
-            ? `The first ten blocks give ${dec(sum, 3)}. ${s < 1.3 ? "The columns fall so slowly that nobody would guess it from them." : "The columns fall quickly."}`
+            ? `The first ten blocks give ${about(sum, 3)}. ${s < 1.3 ? "The columns fall so slowly that nobody would guess it from them." : "The columns fall quickly."}`
             : s === 1
               ? "Here the bounds do not change at all, and every block is worth at least one half."
-              : "The columns grow, although the single terms go to 0."}
+              : "The bounds grow beyond every bound, although the single terms go to 0."}
         </p>
       </div>
     </>

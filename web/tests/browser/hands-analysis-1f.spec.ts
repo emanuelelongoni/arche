@@ -15,10 +15,10 @@ test("over the edge: the best pile of four, and the border at s = 1", async ({ p
   await pull(pile, "The second book", "ArrowRight", 1);
   await pull(pile, "The third book", "ArrowRight", 2);
   await pull(pile, "The lowest book", "ArrowRight", 2);
-  await expect(pile).toContainText("wholly in the air");
-  await expect(pile).toContainText("Not one of them can be pushed any farther.");
+  await expect(pile).toContainText("no part of it is above the table");
+  await expect(pile).toContainText("No other pile of four, always one book on another, reaches so far.");
   await pull(pile, "The lowest book", "ArrowRight");
-  await expect(pile).toContainText("The upper four books tip over together.");
+  await expect(pile).toContainText("The upper four books are not in balance.");
   const blocks = plate(page, "The exponent s, in tenths");
   await expect(blocks).toContainText("The sum has a value");
   await pull(blocks, "The exponent s, in tenths", "ArrowLeft", 2);

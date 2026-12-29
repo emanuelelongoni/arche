@@ -146,7 +146,7 @@ theorem certificate :
       (∀ m k, m < k → 1 - S a m / S a k ≤ ∑ n ∈ Icc (m + 1) k, a n / S a n) ∧
       -- the partial sums of `a_n/S_n` are not bounded
       ¬ BddAbove (Set.range fun k => ∑ n ∈ Icc 1 k, a n / S a n) ∧
-      -- those of `a_n/S_n²` converge, and from `n = 2` on they stay below `1/S_1`
+      -- those of `a_n/S_n²` converge, and the sums from `n = 2` to `k` stay below `1/S_1`
       (∃ s, Tendsto (fun k => ∑ n ∈ Icc 1 k, a n / S a n ^ 2) atTop (𝓝 s)) ∧
       ∀ k, ∑ n ∈ Icc 2 k, a n / S a n ^ 2 < 1 / S a 1) ∧
     -- the first example, `1 + 1 + 1 + ...`, gives the sum of all `1/n`

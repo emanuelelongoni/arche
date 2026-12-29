@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Blocks of doubling length
-gist: In a block from one power of two to the next all terms lie between the first and the last.
+gist: Since the terms decrease, all terms in a block from one power of two to the next lie between its first term and the first term of the next block.
 body: |-
   *The idea*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* We have $T_K\le2\sum_{n=1}^{2^K}a_n$. For $k\ge1$ the $2^{k-1}$ terms with $2^{k-1}<n\le2^k$ are at least $a_{2^k}$, so $2^ka_{2^k}\le2\sum_{2^{k-1}<n\le2^k}a_n$. For $k=0$ the term is $a_1\le2a_1$. Add over $k$.
 
-  *Step 3.* One series has bounded partial sums if and only if the other has. This follows from the first two steps. Both series have nonnegative terms, so bounded partial sums mean convergence. $\blacksquare$
+  *Step 3.* One series has bounded partial sums if and only if the other has. If all $T_K\le B$, then by Step 1 each partial sum of $\sum a_n$ is at most $B$, since it is part of one with $2^{K+1}-1$ terms and no term is negative. If the partial sums of $\sum a_n$ are at most $B$, then all $T_K\le2B$ by Step 2. Both series have nonnegative terms, so bounded partial sums mean convergence. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

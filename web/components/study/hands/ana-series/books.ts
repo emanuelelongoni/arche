@@ -7,7 +7,8 @@ export function ends(d: number[]): number[] {
   for (let i = d.length - 2; i >= 0; i--) out[i] = out[i + 1] + d[i];
   return out;
 }
-/** The smallest number k such that the upper k books tip over what carries them, or 0 if the pile stands. */
+/** The smallest number k such that the common centre of the upper k books is beyond the right edge of what carries them, or 0
+ * if there is none. The numbers d must not be negative: a book that sticks out to the left is not noticed. */
 export function tips(d: number[]): number {
   const right = ends(d);
   let sum = 0;

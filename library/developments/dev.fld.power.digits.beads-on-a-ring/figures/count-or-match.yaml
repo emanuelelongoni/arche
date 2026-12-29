@@ -1,0 +1,79 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: Two reasons why there are as many irreducible polynomials as necklaces, drawn as two stems. The left one counts on both sides what returns after m
+  steps. The right one matches each element with a word. Below both is the ring that a polynomial forms under the q-th power.
+caption: The left way proves that the numbers are equal and names no pair. The right way names the pairs, but only after a choice. Both begin with the same
+  fact.
+height:
+  wide: 560
+  narrow: 660
+ground:
+  wide: 416
+  narrow: 500
+rooms:
+  goal:
+    text: As many polynomials<br>as necklaces
+    wide:
+    - 50
+    - 62
+    - 46
+    - 100
+    narrow:
+    - 50
+    - 60
+    - 84
+    - 100
+    tone: goal
+  left:
+    text: '**Count on both sides**<br>what is back<br>after $m$ steps'
+    wide:
+    - 24
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 23
+    - 270
+    - 43
+    - 166
+  right:
+    text: '**Match**<br>elements and words,<br>so that the $q$th power<br>becomes a turn'
+    wide:
+    - 76
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 77
+    - 270
+    - 43
+    - 166
+  ground:
+    text: An irreducible polynomial is a ring<br>of elements under $x\mapsto x^q$
+    wide:
+    - 50
+    - 490
+    - 56
+    - 100
+    narrow:
+    - 50
+    - 582
+    - 88
+    - 116
+    tone: ground
+struts:
+- - left
+  - goal
+  - 14
+  - -20
+- - right
+  - goal
+  - 14
+  - 20
+- - ground
+  - left
+  - 14
+  - -20
+- - ground
+  - right
+  - 14
+  - 20

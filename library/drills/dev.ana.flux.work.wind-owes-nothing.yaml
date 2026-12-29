@@ -1,0 +1,170 @@
+owner: dev.ana.flux.work.wind-owes-nothing
+piles:
+- name: along
+  title: Add up the work
+  show: 2
+  place: after the wind that turns
+  note: '*Put the way into the field, multiply with the derivative of the way, integrate.*'
+  items:
+  - id: dev.ana.flux.work.wind-owes-nothing/along-parabola
+    marks:
+      purpose: work-along-a-path
+      capability: apply
+      about:
+      - ana.flux.work
+      needs: []
+      world: plane
+      load: 2
+      belief: If two ways give the same work, all ways do.
+    form: numbers
+    question: Let $F(x, y) = (y, x^2)$. What is the work from $(0, 0)$ to $(1, 1)$ on the way $(t, t)$? What is it on $(t, t^2)$?
+    rows:
+    - on $(t, t)$
+    - on $(t, t^2)$
+    answer:
+    - 5/6
+    - 5/6
+    explanation: 'On $(t, t)$ it is $\int_0^1(t + t^2)\,dt = \frac56$. On $(t, t^2)$ it is $\int_0^1(t^2 + t^2 \cdot 2t)\,dt = \frac13 + \frac12 = \frac56$.
+      Two equal numbers do not yet show that the way does not matter: along the axes, first right and then up, it is $0 + 1 = 1$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.work.wind-owes-nothing/constant-wind
+    marks:
+      purpose: work-of-a-constant-field
+      capability: apply
+      about:
+      - ana.flux.work
+      needs: []
+      world: plane
+      load: 1
+      belief: The work is the strength times the length of the way.
+    form: numbers
+    question: A wind blows everywhere with the arrow $(3, 0)$. What is its work on a half circle from $(2, 0)$ to $(-2, 0)$?
+    answer: -12
+    explanation: The field has the hill $3x$. So the work is $3 \cdot (-2) - 3 \cdot 2 = -12$. The shape of the way does not matter.
+    lean:
+      status: open
+      scope: To be written.
+- name: hill
+  title: Find the hill
+  show: 2
+  place: after the hill that is found in steps
+  note: '*Integrate for one variable, then repair with a function of the other one.* First test $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial
+    y}$.'
+  items:
+  - id: dev.ana.flux.work.wind-owes-nothing/which-parameter
+    marks:
+      purpose: condition-for-a-gradient
+      capability: apply
+      about:
+      - ana.flux.work
+      - ana.forms.poincare
+      needs: []
+      world: plane
+      load: 1
+      belief: Each field has a hill, one only has to integrate.
+    form: numbers
+    question: For which number $a$ has $(2x + ay,\ 3x + 4y)$ a hill on the plane? What is then the work from $(0, 0)$ to $(1, 1)$?
+    rows:
+    - $a$
+    - work
+    answer:
+    - 3
+    - 6
+    explanation: The test says $3 = a$. The hill is $x^2 + 3xy + 2y^2$, with the value $6$ at $(1, 1)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.work.wind-owes-nothing/hill-in-space
+    marks:
+      purpose: find-the-potential
+      capability: apply
+      about:
+      - ana.flux.work
+      needs: []
+      world: space
+      load: 1
+      belief: One must know the way.
+    form: numbers
+    question: The field $(yz, xz, xy + 2z)$ in space has a hill. What is the work from $(1, 1, 1)$ to $(2, 3, 1)$?
+    answer: 5
+    explanation: The hill is $xyz + z^2$. Its values are $7$ and $2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: hole
+  title: Round a hole
+  show: 2
+  place: after the only thing that can go wrong
+  note: '*A test at each point says something about small discs.* For the whole region ask for the closed ways.'
+  items:
+  - id: dev.ana.flux.work.wind-owes-nothing/which-regions
+    marks:
+      purpose: region-without-holes
+      capability: recognise
+      about:
+      - ana.forms.poincare
+      - ana.forms.false-exact
+      needs: []
+      world: plane
+      load: 1
+      belief: The test is enough on each region in one piece.
+    form: choice
+    question: A smooth plane field satisfies $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ on a region. On which of these regions must
+      it have a hill?
+    many: true
+    options:
+    - a disc
+    - a ring between two circles
+    - the half plane $x > 0$
+    - the plane without one point
+    notes:
+    - ''
+    - Put the whirl into the hole.
+    - ''
+    - Put the whirl at the point that is missing.
+    answer:
+    - 0
+    - 2
+    explanation: The disc and the half plane contain with each point the segment to a fixed centre. In the ring and in the plane without a point the whirl
+      round the hole passes the test and has no hill.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.work.wind-owes-nothing/twice-round
+    marks:
+      purpose: work-round-the-hole
+      capability: apply
+      about:
+      - ana.forms.false-exact
+      needs: []
+      world: plane
+      load: 1
+      belief: The work on each closed way is $0$, since the test holds.
+    form: numbers
+    question: Let $F = \frac5{x^2 + y^2}(-y, x)$. A way starts at $(1, 0)$, goes twice counterclockwise round the origin and once back clockwise, and ends
+      at $(1, 0)$. Its work is $k\pi$. What is $k$?
+    answer: 10
+    explanation: Each turn counterclockwise gives $5 \cdot 2\pi$, and each turn back takes it away. One turn is left.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.work.wind-owes-nothing/leave-out-a-ray
+    marks:
+      purpose: cut-the-region
+      capability: explain
+      about:
+      - ana.forms.false-exact
+      - ana.forms.poincare
+      needs: []
+      world: plane
+      load: 2
+      belief: A field that has no hill on a region has none on a part of it.
+    form: yesno
+    question: Take the plane without the half line of all $(x, 0)$ with $x \le 0$. Has the whirl $\frac1{x^2 + y^2}(-y, x)$ a hill there?
+    answer: true
+    explanation: The angle between $-\pi$ and $\pi$ is a smooth function there, and its gradient is the whirl. No way in this region goes round the origin.
+    lean:
+      status: open
+      scope: To be written.

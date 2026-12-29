@@ -1,0 +1,51 @@
+id: ana.flux.light.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Take the curl twice
+gist: The curl of the curl is minus the Laplacian if there is no divergence.
+body: |
+  *The idea*
+
+  The curl of each field is the change of the other one. So the curl of the curl of $E$ is, up to a factor, the second derivative of $E$ for the time.
+
+  *The argument*
+
+  *Step 1.* For a field $F$ with continuous second partial derivatives $\operatorname{curl}\operatorname{curl}F=\operatorname{grad}\operatorname{div}F-\Delta F$, where $\Delta$ is applied to each component. The first component of the left side is
+  $$\frac\partial{\partial y}\Bigl(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\Bigr)-\frac\partial{\partial z}\Bigl(\frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x}\Bigr)=\frac\partial{\partial x}\Bigl(\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}\Bigr)-\frac{\partial^2F_1}{\partial y^2}-\frac{\partial^2F_1}{\partial z^2}.$$
+  Add and subtract $\frac{\partial^2F_1}{\partial x^2}$. The other components follow by exchanging the names of $x,y,z$ in a circle.
+
+  *Step 2.* Part (a) holds. Since $\operatorname{div}E=0$, the first step gives $-\Delta E=\operatorname{curl}\operatorname{curl}E=-\operatorname{curl}\frac{\partial B}{\partial t}$. Continuous second partial derivatives may be exchanged, so this is $-\frac\partial{\partial t}\operatorname{curl}B=-\varepsilon_0\mu_0\frac{\partial^2E}{\partial t^2}$. So $\frac{\partial^2E}{\partial t^2}=c^2\Delta E$. In the same way $-\Delta B=\operatorname{curl}\operatorname{curl}B=\varepsilon_0\mu_0\frac\partial{\partial t}\operatorname{curl}E=-\varepsilon_0\mu_0\frac{\partial^2B}{\partial t^2}$.
+
+  *Step 3.* Part (b) holds. Both divergences are $0$, since $E_2$ does not depend on $y$ and $B_3$ does not depend on $z$. We have $\operatorname{curl}E=(0,0,f'(x-ct))$ and $\frac{\partial B}{\partial t}=(0,0,-f'(x-ct))$. Moreover $\operatorname{curl}B=(0,-\frac1cf'(x-ct),0)$ and $\varepsilon_0\mu_0\frac{\partial E}{\partial t}=\frac1{c^2}(0,-cf'(x-ct),0)$, which is the same.
+
+  *Step 4.* Part (c) holds. For $u=f(x-ct)$ we have $\frac{\partial^2u}{\partial t^2}=c^2f''=c^2\Delta u$, and $\operatorname{div}E=f'(x-ct)$ is not $0$ everywhere. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+proves: ana.flux.light
+requires:
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: The formulas for the curl and the divergence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Curl of the curl
+  output: $\operatorname{curl}\operatorname{curl}F=\operatorname{grad}\operatorname{div}F-\Delta F$.
+- id: s2
+  title: Part (a)
+  output: The wave equation for $E$ and $B$.
+  after:
+  - s1
+- id: s3
+  title: Part (b)
+  output: A wave of any shape solves the equations.
+- id: s4
+  title: Part (c)
+  output: A wave along its own direction does not.

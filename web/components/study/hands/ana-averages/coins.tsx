@@ -33,10 +33,10 @@ export default function Coins() {
           <text x={36} y={135} textAnchor="end">
             1
           </text>
-          <text x={56} y={24} textAnchor="start">
+          <text x={56} y={24} style={{ textAnchor: "start" }}>
             the bent coin explains it better
           </text>
-          <text x={56} y={250} textAnchor="start">
+          <text x={56} y={250} style={{ textAnchor: "start" }}>
             the fair coin explains it better
           </text>
         </svg>

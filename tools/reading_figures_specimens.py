@@ -92,3 +92,79 @@ if reading("dev.grp.portrait.visible-automorphisms.new-names"):
             f.text(60, y - 14 if y < 60 else y + 22, a); f.text(196, y - 14 if y < 60 else y + 22, b)
         f.arrow(60, 34, 60, 104, k="h"); f.arrow(196, 34, 196, 104, k="h")
         f.text(48, 74, "_π_"); f.text(210, 74, "_π_")
+
+if reading("dev.grp.portrait.star-polygons.every-second-corner"):
+    def trip(f, n, cx, cy, r, step, names=None):
+        pts = [place(k, n, cx, cy, r) for k in range(n)]
+        for k in range(n):
+            f.line(*pts[k], *pts[(k + step) % n])
+        for k, p in enumerate(pts):
+            f.dot(*p, "a")
+            if names:
+                x, y = place(k, n, cx, cy, r + 14)
+                f.text(x, y + 5, str(names[k]))
+
+    with Fig("both", 124) as f:
+        trip(f, 5, 66, 68, 44, 1, range(5)); trip(f, 5, 190, 68, 44, 2, range(5))
+    with Fig("renamed", 134) as f:
+        trip(f, 5, 128, 74, 50, 2, [next(x for x in range(5) if 2 * x % 5 == k) for k in range(5)])
+    with Fig("eight", 116) as f:
+        trip(f, 8, 66, 58, 48, 1); trip(f, 8, 190, 58, 48, 3)
+
+if reading("dev.grp.portrait.quaternion-four-dimensions.follow-minus-one"):
+    with Fig("rings", 150) as f:
+        rings = {60: ("1", "_i_", "−1", "−_i_"), 196: ("_j_", "_k_", "−_j_", "−_k_")}
+        at = {}
+        for cx, names in rings.items():
+            pts = [place(k, 4, cx, 72, 40) for k in range(4)]
+            for k, p in enumerate(pts):
+                at[names[k]] = p
+                f.arrow(*p, *pts[(k + 1) % 4], 0, cut=(7, 7)); f.dot(*p, "a")
+                x, y = place(k, 4, cx, 72, 54)
+                f.text(x, y + 5, names[k], size=13)
+        f.text(60, 77, "_i_"); f.text(196, 77, "_i_")
+        f.arrow(66, 27, 190, 27, -14, k="h"); f.text(128, 14, "_j_")
+    with Fig("angles", 140) as f:
+        o = (128, 92)
+        for (u, v), name, (dx, dy) in (((128, 22), "_jv_", (0, -7)), ((204, 104), "_v_", (12, 5)), ((74, 124), "_iv_", (-12, 7))):
+            f.arrow(*o, u, v); f.text(u + dx, v + dy, name)
+        f.arrow(*o, 176, 46, k="h"); f.text(190, 44, "_kv_?")
+        f.dot(*o, "a")
+
+if reading("dev.grp.portrait.reversed-half.one-question"):
+    with Fig("zeta", 140) as f:
+        cx, cy, r = 128, 70, 48
+        f.raw(f'<circle class="h" cx="{cx}" cy="{cy}" r="{r}" fill="none"/>')
+        for k, name in enumerate(("1", "_ζ_", "_ζ_²", "_ζ_³ = −1", "_ζ_⁴", "_ζ_⁵")):
+            a = math.pi * k / 3
+            x, y = cx + r * math.cos(a), cy - r * math.sin(a)
+            f.dot(x, y, "a" if k in (1, 3) else "c")
+            f.text(cx + (r + (38 if k == 3 else 15)) * math.cos(a), cy - (r + 15) * math.sin(a) + 5, name, size=13)
+    with Fig("two", 142) as f:
+        for cx, n, half in ((66, 6, 0), (190, 6, 3)):
+            out, inn = ([place(k, n, cx, 62, r) for k in range(n)] for r in (56, 24))
+            for p in out: f.dot(*p, "c")
+            for p in inn: f.dot(*p, "c")
+            way = [out[0], inn[0], out[half]] + ([inn[(-half) % n], out[0]] if half else [])
+            for i, (p, q) in enumerate(zip(way, way[1:])):
+                f.arrow(*p, *q, 9 if not half else 0 if i % 2 == 0 else -14, cut=(5, 6))
+            f.dot(*out[0], "a")
+            f.text(cx, 139, "_b_² = _e_" if not half else "_b_⁴ = _e_", size=13)
+
+if reading("dev.grp.zoo.dn-two-involutions.two-mirrors"):
+    # for the page of the definition
+    with Fig("lid", 104) as f:
+        for row, side in enumerate((1, -1)):
+            for k in range(6):
+                cx, cy, r = 24 + 41.6 * k, 28 + 48 * row, 17
+                shape(f, [place(i, 6, cx, cy, r) for i in range(6)], "h")
+                a = 2 * math.pi * k / 6
+                p, q = place(0, 1, cx, cy, r, a), place(0, 1, cx, cy, r * .62, a + side * .75)
+                f.line(cx, cy, *p); f.line(*p, *q); f.dot(cx, cy, "a")
+    with Fig("mirrors", 130) as f:
+        c = (128, 66)
+        for a in (0, math.pi / 3):
+            mirror(f, place(0, 1, *c, 50, a), place(0, 1, *c, 50, a + math.pi))
+        way = [place(0, 1, *c, 46, t) for t in (-.35, .35, 2 * math.pi / 3 - .35)]
+        f.arrow(*way[0], *way[1], -4); f.arrow(*way[1], *way[2], -8)
+        for p, k in zip(way, "aca"): f.dot(*p, k)

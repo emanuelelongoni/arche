@@ -6,6 +6,7 @@ import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
+import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header } from "../../../components/Mark";
 import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
@@ -50,7 +51,7 @@ export default async function Read({ params }: Props) {
     ) ?? [];
   return (
     <>
-      <Header map={back}>
+      <Header account map={back}>
         <nav className="crumbs" aria-label="Where you are">
           {place && (
             <>
@@ -69,7 +70,7 @@ export default async function Read({ params }: Props) {
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
           {dev && place && (
             <p className="quiet">
-              <a href={`/way#text-${id}`}>How to get here</a> · <a href="/way#journey">Your journey</a>
+              <a href={`/way#text-${id}`}>How to get here</a>
             </p>
           )}
         </header>
@@ -82,6 +83,7 @@ export default async function Read({ params }: Props) {
         {plan && <GatheredAtoms dev={plan} />}
         <Veil />
         {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
+        <ReadingBar text={place ? `${place.inquiry.name}/${place.member.handle}` : undefined} subject={place?.inquiry.tree} />
         {dev && <Moves moves={movesIn(id)} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">

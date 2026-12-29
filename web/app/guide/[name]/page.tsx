@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header } from "../../../components/Mark";
 import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
@@ -25,7 +26,7 @@ export default async function GuidePage({ params }: Props) {
   const others = guideNames().filter((n) => n !== g.name).map((n) => guide(n)!);
   return (
     <>
-      <Header />
+      <Header account />
       <Way title={inline(g.title)} parts={sections} />
       <main className="page page--reading" id="top">
         <header className="page__head">
@@ -33,6 +34,7 @@ export default async function GuidePage({ params }: Props) {
         </header>
         <Veil />
         <Reading blocks={blocks} id={g.id} />
+        <ReadingBar />
         {others.length > 0 && (
           <nav className="onward" aria-label="Other guides">
             <h2>Another way of working</h2>

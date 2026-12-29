@@ -9,6 +9,7 @@ import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
+import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
@@ -238,7 +239,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Header map={crown}>
+      <Header account map={crown}>
         <nav className="crumbs" aria-label="Where you are">
           <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
           {reading && (
@@ -256,7 +257,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
           {["definition","statement","object","construction","technique","representation"].includes(a.kind) && (
             <p className="quiet">
-              <a href={`/way#atom-${id}`}>How to get here</a> · <a href="/way#journey">Your journey</a>
+              <a href={`/way#atom-${id}`}>How to get here</a>
             </p>
           )}
           {situation && (
@@ -273,6 +274,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         </header>
         <Veil />
         {again.size ? <ComeBack>{taught}</ComeBack> : taught}
+        <ReadingBar text={id} />
         {page?.reading && (
           <p className="taught__from">
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />

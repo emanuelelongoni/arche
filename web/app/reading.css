@@ -252,7 +252,7 @@
 @media (max-width: 999.98px) {
   .way {
     top: 10px;
-    right: 12px;
+    right: 68px;
     z-index: 6;
   }
   .way__button {
@@ -267,8 +267,12 @@
     border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--r-pill);
   }
+  .way__button svg {
+    display: none;
+  }
   .way ol {
     display: none;
+    margin-right: -56px;
     margin-top: 8px;
     width: min(320px, calc(100vw - 24px));
     box-sizing: border-box;
@@ -277,6 +281,30 @@
     border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--r-lg);
     box-shadow: var(--glass-shadow);
+  }
+  @media (max-width: 380px) {
+    .way {
+      top: 6px;
+      right: 60px;
+    }
+    .way__button {
+      display: grid;
+      width: 40px;
+      height: 44px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .way__button svg {
+      display: block;
+    }
+    .way__button span {
+      display: none;
+    }
+    .way ol {
+      margin-right: -48px;
+    }
   }
   .way[data-open="true"] ol {
     display: block;

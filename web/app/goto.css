@@ -39,6 +39,60 @@
 .top__map:hover {
   color: var(--canopy);
 }
+.profile {
+  flex: none;
+  position: relative;
+  line-height: 1.2;
+}
+.profile__panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(300px, calc(100vw - 40px));
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  box-sizing: border-box;
+  background: var(--air);
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  padding: 6px;
+  color: var(--ink);
+  font: 17px/1.3 var(--font-body);
+  box-shadow: 0 16px 55px -22px rgb(21 36 27 / 42%);
+}
+.profile__panel a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+.profile__panel a:hover, .profile__panel a:focus-visible {
+  background: var(--air-3);
+}
+.profile__path > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.profile__path > span + span {
+  padding-top: 8px;
+  color: var(--ink-3);
+}
+.profile__path em {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profile__path small {
+  flex: none;
+  font-size: 15px;
+}
+.profile__path + a {
+  margin-top: 5px;
+  box-shadow: 0 -7px 0 -6px var(--rule-strong);
+}
 .top__account {
   display: grid;
   place-items: center;
@@ -46,8 +100,13 @@
   width: 44px;
   height: 44px;
   margin-left: -6px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
   border-radius: 50%;
 }
+.top__account[aria-expanded="true"],
 .top__account:hover {
   background: var(--air-3);
 }

@@ -23,11 +23,12 @@ test("Look around has today's page and every library view, on desktop and phone"
     const path = width === 390 ? "/" : "/way";
     await page.goto(path);
     await expect(page.locator("#main canvas")).toBeVisible();
-    for (const href of places) await expect(page.locator(`#main a[href="${href}"]`)).toHaveCount(0);
+    await expect(page.locator("#top nav, #tabs")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Look around" })).toBeVisible();
     await page.getByRole("link", { name: "Look around" }).click();
     await expect(page).toHaveURL(path + "#more");
     const pictures = page.getByRole("region", { name: "Pictures and stories" });
-    await expect(pictures).toBeVisible();
+    await expect(pictures).toBeInViewport();
     for (const href of places) await expect(pictures.locator(`a[href="${href}"]`)).toBeVisible();
     await expect(page.locator('#main a[href="/next"]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -58,9 +59,14 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/way");
   await expect(page.locator("#main canvas")).toBeVisible();
+  await page.getByRole("link", { name: "Search the reference" }).click();
+  await expect(page.locator(".shelf h1")).toHaveText("Reference");
+  await expect(page.locator("#q")).toBeFocused();
   await page.locator("#q").fill("Sylow");
   await expect(page.locator("#hits .hit").first()).toBeVisible();
-  await page.locator("#top a[href='#reference']").click();
+  await page.getByRole("link", { name: "Archē, to the start" }).click();
+  await page.getByRole("link", { name: "Find anything" }).click();
+  await expect(page.locator("#q")).toBeFocused();
   await page.getByRole("link", { name: "A to Z", exact: true }).click();
   await page.locator('[data-shelf="az"]').selectOption("groups");
   await expect(page).toHaveURL(/#az-groups-/);
@@ -87,15 +93,16 @@ test("two subjects share progress and keep their order and rest after reload", a
   await expect(page.locator(".bar").first()).not.toContainText(/^0 of/);
   await page.locator('[data-drop="subject-linear"]').click();
   await expect(page.locator("#main h1")).toHaveText("Groups");
-  await page.locator(".next a[href^='#read-']").first().click();
-  await expect(page.getByRole("link", { name: "Open the text" })).toHaveAttribute("href", /^\/read\/dev\./);
+  await page.getByRole("link", { name: "Read", exact: true }).click();
+  await expect(page).toHaveURL(/\/read\/dev\./);
+  await expect(page.locator("main.page--reading h1")).toBeVisible();
 });
 
 test("a narrow screen offers a journey by chapter", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/way");
   await expect(page.locator("#main canvas")).toBeVisible();
-  await page.locator('#tabs [href="#subjects"]').click();
+  await expect(page.getByRole("heading", { name: "Or start a subject from the beginning" })).toBeVisible();
   await page.locator('.tiles a[href="#subject-groups"]').click();
   await page.locator('[data-go="subject-groups"]').first().click();
   await expect(page.locator("#pane")).toBeVisible();
@@ -116,11 +123,11 @@ test("an entry outside the readings can be a goal and keeps its own progress", a
   await expect(page.locator("[data-met]").first()).toHaveText("Mark unread");
 });
 
-test("long combined journeys and phone journeys can switch to a prerequisite tree", async ({ page }) => {
+test("long combined journeys and phone journeys default to the tree and can switch views", async ({ page }) => {
   await page.goto("/way#subjects");
   for (const id of ["analysis", "rings", "groups"]) await page.locator('[data-pick="subject-' + id + '"]').click();
   await page.locator("[data-together]").click();
-  await page.locator('[data-shape="tree"]').click();
+  await expect(page.locator('[data-shape="tree"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".tree .stage").first()).toBeVisible();
   expect(await page.locator(".tree path[data-e]").count()).toBeGreaterThan(0);
   await page.setViewportSize({ width: 390, height: 844 });

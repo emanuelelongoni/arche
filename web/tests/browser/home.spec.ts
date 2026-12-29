@@ -4,7 +4,27 @@ import { signIn } from "./account";
 
 const step = (n: number) => ({ href: `/read/dev.grp.actions.torsor.points-without-origin`, title: `Page ${n}`, at: n });
 
-async function openAccount(page: Page) {
+async function openAccount(page: Page, withPath = false) {
+  if (withPath) {
+    const trigger = page.getByRole("button", { name: "Your journey and account" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("navigation", { name: "Journey and account" })).toContainText("Groups");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: /^Your journey/ })).toBeFocused();
+    await page.keyboard.press("Tab");
+    const link = page.getByRole("link", { name: "Your account", exact: true });
+    await expect(link).toBeFocused();
+    await expect(link).toHaveAttribute("href", "/account");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/account$/);
+    return;
+  }
   const account = page.getByRole("banner").getByRole("link", { name: "Your account" });
   await expect(account).toHaveAttribute("href", "/account");
   await expect(account).toBeInViewport();
@@ -33,7 +53,9 @@ for (const width of [390, 1280]) {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("#main h1")).toHaveText("What do you want to understand?");
     await expect(page.locator("#main canvas")).toBeVisible();
-    await expect(page.locator("main.front")).toHaveCount(0);
+    await expect(page.locator("main.front, #top nav, #tabs")).toHaveCount(0);
+    await expect(page.getByText("Your journey", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Look around" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Find anything" })).toBeVisible();
     await page.locator('[data-go="subject-groups"]').click();
     await expect(page).toHaveURL(/\/#journey$/);
@@ -41,10 +63,12 @@ for (const width of [390, 1280]) {
     await expect(page.locator(".bar")).toContainText("1 of");
     const next = await page.locator(".next h2 a").innerText();
     await page.goto("/");
-    await expect(page.locator("#main h1")).toHaveText("Go on");
+    await expect(page.locator("#main h1")).toHaveText("Groups");
+    await expect(page.locator('[data-shape="tree"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".tree .stage.now")).toBeVisible();
     await expect(page.locator(".next h2 a")).toHaveText(next);
-    await expect(page.locator(".hero")).toContainText("Your journey to Groups");
-    await openAccount(page);
+    await expect(page.locator(".bar")).toContainText("1 of");
+    await openAccount(page, true);
     await page.getByRole("button", { name: "Sign out", exact: true }).click();
     await expect(page.getByLabel("Your email address")).toBeVisible();
     await page.getByRole("link", { name: "Archē, to the front page" }).click();

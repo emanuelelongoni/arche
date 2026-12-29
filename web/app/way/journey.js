@@ -117,6 +117,19 @@ export function makeJourney(D, placement) {
   const plan = () => planOf(S.goals, { rest: S.rest, one: S.one });
   const finalSteps = (o) => (o.entry === undefined || D.entries[o.entry][4] ? [] : [...o.gap, o.entry]);
   const pending = (o) => finalSteps(o).filter((k) => !S.met.has(k));
+  // A single path keeps its chapter order, even when revisiting a completed text.
+  // For several paths Plan orders only the work ahead. Keep the work behind in the
+  // order the reader completed it, so Back still works after the plan takes a turn.
+  function itinerary() {
+    const active = S.goals.filter((g) => !S.rest.includes(g)).map(goal);
+    const all = [...new Set(active.flatMap((o) => o.order))];
+    const { says } = said();
+    const readings = S.goals.length === 1 ? all : [
+      ...all.filter(has).sort((a, b) => (says[R[a].id]?.at ?? 0) - (says[R[b].id]?.at ?? 0)),
+      ...plan().order,
+    ];
+    return { readings, entries: [...new Set(active.flatMap(finalSteps))] };
+  }
   restore();
-  return { S, has, keep, restore, goal, planOf, plan, finalSteps, pending };
+  return { S, has, keep, restore, goal, planOf, plan, finalSteps, pending, itinerary };
 }

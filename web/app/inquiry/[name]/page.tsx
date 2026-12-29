@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Html } from "../../../components/Html";
+import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header } from "../../../components/Mark";
 import { KeepAll } from "../../../components/offline/KeepAll";
 import { BuiltFrom, Joined, MemberLink } from "../../../components/Members";
@@ -69,7 +70,7 @@ export default async function InquiryPage({ params }: Props) {
   const work = assignments(q.name);
   return (
     <>
-      <Header map={`/map?in=${q.name}`}>
+      <Header account map={`/map?in=${q.name}`}>
         <nav className="crumbs" aria-label="Where you are">
           <Link href={`/plan/${q.tree}#${q.name}`}>{tree.title}</Link>
         </nav>
@@ -140,6 +141,7 @@ export default async function InquiryPage({ params }: Props) {
           </section>
         )}
         <Joined q={q} />
+        <ReadingBar />
       </main>
     </>
   );

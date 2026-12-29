@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GoTo } from "./GoTo";
+import { AccountAccess } from "./study/AccountAccess";
 import { Own } from "./study/Own";
 
 /** The path of a labyrinth, which is also a tree: design/brand/mark.svg, made by make.mjs there. */
@@ -41,11 +42,7 @@ export function Header({ children, map = "/map", account = false }: { children?:
       {children}
       <GoTo map={map} />
       <Own />
-      {account && (
-        <Link href="/account" prefetch={false} className="top__account" aria-label="Your account" title="Your account">
-          <img src="/account.svg" alt="" width={26} height={26} />
-        </Link>
-      )}
+      {account && <AccountAccess />}
     </header>
   );
 }

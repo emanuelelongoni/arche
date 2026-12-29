@@ -1,5 +1,6 @@
 // Build from the release tree. A planned reading with no page cannot be a step.
 import { plan } from "../../lib/inquiries";
+import { subjectNames } from "../../lib/treatises";
 import { courses } from "../../lib/placed";
 import { familyIds, home, incoming, loadAtom, ROOT } from "../../lib/repo";
 import { familyTitle, subjectOf } from "../../lib/subjects";
@@ -13,6 +14,7 @@ export function catalogue() {
     chapters = [],
     readings = [],
     raw = [];
+  const written = new Set(subjectNames());
   for (const tree of plan().trees) {
     const t = subjects.length,
       start = readings.length;
@@ -51,7 +53,7 @@ export function catalogue() {
           });
         }
       }
-    subjects.push({ id: tree.id, title: tree.title, n: readings.length - start });
+    subjects.push({ id: tree.id, title: tree.title, written: written.has(tree.id), n: readings.length - start });
   }
   const at = new Map(readings.map((r, i) => [r.id, i])),
     shown = new Map();

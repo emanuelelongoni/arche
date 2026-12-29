@@ -9,7 +9,7 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
 /** The corners of a polygon, each moved from x to ax, with the old sides drawn again. */
 export default function Stretch() {
-  const [i, go] = useState(0);
+  const [i, go] = useState(2);
   const [k, set] = useState(1);
   const n = SIZES[i];
   const units = Array.from({ length: n }, (_, a) => a).filter((a) => gcd(a, n) === 1);

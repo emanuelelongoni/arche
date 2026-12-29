@@ -128,10 +128,16 @@ Fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers of pr
 
 ## Which sentences can be bought with a name?
 
+:::pause
+A law passes to parts, images and products. [Other sentences lose one of the three](/read/dev.alg.laws.preserved.none-and-some): "there is" can be lost in a part, "if" in an image, "or" in a product. Which of these losses can a new name prevent?
++++
+The first. If the partner has a name, a part must contain it. The second sometimes: from $yy = zz$ follows $y = z$ as soon as the root has a name. The third not, if two places of a product choose differently. For a product works in each place, whatever is named.
+:::
+
 So one can sort the axioms.
 
 - *Always the same.* This is a law already.
-- *For each $x$ there is exactly one $y$ with $t(y) = x$*, where $t$ is a term, such as $yy$ above. Give it a name $r(x)$ and write two laws: $t(r(x)) = x$ and $r(t(y)) = y$. If the condition on $y$ has another form, "every solution is equal to it" is in general a sentence with "if".
+- *For each $x$ there is exactly one $y$ with $t(y) = x$*, where $t$ is a term, such as $yy$ above. The term may contain further letters, and then the name gets them too, as in $u y = x$ with $y = r(u, x)$. Give it a name $r(x)$ and write two laws: $t(r(x)) = x$ and $r(t(y)) = y$. If the condition on $y$ has another form, "every solution is equal to it" is in general a sentence with "if".
 - *There is at least one $y$ with …* One can give a name to a chosen solution. But then the choice belongs to the algebra. The same group with two different choices counts as two algebras.
 - *If …, then …* Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name turns it into a law, as with $r$: from $yy = zz$ follows $y = z$.
 - *… or …* In a product two places can choose differently. Often one sees this already in the sizes.

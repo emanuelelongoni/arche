@@ -54,11 +54,10 @@ export function read(text: string, ring: boolean): Law | string {
       } else if (c === "^") {
         at++;
         skip();
-        const m = /^\(?\s*(-?\d{1,3})\s*\)?/.exec(src.slice(at));
-        if (!m) return fail("After ^ there must be a whole number.");
-        if (m[0].includes("(") !== m[0].includes(")")) return fail("A bracket is not closed.");
+        const m = /^(?:\(\s*(-?\d{1,3})\s*\)|(-?\d{1,3}))/.exec(src.slice(at));
+        if (!m) return fail(src[at] === "(" ? "After ^( there must be a whole number and a closing bracket." : "After ^ there must be a whole number.");
         at += m[0].length;
-        t = { op: "^", a: t, k: +m[1] };
+        t = { op: "^", a: t, k: +(m[1] ?? m[2]) };
       } else return t;
     }
   };

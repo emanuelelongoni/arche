@@ -101,6 +101,12 @@ $m(x, x, y) = x \vee (x \wedge y) \vee (y \wedge x) = x$, since $x \wedge y \le 
 For three numbers it gives the middle one. So the vote of the people with their stretches was a lattice term.
 :::
 
+:::pause
+Does the vote always pick one of the three? For the numbers $1, 2, 3, \dots$ let $\wedge$ be the greatest common divisor and $\vee$ the least common multiple. Calculate $m(6, 10, 15)$. Then look at the exponents of $2$, $3$ and $5$.
++++
+The greatest common divisors are $2$, $5$ and $3$, and their least common multiple is $30$. This is none of the three numbers. But the exponents of $2$ in them are $1, 1, 0$, those of $3$ are $1, 0, 1$, those of $5$ are $0, 1, 1$. For each prime the middle one wins, and each time this is $1$. So it is a vote in each place, as with the rows. [Zeros and ones decide such equations](/read/dev.alg.structures.distributive.eight-cases).
+:::
+
 :::atom alg.corners.pairs | When two places at a time are enough
 For a class of algebras that is described by laws the following are equivalent.
 

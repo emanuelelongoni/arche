@@ -54,6 +54,18 @@ The way back is the same trick. In $D$ let $\rho$ be a quarter turn and $\sigma$
 
 *A law speaks about all values. It cannot say how many of them solve an equation.*
 
+And which laws are these? Beside the laws of groups two are enough: $x^4 = e$ and $x^2 y = y x^2$. Both hold in $D$ and in $Q$, since every square there is $e$ or the one element of order $2$ that commutes with everything.
+
+:::pause
+Let squares commute with everything, and let $x^4 = e$ always hold. Write $[x, y] = x y x^{-1} y^{-1}$. Check that $[x, y] = x^2 (x^{-1} y)^2 y^{-2}$. Show that $[x, y]$ commutes with everything and that $[x, y]^2 = e$. To what form can one bring every term in $x$ and $y$?
++++
+$[x, y]$ is a product of squares, so it commutes with everything. We have $x y x^{-1} = [x, y]\, y$. Square both sides: $x y^2 x^{-1} = [x, y]^2 y^2$. But $y^2$ commutes with $x$, so $[x, y]^2 = e$. Hence $yx = xy\,[x, y]$. So one can sort the letters, and every term becomes $x^a y^b [x, y]^c$ with $a, b$ from $0$ to $3$ and $c$ from $0$ to $1$.
+:::
+
+A law $t = t'$ says the same as $t\,t'^{-1} = e$. So let $x^a y^b [x, y]^c = e$ be a law of $D$. With $y = e$ it says $x^a = e$, and a quarter turn gives $a = 0$. In the same way $b = 0$. For a quarter turn and a reflection $[x, y]$ is the half turn, so $c = 0$. In $Q$ the same test works with $i$ and $j$, where $[i, j] = -1$. With more letters there is one such factor for each pair of letters, and one puts $e$ for all letters but two.
+
+*So both groups have exactly the laws that follow from these two.* This is a second proof, and it builds nothing.
+
 ::drills build
 
 ## Is it because they are made of the same pieces?

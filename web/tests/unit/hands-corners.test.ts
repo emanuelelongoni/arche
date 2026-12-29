@@ -21,8 +21,15 @@ check("laws of fields and of the six pairs", () => {
 });
 
 check("what cannot be read is said in words", () => {
-  for (const s of ["x", "x = = y", "x + y = y x", "(x = y", "x^ = e", "x = ", "a = b", "x = x)"]) assert.equal(typeof read(s, false), "string", s);
+  for (const s of ["x", "x = = y", "x + y = y x", "(x = y", "x^ = e", "x = ", "a = b", "x = x)", "x^(2 = x", "x^( = x"]) assert.equal(typeof read(s, false), "string", s);
   assert.deepEqual(value(law("x^-3 = x").left, quaternions, { x: [1, 0] }), [1, 0]);
+});
+
+check("a power may stand before a closing bracket", () => {
+  assert.ok(!test(law("(x y^2)^2 = (y^2 x)^2"), square).bad);
+  assert.ok(!test(law("(x^2) y = y (x^2)"), quaternions).bad);
+  assert.ok(!test(law("x^(-1) = x'"), square).bad);
+  assert.ok(test(law("(x + y)^2 = (x^2) + (y^2)", true), field(3)).bad);
 });
 
 check("the two groups with eight elements", () => {

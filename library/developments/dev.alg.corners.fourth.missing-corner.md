@@ -119,6 +119,14 @@ For a class of algebras that is described by laws the following are equivalent.
 A [*congruence*](/read/dev.alg.structures.quotient.what-one-may-forget) is an equivalence relation that is an algebra of pairs. For the relations $\alpha$ and $\beta$, $\alpha \circ \beta$ means a step of $\alpha$ and then one of $\beta$. That (a) and (d) are equivalent [was found by Anatoly Maltsev](/atom/alg.universal.malcev) in $1954$, and a term as in (a) bears his name.
 
 :::pause
+[Two congruences make a table](/read/dev.alg.structures.two-factors.three-corners) with rows and columns, and in a group $a b^{-1} c$ stands in the fourth corner. Let now $p$ be a term as in (a). Let $a$ be related to $b$ by $\alpha$, and $b$ to $c$ by $\beta$. Where does $p(a, b, c)$ stand?
++++
+Exchange $a$ for the related $b$: by $\alpha$ the element $p(a, b, c)$ is related to $p(b, b, c) = c$. Exchange $c$ for the related $b$: by $\beta$ it is related to $p(a, b, b) = a$. So one gets from $a$ to $c$ by a step of $\beta$ and then one of $\alpha$. This is $\alpha \circ \beta \subseteq \beta \circ \alpha$. The other inclusion is the same with the roles exchanged.
+:::
+
+So the short cut exists not only in groups. In a class that is described by laws, all congruences have it exactly if there is such a term. In the chain $0 < 1 < 2$ with "the smaller" and "the larger" one corner stays empty: one gets from $0$ to $2$ over the classes $\{0, 1\}, \{2\}$ and then $\{0\}, \{1, 2\}$, but not in the other order.
+
+:::pause
 Show that (b) implies (c). Let $R$ contain all pairs $(a, a)$. Find rectangles that show that $R$ is symmetric and transitive.
 +++
 *Symmetric.* Let $(a, b)$ be in $R$. The pairs $(b, b)$, $(a, b)$, $(a, a)$ are three corners: the first two share the second entry, and the last two the first. The fourth is $(b, a)$.

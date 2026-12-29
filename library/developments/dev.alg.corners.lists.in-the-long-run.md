@@ -69,6 +69,12 @@ Somebody writes the laws of groups once at the beginning, and then $x^2 = e$, $x
 "All but finitely many" forgives every beginning. An algebra that breaks the associative law, but satisfies all $x^{2^n} = e$, would belong to the class. So one repeats the laws of groups again and again between the others. Then nobody who obeys from some point on can escape them.
 :::
 
+:::pause
+Let $e_1, e_2, e_3, \dots$ be ordinary laws. Find an endless list for the finite algebras in which *all* of them hold. What is it for the finite commutative groups?
++++
+Write $e_1$, then $e_1, e_2$, then $e_1, e_2, e_3$, and so on. If there are only finitely many laws, repeat them all again and again. Now each law occurs infinitely often. So if all but finitely many entries hold, each law holds. The converse is clear. For the commutative groups repeat the laws of groups and $xy = yx$. *So whatever laws can say about finite algebras, an endless list can say too.*
+:::
+
 And some classes have no list. The groups whose order is a power of $2$ *or* a power of $3$ contain $C_2$ and $C_3$, but not $C_2 \times C_3$ with its $6$ elements. *One product of two members outside, and there is no list.*
 
 ::drills lists

@@ -200,6 +200,28 @@ const faded = (g, alpha, f) => {
   g.restore();
 };
 const say = ({ g, o, px }, text, x, y) => hint(g, `rings${o.seat}${o.part ?? ""}`, text, x, y, 1, PULL, `600 ${px * 0.95}px ${FACE}`);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (v) => {
+  const l = Math.hypot(...v) || 1;
+  return v.map((x) => x / l);
+};
+/** The directions of i, j, k in the picture: three unit vectors at right angles. */
+export const FRAME = (() => {
+  const k = unit([0, 0.884, 0.467]);
+  const i = [-0.8, -0.28, 0.53];
+  const c = i.reduce((s, x, n) => s + x * k[n], 0);
+  const first = unit(i.map((x, n) => x - c * k[n]));
+  return [first, cross(k, first), k];
+})();
+/** A unit vector at right angles to the unit vector v, on the side of u. If u lies on the line of v, any one will do. */
+export const beside = (u, v) => {
+  for (const w of [u, [1, 0, 0], [0, 1, 0]]) {
+    const c = w.reduce((s, x, i) => s + x * v[i], 0);
+    const rest = w.map((x, i) => x - c * v[i]);
+    if (Math.hypot(...rest) > 1e-3) return unit(rest);
+  }
+  return null;
+};
 const count = (n) => (n === 0 ? "no root" : n === 1 ? "one root" : `${n} roots`);
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 
@@ -209,7 +231,7 @@ export default {
     Object.assign(o, {
       place: "line", x: 0.7, z: [0.75, 0.55], hour: null, angle: 0.4636, column: 8, clock: 65, pick: 0,
       // In the picture i points to the left and to the reader, j to the right, k upwards.
-      root: [0.576, 0.628, 0.523], u: unit([0.62, 0.55, 0.56]), v: unit([-0.35, 0.6, 0.72]), first: performance.now(),
+            root: unit([0.576, 0.628, 0.523]), u: unit([0.62, 0.55, 0.56]), v: unit([-0.35, 0.6, 0.72]), first: performance.now(),
       net: [5, 2], prime: 5, deep: 3, ball: 5, spin: 0.6, lean: 0.42, spot: null, second: "eight", step: 1, way: 0, n: 8,
       sheet: [...DRAWING], level: 1, cell: null, held: null,
     });
@@ -262,8 +284,7 @@ export default {
   /** Puts u at the given angle from v, on the side where it is. */
   apart(t) {
     const o = this;
-    const c = o.u.reduce((s, x, i) => s + x * o.v[i], 0);
-    const w = unit(o.u.map((x, i) => x - c * o.v[i]));
+        const w = beside(o.u, o.v);
     Object.assign(o, { u: o.v.map((x, i) => Math.cos(t) * x + Math.sin(t) * w[i]), first: performance.now() });
     // Both stay on the side that one sees.
     if (o.u[2] < 0.05) o.u = o.v.map((x, i) => Math.cos(t) * x - Math.sin(t) * w[i]);
@@ -295,11 +316,6 @@ export default {
     if (!o.narrow) faded(g, Math.min(seg(p, 0.5, 1), 1 - seg(p, 9.4, 9.9)), () => timeline(g, p, x, y + 4, w));
     faded(g, seat === 10 && p > 10 ? 1 : clamp(1.35 - 2.7 * Math.abs(seat - p)), () => [places, shadows, clocks, balls, net, digits, cube, stairs, surface, letter, wall][seat](pen));
   },
-};
-
-const unit = (v) => {
-  const l = Math.hypot(...v) || 1;
-  return v.map((x) => x / l);
 };
 
 const timeline = (g, p, x, y, w) => {
@@ -589,24 +605,22 @@ const balls = (pen) => {
   const y = cy + R + px * 2.6;
   if (!both) {
     // The axes of i, j, k in the picture.
-    const F = [[-0.8, -0.28, 0.53], [0.6, -0.375, 0.707], [0, 0.884, 0.467]];
-    F.forEach((f, i) => {
+        FRAME.forEach((f, i) => {
       line(g, [[cx, cy], at(f)], SOFT, 2);
       dot(g, ...at(f), px * 0.4, INK);
       label(g, "ijk"[i], at(f)[0] + (i === 0 ? -1 : i === 1 ? 1 : 0) * px, at(f)[1] - px * (i === 2 ? 0.7 : 0.4), px * 1.15, INK, 600);
     });
     line(g, [[cx, cy], at(o.root)], PULL, 2.5);
     dot(g, ...at(o.root), px * 0.62, GOLD, PULL, 3);
-    const E = axes(F);
-    const q = E.map((e) => e.reduce((s, c, i) => s + c * o.root[i], 0));
-    label(g, minus(`q = ${q.map((c, i) => `${i && c >= -0.0049 ? "+ " : c < -0.0049 ? (i ? "- " : "-") : ""}${Math.abs(c).toFixed(2)}${"ijk"[i]}`).join(" ")}`), cx, y, px * 1.25, INK, 600, "center", b.w);
+        const q = FRAME.map((e) => e.reduce((s, c, i) => s + c * o.root[i], 0));
+    label(g, minus(`q ≈ ${q.map((c, i) => `${i && c >= -0.0049 ? "+ " : c < -0.0049 ? (i ? "- " : "-") : ""}${Math.abs(c).toFixed(2)}${"ijk"[i]}`).join(" ")}`), cx, y, px * 1.25, INK, 600, "center", b.w);
     label(g, "q² = −1", cx, y + px * 1.7, px * 1.25, GOLD, 600);
     grab(["root"]);
     say(pen, "Pull the root", cx, b.y - px * 0.2);
     return;
   }
   // The block: about v first, then about u, then a rest.
-  const t = still ? 2 : ((ms - o.first) / 1500) % 3.6;
+    const t = still ? 2.3 : ((ms - o.first) / 1500) % 3.6;
   const [first, then] = [ease(clamp(t)), ease(clamp(t - 1.25))];
   const block = (move, alpha) => faded(g, alpha, () => brick(g, (p) => {
     const q = move(p);
@@ -626,12 +640,6 @@ const balls = (pen) => {
   label(g, `The block in the end: ${Math.round(2 * angle)}°`, cx, y + px * 1.7, px * 1.25, INK, 600);
   grab(["u", "v"]);
   say(pen, "Pull u and v", cx, b.y - px * 0.2);
-};
-/** The rows that give the coordinates along three directions. */
-const axes = (F) => {
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const d = F[0].reduce((s, c, i) => s + c * cross(F[1], F[2])[i], 0);
-  return [cross(F[1], F[2]), cross(F[2], F[0]), cross(F[0], F[1])].map((r) => r.map((c) => c / d));
 };
 /** A block with sides of six colours, so that one sees how it lies. */
 const brick = (g, put) => {
@@ -869,11 +877,11 @@ const stairs = (pen) => {
   label(g, e.says, cx + b.w * 0.2, b.y + big * 0.9, big, PULL, 600);
   label(g, e.why, cx, b.y + big * 2.2, px * 1.05, SOFT);
   label(g, `so ${e.zero} = 0`, cx, b.y + big * 3.5, big * 1.05, INK, 600);
-  // The steps: the first equation alone, both, and a way further up if there is one.
+    // The steps: the first equation alone, both, and a way further up if there is one. Each step names what is asked there; what follows from it stands above.
   const steps = [{ zero: "x² + 1 = 0", left: "endlessly many" }];
-  if (e.left === 1) steps.push({ zero: "1 = 0", left: "one: everything is 0" });
+    if (e.left === 1) steps.push({ zero: `and ${e.says}`, left: "one: everything is 0", nothing: true });
   else {
-    steps.push({ zero: `and ${e.zero} = 0`, left: `${e.left}`, x: e.x, field: !e.ways.length });
+        steps.push({ zero: `and ${e.says}`, left: `${e.left}`, x: e.x, field: !e.ways.length });
     if (e.ways.length) steps.push({ zero: `and ${e.ways[o.way][0]} = 0`, left: `${e.ways[o.way][0]}`, x: e.ways[o.way][1], field: true });
   }
   const now = Math.min(o.step, steps.length - 1);
@@ -898,9 +906,9 @@ const stairs = (pen) => {
   const f = o.walk - i;
   const X = b.x + (o.walk + 0.5) * w;
   const Yy = mix(top(i), top(Math.min(steps.length - 1, i + 1)), f) - px * 1.05 - Math.sin(Math.PI * f) * px * 2;
-  if (steps[now].zero === "1 = 0") ringed(g, X, Yy, px * 0.8, GOLD, 2.5);
+    if (steps[now].nothing) ringed(g, X, Yy, px * 0.8, GOLD, 2.5);
   else dot(g, X, Yy, px * 0.85, GOLD);
-  const called = now === 0 ? "x" : steps[now].zero === "1 = 0" ? "x = 0" : (steps[now].x ?? e.says);
+  const called = now === 0 ? "x" : steps[now].nothing ? "x = 0" : (steps[now].x ?? e.says);
   if (Math.abs(o.walk - now) < 0.05) label(g, o.second === "two" && now ? "x" : called, X, Yy - px * 1.5, px * 1.1, GOLD, 600);
   const at = (q) => (q[1] > y0 - px * 2 && q[1] < y1 && q[0] > b.x && q[0] < b.x + b.w ? Math.floor((q[0] - b.x) / w) : -1);
   o.over = (q) => at(q) >= 0 && at(q) < steps.length;
@@ -1080,7 +1088,7 @@ const WALL = [
   ["The line", "no root", "The ring G has no map to the line"],
   ["The plane", "2", "x goes to i, or to −i"],
   ["65 hours", "4", "x goes to 8, 18, 47 or 57"],
-  ["Hamilton", "a ball", "x goes to any point of the ball"],
+    ["Hamilton", "a sphere", "x goes to any point on the surface of the ball"],
   ["G", "x and −x", "The ring in which nothing more is demanded"],
   ["Tables on 3 hours", "6", "x goes to one of these six tables"],
   ["5-adic integers", "2", "x goes to …431212, or to …013233"],

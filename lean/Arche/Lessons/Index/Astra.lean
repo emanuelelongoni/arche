@@ -891,6 +891,8 @@ import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Scales
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Sheets
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Averages
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects1.Decision
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects1.Presentations
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Check
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Reach
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Smallest

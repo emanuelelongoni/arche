@@ -190,3 +190,43 @@ if reading("dev.grp.permutations.normal-subgroups-of-sn.two-notes"):
                 f.dot(*p, "a")
                 f.text(p[0] + (-12 if i in (0, 3) else 12), p[1] + (0 if i < 2 else 10), str(i + 1), size=12)
             f.text(cx, 90, ("12|34", "13|24", "14|23")[j], size=12)
+
+if reading("dev.grp.renaming.values.three-values"):
+    from itertools import permutations
+
+    def values_of(terms):
+        """The number of drawings that arise by permuting the five points. (a, b, 1) is a line, (a, b, 2) an arrow."""
+        norm = lambda p: frozenset((min(p[a], p[b]), max(p[a], p[b]), 1) if k == 1 else (p[a], p[b], 2) for a, b, k in terms)
+        return len({norm(p) for p in permutations(range(5))})
+
+    L, A = lambda *e: [(a, b, 1) for a, b in e], lambda *e: [(a, b, 2) for a, b in e]
+    ROUND = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]
+    DRAWN = {1: [], 5: L((0, 1), (0, 2), (0, 3), (0, 4)), 10: L((2, 3)), 12: L(*ROUND), 15: L((4, 1), (3, 2)), 20: A((3, 2)), 24: A(*ROUND),
+             30: L((2, 3)) + A((1, 0), (4, 0)), 40: A((0, 1), (1, 4), (4, 0), (3, 2)), 60: L((4, 0), (0, 1), (1, 2)), 120: A((4, 0), (0, 1), (1, 2))}
+    for d, t in DRAWN.items():
+        assert values_of(t) == d, (d, values_of(t))
+
+    with Fig("sixteen", 300) as f:
+        for j, d in enumerate(x for x in range(1, 121) if 120 % x == 0):
+            cx, cy = 34 + 63 * (j % 4), 30 + 74 * (j // 4)
+            f.text(cx, cy + 40, str(d), size=12.5)
+            if d in (3, 4, 8):
+                f.box(cx - 22, cy - 22, 44, 44, "h", r=8)
+            elif d in (2, 6):
+                f.text(cx, cy + 5, "Δ" if d == 2 else "ring · star", size=12 if d == 2 else 10.5)
+            else:
+                p = [place(i, 5, cx, cy, 20) for i in range(5)]
+                for a, b, k in DRAWN[d]:
+                    if k == 1:
+                        f.line(*p[a], *p[b])
+                    else:
+                        f.arrow(*p[a], *p[b], cut=(3, 4), head=3)
+                for q in p:
+                    f.dot(*q, "a", 2.6)
+
+    with Fig("cosets", 92) as f:
+        for y, row in ((28, ("123", "231", "312")), (70, ("213", "132", "321"))):
+            f.box(8, y - 19, 240, 34, "wash" if y == 28 else "h", r=10)
+            for j, w in enumerate(row):
+                sub = lambda c: "₁₂₃"[int(c) - 1]
+                f.text(48 + 80 * j, y + 4, f"_x_{sub(w[0])}_x_{sub(w[1])}²_x_{sub(w[2])}³", size=13)

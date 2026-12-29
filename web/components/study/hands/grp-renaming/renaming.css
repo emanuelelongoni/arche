@@ -89,3 +89,36 @@
 .page .plate .renames text {
   font-size: 17px;
 }
+.renames .tip {
+  fill: var(--canopy);
+}
+.formula__f {
+  font-size: 1.1em;
+}
+.formula__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 4px;
+  min-height: 150px;
+  align-content: start;
+}
+.formula__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.formula__row span {
+  min-width: 30px;
+  padding: 2px 6px;
+  text-align: center;
+  color: var(--ink-3);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+}
+.formula__row span[data-met] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--canopy) 20%, transparent);
+}
+.formula__row span[data-now] {
+  border-color: var(--canopy);
+}

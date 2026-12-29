@@ -5,10 +5,15 @@ import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cove
 import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
+import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, carried, fieldOf, images as moved, j, move as shift, no, order, plus, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
+import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
+import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -175,4 +180,166 @@ test("polygons and folds", () => {
       assert.ok(Math.abs(mirror([a, 1], t, u)[1] + 1) < 1e-9);
       assert.equal(Math.abs(mirror([c, b], t, u)[0] + c) < 1e-6, t !== 0.3);
     }
+});
+
+test("layers: how often a root is repeated, and which power is separable", () => {
+  assert.deepEqual([0, 2, 3, 5].map((p) => repeated(SEVERAL[0], p)), [1, 2, 3, 1]);
+  assert.deepEqual([2, 3].map((p) => repeated(SEVERAL[2], p)), [1, 3]);
+  assert.deepEqual([2, 3].map((p) => repeated(SEVERAL[4], p)), [2, 1]);
+  for (const f of SEVERAL) assert.equal(f[f.length - 1].t, 1);
+  const f = [{ x: 4 }, { x: 2, s: 1 }, { x: 0, t: 1 }];
+  assert.deepEqual(afterPowers(f, 2, 1).map((c) => c.x), [2, 1, 0]);
+  assert.deepEqual(afterPowers(f, 2, 2).map((c) => [c.x, c.s ?? 0, c.t ?? 0]), [[2, 0, 0], [1, 2, 0], [0, 0, 2]]);
+});
+
+test("layers: the digits decide how many images are different", () => {
+  let good = 0;
+  for (let b = 0; b < 10; b++)
+    for (let c = 0; c < 10; c++)
+      for (let d = 0; d < 10; d++) {
+        const n = new Set(images(b, c, d).map((z) => z.at.toFixed(9).replace("-0.000000000", "0.000000000"))).size;
+        assert.equal(n, different(b, c, d));
+        good += n === 4 ? 1 : 0;
+      }
+  assert.equal(good, 972);
+});
+
+test("layers: derivatives modulo 3 read off the coordinates", () => {
+  for (let k = 0; k < 3 ** 7; k += 5) {
+    const f = Array.from({ length: 7 }, (_, i) => Math.floor(k / 3 ** i) % 3);
+    const [, v, w] = parts(f);
+    const [f1, f2] = [derivative(f), derivative(derivative(f))];
+    assert.deepEqual(w.slice(2), f2.map((c) => (3 - c) % 3)); // w = −f″
+    const x = [0, ...w.slice(2)].map((c) => (2 * c) % 3); // 2wx
+    assert.deepEqual(v.slice(1), f1.map((c, i) => (c - (x[i] ?? 0) + 3) % 3)); // v = f′ − 2wx
+  }
+});
+
+test("layers: generators of a field with two cube roots and i", () => {
+  const at = (...names: string[]) => packed(names.map((n) => ELEMENTS.findIndex((e) => e.name === n)));
+  assert.deepEqual(at("b", "i"), { n: 1, i: true, degree: 6, few: ["b + i"] });
+  assert.deepEqual(at("b", "bc", "c + i"), { n: 2, i: true, degree: 18, few: ["b + i", "bc"] });
+  assert.equal(at("b", "b + i").n, 1);
+  assert.deepEqual(at().few, []);
+});
+
+test("six functions: the sum and the product are constant, and j is shared", () => {
+  for (const start of [q(3, 1), q(5, 1), q(2, 1), q(-7, 4)]) {
+    const all = six(start);
+    assert.deepEqual(all.reduce(plus, [0, 1]), [3, 1]);
+    assert.deepEqual(all.reduce(product, [1, 1]), [1, 1]);
+    const squares = value(all.reduce((s, x) => plus(s, product(x, x)), [0, 1] as [number, number]));
+    for (const x of all) assert.ok(Math.abs(2 * j(value(x)) - 3 - squares) < 1e-6);
+  }
+});
+
+test("ten fields: symmetries form a group, fields match subgroups, and copies match conjugates", () => {
+  const z: Num = [[1, 2], [3, -1], [0, 5], [2, 2]];
+  for (const s of SYMMETRIES) {
+    assert.equal(no(after(s, undo(s))), 0);
+    for (const t of SYMMETRIES) assert.ok(same(shift(after(s, t), z), shift(s, shift(t, z))));
+  }
+  const subgroups = new Set<string>();
+  for (let k = 1; k < 256; k += 2) {
+    const h = SYMMETRIES.filter((s) => (k >> no(s)) & 1);
+    if (h.every((s) => h.every((t) => (k >> no(after(s, t))) & 1))) subgroups.add(h.map(no).join());
+  }
+  assert.equal(subgroups.size, 10);
+  assert.deepEqual([...subgroups].sort(), TEN.map((f) => f.group.join()).sort());
+  assert.equal(LINES.length, 15);
+  const q1 = SYMMETRIES[1];
+  assert.deepEqual([1, 2, 3, 4, 5].map((f) => carried(q1, f)), [2, 1, 3, 5, 4]);
+  assert.equal(fieldOf([0, 1, 2, 3]), 7);
+});
+
+test("corners: two images exactly for the squares, and the sums are the two roots", () => {
+  assert.equal(moved(7, [1, 2, 4]).length, 2);
+  assert.equal(moved(7, [1, 2, 3]).length, 6);
+  const [x, y] = cornerSum(7, [1, 2, 4]);
+  assert.ok(Math.abs(x + 0.5) < 1e-9 && Math.abs(y - Math.sqrt(7) / 2) < 1e-9);
+});
+
+test("substitutions: the order, and the start comes back", () => {
+  assert.deepEqual(SUBSTITUTIONS.map((s) => order(s.m)), [0, 2, 2, 3, 4, 0]);
+  for (const s of SUBSTITUTIONS) {
+    let v = q(5, 1);
+    for (let k = 0; k < order(s.m); k++) v = apply(s.m, v);
+    assert.deepEqual(v, [5, 1]);
+  }
+});
+
+test("lines of derivations: D(c) in characteristic 2", () => {
+  const D = (c: Mono[]) => own(total(c)).map((m) => m.join(" "));
+  assert.deepEqual(D([[1, 0]]), ["0 0"]);
+  assert.deepEqual(D([[0, 1]]), ["0 1"]);
+  assert.deepEqual(D([[-1, 1]]), []);
+  assert.deepEqual(D([[2, 0]]), []);
+  assert.deepEqual(D([[0, 0], [0, 0]]), []);
+  assert.equal(DIRECTIONS.length, 6);
+});
+
+test("stairs: the leading term is removed until nothing is left", () => {
+  const cubes = reduction(orbit([3, 0, 0]));
+  assert.deepEqual(cubes.map((r) => [r.c, r.s.join()]), [[1, "3,0,0"], [-3, "1,1,0"], [3, "0,0,1"]]);
+  assert.equal(heads(cubes[2].left).length, 0);
+  assert.equal(ELEMENTARY.length, 3);
+});
+
+test("cubics: with a square discriminant the formula gives the other two roots", () => {
+  assert.equal(others(-7, 7).D, 49);
+  assert.equal(others(0, -2).square, false);
+  for (const [p, r] of [[-7, 7], [-3, 1]]) {
+    const { square, b } = others(p, r);
+    assert.ok(square);
+    let [low, high] = [-5, -Math.sqrt(-p / 3)];
+    for (let k = 0; k < 80; k++) { const m = (low + high) / 2; if (m ** 3 + p * m + r < 0) low = m; else high = m; }
+    const roots = [low, ...b.map((c) => c.reduce((v, [n, d]) => v * low + n / d, 0))];
+    for (const x of roots) assert.ok(Math.abs(x ** 3 + p * x + r) < 1e-6);
+    assert.ok(Math.abs(roots[0] + roots[1] + roots[2]) < 1e-6 && Math.abs(roots[1] - roots[2]) > 0.1);
+  }
+});
+
+test("four roots: groups, their shadows on the pairings, and the values of expressions", () => {
+  const sizes = GROUPS.map((g) => PERMUTATIONS.filter(g.has).length);
+  assert.deepEqual(sizes, [24, 12, 8, 4, 4]);
+  assert.deepEqual(GROUPS.map((g) => new Set(PERMUTATIONS.filter(g.has).map((s) => shadow(s).join())).size), [6, 3, 2, 2, 1]);
+  const after = (s: number[], t: number[]) => t.map((i) => s[i]);
+  for (const g of GROUPS) for (const s of PERMUTATIONS.filter(g.has)) for (const t of PERMUTATIONS.filter(g.has)) assert.ok(g.has(after(s, t)));
+  assert.equal(PERMUTATIONS.filter(even).length, 12);
+  const free: [number, number][] = [[0.3, 1.1], [2.7, -0.4], [-1.9, 0.6], [0.8, -2.3]];
+  assert.deepEqual(EXPRESSIONS.map((_, i) => ask(i, free, () => true).values), [3, 6, 6, 12]);
+  assert.deepEqual(ask(0, free, GROUPS[4].has).orbits, [1, 1, 1]);
+});
+
+test("primes: degrees of the factors, and multiple roots are refused", () => {
+  assert.deepEqual(pattern(ASKED[0].f, 2), [3, 2]);
+  assert.deepEqual(pattern(ASKED[0].f, 5), [5]);
+  assert.equal(pattern([1, 0, 0, 0, 1], 2), null);
+  for (const p of [3, 5, 7, 11, 13, 17]) assert.deepEqual(pattern([1, 0, 0, 0, 1], p), p % 8 === 1 ? [1, 1, 1, 1] : [2, 2]);
+  assert.deepEqual(pattern([-2, 0, 0, 0, 0, 1], 7), [4, 1]);
+});
+
+test("an equation of the reader's own: its group, its powers and its table", () => {
+  const all: [Own, number, number][] = [[{ p: 0, q: -1, r: -1 }, 0, 24], [{ p: 0, q: 8, r: 12 }, 1, 12], [{ p: 0, q: 0, r: -2 }, 2, 8], [{ p: -5, q: 0, r: 5 }, 3, 4], [{ p: 0, q: 0, r: 1 }, 4, 4]];
+  for (const [f, g, n] of all) {
+    assert.equal(ownFactors(f), null);
+    assert.equal(which(f), g);
+    const at = ownRoots(f);
+    for (const [x, y] of at) {
+      const [u, v] = [x * x - y * y, 2 * x * y];
+      assert.ok(Math.hypot(u * u - v * v + f.p * u + f.q * x + f.r, 2 * u * v + f.p * v + f.q * y) < 1e-6);
+    }
+    const G = symmetries(f, at);
+    assert.equal(G.length, n);
+    // The table is a group.
+    for (const s of G) for (const t of G) assert.ok(G.some((u) => u.join() === s.map((i) => t[i]).join()));
+  }
+  // Opposite roots of x⁴ − 2 stay opposite.
+  const at = ownRoots({ p: 0, q: 0, r: -2 });
+  const opposite = (i: number, k: number) => Math.hypot(at[i][0] + at[k][0], at[i][1] + at[k][1]) < 1e-9;
+  for (const s of symmetries({ p: 0, q: 0, r: -2 }, at)) for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) assert.equal(opposite(i, k), opposite(s[i], s[k]));
+  assert.equal(ownFactors({ p: 0, q: 0, r: 4 })?.length, 2);
+  assert.equal(discriminant({ p: 0, q: 8, r: 12 }), 576 ** 2);
+  const P = sums({ p: 2, q: -3, r: 5 }, 13);
+  for (const p of [2, 3, 5, 7, 11, 13]) assert.equal(Math.abs(P[p] % p), 0);
 });

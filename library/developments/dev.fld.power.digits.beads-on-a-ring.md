@@ -15,7 +15,7 @@ assumes:
 
 String six beads on a ring, each of them black or white. Two rings count as the same if one can turn the first until it looks like the second. Turning a ring over is not allowed. How many different rings are there? One finds [$14$][^count].
 
-[^count]: This can be counted by looking at what each turn leaves unchanged: $\frac16(2^6+2^3+2\cdot2^2+2\cdot2)=14$. [How many necklaces are there?](/read/dev.grp.actions.orbit-counting.colourings)
+[^count]: This can be counted by looking at what each turn leaves unchanged: $\frac16(2^6+2^3+2\cdot2^2+2\cdot2)=14$. [How many necklaces, bracelets and coloured cubes are there?](/read/dev.grp.actions.orbit-counting.colourings)
 
 Now something quite different. How many irreducible polynomials modulo $2$ have a degree that divides $6$? There are $2$ of degree $1$, one of degree $2$, two of degree $3$ and nine of degree $6$. Together there are $14$.
 

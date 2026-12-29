@@ -78,7 +78,9 @@ piles:
     answer:
     - 3
     - 6
-    explanation: Multiplying by $2$ modulo $9$ gives $\{0\}$, $\{3,6\}$ and $\{1,2,4,8,7,5\}$. The factors are $X-1$, $X^2+X+1$ and $X^6+X^3+1$.
+    explanation: 'Multiplying by $2$ modulo $9$ gives $\{0\}$, $\{3,6\}$ and $\{1,2,4,8,7,5\}$. The factors are $X-1$, $X^2+X+1$ and $X^6+X^3+1$. It is
+      tempting to expect one factor for each divisor of $9$, as over $\mathbb{Q}$. Here the number is $3$ too, but only because the powers of $2$ reach
+      every number that is prime to $9$. Over $\mathbb{F}_7$ this fails: the powers of $7$ modulo $9$ are only $1$, $7$ and $4$, and $X^9-1$ has more factors.'
     lean:
       status: open
   - id: fld.power.orbit-polynomial/same-order-same-degree

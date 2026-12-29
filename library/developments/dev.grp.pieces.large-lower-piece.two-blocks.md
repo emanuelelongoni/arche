@@ -19,7 +19,7 @@ Small pieces leave a choice, and large ones do not. What could be the reason? Be
 
 ## Two blocks
 
-[Every group has a list of simple pieces, and the list does not depend on how the group is taken apart](/read/dev.grp.series.jordan-holder.two-routes-down). Does the list determine the group?
+[Every finite group has a list of simple pieces, and the list does not depend on how the group is taken apart](/read/dev.grp.series.jordan-holder.two-routes-down). Does the list determine the group?
 
 Two pieces with two elements give a group with four elements. There are two: the cyclic group $C_4$ and the group of the rectangle, $C_2 \times C_2$. A piece with two elements and one with three give a group with six elements. Again [there are two](/read/dev.grp.sylow.order-pq.how-many-groups): $C_6$ and $S_3$.
 
@@ -107,7 +107,7 @@ So there are two cases. A lower piece that is not commutative shows its centrali
 
 What about lists that contain only groups of prime order? If a prime $p$ occurs twice, there is a choice, namely between $C_p \times C_p$ and $C_{p^2}$ in one part of the group. So let the primes be different. Then there is always the cyclic group. When is there another?
 
-For $2$ and $3$ there was $S_3$. There the upper piece $C_2$ acts on the lower piece $C_3$ by $x \mapsto -x$. This is possible because $C_3$ has a symmetry of order two. In general [$C_q$ has $q - 1$ symmetries](/read/dev.grp.homs.cyclic-unit-groups.which-moduli), one for each multiplier $1, 2, \dots, q-1$. So a piece $C_p$ on top can move $C_q$ only if $p$ divides $q - 1$. And then it can: the maps $x \mapsto ax + b$ modulo $q$ with $a^p = 1$ form a group with $pq$ elements that is not commutative.
+For $2$ and $3$ there was $S_3$. There the upper piece $C_2$ acts on the lower piece $C_3$ by $x \mapsto -x$. This is possible because $C_3$ has a symmetry of order two. In general $C_q$ has $q - 1$ symmetries, one for each multiplier $1, 2, \dots, q-1$. For a symmetry is known from the image of $1$, and this can be any element except $0$. So a piece $C_p$ on top can move $C_q$ only if $p$ divides $q - 1$. And then it can: the maps $x \mapsto ax + b$ modulo $q$ with $a^p = 1$ form a group with $pq$ elements that is not commutative.
 
 [If $p$ divides $q - 1$ for no two primes of the list, nobody can move anybody][^arrows]. Then all is commutative, and one gets only the cyclic group.
 
@@ -170,7 +170,7 @@ Let $P$ be the group of all pairs $(\sigma, \tau)$ of a permutation $\sigma$ of 
 +++ hint
 Which permutations of eight things commute with all even ones?
 +++ hint
-$P/N$ has a normal subgroup with index two. What would follow for a homomorphism from $P$ to groups with two elements?
+$P/N$ is a copy of $S_{12}$. In $N \times P/N$, which elements commute with the whole first factor? And which normal subgroups of $P$ are copies of $A_8$?
 +++
 (a) In $(\sigma, e)$ the permutation $\sigma$ is even, so $N \cong A_8$. An element $(\alpha, \beta)$ commutes with all $(\sigma, e)$ exactly if $\alpha$ commutes with all of $A_8$. Then $\alpha = e$: if $\alpha$ carried $a$ to $b \ne a$, take a circle of three $(b\,c\,d)$ with $c, d$ different from $a, b$. The conjugate of $(b\,c\,d)$ by $\alpha^{-1}$ contains $a$, so $\alpha^{-1}$ does not commute with it. So the centraliser $C$ of $N$ consists of the pairs $(e, \beta)$ with $\beta$ even, and $C \cong A_{12}$.
 

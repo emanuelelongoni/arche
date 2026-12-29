@@ -89,7 +89,7 @@ If one knows [eigenvalues](/read/dev.lin.invariant.lines.ten-times), one sees th
 No. The plane with nine points has two pieces as a group. With the quarter turn as operator it has one.
 :::
 
-With more maps fewer subgroups are allowed. So the pieces become larger, and there can be fewer of them.
+A further map can forbid subgroups, but it never allows new ones. So pieces can become larger, and there can be fewer of them, but never more.
 
 What happens with other choices of the maps? [One proof covers them all](/atom/grp.series.one-refinement-argument-three-settings).
 
@@ -151,7 +151,7 @@ In the same way the second basis gives a complete route with $m$ steps. By the t
 
 - When a proof is finished, read it again and ask what it has used. Often it proves more than it says.
 - A theorem on subgroups holds for allowed subgroups, if intersections, products and images of allowed ones are allowed.
-- More maps mean fewer allowed subgroups and larger pieces.
+- More maps can forbid subgroups. Then there can be fewer pieces, and never more.
 - The pieces remember how the maps act on them. For a matrix this gives the eigenvalues.
 
 ## Problems

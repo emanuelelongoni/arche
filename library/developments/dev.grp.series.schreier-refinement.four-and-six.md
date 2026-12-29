@@ -103,7 +103,7 @@ No. The group $V = \lbrace e, a, b, c \rbrace$ of the rectangle has the routes $
 
 What is this good for, if there are no last pieces? Look at all routes through $\mathbb Z$ that we have seen. The finite pieces were $4$, or $6$, or $2, 2, 3$. But the piece $\mathbb Z$ came exactly once each time.
 
-*Refining cannot change this.* Let an infinite cyclic piece be cut further, by a chain $\mathbb Z = A_0 \ge A_1 \ge \dots \ge A_r = 0$. Let $A_j$ be the last group that is not $0$. It is $a\mathbb Z$ with $a \ne 0$, so $A_j/0$ is infinite cyclic. All steps before go from one such group to another, and these [have a finite index](/read/dev.grp.foundations.subgroups-of-z.least-element). So *an infinite cyclic piece, however it is cut, leaves exactly one infinite piece*. And a finite cyclic piece leaves none.
+*Refining cannot change this.* Let an infinite cyclic piece be cut further, by a chain $\mathbb Z = A_0 \ge A_1 \ge \dots \ge A_r = 0$. Let $A_j$ be the last group that is not $0$. It is $a\mathbb Z$ with $a \ne 0$, so $A_j/0$ is infinite cyclic. All steps before go from one such group to another, because [every subgroup of $\mathbb Z$ except $0$ has this form](/read/dev.grp.foundations.subgroups-of-z.least-element). And a step from $a\mathbb Z$ to $ab\mathbb Z$ with $b \ge 1$ has only $b$ cosets. So *an infinite cyclic piece, however it is cut, leaves exactly one infinite piece*. And a finite cyclic piece leaves none.
 
 Now take any two routes with cyclic pieces through the same group. Refine them until the pieces agree. The number of infinite pieces has not changed in either. So it was the same from the beginning.
 

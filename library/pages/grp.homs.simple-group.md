@@ -26,7 +26,7 @@ neighbours:
     items:
       - atom: grp.homs.simple-abelian
         name: No subgroups at all except $\lbrace e \rbrace$ and $G$
-        says: Then $G$ has a prime number of elements. These are also all the commutative simple groups.
+        says: If $G$ has more than one element, it then has a prime number of elements. These are also all the commutative simple groups.
   stronger:
     items:
       - atom: grp.series.characteristically-simple-group

@@ -22,9 +22,9 @@ export default function HowMany() {
   const told = digits.length < 16 ? digits.replace(/\B(?=(\d{3})+$)/g, " ") : `a number with ${digits.length} digits`;
   return (
     <>
-      <Choose names={KINDS.map((x) => x[0])} at={k} on={go} label="Family" />
+      <Choose names={KINDS.map((x) => x[0])} at={k} on={(i) => (go(i), KINDS[i][1] === "polygon" && set(Math.max(n, 3)))} label="Family" />
       <p>
-        <Scrub value={n} min={1} max={128} px={5} label={`Number of ${what}`} on={set} /> {what}
+        <Scrub value={n} min={kind === "polygon" ? 3 : 1} max={128} px={5} label={`Number of ${what}`} on={set} /> {what}
       </p>
       <div aria-live="polite">
         <p className="blocks">

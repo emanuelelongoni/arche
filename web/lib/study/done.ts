@@ -27,8 +27,8 @@ const isTime = (x: unknown): x is number => typeof x === "number" && x >= 0 && x
 const isLogged = (x: unknown): x is Logged => isRaw(x) && typeof x.drill === "string" && isTime(x.at) && RESULTS.includes(x.result);
 const nameOf = (l: Logged) => `${l.at} ${l.drill}${l.case ? `#${l.case}` : ""}`;
 
-type Field = "from" | "far" | "focus" | "scope" | "lacks" | "began" | "ended" | "goal" | "way" | "grounds";
-const FIELDS: Field[] = ["from", "far", "focus", "scope", "lacks", "began", "ended", "goal", "way", "grounds"];
+type Field = "journey" | "also" | "rest" | "turns" | "from" | "far" | "focus" | "scope" | "lacks" | "began" | "ended" | "goal" | "way" | "grounds";
+const FIELDS: Field[] = ["journey", "also", "rest", "turns", "from", "far", "focus", "scope", "lacks", "began", "ended", "goal", "way", "grounds"];
 const isPart = (x: unknown) => typeof x === "number" && x >= 0 && x <= 1;
 const fits: Record<Field, (x: unknown) => boolean> = {
   from: (x) => x === null || isPart(x),
@@ -38,9 +38,13 @@ const fits: Record<Field, (x: unknown) => boolean> = {
   lacks: isTexts,
   began: (x) => x === null || isTime(x),
   ended: (x) => x === null || isTime(x),
+  journey: (x) => x === null || typeof x === "string",
   goal: (x) => x === null || typeof x === "string",
   way: (x) => x === null || typeof x === "string",
   grounds: isTexts,
+  also: isTexts,
+  rest: isTexts,
+  turns: (x) => x === null || x === "one",
 };
 const text = (x: unknown) => JSON.stringify(x);
 const isNone = (x: unknown) => x === null || (Array.isArray(x) && !x.length);
@@ -57,7 +61,7 @@ export function joinDone(here: Done, papers: Paper[], form: number): Done & { st
   // Which cases a page has drawn is not worth a record: that happens to whoever only reads. Those answered elsewhere count as met.
   const met = Object.fromEntries(Object.entries(here.kept.met).map(([k, v]) => [k, [...v]]));
   const oldest = log.size ? Math.min(...[...log.values()].map((l) => l.at)) : 0;
-  const said: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, goal: null, way: null, grounds: [], ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
+  const said: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, goal: null, journey: null, also: [], rest: [], turns: null, way: null, grounds: [], ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
 
   for (const p of papers)
     for (const t of p.things) {

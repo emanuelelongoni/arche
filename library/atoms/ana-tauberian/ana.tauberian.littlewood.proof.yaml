@@ -12,17 +12,17 @@ body: |-
 
   *The argument*
 
-  Taking real and imaginary parts we may assume that the $a_n$ are real. Changing $a_0$ we may assume $s=0$.
+  Taking real and imaginary parts we may assume that the $a_n$ are real. We replace $a_0$ by $a_0-s$. This subtracts $s$ from all partial sums and from $f(x)=\sum a_nx^n$, and does not touch the bound for $n|a_n|$. So we may assume $s=0$. Here always $0\le x<1$, and $x\to1$ means from below.
 
   *Step 1.* If $P$ is a polynomial with $P(0)=0$, then $\sum a_nP(x^n)\to0$ for $x\to1$. For $P(t)=t^k$ with $k\ge1$ the sum is $f(x^k)$.
 
-  *Step 2.* For each $\varepsilon>0$ there are polynomials $P_1\le g\le P_2$ on $[0,1]$ with $P_i(0)=0$, $P_i(1)=1$ and $P_2(t)-P_1(t)=t(1-t)q(t)$, where $q$ is a polynomial with $q\ge0$ on $[0,1]$ and $\int_0^1q\le\varepsilon$. Let $h(t)=\frac{g(t)-t}{t(1-t)}$ for $0<t<1$. This is $-\frac1{1-t}$ for $t<\frac12$ and $\frac1t$ for $t\ge\frac12$. So with the values $h(0)=-1$ and $h(1)=1$ it is continuous on $[0,1]$ except for one jump. So there are continuous functions $h_1\le h\le h_2$ whose integrals differ by as little as we like, and by [[ana.integral.weierstrass]] there are polynomials $p_1\le h\le p_2$ with $\int(p_2-p_1)\le\varepsilon$. Put $P_i(t)=t+t(1-t)p_i(t)$ and $q=p_2-p_1$.
+  *Step 2.* For each $\varepsilon>0$ there are polynomials $P_1\le g\le P_2$ on $[0,1]$ with $P_i(0)=0$, $P_i(1)=1$ and $P_2(t)-P_1(t)=t(1-t)q(t)$, where $q$ is a polynomial with $q\ge0$ on $[0,1]$ and $\int_0^1q\le\varepsilon$. Let $h(t)=\frac{g(t)-t}{t(1-t)}$ for $0<t<1$. This is $-\frac1{1-t}$ for $t<\frac12$ and $\frac1t$ for $t\ge\frac12$. So with the values $h(0)=-1$ and $h(1)=1$ it is continuous on $[0,1]$ except for one jump. Replace the jump by a steep line just after it, and by one just before it. This gives continuous functions $h_1\le h\le h_2$ whose integrals differ by at most $\frac\varepsilon2$. By [[ana.integral.weierstrass]] there are polynomials that differ from $h_1$ and from $h_2$ by at most $\frac\varepsilon8$ on $[0,1]$. Subtract $\frac\varepsilon8$ from the first and add $\frac\varepsilon8$ to the second. This gives polynomials $p_1\le h\le p_2$ with $\int(p_2-p_1)\le\varepsilon$. Put $P_i(t)=t+t(1-t)p_i(t)$ and $q=p_2-p_1$.
 
   *Step 3.* We have $\limsup_{x\to1}\bigl|\sum a_ng(x^n)-\sum a_nP_1(x^n)\bigr|\le C\varepsilon$. The term with $n=0$ is $0$, as $g(1)=P_1(1)$. For $n\ge1$ we have $1-x^n\le n(1-x)$, so
   $$|a_n|\,|g(x^n)-P_1(x^n)|\le\frac Cn\,x^n(1-x^n)q(x^n)\le C(1-x)x^nq(x^n).$$
   For $q(t)=t^k$ the sum $(1-x)\sum_{n\ge1}x^nx^{kn}=\frac{(1-x)x^{k+1}}{1-x^{k+1}}$ tends to $\frac1{k+1}=\int_0^1t^k\,dt$. So $(1-x)\sum_{n\ge1}x^nq(x^n)\to\int_0^1q\le\varepsilon$.
 
-  *Step 4.* The series converges to $0$. By the first and the third step $\limsup|\sum a_ng(x^n)|\le C\varepsilon$ for every $\varepsilon>0$. So the sum tends to $0$ for $x\to1$. For $x=2^{-1/N}$ it is the partial sum up to $N$. $\blacksquare$
+  *Step 4.* The series converges to $0$. By the first and the third step $\limsup|\sum a_ng(x^n)|\le C\varepsilon$ for every $\varepsilon>0$. So the sum tends to $0$ for $x\to1$. For $x=2^{-1/N}$ with $N\ge1$ it is the partial sum up to $N$, and for $N\to\infty$ these $x$ tend to $1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true

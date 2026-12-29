@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Scrub } from "../kit";
-import { dec } from "../numbers";
+import { about, dec } from "../numbers";
 import { faded, plain } from "./border";
 import "./series.css";
 
@@ -19,7 +19,7 @@ export default function Rhythm() {
   const count = on.filter(Boolean).length;
   return (
     <>
-      <p>Press the lamps, and make a rhythm of your own. It is repeated for ever.</p>
+      <p>Press the lamps, and make a rhythm of your own. It is repeated for ever. On is 1 and off is 0, and these are the partial sums of a sum with the terms 1, −1 and 0.</p>
       <p className="lamps">
         {on.map((v, i) => (
           <button key={i} type="button" className="lamp" aria-pressed={v} aria-label={`Step ${i + 1} of the rhythm`} onClick={() => set(on.map((o, j) => (j === i ? !o : o)))} />
@@ -37,11 +37,11 @@ export default function Rhythm() {
           return <rect key={k} className={on[k % on.length] ? "weight-on" : "weight-off"} x={L + k * W + 1} width={W - 2} y={B - v} height={v} />;
         })}
       </svg>
-      <p className="cap">One column for each step, as high as its weight. Dark if the lamp is on.</p>
+      <p className="cap">The first {N} steps. The heights are in proportion to the weights, in a scale that changes with <i>x</i>. Very small weights cannot be seen. Dark if the lamp is on.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8.5em" } as React.CSSProperties}>
-        <p className="big">The dark columns have the share {dec(f, 3)} of all the weight.</p>
-        <p>With equal weights for the first {n} steps it is {dec(g, 3)}.</p>
-        <p>{count === 0 || count === on.length ? "This lamp never changes, so its partial sums have a limit in the usual sense, and every average is equal to it." : <>Say in advance where the two numbers will go. Then bring <i>x</i> closer to 1.</>}</p>
+        <p className="big">Of all the weight, {about(f, 3)} is dark.</p>
+        <p>This counts the steps after the first {N} too. With equal weights for the first {n} steps ({Number.isInteger(100 / (100 - h)) ? "" : "about "}1/(1 − <i>x</i>)) it is {about(g, 3)}.</p>
+        <p>{count === 0 || count === on.length ? "This lamp never changes. All its partial sums are the same number, and every average is this number." : <>Say in advance where the two numbers go if <i>x</i> goes to 1. Then bring <i>x</i> closer to 1.</>}</p>
       </div>
     </>
   );

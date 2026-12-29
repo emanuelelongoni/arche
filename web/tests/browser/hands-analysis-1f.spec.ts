@@ -61,15 +61,15 @@ test("the head start: it stays, it melts, one steers, one multiplies", async ({ 
 test("fading weights: the border, and a rhythm of one's own", async ({ page }) => {
   await open(page, "/read/dev.ana.series.abel.fading-weights");
   const border = plate(page, "The point z");
-  await expect(border).toContainText("only because the steps turn");
+  await expect(border).toContainText("It has a value, but not absolutely.");
   await pull(border, "The point z", "ArrowUp");
   await expect(border).toContainText("the terms grow beyond every bound");
   await pull(border, "The point z", "ArrowDown", 2);
   await expect(border).toContainText("It converges absolutely.");
   const lamp = plate(page, "The number x, in hundredths");
-  await expect(lamp).toContainText("the share 0.422");
+  await expect(lamp).toContainText("Of all the weight, about 0.422 is dark.");
   await lamp.getByRole("button", { name: "Step 2 of the rhythm" }).click();
-  await expect(lamp).toContainText("the first 10 steps it is 0.600");
+  await expect(lamp).toContainText("it is 0.600");
 });
 
 test("a pack of cards: the place c, the number C, too many corrections", async ({ page }) => {

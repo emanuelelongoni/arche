@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { coin, fact, rest, whole } from "../../components/study/hands/ana-series/bank.ts";
 import { block, ends, tips } from "../../components/study/hands/ana-series/books.ts";
-import { faded, fate, partial, plain, point, share } from "../../components/study/hands/ana-series/border.ts";
+import { faded, fate, partial, plain, point, seen, share } from "../../components/study/hands/ana-series/border.ts";
 import { GAMMA, PIECES, between, blocks, estimate, over, quotient } from "../../components/study/hands/ana-series/factorials.ts";
 import { PAIRS, shapes, start, steer } from "../../components/study/hands/ana-series/orders.ts";
 
@@ -119,4 +119,11 @@ test("corrections help until there are too many", () => {
     const off = Array.from({ length: 16 }, (_, m) => Math.abs(estimate(n, m) - GAMMA));
     assert.equal(off.indexOf(Math.min(...off)), 3 * n);
   }
+});
+
+test("on the border: only what is on the way is drawn", () => {
+  // A step far outside of the picture is not drawn, although cut coordinates would lead it through the middle.
+  assert.equal(seen([[3787, 1643], [-1506, -3650]], 0, 460), "");
+  assert.equal(seen([[10, 10], [20, 30], [20, 600], [30, 600], [30, 40]], 0, 460), "M10.0 10.0L20.0 30.0L20.0 460.0M30.0 460.0L30.0 40.0");
+  assert.equal(seen([[-100, 230], [560, 230]], 0, 460), "M0.0 230.0L460.0 230.0");
 });

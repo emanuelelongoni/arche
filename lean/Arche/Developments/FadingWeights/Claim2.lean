@@ -15,7 +15,8 @@ Certificate for the claim `m2` of `dev.ana.series.abel.fading-weights`: the circ
 three series on it.
 -/
 
-/-- The infinite sum `a 1 + a 2 + a 3 + ⋯` has a value: its partial sums have a limit. -/
+/-- The infinite sum `a 1 + a 2 + a 3 + ⋯` has a value: its partial sums have a limit.
+A constant term `a 0` in front would only move all partial sums by the same number. -/
 def HasValue (a : ℕ → ℂ) : Prop := ∃ s, Tendsto (fun N => ∑ n ∈ Icc 1 N, a n) atTop (𝓝 s)
 
 /-- The radius of convergence of the power series with the coefficients `c 0, c 1, c 2, …`: the least
@@ -60,7 +61,7 @@ theorem HasValue.bounded {a : ℕ → ℂ} (h : HasValue a) : ∃ M, ∀ n, ‖a
   obtain ⟨M, hM⟩ := h.tendsto_zero.norm.bddAbove_range
   exact ⟨M, fun n => hM (Set.mem_range_self n)⟩
 
-/-- If the sizes of the coefficients lie between `1/n²` and `1` for `n ≥ 1`, the radius is `1`. -/
+/-- If the sizes of all coefficients are at most `1`, and at least `1/n²` for `n ≥ 1`, the radius is `1`. -/
 theorem radius_one {c : ℕ → ℂ} (h1 : ∀ n, ‖c n‖ ≤ 1) (h2 : ∀ n : ℕ, 1 ≤ n → 1 / (n : ℝ) ^ 2 ≤ ‖c n‖) :
     radius c = 1 := by
   apply le_antisymm

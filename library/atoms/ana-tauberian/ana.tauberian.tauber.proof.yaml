@@ -7,13 +7,15 @@ gist: At x = 1 - 1/N the power series and the N-th partial sum differ by two sma
 body: |-
   *The idea*
 
-  The number $x^n$ is near $1$ for $n$ much smaller than $\frac1{1-x}$ and near $0$ for $n$ much larger. So $x=1-\frac1N$ belongs to the partial sum up to $N$.
+  The number $x^n$ is near $1$ for $n$ much smaller than $\frac1{1-x}$ and near $0$ for $n$ much larger. So the value at $x=1-\frac1N$ is compared with the partial sum up to $N$.
 
   *The argument*
 
-  *Step 1.* For $0<x<1$ and $N\ge1$ we have
+  For $0\le x<1$ let $f(x)=\sum_{n\ge0}a_nx^n$. The $a_n$ are bounded, so this converges absolutely.
+
+  *Step 1.* For $0\le x<1$ and $N\ge1$ we have
   $$\Bigl|\sum_{n\le N}a_n-f(x)\Bigr|\le(1-x)\sum_{n\le N}n|a_n|+\sum_{n>N}|a_n|x^n.$$
-  The difference is $\sum_{n\le N}a_n(1-x^n)-\sum_{n>N}a_nx^n$, and $1-x^n=(1-x)(1+x+\cdots+x^{n-1})\le n(1-x)$.
+  The difference is $\sum_{n\le N}a_n(1-x^n)-\sum_{n>N}a_nx^n$, and $1-x^n=(1-x)(1+x+\cdots+x^{n-1})\le n(1-x)$ for $n\ge1$. The term with $n=0$ is $0$.
 
   *Step 2.* For $x=1-\frac1N$ both sums tend to $0$ as $N\to\infty$. The first is $\frac1N\sum_{n\le N}n|a_n|$, which tends to $0$ by [[ana.series.cesaro]]. For the second let $\varepsilon_N=\sup_{n>N}n|a_n|$, so $\varepsilon_N\to0$. It is at most $\frac{\varepsilon_N}N\sum_{n>N}x^n\le\frac{\varepsilon_N}{N(1-x)}=\varepsilon_N$. As $f\bigl(1-\frac1N\bigr)\to s$, the partial sums tend to $s$. $\blacksquare$
 source:
@@ -38,7 +40,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $0<x<1$ and $N\ge1$ we have $\Bigl|\sum_{n\le N}a_n-f(x)\Bigr|\le(1-x)\sum_{n\le N}n|a_n|+\sum_{n>N}|a_n|x^n$.
+  output: For $0\le x<1$ and $N\ge1$ we have $\Bigl|\sum_{n\le N}a_n-f(x)\Bigr|\le(1-x)\sum_{n\le N}n|a_n|+\sum_{n>N}|a_n|x^n$.
   title: The difference
 - id: s2
   output: For $x=1-\frac1N$ both sums tend to $0$ as $N\to\infty$.

@@ -84,7 +84,7 @@ theorem passes₁ {r : ℝ} (hr : 3 ≤ r) : Tendsto (fun n : ℕ => n * (r / 3)
   refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
   exact le_mul_of_one_le_right (Nat.cast_nonneg n) (one_le_pow₀ (by linarith))
 
-/-- The sizes `(r/5)²ⁿ` stay bounded exactly for `r ≤ 5`. -/
+/-- For `r ≥ 0` the sizes `(r/5)²ⁿ` stay bounded exactly for `r ≤ 5`. -/
 theorem bounded₂ {r : ℝ} (h0 : 0 ≤ r) : (∃ M, ∀ n : ℕ, (r / 5) ^ (2 * n) ≤ M) ↔ r ≤ 5 := by
   constructor
   · rintro ⟨M, hM⟩
@@ -704,8 +704,8 @@ theorem enough_tauber : Enough fun a => Tendsto (fun n : ℕ => n * a n) atTop (
       fun N => ?_)
     simp
 
-/-- If only the first `100` terms after `a₀` may be different from `0`, then `f` is a polynomial, and
-`s = f(1)` is the sum. -/
+/-- If only the first `100` terms after `a₀` may be different from `0`, then for `0 ≤ x < 1` the function
+`f` is a polynomial, and `s` is the sum of its coefficients. (Nothing is supposed about `f(1)`.) -/
 theorem finite_case {a : ℕ → ℝ} {f : ℝ → ℝ} {s : ℝ} (h : Setting a f s)
     (p : ∀ n, 100 < n → a n = 0) :
     (∀ x : ℝ, 0 ≤ x → x < 1 → f x = ∑ n ∈ range 101, a n * x ^ n) ∧
@@ -731,7 +731,8 @@ theorem finite_case {a : ℕ → ℝ} {f : ℝ → ℝ} {s : ℝ} (h : Setting a
 are not negative, `n a_n → 0` (Tauber's theorem), and `a_n = 0` for `n > 100`. Bounded terms (option 2)
 are not enough: `1 - 1 + 1 - ⋯` belongs to `1/(1 + x)`, which goes to `1/2`, and has no value. The rest
 is the explanation: for terms that are not negative `a₀ + ⋯ + a_N x^N ≤ f(x) ≤ s`, so no partial sum is
-larger than `s`; and in the last case `f` is a polynomial whose value at `1` is the sum. -/
+larger than `s`; and in the last case `f` is a polynomial for `0 ≤ x < 1`, whose coefficients
+add up to `s`. -/
 theorem which_condition :
     (Enough (fun a => ∀ n, 0 ≤ a n) ∧
       Enough (fun a => Tendsto (fun n : ℕ => n * a n) atTop (𝓝 0)) ∧

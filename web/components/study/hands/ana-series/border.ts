@@ -15,7 +15,31 @@ export function partial([a, b]: Z, p: number, N: number): Z[] {
 /** With the size r/100 and the angle in degrees. */
 export const point = (r: number, angle: number): Z => [Math.cos((angle * Math.PI) / 180) * (r / 100), Math.sin((angle * Math.PI) / 180) * (r / 100)];
 export type Fate = "all" | "signs" | "none" | "away" | "round";
-/** What the series does at the point: absolute value, value by turning only, terms without bound, runs away, or goes round for ever. */
+/** The part of the way through these points that lies in the square from lo to hi, as an SVG path. Every single step is cut at the edge, so that nothing is drawn that is not on the way. */
+export function seen(way: Z[], lo: number, hi: number): string {
+  const out: string[] = [];
+  let last = "";
+  for (let i = 1; i < way.length; i++) {
+    const [p, q] = [way[i - 1], way[i]];
+    let [from, to] = [0, 1];
+    for (const c of [0, 1]) {
+      const d = q[c] - p[c];
+      if (d === 0) {
+        if (p[c] < lo || p[c] > hi) from = 2;
+        continue;
+      }
+      const [s, t] = [(lo - p[c]) / d, (hi - p[c]) / d];
+      from = Math.max(from, Math.min(s, t));
+      to = Math.min(to, Math.max(s, t));
+    }
+    if (from > to) continue;
+    const [a, b] = [from, to].map((t) => (t === 1 ? q : [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]).map((v) => v.toFixed(1)).join(" "));
+    out.push(a === last ? `L${b}` : `M${a}L${b}`);
+    last = b;
+  }
+  return out.join("");
+}
+/** What the series does at the point: it converges absolutely ("all"), it has a value but not absolutely ("signs"), its terms have no bound ("none"), all steps go the same way and too far ("away"), or steps of the length 1 turn for ever ("round"). */
 export function fate(r: number, angle: number, p: number): Fate {
   if (r < 100) return "all";
   if (r > 100) return "none";

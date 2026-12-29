@@ -15,7 +15,7 @@ $$A = \begin{pmatrix} 0 & -5 \\ 1 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 
 
 They look unlike each other. But calculate their squares. Both times you get $-5$ times the identity. Perhaps they are one and the same movement of the plane, written down in two different bases?
 
-If somebody describes a movement in their own basis, and you use another one, there is an invertible matrix $P$ that translates. The same movement then has the matrix $g$ for you and $PgP^{-1}$ for them. Such matrices are called [*conjugate*](/read/dev.grp.actions.class-equation.conjugating-itself).
+If somebody describes a movement in their own basis, and you use another one, there is an invertible matrix $P$ that translates. The same movement then has the matrix $g$ for you and $PgP^{-1}$ for them. Such matrices are called [*conjugate*](/read/dev.grp.actions.class-equation.conjugating-itself), or *similar*.
 
 :::write guess line | Write your guess
 Is there a matrix $P$ of rational numbers with $PAP^{-1} = B$? And is there one of whole numbers, whose inverse has whole numbers, too?
@@ -148,7 +148,7 @@ Choose a vector that does not stay on its line.
 :::
 
 :::recall guess
-This was your guess about the two matrices:
+With rational numbers there is such a matrix $P$, because trace and determinant agree and neither matrix is scalar. With whole numbers there is none. This was your guess about the two matrices:
 :::
 
 ## What to take with you

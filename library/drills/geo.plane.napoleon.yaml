@@ -1,0 +1,87 @@
+owner: geo.plane.napoleon
+piles:
+- name: centres
+  title: Where are the centres?
+  show: 2
+  note: '*Turn by $120^\circ$ about each centre.*'
+  items:
+  - id: geo.plane.napoleon/after-two-turns
+    marks: {purpose: follow-a-corner, capability: apply, about: [geo.plane.napoleon], needs: [], world: three turns, load: 1}
+    form: choice
+    question: The turns by $120^\circ$ about the three centres carry $B$ to $A$, $A$ to $C$ and $C$ to $B$. What do the first two of them do together?
+    options:
+    - a turn by $240^\circ$ that carries $B$ to $C$, about the third centre
+    - a shift that carries $B$ to $C$
+    - a turn by $120^\circ$ about $A$
+    - the identity
+    notes:
+    - ''
+    - Add the angles. For a shift one needs a multiple of a full turn.
+    - Add the angles.
+    - $B$ has not come home yet.
+    answer: 0
+    explanation: The third turn undoes the first two. So the first two together are the third one backwards, a turn by $-120^\circ$, that is $240^\circ$,
+      about the third centre. It is tempting to think of a new centre, but it is the one that is there already.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.napoleon/inside-equilateral
+    marks: {purpose: test-the-extreme-case, capability: recognise, about: [geo.plane.napoleon], needs: [], world: an equilateral triangle, load: 2, belief: The
+        three centres always form a proper triangle.}
+    form: choice
+    question: The given triangle is equilateral, and the three equilateral triangles stand *inside*. What do their centres form?
+    options:
+    - one point
+    - an equilateral triangle half as large
+    - the given triangle
+    - three points on a line
+    notes:
+    - ''
+    - Each of the three triangles is the given one.
+    - Where is the centre of the triangle that stands inside on a side?
+    - Then they would not be equally far from each other.
+    answer: 0
+    explanation: The equilateral triangle that stands inside on a side is the given triangle itself. So all three centres are its centre. The theorem allows
+      this case for inner triangles.
+    lean:
+      status: open
+      scope: To be written.
+- name: size
+  title: How large?
+  show: 2
+  note: '*The sum of the squares and the area.*'
+  items:
+  - id: geo.plane.napoleon/right-triangle-centres
+    marks: {purpose: use-the-size, capability: apply, about: [geo.plane.napoleon], needs: [], world: a triangle with a right angle, load: 1}
+    form: numbers
+    question: A triangle has the sides $3, 4, 5$. By how much do the areas of the outer and the inner triangle of centres differ, and what is *three times*
+      the sum of the squares of their sides? (Take one side from each.)
+    rows:
+    - the difference of the areas
+    - three times the sum of the two squares
+    answer:
+    - 6
+    - 50
+    explanation: 'The difference is the area $\frac{3 \cdot 4}2 = 6$. In the sum the terms with $F$ cancel: $2 \cdot \frac{9 + 16 + 25}6 = \frac{50}3$,
+      and three times this is $50$. Neither triangle of centres has been computed for this.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.napoleon/shape-from-inner
+    marks: {purpose: read-the-inequality, capability: recognise, about: [geo.plane.napoleon], needs: [], world: numbers for a triangle, load: 2, belief: The
+        inner triangle of centres says nothing about the given triangle.}
+    form: numbers
+    question: A triangle has sides with $a^2 + b^2 + c^2 = 48$ and the area $3\sqrt3$. Find the squares of the sides of the outer and of the inner triangle
+      of centres.
+    rows:
+    - the outer one
+    - the inner one
+    answer:
+    - 14
+    - 2
+    explanation: $\frac{48}6 = 8$ and $\frac{2 \cdot 3\sqrt3}{\sqrt3} = 6$, so $8 + 6$ and $8 - 6$. With the area $4\sqrt3$ the inner number would be $0$,
+      and the triangle would be equilateral with the side $4$. A larger area is not possible for this sum of squares. So the inner triangle measures how
+      far the given one is from being equilateral.
+    lean:
+      status: open
+      scope: To be written.

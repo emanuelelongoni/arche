@@ -40,6 +40,8 @@ The last two examples have no corners for different reasons. One of the sets is 
 A point $e$ of a convex set $C$ is *extreme* if $e = \frac12(x + y)$ with $x, y \in C$ implies $x = y = e$. Every compact convex set in $\mathbb{R}^n$ is the convex hull of its extreme points.
 :::
 
+Hermann Minkowski found this for the space around us. In spaces of infinite dimension one has to add limits of averages, and then it is the theorem of Krein and Milman.
+
 How does one find a corner? With a wall. Push a straight wall towards the set until it touches. If it touches in a single point, this is a corner. In general it touches in more.
 
 ## Walls that touch
@@ -167,7 +169,7 @@ One can also see it directly. From $z = (0, -h)$ the points $(1, 1)$ and $(-1, 1
 ::drills walls
 
 :::recall guess
-This was your guess about the four points:
+At these four points there is no such line. Each is a corner of the set, and yet every line that touches the shape there touches it along the whole straight piece. This was your guess about the four points:
 :::
 
 ## What to take with you

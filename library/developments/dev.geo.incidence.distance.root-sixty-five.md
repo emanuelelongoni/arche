@@ -23,7 +23,10 @@ Why $65$? What does this number have that $50$ or $100$ has not?
 
 Draw an arrow from one crossing to another at the distance $\sqrt{65}$. It goes $a$ steps to the right and $b$ steps up, where $a^2 + b^2 = 65$. So we ask in how many ways $65$ is a sum of two squares:
 
-$$65 = 1 + 64 = 16 + 49 .$$
+$$\begin{aligned}
+65 &= 1 + 64 \\
+&= 16 + 49 .
+\end{aligned}$$
 
 With all signs, and with the two squares exchanged, this gives [$16$ arrows][^arrows]. The number $50 = 1 + 49 = 25 + 25$ has $12$ of them, and $100 = 0 + 100 = 36 + 64$ has $12$ as well.
 
@@ -189,7 +192,7 @@ If $e < 4n$, then $u \le e + n < 5n$. Otherwise $\frac{e^3}{64n^2} < n^2$, so $e
 :::
 
 :::recall guess
-This was your guess about the number $65$:
+$65$ is a sum of two squares in two ways, $1 + 64$ and $16 + 49$. So a grid has sixteen arrows of this length, more than for any smaller number. This was your guess about the number $65$:
 :::
 
 ## What to take with you

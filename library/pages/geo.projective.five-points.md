@@ -107,7 +107,11 @@ Let $Q$ be zero at the four points. A line has at least three points, so there i
 Find the conic through $(0, 0)$, $(1, 0)$, $(0, 1)$, $(2, 2)$ and $(2, 1)$. Take the points in this order.
 +++
 $\ell_{12} = y$, $\ell_{34} = x - 2y + 2$, $\ell_{13} = x$, $\ell_{24} = 2x - y - 2$. At $(2, 1)$ the first product is $1 \cdot 2 = 2$, and the second is $2 \cdot 1 = 2$. So the conic is
-$$y(x - 2y + 2) - x(2x - y - 2) = 0, \qquad\text{that is}\qquad x^2 - xy + y^2 = x + y .$$
+$$\begin{gathered}
+y(x - 2y + 2) - x(2x - y - 2) = 0, \\[2pt]
+\text{that is} \\[2pt]
+x^2 - xy + y^2 = x + y .
+\end{gathered}$$
 This is an ellipse. Check the point $(2, 1)$: $4 - 2 + 1 = 3$.
 :::
 

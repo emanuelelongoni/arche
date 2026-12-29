@@ -40,7 +40,7 @@ So the sign is one obstacle. Are there others?
 
 Let $F$ be a field and $n \ge 2$. A *slide* adds $c$ times one vector of an ordered basis of $F^n$ to another one, for some $c$ in $F$. All other vectors stay.
 
-Write the vectors as the columns of a matrix $X$. Let $E_{ij}(c)$ be the matrix with ones on the diagonal and one more entry, $c$, in row $i$ and column $j$, where $i \ne j$. Then $XE_{ij}(c)$ is $X$ with [$c$ times column $i$ added to column $j$][^sides]. So a slide multiplies $X$ from the right by one of the matrices $E_{ij}(c)$. We call these matrices slides, too.
+Write the vectors as the columns of a matrix $X$. Let $E_{ij}(c)$ be the matrix with ones on the diagonal and one more entry, $c$, in row $i$ and column $j$, where $i \ne j$. Then $XE_{ij}(c)$ is $X$ with [$c$ times column $i$ added to column $j$][^sides]. So a slide multiplies $X$ from the right by one of the matrices $E_{ij}(c)$. We call these matrices slides, too. (Usual names are *shear* or *transvection* for the movement and *elementary matrix* for $E_{ij}(c)$.)
 
 [^sides]: From the left the same matrix acts on the rows: $E_{ij}(c)X$ is $X$ with $c$ times row $j$ added to row $i$. On the right a slide changes the basis. On the left it changes the coordinates.
   The usual name of $E_{ij}(c)$ with $c \ne 0$ is *elementary transvection*. There is also [a definition without coordinates](/atom/grp.linear.transvection).
@@ -175,7 +175,7 @@ First show that slides go to $1$. Then clear $g$ away by slides.
 :::
 
 :::recall guess
-This was your guess about the quarter turn and the exchange:
+The quarter turn is possible, with three slides. The exchange is not, because it changes the sign of the determinant. This was your guess about the quarter turn and the exchange:
 :::
 
 ## What to take with you

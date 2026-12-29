@@ -1,0 +1,22 @@
+id: geo.shapes.find-the-well
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Three segments through the well
+gist: Join the tip of the equilateral triangle outside on each side with the opposite corner. The three segments meet in
+  the point with the shortest roads, and each is as long as the three roads together.
+body: |-
+  Let $a,b,c$ be in counterclockwise order the corners of a triangle whose angles are all smaller than $120^\circ$, and let $f$ be the point with the smallest sum $S$ of the distances from the corners. Let $t_a$ be the third corner of the equilateral triangle on the side $bc$ that lies on the other side of the line $bc$ than $a$, and define $t_b$ and $t_c$ in the same way for the sides $ca$ and $ab$.
+
+  Then $f$ lies on each of the segments from $a$ to $t_a$, from $b$ to $t_b$ and from $c$ to $t_c$. It is the only common point of any two of them, and all three have the length $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: It says that there is exactly one point with the smallest sum, and that it is not a corner.
+- atom: geo.shapes.well
+  capability: apply
+  reason: The smallest sum is three times the size of one equilateral part.

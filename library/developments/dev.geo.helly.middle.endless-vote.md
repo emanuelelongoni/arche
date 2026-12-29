@@ -69,7 +69,7 @@ We want a place $c$ such that every half-plane through it or around it contains 
 
 Turn it round. When is $c$ a bad place? If some half-plane contains $c$ and less than a third of the points. Then *more than two thirds* of the points lie on the other side, and $c$ is not in their hull. So:
 
-*If $c$ lies in the hull of every group with more than two thirds of the points, it is a good place.*
+*If $c$ lies in the hull of every group with more than two thirds of the points, it is a good place.* (Such a place is called a *centre point* of the cloud.)
 
 There are only finitely many groups, and their hulls are convex sets. We ask for a common point of many convex sets. [Three at a time are enough](/read/dev.geo.helly.few.crumbs-and-coin).
 
@@ -129,7 +129,7 @@ Let $H$ be a closed half-plane with $c \in H$, and suppose that it contains less
 :::
 
 :::recall guess
-This was your guess for the thousand friends:
+There is a place against which no other one gets more than $666$ of the $1000$ votes, because every half-plane that contains it has at least a third of the friends. This was your guess for the thousand friends:
 :::
 
 ## What to take with you

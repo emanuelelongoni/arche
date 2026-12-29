@@ -80,6 +80,8 @@ Two things have to be checked. No three of the six sides pass through one point,
 Let $S$ and $D$ be ellipses with $D$ inside $S$. Suppose that there is a triangle with its corners on $S$ whose three sides touch $D$. Let $A'$ be any point of $S$, and let $B'$ and $C'$ be the second points of $S$ on the two tangents of $D$ through $A'$. Then $B'C'$ touches $D$, too.
 :::
 
+This is the case of triangles in *Poncelet's closure theorem*. Jean-Victor Poncelet found it for polygons with any number of sides as a prisoner of war in Russia, and published it in 1822.
+
 :::pause
 Put the proof together. Where do you need that $A'$ is not a corner of the first triangle? And why do the two triangles have no common corner then?
 +++
@@ -132,7 +134,7 @@ First show that the six corners are different.
 :::
 
 :::recall guess
-This was your guess about the plan:
+One need not follow the third side. Six side lines of two triangles in one conic always touch a second one, and five tangents fix a conic. So the second triangle has no choice. This was your guess about the plan:
 :::
 
 ## What to take with you

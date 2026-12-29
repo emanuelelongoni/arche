@@ -157,7 +157,7 @@ So $\ell$ contains exactly two points of $M$.
 :::
 
 :::recall guess
-This was your guess about points that lie anywhere:
+The place does not matter, as long as there are finitely many points and they are not all on one line. The pair of a point and a line with the smallest distance shows it. What would you say about infinitely many points? This was your guess about points that lie anywhere:
 :::
 
 ## What to take with you

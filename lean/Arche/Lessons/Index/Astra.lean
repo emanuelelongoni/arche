@@ -1017,6 +1017,8 @@ import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.OneTwenty
 import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.Sieve
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Cyclic
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Invariants
+import Arche.Lessons.Astra.CombDisorderParisHarrington1.Singleton
+import Arche.Lessons.Astra.CombDisorderParisHarrington2.Minimum
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Auto
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Back
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.InOut
@@ -1204,6 +1206,7 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.LogicProofTheoryParisHarrington1.Segment
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper

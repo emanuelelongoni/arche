@@ -142,7 +142,7 @@ By the second fact $|U|^2$ has the density $\frac12e^{-t/2}$, and $|V|^2 > 3t$ h
 :::
 
 :::recall guess
-This was your guess about the darts:
+It is $\frac34$, for this way of throwing. Was your reason one that speaks of the way of throwing? This was your guess about the darts:
 :::
 
 ## What to take with you

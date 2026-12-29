@@ -146,7 +146,7 @@ The area is $\frac{3\sqrt3}4(|Q|^2 - |P|^2)$, and this is $0$ for $|Q| = |P|$.
 :::
 
 :::recall guess
-This was your guess about the two parts:
+If one part is a point, the triangle is equilateral. If both are equally large, the three corners are on one line. This was your guess about the two parts:
 :::
 
 ## What to take with you

@@ -132,7 +132,7 @@ Suppose that a polynomial $f$ gives the incentre. The corners and their mirror i
 :::
 
 :::recall guess
-This was your guess:
+One looks for something that all formulas have in common. Here it was that only even powers of $u$ appear. This was your guess:
 :::
 
 ## What to take with you

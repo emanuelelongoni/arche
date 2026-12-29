@@ -153,7 +153,7 @@ If there is equality, $a - p$ is a multiple of $u_a$, so $p$ is on the line thro
 :::
 
 :::recall guess
-This was your guess about the well:
+The well stays where it was. Only the direction of a road counts, not its length. This was your guess about the well:
 :::
 
 ## What to take with you

@@ -46,7 +46,7 @@ So $|T| = \sqrt{a^2 + b^2}$, and this is $5$ for our table. Read the calculation
 
 ## Why the path closes
 
-[The path has a number that it never forgets](/read/dev.geo.conics.table.never-forgets). All its lines touch one ellipse with the same foci. Which one is it for our rhombus?
+[The path has a number that it never forgets](/read/dev.geo.conics.table.never-forgets). All its lines touch one ellipse with the same foci, a *confocal* ellipse. Which one is it for our rhombus?
 
 :::pause
 Find the ellipse with the foci $(\pm\sqrt7, 0)$ that touches the line through $(4, 0)$ and $(0, 3)$.
@@ -124,7 +124,7 @@ In axes along the sides the walls are $X = \pm p$ and $Y = \pm q$. Each wall con
 :::
 
 :::recall guess
-This was your guess about the reason:
+What does not change is the rectangle's diagonal: the tangents at the four bounces always form a rectangle with its corners on the circle of radius $5$. This was your guess about the reason:
 :::
 
 ## What to take with you

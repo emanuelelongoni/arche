@@ -158,7 +158,7 @@ This is a difference of two squares, so it is $\bigl((a + b)^2 - c^2\bigr)\bigl(
 :::
 
 :::recall guess
-This was your guess about the hinge:
+The three sides know the area, by Heron's formula. With two given sides the area is largest at the right angle. This was your guess about the hinge:
 :::
 
 ## What to take with you

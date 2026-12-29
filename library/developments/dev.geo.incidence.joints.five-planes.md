@@ -153,7 +153,7 @@ Suppose that each line contains more than $d$ joints. On each line $f$ is a poly
 :::
 
 :::recall guess
-This was your guess for a hundred lines:
+Fourteen planes have only $91$ lines, and these already make $364$ joints. For $L$ lines there are never more than a fixed multiple of $L^{3/2}$. This was your guess for a hundred lines:
 :::
 
 ## What to take with you

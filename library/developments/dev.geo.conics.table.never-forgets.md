@@ -60,6 +60,8 @@ Let $L$ be a line through a point $P$ of an ellipse with different half axes, an
 So all lines of the path of a ball have the same number $k$. If $k > 0$, all of them touch one ellipse with the same foci. If $k < 0$, all of them cross the segment between the foci. If $k = 0$, each of them passes through a focus.
 :::
 
+A curve that all lines of the path touch is called a *caustic*, and conics with the same foci are called *confocal*.
+
 Which reflection is $\mu$? Mirror at the tangent or at the normal, it makes no difference for *lines*. For the directions to the foci it is the mirror at the normal, since both foci are on the same side of the tangent.
 
 ## Which ellipse?
@@ -146,7 +148,7 @@ A line passes strictly between the foci exactly if they are on different sides, 
 :::
 
 :::recall guess
-This was your guess about the border, and about how the ball can know:
+The border is an ellipse or a hyperbola with the same foci as the table. The ball knows it by one number, the product of the distances of the two foci from its line, with a sign. No bounce changes it. This was your guess about the border, and about how the ball can know:
 :::
 
 ## What to take with you

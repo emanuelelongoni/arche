@@ -56,7 +56,7 @@ Let $v$ be cyclic and $w$ any vector. Show that there is exactly one matrix $h$ 
 *At least one.* As $v$ is cyclic, $w = c_0v + c_1gv + \dots + c_kg^kv$ for some numbers $c_i$. Take $h = c_0 + c_1g + \dots + c_kg^k$. It commutes with $g$, and $hv = w$.
 :::
 
-The second half says more than we asked. *Every matrix that commutes with $g$ is a polynomial in $g$*, if there is a cyclic vector. And then all these matrices also commute with one another.
+The second half says more than we asked. *Every matrix that commutes with $g$ is a polynomial in $g$*, if there is a cyclic vector. And then all these matrices also commute with one another. (The invertible matrices that commute with $g$ form a group. It is called the *centraliser* of $g$.)
 
 Which of them can be inverted? If $h$ commutes with $g$ and is invertible, it carries $v, gv, g^2v, \dots$ to $hv, ghv, g^2hv, \dots$, and these span the space as well. So $hv$ is cyclic, too. Conversely, let $w = hv$ be cyclic. Then there is also a matrix $h'$ that commutes with $g$ and has $h'w = v$. Now $h'h$ commutes with $g$ and sends $v$ to $v$, as the identity does. So $h'h = 1$.
 
@@ -147,7 +147,7 @@ Conversely, let $h$ be invertible with $hg = gh$. Then $hv \ne 0$, so $hv = g^iv
 :::
 
 :::recall guess
-This was your guess about the $168$ rules:
+There are only $7$, the ticks themselves. One value, $h(001)$, tells the whole rule. This was your guess about the $168$ rules:
 :::
 
 ## What to take with you

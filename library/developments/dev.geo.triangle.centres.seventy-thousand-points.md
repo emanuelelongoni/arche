@@ -133,7 +133,7 @@ Let $T = \{A, B, C\}$ and $Z(T) = uA + vB + wC$ with $u + v + w = 1$. There is a
 :::
 
 :::recall guess
-This was your guess about the stretched triangle:
+They separate. The stretching keeps averages, but not equal distances. This was your guess about the stretched triangle:
 :::
 
 ## What to take with you

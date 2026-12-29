@@ -146,7 +146,7 @@ As $P$ is not on the circumcircle, $D, E, F$ are not on one line. So they form a
 :::
 
 :::recall guess
-This was your guess about the sticks:
+Drop the perpendiculars from the point to the three side lines. The triangle of the feet has sides in the ratio of the three sticks. This was your guess about the sticks:
 :::
 
 ## What to take with you

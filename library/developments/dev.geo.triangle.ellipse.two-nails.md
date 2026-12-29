@@ -141,7 +141,7 @@ Write $Q = |Q|e^{i\sigma}$ and $P = |P|e^{i\tau}$ and put $\kappa = \frac{\sigma
 :::
 
 :::recall guess
-This was your guess about the derivative:
+Both are described by the same two numbers $P$ and $Q$. The middles come from the incircle of an equilateral triangle, and the derivative keeps of the polynomial only the product $PQ$. This was your guess about the derivative:
 :::
 
 ## What to take with you

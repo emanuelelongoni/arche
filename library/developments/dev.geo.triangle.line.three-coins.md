@@ -161,7 +161,7 @@ The circumcentre is $0$ and the centroid is $\frac13h$. So all three points are 
 :::
 
 :::recall guess
-This was your guess about the coins:
+The new points have the distance $R$ from the point $x + y + z$, since $(x + y + z) - (x + y) = z$. This was your guess about the coins:
 :::
 
 ## What to take with you

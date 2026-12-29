@@ -156,7 +156,7 @@ Let $R'$ be the point such that $P, Q, R'$ are, against the clock, the corners o
 :::
 
 :::recall guess
-This was your guess about the treasure:
+The whole way around is two quarter turns and a half turn. The angles add up to a full turn, so the way is a shift, and it does not depend on where one begins. This was your guess about the treasure:
 :::
 
 ## What to take with you

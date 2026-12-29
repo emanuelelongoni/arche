@@ -165,7 +165,7 @@ Let $m_i$ be the least value of $l_i$ on $C_i$, taken at some point of $C_i$. Th
 :::
 
 :::recall guess
-This is what you expected to be shown:
+One shows a few inequalities, one for each set, that cannot hold together. In their sum everything that varies cancels. This is what you expected to be shown:
 :::
 
 ## What to take with you

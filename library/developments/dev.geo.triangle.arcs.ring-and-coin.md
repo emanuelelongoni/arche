@@ -162,7 +162,7 @@ Let $\alpha$ be the angle at $A$. The perpendicular from $I$ to $AB$ has the len
 :::
 
 :::recall guess
-This was your guess about the coin:
+The coin with the radius $3$ may lie anywhere at the distance $4$ from the centre of the ring, on a whole circle of places. The coin with the radius $5$ has no place. This was your guess about the coin:
 :::
 
 ## What to take with you

@@ -169,7 +169,7 @@ Together the area is $\frac12(2I + B - 2) = I + \frac B2 - 1$.
 :::
 
 :::recall guess
-This was your guess about the number twelve:
+There are always twelve. The number follows from the sum of all angles, and this sum can be found in two ways. This was your guess about the number twelve:
 :::
 
 ## What to take with you

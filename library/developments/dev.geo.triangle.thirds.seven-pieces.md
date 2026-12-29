@@ -153,7 +153,7 @@ Take any triangle $a', b', p'$ with the angles $\alpha$, $\beta$ and $180^\circ 
 :::
 
 :::recall guess
-This was your first idea:
+If you wanted to calculate forwards from the corners, this works as well, with much more effort. Did you think of the equilateral triangle as a beginning? This was your first idea:
 :::
 
 ## What to take with you

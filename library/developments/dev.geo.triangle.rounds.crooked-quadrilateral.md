@@ -113,7 +113,7 @@ Let $z = c_0e_0 + c_1e_1 + c_2e_2 + c_3e_3$. Then $v = c_0e_0 + Ce_1$ with $C = 
 :::
 
 :::recall guess
-This was your guess about five corners:
+For five corners there are three rounds, with isosceles triangles on the sides. After them the pentagon is regular, or only a point. This was your guess about five corners:
 :::
 
 ## What to take with you

@@ -186,7 +186,7 @@ If $e < 4n$, then $I < m + 4n$. Otherwise $\frac{e^3}{64n^2} \le \frac{m^2}2$, s
 :::
 
 :::recall guess
-This was your guess about the difference between paper and the small plane:
+On paper the lines are a drawing, and a drawing with many edges must have many crossings. Modulo $1009$ there is no 'between', and so no crossing. This was your guess about the difference between paper and the small plane:
 :::
 
 ## What to take with you

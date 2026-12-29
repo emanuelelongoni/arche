@@ -174,7 +174,7 @@ since $k \le 3$. So the disc around $c$ with the radius $\frac d{\sqrt3}$ contai
 :::
 
 :::recall guess
-This was your guess for a million dimensions:
+The radius $7$ is nearly enough. The exact bound tends to $\frac{10}{\sqrt2} \approx 7.07$, however large the dimension is. This was your guess for a million dimensions:
 :::
 
 ## What to take with you

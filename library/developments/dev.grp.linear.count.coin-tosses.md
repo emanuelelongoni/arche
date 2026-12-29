@@ -166,7 +166,7 @@ The span has $q^k$ elements, for the $q^k$ lists $(c_1, \dots, c_k)$ give differ
 :::
 
 :::recall guess
-This was your guess about a hundred matrices of coins:
+About $29$ of a hundred. For large matrices the chance does not tend to $0$, but to about $0.289$. This was your guess about a hundred matrices of coins:
 :::
 
 ## What to take with you

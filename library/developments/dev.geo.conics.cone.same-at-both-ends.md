@@ -119,6 +119,8 @@ $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 .$$
 (c) For $f > 0$ the parabola $y^2 = 4fx$ consists of all points whose distance from $(f, 0)$ is equal to the distance from the line $x = -f$.
 :::
 
+For an ellipse or a hyperbola the quotient $\frac ca$ is called the *eccentricity*. It is less than $1$ for an ellipse, and $0$ only for a circle. For a hyperbola it is more than $1$. For our cut it is $\frac{\sqrt7}4 \approx 0.66$.
+
 ::drills cut
 
 ## A steeper plane
@@ -126,7 +128,7 @@ $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 .$$
 Turn the plane further. The upper end of the cut runs away, and the large ball grows. When the plane is parallel to a line of the cone, there is no large ball any more. If it is steeper still, the plane cuts the other half of the cone, too, and there is a second ball again, but in the other half.
 
 :::atom geo.conics.dandelin-parabola | Parallel to a line of the cone
-If $\langle m, n\rangle = \sin\alpha$, there is exactly one ball inside the cone that touches the cone in a circle and also touches the plane. Let $F$ be its point of contact with the plane, and $\ell$ the line in which the plane meets the plane of the circle of contact. The cut consists of all points of the plane with the same distance from $F$ and from $\ell$.
+If $\langle m, n\rangle = \sin\alpha$, there is exactly one ball inside the cone that touches the cone in a circle and also touches the plane. Let $F$ be its point of contact with the plane, and $\ell$ the line in which the plane meets the plane of the circle of contact. This line is called the *directrix* of the cut. The cut consists of all points of the plane with the same distance from $F$ and from $\ell$.
 :::
 
 :::pause
@@ -181,7 +183,7 @@ A turn about the axis of the cone carries each line of the cone to each other on
 :::
 
 :::recall guess
-This was your guess about the shape of the cut:
+The cut is an ellipse, equally round at both ends. The two balls that touch the plane play the same part, and neither end can know which ball is the small one. This was your guess about the shape of the cut:
 :::
 
 ## What to take with you

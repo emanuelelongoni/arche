@@ -7,11 +7,11 @@ gist: Whether a multiple of $d$ is a one is a question modulo the cofactor.
 body: |-
   *The argument*
 
-  Put $c=\frac nd$. For an integer $x$ we have $n\mid dx$ if and only if $c\mid x$.
+  Put $c=\frac nd$, so $n=dc$ with $d,c\ge1$. For an integer $x$ we have $n\mid dx$ if and only if $c\mid x$.
 
   *Step 1.* The class $[dk]$ satisfies $[dk]s=s$ for all $s\in S$ if and only if $dk\equiv1$ modulo $c$. For $s=[dl]$ the equation says that $n$ divides $dk\,dl-dl=d\,l(dk-1)$, that is, that $c$ divides $l(dk-1)$. For $l=1$ this is the condition $c\mid dk-1$, and if it holds for $l=1$, it holds for all $l$.
 
-  *Step 2.* There is a $k$ with $dk\equiv1$ modulo $c$ if and only if $\gcd(d,c)=1$. If $dk-1=cy$, every common divisor of $d$ and $c$ divides $1$. If $\gcd(d,c)=1$, there are integers $k$ and $y$ with $dk+cy=1$.
+  *Step 2.* There is a $k$ with $dk\equiv1$ modulo $c$ if and only if $\gcd(d,c)=1$. If $dk-1=cy$, every common divisor of $d$ and $c$ divides $1$. If $\gcd(d,c)=1$, there are integers $k$ and $y$ with $dk+cy=1$ by [[nt.division.euclid]].
 
   *Step 3.* If $e\in S$ is a one for $S$, then $e$ is the only class whose members are divisible by $d$ and congruent to $1$ modulo $c$. As $d$ and $c$ divide $n$, both conditions are the same for all members of a class. The class $e$ satisfies them by the first step. If $x$ and $y$ both satisfy them, then $x-y$ is divisible by $d$ and by $c$. As $\gcd(d,c)=1$ by the second step, it is divisible by $dc=n$. $\blacksquare$
 source:
@@ -23,9 +23,9 @@ requires:
 - atom: ring.residues.classes
   capability: apply
   reason: Translate equations between classes into divisibility.
-- atom: ring.residues.annihilator
-  capability: read
-  reason: Classes that are coprime to the modulus have no zero divisor among them and are units.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Write the greatest common divisor $1$ of $d$ and $c$ as $dk+cy$.
 parts:
 - id: argument
   title: The argument
@@ -46,10 +46,12 @@ steps:
   - s1
   - s2
 hypotheses:
-- hypothesis: $d$ divides $n$.
+- hypothesis: $d\ge1$ divides $n\ge1$.
   used_in:
   - s1
-  note: So that $n$ divides $dx$ exactly if $\frac nd$ divides $x$.
+  - s3
+  note: So that $n$ divides $dx$ exactly if $\frac nd$ divides $x$, and so that both conditions in the third step
+    are the same for all members of a class.
 lean:
   path: lean/Arche/Lessons/Next/N1Cancel/Corner.lean
   declaration: Arche.Lessons.Next.N1Cancel.Corner.multiplesOne

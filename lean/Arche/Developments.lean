@@ -445,6 +445,7 @@ import Arche.Developments.SixIsOne.Claim5
 import Arche.Developments.SixIsOne.Claim6
 import Arche.Developments.SixIsOne.Claim7
 import Arche.Developments.SixIsOne.Claim8
+import Arche.Developments.SixIsOne.Claim9
 import Arche.Developments.SixteenMatrices.Claim1
 import Arche.Developments.SixteenMatrices.Claim2
 import Arche.Developments.SixteenMatrices.Claim3

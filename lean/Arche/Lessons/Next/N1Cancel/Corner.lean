@@ -16,7 +16,7 @@ section Part
 
 variable {R : Type*} [Ring R] {e : R}
 
-/-- Step 1: the elements `ere` are those that `e` leaves unchanged on both sides. -/
+/-- Step 1: for `e ^ 2 = e` the elements `ere` are those that `e` leaves unchanged on both sides. -/
 theorem corner_iff (he : e ^ 2 = e) (s : R) : (∃ r, s = e * r * e) ↔ e * s = s ∧ s * e = s := by
   rw [pow_two] at he
   constructor
@@ -47,7 +47,7 @@ theorem mem_corner (he : e ^ 2 = e) (s : R) : s ∈ corner e he ↔ e * s = s �
 theorem self_mem (he : e ^ 2 = e) : e ∈ corner e he :=
   (mem_corner he e).mpr ⟨by rw [← pow_two, he], by rw [← pow_two, he]⟩
 
-/-- Step 2: with the operations of `R` the set `eRe` is a ring with the identity `e`. -/
+/-- Step 2: for `e ^ 2 = e` the set `eRe` is a ring with the operations of `R` and the identity `e`. -/
 @[reducible] def cornerRing (e : R) (he : e ^ 2 = e) : Ring (corner e he) :=
   { (inferInstance : NonUnitalRing (corner e he)) with
     one := ⟨e, self_mem he⟩
@@ -62,7 +62,7 @@ theorem part_le (S : NonUnitalSubring R) (heS : e ∈ S) (h : ∀ s ∈ S, e * s
 
 end Part
 
-/-- Step 4: in a domain the part is zero or has the identity `1`. -/
+/-- Step 4: in a domain a part with an identity `e` of its own is zero, or `e = 1`. -/
 theorem part_domain {R : Type*} [CommRing R] [IsDomain R] {e : R} (S : NonUnitalSubring R)
     (heS : e ∈ S) (h : ∀ s ∈ S, e * s = s ∧ s * e = s) : (S : Set R) = {0} ∨ e = 1 := by
   obtain ⟨he, -⟩ := part_le S heS h
@@ -366,7 +366,7 @@ def convergent : Subring (ℕ → ℝ) where
   mul_mem' := fun ⟨t, ht⟩ ⟨u, hu⟩ => ⟨t * u, ht.mul hu⟩
   neg_mem' := fun ⟨t, ht⟩ => ⟨-t, ht.neg⟩
 
-/-- Step 3: `s` converges to `t` exactly if `s = t𝟏 + x` with `x` in `c₀`. -/
+/-- Step 3: `s` converges exactly if `s = t𝟏 + x` for some real `t` and some `x` in `c₀`. -/
 theorem convergent_iff (s : ℕ → ℝ) : (∃ t, Tendsto s atTop (𝓝 t)) ↔
     ∃ (t : ℝ) (x : ℕ → ℝ), Tendsto x atTop (𝓝 0) ∧ s = t • (1 : ℕ → ℝ) + x := by
   constructor

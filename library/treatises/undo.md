@@ -82,7 +82,7 @@ The table may be infinite. Now its rows are the points of a plane, and its colum
 
 We say that a figure *has no dent* if with any two points it contains all that lies between them. The usual word is *convex*. A half-plane has no dent, and what several figures without dents have in common has none either. And of the half-planes we have used only this. So every figure without a dent that contains the pins contains the polygon. The rubber band finds the least one.
 
-[[#inner]]And from the other side? Take a figure with the shape of an L, and look for the largest figure without a dent inside it. There is the upright bar, and it cannot be enlarged. There is the lying bar, and it cannot be enlarged either. Neither of them contains the other. *So there is no best answer.*
+[[#inner]]And from the other side? Take a figure with the shape of an L, and look for the largest figure without a dent inside it. There is the upright bar, over the whole height, and it cannot be enlarged: from a new point beside it, the line to the far end of the bar would leave the figure at the corner of the L. There is the lying bar, over the whole width, and it cannot be enlarged either, for the same reason. Neither of them contains the other. *So there is no best answer.*
 
 What is the difference? Let there be a board, and on it certain *allowed* figures.
 
@@ -97,7 +97,7 @@ For the largest allowed figure inside, one needs in the same way that allowed fi
 
 So far there was a way from $p$ to $q$ or there was none, $p\le q$ or not. Between sets there are many maps. What becomes of the sentence?
 
-Let us take a step that forgets something. We call $M$ a *monoid* if its elements can be chained: $x$ and $y$ give an element $xy$, with $(xy)z=x(yz)$, and there is an element $1$ with $1x=x=x1$. The numbers with addition are one, and $1$ is the zero there. The motions of the plane are one too. To chain them is to carry out one after another, each as seen from the place to which the last has led.
+Let us take a step that forgets something. We call $M$ a *monoid* if its elements can be chained: $x$ and $y$ give an element $xy$, with $(xy)z=x(yz)$, and there is an element $1$ with $1x=x=x1$. The numbers with addition are one, and $1$ is the zero there. The motions of the plane that mirror nothing, made of steps and turns, are one too. To chain them is to carry out one after another, each as seen from the place to which the last has led.
 
 Now forget how one chains, and keep only the set $U(M)$ of the elements. There is no way back. Even two elements can be chained in different ways, so that chaining $x$ with itself gives $1$, or so that it gives $x$ again. But what is the best that one can make of a mere set?
 
@@ -114,7 +114,7 @@ This is the old sentence. On the left is $W(S)$, on the right $U(M)$, and in pla
 
 [[#unit]]And what has become of $p\le G(F(p))$? Put $M=W(S)$, and on the left the way that does nothing. Its partner on the right is a map from $S$ to the words. It sends each letter to the word that consists of this letter alone.
 
-If each letter has as its value the number one, in the numbers with addition, the value of a word is its length. If the letters are motions, the value is where one ends and which way one looks, and the drawing shows how one came there. The words are the same each time.
+If each letter has as its value the number one, in the numbers with addition, the value of a word is its length. If the letters are motions, the value is a motion, and one reads it off from where one ends and which way one looks, because nothing is mirrored. The drawing shows how one came there. The words are the same each time.
 
 ## There and back
 @ What does a round trip leave behind?
@@ -150,20 +150,22 @@ A board with the columns $A$ and the rows $B$, and each cell has a colour from $
 $$\text{maps }A\times B\to C\;\longleftrightarrow\;\text{maps }A\to C^B .$$ {curry}
 If one changes the colours by a map, or lets the columns come from another set, both sides change in the same way. So $A\mapsto A\times B$ is left adjoint to $C\mapsto C^B$. For finite sets one can count both sides, and there is an old rule for powers: $c^{ab}=(c^b)^a$.
 
-In a language in which functions may be values one can always do this. A function of two things is a function of the first, which gives a function of the second. And the board at the very beginning was one of these. With the two colours *painted* and *not painted*, $C^B$ is the set of all subsets of $B$, and a figure is a list of such subsets, one for each column.
+With maps of sets one can always do this: a function of two things is a function of the first, which gives a function of the second. A programming language can do it if functions may be values there, and if one can make from a function of two things a new one by holding the first. And the board at the very beginning was one of these. With the two colours *painted* and *not painted*, $C^B$ is the set of all subsets of $B$, and a figure is a list of such subsets, one for each column.
 
 ## What has to be kept
 @ Why may one multiply out?
 
 "Some" may be taken apart at "or". That was because "some" is a best answer from above. If there are many ways, the same proof still works.
 
-The *sum* $X+X'$ of two sets consists of both, laid side by side, so that nothing falls together. A map out of the sum is a map out of $X$ and one out of $X'$. In other worlds we call $X+X'$ whatever has this property. Such a thing does not always exist, but [up to a relabelling there is at most one](R:dev.cat.universal.initial.write-it-once). Now let $F$ be left adjoint to $G$, and let there be a sum $X+X'$. The ways from $F(X+X')$ to any $Y$ are matched with the ways $X+X'\to G(Y)$, those with the pairs of ways $X\to G(Y)$, $X'\to G(Y)$, and those with the pairs $F(X)\to Y$, $F(X')\to Y$. All these matchings go along if one goes on from $Y$. So take $F(X+X')$ itself for $Y$, and the way that does nothing. To it belong two ways, from $F(X)$ and from $F(X')$ into $F(X+X')$, and each other pair arises from these two by exactly one way out of $F(X+X')$. This is the property that the sum of $F(X)$ and $F(X')$ should have. **Whatever has a right adjoint keeps the sums that there are.** {sums}
+The *sum* $X+X'$ of two sets consists of both, laid side by side, so that nothing falls together. There are two maps into it, $i$ from $X$ and $i'$ from $X'$, which put each part in its place. A map $h$ out of the sum is a map out of $X$ and one out of $X'$: to each pair of such maps belongs exactly one $h$ for which $h$ after $i$ is the first and $h$ after $i'$ the second. In other worlds we call a thing $X+X'$, together with two ways $i$ and $i'$ into it, a sum if it has this property. Such a thing does not always exist, but [up to a relabelling there is at most one](R:dev.cat.universal.initial.write-it-once). Now let $F$ be left adjoint to $G$, and let there be a sum $X+X'$. The ways from $F(X+X')$ to any $Y$ are matched with the ways $X+X'\to G(Y)$, those with the pairs of ways $X\to G(Y)$, $X'\to G(Y)$, and those with the pairs $F(X)\to Y$, $F(X')\to Y$. All these matchings go along if one goes on from $Y$. So take $F(X+X')$ itself for $Y$, and the way that does nothing. To it belong two ways, from $F(X)$ and from $F(X')$ into $F(X+X')$, and each other pair arises from these two by exactly one way out of $F(X+X')$. This is the property that the sum of $F(X)$ and $F(X')$ should have.
+
+And the two ways are the right ones. The partner of the way that does nothing is a way $\eta$ from $X+X'$ to $G(F(X+X'))$, and the first of the pair is the partner of $\eta$ after $i$. But that is what the step $F$ makes of the way $i$: like $W$, it carries ways along, and $F(i)$ is the way that belongs to $\eta$ after $i$. So the two ways are $F(i)$ and $F(i')$. **Whatever has a right adjoint keeps the sums that there are.** {sums}
 
 [[#cut]]We have just seen that $A\mapsto A\times B$ has one. So
 $$(A+A')\times B\;\cong\;A\times B+A'\times B .$$
 *Press a column in the picture.* Whoever counts the cells has $(a+a')\cdot b=a\cdot b+a'\cdot b$. For numbers one learns it as a child, and one sees it at once in a rectangle. But the proof has used nothing about rectangles, only that there are the sets $C^B$ of maps.
 
-If one turns all arrows round, the proof shows that right adjoints keep *products*. The product $X\times X'$ is a thing for which a way into it is a way to $X$ and one to $X'$. So $(C\times C')^B\cong C^B\times C'^B$, which counts as $(cc')^b=c^bc'^b$.
+If one turns all arrows round, the proof shows that right adjoints keep *products*. The product $X\times X'$ is a thing with two ways out of it, to $X$ and to $X'$. If one goes on with these two, each way into it gives a pair of ways, to $X$ and to $X'$, and each pair arises exactly once. So $(C\times C')^B\cong C^B\times C'^B$, which counts as $(cc')^b=c^bc'^b$.
 
 One can also learn from it that something does *not* exist. Is there for the step from $A$ to $A+B$ a counterpart like $C^B$? If $B$ is not empty, then no. The sum of no sets at all is the empty set. Out of it there is exactly one map to every set, and it is the only such set, since any other has two maps to a set with two elements. The proof for two parts also holds for none. So a step with a right adjoint has to send the empty set to the empty set. But $\varnothing+B$ is $B$.
 

@@ -72,6 +72,11 @@ export const VALUES = {
   mean: { name: "the mean", of: (l) => l.reduce((a, b) => a + b, 0) / l.length },
 };
 const WORDS = [[[2, 4], [9], [1, 5, 3]], [[6, 2, 1], [3, 5]], [[8], [1, 1], [2, 0, 4]], [[5, 1], [7, 7, 1], [3]]];
+/** A number of the page as it is, and not rounded: a whole number or a fraction. */
+export const fraction = (x) => {
+  for (let d = 1; d <= 60; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return d === 1 ? String(Math.round(x)) : `${Math.round(x * d)}/${d}`;
+  return `≈ ${x.toFixed(2)}`;
+};
 const INKS = [PAPER, GOLD, WINE];
 
 export default {
@@ -370,7 +375,8 @@ const rubber = (pen) => {
   for (let x = 0; x < NX; x++) for (let y = 0; y < NY; y++) rect(g, x0 + x * s, y0 + y * s, s, s, PAPER, LINE);
   rect(g, x0, y0, s * NX, s * NY, null, INK, 2);
   if (past(o, "inner") > 0) {
-    // Two parts of an angle that are as large as they can be without a dent.
+    // Two parts of an angle that are as large as they can be without a dent. Both are drawn at their full size:
+    // where their sides fall together, the blue line lies on the wider red one.
     const bend = [[1, 0.5], [3, 0.5], [3, 3.5], [7, 3.5], [7, 5.5], [1, 5.5]].map(at);
     g.beginPath();
     bend.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q)));
@@ -378,9 +384,8 @@ const rubber = (pen) => {
     g.fillStyle = "#E39AAE";
     g.fill();
     stroke(g, bend, INK, 2, true);
-    const d = 0.1;
-    stroke(g, [[1 + d, 0.5 + d], [3 - d, 0.5 + d], [3 - d, 5.5 - d], [1 + d, 5.5 - d]].map(at), WINE, small ? 4 : 6, true);
-    stroke(g, [[1 + 2.2 * d, 3.5 + d], [7 - d, 3.5 + d], [7 - d, 5.5 - 2.2 * d], [1 + 2.2 * d, 5.5 - 2.2 * d]].map(at), BLUE, small ? 4 : 6, true);
+    stroke(g, [[1, 0.5], [3, 0.5], [3, 5.5], [1, 5.5]].map(at), WINE, small ? 9 : 13, true);
+    stroke(g, [[1, 3.5], [7, 3.5], [7, 5.5], [1, 5.5]].map(at), BLUE, small ? 4 : 6, true);
     g.setLineDash([7, 7]);
     stroke(g, [at([2.5, 1.2]), at([6.3, 4.2])], INK, 2.5);
     g.setLineDash([]);
@@ -475,7 +480,7 @@ const brackets = (pen) => {
   const a = above(pen);
   const nested = WORDS[o.nested];
   const v = VALUES[o.value];
-  const show = (x) => String(Math.round(x * 100) / 100);
+  const show = fraction;
   const u = Math.min(a.w / 11, px * 2.4);
   const row = (l, cx, y, colour) => {
     const x0 = cx - (l.length * u) / 2;

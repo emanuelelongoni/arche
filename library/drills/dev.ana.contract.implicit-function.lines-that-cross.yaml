@@ -78,7 +78,9 @@ piles:
     - -2
     explanation: The ground is level where $3x^2 = 3$ and $y = 0$, at $(1, 0)$ with the height $-2$ and at $(-1, 0)$ with
       the height $2$. At $(1, 0)$ the ground rises in both variables, so this is a hollow. At $(-1, 0)$ it falls in the
-      direction of $x$ and rises in the direction of $y$. There two branches cross.
+      direction of $x$ and rises in the direction of $y$. For the height $2$ the equation is $y^2 = (x + 1)^2(2 - x)$. So near this point
+      the line consists of $y = \pm(x + 1)\sqrt{2 - x}$, two branches that cross. For the height $-2$ it is $(x - 1)^2(x + 2) + y^2 = 0$,
+      and near $(1, 0)$ only this point satisfies it. At all other points the line is smooth.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Crossing.lean
@@ -146,7 +148,8 @@ piles:
     - 2
     explanation: The rows of partial derivatives are $(1, 1, 1)$ and $(4, 4, 1)$. For $x$ and $y$ the determinant is $1
       \cdot 4 - 1 \cdot 4 = 0$, for the other two pairs it is $1 - 4 = -3$. For given $z$ the numbers $x$ and $y$ are the
-      roots of $t^2 - (6 - z)t + \frac4z$, and for $z$ a little larger than $4$ these are not real.
+      roots of $t^2 - (6 - z)t + \frac4z$, and for $z$ a little larger than $4$ these are not real, since
+      $(6 - z)^2 - \frac{16}z = \frac{(z - 4)(z^2 - 8z + 4)}z$ is negative there.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractImplicitFunctionLinesThatCross2/Pairs.lean

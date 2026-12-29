@@ -8,6 +8,14 @@ export const LANDS: Land[] = [
   { name: "y³ − x", says: "y³ − x", f: (x, y) => y ** 3 - x, fx: () => -1, fy: (_, y) => 3 * y * y, box: { x: [-2, 2], y: [-2, 2] }, step: 0.1, begin: [0, 0], heights: [-3, -2, -1, 0, 1, 2, 3] },
   { name: "y³ − x³", says: "y³ − x³", f: (x, y) => y ** 3 - x ** 3, fx: (x) => -3 * x * x, fy: (_, y) => 3 * y * y, box: { x: [-2, 2], y: [-2, 2] }, step: 0.1, begin: [0, 0], heights: [-6, -3, -1, 0, 1, 3, 6] },
 ];
+/** The line x³ + y³ = 3xy as one path that goes through (0, 0) twice, drawn by the direction in which one looks from there. A net of squares would cut its crossing open. */
+export const crossing = (steps = 400): Vec[] =>
+  Array.from({ length: steps - 1 }, (_, k) => {
+    const a = (-0.25 + (k + 1) / steps) * Math.PI;
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    const r = (3 * c * s) / (c ** 3 + s ** 3);
+    return [r * c, r * s];
+  });
 export const small = (v: number) => Math.abs(v) < 1e-9;
 /** For which unknown the theorem lets one solve near a point. */
 export const solvable = (l: Land, [x, y]: Vec) => ({ y: !small(l.fy(x, y)), x: !small(l.fx(x, y)) });

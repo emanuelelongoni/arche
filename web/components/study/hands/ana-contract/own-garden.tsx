@@ -13,6 +13,8 @@ const GIVEN: { name: string; w: Vec }[] = [
   { name: "in the garden", w: [1, 1.2] },
   { name: "on the fence", w: [2, 0.8] },
 ];
+/** The well on the fence belongs to the fence at its first place, so choosing it puts the fence back. */
+const ON = 3;
 const own = kept({ w: GIVEN[0].w, t: 0 });
 const { X, Y, back } = frame({ x: [-0.4, 4.2], y: [-0.4, 4.2] }, 450, 450, 5, 5);
 
@@ -30,7 +32,7 @@ export default function OwnGarden() {
       <p>
         Drag the well. The first fence stands at <i>x</i> = 2 + <Scrub value={t} min={0} max={1} step={0.1} px={16} show={(v) => dec(v, 1)} label="How far the first fence is moved" on={(v) => own.set({ t: Math.round(v * 10) / 10 })} />, and you can move it too.
       </p>
-      <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.w[0] === w[0] && g.w[1] === w[1])} on={(i) => own.set({ w: GIVEN[i].w })} label="A place for the well" />
+      <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g, i) => g.w[0] === w[0] && g.w[1] === w[1] && (i !== ON || t === 0))} on={(i) => own.set(i === ON ? { w: GIVEN[i].w, t: 0 } : { w: GIVEN[i].w })} label="A place for the well" />
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 460" className="art art--square art--cut" role="group" aria-label="A garden with two fences, a well, and the point of the garden that is nearest to the well">
           <rect className="meadow" x={-10} y={Y(2)} width={X(2 + t) + 10} height={460} />
@@ -58,10 +60,10 @@ export default function OwnGarden() {
             With the fence at <i>x</i> = 2 the prices are λ₁ = {dec(l1, 1)} and λ₂ = {dec(l2, 1)}, and the least value of <i>f</i> is {dec(old.least)}.
           </p>
           {!l1 && !l2 ? (
-            <p>{old.touches[0] || old.touches[1] ? "The nearest point lies at a fence, but does not press against it. The price is 0, although the fence is touched." : "The nearest point is the well itself. There Df = 0, and the prices are 0."}</p>
+            <p>{old.touches[0] || old.touches[1] ? `${t ? "With the fence at its first place, the" : "The"} nearest point lies at a fence, but does not press against it. The price is 0, although the fence is touched.` : `${t ? "With the fence at its first place, the" : "The"} nearest point is the well itself. There Df = 0, and the prices are 0.`}</p>
           ) : (
             <p>
-              The balance at the nearest point: Df = ({dec(-l1, 1)}, {dec(-l2, 1)}), and the fences push with {dec(l1, 1)} and {dec(l2, 1)}.
+              The balance at the nearest point{t ? " of the first garden" : ""}: Df = ({dec(-l1, 1)}, {dec(-l2, 1)}), and the fences push with {dec(l1, 1)} and {dec(l2, 1)}.
             </p>
           )}
           <p>

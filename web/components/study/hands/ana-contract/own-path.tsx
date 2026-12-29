@@ -25,6 +25,17 @@ const WORDS = {
   neither: "But the path rises before it and after it, or falls before it and after it. So this is no highest point, not even nearby.",
 };
 
+/** The place to which the walker goes: `to`, or if the path is outside the map there, the next place inside it, first in the direction of the walk. */
+const inside = (at: number[], to: number, from = to) => {
+  const q = through(at);
+  const ok = (s: number) => Math.abs(s) <= 2.9 && Math.abs(q.y(s)) <= 1.95;
+  const way = Math.sign(to - from);
+  const steps = Array.from({ length: 300 }, (_, i) => i / 50);
+  const next = way && steps.map((d) => to + way * d).find(ok);
+  if (typeof next === "number" && ok(next)) return next;
+  return steps.flatMap((d) => [to - d, to + d]).find(ok) ?? to;
+};
+
 /** A path that the reader bends across a mountain, and a walker on it. */
 export default function OwnPath() {
   const { at, x: raw } = own.use();
@@ -37,13 +48,14 @@ export default function OwnPath() {
   const [v, h] = [climb(q, x), height(q, x)];
   const seen = all.filter((f) => Math.abs(f.x) < 2.9 && Math.abs(q.y(f.x)) < 2);
   const summit = flat && Math.hypot(x, y) < 1e-6;
-  const go = (to: number) => own.set({ x: clamp(Math.round(to * 50) / 50, -2.9, 2.9) });
-  const bend = (i: number, to: number) => own.set({ at: at.map((o, k) => (k === i ? clamp(Math.round(to * 10) / 10, -1.9, 1.9) : o)) });
+  const go = (to: number) => own.set({ x: inside(at, clamp(Math.round(to * 50) / 50, -2.9, 2.9), raw) });
+  const lay = (to: number[]) => own.set({ at: to, x: inside(to, raw) });
+  const bend = (i: number, to: number) => lay(at.map((o, k) => (k === i ? clamp(Math.round(to * 10) / 10, -1.9, 1.9) : o)));
   const path: Vec[] = Array.from({ length: 121 }, (_, i) => -3 + i * 0.05).map((s) => [s, q.y(s)]);
   return (
     <>
       <p>Walk along the path: drag the full point. The three rings bend the path. Or take one that leads</p>
-      <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.at.every((a, i) => a === at[i]))} on={(i) => own.set({ at: GIVEN[i].at })} label="A path" />
+      <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.at.every((a, i) => a === at[i]))} on={(i) => lay(GIVEN[i].at)} label="A path" />
       <div className="duo">
         <svg ref={svg} viewBox="0 0 670 450" className="art art--cut" role="group" aria-label="Contour lines of a mountain, a path, and a walker on it">
           {LINES.map((d, i) => (
@@ -54,7 +66,7 @@ export default function OwnPath() {
           {ENDS.map((e, i) => (
             <Grip key={e} svg={svg} x={X(e)} y={Y(at[i])} now={at[i]} kind="b" label={`The path at x = ${dec(e, 1)}`} move={(_, py) => bend(i, back(0, py)[1])} nudge={(d) => bend(i, at[i] + d / 10)} />
           ))}
-          {Math.abs(y) < 2 && <Grip svg={svg} x={X(x)} y={Y(y)} now={Number(x.toFixed(2))} says={`x is ${dec(x)}, the height is ${dec(h)}`} kind="a" label="The walker" move={(px) => go(back(px, 0)[0])} nudge={(d) => go(raw + d / 20)} />}
+          <Grip svg={svg} x={X(x)} y={Y(y)} now={Number(x.toFixed(2))} says={`x is ${dec(x)}, the height is ${dec(h)}`} kind="a" label="The walker" move={(px) => go(back(px, 0)[0])} nudge={(d) => go(raw + d / 20)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p className="big">{flat ? (summit ? "You stand on the summit." : "The path touches the contour line.") : `You cross the contour line, and climb if you go to the ${v > 0 ? "right" : "left"}.`}</p>

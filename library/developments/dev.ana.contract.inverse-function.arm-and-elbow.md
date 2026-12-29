@@ -17,7 +17,7 @@ Now somebody draws a line on the table, and the hand is to follow it. You can do
 But stretch the arm out completely, and try to pull the hand back by one millimetre, straight towards the shoulder. The elbow must leave the line by a surprising amount. And no pair of angles brings the hand one millimetre farther out.
 
 :::write guess line
-In which positions of the arm can the hand go a little way in every direction that somebody asks for? What is different about the others?
+The two angles may change only a little. In which positions of the arm can the hand then go a little way in every direction that somebody asks for? What is different about the others?
 :::
 
 ## Two angles and a place
@@ -49,7 +49,7 @@ $$h = \begin{pmatrix}0 & 1\\ -1 & -1\end{pmatrix}\begin{pmatrix}0.2\\ 0.1\end{pm
 
 Here the first matrix is $A^{-1}$.
 
-So turn the shoulder by $0.1$, and take $0.3$ off the bend of the elbow. The hand arrives at about $(1.194,\ 1.080)$. It is $5$ millimetres off.
+So turn the shoulder by $0.1$, and take $0.3$ off the bend of the elbow. The hand arrives at about $(1.194,\ 1.080)$. It is about $5$ millimetres off.
 
 Now we should correct again. But the arm is in a new position, and there the derivative is another one. Let us be lazy, and use *the same matrix* $A^{-1}$ once more, for the new error. And again, [and again][^target].
 
@@ -72,7 +72,7 @@ It works, with a matrix that is right only for a position that we have long left
 
 ## Why the corrections come to rest
 
-Let $U$ be an open part of $\mathbb R^n$, let $f$ be a map from $U$ to $\mathbb R^n$, and let $a$ be a point of $U$. We suppose that $f$ is *continuously differentiable*: there is a derivative $Df(x)$ at every point $x$ of $U$, and it depends continuously on $x$. Let $A = Df(a)$ have an inverse. Write $b = f(a)$. Somebody asks for a value $y$ near $b$, and we look for an $x$ with $f(x) = y$.
+Let $U$ be an open part of $\mathbb R^n$ with $n \ge 1$, let $f$ be a map from $U$ to $\mathbb R^n$, and let $a$ be a point of $U$. We suppose that $f$ is *continuously differentiable*: there is a derivative $Df(x)$ at every point $x$ of $U$, and it depends continuously on $x$. Let $A = Df(a)$ have an inverse. Write $b = f(a)$. Somebody asks for a value $y$ near $b$, and we look for an $x$ with $f(x) = y$.
 
 The correction takes a guess $x$ to
 
@@ -80,10 +80,10 @@ $$S(x) = x + A^{-1}\bigl(y - f(x)\bigr) .$$
 
 If the error $y - f(x)$ is $0$, nothing is changed, and if nothing is changed, the error is $0$. So the solutions are exactly the points that $S$ leaves alone. And we know [when repeating a step leads to such a point][^banach]: it does if any two walkers come closer by a fixed factor.
 
-[^banach]: If $S$ maps a complete space to itself, and $d(Sx, Sx') \le q\,d(x, x')$ for all $x$ and $x'$, with one number $q < 1$, then $S$ leaves exactly one point alone, and repeating $S$ leads to it from everywhere. [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step)
+[^banach]: If $S$ maps a complete space that is not empty to itself, and $d(Sx, Sx') \le q\,d(x, x')$ for all $x$ and $x'$, with one number $q < 1$, then $S$ leaves exactly one point alone, and repeating $S$ leads to it from everywhere. [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step)
 
 :::pause
-Suppose for a moment that $f$ is as simple as possible: $f(x) = b + A(x - a)$. What does $S$ do to two guesses $x$ and $x'$?
+Suppose for a moment that $f$ is as simple as possible: $f(x) = b + A(x - a)$ for all $x$ in $\mathbb R^n$. What does $S$ do to two guesses $x$ and $x'$?
 +++
 It takes both to the same point: $S(x) = x + A^{-1}(y - b) - (x - a) = a + A^{-1}(y - b)$, and the guess $x$ has disappeared. One correction is enough, from everywhere.
 :::
@@ -112,7 +112,11 @@ $$\begin{aligned}|S(x) - a| &\le |S(x) - S(a)| + |S(a) - a| \\ &< \tfrac12\,r + 
 So it is enough that $|y - b| < \frac r{2\,\|A^{-1}\|}$. We even see that $S(x)$ is never on the rim of $B$.
 :::
 
-Now all is in place. The ball $B$ is closed, so it is complete. For every $y$ with $|y - b| < \frac r{2\|A^{-1}\|}$ there is *exactly one* $x$ in $B$ with $f(x) = y$, it lies inside $B$ and not on the rim, and the corrections lead to it from every guess in $B$. For the arm this is the table.
+Now all is in place. The ball $B$ is closed, so it is complete, and it contains $a$. For every $y$ with $|y - b| < \frac r{2\|A^{-1}\|}$ there is *exactly one* $x$ in $B$ with $f(x) = y$, it lies inside $B$ and not on the rim, and the corrections lead to it from every guess in $B$.
+
+The bound is careful. For the arm in our example it only permits places that are nearer than the one that was asked for. That the corrections in the table come to rest needs [a closer look at the arm][^closer].
+
+[^closer]: Describe the arm by the directions $\alpha$ and $\gamma = \alpha + \beta$ of its two parts. The corrections stay the same. Then $S$ has the derivative $\begin{pmatrix}1 - \cos\alpha & -\cos\gamma\\ -\sin\alpha & 1 - \sin\gamma\end{pmatrix}$. Its columns are at most as long as $|\alpha|$ and $|\gamma - \frac\pi2|$. So its norm is at most the distance from the beginning $(0, \frac\pi2)$. In the ball with the radius $0.4$ the factor is $0.4$. The first correction has the length $\sqrt{0.05}$, and $\sqrt{0.05} + 0.4 \cdot 0.4 < 0.4$. So no guess leaves this ball.
 
 ## The way back
 
@@ -191,12 +195,12 @@ Calculate the determinant. It becomes very short. Could one have known beforehan
 +++
 It is $-\sin\alpha\cos\gamma + \cos\alpha\sin\gamma = \sin(\gamma - \alpha) = \sin\beta$. The other terms cancel.
 
-If the whole arm is turned at the shoulder, the picture on the table is turned, and a turn does not change areas. The determinant says [by which factor small areas are multiplied][^volume]. So it cannot depend on $\alpha$.
+If the whole arm is turned at the shoulder, the picture on the table is turned, and a turn changes neither areas nor left and right. The determinant says [by which factor small areas are multiplied][^volume]. So it cannot depend on $\alpha$.
 :::
 
 [^volume]: And its sign says whether left and right are exchanged. [What does a map do to volume?](/read/dev.lin.det.maps.same-factor)
 
-So there is an inverse as long as the arm is neither stretched ($\beta = 0$) nor folded ($\beta = \pi$). [A small square of angles][^squares] gives the hand a small field in which it can move. If the elbow is bent at a right angle, the field is as large as the square. If the arm is nearly stretched, the field is a thin strip.
+So there is an inverse as long as the arm is neither stretched ($\beta = 0$) nor folded ($\beta = \pi$). [A small square of angles][^squares] gives the hand a small field in which it can move. To first order its area is $|\sin\beta|$ times the area of the square. If the elbow is bent at a right angle, this factor is $1$. If the arm is nearly stretched, the field is a thin strip.
 
 [^squares]: ![squares]
   The places that the hand can reach if both angles change by at most a little. On the left with a right angle at the elbow, on the right with $\beta = \frac\pi9$.
@@ -205,7 +209,9 @@ In the stretched arm both columns of the derivative are at right angles to the a
 
 $$\beta \approx 2\sqrt\varepsilon .$$
 
-One millimetre is $\varepsilon = \frac1{250}$ of a forearm of $25$ centimetres, and then $\beta$ is about $7$ degrees. The root is the trouble. If $\varepsilon$ is a hundred times smaller, $\beta$ is only ten times smaller. Here the solution changes *much* faster than what is asked for, and no factor bounds it. In the other direction, outwards, there is no solution at all.
+One millimetre is $\varepsilon = \frac1{250}$ of a forearm of $25$ centimetres, and then $\beta$ is about $7$ degrees. The root is the trouble. If $\varepsilon$ is a hundred times smaller, $\beta$ is only about ten times smaller. Here the solution changes *much* faster than what is asked for, and no factor bounds it. In the other direction, outwards, there is no solution at all.
+
+In the folded arm the hand is at the shoulder. If one may first turn the whole arm, the hand can then set out in every direction. But small changes of the angles do not permit this. For $\beta$ near $\pi$ the hand lies on the line through the shoulder with the direction $\alpha + \frac\beta2$, and this line is nearly perpendicular to the upper arm. So with small changes the hand does not get to the places in the direction of the arm, however near they are.
 
 ::live ana-contract/arm show=field
 
@@ -218,7 +224,7 @@ One millimetre is $\varepsilon = \frac1{250}$ of a forearm of $25$ centimetres, 
 ## From memory
 
 :::recall guess
-In every position in which the arm is neither stretched nor folded, the hand can go a little way in every direction, and the angles follow smoothly.
+In every position in which the arm is neither stretched nor folded, small changes of the angles bring the hand a little way in every direction, and the angles follow smoothly. The stretched arm cannot go outwards. The folded arm must first be turned.
 :::
 
 :::note
@@ -226,13 +232,13 @@ In every position in which the arm is neither stretched nor folded, the hand can
 :::
 
 :::write whole-proof proof | Solve it by corrections
-Let $f$ be a continuously differentiable map from an open set $U$ of $\mathbb R^n$ to $\mathbb R^n$, let $a$ be a point of $U$, and let $A = Df(a)$ have an inverse. Show that there are a closed ball $B$ around $a$ and a number $s > 0$ such that for every $y$ with $|y - f(a)| < s$ there is exactly one $x$ in $B$ with $f(x) = y$.
+Let $f$ be a continuously differentiable map from an open set $U$ of $\mathbb R^n$ to $\mathbb R^n$, with $n \ge 1$, let $a$ be a point of $U$, and let $A = Df(a)$ have an inverse. Show that there are a closed ball $B$ around $a$ and a number $s > 0$ such that for every $y$ with $|y - f(a)| < s$ there is exactly one $x$ in $B$ with $f(x) = y$.
 +++ hint
 Which points does $S(x) = x + A^{-1}(y - f(x))$ leave alone?
 +++
 Let $S(x) = x + A^{-1}(y - f(x))$. Then $S(x) = x$ exactly if $f(x) = y$. The derivative $DS(x) = A^{-1}(A - Df(x))$ does not depend on $y$. It is $0$ at $a$ and depends continuously on $x$. So there is a closed ball $B$ around $a$ in $U$, with a radius $r > 0$, on which its norm is at most $\frac12$. Hence $|S(x) - S(x')| \le \frac12|x - x'|$ for all $x$ and $x'$ in $B$.
 
-Let $s = \frac r{2\|A^{-1}\|}$ and $|y - f(a)| < s$. Then $|S(a) - a| = |A^{-1}(y - f(a))| < \frac r2$, and for $x$ in $B$ we get $|S(x) - a| \le |S(x) - S(a)| + |S(a) - a| < r$. So $S$ takes $B$ to itself. Since $B$ is closed in $\mathbb R^n$, it is complete. A map of a complete space to itself that brings any two points closer by the factor $\frac12$ leaves exactly one point alone.
+Let $s = \frac r{2\|A^{-1}\|}$ and $|y - f(a)| < s$. Then $|S(a) - a| = |A^{-1}(y - f(a))| < \frac r2$, and for $x$ in $B$ we get $|S(x) - a| \le |S(x) - S(a)| + |S(a) - a| < r$. So $S$ takes $B$ to itself. Since $B$ is closed in $\mathbb R^n$, it is complete, and it contains $a$. A map of a complete space that is not empty to itself that brings any two points closer by the factor $\frac12$ leaves exactly one point alone.
 :::
 
 ## What to take with you
@@ -258,7 +264,7 @@ At $0$ we have $\frac{f(x) - f(0)}x = 1 + 2x\sin\frac1x \to 1$. For $x \ne 0$ th
 
 Every interval around $0$ contains points of both kinds. A continuous function on an interval that takes no value twice goes [strictly up or strictly down][^up], and then its slope is nowhere negative, or nowhere positive. So $f$ takes some value twice on each such interval.
 
-The slope is not continuous at $0$. So there is no interval around $0$ on which $S'(x) = 1 - f'(x)$ has at most the size $\frac12$. In fact $S'$ comes back to $2$ and to $-2$ again and again.
+The proof needs an interval around $0$ on which $S'(x) = 1 - f'(x)$ has at most the size $\frac12$. At the points above $S'$ is $2$ and $-2$, and they come as close to $0$ as one likes. So there is no such interval. This is possible only because the slope is not continuous at $0$.
 :::
 
 [^up]: [When can a function be undone?](/read/dev.ana.cont.injective-monotone.first-arrivals)

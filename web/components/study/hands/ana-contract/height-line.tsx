@@ -4,12 +4,15 @@ import { useRef } from "react";
 import { contour, frame, trace, type Vec } from "../contours";
 import { Choose, Grip, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { LANDS, small, solvable } from "./lines-heights";
+import { crossing, LANDS, small, solvable } from "./lines-heights";
 import "./maps.css";
 
 const own = kept({ land: 0, at: LANDS[0].begin });
 const S = 450;
-const sign = (v: number) => dec(small(v) ? 0 : v);
+/** Two decimals, and for a number near 0 as many as it takes to tell it from 0. */
+const sign = (v: number) => dec(small(v) ? 0 : v, small(v) || Math.abs(v) >= 0.1 ? 2 : Math.ceil(-Math.log10(Math.abs(v))) + 1);
+/** The line of the first landscape that crosses itself, inside the drawing. */
+const SELF = crossing().filter(([x, y]) => x >= LANDS[0].box.x[0] && y >= LANDS[0].box.y[0]);
 
 /** What the line does at a place where the ground is level, in each of the four landscapes. */
 const LEVEL = [(x: number) => (x === 0 ? "In this landscape the line does cross itself there." : "Near this place the line is a single point, the bottom of the hollow. The rest of this height is a straight line far away."), () => "Here the line is a single point.", () => "", () => "And here the line goes straight on, as if nothing had happened: it is y = x."];
@@ -38,9 +41,9 @@ export default function HeightLine() {
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`Contour lines of ${l.says}, and the one through the point`}>
           {l.heights.map((k) => (
-            <path key={k} className={`land${k < 0 ? " land--low" : ""}`} d={trace(contour(l.f, k, l.box, 56), P)} />
+            <path key={k} className={`land${k < 0 ? " land--low" : ""}`} d={land === 0 && k === 0 ? `M${SELF.map(P).join("L")}` : trace(contour(l.f, k, l.box, 56), P)} />
           ))}
-          <path className="drawn" d={trace(contour(l.f, small(h) ? 0 : h, l.box, 90), P)} />
+          <path className="drawn" d={land === 0 && small(h) ? `M${SELF.map(P).join("L")}` : trace(contour(l.f, small(h) ? 0 : h, l.box, 90), P)} />
           {n > 1e-9 && <path className="touch" d={`M${P([x - s, y - t])}L${P([x + s, y + t])}`} />}
           <Grip svg={svg} x={X(x)} y={Y(y)} now={x} says={`x is ${dec(x, 1)}, y is ${dec(y, 1)}`} kind="a" label="Your point" move={(px, py) => put(...back(px, py))} nudge={(d, up) => put(x + (up ? 0 : d * l.step), y + (up ? d * l.step : 0))} />
         </svg>

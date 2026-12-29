@@ -23,12 +23,24 @@ export function corrections(from: Vec, to: Vec, n: number): Vec[] {
   }
   return out;
 }
-/** Whether 400 corrections bring the hand to the place, and if so to which side the elbow is bent there. */
-export function comes(from: Vec, to: Vec): "same" | "other" | "no" {
-  const all = corrections(from, to, 400);
+export const MANY = 400;
+/** Whether MANY corrections bring the hand to the place up to 1e-7, and if so to which side the elbow is bent there. "open" is not "never": some sequences need more corrections than this. */
+export function comes(from: Vec, to: Vec): "same" | "other" | "open" {
+  const all = corrections(from, to, MANY);
   const last = all.at(-1);
-  if (!last || !(off(last, to) < 1e-7)) return "no";
+  if (!last || !(off(last, to) < 1e-7)) return "open";
   return Math.sin(last[1]) * Math.sin(from[1]) < -1e-9 ? "other" : "same";
+}
+/** The places of the hand for all angles that differ by at most e from the given ones, as outlines. The square of angles is cut where the arm is stretched or folded, because there the map folds the square over. All outlines run round the same way, so that filling them gives all these places. */
+export function reachable([a, b]: Vec, e: number): Vec[][] {
+  const cuts = [b - e, ...[0, Math.PI].filter((c) => c > b - e + 1e-9 && c < b + e - 1e-9), b + e];
+  const line = (p: Vec, q: Vec) => Array.from({ length: 9 }, (_, i) => hand([p[0] + ((q[0] - p[0]) * i) / 8, p[1] + ((q[1] - p[1]) * i) / 8]));
+  return cuts.slice(1).map((hi, i) => {
+    const lo = cuts[i];
+    const [k, l, m, n]: Vec[] = [[a - e, lo], [a + e, lo], [a + e, hi], [a - e, hi]];
+    const round = [...line(k, l), ...line(l, m), ...line(m, n), ...line(n, k)];
+    return Math.sin((lo + hi) / 2) < 0 ? round.reverse() : round;
+  });
 }
 /** How far the elbow must turn from the bend b (0 to pi) to change the distance of the hand from the shoulder by e, or null if no bend does. */
 export function turnFor(b: number, e: number): number | null {

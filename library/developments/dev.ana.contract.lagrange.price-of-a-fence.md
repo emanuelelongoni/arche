@@ -21,18 +21,18 @@ You may only look at the map. How do you recognise the highest point of the path
 
 ## Touching
 
-Follow the path on the map. As long as it crosses contour lines, you are going up or down. So where you are highest, the path crosses no contour line. There it only touches one.
+Follow the path on the map. As long as it crosses contour lines on sloping ground, you are going up or down. So suppose that you are highest at a place that is not an end of the path, that the path is smooth there, and that the ground slopes. Then the path does not cross the contour line at this place. It only touches it.
 
-This can be said with derivatives. Let $f(x, y)$ be the height of the ground, and let the path consist of the solutions of $g(x, y) = 0$. The derivative $Df(a)$ tells how the height changes for a small step from $a$, and [it is $0$ for steps along the contour line][^gradient]. The derivative $Dg(a)$ is $0$ for steps along the path. If the two lines touch, these are the same steps. So $Df(a)$ should be a multiple of $Dg(a)$.
+This can be said with derivatives. Let $f(x, y)$ be the height of the ground, and let the path consist of the solutions of $g(x, y) = 0$. The derivative $Df(a)$ tells how the height changes for a small step from $a$, and [it is $0$ for steps along the contour line][^gradient]. The derivative $Dg(a)$ is $0$ for steps along the path. Suppose that neither of the two derivatives is $0$. Then they are $0$ only for steps along these lines. If the two lines touch, these are the same steps. So $Df(a)$ should be a multiple of $Dg(a)$.
 
 ::live ana-contract/own-path
 
 [^gradient]: To first order. A row of partial derivatives $(f_x, f_y)$ takes the step $(s, t)$ to the number $f_x\,s + f_y\,t$. Read as an arrow, it is perpendicular to the contour line and points uphill.
 
-That was a picture, and we have used that both lines are smooth curves. The proof needs neither lines nor pictures. It turns the question round. Suppose that the two derivatives were *not* multiples of each other. What could we do then?
+That was a picture, and it needs two derivatives that are not $0$. On a level ridge, for example, a path may cross the line of the ridge at its highest point: take $f = -y^2$ and the path $x = 0$. There $Df = 0$, and this is a multiple of $Dg$ too. The proof needs neither lines nor pictures. It turns the question round. Suppose that the two derivatives were *not* multiples of each other. What could we do then?
 
 :::pause
-Let $a$ be a point of the plane with $g(a) = 0$, and suppose that $Df(a)$ and $Dg(a)$ are linearly independent. Look at the map $x \mapsto (f(x), g(x))$ from the plane to the plane. What does [the theorem on inverses][^inverse] say about it? Can $f(a)$ be the largest value of $f$ on the path?
+Let $f$ and $g$ be continuously differentiable near a point $a$ of the plane with $g(a) = 0$, and suppose that $Df(a)$ and $Dg(a)$ are linearly independent. Look at the map $x \mapsto (f(x), g(x))$ from the plane to the plane. What does [the theorem on inverses][^inverse] say about it? Can $f(a)$ be the largest value of $f$ on the path?
 +++
 The rows of its derivative at $a$ are $Df(a)$ and $Dg(a)$. They are linearly independent, so the derivative has an inverse. Hence the map takes every pair of values close to $(f(a), 0)$ at some point close to $a$. In particular it takes the pair $(f(a) + \varepsilon,\ 0)$ if $\varepsilon > 0$ is small. The point that belongs to it lies on the path, for $g$ is $0$ there. And it is higher than $a$. So $a$ was not the highest point.
 :::
@@ -77,7 +77,7 @@ $(1, 1) = \lambda\,(y, x)$ gives $x = y$, so the candidates are $(1, 1)$ and $(-
 
 That was the second trap. The theorem begins with "if $f(a)$ is the largest value". It does not say that there is one. This must come from elsewhere, and most often it comes from this: on a [closed and bounded][^compact] set that is not empty, a continuous function has a largest and a least value. The circle is closed and bounded, the set $xy = 1$ is not bounded.
 
-[^compact]: Choose points whose values approach the least upper bound. A subsequence of them converges, one coordinate after the other, and the limit is still in the set. For an interval see [What does a closed interval give?](/read/dev.ana.cont.extreme.fastest-kilometre)
+[^compact]: The values are bounded above. Otherwise there would be points with values above $1, 2, 3, \dots$, and a subsequence of them would converge to a point of the set, near which a continuous function is bounded. Now choose points whose values approach the least upper bound. A subsequence of them converges, one coordinate after the other, and the limit is still in the set. For the least value take $-f$. For an interval see [What does a closed interval give?](/read/dev.ana.cont.extreme.fastest-kilometre)
 
 The third trap is less visible. [The curve $y^2 = x^3$][^cusp] has a least $x$. Since $x^3 = y^2 \ge 0$, it is $0$, at the point $(0, 0)$. But there the condition $g = y^2 - x^3$ has the derivative $(0, 0)$, and $(1, 0) = \lambda\,(0, 0)$ has no solution. The method passes by the best point in silence.
 
@@ -97,11 +97,11 @@ Find the largest $z$ on the circle in space that is given by $x + y + z = 0$ and
 The set is closed and bounded, so there is a largest $z$. The derivatives of the conditions are $(1, 1, 1)$ and $(2x, 2y, 2z)$. They are dependent only if $x = y = z$, and then the first condition makes all three $0$, which contradicts the second. So the equation $(0, 0, 1) = \lambda\,(1, 1, 1) + \mu\,(2x, 2y, 2z)$ finds the best point. It shows $\mu \ne 0$, for $(0, 0, 1)$ is not a multiple of $(1, 1, 1)$. So $x = y$ and $z = -2x$, and $6x^2 = 6$. The candidates are $(-1, -1, 2)$ and $(1, 1, -2)$. The largest $z$ is $2$.
 :::
 
-Here is a joy that costs one line. Let $A$ be a real symmetric matrix with $n$ rows. Where on the unit sphere is $f(x) = \langle Ax, x\rangle$ largest? There is such a point, since the sphere is closed and bounded. The derivatives of $f$ and of $\langle x, x\rangle - 1$ are $2Ax$ and $2x$, written as arrows. So at the best point
+Here is a joy that costs one line. Let $A$ be a real symmetric matrix with $n \ge 1$ rows. Where on the unit sphere is $f(x) = \langle Ax, x\rangle$ largest? There is such a point, since the sphere is closed and bounded. The derivatives of $f$ and of $\langle x, x\rangle - 1$ are $2Ax$ and $2x$, written as arrows. So at the best point
 
 $$Ax = \lambda x .$$
 
-Every real symmetric matrix has an eigenvector, and the multiplier is its eigenvalue. We looked for one best point, and [one can go on from there][^spectral].
+Every real symmetric matrix with at least one row has an eigenvector, and the multiplier is its eigenvalue. We looked for one best point, and [one can go on from there][^spectral].
 
 [^spectral]: If one goes on with the vectors perpendicular to $x$, one finds a whole basis of eigenvectors. [Why has a symmetric matrix an orthonormal basis of eigenvectors?](/read/dev.lin.spectral.symmetric.tilted-ellipse)
 
@@ -117,16 +117,16 @@ Let the circle be a little larger: $x^2 + y^2 = c$. What is the best value now, 
 Again $y = 2x$, and $5x^2 = c$. The best value is $5x = \sqrt{5c}$. Its slope is $\frac{\sqrt5}{2\sqrt c}$, and at $c = 5$ this is $\frac12$. That is $\lambda$.
 :::
 
-This is no accident. Let the condition be $g(x) = c$, and suppose that for each $c$ near $0$ there is a best point $a(c)$, which depends differentiably on $c$. The best value is $f(a(c))$. We differentiate it by the chain rule, and use $Df = \lambda\,Dg$ at the point $a(c)$:
+This is no accident. Let $f$ and $g$ be differentiable, let the condition be $g(x) = c$, and suppose that for each $c$ near $0$ there is a best point $a(c)$, which depends differentiably on $c$. The best value is $f(a(c))$. We differentiate it by the chain rule, and use $Df = \lambda\,Dg$ at the point $a(c)$:
 
 $$\begin{aligned}\frac{d}{dc}\,f(a(c)) &= Df\,a'(c) = \lambda\,Dg\,a'(c) \\ &= \lambda\,\frac{d}{dc}\,g(a(c)) = \lambda\,\frac{d}{dc}\,c = \lambda .\end{aligned}$$
 
-So $\lambda$ says how much the best value grows if the condition is relaxed by one unit, to first order. If somebody offers to relax the condition for money, then $\lambda$ is the price per unit at which it is just not worth it any more.
+So $\lambda$ says how fast the best value changes when $c$ grows. It may also be negative: for $f = -x$ and $g = x$ the best value is $-c$, and $\lambda = -1$. If $\lambda > 0$, and somebody offers to raise $c$ a little for money, then $\lambda$ is the price per unit at which it is just not worth it any more.
 
 :::pause
-A farmer has $c$ litres of water for two fields. With $x$ litres the first gives $p(x)$, and with $y$ litres the second gives $q(y)$. The farmer gives water to both fields and gets as much as possible. What does the multiplier say here?
+A farmer has $c$ litres of water for two fields. With $x$ litres the first gives $p(x)$, and with $y$ litres the second gives $q(y)$. The functions $p$ and $q$ are differentiable, and the water can be divided at will. The farmer uses all of it, gives some to both fields, and gets as much as possible. What does the multiplier say here?
 +++
-The condition is $x + y = c$, with the derivative $(1, 1)$. So $(p'(x), q'(y)) = \lambda\,(1, 1)$. In both fields the last litre brings the same, namely $\lambda$. If it brought more in the first, one would carry a litre from the second to the first. And one more litre in all would bring about $\lambda$, no matter to which field it goes.
+The condition is $x + y = c$, with the derivative $(1, 1)$. So $(p'(x), q'(y)) = \lambda\,(1, 1)$. In both fields the yield grows at the same rate, namely $\lambda$ per litre. If the rate were higher in the first, one would carry a little water from the second to the first. And a little more water, $t$ litres in all, would bring about $\lambda t$, no matter to which field it goes. This is a statement about small amounts. The last whole litre can bring more in one field than in the other.
 :::
 
 ## Fences
@@ -146,7 +146,7 @@ What do the two fences do? The first one holds us back. We press against it, and
 
 The first line says that all forces are in balance. The second says that a fence can push but not pull. The third says that [a fence that we do not touch][^slack] does not push: if $g_i(x_*) < 0$, then $\lambda_i = 0$.
 
-[^slack]: The sign is another than before, since here we want $f$ to be *small*. If all functions are convex and the fence $g_i \le 0$ is moved to $g_i \le t$ with $t > 0$, the least value of $f$ goes down by at most $\lambda_it$.
+[^slack]: The sign is another than before, since here we want $f$ to be *small* under conditions $g_i \le 0$, and write all terms on one side. If all functions are convex and the fence $g_i \le 0$ is moved to $g_i \le t$ with $t > 0$, then $f \ge f(x_*) - \lambda_it$ at all points that are permitted now. So the price is a bound for what one can save. One may save less. If the same fence stands there twice, moving one of the two saves nothing.
 
 :::pause
 Find the two prices in the garden. Then move the first fence to $x \le 2 + t$ and check the price.
@@ -182,14 +182,14 @@ Let $f, g_1, \dots, g_r$ be convex functions on $\mathbb R^n$ with continuous pa
 (b) Suppose that there is a point $x_0$ with $g_i(x_0) < 0$ for all $i$. If $f(x_*)$ is the least value of $f$ among the points with all $g_i(x) \le 0$, then there are such $\lambda_i$.
 :::
 
-We have proved the first part. For the second we give only the idea. For each $x$ look at the numbers $(f(x) - f(x_*),\ g_1(x), \dots, g_r(x))$, and at all lists that are larger in every place. They form a convex set. It does not contain $(0, \dots, 0)$, since nobody inside the fences does better than $x_*$. So [a wall][^wall] can be put between this point and the set, and the coefficients of the wall are the prices. The point $x_0$ keeps the wall from standing upright, which would give the price $0$ to $f$ itself.
+We have proved the first part. For the second we give only the idea. For each $x$ look at the numbers $(f(x) - f(x_*),\ g_1(x), \dots, g_r(x))$, and at all lists that are strictly larger in every place than one of these. These larger lists form a convex set. It does not contain $(0, \dots, 0)$, since nobody inside the fences does better than $x_*$. So [a wall][^wall] can be put between this point and the set. Let $\mu, w_1, \dots, w_r$ be the coefficients of the wall, with the set on the side where they give values $\ge 0$. None of them is negative, since each place of a list may grow as much as one likes. The point $x_0$ keeps the wall from standing upright, that is, it gives $\mu > 0$. The prices are $\lambda_i = \frac{w_i}\mu$.
 
 [^wall]: [When does a wall fit between two convex sets?](/read/dev.geo.between.wall.sea-and-garden) For the whole proof see [Minima under inequalities](/atom/ana.optimisation.kkt).
 
 :::pause
-Is $x_0$ really necessary? Look for the least value of $x$ under the condition $x^2 \le 0$.
+What can go wrong without such a point $x_0$? Look for the least value of $x$ under the condition $x^2 \le 0$.
 +++
-Only $x = 0$ is permitted, so it is the best point. But the first condition says $1 + \lambda \cdot 2 \cdot 0 = 0$, and there is no such $\lambda$. It is the cusp again: the condition has the derivative $0$ at the best point. A point $x_0$ with $x_0^2 < 0$ does not exist.
+Only $x = 0$ is permitted, so it is the best point. But the first condition says $1 + \lambda \cdot 2 \cdot 0 = 0$, and there is no such $\lambda$. It is the cusp again: the condition has the derivative $0$ at the best point. A point $x_0$ with $x_0^2 < 0$ does not exist. So (b) would be false without its assumption. In a single case there may be prices all the same: for the least value of $x^2$ under the same condition $\lambda = 0$ will do.
 :::
 
 ::drills price
@@ -197,7 +197,7 @@ Only $x = 0$ is permitted, so it is the best point. But the first condition says
 ## From memory
 
 :::recall guess
-Where the path is highest, it touches a contour line, or one of the two is not a smooth line there.
+Where the path is highest, and not at an end, it touches a contour line, or one of the derivatives $Df$ and $Dg$ is $0$ there.
 :::
 
 :::note
@@ -219,7 +219,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the value and the conditions could be prescribed independently near a point, one could do better there. So at a best point their derivatives are dependent.
 - The equation gives candidates. That there is a best point, and what happens where the derivatives of the conditions are dependent, must be looked at separately.
-- A multiplier is a price: what the best value gains if the condition is relaxed a little.
+- A multiplier is a price. For a condition $g = c$ it says how fast the best value changes with $c$, if the best point depends differentiably on $c$. For fences and convex functions it is a bound for what one can save.
 - A fence can push but not pull, and only if one touches it.
 - For convex functions the prices are a proof that nothing is better.
 :::

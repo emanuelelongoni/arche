@@ -88,7 +88,7 @@ $$g'(x) = -\frac{F_x(x, g(x))}{F_y(x, g(x))} .$$
 
 ## Where the line crosses
 
-The theorem answers the second half of our question. At a solution of $F(x, y) = 0$ let one of the two partial derivatives be different from $0$. Then near this point the line is the graph of a differentiable function, over the one axis or over the other. Such a graph does not cross itself. So a line can cross itself only where *both* partial derivatives are $0$. There the ground is level.
+The theorem answers the second half of our question. Let $F$ again have continuous partial derivatives. At a solution of $F(x, y) = 0$ let one of the two be different from $0$. Then near this point the line is the graph of a differentiable function, over the one axis or over the other. Such a graph does not cross itself. So a line can cross itself only where *both* partial derivatives are $0$. There the ground is level.
 
 The map at the beginning was drawn with
 
@@ -102,11 +102,17 @@ Where is the ground level in this landscape? Which of these places have the heig
 $F_x = 3x^2 - 3y$ and $F_y = 3y^2 - 3x$. Both are $0$ if $y = x^2$ and $x = y^2$. Then $x = x^4$, so $x = 0$ or $x = 1$. The level places are $(0, 0)$ and $(1, 1)$. Their heights are $F(0, 0) = 0$ and $F(1, 1) = -1$. So only $(0, 0)$ is on the line, and at all other points the line is smooth.
 :::
 
-What does the ground look like at $(0, 0)$? Close to it $x^3$ and $y^3$ are much smaller than $x$ and $y$. Along the line $y = x$ we have $F = 2x^3 - 3x^2$, which is negative on both sides. Along $y = -x$ we have $F = 3x^2$, which is positive on both sides. The place is a [pass][^pass]. One comes up to it from two valleys, and on the right and on the left the ground rises. The line of $1200$ metres separates the high parts from the low parts, and there are two of each.
+What does the ground look like at $(0, 0)$? Close to it $x^3$ and $y^3$ are much smaller than $x$ and $y$. Along the line $y = x$ we have $F = 2x^3 - 3x^2$, which is negative on both sides. Along $y = -x$ we have $F = 3x^2$, which is positive on both sides. The place is a [pass][^pass]. One comes up to it from two valleys, and on the right and on the left the ground rises.
+
+That exactly two pieces of the line meet there, one can see with $s = x + y$ and $v = x - y$. Multiply out, and
+
+$$4F = s^2(s - 3) + 3(1 + s)\,v^2 .$$
+
+For $-1 < s \le 3$ this is $0$ exactly if $v = \pm s\,\sqrt{\frac{3 - s}{3(1 + s)}}$. Near $s = 0$ the root is close to $1$. So these are two smooth lines through $(0, 0)$, one close to $v = s$, that is, $y = 0$, and one close to $v = -s$, that is, $x = 0$. They separate two high parts from two low parts.
 
 [^pass]: So is every place where one can go uphill in two opposite directions, and downhill in two others. How to recognise it from second derivatives is the question of [What does the second derivative decide?](/read/dev.ana.linearise.critical.every-direction-up)
 
-The line also has a loop, around the hollow at $(1, 1)$. Where is the loop farthest up on the map?
+The line also has a loop, around the hollow at $(1, 1)$: the part with $0 \le s \le 3$, where the two pieces part at $(0, 0)$ and meet again at $(\frac32, \frac32)$. Where is the loop farthest up on the map?
 
 :::pause
 If $F_y \ne 0$ at the farthest point, the slope must be $0$ there. Find it. Why can $F_y$ not be $0$ there?
@@ -114,7 +120,7 @@ If $F_y \ne 0$ at the farthest point, the slope must be $0$ there. Find it. Why 
 The slope is $-\frac{F_x}{F_y}$, so we need $F_x = 0$ and $F_y \ne 0$. $F_x = 0$ means $y = x^2$. In the equation of the line this gives $x^3 + x^6 - 3x^3 = 0$, so $x^3 = 2$, if $x \ne 0$. The point is $(\sqrt[3]2, \sqrt[3]4)$, about $(1.26,\ 1.59)$. The loop is [closed and bounded][^compact], so there is a farthest point, and it is not $(0, 0)$. If $F_y$ were $0$ there, then $F_x \ne 0$, and near this point the line would be a graph over the axis of $y$. So it would go on farther up.
 :::
 
-[^compact]: On a closed and bounded set of the plane every continuous function has a largest value. For an interval this is shown in [What does a closed interval give?](/read/dev.ana.cont.extreme.fastest-kilometre)
+[^compact]: On a closed and bounded set of the plane that is not empty every continuous function with real values has a largest value. For an interval this is shown in [What does a closed interval give?](/read/dev.ana.cont.extreme.fastest-kilometre)
 
 Now a trap. Where $F_y$ is not $0$, one can solve for $y$. It is tempting to say: and where $F_y = 0$, one cannot.
 
@@ -138,7 +144,7 @@ The rectangle does not help any more. It lived from above and below, from a sign
 
 If there were no parameters, we would know what to do. An equation $f(y) = z$ with as many equations as unknowns can be solved near a known solution, if [the derivative has an inverse][^inverse]. We have too many unknowns, $m + n$, and only $n$ equations.
 
-[^inverse]: The corrections $y + A^{-1}(z - f(y))$ come to rest. [What does an invertible derivative give?](/read/dev.ana.contract.inverse-function.arm-and-elbow)
+[^inverse]: The corrections $y + A^{-1}(z - f(y))$ come to rest. This needs a continuously differentiable $f$, a $z$ close to the known value, and a beginning $y$ close to the known solution, at which $A$ is the derivative. [What does an invertible derivative give?](/read/dev.ana.contract.inverse-function.arm-and-elbow)
 
 :::pause
 How can we get $m$ more equations, without asking for anything new?
@@ -148,11 +154,11 @@ $$\Phi(x, y) = (x,\ F(x, y)) ,$$
 which remembers the parameters. It takes $\mathbb R^m \times \mathbb R^n$ (or an open part of it) to $\mathbb R^m \times \mathbb R^n$. To solve $F(x, y) = 0$ for a given $x$ means to solve $\Phi(x, y) = (x, 0)$.
 :::
 
-Let $D_xF$ and $D_yF$ be the two parts of the derivative of $F$: what it does to a step $s$ of the parameters, and to a step $t$ of the unknowns. Then the derivative of $\Phi$ at $(a, b)$ is
+From now on let $F$ be continuously differentiable near $(a, b)$. Let $D_xF$ and $D_yF$ be the two parts of the derivative of $F$: what it does to a step $s$ of the parameters, and to a step $t$ of the unknowns. Then the derivative of $\Phi$ at $(a, b)$ is
 
 $$(s, t) \mapsto \bigl(s,\ D_xF\,s + D_yF\,t\bigr) .$$
 
-When does it have an inverse? If $D_yF$ has one, we can calculate back: from the pair $(s, u)$ we get $s$ for nothing, and then $t = D_yF^{-1}(u - D_xF\,s)$. So near $(a, b)$ and $(a, 0)$ the map $\Phi$ can be undone by a differentiable map. The inverse remembers $x$, too. So it takes $(x, 0)$ to $(x, g(x))$, and this $g$ is what we wanted.
+When does it have an inverse? If $D_yF$ has one, we can calculate back: from the pair $(s, u)$ we get $s$ for nothing, and then $t = D_yF^{-1}(u - D_xF\,s)$. So near $(a, b)$ and $(a, 0)$ the map $\Phi$ can be undone by a differentiable map. (An inverse of the derivative at this one point would not be enough. Here $\Phi$ is continuously differentiable near it, because $F$ is.) The inverse remembers $x$, too. So it takes $(x, 0)$ to $(x, g(x))$, and this $g$ is what we wanted.
 
 :::atom ana.contract.implicit-function | The implicit function theorem
 Let $m, n \ge 1$, let $U$ be open in $\mathbb R^m \times \mathbb R^n$, and let $F$ be a continuously differentiable map from $U$ to $\mathbb R^n$. Let $F(a, b) = 0$, and let $D_yF(a, b)$ have an inverse. Then there are open balls $P$ around $a$ and $Q$ around $b$ such that for every $x$ in $P$ there is exactly one $y = g(x)$ in $Q$ with $F(x, y) = 0$. The map $g$ is continuously differentiable, and
@@ -180,13 +186,13 @@ $F_c = 1$ and $F_t = 3t^2 - 7$. At the roots $1$, $2$ and $-3$ this is $-4$, $5$
 There is no $t^2$ in the equation, so the three roots have the sum $0$ for every $c$ near $6$. So the speeds must add up to $0$, and they do.
 :::
 
-For $c = 6.1$ this gives about $1.025$, $1.98$ and $-3.005$. To four decimal places the roots are $1.0255$, $1.9795$ and $-3.0050$. In general let $r$ be a simple root of
+For $c = 6.1$ this gives about $1.025$, $1.98$ and $-3.005$. To four decimal places the roots are $1.0255$, $1.9795$ and $-3.0050$. In general let the coefficients be real, and let $r$ be a simple *real* root of
 
 $$P(t) = t^n + c_{n-1}t^{n-1} + \dots + c_1t + c_0 ,$$
 
-which means $P(r) = 0$ and $P'(r) \ne 0$. Then $r$ is a differentiable function of the coefficients, near the given ones, and it moves with $c_k$ at the speed $-\frac{r^k}{P'(r)}$. So one can see beforehand which roots are sensitive: those at which $P$ is flat.
+which means $P(r) = 0$ and $P'(r) \ne 0$. Then $r$ is a differentiable function of the coefficients, near the given ones, and it moves with $c_k$ at the speed $-\frac{r^k}{P'(r)}$. So one can see beforehand which roots are sensitive to $c_k$: those for which $\frac{|r|^k}{|P'(r)|}$ is large. For the last coefficient, $k = 0$, these are the simple roots at which $P$ is nearly flat. For the others the size of the root counts as well: a root $0$ does not notice a change of $c_1$ at all.
 
-What happens if $c$ grows further? The roots $1$ and $2$ [move towards each other][^roots]. They meet where $F_t = 3t^2 - 7$ is $0$, at $t = \sqrt{\frac73}$, about $1.53$. This happens for $c = 7t - t^3 = \frac{14}3\sqrt{\frac73}$, about $7.13$. After that there is only one real root.
+What happens if $c$ grows further? The roots $1$ and $2$ [move towards each other][^roots]. They meet where $F_t = 3t^2 - 7$ is $0$, at $t = \sqrt{\frac73}$, about $1.53$. This happens for $c = 7t - t^3 = \frac{14}3\sqrt{\frac73}$, about $7.13$. After that there is only one real root. (The function $7t - t^3$ goes strictly up from $-t_0$ to $t_0 = \sqrt{\frac73}$ and strictly down after it. So for each $c$ from $6$ up to its value at $t_0$ there is exactly one root on each side of $t_0$, and both come to $t_0$. The third root lies left of $-t_0$.)
 
 [^roots]: ![roots]
   The real roots $t$ of $t^3 - 7t + c$ for each $c$. Where the curve turns back, two roots meet.
@@ -194,9 +200,9 @@ What happens if $c$ grows further? The roots $1$ and $2$ [move towards each othe
 :::pause
 Shortly before the two roots meet, $c$ is by $\varepsilon$ less than its value at the meeting. How far are the two roots apart, about? Where have you seen this before?
 +++
-Let $t_0 = \sqrt{\frac73}$ and $t = t_0 + u$. Since $c = 7t - t^3$ has the slope $0$ at $t_0$, we get $\varepsilon = 3t_0u^2 + u^3$. For small $u$ the last term is negligible, so $u \approx \pm\sqrt{\frac\varepsilon{3t_0}}$. The distance is about $2\sqrt{\frac\varepsilon{3t_0}}$.
+Let $t_0 = \sqrt{\frac73}$ and $t = t_0 + u$. Since $c = 7t - t^3$ has the slope $0$ at $t_0$, we get $\varepsilon = 3t_0u^2 + u^3$. For small $u$, positive or negative, the last term is negligible, so $u \approx \pm\sqrt{\frac\varepsilon{3t_0}}$. The distance is about $2\sqrt{\frac\varepsilon{3t_0}}$.
 
-It is the stretched arm again. Two positions of the elbow meet, and a small change of the place needs a turn like the root of it. After the meeting there is no solution.
+It is the stretched arm again. Two positions of the elbow meet, and to bring the hand a little nearer to the shoulder needs a turn like the root of this distance. After the meeting there is no solution near $t_0$, as there is none for a place beyond the reach of the arm. (The third root goes on.)
 :::
 
 So the two pictures of this page are one. The curve of the roots is smooth everywhere. It is even the graph of a function, if one solves for $c$. But at the turning point one cannot solve for $t$.
@@ -208,7 +214,7 @@ So the two pictures of this page are one. The curve of the roots is smooth every
 ## From memory
 
 :::recall guess
-A contour line can cross itself only where the ground is level.
+A contour line of a height with continuous partial derivatives can cross itself only where the ground is level.
 :::
 
 :::note
@@ -223,7 +229,8 @@ Which map remembers $x$?
 Let $\Phi(x, y) = (x, F(x, y))$. It is continuously differentiable, and its derivative at $(a, b)$ takes $(s, t)$ to $(s, D_xF\,s + D_yF\,t)$. The map $(s, u) \mapsto (s, D_yF^{-1}(u - D_xF\,s))$ undoes it. By the inverse function theorem there are open sets $W$ around $(a, b)$ and $V$ around $\Phi(a, b) = (a, 0)$ and a continuously differentiable inverse $\Psi$ from $V$ to $W$.
 
 As $V$ is open, there is an open ball $P$ around $a$ with $(x, 0)$ in $V$ for all $x$ in $P$. For these $x$ write $\Psi(x, 0) = (x', g(x))$. Then $(x, 0) = \Phi(x', g(x)) = (x', F(x', g(x)))$. So $x' = x$ and $F(x, g(x)) = 0$. The map $g$ is a part of $\Psi$, so it is continuously differentiable, and $\Psi(a, 0) = (a, b)$ gives $g(a) = b$.
-:::
+
+This is the existence. That there is a fixed ball $Q$ around $b$ in which $g(x)$ is the *only* solution, for each $x$ in a smaller $P$, follows from the same map: $\Phi$ takes no value twice in $W$. Take $Q$ so small that all $(x, y)$ with $y$ in $Q$ and $x$ close to $a$ lie in $W$, and then $P$ so small that $g(x)$ stays in $Q$. [The whole proof](/atom/ana.contract.implicit-function).
 
 ## What to take with you
 
@@ -231,10 +238,10 @@ As $V$ is open, there is an open ball $P$ around $a$ with $(x, 0)$ in $V$ for al
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Ask always: near which solution, and solved for what?
-- If the derivative in the unknowns has an inverse, they are differentiable functions of all the rest, nearby. One finds their derivative by differentiating the equation.
+- Let the equations be continuously differentiable. If at a known solution the derivative in the unknowns has an inverse, they are differentiable functions of all the rest, nearby. One finds their derivative by differentiating the equation.
 - With one unknown one sees the solution between a negative and a positive side. With several, one adds the parameters to the values and inverts.
 - The condition is enough, not necessary.
-- Where it fails, look for solutions that meet. Contour lines cross only at level places, and a simple real root does not suddenly disappear.
+- Where it fails, look for solutions that meet. Contour lines of a function with continuous partial derivatives cross only at level places, and a simple real root does not suddenly disappear.
 :::
 
 ## Problems
@@ -256,15 +263,15 @@ If one treats the three as fractions and cancels, one gets $1$. It is wrong, bec
 :::write eigenvalues proof | Eigenvalues that move
 For real numbers $s$ and $t$ let $M(s, t) = \begin{pmatrix}s & t\\ t & -s\end{pmatrix}$.
 
-1. Let $A$ be a real square matrix, and let $\lambda$ be a simple root of its characteristic polynomial. Show that near $\lambda$ there is an eigenvalue that is a differentiable function of the entries of the matrix, near those of $A$.
+1. Let $A$ be a real square matrix, and let $\lambda$ be a *real* simple root of its characteristic polynomial. Show that near $\lambda$ there is an eigenvalue that is a differentiable function of the entries of the matrix, near those of $A$.
 2. Find the eigenvalues of $M(s, t)$. Is there a function $\lambda(s, t)$ near $(0, 0)$ that is an eigenvalue of $M(s, t)$ for all $(s, t)$ and is differentiable at $(0, 0)$?
 3. Why does this not contradict the first part?
 +++ hint
 For the second part look at the line $t = 0$ first, and then at what happens on a circle around $(0, 0)$.
 +++
-1. The coefficients of $P(t) = \det(t - A)$ are polynomials in the entries. So $F(A, t) = \det(t - A)$ is continuously differentiable, and its partial derivative in $t$ is $P'(\lambda) \ne 0$. The theorem gives $\lambda$ as a differentiable function of the entries.
+1. The coefficients of $P(t) = \det(t - A)$ are polynomials in the entries. So $F(A, t) = \det(t - A)$ is continuously differentiable, and its partial derivative in $t$ is $P'(\lambda) \ne 0$. The theorem gives $\lambda$ as a differentiable function of the entries. (For a simple root that is not real, take its real and its imaginary part as two unknowns. The derivative in them is the multiplication by $P'(\lambda)$, with the determinant $|P'(\lambda)|^2 > 0$.)
 2. $\det(\lambda - M) = \lambda^2 - s^2 - t^2$, so the eigenvalues are $\pm\sqrt{s^2 + t^2}$. Suppose that $\lambda$ is differentiable at $(0, 0)$, where it is $0$. Then $\lambda(s, t) = ps + qt + \rho$ with an error $\rho$ that is small in comparison with $r = \sqrt{s^2 + t^2}$. There is a direction in which $ps + qt = 0$, and along it $|\lambda| = r$ would have to be small in comparison with $r$. So there is no such function.
 3. At $(0, 0)$ the characteristic polynomial is $\lambda^2$, and $0$ is a double root.
 :::
 
-The next page looks for [the best point on a line or a surface](/read/dev.ana.contract.lagrange.price-of-a-fence) that is given in this way. It is found by asking where our condition fails.
+The next page looks for [the best point on a line or a surface](/read/dev.ana.contract.lagrange.price-of-a-fence) that is given in this way. It is found by asking where our condition fails, for the equations and the quantity in question taken together.

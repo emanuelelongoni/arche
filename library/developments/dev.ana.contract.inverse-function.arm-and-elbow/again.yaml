@@ -5,11 +5,10 @@
     error of the hand, and change the angles by the result. Then do it again with the new error. It is lazy, because
     $A^{-1}$ stays the matrix of the beginning, although the arm has moved on.'
 - part: Why the corrections come to rest
-  ask: 'Two things must hold in a ball around $a$ so that the corrections lead to a solution. Which are they, and where does
-    each come from?'
-  say: 'The step $S(x) = x + A^{-1}(y - f(x))$ must bring any two guesses closer by a fixed factor. This holds near $a$,
-    because $DS(a) = 0$ and $Df$ is continuous. And no guess may leave the ball. For this $y$ must be close enough to
-    $f(a)$. Then the closed ball is complete, and the guesses approach the only solution in it.'
+  ask: 'Which two things, true in a ball around $a$, are enough for the corrections to lead to a solution? Where does each come
+    from?'
+  say: 'The step $S(x) = x + A^{-1}(y - f(x))$ brings any two guesses closer by a fixed factor. This holds near $a$, because
+    $DS(a) = 0$ and $Df$ is continuous. And no guess leaves the ball. This holds if $y$ is close enough to $f(a)$. Then the closed ball is complete, and the guesses approach the only solution in it.'
 - part: The way back
   ask: 'Nobody has a formula for the inverse $g$. How do we know its derivative all the same, and why must $Df(a)$ have an
     inverse?'

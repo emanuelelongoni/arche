@@ -48,7 +48,9 @@ piles:
     - 1
     explanation: The slope of the correction at $\sqrt2$ is $1 - 2\sqrt2\,c$. For $c = \tfrac13$ it is about $0.06$, for
       $c = \tfrac12$ about $-0.41$, for $c = 1$ about $-1.83$, and for $c = -\tfrac13$ about $1.94$. If its size is less
-      than $1$, guesses near $\sqrt2$ come closer by a fixed factor. If it is more than $1$, they are driven away.
+      than $1$, guesses near $\sqrt2$ come closer by a fixed factor. If it is more than $1$, guesses near $\sqrt2$ are driven
+      away. A guess could still hit $\sqrt2$ exactly later on, but not if it begins at a rational number, for here $c$ is
+      rational, and all guesses stay rational. So as close to $\sqrt2$ as one likes there are starts that fail.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaContractInverseFunctionArmAndElbow2/Rough.lean
@@ -102,8 +104,9 @@ piles:
   title: How far does it reach?
   show: 2
   place: after the stretched arm
-  note: '*Look for two points with one value.* If they come as close to each other as one likes, the derivative at the place
-    where they meet has no inverse. If they stay apart, nothing is wrong nearby.'
+  note: '*Look for two points with one value.* Suppose that the map is continuously differentiable near a point, and that there are
+    such pairs as close to this point as one likes. Then the derivative at this point has no inverse. Two points that
+    are far apart say nothing about the derivative.'
   items:
   - id: dev.ana.contract.inverse-function.arm-and-elbow/where-one-to-one
     marks: {purpose: local-is-not-global, capability: recognise, about: [ana.contract.false-global-inverse], needs: [],

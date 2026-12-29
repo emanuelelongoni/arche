@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { frame, type Vec } from "../contours";
 import { Choose, Grip, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { comes, corrections, elbow, hand, off, turnFor } from "./arm-angles";
+import { comes, corrections, elbow, hand, MANY, off, reachable, turnFor } from "./arm-angles";
 import "./maps.css";
 
 const RAD = Math.PI / 180;
@@ -19,8 +19,8 @@ const own = kept({ bend: 90, to: [1.2, 1.1] as Vec, n: 1, look: 90 });
 const MM = 250;
 const { X, Y, P, back } = frame({ x: [-2.25, 2.25], y: [-2.25, 2.25] }, 450, 450, 5, 5);
 const U = 100;
-/** Millimetres: more places for less. */
-const mm = (v: number) => dec(v * MM, v * MM >= 9.95 ? 0 : v * MM >= 0.95 ? 1 : 2);
+/** Millimetres: more places for less, and a bound where two places would say 0. */
+const mm = (v: number) => (v * MM < 0.005 ? "less than 0.01" : dec(v * MM, v * MM >= 9.95 ? 0 : v * MM >= 0.95 ? 1 : 2));
 const Reach = () => (
   <>
     <circle className="reach" cx={X(0)} cy={Y(0)} r={2 * U} />
@@ -39,8 +39,7 @@ function Correct() {
   const all = corrections(from, to, n);
   const now = all.at(-1);
   const far = Math.hypot(...to) > 2 + 1e-9;
-  const end = bend ? comes(from, to) : "no";
-  const wild = now && off(now, to) > 0.1 && n > 3;
+  const end = bend ? comes(from, to) : "open";
   const put = (x: number, y: number) => own.set({ to: [clamp(Math.round(x * 20) / 20, -2.2, 2.2), clamp(Math.round(y * 20) / 20, -2.2, 2.2)] });
   return (
     <>
@@ -80,13 +79,13 @@ function Correct() {
               <p>
                 {far
                   ? "This place is farther away than the arm is long. No angles bring the hand there, so the corrections find no rest."
-                  : end === "no"
-                    ? `The corrections do not come to rest here${wild ? "" : ", even if it looks well at first"}. The place is within reach, but the matrix of the beginning is too wrong on the way.`
+                  : end === "open"
+                    ? `The place is within reach, but after ${MANY} corrections the hand is still not there: it is ${mm(off(corrections(from, to, MANY).at(-1)!, to))} mm off. So many steps do not tell what happens later. It may be that the corrections come to rest very slowly, or that they never do.`
                     : end === "other"
-                      ? "In the end the hand gets there, with the elbow bent to the other side. The corrections have left the neighbourhood of the beginning."
+                      ? `After ${MANY} corrections the hand is there, as far as one can calculate here, with the elbow bent to the other side. The corrections have left the neighbourhood of the beginning.`
                       : off(now, to) < 4e-5
                         ? "This is less than a hundredth of a millimetre."
-                        : "In the end the hand gets there."}
+                        : `After ${MANY} corrections the hand is there, as far as one can calculate here.`}
               </p>
             </>
           )}
@@ -115,9 +114,8 @@ function Field() {
   const b = look * RAD;
   const at: Vec = [TILT, b];
   const [hx, hy] = hand(at);
-  const e = 0.12;
-  const side = (f: (t: number) => Vec) => Array.from({ length: 9 }, (_, i) => hand(f(-e + (i * e) / 4)));
-  const field = [...side((t) => [at[0] + t, at[1] - e]), ...side((t) => [at[0] + e, at[1] + t]), ...side((t) => [at[0] - t, at[1] + e]), ...side((t) => [at[0] - e, at[1] - t])];
+  const e = 7 * RAD;
+  const field = reachable(at, e);
   const [pull, push] = [turnFor(b, -1 / MM), turnFor(b, 1 / MM)];
   const bend = (to: number) => own.set({ look: clamp(Math.round(to), 0, 180) });
   const degrees = (t: number) => `${dec(Math.abs(t) / RAD, 1)}°`;
@@ -128,16 +126,17 @@ function Field() {
         <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The arm with a bend of ${look} degrees, and the field in which its hand can move`}>
           <Reach />
           <Limbs at={at} />
-          <path className="patch" d={`M${field.map(P).join("L")}Z`} />
+          <path className="patch" d={field.map((f) => `M${f.map(P).join("L")}Z`).join("")} />
           <Grip svg={svg} x={X(hx)} y={Y(hy)} now={look} says={`${look} degrees`} kind="a" label="The bend of the elbow" move={(px, py) => {
             const [x, y] = back(px, py);
             const to = (Math.atan2(y - Math.sin(TILT), x - Math.cos(TILT)) - TILT) / RAD;
-            bend(to < -90 ? 180 : to);
+            // Counted from -90 to 270 degrees, so that a bend near 180 does not jump.
+            bend(((to + 450) % 360) - 90);
           }} nudge={(d) => bend(look + 2 * d)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p className="big">
-            {look === 0 ? "Stretched: the determinant is 0." : look === 180 ? "Folded: the determinant is 0." : `The bend is ${look}°, and the determinant is ${dec(Math.sin(b))}.`}
+            {look === 0 ? "Stretched: the determinant is 0." : look === 180 ? "Folded: the determinant is 0." : `The bend is ${look}°, and the determinant is ${dec(Math.sin(b), look !== 90 && Math.sin(b) > 0.99 ? 4 : 2)}.`}
           </p>
           <p>{pull === null ? "The hand is at the shoulder. It cannot come nearer." : `To pull the hand back by one millimetre, straight towards the shoulder, the elbow turns by ${degrees(pull)}.`}</p>
           <p>{push === null ? "One millimetre farther out is impossible." : `To push it out by one millimetre, it turns by ${degrees(push)}.`}</p>

@@ -2,7 +2,7 @@
 
 import { frame, type Vec } from "../contours";
 import { Choose, Scrub, kept } from "../kit";
-import { clamp, dec } from "../numbers";
+import { dec } from "../numbers";
 import { meeting, roots } from "./lines-heights";
 import "./maps.css";
 
@@ -22,6 +22,8 @@ export default function RootsMove() {
   const all = roots(p, c);
   const curve: Vec[] = Array.from({ length: 177 }, (_, i) => -4.4 + i * 0.05).map((t): Vec => [t, t ** 3 + p * t + c]).filter(([, h]) => Math.abs(h) < 19);
   const [still, moving] = [all.find((r) => r.speed === null), all.filter((r) => r.speed !== null)];
+  // One scale for all bars, so that the longest still fits.
+  const long = Math.min(160, 150 / Math.max(...moving.map((r) => Math.abs(r.speed!)), 1e-9));
   const met = !!still;
   const meet = p < 0 ? meeting(p) : 0;
   return (
@@ -39,7 +41,7 @@ export default function RootsMove() {
         <path className="land land--high" d={`M${curve.map(P).join("L")}`} />
         {all.map(({ t, speed }, i) => (
           <g key={i}>
-            {speed !== null && <path className="touch" style={{ strokeDasharray: "none", strokeWidth: 4 }} d={`M${P([t, 0])}h${clamp(speed * 160, -150, 150).toFixed(1)}`} />}
+            {speed !== null && <path className="touch" style={{ strokeDasharray: "none", strokeWidth: 4 }} d={`M${P([t, 0])}h${(speed * long).toFixed(1)}`} />}
             <circle cx={X(t)} cy={Y(0)} r={8} className={speed === null ? "dot-b" : "dot-a"} />
           </g>
         ))}
@@ -58,9 +60,9 @@ export default function RootsMove() {
                 ? "Two roots have met here. Make c a little larger, and both are gone."
                 : "Two roots have met here. Make c a little smaller, and both are gone."
               : all.length === 3
-                ? `The upper two meet at about c = ${dec(meet, 3)}, and the lower two at c = ${dec(-meet, 3)}. The bars show the speeds.`
+                ? `The upper two meet at about c = ${dec(meet, 3)}, and the lower two at about c = ${dec(-meet, 3)}. The bars show the speeds, all on one scale.`
                 : p < 0
-                  ? `There are three real roots only for c between ${dec(-meet, 3)} and ${dec(meet, 3)}.`
+                  ? `There are three real roots only for c between about ${dec(-meet, 3)} and ${dec(meet, 3)}.`
                   : "For this factor of t the curve goes strictly up, so there is one real root for every c."}
         </p>
       </div>

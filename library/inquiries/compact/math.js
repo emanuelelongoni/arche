@@ -146,3 +146,13 @@ export const returnWords = (letters, start, length) => {
 /** The cost of a road that is level, climbs evenly from a to b by 2, and is level again. */
 export const cost = (a, b, even) => (even ? 4 / (b - a) : (4 * (b ** 3 - a ** 3)) / (3 * (b - a) ** 2));
 export const roadWords = (a, b, even, best) => `This road costs ${cost(a, b, even).toFixed(4)}. Your cheapest so far: ${best.toFixed(4)}.`;
+
+// ---- the point q between k and d, for a disc of the radius DISC about 0
+export const DISC = 70;
+export const oval = (v) => [205 * Math.cos(v) + 10, -118 * Math.sin(v)];
+export const squeezed = (turn, eps, tilt) => {
+  const v = (turn * Math.PI) / 180, k = oval(v), across = Math.atan2(-Math.sin(v) / 118, Math.cos(v) / 205) + (tilt * Math.PI) / 180;
+  const n = [Math.cos(across), Math.sin(across)], p = k.map((c) => c * (1 - eps / DISC));
+  return { k, p, n, d: n.map((c) => c * DISC), q: p.map((c, i) => c + eps * n[i]) };
+};
+export const insideOval = ([x, y]) => ((x - 10) / 205) ** 2 + (y / 118) ** 2 <= 1 + 1e-9;

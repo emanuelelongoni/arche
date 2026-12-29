@@ -113,16 +113,32 @@ for (let k = 0; k < 500; k++) {
 for (const e of [1, 0.3, 0.01]) close(X.cost(-e, e, false), (2 * e) / 3);
 close(X.cost(-1, 1, true), 2);
 
-// the product, unavoidable words, the quarter triangle
+// the product, unavoidable words
 for (let k = 0; k < 2000; k++) {
   const x = range(10).map(rnd), s = x.reduce((a, b) => a + b);
   assert(x.reduce((a, b) => a * b) <= (s / 10) ** 10 + 1e-15);
 }
 assert(range(32).every((k) => /11|00|0101/.test(k.toString(2).padStart(5, "0"))));
 assert(!/11|00|0101/.test("1010"));
-{
-  const area = (p) => Math.abs(p.reduce((s, [a, b], i) => s + a * p[(i + 1) % p.length][1] - b * p[(i + 1) % p.length][0], 0)) / 2, E = X.egg;
-  let best = 0;
-  for (let i = 0; i < 48; i++) for (let j = 0; j < i; j++) for (let k = 0; k < j; k++) best = Math.max(best, area([E[i], E[j], E[k]]));
-  assert(best >= area(E) / 4);
+
+// the point q stays in the oval, whatever direction the line has
+for (let turn = 0; turn < 360; turn += 3)
+  for (let tilt = -85; tilt <= 85; tilt += 5) for (const eps of [6, 26, 50]) {
+    const { k, p, d, q } = X.squeezed(turn, eps, tilt), s = eps / X.DISC;
+    assert(X.insideOval(q) && X.insideOval(d));
+    close(Math.hypot(q[0] - p[0], q[1] - p[1]), eps);
+    q.forEach((c, i) => close(c, (1 - s) * k[i] + s * d[i]));
+  }
+
+// the first two texts: each stretch of 4 (or 3) blocks holds the block of 0
+for (const [name, times] of [["morse", 4], ["gold", 3]]) {
+  const T = X.beginning(name, 20000).join("");
+  let A = "0";
+  for (let n = 0; n < 8; n++, A = [...A].map((c) => (c === "0" ? "01" : name === "morse" ? "10" : "0")).join("")) {
+    assert(T.startsWith(A));
+    for (let at = 0; at + times * A.length < 5000; at++) assert(T.slice(at, at + times * A.length).includes(A));
+  }
 }
+
+// no one distance for 1/x
+for (let n = 1; n < 1000; n++) close(1 / (1 / (n + 1)) - 1 / (1 / n), 1, 1e-9);

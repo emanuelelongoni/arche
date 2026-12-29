@@ -41,10 +41,14 @@ For the others no atom was found by a search through names and words.
 
 ## Neighbours
 
-"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the best triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
+"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the longest triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
 
 ## Checked, and not
 
 `check.mjs` tests by numbers: random plays with the balls, the bounds 1, 11 and 111, the plays with 4 and 14 steps and the formulas for the larger ones; that the search gives the true answer for its four questions, against all beginnings of twelve places; that the cutting of the street stops and the keepers cover their pieces; the hinge; forms with the same table; the longest waits in the two calm texts up to 20 000 letters; the costs of the roads; the product of ten numbers; the five letters without a forbidden word. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
+
+## Reviewed
+
+An Opus 5.6 subagent that did not write the text read all of it on 29 December 2026 and reported six serious and twenty-one smaller points, then read the corrections and reported four serious and ten smaller ones. All are answered. Its last proposals were put in and read by it once more.

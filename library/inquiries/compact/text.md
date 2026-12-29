@@ -155,13 +155,7 @@ Let each $x$ from $0$ to $1$ have a number $r(x) > 0$. Then the stretch from $0$
 
 It does not matter by what rule the numbers $r(x)$ are given, nor whether there is a rule. The numbers $r(x)$ may come as near to $0$ as they like.
 
-:::try must
-Let $r(\frac25) = \frac1{100}$, and let $r(x) = \frac12\left|x - \frac25\right|$ for all other $x$. Who has to stay in any case?
-+++ Ours
-The person at $\frac25$. The umbrella of $x \ne \frac25$ reaches only half as far as $\frac25$ is away. So nobody else can keep this point dry.
-
-In this way one can force the choice of any one person. If somebody at $\frac25$ had no umbrella, $r(\frac25) = 0$, everything would fall apart: near $\frac25$ one would need infinitely many people. *Each* point must have its umbrella.
-:::
+Nobody can be spared beforehand. Let the umbrella of the person at $\frac25$ reach one centimetre, and let everybody else have an umbrella that reaches only half as far as $\frac25$ is away. Then nobody else keeps the point $\frac25$ dry, so this person has to stay. And if this person had no umbrella, near $\frac25$ infinitely many people would be needed. *Each* point must have its umbrella.
 
 What is this good for? In analysis one often knows something near each point, with a number of its own for each point. The umbrellas turn it into a statement about the whole stretch, in finitely many steps.
 
@@ -191,7 +185,7 @@ Now let $x$ and $y$ be nearer to each other than $\delta$. The point $x$ is unde
 *For $\frac1x$ it is false.* At the points $\frac1n$ and $\frac1{n+1}$ the values differ by $1$, and the points are as near to each other as one likes. The missing point $0$ has no umbrella.
 :::
 
-This is called [uniform continuity](A:top.compact.heine-cantor), and it holds on every compact set, a word that we now explain.
+This is called uniform continuity. [Every continuous function on a compact set has it](A:top.compact.heine-cantor), and this word we now explain.
 
 ## The word for it
 
@@ -265,7 +259,7 @@ Suppose that in our half $\varphi$ is not a right angle. The half and its mirror
 So from *each* point $P$ of the fence one sees $AB$ at a right angle. The points with this property form the circle over $AB$ as its diameter. So the best form is a circle.
 :::
 
-It is a wonderful proof. What does it prove? *A form that is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, his colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
+It is a wonderful proof. What does it prove? *A form that is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, Steiner's colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
 
 ## When is the best one there?
 
@@ -285,11 +279,11 @@ Suppose that there is no greatest value. Then for each $x$ there is a point $x'$
 Finitely many umbrellas are enough. They belong to $x_1, \dots, x_n$. Among the finitely many points $x_1', \dots, x_n'$ let $z$ be one with the greatest value. The point $z$ is under one of the umbrellas too, say that of $x_i$. So $f(z) < f(x_i') \le f(z)$. This is a contradiction.
 :::
 
+For the whole numbers the proof breaks down where it must. Each number $n$ knows a better one, $n + 1$. But no finite number of umbrellas covers all numbers.
+
 :::read R:dev.ana.cont.extreme.fastest-kilometre | What does a closed interval give?
 Greatest values on a stretch, and what they are good for.
 :::
-
-For the whole numbers the proof breaks down where it must. Each number $n$ knows a better one, $n + 1$. But no finite number of umbrellas covers all numbers.
 
 :::try product
 Among all rows of ten numbers $x_1, \dots, x_{10} \ge 0$ with the sum $1$, which one has the largest product? This time give a complete proof, in the manner of Steiner. What follows for any ten positive numbers and their average?
@@ -341,17 +335,15 @@ Now the limit has to be made. Let $U_k$ be the union of the squares that are mar
 
 Let the number $j$ of a chosen form be at least $k$. *Each point of $K$ is near this form.* For it lies in a marked square of $T_k$, and the form meets this square. *Each point of the form is near $K$.* For it lies in a marked square $Q_k$ of $T_k$. The chosen form number $k + 1$ meets $Q_k$, and it does so in one of its four quarters. So one of the quarters is marked in $T_{k+1}$. Call it $Q_{k+1}$. In the same way $Q_{k+1}$ contains a marked square $Q_{k+2}$, and so on. The squares close in on a point, and it lies in all $U_k, U_{k+1}, \dots$ As $U_k$ is contained in $U_{k-1}$, it also lies in those before. So it is a point of $K$, and it is in $Q_k$. So $K$ and the form are nearer to each other than $2h_k$, and $K$ is not empty. $\square$
 
-*So the forms are compact in the old sense too.* Give each form $K$ an umbrella $r(K) > 0$, and suppose that finitely many of them never cover all forms. On the first paper there are finitely many tables. So for one of them, $T_1$, finitely many umbrellas do not cover the forms with this table. Among these forms there is in the same way a table $T_2$ on the second paper, and so on. For each $k$ choose a form with the tables $T_1, \dots, T_k$. As we have just seen, these forms lead to a form $K$, and *every* form with the tables $T_1, \dots, T_k$ is nearer to $K$ than $2h_k$. For large $k$ this is less than $r(K)$. So the umbrella of $K$ alone covers all of them, and this is a contradiction.
-
 *A form is a stream.* The tables answer one yes-or-no question after the other, and the selection goes along an endless branch.
+
+*So the forms are compact in the old sense too.* Give each form $K$ an umbrella $r(K) > 0$, and suppose that finitely many of them never cover all forms. On the first paper there are finitely many tables. So for one of them, $T_1$, finitely many umbrellas do not cover the forms with this table. Among these forms there is in the same way a table $T_2$ on the second paper, and so on. For each $k$ choose a form with the tables $T_1, \dots, T_k$. As we have just seen, these forms lead to a form $K$, and *every* form with the tables $T_1, \dots, T_k$ is nearer to $K$ than $2h_k$. For large $k$ this is less than $r(K)$. So the umbrella of $K$ alone covers all of them, and this is a contradiction.
 
 ## The best form is there
 
-:::try limit
-Let forms without dents settle down to a form $K$. (*Without dents* means again: with two points they contain the segment between them.) Show that $K$ has no dents either.
-+++ Ours
-Let $p$ and $q$ be points of $K$, and $m$ a point of the segment between them. The chosen form $K_j$ has points $p_j$ and $q_j$ that tend to $p$ and $q$. The point $m_j$ that divides the segment from $p_j$ to $q_j$ in the same ratio lies in $K_j$ and tends to $m$. So there are points of $K$ as near to $m$ as one likes. As $K$ is closed, $m$ belongs to $K$.
-:::
+Let forms without dents settle down to a form $K$. (*Without dents* means again: with two points they contain the segment between them.) Then $K$ has no dents either. For let $p$ and $q$ be points of $K$, and $m$ a point of the segment between them. The chosen form $K_j$ has points $p_j$ and $q_j$ that tend to $p$ and $q$, and the point that divides the segment from $p_j$ to $q_j$ in the same ratio lies in $K_j$ and tends to $m$. So there are points of $K$ as near to $m$ as one likes, and as $K$ is closed, $m$ belongs to $K$.
+
+What about the area, and the length of the border?
 
 :::try squeeze
 Let $K$ and $L$ be forms without dents that are nearer to each other than $\varepsilon$, and let $K$ contain a disc with the radius $r > \varepsilon$ about the point $0$. For $0 < \lambda < 1$ let $\lambda K$ be the form $K$, reduced towards $0$ by the factor $\lambda$. Show that $L$ contains $\left(1 - \frac\varepsilon r\right)K$.
@@ -366,12 +358,12 @@ Suppose that $p = \left(1 - \frac\varepsilon r\right)k$ with $k$ in $K$ does not
 :::piece squeeze
 :::
 
-*Move $k$ along the border and change $\varepsilon$.* The dashed form is $K$, reduced by the factor $1 - \frac\varepsilon r$. If $p$ were not in $L$, all of $L$ would lie beyond the blue line, on the side away from $q$. But $q$ never leaves the form $K$.
+*Move $k$ along the border, turn the blue line and change $\varepsilon$.* The point $p$ is $\left(1 - \frac\varepsilon r\right)k$, so it lies on the dashed form, which is $K$, reduced by this factor. From $p$ one goes the distance $\varepsilon$ at a right angle to the blue line and reaches $q$. The point $d$ lies in the same direction from $0$, at the distance $r$. Whatever direction the line has, $d$ lies in the disc, and $q$ lies between $k$ and $d$. So $q$ never leaves the form $K$.
 
 :::try settle
 Let forms $K_j$ without dents settle down to a form $K$ that contains a disc. Show that their areas tend to the area of $K$, and the lengths of their borders to the length of its border.
 +++ A hint
-Use the last result twice, once for $K$ and $L = K_j$, and once with the two in exchanged places.
+Use the last result twice, once for $K$ and $L = K_j$, and once with the two exchanged.
 +++ Ours
 Let the disc have its centre in $0$. For late $j$ the form $K_j$ contains $\lambda K$ with $\lambda$ as near to $1$ as one likes. So $K_j$ too contains a disc about $0$, whose radius is not much smaller. Now exchange the two: for late $j$ also $K$ contains $\lambda K_j$.
 
@@ -422,7 +414,7 @@ An endless text is written with finitely many letters. It may be a book, a strea
 
 The first two texts are made by a rule. In the first, begin with $0$, put $0\,1$ for each $0$ and $1\,0$ for each $1$, and do this again and again:
 $$0 \qquad 0\,1 \qquad 0\,1\,1\,0 \qquad 0\,1\,1\,0\,1\,0\,0\,1 \qquad \dots$$
-Each row begins with the row before, so together they give an endless text. In the second text $0\,1$ is put for each $0$ and $0$ for each $1$.
+Each row begins with the row before, so together they give an endless text. The second text begins with $0$ too, and $0\,1$ is put for each $0$ and $0$ for each $1$.
 
 :::found
 An endless text is *calm* if for each of its parts there is a number $d$ such that every stretch of $d$ letters contains this part.
@@ -439,12 +431,12 @@ Apply the rule $n$ times to the whole text. What becomes of the text, and what o
 +++ Ours
 The text consists of pairs $0\,1$ and $1\,0$. Among any three letters that follow one another there is a whole pair, so there is a $0$.
 
-If one applies the rule to the whole text, one gets the same text again. Apply it $n$ times. Then each letter has become a block of $2^n$ letters, and each $0$ has become the same block $A_n$, the row number $n$ above. So the text consists of blocks, and among any three blocks that follow one another there is an $A_n$. A stretch of $4 \cdot 2^n$ letters contains three whole blocks, so it contains $A_n$.
+If one applies the rule to the whole text, one gets the same text again. Apply it $n$ times. Then each letter has become a block of $2^n$ letters, and each $0$ has become the same block $A_n$, the row that comes from $0$ after $n$ steps. So the text consists of blocks, and among any three blocks that follow one another there is an $A_n$. A stretch of $4 \cdot 2^n$ letters contains three whole blocks, so it contains $A_n$.
 
 Now let any part be given. The text begins with $A_n$ for each $n$, so for large $n$ the block $A_n$ contains the part. So $d = 4 \cdot 2^n$ is enough.
 :::
 
-For the second text the same proof works, since no two ones follow one another in it.
+For the second text nearly the same proof works. No two ones follow one another in it, so among any two blocks there is an $A_n$, and the block of a $1$ is not longer than that of a $0$.
 
 :::try zeros
 In the text $\ 0\,1\,0\,0\,1\,0\,0\,0\,1\,0\,0\,0\,0\,1\dots$ the stretches of zeros become longer and longer. It is the third text above. Is it calm? Which calm texts are there *all of whose parts* occur in it?
@@ -480,19 +472,7 @@ Suppose that a part $w$ of $C$ makes one wait for longer and longer. Use the end
 Let $w$ be a part of $C$. So $w$ is not forbidden. Suppose that in $C$ there are arbitrarily long stretches without $w$. The parts of $C$ that do not contain $w$ then form a family with members of each length, and its endless branch is a text $C'$. All parts of $C'$ are parts of $C$. So $C'$ is possible, avoids all forbidden words and does not contain $w$. But then $w$ would have been forbidden when its turn came, a contradiction. So some length $d$ is so large that each stretch of $d$ letters of $C$ contains $w$.
 :::
 
-The endless branch was used twice, once to find the text, and once to find one number $d$ for all places. Now somebody colours the whole numbers.
-
-:::try colours
-Each of the numbers $1, 2, 3, \dots$ is painted red, blue or green, in any way at all. Show that there are a colour and a number $d$ with the following property: for *each* $m$ there are $m$ numbers of this colour in increasing order, in which each is by at most $d$ larger than the one before. The same $d$ has to do for all $m$.
-+++ A hint
-The painting is an endless text with three letters. Take a calm text from it.
-+++ Ours
-Let $C$ be a calm text whose parts all occur in the painting. Let its first letter be red, say. As $C$ is calm, there is a number $d$ such that each stretch of $d$ letters of $C$ contains a red one. So in $C$ the distance from one red letter to the next is at most $d$.
-
-Now let $m$ be given. A beginning of $C$ that is long enough contains $m$ red letters. This beginning is a part of the painting. So somewhere in the painting there are $m$ red numbers, each at most $d$ larger than the one before.
-:::
-
-It would be easy to find such a $d$ for each $m$. That the same $d$ is enough for all $m$ is a surprise, for nobody has said anything about the painting.
+The endless branch was used twice, once to find the text, and once to find one number $d$ for all places.
 
 # What the bound does not say
 @ What does one get, and what does one not get?
@@ -517,11 +497,11 @@ So one can play for more than twenty-two million million steps. With a step in e
 
 And with a $6$? Then $f_6(1) = f_5(2)$ is a number that cannot be written down with all its digits, not even with one digit on each atom of the earth. The game still ends, and there is still one number for all games. It is the *same law* that promises a bound in both cases. In the first it is $111$, and in the last it is at least this monster.
 
-So what one gets from the law is that a number exists. Sometimes one can find it by trying everything, as with the streams: the search comes to an end, and then one can count the looks. But the law does not say beforehand how long this will take. For the umbrellas and the calm texts the proof does not even say how to look. Whoever wants to know the number has to go back to the case in hand, as we did with the ten balls.
+So what one gets from the law is that a number exists. Sometimes one can find it by trying everything, as with the streams: one goes through all plays, also after a yes. This comes to an end, and then one can count the looks. But the law does not say beforehand how long this will take. For the umbrellas and the calm texts the proof does not even say how to look. Whoever wants to know the number has to go back to the case in hand, as we did with the ten balls.
 
 ## What runs away
 
-Sometimes one does not get even this. Karl Weierstrass published the following in 1870, against a way of proving things that was in common use at the time.
+Sometimes there is not even a best one, and the law is silent. Karl Weierstrass published the following in 1870, against a way of proving things that was in common use at the time.
 
 A road is to lead from the point $(-1, -1)$ to the point $(1, 1)$. It is the graph of a function $u$ with a continuous derivative, or is put together from finitely many such pieces without a gap. To build a slope costs money, but near the place $x = 0$ it is cheap. The cost is
 $$\int_{-1}^1 x^2\,u'(x)^2\,dx .$$
@@ -568,7 +548,7 @@ Two things together: nothing is missing, and for each radius finitely many balls
 
 ## Four problems
 
-In the first three something is true for each, and the question is whether it is true for all at once. In the last one you need the best.
+In each of them something is true for each, and one number is to be enough for all.
 
 :::try candles
 **Candles.** At each point $x$ of a street from $0$ to $1$ burns a candle. After $n$ hours its height is $f_n(x)$. At each hour the heights change along the street without jumps. No candle ever grows, and each one burns down: $f_n(x)$ tends to $0$ for each $x$. Show that there is an hour at which *all* candles are lower than one centimetre. What can happen if candles are allowed to grow?
@@ -602,27 +582,29 @@ Ask of a stream: "at which place is the first word of the list completed?" Look 
 In the example the first three words are enough. A stream without $11$ and $00$ alternates, so among its first five letters there is $0101$.
 :::
 
-Read it backwards. If each finite part of the list can be avoided, then the whole list can be avoided by a single stream. What is impossible is impossible for a finite reason.
+Read it backwards. If each finite part of the list can be avoided, then the whole list can be avoided by a single stream. If no stream can avoid the whole list, then this has a finite reason: finitely many of its words are already too many.
 
 :::read R:dev.top.finite.plane-colouring.seven-points | If any finitely many wishes can be granted, can all?
 The same idea for wishes of every kind, and what it does for the colours of a plane.
 :::
 
-:::try triangle
-**A triangle in a form.** Let $K$ be a form without dents that contains a disc. Show that $K$ contains a triangle whose area is at least a quarter of the area of $K$.
+:::try colours
+**Coloured numbers.** Each of the numbers $1, 2, 3, \dots$ is painted red, blue or green, in any way at all. Show that there are a colour and a number $d$ with the following property: for *each* $m$ there are $m$ numbers of this colour in increasing order, in which each is by at most $d$ larger than the one before. The same $d$ has to do for all $m$.
 +++ A hint
-Among all triangles in $K$ take the best one. Why is it there? Draw through each corner the line parallel to the opposite side.
+The painting is an endless text with three letters. Take a calm text from it.
 +++ Ours
-*The best triangle is there.* A triangle in $K$ is a row of three points of $K$, that is of six coordinates. These rows form a closed and bounded set, so a compact one. (Flat triangles are allowed, with the area $0$.) The area is a continuous function. So there is a triangle $ABC$ in $K$ with the largest area. It is not $0$, because $K$ contains a disc.
+Let $C$ be a calm text whose parts all occur in the painting. Let its first letter be red, say. As $C$ is calm, there is a number $d$ such that each stretch of $d$ letters of $C$ contains a red one. So in $C$ the distance from one red letter to the next is at most $d$.
 
-Draw through $C$ the line parallel to $AB$. If $K$ had a point $D$ beyond this line, the triangle $ABD$ would have the same base and a greater height than $ABC$, so a larger area. So $K$ lies on the side of the line on which $AB$ lies. The same is true for the parallels through $A$ and $B$. The three parallels form a large triangle, and it contains $K$. The triangle $ABC$ cuts it into four equal ones. So the area of $K$ is at most four times that of $ABC$.
+Now let $m$ be given. A beginning of $C$ that is long enough contains $m$ red letters. This beginning is a part of the painting. So somewhere in the painting there are $m$ red numbers, each at most $d$ larger than the one before.
 :::
+
+It would be easy to find such a $d$ for each $m$. That the same $d$ is enough for all $m$ is a surprise, for nobody has said anything about the painting.
 
 ## Still open
 
-*The smallest cover.* It exists, as we have seen. The best cover that is known has an area of about $0.8441$, and it comes from Philip Gibbs, who announced it in 2018. Peter Brass and Mehrbod Sharifi showed in 2005 that no cover has less than $0.832$. A [preprint of August 2026](https://arxiv.org/abs/2608.30538) by Ujjwal Mishra raises this to $0.8344$. In between the smallest one is hidden.
+*The smallest cover.* It exists, as we have seen. The best cover that is known has an area of about $0.8441$, and it comes from Philip Gibbs, who announced it in 2018. Peter Brass and Mehrbod Sharifi showed in 2005 that no cover has less than $0.832$. A [preprint of August 2026](https://arxiv.org/abs/2608.30538) by Ujjwal Mishra claims $0.8344$ instead. In between the smallest one is hidden.
 
-*A blanket for a worm.* Leo Moser asked in 1966 for the smallest form that can hide every curve of the length $1$. Among the forms without dents there is a smallest one, for the same reason. In 2021 Chatchawan Panraksa and Wacharin Wichiramala showed that a slice of a disc with the radius $1$ and an angle of $30^\circ$ is enough, with an area of about $0.2618$. In a [preprint of September 2026](https://arxiv.org/abs/2609.21968) Ethan Keller gives a form with four corners and an area of about $0.2463$, and shows that no form without dents below $0.239$ will do. Nobody knows the smallest one.
+*A blanket for a worm.* Leo Moser asked in 1966 for the smallest form that can hide every curve of the length $1$. Among the forms without dents there is a smallest one, for the same reason. In 2021 Chatchawan Panraksa and Wacharin Wichiramala showed that a slice of a disc with the radius $1$ and an angle of $30^\circ$ is enough, with an area of about $0.2618$. In a [preprint of September 2026](https://arxiv.org/abs/2609.21968) Ethan Keller claims that a form with four corners and an area of about $0.2463$ is enough, and that no form without dents below $0.239$ will do. Nobody knows the smallest one.
 
 :::found
 - The law of the endless branch, and why each game with the box of balls ends
@@ -644,7 +626,7 @@ Draw through $C$ the line parallel to $AB$. If $K$ had a point $D$ beyond this l
 :::ours
 From "for each there is a number" one may not conclude that there is a number for all. The numbers may grow without bound. Three things help. One comes to each case by steps, with only finitely many choices in each step. No endless row of steps leads to a case that is missing. And the number of a case is also enough for all cases that go along with it for long enough. Then one number is enough for all. For if none were, one could at each step choose a way on which none is enough. These steps lead to a case. It has a number, and from some step on this number is enough for all cases that are still on the way. This is a contradiction.
 
-A space in which this always succeeds, whatever numbers are given, is called compact. A street with both its ends is of this kind, and so are the endless rows of zeros and ones and the forms on a sheet of paper. In such a space finitely many of infinitely many umbrellas suffice, a continuous function has a greatest value, and a proof that begins with "take the best one" is a proof.
+A space is called compact if this always succeeds there: whatever numbers are given, one of them is enough for all, as soon as the number of each case also serves the cases near enough to it. A street with both its ends is of this kind, and so are the endless rows of zeros and ones and the forms on a sheet of paper. In such a space finitely many of infinitely many umbrellas suffice, a continuous function has a greatest value, and a proof that begins with "take the best one" is a proof.
 
 There are three warnings. One missing point can be enough to spoil everything. If in one step there are infinitely many choices, all can be lost as well, as with the balls or with the functions on a stretch. And the law does not say how large the number is. To find that out is work of its own.
 :::

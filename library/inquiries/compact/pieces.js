@@ -98,7 +98,7 @@ export const pieces = {
 
   hinge(box) {
     const svg = picture(box, "-20 -210 480 420", "Half a form with a hinge at P, and its mirror image"), says = line(), [p, q] = X.sides;
-    let deg = 65;
+    let deg = 70;
     const ghost = S("path", { class: "hinge__ghost" }, svg), sick = [0, 1].map(() => S("path", { class: "hinge__sickle" }, svg)), tri = S("path", { class: "hinge__triangle" }, svg), base = S("path", { class: "hinge__base" }, svg);
     const tags = ["A", "B", "P"].map((n) => {
       const t = S("text", { class: "hinge__name" }, svg);
@@ -131,13 +131,9 @@ export const pieces = {
   },
 
   squeeze(box) {
-    const svg = picture(box, "-250 -170 500 340", "A form K with a disc in it, and the points k, p, d and q"), says = line(), R = 70;
-    let turn = 40, eps = 26;
-    const form = (v) => [205 * Math.cos(v) + 10, -118 * Math.sin(v)], out = (v) => {
-      const n = [Math.cos(v) / 205, -Math.sin(v) / 118], l = Math.hypot(...n);
-      return n.map((c) => c / l);
-    };
-    const ring = (s) => join(Array.from({ length: 120 }, (_, i) => form((i * Math.PI) / 60).map((c) => c * s)), "Z");
+    const svg = picture(box, "-250 -170 500 340", "A form K with a disc in it, and the points k, p, d and q"), says = line(), R = X.DISC;
+    let turn = 40, eps = 26, tilt = 0;
+    const ring = (s) => join(Array.from({ length: 120 }, (_, i) => X.oval((i * Math.PI) / 60).map((c) => c * s)), "Z");
     S("path", { d: ring(1), class: "squeeze__form" }, svg);
     S("circle", { r: R, class: "squeeze__disc" }, svg);
     const small = S("path", { class: "squeeze__small" }, svg), wall = S("line", { class: "squeeze__wall" }, svg), way = S("line", { class: "squeeze__way" }, svg), step = S("line", { class: "squeeze__step" }, svg);
@@ -148,9 +144,9 @@ export const pieces = {
     const kName = S("text", { class: "squeeze__name" }, svg);
     kName.textContent = "k";
     const put = (l, [a, b]) => ["x1", "y1", "x2", "y2"].forEach((n, i) => l.setAttribute(n, f1([...a, ...b][i])));
-    const hand = grip(svg, { label: () => "The point k", cls: "squeeze__hand", step: 14, at: () => form((turn * Math.PI) / 180), to: ([x, y]) => ((turn = (Math.atan2(-y / 118, (x - 10) / 205) * 180) / Math.PI), draw()) });
+    const hand = grip(svg, { label: () => "The point k", cls: "squeeze__hand", step: 14, at: () => X.oval((turn * Math.PI) / 180), to: ([x, y]) => ((turn = (Math.atan2(-y / 118, (x - 10) / 205) * 180) / Math.PI), draw()) });
     const draw = () => {
-      const v = (turn * Math.PI) / 180, k = form(v), n = out(v), s = 1 - eps / R, p = k.map((c) => c * s), d = n.map((c) => c * R), z = p.map((c, i) => c + eps * n[i]), along = [-n[1], n[0]];
+      const { k, p, n, d, q: z } = X.squeezed(turn, eps, tilt), s = 1 - eps / R, along = [-n[1], n[0]];
       small.setAttribute("d", ring(s));
       put(wall, [p.map((c, i) => c - 95 * along[i]), p.map((c, i) => c + 95 * along[i])]);
       put(way, [k, d]);
@@ -158,16 +154,16 @@ export const pieces = {
       [p, d, z].forEach((w, i) => {
         dots[i][0].setAttribute("cx", f1(w[0]));
         dots[i][0].setAttribute("cy", f1(w[1]));
-        const away = [[-20, 0], [0, 0], [0, 0]][i], shift = i === 0 ? [-n[0] * 20 + away[0] * 0, -n[1] * 20] : i === 1 ? [-n[0] * 20, -n[1] * 20] : [along[0] * -20, along[1] * -20];
+        const shift = i === 0 ? n.map((c) => -24 * c) : along.map((c) => (i === 1 ? -24 : 24) * c);
         dots[i][1].setAttribute("x", f1(w[0] + shift[0]));
         dots[i][1].setAttribute("y", f1(w[1] + shift[1] + 7));
       });
-      kName.setAttribute("x", f1(k[0] + 24 * n[0]));
-      kName.setAttribute("y", f1(k[1] + 24 * n[1] + 7));
+      kName.setAttribute("x", f1(k[0] * (1 + 26 / Math.hypot(...k))));
+      kName.setAttribute("y", f1(k[1] * (1 + 26 / Math.hypot(...k)) + 7));
       hand.draw();
       says.innerHTML = inline(`The distance from $p$ to $q$ is $\\varepsilon$, and $\\varepsilon$ is ${Math.round((100 * eps) / R)} % of $r$. The point $q$ divides the segment from $k$ to $d$ in the ratio $\\varepsilon : (r - \\varepsilon)$.`);
     };
-    box.append(side(slider("Size of ε", 6, 64, 1, eps, (v) => ((eps = v), draw())), says));
+    box.append(side(slider("Direction of the blue line", -85, 85, 1, tilt, (v) => ((tilt = v), draw())), slider("Size of ε", 6, 50, 1, eps, (v) => ((eps = v), draw())), says));
     draw();
   },
 

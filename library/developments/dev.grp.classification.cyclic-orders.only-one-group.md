@@ -13,7 +13,7 @@ assumes:
   - {atom: grp.sylow.order-pq, capability: apply}
   - {atom: grp.homs.aut-of-cyclic, capability: apply}
   - {atom: grp.cosets.quotient-by-centre-cyclic, capability: apply}
-    - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
+  - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.totient-multiplicative, capability: apply}
   - {atom: grp.actions.cauchy, capability: apply}
   - {atom: grp.cosets.lagrange, capability: apply}
@@ -144,6 +144,8 @@ Together these are at least $n$ elements other than $e$. But $G$ has only $n - 1
 ## Reading the proof again
 
 Where did we use the condition on $n$? First, the divisors of $n$ inherit it, so that the subgroups other than $G$ and the quotients $G/K$ with $K \neq \lbrace e \rbrace$ are cyclic. Secondly, $n$ and $\varphi(n)$ have no common divisor except $1$, so conjugation by an element of $G$ fixes every element of a normal cyclic subgroup other than $G$. And thirdly, $n$ is the product of its different prime factors. So commuting elements, one of each of these prime orders, have a product of order $n$.
+
+There is also [another way](/atom/grp.classification.cyclic-orders.proof-minimal-counterexample) to exclude the normal subgroup $K$. Instead of using that $G/K$ is cyclic to show that $G$ is commutative, one takes an element of $G$ whose order is that of $G/K$. It commutes with a generator of $K$, and the product of the two generates $G$.
 
 :::pause
 Follow the proof with $n = 21$ and the group of the maps $x \mapsto 2^ix + k$ modulo $7$. Its subgroups other than itself have $1$, $3$ or $7$ elements, so they are cyclic. Which of the steps with a heading in italics is the first whose conclusion is false here?

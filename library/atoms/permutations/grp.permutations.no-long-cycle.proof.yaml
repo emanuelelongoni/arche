@@ -21,7 +21,7 @@ body: |-
 
   *Step 4.* The shares stay above $1-\log2$ and tend to it. The function $1/x$ falls, so $\frac1k<\int_{k-1}^k\frac{dx}x$ for $k\ge2$, and $\frac1k>\int_k^{k+1}\frac{dx}x$. Adding this for $k=m+1,\ldots,2m$ gives
   $$\log\frac{2m+1}{m+1}<\frac1{m+1}+\cdots+\frac1{2m}<\log\frac{2m}m=\log2.$$
-  The right side gives $p_m>1-\log2$. The left side tends to $\log2$, so the sum does too. $\blacksquare$
+  Here $m\ge1$ is used, because the integral on the right begins at $m$. The right side gives $p_m>1-\log2$. The left side tends to $\log2$, so the sum does too. $\blacksquare$
 
   *Remarks*
 
@@ -70,6 +70,8 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s4
+  note: In s4 the bound $m\ge1$ gives the integral of $1/x$ from $m$ to $2m$ a meaning.
 lean:
   path: lean/Arche/Lessons/Astra/PermutationsBoxesAndNails1/Count.lean
   declaration: Arche.Lessons.Astra.PermutationsBoxesAndNails1.Count.certificate

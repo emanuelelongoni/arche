@@ -4,12 +4,12 @@ cluster: permutations
 status: draft
 proves: grp.permutations.average-number-of-cycles
 title: Count the points in cycles of length k
-gist: Each point lies in a cycle of length k for (n-1)! permutations, and a cycle of length k is counted
-  once for each of its k points.
+gist: For each k from 1 to n a point lies in a cycle of length k for (n-1)! permutations, and a cycle of length k is
+  counted once for each of its k points.
 body: |-
   *The idea*
 
-  A cycle of length $k$ contains $k$ points. So the number of cycles of length $k$ of a permutation is the number of its points lying in such cycles, divided by $k$. Summed over all permutations, the number of those points is already known: each point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations ([[grp.permutations.cycle-of-a-point-has-uniform-length]]).
+  A cycle of length $k$ contains $k$ points. So, for $1 \le k \le n$, the number of cycles of length $k$ of a permutation is the number of its points lying in such cycles, divided by $k$. Summed over all permutations, the number of those points is already known: each point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations ([[grp.permutations.cycle-of-a-point-has-uniform-length]]).
 
   *Notation*
 

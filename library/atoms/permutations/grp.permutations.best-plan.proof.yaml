@@ -24,7 +24,7 @@ body: |-
 
   *Step 5.* $N$ is the number of permutations without a cycle longer than $m$. Take the plan of the loops. If $s$ has no cycle longer than $m$, the team wins by Step 4, and by Step 1 every turn has at most $m$ slips. Now let every turn have at most $m$ slips. We show that each turn opens exactly the boxes of one cycle. Suppose that this holds for the turns before, and let $p$ be the next person. The open boxes form whole cycles, and box $s^{-1}(p)$ is closed, because the slip $p$ is not visible. So all boxes of the cycle through $p$ are closed. The plan leads $p$ to $p,s(p),s^2(p),\ldots$ for at most $m$ boxes. If the slip $p$ were not among them, the turn would have more than $m$ slips. So the turn ends where the cycle closes. At the end all boxes are open, so each cycle was one turn and has at most $m$ boxes. By Step 2 the number of these $s$ is $N$. With Step 3 this proves (b).
 
-  *Step 6.* Part (c) holds. Let all random choices be made in advance, one for every decision that might come up, also for those that are never reached. Each complete list of outcomes leaves one plan without chance, and because the list does not depend on $s$, all permutations are still equally likely. So for each list the team wins with a probability that is at most the share in (b). The probability of winning is an average of such numbers. The last claim is [[grp.permutations.no-long-cycle]]. $\blacksquare$
+  *Step 6.* Part (c) holds. Let all random choices be made in advance, one for every decision that might come up, also for those that are never reached. Each complete list of outcomes leaves one plan without chance, and because the list does not depend on $s$, all permutations are still equally likely. So for each list the team wins with a probability that is at most the share in (b). The probability of winning is the average of these numbers. The last claim is [[grp.permutations.no-long-cycle]]. $\blacksquare$
 
   *Remarks*
 
@@ -79,7 +79,8 @@ steps:
   - s4
 - id: s6
   title: Plans with chance
-  output: A plan in which chance takes part is an average of plans without chance.
+  output: The probability of winning is the average of the probabilities of winning with the plans without chance that
+    are left when all random choices are fixed, independently of $s$.
   after:
   - s3
   - s5

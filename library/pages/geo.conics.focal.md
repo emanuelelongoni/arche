@@ -157,7 +157,11 @@ The first and the third listener give a line.
 The points with equal distances from $(1, 0)$ and $(0, 2)$: $(x - 1)^2 + y^2 = x^2 + (y - 2)^2$, so $-2x + 1 = -4y + 4$ and $x = 2y - \frac32$.
 
 The first and the second listener: the difference is one kilometre, so $2a = 1$, $2c = 2$, $b^2 = c^2 - a^2 = \frac34$. The curve is $4x^2 - \frac43y^2 = 1$ with $x > 0$. Insert:
-$$4\left(2y - \tfrac32\right)^2 - \tfrac43y^2 = 1, \qquad\text{so}\qquad \tfrac{44}3y^2 - 24y + 8 = 0, \qquad 11y^2 - 18y + 6 = 0 .$$
+$$\begin{gathered}
+4\left(2y - \tfrac32\right)^2 - \tfrac43y^2 = 1, \\[2pt]
+\text{so}\quad \tfrac{44}3y^2 - 24y + 8 = 0, \\[2pt]
+11y^2 - 18y + 6 = 0 .
+\end{gathered}$$
 So $y = \frac{9 \pm \sqrt{15}}{11}$, about $1.170$ and $0.466$. The first one gives $x = 2y - \frac32 \approx 0.841 > 0$. The second one gives $x \approx -0.568 < 0$, which belongs to the other branch, where the second listener would have heard it first.
 
 So there is one place, about $(0.84, \, 1.17)$. *Without the sign one would have found two.*

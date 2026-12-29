@@ -31,7 +31,7 @@ There are $2^{20}$, about a million, polynomials of degree $20$ modulo $2$. What
 
 Take a [field $K$ with $64$ elements][^exists]. Its elements are the roots of $X^{64}-X$. So the factors of this polynomial must have something to do with the elements of $K$. Which element belongs to which factor?
 
-[^exists]: There is one, and up to isomorphism only one. [Is there a field with $8$ elements?](/read/dev.fld.power.one-field.eight-elements)
+[^exists]: There is one, and up to isomorphism only one. [Is there a field with $8$ elements, and is there only one?](/read/dev.fld.power.one-field.eight-elements)
 
 Let $x\in K$ and let $f$ be a polynomial over $\mathbb{F}_2$ with $f(x)=0$. Squaring is a [symmetry of $K$][^symmetry]: it respects sums and products and leaves $0$ and $1$ in their place. So it does not touch the coefficients of $f$. If one squares the whole equation $f(x)=0$, one gets $f(x^2)=0$.
 
@@ -87,7 +87,9 @@ Now polynomials can be counted by counting elements. For our field with $64$ ele
 $\frac{64}6=10.67$, and there are $9$. The mistake is that elements of smaller fields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
 :::
 
-In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. So:
+In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The number $N_d$ also counts the [necklaces][^beads] with $d$ beads in $q$ colours that look different after each of the $d$ turns.) So:
+
+[^beads]: [Why are there as many irreducible polynomials as necklaces?](/read/dev.fld.power.digits.beads-on-a-ring)
 
 :::atom nt.functions.irreducible-count | Counting without finding
 Let $F$ be a field with $q$ elements, and $N_d$ the number of monic irreducible polynomials of degree $d$ in $F[X]$. For every $n\ge1$

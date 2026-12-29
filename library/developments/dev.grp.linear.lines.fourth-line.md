@@ -108,6 +108,8 @@ The line was any line. So $z$ keeps every line, and we know what that means.
 Let $F$ be a field and $n \ge 1$. The invertible $n \times n$ matrices that commute with all invertible $n \times n$ matrices are the multiples $a \cdot 1$ of the identity with $a \in F$, $a \ne 0$.
 :::
 
+The elements of a group that commute with all others form its *centre*.
+
 *What commutes with a movement respects what the movement leaves alone.* This is the whole trick, and it works far from matrices. If two permutations commute, each of them maps the fixed points of the other to fixed points of the other.
 
 ## What the window does not show
@@ -120,7 +122,7 @@ Two invertible matrices move all lines through $0$ in the same way exactly if on
 
 Behind the window $g$ and $2g$ look alike, and so do $g$ and $-g$. In the plane the half turn is $-1$, and *nobody can see it by looking at lines*. The determinant is not visible either, for the determinant of $cg$ is $c^n \det g$. Sometimes a trace of it remains. For real matrices with two rows $c^2$ is positive, so lines do tell the sign of the determinant.
 
-If matrices that differ by a factor are taken as one, a new group arises. It is called $PGL_n(F)$. Over a field with $q$ elements each class has $q - 1$ matrices.
+If matrices that differ by a factor are taken as one, a new group arises. It is called the *projective linear group* $PGL_n(F)$, and the lines through $0$ are the points of a *projective space*. Over a field with $q$ elements each class has $q - 1$ matrices.
 
 :::pause
 In the plane over the field with three elements there are four lines through $0$. How many permutations of the four lines come from invertible matrices? Which ones?
@@ -143,7 +145,7 @@ At the end compare the factors at $e_1, \dots, e_n$ and at their sum.
 :::
 
 :::recall guess
-This was your guess about the fourth line:
+It is enough if the fourth line lies in none of the three planes through two of the axes. Otherwise a factor may stay free. This was your guess about the fourth line:
 :::
 
 ## What to take with you

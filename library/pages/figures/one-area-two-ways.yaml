@@ -1,0 +1,36 @@
+# Two proofs of Heron's formula (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Heron's formula, drawn as two stems. The left one factors a difference of squares and stands on two vectors.
+  The right one multiplies two formulas for the area and stands on tangents and similar triangles.
+caption: 'The left proof finds the square of the area at once. The right one finds the area twice, with two circles.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Heron''s formula**<br>$F^2 = s(s - a)(s - b)(s - c)$'
+    wide: [50, 56, 52, 84]
+    narrow: [50, 54, 86, 84]
+    tone: goal
+  squares:
+    text: '**A difference of squares**<br>$16F^2 = 4a^2b^2 - (a^2 + b^2 - c^2)^2$'
+    wide: [24, 232, 44, 92]
+    narrow: [25, 240, 47, 130]
+  circles:
+    text: '**Two circles**<br>$F = rs = r_A(s - a)$'
+    wide: [77, 232, 38, 92]
+    narrow: [75, 240, 46, 130]
+  vectors:
+    text: '**Two vectors**<br>determinant and<br>scalar product'
+    wide: [24, 484, 38, 112]
+    narrow: [25, 612, 46, 140]
+    tone: ground
+  tangents:
+    text: '**Equal tangents**<br>and two similar<br>right triangles'
+    wide: [77, 484, 40, 112]
+    narrow: [75, 612, 47, 140]
+    tone: ground
+struts:
+  - [squares, goal, 14, -20]
+  - [circles, goal, 14, 20]
+  - [vectors, squares, 13, 0]
+  - [tangents, circles, 13, 0]

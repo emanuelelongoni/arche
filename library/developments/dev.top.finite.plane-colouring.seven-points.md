@@ -98,7 +98,7 @@ Two points of one square are closer than $\frac35 \sqrt2 = 0.84\dots$ Two differ
 :::
 
 :::recall guess
-It was no luck. If the plane cannot be coloured, a finite part of it already shows this. But the proof does not name such a part, and to find one was the work of many years.
+It was no luck. If the plane cannot be coloured with $k$ colours, a finite part of it already shows this. But the proof does not name such a part. For four colours it took from 1950 to 2018 to find one.
 :::
 
 ## Everybody finds a partner

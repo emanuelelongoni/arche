@@ -63,7 +63,7 @@ On the circle without one point any two paths with the same ends are homotopic. 
 :::
 
 :::recall guess
-This was your guess. Did you change the loop, or the place from which you look?
+It can. First one changes the loop, piece by piece, into finitely many arcs. For each piece one looks from a point of its own. Then there is a free point for the whole loop.
 :::
 
 ::drills steps-of-the-proof

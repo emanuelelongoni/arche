@@ -104,7 +104,7 @@ Suppose that the cord could be pulled off. Then there would be a homotopy $H$ fr
 The loop $a \, b \, a^{-1} b^{-1}$ can be pulled to a point in the plane without $2$, and in the plane without $-2$, but not in the plane without both. So the group of the plane without two points is not commutative. And this plane is not homeomorphic to any topological group.
 :::
 
-The product $a \, b \, a^{-1} b^{-1}$ is called the *commutator* of $a$ and $b$. It is the neutral element exactly if $ab = ba$. In fact no word in $a$ and $b$ can be pulled to a point, unless it can be cancelled letter by letter: they generate a *free group*. [How many loops does a net of wires have?](/read/dev.top.coverings.graph-free.spider-on-a-cube)
+The product $a \, b \, a^{-1} b^{-1}$ is called the *commutator* of $a$ and $b$. It is the neutral element exactly if $ab = ba$. In fact no word in $a$ and $b$ can be pulled to a point, unless it can be cancelled letter by letter: they generate a *free group*. We do not prove this here. The plane without two points can be pulled to a figure eight, and for such nets the proof is in the next link. [How many loops does a net of wires have?](/read/dev.top.coverings.graph-free.spider-on-a-cube)
 
 *No number of attempts was needed.* One witness is enough, if no deformation can deceive it.
 

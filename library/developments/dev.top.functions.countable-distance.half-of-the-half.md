@@ -79,7 +79,7 @@ There is none. Here one needs uncountably many functions. For any list of functi
 :::
 
 :::recall guess
-This was your guess. Was your reason about one formula, or about all?
+There is no such distance. That one formula fails would not be enough. The proof speaks about all distances at once.
 :::
 
 ## Without compactness

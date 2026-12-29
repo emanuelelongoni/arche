@@ -89,7 +89,7 @@ Let $C$ be a closed subset of $P \times X$, where $X$ is compact. Then the set o
 In words: if the unknown ranges over a compact space, and the condition is closed, a limit of solvable problems is solvable. This is true whatever kind of space the parameters form.
 
 :::recall guess
-The solution $\frac1a$ runs away and leaves every bounded interval. If only the numbers from $-10$ to $10$ are allowed, solutions cannot run away. They pile up somewhere, and there the limit of the problems has a solution.
+The solution $\frac1a$ runs away and leaves every bounded interval. If only the numbers from $-10$ to $10$ are allowed, there is a solution only for $|a| \ge \frac1{10}$. So $a$ cannot tend to $0$ through solvable problems.
 :::
 
 One can read this as a table on the words *for some* and *for all*. Let $X$ be the space of the unknown.

@@ -116,7 +116,7 @@ A loop $\alpha$ at $a$ can be deformed into a loop $\beta$ at $b$ with a moving 
 On the circle the group is commutative, and conjugate elements are equal. So there it made no difference. [In other spaces it does.](/read/dev.top.turns.two-nails.picture-on-two-nails)
 
 :::recall guess
-Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that the ends move? Otherwise one could not always put the deformed loops together.
+Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that the ends move? Otherwise every walk could be pulled in to its beginning, and nothing would be remembered.
 :::
 
 ::drills move-the-base

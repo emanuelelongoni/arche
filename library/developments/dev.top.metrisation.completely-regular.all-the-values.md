@@ -117,7 +117,7 @@ Every continuous map from $X$ to a compact Hausdorff space $K$ extends in exactl
 For the numbers $1, 2, 3, \dots$, each open by itself, $\beta X$ is [the space of all ultrafilters](/read/dev.top.finite.standing-still.every-question-answered). Every other compact Hausdorff space in which $X$ is dense is an image of $\beta X$. In this sense it is the largest. And its points can be found in the ring of the bounded continuous functions on $X$ alone. [How?](/read/dev.top.functions.ring-knows-space.eight-solutions)
 
 :::recall guess
-This was your guess about the changed line. What did you think that the functions would see?
+There is no such function. The changed line has more open sets, but it has the same continuous real functions as the usual line.
 :::
 
 ::drills around-x

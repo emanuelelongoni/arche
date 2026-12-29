@@ -29,6 +29,10 @@ If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. This chan
 
 ## What is the angle along the way?
 
+:::note
+If you have read [why a certain integral takes only whole numbers as values](/read/dev.ana.complex.winding.never-a-half), you have already followed an angle along a wire. New here is the question *how many notes* are enough.
+:::
+
 "From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* It may have gone $240^\circ$ in the time between two notes, or $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
 
 The question who is right has a meaning only if we say what the angle *along the way* is. It should be a continuous function $\tilde\alpha$ of the time with real values, such that at each time $e(\tilde\alpha(s)) = \alpha(s)$. At the end of the voyage we then read off how much it has grown.

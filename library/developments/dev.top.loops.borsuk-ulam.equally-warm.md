@@ -30,7 +30,7 @@ At the little words "this pair". On a circle [there may be many such pairs][^jum
 [^jump]: ![pairs]
   The angle of the circle to the right, the place on it upwards. The line shows where opposite places are equally warm. It bends back, and a pair that follows it to the right must jump.
 
-*Two wishes, one after the other, are not enough.* We must take both at once.
+*Two wishes, one after the other, are not enough.* We must take both at once. (If you have solved [the problem on two places with the same weather](/read/dev.ana.complex.winding.never-a-half), you know the next step. Try to say it before you read on.)
 
 ## A direction for each place
 

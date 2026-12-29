@@ -67,7 +67,7 @@ So there are two proofs that no rule exists. *The first looks at the loops of $w
 :::
 
 :::recall guess
-One cannot. A walk of $z$ around $2$ brings the root back with the other sign, and the formula alone does not show this. The formula names two roots at each place, but it does not say which is which on the way.
+One cannot. If $z$ walks around $2$ and one follows the square root without a jump, it comes back with the other sign. The formula alone does not show this. The formula names two roots at each place, but it does not say which is which on the way.
 :::
 
 :::atom top.sheets.false-alike | Is it true?

@@ -11,7 +11,7 @@ Certificate for the claim `m2` of `dev.ana.line.equivalent-forms.six-promises`, 
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The limit of a rising sequence is its least upper bound `s`: some term is above `s - ε`, and so
+/-- If a rising sequence has a least upper bound `s`, it converges to `s`: some term is above `s - ε`, and so
 are all later ones. -/
 theorem lim_of_isLUB {x : ℕ → K} (hx : Monotone x) {s : K} (hs : IsLUB (Set.range x) s) :
     Lim x s := by

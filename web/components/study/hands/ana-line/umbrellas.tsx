@@ -65,7 +65,7 @@ export default function Umbrellas() {
         <p className="big">{stop === null ? "Everything from 0 to 1 is dry." : `Nobody covers ${dec(stop / N, 2)}.`}</p>
         <p>
           {stop === null
-            ? `The creeping needs ${used.length === 1 ? "only interval" : "the intervals"} ${list(used.map((i) => i + 1))}${spare.length ? `, and not ${list(spare)}` : ""}.`
+            ? `The creeping used ${used.length === 1 ? "only interval" : "the intervals"} ${list(used.map((i) => i + 1))}${spare.length ? ` and left out ${list(spare)}` : ""}.`
             : !all.length
               ? "There is no interval at all."
               : used.length
@@ -73,7 +73,7 @@ export default function Umbrellas() {
                 : "No interval begins to the left of 0 and ends to the right of it. The point 0 has to be covered as well."}
         </p>
         <p>
-          The lengths together are {dec(sum / N, 2)}. {stop === null ? "This is more than 1, as it must be." : sum > N ? "This is more than 1, and still it is not enough." : "This could not be enough, however you push the intervals about."}
+          The lengths together are {dec(sum / N, 2)}. {stop === null ? "This is more than 1, as it must be." : sum > N ? "This is more than 1, and still it is not enough." : "With these lengths they could not be enough, wherever they lay."}
         </p>
       </div>
     </>

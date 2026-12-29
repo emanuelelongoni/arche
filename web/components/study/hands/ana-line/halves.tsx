@@ -2,13 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { Choose } from "../kit";
-import { dec } from "../numbers";
-import { ROWS, nest, selected, type Half } from "./halving-row";
+import { about, dec } from "../numbers";
+import { ROWS, end, nest, selected, type Exact, type Half } from "./halving-row";
 import "./line.css";
 
 const [L, S, MOST] = [30, 900, 7];
 const X = (x: number) => L + x * S;
-const say = (x: number) => (Number.isInteger(x) ? String(x) : dec(x, 3));
+const say = ([p, q]: Exact) => (q === 1 ? String(p) : `${p}/${q}`);
+/** The fraction, and a decimal number that is close to it if the denominator is large. */
+const close = (e: Exact) => say(e) + (e[1] > 9 && about(e[0] / e[1], 3).startsWith("about") ? ` ≈ ${dec(e[0] / e[1], 3)}` : "");
 
 /** The reader halves again and again, and keeps a half with infinitely many terms, or finds out what happens otherwise. */
 export default function Halves() {
@@ -28,6 +30,7 @@ export default function Halves() {
     <>
       <p>Choose a sequence. Then choose halves, one after the other. You may choose badly.</p>
       <Choose names={ROWS.map((r) => r.name)} at={i} on={(k) => (setI(k), setHalves([]))} label="The sequence" />
+      <p>{row.rule} The marks show the first 200 terms.</p>
       <svg viewBox={`0 0 960 ${120 + MOST * 26}`} className="art" role="img" aria-label={`The interval from ${u} to ${v}, after ${halves.length} halvings`}>
         <path className="axis" d={`M${X(0)} 60H${X(1)}`} />
         <path className="term" d={terms.map((x) => `M${X(x).toFixed(1)} 42V60`).join("")} />
@@ -59,19 +62,19 @@ export default function Halves() {
         {dead ? (
           <>
             <p className="big">This half contains only {how(row.count(u, v))}.</p>
-            <p>So the selection comes to an end here. Go one step back. The other half contains infinitely many.</p>
+            <p>So the selection cannot go on for ever here. Go one step back. The other half contains infinitely many.</p>
           </>
         ) : (
           <>
             <p className="big">
-              From {say(u)} to {say(v)} there are infinitely many terms.
+              From {say(end(u))} to {say(end(v))} there are infinitely many terms.
             </p>
             {halves.length < MOST ? (
               <p>
                 {left === Infinity && right === Infinity ? "Both halves of it contain infinitely many. You are free." : `The left half contains ${how(left)}, and the right half ${how(right)}.`}
               </p>
             ) : (
-              <p>The page stops here. You could go on, and one point would lie in all your intervals. {i === 1 ? "For this sequence it is always 0." : "Begin again with other halves, and it may be another one."}</p>
+              <p>The page stops here. If you went on for ever, always with infinitely many terms, just one point would lie in all your intervals. {i === 1 ? "For this sequence it is always 0." : "Begin again with other halves, and it may be another one."}</p>
             )}
           </>
         )}
@@ -81,7 +84,7 @@ export default function Halves() {
               <span key={k}>
                 {k > 0 && ", "}
                 <i>x</i>
-                <sub>{n}</sub> = {say(picked[k])}
+                <sub>{n}</sub> = {close(row.exact(n))}
               </span>
             ))}
             .

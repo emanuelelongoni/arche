@@ -7,7 +7,7 @@ import { offer } from "../../components/study/hands/ana-cont/shop.ts";
 import { arrival, corners, place, posts, whole } from "../../components/study/hands/ana-cont/stories.ts";
 import { FIELDS } from "../../components/study/hands/ana-cont/tolerance.ts";
 import { creep, lengths, type Open } from "../../components/study/hands/ana-line/creep.ts";
-import { ROWS, nest, selected, type Half } from "../../components/study/hands/ana-line/halving-row.ts";
+import { ROWS, end, nest, selected, type Half } from "../../components/study/hands/ana-line/halving-row.ts";
 import { closer, cut, family, grow, off } from "../../components/study/hands/ana-line/paper.ts";
 
 const upTo = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -162,6 +162,16 @@ test("paper: the number changes its sign, cutting ends, and the better fraction 
   }
   assert.deepEqual(closer({ p: 0, q: 1 }), { p: 1, q: 1 });
   assert.equal(off({ p: 297, q: 210 }), 9);
+});
+
+test("halves: the terms are the fractions of the rule, and the ends are exact", () => {
+  for (const n of upTo(1, 500)) {
+    near(ROWS[0].x(n), n % 2 ? 1 / 3 + 1 / (3 * n) : 2 / 3 - 1 / (3 * n));
+    assert.deepEqual(ROWS[1].exact(n), [1, n]);
+    for (const r of ROWS) for (const d of upTo(2, 30)) assert.ok(r.exact(n)[0] % d || r.exact(n)[1] % d);
+  }
+  assert.deepEqual(upTo(1, 6).map((n) => ROWS[3].exact(n)), [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5]]);
+  assert.deepEqual([0, 1, 0.0625, 0.6875].map(end), [[0, 1], [1, 1], [1, 16], [11, 16]]);
 });
 
 test("halves: what is said to be finite is counted, and the selected terms lie where they should", () => {

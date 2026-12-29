@@ -130,7 +130,7 @@ So the first state $(0, 1)$ comes back after $p$ steps, with $1 \le p \le m^2$. 
 :::
 
 :::write shrinking proof | The picture shrinks
-Let $T$ be a map of a finite set $X$ to itself, and let $X_k = T^k(X)$ be the set of all places that can be reached in exactly $k$ steps, with $X_0 = X$. Show that each $X_{k+1}$ is a part of $X_k$. From which $k$ on do these sets not change any more, and what is left?
+Let $T$ be a map of a set $X$ with $N \ge 1$ points to itself, and let $X_k = T^k(X)$ be the set of all places that can be reached in exactly $k$ steps, with $X_0 = X$. Show that each $X_{k+1}$ is a part of $X_k$. From which $k$ on do these sets not change any more, and what is left?
 +++ hint
 A point $y$ in $X_k$ has a past of $k$ steps: $y = T^k(x)$. When is the time $k$ on the cycle of $x$?
 +++

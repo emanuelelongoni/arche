@@ -57,7 +57,7 @@ Both numbers are positive and their product is $2$. So $\sqrt2$ lies between the
 Let $a_0, b_0 > 0$, and let $a_{n+1} = \frac{a_n + b_n}2$ and $b_{n+1} = \frac{2a_nb_n}{a_n + b_n}$. Then $a_nb_n$ does not change, and both sequences converge to $\sqrt{a_0b_0}$. The new difference is at most $\frac{(a_n - b_n)^2}{4\sqrt{a_0b_0}}$.
 :::
 
-The last line says how fast. When the difference is a thousandth, the next one is less than a millionth. Roughly speaking, the number of correct digits at least doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
+The last line says how fast. In our example, when the difference is a thousandth, the next one is less than a millionth. Roughly speaking, the number of correct digits at least doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
 
 ::drills means
 

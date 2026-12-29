@@ -39,6 +39,16 @@ if (process.env.ARCHE_TEST_SQL) neonConfig.fetchEndpoint = process.env.ARCHE_TES
 let asked: NeonQueryFunction<false, false> | null = null;
 export const sql = () => (asked ??= neon(process.env.DATABASE_URL!));
 
+/**
+ * Two statements about deleting an account. A request can have passed the sign-in check before the account went, and another
+ * device is taken for signed in for some minutes after. So whoever adds a row for a reader begins the transaction with
+ * `staying` and adds it only where `exists` holds, and the deletion begins with `leaving`, which waits for them.
+ */
+const about = (reader: string) => `account ${reader}`;
+export const staying = (reader: string) => sql()`select pg_advisory_xact_lock_shared(hashtextextended(${about(reader)}, 0))`;
+export const leaving = (reader: string) => sql()`select pg_advisory_xact_lock(hashtextextended(${about(reader)}, 0))`;
+export const exists = (reader: string) => sql()`exists (select 1 from neon_auth."user" where id::text = ${reader})`;
+
 let tables: Promise<unknown> | null = null;
 /** The tables, made at the first use. `body` is null for a record that was thrown away. */
 export const ready = () =>
@@ -46,6 +56,8 @@ export const ready = () =>
     .transaction([
       sql()`select pg_advisory_xact_lock(7381)`,
       sql()`create table if not exists study_readers (reader text primary key, version bigint not null)`,
+      // Changed only when a copy is brought back: browsers then no longer trust what they remember of the account.
+      sql()`alter table study_readers add column if not exists life bigint not null default 0`,
       sql()`create table if not exists study_papers (
         reader text not null references study_readers on delete cascade, id text not null,
         version bigint not null, body json, size int not null, stored timestamptz not null default now(),
@@ -60,6 +72,14 @@ export const ready = () =>
       sql()`create table if not exists study_handwriting (
         id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), used json)`,
       sql()`create index if not exists study_handwriting_last on study_handwriting (reader, asked)`,
+      // The assistants that a reader let in: lib/account/assistants.ts.
+      sql()`create table if not exists study_assistants (
+        reader text not null, client text not null, name text not null, since timestamptz not null default now(), seen timestamptz,
+        primary key (reader, client))`,
+      // `sender` only counts the reports of one day, and is taken away with the next day's first report.
+      sql()`create table if not exists study_reports (
+        id uuid primary key default gen_random_uuid(), sent timestamptz not null default now(),
+        page text not null, quote text not null, said text not null, sender text, done boolean not null default false)`,
     ])
     .catch((e: unknown) => {
       tables = null;

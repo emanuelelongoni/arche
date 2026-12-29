@@ -25,11 +25,11 @@ references:
 - grp.foundations.subgroups-of-cyclic
 annotations:
   technique_note:
-  - None from the registry. The solution reads the divisors of $30$ off Lagrange's theorem and its corollary,
-    and gives one example for the last part.
+  - None from the registry. The solution reads the divisors of $30$ off Lagrange's theorem and its corollary, and
+    gives one example for the last part.
   related_uses:
-  - Listing the orders that Lagrange's theorem allows and then deciding which occur is the first step
-    of [[grp.classification.order-30]] and of every classification of groups of a given order ([[grp.classification.order-up-to-15]]).
+  - Listing the orders that Lagrange's theorem allows and then deciding which occur is the first step of [[grp.classification.order-30]]
+    and of every classification of groups of a given order ([[grp.classification.order-up-to-15]]).
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -43,3 +43,7 @@ requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: read
   reason: The group with an element of order 15 is Z/30.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.lagrange01
+  scope: The allowed orders, their occurrence in Z/30, no element of order 4, and the element of order 15 in Z/30.

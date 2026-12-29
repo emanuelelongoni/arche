@@ -39,24 +39,20 @@ solves: x.grp.linear.psl-simple.17
 techniques:
 - atom: tech.catch-one-generator-and-conjugate
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.count-fixed-points-mod-p
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.pass-through-a-characteristic-subgroup
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 references:
 - grp.homs.characteristic-in-normal
 - grp.linear.fixed-points-of-mobius-maps
@@ -71,13 +67,18 @@ references:
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
 annotations:
   technique_note:
-  - '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+  - '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]] and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle
+    y \rangle$ of order $3$ acting on $7$ elements.'
   related_uses:
   - '[[grp.zoo.psl2-f7-classes-and-simplicity]] is the proof with all the classes; [[grp.sylow.simple-168-first-facts]]
-    counts elements in any simple group of order $168$ by Sylow''s theorems. A normal subgroup of order
-    $8$ does occur in other groups of order $168$ (for instance in the group of maps $x \mapsto a\sigma(x)
-    + b$ of $\mathbb{F}_8$, with $a \ne 0$ and $\sigma$ a power of the map $x \mapsto x^2$), which is
-    why (d) needs a computation in $G$.'
+    counts elements in any simple group of order $168$ by Sylow''s theorems. A normal subgroup of order $8$ does
+    occur in other groups of order $168$ (for instance in the group of maps $x \mapsto a\sigma(x) + b$ of $\mathbb{F}_8$,
+    with $a \ne 0$ and $\sigma$ a power of the map $x \mapsto x^2$), which is why (d) needs a computation in $G$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl17
+  scope: G, the image of SL_2(F_7) in PGL_2(F_7), has order 168, the elements of order 7 and 3 are those with one
+    and two fixed points (48 and 56, the latter all conjugate), the statements (b), (c), (d) hold, and G is simple.
+    Simplicity is taken from the certified general theorem that PSL_n is simple, not from the elementary route the
+    exercise asks for, so (b), (c), (d) are deduced from it.

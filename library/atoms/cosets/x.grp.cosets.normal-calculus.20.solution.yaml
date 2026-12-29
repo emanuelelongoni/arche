@@ -23,12 +23,12 @@ references:
 - x.grp.cosets.normal-subgroups.18
 annotations:
   technique_note:
-  - None from the registry. The solution sorts the normal subgroups of $D_n$ by the known list, settles
-    all but one case with the theorem on cyclic normal subgroups, and in the last case writes down the
-    failing subgroup $\langle r^4, s \rangle$.
+  - None from the registry. The solution sorts the normal subgroups of $D_n$ by the known list, settles all but
+    one case with the theorem on cyclic normal subgroups, and in the last case writes down the failing subgroup
+    $\langle r^4, s \rangle$.
   related_uses:
-  - Exercise 17(b) passes in the same way between a subgroup and the whole group; [[grp.zoo.dn]] collects
-    the subgroups of $D_n$.
+  - Exercise 17(b) passes in the same way between a subgroup and the whole group; [[grp.zoo.dn]] collects the subgroups
+    of $D_n$.
 requires:
 - atom: x.grp.cosets.normal-subgroups.18.solution
   capability: apply
@@ -36,3 +36,9 @@ requires:
 - atom: grp.cosets.subgroup-of-normal-cyclic
   capability: apply
   reason: A subgroup of the cyclic normal rotation group is normal.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc20
+  scope: For every n at least 3, normality is transitive in Dn exactly when 4 does not divide n. The failure for
+    4 dividing n is derived by mapping Dn onto D4, not by exhibiting <r^4, s>, and the list of normal subgroups
+    of Dn is not stated.

@@ -2,10 +2,10 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { expect, test } from "@playwright/test";
 
-test("anybody's assistant can use the library, and gets no tool about a reader", async ({ baseURL }) => {
+test("anybody's assistant can use the library without an account", async ({ baseURL }) => {
   const client = new Client({ name: "test", version: "0" });
   await client.connect(new StreamableHTTPClientTransport(new URL("/mcp", baseURL)));
-  expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["find", "read", "connections", "answer_key"]);
+  expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["find", "read", "connections", "answer_key", "my_study"]);
   const ask = async (name: string, args: Record<string, unknown>) => ((await client.callTool({ name, arguments: args })).content as { text: string }[])[0].text;
   expect(await ask("find", { query: "Lagrange's theorem" })).toContain("(grp.cosets.lagrange)");
   expect(await ask("read", { id: "dev.grp.actions.burnside.counting-orbits" })).toContain("A grid of marks");

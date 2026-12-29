@@ -19,8 +19,8 @@ source:
 solves: x.grp.cosets.index-two.19
 techniques:
 - atom: tech.combine-all-conjugates
-  citation: '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates,
-    of which there are only two here.'
+  citation: '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates, of which
+    there are only two here.'
 references:
 - grp.cosets.conjugate-subgroup
 - grp.cosets.core
@@ -30,8 +30,8 @@ references:
 - tech.combine-all-conjugates
 annotations:
   technique_note:
-  - '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates, of
-    which there are only two here.'
+  - '[[tech.combine-all-conjugates]]: a subgroup is made normal by intersecting all its conjugates, of which there
+    are only two here.'
   related_uses:
   - The intersection of all conjugates is the core [[grp.cosets.core]]; part (c) is the witness of [[grp.cosets.false-normality-transitive]].
 requires:
@@ -41,3 +41,8 @@ requires:
 - atom: grp.cosets.index-two-contains-squares
   capability: apply
   reason: g^2 lies in H.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex19
+  scope: All three parts, for every group, including in (c) that H is abelian, that N and its conjugate by r are
+    normal in H, that N is not normal in D4 and that its normal core is trivial.

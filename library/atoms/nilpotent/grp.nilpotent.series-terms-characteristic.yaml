@@ -17,3 +17,13 @@ source:
 references:
 - grp.nilpotent.eg-image-of-the-upper-series
 - grp.nilpotent.false-centre-is-fully-invariant
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The theorem follows the terms of this series through homomorphisms.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The theorem follows the terms of this series too.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The conclusion is that the terms are characteristic.

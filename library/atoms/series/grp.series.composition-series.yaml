@@ -30,3 +30,13 @@ relations:
   target: grp.series.subnormal-subgroup
   reason: A composition series is a subnormal series whose factors are simple, so each of its terms is
     a subnormal subgroup.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: A composition series is a subnormal series.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Its factors are simple groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors are quotient groups.

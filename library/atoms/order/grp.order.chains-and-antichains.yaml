@@ -26,3 +26,16 @@ references:
 - grp.order.maximal-and-greatest
 - grp.order.poset
 - grp.order.zorn
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Chains and antichains are subsets of a partially ordered set.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: It gives the extremal elements by which a finite chain is listed.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: In a chain it makes a minimal element the least one.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: A chain from one element to another lies in an interval.

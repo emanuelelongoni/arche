@@ -3,8 +3,8 @@ kind: proof
 cluster: nt-finite-equations
 status: draft
 title: Exchange the two cubes
-gist: The solutions of x³ + y³ = 1 come in pairs, except for those with x = y, and these exist exactly when two is
-  a cube.
+gist: The solutions of x³ + y³ = 1 come in pairs, except for those with x = y, and these exist exactly when two
+  is a cube.
 body: |-
   *The idea*
 
@@ -69,8 +69,13 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.pair-off-with-an-involution
-  citation: The solutions $(x,y)$ and $(y,x)$ are partners. Only the solutions with $x=y$ are left, and they are the
-    cube roots of $2$ turned upside down.
+  citation: The solutions $(x,y)$ and $(y,x)$ are partners. Only the solutions with $x=y$ are left, and they are
+    the cube roots of $2$ turned upside down.
   distance: 1
   span:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/NtFiniteEquationsNumbers1/TwoIsACube.lean
+  declaration: Arche.Lessons.Astra.NtFiniteEquationsNumbers1.TwoIsACube.certificate
+  scope: Gauss's representation criterion and the exact modular root counts at every prime, via the swap involution
+    and the existing solution count. The companion declaration examples checks all eight listed primes.

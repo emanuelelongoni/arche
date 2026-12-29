@@ -15,16 +15,22 @@ source:
 solves: x.grp.foundations.generators-and-totient.09
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through
-    the bijection with $\lbrace 1, \dots, n \rbrace$.'
+  citation: '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through the bijection
+    with $\lbrace 1, \dots, n \rbrace$.'
 references:
 - grp.foundations.pair-residues-by-order-and-fractions-by-denominator
 - grp.foundations.totient-sum
 - tech.count-two-ways
 annotations:
   technique_note:
-  - '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through the bijection
-    with $\lbrace 1, \dots, n \rbrace$.'
+  - '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through the bijection with
+    $\lbrace 1, \dots, n \rbrace$.'
   related_uses:
   - The fraction proof of [[grp.foundations.totient-sum]], which these lines are; the pair [[grp.foundations.pair-residues-by-order-and-fractions-by-denominator]];
     Exercise 14, where the same partition is weighted by $\gcd(k, n)$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_identity_lines
+  scope: For every n at least 1 the content of lines E, C, G, A, D (the set P, the map f, its bijectivity, the identity)
+    and the counterexample k=3, n=12 to line B. The claims that no other order of the lines works and that line
+    F is circular are left out.

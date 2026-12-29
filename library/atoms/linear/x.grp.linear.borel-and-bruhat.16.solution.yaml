@@ -36,9 +36,16 @@ references:
 - grp.linear.false-lu-decomposition
 annotations:
   technique_note:
-  - None from the registry. Part (a) is an induction on $n$ with an explicit block factorisation; (b)
-    uses $U^- \cap B = \lbrace I \rbrace$, as in the uniqueness half of the normal form; (c) applies the
-    product formula.
+  - None from the registry. Part (a) is an induction on $n$ with an explicit block factorisation; (b) uses $U^-
+    \cap B = \lbrace I \rbrace$, as in the uniqueness half of the normal form; (c) applies the product formula.
   related_uses:
-  - '[[grp.linear.bruhat-normal-form]] (the same uniqueness argument); [[grp.linear.false-lu-decomposition]];
-    the product formula in [[grp.cosets.product-formula]].'
+  - '[[grp.linear.bruhat-normal-form]] (the same uniqueness argument); [[grp.linear.false-lu-decomposition]]; the
+    product formula in [[grp.cosets.product-formula]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.luDecomposition
+  scope: Over any field an invertible matrix is lower times upper triangular exactly when all leading principal
+    minors are non-zero, with unique factors when L has unit diagonal; over a finite field the number is q^N0 times
+    the order of B, which is (q-1)^n q^(2 N0), equal to the size of the big cell, and the set is that cell translated
+    by the order-reversing permutation matrix. The count uses unitriangular times upper triangular instead of the
+    product formula, and the remark on corner minors is not formalised.

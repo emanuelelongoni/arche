@@ -81,6 +81,8 @@ test("on narrow screens the controls clear the pencil, the header and the edge, 
   await expect(pencil).toBeVisible();
   for (const width of [320, 360, 375, 381, 390, 412, 460, 480, 570, 571, 720, 768, 860, 999, 1000, 1440]) {
     await page.setViewportSize({ width, height: 812 });
+    // Let the browser lay out this width before scrolling to its new end.
+    await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
     await end(page);
     const bar = (await controls(page).boundingBox())!;
     const pen = (await pencil.boundingBox())!;

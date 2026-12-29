@@ -1,0 +1,138 @@
+owner: nt.modular.chevalley-warning
+piles:
+- name: apply
+  title: Does the theorem apply?
+  show: 2
+  note: '*Two questions.* Is the origin a zero, and do the degrees add up to less than the number of unknowns? Only then does
+    the theorem speak. Without it there may still be another zero.'
+  items:
+  - id: nt.modular.chevalley-warning/surely-another
+    marks:
+      purpose: does-it-apply
+      capability: recognise
+      about:
+      - nt.modular.chevalley-warning
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The largest degree counts.
+    form: choice
+    many: true
+    question: We calculate modulo $5$. For which systems does the theorem show that there is a zero other than the origin?
+    options:
+    - $x^2 + yz = 0$
+    - $x + y + z + w = 0$ and $x^2 + yz = 0$
+    - $x^2 + y^2 + z^2 = 1$
+    - $x^3 + y^3 + z^3 = 0$
+    - $x^2 + yz = 0$ and $x^2 + y^2 = 0$ and $xz = 0$, in the unknowns $x, y, z, u$
+    notes:
+    - ''
+    - ''
+    - The origin is no zero.
+    - Degree three and three unknowns. There is another zero, $(1, -1, 0)$, but the theorem does not show it.
+    - The degrees add up to $6$. (Any $u$ will do, but the theorem does not see it.)
+    answer:
+    - 0
+    - 1
+    explanation: The degrees are $2 < 3$ in the first and $1 + 2 = 3 < 4$ in the second. The others break a condition, and
+      the theorem is silent.
+    lean:
+      scope: To be written.
+      status: open
+  - id: nt.modular.chevalley-warning/enough-buttons
+    marks:
+      purpose: find-the-bound
+      capability: apply
+      about:
+      - nt.modular.chevalley-warning
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The bound is the number of dials times the number of positions.
+    form: numbers
+    question: Each button turns each dial by a fixed number of steps. What is the smallest number of buttons with which one
+      can surely press at least one and leave all dials as they are?
+    rows:
+    - $4$ dials with $2$ positions
+    - $2$ dials with $5$ positions
+    - $3$ dials with $7$ positions
+    answer:
+    - 5
+    - 9
+    - 19
+    explanation: For $m$ dials with $p$ positions the bound is $m(p-1) + 1$. With $m(p-1)$ buttons take $p - 1$ buttons for
+      each dial that turn it by one step.
+    lean:
+      scope: To be written.
+      status: open
+- name: which-proof
+  title: What does each proof give?
+  show: 1
+  note: '*Look at the last line.* The first proof ends with a number, the second with a contradiction.'
+  items:
+  - id: nt.modular.chevalley-warning/only-from-adding
+    marks:
+      purpose: compare-proofs
+      capability: explain
+      about:
+      - nt.modular.chevalley-warning
+      - nt.modular.chevalley-warning.comparison
+      needs: []
+      world: Z/n
+      load: 3
+      belief: Both proofs show the same.
+    form: choice
+    question: Which of these does the first proof show as it stands, and the second does not?
+    options:
+    - There are at least $p$ common zeros.
+    - There is a common zero besides the origin.
+    - One finds the other zero by adding.
+    - Two polynomials with exponents below $q$ and the same values are equal.
+    notes:
+    - ''
+    - Both show it.
+    - Neither proof finds a zero.
+    - This is what the second proof uses.
+    answer: 0
+    explanation: The first proof counts modulo $p$, so it gives $p$ zeros at once. The second supposes that the origin is
+      alone and finds a contradiction. That gives one more zero.
+    lean:
+      scope: To be written.
+      status: open
+- name: words
+  title: Exactly at the edge
+  show: 1
+  note: '*Look for a product.* If the polynomial has a factor of degree one, it is $0$ on a whole line.'
+  items:
+  - id: nt.modular.chevalley-warning/only-the-origin
+    marks:
+      purpose: condition-is-needed
+      capability: recognise
+      about:
+      - nt.modular.chevalley-warning
+      - nt.modular.false-chevalley-equal-degrees
+      needs: []
+      world: Z/n
+      load: 3
+      belief: With as many unknowns as the degree the origin is always alone.
+    form: choice
+    many: true
+    question: We calculate modulo $3$, with two unknowns. Which polynomials are $0$ only at the origin?
+    options:
+    - $x^2 + y^2$
+    - $x^2 + 2y^2$
+    - $x^2 + xy + 2y^2$
+    - $x^2 + xy$
+    notes:
+    - ''
+    - Try $(1, 1)$.
+    - ''
+    - It is $x(x + y)$, so take $(0, 1)$.
+    answer:
+    - 0
+    - 2
+    explanation: Try $y = 1$, and $y = 0$ with $x = 1$. The other zeros are multiples of these. $x^2 + 1$ is $1, 2, 2$ for
+      $x = 0, 1, 2$, and $x^2 + x + 2$ is $2, 1, 2$.
+    lean:
+      scope: To be written.
+      status: open

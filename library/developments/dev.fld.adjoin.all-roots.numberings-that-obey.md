@@ -51,7 +51,7 @@ A root of a polynomial of degree $n$ costs $n$ if the polynomial is *irreducible
 
 So the calculation gives an upper bound: [all roots together cost at most $n!$][^bound]. For equality one would have to be lucky at every step.
 
-[^bound]: For a field $L$ generated over $K$ by all roots of $f$ one even knows that $[L:K]$ divides $n!$. [How large can it be?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
+[^bound]: For a field $L$ generated over $K$ by all roots of $f$ one even knows that $[L:K]$ divides $n!$. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
 But let us not throw the calculation away so soon. It is so simple that it should be right *about something*. What goes wrong is that a field tells us more than we have asked for. In the field of the first example $x_2=x_1^2-2$ is true for a certain numbering of the roots. We did not demand this. It just happens, because we insisted on having a field.
 
@@ -95,7 +95,7 @@ Let $f$ be a monic polynomial of degree $n\ge1$ over a commutative ring $K\ne0$,
 (b) The $n!$ products $x_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}$ with $0\le k_i\le n-i$ are a basis of $A$ over $K$.
 :::
 
-[^lists]: A map out of the ring of polynomials is a free choice of the images $s_i$ of the letters. It survives the division exactly if the imposed equations are true for the $s_i$. [Which maps leave a quotient?](/read/dev.ring.quotient.kill.maps-out)
+[^lists]: A map out of the ring of polynomials is a free choice of the images $s_i$ of the letters. It survives the division exactly if the imposed equations are true for the $s_i$. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 So $A$ knows all ways to have the roots of $f$ in a list. It is, in this sense, the most general place for the roots. In particular $A\ne0$.
 

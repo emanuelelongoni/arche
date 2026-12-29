@@ -33,7 +33,7 @@ Is there an irreducible polynomial of degree $6$, over any field, with exactly *
 
 A root $a$ of $f$ is repeated exactly if it is also a root of the derivative $f'$. If $f$ is irreducible, there is only one way for this to happen: [the derivative is $0$ as a polynomial][^derivative]. In characteristic $0$ this is impossible. In characteristic $p$ it says that every exponent in $f$ is a multiple of $p$. So $f(X)=g(X^p)$ with a smaller polynomial $g$.
 
-[^derivative]: $f'$ has a smaller degree than $f$. If it is not $0$, the irreducible $f$ does not divide it, and the two have no common root. [When do roots coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
+[^derivative]: $f'$ has a smaller degree than $f$. If it is not $0$, the irreducible $f$ does not divide it, and the two have no common root. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
 A polynomial all of whose roots are simple, in every larger field, is called *separable*.
 
@@ -65,7 +65,7 @@ That is the whole proof. *All roots of an irreducible polynomial are repeated eq
 
 The argument is worth remembering. The multiplicity is a number that belongs to each root. The symmetries do not change it. And the symmetries lead from every root to every other one. [Such a number must be constant][^orbit].
 
-[^orbit]: The same thought counts things in orbits. [How do you count orbits when the stabilisers differ?](/read/dev.grp.actions.burnside.counting-orbits)
+[^orbit]: The same thought counts things in orbits. [How do you count orbits of different sizes?](/read/dev.grp.actions.burnside.counting-orbits)
 
 So a polynomial of degree $6$ with $m$ different roots satisfies $6=m\cdot e$. The numbers five and four are excluded: they do not divide $6$. But what about a single root, repeated six times?
 

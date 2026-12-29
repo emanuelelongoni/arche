@@ -91,14 +91,14 @@ Nothing is assumed about the field $L$. And no roots and no polynomials occur. T
 
 One half is known: a finite extension has at most as many automorphisms over $K$ [as its degree][^bound]. So $[L:K]\ge|G|$, if the degree is finite. The new half is that the degree is not *larger* than $|G|$. For this one has an idea at once.
 
-[^bound]: [When does an extension have as many symmetries as its degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
+[^bound]: [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
 
 Let $a\in L$. The images $\sigma(a)$ with $\sigma\in G$ are at most $|G|$ elements. Let $f$ be the polynomial that has the different ones among them as simple roots. The group only exchanges the roots, so it fixes the coefficients. So $f$ has coefficients in $K$ and the root $a$. Therefore each $a\in L$ has at most the degree $|G|$ over $K$.
 
 :::pause no
 "Each element has at most the degree $n$. So the extension has at most the degree $n$." Is this step allowed?
 +++
-No. Over the rational functions in two variables modulo $p$ adjoin a $p$th root of each variable. Then each element has at most the degree $p$, but the extension has the degree $p^2$. [When is one element enough?](/read/dev.fld.galois.primitive.three-digits)
+No. Over the rational functions in two variables modulo $p$ adjoin a $p$th root of each variable. Then each element has at most the degree $p$, but the extension has the degree $p^2$. [When is one element enough to generate an extension?](/read/dev.fld.galois.primitive.three-digits)
 :::
 
 In our case the step can be repaired: the polynomial $f$ has simple roots only, so all elements are separable, and then one element generates every finite part of $L$. But there is a direct way, and it explains more.

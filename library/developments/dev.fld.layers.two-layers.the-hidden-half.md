@@ -32,7 +32,7 @@ Which element of $K(a)$ is a new square root of an element of $K$? Try $a$, $a^2
 
 Let us first collect what the embeddings do see. Let $L$ be a finite extension of a field $K$ of characteristic $p$. The elements of $L$ that are *separable* over $K$, so those whose minimal polynomial has only simple roots, form [a field][^field] $S$. This field is seen completely: a separable extension has as many embeddings as its degree.
 
-[^field]: If $a$ and $b$ are separable, then so is every element of $K(a,b)$. [When do roots coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
+[^field]: If $a$ and $b$ are separable, then so is every element of $K(a,b)$. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
 And the rest? Let $a$ be any element of $L$, with the minimal polynomial $f$. We know that $f(X)=g(X^q)$, where $q$ is a power of $p$ and $g$ is irreducible with [simple roots only][^multiplicity]. So $a^q$ is a root of $g$.
 

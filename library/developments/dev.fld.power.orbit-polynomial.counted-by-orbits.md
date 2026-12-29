@@ -31,7 +31,7 @@ There are $2^{20}$, about a million, polynomials of degree $20$ modulo $2$. What
 
 Take a [field $K$ with $64$ elements][^exists]. Its elements are the roots of $X^{64}-X$. So the factors of this polynomial must have something to do with the elements of $K$. Which element belongs to which factor?
 
-[^exists]: There is one, and up to isomorphism only one. [Is there a field with $8$ elements?](/read/dev.fld.power.one-field.eight-elements)
+[^exists]: There is one, and up to isomorphism only one. [Is there a field with $8$ elements, and is there only one?](/read/dev.fld.power.one-field.eight-elements)
 
 Let $x\in K$ and let $f$ be a polynomial over $\mathbb{F}_2$ with $f(x)=0$. Squaring is a [symmetry of $K$][^symmetry]: it respects sums and products and leaves $0$ and $1$ in their place. So it does not touch the coefficients of $f$. If one squares the whole equation $f(x)=0$, one gets $f(x^2)=0$.
 

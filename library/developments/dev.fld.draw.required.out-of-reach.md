@@ -36,7 +36,7 @@ $$0,\quad\tfrac14,\quad\tfrac5{16},\quad\tfrac{21}{64},\quad\dots$$
 
 [They come closer and closer to $\frac13$][^third] and never arrive.
 
-[^third]: If $e_n=\frac13-\varepsilon$, then $e_{n+1}=\frac14\left(\frac43-\varepsilon\right)=\frac13-\frac\varepsilon4$. The error becomes four times smaller in each round. [Why has a contraction a fixed point?](/read/dev.ana.contract.banach.repeating-a-step)
+[^third]: If $e_n=\frac13-\varepsilon$, then $e_{n+1}=\frac14\left(\frac43-\varepsilon\right)=\frac13-\frac\varepsilon4$. The error becomes four times smaller in each round. [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step)
 
 :::pause no
 "So $\frac13$ cannot be drawn either." Is this right?

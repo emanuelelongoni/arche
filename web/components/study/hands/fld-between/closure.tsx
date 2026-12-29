@@ -30,7 +30,7 @@ export default function Closure() {
         <p>
           {n
             ? <>It fixes the rational functions of {fixed}. The field ℚ(<i>x</i>) has the degree {n} over them. No other substitution fixes them all.</>
-            : <>A function that does not change under {name} would have infinitely many zeros or poles, or it is constant. So only the constants are fixed, and every substitution fixes the constants.</>}
+            : <>A function that does not change under {name} takes one value at infinitely many numbers, so it is constant. So only the constants are fixed, and every substitution fixes the constants.</>}
         </p>
       </div>
     </>

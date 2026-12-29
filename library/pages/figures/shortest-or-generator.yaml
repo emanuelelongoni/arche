@@ -1,0 +1,35 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that the degree over the fixed field is at most the order of the group. The left one lets the group act on a shortest solution of linear equations. The right one uses that every element has a bounded degree and that one element generates every finite part.
+caption: 'The left way needs only linear equations. The right way needs that the extension is separable, and the group gives this: the images of an element are the simple roots of its polynomial.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 504}
+rooms:
+  goal:
+    text: 'The degree is at most<br>the order of the group'
+    wide: [50, 62, 46, 90]
+    narrow: [50, 62, 84, 96]
+    tone: goal
+  shortest:
+    text: '**Shortest solution**<br>the group cannot<br>change it, so it<br>lies in $K$'
+    wide: [25, 244, 42, 140]
+    narrow: [24, 276, 46, 176]
+  generator:
+    text: '**One generator**<br>an element of the<br>largest degree<br>generates all'
+    wide: [76, 244, 42, 140]
+    narrow: [76, 276, 46, 176]
+  equations:
+    text: '$n$ equations with $n+1$<br>unknowns have a<br>solution other than $0$'
+    wide: [25, 468, 42, 110]
+    narrow: [24, 582, 46, 126]
+    tone: ground
+  images:
+    text: 'The images of an element<br>are the simple roots of<br>a polynomial over $K$'
+    wide: [76, 468, 42, 110]
+    narrow: [76, 582, 46, 126]
+    tone: ground
+struts:
+  - [shortest, goal, 14, -20]
+  - [generator, goal, 14, 20]
+  - [equations, shortest, 14, 0]
+  - [images, generator, 14, 0]

@@ -6,6 +6,8 @@ import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, carried, fieldOf, images as moved, j, move as shift, no, order, plus, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
@@ -217,4 +219,59 @@ test("layers: generators of a field with two cube roots and i", () => {
   assert.deepEqual(at("b", "bc", "c + i"), { n: 2, i: true, degree: 18, few: ["b + i", "bc"] });
   assert.equal(at("b", "b + i").n, 1);
   assert.deepEqual(at().few, []);
+});
+
+test("six functions: the sum and the product are constant, and j is shared", () => {
+  for (const start of [q(3, 1), q(5, 1), q(2, 1), q(-7, 4)]) {
+    const all = six(start);
+    assert.deepEqual(all.reduce(plus, [0, 1]), [3, 1]);
+    assert.deepEqual(all.reduce(product, [1, 1]), [1, 1]);
+    const squares = value(all.reduce((s, x) => plus(s, product(x, x)), [0, 1] as [number, number]));
+    for (const x of all) assert.ok(Math.abs(2 * j(value(x)) - 3 - squares) < 1e-6);
+  }
+});
+
+test("ten fields: symmetries form a group, fields match subgroups, and copies match conjugates", () => {
+  const z: Num = [[1, 2], [3, -1], [0, 5], [2, 2]];
+  for (const s of SYMMETRIES) {
+    assert.equal(no(after(s, undo(s))), 0);
+    for (const t of SYMMETRIES) assert.ok(same(shift(after(s, t), z), shift(s, shift(t, z))));
+  }
+  const subgroups = new Set<string>();
+  for (let k = 1; k < 256; k += 2) {
+    const h = SYMMETRIES.filter((s) => (k >> no(s)) & 1);
+    if (h.every((s) => h.every((t) => (k >> no(after(s, t))) & 1))) subgroups.add(h.map(no).join());
+  }
+  assert.equal(subgroups.size, 10);
+  assert.deepEqual([...subgroups].sort(), TEN.map((f) => f.group.join()).sort());
+  assert.equal(LINES.length, 15);
+  const q1 = SYMMETRIES[1];
+  assert.deepEqual([1, 2, 3, 4, 5].map((f) => carried(q1, f)), [2, 1, 3, 5, 4]);
+  assert.equal(fieldOf([0, 1, 2, 3]), 7);
+});
+
+test("corners: two images exactly for the squares, and the sums are the two roots", () => {
+  assert.equal(moved(7, [1, 2, 4]).length, 2);
+  assert.equal(moved(7, [1, 2, 3]).length, 6);
+  const [x, y] = cornerSum(7, [1, 2, 4]);
+  assert.ok(Math.abs(x + 0.5) < 1e-9 && Math.abs(y - Math.sqrt(7) / 2) < 1e-9);
+});
+
+test("substitutions: the order, and the start comes back", () => {
+  assert.deepEqual(SUBSTITUTIONS.map((s) => order(s.m)), [0, 2, 2, 3, 4, 0]);
+  for (const s of SUBSTITUTIONS) {
+    let v = q(5, 1);
+    for (let k = 0; k < order(s.m); k++) v = apply(s.m, v);
+    assert.deepEqual(v, [5, 1]);
+  }
+});
+
+test("lines of derivations: D(c) in characteristic 2", () => {
+  const D = (c: Mono[]) => own(total(c)).map((m) => m.join(" "));
+  assert.deepEqual(D([[1, 0]]), ["0 0"]);
+  assert.deepEqual(D([[0, 1]]), ["0 1"]);
+  assert.deepEqual(D([[-1, 1]]), []);
+  assert.deepEqual(D([[2, 0]]), []);
+  assert.deepEqual(D([[0, 0], [0, 0]]), []);
+  assert.equal(DIRECTIONS.length, 6);
 });

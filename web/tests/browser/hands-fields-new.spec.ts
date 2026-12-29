@@ -94,3 +94,18 @@ test("separable: one polynomial in several characteristics, and generators that 
   await page.getByRole("button", { name: "c + i" }).click();
   await expect(page.getByText("3 chosen, 2 necessary.")).toBeVisible();
 });
+
+test("galois: the ten fields answer to a number and to a symmetry, and an order is refused", async ({ page }) => {
+  await open(page, "/read/dev.fld.galois.correspondence.two-missing-fields");
+  const terms = page.getByRole("group", { name: "The terms of the number" });
+  await expect(page.getByText("c + ic has 4 different images, so its degree is 4.")).toBeVisible();
+  await terms.getByRole("button", { name: "i", exact: true }).click();
+  await expect(page.getByText("Only the identity fixes it, and it generates the whole field.")).toBeVisible();
+  await open(page, "/read/dev.fld.between.middle-symmetries.twins");
+  await page.getByRole("button", { name: "The field √2, i" }).press("Enter");
+  await expect(page.getByText("ℚ(√2, i) is carried to itself.")).toBeVisible();
+  await open(page, "/read/dev.fld.between.one-square-root.three-corners");
+  await expect(page.getByText("The sum has 2 different images, so the degree 2.")).toBeVisible();
+  await page.getByRole("button", { name: "Corner 4" }).click();
+  await expect(page.getByText("The sum has 6 different images, so the degree 6.")).toBeVisible();
+});

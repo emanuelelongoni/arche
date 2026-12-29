@@ -67,7 +67,7 @@ They are the same classes. An eighth power is a fourth power anyway. Conversely 
 A question about the *existence* of a root becomes a computation with $c$ alone. This helps in three ways.
 
 - *To say no.* One power that is not $1$ shows that no $x$ will do.
-- *To forbid an equation.* If $p - 1$ is a small multiple of $n$, there are few $n$-th powers modulo $p$, and an equation between them soon has no solution.
+- *To forbid an equation.* If $p - 1$ is a small multiple of $n$, there are few $n$-th powers modulo $p$, and an equation between them may then have no solution.
 - *To find the root, if $d = 1$.* Then there are $u \ge 1$ and $v \ge 0$ with $nu = 1 + (p-1)v$, and $x = c^u$ has $x^n = c \cdot c^{(p-1)v} = c$. So the only root is itself a power of $c$.
 
 ::drills undo

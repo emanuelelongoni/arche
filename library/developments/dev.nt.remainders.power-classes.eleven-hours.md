@@ -157,7 +157,7 @@ Let $n \ge 2$, and let $q = 2n + 1$ be a prime. If $x, y, z$ are integers with $
 
 This does not decide whether there are solutions with $x, y, z \ne 0$. It says something about every solution, before one is known. [A modulus can know something without forbidding anything.][^fermat]
 
-[^fermat]: *It cannot go on for ever.* One would like infinitely many primes that divide one of the three numbers. Then some number would be $0$. But for each exponent [only finitely many primes](/atom/comb.ramsey.fermat) have this property. For $n = 5$ the ones below $500$ are $2, 11, 41, 71$ and $101$.
+[^fermat]: *It cannot go on for ever.* One would like infinitely many primes $p$ whose remainders alone show that $p$ divides one of the three numbers. Then some number would be $0$. But for each exponent there are [only finitely many such primes](/atom/comb.ramsey.fermat). For $n = 5$ the ones below $500$ are $2, 11, 41, 71$ and $101$.
 
 ::drills signs
 

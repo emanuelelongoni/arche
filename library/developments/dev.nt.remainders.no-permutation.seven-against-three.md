@@ -54,7 +54,7 @@ This is the whole trick. *If a symmetry multiplies a sum by a number other than 
 
 When is there no such $c$? A class that generates all others, such as $3$ modulo $7$, has $c^k = 1$ only if $6$ divides $k$. Then every term is $1$, and the sum is $6 \equiv -1$. With $p$ in the place of $7$ nothing changes, and [not even with a field][^field] with $q$ elements.
 
-[^field]: *Finite fields.* Every finite field has $q = p^r$ elements with a prime $p$, and $c^{q-1} = 1$ for all $c \ne 0$. For $0 < r < q - 1$ not all $c \ne 0$ satisfy $c^r = 1$, since [a polynomial of degree $r$ has at most $r$ roots](/read/dev.ring.free.values.do-values-decide). Whoever has only met the fields $\mathbb{Z}/p$ may read $p$ for $q$ everywhere.
+[^field]: *Finite fields.* Every finite field has $q = p^r$ elements, where $p$ is a prime, and $c^{q-1} = 1$ for all $c \ne 0$. If $q - 1$ does not divide $k$, let $s$ be the remainder of $k$ on division by $q - 1$. Then $c^k = c^s$ for $c \ne 0$, and not all of these can be $1$, since [a polynomial of degree $s$ has at most $s$ roots](/read/dev.ring.free.values.do-values-decide). Whoever has only met the fields $\mathbb{Z}/p$ may read $p$ for $q$ everywhere.
 
 :::atom nt.modular.power-sum | The sum of all $k$-th powers
 Let $F$ be a field with $q$ elements, and let $k \ge 0$. Put $0^0 = 1$. Then the sum of $x^k$ over all $x$ in $F$ is $-1$ if $k \ge 1$ and $q - 1$ divides $k$. Otherwise it is $0$.
@@ -102,7 +102,7 @@ Let $F$ be a field with $q$ elements, and let $f$ be a polynomial over $F$ of de
 
 In general one takes the power $f^m$ with $m = \frac{q-1}d$. Its values add up to $-a^m \ne 0$. And because $d \ge 2$, the exponent $m$ is at least $1$ and smaller than $q - 1$, so for a shuffle the sum would be $0$. For $d = 1$ this last step fails, and it must: $x + 1$ is a shuffle.
 
-If $d$ does not divide $q - 1$, both things happen. Modulo $7$ the polynomial $x^4 + 3x$ [takes every value once][^four], and $x^4$ does not.
+If $d$ does not divide $q - 1$, the theorem is silent, and one has to look. Modulo $7$ the polynomial $x^4 + 3x$ [takes every value once][^four], and $x^4$ does not.
 
 [^four]: ![four]
   $x \mapsto x^4 + 3x$ modulo $7$. The values are $0, 4, 1, 6, 2, 3, 5$, and every point of the lower row is reached.

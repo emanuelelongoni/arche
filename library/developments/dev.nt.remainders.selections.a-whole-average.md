@@ -40,7 +40,7 @@ Among $n \ge 1$ integers $a_1, \dots, a_n$ there are neighbours $a_{i+1}, \dots,
 [^walk]: ![walk]
   The sums of $4, 4, 3, 1, 2$ on a clock with $5$ hours. The walk comes back to the class $4$, and what lies between the two visits, $4 + 3 + 1 + 2 = 10$, has a sum divisible by $5$.
 
-This is nice, and only $n$ integers were needed. But the block can have any length. We want *exactly* $n$ terms, and a second condition is one that partial sums cannot hold. *Two conditions ask for two equations.*
+This is nice, and only $n$ integers were needed. But the block can have any length. We want *exactly* $n$ terms, and partial sums control only the sum, not the number of terms. *We need a method that takes two conditions at once.*
 
 ## A switch
 
@@ -155,7 +155,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Each condition costs one equation, and each equation costs its degree in unknowns.
 - From primes one comes to products by making groups, and by treating each group as one number.
 - An existence proof and a procedure are different things, and it is worth having both.
-- A set of classes modulo a prime grows if one adds a shifted copy, unless it is empty or already everything.
+- A set of classes modulo a prime grows if one adds a copy shifted by some $d \ne 0$, unless it is empty or already everything.
 :::
 
 ## Problems

@@ -140,7 +140,7 @@ What about the groups of seven? For some equations one can find them. [The map][
 
 $$(x, y, z) \mapsto (x + y,\; y,\; z - 2x - y)$$
 
-does not change $x^2 + yz$. But most equations of small degree have no symmetry of this kind, and the theorem holds for them just the same. The proof never saw a group. It saw only that the degree is small.
+does not change $x^2 + yz$. But for an equation of small degree in general nobody hands us such a map, and the theorem holds all the same. The proof never saw a group. It saw only that the degree is small.
 
 [^shear]: $(x + y)^2 + y(z - 2x - y) = x^2 + yz$. If $y \ne 0$, the first coordinate runs through all classes when the map is repeated. So these zeros go in rounds of $p$. The zeros with $y = 0$ have $x = 0$, and there are $p$ of them.
 
@@ -183,7 +183,7 @@ Let there be $v$ towns and $e > 2v$ roads. Give each road $r$ an unknown $x_r$ m
 
 $$\sum x_r^2 = 0 ,$$
 
-where the sum is over the roads that end there. These are $v$ equations of degree at most two without constant term, and the degrees add up to at most $2v < e$. So there is a common solution that is not $0$ everywhere. Keep the roads with $x_r \ne 0$ open, and close the others. At least one road stays open. As $x_r^2 = 1$ for the open roads, the equation of a town says that the number of its open roads is a multiple of $3$. It is at most $5$, so it is $0$ or $3$.
+where the sum is over the roads that end there. These are $v$ equations of degree at most two without constant term, and the degrees add up to at most $2v < e$. So there is a common solution that is not $0$ everywhere. Keep the roads with $x_r \ne 0$ open, and close the others. At least one road stays open. As $x_r^2 = 1$ for the open roads, the equation of a town says that the number of its open roads is a multiple of $3$. It is at most $5$, so it is $0$ or $3$. And some road is closed. For if all were open, each town would have at most three roads. Each road ends at two towns, so $2e \le 3v$, against $e > 2v$.
 :::
 
 :::write cone-and-shifts proof | How far from $p^2$?

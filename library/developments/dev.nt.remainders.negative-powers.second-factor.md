@@ -76,7 +76,7 @@ Here the factor $p$ comes with a companion, the exponent $k$. Divide by $j^k(p-j
 
 $$\frac1{j^k} + \frac1{(p-j)^k} \equiv -\frac{kp}{j^{k+1}} \pmod{p^2} .$$
 
-So twice the sum is $-kp$ times the sum of all $\frac1{j^{k+1}}$. A second factor $p$ can come from two sides: from $k$, or from the sum, and the sum is $0$ modulo $p$ unless $p - 1$ divides $k + 1$.
+So modulo $p^2$ twice the sum is $-kp$ times the sum of all $\frac1{j^{k+1}}$. A second factor $p$ can come from two sides: from $k$, or from the sum, and the sum is $0$ modulo $p$ unless $p - 1$ divides $k + 1$.
 
 :::atom nt.remainders.negative-powers | When there is a second factor $p$
 Let $p$ be an odd prime and let $k \ge 1$ be odd. Then $p$ divides the numerator of
@@ -125,11 +125,11 @@ From the third term on everything is divisible by $p^3$. As $c_2$ is divisible b
 
 $$c_1 = -(p-1)! \left( 1 + \frac12 + \cdots + \frac1{p-1} \right) .$$
 
-So $p^2$ divides the numerator of the sum. The second proof uses no fractions. [What do the two have in common?][^common]
+So $p^2$ divides the numerator of the sum. The second proof never calculates with a fraction modulo $p$. [What do the two have in common?][^common]
 
 ::proofs two-factors
 
-[^common]: *The same fact in two dresses.* That the sum of all squares is $0$, and that $c_2$ is divisible by $p$, both say that a symmetric expression in $1, \dots, p - 1$ of degree smaller than $p - 1$ is $0$ modulo $p$. For $p = 3$ the coefficient $c_2 = 1$ is the first one, and it is not divisible by $3$.
+[^common]: *The same fact in two dresses.* That the sum of all squares is $0$, and that $c_2$ is divisible by $p$, both say that a symmetric expression in $1, \dots, p - 1$, with all terms of one positive degree smaller than $p - 1$, is $0$ modulo $p$. For $p = 3$ the coefficient $c_2 = 1$ is the leading one, and it is not divisible by $3$.
 
 We go one step further and look at the point $-p$. There
 

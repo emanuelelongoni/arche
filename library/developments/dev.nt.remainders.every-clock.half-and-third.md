@@ -46,7 +46,7 @@ We used that each prime number spares at least one of the two denominators. The 
 Let $f$ be a polynomial in one variable with integer coefficients. If for every $m \ge 1$ there is an integer $x$ with $f(x) \equiv 0 \pmod m$, then there is an integer $x$ with $f(x) = 0$.
 :::
 
-This is false. The solution $x$ depends on $m$, and for different $m$ it stands for different fractions. In the next picture you can take other denominators.
+This is false. The solution $x$ depends on $m$, and for some $m$ it plays the part of $\frac12$, for others that of $\frac13$, and for others a mixture of both. In the next picture you can take other denominators.
 
 ::live nt-remainders/two-fractions
 

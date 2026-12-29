@@ -25,11 +25,11 @@ Where does $2730$ come from? It is $2 \cdot 3 \cdot 5 \cdot 7 \cdot 13$.
 
 ## Euler asks for too much
 
-We know a theorem about powers that come back. By [Euler's theorem](/read/dev.grp.cosets.fermat-euler.what-powers-do) $a^{\varphi(m)} \equiv 1 \pmod m$ if $a$ and $m$ are coprime. So $a^n \equiv a$ if $n - 1$ is a multiple of $\varphi(m)$. That would explain everything, if $12$ were a multiple of $\varphi(2730)$. But
+We know a theorem about powers that come back. By [Euler's theorem](/read/dev.grp.cosets.fermat-euler.what-powers-do) $a^{\varphi(m)} \equiv 1 \pmod m$ if $a$ and $m$ are coprime. For such $a$ we have $a^n \equiv a$ if $n - 1$ is a multiple of $\varphi(m)$. That would explain at least the numbers $a$ that are coprime to $2730$, if $12$ were a multiple of $\varphi(2730)$. But
 
 $$\varphi(2730) = 1 \cdot 2 \cdot 4 \cdot 6 \cdot 12 = 576 .$$
 
-So Euler's exponent works, but here it is far from the smallest. Where do we lose so much? A number is divisible by $2730$ exactly if it is divisible by $2$, by $3$, by $5$, by $7$ and by $13$. We may ask one prime after the other.
+For the coprime $a$ Euler's exponent $576$ works, but it is far from the smallest. Where do we lose so much? A number is divisible by $2730$ exactly if it is divisible by $2$, by $3$, by $5$, by $7$ and by $13$. We may ask one prime after the other.
 
 - $5$ divides $a^{13} - a$. For if $5$ does not divide $a$, then $a^4 \equiv 1$ by Fermat's theorem, and $a^{12} = (a^4)^3 \equiv 1$. And if $5$ divides $a$, it divides both $a^{13}$ and $a$.
 - $7$ does. Here $a^6 \equiv 1$, and $12 = 6 \cdot 2$.
@@ -94,7 +94,7 @@ If $n$ is even, $n - 1$ is odd. So $p - 1$ is odd, and $p = 2$. For $n = 5$ we h
 
 ::drills exponents
 
-It is worth looking back at what each modulus did. A square factor destroys everything, whatever the exponent is. [The size of $n$ does not matter either][^bern]: what matters is how many divisors $n - 1$ has.
+It is worth looking back at what each modulus did. A square factor destroys everything, whatever the exponent is. [The size of $n$ does not matter either][^bern]: what matters is which divisors $n - 1$ has. A divisor counts if the number one larger is a prime.
 
 [^bern]: *The same product elsewhere.* In the formulas for the sums $1^k + 2^k + \cdots + N^k$ the Bernoulli numbers appear, and $B_{12} = -\frac{691}{2730}$. That this denominator is $G_{13}$ is [no accident](/atom/nt.padic-analysis.von-staudt). Karl von Staudt and Thomas Clausen found this in 1840, independently of each other.
 

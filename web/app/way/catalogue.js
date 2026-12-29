@@ -2,7 +2,7 @@
 import { plan } from "../../lib/inquiries";
 import { courses } from "../../lib/placed";
 import { familyIds, home, incoming, loadAtom, ROOT } from "../../lib/repo";
-import { familyTitle } from "../../lib/subjects";
+import { familyTitle, subjectOf } from "../../lib/subjects";
 import { plainTitle, plainText, inline } from "../../lib/render";
 import fields from "./themes.json";
 import { plant } from "./grove.js";
@@ -100,13 +100,42 @@ export function catalogue() {
     const list = names.flatMap((name) => file(name, t));
     if (list.length) themes.push([t, h, list]);
   }
-  for (const name of catalog.keys())
-    if (!byFamily.has(name)) {
-      const id = catalog.get(name)[0];
-      const similar = families.find(([, t, n]) => t >= 0 && catalog.get(n)[0].split(".")[0] === id.split(".")[0]);
-      const t = similar?.[1] ?? -1;
-      themes.push([t, "Further themes", file(name, t)]);
+  // Catalogue families can arrive before a chapter is written. Use the subject
+  // of the cluster, not the first family that happens to share a prefix.
+  const subjectsByKey = {
+    grp: "groups",
+    ring: "rings",
+    mod: "rings",
+    fld: "fields",
+    lin: "linear",
+    nt: "numbers",
+    comb: "combinatorics",
+    ana: "analysis",
+    prob: "probability",
+    geo: "geometry",
+    top: "topology",
+    phys: "physics",
+    alg: "algebra",
+    cat: "categories",
+    logic: "logic",
+    set: "logic",
+    chem: "chemistry",
+  };
+  const further = new Map();
+  for (const name of catalog.keys()) {
+    if (byFamily.has(name)) continue;
+    if (name === "techniques") {
+      file(name, -1);
+      continue;
     }
+    const key = subjectOf(catalog.get(name)[0]).key;
+    const id = subjectsByKey[key] ?? "other";
+    let t = subjects.findIndex((x) => x.id === id);
+    if (t < 0) t = subjects.push({ id, title: id === "chemistry" ? "Chemistry" : "Other subjects", n: 0 }) - 1;
+    if (!further.has(t)) further.set(t, []);
+    further.get(t).push(...file(name, t));
+  }
+  for (const [t, list] of further) themes.push([t, "Further themes", list]);
   const index = new Map(entries.map(([id], i) => [id, i]));
   for (const [i, e] of entries.entries()) {
     const atoms = [loadAtom(e[0]), ...incoming(e[0]).proofs.slice(0, 1).map(loadAtom)];

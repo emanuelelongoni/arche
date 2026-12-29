@@ -98,6 +98,8 @@ import Arche.Lessons.Astra.AnaLengthAnalysis3.Dust
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Independence
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Simplex
 import Arche.Lessons.Astra.AnaLengthAnalysis3.Small
+import Arche.Lessons.Astra.AnaPdeHeatAndGrids1.Waves
+import Arche.Lessons.Astra.AnaPotentialHeatAndGrids1.SmallSet
 import Arche.Lessons.Astra.AnaRates1.Damped
 import Arche.Lessons.Astra.AnaRates1.Lag
 import Arche.Lessons.Astra.AnaRates1.Memory
@@ -109,6 +111,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaSobolevHeatAndGrids1.ConvexPolygon
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples

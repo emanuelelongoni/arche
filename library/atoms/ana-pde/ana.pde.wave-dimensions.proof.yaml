@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-pde
 status: draft
 title: It is enough to try even powers
-gist: One operator turns means over spheres into a string. To see this it is enough to apply it to even powers of the
-  radius.
+gist: One operator turns means over spheres into a string. To see this it is enough to apply it to even powers of
+  the radius.
 body: |-
   *The idea*
 
@@ -58,8 +58,8 @@ references: []
 proves: ana.pde.wave-dimensions
 techniques:
 - atom: tech.look-at-the-difference
-  citation: Two solutions with the same start are subtracted, and the energy of the difference in a shrinking ball is
-    zero from the start.
+  citation: Two solutions with the same start are subtracted, and the energy of the difference in a shrinking ball
+    is zero from the start.
   distance: 1
   span:
   - s5
@@ -89,8 +89,8 @@ steps:
   output: For $i\ge0$ we have $L(r^{2i})=C_i\,r^{2i+1}$ with $C_i=\frac{(2i+n-2)!!}{(n-2)!!\,(2i+1)!!}$.
 - id: s2
   title: Every even function
-  output: For each smooth even $m$ the function $Lm$ extends to a smooth function on $[0,\infty)$ with $Lm(0)=0$, $(Lm)'(0)=m(0)$,
-    and $(Lm)''=L(Am)$.
+  output: For each smooth even $m$ the function $Lm$ extends to a smooth function on $[0,\infty)$ with $Lm(0)=0$,
+    $(Lm)'(0)=m(0)$, and $(Lm)''=L(Am)$.
   after:
   - s1
 - id: s3
@@ -136,3 +136,10 @@ hypotheses:
 - hypothesis: $g\ge0$ and $g\ne0$, in (d).
   used_in:
   - s8
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPdeHeatAndGrids1/Waves.lean
+  declaration: Arche.Lessons.Astra.AnaPdeHeatAndGrids1.Waves.certificate
+  scope: All of (a)–(d), the first dimensions and the possible early silence. Uses normalized spherical measure,
+    right derivatives at zero and equality on the closed half-space. Regularizes the radial formula by the product
+    rule and sine substitution, symmetrizes after integration in Step 2 and differentiates the tail kernel before
+    expanding in Step 8.

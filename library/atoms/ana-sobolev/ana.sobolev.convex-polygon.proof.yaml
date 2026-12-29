@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-sobolev
 status: draft
 title: Open each corner to a half-plane
-gist: A power map opens a corner to a straight angle, where a reflection helps. Then an integration by parts leaves nothing
-  at the border.
+gist: A power map opens a corner to a straight angle, where a reflection helps. Then an integration by parts leaves
+  nothing at the border.
 body: |-
   *The idea*
 
@@ -47,13 +47,14 @@ relations:
   reason: There one corner points inwards, and the exponent in the second step is less than one.
 techniques:
 - atom: tech.choose-coordinates-that-fit
-  citation: In the coordinate $z^{\pi/\omega}$ the corner is a straight side, and there a reflection answers the question.
+  citation: In the coordinate $z^{\pi/\omega}$ the corner is a straight side, and there a reflection answers the
+    question.
   distance: 1
   span:
   - s2
 - atom: tech.approach-and-take-the-limit
-  citation: The equation of the two integrals holds for smooth loads that vanish near the border, and it passes to the
-    limit.
+  citation: The equation of the two integrals holds for smooth loads that vanish near the border, and it passes
+    to the limit.
   distance: 2
   span:
   - s5
@@ -86,11 +87,12 @@ parts:
 steps:
 - id: s1
   title: A straight side
-  output: Near a point of a side that is not a vertex $u$ is the restriction of a smooth function, and $u=0$ on the side.
+  output: Near a point of a side that is not a vertex $u$ is the restriction of a smooth function, and $u=0$ on
+    the side.
 - id: s2
   title: A corner
-  output: Near a vertex with the angle $\omega$ the gradient of $u$ is at most a constant times $|z|^{\alpha-1}$ and
-    the second derivatives at most a constant times $|z|^{\alpha-2}$, with $\alpha=\frac\pi\omega>1$.
+  output: Near a vertex with the angle $\omega$ the gradient of $u$ is at most a constant times $|z|^{\alpha-1}$
+    and the second derivatives at most a constant times $|z|^{\alpha-2}$, with $\alpha=\frac\pi\omega>1$.
   after:
   - s1
 - id: s3
@@ -125,3 +127,10 @@ hypotheses:
 - hypothesis: $F\in L^2(U)$.
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSobolevHeatAndGrids1/ConvexPolygon.lean
+  declaration: Arche.Lessons.Astra.AnaSobolevHeatAndGrids1.ConvexPolygon.convex_polygon
+  scope: Real L² loads on bounded polygons with finitely many supporting lines and local sectors of angle π/α <
+    π. Proves H², both mixed derivative orders and the exact Hessian integral. Uses smooth strip and vertex cutoffs,
+    bounds one Laurent mode at a time, and removes the exact side derivative by subtracting a curl before Green’s
+    formula.

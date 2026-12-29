@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose, Scrub, signed } from "../kit";
-import { cubic, realRoots, wholeRoots } from "./draw";
+import { cubic, digits, realRoots, wholeRoots } from "./draw";
 import "./draw.css";
 
 const STARTS = [
@@ -24,7 +24,7 @@ export default function Quartic() {
   const h = cubic(a, b, g, d);
   const theta = wholeRoots(h);
   const put = (i: number) => (v: number) => setC(c.map((x, j) => (j === i ? v : x)));
-  const show = (x: number) => (Number.isInteger(x) ? signed(x) : `${signed(Math.round(x * 1000) / 1000)}…`);
+  const show = (x: number) => (Number.isInteger(x) ? signed(x) : digits(x, 4));
   return (
     <>
       <Choose names={STARTS.map((s) => s.name)} at={STARTS.findIndex((s) => s.c.join() === c.join())} on={(i) => setC(STARTS[i].c)} label="An equation" />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { TARGETS } from "./draw";
+import { TARGETS, digits } from "./draw";
 import "./draw.css";
 
 const length = (d: number) => (d >= 0.01 ? `${(d * 100).toFixed(1)} centimetres` : d >= 1e-3 ? `${(d * 1000).toFixed(1)} millimetres` : d >= 1e-6 ? `${(d * 1e6).toFixed(1)} thousandths of a millimetre` : `${(d * 1e9).toFixed(1)} millionths of a millimetre`);
@@ -12,6 +12,9 @@ export default function Near() {
   const [i, setI] = useState(0);
   const [n, setN] = useState(2);
   const t = TARGETS[i];
+  // The number itself if it ends within eight places, and otherwise its first digits.
+  const v = t.at(n);
+  const shown = Math.abs(v * 1e8 - Math.round(v * 1e8)) < 1e-6 ? String(Number(v.toFixed(8))) : digits(v, 8);
   const err = Math.abs(t.at(n) - t.goal);
   return (
     <>
@@ -26,10 +29,10 @@ export default function Near() {
       </div>
       <div aria-live="polite">
         <p className="big">
-          {t.at(n).toFixed(8)} has degree {t.degree(n)}.
+          {shown} has degree {t.degree(n)}.
         </p>
         <p>
-          The goal is {t.goal.toFixed(8)}…, with degree {t.own}. On a drawing with the unit of one metre the difference is {length(err)}.
+          The goal is {digits(t.goal, 8)}, with degree {t.own}. On a drawing with the unit of one metre the difference is {length(err)}.
         </p>
         <p>
           {t.own === 3

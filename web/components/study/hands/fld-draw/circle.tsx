@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Choose, Grip, place, signed } from "../kit";
-import { pair } from "./draw";
+import { digits, pair } from "./draw";
 import "./draw.css";
 
 const STARTS: [number, number][] = [
@@ -26,7 +26,7 @@ export default function Circle() {
   const roots = pair(s, q);
   const [ax, ay] = at(0, 1);
   const [bx, by] = at(s, q);
-  const near = (x: number) => (Number.isInteger(x) ? signed(x) : `${signed(Math.round(x * 1000) / 1000)}…`);
+  const near = (x: number) => (Number.isInteger(x) ? signed(x) : digits(x));
   return (
     <>
       <Choose names={STARTS.map(([s, q]) => eq(s, q))} at={STARTS.findIndex(([a, b]) => a === s && b === q)} on={(i) => set(STARTS[i])} label="An equation" />
@@ -51,7 +51,8 @@ export default function Circle() {
             {roots.length === 2 ? `The circle meets the axis at ${near(roots[0])} and ${near(roots[1])}.` : roots.length === 1 ? `The circle touches the axis at ${near(roots[0])}.` : s === 0 && q === 1 ? "The two ends are the same point." : "The circle misses the axis. There is no real solution."}
           </p>
           <p>
-            The end of the diameter is ({signed(s)}, {signed(q)}): the sum and the product of the two solutions.
+            The end of the diameter is ({signed(s)}, {signed(q)})
+            {roots.length === 2 ? ": the sum and the product of the two solutions." : roots.length === 1 ? ": twice the solution, and its square." : "."}
           </p>
         </div>
       </div>

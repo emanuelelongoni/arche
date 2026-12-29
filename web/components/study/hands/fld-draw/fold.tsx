@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose, Scrub, signed } from "../kit";
-import { mirror, realRoots, type P } from "./draw";
+import { digits, mirror, realRoots, type P } from "./draw";
 import "./draw.css";
 
 const CASES = [
@@ -56,7 +56,7 @@ export default function Fold() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p className="big">{hit === undefined ? "Only P is on its line." : "Both points are on their lines."}</p>
-          <p>{hit === undefined ? `Q comes to lie at the distance ${off.toFixed(2)} from its line.` : `The slope is ${signed(Math.round(hit * 1e4) / 1e4)}…, a solution of ${eq}.`}</p>
+          <p>{hit === undefined ? `Q comes to lie at the distance ${off.toFixed(2)} from its line.` : `The slope is ${digits(hit, 5)}, a solution of ${eq}.`}</p>
           <p>{good.length === 1 ? "There is one such crease." : `There are ${good.length} such creases.`}</p>
         </div>
       </div>

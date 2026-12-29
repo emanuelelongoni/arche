@@ -4,7 +4,7 @@ import { GROUP, POLYNOMIALS, colours, move, pieces } from "../../components/stud
 import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cover-lines.ts";
 import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
-import { TARGETS, cubic, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
+import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
@@ -150,6 +150,7 @@ test("classes: the common divisor of the sizes never divides what is to be used 
 
 test("drawing: one circle, three procedures, the cubic of a quartic", () => {
   assert.deepEqual(pair(5, 6), [2, 3]);
+  assert.deepEqual([digits(2.735723, 4), digits(-0.618034), digits(2 - Math.sqrt(3))], ["2.7357…", "−0.618…", "0.267…"]);
   for (const t of TARGETS) assert.ok(Math.abs(t.at(8) - t.goal) < 1e-4);
   assert.deepEqual([0, 1, 2, 3].map(TARGETS[0].degree), [1, 4, 16, 64]);
   for (let n = 0; n <= 8; n++) assert.equal(Math.log2(TARGETS[1].degree(n)) % 1, 0); // always a power of 2

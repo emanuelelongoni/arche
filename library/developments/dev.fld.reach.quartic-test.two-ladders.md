@@ -23,7 +23,9 @@ $$A^4-2A^3-5A^2+10A-5=0 .$$
 
 [^crossing]: If the crossing divides the width in the ratio $t:(1-t)$, seen from the foot of the long ladder, then its height is $tA$, and also $(1-t)B$. Both are $1$. So $t=\frac1A$ and $1-t=\frac1B$.
 
-Its solution is $A=2.7357\ldots$, and the alley is $1.2311\ldots$ metres wide. Now take ruler and compass and *draw* the width, exactly. The equation has the degree $4$, and so has the number $A$. That is a power of $2$. So the test with degrees has no objection.
+Its solution is $A=2.7357\ldots$, and the alley is $1.2311\ldots$ metres wide. Now take ruler and compass and *draw* the width, exactly. The equation has the degree $4$, and so has [the number $A$][^irreducible]. That is a power of $2$. So the test with degrees has no objection.
+
+[^irreducible]: A rational root would be one of $\pm1,\pm5$, and none of them fits. That the polynomial is not a product of two rational polynomials of degree $2$ either comes out in the next section: such a product would give a rational $\theta$, and there is none.
 
 :::write guess line
 Is there a drawing that gives the width exactly? Guess, and say what you would try first.

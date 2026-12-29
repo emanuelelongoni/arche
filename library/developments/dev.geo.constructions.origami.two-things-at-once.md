@@ -29,7 +29,7 @@ How can a single fold do what a compass cannot? Guess where the surplus comes fr
 
 If one folds along a line, every point comes to lie on [its mirror image][^mirror]. And a mirror image can be found with ruler and compass: one draws a perpendicular and lays off a distance.
 
-[^mirror]: The crease consists of all points that have the same distance from a point and from its image.
+[^mirror]: Take a point that is not on the crease. The crease consists of all points that have the same distance from this point and from its image.
 
 :::pause no
 So folding brings nothing new?
@@ -69,7 +69,7 @@ The first coordinate of the image is $c-\frac{2tw}{1+t^2}$ with $w=tc-b+u$. It h
 $$t^3+at^2+bt+c=0 .$$
 :::
 
-So here is the surplus. A circle and a line lead to an equation of degree $2$. Two circles do so too, because their quadratic parts cancel. Two conditions for one fold lead to an equation of degree $3$, and *nothing cancels*.
+So here is the surplus. A circle and a line lead to an equation of degree $2$. Two circles do so too, because their quadratic parts cancel. Two conditions for one fold lead to an equation of degree $3$, and *the term $t^3$ stays*.
 
 :::atom geo.constructions.origami | One fold solves a cubic equation
 Let $a,b,c$ be real numbers with $c\ne0$. The folds that bring the point $(a,1)$ onto the line $y=-1$ and at the same time the point $(c,b)$ onto the line $x=-c$ have the creases
@@ -88,7 +88,7 @@ And how does a slope become a number on the axis? The crease meets the vertical 
 
 *The cube.* For $\sqrt[3]2$ take $t^3-2=0$, so $a=b=0$ and $c=-2$. One folds $(0,1)$ onto the line $y=-1$ and $(-2,0)$ onto the line $x=2$. There is exactly one crease, and its slope is $\sqrt[3]2$.
 
-*Three equal parts of an angle.* From $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $t=2\cos\frac\alpha3$ satisfies $t^3-3t-2\cos\alpha=0$. So a fold divides every angle into three parts.
+*Three equal parts of an angle.* From $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $t=2\cos\frac\alpha3$ satisfies $t^3-3t-2\cos\alpha=0$. For $0<\alpha\le180°$ the number $2\cos\frac\alpha3$ is the largest solution. So one takes the steepest of the rising creases. Only for $\alpha=90°$ is the last coefficient $0$, and there no fold is needed, since $30°$ can be drawn.
 
 *The heptagon.* Let $\zeta$ be the first corner and $t=\zeta+\zeta^{-1}=2\cos\frac{360°}7$. Then $t^2=\zeta^2+\zeta^{-2}+2$ and $t^3=\zeta^3+\zeta^{-3}+3t$. All seven corners have the sum $0$.
 
@@ -129,11 +129,11 @@ For $11$ corners the number $2\cos\frac{360°}{11}$ has the degree $5$. So this 
 
 For the ladder in the alley, the degree was a power of $2$, and still there was no field half way. For polygons this cannot happen. The reason is the group.
 
-The field $\mathbb{Q}(\zeta)$ of all $n$th roots of unity has as its symmetries the maps $\zeta\mapsto\zeta^m$ with $m$ coprime to $n$. There are $\varphi(n)$ of them, [and they commute][^commute]: first $m$ and then $k$ gives the same as first $k$ and then $m$. The number $c=2\cos\frac{360°}n$ lies in the real part of this field, and $M=\mathbb{Q}(c)$ has the degree $\frac{\varphi(n)}2$.
+The field $\mathbb{Q}(\zeta)$ of all $n$th roots of unity has as its symmetries the maps $\zeta\mapsto\zeta^m$ with $m$ coprime to $n$. There are $\varphi(n)$ of them, [and they commute][^commute]: first $m$ and then $k$ gives the same as first $k$ and then $m$. The number $c=2\cos\frac{360°}n$ lies in the real part of this field, and $M=\mathbb{Q}(c)$ has the degree $\frac{\varphi(n)}2$. The symmetries of $M$ are the restrictions of these maps, $\frac{\varphi(n)}2$ of them, and they commute as well.
 
 [^commute]: $(\zeta^m)^k=\zeta^{mk}=(\zeta^k)^m$. That there are really $\varphi(n)$ symmetries for every $n$ is a theorem on its own. [Fields of roots of unity](/atom/fld.galois.cyclotomic)
 
-A finite commutative group has a subgroup whose index is a prime number, unless it has only one element. In this subgroup there is one again, and so on. So one gets a chain of fields from $\mathbb{Q}$ to $M$, and the degree of each step is a prime. If $\varphi(n)=2^a3^b$, these primes are $2$ and $3$.
+A finite commutative group has a subgroup whose index is a prime number, unless it has only one element. Apply this to the group of $M$. In the subgroup there is one again, and so on. So one gets a chain of fields from $\mathbb{Q}$ to $M$, and the degree of each step is a prime. If $\varphi(n)=2^a3^b$, these primes are $2$ and $3$.
 
 :::pause
 Finish the proof: why can one now reach $c$ with folds? Which equation belongs to a step of degree $3$, and why does it have a real solution that helps?

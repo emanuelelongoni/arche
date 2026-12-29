@@ -48,7 +48,7 @@ There are infinitely many ways to begin a drawing. We cannot try them all. We ne
 
 ::live fld-draw/near
 
-## Every number has a degree
+## Every number that can be drawn has a degree
 
 We know what stands behind each drawing: [a tower of real fields][^tower]
 
@@ -99,7 +99,7 @@ Finish the proof.
 A rational root of $X^3-3X-1$ would be [a whole number that divides $1$][^rational], so $1$ or $-1$. The values there are $-3$ and $1$. So there is no rational root, and the polynomial of degree $3$ is irreducible. So $u$ has degree $3$, and $u$ cannot be drawn. If $\cos20°$ could be drawn, then $u=2\cos20°$ could be drawn too.
 :::
 
-[^rational]: Let $\frac ab$ be a root in lowest terms of a polynomial with whole coefficients and the leading coefficient $1$. Then $a^3$ is a multiple of $b$, so $b=\pm1$, and the whole number $a$ divides the constant coefficient.
+[^rational]: Let $\frac ab$ be a root in lowest terms of a polynomial of degree $3$ with whole coefficients and the leading coefficient $1$. Then $a^3$ is a multiple of $b$, so $b=\pm1$, and the whole number $a$ divides the constant coefficient.
 
 :::atom geo.constructions.false-trisect | Three equal parts of every angle
 "With ruler and compass one can divide an angle of $60°$ into three equal parts." This is false, since $\cos20°$ has degree $3$ over the rational numbers.
@@ -198,7 +198,7 @@ Let $\alpha=\frac{360°}7$.
 
 (c) Is there an angle that can be drawn and cannot be divided into three equal parts, and one that cannot be drawn and cannot be divided either?
 +++ hint
-For (b), look for whole numbers $x,y$ such that $\frac13=7x+y$, or rather such that $\frac\alpha3=x\cdot120°+y\alpha$.
+For (b), look for whole numbers $x,y$ such that $\frac\alpha3=x\cdot120°+y\alpha$, that is, $1=7x+3y$.
 +++
 (a) Let $u=\zeta+\zeta^{-1}$. Then $u^2=\zeta^2+2+\zeta^{-2}$ and $u^3=\zeta^3+3\zeta+3\zeta^{-1}+\zeta^{-3}$. So $u^3+u^2-2u-1=\zeta^3+\zeta^{-3}+\zeta^2+\zeta^{-2}+\zeta+\zeta^{-1}+1$. As $\zeta^{-k}=\zeta^{7-k}$, this is the sum of all seven powers, so $0$. A rational root would be $1$ or $-1$, and the values there are $-1$ and $1$. So $u$ has degree $3$ and cannot be drawn.
 

@@ -18,7 +18,7 @@ needs: 'A number can be drawn exactly if it lies in the last field of a tower of
   fields between $\mathbb{Q}$ and $N$ correspond to its subgroups.'
 techniques:
   - name: Take all roots together
-    atom: fld.galois.closure
+    atom: fld.embeddings.normal-closure
     says: 'A field that contains one root may hide its symmetry. One makes it larger until it contains all roots, and then a group can speak.'
   - name: Climb inside a group of prime power order
     atom: grp.pgroups.maximal-subgroups
@@ -151,7 +151,7 @@ Let $\mathbb{Q}=E_0\subset E_1\subset\dots\subset E_r\subseteq\mathbb{C}$ be a c
 +++ hint
 For (a), climb as in the first part of the proof of the theorem. Where was it used there that the fields are real?
 +++
-(a) By induction. For $E_0$ take $P_0=\mathbb{Q}$. Let $P_i\supseteq E_i$ be Galois over $\mathbb{Q}$ with a power of $2$ as its degree. We have $E_{i+1}=E_i(\sqrt c)$ with $c\in E_i$, by completing the square. Let $P_{i+1}$ be generated over $P_i$ by the square roots of all images $\sigma(c)$, where $\sigma$ runs through the group of $P_i$. The polynomial $\prod_\sigma(X^2-\sigma(c))$ has coefficients that the group fixes, so they are rational. So $P_{i+1}$ is a splitting field of a rational polynomial, and Galois over $\mathbb{Q}$. It arises from $P_i$ by adjoining square roots one after the other, so its degree is a power of $2$. And it contains $E_{i+1}$. That the fields are real was never used.
+(a) By induction. For $E_0$ take $P_0=\mathbb{Q}$. Let $P_i\supseteq E_i$ be Galois over $\mathbb{Q}$ with a power of $2$ as its degree. We have $E_{i+1}=E_i(\sqrt c)$ with $c\in E_i$, by completing the square. Let $P_{i+1}$ be generated over $P_i$ by the square roots of all images $\sigma(c)$, where $\sigma$ runs through the group of $P_i$. The polynomial $\prod_\sigma(X^2-\sigma(c))$ has coefficients that the group fixes, so they are rational. Multiply it by a rational polynomial of which $P_i$ is a splitting field. Then $P_{i+1}$ is a splitting field of the product, so it is Galois over $\mathbb{Q}$. It arises from $P_i$ by adjoining square roots one after the other, so its degree is a power of $2$. And it contains $E_{i+1}$. That the fields are real was never used.
 
 (b) Let $z\in E_r$ be real. Then $z\in P_r$, and $P_r$ contains all roots of the minimal polynomial of $z$. So $N\subseteq P_r$, and $[N:\mathbb{Q}]$ divides a power of $2$. By the theorem $z$ can be drawn.
 

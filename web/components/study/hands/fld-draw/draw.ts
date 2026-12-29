@@ -1,5 +1,11 @@
 export type P = [number, number];
 
+/** The first digits of a number that goes on, cut off and not rounded. */
+export const digits = (x: number, n = 3) => {
+  const s = Math.abs(x).toFixed(12);
+  return `${x < 0 ? "−" : ""}${s.slice(0, s.length - 12 + n)}…`;
+};
+
 /** The real solutions of x² − s x + q = 0, the smaller one first. */
 export const pair = (s: number, q: number) => {
   const d = s * s - 4 * q;

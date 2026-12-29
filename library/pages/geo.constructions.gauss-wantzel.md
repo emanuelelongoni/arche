@@ -117,7 +117,7 @@ The first way needs less. The second one explains why the condition looks like t
 | --- | --- |
 | an odd prime occurs twice | The degree contains this prime, and it is no power of $2$. |
 | $p-1$ contains an odd factor | The degree $\frac{p-1}2$ contains it too, if it is greater than $1$. For $p=7$ it is $3$. |
-| $2^m+1$ is a prime, but $m$ is no power of $2$ | This does not happen. For $m=uv$ with $u>1$ odd, $2^v+1$ divides $2^m+1$. |
+| $m\ge1$ and $2^m+1$ is a prime, but $m$ is no power of $2$ | This does not happen. For $m=uv$ with $u>1$ odd, $2^v+1$ divides $2^m+1$. |
 | one uses other tools | With a fold of paper or a ruler with two marks the heptagon becomes possible. |
 
 Whether there is a sixth prime of the form $2^{2^k}+1$ is not known. So the theorem is complete, and the list is perhaps not.

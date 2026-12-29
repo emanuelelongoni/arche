@@ -53,12 +53,12 @@ A point $p$ *can be constructed* if one arrives at $p$ after finitely many moves
 Now we need a clever opponent. They would like to choose all their points from a set $M$ that has two properties: the ruler cannot leave $M$, and the midpoint does not lie in $M$. And there must be points of $M$ in every region, so that the opponent can always choose one.
 
 :::atom geo.constructions.invariant | Sets that a ruler cannot leave
-Let $M$ be a set of points that has points in every non-empty open region. Suppose: if two different lines each pass through two points of $M$ and meet, their common point lies in $M$.
+Suppose that no circle is drawn. Let $M$ be a set of points that has points in every non-empty open region. Suppose: if two different lines each pass through two points of $M$ and meet, their common point lies in $M$.
 
 If all marks at the beginning lie in $M$, then every point that can be constructed from them with a ruler lies in $M$.
 :::
 
-The proof is one sentence. The opponent always chooses in $M$, and the ruler does not lead out of $M$.
+The proof is one sentence. The opponent always chooses in $M$, and the ruler does not lead out of $M$. If a circle is drawn, $M$ must also contain its common points with such lines and have points on every arc. Then the same sentence proves the same statement.
 
 The set of points with rational coordinates is such a set. Lines through rational points have equations with rational coefficients, and two such lines meet in a rational point. But it contains the midpoint of any two of its points. So it does not help us.
 

@@ -50,7 +50,8 @@ lemma root_at (l : Laws L) (hx : Half L x) :
 lemma outside (h : 2*u ∉ L.lattice) : u ∉ L.lattice := fun e => h (double e)
 
 lemma quarter (hx : Half L x) : 2*(x/2) ∉ L.lattice := by
-  convert hx.out using 1; ring
+  rw [show 2*(x/2) = x by ring]
+  exact hx.out
 
 lemma eighth (hx : Half L x) : 2*(x/4) ∉ L.lattice := by
   rw [show 2*(x/4) = x/2 by ring]

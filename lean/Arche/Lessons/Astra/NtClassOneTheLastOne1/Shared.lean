@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.FieldTheory.Normal.Basic
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.Tactic
 
 namespace Arche.Lessons.Astra.NtClassOneTheLastOne1.Shared
 noncomputable section

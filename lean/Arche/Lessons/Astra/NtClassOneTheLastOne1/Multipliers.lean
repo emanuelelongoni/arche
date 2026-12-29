@@ -1,6 +1,7 @@
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Transfer
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Function
 import TauCeti.Analysis.Meromorphic.Identity
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 namespace Arche.Lessons.Astra.NtClassOneTheLastOne1.Multipliers
 noncomputable section

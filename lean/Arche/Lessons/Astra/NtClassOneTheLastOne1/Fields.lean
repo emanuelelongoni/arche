@@ -2,6 +2,7 @@ import Arche.Lessons.Astra.NtClassOneTheLastOne1.Radicals
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Differences
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Cubic
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 namespace Arche.Lessons.Astra.NtClassOneTheLastOne1.Fields
 noncomputable section

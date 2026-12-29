@@ -63,7 +63,7 @@ theorem div_r (h : Sm m) (r : ℝ) :
     continuous_const.mul ((smD (smD h)).continuous.comp (continuous_const.mul continuous_id))
   have a := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := 1)
     (fun s _ => hd s) (hc.intervalIntegrable _ _)
-  simp only [mix,id_eq,one_mul,integral_Icc_eq_integral_Ioc,← integral_const_mul,
+  simp only [mix,id_eq,one_mul,integral_Icc_eq_integral_Ioc,
     ← intervalIntegral.integral_of_le zero_le_one]
   simpa using a
 

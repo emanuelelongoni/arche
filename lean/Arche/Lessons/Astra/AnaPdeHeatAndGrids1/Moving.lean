@@ -27,7 +27,7 @@ theorem strip_cont (h : Continuous (uncurry H)) (u : ℝ) {R : ℝ → ℝ} (r :
 
 theorem strip_eq (H : ℝ → ℝ → ℝ) (u : ℝ) (R : ℝ → ℝ) (s : ℝ) :
     (R s-u)*strip H u R s = ∫ y in u..R s, H s y := by
-  simpa using intervalIntegral.smul_integral_comp_mul_add (a := (0:ℝ)) (b := 1) (H s) (R s-u) u
+  simpa only [smul_eq_mul,mul_zero,zero_add,mul_one,sub_add_cancel,strip] using intervalIntegral.smul_integral_comp_mul_add (a := (0:ℝ)) (b := 1) (H s) (R s-u) u
 
 theorem continuous_radius (h : Continuous (uncurry H)) {R : ℝ → ℝ} (r : Continuous R) :
     Continuous (fun s => ∫ y in (0:ℝ)..R s, H s y) := by
@@ -48,10 +48,12 @@ theorem moving (h : Continuous (uncurry H))
     HasDerivAt (fun s => ∫ y in (0:ℝ)..(a-c*s), H s y)
       (d + (-c)*H t (a-c*t)) t := by
   let R (s : ℝ) := a-c*s
-  have v := vanish_factor (continuous_const.mul
+  have v := vanish_factor (f := fun s => -c * strip H (R t) R s) (continuous_const.mul
     (strip_cont h (R t) (show Continuous R by unfold R;fun_prop)) :
       Continuous (fun s => -c * strip H (R t) R s)) t
   have e : strip H (R t) R t = H t (a-c*t) := by simp [strip,R]
+  change HasDerivAt (fun s => (s-t) * (-c * strip H (R t) R s))
+    (-c * strip H (R t) R t) t at v
   rw [e] at v
   apply (p.add v).congr_of_eventuallyEq
   filter_upwards with s

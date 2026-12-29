@@ -77,7 +77,6 @@ theorem polar [NeZero n] (s : Continuous h) (x : E n) (hr : 0 < r) :
   unfold mean Arche.Lessons.Pde.MeanValue.surface
   dsimp only
   rw [mul_left_comm (area n),← mul_div_assoc,mul_div_cancel_left₀ _ (area_pos (n := n)).ne']
-  <;> rfl
 end
 end Arche.Lessons.Astra.AnaPdeHeatAndGrids1.Surface
 

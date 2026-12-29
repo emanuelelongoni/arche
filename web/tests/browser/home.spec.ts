@@ -38,7 +38,9 @@ test("somebody who studies here has their next step and their way, and no advert
   await expect(yours.getByText(/you seem to have \d+ of \d+ readings/)).toBeVisible();
   // What they study comes before the page of the day, until they choose otherwise.
   await expect(page.locator(".stage")).toHaveCount(0);
-  await page.getByLabel("The page of the day").check();
+  // A click, since the page is drawn anew before the button shows the choice, and `check` does not wait for that.
+  await page.getByLabel("The page of the day").click();
+  await expect(page.getByLabel("The page of the day")).toBeChecked();
   await expect(page.locator(".stage")).toBeVisible();
   await page.reload();
   await expect(page.locator(".stage")).toBeVisible();

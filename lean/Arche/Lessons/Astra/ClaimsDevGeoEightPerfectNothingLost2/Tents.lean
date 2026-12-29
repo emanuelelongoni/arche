@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Tent
 
 open MeasureTheory Real Set
@@ -10,62 +10,12 @@ noncomputable section
 
 open Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1
 
-private def box : ℝ → ℂ := (Icc (-1/2 : ℝ) (1/2)).indicator fun _ => 1
+def unitTent (x : ℝ) : ℂ := ↑(max (1 - |x|) 0)
 
-private lemma boxFT (x : ℝ) : 𝓕 box x = (sinc (π*x) : ℂ) := by
-  rw [Real.fourier_real_eq_integral_exp_smul]
-  let c := -2 * ((π*x : ℝ) : ℂ) * Complex.I
-  have h : (fun v : ℝ => Complex.exp (↑(-2 * π * v * x) * Complex.I) • box v) =
-      (Icc (-1/2 : ℝ) (1/2)).indicator (fun v => Complex.exp (c*v)) := by
-    funext v
-    simp only [box, indicator, smul_eq_mul]
-    split
-    · rw [mul_one]
-      unfold c
-      push_cast
-      ring_nf
-    · simp
-  rw [h, integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
-    ← intervalIntegral.integral_of_le (by norm_num : (-1/2:ℝ) ≤ 1/2)]
-  by_cases hx : x = 0
-  · subst x
-    norm_num [c, intervalIntegral.integral_const]
-  have hp := mul_ne_zero pi_ne_zero hx
-  have hc : c ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num)
-    (Complex.ofReal_ne_zero.mpr hp)) Complex.I_ne_zero
-  rw [integral_exp_mul_complex hc, sinc_of_ne_zero hp, Complex.ofReal_div (sin _) _,
-    Complex.ofReal_sin, Complex.sin, div_eq_iff hc]
-  have hy := Complex.ofReal_ne_zero.mpr hp
-  unfold c
-  generalize (↑(π*x) : ℂ) = y at hy ⊢
-  push_cast
-  field_simp
-  ring_nf
-  simp [Complex.I_sq]
-  ring
-
-def tent (x : ℝ) : ℂ := ↑(max (1 - |x|) 0)
-
-private lemma tentConv : convolution box box (ContinuousLinearMap.mul ℂ ℂ) volume = tent := by
-  funext x
-  let J := Icc (max (-1/2) (x-1/2)) (min (1/2) (x+1/2))
-  have h : (fun y => box y * box (x-y)) = J.indicator (fun _ => (1 : ℂ)) := by
-    funext y
-    simp only [box, J, indicator, mem_Icc, max_le_iff, le_min_iff]
-    split_ifs <;> simp <;> grind
-  change (∫ y, box y * box (x-y)) = _
-  rw [h, integral_indicator measurableSet_Icc, setIntegral_const, volume_real_Icc,
-    Complex.real_smul, mul_one]
-  unfold tent
-  congr 2
-  rcases le_total x 0 with hx|hx
-  · rw [abs_of_nonpos hx, min_eq_right (by linarith), max_eq_left (by linarith : x-1/2 ≤ -1/2)]
-    ring_nf
-  · rw [abs_of_nonneg hx, min_eq_left (by linarith), max_eq_right (by linarith : -1/2 ≤ x-1/2)]
-    ring_nf
-
+open private box boxFT tent tentConv from Arche.Lessons.Transform.Sinc in
 theorem tent_transform (y : ℝ) :
-    𝓕 tent y = (sinc (π*y) : ℂ)^2 := by
+    𝓕 unitTent y = (sinc (π*y) : ℂ)^2 := by
+  change 𝓕 tent y = _
   have hb : Integrable box := integrable_indicator_iff measurableSet_Icc |>.mpr
     (integrableOn_const (by rw [Real.volume_Icc]; exact ENNReal.ofReal_lt_top.ne))
   rw [← tentConv, Real.fourier_mul_convolution_eq hb hb, boxFT, sq]
@@ -84,14 +34,14 @@ theorem dilation (a : ℝ) (ha : 0 < a) (f : ℝ → ℂ) (y : ℝ) :
   simp_rw [hg]
   rw [Measure.integral_comp_mul_left, abs_of_pos (inv_pos.mpr ha)]
 
-def scaledTent (x : ℝ) : ℂ := 4 * tent x
+def scaledTent (x : ℝ) : ℂ := 4 * unitTent x
 
 private theorem scale_transform (y : ℝ) :
     𝓕 scaledTent y = 4 * (sinc (π*y) : ℂ)^2 := by
-  change 𝓕 ((4 : ℂ) • tent) y = _
+  change 𝓕 ((4 : ℂ) • unitTent) y = _
   have h := congrFun (VectorFourier.fourierIntegral_const_smul Real.fourierChar volume
-    (innerₗ ℝ) tent (4 : ℂ)) y
-  change 𝓕 ((4 : ℂ) • tent) y = (4 : ℂ)*𝓕 tent y at h
+    (innerₗ ℝ) unitTent (4 : ℂ)) y
+  change 𝓕 ((4 : ℂ) • unitTent) y = (4 : ℂ)*𝓕 unitTent y at h
   exact h.trans (congrArg (fun z : ℂ => 4*z) (tent_transform y))
 
 set_option maxHeartbeats 600000 in
@@ -101,7 +51,7 @@ theorem two_ends :
     𝓕 scaledTent 0 / 2 = 2 ∧
     HasSum (fun k : ℤ => 𝓕 scaledTent ((k : ℝ)/2) / 2) 4 ∧
     (∑' k : {k : ℤ // k ∉ ({0} : Finset ℤ)}, 𝓕 scaledTent ((k.val : ℝ)/2)/2) = 2 := by
-  have physical (x : ℝ) : tent x = (Tent.f x : ℂ) := by simp [tent, Tent.f, max_comm]
+  have physical (x : ℝ) : unitTent x = (Tent.f x : ℂ) := by simp [unitTent, Tent.f, max_comm]
   have frequency (x : ℝ) : sinc (π*x) = Tent.s x := by
     by_cases h : x = 0
     · simp [h, Tent.s]
@@ -115,7 +65,7 @@ theorem two_ends :
   have it : HasSum (fun k : ℤ => 𝓕 scaledTent ((k : ℝ)/2)/2) 4 := by
     have e := (hf'.mul_left (4 : ℂ)).div_const (2 : ℂ)
     simpa [scale_transform, frequency] using e
-  refine ⟨by norm_num [scaledTent,tent], ih, by norm_num [scale_transform], it, ?_⟩
+  refine ⟨by norm_num [scaledTent,unitTent], ih, by norm_num [scale_transform], it, ?_⟩
   have hh := it.summable.sum_add_tsum_subtype_compl ({0} : Finset ℤ)
   rw [Finset.sum_singleton, it.tsum_eq] at hh
   have hz : 𝓕 scaledTent (((0 : ℤ) : ℝ)/2)/2 = 2 := by norm_num [scale_transform]

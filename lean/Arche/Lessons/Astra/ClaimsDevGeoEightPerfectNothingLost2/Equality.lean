@@ -120,13 +120,13 @@ def stretched (x : ℝ) : ℝ := max 0 (1 - |x/2|)
 
 private theorem stretchedFT (y : ℝ) :
     𝓕 (lift stretched) y = (2 : ℂ) * (sinc (π*(2*y)) : ℂ)^2 := by
-  have ee : lift stretched = fun x => Tents.tent ((1/2)*x) := by
+  have ee : lift stretched = fun x => Tents.unitTent ((1/2)*x) := by
     funext x
-    unfold lift stretched Tents.tent
+    unfold lift stretched Tents.unitTent
     rw [max_comm, show x/2 = (1/2)*x by ring]
   rw [ee, Tents.dilation _ (by norm_num), Tents.tent_transform]
   norm_num [Complex.real_smul]
-  ring
+  ring_nf
 
 private theorem sharp_stretched : Sharp stretched := by
   have hc : Continuous stretched := by unfold stretched; fun_prop

@@ -336,3 +336,14 @@ export function listDir(...parts: string[]): string[] {
   const d = path.join(ROOT, ...parts);
   return existsSync(d) ? readdirSync(d).sort() : [];
 }
+
+/** The statement a proof, solution or witness belongs to; anything else is itself. */
+export function home(id: string): string | null {
+  let a = loadAtom(id);
+  for (let steps = 0; a && steps < 5; steps++) {
+    const of: string | undefined = a.kind === "proof" ? a.proves : a.kind === "solution" ? a.solves : a.kind === "witness" ? a.refutes : undefined;
+    if (!of || !hasAtom(of)) break;
+    a = loadAtom(of);
+  }
+  return a?.id ?? null;
+}

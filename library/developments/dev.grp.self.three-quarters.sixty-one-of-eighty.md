@@ -52,7 +52,7 @@ So every $x$ in $S$ lies in the centre. So the centre has more than three quarte
 Let $f$ be a symmetry of a finite group $G$ with $f(x) = x^{-1}$ for more than $\frac34$ of all elements $x$. Then $G$ is commutative, and $f(x) = x^{-1}$ for *all* $x$.
 :::
 
-Note how often "more than half" was used: for the elements that commute with $x$, for the centre and for $S$. At the beginning we could not assume that $S$ is a subgroup. The first two subgroups were needed to prove it.
+Note how often "more than half" was used: for the elements that commute with $x$, for the centre and for $S$. At the beginning we could not assume that $S$ is a subgroup. The step with the elements that commute with $x$ shows that the elements of $S$ commute with each other, and only then do we know that $S$ is a subgroup. The step with the centre gives the first conclusion, that the whole group is commutative.
 
 *And $60$?* That is exactly three quarters. In the group of the square, six of the eight elements are their own inverses. So the symmetry that changes nothing turns three quarters into their inverses, and the group is not commutative. From this one gets a group with $80$ elements: pair the elements of the square's group with the numbers modulo $10$, and let $f(g, x) = (g, -x)$. This turns $6 \cdot 10 = 60$ elements into their inverses. So $60$ are not enough.
 
@@ -143,7 +143,7 @@ For (b): for how many $r$ is $g(r)$ wrong? For how many is $g(x + r)$ wrong?
 
 (d) The machine computes a function. If $g(x)$ is wrong, it is wrong every time one asks. So for such an $x$ asking again does not help. With the differences it is otherwise. Let $g$ be right for the part $q > \frac34$ of all elements. By (b) each round is right with a probability $p \ge 1 - 2(1 - q) = 2q - 1 > \frac12$, and this holds for *every* $x$.
 
-Then the majority of many rounds is almost surely right. Let $K$ be the number of right rounds among $m$. The mean of $K$ is $mp$, and since the rounds are independent, the mean of $(K - mp)^2$ is $mp(1 - p) \le \frac m4$. If the majority is wrong, then $K < \frac m2$, so $(K - mp)^2 \ge m^2\bigl(p - \tfrac12\bigr)^2$. So this happens with a probability of at most
+So for every fixed $x$ the probability that the majority of the rounds gives $h(x)$ tends to $1$ as the odd number of rounds grows. Let $K$ be the number of right rounds among $m$. The mean of $K$ is $mp$, and since the rounds are independent, the mean of $(K - mp)^2$ is $mp(1 - p) \le \frac m4$. If the majority is wrong, then $K < \frac m2$, so $(K - mp)^2 \ge m^2\bigl(p - \tfrac12\bigr)^2$. So this happens with a probability of at most
 $$\frac{m/4}{m^2\bigl(p - \frac12\bigr)^2} \le \frac1{4m\bigl(2q - \frac32\bigr)^2},$$
 and for large $m$ this is as small as one likes.
 :::

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GROUP, POLYNOMIALS, colours, move, pieces } from "../../components/study/hands/fld-adjoin/colours.ts";
 import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cover-lines.ts";
-import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
+import { cubic as realCubic, factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
@@ -297,6 +297,16 @@ test("cubics: with a square discriminant the formula gives the other two roots",
     for (const x of roots) assert.ok(Math.abs(x ** 3 + p * x + r) < 1e-6);
     assert.ok(Math.abs(roots[0] + roots[1] + roots[2]) < 1e-6 && Math.abs(roots[1] - roots[2]) > 0.1);
   }
+  // The arrows of the tool: the first formula leads from the smallest root to the largest, then to the middle one.
+  let seen = 0;
+  for (let p = -13; p <= 6; p++) for (let q = -13; q <= 13; q++) {
+    const { square, b } = others(p, q);
+    if (!square || wholeRoots([q, p, 0, 1]).length) continue;
+    const x = realCubic(0, p, q).sort((u, v) => u - v);
+    [[0, 2], [2, 1], [1, 0]].forEach(([i, k]) => assert.ok(Math.abs(b[0].reduce((v, [n, d]) => v * x[i] + n / d, 0) - x[k]) < 1e-5));
+    seen++;
+  }
+  assert.equal(seen, 10);
 });
 
 test("four roots: groups, their shadows on the pairings, and the values of expressions", () => {

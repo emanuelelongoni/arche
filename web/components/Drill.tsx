@@ -66,7 +66,7 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
   // What was right when it was answered stays right, also if it was judged by an older rule.
   const good = (i: number) => (result === "right" && typed[i] !== "") || answers(typed[i], keys[i]);
   // Of an older answer sometimes nothing is left, or only rounded numbers. Then no row is marked, and the key is shown.
-  const lost = (result === "wrong" && typeof before[0] === "number" && keys.every((_, i) => good(i))) || (result === "right" && typed.includes(""));
+  const lost = d.form === "numbers" && ((result === "wrong" && typeof before[0] === "number" && typed.every((_, i) => good(i))) || (result === "right" && typed.includes("")));
 
   const finish = (r: Result, given: unknown, more = "") => {
     if (over) return;

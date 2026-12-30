@@ -1,0 +1,170 @@
+owner: dev.ana.duality.separation.last-entry
+piles:
+- name: lists
+  title: Good lists
+  show: 2
+  place: after the refuted claim
+  note: '*The last entry decides, whatever stands before it.*'
+  items:
+  - id: dev.ana.duality.separation.last-entry/find-bad
+    marks:
+      purpose: choose-the-entry
+      capability: apply
+      about:
+      - ana.duality.false-wall
+      needs: []
+      world: real
+      load: 1
+      belief: Weights that grow fast enough protect against everything.
+    form: numbers
+    question: You have chosen the weights $f_1 = 1$, $f_2 = 1000$, and somebody shows you the good list $(t, 1, 0, 0, \dots)$. For which $t$ is $f(x) =
+      -500$?
+    answer: -1500
+    explanation: $t + 1000 = -500$. A large weight for the later entry only forces the other person to write a larger number. Since they answer after you
+      have chosen, no weight is large enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.separation.last-entry/which-room
+    marks:
+      purpose: has-inner-point
+      capability: recognise
+      about:
+      - ana.duality.false-wall
+      needs: []
+      world: real
+      load: 2
+      belief: Every large convex set has an inner point.
+    form: choice
+    question: Which of these convex sets of sequences have an inner point? The length is $\sup|x_n|$.
+    many: true
+    options:
+    - The null sequences with only positive terms, in $c_0$
+    - The bounded sequences with only positive terms, in $\ell^\infty$
+    - The null sequences, in $\ell^\infty$
+    notes:
+    - Change a term far out.
+    - ''
+    - If a subspace contains a ball, it contains everything.
+    answer:
+    - 1
+    explanation: Around $(1, 1, 1, \dots)$ all sequences within the distance $\frac12$ have only positive terms. In the null sequences a sequence with positive
+      terms has tiny terms far out, and a small change makes them negative. A subspace that is not everything contains no ball.
+    lean:
+      status: open
+      scope: To be written.
+- name: gauge
+  title: Blow it up
+  show: 2
+  place: after the wall through a point
+  note: '*By which factor must the set be blown up to reach the point?*'
+  items:
+  - id: dev.ana.duality.separation.last-entry/triangle-gauge
+    marks:
+      purpose: compute-gauge
+      capability: apply
+      about:
+      - ana.duality.separation
+      needs: []
+      world: real
+      load: 2
+      belief: The gauge is the usual length.
+    form: numbers
+    question: Let $C$ be the open triangle with the corners $(-1, -1)$, $(3, -1)$, $(-1, 3)$. What are $p(1, 1)$ and $p(-2, 0)$?
+    rows:
+    - $p(1, 1)$
+    - $p(-2, 0)$
+    answer:
+    - 1
+    - 2
+    explanation: 'The sides lie on $x = -1$, $y = -1$ and $x + y = 2$, so $p(x, y) = \max(-x, -y, \frac{x + y}2)$. At $(1, 1)$ this is $1$: the point lies
+      on the edge. At $(-2, 0)$ it is $2$. The gauge is a maximum of linear functions, one for each side.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.separation.last-entry/where-convex
+    marks:
+      purpose: role-of-convexity
+      capability: explain
+      about:
+      - ana.duality.separation
+      needs: []
+      world: real
+      load: 1
+      belief: The gauge does not exist without convexity.
+    form: choice
+    question: $C$ is a star with five points around $0$, open but not convex. Which property of $p$ is lost?
+    options:
+    - $p(tx) = tp(x)$ for $t \ge 0$
+    - $p(x + y) \le p(x) + p(y)$
+    - $p(x)$ is finite
+    notes:
+    - This holds for every set that is star-shaped around $0$.
+    - ''
+    - A star contains a small ball around $0$.
+    answer: 1
+    explanation: 'Each ray from $0$ still leaves the star once, so $p$ is defined and factors come out. But for two neighbouring tips $x$ and $y$ the middle
+      lies outside the star: $p(\frac{x + y}2) > 1$ although $p(x) = p(y) = 1$. The inequality for sums is convexity in other words.'
+    lean:
+      status: open
+      scope: To be written.
+- name: walls
+  title: Which wall is promised?
+  show: 2
+  place: after the two sets
+  note: '*Is one of the sets open? Is one compact and the other closed?*'
+  items:
+  - id: dev.ana.duality.separation.last-entry/which-case
+    marks:
+      purpose: choose-the-theorem
+      capability: recognise
+      about:
+      - ana.duality.separation
+      needs: []
+      world: real
+      load: 2
+      belief: Closed and bounded sets are compact.
+    form: choice
+    question: In $c_0$ let $A$ be the closed unit ball and $B$ the set of all $x$ with $\sum2^{-n}x_n = 1$. The two have no common point. Which wall does
+      the theorem promise?
+    options:
+    - One with a gap, by (c)
+    - One without a promised gap, by (b)
+    - None
+    notes:
+    - Is the closed ball of $c_0$ compact?
+    - ''
+    - The open ball has room.
+    answer: 1
+    explanation: 'The closed ball of $c_0$ is not compact, not even for weak nearness, so (c) does not apply. But the open ball is open and disjoint from
+      $B$, and (b) gives $f(a) < c \le f(b)$ for it, and in the limit $f(a) \le c$ for the closed one. A gap cannot be had: $B$ contains $\frac1{1 - 2^{-N}}(1,
+      \dots, 1, 0, \dots)$ with $N$ ones, and this comes as near to $A$ as one likes.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.separation.last-entry/difference
+    marks:
+      purpose: why-differences
+      capability: explain
+      about:
+      - ana.duality.separation
+      needs: []
+      world: real
+      load: 1
+      belief: The difference set tells how far apart the sets are.
+    form: choice
+    question: What does $0 \notin A - B$ say, where $A - B$ is the set of all $a - b$?
+    options:
+    - $A$ and $B$ have no common point.
+    - $A$ and $B$ have a positive distance.
+    - $0$ lies in neither of the sets.
+    notes:
+    - ''
+    - Then $0$ would even have a neighbourhood outside $A - B$.
+    - $0$ may lie in one of them.
+    answer: 0
+    explanation: $a - b = 0$ means that $a = b$ is a common point. So a question on two sets becomes a question on one set and one point. The price is that
+      $A - B$ may be a much larger and less transparent set.
+    lean:
+      status: open
+      scope: To be written.

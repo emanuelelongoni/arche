@@ -1,0 +1,268 @@
+title: Measuring without end
+question: What goes wrong in infinitely many dimensions, and what holds?
+answer: >-
+  Three things that one takes for granted fail. A bounded sequence need not have a convergent subsequence, a continuous function need not have a largest value on the ball, and two convex sets need not have a wall between them. In place of the vectors one looks at their measurements, the continuous linear functions.
+  There are always enough of them, because a measurement of a part can be extended to the whole. A sequence that converges nowhere can converge for every single measurement. In this weaker sense balls become compact again, best points exist again in many spaces, and compact convex sets have corners.
+  The other help is completeness. By itself it turns "solvable" into "solvable at a bounded price", and it gives continuity for nothing.
+belongs: >-
+  A reading belongs if a normed space of any dimension is studied by means of its continuous linear functions, or if its completeness forces a bound. That linear maps have a norm, and that the dual space sees every vector, is taken from the inquiry on spaces of maps. Hilbert spaces with their nearest points belong to linear algebra.
+  Operators that are almost finite, and the counting of solutions, belong to the inquiry on compact operators.
+readings:
+  - id: there-enough-continuous-linear-measurements
+    exists: dev.ana.measure.hahn-banach.price-of-a-pear
+    question: What may a new measurement show?
+    role: spine
+    answer: >-
+      Every number between two bounds, and no other. The bounds come from what is already measured. The lower one never exceeds the upper one, because a sum costs at most as much as its parts. So one can always go on by one direction, and by Zorn's lemma to the whole space. The measurement is unique only if the two bounds always meet.
+    opening: >-
+      A dealer trades only in two kinds of baskets. A basket of $3$ apples and $1$ pear costs $10$, and the dealer takes it back for $9$. A basket of $1$ apple and $2$ pears costs $9.50$, and the dealer takes it back for $8$. You want to put a price on every apple and every pear so that nobody can earn money by going back and forth between you and the dealer. An apple costs $2$ with you. What may a pear cost?
+    able:
+      - find the interval of possible values for one new vector, and say who earns if one leaves it
+      - prove the step by one direction from the inequality for sums alone
+      - say what Zorn's lemma adds, and what it does not tell
+      - decide in an example whether an extension is unique
+    needs:
+      operators/what-measurements-see: Honest measurements, and the theorem of Hahn and Banach as it was quoted there.
+    helps:
+      choice/how-many-forms-choice-appear: Zorn's lemma, and how one uses it.
+    atoms: [ana.measure.hahn-banach, ana.duality.freedom]
+    shows:
+      proofs: [ana.measure.hahn-banach.proof, ana.duality.freedom.proof]
+    leads:
+      banach/how-prove-that-nothing-better: If the measurement is told to be $0$ on a subspace, how much can it show at a point outside?
+      inequalities/what-certifies-there-none: For finitely many goods and baskets the two bounds are the two sides of the duality of linear programming.
+    note: >-
+      The page on what measurements see has done one step for a norm and quoted the rest. Do not repeat it. New here are the bound that is not symmetric, the whole interval, and the proof to the end. The wrong turn is that the price of the pear is fixed by the two baskets. Let the reader set a price outside the interval and lose money.
+
+  - id: how-prove-that-nothing-better
+    exists: dev.ana.duality.distance.cart-in-one-second
+    question: How does one prove that nothing better exists?
+    role: spine
+    answer: >-
+      With one measurement. It is blind to everything that one may use freely, it never shows more than there is, and so what it shows at the target is a lower bound. The theorem says that the best lower bound of this kind is always reached, and that it is the distance.
+    opening: >-
+      A cart stands still. In one second it has to be one metre further on, and stand still again. How strong must the motor be, at least, if the cart weighs one kilogram and there is no friction? With $4$ newton it works: half a second forwards at full strength, half a second backwards. Can a cleverer driver do it with $3.9$?
+    able:
+      - prove a lower bound by a measurement that is blind to a subspace
+      - compute the distance of a vector from a subspace on both sides
+      - decide whether a subspace is dense by asking for its blind measurements
+    needs:
+      banach/there-enough-continuous-linear-measurements: Extend a measurement from a subspace.
+      operators/what-if-subspace-counts-as-zero: The distance from a subspace as the length of a class.
+    atoms: [ana.duality.distance]
+    shows:
+      proofs: [ana.duality.distance.proof]
+    leads:
+      function-limits/why-uniform-convergence-right-notion: The best polynomial of a given degree is proved to be best by such a measurement. It looks at finitely many places.
+      banach/limit-for-every-sequence: A subspace that stays away from the sequence of ones.
+    note: >-
+      The wrong turn is that a smooth ride needs less force than a hard one. For the shadow of a vector the reader knows a perpendicular; here the blind measurement takes its place, without any angle. Density by blind measurements is the second half; the moments of a continuous function are a good case.
+
+  - id: limit-for-every-sequence
+    exists: dev.ana.duality.banach-limit.never-settles
+    question: Can every bounded sequence have a limit?
+    role: spine
+    answer: >-
+      Yes, if one gives up two wishes. The limit of a product is no longer the product of the limits, and for some sequences the value is a matter of choice. What cannot be chosen is told by long averages: the possible values fill the interval between the smallest and the largest average over long stretches, wherever they begin.
+    opening: >-
+      A lamp is off, on, off, on, and so on for ever. One is tempted to say that in the end it is half on. Suppose that you must give a number to every sequence of zeros and ones, and to every other bounded sequence, and that you promise to be fair: convergent sequences get their limit, sums get sums, and whoever begins to watch one second later gets the same number. Is this possible? And what do you say of a lamp that is off for $1$ second, on for $2$, off for $4$, on for $8$, and so on?
+    able:
+      - derive the value of a periodic sequence from the rules alone
+      - find the interval of all possible values from averages over long stretches
+      - say why no such limit respects products
+      - give a measurement of bounded sequences that is no sum with fixed weights
+    needs:
+      banach/there-enough-continuous-linear-measurements: The interval of values under a sublinear bound.
+    atoms: [ana.duality.banach-limit, ana.duality.almost-convergent, ana.duality.sequence-spaces]
+    shows:
+      proofs: [ana.duality.almost-convergent.proof, ana.duality.sequence-spaces.proof]
+    leads:
+      banach/how-get-compactness-back: The measurements of the bounded sequences are far more than the summable sequences. Those of the null sequences are exactly these.
+      chance-means/can-any-number-be-drawn: The value of a sequence of zeros and ones is a chance for whole numbers that shifts do not change. It adds up only for finitely many events.
+      series/how-far-can-divergent-series: There one asks for one rule that computes. Here one asks for all rules at once.
+    note: >-
+      Do not prove the existence by a fixed point. The bound by long averages gives existence and all values in one stroke. The wrong turn is that the lamp with the growing blocks also gets one half.
+
+  - id: where-does-wall-stand
+    exists: dev.ana.duality.separation.last-entry
+    question: Is there always a wall between two convex sets?
+    role: spine
+    answer: >-
+      Not in infinitely many dimensions. There are convex sets that do not contain $0$ and yet lie on both sides of every wall through $0$. But if one of the two sets has some room, that is, if it is open, a wall exists. The proof asks how much a convex set must be blown up to reach a point, and this number is a sublinear bound to which the theorem of Hahn and Banach applies.
+    opening: >-
+      Take all lists of numbers that end with zeros for ever, and look at the last entry that is not $0$. Call a list *good* if this entry is positive. A sum of two good lists is good, and so is every point between them. The list of zeros is not good. In the plane one could now draw a line through $0$ with all good points on one side. Here you choose weights $f_1,f_2,f_3,\dots$ and hope that $f_1x_1+f_2x_2+\cdots$ is never negative for a good list. Which weights do you choose?
+    able:
+      - compute the number by which a convex set must be blown up to reach a point
+      - prove that an open convex set can be separated from a point outside
+      - give convex sets without a wall between them, and say what they lack
+    needs:
+      banach/there-enough-continuous-linear-measurements: Extension under a bound that is not symmetric.
+      helly/what-shows-no-common-point: Walls between convex sets of finite dimension.
+    atoms: [ana.duality.separation]
+    shows:
+      proofs: [ana.duality.separation.proof]
+      examples: [ana.duality.false-wall.witness]
+      refutes: [ana.duality.false-wall]
+    leads:
+      banach/what-no-longer-compact: A closed convex set is the set of the points that no measurement can tell from it.
+      banach/what-convex-compact-sets-look: The wall that touches a compact set finds a corner of it.
+    note: >-
+      Let the reader choose weights and let the machine find a good list on the wrong side, until only zeros are left. Locally convex spaces are named in the margin. On the page the space is normed.
+
+  - id: what-no-longer-compact
+    exists: dev.ana.duality.mazur.fine-stripes
+    question: What do ever finer stripes tend to?
+    role: spine
+    answer: >-
+      To grey, for everybody who measures with a fixed instrument, although at every moment the picture is black and white and as far from grey as at the beginning. This is weak convergence: every single measurement converges. Length can be lost in the limit and never gained. And averages of members of the sequence come near to the limit in the full sense.
+    opening: >-
+      A wall is painted with black and white stripes of the same width. Then the painter halves the width of the stripes, and halves it again, and so on. From the other side of the street the wall soon looks grey. Yet no point of it ever is grey. In which sense does the painter come nearer to a grey wall?
+    able:
+      - decide whether a sequence converges weakly, and find its limit
+      - show that a weak limit is not longer than the members of the sequence, and say what is lost
+      - make a sequence that converges in the full sense by averages
+    needs:
+      operators/what-measurements-see: The measurements see everything.
+      compact/what-compactness-mean-for-distance: In infinitely many dimensions a closed ball is not compact.
+      banach/where-does-wall-stand: A closed convex set and a point outside have a wall between them.
+      baire/when-one-bound-serves-somewhere: A bound for each point gives one bound for a ball.
+    atoms: [ana.duality.weak-bounded, ana.duality.mazur, ana.hilbert.weak, ana.duality.schur]
+    shows:
+      proofs: [ana.duality.weak-bounded.proof, ana.duality.mazur.proof]
+      examples: [ana.hilbert.false-weak.witness]
+      refutes: [ana.hilbert.false-weak]
+    leads:
+      banach/how-get-compactness-back: Does every bounded sequence have a part that converges in this sense?
+      compact-operators/which-operators-almost-finite: Operators that turn weak limits into limits.
+      fourier-converge/what-partial-sum-see: The coefficients of a function tend to $0$. This says that the waves converge weakly to $0$.
+    note: >-
+      The wrong turn is that weak convergence to grey means that the values come nearer to grey. Squares show the opposite: the mean of the square stays. Schur's theorem is the surprise at the end: for summable sequences, one cannot hide.
+
+  - id: how-get-compactness-back
+    exists: dev.ana.duality.alaoglu.one-question-at-a-time
+    question: How does one get compactness back?
+    role: spine
+    answer: >-
+      By asking one question at a time. A bounded sequence of measurements has a part that converges at one vector, a part of this part that converges at a second one, and the diagonal of the parts converges at all vectors of a dense list, and so everywhere. Without a dense list this choice of a sequence can fail, and the ball is compact all the same.
+    opening: >-
+      Take the function that is $n$ on the interval from $0$ to $\frac1n$ and $0$ elsewhere, and use it to measure continuous functions $h$: multiply and integrate. The result is the mean of $h$ over a short interval at the beginning. For growing $n$ it tends to $h(0)$. But the functions themselves tend to nothing at all: they become higher and narrower without end. What do they tend to, and is there always something?
+    able:
+      - carry out the choice of a diagonal sequence
+      - say on which sets of vectors it is enough to have convergence
+      - tell compactness from the existence of convergent subsequences
+      - find the limit of a sequence of densities as a measurement
+    needs:
+      banach/what-no-longer-compact: Convergence for each measurement.
+      compact/why-products-compact-spaces-compact: A product of compact spaces is compact.
+    atoms: [ana.duality.alaoglu]
+    shows:
+      proofs: [ana.duality.alaoglu.proof]
+      examples: [ana.duality.false-weak-star.witness]
+      refutes: [ana.duality.false-weak-star]
+    leads:
+      banach/when-does-best-exist: In which spaces has the ball itself this property?
+      function-spaces/when-must-sequence-functions-have: There common bounds for the values and for the changes give a part that converges uniformly. Here nothing is asked but a bound, and the limit is weaker.
+    note: >-
+      The two convergences of measurements, at all vectors and for all measurements of measurements, must be kept apart. The refuted claim does it. On bounded sequences of numbers the coordinates $x\mapsto x_n$ have no convergent part at all.
+
+  - id: when-does-best-exist
+    exists: dev.ana.duality.reflexive.never-quite-one
+    question: When does a best one exist?
+    role: spine
+    answer: >-
+      Always, if the space is reflexive, that is, if its measurements have no other measurements than the vectors. Then the ball is compact in the weak sense, and sets of almost best points, one inside the other, have a point in common. This is so for the sequences with a finite sum of $p$-th powers for $1<p<\infty$. It is not so for the continuous functions, the null sequences and the summable sequences.
+    opening: >-
+      A continuous function $h$ on the interval from $0$ to $1$ takes only values between $-1$ and $1$. You get the area under $h$ over the left half, and you pay the area over the right half. How much can you earn? Nearly $1$: let $h$ be $1$ on the left, $-1$ on the right, and fall steeply in the middle. Steeper is better. Exactly $1$ nobody can earn. If we want a best function, what do we have to change: the task, or the space?
+    able:
+      - prove the existence of a nearest point in a closed convex set of a reflexive space
+      - give a measurement without a largest value, and a closed convex set without a shortest vector
+      - decide for the standard sequence spaces whether they are reflexive
+    needs:
+      banach/how-get-compactness-back: The ball of a dual space is compact in the weaker sense.
+      banach/limit-for-every-sequence: The measurements of the null sequences and of the summable sequences.
+    helps:
+      spectral/what-remains-when-dimension-infinite: In a Hilbert space the nearest point was found by the parallelogram.
+    atoms: [ana.duality.reflexive, ana.duality.nearest]
+    shows:
+      proofs: [ana.duality.reflexive.proof, ana.duality.nearest.proof]
+      examples: [ana.duality.false-attained.witness]
+      refutes: [ana.duality.false-attained]
+    leads:
+      best-function/there-best-one-at-all: The same plan for integrals of a function and its derivative.
+    note: >-
+      The null sequences without a largest value have been met on the page on what measurements see. So begin with continuous functions. State the four steps of the direct method once, clearly, and let the reader find which step fails.
+
+  - id: what-completeness-force-on-family
+    exists: dev.ana.measure.open-mapping.half-and-half-again
+    question: Does every solvable equation have a small solution?
+    role: spine
+    answer: >-
+      Between complete spaces, yes. If a continuous linear map reaches every right side, it reaches each with a cause whose size is at most a constant times the size of the right side. First one shows by Baire's theorem that this is so up to an error of one half. Then one solves for the error, and for the error of the error.
+    opening: >-
+      You have a machine that can only divide by $4$. With it you want to divide by $3$. Take a quarter of $1$. Three times this is $\frac34$, so $\frac14$ is missing. Take a quarter of what is missing, and so on: $\frac14+\frac1{16}+\frac1{64}+\cdots=\frac13$. A rough answer was enough, because it could be asked again. How rough may an answer be?
+    able:
+      - turn approximate solutions with a bounded size into exact ones
+      - say where the completeness of each of the two spaces is used, and what fails without it
+      - compare two complete norms
+      - prove that something cannot always be solved because the price is not bounded
+    needs:
+      baire/when-one-bound-serves-somewhere: If countably many closed sets fill a complete space, one of them contains a ball.
+      contraction/why-has-contraction-fixed-point: Repeat a step that halves the error.
+    atoms: [ana.measure.open-mapping, ana.measure.two-norms, ana.measure.missing-coefficients]
+    shows:
+      proofs: [ana.measure.open-mapping.proof, ana.measure.two-norms.proof, ana.measure.missing-coefficients.proof]
+      examples: [ana.measure.false-open-mapping.witness]
+      refutes: [ana.measure.false-open-mapping]
+    leads:
+      banach/continuity-for-nothing: The same theorem read for the graph of a map.
+      fourier-converge/what-can-go-wrong: The partial sums of a Fourier series are not bounded, and so some coefficients belong to no function.
+    note: >-
+      Give Baire's part and the halving part separately. The halving is the one that is used again and again. The wrong turn is that surjective means nothing about sizes.
+
+  - id: continuity-for-nothing
+    exists: dev.ana.measure.closed-graph.infinite-table
+    question: When does continuity come for nothing?
+    role: spine
+    answer: >-
+      If both spaces are complete, it is enough to exclude one kind of accident: that $x_n$ tends to $x$, and $Tx_n$ tends to something else than $Tx$. So one may assume that the images converge, which is usually the hard part. A linear map between complete spaces that is given by a reasonable formula on the whole space is therefore continuous.
+    opening: >-
+      An endless table of numbers $a_{ij}$ turns an endless list $x$ into a list $y$ with $y_i=a_{i1}x_1+a_{i2}x_2+\cdots$. Suppose that for every list $x$ with a finite sum of squares all these series converge, and that the squares of the results have a finite sum again. Nobody has promised a bound. Could it be that lists of length $1$ are turned into lists of length $10$, of length $100$, of any length?
+    able:
+      - prove that a map is continuous by comparing two limits
+      - show that a symmetric operator that is not bounded cannot be defined everywhere
+      - name what is missing in examples of linear maps that are not continuous
+    needs:
+      banach/what-completeness-force-on-family: The inverse of a continuous bijection between complete spaces is continuous.
+      operators/which-linear-maps-continuous: Linear maps that are not continuous.
+    atoms: [ana.measure.closed-graph, ana.measure.everywhere-defined]
+    shows:
+      proofs: [ana.measure.closed-graph.proof, ana.measure.everywhere-defined.proof]
+    leads:
+      spectral-ana/what-self-adjoint-operator-when: Position and momentum are symmetric and not bounded. So they are defined only on a part of the space, and the choice of this part matters.
+    note: >-
+      Three things can be said about a sequence: $x_n\to x$, $Tx_n\to y$, $y=Tx$. Continuity gets the last two from the first, the theorem only asks for the third from the first two. Make this visible.
+
+  - id: what-convex-compact-sets-look
+    exists: dev.ana.duality.krein-milman.ball-without-corners
+    question: Must a convex set have corners?
+    role: spine
+    answer: >-
+      A compact one must, and its corners know it completely: every point is a limit of averages of corners. The ball of a space need not be compact, and then it can be without corners. So counting corners shows that some spaces are not the dual space of any space.
+    opening: >-
+      A square has four corners, a disc has a whole circle of them: points that are not the middle of two other points of the set. Now take all endless lists that tend to $0$ and have no entry larger than $1$ in size. This is a ball. Look for a corner. The list $(1,1,1,0,0,\dots)$ is the middle of $(1,1,1,1,0,\dots)$ and $(1,1,1,-1,0,\dots)$. Try another one.
+    able:
+      - find the corners of the balls of the standard spaces
+      - prove that a compact convex set has a corner, by faces of faces
+      - conclude from missing corners that a space is not a dual space
+    needs:
+      banach/where-does-wall-stand: A wall between a compact and a closed convex set.
+      banach/how-get-compactness-back: The ball of a dual space is compact in the weaker sense.
+      helly/when-can-wall-put-between: Corners of compact convex sets of finite dimension.
+    atoms: [ana.duality.krein-milman, ana.duality.corners-of-balls]
+    shows:
+      proofs: [ana.duality.krein-milman.proof]
+    leads:
+      operator-algebras/what-positivity: States are limits of averages of pure states, which are the corners of the set of states.
+      ergodic/when-is-space-indivisible: The probability measures that a continuous map of a compact space preserves form a compact convex set, and its corners are the ergodic ones.
+    note: >-
+      The page on corners in finite dimension proves the finite case by walls. Here the new points are the choice of a smallest face, the closure, and balls without corners. Averages of evaluations at points are the measures.

@@ -1,0 +1,58 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$X$ is complete'
+- id: B
+  says: '$Y$ is complete'
+- id: C
+  says: '$T$ is linear'
+- id: D
+  says: '$T$ is continuous'
+- id: E
+  says: '$T$ is surjective'
+lines:
+- says: 'For $n = 1, 2, 3, \dots$ let $F_n$ be the closure of the set of all $Tx$ with $\|x\| \le n$. These sets fill $Y$.'
+  uses: [E]
+- says: 'Some $F_n$ contains a ball with a centre $y_0$ and a radius $2r > 0$, by Baire’s theorem.'
+  uses: [1, B]
+- says: 'If $\|z\| \le r$, then $y_0 + z$ and $y_0$ are in $F_n$. So their difference $z$ is a limit of points $Tx$ with $\|x\| \le 2n$.'
+  uses: [2, C]
+- says: 'There is a $c$ such that for every $y$ some $x$ has $\|x\| \le c\|y\|$ and $\|y - Tx\| \le \frac12\|y\|$. Stretch the ball.'
+  uses: [3, C]
+- says: 'Ask again and again about the error. This gives $x_1, x_2, \dots$ with $\|x_k\| \le 2c \cdot 2^{-k}\|y\|$ and $\|y - T(x_1 + \dots + x_k)\| \le 2^{-k}\|y\|$.'
+  uses: [4, C]
+- says: 'The sum $x = x_1 + x_2 + \cdots$ converges, and $\|x\| \le 2c\,\|y\|$.'
+  uses: [5, A]
+- says: '$Tx = y$.'
+  uses: [5, 6, D]
+without:
+  A:
+    instead: '$X$ may have gaps'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. The endless sum may lead into a gap.'
+    still: 'One can still solve as exactly as one likes, at a bounded price.'
+    example: 'Let $Y$ be complete of infinite dimension, and let $\varphi : Y \to \mathbb R$ be linear and not continuous. Let $X$ be the same vector space with the norm $\|y\| + |\varphi(y)|$, and let $T$ change nothing. There is no $C$ with $\|y\| + |\varphi(y)| \le C\|y\|$.'
+  B:
+    instead: '$Y$ may have gaps'
+    stands: [1]
+    why: 'Line 2 falls. In a space with gaps, countably many closed sets without a ball can fill everything.'
+    still: 'Line 1 only says that there are solutions.'
+    example: 'Let $X$ and $Y$ be the continuous functions on $[0, 1]$, with the maximum and with $\int_0^1|h|$ as norms, and let $T$ change nothing. For $h(t) = t^n$ the price is $n + 1$.'
+  C:
+    instead: '$T$ need not be linear'
+    stands: [1, 2]
+    why: 'Line 3 falls. A ball of cheap right sides cannot be moved to $0$.'
+    still: 'Lines 1 and 2 use only sets.'
+    example: 'On the line let $Tx = x^3$. For $y > 0$ the solution is $y^{1/3}$, and $\frac{y^{1/3}}y$ has no bound near $0$.'
+  D:
+    instead: '$T$ need not be continuous'
+    stands: [1, 2, 3, 4, 5, 6]
+    why: 'Line 7 falls. The image of the sum need not be the sum of the images.'
+    still: 'All other lines do not use continuity.'
+    example: 'Let $\varphi : Y \to \mathbb R$ be linear and not continuous, and let $e \ne 0$ with $\varphi(e) = 0$. Then $Tx = x + \varphi(x)e$ is a bijection of $Y$, and its inverse is $y \mapsto y - \varphi(y)e$. The price has no bound.'
+  E:
+    instead: 'some $y$ may have no solution'
+    stands: []
+    why: 'Line 1 falls, and everything rests on it.'
+    still: 'If the image is closed, the theorem holds for it in place of $Y$. If not, even the solvable $y$ have no common price.'
+    example: 'Let $T$ map a continuous $h$ on $[0, 1]$ to the function $t \mapsto \int_0^th$. Then $\sin(nt)$ is the image of $n\cos(nt)$. The right side stays small, and the solution grows like $n$.'

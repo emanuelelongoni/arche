@@ -1,0 +1,22 @@
+id: ana.duality.weak-bounded
+kind: statement
+cluster: ana-duality
+status: draft
+title: Weak limits are bounded and not longer
+gist: A weakly convergent sequence is bounded, and its limit is at most as long as its members are in the long run.
+body: |-
+  Let $X$ be a real normed space, let $x_1,x_2,\ldots$ and $x$ be in $X$, and let $f(x_n)\to f(x)$ for all $f\in X^*$. One says that $(x_n)$ *converges weakly* to $x$.
+
+  (a) There is no other $x'\in X$ to which $(x_n)$ converges weakly.
+
+  (b) The numbers $\|x_n\|$ are bounded.
+
+  (c) $\|x\|\le\liminf\|x_n\|$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.operators.dual-norm
+  capability: read
+  reason: Know the dual space and its norm.

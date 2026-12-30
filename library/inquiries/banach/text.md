@@ -757,7 +757,7 @@ How many squares of a large square of $N$ by $N$ can leave it in a shift?
 +++ Ours
 In a shift by $(g, h)$ at most $|g|N + |h|N$ squares enter or leave a square of $N$ by $N$. As with the whole numbers, the pieces have at most $N^2$ squares in it, and the moved pieces cover it twice. So $N^2 \ge 2N^2 - cN$ with a fixed number $c$. For $N > c$ this is wrong.
 
-The rim is always small compared with the inside. In the net without round trips it is not.
+The rim of a large square is small compared with its inside. In the net without round trips it is not so, however far one goes.
 :::
 
 One question stands behind all of this, and nobody can answer it. Take many conditions like those of the baker, but for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none, one whose length grows at most like a fixed power of the length of the question? Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".

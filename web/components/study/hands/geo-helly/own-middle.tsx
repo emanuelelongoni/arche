@@ -20,16 +20,17 @@ export default function OwnMiddle() {
   const [all, show] = useState(false);
   const { p } = CLOUDS[k];
   const { n, u } = worst(c, p);
-  const h = c[0] * u[0] + c[1] * u[1];
   const far: P[] = [[c[0] - 30 * u[1], c[1] + 30 * u[0]], [c[0] + 30 * u[1], c[1] - 30 * u[0]], [c[0] + 30 * u[1] + 30 * u[0], c[1] - 30 * u[0] + 30 * u[1]], [c[0] - 30 * u[1] + 30 * u[0], c[1] + 30 * u[0] + 30 * u[1]]];
+  // With more decimals than elsewhere, so that no crumb close to the edge is drawn on the wrong side.
+  const put = (q: P) => `${v.x(q).toFixed(4)} ${v.y(q).toFixed(4)}`;
   return (
     <>
       <p>Pull the place c. The shaded half-plane contains c and as few of the nine crumbs as possible.</p>
       <Choose names={CLOUDS.map((x) => x.name)} at={k} on={pick} label="The crumbs" />
       <div className="duo duo--even">
         <Field v={v} step={0.1} points={[c]} names="c" kinds={["b"]} move={(_, q) => move(q)} says={`The worst half-plane contains ${n} of the nine crumbs`}>
-          <path className="body" d={v.d(far)} />
-          <path className="rim rim--far" d={v.line(u, h)} />
+          <path className="body" d={`M${far.map(put).join("L")}Z`} />
+          <path className="rim rim--far" d={`M${put(far[0])}L${put(far[1])}`} />
           {all && <path className="empty" d={v.d(good(p, 3))} />}
           {p.map((q, i) => (
             <circle key={i} className="crumb" cx={v.x(q)} cy={v.y(q)} r={6} />

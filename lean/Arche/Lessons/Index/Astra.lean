@@ -727,6 +727,9 @@ import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Cutoff
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Gain
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Smooth
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.WalkEnergy
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Break
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.One
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Rings
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Risk
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Cut
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Five

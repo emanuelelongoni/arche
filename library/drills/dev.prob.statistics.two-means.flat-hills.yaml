@@ -43,7 +43,11 @@ piles:
     - 0
     - 3
     explanation: The rule that always reports $0$ is perfect for $\theta = 0$, and the one that always reports $7$ is perfect for $\theta = 7$. So neither of them is beaten by $X$, and neither beats it. The rule $2X$ has the mean squared error $4 + \theta^2$, which is always larger than $1$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills2/One.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.One.best_at_one_truth
+      scope: "In the one-coordinate standard normal experiment no measurable competitor beats the observation, even allowing infinite risks. The constants 0 and 7 each win at their own truth. Doubling has finite risk 4 + θ², strictly above 1 everywhere, so only choices one and four hold."
 - name: hills
   title: The price of a hill
   show: 2
@@ -63,11 +67,15 @@ piles:
     - '1'
     - '12'
     explanation: On the line the energy is $2 \cdot 40 \cdot \frac{1}{40^2} = \frac{1}{20}$. A cone of radius $n$ costs $\pi n^2 \cdot \frac{1}{n^2} = \pi$, whatever $n$ is. With $k$ rings the energy is $\frac{3\pi}{k}$, and this is $\frac\pi4$ for $k = 12$. That hill reaches out to the radius $4096$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Rings.three_prices
+      scope: "The two linear tails cost 1/20, the two planar cones have equal energy π, and the continuous planar hill with equal linear drops on all k dyadic annuli has energy 3π/k. It costs π/4 exactly for k = 12 and reaches radius 4096."
   - id: dev.prob.statistics.two-means.flat-hills/where-to-fall
     marks: {purpose: where-a-hill-should-fall, capability: explain, about: [ana.potential.cheap-fences], needs: [], world: 'line, plane and space', load: 2, belief: A steady slope is always the cheapest.}
     form: choice
-    question: A hill has the height $1$ on the ball of radius $1$ around $0$ and the height $0$ from the radius $64$ on. Its height depends only on the distance from $0$. In which of these is the cheapest hill described correctly, for the line, the plane and space in this order?
+    question: A hill has the height $1$ on the ball of radius $1$ around $0$ and the height $0$ from the radius $64$ on. Its height depends only on the distance from $0$. It may have corners, and between two distances the height always falls by the integral of the slope. In which of these is the cheapest hill described correctly, for the line, the plane and space in this order?
     options:
     - It falls evenly in all three.
     - It falls evenly, then by equal heights on each doubling of the distance, then mostly near the ball.
@@ -99,7 +107,11 @@ piles:
     - The density of $X$ is positive everywhere, so $w = 0$ almost everywhere.
     answer: 2
     explanation: In space a function that is $1$ on the unit ball and $0$ far away has at least the energy $4\pi$. The first two lines hold in every dimension, and the last two would follow from the third. The conclusion is false, as the rule of James and Stein shows.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills2/Break.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Break.which_line_breaks
+      scope: "For every dimension, the midpoint gain and weighted bound hold for every measurable rule never worse than X. The last two implications hold conditionally. In dimension three line three fails by the 4π lower bound for all compactly supported C¹ cutoffs, and James–Stein disproves the conclusion."
   - id: dev.prob.statistics.two-means.flat-hills/two-pairs
     marks: {purpose: where-two-is-used, capability: apply, about: [prob.statistics.two-means, prob.statistics.stein-paradox], needs: [], world: four numbers, load: 2, belief: 'If two pairs cannot be improved, four numbers cannot be improved.'}
     form: yesno

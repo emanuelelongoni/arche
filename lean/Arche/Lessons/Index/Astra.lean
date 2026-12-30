@@ -436,8 +436,12 @@ import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds
 import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Bound
 import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Examples
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Nested
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Three
 import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Doors
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Incidences
 import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Levels
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Options
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Actions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Complements
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Coordinates
@@ -1635,4 +1639,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

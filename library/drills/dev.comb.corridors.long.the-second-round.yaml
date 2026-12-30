@@ -33,8 +33,10 @@ piles:
     answer: 2
     explanation: 'The number is always even. The number $0$ occurs if there is no Hamilton cycle, for example in the graph of Petersen, $2$ for four vertices that are all joined, and $4$ in the cube.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Options.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Options.certificate
+      scope: "The number of undirected Hamilton cycles through any edge of any finite cubic simple graph is even, excluding 3. Proves that the Petersen graph has no Hamilton cycle and counts 0, 2 and 4 for every edge of the Petersen graph, K₄ and the cube respectively. All three are cubic and have edges."
   - id: dev.comb.corridors.long.the-second-round/three-trips
     marks: {purpose: parity-of-hamilton-cycles, capability: explain, about: [comb.corridors.second-cycle], needs: [], world: graphs, load: 2, belief: The three edges at a vertex may be used unequally often.}
     form: numbers
@@ -43,8 +45,10 @@ piles:
     answer: [2, 2, 2]
     explanation: 'Each Hamilton cycle uses two of the three edges, so the three numbers add up to $6$. Each of them is even and at most $3$, so it is $0$ or $2$. Hence all three are $2$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Incidences.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Incidences.certificate
+      scope: "Every vertex of a finite cubic simple graph with exactly three undirected Hamilton cycles has six incidences with those cycles on its three incident edges. Each edge occurs exactly twice by the proved parity theorem and the individual upper bound. This gives 2, 2, 2 in any order."
 - name: price
   title: What a piece costs
   show: 2

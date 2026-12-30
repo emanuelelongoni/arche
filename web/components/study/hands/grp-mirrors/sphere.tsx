@@ -10,8 +10,8 @@ const K = 50;
 const big = (f: (x: V) => [number, number]) => (x: V): [number, number] => f(x).map((v) => K * v) as [number, number];
 const line = (ps: [number, number][]) => ps.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 
-/** The mirrors cut a sphere into rooms, and the sphere is drawn flat. The three kinds of walls have three looks. */
-export function Sphere({ g, centre, radius = R, label, press, children }: { g: Group; centre?: V; radius?: number; label: string; press?: (word: string) => void; children: (at: (x: V) => [number, number], size: number) => ReactNode }) {
+/** The mirrors cut a sphere into rooms, and the sphere is drawn flat. The three kinds of walls have three looks. With `half` only the half around the centre is drawn. */
+export function Sphere({ g, centre, radius = R, half = false, label, press, children }: { g: Group; centre?: V; radius?: number; half?: boolean; label: string; press?: (word: string) => void; children: (at: (x: V) => [number, number], size: number) => ReactNode }) {
   const at = useMemo(() => big(paper(g, centre)), [g, centre]);
   const { walls, all } = useMemo(() => {
     const all = rooms(g);
@@ -23,12 +23,12 @@ export function Sphere({ g, centre, radius = R, label, press, children }: { g: G
         const key = [a, b].map((v) => v.map((x) => (Math.round(x * 1e4) + 0).toString()).join()).sort().join("|");
         if (seen.has(key)) continue;
         seen.add(key);
-        d += line(way(a, b, 24).map(at).filter(([x, y]) => Math.hypot(x, y) < 40 * K));
+        d += line(way(a, b, 24).map(at).filter(([x, y]) => Math.hypot(x, y) < (half ? 1.001 : 40) * K));
       }
       return d;
     });
     return { walls, all };
-  }, [g, at]);
+  }, [g, at, half]);
   const near = (x: number, y: number) => all.reduce((best, r) => {
     const far = (q: V) => { const [u, v] = at(q).map((c) => c / K); return Math.hypot(u - x, v - y) / (1 + u * u + v * v); };
     return far(r.middle) < far(best.middle) ? r : best;

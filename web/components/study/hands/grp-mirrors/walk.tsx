@@ -43,13 +43,13 @@ export default function Walk() {
     <>
       <Choose names={WORLDS.map((x) => x.name)} at={n} on={start} label="Which rooms" />
       <div className="duo">
-        <Sphere g={g} radius={n ? 3.1 : 1.05} label={`Rooms between mirrors. The walk ${word || "without letters"} begins in the shaded room`}>
+        <Sphere g={g} radius={[1.05, 4, 4.7][n]} half={!n} label={`Rooms between mirrors. The walk ${word || "without letters"} begins in the shaded room`}>
           {(at, size) => (
             <>
               <path className="globe__home" d={outline(g, "", at)} />
-              {line && <path className="globe__twice" d={path(at, circle(line).filter((q) => Math.hypot(...at(q)) < 12 * size))} />}
+              {line && <path className="globe__twice" d={path(at, circle(line).filter((q) => Math.hypot(...at(q)) < (n ? 12 * size : size / 1.049)))} />}
               {middles.slice(1).map((m, i) => (
-                <path key={i} className={`globe__walk ${pair && i > pair[0] && i <= pair[1] ? "globe__walk--between" : ""}`} d={path(at, way(middles[i], m, 12))} />
+                <path key={i} className={`globe__walk ${pair && i > pair[0] && i < pair[1] ? "globe__walk--between" : ""}`} d={path(at, way(middles[i], m, 12))} />
               ))}
               {[...w.letters].map((c, i) => <Mark key={c} at={at} x={beside(g, word, i)} size={n ? 0.13 : 0.075} most={n ? 0.42 : 0.12}>{c}</Mark>)}
               <circle className="globe__flag" cx={at(there)[0]} cy={at(there)[1]} r={size / 32} />

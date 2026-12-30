@@ -38,7 +38,7 @@ export default function Nail() {
   return (
     <>
       <p>
-        Pull the span of time up or down, and choose how wide your open set is near each whole number. In the rule <i>c</i> is <Scrub value={c} min={1} max={25} label="The number c in hundredths" on={(v) => change(() => setC(v))} /> hundredths.
+        Pull the span of time up or down, and choose how wide your open set is near each whole number n ≥ 1. Near 0 and the negative numbers it has the width <i>c</i>. In the rule <i>c</i> is <Scrub value={c} min={1} max={25} label="The number c in hundredths" on={(v) => change(() => setC(v))} /> hundredths.
       </p>
       <Choose names={WIDTHS.map((w) => w.name)} at={rule} on={(v) => change(() => setRule(v))} label="The width at the number n" />
       <svg ref={svg} viewBox="0 0 640 312" className="art maps" role="group" aria-label="Places near the whole numbers of the string, with moments upwards, and the neighbourhood that you name">
@@ -51,7 +51,7 @@ export default function Nail() {
           const w = Math.max(1.5, S * width(n));
           return (
             <g key={n}>
-              <rect className="wash" x={x - w} y={Y(r)} width={2 * w} height={S * r + 18} />
+              <rect className="wash" x={x - w} y={Y(r)} width={2 * w} height={S * r + Math.min(S * r, 18)} />
               <path className="thin" d={`M${x} ${BASE + 18}V12`} />
               <path className="wash wash--other deep" d={warm(x, y)} />
               <circle className="hole" cx={x} cy={y} r="4" />
@@ -67,7 +67,7 @@ export default function Nail() {
           Ask for an answer
         </button>
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "10.6em" } as React.CSSProperties}>
         {asked ? (
           <>
             <p className="big">
@@ -79,7 +79,7 @@ export default function Nail() {
           </>
         ) : (
           <p>
-            Your neighbourhood is the shaded part, at all whole numbers, also at those that are not drawn. In the coloured spots the temperature is greater than ½. Between them is a moment that is no fraction. The nail always has the temperature 0. Do you believe that it stays below ½ in your neighbourhood?
+            Your neighbourhood is shaded, as far as it is seen here. It goes on at all whole numbers that are not drawn. Very narrow strips are drawn wider than they are, but the answer is calculated with your widths. In the coloured spots the temperature is greater than ½. Between them is a moment that is no fraction. The nail always has the temperature 0. Do you believe that it stays below ½ in your neighbourhood?
           </p>
         )}
       </div>

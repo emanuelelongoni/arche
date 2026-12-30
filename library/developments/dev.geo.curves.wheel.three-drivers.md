@@ -11,7 +11,7 @@ assumes: [dev.ana.integral.fundamental-one.broken-milometer, dev.geo.motions.cen
 
 Three drivers start at the same place, in the same direction and with the same constant speed. All three sway with their steering wheels in the same rhythm. The first one steers as much to the left as to the right. The second one holds the wheel a little farther to the left all the time, and the third one still farther, so that this one never steers to the right at all.
 
-Their records repeat again and again. Do their roads repeat too? *One of the three comes home, and the two others run away for ever.* To come home means here that after some length the place, the direction and the record are as at the start, so that the whole road is driven again.
+Their records repeat again and again. Do their roads repeat too? *One of the three comes home, and the two others run away for ever.* To come home means here that after some length the place and the direction are as at the start and the record goes on as it did from the start, so that the whole road is driven again.
 
 :::write guess line | Write your guess
 Which of the three comes home? What stops the two others?
@@ -29,7 +29,7 @@ Why is $T'(s)$ always perpendicular to $T(s)$?
 $T\overline T = 1$. Differentiate: $T'\overline T + T\overline{T'} = 0$. So the real part of $T'\overline T$ is $0$, and this is the inner product of the two directions.
 :::
 
-So there is a real number $\kappa(s)$ with $T' = i\kappa T$. It is called the *curvature*. On a circle of radius $r$ that is run through to the left the direction has turned by the angle $\frac sr$ after the length $s$, so $\kappa = \frac1r$. To the right it is $-\frac1r$. On a straight road it is $0$.
+So there is a real number $\kappa(s)$ with $T' = i\kappa T$. It is called the *curvature*. On a circle of radius $r$ that is run through to the left the direction has turned by the angle $\frac sr$ after the length $s$, so $T = e^{is/r}$, $T' = \frac irT$ and $\kappa = \frac1r$. To the right it is $-\frac1r$. On a straight road it is $0$.
 
 We take $\kappa$ as the record of the steering wheel. For a real car this is only nearly true: the curvature is about proportional to the angle of the front wheels as long as this angle is small.
 
@@ -71,14 +71,14 @@ $\theta(s) = \sin s$, so it always lies between $-1$ and $1$. This is less than 
 
 But *something* repeats. In each period the wheel makes the same movements. So the same piece of road is built again, only from the place and the direction where the last piece ended. How can one say this exactly?
 
-Let $L$ be a period of the record. Let $\alpha = \int_0^L\kappa$, the angle by which the direction turns in one period. There is exactly one motion $M$ of the plane that turns all directions by $\alpha$ and carries $\gamma(0)$ to $\gamma(L)$:
+Let $L$ be a period of the record. Let $\alpha = \int_0^L\kappa$, the angle by which the direction turns in one period. Multiplying by $e^{i\alpha}$ turns the plane about $0$ by $\alpha$. So there is exactly one motion $M$ of the plane that turns all directions by $\alpha$ and carries $\gamma(0)$ to $\gamma(L)$:
 $$M(z) = e^{i\alpha}\bigl(z - \gamma(0)\bigr) + \gamma(L) .$$
 Look at the two roads $M(\gamma(s))$ and $\gamma(s + L)$. The first one is a moved copy of the whole road, and a motion that keeps left and right does not change the record. The second one is the same road, entered one period later.
 
 :::pause
 Compare the records, the starts and the first directions of these two roads. What follows?
 +++
-The records are $\kappa(s)$ and $\kappa(s + L)$, and they are equal. Both begin at $\gamma(L)$. The first directions are $e^{i\alpha}T(0)$ and $T(L)$, and these are equal, too. *So the two roads are one road:* $\gamma(s + L) = M(\gamma(s))$ for all $s$.
+A turn multiplies $T$ and $T'$ by the same number, so $T' = i\kappa T$ stays true and the record does not change. So the records are $\kappa(s)$ and $\kappa(s + L)$, and they are equal. Both begin at $\gamma(L)$. The first directions are $e^{i\alpha}T(0)$ and $T(L)$, and these are equal, too. *So the two roads are one road:* $\gamma(s + L) = M(\gamma(s))$ for all $s$.
 :::
 
 Nothing had to be calculated. The road is the same piece again and again, and always the same motion carries it on.
@@ -117,7 +117,9 @@ If $\alpha$ is no multiple of $2\pi$, the road is bounded. If $\frac\alpha{2\pi}
 If $\alpha$ is a multiple of $2\pi$, the road is shifted by $\gamma(L) - \gamma(0)$ in each period. It comes home if this is $0$, and otherwise it is unbounded.
 :::
 
-The word "constant" is needed. If the wheel stands still at $\kappa \ne 0$, the road is a circle and comes home, and one may take any number $L$ as a period of this record.
+That the road never comes home in the irrational case [needs one more thought](/atom/geo.roads.periodic.proof): two periods of a continuous record that is not constant have a common multiple.
+
+The words "not constant" are needed. If the wheel stands still at $\kappa \ne 0$, the road is a circle and comes home, and one may take any number $L$ as a period of this record.
 
 ::drills repeat
 
@@ -132,7 +134,7 @@ If $\alpha$ is no multiple of $2\pi$, then $e^{i\alpha} \ne 1$, so $M$ has a fix
 :::
 
 :::recall guess
-The second driver comes home, after three periods. The first one steers equally to both sides, and so nothing ever turns this road around. The third one turns around completely in each period, and so the small step that is left over is added up in the same direction again and again. This was your guess:
+The second driver comes home, after three periods. The first one never turns by more than $1$ radian away from the first direction, and so it always gets on to the right. (Steering equally to both sides is not enough for this, as the last problem shows.) The third one turns around completely in each period, and so the small step that is left over is added up in the same direction again and again. This was your guess:
 :::
 
 ## A road in space
@@ -147,7 +149,9 @@ A circle of radius $2$ has the curvature $\frac12$ everywhere. Compute the curva
 With $s = \sqrt2\,t$ the direction is $T = \frac1{\sqrt2}(-\sin t, \cos t, 1)$. Its derivative by $s$ is $\frac12(-\cos t, -\sin t, 0)$, and this has the length $\frac12$. *The same constant record, and one road comes home and the other one climbs for ever.*
 :::
 
-So the fly needs a second record. If $\kappa$ is never $0$, one can say how fast the plane of the bend turns about the direction of the way. This number is called the *torsion* $\tau$. For the circle it is $0$, and for this screw line it is $\frac12$. Together the two records are enough again.
+So the fly needs a second record. Let $\kappa$ be never $0$. Let $N$ be the unit vector in the direction of $T'$, and let $B$ be the unit vector perpendicular to $T$ and $N$ for which $T, N, B$ lie like the three axes. Then $B$ is perpendicular to the plane of the bend, and its change says how this plane turns:
+$$T' = \kappa N, \quad B' = -\tau N .$$
+The number $\tau$ is called the *torsion*. For the circle $B$ is constant, so $\tau = 0$. For the screw line $N = (-\cos t, -\sin t, 0)$ and $B = \frac1{\sqrt2}(\sin t, -\cos t, 1)$. The derivative of $B$ by $s$ is $\frac12(\cos t, \sin t, 0) = -\frac12N$, so $\tau = \frac12$. Together the two records are enough again.
 
 :::atom geo.curves.frenet | Two records in space
 Curvature $\kappa > 0$ and torsion $\tau$ determine a curve in space, if the start and the first three directions are given: the direction $T$, the direction $N$ of the bend, and $T \times N$. For all such functions there is a curve, if $\kappa$ has a continuous derivative and $\tau$ is continuous.

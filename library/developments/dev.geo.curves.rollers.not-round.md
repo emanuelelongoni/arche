@@ -26,7 +26,7 @@ A shape with the same width in all directions is said to have *constant width*. 
 :::pause
 Show that it has the width $1$ in every direction.
 +++
-Take two parallel lines that touch the shape from both sides. One of them always goes through a corner. If the other one touches the opposite arc, it is perpendicular to the radius from this corner, so their distance is $1$. If not, it goes through another corner, where two arcs meet. Then the two lines are perpendicular to the side between these corners, and the distance is $1$ again.
+Take two parallel lines that touch the shape from both sides. One of them always goes through a corner. (Each arc turns the direction by $60^\circ$, and at each corner it jumps by $60^\circ$. Going around, arcs and corners alternate, so half a turn away from an arc there is always a corner.) If the other one touches the opposite arc, it is perpendicular to the radius from this corner, so their distance is $1$. If not, it goes through another corner, where two arcs meet. Then the two lines are perpendicular to the side between these corners, and the distance is $1$ again.
 :::
 
 :::figure square
@@ -139,7 +139,7 @@ $$\int_0^{2\pi}\!\!\varrho\,d\theta = \int_0^\pi\!\!\bigl(\varrho(\theta) + \var
 :::
 
 :::recall guess
-A roller need not be round. It must only have the same width in all directions, and this leaves room for any number of odd waves. But some of the circle stays: the length is $\pi$ times the width. This was your guess:
+A roller need not be round. It must only have the same width in all directions, and this leaves room for any number of odd waves, from the third one on. But some of the circle stays: the length is $\pi$ times the width. This was your guess:
 :::
 
 ## What to take with you

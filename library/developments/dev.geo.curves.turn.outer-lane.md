@@ -50,7 +50,7 @@ The direction is the same at the end as at the beginning. So its angle has chang
 :::
 
 :::atom geo.roads.lanes | The length of a lane
-On a closed road whose direction makes $m$ full turns to the left, the lane at the distance $d$ on the left has the length $L - 2\pi md$, as long as no bend is too sharp for it. The length of the road, its shape and its bends do not matter.
+On a closed road whose direction makes $m$ full turns to the left, the lane at the distance $d$ on the left has the length $L - 2\pi md$, as long as no bend is too sharp for it. For the difference to the road, its length, its shape and its bends do not matter.
 :::
 
 The number $m$ is called the *rotation index* of the closed road, or its *turning number*.
@@ -69,7 +69,7 @@ So the answer for the road around the country depends on one whole number. If $m
 
 ## Why exactly one turn?
 
-It looks obvious that the direction makes one full turn if one goes once around a country. But the figure eight has $m = 0$, and there are closed roads with $m = 2$, such as this one.[^snail]
+It looks obvious that the direction makes one full turn if one goes once around a country. But the figure eight has $m = 0$, and there are [closed roads with $m = 2$][^snail].
 
 [^snail]: ![snail]
   A closed road with a small loop inside. The direction makes two full turns.
@@ -140,7 +140,7 @@ No. The number $m$ is whole, and it changes continuously with the road. So it do
 
 *The surprise is that nothing else stands in the way.* If two closed roads have the same index, one can be changed into the other one without a kink.
 
-The proof uses the record of the last section. Bring both roads to the length $1$, the start $0$ and the first direction $1$. Their directions have the angles $\theta_0(s)$ and $\theta_1(s)$, and both grow by $2\pi m$. Now mix the angles: for $0 \le u \le 1$ let $\theta_u = (1 - u)\theta_0 + u\theta_1$. The road with the angle $\theta_u$ need not close. Its end differs from its start by
+The proof uses the angle of the direction. Bring both roads to the length $1$, the start $0$ and the first direction $1$. Their directions have the angles $\theta_0(s)$ and $\theta_1(s)$, and both grow by $2\pi m$. Now mix the angles: for $0 \le u \le 1$ let $\theta_u = (1 - u)\theta_0 + u\theta_1$. The road with the angle $\theta_u$ need not close. Its end differs from its start by
 $$c_u = \int_0^1e^{i\theta_u(s)}\,ds .$$
 
 :::pause
@@ -205,5 +205,5 @@ A closed road without crossings is driven to the left, so $m = 1$. At one place 
 +++ hint
 The length is the integral of $|1 + d\kappa|$.
 +++
-The lane has the velocity $(1 + d\kappa)T$, so its length is $\int_0^L|1 + d\kappa|\,ds$. Always $|x| \ge x$, and $\int(1 + d\kappa)\,ds = L + 2\pi d$. Where the bend is too sharp, $\kappa < -\frac1d$, so $1 + d\kappa < 0$ and $|1 + d\kappa| > 1 + d\kappa$. As $\kappa$ is continuous, this holds on a whole piece of the road. *So the integral is strictly larger.* The lane leads backwards there, and this piece is driven in addition.
+The lane has the velocity $(1 + d\kappa)T$, so its length is $\int_0^L|1 + d\kappa|\,ds$. Always $|x| \ge x$, and $\int(1 + d\kappa)\,ds = L + 2\pi d$. Where the bend is too sharp, $\kappa < -\frac1d$, so $1 + d\kappa < 0$ and $|1 + d\kappa| > 1 + d\kappa$. As $\kappa$ is continuous, this holds on a whole piece of the road. *So the integral is strictly larger.* The lane leads backwards there. The integral without the bars subtracts this piece, and the length adds it.
 :::

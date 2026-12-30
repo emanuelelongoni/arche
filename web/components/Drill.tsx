@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { meets, numberOf, shown, type DrillView } from "../lib/drill";
+import { answers, numberOf, shown, type DrillView } from "../lib/drill";
 import type { Result } from "../lib/study/drilled";
 import { shows } from "../lib/study/signs";
 import { Html } from "./Html";
@@ -73,7 +73,7 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
   const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(numberOf(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
   const check = async () => {
     if (!ready || over) return;
-    if (d.form === "numbers") return finish(typed.every((t, i) => meets(numberOf(t), d.answer[i])) ? "right" : "wrong", typed.map(numberOf));
+    if (d.form === "numbers") return finish(typed.every((t, i) => answers(t, d.answer[i])) ? "right" : "wrong", typed.map(numberOf));
     if (d.form === "make") {
       const { t, given } = tried;
       return finish(t!.ok ? "right" : "wrong", given, (await import("../lib/say")).line(t!.say));
@@ -112,7 +112,7 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
           ))}
         </Options>
       )}
-      {broken && <p className="drill__tip">Write 0.75 or 3/4. Three digits after the point are enough.</p>}
+      {broken && <p className="drill__tip">Write 0.75 or 3/4, and 1000 without a comma.{d.answer.every((k) => !k || Math.abs(k) >= 0.0005) && " Three digits after the point are enough."}</p>}
       {d.rows?.map((r, i) => (
         <label key={i} className="drill__row">
           <span>
@@ -125,11 +125,11 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
             autoComplete="off"
             value={typed[i]}
             disabled={over}
-            data-mark={!over ? undefined : meets(numberOf(typed[i]), d.answer[i]) ? "right" : "wrong"}
+            data-mark={!over ? undefined : answers(typed[i], d.answer[i]) ? "right" : "wrong"}
             onChange={(e) => type((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
             onKeyDown={(e) => e.key === "Enter" && void check()}
           />
-          {over && !meets(numberOf(typed[i]), d.answer[i]) && <output>{shown(d.answer[i])}</output>}
+          {over && !answers(typed[i], d.answer[i]) && <output>{shown(d.answer[i])}</output>}
         </label>
       ))}
       {d.form === "make" && (MAKERS[d.make ?? ""]?.({ set: (t, given) => setTried({ t, given }), over }) ?? <p>Nothing here can test an answer to this.</p>)}

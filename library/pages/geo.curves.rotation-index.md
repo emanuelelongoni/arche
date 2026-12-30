@@ -52,7 +52,7 @@ neighbours:
         says: 'A closed curve without crossings that never bends to one of the two sides lies on one side of each of its tangents.'
       - atom: geo.curves.four-vertex
         name: Four vertices
-        says: 'One full turn is not enough for a curve to close. The bends must also grow and fall at least twice.'
+        says: 'One full turn is not enough for a curve to close. Unless the curve is a circle, the bends must also grow and fall at least twice.'
 ---
 
 ## The theorem for a walk with corners

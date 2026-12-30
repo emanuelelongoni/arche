@@ -37,12 +37,12 @@ So a lane inside is smooth as long as its distance is less than the smallest rad
 For the park take $100$ metres as the unit. The border is $(2\cos t, \sin t)$.
 
 :::pause
-Compute its radius of curvature. Its speed is $v = \sqrt{4\sin^2t + \cos^2t}$, and for any speed $\kappa = \frac{\det(\gamma', \gamma'')}{v^3}$.
+Compute its radius of curvature. Its speed is $v = \sqrt{4\sin^2t + \cos^2t}$. (For any speed $\gamma' = vT$ and $\gamma'' = v'T + v^2\kappa N$. So $\det(\gamma', \gamma'') = v^3\kappa$, and one need not find the arc length.)
 +++
 $\gamma' = (-2\sin t, \cos t)$ and $\gamma'' = (-2\cos t, -\sin t)$. So $\det(\gamma', \gamma'') = 2\sin^2t + 2\cos^2t = 2$ and $\varrho = \frac{v^3}2$. This is $\frac12$ at the two ends of the long axis, where $v = 1$, and $4$ at the ends of the short axis, where $v = 2$.
 :::
 
-*The first sharp points appear at $50$ metres.* Up to there each lane is an oval. Between $50$ and $400$ metres each lane has four places at which it stops, because $\varrho$ takes each value between $\frac12$ and $4$ exactly four times in one round.
+*At $50$ metres a lane stops for the first time, and just beyond this distance the lanes have sharp points.* Before it each lane is an oval. Between $50$ and $400$ metres each lane has four places at which it stops, because $\varrho$ takes each value between $\frac12$ and $4$ exactly four times in one round.
 
 On a road that also bends to the right one has to look out for something else, too. At a narrow place a lane can meet itself before it stops anywhere.
 
@@ -105,7 +105,7 @@ Only circles are drawn, and no road. One sees the road all the same.
 So such a road touches infinitely many circles, one inside the other, and it crosses each of them: before the place of contact it is outside, and afterwards inside.
 
 :::pause
-A driver turns the steering wheel to the left at a steady rate and never back. Does the road ever cross itself?
+A road already bends to the left. From now on the driver turns the steering wheel still more to the left at a steady rate, and never back. Does the road ever cross itself?
 +++
 No. Let $s < t$. The point $\gamma(t)$ lies on the circle of curvature at $t$, and this lies inside the circle at $s$. The point $\gamma(s)$ lies on the circle at $s$. *So the two points are different.*
 :::
@@ -114,7 +114,7 @@ No. Let $s < t$. The point $\gamma(t)$ lies on the circle of curvature at $t$, a
 Let $\kappa > 0$ and $\kappa' > 0$ on an endless road. Then it never meets itself. If $\kappa$ grows beyond all bounds, the road winds towards one point, although it is infinitely long.
 :::
 
-This does not contradict what we know about ovals. On an oval the curvature has to fall again, and it does so twice.
+This does not contradict what we know about ovals. On an oval the curvature has to fall again, and if the oval is no circle, it does so at least twice.
 
 ::drills nested
 
@@ -173,7 +173,7 @@ So the whole disc at $t$ lies in the open disc at $s$.
 :::
 
 :::recall guess
-A lane can be inside as far as the smallest radius of curvature of the border. There it gets its first sharp points. All sharp points together are the way of the centres, and from this way one can get the border back with a string. This was your guess:
+A lane can be inside as far as the smallest radius of curvature of the border. Beyond this it gets sharp points. All sharp points together are the way of the centres, and from this way one can get the border back with a string. This was your guess:
 :::
 
 ## What to take with you
@@ -216,7 +216,7 @@ A driver starts straight ahead and turns the wheel to the left at a steady rate,
 
 (b) Show that all points of the road from the length $s > 0$ on lie in a circle of radius $\frac1s$.
 
-(c) How long is the road until it stays in a disc of the radius $\frac1{100}$ for ever? How many full turns has it made by then, at most?
+(c) Give a length after which the road stays in some disc of the radius $\frac1{100}$ for ever. How many full turns has it made by then?
 +++ hint
 In (b) use the circles of curvature.
 +++

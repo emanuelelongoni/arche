@@ -23,7 +23,7 @@ What is the least sum of all turns for a closed way in space? And for a knotted 
 
 A *closed polygon* in space has corners $p_1, \dots, p_n$ and goes from each one straight to the next and from $p_n$ back to $p_1$. The *outer angle* at a corner is the angle between the direction in which one arrives and the direction in which one leaves. It lies between $0$ and $\pi$. Let $K$ be the sum of the outer angles. It is called the *total curvature* of the polygon.
 
-In the plane [a closed way without crossings makes exactly one full turn](/read/dev.geo.curves.turn.outer-lane), because the turns to the left count positive and those to the right negative.
+In the plane [a closed way without crossings makes exactly one full turn](/read/dev.geo.curves.turn.outer-lane), if the turns to the left count positive and those to the right negative, or the other way round.
 
 :::pause
 Put five equal squares together to a plus sign and walk around it. What is the sum of the turns with signs? What is the sum $K$ of their sizes?
@@ -33,7 +33,7 @@ There are twelve corners. Eight are turns to the left and four to the right. Wit
 
 In space nobody can say what "left" is. The person who looks from the other side says the opposite. So only the sizes are left, and with them the idea of a direction that goes around once: a direction in space is a point of a sphere, and a closed way on a sphere has no number of turns.
 
-So the last proof does not help. We need another way to see an angle.
+So the proof for the plane, which follows the angle of the direction, does not help. We need another way to see an angle.
 
 ::drills angles
 
@@ -44,7 +44,7 @@ A shadow in a plane does not show the true angles. It may show a larger one or a
 Choose a direction $e$ in space and call it "up". Now each corner has only its height. On the way through a corner one of two things happens. Either one goes on in the same sense, up or down, and the shadow turns by $0^\circ$. Or one comes from below and goes down again, or the other way round, and the shadow turns by $180^\circ$. (We leave out the few directions $e$ for which some side is level.)
 
 :::pause
-A corner has the outer angle $\alpha$. For which share of all directions $e$ does its shadow turn round? Try $\alpha = 0$ and $\alpha = \pi$ first, and make a guess for the rest.
+A corner has the outer angle $\alpha$. For which share of all directions $e$ does its shadow turn round? (The directions are the points of a sphere, and a share of them is a share of its area.) Try $\alpha = 0$ and $\alpha = \pi$ first, and make a guess for the rest.
 +++
 For $\alpha = 0$ for none, for $\alpha = \pi$ for all. *The share is $\frac\alpha\pi$.*
 :::
@@ -52,7 +52,7 @@ For $\alpha = 0$ for none, for $\alpha = \pi$ for all. *The share is $\frac\alph
 Here is the reason. Let $u$ be the direction in which one arrives and $v$ the one in which one leaves. The shadow turns round if one of them goes up and the other one down, so if $e$ lies on different sides of the two planes that are perpendicular to $u$ and to $v$. These planes cut the sphere of all directions into four pieces, like slices of an orange, and they meet at the same angle as $u$ and $v$. Two opposite slices with the angle $\alpha$ belong to the directions that we look for. The area of a slice is proportional to its angle, so the two have the share $\frac{2\alpha}{2\pi}$ of the sphere.
 
 :::figure lunes
-A corner with the outer angle $\alpha$ and the sphere of all directions. In the two dark slices the corner is higher than both neighbours or lower than both.
+A corner with the outer angle $\alpha$ and the sphere of all directions. The green circle is perpendicular to $u$ and the other one to $v$. For $e$ in the two shaded slices between them the corner is higher than both neighbours or lower than both.
 :::
 
 So the mean of the shadow's turn over all directions, $180^\circ \cdot \frac\alpha\pi$, is exactly the angle $\alpha$ itself. *A single shadow says almost nothing, and all together say everything.*
@@ -110,7 +110,7 @@ Hold the polygon in this direction. Then it consists of two arms that go from th
 :::pause
 The two arms may wind around each other many times. How can one untwist them?
 +++
-Height by height. On each level there are only two points. *Shift the level so that their middle comes to a fixed line, turn it so that the two points lie in a fixed plane, and stretch it to the right distance.* The heights do not change, so different levels never disturb each other.
+Height by height. On each level there are only two points. *Shift the level so that their middle comes to a fixed line, turn it so that the two points lie in a fixed plane, and stretch it until they lie on the border of a fixed square that stands on its corner.* The heights do not change, so different levels never disturb each other.
 :::
 
 :::figure untangle
@@ -127,7 +127,12 @@ This is the theorem of Fáry and Milnor, from 1949 and 1950. Milnor was a studen
 
 Is $720^\circ$ far too low? The polygon with the corners
 $$\begin{gathered}(3,2,2),\ (3,3,0),\ (-1,-2,-1), \\ (1,1,3),\ (3,2,-3),\ (-3,-3,-2)\end{gathered}$$
-is knotted, and its outer angles add up to about $723.7^\circ$. In about 99 of 100 positions it has exactly two summits. That it cannot be undone is a different matter. The bound says only what a knot would need. For the proof that something *is* a knot [one colours a drawing of it](/atom/top.knots.colouring).
+is knotted, and its outer angles add up to about $723.7^\circ$. In about 99 of 100 positions it has exactly two summits. That it cannot be undone is a different matter, for the bound says only what a knot would need. We do not carry it out for this polygon, but here is the idea for the simplest knot.
+
+The [drawing of a trefoil][^trefoil] has three crossings, and it consists of three arcs, since the lower rope is interrupted at each crossing. Give the arcs the numbers $0$, $1$, $2$. At each crossing the three arcs meet, and *twice the number of the upper one is the sum of the two lower ones modulo $3$*. [The number of such colourings stays the same](/atom/top.knots.colouring) if one moves the rope, in whatever way. A ring without crossings has only one arc, so it has $3$ colourings. The trefoil has at least $4$, these three with one number for all arcs and ours. *So nobody will ever undo it.*
+
+[^trefoil]: ![trefoil]
+  A trefoil with its three arcs. At each crossing all three meet.
 
 ::drills knots
 

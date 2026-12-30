@@ -54,17 +54,25 @@ export interface FamilyView {
   cases: { case: string; world?: string; variant?: string; slots: Record<string, string>; options?: string[]; notes?: string[]; answer: boolean | number | number[] }[];
 }
 
-/** A number as a reader or a file writes it: whole, with a point or a comma, or as a fraction, with any sign for minus. */
+/** A number as a reader or a file writes it: whole, with a point or a comma, as a fraction or a mixed number, with any sign for minus. What can be read in two ways, such as 1,080, is no number here. */
 export function numberOf(s: string): number {
-  const m = /^(-?)(\d+|\d*[.,]\d+)(?:\/(\d+))?$/.exec(s.replace(/\s/g, "").replace(/[−–]/g, "-"));
+  const t = s.trim().replace(/^[−–]/, "-").replace(/^(-?)\s+/, "$1").replace(/\s*\/\s*/, "/");
+  if (/^-?0*[1-9]\d*,\d{3}$/.test(t)) return NaN;
+  const m = /^(-?)(?:(\d+)\s+(?=\d+\/))?(\d+|\d{1,3}(?:\s\d{3})+|\d*[.,]\d+)(?:\/(\d+))?$/.exec(t);
   if (!m) return NaN;
-  const x = Number(m[2].replace(",", ".")) / (m[3] ? Number(m[3]) : 1);
+  const x = Number(m[2] ?? 0) + Number(m[3].replace(/\s/g, "").replace(",", ".")) / (m[4] ? Number(m[4]) : 1);
   return Number.isFinite(x) ? (m[1] && x ? -x : x) : NaN;
 }
 /** Whether a number is the one of the key. A key with two to four digits after the point may be a rounded one, so half of its last digit is allowed. For a longer one, such as 1/3, three digits are enough. */
 export function meets(x: number, key: number): boolean {
   const digits = String(key).split(".")[1]?.length ?? 0;
   return Math.abs(x - key) <= (digits > 4 ? 0.006 * Math.abs(key) : digits > 1 ? 0.5 * 10 ** -digits : 0) + 1e-9;
+}
+/** Whether what a reader typed is the number of the key. Any key may also be given rounded to three or more digits after the point, but not rounded to 0. */
+export function answers(typed: string, key: number): boolean {
+  const x = numberOf(typed);
+  const digits = /^\D*\d*[.,](\d{3,})\s*$/.exec(typed)?.[1].length;
+  return meets(x, key) || (!!digits && !!x && Math.abs(x - key) <= 0.5 * 10 ** -digits + 1e-12 && !Number.isInteger(key));
 }
 /** A number of the key as the reader sees it: a short decimal number, or a fraction. */
 export function shown(x: number): string {

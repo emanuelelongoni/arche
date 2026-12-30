@@ -48,6 +48,7 @@ if reading(D + "wheel.three-drivers"):
             poly(f, at, zs[:201], "l", MOSS, False)
             dots(f, at, zs[::200], "b", 3)
             dots(f, at, [0], "a", 4.2)
+            f.arrow(*at(0), at(0)[0] + 20, at(0)[1], cut=(0, 0))
             f.text(90 + 190 * i, 184, ("cos _s_", "cos _s_ + ⅓", "cos _s_ + 1")[i], size=14)
 
 snail = lambda t: (1 + 2 * math.cos(t)) * cmath.exp(1j * t)
@@ -224,16 +225,16 @@ if reading(D + "knots.two-full-turns"):
         at = frame(110, 120, 74)
         u, v = 1, cmath.exp(1j * a)
         seg(f, at, -1.1, 0, "l", MOSS)
-        seg(f, at, 0, 1.1 * v, "l", MOSS)
+        seg(f, at, 0, 1.1 * v, "l", WARM)
         seg(f, at, 0, 1.1, "h", DASH)
-        ring(f, at, 0, 0.42, "l", WARM, 0, 50)
+        ring(f, at, 0, 0.42, "l", "", 0, 50)
         dots(f, at, [0], "a")
         name(f, at, 0.62 * cmath.exp(0.5j * a), "_α_", 0, 5)
         name(f, at, -0.6, "_u_", 0, -9)
         name(f, at, 0.7 * v, "_v_", -11, -4)
         # The sphere seen a little from the side of the common axis of the four slices.
         tilt = math.radians(62)
-        at = frame(400, 100, 84)
+        at = frame(400, 90, 78)
 
         def see(x, y, z):
             return complex(x, y * math.sin(tilt) + z * math.cos(tilt)), z * math.sin(tilt) - y * math.cos(tilt)
@@ -251,6 +252,34 @@ if reading(D + "knots.two-full-turns"):
         for b, col in ((math.pi / 2, MOSS), (math.pi / 2 + a, WARM), (1.5 * math.pi, MOSS), (1.5 * math.pi + a, WARM)):
             poly(f, at, [q for q, z in great(b) if z >= 0], "l", col, False)
         ring(f, at, 0, 1)
+        q = see(math.cos(math.pi / 2 + a / 2) * math.sin(.36), math.sin(math.pi / 2 + a / 2) * math.sin(.36), math.cos(.36))[0]
+        name(f, at, q, "_α_", 0, 5)
+        for b, s in ((1.5 * math.pi, "⟂ _u_"), (1.5 * math.pi + a, "⟂ _v_")):
+            q = [q for q, z in great(b) if z >= 0][-1]
+            name(f, at, 1.16 * q / abs(q), s, 6 if b < 5 else 14, 5)
+    with Fig("trefoil", 200) as f:
+        at = frame(95, 92, 27)
+        T = lambda t: (math.sin(t) + 2 * math.sin(2 * t), math.cos(t) - 2 * math.cos(2 * t), -math.sin(3 * t))
+        flat = lambda t: complex(*T(t)[:2])
+        N = 1200
+        zs = [flat(TAU * k / N) for k in range(N)]
+        # the three crossings, each as a pair of parameters with the lower one first
+        found = []
+        for i in range(N):
+            for j in range(i + 40, N):
+                if abs(zs[i] - zs[j]) < 0.012 and j - i < N - 40 and all(abs(i - p) + abs(j - q) > 20 for p, q in found):
+                    found.append((i, j))
+        assert len(found) == 3, found
+        under = sorted(i if T(TAU * i / N)[2] < T(TAU * j / N)[2] else j for i, j in found)
+        for n, col in enumerate((MOSS, WARM, "")):
+            p, q = under[n], under[(n + 1) % 3]
+            q += N if q < p else 0
+            part = [zs[k % N] for k in range(p, q + 1)]
+            part = [z for z in part if abs(z - part[0]) > 0.3 and abs(z - part[-1]) > 0.3]
+            poly(f, at, part, "l", col, False)
+            # in the middle of the outer loop, inside it
+            m = max(part, key=abs)
+            name(f, at, m * (1 - 0.5 / abs(m)), str(n), 0, 5)
     with Fig("untangle", 230, 560) as f:
         H = [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
         ph = lambda h: 1.1 * TAU * min(max((h - 0.5) / 3, 0), 1)
@@ -264,7 +293,15 @@ if reading(D + "knots.two-full-turns"):
             f.path("M%.1f %.1fL%.1f %.1fL%.1f %.1fL%.1f %.1fZ" % (*at(complex(-1.7, h - .3)), *at(complex(1.2, h - .3)), *at(complex(1.8, h + .3)), *at(complex(-1.1, h + .3))), "wash")
         hs = [4 * k / 28 for k in range(29)]
         for s, col in ((1, MOSS), (-1, WARM)):
-            poly(f, at, [P(arm(h, s)) for h in hs], "l", col, False)
+            # Where the arms cross, the one farther away is interrupted. The eye is in front and a little above, so the smaller depth is nearer.
+            run, fine = [], [4 * k / 400 for k in range(401)]
+            for h in fine:
+                p = P(arm(h, s))
+                hid = 0.3 < h < 3.7 and any(abs(p - P(arm(g, -s))) < 0.11 and arm(g, -s)[2] < arm(h, s)[2] - .2 for g in fine)
+                if hid and run:
+                    poly(f, at, run, "l", col, False)
+                run = [] if hid else run + [p]
+            poly(f, at, run, "l", col, False)
             dots(f, at, [P(arm(h, s)) for h in level], "a" if s > 0 else "b")
         dots(f, at, [P(arm(0, 1)), P(arm(4, 1))], "c", 4.5)
         f.arrow(246, 116, 320, 116)

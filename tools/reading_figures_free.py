@@ -35,3 +35,31 @@ if reading("dev.grp.free.reduced-words.dead-ends"):
             f.line(*at("aBa"[:i]), *at("aBa"[:i + 1]), "l")
         f.dot(*at("")); f.dot(*at("aBa"), "a")
         f.text(118, 110, "_ε_"); f.text(at("a")[0] - 26, 110, "_a_"); f.text(118, 78, "_b_")
+
+if reading("dev.grp.free.basis-from-spanning-tree.even-words"):
+    with Fig("two", 168) as f:
+        p, q = (52, 84), (204, 84)
+        for bend, x, k in ((26, "a", "x"), (84, "b", "l")):
+            f.arrow(*p, *q, -bend, k); f.arrow(*q, *p, -bend, "l")
+            f.text(128, 84 - bend / 2 - 6, f"_{x}_"); f.text(128, 84 + bend / 2 + 15, f"_{x}_")
+        f.dot(*p); f.dot(*q, "b")
+        f.text(30, 89, "even", size=13); f.text(228, 89, "odd", size=13)
+    with Fig("three", 128) as f:
+        x, y = (62, 128, 194), 74
+        side = lambda u, s: (f.path(f"M{u + s * 7} {y - 5}C{u + s * 40} {y - 28} {u + s * 40} {y + 28} {u + s * 7} {y + 5}"), f.text(u + s * 46, y + 5, "_a_" if s < 0 else "_b_"))
+        side(x[0], -1); side(x[2], 1)
+        for i, c, first in ((0, "b", True), (1, "a", True)):
+            f.arrow(x[i], y, x[i + 1], y, -34, "x" if first else "l"); f.arrow(x[i + 1], y, x[i], y, -34)
+            m = (x[i] + x[i + 1]) / 2
+            f.text(m, y - 24, f"_{c}_"); f.text(m, y + 34, f"_{c}_")
+        for i in range(3):
+            f.dot(x[i], y, "a" if i == 0 else "b"); f.text(x[i], y - 14, str(i + 1), size=13)
+
+if reading("dev.grp.free.hopfian.no-pair-lost"):
+    with Fig("row", 92) as f:
+        x = [26 + 51 * i for i in range(5)]
+        for i, (letter, back) in enumerate((("b", True), ("a", True), ("b", False), ("a", False))):
+            f.arrow(x[i + 1] - 5, 52, x[i] + 5, 52, k="x" if letter == "b" else "l") if back else f.arrow(x[i] + 5, 52, x[i + 1] - 5, 52, k="x" if letter == "b" else "l")
+            f.text((x[i] + x[i + 1]) / 2, 40, f"_{letter}_")
+        for i in range(5):
+            f.dot(x[i], 52, "a" if i in (0, 4) else "b"); f.text(x[i], 78, str(i), size=13)

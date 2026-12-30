@@ -1641,7 +1641,7 @@ Three things that one takes for granted fail. A bounded sequence need not have a
    - *Needs* [What do ever finer stripes tend to?](#banach): Convergence for each measurement.
    - *Needs* [What does it cost that every product of compact spaces is compact?](topology.md#compact): A product of compact spaces is compact.
    - *Leads to* [When does a best one exist?](#banach): In which spaces has the ball itself this property?
-   - *Leads to* [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces): There a common bound for the changes gives a uniform limit. Here nothing is asked but a bound, and the limit is weaker.
+   - *Leads to* [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces): There common bounds for the values and for the changes give a part that converges uniformly. Here nothing is asked but a bound, and the limit is weaker.
    - *For the writer:* The two convergences of measurements, at all vectors and for all measurements of measurements, must be kept apart. The refuted claim does it. On bounded sequences of numbers the coordinates $x\mapsto x_n$ have no convergent part at all.
 7. **When does a best one exist?** **Exists:** `dev.ana.duality.reflexive.never-quite-one`. 2 atoms.
    - *Answer:* Always, if the space is reflexive, that is, if its measurements have no other measurements than the vectors. Then the ball is compact in the weak sense, and sets of almost best points, one inside the other, have a point in common. This is so for the sequences with a finite sum of $p$-th powers for $1<p<\infty$. It is not so for the continuous functions, the null sequences and the summable sequences.
@@ -1685,8 +1685,8 @@ Three things that one takes for granted fail. A bounded sequence need not have a
    - *Needs* [Is there always a wall between two convex sets?](#banach): A wall between a compact and a closed convex set.
    - *Needs* [How does one get compactness back?](#banach): The ball of a dual space is compact in the weaker sense.
    - *Needs* [Which points of a convex set do the walls find?](geometry.md#helly): Corners of compact convex sets of finite dimension.
-   - *Leads to* [What does positivity do?](#operator-algebras): An average over a compact set of corners is what decomposes a state into pure states.
-   - *Leads to* [When do almost all starts give the same average?](dynamics.md#ergodic): The measures that a map preserves form a compact convex set, and its corners are the ergodic ones.
+   - *Leads to* [What does positivity do?](#operator-algebras): States are limits of averages of pure states, which are the corners of the set of states.
+   - *Leads to* [When do almost all starts give the same average?](dynamics.md#ergodic): The probability measures that a continuous map of a compact space preserves form a compact convex set, and its corners are the ergodic ones.
    - *For the writer:* The page on corners in finite dimension proves the finite case by walls. Here the new points are the choice of a smallest face, the closure, and balls without corners. Averages of evaluations at points are the measures.
 
 <a id="compact-operators"></a>

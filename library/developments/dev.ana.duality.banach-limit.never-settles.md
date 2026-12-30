@@ -114,7 +114,7 @@ Let $e_n$ be the sequence that is $1$ at the place $n$ and $0$ elsewhere. The we
 
 So a Banach limit looks only at what happens at infinity. It is a measurement of $\ell^\infty$ that no finite part of the sequence influences.
 
-On smaller spaces of sequences this cannot happen.
+On $c_0$, and on $\ell^p$ with $p < \infty$, this cannot happen.
 
 :::write null proof | The measurements of null sequences
 Let $c_0$ be the space of the sequences with the limit $0$, with $\sup|x_n|$ as length, and let $f$ be a bounded linear function on it. Put $y_n = f(e_n)$.
@@ -136,7 +136,7 @@ For the first part, let $f$ measure a sequence of $N$ signs followed by zeros.
 For $1 \le p < \infty$ let $\ell^p$ be the space of the real sequences with $\|x\|_p = \bigl(\sum|x_n|^p\bigr)^{1/p} < \infty$, and let $\frac1p + \frac1q = 1$, with $q = \infty$ for $p = 1$. Then $y \mapsto \varphi_y$ is a linear bijection from $\ell^q$ to $(\ell^p)^*$ that preserves norms, and in the same way $\ell^1$ corresponds to $(c_0)^*$. But there are $\varphi \in (\ell^\infty)^*$ that are not of the form $\varphi_y$ with $y \in \ell^1$.
 :::
 
-So the chain $c_0,\ \ell^1,\ \ell^\infty$ consists of dual spaces: each is the space of measurements of the one before. The next one, the measurements of $\ell^\infty$, contains $\ell^1$, and it also contains the Banach limits.
+So in the chain $c_0,\ \ell^1,\ \ell^\infty$ each space after the first is the space of the measurements of the one before. The next one, the measurements of $\ell^\infty$, contains $\ell^1$, and it also contains the Banach limits.
 
 ::drills weights
 

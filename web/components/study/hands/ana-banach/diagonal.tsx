@@ -19,7 +19,7 @@ export default function Diagonal() {
   return (
     <>
       <p>
-        The table has only light and dark entries. Steps done: <Scrub value={steps} min={0} max={COLUMNS} px={26} label="The number of steps" on={setSteps} />. In each column you decide what stays.
+        The table has only light and dark entries. Steps done: <Scrub value={steps} min={0} max={COLUMNS} px={26} label="The number of steps" on={setSteps} />. In each column you decide what stays. A column has settled when only one colour is left in it.
       </p>
       <div className="choose" role="group" aria-label="What stays in each column">
         {keep.map((c, k) => (
@@ -33,7 +33,7 @@ export default function Diagonal() {
           {rows.map((r) => {
             const on = left(r, keep, steps);
             return (
-              <g key={r} style={{ opacity: on ? 1 : 0.16 }}>
+              <g key={r} style={{ opacity: on ? 1 : 0.08 }}>
                 {keep.map((_, k) => (
                   <rect key={k} className={entry(r, k) ? "rl-dot--ink" : "rl-wash"} x={X(k)} y={round(Y(r))} width="58" height="5" />
                 ))}
@@ -42,7 +42,7 @@ export default function Diagonal() {
           })}
           {picked.map((r, i) => (
             <g key={i}>
-              <path className="rl-b" d={`M30 ${Y(r) + 2.5}H354`} style={{ opacity: 0.55 }} />
+              <path className="rl-b" d={`M30 ${Y(r) + 2.5}H354`} style={{ opacity: 0.35 }} />
               <circle className="rl-dot--b" cx="372" cy={Y(r) + 2.5} r="5" />
               <text className="rl-left" x="386" y={Y(r) + 8}>
                 row {r + 1}

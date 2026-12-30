@@ -31,7 +31,7 @@ neighbours:
     items:
       - atom: prob.limits.helly
         name: Helly’s selection theorem
-        says: 'Every sequence of distribution functions has a part that converges at all points where the limit is continuous. It is proved by the same diagonal choice.'
+        says: 'Every tight sequence of random variables has a part that converges in distribution. It is proved by the same diagonal choice.'
       - atom: ana.hilbert.weak
         name: Weak limits in a Hilbert space
         says: 'A Hilbert space measures itself. So every bounded sequence has a part that converges weakly.'
@@ -57,7 +57,7 @@ neighbours:
   confused:
     items:
       - name: Every sequence has a convergent part
-        says: 'This is part (b), and it needs a countable dense set in $X$. On the space of all bounded sequences the measurements $x \mapsto x_n$ have no such part.'
+        says: 'This is part (b), and it is promised only if $X$ has a countable dense set. On the space of all bounded sequences the measurements $x \mapsto x_n$ have no such part.'
       - name: The unit ball of $X^*$ is compact
         says: 'Not for the norm, if $X$ has infinite dimension. The compactness is bought with a weaker notion of nearness.'
       - name: The unit ball of $X$ is compact
@@ -100,7 +100,7 @@ Lines 1 to 5 are part (a), lines 6 and 7 are part (b). Take a condition away, an
 
 - *That $\|f_k - f\| \to 0$.* It is about each vector separately.
 - *That $\|f_k\| \to \|f\|$.* Only $\|f\| \le \liminf\|f_k\|$ is true. The limit can be $0$.
-- *That the ball of every space is weakly compact.* It must be the ball of a dual space, and the measurements are the vectors of the space below.
+- *That the ball of every space is compact in some such sense.* It must be the ball of a dual space $X^*$, and one tests only at the vectors of $X$.
 
 :::write metric proof | When sequences are enough
 Let $x_1, x_2, \dots$ be dense in the unit ball of $X$. For $f, g \in B^*$ let $d(f, g) = \sum_i2^{-i}|f(x_i) - g(x_i)|$. Show that $d$ is a distance and that $d(f_k, f) \to 0$ exactly if $f_k(x) \to f(x)$ for all $x$ in $X$.

@@ -103,8 +103,8 @@ piles:
     - ''
     - A star contains a small ball around $0$.
     answer: 1
-    explanation: 'Each ray from $0$ still leaves the star once, so $p$ is defined and factors come out. But for two tips $x$ and $y$ the middle lies outside
-      the star: $p(\frac{x + y}2) > 1$ although $p(x) = p(y) = 1$. The inequality for sums is convexity in other words.'
+    explanation: 'Each ray from $0$ still leaves the star once, so $p$ is defined and factors come out. But for two neighbouring tips $x$ and $y$ the middle
+      lies outside the star: $p(\frac{x + y}2) > 1$ although $p(x) = p(y) = 1$. The inequality for sums is convexity in other words.'
     lean:
       status: open
       scope: To be written.
@@ -125,19 +125,20 @@ piles:
       load: 2
       belief: Closed and bounded sets are compact.
     form: choice
-    question: In $\ell^2$ let $A$ be the closed unit ball and $B$ a closed convex set that has no point in common with $A$. Which wall does the theorem
-      promise?
+    question: In $c_0$ let $A$ be the closed unit ball and $B$ the set of all $x$ with $\sum2^{-n}x_n = 1$. The two have no common point. Which wall does
+      the theorem promise?
     options:
     - One with a gap, by (c)
     - One without a promised gap, by (b)
     - None
     notes:
-    - Is the closed ball of $\ell^2$ compact?
+    - Is the closed ball of $c_0$ compact?
     - ''
     - The open ball has room.
     answer: 1
-    explanation: The closed ball of $\ell^2$ is not compact, so (c) does not apply. But its open ball is open and disjoint from $B$, and (b) gives $f(a)
-      < c \le f(b)$ for the open ball, and in the limit $f(a) \le c$ for the closed one. So there is a wall, only perhaps without a gap.
+    explanation: 'The closed ball of $c_0$ is not compact, not even for weak nearness, so (c) does not apply. But the open ball is open and disjoint from
+      $B$, and (b) gives $f(a) < c \le f(b)$ for it, and in the limit $f(a) \le c$ for the closed one. A gap cannot be had: $B$ contains $\frac1{1 - 2^{-N}}(1,
+      \dots, 1, 0, \dots)$ with $N$ ones, and this comes as near to $A$ as one likes.'
     lean:
       status: open
       scope: To be written.

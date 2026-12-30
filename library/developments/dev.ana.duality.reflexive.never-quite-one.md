@@ -86,9 +86,11 @@ A measurement $f$ of $\ell^p$ belongs to a $y$ in $\ell^q$. So a bounded linear 
 For $c_0$ the measurements belong to the $y$ in $\ell^1$, and the measurements of $\ell^1$ to *all* bounded sequences. For example $\psi(f) = \sum y_n$, with the sequence $(1, 1, 1, \dots)$. If $\psi$ came from an $x$ in $c_0$, then $x_n = \psi(f)$ for $y = e_n$, so $x_n = 1$ for all $n$. This $x$ is not in $c_0$.
 :::
 
-Goldstine's theorem says that the vectors of the ball are everywhere among the elements of the larger ball, so close that no finite number of questions can tell the difference. The sequence of ones, for example, is no null sequence. But finitely many $f$ from $\ell^1$ cannot tell it from $(1, \dots, 1, 0, 0, \dots)$, if there are enough ones.
+Goldstine's theorem says that the vectors of the ball are everywhere among the elements of the larger ball, so close that no finite number of questions can tell the difference, if the answers are read only up to a given error. The sequence of ones, for example, is no null sequence. But finitely many $f$ from $\ell^1$ cannot tell it from $(1, \dots, 1, 0, 0, \dots)$ up to a given error, if there are enough ones.
 
-Every Hilbert space is reflexive, and so are the spaces $L^p$ for $1 < p < \infty$. The continuous functions are not: we have just seen why, as the next section shows.
+And the question from above? By a theorem of Eberlein and Šmulian, which we only quote, the reflexive spaces are exactly the Banach spaces in which every bounded sequence has a part that converges weakly. We shall do without it and use the compactness of the ball.
+
+Every Hilbert space is reflexive, and so are the spaces $L^p$ for $1 < p < \infty$. The continuous functions on $[0, 1]$ are not. The reason is the example from the beginning, as the next section shows.
 
 ::drills reflexive
 
@@ -141,7 +143,7 @@ The bounded functions, with or without jumps, form the space $L^\infty$. It is t
 
 This is the pattern of much of modern analysis. *First enlarge the space until a best element exists for a cheap reason. Then study this element, and perhaps find that it was a good function all along.*
 
-Not every space can be enlarged so cheaply: the new space must be a dual space, and [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
+Such a larger space always exists: $X^{**}$ is one. But its elements may be hard to describe. And the new space should be a dual space, and [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
 
 ## What to take with you
 

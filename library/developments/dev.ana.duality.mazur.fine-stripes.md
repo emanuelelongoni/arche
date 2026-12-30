@@ -95,7 +95,7 @@ The first *oscillates*: positive and negative parts cancel in front of every ins
 
 [^area]: For a bounded $g$ this shows at once that $\int gf_n \to 0$. For other $g$ in $L^2$ use $\bigl(\int gf_n\bigr)^2 \le \int_0^{1/n}g^2 \to 0$.
 
-If a sequence converges weakly and not in norm, it is a good question to ask which of the three has happened.
+If a sequence converges weakly and not in norm, it is a good question to ask whether one of the three has happened.
 
 ::drills lost
 
@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - $x_n$ converges weakly to $x$ if every single measurement converges. The vectors themselves may keep their distance from $x$.
 - The limit can be shorter than the members, never longer. Products are not respected.
-- A sequence can disappear weakly in three ways: by oscillating, by concentrating, by running away.
+- Three ways in which a sequence can disappear weakly are oscillating, concentrating and running away.
 - Averages of a weakly convergent sequence come near to the limit in the norm.
 :::
 

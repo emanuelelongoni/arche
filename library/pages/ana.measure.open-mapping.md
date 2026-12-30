@@ -19,7 +19,7 @@ techniques:
   - name: Read existence as a bound
     says: 'If you know that $Tx = y$ has exactly one solution for each $y$, you know that the solution depends continuously on $y$. You need not have a formula.'
   - name: Read it backwards
-    says: 'To show that some equation $Tx = y$ has no solution, find right sides $y_n$ of length $1$ whose solutions get longer and longer.'
+    says: 'To show that some equation $Tx = y$ has no solution, find right sides $y_n$ of length $1$ whose shortest solutions are longer than any bound.'
   - name: Ask again about the error
     says: 'Solve roughly, with an error of at most half of the task and a bounded price. Then solve for the error. In a complete space the sum of the answers is an exact solution.'
   - name: Compare two norms

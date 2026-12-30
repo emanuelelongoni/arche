@@ -14,13 +14,13 @@ Let $w_n$ be the function that is $n$ on the interval from $0$ to $\frac1n$ and 
 
 $$L_n(h) = \int_0^1w_n(t)\,h(t)\,dt = \text{the mean of } h \text{ between } 0 \text{ and } \tfrac1n .$$
 
-For growing $n$ this tends to $h(0)$. So the instruments have a perfectly good limit: $L(h) = h(0)$, "look at the point $0$". But the functions $w_n$ have none. [They become higher and narrower without end][^needle], and no function $w$ satisfies $\int wh = h(0)$ for all continuous $h$.
+For growing $n$ this tends to $h(0)$. So the instruments have a perfectly good limit: $L(h) = h(0)$, "look at the point $0$". But no function can do the same job. [The $w_n$ become higher and narrower without end][^needle], and no function $w$ satisfies $\int wh = h(0)$ for all continuous $h$.
 
 [^needle]: ![needles]
   $w_1$, $w_2$, $w_4$, $w_8$. What they tend to is called the *Dirac measure* at $0$, or the delta function, though it is no function.
 
 :::write guess line
-Here one could see the limit at once. Now somebody gives you *any* sequence of instruments that never show more than $\max|h|$. Must some of them, infinitely many, have a limit in this sense: that for every $h$ the reported numbers converge? Guess, and say what makes you doubt.
+Here one could see the limit at once. Now somebody gives you *any* sequence of linear instruments that never show more than $\max|h|$ in size. Must some of them, infinitely many, have a limit in this sense: that for every $h$ the reported numbers converge? Guess, and say what makes you doubt.
 :::
 
 ## One question at a time
@@ -74,7 +74,7 @@ Let $X$ be a real normed space and $B^*$ the set of all $f \in X^*$ with $\|f\| 
 [^topology]: Near to $f$ are those $g$ with $|g(x_i) - f(x_i)| < \varepsilon$ for finitely many given vectors $x_1, \dots, x_m$. These sets take the place of the balls.
 
 :::recall guess
-This was your guess. For the continuous functions on $[0, 1]$ the answer is yes, since [the polynomials with fractions as coefficients][^poly] are a countable dense set. For the example, wait a moment.
+This was your guess. For the continuous functions on $[0, 1]$ the answer is yes, since [the polynomials with fractions as coefficients][^poly] are a countable dense set. That the space matters is shown by an example in the next section.
 :::
 
 [^poly]: By the theorem of Weierstrass a polynomial comes near to any continuous function, and its coefficients can be changed a little so that they are fractions.
@@ -85,7 +85,7 @@ This was your guess. For the continuous functions on $[0, 1]$ the answer is yes,
 
 Part (a) needs no countable set. How can one prove it, if no diagonal reaches all columns?
 
-An $f$ in $B^*$ is a function on $X$ with $|f(x)| \le \|x\|$, and it is linear. Forget for a moment that it is linear. Then $f$ is a choice of one number from the interval from $-\|x\|$ to $\|x\|$ for each $x$, that is, a point of the product of all these intervals. By the [theorem of Tychonoff][^tychonoff] this product is compact. And being linear is a list of equations, $f(x + y) = f(x) + f(y)$ and $f(tx) = tf(x)$, each of which looks at three numbers or two. *Such equations survive a limit.* So the linear functions form a closed part of a compact space.
+An $f$ in $B^*$ is a function on $X$ with $|f(x)| \le \|x\|$, and it is linear. Forget for a moment that it is linear. Then $f$ is a choice of one number from the interval from $-\|x\|$ to $\|x\|$ for each $x$, that is, a point of the product of all these intervals. By the [theorem of Tychonoff][^tychonoff] this product is compact. And being linear is a list of equations, $f(x + y) = f(x) + f(y)$ and $f(tx) = tf(x)$, each of which looks at three numbers or two. For fixed $x$ and $y$ the number $f(x + y) - f(x) - f(y)$ changes continuously with these three coordinates. So the set where it is $0$ is closed, and so is the common part of all these sets. *The linear functions form a closed part of a compact space.* And near in the product means near at finitely many vectors, just as in the weak-star topology.
 
 [^tychonoff]: A product of compact spaces is compact, however many factors there are. [Why are products of compact spaces compact?](/read/dev.top.compact.tychonoff.shoes-and-socks)
 
@@ -101,13 +101,13 @@ Let $x$ be the sequence that has at the places $n_1, n_2, n_3, \dots$ the entrie
 Whatever rows one keeps, there is a column in which they jump. The space $\ell^\infty$ has so many columns that there is a spiteful one for every choice of rows.
 :::
 
-By (a) the ball is compact all the same. So these $L_n$ crowd around some limits: there are $f$ in $B^*$ such that for any finitely many bounded sequences some $L_n$, with $n$ as large as one likes, agrees with $f$ on them up to $\varepsilon$. Such an $f$ is a rule that gives a limit to [every bounded sequence](/read/dev.ana.duality.banach-limit.never-settles), and even one that respects products. Only no sequence of the $L_n$ leads to it.
+By (a) the ball is compact all the same. So these $L_n$ crowd around some limits: there are $f$ in $B^*$ such that for any finitely many bounded sequences some $L_n$, with $n$ as large as one likes, agrees with $f$ on them up to $\varepsilon$. (Otherwise each $f$ in the ball would have a neighbourhood that contains $L_n$ for only finitely many $n$. Finitely many of these cover the ball, and there would be only finitely many $n$.) Such an $f$ is a rule that gives a limit to [every bounded sequence](/read/dev.ana.duality.banach-limit.never-settles). It even respects products, because every $L_n$ does. But no sequence of the $L_n$ converges to it.
 
 ::drills compact
 
 ## Two ways to be weak
 
-Let $f_n$ be bounded linear functions on $X$. They are at the same time vectors of the space $X^*$, and this space has its own measurements, the elements of $X^{**}$. So there are two ways to say that all measurements converge.
+Let $f_n$ be bounded linear functions on $X$. They are at the same time vectors of the space $X^*$, and this space has its own measurements, the elements of $X^{**}$. So there are two ways to say that the $f_n$ converge whenever they are measured.
 
 - *Weak-star:* $f_n(x) \to f(x)$ for all $x$ in $X$.
 - *Weak:* $\psi(f_n) \to \psi(f)$ for all $\psi$ in $X^{**}$.
@@ -119,7 +119,7 @@ Let $X$ be a real Banach space, and let $f_1, f_2, \ldots \in X^*$ with $f_n(x) 
 :::
 
 :::pause tails
-Let $X = \ell^1$. Its measurements are the bounded sequences of weights. Let $f_n = (0, \dots, 0, 1, 1, 1, \dots)$ with $n$ zeros. What does $f_n$ show at a vector $x$ of $\ell^1$? And what does a Banach limit $\psi$ show at $f_n$?
+Let $X = \ell^1$. Its measurements are the bounded sequences of weights. Let $f_n = (0, \dots, 0, 1, 1, 1, \dots)$ with $n$ zeros. What does $f_n$ show at a vector $x$ of $\ell^1$? And what does a [Banach limit](/read/dev.ana.duality.banach-limit.never-settles) $\psi$ show at $f_n$, a measurement of $\ell^\infty$ that gives every convergent sequence its limit?
 +++
 $f_n(x) = x_{n + 1} + x_{n + 2} + \cdots$ is the tail of a convergent series and tends to $0$. So $f_n \to 0$ in the weak-star sense. But every $f_n$ is a sequence with the limit $1$, so $\psi(f_n) = 1$ for every $n$. The claim is false.
 :::
@@ -135,24 +135,24 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In each column choose rows that converge, and then take the diagonal. This works for countably many columns.
 - A common bound carries convergence from a dense set to all vectors.
-- The unit ball of a dual space is compact, if one asks only for convergence at each vector. For a sequence to have a convergent part one needs a countable dense set in the space below.
+- The unit ball of $X^*$ is compact, if one asks only for nearness at vectors of $X$. If $X$ has a countable dense set, every sequence in this ball has a convergent part. Without one this can fail.
 - The limit may be of another kind than the members: from functions with area $1$ to the value at a point.
 :::
 
 ## Problems
 
-:::write chances proof | Every sequence of chances has a limit
-Let $w_n \ge 0$ be functions on $[0, 1]$ with $\int_0^1w_n = 1$. Show that there are a subsequence and a linear $L$ on the continuous functions with $\int w_{n_k}h \to L(h)$ for every $h$, with $L(1) = 1$ and with $L(h) \ge 0$ for $h \ge 0$. What goes wrong on the whole line, with continuous functions that tend to $0$ at both ends?
+:::write chances proof | Every sequence of chances has a convergent part
+Let $w_n \ge 0$ be functions on $[0, 1]$ with $\int_0^1w_n = 1$. Show that there are a subsequence and a linear $L$ on the continuous functions with $\int w_{n_k}h \to L(h)$ for every $h$, with $L(1) = 1$ and with $L(h) \ge 0$ for $h \ge 0$. What can happen to the total chance on the whole line, if one takes the continuous functions $h$ that tend to $0$ at both ends?
 +++ hint
 How large can $\bigl|\int w_nh\bigr|$ be?
 +++
-$\bigl|\int w_nh\bigr| \le \max|h| \cdot \int w_n = \max|h|$. So these are measurements in the unit ball, and the space of the continuous functions on $[0, 1]$ has a countable dense set. Part (b) gives $L$. The two properties hold for every $n$ and survive the limit. ($L$ is the integral with respect to a probability measure, by a theorem of Riesz.)
+$\bigl|\int w_nh\bigr| \le \max|h| \cdot \int w_n = \max|h|$. So these are measurements in the unit ball, and the space of the continuous functions on $[0, 1]$ has a countable dense set. Part (b) gives $L$. The two properties hold for every $n$ and survive the limit. (By a theorem of Riesz, which we do not need here, $L$ is the integral with respect to a probability measure.)
 
 On the line let $w_n = 1$ between $n$ and $n + 1$. For every $h$ that tends to $0$ the integrals tend to $0$. So the limit is $L = 0$: the whole mass has run away. There the constant function $1$ is not among the functions $h$, and nothing keeps the total.
 :::
 
 :::write plan proof | There is a best plan
-Let $g_1, \dots, g_m$ be integrable functions on $[0, 1]$ and $c_1, \dots, c_m$ numbers. A *plan* is a bounded function $w$ with $\int g_iw = c_i$ for all $i$. Suppose that there is a plan. Show that there is one with the least possible $\sup|w|$. You may use that every sequence of functions with $|w_n| \le C$ gives measurements of the space of the integrable functions, that all measurements $f$ of this space with $\|f\| \le C$ are of this kind, and that this space has a countable dense set.
+Let $g_1, \dots, g_m$ be integrable functions on $[0, 1]$ and $c_1, \dots, c_m$ numbers. A *plan* is a bounded function $w$ with $\int g_iw = c_i$ for all $i$. Suppose that there is a plan. Show that there is one with the least possible *strength* $\sup|w|$. You may use that every sequence of functions with $|w_n| \le C$ gives measurements of the space of the integrable functions, that all measurements $f$ of this space with $\|f\| \le C$ are of this kind, and that this space has a countable dense set.
 +++ hint
 Take plans whose strengths tend to the infimum.
 +++
@@ -160,7 +160,7 @@ Let $s$ be the infimum of the strengths, and $w_n$ plans with $\sup|w_n| \le s +
 
 For every $k_0$ all later members lie in the ball with the radius $s + \frac1{n_{k_0}}$, and so does their limit, by the bound for the limit in the text. So $\sup|w| \le s$. (Here $\sup$ does not see sets of length $0$.)
 
-For the [cart that must arrive in one second](/read/dev.ana.duality.distance.cart-in-one-second) we have found this plan. The theorem says that there is one for any finite number of conditions of this kind.
+For the [cart that must arrive in one second](/read/dev.ana.duality.distance.cart-in-one-second) we have found this plan. The theorem says that there is one for any finite number of conditions of this kind, if they can be met at all.
 :::
 
 :::write needles proof | No function looks at one point
@@ -168,5 +168,5 @@ Show that there is no integrable function $w$ on $[0, 1]$ with $\int_0^1w(t)h(t)
 +++ hint
 Try functions $h$ with $h(0) = 1$ that live near $0$.
 +++
-Let $h_n(t) = 1 - nt$ for $t \le \frac1n$ and $0$ for larger $t$. Then $h_n(0) = 1$ and $0 \le h_n \le 1$. So $1 = \int wh_n \le \int_0^{1/n}|w|$ for every $n$. But for an integrable $w$ the integrals over shorter and shorter intervals tend to $0$. This is a contradiction.
+Let $h_n(t) = 1 - nt$ for $t \le \frac1n$ and $0$ for larger $t$. Then $h_n(0) = 1$ and $0 \le h_n \le 1$. So $1 = \int wh_n \le \int_0^{1/n}|w|$ for every $n$. But for an integrable $w$ the integrals over shorter and shorter intervals tend to $0$: the functions that are $|w|$ up to $\frac1n$ and then $0$ tend to $0$ at every $t > 0$ and stay below $|w|$, so [their integrals tend to $0$](/atom/ana.measure.dominated). This is a contradiction.
 :::

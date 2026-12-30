@@ -34,7 +34,7 @@ $p_{12}=2$, $p_{13}=3$ and $p_{23}=6$. These are our shadows.
 The area is $|v|\,|w|\sin\alpha$, and $|v||w|\cos\alpha=v\cdot w$. So its square is $|v|^2|w|^2-(v\cdot w)^2=5\cdot13-4^2=49$. The area is $7$. And $2^2+3^2+6^2=49$.
 :::
 
-So for this parallelogram, [as for every one in space](/read/dev.lin.det.clever.seventy-seven-years), the squares of the shadows add up to the square of the area, as in the theorem of Pythagoras for lengths. Is it always so? One has to compare
+So for this parallelogram, [as for every one in space](/read/dev.lin.det.clever.seventy-seven-years), the squares of the shadows add up to the square of the area, as in the theorem of Pythagoras for lengths. Is it so in every dimension? One has to compare
 $$\begin{aligned}&|v|^2|w|^2-(v\cdot w)^2\\&\text{with}\quad\sum_{i<j}(v_iw_j-v_jw_i)^2 .\end{aligned}$$
 
 :::write pythagoras proof | Pythagoras for areas

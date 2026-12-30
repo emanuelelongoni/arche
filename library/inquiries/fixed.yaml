@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: balance-a-stick
+  title: Balancing with slow eyes
+  question: |-
+    A stick that stands on its foot falls: near the upright position its angle $x$ follows about $x'' = x$. You may push it. Every $h$ seconds you look at the angle $x$ and the speed $v$, and until the next look you push with the constant strength $-(ax + bv)$. So $x'' = x - (ax + bv)$ with the values of the last look.
+
+    1. Without a push: how long does it take until a deviation has become ten times as large, if the stick starts at rest?
+    2. The state at the looks is a pair $(x, v)$. Find the step from one look to the next. It is a matrix that depends on $h$, $a$ and $b$.
+    3. For which $a$ and $b$ do the eigenvalues promise that the stick stays up, if $h$ is very small? Draw the region for some $h$.
+    4. What happens to the region as $h$ grows? Is there a longest time between two looks for which one can still balance?
+    5. Now you see everything one look too late: the push is calculated from the look *before* the last one. The state needs more numbers. What becomes of the longest time?
+    6. Hang a weight on a short and on a long stick and try it with your hand. What in your calculation depends on the length?
+  good:
+    - "The step is checked against a direct calculation of the motion."
+    - "The region is found with conditions on the trace and the determinant, and not only by trying."
+    - "It is said what the linear calculation cannot tell."
+  note: |-
+    With a constant push $-c$ the law $x'' = x - c$ has the solutions $x = c + A\,e^t + B\,e^{-t}$.
+  why: |-
+    *Mathematics and the body.* Nobody balances by standing still. One changes the law, and the theorem on eigenvalues says which changes are enough.
+- id: hurry-up
+  title: A slow step made fast
+  question: |-
+    A repeated step comes in with the multiplier $\lambda$, and you do not know $\lambda$. You see only the numbers $x_0, x_1, x_2, \dots$
+
+    1. If the errors were multiplied by exactly $\lambda$ in each step, how could you calculate the fixed point from three numbers in a row? Find the formula.
+    2. Use it on the cosine key: from $x_n, x_{n+1}, x_{n+2}$ make a new number $y_n$. How do the errors of the $y_n$ behave? Measure first, and then explain with the second derivative.
+    3. Now go on from $y_0$ instead of $x_2$: take two steps, use the formula, take two steps, and so on. How many digits does one gain now? Can this find a fixed point that repels?
+    4. Try it on the sine key, where $\lambda = 1$. What does the formula gain there? Find a better one that uses the ruler $u = x^{-2}$.
+    5. When is the formula dangerous on a real calculator?
+  good:
+    - "The gain is measured in digits per evaluation of the step, so that the methods can be compared."
+    - "For one of the claims about the speed there is a proof with the size of the error."
+    - "The case $\\lambda = 1$ is treated for itself."
+  note: |-
+    The formula of the first part is named after Aitken, the method of the third part after Steffensen.
+  why: |-
+    *Mathematics and calculating.* What one knows about the error can be subtracted.
+- id: which-start
+  title: Where does the promise end?
+  question: |-
+    The eigenvalues say that a fixed point attracts what is near. The set of *all* starts that come in is its basin. What does it look like?
+
+    1. Take $F(x, y) = \bigl(\frac x2 + ky,\ \frac y2 + x^2\bigr)$. Let a computer colour the starts that come in to $(0, 0)$, for $k = 1$, $10$ and $100$. How does the size of the basin depend on $k$?
+    2. Find for each $k > 0$ a region that lies in the basin *for certain*, with the length $\max(|x|, w|y|)$. Which $w$ gives the region with the largest area?
+    3. Are there other fixed points? Which kind are they? Draw the curves of the points that come in to a saddle, and compare them with the border of the basin.
+    4. Try to prove for one part of the border what you see.
+    5. Do the same for a map of your own.
+  good:
+    - "The picture says how it was decided whether a start comes in, and what could be wrong with this."
+    - "There is a region with a proof, and it is compared with the picture."
+    - "The role of the saddle is explained with its stable manifold."
+  why: |-
+    *Mathematics and safety.* "Stable" is a promise about near starts. Whoever builds something wants to know how near.

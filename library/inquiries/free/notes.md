@@ -26,7 +26,7 @@ That a conjugate number gives an isomorphic group is well known (Kim and Koberda
 |---|---|
 | Going back is the algorithm of Euclid | `nt.division.euclid` |
 | Long steps | `grp.free.sanov-subgroup`, for all real m with \|m\| ≥ 2 |
-| In a free group two elements with a relation are powers of one (told in try inside) | `grp.free.commuting-elements`, and the reading that is linked |
+| In a free group two elements with a relation are powers of one (told in try inside) | `grp.letters.one-relation`, and the reading that is linked |
 | Multiples of √2 without their whole part come near every number | `nt.approx.kronecker` |
 | Every word is noticed by some finite world | `grp.free.residually-finite`, with another proof |
 | Two bricks, One past, the remnants, Rounds, The twin | no entry found |
@@ -37,7 +37,7 @@ The theorem of Lindemann (used in the task "unknown" as an example), the theorem
 
 ## What was checked
 
-`check.mjs` runs the pieces' own code: all pairs up to 40, all words with up to 12 steps, all sets of two or three bricks with up to three letters against the method and against trying, the two long histories with exact fractions, all homes up to 25, all reduced words with up to 7 letters for m = 2 and up to 8 for √2 − 1, the word with 14 letters for 200 random pairs of maps, the law on small worlds for all reduced words with up to 6 letters and all odd primes below 200, the shortest words for 3, for 5, for 7, and for 3 and 5 together, and the rounds for k up to 30.
+`check.mjs` runs the pieces' own code: all pairs up to 40, all words with up to 12 steps, all sets of two bricks with up to three letters against the method and against all texts with up to ten letters, all sets of three such bricks by comparing two forms of the method and by counting the readings of each text that it finds, the two long histories with exact fractions, all homes up to 25, all reduced words with up to 7 letters for m = 2 and up to 8 for √2 − 1, the word with 14 letters for 200 random pairs of maps, the law on small worlds for all reduced words with up to 6 letters and all odd primes below 200, the shortest words for 3, for 5, for 7, and for 3 and 5 together, and the rounds for k up to 30.
 
 That no two histories with at most 26 steps give the same map for 2/3 and 3/5 was calculated once by a program in C++. It calculated the number that is added modulo the prime 2^61 − 1 for all words of each length and sorted the results together with the number of steps T. No two agreed. Different remainders belong to different maps. (Words with different numbers of D or T never agree, by the task "slopes".) `check.mjs` repeats this up to 16 steps.
 

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Ordinary topic pushes must not require the Python release environment.
+updates=$(cat) || exit 1
+case "$updates" in
+  *" refs/heads/online "*) printf '%s\n' "$updates" | python3 tools/release_gate.py --pre-push ;;
+esac

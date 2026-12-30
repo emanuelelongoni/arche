@@ -49,7 +49,7 @@ assert.equal([4, 8, 8, 24, 168].reduce((s, v) => s + fact(8) / v, 0), 22080);
 // the symmetries of all commutative groups with 2^m or 3^m elements that are small enough, by trying the images of a basis
 const aut = (mods) => { const E = X.elements(mods), n = E.length, ord = (x) => { let k = 1, y = x; while (y.some(Boolean)) (y = y.map((v, i) => (v + x[i]) % mods[i])), k++; return k; }; let c = 0;
   const go = (im) => { if (im.length === mods.length) { const s = new Set(E.map((e) => mods.map((m, j) => e.reduce((t, v, i) => t + v * im[i][j], 0) % m).join())); c += s.size === n; return; } for (const x of E) if (mods[im.length] % ord(x) === 0) go([...im, x]); }; go([]); return c; };
-assert.deepEqual([[8], [4, 2], [2, 2, 2], [4], [2, 2], [9], [3, 3]].map(aut), [4, 8, 168, 2, 6, 6, 48]);
+assert.deepEqual([[8], [4, 2], [2, 2, 2], [4], [2, 2], [9], [3, 3], [9, 3]].map(aut), [4, 8, 168, 2, 6, 6, 48, 108]);
 
 // patterns
 for (const [n, kinds] of [[2, ["2"]], [3, ["3"]], [4, ["4", "2×2"]], [5, ["5"]]]) {
@@ -77,7 +77,8 @@ for (const p of [2, 3]) for (const m of [1, 2, 3]) {
   assert.equal(t, gen([4]) / 2 + gen([2, 2]) / 6);
 }
 // the scales
-for (const [p, e, v] of [[2, [3], 4], [2, [2, 1], 8], [2, [1, 1, 1], 168], [3, [2], 6], [3, [1, 1], 48], [2, [], 1]]) assert.equal(X.symmetriesOf(p, e), v);
+for (const [p, e, v] of [[2, [3], 4], [2, [2, 1], 8], [2, [1, 1, 1], 168], [3, [2], 6], [3, [1, 1], 48], [2, [], 1], [3, [2, 1], 108]]) assert.equal(X.symmetriesOf(p, e), v);
+assert.deepEqual([X.madeOf(0, 3), X.madeOf(0, 0), X.network(1)], [[[]], [], []]);
 for (const p of [2, 3]) for (const m of [1, 2, 3]) near(X.partitions(m).reduce((s, e) => s + 1 / X.symmetriesOf(p, e), 0), X.madeOf(m, 400).reduce((s, e) => s + p ** -e.reduce((a, b) => a + b, 0), 0), 1e-4);
 // the ten shapes on the scales weigh 61/24, and the bound for the infinite product
 assert.equal(new Set(X.ten.map(X.shapeOf4)).size, 10); near(X.ten.reduce((s, l) => s + 1 / X.symmetries(4, l), 0), 61 / 24); assert(!X.ten.some((l) => X.shapeOf4(l) === X.shapeOf4([[0, 1], [2, 3]])));

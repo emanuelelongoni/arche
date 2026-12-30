@@ -90,9 +90,9 @@ If every covering of $X$ by sets of the subbase $\mathcal S$ has a finite part t
 
 Call a covering of $X$ by open sets *bad* if no finite part of it covers $X$. Suppose that there is a bad covering. We want to find a bad covering that consists of sets of $\mathcal S$. The idea is surprising. We do not make the covering simpler. *We make it as large as possible.*
 
-Among all bad coverings there is one, $\mathcal M$, to which no further open set can be added without making it good. This is [the first use of the axiom of choice][^zorn]. What does it give? If an open set $V$ does not belong to $\mathcal M$, then $V$ together with finitely many sets of $\mathcal M$ covers $X$. So for each open set there are only two possibilities. It belongs to $\mathcal M$, or finitely many sets of $\mathcal M$ cover everything outside of it.
+Among all bad coverings there is one, $\mathcal M$, to which no further open set can be added without making it good. For this we use the axiom of choice once more, in the form of [Zorn's lemma][^zorn]. What does it give? If an open set $V$ does not belong to $\mathcal M$, then $V$ together with finitely many sets of $\mathcal M$ covers $X$. So for each open set there are only two possibilities. It belongs to $\mathcal M$, or finitely many sets of $\mathcal M$ cover everything outside of it.
 
-[^zorn]: This is Zorn's lemma. In a chain of bad coverings the union is bad again, for a finite part of the union lies already in one member of the chain. Then the lemma promises a largest one, in the sense that nothing can be added.
+[^zorn]: A *chain* consists here of bad coverings such that of any two of them one contains the other. The union of the members of a chain is a bad covering again, for a finite part of the union lies already in one member of the chain. *Zorn's lemma* says: if for each nonempty chain there is a bad covering that contains all its members, and if there is a bad covering at all, then there is one to which nothing can be added.
 
 Now let us show that *those sets of $\mathcal M$ that belong to $\mathcal S$ already cover $X$.* Let $x$ be a point. It lies in some set $U$ of $\mathcal M$. As $\mathcal S$ is a subbase, there are finitely many sets of $\mathcal S$ with
 $$x \in S_1 \cap \dots \cap S_k \subseteq U.$$
@@ -122,7 +122,7 @@ The axiom of choice was used in two places: for a covering that is as large as p
 
 ## Rays
 
-Alexander's lemma is useful also where no product is in sight. Let $X$ be a set in a line, that is, with a total order. Call the *rays* open, all $x < a$ and all $x > a$, and what one can make from them. On the real line this gives the usual open sets.
+Alexander's lemma is useful also where no product is in sight. Let $X$ be a set with a *total order*, so that of any two different elements exactly one is the smaller one, and from $x < y$ and $y < z$ follows $x < z$. Call the *rays* open, all $x < a$ and all $x > a$, and what one can make from them. This is the *order topology*. On the real line this gives the usual open sets.
 
 :::atom top.finite.order | When is an ordered set compact?
 A nonempty set with a total order is compact if and only if every subset has a least upper bound in it.

@@ -21,7 +21,7 @@ export default function Hats() {
   const a = depths(x);
   return (
     <>
-      <p>Three open sets cover the line. Above are their weights. Below is the average of the three choices 0, 1/x and 0, one for each set. Pull the point.</p>
+      <p>Three open sets cover the line. Above are their weights. Below is the average of the three choices 0, 1/x and 0, one for each set. Pull the point. Then cut off the weights first and look again at 0.</p>
       <Choose names={["divide at once", "first cut off"]} at={cut} on={setCut} label="How the weights are made" />
       <svg ref={svg} viewBox="0 0 640 390" className="art hats" role="group" aria-label="Weights and an average">
         <path className="guide" d={`M60 ${TOP}H620M60 ${TOP - 110}H620M60 ${LOW}H620M${X(x)} 20V${LOW}`} />

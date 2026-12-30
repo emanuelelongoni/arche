@@ -5,6 +5,8 @@ import * as X from "./math.js";
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const side = (...nodes) => { const d = el('<div class="side"></div>'); d.append(...nodes); return d; };
 const seg = (parent, [p, q], cls) => S("line", { x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1), class: cls }, parent);
+/** A bent line, so that several on one straight line can be told apart. */
+const arc = (parent, [a, b], [c, d]) => S("path", { d: `M${a.toFixed(1)} ${b.toFixed(1)}Q${((a + c) / 2 + (d - b) * 0.45).toFixed(1)} ${((b + d) / 2 - (c - a) * 0.45).toFixed(1)} ${c.toFixed(1)} ${d.toFixed(1)}`, class: "spread__line stages__arc" }, parent);
 const dot = (parent, [x, y], r, cls) => S("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r, class: cls }, parent);
 const text = (parent, [x, y], cls, words) => (S("text", { x: x.toFixed(1), y: y.toFixed(1), class: cls }, parent).textContent = words);
 const say = (node, words) => (node.innerHTML = inline(words));
@@ -24,6 +26,27 @@ const power = (node, w) => {
   }
 };
 const terms = (list) => { const some = list.filter(([c]) => c); return `$${some.map(([c, z], i) => `${c < 0 ? "-" : i ? "+" : ""}${z && Math.abs(c) === 1 ? "" : Math.abs(c)}${z}`).join(" ") || "0"}$`; };
+
+const board = (box, g, sides) => {
+  let pairs = [], first, both = false;
+  const svg = picture(box, "-200 -200 400 400", "The elements of a group as places"), says = line(), quiet = el('<p class="quiet" aria-live="polite"></p>');
+  const draw = () => {
+    const n = g.names.length, c = X.spread(g, pairs, both);
+    svg.replaceChildren();
+    for (const a of range(n)) for (const b of range(a)) if (c[a] === c[b]) seg(svg, [round(n, a, 140), round(n, b, 140)], "spread__line");
+    for (const i of range(n)) {
+      const e = S("g", {}, svg), [x, y] = round(n, i, 140);
+      dot(e, [x, y], 34, `class--${c[i]}${first === i ? " spread__first" : ""}`);
+      power(S("text", { x: x.toFixed(1), y: (y + 7).toFixed(1), class: "spread__name" }, e), g.names[i]);
+      press(e, `Place ${g.names[i]}`, () => { if (first === undefined) first = i; else { if (first !== i) pairs.push([first, i]); first = undefined; } keep(svg, draw); });
+    }
+    say(says, X.saysSpread(c));
+    say(quiet, first === undefined ? "Press two places to make them alike." : `$${g.names[first]}$ is chosen. Now a second one.`);
+  };
+  const fresh = () => ((pairs = []), (first = undefined), draw());
+  box.append(side(choice(X.groups.map((v) => [v, v.name]), g, (v) => ((g = v), fresh())), ...(sides ? [choice([[false, "From the left"], [true, "From both sides"]], both, (v) => ((both = v), draw()))] : []), says, quiet, buttons([["Begin again", fresh]])));
+  draw();
+};
 
 export const pieces = {
   lamps(box) {
@@ -84,26 +107,9 @@ export const pieces = {
     draw();
   },
 
-  spread(box) {
-    let g = X.groups[0], pairs = [], first;
-    const svg = picture(box, "-200 -200 400 400", "The elements of a group as places"), says = line(), quiet = el('<p class="quiet" aria-live="polite"></p>');
-    const draw = () => {
-      const n = g.names.length, c = X.spread(g, pairs);
-      svg.replaceChildren();
-      for (const a of range(n)) for (const b of range(a)) if (c[a] === c[b]) seg(svg, [round(n, a, 140), round(n, b, 140)], "spread__line");
-      for (const i of range(n)) {
-        const e = S("g", {}, svg), [x, y] = round(n, i, 140);
-        dot(e, [x, y], 34, `class--${c[i]}${first === i ? " spread__first" : ""}`);
-        power(S("text", { x: x.toFixed(1), y: (y + 7).toFixed(1), class: "spread__name" }, e), g.names[i]);
-        press(e, `Place ${g.names[i]}`, () => { if (first === undefined) first = i; else { if (first !== i) pairs.push([first, i]); first = undefined; } keep(svg, draw); });
-      }
-      say(says, X.saysSpread(c));
-      say(quiet, first === undefined ? "Press two places to make them alike." : `$${g.names[first]}$ is chosen. Now a second one.`);
-    };
-    const fresh = () => ((pairs = []), (first = undefined), draw());
-    box.append(side(choice(X.groups.map((v) => [v, v.name]), g, (v) => ((g = v), fresh())), says, quiet, buttons([["Begin again", fresh]])));
-    draw();
-  },
+  spread(box) { board(box, X.groups[0]); },
+
+  sides(box) { board(box, X.groups[1], true); },
 
   values(box) {
     let c = [2, 1, 1];
@@ -127,7 +133,7 @@ export const pieces = {
       const r = X.roots(e.f), c = X.grouped(e.f, n, w), u = 165 / Math.max(...r.map((p) => Math.hypot(...p)));
       svg.replaceChildren();
       seg(svg, [[-196, 0], [196, 0]], "values__axis"), seg(svg, [[0, -196], [0, 196]], "values__axis");
-      if (X.sizes(c).length < c.length) r.forEach((p, i) => r.forEach((q, j) => j < i && c[i] === c[j] && seg(svg, [[u * p[0], -u * p[1]], [u * q[0], -u * q[1]]], "spread__line")));
+      if (X.sizes(c).length < c.length) r.forEach((p, i) => r.forEach((q, j) => j < i && c[i] === c[j] && arc(svg, [u * p[0], -u * p[1]], [u * q[0], -u * q[1]])));
       r.forEach(([x, y], i) => dot(svg, [u * x, -u * y], 14, `class--${c[i]}`));
       say(h, `$h = x^${n}${w ? ` ${w < 0 ? "-" : "+"} ${Math.abs(w) === 1 ? "" : Math.abs(w)}x` : ""}$`);
       say(says, X.saysRoots(c));

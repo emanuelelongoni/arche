@@ -43,11 +43,11 @@ export const groups = [
   group("Rectangle", [1, 0, 3, 2], 2, [2, 3, 0, 1]),
   group("Square", [1, 2, 3, 0], 4, [0, 3, 2, 1]),
 ];
-/** The smallest respected partition in which the given pairs are alike: a class number for each place. */
-export function spread(g, pairs) {
+/** The smallest partition respected from the left, or from both sides, in which the given pairs are alike: a class number for each place. */
+export function spread(g, pairs, both = false) {
   const n = g.names.length, c = range(n);
   const join = (a, b) => { const [u, v] = [c[a], c[b]].sort((x, y) => x - y); if (u === v) return; range(n).forEach((i) => c[i] === v && (c[i] = u)); };
-  for (const [a, b] of pairs) for (const r of range(n)) join(g.times[r][a], g.times[r][b]);
+  for (const [a, b] of pairs) for (const r of range(n)) for (const u of both ? range(n) : [0]) join(g.times[g.times[r][a]][u], g.times[g.times[r][b]][u]);
   return classes(c, (x, y) => x === y);
 }
 export const saysSpread = (c) => { const s = sizes(c); return s.length === c.length ? "All places are different." : s.length === 1 ? "All places look alike." : `${s.length} classes with ${s[0]} places each.`; };
@@ -76,7 +76,7 @@ export function roots(f) {
 export const grouped = (f, n, w) => { const h = range(n + 1).map((i) => +(i === n) + (i === 1 ? w : 0)); return classes(roots(f).map((z) => at(h, z)), (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-5); };
 export const saysRoots = (c) => { const s = sizes(c); return s.length === c.length ? `All ${c.length} values are different.` : s.length === 1 ? "All values are equal." : `${s.length} different values, each at ${s[0]} roots.`; };
 
-/* Sums of cosines on [0, 2π]: means of the partial sums, so that they come near everywhere. */
+/* Sums of cosines on [0, 2π]: the partial sums of the series of cosines. */
 export const goals = [
   { name: "|\\cos x|", f: (x) => Math.abs(Math.cos(x)) },
   { name: "|x - \\pi|", f: (x) => Math.abs(x - Math.PI) },

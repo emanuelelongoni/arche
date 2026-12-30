@@ -59,4 +59,15 @@ for (const x of [0, 1, 2, -3]) { const y = x * x + x; assert.equal(y * y - 3 * y
 // the cosine
 for (const g of X.goals.slice(0, 2)) assert(X.error(g.f, X.cosines(g.f, 40)) < 0.05 && X.error(g.f, X.cosines(g.f, 5)) > X.error(g.f, X.cosines(g.f, 40)));
 near(X.error(X.goals[2].f, X.cosines(X.goals[2].f, 40)), 1, 1e-4);
+// likeness from both sides: the classes are those of normal subgroups
+same([[0, 3], [0, 1]].map((q) => X.sizes(X.spread(X.groups[1], [q], true))), [[6], [3, 3]]);
+same([[0, 3], [0, 1]].map((q) => X.sizes(X.spread(X.groups[1], [q]))), [[2, 2, 2], [3, 3]]);
+for (const g of X.groups) for (const b of range(g.names.length)) { const c = X.spread(g, [[0, b]], true), n = g.names.length; for (const r of range(n)) for (const x of range(n)) for (const y of range(n)) if (c[x] === c[y]) assert(c[g.times[r][x]] === c[g.times[r][y]] && c[g.times[x][r]] === c[g.times[y][r]]); }
+assert.equal(partitions(8).length, 4140);
+// the ten sums of two roots of x^5 - x - 1
+{
+  const r = X.roots([-1, -1, 0, 0, 0, 1]), f = [-1, 4, -4, 0, 0, 11, 3, 0, 0, 0, 1], sums = range(5).flatMap((i) => range(i).map((j) => [r[i][0] + r[j][0], r[i][1] + r[j][1]]));
+  for (const z of sums) assert(Math.hypot(...X.at(f, z)) < 1e-6);
+  assert.equal(X.sizes(X.classes(sums, X.close)).length, 10);
+}
 console.log("galois: all numbers agree");

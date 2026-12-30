@@ -56,13 +56,13 @@ Let $x$ be a place and $C$ the set of all places that look like $x$. For each pl
 A picture that shows the number $b_C$ on each class $C$ is the sum of all $b_Ce_C$.
 :::
 
-To look alike is an equivalence relation, so it divides the places into classes. The converse is plain: if one divides the places into classes in any way, then the pictures that show one number on each class form a world.
+To look alike is an equivalence relation, so it divides the places into classes. The converse is plain: if one divides the places into classes in any way, then the pictures that show one number on each class form a world. It tells any two classes apart, since it contains the picture with $1$ on one of them and $0$ elsewhere.
 
 :::law Worlds and partitions
 Let $X$ be a finite set of places and $K$ a field. The worlds in the pictures on $X$ with numbers from $K$ correspond to the partitions of $X$ into classes. The world that belongs to a partition consists of all pictures that are constant on each class. It is a vector space over $K$ whose dimension is the number of classes.
 :::
 
-*A world knows everything except what it cannot tell apart.* There is no third possibility, such as a world that separates two lamps but still fails to reach some picture. Also dividing brings nothing new: if a picture shows $0$ nowhere, its reciprocal is constant on the same classes, and so it is there already.
+*A world knows everything except what it cannot tell apart.* There is no third possibility, such as a world that separates any two lamps but still fails to reach some picture. Also dividing brings nothing new: if a picture shows $0$ nowhere, its reciprocal is constant on the same classes, and so it is there already.
 
 :::try bell
 How many worlds are there on three places, and how many on four?
@@ -110,7 +110,7 @@ All shifts that leave $p$ unchanged form a subgroup of the remainders modulo $12
 The notes $x$ and $y$ look alike in all shifts of $p$ exactly if $p(x + k) = p(y + k)$ for all $k$, that is, if shifting by $y - x$ does not change $p$, so if $d$ divides $y - x$. Sums and products do not change this: $x$ and $y$ look alike in $W$ exactly if $d$ divides $y - x$. By the law $W$ consists of all pictures that are constant on these classes, and these are the pictures that do not change when they are shifted by $d$.
 :::
 
-So all chords in the world, however they sound, know only one thing in this game: after how many steps they come back. For the triad this is $12$, and then *each* melody and each other chord can be calculated from it.
+So all chords in the world, however they sound, know only one thing in this game: after how many steps they come back. For the triad this is $12$, and then *every* other chord can be calculated from it.
 
 :::try early
 There are $2^{12} = 4096$ chords, if one counts silence and the chord with all notes. How many of them come back before the twelfth step?
@@ -122,7 +122,7 @@ The $d$ with $d < 12$ are $1, 2, 3, 4, 6$. Each divides $6$ or $4$. A shift by $
 
 The composer Olivier Messiaen collected scales of this rare kind and called them [modes of limited transposition](https://en.wikipedia.org/wiki/Mode_of_limited_transposition). One of them has the eight notes $0, 1, 3, 4, 6, 7, 9, 10$. It comes back after three steps.
 
-Here the law from the beginning has become stronger without any work. Of all partitions of the twelve notes only six belong to a world that one may shift, one for each divisor of $12$.
+Here the law from the beginning has become stronger without any work. Of all partitions of the twelve notes only six belong to a world that one may shift, one for each divisor of $12$. For let $C$ be the class of the note $0$ in such a world. If $x$ is in $C$, then shifting by $x$ carries $C$ to the class of $x$, which is $C$ again. So $C$ is closed under adding, and it consists of the multiples of some divisor $d$. The other classes are its shifts.
 
 :::try onlysums
 Multiplying is essential. Let only adding, multiplying by numbers and shifting be allowed. Show that one cannot make a single note out of the chord $\{0, 1\}$.
@@ -134,7 +134,7 @@ Add up what a picture shows on the even notes, and subtract what it shows on the
 With one product it works at once: $\{0,1\}$ and $\{1,2\}$ have only the $1$ in common.
 :::
 
-For whoever may only add there are more obstacles than look-alikes: hidden balances such as this one. *Multiplying destroys every balance and leaves only the coincidences.*
+For whoever may only add there are more obstacles than look-alikes: hidden balances such as this one. *On finitely many places no balance stops those who may multiply and use constants, only coincidences do.*
 
 :::answer 1
 **What can one find out when some things look alike?** You have a complete answer for pictures, and a second one for pictures that may be shifted. Write down both, and the difference.
@@ -145,7 +145,7 @@ For whoever may only add there are more obstacles than look-alikes: hidden balan
 
 There are two square roots of $2$. We call the positive one $\sqrt2$. But whoever only adds, subtracts, multiplies and divides, and begins with rational numbers, cannot tell the two apart: every equation between them and rational numbers that holds for $\sqrt2$ holds for $-\sqrt2$ as well. For instance $(1 + \sqrt2)^2 = 3 + 2\sqrt2$ and $(1 - \sqrt2)^2 = 3 - 2\sqrt2$.
 
-So let us not decide. A number such as $1 + \sqrt2$ shall be looked at from both sides at once, and it gets a picture with two places: $2.414\dots$ and $-0.414\dots$. With $\sqrt2$ and $\sqrt5$ there are four places, one for each choice of the two signs.
+So let us not decide. A number such as $1 + \sqrt2$ shall be looked at from both sides at once, and it gets a picture with two places: $2.414\dots$ and $-0.414\dots$. With $\sqrt2$ and $\sqrt5$ there are four places, one for each choice of the two signs. The choices are independent, because $\sqrt5$ is not of the form $p + q\sqrt2$ with rational $p$ and $q$.
 
 :::piece signs
 :::
@@ -192,7 +192,7 @@ For a picture $f$ let $\lambda(f) = c_1f(\sigma_1) + \dots + c_nf(\sigma_n)$. Th
 
 [Dedekind's theorem](A:fld.galois.independence) says this for even more general maps. Here it is a remark about look-alikes: there is no hidden balance between different automorphisms.
 
-There are as many independent pictures as places, namely $|G|$. How many independent *numbers* are there? For this we compare two ways to be independent. The numbers $a_1, \dots, a_m$ are independent over the small field $K$ if no sum $k_1a_1 + \dots + k_ma_m$ with $k_i$ in $K$, not all $0$, is $0$. The pictures may be combined with the many numbers of $L$. This makes it much easier for a combination to be $0$.
+There are as many independent pictures as places, namely $|G|$. How many independent *numbers* are there? For this we compare two ways to be independent. The numbers $a_1, \dots, a_m$ are independent over the small field $K$ if no sum $k_1a_1 + \dots + k_ma_m$ with $k_i$ in $K$, not all $0$, is $0$. The pictures may be combined with the many numbers of $L$. One would expect that this makes it easier for a combination to be $0$.
 
 :::try short
 Show that it does not become easier: if $a_1, \dots, a_m$ are independent over $K$, then $\hat a_1, \dots, \hat a_m$ are independent over $L$.
@@ -240,7 +240,7 @@ Let $H$ be the class of $1$, and let $g$ and $h$ be in $H$. As $h$ and $1$ are i
 $\tau$ is in the class of $\sigma$ exactly if $\sigma^{-1}\tau$ is in the class of $1$, so if $\tau$ is in $\sigma H$.
 :::
 
-Conversely the sets $\sigma H$ always form such a partition. So the partitions that a group allows correspond to its subgroups. All classes have the same size. This is why exactly three corners of the square cannot agree.
+Conversely the sets $\sigma H$ always form such a partition. So the partitions that a group allows correspond to its subgroups. All classes have the same size. This is why exactly three of the four corners with $\sqrt2$ and $\sqrt5$ cannot agree.
 
 :::try howmany
 How many partitions of its own places does a group with four elements allow? Compare the group that one element generates with the group of the sign changes. And what is the answer for a group with a prime number of elements?
@@ -249,6 +249,8 @@ We count subgroups. Let $r$ generate a group with four elements. Besides $\{1\}$
 
 If the number of elements is a prime, then each subgroup has $1$ or all elements. It makes $2$.
 :::
+
+The turns of the hexagon allow $4$ of the $203$ partitions of six places, and the triangle allows $6$. The square allows $10$ of the $4140$ partitions of eight places.
 
 :::law Forced likeness
 Let $G$ be a finite group of automorphisms of $L$ and $M$ a subfield of $L$ that contains $K$. Let $H$ be the group of all elements of $G$ that leave each number in $M$ unchanged. Then $\sigma$ and $\tau$ look alike for $M$ exactly if $\sigma H = \tau H$.
@@ -297,18 +299,20 @@ For $a$ in $L$ let $S(a)$ be the sum of all $h(a)$ with $h$ in $H$. An element o
 Suppose that $\tau$ is not in $H$ and leaves $F$ unchanged. Then $\tau(S(a)) - S(a) = 0$ for all $a$. This is a sum of all $\tau h(a)$ minus the sum of all $h(a)$. The automorphisms $\tau h$ are all different from one another, and none of them is in $H$. So it is an equation between different elements of $G$ with coefficients $1$ and $-1$ that holds for all $a$. This is impossible, as we have seen.
 :::
 
+The sums $S(a)$ do more than prove something. They produce numbers of a field that one knows only by its group. Let $h$ exchange $\sqrt[3]2$ and $\omega\sqrt[3]2$, where $\omega = \frac{-1 + \sqrt{-3}}2$ is a cube root of $1$. Which numbers does it leave unchanged? The sum $\sqrt[3]2 + \omega\sqrt[3]2 = -\omega^2\sqrt[3]2$ is one of them, and up to the sign it is the third cube root of $2$.
+
 :::law The fields in between
 Let $G$ be a finite group of automorphisms of a field $L$, and let $K$ be the field of all numbers that $G$ leaves unchanged. The fields $M$ between $K$ and $L$ correspond to the subgroups $H$ of $G$: to $M$ belongs the group of all elements that leave $M$ unchanged, and to $H$ belongs the field of all numbers that $H$ leaves unchanged. A larger field has a smaller group. $[M:K]$ is the number of the classes $\sigma H$.
 :::
 
-This is [the main theorem of Galois theory](A:fld.galois.correspondence). In the language of the pictures it is short: *a field in between knows everything except what it cannot tell apart, and what it may not tell apart is a subgroup.*
+This is [the main theorem of Galois theory](A:fld.galois.correspondence). In the language of the pictures it is short: *a field in between knows everything except what it cannot tell apart, and what looks to it like the place $1$ is a subgroup.*
 
-Try it on six places. Let $\omega = \frac{-1 + \sqrt{-3}}2$, a cube root of $1$, and let $L$ be generated by $\sqrt[3]2$ and $\omega$. An automorphism may send $\sqrt[3]2$ to $\sqrt[3]2$, $\omega\sqrt[3]2$ or $\omega^2\sqrt[3]2$, and independently $\omega$ to $\omega$ or $\omega^2$. [All six combinations occur](A:x.fld.between.cube-root).
+Try it on six places. Let $L$ be generated by $\sqrt[3]2$ and $\omega$. An automorphism may send $\sqrt[3]2$ to $\sqrt[3]2$, $\omega\sqrt[3]2$ or $\omega^2\sqrt[3]2$, and independently $\omega$ to $\omega$ or $\omega^2$. [All six combinations occur](A:x.fld.between.cube-root).
 
 :::piece values
 :::
 
-*Move the sliders.* You see the six values of $a\sqrt[3]2 + b\omega\sqrt[3]2 + c\omega$ in the complex plane. Values that coincide are counted. Look for numbers with one, two, three and six different values.
+*Move the sliders.* You see the six values of $a\sqrt[3]2 + b\omega\sqrt[3]2 + c\omega$ in the complex plane. Values that coincide are counted. How many different values can you get?
 
 :::try sixplaces
 Which numbers of values can occur for elements of this $L$? For each number that occurs, how many fields of that degree over $\mathbb{Q}$ lie between $\mathbb{Q}$ and $L$?
@@ -333,6 +337,43 @@ For two different classes $\sigma H$ and $\tau H$ the $a$ in $M$ with $\sigma(a)
 :::
 
 So one number is enough, and almost any will do. (For a finite field $K$ it is also true, [for another reason](A:fld.galois.primitive).) This is the lamp row from the beginning: one picture that shows all differences.
+
+## From the other side
+
+Likeness spreads from the left: with $\sigma$ and $\tau$ also $\rho\sigma$ and $\rho\tau$ look alike. On the clock of the twelve notes left and right were the same. Here they are not. Does likeness spread from the right too, from $\sigma$ and $\tau$ to $\sigma\rho$ and $\tau\rho$?
+
+:::piece sides
+:::
+
+*Make two places alike, then switch between one side and both.* Begin with $1$ and $s$ in the triangle, and then try $1$ and $r$.
+
+What does the right side mean for numbers? That $\sigma\rho(m) = \tau\rho(m)$ for all $m$ in $M$ says that $\sigma$ and $\tau$ agree on all numbers $\rho(m)$. These form a field $\rho(M)$ between $K$ and $L$, a copy of $M$. For $M = \mathbb{Q}(\sqrt[3]2)$ one such copy is $\mathbb{Q}(\omega\sqrt[3]2)$. It is another field, for it does not consist of real numbers.
+
+:::try copies
+Let $H$ be the group of $M$. Show that $\rho(M)$ has the group $\rho H\rho^{-1}$. Then show that likeness for $M$ spreads from the right exactly if $\rho(M) = M$ for all $\rho$ in $G$.
++++ A hint
+When does $\tau$ leave $\rho(m)$ unchanged for all $m$?
++++ Another hint
+If likeness for $M$ spreads from the right, compare the classes for $M$ and for $\rho(M)$. How large are they?
++++ Ours
+$\tau\rho(m) = \rho(m)$ for all $m$ in $M$ says that $\rho^{-1}\tau\rho$ is in $H$, so that $\tau$ is in $\rho H\rho^{-1}$.
+
+If $\rho(M) = M$ for all $\rho$, and $\sigma$ and $\tau$ agree on $M$, then they agree on $\rho(M)$, and so $\sigma\rho$ and $\tau\rho$ agree on $M$.
+
+Conversely let likeness for $M$ spread from the right. Whatever looks alike for $M$ then looks alike for $\rho(M)$. In particular every element of $H$, which looks like $1$ for $M$, looks like $1$ for $\rho(M)$. So $H$ is contained in $\rho H\rho^{-1}$. Both have equally many elements, so they are equal. By the law the fields $M$ and $\rho(M)$ are equal too.
+:::
+
+:::try quotient
+Suppose that likeness for $M$ spreads from both sides. Show that one can multiply classes: if $\sigma$ looks like $\sigma'$ and $\tau$ like $\tau'$, then $\sigma\tau$ looks like $\sigma'\tau'$. Show that the classes are $[M:K]$ different automorphisms of $M$, and that the numbers in $M$ which all of them leave unchanged are those in $K$.
++++ A hint
+Change first one factor, then the other.
++++ Ours
+From the right $\sigma\tau$ looks like $\sigma'\tau$, and from the left $\sigma'\tau$ looks like $\sigma'\tau'$.
+
+As $\sigma(M) = M$, each $\sigma$ is also an automorphism of $M$. Two of them are the same on $M$ exactly if they look alike for $M$. So there are as many as classes, and this is $[M:K]$. A number that they all leave unchanged is left unchanged by all of $G$, so it is in $K$.
+:::
+
+Then $M$ stands on its own feet: it has all its symmetries itself, and nobody needs $L$ any more to see it from all sides. The subgroups $H$ with $\rho H\rho^{-1} = H$ for all $\rho$ are called *normal*, and [this is what they mean for fields](A:fld.galois.normal-subgroups).
 
 ## Two observers
 
@@ -359,7 +400,7 @@ Which $\sigma$ can be reached from $1$ by a chain?
 +++ Ours
 A number of $L$ is in $M$ exactly if $H$ leaves it unchanged, and the same is true for $M'$ and $H'$. So it is in both exactly if all products of elements of $H$ and $H'$ leave it unchanged. So $M \cap M'$ belongs to the group that $H$ and $H'$ generate. These are the chains: from $\sigma$ one gets to $\sigma h$ with $h$ in $H$ or in $H'$, and so on.
 
-Whoever leaves $M$ and $M'$ unchanged also leaves unchanged what is calculated from them. So the smallest field that contains both belongs to $H \cap H'$.
+An automorphism that leaves $M$ and $M'$ unchanged also leaves unchanged what is calculated from them, and the converse is clear. So the smallest field that contains both belongs to $H \cap H'$.
 
 In the example $H$ and $H'$ each consist of $1$ and one exchange of two cube roots. The two exchanges generate all six permutations. So the intersection is $\mathbb{Q}$, although both fields have the degree $3$ over it. And $H \cap H' = \{1\}$, so together they generate $L$.
 :::
@@ -373,7 +414,7 @@ An example with ten fields, for which one searches first without the theorem.
 :::
 
 # Two steps instead of one
-@ When can an equation be solved in two steps?
+@ When does an expression in $x$ satisfy a simpler equation than $x$?
 
 The equation
 $$x^4 + 2x^3 - 2x^2 - 3x + 1 = 0$$
@@ -400,10 +441,10 @@ For a symmetry $\sigma$ we have $\sigma(h(r)) = h(\sigma(r))$. As the symmetries
 Let $v_1, \dots, v_m$ be the different values. The symmetries permute them, so the coefficients of $g = (y - v_1) \cdots (y - v_m)$ remain unchanged and are in $K$. A factor of $g$ over $K$ that has the root $v_1$ also has the roots $\sigma(v_1)$, so all $v_i$. So $g$ is irreducible.
 :::
 
-So if $h$ takes $m$ different values, then $y = h(x)$ satisfies an equation of degree $m$ over $K$. And for each solution $y$ the $\frac nm$ roots with this value are the common roots of $f(x)$ and $h(x) - y$. They satisfy an equation of degree $\frac nm$ over $K(y)$. *Two steps correspond to roots that look alike.*
+So if $h$ takes $m$ different values, then $y = h(x)$ satisfies an equation of degree $m$ over $K$. And for each solution $y$ the $\frac nm$ roots with this value are the common roots of $f(x)$ and $h(x) - y$. They satisfy an equation of degree $\frac nm$ over $K(y)$. *A helper $y = h(x)$ with fewer values belongs to roots that look alike.*
 
 :::law Fields under one root
-Let $f$ be irreducible over $K$ with $n$ different roots, let $L$ be generated by all of them, and let $a$ be one of them. The fields between $K$ and $K(a)$ correspond to those partitions of the roots that every symmetry of $L$ over $K$ respects: if $r$ and $s$ are in one class, then so are $\sigma(r)$ and $\sigma(s)$. The degree of the field over $K$ is the number of classes.
+Let $f$ be irreducible over $K$ with $n$ different roots, let $L$ be generated by all of them, and let $a$ be one of them. The fields between $K$ and $K(a)$ correspond to those partitions of the roots that every symmetry of $L$ over $K$ respects: if $r$ and $s$ are in one class, then so are $\sigma(r)$ and $\sigma(s)$. For a field $M$ the roots $\sigma(a)$ and $\tau(a)$ are in one class if $\sigma$ and $\tau$ agree on $M$. The degree of $M$ over $K$ is the number of classes.
 :::
 
 :::try under
@@ -436,10 +477,36 @@ Let $a = \sqrt2 + \sqrt5$. The field $\mathbb{Q}(a)$ contains $\sqrt2$ and $\sqr
 As $a^2 = 7 + 2\sqrt{10}$, $h = x^2$ belongs to $\sqrt{10}$: it pairs $r$ with $-r$. As $a^3 - 11a = 6\sqrt2$, $h = x^3 - 11x$ pairs the two roots with the same $\sqrt2$. And $a^3 = 17\sqrt2 + 11\sqrt5$ gives $a^3 - 17a = -6\sqrt5$, so $h = x^3 - 17x$ pairs the roots with the same $\sqrt5$.
 :::
 
+## A helper from outside
+
+Does this settle whether an equation can be solved in two steps? Not yet. We only asked for helpers of the form $y = h(x)$. A clever helper could come from somewhere else.
+
+For $x^5 - x - 1$ [all $120$ permutations of the five roots $r_1, \dots, r_5$ are symmetries](A:fld.equation.eg-all-permutations). The ten sums $r_i + r_j$ with $i < j$ are the roots of
+$$x^{10} + 3x^6 + 11x^5 - 4x^2 + 4x - 1 .$$
+
+:::try outside
+You may use that the ten sums are different. Show that this polynomial is irreducible over $\mathbb{Q}$, and that no $h(x)$ with rational coefficients takes more than one but fewer than ten values at its roots. Then find one of its roots in two steps, by an equation of degree $5$ and one of degree $4$.
++++ A hint
+The places are the ten pairs $\{i, j\}$. Suppose that $\{1,2\}$ and $\{1,3\}$ are in one class.
++++ Another hint
+If two pairs without a common number are in one class, exchange two numbers so that one of them changes and the other does not.
++++ Another hint
+For the two steps: what is known when one knows $r_1$?
++++ Ours
+The permutations carry each pair to every other one. So any factor over $\mathbb{Q}$ with one of the ten sums as a root has all of them, and as they are different, the polynomial is irreducible.
+
+Suppose that two different pairs are in one class, and that the symmetries respect the partition. If the two pairs have a number in common, then by a permutation *any* two pairs with a common number are in one class. From $\{1,2\}$ one gets by $\{2,3\}$ to $\{3,4\}$, and in the same way from each pair to each other one. So there is only one class. If the two pairs have no number in common, let them be $\{1,2\}$ and $\{3,4\}$. The permutation that exchanges $4$ and $5$ shows that $\{1,2\}$ and $\{3,5\}$ are in one class too. So $\{3,4\}$ and $\{3,5\}$ are in one class, and they have a number in common. Again there is only one class. So no $h$ takes more than one and fewer than ten values.
+
+Solve $r^5 - r - 1 = 0$ and call a solution $r_1$. The other roots satisfy an equation of degree $4$ with coefficients in $\mathbb{Q}(r_1)$: divide $r^5 - r - 1$ by $r - r_1$. For each solution $r_j$ of it $r_1 + r_j$ is a root of the polynomial of degree $10$.
+:::
+
+The number $r_1$ is not in the field that $r_1 + r_2$ generates. So the field of one root is too narrow a view, and *a partition of its own roots tells only which helpers an equation has at home.*
+
 :::found
 - The roots of one equation are places too
-- To solve in two steps is to find roots that look alike to a smaller field
-- If the symmetries can exchange the roots at will, there are no two steps
+- To split an equation by a helper $y = h(x)$ is to find roots that look alike to a smaller field
+- If the symmetries can exchange the roots at will, no such helper splits the equation
+- A helper that is not made of $x$ can still split it
 :::
 
 # Too few places, too many places
@@ -454,10 +521,12 @@ Let $K = \mathbb{F}_p(t)$ be the field of all fractions in $t$ modulo $p$, and l
 +++ A hint
 If $a^p = t$, factor $x^p - a^p$.
 +++ Ours
-If $a^p = t$, then $x^p - t = x^p - a^p = (x - a)^p$, since modulo $p$ the binomial coefficients $\binom pi$ with $0 < i < p$ are $0$. So $a$ is the only root. The picture has a single place, although $a$ has the degree $p$ over $K$, for [$x^p - t$ is irreducible](R:dev.fld.layers.equal-multiplicity.six-three-two).
+If $a^p = t$, then $x^p - t = x^p - a^p = (x - a)^p$, since modulo $p$ the binomial coefficients $\binom pi$ with $0 < i < p$ are $0$. So $a$ is the only root. The picture has a single place.
+
+And yet $a$ has the degree $p$ over $K$. A factor of $x^p - t$ over $K$ with leading coefficient $1$ is $(x - a)^k$. For $0 < k < p$ its coefficient $-ka$ in front of $x^{k-1}$ would be in $K$, and so would $a$. But $a = \frac uv$ with polynomials $u$ and $v$ in $t$ gives $u^p = tv^p$, and the degree is divisible by $p$ on the left and not on the right.
 :::
 
-Here two numbers can look alike from all sides and still be different. How much is lost in this way, and what one can use in place of the missing places, is a story about [derivatives](Q:separable).
+Here a number can show one and the same value on all sides, as the numbers of $K$ do, and still not be in $K$. How much is lost in this way, and what one can use in place of the missing places, is a story about [derivatives](Q:separable).
 
 *Too many.* Let the places now be all points of an interval, and let the pictures be continuous functions with real values. A world is what it was. Does it still contain everything that its look-alikes allow?
 
@@ -480,7 +549,7 @@ $\cos x = \cos y$ for $x, y$ between $0$ and $2\pi$ exactly if $y = x$ or $y = 2
 Let $f$ be continuous with $f(2\pi - x) = f(x)$. For $u$ between $-1$ and $1$ let $F(u) = f(\arccos u)$. This is continuous. For $x \le \pi$ we have $\arccos(\cos x) = x$, so $F(\cos x) = f(x)$, and for $x > \pi$ it follows with $2\pi - x$. For $\varepsilon > 0$ there is a polynomial $P$ with $|F(u) - P(u)| \le \varepsilon$ for all $u$. So $|f(x) - P(\cos x)| \le \varepsilon$ for all $x$. And $P(\cos x)$ is calculated from $\cos x$ and constants.
 :::
 
-This is no accident. For every compact space of places and continuous real pictures it holds that a closed world contains every continuous function that shows equal numbers at look-alike places. If no two places look alike, this is [the theorem of Stone and Weierstrass](A:top.compact.stone-weierstrass). *The five lamps are its smallest case.*
+This is no accident. For every compact space of places and continuous real pictures it holds that a closed world contains every continuous function that shows equal numbers at look-alike places. If no two places look alike, this is [the theorem of Stone and Weierstrass](A:top.compact.stone-weierstrass). Otherwise one makes a single point out of each class, and uses the theorem for the new space. *Finitely many places, such as the five lamps, are the simplest case.*
 
 With complex numbers something is missing. Let the places be the points of the unit circle and the pictures continuous functions with complex values. The function $z$ separates all points.
 
@@ -489,12 +558,12 @@ Show that $\overline z$ cannot be approximated on the unit circle by polynomials
 +++ A hint
 Compare the mean over the circle of $z \cdot \overline z$ with that of $z \cdot P(z)$.
 +++ Ours
-The mean of $z^k$ over the circle is $\frac1{2\pi}\int_0^{2\pi} e^{ikx}\,dx = 0$ for $k \ge 1$. So the mean of $z\,P(z)$ is $0$ for each polynomial $P$. But $z\overline z = 1$ has the mean $1$. So the mean of $z(\overline z - P(z))$ is $1$. If $|\overline z - P(z)| < 1$ held everywhere, then the largest value of the left side on the circle would be a number smaller than $1$, and the mean would be smaller than $1$ in absolute value.
+The mean of $z^k$ over the circle is $\frac1{2\pi}\int_0^{2\pi} e^{ikx}\,dx = 0$ for $k \ge 1$. So the mean of $z\,P(z)$ is $0$ for each polynomial $P$. But $z\overline z = 1$ has the mean $1$. So the mean of $z(\overline z - P(z))$ is $1$. If $|\overline z - P(z)| < 1$ held everywhere, then the largest value of $|z(\overline z - P(z))|$ on the circle would be a number smaller than $1$, and the mean would be smaller than $1$ in absolute value.
 :::
 
 So here a balance remains hidden that is not a likeness, although one may multiply. If the world contains with each function also the conjugate one, the theorem holds again. For finitely many places nobody needed this.
 
-And infinite groups of symmetries? In an infinite Galois extension every field in between still comes back, [but not every subgroup](A:fld.infinite-galois.krull). One has to say which subgroups are closed, just as here one had to say which worlds are.
+And infinite groups of symmetries? In an infinite Galois extension every field in between still comes back, [but not every subgroup](A:fld.infinite-galois.false-index). One has to say which subgroups are closed, just as here one had to say which worlds are.
 
 ## Your own choice
 
@@ -519,7 +588,7 @@ Suppose that $a$ has the same value for two different choices of signs. The diff
 :::try odd
 **An odd group.** Let $L$ be a field of complex numbers, and let $G$ be a finite group of automorphisms of $L$ that leaves exactly the rational numbers unchanged. Suppose that $|G|$ is odd. Show that $L$ contains only real numbers. Conclude that an irreducible polynomial of degree $3$ over $\mathbb{Q}$ with only one real root has a field of roots of degree $6$.
 +++ A hint
-Is conjugation one of the look-alikes?
+Is conjugation an element of $G$?
 +++ Another hint
 Every number in $L$ has a minimal polynomial over $\mathbb{Q}$ that has all its roots in $L$.
 +++ Ours
@@ -544,7 +613,7 @@ A polynomial modulo $h$ corresponds to its picture on the roots of $h$: two poly
 
 ## Which groups occur?
 
-The theorem begins with a group of symmetries and finds the fields. Turn the question round: given a finite group, is there a field that has it as the group of its symmetries over the rational numbers? For groups in which the order does not matter [the answer is yes](A:fld.galois.abelian-inverse), and Igor Shafarevich [showed it for all solvable groups](https://en.wikipedia.org/wiki/Inverse_Galois_problem). Of the $26$ sporadic simple groups one resisted for decades: the group $M_{23}$ of Mathieu, which permutes $23$ things. In August 2026 Xiaoyu Huang, Blake Jackson, Kyu-Hwan Lee, Bjorn Poonen, Rachel Pries and Shaowu Zhang [published a polynomial of degree 23](https://arxiv.org/abs/2608.08538) with rational coefficients that has this group. Whether every finite group occurs is not known.
+The theorem begins with a group of symmetries and finds the fields. Turn the question round: given a finite group, is there a field with this group of symmetries in which only the rational numbers stay unchanged? For groups in which $\sigma\tau = \tau\sigma$ always holds [the answer is yes](A:fld.galois.abelian-inverse), and Igor Shafarevich [showed it for all solvable groups](https://en.wikipedia.org/wiki/Inverse_Galois_problem). Of the $26$ sporadic simple groups one resisted for decades: the group $M_{23}$ of Mathieu, which permutes $23$ things. In August 2026 Xiaoyu Huang, Blake Jackson, Kyu-Hwan Lee, Bjorn Poonen, Rachel Pries and Shaowu Zhang [announced a polynomial of degree 23](https://arxiv.org/abs/2608.08538) with rational coefficients that has this group. Whether every finite group occurs is not known.
 
 :::answer 3
 **What can one find out when some things look alike?** Give an answer that fits the lamps, the chords, the numbers and the functions on an interval. Then say what is different each time.
@@ -555,7 +624,7 @@ The theorem begins with a group of symmetries and finds the fields. Turn the que
 
 What may look alike depends on who moves the places. If nobody does, every partition is possible. If a group moves them, likeness spreads, and for the elements of the group itself only the classes $\sigma H$ of its subgroups remain.
 
-A number is a picture of its values under all symmetries. It is not a free picture, but with numbers from the large field as constants the pictures of a field in between become a full world, and its dimension is the degree. So a field in between is known when one knows its look-alikes, and each subgroup occurs. For the roots of an equation it means that the equation can be solved in two steps exactly if some of its roots, but not all, can look alike to a field.
+A number is a picture of its values under all symmetries. It is not a free picture, but with numbers from the large field as constants the pictures of a field in between become a full world, and its dimension is the degree. So a field in between is known when one knows its look-alikes, and each subgroup occurs. For an irreducible equation $f(x) = 0$ with different roots it means: some $y = h(x)$ satisfies an equation of smaller degree, but not of degree $1$, exactly if the symmetries respect a partition of the roots into classes that are neither single roots nor everything.
 
 If there are infinitely many places, one must allow limits, and with complex numbers also conjugates. If there are too few, as for the $p$th root of $t$ modulo $p$, then the pictures no longer show everything that is there.
 :::

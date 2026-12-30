@@ -9,10 +9,10 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Hang an endless string on one nail, so that all the whole numbers $0, \pm 1, \pm 2, \dots$ of the string touch it. Between them hang [infinitely many loops][^nail]. As a space this is the line with all whole numbers [glued to one point](/read/dev.top.built.quotient-map.the-superfluous-point) $p$. Call it $S$, and let $q$ be the map that sends each number to its point of $S$.
+Hang an endless string on one nail, so that all the whole numbers $0, \pm 1, \pm 2, \dots$ of the string touch it. Between them hang [infinitely many loops][^nail]. As a space, a *bouquet* of infinitely many circles, this is the line with all whole numbers [glued to one point](/read/dev.top.built.quotient-map.the-superfluous-point) $p$. Call it $S$, and let $q$ be the map that sends each number to its point of $S$.
 
 [^nail]: ![nail]
-  A few of the loops. An open set around the nail contains a beginning and an end of each loop, and these pieces may be shorter and shorter from loop to loop.
+  A few of the loops. An open set around the nail contains a beginning and an end of each loop, and these pieces may be shorter and shorter from loop to loop. If the loops themselves became smaller and smaller in the plane, almost all of them would lie wholly inside each disc around the nail. Here none of them has to lie wholly inside an open set.
 
 The string has a temperature that changes with time. Let $f(x, t)$ be the temperature at the place $x$ of the string at the moment $t$. Let it be continuous on the plane of all $(x, t)$, in place and time together. We call such a function a *film*. All whole numbers touch the same nail, so at each moment they have the same temperature. Therefore each point $s$ of $S$ has at each moment one temperature $F(s, t)$, with
 
@@ -28,7 +28,7 @@ Is $F$ continuous on $S$ in place and time together? If you doubt it, where woul
 
 There can be trouble only at the nail. Everywhere else $S$ looks like a piece of the line. So take the point $p$ and a moment $t_0$, and let a small error $\varepsilon$ be given. We need an open set $V$ around $p$ and a span of time around $t_0$, such that $F$ stays within $\varepsilon$ of $F(p, t_0)$ on $V$ during the whole span.
 
-Each whole number $n$ is willing to help. As $f$ is continuous at $(n, t_0)$, there are a width $\delta_n > 0$ and a duration $r_n > 0$, such that $f(x, t)$ stays within the error if $|x - n| < \delta_n$ and $|t - t_0| < r_n$. The widths are no problem at all. An open set around $p$ may be as narrow as it likes on each loop, so take all the widths $\delta_n$ as they come. *But the durations are a problem.* The span of time must be one for all the loops. If the numbers $r_n$ come closer and closer to $0$, no span remains.
+Near the number $n$ one loop ends and the next one begins. We give both pieces the same width and speak of the place $n$. Each whole number $n$ is willing to help. As $f$ is continuous at $(n, t_0)$, there are a width $\delta_n > 0$ and a duration $r_n > 0$, such that $f(x, t)$ stays within the error if $|x - n| < \delta_n$ and $|t - t_0| < r_n$. The widths are no problem at all. An open set around $p$ may be as narrow as it likes near each whole number, so take all the widths $\delta_n$ as they come. *But the durations are a problem.* The span of time must be one for all the loops. If the numbers $r_n$ come closer and closer to $0$, no span remains.
 
 :::pause no
 Can one save the plan by taking the span with the length $r = \min(r_0, r_1, r_{-1}, r_2, \dots)$?
@@ -61,13 +61,13 @@ The map $k$ sends each point $s$ of $S$ to its history $t \mapsto F(s, t)$, and 
 $F$ is continuous. The only place where one could doubt it is the nail, where infinitely many loops have to agree on one span of time.
 :::
 
-What did we use? Of the string and its gluing only that maps pass to the glued space. Of the temperatures nothing. Of time we used that there is a right topology on the functions of time. This is so if time is a *locally compact Hausdorff* space, which means that different moments can be kept apart by open sets, and each moment has a compact set around it. The line has this property, and so has every interval.
+What did we use? Of the string and its gluing only that maps pass to the glued space. Of the temperatures nothing. Of time we used that there is a right topology on the functions of time. This is so if time is a *locally compact Hausdorff* space, which means that different moments can be kept apart by open sets, and each moment has a *compact neighbourhood*, a compact set that contains an open set around it. The line has this property, and so has every interval.
 
 :::atom top.mapping.glue-and-move | Gluing first and moving afterwards
-Let $q : X \to S$ be a quotient map and $T$ a locally compact Hausdorff space. If $F$ is a function on $S \times T$ for which $F(q(x), t)$ is continuous on $X \times T$, then $F$ is continuous. In other words, $(x, t) \mapsto (q(x), t)$ is again a quotient map.
+Let $q : X \to S$ be a quotient map and $T$ a locally compact Hausdorff space. If $F$ is a function on $S \times T$ with values in any space, and $F(q(x), t)$ is continuous on $X \times T$, then $F$ is continuous. In other words, $(x, t) \mapsto (q(x), t)$ is again a quotient map.
 :::
 
-For the second sentence one needs only [a target with two points][^two].
+The theorem goes back to J. H. C. Whitehead. For its second sentence one needs only [a target with two points][^two].
 
 [^two]: Let $V$ be a set in $S \times T$, and suppose that the points of $X \times T$ behind it form an open set. Let $F$ be $1$ on $V$ and $0$ elsewhere. In the space with the points $0$ and $1$ in which all sets but $\lbrace 0 \rbrace$ are open, a function is continuous if and only if the set where it is $1$ is open. So the first sentence says that $V$ is open.
 
@@ -83,17 +83,17 @@ First listen to the nail alone. Its temperature is continuous in time, so there 
 
 In the last answer the compact span did the work. What if time has no compact spans? Let only fractions be moments, $T = \mathbb Q$. Then the general proof is silent, because [on functions on the fractions there is no right topology](/read/dev.top.mapping.locally-compact.tents-over-holes). Does the theorem fail as well?
 
-We need durations $r_n$ that shrink. So let the loop number $n$ be calm for a shorter and shorter time only. The moments $\sqrt2, \frac{\sqrt2}2, \frac{\sqrt2}3, \dots$ tend to $0$, and none of them is a fraction. *At the place $n$ something may go wrong at the moment $\frac{\sqrt2}n$, since that moment never comes.* For $n \ge 1$ and $|u| \le \frac12$ let
+We need durations $r_n$ that shrink. So let the string near the number $n$ be calm for a time that is the shorter the greater $n$ is. The moments $\sqrt2, \frac{\sqrt2}2, \frac{\sqrt2}3, \dots$ tend to $0$, and none of them is a fraction. *At the place $n$ something may go wrong at the moment $\frac{\sqrt2}n$, since that moment never comes.* For $n \ge 1$ and $|u| \le \frac12$ let
 
 $$f(n + u, \, t) = (1 - 2|u|) \cdot \frac{|u|}{|u| + \bigl| t - \frac{\sqrt2}n \bigr|},$$
 
 and let $f(x, t) = 0$ for all $x \le \frac12$. The denominator is never $0$, for $t$ is a fraction. Halfway between two whole numbers both formulas give $0$. So $f$ is continuous for all real $x$ and all fractions $t$. At all whole numbers it is $0$ at all moments. So the nail always has the temperature $0$, and $f$ gives a function $F$ on $S \times \mathbb Q$.
 
-But very close to the missing moment, at a place $n + u$ with a small $u$, the last factor is close to $1$, and so is the whole temperature. Name a neighbourhood of the nail and the moment $0$.
+This is the order of choice [that defeated every topology on the functions on the fractions](/read/dev.top.mapping.locally-compact.tents-over-holes), with $\frac{\sqrt2}n$ as the missing number. Very close to the missing moment, at a place $n + u$ with a small $u$, the last factor is close to $1$, and so is the whole temperature. Name a neighbourhood of the nail and the moment $0$.
 
 ::live top-mapping/nail
 
-You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a loop $n$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, and at last a fraction $t$ so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
+You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a whole number $n$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, with $0 < u < \frac14$, and at last a fraction $t$ with $|t| < r$, so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
 
 :::atom top.mapping.false-glue-and-move | May one always glue first?
 Let $q : X \to S$ be a quotient map and $T$ a topological space. Then $(x, t) \mapsto (q(x), t)$ is a quotient map from $X \times T$ to $S \times T$. *This is false*, for example for the string on the nail and the fractions as moments.
@@ -120,9 +120,9 @@ $$\bigl( (n, x), \, t \bigr) \; \longmapsto \; q \bigl( n, \, (1 - t)x \bigr).$$
 By the theorem it is a film on the glued space. In one unit of time the wheel shrinks into its hub.
 
 [^spokes]: ![spokes]
-  Infinitely many spokes at one hub, drawn as far as there is room. No compact set lies around the hub, but this does not matter. Only time has to be locally compact.
+  Infinitely many spokes at one hub, drawn as far as there is room. In the glued space an open set around the hub may have its own width on each spoke, which no picture in the plane can show. The hub has no compact neighbourhood, but this does not matter. Only time has to be locally compact.
 
-The hub has no compact neighbourhood, and [no distance gives this topology][^nodistance]. Still nothing had to be computed. This is one reason to take the time of a deformation from $[0, 1]$, and it is how one deforms spaces that are put together from infinitely many cells.
+The hub has no compact neighbourhood, and [no distance gives this topology][^nodistance]. Still nothing had to be computed. This is one reason to take the time of a deformation from $[0, 1]$, and it is how one deforms spaces that are put together from infinitely many discs of all dimensions, glued along their rims (*cell complexes*). A deformation with a time from $[0, 1]$ is called a *homotopy*.
 
 [^nodistance]: Suppose that a distance does. On the spoke number $n$ take a point $x_n \ne 0$ whose distance from the hub is less than $\frac1n$. These points tend to the hub. But the set of all points of the wheel except the $x_n$ is open, since it is open on each spoke, and it contains the hub.
 
@@ -132,9 +132,9 @@ The theorem can also be used twice. The torus is the product of two circles, and
 
 We have cut a film in two ways, by moments and by places. Let us put this into one general statement. Let $X$, $Z$ and $Y$ be spaces, and let $g$ be a continuous map from $X \times Z$ to $Y$. Freeze $z$. Then a map $x \mapsto g(x, z)$ remains, an element of $C(X, Y)$, and it depends continuously on $z$. So $g$ gives an element of $C(Z, C(X, Y))$. If $X$ is a locally compact Hausdorff space, each element comes from exactly one $g$. That is [the exponential law](/read/dev.top.mapping.wishes.turning-line), $y^{xz} = (y^x)^z$. It compares two *sets*.
 
-But both sides are spaces. Two films $g$ can be near each other, and two paths in a space of maps can be near each other. *Is it the same nearness?* To compare compact sets and open sets on both sides is a long exercise, since on the right-hand side the open sets are themselves made of maps. There is a shorter way. A right topology is known as soon as one knows which families are continuous. So let us ask for the families on both sides.
+But both sides are spaces, if we give all sets of maps the compact-open topology. Two films $g$ can be near each other, and two paths in a space of maps can be near each other. *Is it the same nearness?* To compare compact sets and open sets on both sides is a long exercise, since on the right-hand side the open sets are themselves made of maps. There is a shorter way. A right topology is known as soon as one knows which families are continuous. So let us ask for the families on both sides.
 
-Let $W$ be any space of parameters, and suppose that $X$ and $Z$ are locally compact Hausdorff spaces. Then $X \times Z$ is one too, and all the topologies here are right.
+Let $W$ be any space of parameters, and suppose that $X$ and $Z$ are locally compact Hausdorff spaces. Then $X \times Z$ is one too, since a product of two compact neighbourhoods is a compact neighbourhood. So all the topologies here are right.
 
 - A family of elements of $C(X \times Z, Y)$ with the parameter $w$ is continuous if and only if its value is continuous in $(x, z)$ and $w$ together.
 - A family of elements of $C(Z, C(X, Y))$ is continuous if and only if the element of $C(X, Y)$ is continuous in $z$ and $w$ together. This is a family with the parameter $(z, w)$, and it is continuous if and only if the value is continuous in $x$ and $(z, w)$ together.
@@ -151,7 +151,7 @@ Take as the space of parameters the set $C(X \times Z, Y)$ itself, and the famil
 Let $X$ and $Z$ be locally compact Hausdorff spaces and $Y$ any space. Send $g$ to the family that belongs to $z$ the map $x \mapsto g(x, z)$. This is a homeomorphism from $C(X \times Z, Y)$ to $C(Z, C(X, Y))$, for the compact-open topologies.
 :::
 
-For $X = Z = [0, 1]$ a path in the space of paths is the same as a map on the square, and paths of paths are near each other exactly if the maps on the square are. As the square has two sides, one may exchange the roles of $X$ and $Z$. So $C(Z, C(X, Y))$ and $C(X, C(Z, Y))$ are homeomorphic too. This exchange was the step from moments to histories.
+For $X = Z = [0, 1]$ a path in the space of paths is the same as a map on the square, and paths of paths are near each other exactly if the maps on the square are. As the square has two sides, one may exchange the roles of $X$ and $Z$. So $C(Z, C(X, Y))$ and $C(X, C(Z, Y))$ are homeomorphic too. In the proof for the string we made the same exchange for one single film, and there the old space could be arbitrary.
 
 ::drills two-ways
 

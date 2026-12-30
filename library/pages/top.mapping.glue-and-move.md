@@ -13,14 +13,14 @@ says: |-
 
   (b) The map $(x, t) \mapsto (q(x), t)$ from $X \times T$ to $S \times T$ is a quotient map.
 
-  So for $T = [0, 1]$: **a deformation of $X$ that keeps glued points together is a deformation of the glued space.** For arbitrary spaces $T$ both statements can fail.
+  So for $T = [0, 1]$: **a deformation of $X$ that keeps glued points together is a deformation of the glued space.** The theorem goes back to J. H. C. Whitehead. For arbitrary spaces $T$ both statements can fail.
 needs: '[Quotient maps](/atom/top.built.quotient) and [maps out of a quotient](/atom/top.built.quotient-map). For the proof,
   [the compact-open topology](/atom/top.mapping.wishes) or the tube lemma.'
 techniques:
 - name: Deform before you glue
   says: To deform a glued space, write a deformation on the old space, and check only that glued points stay together at each
     moment.
-- atom: top.mapping.exponential-homeomorphism
+- atom: top.mapping.wishes
   name: Read a film by its histories
   says: A map of two variables is a family of maps in two ways. Choose the way in which the gluing becomes a statement about
     equal values.
@@ -43,15 +43,17 @@ neighbours:
     items:
     - atom: top.mapping.false-glue-and-move
       name: May one always glue first?
-      says: Not if $T$ is the space of the fractions. The condition on $T$ is needed, and nothing is asked of $X$ or $S$.
+      says: Not if $T$ is the space of the fractions. The condition on $T$ cannot simply be dropped, and nothing is asked
+        of $X$ or $S$.
     - name: A product of two quotient maps
-      says: If neither map is the identity, one glues twice, and in each step the space that stands still must be locally
-        compact. In general a product of two quotient maps need not be one.
+      says: If neither map is the identity, one glues twice. It is enough that in each step the space that stands still is
+        a locally compact Hausdorff space. In general a product of two quotient maps need not be one.
   next:
     items:
     - atom: top.homotopy.equivalence
       name: Maps that may be deformed into each other
-      says: A deformation is a film with a time from $[0, 1]$. On a glued space one gets it from the old space.
+      says: A deformation, called a homotopy, is a film with a time from $[0, 1]$. On a glued space one gets it from the old
+        space.
     - atom: top.built.eg-torus
       name: The torus
       says: The product of two circles is the square with its sides glued.
@@ -89,11 +91,11 @@ If the gluing map $q$ sends open sets to open sets, every $T$ is allowed. The wi
 
 There are two proofs. The first one gives each point $x$ its *history* $t \mapsto F(q(x), t)$. Glued points have the same history. The history depends continuously on $x$, so also on the point of $S$, and from the histories one gets $F$ back. For this last step one needs the condition on $T$.
 
-The second proof works with open sets. Let $V$ be a set in $S \times T$ for which the set $O$ of the points behind it is open, and let $(s, t)$ be in $V$. Say $s = q(x)$. The moments $t'$ with $(x, t') \in O$ form an open set around $t$, so there is a compact neighbourhood $K$ of $t$ with $\lbrace x \rbrace \times K \subseteq O$. Now collect *all* the points of $S$ for which this $K$ is good:
+The second proof works with open sets. Let $V$ be a set in $S \times T$ for which the set $O$ of the points behind it is open, and let $(s, t)$ be in $V$. Say $s = q(x)$. The moments $t'$ with $(x, t') \in O$ form an open set around $t$. In a Hausdorff space in which each point has a compact neighbourhood, [there are compact neighbourhoods inside each open set around it](/atom/top.family.shrink). So there is a compact neighbourhood $K$ of $t$ with $\lbrace x \rbrace \times K \subseteq O$. Now collect *all* the points of $S$ for which this $K$ is good:
 
 $$U = \bigl\lbrace s' \in S : \lbrace s' \rbrace \times K \subseteq V \bigr\rbrace.$$
 
-The points behind $U$ are those $x'$ with $\lbrace x' \rbrace \times K \subseteq O$. They form an open set by the tube lemma, as $K$ is compact. So $U$ is open in $S$. It contains $s$, and $U \times K \subseteq V$. Hence $V$ contains a neighbourhood of $(s, t)$.
+The points behind $U$ are those $x'$ with $\lbrace x' \rbrace \times K \subseteq O$. They form an open set by the tube lemma, as $K$ is compact. So $U$ is open in $S$. It contains $s$, and $U \times K \subseteq V$. Hence $V$ contains a neighbourhood of $(s, t)$. This is (b), and (a) follows. For an open set $W$ of values the points behind $F^{-1}(W)$ form an open set, so $F^{-1}(W)$ is open.
 
 :::pause
 At which place would the second proof fail if one took an open set around $x$ first, and then its image in $S$?

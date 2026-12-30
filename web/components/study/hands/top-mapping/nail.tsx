@@ -38,9 +38,9 @@ export default function Nail() {
   return (
     <>
       <p>
-        Pull the span of time up or down, and choose how wide your open set is on each loop. In the rule <i>c</i> is <Scrub value={c} min={1} max={25} label="The number c in hundredths" on={(v) => change(() => setC(v))} /> hundredths.
+        Pull the span of time up or down, and choose how wide your open set is near each whole number. In the rule <i>c</i> is <Scrub value={c} min={1} max={25} label="The number c in hundredths" on={(v) => change(() => setC(v))} /> hundredths.
       </p>
-      <Choose names={WIDTHS.map((w) => w.name)} at={rule} on={(v) => change(() => setRule(v))} label="The width on the loop number n" />
+      <Choose names={WIDTHS.map((w) => w.name)} at={rule} on={(v) => change(() => setRule(v))} label="The width at the number n" />
       <svg ref={svg} viewBox="0 0 640 312" className="art maps" role="group" aria-label="Places near the whole numbers of the string, with moments upwards, and the neighbourhood that you name">
         <path className="frame" d={`M36 ${BASE}H628M36 ${BASE + 18}V12`} />
         <text x={18} y={BASE + 5}>0</text>
@@ -71,15 +71,15 @@ export default function Nail() {
         {asked ? (
           <>
             <p className="big">
-              On the loop {a.n}, at the place {a.n} + {small(a.u)} and at the moment {a.t.toFixed(a.digits)}, the temperature is about {dec(a.value)}.
+              Near the number {a.n}, at the place {a.n} + {small(a.u)} and at the moment {a.t.toFixed(a.digits)}, the temperature is about {dec(a.value)}.
             </p>
             <p>
-              The place lies within your width {small(width(a.n))}, and the moment is a fraction less than {dec(r)}. The missing moment of this loop is √2/{a.n}, about {(Math.SQRT2 / a.n).toFixed(a.digits)}.
+              The place lies within your width {small(width(a.n))}, and the moment is a fraction less than {dec(r)}. The missing moment is √2/{a.n}, about {(Math.SQRT2 / a.n).toFixed(a.digits + 2)}.
             </p>
           </>
         ) : (
           <p>
-            Your neighbourhood is the shaded part, on all loops, also on those that are not drawn. In the coloured spots the temperature is greater than ½. Between them is a moment that is no fraction. The nail always has the temperature 0. Do you believe that it stays below ½ in your neighbourhood?
+            Your neighbourhood is the shaded part, at all whole numbers, also at those that are not drawn. In the coloured spots the temperature is greater than ½. Between them is a moment that is no fraction. The nail always has the temperature 0. Do you believe that it stays below ½ in your neighbourhood?
           </p>
         )}
       </div>

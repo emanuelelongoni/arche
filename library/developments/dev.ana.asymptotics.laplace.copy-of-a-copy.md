@@ -172,7 +172,7 @@ Let $g(c) = 0$. Then the theorem says only that the limit is $0$. Show for $\var
 +++ hint
 Use the same enlargement, and $\int_{-\infty}^\infty u^2e^{-u^2}\,du = \frac{\sqrt\pi}2$.
 +++
-With $t = \frac u{\sqrt\lambda}$ the integral is $\lambda^{-3/2}\int_{-\sqrt\lambda}^{\sqrt\lambda}u^2e^{-u^2}\,du$, and this integral tends to $\frac{\sqrt\pi}2$. (Integrate $u \cdot ue^{-u^2}$ by parts to see this value.) Now the exact middle gives nothing. The two places with $u = \pm1$, at the distance $\frac1{\sqrt\lambda}$ from the middle, give most. But this is still the neighbourhood of the highest point of the *exponent*. As long as $g$ is not $0$ on a whole neighbourhood of $c$, it cannot move the winner to another place.
+With $t = \frac u{\sqrt\lambda}$ the integral is $\lambda^{-3/2}\int_{-\sqrt\lambda}^{\sqrt\lambda}u^2e^{-u^2}\,du$, and this integral tends to $\frac{\sqrt\pi}2$. (Integrate $u \cdot ue^{-u^2}$ by parts to see this value.) Now the exact middle gives nothing. The two places with $u = \pm1$, at the distance $\frac1{\sqrt\lambda}$ from the middle, give most. But this is still the neighbourhood of the highest point of the *exponent*. If $g \ge 0$ and $g$ is not $0$ on a whole neighbourhood of $c$, it cannot move the winner to another place. (If $g$ changes its sign at $c$, the two sides can cancel.)
 :::
 
 :::write norm proof | The highest value as a limit

@@ -49,7 +49,7 @@ and integrate by parts. How large is $\int g\,e^{i\lambda\varphi}\,dt$ at most?
 +++ hint
 There are no contributions from the ends. What remains has the factor $\frac1\lambda$.
 +++
-As $\frac g{\varphi'}$ is $0$ near the ends of the interval of integration, we get
+As $\frac g{\varphi'}$ is $0$ at the ends of the interval, we get
 $$\int g\,e^{i\lambda\varphi}\,dt = -\frac1{i\lambda}\int\Bigl(\frac g{\varphi'}\Bigr)'e^{i\lambda\varphi}\,dt .$$
 The last integral has at most the size $\int\bigl|\bigl(\frac g{\varphi'}\bigr)'\bigr|\,dt$, a number without $\lambda$. So the integral is at most a constant times $\frac1\lambda$. One may even repeat this, and get $\frac1{\lambda^2}$ and every other power.
 :::
@@ -113,7 +113,7 @@ Compare this with Laplace's formula. The size is the same, height times width. N
 ::live ana-large/walker
 
 :::write reduce proof | From the walk to the theorem
-Write $g = g_1 + g_2$ with smooth functions, where $g_1$ is $0$ outside a small neighbourhood of $c$ and $g_2$ is $0$ near $c$. By the first proof $g_2$ contributes $O\bigl(\frac1\lambda\bigr)$. So only $g_1$ is left. Assume that near $c$ one can choose a new coordinate $u$ with $u(c) = 0$ and $\varphi = \varphi(c) + \sigma u^2$ exactly. Then the integral with $g_1$ becomes $e^{i\lambda\varphi(c)}\int G(u)\,e^{\sigma i\lambda u^2}\,du$ with a function $G$ that is $0$ outside a bounded interval. Write $G(u) = G(0)\,e^{-u^2} + uH(u)$, and find the leading part and the size of the rest.
+Write $g = g_1 + g_2$ with smooth functions, where $g_1$ is $0$ outside a small neighbourhood of $c$ and $g_2$ is $0$ near $c$. As $g_2$ is $0$ near $c$, it is the sum of two smooth functions, one for each side of $c$. By the first proof each contributes $O\bigl(\frac1\lambda\bigr)$. So only $g_1$ is left. Assume that near $c$ one can choose a new coordinate $u$ with $u(c) = 0$ and $\varphi = \varphi(c) + \sigma u^2$ exactly. Then the integral with $g_1$ becomes $e^{i\lambda\varphi(c)}\int G(u)\,e^{\sigma i\lambda u^2}\,du$ with a function $G$ that is $0$ outside a bounded interval. Write $G(u) = G(0)\,e^{-u^2} + uH(u)$, and find the leading part and the size of the rest.
 +++ hint
 The factor $u$ in $uH(u)$ is what one needs to integrate by parts at a stationary point. For the other part use the formula with $A = 2(1 - \sigma i\lambda)$.
 +++

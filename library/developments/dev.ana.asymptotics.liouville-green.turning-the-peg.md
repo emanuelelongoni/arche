@@ -116,7 +116,7 @@ Physicists call the method WKB, after three of them who used it in 1926 for elec
 [^swings]: ![octave]
   Twelve swings of the string while its frequency is doubled. The thin curves are $\pm q^{-1/4}$.
 
-Another motion of the hand gives other numbers, but they close in on $2$ in the same way. A string makes some hundred swings per second. So a hand is always slow.
+Another smooth motion of the hand gives other numbers, but they close in on $2$ in the same way. A string makes some hundred swings per second. So a hand is always slow.
 
 :::pause jerk
 Now the frequency is doubled *at once*, so that $q$ jumps from $1$ to $4$. Position and speed cannot jump. What happens to the energy if this occurs just as the string passes through the middle? And if it occurs at the end of a swing, when the string stands still for a moment?

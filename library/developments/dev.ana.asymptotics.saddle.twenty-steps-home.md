@@ -52,9 +52,7 @@ Nobody walks in a circle here. *We* draw it, because the average over a circle p
 
 What is special about $r = 1$? Think of $\bigl|\frac1z + 1 + z\bigr|$ as the height of a landscape over the plane. Walk along the positive real axis: the height is $\frac1r + 1 + r$. It is smallest at $r = 1$. Now walk along the circle: there the height is largest at the same point.
 
-At $0$ itself, where our function is not defined, the height goes to infinity. The circle has to go round this peak.
-
-So the point $z = 1$ is the highest on one way and the lowest on another. It is [a pass][^pass].
+So the point $z = 1$ is the highest on one way and the lowest on another. It is [a pass][^pass]. (At $0$ itself, where our function is not defined, the height goes to infinity. The circle has to go round this peak.)
 
 [^pass]: ![pass]
   Lines of equal height of the landscape near the point $1$. Up to the left and to the right, down above and below. The circle goes over the pass from below to above.
@@ -107,7 +105,7 @@ $q_n = \frac1{2\pi}\int_{-\pi}^\pi(1 + 2\cos\theta)^n\,d\theta$. For $|\theta| \
 
 On $\bigl[-\frac\pi3, \frac\pi3\bigr]$ we have a real integral with the exponent $h(\theta) = \ln(1 + 2\cos\theta)$. Its highest point is $0$, with $h(0) = \ln3$ and $h''(0) = -\frac23$. Laplace's method gives $3^n\sqrt{\frac{2\pi \cdot 3}{2n}} = 3^n\sqrt{\frac{3\pi}n}$. Divided by $2\pi$ this is $\frac{\sqrt3}{2\sqrt{\pi n}}\,3^n$.
 
-The theorem gives the same for the piece of the circle near $1$: there $z_0 = 1$, $w = i$, $f''(1) = \frac23$ and $g(1) = \frac1{2\pi i}$, so $g(1)\,w\sqrt{\frac{2\pi}{-f''(1)w^2}} = \frac1{2\pi}\sqrt{3\pi}$. On this circle everything is real, and Laplace's method was enough. The theorem is needed as soon as the values near the pass are not real, as [in the shadow of a rainbow](/read/dev.ana.asymptotics.airy.inside-the-rainbow)
+The theorem gives the same for the piece of the circle near $1$: there $z_0 = 1$, $w = i$, $f''(1) = \frac23$ and $g(1) = \frac1{2\pi i}$, so $g(1)\,w\sqrt{\frac{2\pi}{-f''(1)w^2}} = \frac1{2\pi}\sqrt{3\pi}$. On this circle everything is real, and Laplace's method was enough. The theorem is needed as soon as the values near the pass are not real, as [in the shadow of a rainbow](/read/dev.ana.asymptotics.airy.inside-the-rainbow).
 :::
 
 Here the symmetry between left and right led us to the right circle at once. If the steps have different weights, the pass lies elsewhere. Suppose that there are $c_0$ ways to step to the left, $c_1$ ways to stay, $c_2$ ways to step to the right, $c_3$ ways to go two steps to the right, and so on. One step is now $\frac{c_0}z + c_1 + c_2z + c_3z^2 + \cdots$. Multiply each of the $n$ factors by $z$, so that no $\frac1z$ is left. Then the coefficient of $z^0$ becomes the one of $z^n$ in $\varphi(z)^n$, with $\varphi(z) = c_0 + c_1z + c_2z^2 + \cdots$
@@ -127,7 +125,7 @@ The equation $r\varphi'(r) = \varphi(r)$ says that $\frac{\varphi(r)}r$ has the 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A path may be moved without changing the integral, as long as it crosses no hole. Choose the one on which as little as possible has to cancel.
-- The absolute value of a holomorphic function has no summits, only passes and zeros. Lead the path so that its highest point is as low as possible. This point is a pass.
+- The absolute value of a holomorphic function has no summits, only passes and zeros. Lead the path so that its highest point is as low as possible. If this point is not an end of the path, it is a pass.
 - At the pass one sees a bell once more, perhaps with a complex width.
 - A coefficient is an integral over a circle. Its best radius is where the largest value on the circle is smallest.
 :::

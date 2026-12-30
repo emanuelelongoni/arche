@@ -1,0 +1,72 @@
+id: top.mapping.glue-and-move.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Points that are glued have the same history
+gist: Read the film as a family of histories, one for each point of the old space, and let this family pass to the glued space.
+body: |-
+  *The idea*
+
+  A function on $X\times T$ gives each point $x$ its history, a map from $T$ to $Y$. Glued points have the same history. So the histories are a map on the old space that takes the same value at glued points, and such maps are easy to carry over.
+
+  *The argument*
+
+  Give $C(T,Y)$ the compact-open topology. By [[top.mapping.wishes]] it lets every film with the places $T$ pass, and only films, since $T$ is a locally compact Hausdorff space.
+
+  *Step 1.* The history depends continuously on the point of $X$. Let $f(x,t)=F(q(x),t)$. By assumption $f$ is continuous on $X\times T$. So $(t,x)\mapsto f(x,t)$ is a film with the places $T$ and the parameters $X$. Every film passes. Hence $h:X\to C(T,Y)$, $h_x(t)=f(x,t)$, is continuous.
+
+  *Step 2.* The history depends continuously on the point of $S$. If $q(x)=q(x')$, then $h_x=h_{x'}$, because $f(x,t)$ depends only on $q(x)$ and $t$. By [[top.built.quotient-map]] (c) there is a continuous map $k:S\to C(T,Y)$ with $k\circ q=h$. Since $q$ is surjective, $k_s(t)=F(s,t)$ for all $s$ and $t$.
+
+  *Step 3.* Part (a) holds. The map $k$ is continuous, and only films pass. So $(t,s)\mapsto k_s(t)=F(s,t)$ is continuous.
+
+  *Step 4.* Part (b) holds. The map $q\times\mathrm{id}$ is continuous and surjective. Let $V\subseteq S\times T$ be a set for which the set of all $(x,t)$ with $(q(x),t)\in V$ is open. We have to show that $V$ is open. Let $Y=\{0,1\}$ with the open sets $\varnothing$, $\{1\}$ and $Y$, and let $F$ be $1$ on $V$ and $0$ elsewhere. Then $(x,t)\mapsto F(q(x),t)$ is continuous. By (a) the function $F$ is continuous, so $V$ is open. $\blacksquare$
+
+  *Remarks*
+
+  The point $t$ was never fixed, and no neighbourhood was drawn. The compact neighbourhoods in $T$ are used only through the statement that some topology on $C(T,Y)$ lets exactly the films pass. The space $X$ need not be locally compact, and neither need $S$.
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+proves: top.mapping.glue-and-move
+requires:
+- atom: top.mapping.wishes
+  capability: apply
+  reason: It lets every film pass, and only films over a locally compact Hausdorff space.
+- atom: top.built.quotient-map
+  capability: apply
+  reason: The histories pass to the quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Histories
+  output: The history depends continuously on the point of $X$.
+- id: s2
+  title: Histories of glued points
+  output: The history depends continuously on the point of $S$.
+  after:
+  - s1
+- id: s3
+  title: Back to a film
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: Sets instead of maps
+  output: Part (b) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: q is a quotient map
+  used_in:
+  - s2
+  - s4
+- hypothesis: T is a locally compact Hausdorff space
+  used_in:
+  - s3

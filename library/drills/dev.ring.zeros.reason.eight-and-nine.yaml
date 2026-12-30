@@ -1,0 +1,324 @@
+owner: dev.ring.zeros.reason.eight-and-nine
+piles:
+- name: reasons
+  title: Read a reason
+  show: 2
+  place: before "Is there always a reason?"
+  note: '*Insert a solution. What is left?*'
+  items:
+  - id: dev.ring.zeros.reason.eight-and-nine/what-is-a-reason
+    marks:
+      purpose: recognise-certificate
+      capability: recognise
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: any field
+      load: 2
+      belief: Every combination of the equations is a reason.
+    form: choice
+    many: true
+    question: The $f_i$ and $g_i$ are polynomials over a field. Which equations show that $f_1=f_2=0$ has no solution in any
+      larger field?
+    options:
+    - $g_1f_1+g_2f_2=1$
+    - $g_1f_1+g_2f_2=5$ with $5\ne0$ in the field
+    - $g_1f_1+g_2f_2=x$
+    - $g_1f_1+g_2f_2=0$
+    notes:
+    - ''
+    - ''
+    - It only shows that $x=0$ at every solution.
+    - This is always possible, with $g_1=f_2$ and $g_2=-f_1$.
+    answer:
+    - 0
+    - 1
+    explanation: At a solution the left side is $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/complete-the-reason
+    marks:
+      purpose: find-certificate
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: the rational numbers
+      load: 2
+      belief: One needs polynomials of high degree.
+    form: numbers
+    question: Find numbers $a,b$ with $a\,(x+y-3)+b\,(x+y-5)=1$, and give $2a$ and $2b$.
+    rows:
+    - $2a$
+    - $2b$
+    answer:
+    - 1
+    - -1
+    explanation: The difference of the two is $2$. So $a=\frac12$ and $b=-\frac12$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/reason-in-another-field
+    marks:
+      purpose: certificate-holds-in-all-fields
+      capability: explain
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: any field
+      load: 2
+      belief: In another field there might be a solution after all.
+    form: fault
+    question: $x^2=2$ and $x^3=3$. Which is the first line that is wrong?
+    lines:
+    - $x^6=8$ and $x^6=9$.
+    - So $1=0$.
+    - So there is no solution in any field.
+    - So there is no solution in $\mathbb Z/6$ either, because $\mathbb Z/6$ lies in a field.
+    answer: 3
+    explanation: $\mathbb Z/6$ has zero divisors, so it does not lie in a field. Still there is no solution there, for $1\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: closed
+  title: Solution or reason?
+  show: 2
+  place: before "Make a solution"
+  note: '*Does the field have all roots?*'
+  items:
+  - id: dev.ring.zeros.reason.eight-and-nine/neither-nor
+    marks:
+      purpose: which-field
+      capability: apply
+      about:
+      - ring.zeros.false-real
+      needs: []
+      world: several fields
+      load: 2
+      belief: Every system has a solution or a reason.
+    form: choice
+    many: true
+    question: Which of these have neither a solution in the field nor a reason?
+    options:
+    - $x^2=2$ over $\mathbb Q$
+    - $x^2=2$, $x=1$ over $\mathbb Q$
+    - $x^2+y^2=-1$ over $\mathbb R$
+    - $x^2+x+1=0$ over $\mathbb F_2$, the field with two elements
+    notes:
+    - ''
+    - $(x^2-2)-(x+1)(x-1)=-1$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Each of the three has a solution in a larger field. So there is no reason.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/greatest-common-divisor
+    marks:
+      purpose: one-unknown
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: the rational numbers
+      load: 2
+      belief: Two polynomials without a common factor have a common zero nowhere, but there need not be a reason.
+    form: choice
+    many: true
+    question: For which pairs are there $g_1,g_2\in\mathbb Q[x]$ with $g_1f_1+g_2f_2=1$?
+    options:
+    - $x^2-1$, $x^2-4$
+    - $x^2-1$, $x^3-1$
+    - $x^2+1$, $x^3+x$
+    - $x$, $x^5+7$
+    notes:
+    - ''
+    - Both are $0$ at $1$.
+    - Both are multiples of $x^2+1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: This holds exactly if the greatest common divisor is constant.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/two-unknowns-gcd
+    marks:
+      purpose: no-euclid
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: If two polynomials have no common factor, there is a reason.
+    form: yesno
+    question: The polynomials $x$ and $y-1$ in $\mathbb C[x,y]$ have no common factor. Are there $g_1,g_2$ with $g_1x+g_2(y-1)=1$?
+    answer: false
+    explanation: They have the common zero $(0,1)$.
+    lean:
+      scope: To be written.
+      status: open
+- name: colours
+  title: Colours
+  show: 2
+  place: before "How long is a reason?"
+  note: '*Different means: a sum of three terms is $0$.*'
+  items:
+  - id: dev.ring.zeros.reason.eight-and-nine/edge-values
+    marks:
+      purpose: edge-polynomial
+      capability: apply
+      about:
+      - x.ring.zeros.four-vertices
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: The sum is $0$ if the colours are equal.
+    form: numbers
+    question: Let $a,b$ be complex third roots of $1$. What is $a\,(a^2+ab+b^2)$?
+    rows:
+    - if $a=b$
+    - if $a\ne b$
+    answer:
+    - 3
+    - 0
+    explanation: For $a=b$ it is $3a^3=3$. Otherwise $(a-b)(a^2+ab+b^2)=0$ and $a-b\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/count-colourings
+    marks:
+      purpose: solutions-are-colourings
+      capability: apply
+      about:
+      - x.ring.zeros.four-vertices
+      needs: []
+      world: graphs
+      load: 2
+      belief: A system has at most as many solutions as unknowns.
+    form: numbers
+    question: How many complex solutions has the system for three colours that belongs to this graph?
+    rows:
+    - three points, each joined to each
+    - three points in a row, joined by two lines
+    - four points, each joined to each
+    answer:
+    - 6
+    - 12
+    - 0
+    explanation: $3\cdot2\cdot1$, then $3\cdot2\cdot2$, then none.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/two-colours
+    marks:
+      purpose: two-colours
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: graphs
+      load: 3
+      belief: For two colours one needs the same equations.
+    form: choice
+    question: Take the two colours $1$ and $-1$. Which equation says that $a$ and $b$ are different, if $a^2=b^2=1$?
+    options:
+    - $a+b=0$
+    - $a-b=0$
+    - $ab=1$
+    - $a^2+ab+b^2=0$
+    notes:
+    - ''
+    - This says that they are equal.
+    - This holds for equal colours.
+    - This is $2+ab$, and $ab=\pm1$.
+    answer: 0
+    explanation: $a^2-b^2=(a-b)(a+b)=0$. For a triangle $a+b=b+c=a+c=0$ gives $a=0$, and this contradicts $a^2=1$.
+    lean:
+      scope: To be written.
+      status: open
+- name: length
+  title: How long?
+  show: 2
+  place: before "What to take with you"
+  note: '*Insert a curve on which only one term is left.*'
+  items:
+  - id: dev.ring.zeros.reason.eight-and-nine/needed-degree
+    marks:
+      purpose: degree-of-certificate
+      capability: apply
+      about:
+      - ring.zeros.steep
+      needs: []
+      world: any field
+      load: 2
+      belief: The degree of the reason is the degree of the equations.
+    form: numbers
+    question: For $x^d=0$ and $xy^{d-1}=1$, how large must the exponent of $y$ in $g_1$ be at least?
+    rows:
+    - $d=2$
+    - $d=4$
+    - $d=10$
+    answer:
+    - 2
+    - 12
+    - 90
+    explanation: $d(d-1)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/check-or-find
+    marks:
+      purpose: check-and-find
+      capability: explain
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: any field
+      load: 2
+      belief: To check a reason is as hard as to find it.
+    form: choice
+    question: Somebody gives you $g_1,\dots,g_m$ and claims $\sum g_if_i=1$. What do you have to do in order to be sure?
+    options:
+    - Multiply out and add.
+    - Solve the system.
+    - Check that the $g_i$ have the smallest possible degree.
+    notes:
+    - ''
+    - This is not needed.
+    - Any reason will do.
+    answer: 0
+    explanation: A reason can be long, but it is checked step by step.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.reason.eight-and-nine/decide
+    marks:
+      purpose: decide-by-linear-algebra
+      capability: explain
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: If no reason of small degree is found, there is a solution.
+    form: fault
+    question: One wants to know whether a system over $\mathbb Q$ has a complex solution. Which is the first line that is
+      wrong?
+    lines:
+    - For $g_i$ of degree at most $10$, $\sum g_if_i=1$ is a system of linear equations.
+    - One can decide whether this linear system has a solution.
+    - If it has one, the given system has no complex solution.
+    - If it has none, the given system has a complex solution.
+    answer: 3
+    explanation: A reason may need a degree larger than $10$. Only with a bound for the degree the last line would be right.
+    lean:
+      scope: To be written.
+      status: open

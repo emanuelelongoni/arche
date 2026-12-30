@@ -1,0 +1,163 @@
+// The mathematics of the pieces, without a page.
+
+// ---- heaps of cards ----
+export const sorted = (h) => h.filter((x) => x > 0).sort((a, b) => b - a);
+/** One card from every heap, and a new heap of them. */
+export const move = (h) => sorted([h.length, ...h.map((x) => x - 1)]);
+export const partitions = (n, most = n) => {
+  if (!n) return [[]];
+  const out = [];
+  for (let a = Math.min(n, most); a; a--) for (const r of partitions(n - a, a)) out.push([a, ...r]);
+  return out;
+};
+/** The way from a position until it repeats: the places, and where the ring begins. */
+export const future = (h) => {
+  const way = [], seen = new Map();
+  for (let p = h; ; p = move(p)) {
+    const k = p.join();
+    if (seen.has(k)) return { way, tail: seen.get(k), ring: way.length - seen.get(k) };
+    seen.set(k, way.length), way.push(p);
+  }
+};
+const list = (h) => `$${h.join(", ")}$`;
+const moves = (n) => (n === 1 ? "one move" : `$${n}$ moves`);
+/** `way` holds all positions since the beginning. */
+export const heapWords = (way) => {
+  const now = way.at(-1), n = way.length - 1;
+  if (!n) return `The heaps have ${list(now)} cards.`;
+  const first = way.findIndex((h) => h.join() === now.join());
+  if (first === n) return `After ${moves(n)}: ${list(now)}.`;
+  if (move(now).join() === now.join()) return `After ${moves(n)}: ${list(now)}. The move changes nothing any more.`;
+  return `After ${moves(n)}: ${list(now)}. This was there before, after ${first ? moves(first) : "no move at all"}. From now on it goes round.`;
+};
+/** All positions of n cards as a drawing: x from 0 to `width`, depth 0 for the rings. */
+export const mapOf = (n) => {
+  const all = partitions(n), key = (h) => h.join(), of = new Map(all.map((h) => [key(h), { h, from: [], ring: false, depth: 0 }]));
+  for (const p of of.values()) (p.next = of.get(key(move(p.h)))), p.next.from.push(p);
+  const rings = [];
+  for (const p of of.values()) {
+    const f = future(p.h);
+    p.depth = f.tail;
+    if (!f.tail && !p.ring) {
+      const r = f.way.map((h) => of.get(key(h)));
+      r.forEach((q) => (q.ring = true)), rings.push(r);
+    }
+  }
+  let x = 0;
+  const lay = (p) => {
+    const kids = p.from.filter((q) => !q.ring);
+    if (!kids.length) p.x = x++;
+    else kids.forEach(lay), (p.x = (kids[0].x + kids.at(-1).x) / 2);
+  };
+  rings.forEach((r) => r.forEach(lay));
+  return { points: [...of.values()], rings, width: x - 1, depth: Math.max(...[...of.values()].map((p) => p.depth)) };
+};
+export const mapWords = (h) => {
+  const f = future(h), back = canBefore(h);
+  const end = f.ring === 1 ? "rests" : `goes round in a ring of $${f.ring}$`;
+  return `${list(h)}. ${f.tail ? `After ${moves(f.tail)} it ${end}.` : f.ring === 1 ? "This position rests." : `This position lies on a ring of $${f.ring}$.`} ${back ? "" : "No move leads here."}`.trim();
+};
+/** Is there a position from which one gets to h? */
+export const canBefore = (h) => h[0] >= h.length - 1;
+
+// ---- the slanted board: a card is [i, j], the j-th from below in the i-th heap ----
+export const cardsOf = (h) => h.flatMap((s, i) => Array.from({ length: s }, (_, j) => [i + 1, j + 1]));
+export const turn = (cards) => cards.map(([i, j]) => (j > 1 ? [i + 1, j - 1] : [1, i]));
+export const fall = (cards) => cards.map(([i, j]) => [cards.filter(([a, b]) => b === j && a <= i).length, j]);
+export const levels = (cards) => cards.reduce((s, [i, j]) => s + i + j - 1, 0);
+export const heapsOf = (cards) => {
+  const h = [];
+  for (const [i] of cards) h[i - 1] = (h[i - 1] ?? 0) + 1;
+  return Array.from(h, (x) => x ?? 0);
+};
+export const boardWords = (cards, turned, before) => {
+  const s = levels(cards), h = heapsOf(cards);
+  if (turned && levels(fall(cards)) < s) return `The move is made. The heaps are ${list(h)} now, and they are not in order. The sum of the levels is still $${s}$.`;
+  if (turned) return `The move is made: ${list(h)}. The heaps are in order, and nothing falls. The sum of the levels stays $${s}$.`;
+  if (before > s) return `The heaps are in order: ${list(h)}, and boxes have fallen. The sum of the levels was $${before}$ and is $${s}$ now.`;
+  return `The heaps are ${list(h)}. The sum of the levels is $${s}$.`;
+};
+
+// ---- the dough, in fractions [p, q] ----
+export const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+export const frac = ([p, q]) => {
+  const g = gcd(p, q) || 1;
+  return q / g === 1 ? `$${p / g}$` : `$\\frac{${p / g}}{${q / g}}$`;
+};
+export const fold = ([p, q]) => [2 * p <= q ? 2 * p : 2 * q - 2 * p, q];
+export const letter = ([p, q]) => (2 * p <= q ? "L" : "R");
+export const doughWords = (way) => {
+  const now = way.at(-1), n = way.length - 1, first = way.findIndex(([p]) => p === now[0]), folds = (k) => (k === 1 ? "one fold" : `$${k}$ folds`);
+  const place = `${n ? `After ${folds(n)} the` : "The"} raisin is at ${frac(now)}.`;
+  if (first === n) return place;
+  if (n - first === 1 || fold(now)[0] === now[0]) return `${place} It rests.`;
+  return `${place} It was there ${n - first === 1 ? "one fold" : folds(n - first)} ago, so it goes round.`;
+};
+/** The piece of dough whose raisins may begin their diary with `word`: its left end over 2^n, and whether it is turned round after n folds. */
+export const pieceOf = (word) => {
+  let left = 0, turned = false;
+  for (const c of word) (left = 2 * left + ((c === "R") !== turned ? 1 : 0)), (turned = turned !== (c === "R"));
+  return { left, parts: 2 ** word.length, turned };
+};
+/** The raisin whose diary repeats `word` for ever. */
+export const ringPlace = (word) => {
+  // T^n on the piece is parts * x - left, or left + 1 - parts * x
+  const { left, parts, turned } = pieceOf(word);
+  return turned ? [left + 1, parts + 1] : [left, parts - 1];
+};
+export const diaryWords = (word) => {
+  if (!word) return "No letter yet. The raisin can be anywhere.";
+  const { left, parts } = pieceOf(word), many = word.length > 1;
+  return `The raisin is between ${frac([left, parts])} and ${frac([left + 1, parts])}. If ${many ? "these letters are" : "this letter is"} repeated for ever, it is at ${frac(ringPlace(word))}.`;
+};
+
+// ---- a pushed raisin and its shadow, in numbers ----
+export const T = (x) => 1 - Math.abs(1 - 2 * x);
+export const pushed = (y, by) => Math.min(1, Math.max(0, T(y) + by));
+/** The honest raisin that ends where the pushed one is, and that was always in the same half. */
+export const shadow = (ys) => {
+  const xs = [ys.at(-1)];
+  for (let i = ys.length - 2; i >= 0; i--) xs.unshift(ys[i] <= 0.5 ? xs[0] / 2 : 1 - xs[0] / 2);
+  return xs;
+};
+export const gap = (ys, xs) => Math.max(...ys.map((y, i) => Math.abs(y - xs[i])));
+export const pushWords = (ys, e) => {
+  const n = ys.length - 1;
+  if (!n) return `Each push has the size $${e}$ of the strip. Fold, and push.`;
+  const g = gap(ys, shadow(ys));
+  return `$${n}$ ${n === 1 ? "fold" : "folds"}. The honest raisin was never farther away than ${g < 0.0005 ? "$0.001$" : `$${(Math.ceil(g * 1000) / 1000).toFixed(3)}$`}. One push is $${e}$.`;
+};
+
+// ---- lists of fractions ----
+export const lists = {
+  add: { name: "one fraction", of: [[3, 2]] },
+  least: { name: "three fractions", of: [[5, 6], [1, 2], [1, 3]] },
+  times: { name: "six fractions", of: [[455, 33], [11, 13], [1, 11], [3, 7], [11, 2], [1, 3]] },
+  primes: { name: "Conway's fourteen", of: [[17, 91], [78, 85], [19, 51], [23, 38], [29, 33], [77, 29], [95, 23], [77, 19], [1, 17], [11, 13], [13, 11], [15, 2], [1, 7], [55, 1]] },
+};
+/** The next number and the place of the fraction that was used, or null at the end. */
+export const next = (of, n) => {
+  const i = of.findIndex(([, q]) => n % BigInt(q) === 0n);
+  return i < 0 ? null : { n: (n / BigInt(of[i][1])) * BigInt(of[i][0]), i };
+};
+export const factors = (n) => {
+  const out = [];
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n]) {
+    let e = 0;
+    while (n % p === 0n) (n /= p), e++;
+    if (e) out.push([Number(p), e]);
+  }
+  return out;
+};
+export const product = (n) => (n === 1n ? "$1$" : `$${factors(n).map(([p, e]) => (e === 1 ? p : `${p}^{${e}}`)).join(" \\cdot ")}$`);
+/** The exponent if n is a power of 2, or 0. */
+export const powerOf2 = (n) => {
+  const f = factors(n);
+  return f.length === 1 && f[0][0] === 2 ? f[0][1] : 0;
+};
+export const listWords = (steps, stopped, found) => {
+  const s = steps === 1 ? "one step" : `$${steps}$ steps`;
+  if (stopped) return `No fraction will do. The run has stopped after ${steps ? s : "no step at all"}.`;
+  if (found?.length) return `${steps ? `After ${s}.` : ""} Powers of $2$ so far have the exponents $${found.join(", ")}$.`;
+  return steps ? `After ${s}. The fraction that was used is marked.` : "Take a step: the first fraction that gives a whole number is used.";
+};

@@ -1,0 +1,21 @@
+id: lin.positive.primitive
+kind: statement
+cluster: lin-positive
+status: draft
+title: When the beginning is forgotten
+gist: The eigenvalues of greatest absolute value lie at the corners of a regular polygon, and the number of corners
+  is the common divisor of all round trips.
+body: |-
+  Let $A$ be an irreducible real matrix with entries $a_{ij}\ge0$ and the Perron number $\rho$, and let $h$ be the greatest common divisor of the lengths of all its round trips. It is called the *period* of $A$.
+
+  (a) The complex eigenvalues $\lambda$ of $A$ with $|\lambda|=\rho$ are exactly the $h$ numbers $\rho\zeta$ with $\zeta^h=1$.
+
+  (b) The following are equivalent: $h=1$; the matrix $A$ is primitive; every complex eigenvalue $\lambda\ne\rho$ of $A$ satisfies $|\lambda|<\rho$. If $A$ is primitive, all entries of $A^k$ are positive from some $k$ on.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.frobenius
+  capability: read
+  reason: Know the Perron number.

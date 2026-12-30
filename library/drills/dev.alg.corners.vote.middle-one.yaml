@@ -1,0 +1,195 @@
+owner: dev.alg.corners.vote.middle-one
+piles:
+- name: meet
+  title: Do all of them meet?
+  show: 2
+  place: before "A vote in each place"
+  note: '*Is there a rule for three points?* For intervals it is the one in the middle.'
+  items:
+  - id: dev.alg.corners.vote.middle-one/pairs-enough
+    marks:
+      purpose: when-pairwise-is-enough
+      capability: select
+      about:
+      - alg.corners.common-point
+      needs: []
+      world: several
+      load: 2
+      belief: Convex sets that meet in pairs have a common point.
+    form: choice
+    many: true
+    question: For which kinds of sets is it true that finitely many of them, at least two, have a common point as soon as
+      any two do?
+    options:
+    - intervals on a line
+    - rectangles in the plane with horizontal and vertical sides
+    - discs in the plane
+    - sets with two elements
+    notes:
+    - ''
+    - ''
+    - Three equal discs around a small gap.
+    - $\{1, 2\}, \{2, 3\}, \{1, 3\}$
+    answer:
+    - 0
+    - 1
+    explanation: Intervals have the middle one, and boxes have it in each coordinate. For discs three can meet in pairs around
+      a gap. Sets with two elements are the example with the days.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.vote.middle-one/common-time
+    marks:
+      purpose: find-a-common-point-by-a-vote
+      capability: apply
+      about:
+      - alg.corners.common-point
+      needs: []
+      world: hours of a day
+      load: 1
+      belief: One must know the stretches themselves.
+    form: numbers
+    question: Each of three people is free for one unbroken stretch. The first and the second agree on the first time, the
+      second and the third on the second time, the first and the third on the third time. At which full hour can all three
+      surely meet?
+    rows:
+    - $10$, $15$, $12$
+    - $9$, $9$, $17$
+    - $18$, $8$, $11$
+    answer:
+    - 12
+    - 9
+    - 11
+    explanation: It is the middle one of the three times.
+    lean:
+      scope: To be written.
+      status: open
+- name: terms
+  title: Is there a vote?
+  show: 2
+  place: before "Who has no vote"
+  note: '*Test three rules.* And for a "no", find rows that the shadows do not know.'
+  items:
+  - id: dev.alg.corners.vote.middle-one/vote-of-rows
+    marks:
+      purpose: apply-the-majority
+      capability: apply
+      about:
+      - alg.corners.pairs
+      - alg.corners.eg-two-values
+      needs: []
+      world: rows of zeros and ones
+      load: 2
+      belief: The vote of three rows is one of the three.
+    form: choice
+    question: What is the vote of $1100$, $0110$, $1010$?
+    options:
+    - $1110$
+    - $0000$
+    - $1010$
+    notes:
+    - ''
+    - In the first place $1$ occurs twice.
+    - In the second place $1$ occurs twice.
+    answer: 0
+    explanation: In the first place $1, 0, 1$ gives $1$, in the second $1, 1, 0$ gives $1$, in the third $0, 1, 1$ gives $1$,
+      in the last $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.vote.middle-one/two-place-conditions
+    marks:
+      purpose: closed-under-majority
+      capability: recognise
+      about:
+      - alg.corners.eg-two-values
+      needs: []
+      world: rows of zeros and ones
+      load: 3
+      belief: Every condition can be split into conditions on two places.
+    form: choice
+    many: true
+    question: Which sets of rows $(x, y, z)$ of zeros and ones are given by conditions on two places at a time?
+    options:
+    - $x \le y \le z$
+    - exactly one of the three is $1$
+    - at most one of the three is $1$
+    - not all three are $1$
+    notes:
+    - ''
+    - Let the three rows vote.
+    - ''
+    - Let $110, 101, 011$ vote.
+    answer:
+    - 0
+    - 2
+    explanation: They are the sets that are closed under the vote. In the first and the third one can write down the conditions.
+      For "exactly one" the three rows $100$, $010$, $001$ have the vote $000$. For "not all three equal to $1$" the rows
+      $110$, $101$, $011$ have the vote $111$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.vote.middle-one/who-has-one
+    marks:
+      purpose: which-varieties-have-a-majority-term
+      capability: recognise
+      about:
+      - alg.corners.pairs
+      needs: []
+      world: algebras of one kind
+      load: 2
+      belief: A formula for the fourth corner gives a vote.
+    form: choice
+    many: true
+    question: Which classes have a majority term?
+    options:
+    - distributive lattices
+    - commutative groups
+    - algebras of subsets with $\cap$, $\cup$ and complement
+    - groups in which $x^2 = e$ always holds
+    notes:
+    - ''
+    - Look at the triples with sum $0$.
+    - ''
+    - Look at the triples with sum $0$.
+    answer:
+    - 0
+    - 2
+    explanation: In lattices, and so in distributive lattices, $(x \wedge y) \vee (y \wedge z) \vee (z \wedge x)$ is one,
+      and the subsets have $\cap$ and $\cup$. In groups the triples with sum $0$ show that there is none, and this works with
+      commutative groups too.
+    lean:
+      scope: To be written.
+      status: open
+- name: chain
+  title: Pull the chain in
+  show: 2
+  place: before "What to take with you"
+  note: '*Let both ends vote with every point.*'
+  items:
+  - id: dev.alg.corners.vote.middle-one/why-inside
+    marks:
+      purpose: majority-gives-distributive-congruences
+      capability: explain
+      about:
+      - alg.corners.distributive-congruences
+      needs: []
+      world: algebras with a majority term
+      load: 3
+      belief: The new chain consists of points of the old one.
+    form: choice
+    question: In the proof let $a$ and $b$ be related by $\alpha$, and let $d_j = m(a, c_j, b)$. Why is $d_j$ related to $a$
+      by $\alpha$, although $c_j$ need not be?
+    options:
+    - $m(a, c_j, b)$ is related to $m(a, c_j, a)$, and this is $a$.
+    - $c_j$ is related to $a$ by $\alpha$.
+    - $d_j$ is one of $a$, $b$, $c_j$, and the majority of them is related to $a$.
+    notes:
+    - ''
+    - The old chain may leave the class.
+    - A term may give other elements too.
+    answer: 0
+    explanation: One may replace $b$ by the related $a$. Then $a$ occurs twice and wins, whatever $c_j$ is.
+    lean:
+      scope: To be written.
+      status: open

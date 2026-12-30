@@ -1,0 +1,47 @@
+# Two proofs that some continuous function has a derivative nowhere (web/lib/proofmap.ts). A strut from below says that the
+# statement above uses the one below.
+alt: >-
+  Two proofs that some continuous function has a derivative at no point, drawn as two stems. The left one builds a sum of zigzags whose chord
+  slopes move by one at each halving. The right one shows that the functions with a slope somewhere are few. Both use that a uniform limit of continuous functions is continuous.
+caption: 'On the left one function is made, and one sees why it has no slope. On the right none is made, and one learns about nearly all.'
+height: {wide: 680, narrow: 800}
+ground: {wide: 556, narrow: 656}
+rooms:
+  goal:
+    text: 'a continuous function<br>without a slope anywhere'
+    wide: [50, 48, 46, 84]
+    narrow: [50, 48, 78, 84]
+    tone: goal
+  named:
+    text: '**The zigzags**<br>the sum $T$<br>has no slope'
+    wide: [21, 212, 32, 120]
+    narrow: [23, 212, 42, 124]
+  most:
+    text: '**Most functions**<br>those with a slope<br>somewhere are few'
+    wide: [74, 212, 40, 120]
+    narrow: [74, 212, 47, 128]
+  step:
+    text: 'the slopes of its chords<br>move by $1$ at each step'
+    wide: [21, 420, 38, 92]
+    narrow: [23, 450, 44, 128]
+  closed:
+    text: 'countably many<br>closed sets: the points<br>cannot run away'
+    wide: [59, 420, 34, 116]
+    narrow: [60, 440, 31, 176]
+  zig:
+    text: 'none contains a<br>ribbon: a fine zigzag<br>is steep'
+    wide: [91, 420, 29, 116]
+    narrow: [89, 440, 25, 176]
+  ground:
+    text: 'a uniform limit of continuous<br>functions is continuous'
+    wide: [48, 630, 48, 88]
+    narrow: [48, 738, 76, 88]
+    tone: ground
+struts:
+  - [named, goal, 14, -20]
+  - [most, goal, 14, 20]
+  - [step, named, 14, 0]
+  - [closed, most, 12, -12]
+  - [zig, most, 12, 12]
+  - [ground, named, 12, [36, 10]]
+  - [ground, most, 12, [-10, 0]]

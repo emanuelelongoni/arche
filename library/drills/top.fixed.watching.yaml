@@ -1,0 +1,106 @@
+owner: top.fixed.watching
+piles:
+- name: heights
+  title: Look a little longer
+  show: 2
+  place: after the step with two looks
+  note: '*Where does the height stand still, and where does the next step lead from there?*'
+  items:
+  - id: top.fixed.watching/two-looks
+    marks:
+      purpose: use-several-steps
+      capability: apply
+      about:
+      - top.fixed.watching
+      needs: []
+      world: plane
+      load: 2
+      belief: If the height stands still somewhere, the method has failed.
+    form: choice
+    question: Let $T(x, y) = \bigl(\frac y2,\ x\bigr)$ and $V = x^2 + y^2$. Which statement is right?
+    options:
+    - Each step lowers $V$ except from the origin.
+    - Two steps together lower $V$ except from the origin.
+    - $V$ rises for some points.
+    notes:
+    - Try $(1, 0)$.
+    - ''
+    - Calculate the difference.
+    answer: 1
+    explanation: One step changes the height by $\frac{y^2}4 - y^2 = -\frac34y^2$, so it stands still for $y = 0$. Two steps give $\bigl(\frac x2, \frac
+      y2\bigr)$, and the height is divided by $4$. So $T^2$ satisfies (b).
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.watching/weights
+    marks:
+      purpose: choose-weights
+      capability: apply
+      about:
+      - top.fixed.watching
+      needs: []
+      world: plane
+      load: 2
+      belief: A step that lengthens a vector has no height.
+    form: numbers
+    question: For the step $(x, y) \mapsto \bigl(2y,\ \frac x4\bigr)$ take the height $x^2 + b\,y^2$ with $b = 8$. By which factor is it multiplied in one
+      step?
+    rows:
+    - factor
+    answer:
+    - 1/2
+    explanation: The new height is $4y^2 + \frac8{16}x^2 = \frac12\bigl(x^2 + 8y^2\bigr)$. So it is halved in each step, although $(0, 1)$ goes to $(2,
+      0)$ and becomes longer.
+    lean:
+      status: open
+      scope: To be written.
+- name: use
+  title: What follows, and what does not
+  show: 2
+  place: after the limits of the theorem
+  note: '*The theorem is an "if", not an "only if".*'
+  items:
+  - id: top.fixed.watching/all-points
+    marks:
+      purpose: checking-one-orbit
+      capability: explain
+      about:
+      - top.fixed.watching
+      needs: []
+      world: any
+      load: 1
+      belief: Falling along one orbit is enough.
+    form: yesno
+    question: Somebody follows the orbit of one start for a million steps, and the height falls in each of them. Is (a) proved?
+    answer: false
+    explanation: The assumption is an inequality for all points of $K$. One orbit meets only a few of them.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.watching/eigenvalue-one
+    marks:
+      purpose: height-and-eigenvalues
+      capability: explain
+      about:
+      - top.fixed.watching
+      needs: []
+      world: space
+      load: 2
+      belief: They must all be less than one.
+    form: choice
+    question: A height falls strictly at each step from every point other than the fixed point $p$, as in (b), and the map is differentiable. What can the
+      absolute values of the eigenvalues at $p$ be?
+    options:
+    - all less than $1$ for certain
+    - one may be greater than $1$
+    - none is greater than $1$, but one may be equal to $1$
+    notes:
+    - Try $x - x^3$ on the line.
+    - Would $p$ then be stable?
+    - ''
+    answer: 2
+    explanation: If one were larger than $1$, $p$ would not be stable, and (a) says that it is. An absolute value of $1$ is possible, as for $x - x^3$ with
+      $V = x^2$.
+    lean:
+      status: open
+      scope: To be written.

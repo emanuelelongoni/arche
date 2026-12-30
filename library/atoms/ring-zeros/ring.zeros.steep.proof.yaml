@@ -1,0 +1,31 @@
+id: ring.zeros.steep.proof
+kind: proof
+cluster: ring-zeros
+status: draft
+title: Go along the second curve
+gist: On the curve of the second equation only the first one is left, and it is small there.
+body: '*Step 1.* The polynomials have no common zero. If $x^d=0$, then $x=0$ and $f_2=1$.
+
+
+  *Step 2.* Part (a) holds. Insert $x=t^{-(d-1)}$ and $y=t$ in the field $K(t)$. Then $f_2=0$ and $f_1=t^{-d(d-1)}$.
+  So $g_1(t^{-(d-1)},t)=t^{d(d-1)}$. A monomial $x^iy^j$ becomes $t^{j-(d-1)i}$. So some monomial of $g_1$ has $j\ge
+  d(d-1)$.
+
+
+  *Step 3.* Part (b) holds. Let $z=xy^{d-1}$. Then $1-z^d=(1-z)(1+z+\cdots+z^{d-1})$, and $z^d=x^dy^{d(d-1)}$. So
+  $y^{d(d-1)}f_1+(1+z+\cdots+z^{d-1})f_2=1$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+proves: ring.zeros.steep
+steps:
+- id: s1
+  output: The polynomials have no common zero.
+  title: No common zero
+- id: s2
+  output: Part (a) holds.
+  title: The degree must be large
+- id: s3
+  output: Part (b) holds.
+  title: The degree is enough

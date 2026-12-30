@@ -17,7 +17,7 @@ section sum
 /-! ### The metric with additional functions `h n` -/
 variable {Y : Type*} [MetricSpace Y] (h : ℕ → Y → ℝ)
 
-/-- The term `2⁻ⁿ min(1, |h_n(x) - h_n(y)|)`, with `n` counted from 0. -/
+/-- The term `2⁻⁽ⁿ⁺¹⁾ min(1, |h_n(x) - h_n(y)|)`, with `n` counted from 0. -/
 noncomputable def term (x y : Y) (n : ℕ) : ℝ := (1/2)^(n+1) * min 1 |h n x - h n y|
 
 /-- The new distance. -/
@@ -187,7 +187,7 @@ theorem ofOpens {X : Type*} [TopologicalSpace X] (hX : IsPolish X) {G : ℕ → 
 section converse
 variable {X : Type*} [MetricSpace X] {Y : Set X} (e : MetricSpace Y)
 
-/-- The union of all open sets on whose points in `Y` the metric `e` is at most `1/n`, with `n`
+/-- The union of all open sets on whose points in `Y` the metric `e` is at most `1/(n+1)`, with `n`
 counted from 0. -/
 def near (n : ℕ) : Set X :=
   ⋃₀ {O | IsOpen O ∧ ∀ y y' : Y, (y:X) ∈ O → (y':X) ∈ O → e.dist y y' ≤ 1/((n:ℝ)+1)}

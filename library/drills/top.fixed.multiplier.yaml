@@ -1,0 +1,113 @@
+owner: top.fixed.multiplier
+piles:
+- name: mend
+  title: Build a step that finds the point
+  show: 2
+  place: after the three steps for a root
+  note: '*Two checks.* Does the step keep the right point? Which slope does it have there?'
+  items:
+  - id: top.fixed.multiplier/choose-step
+    marks:
+      purpose: step-for-an-equation
+      capability: apply
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 2
+      belief: Any step that keeps the root finds it.
+    form: choice
+    question: You want to find $\sqrt5 \approx 2.236$ by repeating a step from a near start. Which steps will do?
+    many: true
+    options:
+    - $\frac5x$
+    - $\frac12\bigl(x + \frac5x\bigr)$
+    - $x^2 + x - 5$
+    - $x - \frac{x^2 - 5}5$
+    notes:
+    - What is $\frac5{5/x}$?
+    - ''
+    - The slope is $2x + 1$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: All four keep $\sqrt5$. The slopes there are $-1$ for $\frac5x$, $0$ for the mean of $x$ and $\frac5x$, $1 + 2\sqrt5$ for $x^2 + x - 5$,
+      and $1 - \frac{2\sqrt5}5 \approx 0.106$ for the last one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.multiplier/damp
+    marks:
+      purpose: mend-by-a-mean
+      capability: apply
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 2
+      belief: The mean of old and new is always enough.
+    form: numbers
+    question: At the fixed point $p$ a step $f$ has the slope $-3$. The step $x + t(f(x) - x)$ keeps $p$ too. Which slope has it for $t = \frac12$? For
+      which $t$ is the slope $0$?
+    rows:
+    - for $t = \frac12$
+    - slope $0$ for
+    answer:
+    - -1
+    - 1/4
+    explanation: The slope is $1 + t(-3 - 1) = 1 - 4t$. For $t = \frac12$ it is $-1$, which is not yet enough. For $t = \frac14$ it is $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: reach
+  title: What the slope does not tell
+  show: 2
+  place: after the limits of the theorem
+  note: '*Near, and at some time.* Look for these two in the statement.'
+  items:
+  - id: top.fixed.multiplier/comes-back
+    marks:
+      purpose: leaving-is-not-for-ever
+      capability: explain
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 2
+      belief: A repelling point is never reached.
+    form: choice
+    question: Let $f(x) = 4x(1 - x)$ and $p = 0$, with the slope $4$. The orbit of $\frac14\bigl(2 - \sqrt2\bigr) \approx 0.146$ is $\frac12$, $1$, $0$,
+      $0$, … Does this contradict the theorem?
+    options:
+    - Yes, since $0$ repels.
+    - No, the orbit has left the neighbourhood before.
+    - No, since the slope at the start is not $4$.
+    notes:
+    - What exactly does part (b) say?
+    - ''
+    - The slope at the start plays no role.
+    answer: 1
+    explanation: The orbit first goes away from $0$, up to $1$, and then lands exactly on $0$. The theorem says that a near point has to leave. It does
+      not say that it never comes back.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.multiplier/size-of-r
+    marks:
+      purpose: no-size-given
+      capability: explain
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: The slope tells how near is near.
+    form: yesno
+    question: Think of all steps with $f(0) = 0$ and the multiplier $\frac12$ at $0$. Is there one $r > 0$ such that for *every* one of them everything
+      closer than $r$ comes in?
+    answer: false
+    explanation: For $\frac x2 + Mx^2$ the point $\frac1{2M}$ stays where it is. With $M$ large it is as near to $0$ as you like.
+    lean:
+      status: open
+      scope: To be written.

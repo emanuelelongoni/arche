@@ -1,0 +1,140 @@
+owner: dev.geo.triangle.ellipse.two-nails
+piles:
+- name: axes
+  title: Two arrows
+  show: 2
+  note: '*When do they point in the same direction?*'
+  items:
+  - id: dev.geo.triangle.ellipse.two-nails/arrows-to-axes
+    marks: {purpose: read-two-arrows, capability: apply, about: [geo.shapes.ellipse], needs: [], world: two turning arrows, load: 1}
+    form: numbers
+    question: Two arrows with the lengths $9$ and $1$ turn in opposite directions with the same speed. Their sum draws an ellipse. Find its half axes and
+      the distance of a focus from the centre.
+    rows:
+    - the longer half axis
+    - the shorter half axis
+    - from the centre to a focus
+    answer:
+    - 10
+    - 8
+    - 6
+    explanation: $9 + 1$, $9 - 1$ and $\sqrt{100 - 64} = 6$. This is twice the root of the product $9 \cdot 1$. The lengths $9$ and $1$ are not themselves
+      the half axes. When the arrows point in the same direction, the sum is longest, and a quarter turn later they point against each other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.ellipse.two-nails/direction-of-axis
+    marks: {purpose: read-two-arrows, capability: apply, about: [geo.shapes.ellipse], needs: [], world: two turning arrows, load: 2}
+    form: numbers
+    question: At the beginning the first arrow points in the direction $50^\circ$ and the second one in the direction $10^\circ$. The first turns forwards
+      and the second backwards, with the same speed. What is the direction of the longer axis, between $0^\circ$ and $180^\circ$?
+    rows:
+    - the direction in degrees
+    answer:
+    - 30
+    explanation: The sum of the two directions stays $60^\circ$. When both are equal, they are $30^\circ$ (or $210^\circ$, the same axis). It is the middle
+      between the two directions, because both turn with the same speed towards it or away from it. The sum of the two arrows at the beginning points elsewhere
+      in general, and this is not the axis.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.ellipse.two-nails/equal-arrows
+    marks: {purpose: find-the-limit, capability: recognise, about: [geo.shapes.ellipse], needs: [], world: two arrows of equal length, load: 1}
+    form: choice
+    question: What does the sum of the two arrows draw if they are equally long?
+    options:
+    - a segment
+    - a circle
+    - one point
+    - an ellipse with equal half axes
+    notes:
+    - ''
+    - This happens if one arrow has the length $0$.
+    - The sum is not always $0$.
+    - This would be a circle.
+    answer: 0
+    explanation: The shorter half axis is $0$. The triangle is then flat. A circle comes out in the other extreme, if one arrow is $0$. With two equal arrows
+      the sum goes to and fro on the line in the middle between them.
+    lean:
+      status: open
+      scope: To be written.
+- name: foci
+  title: Nails from a derivative
+  show: 2
+  note: '*Differentiate and look for the zeros.*'
+  items:
+  - id: dev.geo.triangle.ellipse.two-nails/distance-of-nails
+    marks: {purpose: find-foci-by-derivative, capability: apply, about: [geo.shapes.ellipse], needs: [], world: a cubic polynomial, load: 1}
+    form: numbers
+    question: The three zeros of $z^3 + 12z + 5$ are the corners of a triangle. How far apart are the foci of the ellipse that touches its sides in their
+      middles?
+    rows:
+    - the distance
+    answer:
+    - 4
+    explanation: The derivative $3z^2 + 12$ has the zeros $2i$ and $-2i$. The zeros of the derivative are the foci themselves, not vectors between them.
+      So the distance is $4$ and not $2$. The last coefficient $5$ does not enter.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.ellipse.two-nails/last-coefficient
+    marks: {purpose: see-what-stays, capability: explain, about: [geo.shapes.ellipse], needs: [], world: a change of a coefficient, load: 2, belief: The
+        derivative knows the whole ellipse.}
+    form: choice
+    question: One changes only the last coefficient of a cubic polynomial, and its zeros still form a triangle. What is certain about the ellipse in the
+      triangle?
+    options:
+    - Its foci stay where they are.
+    - It stays the same.
+    - Its centre moves.
+    - Nothing.
+    notes:
+    - ''
+    - Its size may change. The thread can become longer.
+    - The centre is the middle of the foci.
+    - Look at the derivative.
+    answer: 0
+    explanation: 'The derivative does not change, so the foci stay. The half axes depend on $|P|$ and $|Q|$, and of these only the product is fixed. One
+      would like to say that the whole ellipse stays, since both nails stay. But the thread is missing: with the same nails and a longer thread one draws
+      a larger ellipse.'
+    lean:
+      status: open
+      scope: To be written.
+- name: cubic
+  title: Solve by two numbers
+  show: 2
+  note: '*A product and a sum of cubes.*'
+  items:
+  - id: dev.geo.triangle.ellipse.two-nails/find-real-solution
+    marks: {purpose: solve-a-cubic, capability: apply, about: [geo.shapes.ellipse], needs: [], world: a cubic equation, load: 1}
+    form: numbers
+    question: Solve $z^3 - 18z - 35 = 0$ by looking for real $P, Q$ with $PQ = 6$ and $P^3 + Q^3 = 35$. What is the real solution?
+    rows:
+    - the real solution
+    answer:
+    - 5
+    explanation: '$P = 2$, $Q = 3$. Test: $125 - 90 - 35 = 0$. $P^3$ and $Q^3$ are the zeros of $w^2 - 35w + 216$, that is, $8$ and $27$. The solution is
+      the sum $P + Q$, and not one of the two.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.ellipse.two-nails/three-real
+    marks: {purpose: compare-the-parts, capability: recognise, about: [geo.shapes.ellipse], needs: [], world: a flat triangle, load: 2}
+    form: choice
+    question: All three zeros of a cubic polynomial are real and different. What does this say about the two parts $P$ and $Q$ of their triangle?
+    options:
+    - They are equally long and not real.
+    - Both are real.
+    - One of them is $0$.
+    - $|Q| > |P|$.
+    notes:
+    - ''
+    - Then two of the zeros would not be real, or they would be equal.
+    - Then the triangle would be equilateral.
+    - Then the triangle would not be flat.
+    answer: 0
+    explanation: The three points are on one line, so $|P| = |Q|$. With $a, b, c$ real $P$ and $Q$ are conjugate to each other, and real only for $b = c$.
+      So the formula for three real zeros needs numbers that are not real. This was the riddle that made people take such numbers seriously.
+    lean:
+      status: open
+      scope: To be written.

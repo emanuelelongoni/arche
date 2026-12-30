@@ -1,0 +1,185 @@
+owner: dev.grp.obey.three-orders.one-number
+piles:
+- name: seven
+  title: The number two
+  show: 2
+  place: after the matrices
+  note: '*Trace greater than two, equal to two, less than two.* Only the first two cases prove something. A trace below $-2$
+    does not occur among these commutators.'
+  items:
+  - id: dev.grp.obey.three-orders.one-number/traces
+    marks:
+      purpose: traces
+      capability: recognise
+      about:
+      - grp.obey.three-orders
+      needs: []
+      world: matrices
+      load: 1
+      belief: A matrix with the determinant 1 returns if its trace is small enough, or equal to two.
+    form: choice
+    many: true
+    question: Real matrices with two rows and the determinant $1$ are given. Which of them has a power that is the unit matrix,
+      with an exponent $k \ge 1$?
+    options:
+    - the one with the trace $1$
+    - $\begin{pmatrix} 1 & 5 \\ 0 & 1 \end{pmatrix}$
+    - the one with the trace $3$
+    - the one with the trace $0$
+    notes:
+    - ''
+    - What is its $k$th power?
+    - Can an eigenvalue greater than $1$ have a power that is $1$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: With the trace $1$ the eigenvalues are $e^{\pm i\pi/3}$, and the sixth power is the unit matrix. With the
+      trace $0$ they are $\pm i$, and the fourth power is. The $k$th power of the second matrix has $5k$ in the corner. With
+      the trace $3$ one eigenvalue is $\frac{3 + \sqrt5}2 > 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.obey.three-orders.one-number/small-image
+    marks:
+      purpose: small-image
+      capability: reconstruct
+      about:
+      - grp.obey.three-orders
+      - grp.free.polyhedral-presentations
+      needs: []
+      world: matrices
+      load: 2
+      belief: What holds in a model holds in the group.
+    form: fault
+    question: Somebody argues that $T(2, 3, 5)$ is finite. Which is the first line that does not follow?
+    lines:
+    - There is a homomorphism of $T(2, 3, 5)$ to the matrices with the determinant $1$ up to sign.
+    - The commutator is sent to a matrix with the trace $1.618\dots = 2\cos\frac\pi5$.
+    - The tenth power of this matrix is the unit matrix.
+    - So the tenth power of the commutator is $e$ in $T(2, 3, 5)$.
+    answer: 3
+    explanation: The homomorphism could send elements other than $e$ to $\pm1$. From an image one learns that elements are
+      different, but not that they are equal. The group is finite, but this is shown by its table of cosets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.obey.three-orders.one-number/infinite-image
+    marks:
+      purpose: infinite-image
+      capability: explain
+      about:
+      - grp.obey.three-orders
+      needs: []
+      world: any group
+      load: 1
+      belief: An element of infinite order in an image says nothing about the group.
+    form: yesno
+    question: In a model of some rules a word $w$ has infinite order. Has $w$ infinite order in the group with these rules
+      as presentation?
+    answer: true
+    explanation: If $w^k = e$ held in the group with $k \ge 1$, it would hold in every group in which the rules hold, so also
+      in the model. So one model in which $w$ does not return is enough.
+    lean:
+      status: open
+      scope: To be written.
+- name: any
+  title: Three orders
+  show: 2
+  place: after the three finite orders
+  note: '*Add the three fractions.* The order of the three numbers does not matter.'
+  items:
+  - id: dev.grp.obey.three-orders.one-number/sizes
+    marks:
+      purpose: sizes
+      capability: apply
+      about:
+      - grp.obey.three-orders
+      needs: []
+      world: triangle groups
+      load: 1
+      belief: The number of elements is the product of the three orders.
+    form: numbers
+    question: How many elements have these groups?
+    rows:
+    - $T(2, 2, 9)$
+    - $T(3, 2, 4)$
+    - $T(3, 3, 2)$
+    answer:
+    - '18'
+    - '24'
+    - '12'
+    explanation: The number is $2 / (\frac1l + \frac1m + \frac1n - 1)$ if the sum is greater than $1$. For $(2, 2, 9)$ the
+      excess is $\frac19$, for $(3, 2, 4)$ it is $\frac1{12}$, for $(3, 3, 2)$ it is $\frac16$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.obey.three-orders.one-number/which-infinite
+    marks:
+      purpose: which-infinite
+      capability: recognise
+      about:
+      - grp.obey.three-orders
+      - grp.free.false-triangle-presentations-are-finite
+      needs: []
+      world: triangle groups
+      load: 1
+      belief: Large orders make the group infinite.
+    form: choice
+    many: true
+    question: Which of these groups are infinite?
+    options:
+    - $T(2, 4, 4)$
+    - $T(2, 2, 1000)$
+    - $T(3, 3, 4)$
+    - $T(2, 3, 7)$
+    - $T(2, 5, 3)$
+    notes:
+    - ''
+    - It is a dihedral group.
+    - ''
+    - ''
+    - Put the numbers in order.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The sums are $1$, then a little more than $1$, then $\frac{11}{12}$, $\frac{41}{42}$ and $\frac{31}{30}$.
+      The group is infinite if the sum is at most $1$. The group $T(2, 2, 1000)$ has $2000$ elements, and $T(2, 5, 3)$ has
+      $60$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.obey.three-orders.one-number/what-finite-group
+    marks:
+      purpose: finite-group-orders
+      capability: explain
+      about:
+      - grp.obey.three-orders
+      needs: []
+      world: permutations
+      load: 2
+      belief: If the largest group is infinite, no finite group has elements with these orders.
+    form: choice
+    many: true
+    question: In a finite group $a$, $b$ and $ab$ have the orders $2$, $4$ and $5$, and $a$, $b$ generate the group. What
+      follows?
+    options:
+    - The group is an image of $T(2, 4, 5)$.
+    - This is impossible, since $\frac12 + \frac14 + \frac15 < 1$.
+    - The number of elements of the group is divisible by $20$.
+    - The group has $20$ elements.
+    notes:
+    - ''
+    - Must an image of an infinite group be infinite?
+    - ''
+    - Divisible by $20$ is not equal to $20$.
+    answer:
+    - 0
+    - 2
+    explanation: By von Dyck's theorem it is an image of the infinite group $T(2, 4, 5)$, and an infinite group can have finite
+      images. By Lagrange's theorem the number of elements is divisible by $4$ and by $5$. For example $(1\,2)$ and $(2\,3\,4\,5)$
+      generate $S_5$ with $120$ elements, and their product has the order $5$.
+    lean:
+      status: open
+      scope: To be written.

@@ -91,6 +91,8 @@ def check(path, atoms, root=ROOT):
     bad += [f"the claim {c} is not in its mathematics" for c in re.findall(r"^:::claim\s+(\S+)", body, re.M) if c not in claims]
     for name, c in claims.items():
         lean = c.get("lean") or {}
+        if c.get("claim") and c.get("place") and lean.get("status") == "open" and lean.get("scope"):
+            continue  # waits for its certificate, as a drill may
         if not c.get("claim") or not c.get("place") or lean.get("status") != "certified" or not lean.get("scope"):
             bad.append(f"{name}: needs place, claim and a certificate with its scope")
             continue

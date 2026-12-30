@@ -1,0 +1,209 @@
+owner: fld.galois.correspondence
+piles:
+- name: list
+  title: Two lists that are one
+  show: 2
+  place: after the pause on the square root of six
+  note: '*Large groups belong to small fields.* The degree of a field over the small field is the index of its group.'
+  items:
+  - id: fld.galois.correspondence/sizes
+    marks:
+      purpose: degree-is-index
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: finite groups
+      load: 1
+      belief: The degree of a field in between is the order of its group.
+    form: numbers
+    question: $L$ is Galois over $K$ of degree $24$, and $M$ belongs to a subgroup with $8$ elements. What are $[L:M]$ and $[M:K]$?
+    rows:
+    - $[L:M]$
+    - $[M:K]$
+    answer:
+    - 8
+    - 3
+    explanation: $[L:M]=|H|=8$, and $[M:K]$ is the index $\frac{24}8=3$. It is tempting to exchange the two numbers, because the group with $8$ elements belongs to
+      $M$. But its elements fix $M$ and move $L$. So they measure the part above $M$.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/cyclic-twelve
+    marks:
+      purpose: fields-by-divisors
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every divisor gives several fields.
+    form: numbers
+    question: How many fields $M$ with $\mathbb{F}_5\subseteq M\subseteq\mathbb{F}_{5^{12}}$ are there, the two ends included?
+    rows:
+    - fields
+    answer:
+    - 6
+    explanation: The group is cyclic of order $12$. It has one subgroup for each of the divisors $1,2,3,4,6,12$. A group with $12$ elements can have several subgroups
+      with the same number of elements, and then there are more fields. In a cyclic group there is only one of each size.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/inclusion
+    marks:
+      purpose: inclusions-reverse
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: number fields
+      load: 2
+      belief: A larger group belongs to a larger field.
+    form: choice
+    question: The fields $M_1$ and $M_2$ in a finite Galois extension belong to $H_1$ and $H_2$. When is $M_1\subseteq M_2$?
+    options:
+    - Exactly if $H_1\subseteq H_2$
+    - Exactly if $H_2\subseteq H_1$
+    - Exactly if $|H_2|$ divides $|H_1|$
+    notes:
+    - Then $M_2$ is fixed by more, so it is smaller.
+    - ''
+    - This is necessary and not sufficient. Think of $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt3)$.
+    answer: 1
+    explanation: What $H_1$ fixes is fixed by every subgroup of $H_1$. The converse uses that $H_i=\operatorname{Aut}(L/M_i)$.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/which-group
+    marks:
+      purpose: group-of-a-field
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: roots of three
+      load: 2
+      belief: A field belongs to the automorphisms that move its generator.
+    form: choice
+    question: Let $L=\mathbb{Q}(\sqrt2,\sqrt3,\sqrt5)$. Its $8$ automorphisms change the signs of the three roots independently. Which signs may an automorphism change
+      that belongs to the group of $\mathbb{Q}(\sqrt6,\sqrt{10})$?
+    options:
+    - None or all three
+    - Only the sign of $\sqrt2$, or none
+    - An even number of signs
+    notes:
+    - ''
+    - Then $\sqrt6$ changes its sign.
+    - If the signs of $\sqrt2$ and $\sqrt3$ change, $\sqrt6$ stays, but $\sqrt{10}$ does not.
+    answer: 0
+    explanation: $\sqrt6$ is fixed if the signs of $\sqrt2$ and $\sqrt3$ change together, and $\sqrt{10}$ if those of $\sqrt2$ and $\sqrt5$ do. So this group has
+      two elements, and the field has the degree $4$.
+    lean:
+      status: open
+- name: use
+  title: Questions about numbers, answered by a group
+  show: 2
+  place: after the pause on intersections
+  note: '*Do not look for the elements first.* Say which automorphisms fix the thing, and count.'
+  items:
+  - id: fld.galois.correspondence/express
+    marks:
+      purpose: membership-by-stabiliser
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: A field of the same degree is the same field.
+    form: choice
+    question: The roots $a,b,c$ of an irreducible cubic over $\mathbb{Q}$ have all six permutations as their symmetries. Which of these numbers lie in $\mathbb{Q}(a)$?
+    many: true
+    options:
+    - $b+c$
+    - $bc$
+    - $b-c$
+    - $(b-c)^2$
+    notes:
+    - ''
+    - ''
+    - The exchange of $b$ and $c$ changes the sign.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The group of $\mathbb{Q}(a)$ consists of the identity and the exchange of $b$ and $c$. So $\mathbb{Q}(a)$ consists of exactly those numbers of the
+      large field that this exchange fixes.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/no-field
+    marks:
+      purpose: nonexistence-by-index
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: permutations
+      load: 3
+      belief: For every divisor of the degree there is a field of this degree.
+    form: choice
+    question: The group of $L$ over $K$ consists of the $12$ even permutations of four things. For which divisor $d$ of $12$ is there *no* field of degree $d$ over
+      $K$ between $K$ and $L$?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    notes:
+    - ''
+    - The identity and the three double exchanges have the index $3$.
+    - A cycle of length three generates a subgroup of index $4$.
+    - A double exchange generates a subgroup of index $6$.
+    answer: 0
+    explanation: A subgroup of index $2$ contains all squares, so all cycles of length three. There are eight of them, more than $6$.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/fault
+    marks:
+      purpose: galois-needed
+      capability: explain
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: cube roots
+      load: 2
+      belief: The theorem holds for all finite extensions.
+    form: fault
+    question: Which line contains the mistake?
+    lines:
+    - $\mathbb{Q}(\sqrt[4]2)$ has exactly two automorphisms, since only $\pm\sqrt[4]2$ are real fourth roots of $2$.
+    - A group with two elements has only two subgroups.
+    - So between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt[4]2)$ lie only these two fields themselves.
+    answer: 2
+    explanation: $\mathbb{Q}(\sqrt2)$ lies strictly between. The extension is not Galois, and the group of two elements fixes $\mathbb{Q}(\sqrt2)$. The theorem holds
+      between $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt[4]2)$.
+    lean:
+      status: open
+  - id: fld.galois.correspondence/order-proof
+    marks:
+      purpose: two-halves
+      capability: reconstruct
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: the proof
+      load: 2
+      belief: Both halves follow from the definition of the two maps.
+    form: choice
+    question: In which step of the proof is it used that $L$ is generated by *all* roots of a polynomial?
+    options:
+    - $\operatorname{Aut}(L/L^H)=H$ for each subgroup $H$
+    - $L^{\operatorname{Aut}(L/M)}=M$ for each field $M$ in between
+    - $H\subseteq H'$ implies $L^{H'}\subseteq L^H$
+    notes:
+    - This is Artin's theorem. It holds for every finite group of automorphisms.
+    - ''
+    - This follows from the definition.
+    answer: 1
+    explanation: 'For the field $\mathbb{Q}(\sqrt[3]2)$ exactly this step fails: its group is trivial and fixes everything.'
+    lean:
+      status: open

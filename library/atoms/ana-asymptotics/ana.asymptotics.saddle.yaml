@@ -1,0 +1,31 @@
+id: ana.asymptotics.saddle
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: The saddle point method
+gist: If a path can be led over a pass of the absolute value, the integral is given by the pass alone.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let $f,g:U\to\mathbb C$ be holomorphic, and let $\gamma:[-1,1]\to U$ be continuous and piecewise continuously differentiable. Suppose that $z_0=\gamma(0)$ satisfies the following.
+
+  (a) $f'(z_0)=0$ and $f''(z_0)\ne0$.
+
+  (b) $\operatorname{Re}f(\gamma(t))<\operatorname{Re}f(z_0)$ for all $t\ne0$.
+
+  (c) Near $0$ the path $\gamma$ is continuously differentiable, and $w=\gamma'(0)$ satisfies $\operatorname{Re}\bigl(f''(z_0)w^2\bigr)<0$.
+
+  Then for $\lambda\to\infty$
+  $$\sqrt\lambda\,e^{-\lambda f(z_0)}\int_\gamma g(z)e^{\lambda f(z)}\,dz\to g(z_0)\,w\,\sqrt{\frac{2\pi}{-f''(z_0)w^2}},$$
+  where the root with positive real part is meant.
+
+  The limit does not depend on the direction $w$, apart from its sign. If $U$ is a convex open set, another path with the same ends gives the same integral, and so one may look for a path that satisfies (a), (b) and (c).
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.laplace
+  capability: read
+  reason: Know the same theorem for real functions on an interval.
+- atom: ana.complex.goursat
+  capability: state
+  reason: Know why an integral of a holomorphic function does not notice a change of the path.

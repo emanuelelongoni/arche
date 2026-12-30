@@ -1,0 +1,40 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$f(p) = p$'
+- id: B
+  says: '$f$ has a slope $\lambda$ at $p$'
+- id: C
+  says: '$|\lambda| < 1$'
+lines:
+- says: 'Choose a number $s$ with $|\lambda| < s < 1$.'
+  uses: [B, C]
+- says: 'The factor $\frac{f(x) - p}{x - p}$ tends to $\lambda$ for $x \to p$.'
+  uses: [A, B]
+- says: 'So there is $r > 0$ with $|f(x) - p| \le s\,|x - p|$ whenever $|x - p| < r$.'
+  uses: [1, 2]
+- says: 'For such an $x$ the point $f(x)$ is again closer than $r$ to $p$.'
+  uses: [1, 3]
+- says: 'So one may repeat line 3: $|f^n(x) - p| \le s^n|x - p|$ for all $n$.'
+  uses: [3, 4]
+- says: 'The right side tends to $0$ and is never larger than $|x - p|$. So $p$ attracts what is near, and holds it near on the way.'
+  uses: [1, 5]
+without:
+  A:
+    instead: '$p$ may be moved'
+    stands: [1]
+    why: 'Line 2 falls. The top of the fraction does not tend to $0$, and the bottom does.'
+    still: 'Line 1 speaks only of the slope.'
+    example: 'Let $f(x) = \frac x2 + 1$ and $p = 0$. The slope is $\frac12$, but $0$ goes to $1$, and all orbits tend to $2$.'
+  B:
+    instead: '$f$ is only continuous at $p$'
+    stands: []
+    why: 'Already line 1 has no meaning, since there is no $\lambda$.'
+    still: 'All other lines rest on the first two.'
+    example: 'Let $f(x) = \sqrt{|x|}$ and $p = 0$. From $0.0001$ one gets to $0.01$, to $0.1$, and on towards $1$.'
+  C:
+    instead: '$|\lambda|$ may be $1$ or larger'
+    stands: [2]
+    why: 'Line 1 falls. There is no $s$ in between.'
+    still: 'Line 2 is the definition of the slope.'
+    example: 'Let $f(x) = 2x$ and $p = 0$. Each step doubles the distance.'

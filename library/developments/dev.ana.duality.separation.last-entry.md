@@ -1,0 +1,171 @@
+---
+id: dev.ana.duality.separation.last-entry
+title: Is there always a wall between two convex sets?
+status: draft
+commission: the reading "where-does-wall-stand" of the inquiry "banach" in docs/proposals/levels
+checks: dev.ana.duality.separation.last-entry/checks/
+mathematics: dev.ana.duality.separation.last-entry/mathematics.yaml
+assumes: []
+raised: 2026-12-30
+mathematics-changed: yes
+---
+
+Take all endless lists of numbers that contain only zeros from some place on, such as $(3, -7, 2, 0, 0, \dots)$. Look at the last entry that is not $0$. If it is positive, call the list *good*.
+
+A sum of two good lists is good, and a good list stays good if one multiplies it by a positive number. So all points between two good lists are good: the good lists form a [convex set][^convex]. The list of zeros is not good.
+
+[^convex]: A set is convex if with any two points it contains the segment between them.
+
+In the plane, if a convex set does not contain $0$, one can draw a line through $0$ such that the whole set lies on one side of it. Let us do the same here. Choose weights $f_1, f_2, f_3, \dots$ and look at the numbers
+
+$$f(x) = f_1x_1 + f_2x_2 + f_3x_3 + \cdots .$$
+
+:::write guess line
+Which weights do you choose, so that $f(x)$ is never negative for a good list $x$? Not all weights may be $0$. Write down your first choice and try it.
+:::
+
+::live ana-banach/wall
+
+## No wall at all
+
+:::pause none
+Suppose that one of the weights is not $0$, say $f_k$. Find a good list $x$ with $f(x) < 0$.
++++
+Let $x$ have the entry $t$ at the place $k$, the entry $1$ at the place $k + 1$, and zeros elsewhere. It is good for every $t$, whatever its sign, because its last entry is $1$. And $f(x) = tf_k + f_{k + 1}$. As $f_k \ne 0$, this is negative for a suitable $t$.
+:::
+
+:::recall guess
+This was your choice. Perhaps it had weights that grow very fast, so that the last entry counts most. But a good list may have an entry before the last one that is larger still.
+:::
+
+:::atom ana.duality.false-wall | One might think
+Let $X$ be a real vector space, and let $A, B \subseteq X$ be convex, disjoint and not empty. There is a linear $f : X \to \mathbb R$ with $f \ne 0$ and $f(a) \le f(b)$ for all $a \in A$ and $b \in B$.
+:::
+
+In $\mathbb R^n$ this is true. Here it is false, with the good lists on one side and the single list of zeros on the other.
+
+What is wrong with the good lists? Whatever [norm][^norm] one chooses, add to a good list a tiny negative entry very far to the right. The list has hardly moved, and it is not good any more. So no good list has a neighbourhood of good lists around it. In the same way, near every bad list there is a good one. The two sorts are mixed like fractions and irrational numbers on the line. *A convex set can be everywhere, and have no room anywhere.*
+
+[^norm]: In a norm the vector $te$ is as short as one likes, if $t$ is small.
+
+::drills lists
+
+## Blow it up
+
+So let us ask for room. Let $C$ be an *open* convex set in a normed space that contains $0$. How far does it reach in the direction of $x$? Blow $C$ up, or shrink it, until it just reaches $x$:
+
+$$p(x) = \inf\bigl\{t > 0 : \tfrac xt \in C\bigr\} .$$
+
+This is called the [Minkowski functional][^gauge] of $C$, or its *gauge*. If $C$ is the unit ball, it is the norm. If $C$ is an interval $(-1, 3)$ on the line, then $p(3) = 1$ and $p(-3) = 3$.
+
+[^gauge]: ![gauge]
+  A convex set around $0$ and copies of it blown up by the factors $\frac12$, $1$, $2$. The number $p(x)$ belongs to the copy whose edge goes through $x$.
+
+:::write gauge proof | What the number knows
+Let $C$ be open and convex with $0 \in C$. Show:
+
+1. $p(x)$ is finite for every $x$, and $p(tx) = tp(x)$ for $t \ge 0$.
+2. $p(x + y) \le p(x) + p(y)$.
+3. $p(x) < 1$ if and only if $x \in C$.
++++ hint
+For the second part take $s > p(x)$ and $t > p(y)$. The point $\frac{x + y}{s + t}$ lies between $\frac xs$ and $\frac yt$.
++++
+1. $C$ contains a ball with some radius $r$ around $0$. For $t > \frac{\|x\|}r$ the point $\frac xt$ lies in this ball. So $p(x) \le \frac{\|x\|}r$. For $t > 0$ the condition $\frac{tx}s \in C$ is the condition $\frac x{s/t} \in C$, which gives the factor. And $p(0) = 0$.
+
+2. If $\frac x{s_0} \in C$ and $s \ge s_0$, then $\frac xs$ lies between $0$ and $\frac x{s_0}$, so it is in $C$. So for $s > p(x)$ and $t > p(y)$ both $\frac xs$ and $\frac yt$ lie in $C$. Hence
+$$\frac{x + y}{s + t} = \frac s{s + t}\cdot\frac xs + \frac t{s + t}\cdot\frac yt$$
+lies in $C$, and $p(x + y) \le s + t$. Now let $s$ and $t$ go down to $p(x)$ and $p(y)$.
+
+3. If $x \in C$, then also $(1 + \varepsilon)x \in C$ for a small $\varepsilon > 0$, since $C$ is open. So $p(x) \le \frac1{1 + \varepsilon} < 1$. If $p(x) < 1$, some $t < 1$ has $\frac xt \in C$, and $x$ lies between $0$ and $\frac xt$.
+:::
+
+The second part is the [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear) of Hahn and Banach. *It says that $C$ is convex.*
+
+Now let $z$ be a point outside $C$. On the line through $z$ define $f(tz) = t$. This is allowed: for $t > 0$ we have $f(tz) = t \le t\,p(z) = p(tz)$, because $p(z) \ge 1$, and for $t \le 0$ the left side is not positive and the right side is not negative. So $f$ extends to the whole space, still with $f \le p$. Then
+
+$$f(x) \le p(x) < 1 = f(z) \qquad\text{for all } x \in C .$$
+
+*The set $f = 1$ is the wall.* It goes through $z$ and does not touch $C$. And $f$ is continuous, since $f(x) \le p(x) \le \frac{\|x\|}r$, for $x$ and for $-x$.
+
+::drills gauge
+
+## Two sets
+
+For two disjoint convex sets $A$ and $B$ one uses [a trick that you may know][^trick]: look at the set of all differences $a - b$. It is convex, and it does not contain $0$. A wall between this set and $0$ is a wall between $A$ and $B$, because $f(a - b) < 0$ says $f(a) < f(b)$.
+
+[^trick]: [How can one show that there is no common point?](/read/dev.geo.helly.walls.nearly-one-point) There three sets are separated in this way.
+
+:::pause open
+The good lists tell us that something must be asked. Which of the two sets has to be open, so that the set of differences is open? And for the gauge we needed a set with $0$ inside. What do you do about that?
++++
+One of them is enough. If $A$ is open, the set of the $a - b$ is a union of shifted copies of $A$, one for each $b$, and a union of open sets is open. To have $0$ inside, choose $a_0$ and $b_0$ and shift the set by $b_0 - a_0$. The point to be avoided is then $z = b_0 - a_0$ and no longer $0$.
+:::
+
+:::atom ana.duality.separation | Walls between convex sets
+Let $X$ be a real normed space, or more generally a [locally convex space][^lc], and let $A, B \subseteq X$ be convex, disjoint and not empty.
+
+(b) If $A$ is open, there are a continuous linear $f$ and a number $c$ with $f(a) < c \le f(b)$ for all $a \in A$, $b \in B$.
+
+(c) If $A$ is compact and $B$ is closed, there are a continuous linear $f$ and numbers $c < c'$ with $f(a) \le c < c' \le f(b)$ for all $a \in A$, $b \in B$.
+:::
+
+[^lc]: There a point has not one length but many, each measured by a *seminorm*, a function like a norm that may be $0$ for vectors different from $0$. Part (a) of the theorem says which linear functions are continuous there. This generality will be useful, because [weaker ways to converge](/read/dev.ana.duality.mazur.fine-stripes) are of this kind.
+
+In (c) neither set is open. But a compact set and a closed set without a common point have a positive distance. So one can thicken $A$ a little, and then (b) applies. The thickening pays for the gap between $c$ and $c'$.
+
+:::write half-spaces proof | A closed convex set is made of walls
+Let $B$ be a closed convex set in a normed space, not empty and not the whole space. Show that $B$ is the intersection of all half-spaces $\{x : f(x) \ge c'\}$ that contain it, with $f$ bounded and linear.
++++ hint
+Take a point outside $B$. Which of the two sets in (c) can it be?
++++
+$B$ lies in the intersection, since it lies in each of the half-spaces. Let $x$ be a point outside $B$. The set $\{x\}$ is compact, so by (c) there are $f$ and $c < c'$ with $f(x) \le c$ and $f \ge c'$ on $B$. The half-space $f \ge c'$ contains $B$ and not $x$. So no point outside $B$ lies in the intersection.
+:::
+
+So whoever knows all bounded measurements knows all closed convex sets. No other property of the space is needed.
+
+::drills walls
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- In infinitely many dimensions a convex set can lie on no side of any wall. What it lacks is room.
+- A convex set with room around $0$ has a gauge: the factor by which one must blow it up to reach $x$. It is sublinear, because the set is convex.
+- With the gauge as a bound, the theorem of Hahn and Banach builds the wall.
+- A closed convex set is the intersection of half-spaces.
+:::
+
+## Problems
+
+:::write touching proof | Closed, disjoint, and no gap
+In the plane let $A$ be the set of the points $(x, y)$ with $x > 0$ and $xy \ge 1$, and $B$ the set of the points with $y \le 0$. Both are closed and convex. Show that there is a wall between them, but no wall with a gap, that is, no $f$ and $c < c'$ as in (c). Which assumption of (c) is missing?
++++ hint
+How far apart are the two sets?
++++
+The line $y = 0$ is a wall: with $f(x, y) = -y$ we have $f < 0$ on $A$ and $f \ge 0$ on $B$.
+
+The points $(n, \frac1n)$ of $A$ and $(n, 0)$ of $B$ have the distance $\frac1n$. For a linear $f$ the values at these two points differ by at most $\frac{\|f\|}n$. So there is no gap $c' - c > 0$. Neither of the sets is compact.
+:::
+
+:::write support proof | A wall that touches
+Let $C$ be a closed convex set in a normed space that has an inner point, and let $x$ be a point on its boundary. Show that there is a bounded linear $f \ne 0$ with $f(y) \le f(x)$ for all $y \in C$.
++++ hint
+The inner points of $C$ form an open convex set that does not contain $x$. Is every point of $C$ a limit of inner points?
++++
+Let $D$ be the set of the inner points of $C$. It is open, convex and not empty, and $x \notin D$. (Convex: if balls around $y$ and $z$ lie in $C$, the points between them have balls in $C$ too.) By (b) for $D$ and $\{x\}$ there is $f$ with $f(y) < f(x)$ for all $y \in D$. So $f \ne 0$.
+
+Let $y$ be any point of $C$ and $y_0$ in $D$, with a ball of radius $r$ around it in $C$. For $0 < t \le 1$ the point $(1 - t)y + ty_0$ has a ball of radius $tr$ around it that lies in $C$, so it is in $D$. For $t \to 0$ it tends to $y$. So $f(y) \le f(x)$, because $f$ is continuous.
+:::
+
+:::write lists proof | Good lists come near to everything
+Take the lists that end with zeros, with $\max|x_n|$ as length. Show that for every list $x$ and every $\varepsilon > 0$ there is a good list closer to $x$ than $\varepsilon$. Use this to explain without any calculation why no *continuous* linear $f \ne 0$ can satisfy $f \ge 0$ on all good lists.
++++ hint
+What happens to $f(x) \ge 0$ if good lists tend to $x$?
++++
+Let $x$ have only zeros after the place $n$. Put $\frac\varepsilon2$ at the place $n + 1$. The new list is good, and it has the distance $\frac\varepsilon2$ from $x$.
+
+If $f$ is continuous and $f \ge 0$ on the good lists, then $f \ge 0$ on their limits, that is, everywhere. In particular $f(-x) \ge 0$, so $f(x) = 0$ for all $x$. The calculation in the text shows more: not even a linear function without continuity does it.
+:::
+
+What can one see of a sequence if one may only measure it? [A weaker way to converge](/read/dev.ana.duality.mazur.fine-stripes) comes next.

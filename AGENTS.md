@@ -50,6 +50,7 @@ Four things are different and none implies the next: the validators pass; a Sage
 - Run `git fetch origin` and branch from `origin/main`. A local `main`, or the checkout you were started in, may be hundreds of commits behind.
 - Branch names: `claude/issue-<number>-<slug>` for a ticket taken in Claude Code, `codex/<verb>-<topic>` for curation and tooling, `codex/revise-pr-<number>` for a reviewer's revision.
 - Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is the verifier, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
+- Before you write readings from a design, run `python3 tools/begun.py <inquiry>`: it finds those that an open pull request already holds.
 - Claim the ticket before you write: comment on the issue with your model's name and version, branch and intended scope.
 - Commit before you stop, even if unfinished, and push if the work should survive the session. Uncommitted files in a worktree are invisible to every other agent and are lost when the worktree is removed.
 - Before asking for review, merge `origin/main` into your branch and rerun the checks. After the PR merges, remove the worktree and delete the branch.

@@ -1,0 +1,53 @@
+id: ana.measure.everywhere-defined.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Only one limit is possible
+gist: By the closed graph theorem one has to show only that two limits agree, and symmetry or the single entries show it.
+body: |-
+  *The idea*
+
+  By [[ana.measure.closed-graph]] one may assume that $x_n\to x$ and that $Tx_n$ has a limit $y$. Only $y=Tx$ has to be shown.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x_n\to x$ and $Tx_n\to y$. For every $z\in H$
+  $$\langle y,z\rangle=\lim\langle Tx_n,z\rangle=\lim\langle x_n,Tz\rangle=\langle x,Tz\rangle=\langle Tx,z\rangle.$$
+  So $y=Tx$, and $T$ is continuous.
+
+  *Step 2.* In (b) each entry $\varphi_i(x)=\sum_ja_{ij}x_j$ is a continuous function of $x\in\ell^2$. For $k\ge1$ let $\varphi_{i,k}(x)=\sum_{j\le k}a_{ij}x_j$. This is linear and continuous. For fixed $x$ the numbers $\varphi_{i,k}(x)$ converge for $k\to\infty$, so they are bounded. By [[ana.fourier.uniform-boundedness]] there is $c$ with $|\varphi_{i,k}(x)|\le c\|x\|$ for all $k$ and $x$. So $|\varphi_i(x)|\le c\|x\|$.
+
+  *Step 3.* Part (b) holds. Let $T:\ell^2\to\ell^2$ be the map $x\mapsto y$, let $x^{(n)}\to x$ and $Tx^{(n)}\to z$ in $\ell^2$. The $i$th entry of $Tx^{(n)}$ is $\varphi_i(x^{(n)})$. It tends to the $i$th entry of $z$, and by the second step to $\varphi_i(x)$. So $z=Tx$, and $T$ is continuous. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.measure.everywhere-defined
+requires:
+- atom: ana.measure.closed-graph
+  capability: apply
+  reason: Reduce continuity to the equality of two limits.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Each row gives a continuous function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Symmetric maps
+  output: Part (a) holds.
+- id: s2
+  title: One row
+  output: Each entry of the image is a continuous function of x.
+- id: s3
+  title: The whole matrix
+  output: Part (b) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is defined on the whole of $H$.
+  used_in:
+  - s1

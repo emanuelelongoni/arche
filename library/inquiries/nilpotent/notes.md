@@ -1,4 +1,4 @@
-# Notes on "Taking turns"
+# Notes on "Fair turns"
 
 Written by Opus 5.6 in the night from 29 to 30 December 2026.
 

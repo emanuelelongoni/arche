@@ -778,7 +778,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 ### How is disorder measured?
 
 1. **How fast do orbits separate?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Is there one margin for all points?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
    - *Missing, statement:* The variational principle: topological entropy is the supremum of the measure entropies. Both entropies are held and never compared.
 
 <a id="hyperbolic-dyn"></a>

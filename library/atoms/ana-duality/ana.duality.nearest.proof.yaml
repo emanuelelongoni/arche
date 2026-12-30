@@ -1,0 +1,64 @@
+id: ana.duality.nearest.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Almost best points form nested compact sets
+gist: The sets of almost best points are convex and closed, so they are compact in the weak topology and have a common point.
+body: |-
+  *The idea*
+
+  For each $n$ the points that are best up to $\frac1n$ form a closed bounded convex set. In the weak topology it is compact.
+
+  *The argument*
+
+  *Step 1.* In $X$ a decreasing sequence $C_1\supseteq C_2\supseteq\cdots$ of nonempty, closed, convex and bounded sets has a common point. By [[ana.duality.mazur]] the sets are closed in the weak topology. They lie in some ball $rB$. The ball $B$ is weakly compact by [[ana.duality.reflexive]], and so is $rB$, since $y\mapsto ry$ is continuous for the weak topology. So the $C_n$ are closed subsets of a compact set, and finitely many of them always have a common point, namely one in the smallest.
+
+  *Step 2.* Part (a) holds. Let $d=\inf_{y\in C}\|x-y\|$, and let $C_n$ be the set of the $y\in C$ with $\|x-y\|\le d+\frac1n$. Use the first step. A common point $c$ has $\|x-c\|\le d$.
+
+  *Step 3.* Part (b) holds. Let $C_n$ be the set of the $y$ with $\|y\|\le1$ and $f(y)\ge\|f\|-\frac1n$. Use the first step again.
+
+  *Step 4.* Part (c) holds. By [[ana.duality.false-attained.witness]] $\|f\|=1$ and $f(x)<1$ for all $x$ in the unit ball of $c_0$. So $f(y)=1$ implies $\|y\|>1$. Let $y$ have the entries $\frac1{1-2^{-N}}$ at the first $N$ places and $0$ elsewhere. Then $f(y)=1$, and $\|y\|=\frac1{1-2^{-N}}$ tends to $1$ for $N\to\infty$. So the greatest lower bound $1$ of the norms is not reached. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.nearest
+requires:
+- atom: ana.duality.mazur
+  capability: apply
+  reason: Closed convex sets are weakly closed.
+- atom: ana.duality.reflexive
+  capability: apply
+  reason: The unit ball is weakly compact.
+- atom: ana.duality.false-attained.witness
+  capability: apply
+  reason: Take over the function on c_0 that has no largest value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Nested sets
+  output: Decreasing nonempty closed convex bounded sets have a common point.
+- id: s2
+  title: Nearest points
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Largest values
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s4
+  title: A space without best points
+  output: Part (c) holds.
+hypotheses:
+- hypothesis: $X$ is reflexive.
+  used_in:
+  - s1
+- hypothesis: $C$ is closed and convex.
+  used_in:
+  - s2

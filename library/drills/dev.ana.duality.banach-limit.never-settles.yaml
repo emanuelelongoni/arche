@@ -1,0 +1,230 @@
+owner: dev.ana.duality.banach-limit.never-settles
+piles:
+- name: forced
+  title: What fairness forces
+  show: 2
+  place: after the first lamp
+  note: '*Shift, add, compare with the ones.*'
+  items:
+  - id: dev.ana.duality.banach-limit.never-settles/period-five
+    marks:
+      purpose: average-over-a-period
+      capability: apply
+      about:
+      - ana.duality.banach-limit
+      needs: []
+      world: real
+      load: 1
+      belief: The order of the terms in a period matters.
+    form: numbers
+    question: A lamp repeats the pattern on, on, off, on, off for ever. Which number does every fair rule give to it?
+    answer: 0.6
+    explanation: The five shifts of the sequence get the same number, and their sum is the constant $3$. So $5L(x) = 3$. This works for every periodic sequence,
+      whatever the pattern.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/changes-finite
+    marks:
+      purpose: finite-changes
+      capability: explain
+      about:
+      - ana.duality.banach-limit
+      needs: []
+      world: real
+      load: 1
+      belief: A change of many terms must be felt.
+    form: yesno
+    question: Somebody changes the first thousand terms of a bounded sequence. Can its number under a fair rule change?
+    answer: false
+    explanation: After a thousand shifts both sequences are the same, and a shift changes nothing. So a fair rule never looks at any single place.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/product
+    marks:
+      purpose: which-law-is-lost
+      capability: recognise
+      about:
+      - ana.duality.banach-limit
+      needs: []
+      world: real
+      load: 1
+      belief: A generalised limit keeps all laws.
+    form: choice
+    question: Which law of ordinary limits can fail for a fair rule?
+    options:
+    - The limit of a sum
+    - 'Order: if $x_n \le y_n$ for all $n$, then $L(x) \le L(y)$'
+    - The limit of a product
+    notes:
+    - This is the first promise.
+    - $y - x$ has no negative terms.
+    - ''
+    answer: 2
+    explanation: For $x = (0, 1, 0, 1, \dots)$ the rule gives $\frac12$ to $x$ and also to $x \cdot x = x$, and not $\frac14$. Sums and order are among
+      the promises.
+    lean:
+      status: open
+      scope: To be written.
+- name: averages
+  title: Windows
+  show: 2
+  place: after the theorem on the values
+  note: '*Ask for the largest and the smallest average over long windows, wherever they begin.*'
+  items:
+  - id: dev.ana.duality.banach-limit.never-settles/squares
+    marks:
+      purpose: window-averages
+      capability: apply
+      about:
+      - ana.duality.almost-convergent
+      needs: []
+      world: real
+      load: 1
+      belief: A lamp that is on infinitely often gets more than zero.
+    form: numbers
+    question: A lamp is on exactly at the seconds $1, 4, 9, 16, 25, \dots$ Which number does every Banach limit give to it?
+    answer: 0
+    explanation: The squares lie farther and farther apart. A window of length $n$ contains at most about $\sqrt n + 1$ of them, wherever it begins, and
+      divided by $n$ this goes to $0$. So the largest window average tends to $0$, although the lamp never stays off for good.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/mixture
+    marks:
+      purpose: interval-of-values
+      capability: apply
+      about:
+      - ana.duality.almost-convergent
+      needs: []
+      world: real
+      load: 2
+      belief: The average of the two extremes is forced.
+    form: numbers
+    question: 'In the seconds with an odd number a lamp is on. In the seconds with an even number it follows the second lamp of this page: longer and longer
+      blocks of on and of off. Between which two numbers lie the values of the Banach limits?'
+    rows:
+    - smallest
+    - largest
+    answer:
+    - 0.5
+    - 1
+    explanation: Windows that lie in an off block have light in every other second, so their average tends to $\frac12$. In an on block there is always
+      light. All values between are possible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/uniform
+    marks:
+      purpose: uniform-in-the-start
+      capability: explain
+      about:
+      - ana.duality.almost-convergent
+      needs: []
+      world: real
+      load: 2
+      belief: Averages from the beginning decide everything.
+    form: choice
+    question: For a sequence $x$ the averages $\frac1n(x_1 + \dots + x_n)$ from the beginning tend to $0.3$. What do we know about Banach limits?
+    options:
+    - All of them give $0.3$.
+    - Some Banach limit gives $0.3$, others may differ.
+    - Nothing.
+    notes:
+    - A window may begin late. Think of rare long blocks.
+    - ''
+    - The windows from the beginning are windows too.
+    answer: 1
+    explanation: If the interval did not contain $0.3$, all long windows would have averages on the same side of $0.3$, and so would the averages from the
+      beginning. But the interval may be larger, because late windows can behave differently.
+    lean:
+      status: open
+      scope: To be written.
+- name: weights
+  title: With weights or without
+  show: 2
+  place: after the theorem on sequence spaces
+  note: '*Try the $e_n$.* They tell what the weights must be.'
+  items:
+  - id: dev.ana.duality.banach-limit.never-settles/dual-of
+    marks:
+      purpose: which-weights
+      capability: recognise
+      about:
+      - ana.duality.sequence-spaces
+      needs: []
+      world: real
+      load: 1
+      belief: The sum is a measurement wherever the sequence goes to zero.
+    form: choice
+    question: On which spaces is $f(x) = x_1 + x_2 + x_3 + \cdots$ a bounded linear function?
+    many: true
+    options:
+    - $\ell^1$
+    - $\ell^2$
+    - $c_0$
+    - $\ell^\infty$
+    notes:
+    - ''
+    - Try $x_n = \frac1n$.
+    - Try $x_n = \frac1n$.
+    - Try the ones.
+    answer:
+    - 0
+    explanation: 'All weights are $1$. This is a bounded sequence, so it is a measurement of $\ell^1$. For $\ell^2$ the weights would need a finite sum
+      of squares: for $x_n = \frac1n$ the sum is infinite. For $c_0$ and $\ell^\infty$ the weights would need a finite sum.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/norm
+    marks:
+      purpose: norm-from-weights
+      capability: apply
+      about:
+      - ana.duality.sequence-spaces
+      needs: []
+      world: real
+      load: 1
+      belief: The norm of a measurement does not depend on the space.
+    form: numbers
+    question: Let $f(x) = 3x_1 - 4x_2$. What is $\|f\|$ on $\ell^1$, on $\ell^2$, and on $c_0$?
+    rows:
+    - on $\ell^1$
+    - on $\ell^2$
+    - on $c_0$
+    answer:
+    - 4
+    - 5
+    - 7
+    explanation: The weights are $(3, -4, 0, \dots)$. Their length is the largest entry on $\ell^1$, the root of the sum of squares on $\ell^2$, and the
+      sum of sizes on $c_0$. The larger the ball, the more a measurement can show on it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.banach-limit.never-settles/density-role
+    marks:
+      purpose: why-cutting-works
+      capability: explain
+      about:
+      - ana.duality.sequence-spaces
+      needs: []
+      world: real
+      load: 2
+      belief: Because no weights can be read off.
+    form: choice
+    question: Why does the proof for $c_0$ fail for $\ell^\infty$?
+    options:
+    - Because $f(e_n)$ need not exist
+    - Because $\sum|f(e_n)|$ may be infinite
+    - Because sequences that end with zeros do not come near to every bounded sequence
+    notes:
+    - $e_n$ is bounded.
+    - The proof of the bound works as before.
+    - ''
+    answer: 2
+    explanation: The weights $f(e_n)$ exist on $\ell^\infty$ too, and their sum is finite. They determine $f$ on all sequences that end with zeros, and
+      on the limits of these, that is, on $c_0$. The sequence of ones is no such limit.
+    lean:
+      status: open
+      scope: To be written.

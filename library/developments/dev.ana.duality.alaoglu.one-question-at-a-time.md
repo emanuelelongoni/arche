@@ -74,7 +74,7 @@ Let $X$ be a real normed space and $B^*$ the set of all $f \in X^*$ with $\|f\| 
 [^topology]: Near to $f$ are those $g$ with $|g(x_i) - f(x_i)| < \varepsilon$ for finitely many given vectors $x_1, \dots, x_m$. These sets take the place of the balls.
 
 :::recall guess
-This was your guess. For the continuous functions on $[0, 1]$ the answer is yes, since [the polynomials with fractions as coefficients][^poly] are a countable dense set. That the space matters is shown by an example in the next section.
+This was your guess. For the continuous functions on $[0, 1]$ the answer is yes, since [the polynomials with fractions as coefficients][^poly] are a countable dense set. That the space matters is shown by an example below.
 :::
 
 [^poly]: By the theorem of Weierstrass a polynomial comes near to any continuous function, and its coefficients can be changed a little so that they are fractions.

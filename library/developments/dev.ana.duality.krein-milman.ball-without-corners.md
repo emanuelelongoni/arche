@@ -111,7 +111,7 @@ Let $K$ be a nonempty compact convex subset of a locally convex space.
 
 *Locally convex* means that nearness is given by seminorms that tell any two points apart. We allow such spaces, and not only the norm, because in the norm the ball of an infinite-dimensional space is never compact.
 
-In finite dimension every point is an average of corners, without the word *closure*. Here it can be necessary. Part (b), whose proof is [a problem below](#problems), shows it for $T = [0, 1]$. An average of finitely many evaluations looks at finitely many points, and some continuous $f \ge 0$ is $0$ at all of them and has a positive integral. So $\varphi(f) = \int_0^1f$, which is in $P$, is no such average. It is only a limit of averages, for example [of the sums][^riemann] $\frac1n\sum_{k = 1}^nf\bigl(\frac kn\bigr)$.
+In finite dimension every point is an average of corners, without the word *closure*. Here it can be necessary. Part (b), whose proof is among the problems at the end, shows it for $T = [0, 1]$. An average of finitely many evaluations looks at finitely many points, and some continuous $f \ge 0$ is $0$ at all of them and has a positive integral. So $\varphi(f) = \int_0^1f$, which is in $P$, is no such average. It is only a limit of averages, for example [of the sums][^riemann] $\frac1n\sum_{k = 1}^nf\bigl(\frac kn\bigr)$.
 
 [^riemann]: These are the sums of Riemann. So the corners of $P$ are the points of the interval, and the averages of corners with all their limits are all ways to distribute a mass of $1$ on it: the *probability measures*.
 

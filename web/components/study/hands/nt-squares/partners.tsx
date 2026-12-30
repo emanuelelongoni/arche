@@ -41,6 +41,9 @@ export default function Partners() {
       <p>
         Each box is a solution <i>k l x e</i> of <i>kx</i> + <i>le</i> = {u} with odd <i>x</i> and <i>e</i> and <i>x</i> &lt; 2<i>l</i>. Touch one, and then its partner in the other row.
       </p>
+      <p className="sq__names" aria-hidden="true">
+        k l x e
+      </p>
       {row(true)}
       {row(false)}
       <p aria-live="polite">

@@ -79,7 +79,7 @@ Two mistakes lie near. *Two different bad primes do not repair each other.* In $
 
 The numbers of the years from $2023$ to $2027$ are
 
-$$7 \cdot 17^2, \quad 2^3 \cdot 11 \cdot 23, \quad 3^4 \cdot 5^2, \quad 2 \cdot 1013, \quad 2027 .$$
+$$7 \cdot 17^2,\ \ 2^3 \cdot 11 \cdot 23,\ \ 3^4 \cdot 5^2,\ \ 2 \cdot 1013,\ \ 2027 .$$
 
 :::pause
 Which of them are sums of two squares? The last one is a prime.
@@ -106,7 +106,7 @@ Suppose $3 = \left(\frac xz\right)^2 + \left(\frac yz\right)^2$ with integers $x
 In $z^2$ each prime occurs an even number of times. So in $3z^2$ the prime $3$ occurs an odd number of times. But $3z^2$ is a sum of two squares of integers. This cannot be.
 :::
 
-The same argument works for each $n$. So with fractions one gets no new integers. [Such an equation can already fail at a single prime, looked at closely enough](/read/dev.nt.quadratic.product.never-alone), and never at exactly one place.
+The same argument works for each $n$. So with fractions one gets no new integers. One prime was enough to see that the equation has no solution. But [whenever such an equation fails at one place, it fails at a second one too](/read/dev.nt.quadratic.product.never-alone).
 
 ## What to take with you
 

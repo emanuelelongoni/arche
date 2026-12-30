@@ -25,7 +25,7 @@ export default function Gaps() {
       <p>How many neighbours shall be spoiled?</p>
       <Choose names={COUNTS.map(String)} at={k - 1} on={(i) => put(PRIMES.slice(0, i + 1))} label="How many neighbours" />
       <p aria-live="polite">
-        The smallest such number is <b>n = {n}</b>.
+        Each neighbour gets a prime q of its own and the remainder q modulo q². The smallest number for this order of the primes is <b>n = {n}</b>.
       </p>
       <ol className="sq__gap">
         {order.map((q, i) => (

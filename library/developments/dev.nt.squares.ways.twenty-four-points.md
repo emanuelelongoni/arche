@@ -25,7 +25,8 @@ We count carefully. A *way* is a pair $(x, y)$ of integers with $x^2 + y^2 = n$,
 
 Up to order and signs, we mean. Suppose somebody has two ways for a prime, $p = a^2 + b^2 = c^2 + d^2$. [The rule for products](/read/dev.nt.squares.descent.times-one-hundred-and-thirty) can be used with both signs:
 
-$$p^2 = (ac + bd)^2 + (ad - bc)^2 = (ac - bd)^2 + (ad + bc)^2 .$$
+$$\begin{aligned}p^2 &= (ac + bd)^2 + (ad - bc)^2\\
+&= (ac - bd)^2 + (ad + bc)^2 .\end{aligned}$$
 
 :::pause
 Multiply $ad - bc$ by $ad + bc$ and show that the product is divisible by $p$. Use $b^2 = p - a^2$ and $d^2 = p - c^2$.
@@ -68,9 +69,9 @@ It is not hard to see [that this always works](/atom/x.nt.squares.two-representa
 
 ## Twenty-four
 
-Now we count. We look at $325 = 5^2 \cdot 13$ with [the numbers $x + yi$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). There $x^2 + y^2 = (x + yi)(x - yi)$. So a way for $325$ is a number $z = x + yi$ with $z\bar z = 325$. And such numbers have a factorisation into primes, which is unique up to the factors $1, i, -1, -i$. There the ordinary primes fall apart:
+Now we count. We look at $325 = 5^2 \cdot 13$ with [the *Gaussian integers*, the numbers $x + yi$ with integers $x, y$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). There $x^2 + y^2 = (x + yi)(x - yi)$. So a way for $325$ is a number $z = x + yi$ with $z\bar z = 325$. And such numbers have a factorisation into primes, which is unique up to the factors $1, i, -1, -i$. There $5$ and $13$ fall apart:
 
-$$5 = (2 + i)(2 - i), \qquad 13 = (3 + 2i)(3 - 2i) .$$
+$$5 = (2 + i)(2 - i),\quad 13 = (3 + 2i)(3 - 2i) .$$
 
 So $325 = (2+i)^2(2-i)^2(3+2i)(3-2i)$. The number $z$ must take half of the factors, and $\bar z$ gets their mirror images.
 
@@ -86,6 +87,8 @@ One more choice is a factor $1, i, -1$ or $-i$. This turns $z$ by a quarter turn
   The $24$ crossings of the squared paper on the circle with the radius $\sqrt{325}$. The three shades belong to the three choices at $5$.
 
 ::live nt-squares/ways
+
+These $24$ are all different. For the four factors $2 \pm i$, $3 \pm 2i$ are primes, and no one is another one times $1, i, -1$ or $-i$. So by the unique factorisation $z$ tells how often it contains each.
 
 *Why three choices and not $2^2 = 4$?* The two factors of $5^2$ are not two different things. If $z$ takes $2 + i$ once and $2 - i$ once, one cannot say "from which $5$". Only the numbers count.
 
@@ -103,9 +106,9 @@ Now look only at the *divisors* of $n$. Let $n = 5^2 \cdot 13$. How many divisor
 $5^2 \cdot 13$ has the $3 \cdot 2 = 6$ divisors $1, 5, 13, 25, 65, 325$, all of them $1$ modulo $4$. So $r = 4 \cdot 6$. For $21$ the divisors are $1, 21$ and $3, 7$. One gets $2 - 2 = 0$, and $21$ has no way.
 :::
 
-This is no accident. Give each odd number $d$ a sign: $\chi(d) = 1$ if $d \equiv 1$ and $\chi(d) = -1$ if $d \equiv 3$ modulo $4$, and let $\chi(d) = 0$ for even $d$. Then $\chi(de) = \chi(d)\chi(e)$. So the sum of the signs of all divisors falls into factors, one for each prime:
+This is no accident. Give each odd number $d$ a sign: $\chi(d) = 1$ if $d \equiv 1$ and $\chi(d) = -1$ if $d \equiv 3$ modulo $4$, and let $\chi(d) = 0$ for even $d$. Then $\chi(de) = \chi(d)\chi(e)$. So the sum of the signs of all divisors falls into factors, one for each prime. Number theorists say that it is *multiplicative*:
 
-$$\sum_{d \mid n} \chi(d) = \prod_p \bigl(1 + \chi(p) + \chi(p)^2 + \dots + \chi(p)^{a_p}\bigr) .$$
+$$\sum_{d \mid n} \chi(d) = \prod_p \bigl(1 + \chi(p) + \dots + \chi(p)^{a_p}\bigr) .$$
 
 For $p \equiv 1$ the bracket is $a_p + 1$. For $p = 2$ it is $1$. For $q \equiv 3$ it is $1 - 1 + 1 - \cdots$, and this is $1$ if $a_q$ is even and $0$ if it is odd. *These are the same factors as before.*
 
@@ -114,7 +117,7 @@ For $n \ge 1$ let $r(n)$ be the number of pairs $(x, y)$ of integers with $x^2 +
 $$r(n) = 4\bigl(d_1(n) - d_3(n)\bigr) .$$
 :::
 
-So the difference is never negative, and this is not clear from its definition. Carl Gustav Jacob Jacobi found the formula, and he proved it quite differently, [with products of infinitely many factors](/atom/nt.q-series.two-squares.proof).
+So the difference is never negative, and this is not clear from its definition. The formula is named after Carl Gustav Jacob Jacobi, who proved it quite differently, [with products of infinitely many factors](/atom/nt.q-series.two-squares.proof).
 
 :::recall guess
 This was your guess:

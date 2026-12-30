@@ -25,7 +25,7 @@ Can one get rid of the $130$? What would you try? Say also if you think that it 
 
 We first need something that lets us multiply sums of two squares. For all numbers $a, b, c, d$
 
-$$(a^2 + b^2)(c^2 + d^2) = (ac + bd)^2 + (ad - bc)^2 .$$
+$$\begin{aligned}(a^2 + b^2)(c^2 + d^2) &= (ac + bd)^2\\ &\quad + (ad - bc)^2 .\end{aligned}$$
 
 :::pause
 Check this. Then change the sign of $d$. Which two sums does one get for $65 = (2^2 + 1^2)(3^2 + 2^2)$?
@@ -36,12 +36,12 @@ With $-d$ for $d$ one gets $(ac - bd)^2 + (ad + bc)^2$. So $65 = 8^2 + 1^2$ from
 :::
 
 :::atom nt.squares.brahmagupta | A product of two such sums
-For $a, b, c, d, n$ in a commutative ring
-$$(a^2 + nb^2)(c^2 + nd^2) = (ac + nbd)^2 + n(ad - bc)^2 .$$
+For integers $a, b, c, d, n$, and in any commutative ring,
+$$\begin{aligned}(a^2 + nb^2)(c^2 + nd^2) &= (ac + nbd)^2\\ &\quad + n(ad - bc)^2 .\end{aligned}$$
 In particular a product of two sums of two squares of integers is a sum of two squares.
 :::
 
-Brahmagupta knew this in the seventh century. [One sees where it comes from](/atom/nt.squares.brahmagupta.proof-determinants), if one writes $a^2 + nb^2$ as the determinant of a matrix with the rows $a, -nb$ and $b, a$: determinants multiply.
+Brahmagupta knew this in the seventh century, and Leonardo of Pisa, called Fibonacci, used it in $1225$. It is named after both, the *Brahmagupta–Fibonacci identity*. [One sees where it comes from](/atom/nt.squares.brahmagupta.proof-determinants), if one writes $a^2 + nb^2$ as the determinant of a matrix with the rows $a, -nb$ and $b, a$: determinants multiply.
 
 ## Dividing by multiplying
 
@@ -58,11 +58,11 @@ So $130^2 \cdot 773 = (130 \cdot 22)^2 + (130 \cdot 17)^2$. Cancel $130^2$: $773
 With $11$ and $3$ the first number is $317 \cdot 11 + 3 = 3490$, and this is not divisible by $130$.
 :::
 
-So the prime *is* a sum of two squares. But we were lucky. For a hundred digits one would not find a sum for the multiple $m$ either, and one would not know which of them is the right one. What do $9$ and $7$ have that $11$ and $3$ have not?
+So $773 = 22^2 + 17^2$, and the prime *is* a sum of two squares. But we were lucky. For a hundred digits one would not find a sum for the multiple $m$ either, and one would not know which of them is the right one. What do $9$ and $7$ have that $11$ and $3$ have not?
 
-Look at the remainders modulo $130$. We have $317 \equiv 57$, and $7 \cdot 57 = 399 \equiv 9$. So the pair $(9, 7)$ is $7$ times the pair $(317, 1)$, modulo $130$. In general let $x^2 + y^2 = mp$ and $u \equiv tx$, $v \equiv ty$ modulo $m$. Then
+Look at the remainders modulo $130$. We write $r \equiv s$ if $r$ and $s$ leave the same remainder. We have $317 \equiv 57$, and $7 \cdot 57 = 399 \equiv 9$. So the pair $(9, 7)$ is $7$ times the pair $(317, 1)$, modulo $130$. In general let $x^2 + y^2 = mp$ and $u \equiv tx$, $v \equiv ty$ modulo $m$. Then
 
-$$xu + yv \equiv t(x^2 + y^2) \equiv 0, \qquad xv - yu \equiv t(xy - yx) = 0 .$$
+$$\begin{aligned}xu + yv &\equiv t(x^2 + y^2) \equiv 0,\\ xv - yu &\equiv t(xy - yx) = 0 .\end{aligned}$$
 
 *So both numbers can be divided by $m$.* And nobody has to search for such a pair. One may take $t = 1$: the remainders of $x$ and $y$ themselves.
 
@@ -93,7 +93,7 @@ $$u^2 + v^2 \le \frac{m^2}4 + \frac{m^2}4 = m \cdot \frac m2 .$$
 This sum is $m'$ times $m$, so *$m' \le \frac m2$*. In each step the multiple becomes at most half as large. For a prime with a hundred digits a few hundred steps are enough.
 
 [^stairs]: ![stairs]
-  The way down for $773$. Each step is at most half as high as the one before.
+  The way down for $773$. Each multiple is at most half of the one before. The lengths are drawn on a logarithmic scale: a halving always takes away the same piece.
 
 :::recall guess
 This was your idea:
@@ -113,7 +113,7 @@ Let $x^2 + y^2 = mp$ with $1 < m < p$. Show that $m$ does not divide both $x$ an
 If it did, $m^2$ would divide $x^2 + y^2 = mp$, and so $m$ would divide $p$. A prime has only the divisors $1$ and $p$. As $1 < m < p$, this cannot be. For $m = p$ it could: $p^2 + 0^2 = p \cdot p$.
 :::
 
-So the first multiple has to be smaller than $p$. This is easily arranged. Let $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $m < p$.
+So $m$ never divides both numbers, as long as it is smaller than $p$. *The first multiple has to be smaller than $p$.* This is easily arranged. Let $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $m < p$.
 
 :::atom ring.gauss.fermat | Fermat's theorem on two squares
 An odd prime $p$ is a sum of two squares of integers exactly if $p \equiv 1 \pmod 4$.
@@ -124,6 +124,14 @@ One direction [is seen modulo $4$](/read/dev.nt.division.linear-congruence.what-
 [^found]: If $c$ is not a square modulo $p$, then $c^{(p-1)/2} \equiv -1$. So the square of $c^{(p-1)/4}$ is $-1$. One tries $c = 2, 3, 5, \dots$, and about every second number will do. A high power is calculated by squaring again and again, so this is quick for large primes too.
 
 Pierre de Fermat stated the theorem in $1640$, and wrote later that he had proved it by a descent. Leonhard Euler published the first complete proof about a hundred years later, also with a descent.
+
+### A shortcut
+
+Euclid's algorithm knows a still shorter way. Divide $773$ by $317$, then $317$ by the remainder, and so on. The remainders are
+
+$$139,\ 39,\ 22,\ 17,\ 5,\ 2,\ 1 .$$
+
+Stop at the first one whose square is less than $773$. This is $22$, and the next one is $17$. *These are the two squares.* [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it.
 
 ::drills start
 
@@ -139,7 +147,7 @@ Modulo $2$ the remainders of $1$ and $1$ are $1$ and $1$ again. Their sum is $1 
 It has to fail, because $3$ is not of the form $x^2 + 5y^2$: for $y = 0$ one gets squares, and for $y \ne 0$ at least $5$.
 :::
 
-With $5y^2$ the estimate becomes $\frac{m^2}4 + 5 \cdot \frac{m^2}4$, and this is more than $m^2$. So the rule for products is not the whole secret. *One also needs that the squares of two halves together are less than one.*
+With $5y^2$ the estimate becomes $\frac{m^2}4 + 5 \cdot \frac{m^2}4$, and this is more than $m^2$. So the rule for products is not the whole secret. *The estimate worked, because the squares of two halves together are less than one.* For $x^2 + 5y^2$ they are more.
 
 :::atom nt.squares.false-root-gives-form | Is a square root always enough?
 If $-n$ is a square modulo an odd prime $p$ that does not divide $n$, then $p = x^2 + ny^2$ with integers $x, y$.
@@ -147,7 +155,7 @@ If $-n$ is a square modulo an odd prime $p$ that does not divide $n$, then $p = 
 
 This is false, and $n = 5$ with $p = 3$ shows it: $1^2 \equiv -5$ modulo $3$.
 
-There are [at least six proofs](/atom/ring.gauss.fermat.comparison) of Fermat's theorem. [One finds a small pair by pigeonholes and then explains the primes by the numbers $x + yi$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). The descent has two advantages: it shows how one finds the two squares, and it can be carried over to four squares.
+There are [at least six proofs](/atom/ring.gauss.fermat.comparison) of Fermat's theorem. [One finds a small pair by pigeonholes and then explains the primes by the numbers $x + yi$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). The descent has two advantages: it shows how one finds the two squares, and it can be carried over to four squares. Its old name is *infinite descent*, because it shows that otherwise one could go down for ever.
 
 :::write descent proof | The whole descent
 Let $p$ be an odd prime, and let some multiple $mp$ with $1 \le m < p$ be a sum of two squares. Prove that $p$ is a sum of two squares.
@@ -171,6 +179,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The smallest remainders make the multiple at most half as large.
 - The first multiple must be smaller than $p$. Then the descent cannot stop before $1$.
 - For $x^2 + 5y^2$ the same step can lead up.
+- Euclid's algorithm, stopped in the middle, finds the two squares at once.
 :::
 
 *What comes next?* The rule for products carries the theorem from primes to other numbers. [Which numbers does one reach, and which prime spoils everything?](/read/dev.nt.squares.which.three-comes-twice)

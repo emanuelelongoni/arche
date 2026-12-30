@@ -72,7 +72,7 @@ Let $x$ be a point with $x \cdot x = n$, whose coordinates are fractions with th
 
 $$s^2|x - y|^2 + 2s\, y \cdot (x - y) + (y \cdot y - n) = 0 .$$
 
-The solution $s = 1$ gives $x$. So the other one is $s' = \dfrac{y \cdot y - n}{|x - y|^2}$.
+The solution $s = 1$ gives $x$. So the other one is $s' = \dfrac{y \cdot y - n}{|x - y|^2}$. (If the line only touches the sphere, it is $1$ again.)
 
 :::pause
 Let $t' = t|x - y|^2$. Show that $t'$ is an integer. Then write the second point with the denominator $t'$.
@@ -82,7 +82,7 @@ $$y + s'(x - y) = y + \frac{(y \cdot y - n)(tx - ty)}{t'} .$$
 The numerator has integer coordinates.
 :::
 
-*So the new denominator is the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
+*So one can take as new denominator the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
 
 :::atom nt.counting-squares.fractions-to-integers | From fractions to integers
 Let $k \in \{1, 2, 3\}$. If an integer is a sum of $k$ squares of fractions, it is a sum of $k$ squares of integers.
@@ -106,7 +106,7 @@ The estimate failed, and not the line. If all four coordinates are halves of odd
 
 ## Three parts make a theorem
 
-Now we have to find three *fractions*. For this there is a strong tool: [an equation of this kind has a solution in fractions, if it has one modulo all powers of primes and among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
+Now we have to find three *fractions*. For this there is a strong tool: the theorem of Hasse and Minkowski. [An equation of this kind has a solution in fractions, if it fails neither at a prime nor among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
 
 :::pause
 Put the parts together. And why do the numbers $4^a(8b + 7)$ fail even with fractions?
@@ -151,7 +151,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Three squares are never $7$ modulo $8$. If their sum is divisible by $4$, all three numbers are even.
 - A line through a fractional point of the sphere and an integer point meets the sphere again in a fractional point.
-- The new denominator is the old one times the square of the distance. In dimensions up to $3$ the nearest integer point is closer than $1$.
+- As new denominator one can take the old one times the square of the distance. In dimensions up to $3$ the nearest integer point is closer than $1$.
 - So for two and three squares it is enough to find fractions.
 - Exactly the numbers $4^a(8b + 7)$ need a fourth square.
 :::

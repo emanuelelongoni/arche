@@ -26,6 +26,7 @@ export default function Line() {
   const xy = ({ x, y, t }: Point) => [(x / t) * u, (-y / t) * u];
   const same = to && now.t === 1 && now.x === to[0] && now.y === to[1];
   const hit = to && !same ? along(now, to, n) : null;
+  const touches = hit && hit.to.x === now.x && hit.to.y === now.y && hit.to.t === now.t;
   const p = xy(now);
   const q = hit && xy(hit.to);
   const gap = to && (now.x / now.t - to[0]) ** 2 + (now.y / now.t - to[1]) ** 2;
@@ -56,13 +57,13 @@ export default function Line() {
           </p>
           <p aria-live="polite">
             {same && "You stand on this crossing. Choose another one."}
-            {hit && `The square of the distance to (${to!.join(", ").replaceAll("-", "−")}) is ${gap!.toFixed(3)}. The new denominator divides ${hit.next}. The second point is ${say(hit.to)}.`}
+            {hit && `The square of the distance to (${to!.join(", ").replaceAll("-", "−")}) is ${gap!.toFixed(3)}. ${touches ? "This line only touches the circle, and there is no second point. Choose another crossing." : `The new denominator divides ${hit.next}. The second point is ${say(hit.to)}.`}`}
           </p>
           <p>
             Lines so far: {path.length - 1}
           </p>
           <div className="choose">
-            <button type="button" disabled={!hit || hit.to.t > 1e5} onClick={() => hit && (setPath([...path, hit.to]), setTo(null))}>
+            <button type="button" disabled={!hit || touches || hit.to.t > 1e5} onClick={() => hit && (setPath([...path, hit.to]), setTo(null))}>
               Go there
             </button>
             <button type="button" onClick={() => begin(c)}>

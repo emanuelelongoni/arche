@@ -30,7 +30,7 @@ jk = -kj &= i, & ki = -ik &= j .\end{aligned}$$
 The multiplication is associative. With $\bar q = a - bi - cj - dk$ and $|q|^2 = a^2 + b^2 + c^2 + d^2$ one has $q\bar q = \bar qq = |q|^2$, $\overline{pq} = \bar q\,\bar p$ and $|pq| = |p||q|$. For $q \ne 0$ the inverse is $\frac{\bar q}{|q|^2}$.
 :::
 
-Let $\Lambda$ be the set of quaternions with *integer* $a, b, c, d$. We write $N(q) = q\bar q$ for the sum of the four squares. Since lengths multiply, $N(pq) = N(p)N(q)$. This is [the rule for products of sums of four squares](/read/dev.nt.squares.four.the-bad-case).
+Let $\Lambda$ be the set of quaternions with *integer* $a, b, c, d$, the *Lipschitz integers*. We write $N(q) = q\bar q$ for the sum of the four squares. Since lengths multiply, $N(pq) = N(p)N(q)$. This is [the rule for products of sums of four squares](/read/dev.nt.squares.four.the-bad-case).
 
 :::pause
 Suppose that we could write an odd prime as $p = \gamma\delta$ in $\Lambda$, and that neither factor has the norm $1$. What follows?
@@ -64,7 +64,7 @@ In the ring $\Lambda$ of quaternions with integer coordinates the elements whose
 
 ## The middles as new numbers
 
-If the middle is far from all corners, do not avoid it. *Admit it.* Let $\mathcal H$ be the set of all quaternions whose four coordinates are all integers or all halves of odd numbers. The new numbers contain $h = \frac12(1 + i + j + k)$, and all others are $h$ plus an element of $\Lambda$.
+If the middle is far from all corners, do not avoid it. *Admit it.* Let $\mathcal H$ be the set of all quaternions whose four coordinates are all integers or all halves of odd numbers. These are the *Hurwitz quaternions*. The new numbers contain $h = \frac12(1 + i + j + k)$, and all others are $h$ plus an element of $\Lambda$.
 
 :::pause
 Calculate $h^2$. Why is it important that a product of two elements of $\mathcal H$ lies in $\mathcal H$ again? Check it for $ih$ and $hi$.
@@ -125,7 +125,7 @@ Here $2\bar\varepsilon$ has integer coordinates. So $\delta\bar\varepsilon$ lies
 For every integer $n \ge 0$ there are integers with $n = x_1^2 + x_2^2 + x_3^2 + x_4^2$.
 :::
 
-For odd primes we have just seen it, $2 = 1 + 1$, and products follow with $N(pq) = N(p)N(q)$. The idea with the halves is due to Adolf Hurwitz, $1896$.
+For odd primes we have just seen it, $2 = 1 + 1$, the numbers $0$ and $1$ are squares, and products follow with $N(pq) = N(p)N(q)$. The idea with the halves is due to Adolf Hurwitz, $1896$.
 
 :::recall guess
 This was your thought:
@@ -143,7 +143,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - One divides with remainder by going to the nearest grid point. It has to be closer than $1$.
 - In four dimensions the middle of a cell is at distance $1$ exactly. So for integer coordinates there is a left ideal without a single generator.
 - Admit the middles as new numbers. Then the division works.
-- An odd prime $p$ divides $1 + a^2 + b^2$, but not $1 + ai + bj$. So it falls apart, $p = \delta'\bar{\delta'}$ with some $\delta'$.
+- For each odd prime $p$ there are integers $a, b$ such that $p$ divides $1 + a^2 + b^2$. It does not divide $1 + ai + bj$. So it falls apart, $p = \delta\bar\delta$.
 - A unit with halves turns halves into integers.
 :::
 

@@ -22,7 +22,7 @@ techniques:
     says: 'If a multiple of a prime has a property that you want for the prime, multiply by the smallest remainders and cancel.'
   - name: Find a small solution of a congruence
     atom: nt.squares.thue
-    says: 'For $x\equiv ay$ modulo $n$ there is always a solution with $x^2,y^2\le n$. Then an expression in $x$ and $y$ that is divisible by $n$ can be only a few multiples.'
+    says: 'For $x\equiv ay$ modulo $n$ there is always a solution with $x^2,y^2\le n$ in which not both numbers are $0$. Then an expression in $x$ and $y$ that is divisible by $n$ can be only a few multiples.'
   - name: Show that a number is odd
     atom: ring.gauss.fermat.proof-three-involutions
     says: 'If a finite set has an odd number of elements, every map of the set that is its own inverse fixes something. Use it when you want to know that something exists, and need not know where.'
@@ -59,7 +59,7 @@ neighbours:
       - atom: nt.squares.four-squares
         name: Four squares
         how: only alike
-        says: 'Every prime is a sum of four squares. The descent is the same, with a longer rule for products.'
+        says: 'Every prime is a sum of four squares. The descent is nearly the same, with a longer rule for products and one bad case to exclude.'
   confused:
     items:
       - name: Every number with the remainder $1$
@@ -100,7 +100,7 @@ Let $p$ be a prime with the remainder $1$ modulo $4$. Then there is an integer $
 
 ::proofs two-squares-four
 
-What does each of them know? The first one knows *why*: the theorem is about factoring, and so it goes on to all numbers. The second one knows *how*: it finds the squares for a prime with a hundred digits, as soon as $a$ is known. The third is the shortest, and with areas in place of pairs it leads to the geometry of grids. The fourth needs least, not even the number $a$. In exchange it says nothing about where the squares are.
+What does each of them know? The first one knows *why*: the theorem is about factoring, and so it goes on to all numbers. The second one knows *how*: it finds the squares for a prime with a hundred digits, as soon as $a$ is known. [Euclid's algorithm](/treatise/squares) does it even faster. The third is the shortest once $a$ is known, and with areas in place of pairs it leads to the geometry of grids. The fourth needs least, not even the number $a$. In exchange it says nothing about where the squares are.
 
 There are [two more](/atom/ring.gauss.fermat.comparison). One is a relative of the third, the other a relative of the fourth.
 

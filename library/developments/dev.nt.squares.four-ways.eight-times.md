@@ -54,7 +54,7 @@ $$r_4(2u) = 3\, r_4(u) .$$
 [^pairs]: ![pairs]
   Four places can be joined in two pairs in three ways. The doubling uses the first one only.
 
-For $4u$ the entries are all odd or all even. Then the pairs are always in order, and $r_4(4u) = r_4(2u)$. But one can count $4u$ in another way too.
+For $4u$ the entries are all odd or all even. Then the two entries of each pair always have the same parity, and $r_4(4u) = r_4(2u)$. But one can count $4u$ in another way too.
 
 :::pause
 Let $N(u)$ be the number of quadruples of *positive odd* numbers with the sum of squares $4u$. How many quadruples for $4u$ are all even? How many are all odd? What does one get for $r_4(u)$?
@@ -64,7 +64,7 @@ $$r_4(4u) = r_4(u) + 16N(u) .$$
 On the other hand $r_4(4u) = r_4(2u) = 3r_4(u)$. So $2r_4(u) = 16N(u)$, that is, $r_4(u) = 8N(u)$.
 :::
 
-*This explains the $8$.* And now everything depends on one question: what is $N(u)$?
+So $r_4(u) = 8N(u)$, where $N(u)$ counts the quadruples of positive odd numbers for $4u$. *This explains the $8$.* And now everything depends on one question: what is $N(u)$?
 
 ## A table
 
@@ -80,6 +80,7 @@ Check $N(9) = 13$. What do you see in the table?
 The sum is $36$. With squares $1, 9, 25$ one has $9 + 9 + 9 + 9$ in one order and $25 + 9 + 1 + 1$ in $12$ orders. This is $13 = 1 + 3 + 9$. The table shows the sums of the divisors.
 :::
 
+Is this always so? This is the heart of the whole matter, and the next two sections prove it.
 :::atom nt.counting-squares.four-odd | Four odd squares
 Let $u \ge 1$ be odd. The number of quadruples of positive odd integers with $a^2 + b^2 + c^2 + d^2 = 4u$ is the sum $\sigma(u)$ of the positive divisors of $u$.
 :::
@@ -88,13 +89,13 @@ Let $u \ge 1$ be odd. The number of quadruples of positive odd integers with $a^
 
 ## From four squares to two products
 
-We split the four squares into two and two: $a^2 + b^2 = 2m$ and $c^2 + d^2 = 2m'$. Here $m$ and $m'$ are odd, since odd squares are $1$ modulo $4$, and $m + m' = 2u$.
+The number of all $(x, d, y, e)$ with $xd + ye = 2u$ will play the main part. Here is how it comes in. We split the four squares into two and two: $a^2 + b^2 = 2m$ and $c^2 + d^2 = 2m'$. Here $m$ and $m'$ are odd, since odd squares are $1$ modulo $4$, and $m + m' = 2u$.
 
 [For two squares we know the number of ways](/read/dev.nt.squares.ways.twenty-four-points). $2m$ has $4\sum \chi(d)$ ways, where $d$ runs through the divisors of $2m$. Here $\chi(d)$ is $1$ for $d \equiv 1$ modulo $4$, $-1$ for $d \equiv 3$ and $0$ for even $d$. In each of them $a$ and $b$ are odd, so none is $0$, and a quarter of the ways has two positive entries. So their number is $\sum_{d \mid m} \chi(d)$. We write $m = xd$ and $m' = ye$. Then
 
 $$N(u) = \sum \chi(d)\chi(e)$$
 
-over all $(x, d, y, e)$ of positive odd numbers with $xd + ye = 2u$.
+over all $(x, d, y, e)$ of positive odd numbers with $xd + ye = 2u$. For $u = 1$ there is only $1 \cdot 1 + 1 \cdot 1 = 2$, with the sign $+$, and $N(1) = 1$.
 
 :::pause
 Do this for $u = 3$: find all solutions of $xd + ye = 6$ in positive odd numbers, and add up the signs $\chi(d)\chi(e)$.
@@ -117,16 +118,16 @@ So all other solutions must cancel. Can one see this?
 By symmetry it is enough to look at $d > e$. If $d$ and $e$ are odd, then $\chi(d)\chi(e) = 1$ exactly if $d - e$ is divisible by $4$. So the sign depends only on $k = \frac{d - e}2$: it is $+$ for even $k$ and $-$ for odd $k$. With this name
 
 $$\begin{aligned}2u = xd + ye &= x(d - e) + (x + y)e\\
-&= 2kx + 2le, \quad\text{where } l = \frac{x + y}2 .\end{aligned}$$
+&= 2kx + 2le .\end{aligned}$$
 
-So we have a new equation,
+Here $l = \frac{x + y}2$. So we have a new equation,
 
 $$kx + le = u .$$
 
 Here $k, l \ge 1$, the numbers $x, e$ are odd and positive, and $y = 2l - x$ has to be positive. So the condition is $x < 2l$. And since $u$ is odd, *exactly one of $k$ and $l$ is even*.
 
 :::pause
-Now you see how one could change the sign. What would you do? Try it with the two solutions for $u = 3$: $(k, l, x, e) = (1, 2, 1, 1)$ and $(2, 1, 1, 1)$. Then with $(2, 1, 1, 5)$ for $u = 7$.
+The sign depends on whether $k$ is even, and if $k$ is even, $l$ is odd. How could one change the sign? Try it with the two solutions for $u = 3$: $(k, l, x, e) = (1, 2, 1, 1)$ and $(2, 1, 1, 1)$. Then with $(2, 1, 1, 5)$ for $u = 7$.
 +++
 Exchange $k$ with $l$, and $x$ with $e$. The equation stays the same, and the sign changes. For $u = 3$ the two solutions are partners.
 
@@ -135,7 +136,7 @@ $(2, 1, 1, 5)$ becomes $(1, 2, 5, 1)$. The equation holds. But the condition $x 
 
 So simple exchange does not work. We need $e < 2k$ before we exchange. If $e$ is too large, *divide it by $2k$ and keep the remainder*: $e = 2kt + e'$ with $0 < e' < 2k$. The remainder is odd, like $e$, so it is not $0$. The part taken away must go somewhere:
 
-$$kx + le = kx + l(2kt + e') = k(x + 2lt) + le' .$$
+$$\begin{aligned}kx + le &= kx + l(2kt + e')\\ &= k(x + 2lt) + le' .\end{aligned}$$
 
 *The other side takes it.* Now exchange. The partner of $(k, l, x, e)$ is
 
@@ -153,7 +154,7 @@ In general one divides $x + 2lt$ by $2l$. Since $0 < x < 2l$, the quotient is $t
 
 ::live nt-squares/partners
 
-The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. In the same way for $d < e$. *What is left are the solutions with $d = e$, and these count the divisors.*
+The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. Such a pairing is called a *sign-reversing involution*. In the same way for $d < e$. *What is left are the solutions with $d = e$, and these count the divisors.*
 
 [^seven]: ![seven]
   The ten solutions $(k, l, x, e)$ with $d > e$ for $u = 7$. Above those with the sign $+$, below those with $-$.
@@ -207,7 +208,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 (b) Equality holds exactly if there are no other divisors, that is, if $n$ is an odd prime. *So counting quadruples can tell whether an odd number is prime.*
 :::
 
-:::write partners-nine proof | Three hands
+:::write partners-nine proof | Two partners
 Let $u = 9$. Find the partner of $(k, l, x, e) = (2, 1, 1, 7)$ and of $(4, 1, 1, 5)$. For which of the two does one need a division?
 +++
 $(2, 1, 1, 7)$: $7 = 4 \cdot 1 + 3$, so $t = 1$ and $e' = 3$. The partner is $(1, 2, 3, 1 + 2) = (1, 2, 3, 3)$, and $3 + 6 = 9$. Here a division was needed.

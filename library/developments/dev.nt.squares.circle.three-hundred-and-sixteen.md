@@ -37,7 +37,7 @@ and this is the first calculation.
 
 So it is no accident. For each $N$
 
-$$\sum_{n=1}^N r(n) = 4\left(\left\lfloor\tfrac N1\right\rfloor - \left\lfloor\tfrac N3\right\rfloor + \left\lfloor\tfrac N5\right\rfloor - \left\lfloor\tfrac N7\right\rfloor + \cdots\right) .$$
+$$\sum_{n=1}^N r(n) = 4\left(\left\lfloor\tfrac N1\right\rfloor - \left\lfloor\tfrac N3\right\rfloor + \left\lfloor\tfrac N5\right\rfloor - \cdots\right) .$$
 
 *Do not go through the numbers and ask for their divisors. Go through the divisors and ask for their multiples.* This change of order is used again and again in number theory.
 
@@ -48,7 +48,7 @@ Around each crossing of the disc with the radius $R$ draw a square with the side
 :::pause
 A point of such a square is at most $\frac{\sqrt2}2$ away from its crossing. Between which two discs does the figure of the squares lie? What follows for its area?
 +++
-The figure lies inside the disc with the radius $R + \frac{\sqrt2}2$. And it covers the disc with the radius $R - \frac{\sqrt2}2$: a point of this disc lies in the square of some crossing, and this crossing is at most $R$ away from the centre. So the number lies between $\pi\left(R - \frac{\sqrt2}2\right)^2$ and $\pi\left(R + \frac{\sqrt2}2\right)^2$.
+The figure lies inside the disc with the radius $R + \frac{\sqrt2}2$. And it covers the disc with the radius $R - \frac{\sqrt2}2$: a point of this disc lies in the square of some crossing, and this crossing is at most $R$ away from the centre. So for $R \ge \frac{\sqrt2}2$ the number lies between $\pi\left(R - \frac{\sqrt2}2\right)^2$ and $\pi\left(R + \frac{\sqrt2}2\right)^2$.
 :::
 
 :::atom geo.lattice.gauss-circle | Crossings in a disc
@@ -56,7 +56,7 @@ For $r \ge 0$ let $N(r)$ be the number of points $(x, y)$ with integer coordinat
 $$|N(r) - \pi r^2| \le \sqrt2\,\pi r + \frac\pi2 .$$
 :::
 
-This goes back to Carl Friedrich Gauss. The error grows [like the length of the edge][^disc], and the area like its square. So $N(R)$ divided by $R^2$ goes to $\pi$.
+This goes back to Carl Friedrich Gauss. The error is at most of the size of [the edge][^disc], and the area grows like its square. So $N(R)$ divided by $R^2$ goes to $\pi$. In truth the error is much smaller than the edge. How small it really is, is a famous open question, the *Gauss circle problem*.
 
 [^disc]: ![disc]
   Unit squares around the crossings of a disc. Only at the edge does the figure differ from the disc.
@@ -79,10 +79,11 @@ There are $1250$ odd numbers up to $2500$. The sizes of the errors add up to $52
 
 The size of each error is not enough. But the terms have *signs*, and they become smaller and smaller. For such a sum there is a simple rule: *if the signs change in turn and the sizes do not grow, the whole sum is not larger than its first term.* For
 
-$$\begin{aligned}c_1 - c_2 + c_3 - c_4 + \cdots &= c_1 - (c_2 - c_3) - (c_4 - c_5) - \cdots\\
+$$\begin{aligned}&c_1 - c_2 + c_3 - c_4 + \cdots\\
+&= c_1 - (c_2 - c_3) - (c_4 - c_5) - \cdots\\
 &= (c_1 - c_2) + (c_3 - c_4) + \cdots\end{aligned}$$
 
-is at most $c_1$ and at least $0$. This holds for the rounded numbers as well, since they do not grow either.
+is at most $c_1$ and at least $0$. For finitely many terms this is clear from the brackets. If the sizes go to $0$, the sums of the first terms come together to one value, because from any place on all that follows is at most as large as the next term. So $L$ has a value. The rule holds for the rounded numbers as well, since they do not grow either, and from some place on they are $0$.
 
 :::pause
 Cut the sum at $d = \sqrt N$. How many terms stand before the cut? How large is the first term behind it?
@@ -92,13 +93,15 @@ Before the cut there are at most $\frac{\sqrt N + 1}2$ odd numbers. Behind it $d
 
 So before the cut we make at most $\frac{\sqrt N + 1}2$ errors, each less than $1$. Behind the cut we need not compare term by term. The rest of the rounded sum is at most $\sqrt N$ in size, and the rest of $N \cdot L$ too. Together
 
-$$\Bigl|\left\lfloor\tfrac N1\right\rfloor - \left\lfloor\tfrac N3\right\rfloor + \cdots - N L\Bigr| \le \frac{\sqrt N + 1}2 + \sqrt N + \sqrt N \le 3\sqrt N .$$
+$$\begin{aligned}&\Bigl|\left\lfloor\tfrac N1\right\rfloor - \left\lfloor\tfrac N3\right\rfloor + \cdots - N L\Bigr|\\
+&\quad\le \frac{\sqrt N + 1}2 + \sqrt N + \sqrt N \le 3\sqrt N .\end{aligned}$$
 
 *Few large terms in front, a long alternating rest behind.* One cuts where both are equally harmless.
 
 :::atom nt.counting-squares.pi-from-counting | Odd numbers and the area of a disc
 Let $r(n)$ be the number of pairs $(x, y)$ of integers with $x^2 + y^2 = n$, and $L = 1 - \frac13 + \frac15 - \frac17 + \cdots$ Then for every integer $N \ge 1$
-$$\Bigl|\sum_{n=1}^N \frac{r(n)}4 - N L\Bigr| \le 3\sqrt N, \qquad\text{and}\qquad L = \frac\pi4 .$$
+$$\Bigl|\sum_{n=1}^N \frac{r(n)}4 - N L\Bigr| \le 3\sqrt N,$$
+and $L = \frac\pi4$.
 :::
 
 :::pause

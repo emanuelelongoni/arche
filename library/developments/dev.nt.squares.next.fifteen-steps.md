@@ -92,7 +92,7 @@ $$n \le x^2 + y^2 < n + 2\sqrt2\,\sqrt[4]n + 1 .$$
 This was your guess:
 :::
 
-For the number $1853867$ this promises a sum of two squares that is less than $106$ larger. Together with the first step the length is at most $106$. In fact it was $48$. *So a thousand can be promised, and near two million almost a hundred.* The fourth root grows very slowly: for a number with a hundred digits one never has to go further than about $3 \cdot 10^{25}$. This is a large number, but it has $26$ digits and not a hundred.
+For the number $1853867$ this promises a sum of two squares that is less than $106$ larger. Together with the first step the length is at most $106$. In fact it was $48$. *So a thousand can be promised. A hundred cannot, at least not by this theorem*, which gives about $107$ near two million. The fourth root grows very slowly: for a number with a hundred digits one never has to go further than about $3 \cdot 10^{25}$. This is a large number, but it has $26$ digits and not a hundred.
 
 [^ring]: ![ring]
   Between the circles with the radii $\sqrt{1493}$ and $\sqrt{1508}$ there is not one crossing of the squared paper. The picture shows a part of the ring. The dark crossing $(32, 22)$ lies on the outer circle.
@@ -123,9 +123,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write both-sides proof | Lonely numbers
 Show that for each $k \ge 1$ there is a sum of two squares $s$ such that none of the $k$ numbers after $s$ and none of the $k$ numbers before $s$ is a sum of two squares.
 +++ hint
-Choose $s$ as a square, and use $2k$ different primes. Which remainders of $x$ have to be prescribed, so that $x^2 + i$ is divisible by $q$ exactly once? This needs a prime $q$ modulo which $-i$ is a square.
+Use $2k$ different primes that are $3$ modulo $4$, one for each neighbour. Why can $s$ not be a square? Which other numbers are surely sums of two squares?
 +++ another hint
-It is easier to look for $s$ among the numbers $s = N + r$, where $N$ is a multiple of all the squares $q^2$. Which $s$ do you know that are surely sums of two squares and leave a prescribed remainder modulo $M$? A theorem of Dirichlet gives primes in each class that is coprime to $M$.
+Let $s$ be a prime. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo $M$, if this remainder and $M$ have no common factor.
 +++
 Choose $2k$ different primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them $3$ modulo $4$ and larger than $k$. By the Chinese remainder theorem there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
 

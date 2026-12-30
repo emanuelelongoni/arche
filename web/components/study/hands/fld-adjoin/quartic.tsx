@@ -54,6 +54,7 @@ export default function Quartic() {
               {term(f.v, "") || " + 0"})
             </p>
           ))}
+          <p>These are all factorisations into two real factors X<sup>2</sup> + …, up to the order. Numbers with decimals are rounded.</p>
           <p>
             {trap
               ? "Two opposite roots have the sum 0, which is real. But their product is not real, so they give no real factor. The sum alone does not decide."

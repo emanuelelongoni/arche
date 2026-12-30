@@ -8,7 +8,7 @@ import { dec } from "../numbers";
 const X = (x: number) => 230 + 100 * x;
 const Y = (y: number) => 230 - 100 * y;
 
-/** The factors for which the right multiple 1/(m − 4) lies on the scale. */
+/** Factors for which the right multiple 1/(m − 4) lies on the scale, and 4, for which there is none. */
 const FACTORS = [2, 3, 3.2, 3.5, 4, 4.5, 4.8, 5, 6];
 
 /** A parabola and its image under (2x, my + x²). If they agree, y + cx² is a coordinate in which the step is linear. */
@@ -34,7 +34,7 @@ export default function Absorb() {
         <Said tall="14em">
           <p className="big">{same ? "The curve goes to itself." : "The curve goes to another curve."}</p>
           <p>
-            Green is the curve on which <i>v</i> is 0, and the other colour shows where the step carries it. In a coordinate in which the step is linear, 0 has to stay 0.
+            Green is the curve on which <i>v</i> is 0, and the other colour shows where the step carries it. If the step is to multiply <i>v</i> by {dec(M, 1)} and do nothing else, 0 has to stay 0.
           </p>
           <p>
             One step makes of <i>v</i> the number {dec(M, 1)}<i>v</i>
@@ -43,11 +43,11 @@ export default function Absorb() {
             ) : (
               <span style={{ whiteSpace: "nowrap" }}>
                 {" "}
-                {4 * C + 1 - M * C < 0 ? "−" : "+"} {dec(Math.abs(4 * C + 1 - M * C))} <i>x</i>².
+                {4 * C + 1 - M * C < 0 ? "−" : "+"} {dec(Math.abs(4 * C + 1 - M * C), 3)} <i>x</i>².
               </span>
             )}
           </p>
-          <p>{M === 4 ? "With the factor 4 no multiple helps. The term keeps step." : same ? "Now move the factor nearer to 4. How large must the multiple be there?" : "Look for the multiple with which the two agree."}</p>
+          <p>{M === 4 ? "With the factor 4 no multiple helps. The term keeps step." : same && Math.abs(C) === 2 ? "This is the greatest multiple on the scale. Now take the factor 4 itself. Can any multiple work?" : same ? "Now move the factor nearer to 4. How large must the multiple be there?" : "Look for the multiple with which the two agree."}</p>
         </Said>
       </div>
     </>

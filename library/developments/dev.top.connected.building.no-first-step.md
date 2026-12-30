@@ -97,7 +97,7 @@ The heights $1$ and $-1$ are no longer reached near the wall. The waves become l
 
 :::note
 ![damped]
-*Waves that die out.* The curve $y = x \sin \frac1x$ comes to rest at $(0, 0)$, and one can walk along it from its end.
+*Waves that die out.* The curve $y = x \sin \frac1x$ comes to rest at $(0, 0)$, and one can walk along it from there. Next to this point infinitely many waves follow that are too small to be drawn.
 :::
 
 The proof does not need the sine. Remember its skeleton: go to the last moment before the trouble, use continuity to get a short time in which little may happen, and show that too much has to happen.
@@ -112,16 +112,16 @@ Colours spread over touched points. They also spread through common points.
 Let some connected parts of a space all contain the point $p$. Then their union is connected.
 :::
 
-In a painting of the union each part has the colour of $p$, and so there is only one colour. The parts may be as many as one likes, finitely many or not. It is even enough that they hang together in a chain, each one with a common point with the next.
+In a painting of the union each part has the colour of $p$, and so there is only one colour. There may be as many parts as one likes, finitely many or not, but at least one. The point $p$ need not be common to all of them. It is enough that one can get from any part to any other by a finite chain of parts, each of which has a common point with the next, for the colour passes along the chain.
 
 :::note
-*In a group.* The union of two subgroups is in general not a subgroup, although they share an element, the neutral one. Closed under a rule is one thing, and in one piece is another.
+*In a group.* The union of two subgroups is in general not a subgroup, although they share an element, the neutral one. The even integers and the multiples of $3$ both contain $0$, but their union contains $2$ and $3$ and not $2 + 3$. Closed under a rule is one thing, and in one piece is another.
 :::
 
-And if two spaces are in one piece, [so is their product][^slices]. Take two points $(x, y)$ and $(x', y')$ of $X \times Y$. Go first along the row of $y$, from $(x, y)$ to $(x', y)$. The row is a copy of $X$, so it has only one colour. Then go along the column of $x'$, a copy of $Y$, to $(x', y')$. So the two points have the same colour. One does not have to walk for this. A row need not contain a path.
+And if two spaces are in one piece, [so is their product][^slices]. Take two points $(x, y)$ and $(x', y')$ of $X \times Y$. In a painting without borders the row of $y$ has only one colour, since it is a copy of $X$. So $(x, y)$ and $(x', y)$ have the same colour. The column of $x'$ is a copy of $Y$ and has only one colour too. So $(x', y')$ shares the colour of $(x', y)$. Nobody has walked here. The row need not contain a path between the two points.
 
 [^slices]: ![slices]
-  A row and a column have a common point. Together they lead from any point to any other.
+  The row of the first point and the column of the second have a common point. So the two points have the same colour.
 
 :::atom top.connected.building | Products
 If $X$ and $Y$ are connected, then so is $X \times Y$.
@@ -166,9 +166,9 @@ The two branches of $G$ are connected. What does a single point of the wall do f
 +++
 (a) If $S$ is empty, $x$ is a continuous function on $X_S$ with positive and negative values and without the value $0$. So $X_S$ is not connected.
 
-If $S$ is not empty, $X_S$ is connected. The right branch is an image of the interval $x > 0$, so it is connected, and it touches every point of $W$. So the right branch with $S$ is connected. The same holds for the left branch: $\sin \frac{1}{-x} = - \sin \frac1x$, so it takes every height near the wall too. These two sets share the points of $S$. So their union is connected.
+If $S$ is not empty, $X_S$ is connected. The right branch is the image of the interval of all $x > 0$ under the continuous map $x \mapsto (x, \sin \frac1x)$, so it is connected, and it touches every point of $W$. So the right branch with $S$ is connected. The same holds for the left branch: $\sin \frac{1}{-x} = - \sin \frac1x$, so it takes every height near the wall too. These two sets share the points of $S$. So their union is connected.
 
-(b) For no $S$. A path from a point with $x < 0$ to a point with $x > 0$ would have a time with $x(t) = 0$. Let $s$ be the last such time. From here on the proof that nobody gets off the wall applies, word for word.
+(b) For no $S$. A path from a point with $x < 0$ to a point with $x > 0$ would have a time with $x(t) = 0$. Let $s$ be the last such time. After $s$ the first coordinate is always positive, for between a negative value and the positive one at the end it would have to be $0$ again. From here on the proof that nobody gets off the wall applies.
 :::
 
 :::note
@@ -179,13 +179,13 @@ If $S$ is not empty, $X_S$ is connected. The right branch is an image of the int
 :::write comb proof | The comb
 Let $C$ consist of the segment of all $(x, 0)$ with $0 \le x \le 1$, of the teeth, all $(\frac1n, y)$ with $0 \le y \le 1$ and $n = 1, 2, 3, \dots$, and of the single point $p = (0, 1)$. Show that $C$ is connected, and that every path in $C$ that starts at $p$ stays at $p$.
 +++ hint
-Near $p$ the first coordinate can take only few values.
+Near $p$ the first coordinate can take only countably many values.
 +++ hint
 Let the path start at $p$, and look at a short time in which the height is greater than $\frac12$. What are the values of $x$ in this time?
 +++
 Without $p$ the comb is path connected: go down the tooth, along the segment and up. So it is connected. The points $(\frac1n, 1)$ come as near to $p$ as one likes. So $p$ touches this set, and $C$ is connected.
 
-Let $(x(t), y(t))$ be a path in $C$ with $0 \le t \le 1$ that starts at $p$. Suppose that it does not stay there. Let $s$ be the greatest lower bound of the times at which it is not at $p$. Before $s$ it is at $p$, and by continuity at the time $s$ too. For a short time after $s$, up to some $b > s$, the height is greater than $\frac12$. All points of $C$ with such a height have a first coordinate that is $0$ or $\frac1n$ for some $n$. So on the interval from $s$ to $b$ the function $x$ takes only these countably many values. Its image is a connected part of the line, so it is a single number, and this is $x(s) = 0$. The only point of $C$ with first coordinate $0$ and a height above $\frac12$ is $p$. So the path stays at $p$ until $b$. This contradicts the choice of $s$.
+Let $(x(t), y(t))$ be a path in $C$ with $0 \le t \le 1$ that starts at $p$. Suppose that it does not stay there. Let $s$ be the greatest lower bound of the times at which it is not at $p$. At the time $s$ it is at $p$: if $s = 0$, because it starts there, and if $s > 0$, by continuity, because it is there at all times before $s$. So $s < 1$. For a short time after $s$, up to some $b > s$, the height is greater than $\frac12$. All points of $C$ with such a height have a first coordinate that is $0$ or $\frac1n$ for some $n$. So on the interval from $s$ to $b$ the function $x$ takes only these countably many values. Its image is a connected part of the line, so it is a single number, and this is $x(s) = 0$. The only point of $C$ with first coordinate $0$ and a height above $\frac12$ is $p$. So the path stays at $p$ until $b$. This contradicts the choice of $s$.
 :::
 
 :::write large proof | Without a small square

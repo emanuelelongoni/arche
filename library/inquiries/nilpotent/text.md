@@ -15,7 +15,7 @@ If they simply alternate, the one who begins gets $8 + 6 + 4 + 2 = 20$, and the 
 :::piece share
 :::
 
-*Press a turn to give it to the other person. Make the two sums equal. There are several ways. Then change the prices to the squares $64, 49, 36, \dots, 1$, and try to be fair for both lists with one and the same order.*
+*Press a turn to give it to the other person. Let each have four turns, and make the two sums equal. There are several ways. Then change the prices to the squares $64, 49, 36, \dots, 1$, and try to be fair for both lists with one and the same order.*
 
 For four things worth $4, 3, 2, 1$ the order $a\,b\,b\,a$ is fair, since $4 + 1 = 3 + 2$. And it does not matter how much the things are worth exactly, as long as the prices fall evenly.
 
@@ -25,7 +25,7 @@ Let there be $n$ turns, as many for $a$ as for $b$. The thing at the turn $i$ is
 Let $a$ have $m$ turns, and let their numbers have the sum $A$. Then $a$ gets $ms - dA$. In the same way $b$ gets $ms - dB$. As $d \ne 0$, the two are equal exactly if $A = B$. In this condition $s$ and $d$ no longer occur.
 :::
 
-So being fair for evenly falling prices is a property of the order alone. It can be seen without any prices. Write the order as a word in the letters $a$ and $b$, and count the **pairs**: how often does an $a$ stand somewhere before a $b$? The two letters need not be neighbours. In $a\,b\,b\,a$ there are $2$ such pairs, and there are also $2$ pairs in which a $b$ stands before an $a$.
+So, with equally many turns, being fair for evenly falling prices is a property of the order alone. It can be seen without any prices. Write the order as a word in the letters $a$ and $b$, and count the **pairs**: how often does an $a$ stand somewhere before a $b$? The two letters need not be neighbours. In $a\,b\,b\,a$ there are $2$ such pairs, and there are also $2$ pairs in which a $b$ stands before an $a$.
 
 :::try pairs
 A word has $p$ letters $a$ and $q$ letters $b$. Show that the numbers of the places of the $a$ have the sum
@@ -48,7 +48,7 @@ Now somebody looks at a word and tells you only how many $a$ it has and how many
 :::
 
 :::found
-If one counts only letters, the order is invisible. The number of pairs "$a$ before $b$" is the first thing that sees it. An order is fair for evenly falling prices if the two kinds of pairs balance.
+If one counts only letters, the order is invisible. The number of pairs "$a$ before $b$" is the first thing that sees it. If both have equally many turns, an order is fair for evenly falling prices exactly if the two kinds of pairs balance.
 :::
 
 # Two swaps at once
@@ -197,7 +197,7 @@ $$\sum_{i \text{ with } a} \binom{i-1}j = \sum_{i \text{ with } b} \binom{i-1}j 
 The polynomial $\binom{x-1}j$ has the degree $j$. So one can write each $P$ of degree at most $k - 1$ as a sum of multiples of these. One begins with the highest power and takes away the right multiple each time.
 :::
 
-Eugène Prouhet studied this division of the whole numbers in $1851$. Axel Thue found the endless word $a\,b\,b\,a\,b\,a\,a\,b\dots$ again in $1906$, when he looked for words without certain repetitions, and Marston Morse in $1921$ in geometry. [It is called after the last two](https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence). [In it no word stands three times in a row](A:top.symbolic.thue-morse).
+Eugène Prouhet studied this division of the whole numbers in $1851$. The endless word $a\,b\,b\,a\,b\,a\,a\,b\dots$ itself was written down by Axel Thue in $1906$, who studied words for their own sake, and again by Marston Morse in $1921$, in geometry. [It is called after the last two](https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence). [In it no word stands three times in a row](A:top.symbolic.thue-morse).
 
 Is this the shortest way to agree? For lengths up to $1$ and $2$ it is: $a\,b$ with $b\,a$, and $a\,b\,b\,a$ with $b\,a\,a\,b$. For $3$ one letter can be saved. A search through all words finds $a\,b\,b\,a\,a\,a\,b$ and $b\,a\,a\,a\,b\,b\,a$ with seven letters. For $4$ twelve letters are enough, instead of sixteen.
 
@@ -223,7 +223,11 @@ So $U_1 = x\,z_1\,y$ and $V_1 = y\,z_1\,x$. Then $U_2 = x\,z_1\,y\;z_2\;y\,z_1\,
 :::piece keys
 :::
 
+The first picture shows the polygon at rest. The others show where the two marked corners go. A coloured polygon has been turned over.
+
 *Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which group can you do this for ever?*
+
+For example, take the square, with a reflection $s$ for $x$ and a quarter turn $r$ for $y$, and let nothing happen in between. Then $U_1 = s\,r$ and $V_1 = r\,s$. These are two different reflections. But $U_2 = s\,r\,r\,s$ and $V_2 = r\,s\,s\,r$ are both the half turn $r^2$. After two rounds the two sides are equal, and then they stay equal: if $U = V$, then also $U\,z\,V = V\,z\,U$.
 
 :::law The number of rounds
 For a group $G$ let $k$ be the smallest number such that $U_k = V_k$ for all $x, y, z_1, \dots, z_k$ in $G$, if there is one. It is called the **class** of $G$, and $G$ is called **nilpotent**. If there is no such number, $G$ is not nilpotent.
@@ -275,7 +279,7 @@ So $D_4$ has class $2$, $D_8$ class $3$, and $D_{16}$ class $4$. In general a po
 The centre of $D_3$ is $\{e\}$. So $D_3/Z(D_3)$ is $D_3$ again. If $D_3$ had class $k + 1$, it would also have class $k$. This cannot be. So $D_3$ is not nilpotent. For $D_{12}$ one gets to $D_6$, then to $D_3$, and there one is stuck.
 :::
 
-In the piece you will have found it: in the group of the triangle the two sides can stay different for ever.
+With the triangle and with the hexagon the two sides can stay different for ever. For the triangle this is easy to see now. As long as $U \ne V$, the element $UV^{-1}$ is not in the centre $\{e\}$. So there is a $g$ that does not commute with it, and $z = V^{-1}g$ keeps the two sides different in the next round.
 
 ## What is different when the order is different
 
@@ -317,15 +321,12 @@ For each product of letters only finitely many terms have to be added up. So one
 Now each word has its expression again, and a word and its shortened form have the same one. For the word $a\,b\,a^{-1}b^{-1}$ all letters cancel in the count: $a$ occurs once and is undone once. The expression begins with
 $$1 + ab - ba + \cdots .$$
 
-The **depth** of a word is the smallest number of letters in a product, other than $1$, that occurs in its expression. So $a$ has the depth $1$, and $a\,b\,a^{-1}b^{-1}$ has the depth $2$. The deeper a word lies, the longer the pieces one has to look at to see that it is there at all.
+The **depth** of a word is the smallest number of letters in a product, other than $1$, that occurs in its expression. So $a$ has the depth $1$, and $a\,b\,a^{-1}b^{-1}$ has the depth $2$. If the expression is only $1$, as for the empty word, we say that the depth is infinite. Then it is at least every number. The deeper a word lies, the longer the pieces one has to look at to see that it is there at all.
 
 :::piece undo
 :::
 
-*Build a word from $a$, $b$ and their inverses. The line shows its depth and the products of this length. Find a word of depth $3$. Eight letters are enough.*
-
-One such word you already know. If $U_2 = a\,b\,b\,a$ and $V_2 = b\,a\,a\,b$ agree up to length $2$, then the word "do $U_2$ and undo $V_2$" has a depth of at least $3$:
-$$a\,b\,b\,a\;b^{-1}a^{-1}a^{-1}b^{-1} .$$
+*Build a word from $a$, $b$ and their inverses. The line shows its depth and the products of this length. Find a word of depth $2$, and then one of depth $3$ that is as short as possible.*
 
 :::try add
 Let $u$ have at least the depth $i$, and $v$ at least the depth $j$. Show that $u\,v\,u^{-1}v^{-1}$ has at least the depth $i + j$.
@@ -337,7 +338,10 @@ $$[u\,v\,u^{-1}v^{-1}] - 1 = \bigl([uv] - [vu]\bigr) \cdot [vu]^{-1} ,$$
 and multiplying does not make any product shorter.
 :::
 
-So commutators lie deep, and nested commutators still deeper. Can a word lie so deep that no counting reaches it?
+So commutators lie deep, and nested commutators still deeper. For example, $[[a, b], a]$ has at least the depth $3$. It has ten letters. Taking turns does it with eight. For $U_2 = a\,b\,b\,a$ and $V_2 = b\,a\,a\,b$ agree up to length $2$. So if one does $U_2$ and then undoes $V_2$, the depth is at least $3$:
+$$a\,b\,b\,a\;b^{-1}a^{-1}a^{-1}b^{-1} .$$
+
+Can a word lie so deep that no counting reaches it?
 
 :::law Nothing stays hidden
 Each reduced word with at least one letter has a finite depth. If it consists of $r$ blocks, that is, if it is $x_1^{e_1}x_2^{e_2} \cdots x_r^{e_r}$ with exponents $e_i \ne 0$ and neighbouring letters $x_i \ne x_{i+1}$, then its depth is at most $r$.
@@ -371,12 +375,12 @@ If one leaves out the letter $a$ in the word, then in the expression $1 + a$ bec
 This holds for each of the $n$ letters. So each product except $1$ contains all of them, and has at least $n$ letters.
 :::
 
-So such a puzzle can only be solved with words that lie deep. How long must they be? With two letters $a$ and $b$ a search through all short words gives the following. The shortest words of depth at least $1, 2, 3, 4$ have
+So such a puzzle can only be solved with words that lie deep. How long must a deep word be? Take only two letters $a$ and $b$ again, whatever the number of nails. A search through all short words gives the following. The shortest words of depth at least $1, 2, 3, 4$ have
 $$1, \quad 4, \quad 8, \quad 14$$
-letters. For the depth $3$ the word above, with its two rounds of turns, is one of the shortest. For the depth $4$ three rounds would need $16$ letters, and one can do better.
+letters. For the depth $3$ the word with its two rounds of turns is one of the shortest. For the depth $4$ three rounds would need $16$ letters, and one can do better.
 
 :::try unseen
-Two words are told apart by counting *modulo $2$*, too. Show that for each reduced word with at least one letter there is a product before which there stands an odd number.
+It is even enough to count *modulo $2$*. Show that for each reduced word that is not empty there is a product with at least one letter before which there stands an odd number.
 +++ A hint
 Modulo $2$ one has $(1 + a)^2 = 1 + a^2$, and then $(1 + a)^4 = 1 + a^4$.
 +++ Another hint
@@ -390,7 +394,7 @@ Let the $i$th block give the power $x_i^{q_i}$ in this way, and look at the prod
 :::
 
 :::found
-Undoing is allowed now, and still each word that is not empty can be seen, if one looks at long enough pieces. Commutators lie deep, and each round of nesting adds to the depth.
+Undoing is allowed now, and still each word that cannot be shortened to nothing can be seen, if one looks at long enough pieces. Commutators lie deep, and each round of nesting adds to the depth.
 :::
 
 # One prime at a time
@@ -428,6 +432,24 @@ Let $V$, $z$ and $V + D$ be expressions that begin with $1$, and let each produc
 $$(V + D)\,z\,V - V\,z\,(V + D) = D\,zV - Vz\,D = D(zV - 1) - (Vz - 1)D .$$
 In $zV - 1$ and in $Vz - 1$ each product has at least one letter. So on the right each has at least $k + 2$. So after $k$ rounds, beginning with any two elements, only products with at least $k + 1$ letters can be different. These are not looked at.
 :::
+
+## Counting and acting are the same measure
+
+We have measured the order in two ways: in words by the length up to which they agree, and in groups by the number of rounds. The clocks connect the two.
+
+:::try bridge
+Two words $u$ and $v$ in the letters $a$ and $b$ are given. Suppose that in each nilpotent group of class at most $k$ they give the same element, whatever elements one puts for $a$ and $b$. Show that $u$ and $v$ agree up to length $k$.
++++ A hint
+You may choose the group. Which groups of class at most $k$ do you know in which one can read off the counts?
++++ Ours
+Take a prime $p$ and the group of the expressions modulo $p$ up to the length $k$. By the last task its class is at most $k$. Put $1 + a$ and $1 + b$ for the letters. Then $u$ and $v$ give $[u]$ and $[v]$, without the products that are too long. As these are equal, each piece with at most $k$ letters occurs equally often in both words, modulo $p$.
+
+This holds for each prime $p$. Take one that is larger than all the counts. Then the counts themselves are equal.
+:::
+
+So whoever can only try groups of class at most $k$ sees at least as much as somebody who counts pieces with at most $k$ letters. In fact they see exactly as much: words that agree up to length $k$ give the same element in each group of class at most $k$. For $k = 2$ this follows from the double exchanges. In a group of class at most $2$ one has $ab = ba \cdot c$ with a $c$ in the centre. So a step that makes $a\,b$ to $b\,a$ in one place and $b\,a$ to $a\,b$ in another takes away a factor $c$ and brings it back. For larger $k$ it is a theorem of Wilhelm Magnus and Ernst Witt from the $1930$s.
+
+*One more letter in the pieces is one more round of turns.*
 
 So a clock with $p$ hours gives groups that know only the prime $p$. Is this an accident of our counting?
 
@@ -482,7 +504,7 @@ So at most a quarter of all $x$ commute with everything, and each other one with
 :::
 
 :::found
-Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
+Groups of class at most $k$ see the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
 :::
 
 # What stays silent
@@ -544,7 +566,7 @@ So without something in between one is easily deceived. Not by much, though: Fri
 
 In a group whose elements are words with additional rules, one can define depth in two ways. One way is by nested commutators. The other way is by counting, with an expression in which each element $g$ is written as $1 + (g - 1)$, and the differences $g - 1$ play the role of the letters. An element is deep in the second sense if $g - 1$ can be written as a sum of products of many such differences.
 
-A nested commutator with $n$ entries is deep in both senses. This is the task on depths again. The converse seems plausible: whatever counting cannot see up to the length $n - 1$ should be made of commutators with $n$ entries. For words without additional rules this is true, and it was long believed to be true for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [a group in which the two differ by an element of order $3$, for $n = 7$](https://arxiv.org/abs/1803.09428). So the two instruments do not always show the same.
+A nested commutator with $n$ entries is deep in both senses. This is the task on depths again. The converse seems plausible: whatever counting cannot see up to the length $n - 1$ should be made of commutators with $n$ entries. For words without additional rules this is true, and more than once it was claimed for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [a group in which the two differ by an element of order $3$, for $n = 7$](https://arxiv.org/abs/1805.10894). So the two instruments do not always show the same.
 
 ## The order that matters for ever
 
@@ -623,7 +645,7 @@ Take $x \ne e$ in $N$. If $x$ is not in the centre, there is a $g_1$ with $[x, g
 
 ## What nobody knows
 
-*How closely must one look at a word in order to know it?* Words with $n$ letters are given, and one learns how often each piece with $k$ letters occurs. How large must $k$ be, so that no two words are confused? Our turns show that $k$ has to grow with $n$: the words $U_k$ and $V_k$ with $2^k$ letters agree up to length $k$. Ilia Krasikov and Yehuda Roditty showed that about $\frac{16}7\sqrt n$ is enough. Miroslav Dudík and Leonard Schulman found words for which $k$ has to grow faster than any power of $\log n$, but much more slowly than any power of $n$. [Where the truth lies between these two is open](https://arxiv.org/abs/2610.41110), also in the newest paper on it that we found, from October $2026$.
+*How closely must one look at a word in order to know it?* Words with $n$ letters are given, and one learns how often each piece with $k$ letters occurs. How large must $k$ be, so that no two words are confused? Our turns show that $k$ has to grow with $n$: the words $U_k$ and $V_k$ with $2^k$ letters agree up to length $k$. Ilia Krasikov and Yehuda Roditty showed that about $\frac{16}7\sqrt n$ is enough. Miroslav Dudík and Leonard Schulman found words which show that $k$ must grow faster than any power of $\log n$. But their bound itself grows more slowly than any power of $n$. [Where the truth lies between these two is open](https://arxiv.org/abs/2610.41110), also in the newest paper on it that we found, from October $2026$.
 
 *How short can a word of depth $n$ be?* For two letters we had $1, 4, 8, 14$. For large $n$ nobody knows how fast these numbers grow. [Abdelrhman Elkasapy](https://arxiv.org/abs/1610.09725) built words whose length grows hardly faster than $n^{1.44}$. By the law on blocks it cannot be less than $n$.
 
@@ -636,7 +658,7 @@ Take $x \ne e$ in $N$. If $x$ is not in the centre, there is a $g_1$ with $[x, g
 :::ours
 If one counts only what is done, the order is lost. If one counts pieces with two, three or more steps, more and more of it appears. Taking turns at taking turns hides it one step deeper each time.
 
-In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. This number is the class. It is $1$ if everything commutes, and it says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
+In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. This number is the class. It is at most $1$ exactly if everything commutes. It says how long the pieces are that such a group can see, and it says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
 
-In other groups, such as that of the triangle, some differences survive any number of rounds. There the order matters for ever, and no counting of this kind sees by how much.
+There are groups in which each difference disappears, but no number of rounds is enough for all. In others, such as that of the triangle, some differences survive any number of rounds. There the order matters for ever, and no counting of this kind sees by how much.
 :::

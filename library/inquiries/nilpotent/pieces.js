@@ -107,7 +107,7 @@ export const pieces = {
   },
 
   clock(box) {
-    let p = 2, k = 3, n = 3;
+    let p = 3, k = 4, n = 1;
     const svg = picture(box, "0 0 640 210", "The counts on a clock"), says = line();
     const draw = () => {
       svg.replaceChildren();

@@ -261,7 +261,7 @@ This is half of $2\pi$, and one sees why: at the tip the direction makes only ha
 :::piece cape
 :::
 
-Now we can see what Huisken's quotient is good for. Suppose that a coast breaks before its end. Then somewhere the bend grows beyond all bounds. One takes a magnifying glass there and enlarges the picture again and again, so that the bend is always about $1$. One can prove that only two pictures are possible: a closed coast that becomes round, or a reaper.
+Now we can see what Huisken's quotient is good for. Suppose that a coast breaks before its end. Then somewhere the bend grows beyond all bounds. One takes a magnifying glass to well chosen places and moments and enlarges the picture more and more, so that the bend there is always about $1$. One can prove that only two pictures are possible: a closed coast that becomes round, or a reaper.
 
 :::try huisken
 For two places of the reaper let $d$ be their straight distance and $\ell$ the way between them along the curve. Show that $\frac d\ell$ becomes as small as one likes. Why can a coast without crossings never look more and more like a reaper under the magnifying glass?
@@ -272,7 +272,7 @@ Huisken's quotient is $d$ divided by $\frac L\pi\sin\frac{\pi\ell}L$, where $\el
 +++ Ours
 Two places at the height $h$ have a distance less than $\pi$, and the way between them goes down and up again, so $\ell > 2h$. So $\frac d\ell < \frac\pi{2h}$.
 
-For $\ell \le \frac L2$ we have $\frac L\pi\sin\frac{\pi\ell}L \ge \frac{2\ell}\pi$, because the sine lies above its chord up to the right angle. So the quotient is at most $\frac{\pi d}{2\ell}$. An enlargement changes it nowhere, since all lengths grow by the same factor. If the coast looked more and more like a reaper, it would have pairs of places with quotients as close to $0$ as one likes. But the smallest quotient is positive at the beginning, and it never falls. *So the reaper is excluded, and the coast becomes round.*
+For $\ell \le \frac L2$ we have $\frac L\pi\sin\frac{\pi\ell}L \ge \frac{2\ell}\pi$, because the sine lies above its chord up to the right angle. So the quotient is at most $\frac{\pi d}{2\ell}$. An enlargement changes it nowhere, since all lengths grow by the same factor. If the coast looked more and more like a reaper, it would have pairs of places with quotients as close to $0$ as one likes. But the smallest quotient is positive at the beginning, and it never falls. (Under the glass the whole coast gets longer beyond all bounds, for it looks like a longer and longer piece of the reaper. So the way over the tip is in the end the shorter one.) *So the reaper is excluded.* What is left is a closed coast that becomes round under the glass. Such a coast shrinks to a point, so its area is used up, and it did not break before its end.
 :::
 
 This is the proof of the great theorem in Haslhofer's lectures, Section 6, up to the part with the magnifying glass, which is the hard one.
@@ -375,7 +375,10 @@ The whole island has less area than $8$.
 +++ Ours
 On the straight shores $\kappa = 0$. The two round coasts give at most $2 \cdot 2\pi = 4\pi$, and the four arcs less than $4 \cdot \frac\pi2 \cdot 4 = 8\pi$. So $\int\kappa^2\,ds < 12\pi$, however long the tongue is.
 
-The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$ for large $\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4$, and this is greater than $12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length hardly at all, for nearly the whole coast is straight and rests.
+The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4 \ge 12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length hardly at all, for nearly the whole coast is straight and rests. (If one wants a smooth coast, one rounds off the jumps of the bend a little. The inequality is strict, so it stays true.)
+:::
+
+:::piece tongue
 :::
 
 For convex islands, that is, for those without bays, the inequality is true, and it has a proof with a game. *Throw rings at the island.*
@@ -509,7 +512,7 @@ Three walls end at each corner, and each wall has two ends, so $3V = 2E$. Each w
 By the law the areas of all cells change together with the speed $\frac\pi3\sum(n - 6) = 0$. This must be so, since the sheet does not grow. *One could have found the six in this way without counting corners.*
 :::
 
-So all areas in such a foam rest only in one case: if all cells have six walls, as in a honeycomb. As soon as there is one cell with seven walls, there is somewhere one with five or fewer, and it shrinks as long as it has so few. (The number can change. If a wall between two cells shrinks to nothing, the net finds a new order there, and other cells win a wall.)
+So all areas in such a foam rest only in one case: if all cells have six walls, as in a honeycomb. As soon as there is one cell with seven walls, there is somewhere one with five or fewer, and it shrinks as long as it has so few. (The number can change. If a wall between two cells shrinks to nothing, the net finds a new order there, and other cells gain a wall.)
 
 :::try three_walls
 A cell with three walls and the area $A$ keeps its three walls until its end, and it has three different neighbours. When is it gone? What happens to its three neighbours at that moment, and what does this mean for their future?
@@ -519,7 +522,7 @@ How many walls does each neighbour lose?
 It loses $\frac\pi3 \cdot 3 = \pi$ in each unit of time, so it is gone after $\frac A\pi$. At this moment its three walls vanish, and the three outer walls meet in one new corner. So each neighbour has one wall less. *Each has moved one step down in the law:* one that had seven walls and was growing stands still now, and one with six begins to shrink.
 :::
 
-This is why foam becomes coarser and coarser. The vanishing of one cell takes walls from its neighbours, and with fewer walls they begin to shrink, too. There are fewer and fewer cells, and those that are left are larger on average.
+This is why foam becomes coarser and coarser. The vanishing of one cell takes walls from its neighbours, and those that are left with fewer than six begin to shrink, too. There are fewer and fewer cells, and those that are left are larger on average.
 
 :::try two_walls
 A cell can also have two walls, like a lens, or five. How long does each of them live, if it has the area $1$ and keeps its number of walls? Which number of walls below six gives the longest life?
@@ -640,6 +643,9 @@ For the last question: cut the honeycomb along a straight line that crosses only
 The speed of a wall is its curvature, so all walls are straight. Then the area of no cell changes, and by the law $n = 6$ for all.
 
 The sizes may differ. All angles are $120^\circ$, so there are only three directions of walls. In a honeycomb there is a straight line that goes through a row of cells and crosses only walls of one direction. Make all these walls longer by the same amount. The angles stay, and only the cells of this row become larger. *There are resting foams with cells of different sizes, but none in which one cell has five walls.*
+:::
+
+:::piece honey
 :::
 
 ## Still open

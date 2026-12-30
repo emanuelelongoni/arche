@@ -85,11 +85,13 @@ for (let n = 2; n <= 10; n++) {
 }
 assert(Math.abs(X.cellEnd(2) - 0.24) < 0.005 && Math.abs(X.cellEnd(5) - 0.95) < 0.006 && Math.abs(1 / TAU - 0.16) < 0.005);
 
+const words = [];
 // Two discs with a tongue between them: the length of the shores, the area, and the inequality that fails.
-for (const l of [48, 100, 1000]) {
-  const e = 1 / l, u = Math.asin((0.25 + e / 2) / 1.25), x = 1.25 * Math.cos(u) - Math.sqrt(1 - e * e / 4), turn = PI / 2 - u;
-  const L = 2 * (l - 2 * x) + 2 * (TAU - 2 * u) + turn, A = TAU + 1 + 0.25, K = 2 * (TAU - 2 * u) + 4 * turn * 4;
-  assert(turn < PI / 2 && L > 2 * l && A < 8 && K < 12 * PI && (PI * L) / A > K);
+for (const l of [2, 10, 48, 100, 1000]) {
+  const { z, L, A, K } = X.tongue(l);
+  near(length(z), L, 0.02);
+  assert(A < 8 && K < 12 * PI && (l < 48 || (L > 2 * l && (PI * L) / A > K)));
+  words.push(X.sayTongue(l));
 }
 // Lines with a crossing: the difference of the loops stays, each loses between π and 2π.
 {
@@ -108,12 +110,12 @@ near(0.81 / 2, (0.81 * PI) / TAU);
 assert(Math.abs(200 / TAU - 31.8) < 0.05);
 
 // Every sentence that a piece can say.
-const words = [];
 for (const f of [0, 0.3, 0.98]) words.push(X.sayIslands(f, X.STAR));
 for (const t of [0, 0.2]) words.push(X.sayPull(X.STAR, t));
 for (const w of [0.4, 1, 3]) for (const t of [0, 0.7]) words.push(X.sayCape(w, t));
 for (const n of [1, 2, 3, 5, 8]) for (const R of [1, 0.9, 0.5, 0.3]) words.push(X.sayRipples(n, R));
 for (const [s] of X.SHAPES) for (const r of [0.2, 1, 2]) words.push(X.sayRings(s, r, []), X.sayRings(s, r, [0, 2, 4]), X.sayThrows([]), X.sayThrows([2, 1]));
+words.push(X.sayHoney(0), X.sayHoney(1));
 for (const T of [0.05, 1, 3.25]) words.push(X.sayClip(T));
 for (let n = 2; n <= 10; n++) words.push(X.sayCell(n, 0), X.sayCell(n, Math.min(0.5, X.cellEnd(n))));
 for (const s of words) assert(!/NaN|undefined|Infinity/.test(s), s);

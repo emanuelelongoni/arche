@@ -181,3 +181,13 @@ export function speeds(z, n) {
 }
 
 export const sayClip = (T) => { const a = Math.acos(Math.exp(-T)); return `Time ${say(-T, 2)}. The island is ${say(2 * a)} wide and ${say(2 * Math.acosh(Math.exp(T)))} long. The dashed lines are two reapers of the width ${say(Math.PI)} with the same tips.`; };
+
+/** Two discs of radius 1 with a tongue of the length l and the width 1/l between them: its coast, and its length, area and the integral of the squared bend. */
+export function tongue(l) {
+  const e = 1 / l, q = 0.25, u = Math.asin((q + e / 2) / (1 + q)), c = (1 + q) * Math.cos(u), edge = Math.sqrt(1 - (e * e) / 4), M = l / 2 + edge, turn = Math.PI / 2 - u, arc = (x, y, r, a, b, n) => range(n + 1).map((k) => { const t = a + ((b - a) * k) / n; return [x + r * Math.cos(t), y + r * Math.sin(t)]; });
+  const right = [...arc(M - c, -q - e / 2, q, Math.PI / 2, u, 8), ...arc(M, 0, 1, u - Math.PI, Math.PI - u, 80), ...arc(M - c, q + e / 2, q, -u, -Math.PI / 2, 8)], L = 2 * (l - 2 * (c - edge)) + 2 * (TAU - 2 * u) + 4 * q * turn;
+  const z = [...right, ...right.map(([x, y]) => [-x, -y])];
+  return { z, L, A: Math.abs(area(z)), K: 2 * (TAU - 2 * u) + (4 * turn) / q };
+}
+export const sayTongue = (l) => { const { L, A, K } = tongue(l), low = K > (Math.PI * L) / A; return `Length of the tongue ${l}, width ${say(1 / l, 3)}. Here $\\int\\kappa^2\\,ds$ is ${say(K, 1)}, and $\\frac{\\pi L}A$ is ${say((Math.PI * L) / A, 1)}. So the island becomes ${low ? "rounder" : "less round"} at first.`; };
+export const sayHoney = (e) => `All walls are straight, and all angles are 120 degrees. The cells of the middle row have ${e === 0 ? "the same area as all others" : `${say(1 + (2 * e) / 3)} times the area of the others`}.`;

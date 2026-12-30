@@ -162,6 +162,31 @@ export const pieces = {
     thrower(box, X.sayRings);
   },
 
+  tongue(box) {
+    const svg = picture(box, "-330 -110 660 220", "Two round islands with a tongue of land between them"), says = line(), g = S("g", {}, svg);
+    const show = (l) => {
+      g.replaceChildren();
+      shape(g, X.tongue(l).z, plane(620 / (l + 4)), "si-land");
+      say(says, X.sayTongue(l));
+    };
+    box.append(says, slider("Length of the tongue", 2, 60, 1, 4, show));
+    show(4);
+  },
+
+  honey(box) {
+    const svg = picture(box, "-330 -200 660 400", "A honeycomb with one row that can be stretched"), says = line(), g = S("g", {}, svg), w = Math.sqrt(3) / 2, at = plane(46);
+    const show = (e) => {
+      g.replaceChildren();
+      for (let j = -4; j <= 4; j++) for (let i = -6; i <= 6; i++) {
+        const x = 2 * w * (i + (j % 2 ? 0.5 : 0)), up = 0.5 + (j === 0 ? e / 2 : 0), y = 1.5 * j + Math.sign(j) * (e / 2);
+        shape(g, [[x - w, y - up], [x, y - up - 0.5], [x + w, y - up], [x + w, y + up], [x, y + up + 0.5], [x - w, y + up]], at, j === 0 ? "si-land" : "si-other");
+      }
+      say(says, X.sayHoney(e));
+    };
+    box.append(says, slider("The middle row", 0, 2, 0.05, 0, show));
+    show(0);
+  },
+
   cell(box) {
     const svg = picture(box, "-260 -230 520 460", "A cell of a foam with the walls around it"), says = line();
     let n = 7, t = 0;

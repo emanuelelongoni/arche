@@ -46,9 +46,9 @@ export default function Tents() {
         </p>
         <p>
           {first
-            ? "You name the neighbourhood, and then the missing number is chosen inside it. However narrow the tents become, they stay high there."
+            ? "You name the neighbourhood, the fractions of a real interval, and then a missing number of this interval is chosen. However narrow the tents become, they stay high there."
             : inside
-              ? "The missing number is known. So you can take a smaller neighbourhood that avoids it."
+              ? "The missing number is known. So you can take a smaller neighbourhood that keeps a distance from it."
               : `From the tent number ${enough} on, all tents stay below 1 on this neighbourhood.`}
         </p>
       </div>

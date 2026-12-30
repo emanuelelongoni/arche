@@ -22,6 +22,14 @@ export const value = ([p, q]) => {
   if (a * b >= 0) return a + b;
   return f(add(mul(p, p), mul([-2n, 1n], mul(q, q)))) / (a - b);
 };
+const isqrt = (n) => { if (n < 2n) return n; let x = 1n << BigInt((n.toString(2).length + 1) >> 1); for (;;) { const y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } };
+const floor = (a, b) => (a < 0n && a % b ? a / b - 1n : a / b);
+/** p + q√2, rounded to n decimals without an error: the floor of (2S(P + Q√2) + D) / 2D with S = 10^n, p = P/D and q = Q/D, in whole numbers. */
+export const digits = ([p, q], n = 8) => {
+  const D = p[1] * q[1], S = 10n ** BigInt(n), A = 2n * S * p[0] * q[1] + D, r = isqrt(8n * (S * q[0] * p[1]) ** 2n);
+  const x = floor(q[0] < 0n ? A - r - 1n : A + r, 2n * D), s = `${x < 0n ? -x : x}`.padStart(n + 1, "0");
+  return `${x < 0n ? "−" : ""}${s.slice(0, -n)}.${s.slice(-n)}`;
+};
 const say = ([a, b]) => { const s = `${a < 0n ? -a : a}`; return b === 1n ? s : `\\frac{${s}}{${b}}`; };
 export const exact = ([p, q]) => {
   if (!q[0]) return `${p[0] < 0n ? "-" : ""}${say(p)}`;
@@ -61,11 +69,11 @@ export const plan = (p, [a, b], other = false) => {
   return { r, s: p - r, count: a > 0 ? p * (1 + a * b) : 0 };
 };
 export const planWords = (p, [a, b], other) => {
-  const t = plan(p, [a, b], other);
+  const t = plan(p, [a, b], other), dec = (x) => (Number.isInteger(x) ? `${x}` : `about ${x.toFixed(4)}`);
   if (!t) return "This equation has no real roots. So there is no shape with this ratio.";
-  if (a < 0) return (t.r < 0 ? `This root is negative: ${t.r.toFixed(4)}. No rectangle has such a side.` : `One root is ${t.r.toFixed(4)}, and the other one is negative: ${t.s.toFixed(4)}. The strip would have to be filled up with a rectangle of negative width.`).replace(/-(?=\d)/g, "−");
-  if (Math.abs(t.r - t.s) < 1e-9) return `Both roots are ${t.r.toFixed(4)}. The square consists of ${many(t.count, "rectangle")}.`;
-  return `The ratio is 1 : ${t.r.toFixed(4)}. The square consists of ${many(t.count, "rectangle")}. With the other root, ${t.s.toFixed(4)}, the same plan works.`;
+  if (a < 0) return (t.r < 0 ? `This root is negative: ${dec(t.r)}. No rectangle has such a side.` : `One root is ${dec(t.r)}, and the other one is negative: ${dec(t.s)}. The strip would have to be filled up with a rectangle of negative width.`).replace(/-(?=\d)/g, "−");
+  if (Math.abs(t.r - t.s) < 1e-9) return `Both roots are ${dec(t.r)}. The square consists of ${many(t.count, "rectangle")}.`;
+  return `The ratio is 1 : r, and r is ${dec(t.r)}. The square consists of ${many(t.count, "rectangle")}. With the other root, ${dec(t.s)}, the same plan works.`;
 };
 /** All rectangles in units in which the square has the side p. */
 export function tiles(p, [a, b], other) {
@@ -105,8 +113,13 @@ export const bills = [
   { name: "eleven parts", roots: cos(11, [1, 2, 4, 3, 5]), gens: [[1, 2, 3, 4, 0]], view: 2.2 },
   { name: "$x^3 - 2$", roots: fan(3, c3), gens: [[1, 2, 0], [0, 2, 1]], view: 1.6 },
   { name: "$x^5 - x - 1$", roots: null, poly: [-1, -1, 0, 0, 0, 1], gens: [[1, 2, 3, 4, 0], [1, 0, 2, 3, 4]], view: 1.5 },
-  { name: "$(x^2 - 2)(x^3 - 2)(x^2 + x + 1)$", roots: [[Math.SQRT2, 0], [-Math.SQRT2, 0], ...fan(3, c3), [-0.5, w], [-0.5, -w]], gens: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 3, 4, 2, 5, 6], [0, 1, 2, 4, 3, 6, 5]], view: 1.7 },
+  { name: "$(x^2 - 3)(x^3 - 2)(x^2 + x + 1)$", roots: [[Math.sqrt(3), 0], [-Math.sqrt(3), 0], ...fan(3, c3), [-0.5, w], [-0.5, -w]], gens: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 3, 4, 2, 5, 6], [0, 1, 2, 4, 3, 6, 5]], view: 1.75 },
 ];
+/** How large the marks of the roots may be, at K units for 1, so that no two places to press overlap: [place to press, circle]. */
+export const marks = (roots, K) => {
+  const half = Math.min(...roots.flatMap(([x, y], i) => roots.slice(0, i).map(([a, b]) => (K * Math.hypot(x - a, y - b)) / 2)));
+  return [Math.min(24, half), Math.min(15, half - 1)];
+};
 export function group(gens) {
   const n = gens[0].length, id = Array.from({ length: n }, (_, i) => i), seen = new Map([[id.join(), id]]), todo = [id];
   while (todo.length) { const s = todo.pop(); for (const g of gens) { const t = s.map((i) => g[i]); if (!seen.has(t.join())) seen.set(t.join(), t), todo.push(t); } }

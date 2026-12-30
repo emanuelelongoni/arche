@@ -238,6 +238,8 @@ export default {
       people: 7, hats: [0, 1, 2, 3, 4, 5, 6], were: [0, 1, 2, 3, 4, 5, 6], h0: -1e9, map: 0, v: [1.7, 0.5],
       list: [3, 7.5, 5, 9, 2, 6, 4], places: [0, 1, 2, 3, 4, 5, 6], wasAt: [0, 1, 2, 3, 4, 5, 6], b0: -1e9,
       n: 0, seenN: 0, steps: 0, city: false, passed: 0, c0: -1e9, tally: {}, spots: null,
+      // Whether the position on show is one of the random turns that are counted. A position that somebody has chosen is not, for it would spoil the average.
+      among: { 1: false, 2: false },
     });
     o.clear = (k) => (o.tally[k] = { n: 0, sum: 0, low: Infinity, high: -Infinity, bins: {} });
     [1, 2, 3].forEach(o.clear);
@@ -281,30 +283,40 @@ export default {
       o.clear(3);
     };
     const act = {
-      toss: () => spin(toss()),
+      toss: () => {
+        spin(toss());
+        o.among[1] = true;
+      },
       many: () => {
         rounds(99, toss);
-        spin(toss());
+        act.toss();
       },
       find: () => {
         for (let i = 0; i < 5000; i++) {
           const q = anyTurn(chance);
-          if (!redCorners(o.painter, q)) return spin(q);
+          if (redCorners(o.painter, q)) continue;
+          o.among[1] = false;
+          return spin(q);
         }
         return undefined;
       },
       painter: () => {
         o.painter = (o.painter + 1) % PAINT.length;
         o.clear(1);
+        o.among[1] = false;
       },
-      tumble: () => lie(tumble()),
+      tumble: () => {
+        lie(tumble());
+        o.among[2] = true;
+      },
       lots: () => {
         rounds(99, tumble);
-        lie(tumble());
+        act.tumble();
       },
       body: () => {
         o.body = (o.body + 1) % BODIES.length;
         o.clear(2);
+        o.among[2] = false;
       },
       hats: () => wear(deal()),
       often: () => {
@@ -352,6 +364,8 @@ export default {
       const q = at(e);
       if (!inside(q) || ![1, 2, 4, 5].includes(station())) return undefined;
       o.held = q;
+      // Whoever stops a turn on its way has chosen where it stops.
+      if (!still && performance.now() - (station() === 1 ? o.t0 : o.s0) < 900) o.among[station()] = false;
       if (station() === 1) Object.assign(o, { turned: o.now(), to: null });
       if (station() === 2) Object.assign(o, { sun: o.shine(), sunTo: null });
       if (station() === 5) o.bar = o.places.findIndex((p) => p === clamp(Math.floor(((q[0] - o.spots.x) / o.spots.w) * 7), 0, 6));
@@ -368,14 +382,13 @@ export default {
       }
       const [dx, dy] = [q[0] - o.held[0], q[1] - o.held[1]];
       const l = Math.hypot(dx, dy);
+      if (l > 0 && station() < 3) o.among[station()] = false;
       if (l > 0 && station() === 1) o.turned = after(about([-dy, dx, 0].map((x, i) => (i ? x : -x)), l * 0.009), o.turned);
       if (l > 0 && station() === 2) o.sun = after(about([dy, 0, dx], l * 0.009), o.sun);
       if (station() > 2) reach(q);
       else o.held = q;
     });
     const end = () => {
-      if (o.held && station() === 2) o.count(2, shadowOf(BODIES[o.body], o.sun));
-      if (o.held && station() === 1) o.count(1, redCorners(o.painter, o.turned));
       o.held = null;
     };
     o.cv.addEventListener("pointerup", end);
@@ -444,7 +457,10 @@ const gauge = ({ g, o, px, narrow }, b) => {
 /** What has been counted at a station. */
 const counted = (o, k, more) => {
   const t = o.tally[k];
-  return { low: t.n ? t.low : NaN, high: t.high, mean: t.n ? t.sum / t.n : NaN, ...more, says: t.n ? `${t.n} time${t.n > 1 ? "s" : ""} so far${more.true === undefined ? "" : ", and dashed what the proof says"}` : more.says };
+  const what = `${k === 3 ? "" : "random "}${k === 3 ? "time" : "turn"}${t.n > 1 ? "s" : ""}`;
+  const dashed = more.true !== undefined;
+  const says = o.among[k] === false ? `${t.n} ${what}, without this one${dashed ? ". Dashed: the proof" : ""}` : `${t.n} ${what} so far${dashed ? ", and dashed what the proof says" : ""}`;
+  return { low: t.n ? t.low : NaN, high: t.high, mean: t.n ? t.sum / t.n : NaN, ...more, says: t.n ? says : more.says };
 };
 
 // ── The painted ball ─────────────────────────────────────────────────────────────────────────

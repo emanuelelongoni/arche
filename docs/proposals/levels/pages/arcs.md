@@ -140,12 +140,12 @@ The average of a set of things has every symmetry the set has, and some member i
 1. [How does one count things that a group confuses?](groups.md#orbit-counting) (Groups). The number of orbits is the average number of fixed points.
 2. [When does a linear action fall into pieces?](groups.md#complete-reducibility) (Groups). Averaging a projection makes it commute with the group.
 3. [Why does the trace remember the whole representation?](groups.md#characters) (Groups). The average of a character counts.
-4. [How can chance prove that a thing exists?](combinatorics.md#chance-exists) (Combinatorics). What is true on average is true of something.
-5. [When do averages settle down?](probability.md#averages-settle) (Probability). The average over trials approaches the average over chances.
-6. [When is a function recovered from its averages?](analysis.md#averages) (Analysis). A function is recovered from its averages over small balls.
+4. [How can chance prove that a thing exists?](combinatorics.md#chance-exists) (Combinatorics). Something is at most the average, and something is at least the average.
+5. [When do averages settle down?](probability.md#averages-settle) (Probability). The average over independent trials of the same kind almost surely approaches the expectation, if there is one.
+6. [When is a function recovered from its averages?](analysis.md#averages) (Analysis). A function that can be integrated over balls is recovered almost everywhere from its averages over small balls.
 7. [When does the average over time equal the average over space?](dynamics.md#ergodic) (Dynamics). The average over time against the average over space.
-8. [Which infinite groups can be averaged over?](groups.md#amenable) (Groups). The groups over which one may average at all.
-9. [Why is a function of many chances almost constant?](probability.md#concentration) (Probability). Almost every member is close to the average.
+8. [Which infinite groups can be averaged over?](groups.md#amenable) (Groups). The groups over which every bounded function has an average that no shift changes.
+9. [Why is a function of many chances almost constant?](probability.md#concentration) (Probability). If the squares of what each of many independent things can change add up to little, the result is rarely far from its average.
 10. [Does tossing coins help a machine?](computation.md#coins-help) (Computation). A procedure that is right on average, and how to remove the average.
 
 ### One step, repeated

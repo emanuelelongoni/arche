@@ -15,7 +15,7 @@ It can be done. Turn the cube at random, again and again, and sooner or later th
 
 There are infinitely many ways to paint a tenth of the surface, in one spot or in a thousand. Nobody can try them all. And yet one can know that no painter wins, without knowing how the cube has to be turned.
 
-*The reason is an average.* The same reason works in counting, in number theory, for ellipses and in a city, and under each picture stand the same three numbers: the smallest that has occurred, the average, and the largest.
+*The reason is an average.* The same reason works in counting, in number theory, for ellipses and in a city, and under the pictures stand the same three numbers: the smallest that has occurred, the average, and the largest. (Under the last picture the average is left out, because there the question is whether there is one.)
 
 ## The ball
 @ How can one know that something is there without finding it?
@@ -30,7 +30,7 @@ The corners are tied to one another by the cube. For the average that does not m
 
 No position has $0.8$ red corners. The average is a number that does not occur, and it shows that another one does.
 
-It also says how long one has to search. Positions with a red corner count at least $1$ each, so their chance is at most $0.8$. If one turns the cube $N$ times at random, each time without regard to the times before, the chance that a corner is on red every time is at most $0.8^N$. That becomes as small as one likes, but for no $N$ it is a promise. (In the picture the paint is measured with $24\,000$ points. So for most of the painters it is a tenth only up to a small error.)
+It also says how long one has to search. Positions with a red corner count at least $1$ each, so their chance is at most $0.8$. If one turns the cube $N$ times at random, each time without regard to the times before, the chance that a corner is on red every time is at most $0.8^N$. That becomes as small as one likes, but for no $N$ it is a promise. (The three numbers under the picture come from the turns at random alone. A position that you have looked for or pulled into place is not counted, because choosing would spoil the average. The paint is measured with $24\,000$ points. So for most of the painters it is a tenth only up to a small error.)
 
 In this way Paul Erdős and others after him proved that there are networks, codes and colourings of which nobody had an example.
 

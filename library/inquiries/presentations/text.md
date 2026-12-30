@@ -40,7 +40,7 @@ Take the remainder of $i + j$ on division by $3$ as the colour.
 +++ Ours
 Give the cell $(i, j)$ the remainder of $i + j$ on division by $3$ as its colour. Along a bar the sum $i + j$ grows with each step by $1$, by $1$ or by $2$. In each case three neighbours in the line get three different colours.
 
-Except for the names of the colours there is no other way. Three cells that touch one another have three different colours, for any two of them lie side by side in some bar. And if two neighbours are painted, the next cell in their line must have the third colour. So everything follows from the three cells.
+Except for the names of the colours there is no other way. Three cells that touch one another have three different colours, for any two of them lie side by side in some bar. And if two neighbours are painted, the next cell in their line must have the third colour. So everything follows from the three cells, and there are six ways, which differ only in the names of the colours.
 
 If the tray can be filled, each colour occurs equally often. Does it? Three cells that follow one another in a row have the three colours. So in row $i$, which has $i + 1$ cells, one only has to look at the last one or two. In the row $i = 3m$ one cell is left over, $j = 3m$, with the colour $0$. In the row $i = 3m + 1$ two are left over, $j = 3m$ and $j = 3m + 1$, with the colours $1$ and $2$. In the row $i = 3m + 2$ none is left over. So the colours are balanced after $3m + 2$ rows and after $3m + 3$ rows, and these are just the trays that are left. This painting shows nothing.
 :::
@@ -120,14 +120,14 @@ Suppose first that the walk comes to no corner twice. How many tiles does it enc
 +++ Another hint
 If it is more than one, take an enclosed tile that shares an edge with the walk. Follow the rim of this tile until it leaves the walk, and further until it meets the walk again.
 +++ Ours
-If a closed walk comes to some corner twice, it is made of two shorter closed walks. If neither has an effect, the whole has none. The shortest ones go along one edge and back, and they have no effect. So let the walk come to no corner twice, except that it ends where it began, and let it be longer than two edges. Then it encloses a part of the patch. As the patch has no holes, this part consists of whole tiles.
+If a closed walk comes to some corner twice, it is made of two shorter closed walks. If neither has an effect, the whole has none. The shortest ones go along one edge and back, and they have no effect. So let the walk come to no corner twice, except that it ends where it began, and let it not just go along one edge and back. Then it encloses a part of the patch. As the patch has no holes, this part consists of whole tiles.
 
 If it is a single tile, the walk goes once round this tile, in one direction or the other, and has no effect.
 
 If it is more than one, take a tile $T$ inside that shares an edge with the walk. The rim of $T$ is not the whole walk. Begin on the common edge, follow the rim of $T$ until it leaves the walk at some corner $p$, and go on until it meets the walk again, at $q$. The way $P$ from $p$ to $q$ leads through the inside and cuts it into two parts with fewer tiles each. Let the walk be $W_1$ from $q$ to $p$ and then $W_2$ from $p$ to $q$. Then $W_1P$ and $P^{-1}W_2$ are closed walks round the two parts. If we have already seen that closed walks round fewer tiles have no effect, neither has $W_1P\,P^{-1}W_2$, and this has the same effect as $W_1W_2$.
 :::
 
-This gives the rim something to say. *Look for two shuffles for which every tile has no effect and the rim has one.* If you find them, the patch cannot be covered. It is a proof that one can hand over on a slip of paper.
+This gives the rim something to say. *Look for two shuffles for which every tile has no effect and the rim has one.* If you find them, the patch cannot be covered.
 
 First on a board of squares. There one says $a$ for a step to the right and $b$ for a step up.
 
@@ -207,7 +207,7 @@ The first law says that the word of the patch leads back, and so does every clos
 :::piece gold
 :::
 
-*The same two floors.* After each full round every gold triangle tells how often the walk has gone round it.
+*The same two floors.* After a full round each gold triangle that the walk has gone round shows how often.
 
 :::try gold
 Find the gold numbers of the three bars. Then find that of the tray with $N$ rows for $N = 3k$. What follows?
@@ -338,7 +338,7 @@ The empty word has a floor that consists of one corner. Suppose that a floor for
 So with each step we get a floor for the next word, and the number of tiles grows only when a rule is put in.
 :::
 
-What does such a floor have to do with the tray? A tray filled with bars is a floor for the rim of the tray, with the three words of the bars as rules. So the rim must follow from these three rules. But the reverse need not hold. A floor may be bent, and tiles may be turned over. On the tray they may not.
+A tray filled with bars is a floor for the rim of the tray, with the three words of the bars as rules. So the rim must follow from these three rules. But the reverse need not hold. A floor may be bent, and tiles may be turned over. On the tray they may not.
 
 :::try fold
 On a board of squares there are lying strips of two and of three squares. Show that the word $a\,b\,a^{-1}b^{-1}$ of a single square follows from the rules of the two strips, though no strip has room in a single square. What does it cost?
@@ -383,7 +383,7 @@ One rule turns $t\,a\,t^{-1}$ into $a^2$. Then $t\,a^2t^{-1} = t\,a\,t^{-1}\,t\,
 
 *Choose $n$.* The floor has a lower half and an upper half that is shifted by one unit. All tiles are equal: one edge $a$ on one side, two on the other, and an edge $t$ at each end. They are drawn smaller and smaller only because there is no room for them on flat paper.
 
-Is there no better way? Here one can really see it. Each tile has exactly two edges with the letter $t$. Enter a tile through one of them and leave it through the other. On the far side of this edge there is the next tile, or the outside. So the tiles of any floor for this rule form *streets*. A street that begins at a $t$ on the rim ends at another $t$ on the rim, and two streets never cross. Other streets may close into rings inside, and we do not need them. If a thread carries the letter $t$, it is a street with no tile.
+Is there no better way? Each tile has exactly two edges with the letter $t$. Enter a tile through one of them and leave it through the other. On the far side of this edge there is the next tile, or the outside. So the tiles of any floor for this rule form *streets*. A street that begins at a $t$ on the rim ends at another $t$ on the rim, and two streets never cross. Other streets may close into rings inside, and we do not need them. If a thread carries the letter $t$, it is a street with no tile.
 
 :::try pairs
 There are $4n$ letters $t$ and $t^{-1}$ on the rim of a floor for $w_n$. Which of them are joined by streets? Show that in the first half, $t^n a\,t^{-n}$, the streets join the $j$th $t$ with the $j$th $t^{-1}$ counted from the end.
@@ -433,7 +433,7 @@ It belongs to the surface of a pretzel with two holes. Cut this surface open alo
 
 *Press a letter.* If at least five letters of the rule, read forwards or backwards in the ring, stand in a row from there on, they are replaced by the reverse of the remaining ones, and the word becomes shorter. Which of the words can be made to disappear?
 
-Whoever replaces more than half a rule by the rest does not have to think. The word becomes shorter each time, so one is soon at the end. But one could be stuck: no long piece of the rule stands anywhere, and the word is not empty. Does it then perhaps follow all the same, in a cleverer way?
+Each replacement makes the word shorter, so one is soon at the end. But one could be stuck: no long piece of the rule stands anywhere, and the word is not empty. Does it then perhaps follow all the same, in a cleverer way?
 
 With $ab = ba$ this happens. The word $a^2b^2a^{-2}b^{-2}$ follows, and nowhere in it do three letters of the rule stand in a row. With the rule of eight it does not happen.
 

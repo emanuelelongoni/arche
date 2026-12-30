@@ -189,7 +189,7 @@ export const pieces = {
       if (on >= 0) tiles[on].forEach((p, k) => {
         const q = tiles[on][(k + 1) % 8], c = words[on][k], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], mid = tiles[on].reduce((s, x) => [s[0] + x[0] / 8, s[1] + x[1] / 8], [0, 0]), s = c === c.toLowerCase() ? 1 : -1;
         arrow(svg, m, [s * (q[0] - p[0]), s * (q[1] - p[1])], 7);
-        const d = Math.hypot(m[0] - mid[0], m[1] - mid[1]), f = (d - (kind === "two" ? 17 : k === 0 || k === 7 ? 13 : -15)) / d;
+        const d = Math.hypot(m[0] - mid[0], m[1] - mid[1]), f = (d - (kind === "two" ? 17 : k === 0 || k === 7 ? 13 : -21)) / d;
         text(svg, [mid[0] + (m[0] - mid[0]) * f, mid[1] + (m[1] - mid[1]) * f + 5], "once__end", c.toLowerCase());
       });
       word.innerHTML = on < 0 ? "&nbsp;" : [...words[on]].map(show).join(" ");

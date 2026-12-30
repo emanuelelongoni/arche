@@ -31,6 +31,10 @@ Look at the two preprints of December 2026 and at the sentences on the dearest r
 
 The sentence that nobody here knows a proof for "always the middle cell" is about us. We have not searched the literature for it beyond the paper of Conway and Lagarias.
 
+## Readings
+
+A fresh Opus 5.6 session that wrote none of this read the page as a beginner and as a mathematician: three false sentences and twelve smaller points, all corrected. It then read the corrections: nothing blocking, four small points, taken over as proposed.
+
 ## Judgment calls
 
 - Words are read from the left, as in the readings on presentations.

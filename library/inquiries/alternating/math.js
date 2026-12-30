@@ -132,8 +132,14 @@ export const angle = (A) => {
   return (Math.atan2(off, c) * 180) / Math.PI;
 };
 export const axis = (A) => {
-  const v = [A[2][1] - A[1][2], A[0][2] - A[2][0], A[1][0] - A[0][1]], l = Math.hypot(...v);
-  return l < 1e-12 ? null : v.map((x) => x / l);
+  let v = [A[2][1] - A[1][2], A[0][2] - A[2][0], A[1][0] - A[0][1]], l = Math.hypot(...v);
+  // For a half turn about u the matrix A + 1 is 2uu^T, so each column that is not 0 lies on the axis.
+  if (l < 1e-9 && A[0][0] + A[1][1] + A[2][2] < 0) {
+    const k = [0, 1, 2].reduce((m, i) => (A[i][i] > A[m][m] ? i : m), 0);
+    v = [0, 1, 2].map((i) => A[i][k] + (i === k ? 1 : 0));
+    l = Math.hypot(...v);
+  }
+  return l < 1e-9 ? null : v.map((x) => x / l);
 };
 export const size = (deg) => 2 * Math.sin((deg * Math.PI) / 360);
 /** g stays; h is replaced again and again by what remains of the four moves of g and h. */
@@ -151,7 +157,8 @@ export const word = (n) => words[n] ?? String(n);
 /** The uses of the machine of which x is made: each is [on or back, the renumbering]. The first is done first. */
 export const useAgain = (uses, h) => [...uses, ...uses.toReversed().map(([on, k]) => [!on, after(k, h)])];
 const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).join("");
-export const sayUses = (uses) => (uses.length > 4 ? `${uses.length} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
+/** `uses` is the list, or only the number if there are more than four. */
+export const sayUses = (uses) => (typeof uses === "number" ? `${uses} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
 
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {

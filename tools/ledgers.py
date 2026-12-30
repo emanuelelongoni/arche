@@ -44,12 +44,13 @@ def configured(text):
     return tuple(int(n) for n in re.findall(r"\d+", every[1])) if every else (int(active[1]),), int(active[1])
 
 
-def mistake(boards=()):
+def mistake():
     """What is wrong with the configuration itself, or None."""
+    import astra_work
     every, active = astra.LEDGERS, astra.LEDGER
     if active not in every:
         return f"the active ledger #{active} is not among those that are read, {every}"
-    if len(set(every)) != len(every) or set(every) & set(boards):
+    if len(set(every)) != len(every) or set(every) & set(astra_work.BOARDS):
         return "an issue stands twice among the ledgers and the claim boards"
     return None
 
@@ -66,9 +67,9 @@ def behind():
     return None
 
 
-def follow_main(boards=()):
+def follow_main():
     """Before the first write of a delivery: the configuration is sound, and that of the newest main."""
-    wrong = mistake(boards)
+    wrong = mistake()
     if wrong:
         raise Stop("blocked", wrong)
     if not astra.git("remote", fails=True).strip():
@@ -126,8 +127,9 @@ def capacity(claims, boards, board):
     return {"limit": LIMIT, "boards": occupancy(boards, board, claimed), "ledgers": occupancy(astra.LEDGERS, astra.LEDGER, ledger)}
 
 
-def situation(claims, boards, board, taken=None, left=None):
+def situation(claims, boards, board, taken=None, left=None, read=True):
     """(state, reason, capacity). `left` is the number of pieces that could be given out, None if nobody asked.
+    Without `read` the caller has just read the records, or rests on none.
 
     blocked: evidence cannot be read or the configuration is wrong. stale: this checkout has other ledgers than main.
     paused: by the owner. full: no new assignment fits; deliveries go on while a place is free. waiting: nothing to take,
@@ -135,9 +137,11 @@ def situation(claims, boards, board, taken=None, left=None):
     """
     try:
         room = capacity(claims, boards, board)
+        if read:
+            astra.ledger()
     except RuntimeError as error:
         return "blocked", str(error), None
-    wrong, late = mistake(boards), behind()
+    wrong, late = mistake(), behind()
     if wrong:
         return "blocked", wrong, room
     if late:
@@ -163,10 +167,16 @@ def admit(claim, claims, boards, board):
     """Before a claim is posted: room for all that this piece may write, beside what the others may still write."""
     others = [c for c in claims if c["comment"] != claim.get("after")]
     seen = type("Claims", (list,), {"paused": getattr(claims, "paused", False)})(others)
-    state, reason, _ = situation(seen, boards, board, taken={**claim, "state": "working", "turn": None, "pending": None})
+    state, reason, _ = situation(seen, boards, board, taken={**claim, "state": "working", "turn": None, "pending": None}, read=False)
     if state in ("blocked", "stale", "full"):
         ask = " Certificates need no ledger: `next certify` goes on." if state == "full" and claim["kind"] == "review" else ""
         raise Stop(state, f"{reason}. Nothing was claimed.{ask}")
+
+
+def fits_beside_work(needs):
+    """The same for a writer that reserved nothing: `same`, `want`, `mark` and the API leave what others were promised."""
+    import astra_work
+    fits(needs, MARGIN + reserved(astra_work.board())[0])
 
 
 def fits(needs, spare=0):
@@ -174,7 +184,7 @@ def fits(needs, spare=0):
     for issue, some in needs.items():
         used = astra.count(issue)
         if some and used + some + spare > LIMIT:
-            raise Stop("full", f"#{issue} has {max(0, LIMIT - used)} places free and this needs {some + spare}. Nothing was written: "
+            raise Stop("full", f"#{issue} has {max(0, LIMIT - used)} places free. This needs {some}" + (f", and {spare} are kept for work in progress" if spare else "") + ".  Nothing was written: "
                        "keep what you have, and hand it in once the owner has opened a successor (docs/agents/ledgers.md)")
 
 
@@ -206,7 +216,7 @@ def export():
 
 # ---- before and after a change ----
 
-def check(successor=None):
+def check(successor=None, since=None):
     """What stands in the way: [(whether it is fine, what was looked at)]. Reads GitHub, changes nothing."""
     import astra_work as w
     claims, out = w.board(), []
@@ -215,7 +225,7 @@ def check(successor=None):
         out.append((bool(fine), text))
     after = {c.get("after") for c in claims}
     live = [c for c in claims if c["comment"] not in after]
-    said(not mistake(w.BOARDS), mistake(w.BOARDS) or f"ledgers {astra.LEDGERS}, new evidence to #{astra.LEDGER}, claim boards {w.BOARDS}")
+    said(not mistake(), mistake() or f"ledgers {astra.LEDGERS}, new evidence to #{astra.LEDGER}, claim boards {w.BOARDS}")
     said(not behind(), behind() or "this checkout has the ledgers of origin/main")
     for n in dict.fromkeys((*astra.LEDGERS, *([successor] if successor else []))):
         try:
@@ -234,14 +244,16 @@ def check(successor=None):
     waits = [c["name"] for c in live if c.get("pending")]
     said(not waits, f"no handoff stopped halfway: {', '.join(waits[:9]) or 'none'}")
     if astra.LEDGER != astra.LEDGERS[0]:  # not after going back to an earlier one
-        stray = strays()
-        said(not stray, "nothing on an earlier ledger that was written after the active one began: " + (", ".join(stray[:9]) or "none"))
+        # Without a comment that marks the switch, a record from a time when an earlier ledger was active again looks the same.
+        stray = strays(since)
+        said(not (stray and since), f"evidence on an earlier ledger after {f'comment {since}' if since else 'the active one began'}: "
+             + (", ".join(stray[:9]) or "none") + ("" if since or not stray else ". It counts. With --since this is a test"))
     return out
 
 
-def strays():
-    """Records and handoffs that an older controller wrote to an inactive ledger after the switch. They still count."""
-    start = min((c["id"] for c in astra.history(astra.LEDGER) if astra.ours(c) and (astra.marks_in(c) or "<!-- arche-op " in c["body"])), default=None)
+def strays(since=None):
+    """Records and handoffs that somebody wrote to an inactive ledger after the switch. They still count."""
+    start = since or min((c["id"] for c in astra.history(astra.LEDGER) if astra.ours(c) and (astra.marks_in(c) or "<!-- arche-op " in c["body"])), default=None)
     return [c["html_url"] for n in astra.LEDGERS if n != astra.LEDGER for c in astra.history(n)
             if start and c["id"] > start and astra.ours(c) and (astra.marks_in(c) or "<!-- arche-op " in c["body"])]
 
@@ -253,18 +265,20 @@ def main(argv=None):
     sub.add_parser("export")
     p = sub.add_parser("check")
     p.add_argument("--successor", type=int, help="the new issue, before it stands in the configuration")
+    p.add_argument("--since", type=int, help="after the switch: the ID of a comment written at that time; nothing later may stand on an earlier ledger")
     args = top.parse_args(argv)
     if args.command == "export":
         print(json.dumps(export(), ensure_ascii=False))
         return 0
     if args.command == "check":
-        rows = check(args.successor)
+        rows = check(args.successor, args.since)
         print("\n".join(f"{'ok  ' if fine else 'STOP'}  {text}" for fine, text in rows))
         return 0 if all(fine for fine, _ in rows) else 1
     import astra_work as w
     claims = w.board()
     state, reason, room = situation(claims, w.BOARDS, w.BOARD)
-    turns = collections.Counter(c["state"] if c["state"] != "done" else c.get("turn") for c in claims)
+    after = {c.get("after") for c in claims}
+    turns = collections.Counter(c["state"] if c["state"] != "done" else c.get("turn") for c in claims if c["comment"] not in after)
     print(json.dumps({"state": state, "reason": reason, "capacity": room, "claims": dict(turns)}, indent=1))
     return 0
 

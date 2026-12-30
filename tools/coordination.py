@@ -223,6 +223,11 @@ def kept(issue, row):
         claim = w.CLAIM.search(body) if astra.ours(row) else None
         text = claim[0] if claim else body.strip() if body.strip() in ("/arche pause", "/arche resume") else ""
     elif astra.ours(row):
+        if issue in astra.LEDGERS:
+            try:
+                astra.marks_in(row)
+            except RuntimeError as error:
+                raise Refusal("inconsistent", f"{error}. The controller cannot read it either.", "after_refresh") from None
         text = "\n".join(m[0] for pattern in (astra.RECORD, astra.SAME) for m in pattern.finditer(body))
     return dict(n=issue, c=row["created_at"], u=row["updated_at"], d=digest(row), t=text,
                 a=row["author_association"], l=row["user"]["login"], **meaning(row))

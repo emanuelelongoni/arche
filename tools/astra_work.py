@@ -900,7 +900,7 @@ def next_piece(kind, wait, lane=None, *, selector=None):
             claim = pick()
         if not claim:
             claims = board()
-            state, reason, _ = ledgers.situation(claims, BOARDS, BOARD, left=0)
+            state, reason, _ = ledgers.situation(claims, BOARDS, BOARD, left=0, read=False)
             print(f"State: {state}{reason and ', ' + reason}")
             open_ones = [c["name"] for c in claims if c.get("turn") == OPUS]
             print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
@@ -1062,10 +1062,18 @@ def family(issue):
     return (issue,), issue
 
 
+def leave(claim):
+    """The claim keeps where its last word stands, so that all of the discussion can still be found from a new place."""
+    said, trail = claim.get("said"), claim.get("trail", [])
+    if said and all(t["said"] != said for t in trail):
+        on = re.search(r"/(?:issues|pull)/(\d+)#", said)  # `place` can have moved on without a trail before 30 December 2026
+        claim["trail"] = [*trail, {"on": int(on[1]) if on else claim["place"], "said": said}]
+
+
 def move(claim, place):
-    """Let the discussion go on elsewhere. The claim keeps where it was, so that all of it can still be found."""
+    """Let the discussion go on elsewhere."""
     if claim.get("said") and claim.get("place") not in (None, place) and "from" not in claim["pending"]:
-        claim["trail"] = [*claim.get("trail", []), {"on": claim["place"], "said": claim["said"]}]
+        leave(claim)
         claim["pending"]["from"] = claim["said"]
     claim["place"] = place
 
@@ -1076,7 +1084,7 @@ def start_handoff(before, claim, turn, text, *, marks=(), certificate=None):
     It names the destination of every step before that step is tried: `place` for the discussion, `pending.ledger` for the
     records, and in the certificate the pull request that gets a notice.
     """
-    ledgers.follow_main(BOARDS)
+    ledgers.follow_main()
     place = claim.get("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
     if claim["kind"] == "review" and place not in astra.LEDGERS:
         place = writers(claim) or astra.LEDGER
@@ -1085,7 +1093,7 @@ def start_handoff(before, claim, turn, text, *, marks=(), certificate=None):
     phase = "answer" if before["state"] == "done" else "report"
     pending = dict(turn=turn, phase=phase, marks=list(marks), certificate=certificate,
                    digest=hashlib.sha256(body.encode()).hexdigest())
-    if marks:
+    if claim["kind"] == "review":
         pending["ledger"] = astra.LEDGER
     claim.update(state="done", turn=PENDING, pending=pending, at=now().isoformat(timespec="seconds"))
     move(claim, place)
@@ -1108,6 +1116,9 @@ def deliver(claim, *, retry):
     """Recover from the durable claim, including when a POST succeeded but its reply was lost."""
     op = claim["pending"]
     raw = pending_report(claim)
+    if op.get("ledger", astra.LEDGERS[0]) not in astra.LEDGERS:
+        raise ledgers.Stop("blocked", f"{claim['name']} was to be delivered to #{op['ledger']}, which is not among the ledgers "
+                           f"{astra.LEDGERS}. An issue that was active once has to stay listed: docs/agents/ledgers.md")
     stored = raw
     key = f"{claim['comment']}-{op['phase']}"
     final = dict(claim, turn=op["turn"])
@@ -1120,7 +1131,7 @@ def deliver(claim, *, retry):
         if step == "discussion":
             move(claim, issue)
             final.update({k: claim[k] for k in ("place", "trail") if k in claim})
-        else:
+        if issue in astra.LEDGERS:
             op["ledger"] = issue
         update(claim, f"{pending_line(claim)}\n\n{stored}")
 
@@ -1152,6 +1163,7 @@ def deliver(claim, *, retry):
                                "Recover it once the owner has opened a successor: docs/agents/ledgers.md")
         if issue != active:
             pin(step, active)
+            return once(active, step, text, *marks)  # look again: another recovery may have ended before this edit
         pending_report(claim)
         follows = f"This goes on from {op['from']}\n\n" if op.get("from") else ""
         return astra.comment(active, text(follows), *marks, marker)
@@ -1180,8 +1192,7 @@ def deliver(claim, *, retry):
             if retry and astra.git("ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [cert["sha"]]:
                 sys.exit("astra: certificate branch moved before recovery")
             pull = astra.gh("pulls", {"title": cert["title"], "base": claim["start"], "head": branch, "body": body})
-        if final.get("said"):
-            final["trail"] = [*final.get("trail", []), {"on": final["place"], "said": final["said"]}]
+        leave(final)
         final["place"] = pull["number"]
         raw = f"{cert['count']} certificates wait for their check. The report is at the top."
 
@@ -1202,7 +1213,7 @@ def deliver(claim, *, retry):
 
 
 def recover(name):
-    ledgers.follow_main(BOARDS)
+    ledgers.follow_main()
     claims = board()
     pending = [c for c in claims if c["name"] == name and c.get("pending") and not followed(c, claims)]
     if len(pending) != 1:

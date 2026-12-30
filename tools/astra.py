@@ -55,6 +55,7 @@ BOTS = {"github-actions[bot]", "chatgpt-codex-connector[bot]"}  # Codex in the c
 RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 SAME = re.compile(r"<!-- astra-same (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
+MARK = re.compile(r"<!-- astra-(?:record|same|wanted)\b")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
          "arc": "library/arcs", "atlas": "library/atlas", "inquiry": "library/inquiries",
@@ -304,12 +305,14 @@ def ours(comment):
 def marks_in(comment):
     """[("read", record), ("wanted", atoms), ("same", record)] in one comment of a ledger, if its writer counts."""
     out = []
+    if ours(comment) and len(MARK.findall(comment["body"])) != sum(len(p.findall(comment["body"])) for p in (RECORD, WANTED, SAME)):
+        raise RuntimeError(f"a review record is cut off: {comment['html_url']}")
     for kind, pattern in (("read", RECORD), ("wanted", WANTED), ("same", SAME)) if ours(comment) else ():
         for found in pattern.findall(comment["body"]):
             try:
                 value = json.loads(found)
                 if kind == "wanted" and not all(isinstance(u, str) for u in value) or kind != "wanted" and not (
-                        value["unit"] and value["text"] and (kind == "read" or value["was"])):
+                        value["unit"] and value["text"] and value["sha"] and (kind == "read" or value["was"])):
                     raise ValueError
             except (KeyError, TypeError, ValueError):
                 raise RuntimeError(f"a review record cannot be read: {comment['html_url']}") from None
@@ -447,7 +450,7 @@ def to_ledger(*posts):
     """Post these comments, each a tuple for `comment`, on the active ledger if there is room for all of them."""
     import ledgers
     ledgers.follow_main()
-    ledgers.fits({LEDGER: len(posts)}, ledgers.MARGIN)
+    ledgers.fits_beside_work({LEDGER: len(posts)})
     return [comment(LEDGER, *post) for post in posts]
 
 
@@ -642,7 +645,7 @@ def api(args):
     place = args.pr or LEDGER
     if not args.dry_run:
         want(todo, args.pr)
-    spent, unread, stop = 0.0, [], ""
+    spent, unread, stop, closed = 0.0, [], "", ""
     for some in portions(todo):
         size = tokens(bundle(tree, some)) + 3000
         most = cost(size, MAX_OUTPUT, args.window)
@@ -656,9 +659,9 @@ def api(args):
             import ledgers
             try:  # before anything is paid: the record, the discussion of a merged text, and the word on what was not read
                 ledgers.follow_main()
-                ledgers.fits({LEDGER: 1 if args.pr else 3} | ({args.pr: 2} if args.pr else {}), ledgers.MARGIN)
+                ledgers.fits_beside_work({LEDGER: 1 if args.pr else 3})
             except ledgers.Stop as full:
-                stop = why = full.reason
+                stop = why = closed = full.reason
         if not why:
             spent += most  # until the true cost is known; a failed review may have cost something too
             try:
@@ -679,8 +682,8 @@ def api(args):
     if args.dry_run:
         print(f"at most {spent:.2f} USD in all")
         return 0
-    if unread and place == LEDGER and stop.startswith(f"#{LEDGER} has"):
-        print(f"No place on #{LEDGER} to say what was not read.")
+    if unread and place == LEDGER and closed:
+        print(f"Nothing was written to #{LEDGER}: {closed}")
     elif unread:
         comment(place, f"**Not read by {NAME}.** Once merged, these are in the queue for the next batch:\n\n"
                 + "\n".join(unread))

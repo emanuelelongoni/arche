@@ -1,0 +1,80 @@
+import { expect, test, type Page } from "@playwright/test";
+import { open } from "./plates";
+
+const at = async (page: Page, id: string) => {
+  await open(page, `/read/dev.nt.squares.${id}`);
+  return page.locator(".plate").first();
+};
+
+test("three steps lead down to 773", async ({ page }) => {
+  const plate = await at(page, "descent.times-one-hundred-and-thirty");
+  for (let i = 0; i < 3; i++) await plate.getByRole("button", { name: "Do the step" }).click();
+  await expect(plate).toContainText("Done: 773 = 17² + 22².");
+});
+
+test("the primes that are 3 modulo 4 explain the empty numbers", async ({ page }) => {
+  const plate = await at(page, "which.three-comes-twice");
+  await plate.getByRole("button", { name: "5", exact: true }).click();
+  await expect(plate).toContainText("Struck by mistake: 5, 10");
+  await plate.getByRole("button", { name: "5", exact: true }).click();
+  for (const q of [3, 7, 11, 19, 23, 31, 43, 47]) await plate.getByRole("button", { name: String(q), exact: true }).click();
+  await expect(plate).toContainText("Every empty number is struck, and no filled one.");
+});
+
+test("another order of the primes gives another number", async ({ page }) => {
+  const plate = await at(page, "next.fifteen-steps");
+  await expect(plate).toContainText("n = 299");
+  await plate.getByRole("button", { name: "Exchange the primes 3 and 7" }).click();
+  await expect(plate).toContainText("n = 55");
+});
+
+test("the switches reach new points of the circle", async ({ page }) => {
+  const plate = await at(page, "ways.twenty-four-points");
+  await expect(plate).toContainText("You have reached 1 of 24 points.");
+  await plate.getByRole("group", { name: "Turn by the factor" }).getByRole("button", { name: "i", exact: true }).click();
+  await expect(plate).toContainText("You have reached 2 of 24 points.");
+});
+
+test("the odd divisors count the crossings", async ({ page }) => {
+  const plate = await at(page, "circle.three-hundred-and-sixteen");
+  await expect(plate).toContainText("84 too many");
+  await plate.getByRole("slider", { name: "Largest divisor" }).focus();
+  for (let i = 0; i < 49; i++) await page.keyboard.press("ArrowRight");
+  await expect(plate).toContainText("316, the number of crossings.");
+});
+
+test("for a number that is not a prime the descent can stand still", async ({ page }) => {
+  const plate = await at(page, "four.the-bad-case");
+  await plate.getByRole("button", { name: "12, not a prime" }).click();
+  await expect(plate).toContainText("So the new multiple is 4, as large as before.");
+  await plate.getByRole("button", { name: "31", exact: true }).click();
+  await plate.getByRole("button", { name: "Do the step" }).click();
+  await expect(plate).toContainText("Done: 31 =");
+});
+
+test("a line leads to integers", async ({ page }) => {
+  const plate = await at(page, "three.a-line-through-a-sphere");
+  await plate.getByRole("button", { name: "Crossing (2, 0)" }).click();
+  await expect(plate).toContainText("The second point is (1, −2).");
+  await plate.getByRole("button", { name: "Go there" }).click();
+  await expect(plate).toContainText("Both are integers: 5 = 1² + 2².");
+});
+
+test("partners are joined", async ({ page }) => {
+  const plate = await at(page, "four-ways.eight-times");
+  await plate.getByRole("button", { name: "2 1 1 5" }).click();
+  await expect(plate).toContainText("the quotient is 1, the remainder 1");
+  await plate.getByRole("button", { name: "1 2 1 3" }).click();
+  await expect(plate).toContainText("Right:");
+});
+
+test("the middle is exactly 1 away in four dimensions", async ({ page }) => {
+  const plate = await at(page, "halves.one-single-point");
+  for (const [i, n, key] of [[1, 2, "ArrowRight"], [2, 1, "ArrowRight"], [3, 3, "ArrowRight"]] as const) {
+    await plate.getByRole("slider", { name: `Coordinate ${i}` }).focus();
+    for (let k = 0; k < n; k++) await page.keyboard.press(key);
+  }
+  await expect(plate).toContainText("This is exactly 1.");
+  await plate.getByRole("button", { name: "Admit the middle" }).click();
+  await expect(plate).toContainText("is 0.000 away");
+});

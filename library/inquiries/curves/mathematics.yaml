@@ -1,7 +1,7 @@
 # What the text states in its own words, and what no atom was found to hold in this form.
 - id: area-falls
   place: 'The law "The area falls evenly", and the tries circle, stadium and corners'
-  claim: 'Let a family of closed C^2 curves without crossings, smooth in time, move with the normal velocity $\kappa N$, with $N$ to the inside. Then the enclosed area satisfies $A'' = -2\pi$. A circle of radius $R$ has the radius $\sqrt{R^2 - 2t}$ at the time $t$.'
+  claim: 'Let a family of closed curves without crossings, C^2 and smooth in time (at a single moment piecewise C^2 with a continuous direction is enough), move with the normal velocity $\kappa N$, with $N$ to the inside. Then the enclosed area satisfies $A'' = -2\pi$. A circle of radius $R$ has the radius $\sqrt{R^2 - 2t}$ at the time $t$.'
   lean:
     status: open
     scope: To be written.
@@ -66,7 +66,7 @@
     status: open
     scope: To be written.
 - id: gage
-  place: 'Try support'
+  place: 'Try support and try gage'
   claim: 'For a closed convex $C^2$ curve that is symmetric about a point, $\int\kappa^2\,ds \ge \pi L/A$.'
   lean:
     status: open
@@ -79,7 +79,7 @@
     scope: To be written.
 - id: convex
   place: 'Try stays_convex'
-  claim: 'Along the motion by curvature $\kappa_t = \kappa_{ss} + \kappa^3$ at places that move at right angles to the curve, and a closed curve with $\kappa > 0$ keeps this property; the smallest curvature does not fall.'
+  claim: 'Along the motion by curvature $\kappa_t = \kappa_{ss} + \kappa^3$ at places that move at right angles to the curve, and a closed curve with $\kappa \ge 0$ keeps this property.'
   lean:
     status: open
     scope: To be written.
@@ -122,6 +122,18 @@
 - id: keeps
   place: 'Try keeps_area'
   claim: 'Under the motion with the normal speed $\kappa - 2\pi/L$ the area of a closed curve without crossings is constant and its length does not grow; it rests if and only if it is a circle.'
+  lean:
+    status: open
+    scope: To be written.
+- id: reaper-excluded
+  place: 'Try huisken'
+  claim: 'On the graph of $-\ln\cos x$ the quotient of the straight distance and the length of the arc between two points comes as close to $0$ as one likes. For a closed curve of length $L$ and two points with the shorter arc $\ell$ between them $\frac L\pi\sin\frac{\pi\ell}L \ge \frac{2\ell}\pi$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: unrounder
+  place: 'Try unrounder'
+  claim: 'There are closed curves without crossings, C^1 and made of arcs and straight pieces, for which $\int\kappa^2\,ds < \pi L/A$: two unit discs with a strip of length $\ell \ge 48$ and width $1/\ell$ between them and corners rounded by the radius $1/4$.'
   lean:
     status: open
     scope: To be written.

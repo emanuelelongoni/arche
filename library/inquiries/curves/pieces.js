@@ -10,6 +10,24 @@ const plane = (k, ox = 0, oy = 0) => Object.assign(([x, y]) => [ox + k * x, oy -
 const path = (z, at, end = "Z") => "M" + z.map((p) => at(p).map((x) => x.toFixed(1)).join(" ")).join("L") + end;
 const shape = (parent, z, at, cls, end) => S("path", { d: path(z, at, end), class: cls }, parent);
 
+/** An island and rings that are thrown at it, with the sentence that `words` makes. */
+function thrower(box, words) {
+  const svg = picture(box, "-330 -220 660 440", "An island and the rings that were thrown at it"), says = line();
+  let name = "oval", r = 1.2, l = [], last = [];
+  const g = S("g", {}, svg), land = () => X.SHAPES.find((s) => s[0] === name)[1];
+  const show = () => {
+    const at = plane(X.ringScale(r));
+    g.replaceChildren();
+    shape(g, land(), at, "si-land");
+    last.forEach((c, i) => dot(g, at(c), at.k * r, i === last.length - 1 ? "si-ring" : "si-thin"));
+    say(says, words(name, r, l));
+  };
+  const go = (k) => { for (let i = 0; i < k; i++) { const c = X.thrown(land(), r); l.push(X.hits(land(), c, r)); last.push(c); } last = last.slice(-12); show(); };
+  const clear = () => ((l = []), (last = []), show());
+  box.append(says, buttons([["Throw one", () => go(1)], ["Throw a hundred", () => go(100)]]), choice([["disc", "Disc"], ["oval", "Oval"], ["track", "Running track"]], name, (v) => ((name = v), clear())), slider("Radius of the ring", 0.2, 2, 0.05, r, (v) => ((r = v), clear())));
+  show();
+}
+
 export const pieces = {
   first(box) {
     const svg = picture(box, "-340 -190 680 380", "A round island and a star, from above"), says = line();
@@ -105,6 +123,22 @@ export const pieces = {
     show();
   },
 
+  clip(box) {
+    const svg = picture(box, "-330 -130 660 260", "A long island between two walls"), says = line();
+    const g = S("g", {}, svg), at = plane(72);
+    const show = (k) => {
+      const T = 0.05 + (3.2 * (40 - k)) / 40, turn = (z) => z.map(([x, y]) => [y, x]), tip = Math.acosh(Math.exp(T)), one = X.reaper(Math.PI, 0, 5);
+      g.replaceChildren();
+      for (const y of [-Math.PI / 2, Math.PI / 2]) seg(g, at([-4.6, y]), at([4.6, y]), "si-hair");
+      shape(g, turn(X.paperclip(T)), at, "si-land");
+      shape(g, one.map(([x, y]) => [y - tip, x]), at, "si-old", "");
+      shape(g, one.map(([x, y]) => [tip - y, x]), at, "si-old", "");
+      say(says, X.sayClip(T));
+    };
+    box.append(says, slider("Time", 0, 40, 1, 0, show));
+    show(0);
+  },
+
   ripples(box) {
     const svg = picture(box, "-240 -240 480 480", "A circle with waves"), says = line();
     let n = 5, R = 1;
@@ -121,19 +155,11 @@ export const pieces = {
   },
 
   rings(box) {
-    const svg = picture(box, "-330 -220 660 440", "An island and the rings that were thrown at it"), says = line();
-    let name = "oval", r = 1.2, l = [], last = [];
-    const g = S("g", {}, svg), at = plane(68), land = () => X.SHAPES.find((s) => s[0] === name)[1];
-    const show = () => {
-      g.replaceChildren();
-      shape(g, land(), at, "si-land");
-      last.forEach((c, i) => dot(g, at(c), at.k * r, i === last.length - 1 ? "si-ring" : "si-thin"));
-      say(says, X.sayRings(name, r, l));
-    };
-    const go = (k) => { for (let i = 0; i < k; i++) { const c = X.thrown(land(), r); l.push(X.hits(land(), c, r)); last.push(c); } last = last.slice(-12); show(); };
-    const clear = () => ((l = []), (last = []), show());
-    box.append(says, buttons([["Throw one", () => go(1)], ["Throw a hundred", () => go(100)]]), choice([["disc", "Disc"], ["oval", "Oval"], ["track", "Running track"]], name, (v) => ((name = v), clear())), slider("Radius of the ring", 0.2, 2, 0.05, r, (v) => ((r = v), clear())));
-    show();
+    thrower(box, (_, __, l) => X.sayThrows(l));
+  },
+
+  hits(box) {
+    thrower(box, X.sayRings);
   },
 
   cell(box) {

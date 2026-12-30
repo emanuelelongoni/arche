@@ -70,7 +70,7 @@ export function life(z, n = 60, last = 0.985) {
   return out;
 }
 
-export const star = (n) => sized(even(polar((t) => 1 + 0.62 * Math.cos(5 * t + Math.PI / 2), 4000), n), Math.PI);
+export const star = (n) => sized(even(polar((t) => 1 + 0.65 * Math.cos(5 * t + Math.PI / 2) + 0.12 * Math.cos(10 * t + Math.PI), 4000), n), Math.PI);
 export const STAR = star(300);
 export const DISC = polar(() => 1);
 export const sayIslands = (f, z) => (f === 0 ? `Both islands have the area 3.14. The coast of the round one is ${say(length(DISC))} long, that of the star ${say(length(STAR))}.` : `After the time ${say(f / 2, 3)} each island has the area ${say(Math.PI * (1 - f))}. The coasts are ${say(TAU * Math.sqrt(1 - f))} and ${say(length(z))} long.`);
@@ -99,7 +99,7 @@ export const sayCape = (w, t) => `Time ${say(t)}. The tip of your cape has the s
 // Small waves.
 export const wave = (n, R, e = 0.1) => e * R ** (n * n - 2);
 export const percent = (x) => (x >= 0.001 ? say(100 * x, x < 0.01 ? 2 : 1) : x.toExponential(1).replace(/(.*)e-(\d+)/, (_, a, b) => `$${a} \\cdot 10^{-${b - 2}}$`));
-export const sayRipples = (n, R) => `The radius is ${say(R)}, and the picture is enlarged so that one sees the shape. The waves are ${percent(wave(n, R))} percent of the radius high. At the beginning it was 10 percent.`;
+export const sayRipples = (n, R) => `The radius is ${say(R)}, and the picture is enlarged so that one sees the shape. To first order the waves are ${percent(wave(n, R))} percent of the radius high. At the beginning it was 10 percent.`;
 
 // Rings.
 export const SHAPES = [["disc", polar(() => 1, 200)], ["oval", range(200).map((k) => [1.7 * Math.cos((TAU * k) / 200), 0.8 * Math.sin((TAU * k) / 200)])], ["track", (() => { const o = []; for (let k = 0; k <= 60; k++) { const t = -Math.PI / 2 + (Math.PI * k) / 60; o.push([1 + 0.7 * Math.cos(t), 0.7 * Math.sin(t)]); } for (let k = 0; k <= 60; k++) { const t = Math.PI / 2 + (Math.PI * k) / 60; o.push([-1 + 0.7 * Math.cos(t), 0.7 * Math.sin(t)]); } return o; })()]];
@@ -120,6 +120,9 @@ export function thrown(z, r, random = Math.random) {
   for (;;) { const c = [w * (2 * random() - 1), h * (2 * random() - 1)]; if (inside(z, c) || near(z, c) <= r) return c; }
 }
 export const meanHits = (z, r) => { const L = length(z); return (4 * r * L) / (area(z) + r * L + Math.PI * r * r); };
+/** How large the picture of the island may be, so that all rings fit into it. */
+export const ringScale = (r) => Math.min(68, 214 / (1.05 + 2 * r), 324 / (1.75 + 2 * r));
+export const sayThrows = (l) => (l.length ? `Rings: ${l.length}. The last one met the coast in ${l.at(-1)} ${l.at(-1) === 1 ? "point" : "points"}. In the mean of all rings: ${say(l.reduce((x, y) => x + y, 0) / l.length)}.` : "Throw a ring. Only throws count for which the ring or its inside meets the island.");
 export const sayRings = (name, r, l) => {
   const z = SHAPES.find((s) => s[0] === name)[1], [a, b] = DISCS[name], zero = l.filter((n) => n === 0).length, fits = r < a ? "The ring is so small that its disc fits into the island." : r > b ? "The ring is so large that the island fits into it." : "Neither does the disc of the ring fit into the inside of the island, nor the island into the inside of the ring.";
   return `${fits} ${l.length ? `Rings: ${l.length}. Meetings in the mean: ${say(l.reduce((x, y) => x + y, 0) / l.length)}, by the theorem ${say(meanHits(z, r))}. Without any meeting: ${zero}.` : "Throw it. Only throws count for which the disc of the ring meets the island."}`;
@@ -142,11 +145,11 @@ export const cellArea = (n, t) => 1 + (Math.PI / 3) * (n - 6) * t;
 export const cellEnd = (n) => (n < 6 ? 3 / (Math.PI * (6 - n)) : Infinity);
 export const sayCell = (n, t) => {
   const A = cellArea(n, t), bend = n < 6 ? "bulge outwards" : n > 6 ? "bend inwards" : "are straight";
-  return A <= 1e-9 ? `The cell with ${n} walls is gone, at the time ${say(cellEnd(n), 3)}.` : `${n} walls that ${bend}, with 120 degrees at each corner. Time ${say(t)}, area ${say(A)}.`;
+  return A <= 1e-9 ? `The cell with ${n} walls is gone, at the time ${say(cellEnd(n), 3)}.` : `${n} walls that ${bend}, with 120 degrees at each corner, drawn with arcs of circles as in foam. Time ${say(t)}, area ${say(A)}.`;
 };
 
 // Lines that cross themselves: a figure eight with unequal loops, and a line with a small loop inside.
-export const EIGHT = range(300).map((k) => { const t = (TAU * k) / 300; return [1.5 * Math.cos(t) - 0.3, 1.25 * Math.sin(t) * (Math.cos(t) + 0.32)]; });
+export const EIGHT = range(600).map((k) => { const t = (TAU * k) / 600; return [1.5 * Math.cos(t) - 0.3, 1.2435 * Math.sin(t) * (Math.cos(t) + 0.32)]; });
 export const INNER = polar((t) => 0.62 + 1.25 * Math.cos(t), 300);
 /** The two loops at the crossing on the x-axis, as lists of points. The line is symmetric to this axis. */
 export function loops(z) {
@@ -161,7 +164,7 @@ export function loops(z) {
 export function crossedLife(z, n = 50) {
   const small = (w) => { const l = loops(w); return l ? Math.min(...l.map((p) => Math.abs(area(p)))) : 0; }, A = small(z), all = [[0, z]];
   let now = z, t = 0;
-  while (small(now) > 0.03 * A && t < 3) {
+  while (small(now) > 0.08 * A && t < 3) {
     const h = 0.0008;
     now = step(now, h).map(([x, y], i, l) => { const q = l[(l.length - i) % l.length]; return [(x + q[0]) / 2, (y - q[1]) / 2]; });
     t += h;
@@ -176,3 +179,5 @@ export function speeds(z, n) {
   const w = even(z, z.length), m = w.length, l = length(w) / m, h = 0.09 / (4 * l * l), r = w.map((p) => far(p, [0, 0])), tip = r.indexOf(Math.max(...r));
   return range(n).map((k) => { const i = (tip + Math.round((k * m) / n)) % m, [a, b, c] = [w[(i + m - 2) % m], w[i], w[(i + 2) % m]]; return [b, [b[0] + h * (a[0] - 2 * b[0] + c[0]), b[1] + h * (a[1] - 2 * b[1] + c[1])]]; });
 }
+
+export const sayClip = (T) => { const a = Math.acos(Math.exp(-T)); return `Time ${say(-T, 2)}. The island is ${say(2 * a)} wide and ${say(2 * Math.acosh(Math.exp(T)))} long. The dashed lines are two reapers of the width ${say(Math.PI)} with the same tips.`; };

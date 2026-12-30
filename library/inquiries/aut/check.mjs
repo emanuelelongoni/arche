@@ -84,6 +84,7 @@ assert.equal(new Set(X.ten.map(X.shapeOf4)).size, 10); near(X.ten.reduce((s, l) 
 for (const p of [2, 3, 5, 7]) assert(c(p) > (1 - 1 / p) * (1 - 1 / (p * (p - 1))) && (1 - 1 / p) * (1 - 1 / (p * (p - 1))) >= 1 / 4);
 // two rules, all tables modulo 2 and modulo 4
 { const T = {}; for (let i = 0; i < 256; i++) { const [a, b, d, e] = [i & 3, (i >> 2) & 3, (i >> 4) & 3, (i >> 6) & 3]; if ((a * e - b * d) % 2) T.none = (T.none ?? 0) + 1; else if ([a, b, d, e].every((v) => v % 2 === 0)) T.even = (T.even ?? 0) + 1; } near(T.none / 256, 3 / 8); near(share(2, 2, [1], 0), 3 / 8); near(share(2, 2, [2], 1), 9 / 32); near(share(2, 2, [2, 2], 2), 3 / 128); }
+assert.deepEqual(X.left(2, [[3, 7], [6, 2]]), [2]);
 // the law at once
 assert.equal(fact(11) / (24 * 24 * 2), 34650); assert.equal(fact(8) / (16 * 24), 105);
 { // the eight symmetries of the motions of a square

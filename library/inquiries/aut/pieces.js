@@ -8,6 +8,11 @@ const side = (...nodes) => {
   return d;
 };
 const text = (parent, [x, y], cls, words) => (S("text", { x, y, class: cls }, parent).textContent = words);
+/** Words with powers: what stands between two ^ is written higher and smaller. */
+const powers = (parent, [x, y], cls, words) => {
+  const t = S("text", { x, y, class: cls }, parent);
+  words.split("^").forEach((w, i) => w && (S("tspan", i % 2 ? { dy: -8, class: "up" } : i ? { dy: 8 } : {}, t).textContent = w));
+};
 const seg = (parent, [a, b], [c, d], cls) => S("line", { x1: a, y1: b, x2: c, y2: d, class: cls }, parent);
 const keep = (svg, draw) => {
   const f = svg.contains(focused(svg)) && focused(svg).dataset.at;
@@ -165,11 +170,14 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       const mods = X.papers[kind], list = X.elements(mods), used = X.allUsed(mods, a, b);
+      let middle;
       for (let i = 0; i < w * h; i++) {
         const x = (i % w) - (w - 1) / 2, y = (h - 1) / 2 - Math.floor(i / w), c = X.colour(mods, a, b, x, y);
         S("rect", { x: (i % w) * 50, y: Math.floor(i / w) * 50, width: 49, height: 49, class: bare ? (c ? "plain" : "ink0") : `ink${c}` }, svg);
+        if (x === 0 && y === 0) middle = i;
         if (!bare) text(svg, [(i % w) * 50 + 25, Math.floor(i / w) * 50 + 34], `ink__name ${c === 0 || c === 3 ? "ink__name--light" : ""}`, label(list[c]));
       }
+      S("rect", { x: (middle % w) * 50 + 2, y: Math.floor(middle / w) * 50 + 2, width: 45, height: 45, class: "middle" }, svg);
       const n = list.length, set = (found[n] ??= new Set()), now = X.pattern(mods, a, b), fresh = used && !set.has(now);
       if (used) set.add(now);
       says.textContent = used ? `All ${n} colours are used, and this pattern ${fresh ? "is new" : "was there before"}.${bare ? " Marked are the squares that have the colour of the middle." : ""}` : `Not all ${n} colours occur.`;
@@ -191,6 +199,26 @@ export const pieces = {
     ask(), draw();
   },
 
+  rows(box) {
+    const w = 13, h = 9, size = 50, svg = picture(box, `0 0 ${w * size} ${h * size}`, "Squared paper with the squares of a subgroup, and a rectangle of d columns and h rows"), says = line(), pick = el("<div></div>");
+    let d = 3, t = 1, up = 2;
+    const draw = () => {
+      svg.replaceChildren();
+      for (let i = 0; i < w * h; i++) {
+        const x = (i % w) - 4, y = 6 - Math.floor(i / w), row = Math.floor(y / up), inside = (((x - row * t) % d) + d) % d === 0 && y % up === 0;
+        S("rect", { x: (i % w) * size, y: Math.floor(i / w) * size, width: size - 1, height: size - 1, class: inside ? "ink0" : Math.floor((x - row * t) / d) % 2 ? "plain" : "plain2" }, svg);
+      }
+      S("rect", { x: 4 * size, y: (7 - up) * size, width: d * size - 1, height: up * size - 1, class: "middle" }, svg);
+      const mark = (x, y, name) => text(svg, [(x + 4) * size + 24, (6 - y) * size + 32], "ink__name ink__name--light ink__name--small", name);
+      mark(0, 0, "0,0"), mark(d, 0, "d,0"), mark(t, up, "t,h");
+      says.textContent = `(d, 0) = (${d}, 0) and (t, h) = (${t}, ${up}). The rectangle has ${times(d * up, "square")}, so there are ${times(d * up, "class", "classes")}.`;
+    };
+    const ask = () => pick.replaceChildren(slider("$d$", 1, 5, 1, d, (v) => ((d = v), t >= d && (t = d - 1), ask2(), draw())), slider("$h$", 1, 4, 1, up, (v) => ((up = v), draw())), third);
+    const third = el("<div></div>"), ask2 = () => third.replaceChildren(d > 1 ? slider("$t$", 0, d - 1, 1, t, (v) => ((t = v), draw())) : el('<p class="which">For d = 1 only t = 0 is possible.</p>'));
+    box.append(side(says, pick));
+    ask(), ask2(), draw();
+  },
+
   rules(box) {
     const svg = picture(box, "0 0 640 600", "The numbers in the rules, and how often each group has come"), says = line();
     let p = 2, n = 2, given, count, all;
@@ -206,7 +234,7 @@ export const pieces = {
       const list = Object.entries(count).sort((x, y) => y[1] - x[1]);
       given.forEach((r, i) => r.forEach((v, j) => text(svg, [320 + (j - (n - 1) / 2) * 92, 150 + (i - (n - 1) / 2) * 42], "entry", v)));
       bars(svg, list.slice(0, 6), 310, 640, (k) => `${((100 * k) / all).toFixed(1)} %`);
-      says.textContent = `${n === 1 ? "The rule has the number above" : "Each row is one rule"}. This group is ${name === "only 0" ? "trivial, only 0 is left" : name}. ${times(all, "group has", "groups have")} come${list.length > 6 ? ", and the six most frequent are shown" : ""}.`;
+      says.textContent = `${n === 1 ? "one element and one rule" : `${n} elements and ${n} rules`}. This group is ${name === "only 0" ? "trivial, only 0 is left" : name}. ${times(all, "group has", "groups have")} come${list.length > 6 ? ", and the six most frequent are shown" : ""}.`;
     };
     const many = (k) => () => {
       let name;
@@ -222,10 +250,12 @@ export const pieces = {
     let p = 2, m = 2, k = 0;
     const draw = () => {
       svg.replaceChildren();
-      const left = X.partitions(m).map((e) => [X.nameOf(p, e), X.symmetriesOf(p, e)]), right = X.madeOf(m, k).map((e) => [X.nameOf(p, e), p ** e.reduce((a, b) => a + b, 0)]);
+      const power = (e) => p + (e > 1 ? `^${e}^` : ""), name = (e) => e.map((x) => `ℤ/${power(x)}`).join(" × "), size = (e) => e.reduce((a, b) => a + b, 0);
+      const left = X.partitions(m).map((e) => [name(e), X.symmetriesOf(p, e), X.symmetriesOf(p, e)]), right = X.madeOf(m, k).map((e) => [name(e), p ** size(e), power(size(e))]);
+      const cut = (v) => (Math.abs(v * 1e5 - Math.round(v * 1e5)) < 1e-9 && v === all ? `${+v.toFixed(5)}` : `${(Math.floor(v * 1e5) / 1e5).toFixed(5)}…`);
       const sum = (list) => list.reduce((a, [, v]) => a + 1 / v, 0), all = sum(left), got = sum(right);
       text(svg, [0, 24], "col col--head", `with ${p ** m} elements`), text(svg, [325, 24], "col col--head", `made of ${times(m, "piece")}`);
-      const rows = (x, list) => list.forEach(([name, v], i) => (text(svg, [x, 62 + i * 34], "col", name), text(svg, [x + 300, 62 + i * 34], "col col--num", `1/${v}`)));
+      const rows = (x, list) => list.forEach(([name, , v], i) => (powers(svg, [x, 62 + i * 34], "col", name), powers(svg, [x + 300, 62 + i * 34], "col col--num", `1/${v}`)));
       rows(0, left), rows(325, right.slice(-6));
       const bar = (x, list) => {
         let at = x;
@@ -233,11 +263,11 @@ export const pieces = {
         for (const [, v] of list) S("rect", { x: at, y: 290, width: 290 / v / all, height: 40, class: "bar bar--part" }, svg), (at += 290 / v / all);
       };
       bar(0, left), bar(325, right);
-      text(svg, [0, 368], "col", `together ${all.toFixed(5)}`), text(svg, [325, 368], "col", `together ${got.toFixed(5)}`);
+      text(svg, [0, 368], "col", `together ${cut(all)}`), text(svg, [325, 368], "col", k ? `together ${cut(got)}` : "");
       text(svg, [0, 402], "col col--soft", "1/symmetries"), text(svg, [325, 402], "col col--soft", "1/elements");
-      says.textContent = k ? `${times(k, "group stands", "groups stand")} on the right.${k > 6 ? " The last six are shown." : ""}` : "The right side is still empty. The smallest groups come first.";
+      says.textContent = k ? `${times(k, "group stands", "groups stand")} on the right.${k > 6 ? " The last six are shown." : ""} They reach ${(Math.floor((1000 * got) / all) / 10).toFixed(1)} % of the left side.${k === top() ? " All further ones are too small to be seen here." : ""}` : "The right side is still empty. The smallest groups come first.";
     };
-    const more = (j) => () => ((k += j), draw());
+    const top = () => (m === 1 ? 40 : 100), more = (j) => () => ((k = Math.min(top(), k + j)), draw());
     box.append(side(says, buttons([["The next group", more(1)], ["Twenty more", more(20)], ["Begin again", () => ((k = 0), draw())]]), choice([[2, "$p = 2$"], [3, "$p = 3$"]], p, (v) => ((p = v), (k = 0), draw())), choice([[1, "$m = 1$"], [2, "$m = 2$"], [3, "$m = 3$"]], m, (v) => ((m = v), (k = 0), draw()))));
     draw();
   },

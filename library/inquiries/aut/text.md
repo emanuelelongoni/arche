@@ -13,7 +13,7 @@ Five towns are to be joined by four roads, so that one can get from each town to
 :::piece towns
 :::
 
-*Let a few hundred networks come.* If one forgets the names of the towns, there are only three shapes. In the *star* one town is joined to all the others. In the *chain* all lie one behind the other. The third shape is the *fork*. How often does each of them come? Why not equally often?
+*Let a few hundred networks come.* If one forgets the names of the towns, there are only three shapes. In the *star* one town is joined to all the others. In the *chain* all lie one behind the other. In the *fork* one town is joined to three others, and the fifth town hangs on one of these. How often does each of them come? Why not equally often?
 
 :::try count
 How many networks have the shape of a star, how many are chains, and how many are forks?
@@ -27,14 +27,14 @@ A star is known if one knows the town in the middle. So there are $5$.
 A chain is an order of the five towns, and there are $5! = 120$ orders. If one reads a chain from its other end, the roads are the same. So there are $60$ chains.
 
 For a fork there are $5$ choices for the town with three roads. One of its three neighbours has a second road, and there are $4$ choices for it. This road leads to one of the other three towns, so there are $3$ choices. The last two towns hang on the first one. So there are $5 \cdot 4 \cdot 3 = 60$ forks.
-:::
 
-Together these are $125$ networks. ([For $n$ towns there are always $n^{n-2}$](A:comb.graphs.cayley), and $5^3 = 125$.) So a star comes only once in $25$ times.
+If you have met more forks than chains, or fewer, that was only chance. Together these are $125$ networks. ([For $n$ towns there are always $n^{n-2}$](A:comb.graphs.cayley), and $5^3 = 125$.) So a star comes only once in $25$ times.
+:::
 
 What is special about the star? One can exchange its four outer towns as one likes, and the network does not notice. Let us give this a name. *A symmetry of a network is a way to rearrange its towns so that roads become roads.* To change nothing is always one.
 
 :::try sym
-How many symmetries have the star, the chain and the fork? Compare with the numbers of the last task.
+How many symmetries have the star, the chain and the fork? For each shape multiply this number by the number of its networks.
 +++ Ours
 In the star the middle must stay, and the four others can go anywhere. So there are $4! = 24$.
 
@@ -44,18 +44,17 @@ In the fork the town with three roads stays, and so does its neighbour with two 
 
 And now
 $$5 \cdot 24 = 120, \qquad 60 \cdot 2 = 120, \qquad 60 \cdot 2 = 120 .$$
+Three times the same number! This cannot be chance.
 :::
 
-Three times the same number! This cannot be chance.
-
 :::answer 0
-What is symmetric is rare. The star has twelve times as many symmetries as the chain, and it comes only a twelfth as often.
+What is symmetric is rare. The more symmetries a network has, the fewer networks have its shape, and the product of the two numbers seems to be fixed.
 :::
 
 # Names
 @ Why is the product always the same?
 
-Draw a fork without any names, five points and four lines. Now give the five names to the points. There are $5! = 120$ ways to do it. But there are only $60$ forks. So different ways must give the same network.
+Draw a fork without any names, five points and four lines. Now give five names to the points, this time the numbers $1$ to $5$. There are $5! = 120$ ways to do it. But there are only $60$ forks. So different ways must give the same network.
 
 :::piece names
 :::
@@ -74,14 +73,16 @@ Let $a$ and $b$ be two ways, so $a(P)$ and $b(P)$ are the names of the point $P$
 The two networks are the same exactly if they join the same pairs of names. That means: $P$ and $Q$ are joined exactly if $\sigma(P)$ and $\sigma(Q)$ are joined. So $\sigma$ is a symmetry of the drawing.
 
 So if $a$ is given, there is for each symmetry $\sigma$ exactly one $b$ that leads to the same network, namely $b(\sigma(P)) = a(P)$. These are $s$ ways, $a$ itself included.
+
+In the fork, for example, let $\sigma$ exchange the two ends that hang on the same point. Then $b$ is what one gets from $a$ if one exchanges the names of these two ends.
 :::
 
 It was not important that we had five towns or that they were joined by roads. It was only important that the names can be exchanged, and that one can say whether two results are the same. Let us say it once for all cases.
 
-Some *things* are given, and a finite group $\Gamma$ of *renamings*. Each renaming turns each thing into a thing, and to do one after the other is the same as to do their product. Two things have the same *shape* if a renaming turns one into the other. The neutral element of $\Gamma$ changes nothing. The renamings that leave a thing as it is are its *symmetries*.
+Some *things* are given, and a finite group $\Gamma$ of *renamings*. Each renaming turns each thing into a thing, and to do one after the other is the same as to do their product. Two things have the same *shape* if a renaming turns one into the other. The neutral element of $\Gamma$ changes nothing. The renamings that leave a thing as it is are its *symmetries*. For a network with names these are the exchanges of names after which the same roads are there, and there are as many of them as symmetries of the drawing without names.
 
 :::law How many forms
-If $\Gamma$ has $g$ elements and a thing has $s$ symmetries, there are exactly $\frac gs$ things of its shape.
+If $\Gamma$ has $g$ elements and a thing has $s$ symmetries, there are exactly $\frac gs$ things of its shape. We call them the *forms* of the shape.
 :::
 
 :::try law
@@ -89,14 +90,16 @@ Prove it.
 +++ A hint
 When do two renamings $\sigma$ and $\tau$ make the same out of the thing $T$?
 +++ Ours
-$\sigma T = \tau T$ means $\tau^{-1}\sigma T = T$, so $\tau^{-1}\sigma$ is a symmetry, $\sigma = \tau\alpha$. For a given $\tau$ there are exactly $s$ such $\sigma$, one for each symmetry $\alpha$. So the $g$ renamings make $\frac gs$ different things. ([The usual name of this law](A:grp.actions.orbit-stabiliser-finite-count) is *orbit and stabiliser*.)
+$\sigma T = \tau T$ means $\tau^{-1}\sigma T = T$, so $\tau^{-1}\sigma$ is a symmetry, $\sigma = \tau\alpha$. For a given $\tau$ there are exactly $s$ such $\sigma$, one for each symmetry $\alpha$. So the $g$ renamings make $\frac gs$ different things. In particular all things of one shape have the same number of symmetries. ([The usual name of this law](A:grp.actions.orbit-stabiliser-finite-count) is *orbit and stabiliser*.)
 :::
 
 :::try uses
-The law answers many questions at once. Say each time what the things, the renamings and the symmetries are. (a) How many words can one make from all letters of MISSISSIPPI? (b) In how many ways can eight people form four pairs? (c) How many sets of $k$ elements does a set of $n$ elements have?
+The law answers many questions at once. Say each time what the things, the renamings and the symmetries are, and why there is only one shape. (a) How many words can one make from all letters of MISSISSIPPI? (b) In how many ways can eight people form four pairs? (c) How many sets of $k$ elements does a set of $n$ elements have?
 +++ A hint
-In (a) and (c) the places are rearranged. In (b) the people are. Take one word, one way to form pairs, one set, and ask what leaves it as it is.
+Rearrange in (a) the eleven places, in (b) the people, in (c) the $n$ elements. Take one word, one way to form pairs, one set, and ask what leaves it as it is.
 +++ Ours
+Each time any two of the things can be turned into each other, so there is only one shape.
+
 (a) The $11!$ rearrangements of the places turn words into words. A word stays as it is if places with S are exchanged among themselves, and in the same way those with I and with P. There are $4$ S, $4$ I, $2$ P and one M. So there are $\frac{11!}{4!\,4!\,2!} = 34\,650$ words.
 
 (b) There are $8!$ rearrangements of the people. Four pairs stay the same if one exchanges people inside a pair, $2^4$ ways, and rearranges the pairs, $4!$ ways. So there are $\frac{8!}{2^4 \cdot 4!} = 105$ ways.
@@ -104,7 +107,7 @@ In (a) and (c) the places are rearranged. In (b) the people are. Take one word, 
 (c) A set of $k$ elements stays as it is if its elements are rearranged among themselves and the other $n - k$ too. So there are $\frac{n!}{k!\,(n-k)!}$ sets.
 :::
 
-So we can weigh things. Let a shape with $s$ symmetries have the *weight* $\frac1s$. If one adds the number of things over all shapes, $\frac g{s_1} + \frac g{s_2} + \dots$, one gets the number of all things. Hence:
+So we can weigh things. Let a shape whose things have $s$ symmetries have the *weight* $\frac1s$. If one adds the number of things over all shapes, $\frac g{s_1} + \frac g{s_2} + \dots$, one gets the number of all things. Hence:
 
 :::law Weights
 If there are $N$ things and $g$ renamings, the weights of all shapes together are $\frac Ng$.
@@ -126,7 +129,7 @@ The ten shapes weigh $\frac{61}{24}$. (a) What do you know about the missing sha
 +++ A hint
 How heavy is the lightest shape that is possible with four points?
 +++ Another hint
-If only one shape is missing, how many symmetries does it have? A square has as many motions.
+If only one shape is missing, it has $8$ symmetries. How many lines can a drawing with so many symmetries have? Begin with few.
 +++ Ours
 (a) They weigh $\frac3{24}$ together. No shape can have more than $24$ symmetries, so each weighs at least $\frac1{24}$. So at most three are missing. If it is only one, it has $8$ symmetries, and there are $\frac{24}8 = 3$ drawings of it.
 
@@ -149,7 +152,7 @@ There are six shapes. One must not divide the number of things by $8$ to get the
 
 ## All finite sets
 
-The simplest thing of all is a set with $n$ elements and nothing else. Every rearrangement is a symmetry, so its weight is $\frac1{n!}$. And how heavy are *all* finite sets together, one of each size? That is
+The simplest thing of all is a set with $n$ elements and nothing else. Every rearrangement is a symmetry, so its weight is $\frac1{n!}$. The weight belongs to the shape alone, so one can also add the weights of things of different sizes. How heavy are *all* finite sets together, one of each size? That is
 $$1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \dots$$
 
 :::found
@@ -162,8 +165,6 @@ Now each element is red or blue, and a symmetry must keep the colours. How heavy
 A set of this kind is a pair of sets. What are its symmetries?
 +++ Ours
 With $a$ red and $b$ blue elements there are $a!\,b!$ symmetries. The sum of all $\frac1{a!\,b!}$ is the product of the sum of all $\frac1{a!}$ with the sum of all $\frac1{b!}$. So it is $e \cdot e = e^2$.
-
-Two things side by side that have nothing to do with each other have the product of their weights. So weights behave as one expects of a number that counts pairs.
 :::
 
 :::answer 1
@@ -192,7 +193,7 @@ Take $n$ points. For each pair toss a coin. If it shows heads, draw a line. Most
 
 *First guess, then try it, beginning with few points.* As the number of points grows, what happens to the share of the drawings that have no symmetry except to change nothing?
 
-The more points, the more drawings have no other symmetry. Can one *prove* this? Nobody can look at all of them. With $40$ points there are $2^{780}$.
+With many points nearly every drawing seems to have no other symmetry. Can one *prove* this? Nobody can look at all of them. With $40$ points there are $2^{780}$.
 
 Let us turn the question round. Do not take a drawing and ask for its symmetries. *Take a rearrangement $\sigma$ of the points, and ask how likely it is that a random drawing agrees with it.*
 
@@ -293,9 +294,9 @@ Show that the group of the eight motions of a square has exactly $8$ symmetries.
 +++ A hint
 A quarter turn $r$ and a mirror $m$ generate the group. Where can they go?
 +++ Ours
-A symmetry carries $r$ to an element that gives $1$ only after four times. There are two, $r$ and $r^{-1}$. It carries $m$ to an element that is its own inverse. It cannot go to the half turn $r^2$, because this is already the image of $r^2$. So one of the four mirrors is left. That makes at most $2 \cdot 4 = 8$ symmetries, since $r$ and $m$ generate everything.
+A symmetry carries $r$ to an element whose fourth power is the first one that is $1$. There are two, $r$ and $r^{-1}$. It carries $m$ to an element that is its own inverse. It cannot go to the half turn $r^2$, because this is already the image of $r^2$. So one of the four mirrors is left. That makes at most $2 \cdot 4 = 8$ symmetries, since $r$ and $m$ generate everything.
 
-All eight occur. Let $r'$ be one of the two and $m'$ one of the four. Every motion is $r^i$ or $r^im$, and one can calculate all products from $r^4 = 1$, $m^2 = 1$ and $mr = r^{-1}m$. A mirror and a turn always fulfil these rules, so $r'$ and $m'$ do. So $r^i \mapsto r'^i$, $r^im \mapsto r'^im'$ respects the table.
+All eight occur. Let $r'$ be one of the two and $m'$ one of the four. Every motion is $r^i$ or $r^im$, and one can calculate all products from $r^4 = 1$, $m^2 = 1$ and $mr = r^{-1}m$. A mirror and a turn always fulfil these rules, so $r'$ and $m'$ do. So $r^i \mapsto r'^i$, $r^im \mapsto r'^im'$ respects the table. And it is a rearrangement, because the $r'^i$ are the four turns and the $r'^im'$ are the four mirrors.
 :::
 
 There are [five groups with eight elements](A:grp.classification.order-8). Their numbers of symmetries are $4$ for $\mathbb Z/8$, $8$ for $\mathbb Z/4 \times \mathbb Z/2$, $8$ for the motions of a square, $24$ for the quaternions $\pm1, \pm i, \pm j, \pm k$, and $168$ for $(\mathbb Z/2)^3$. So the group tables with eight letters are
@@ -323,7 +324,7 @@ Each group brings some symmetries with it, and with three it would have to do wi
 # Coloured paper
 @ What if nobody gives names?
 
-Up to now the names were there from the beginning, and we counted ways to give them. Here is something without names. Take squared paper that goes on for ever, and colour its squares. The colours are the elements of a commutative group $G$ with a finite number of elements, written with plus. The square in the middle gets the colour $0$. If one goes one step to the right, the colour changes by $a$, and if one goes one step up, by $b$. So the square $(x, y)$ has the colour $xa + yb$.
+Up to now the names were there from the beginning, and we counted ways to give them. Here is something without names. Take squared paper that goes on for ever, and colour its squares. The colours are the elements of a commutative group $G$ with a finite number of elements, written with plus. The square in the middle, with the thick edge, gets the colour $0$. If one goes one step to the right, the colour changes by $a$, and if one goes one step up, by $b$. So the square $(x, y)$ has the colour $xa + yb$.
 
 :::piece paper
 :::
@@ -331,7 +332,7 @@ Up to now the names were there from the beginning, and we counted ways to give t
 *Choose a group and the two colours $a$ and $b$.* Then forget which colour is which, and look only at the *pattern*: which squares have the same colour? How many different patterns can you make with two colours, with three, with four?
 
 :::try pattern
-Let two colourings with the group $G$ both use all colours. Show that they have the same pattern exactly if a symmetry of $G$ turns the one into the other.
+Let two colourings with the group $G$ both use all colours. Show that they have the same pattern exactly if a symmetry of $G$, a rearrangement of $G$ that respects sums, turns the one into the other.
 +++ A hint
 Suppose that the patterns are the same. Try to define a map: the colour of a square in the first goes to its colour in the second.
 +++ Ours
@@ -366,25 +367,40 @@ For four colours there are two groups.
 (a) The only group is $\mathbb Z/p$. Every pair except $(0, 0)$ generates it, so $E = p^2 - 1$. There are $p - 1$ symmetries. So there are $\frac{p^2-1}{p-1} = p + 1$ patterns. For two colours these are three: stripes, stripes the other way, and the chessboard.
 
 (b) In $\mathbb Z/4$ a pair generates everything if $a$ or $b$ is odd. These are $16 - 4 = 12$ pairs, and with $2$ symmetries they give $6$ patterns. In $\mathbb Z/2 \times \mathbb Z/2$ one can choose two different elements other than $0$, so there are $3 \cdot 2 = 6$ pairs, and with $6$ symmetries they give $1$ pattern. Together there are $7$.
+
+So for two, three, four and five colours the numbers are $3$, $4$, $7$ and $6$. They look strange.
 :::
 
-The numbers $3$, $4$, $7$, $6$ for two, three, four and five colours look strange. But one can also count the patterns without any group.
+One can also count the patterns without any group.
+
+:::try zero
+A pattern is known if one knows the squares of colour $0$. Show that they form a subgroup $N$ of $\mathbb Z^2$, and that every subgroup $N$ for which $\mathbb Z^2/N$ has $n$ elements belongs to exactly one pattern with $n$ colours.
++++ Ours
+The squares of colour $0$ are the kernel of $f$. Two squares have the same colour exactly if their difference lies in $N$, so $N$ determines the pattern. If $N$ is given, colour each square with its class in $\mathbb Z^2/N$.
+:::
+
+So we have to count subgroups $N$. How can one describe such an $N$ by a few numbers?
+
+:::piece rows
+:::
+
+*Change the three numbers.* The coloured squares are all sums of multiples of $(d, 0)$ and $(t, h)$. The rectangle has $d$ columns and $h$ rows. If one moves it by the elements of $N$, does it cover each square exactly once?
 
 :::try divisors
-A pattern is known if one knows the squares of colour $0$. (a) Show that they form a subgroup $N$ of $\mathbb Z^2$, and that every subgroup $N$ for which $\mathbb Z^2/N$ has $n$ elements belongs to exactly one pattern with $n$ colours. (b) Show that the number of these subgroups is the sum of the divisors of $n$.
+Show that every $N$ looks like this, for exactly one choice of $d, h \ge 1$ and $0 \le t < d$, and that the number of subgroups $N$ with $n$ classes is the sum of the divisors of $n$.
 +++ A hint
-For (b): which squares of the lowest row lie in $N$? Let $(d, 0)$ be the first one to the right of the middle. Then look for the lowest row above it that contains something of $N$.
+Which squares in the row of the middle lie in $N$? Let $(d, 0)$ be the first one to the right of the middle. Then look for the first row above it that contains something of $N$.
++++ Another hint
+Take any square. Move it by a multiple of $(t, h)$ into one of the rows of the rectangle, and then by a multiple of $(d, 0)$ into the rectangle.
 +++ Ours
-(a) The squares of colour $0$ are the kernel of $f$. Two squares have the same colour exactly if their difference lies in $N$, so $N$ determines the pattern. If $N$ is given, colour each square with its class in $\mathbb Z^2/N$.
+As $\mathbb Z^2/N$ is finite, some $(d, 0)$ with $d \ge 1$ lies in $N$. Let $d$ be the smallest one. Then the squares of $N$ in this row are the multiples of $(d, 0)$. The rows that contain something of $N$ are the multiples of a smallest number $h \ge 1$. Let $(t, h)$ be in $N$. One can change $t$ by multiples of $d$, and by nothing else. So there is exactly one such $t$ with $0 \le t < d$. Then $N$ consists of all sums of multiples of $(d, 0)$ and $(t, h)$. Conversely all $d, h \ge 1$ and $0 \le t < d$ give a subgroup in this way.
 
-(b) As $\mathbb Z^2/N$ is finite, some $(d, 0)$ with $d \ge 1$ lies in $N$. Let $d$ be the smallest one. Then the squares of $N$ in this row are the multiples of $(d, 0)$. The rows that contain something of $N$ are the multiples of a smallest number $h \ge 1$. Let $(t, h)$ be in $N$. One can change $t$ by multiples of $d$, and by nothing else. So there is exactly one such $t$ with $0 \le t < d$. Then $N$ consists of all sums of multiples of $(d, 0)$ and $(t, h)$. Conversely all $d, h \ge 1$ and $0 \le t < d$ give a subgroup in this way.
-
-In each class there is exactly one square $(x, y)$ with $0 \le y < h$ and $0 \le x < d$. So $n = dh$. For each divisor $d$ of $n$ there are $d$ choices for $t$. So the number is the sum of all divisors.
+In each class there is exactly one square of the rectangle, so one $(x, y)$ with $0 \le x < d$ and $0 \le y < h$. For by a multiple of $(t, h)$ one can bring $y$ into these bounds, in one way only, and then $x$ by a multiple of $(d, 0)$, again in one way only. So $n = dh$. For each divisor $d$ of $n$ there are $d$ choices for $t$. So the number is the sum of all divisors.
 :::
 
-Now two counts stand side by side. *If one adds $\frac Es$ over all commutative groups with $n$ elements, one gets the sum of the divisors of $n$.* On one side there are groups and their symmetries. On the other side nobody has thought of a symmetry. Four colours give $6 + 1 = 1 + 2 + 4$.
+Now two counts stand side by side. *If one adds $\frac Es$ over all commutative groups with $n$ elements, one of each shape, one gets the sum of the divisors of $n$.* On one side there are groups and their symmetries. On the other side nobody has thought of a symmetry. Four colours give $6 + 1 = 1 + 2 + 4$.
 
-This will be useful. Keep in mind how the subgroups were counted. Each one has exactly one table of the form
+In two chapters we shall count in the same two ways once more, for all groups together. So keep in mind how the subgroups were counted. Each one has exactly one table of the form
 $$\begin{matrix} d & 0 \\ t & h \end{matrix} \qquad\text{with } 0 \le t < d .$$
 Its rows generate $N$, and above the diagonal there is a $0$. Let us call it the *triangular table* of $N$.
 
@@ -401,10 +417,20 @@ The numbers in the rules are chosen among $0, 1, \dots, p^k - 1$, all equally li
 
 In other words: take the group $(\mathbb Z/p^k)^n$ of all rows, choose $n$ rows by chance, and divide by the subgroup that they generate. We think of $k$ as large. (Below $p^k$ is $2^{12} = 4096$ or $3^8 = 6561$.)
 
+:::try onetable
+Let $p = 2$. Which group is left if the rules are $3x_1 + 7x_2 = 0$ and $6x_1 + 2x_2 = 0$?
++++ A hint
+Modulo $2^k$ one can divide by $3$. So the first rule says what $x_1$ is.
++++ Ours
+The first rule says $x_1 = -\frac73x_2$. So $x_2$ alone generates the group. Put this into the second rule: $-14x_2 + 2x_2 = -12x_2 = 0$. One can divide by $-3$, and what is left is $4x_2 = 0$. So the group is $\mathbb Z/4$.
+
+This always works. If one of the numbers is odd, one can remove an element with it. If all are even, one takes the number that is divisible by $2$ least often. In the end each element has a rule for itself.
+:::
+
 :::piece rules
 :::
 
-*First make one after the other, and look at the numbers. Then let thousands come.* Which group wins? How often comes $\mathbb Z/4$, and how often $\mathbb Z/2 \times \mathbb Z/2$?
+*First make one after the other, and look at the numbers. When is nothing left? Then let thousands come.* Which group wins? And what changes with the number $n$ of elements and rules?
 
 :::try onerule
 Let $n = 1$. How likely is each group?
@@ -412,27 +438,35 @@ Let $n = 1$. How likely is each group?
 One divides $\mathbb Z/p^k$ by the multiples of a random number $r$. If $r$ is divisible by $p^j$ and not by $p^{j+1}$, with $j < k$, the result is $\mathbb Z/p^j$. The probability is $\frac1{p^j}\left(1 - \frac1p\right)$. For $p = 2$ these are $\frac12, \frac14, \frac18, \dots$ Only $r = 0$ is left. It gives $\mathbb Z/p^k$ itself, with the probability $\frac1{p^k}$.
 :::
 
-With one rule there is nothing special yet. With more rules other numbers appear. For $p = 2$ and many rules the trivial group and $\mathbb Z/2$ come equally often, $\mathbb Z/4$ half as often, and $\mathbb Z/2 \times \mathbb Z/2$ only a sixth as often. One, one, two, six! *These are the numbers of their symmetries.*
+With one rule there is nothing special yet. Now *move the slider to the right end*, and let some thousands of groups come.
 
-But who has given names here? And who has looked for symmetries? Nobody. Let us see how they come in, first for two rules and $p = 2$, where one can follow everything.
+:::try ratios
+Let $p = 2$ and $n = 6$. Divide the share of the trivial group by the shares of $\mathbb Z/2$, of $\mathbb Z/4$ and of $\mathbb Z/2 \times \mathbb Z/2$. Which whole numbers are these nearly? Where have you met them?
++++ Ours
+Nearly $1$, $2$ and $6$. *These are the numbers of symmetries* of the three groups, as we have counted them for the tables. The trivial group has one symmetry too. For $\mathbb Z/8$ one gets $4$.
+:::
+
+So the shares are in proportion to the weights. But who has given names here? And who has looked for symmetries? Nobody. Let us see how they come in, first for two rules and $p = 2$, where one can follow everything.
 
 :::try tworules
-Let $p = 2$ and $n = 2$. How likely is it that the two rules leave (a) only $0$, (b) $\mathbb Z/2$, (c) $\mathbb Z/2 \times \mathbb Z/2$?
+Let $p = 2$, $n = 2$ and $k \ge 2$. How likely is it that the two rules leave (a) only $0$, (b) $\mathbb Z/2$, (c) $\mathbb Z/2 \times \mathbb Z/2$?
 +++ A hint
 (a) Two rows generate all rows exactly if their table has an inverse. When does a table with numbers modulo $2^k$ have one?
 +++ Another hint
 (b) Which subgroups $N$ leave $\mathbb Z/2$? Take the one of all rows whose first number is even. When do two random rows lie in it, and when do they generate it?
 +++ Ours
-(a) The table $\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}$ has an inverse exactly if $ad - bc$ is odd. This depends only on which of the four numbers are odd. Of the $16$ cases $6$ are good, for the first row must not be even throughout, $3$ of $4$ cases, and the second must differ from it and not be even throughout, $2$ of $4$. So the probability is $\frac38$.
+(a) The table $\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}$ has an inverse exactly if $ad - bc$ is odd. This depends only on which of the four numbers are odd. Of the $16$ cases $6$ are good, for the first row must not be even throughout, $3$ of $4$ cases, and the second must not be even throughout and must differ from the first in its pattern of even and odd, $2$ of $4$. So the probability is $\frac38$.
 
-(b) A subgroup $N$ that leaves $\mathbb Z/2$ consists of all rows that a map onto $\mathbb Z/2$ sends to $0$. There are three such maps: whether the first number is odd, whether the second is, whether the sum is. So there are three $N$. Take the first one. Both rules lie in it with the probability $\frac14$. Then they look like $(2u, v)$, with $u$ and $v$ random, and they generate $N$ exactly if the rows $(u, v)$ generate everything. That is $\frac38$ again. The other two $N$ look the same, if one takes other generators. So altogether the probability is $3 \cdot \frac14 \cdot \frac38 = \frac9{32}$.
+(b) A subgroup $N$ that leaves $\mathbb Z/2$ consists of all rows that a map onto $\mathbb Z/2$ sends to $0$. There are three such maps: whether the first number is odd, whether the second is, whether the sum is. So there are three $N$. Take the first one. Both rules lie in it with the probability $\frac14$. Then they look like $(2u, v)$, with $u$ and $v$ random, and they generate $N$ exactly if the rows $(u, v)$ generate everything. For if the rows $(u, v)$ generate all rows, the rows $(2u, v)$ generate $N$. And if they do not, both fulfil modulo $2$ one of the equations $u = 0$, $v = 0$, $u + v = 0$. Then all their sums fulfil it too, but not every element of $N$ does. So the probability is $\frac38$ again. The other two $N$ are no different. If one takes $x_2, x_1$ or $x_1, x_1 + x_2$ as the two elements in place of $x_1, x_2$, one of them becomes the first one, and the rules are as random as before. So altogether the probability is $3 \cdot \frac14 \cdot \frac38 = \frac9{32}$.
 
 (c) Now only one $N$ is possible, all rows with two even numbers. The probability is $\frac1{16} \cdot \frac38 = \frac3{128}$.
 :::
 
 Compare with what the piece shows for two elements and rules: $37.5\,\%$, $28.1\,\%$ and $2.3\,\%$. And see how the numbers were made. There are always two questions. *How many $N$ leave the group $A$? And how likely is it that the rules generate exactly this $N$?* The second answer had the same factor $\frac38$ each time. The first question is a question about patterns.
 
-For the general case we need three small facts. The first two say when random elements generate a group, and the third says that $N$ is as hard to generate as the whole group of rows.
+And here is the answer to the riddle, before the proof. To look for an $N$ that leaves $A$ is to look for a map from all rows *onto* $A$, and to take what goes to $0$. If one applies a symmetry of $A$ afterwards, one gets another map, but the same $N$. *So each $N$ is described $s$ times, and we divide by $s$.* All the rest only has to be the same for all groups.
+
+For this rest we need three small facts. The first one says when random rows of remainders modulo $p$ generate everything.
 
 :::try basis
 Choose $n$ rows of $(\mathbb Z/p)^m$ by chance, with $n \ge m$. Show that they generate everything with the probability
@@ -443,6 +477,8 @@ Write the $n$ rows under each other. When do they generate everything? Look at t
 The rows generate everything exactly if the $m$ columns are linearly independent, because the rank of the rows is the rank of the columns. The columns are random elements of $(\mathbb Z/p)^n$. The first one must not be $0$, and this has the probability $1 - \frac1{p^n}$. The second must not be one of the $p$ multiples of the first, probability $1 - \frac p{p^n}$. The third must not be one of the $p^2$ combinations of the first two, and so on up to the $m$th.
 :::
 
+The second fact carries this over to other groups. To see whether some elements generate a group, it is enough to look modulo $p$.
+
 :::try modp
 Let $N$ be a finite commutative group in which $p^kx = 0$ for all $x$. Let $pN$ be the group of all $px$. Show that some elements of $N$ generate $N$ exactly if their classes generate $N/pN$.
 +++ A hint
@@ -451,13 +487,17 @@ Let $H$ be the subgroup that they generate. Then $N = H + pN$. Put this equation
 One direction is clear. Now let the classes generate $N/pN$, so $N = H + pN$. Then $pN = pH + p^2N$, and so $N = H + pH + p^2N = H + p^2N$. If one goes on, $N = H + p^3N$ and so on, up to $N = H + p^kN = H$.
 :::
 
+The third fact says that $N$ is as hard to generate as the group of all rows. That is why the factor $\frac38$ came each time.
+
 :::try kernelsize
-Let $N$ be a subgroup of $R = (\mathbb Z/p^k)^n$, and let $A = R/N$ be a group in which already $p^{k-1}x = 0$ for all $x$. Show that $N/pN$ has exactly $p^n$ elements.
+Let $N$ be a subgroup of $R = (\mathbb Z/p^k)^n$, and let $A = R/N$ be a group in which already $p^{k-1}x = 0$ for all $x$. Show that $N/pN$ has exactly $p^n$ elements. (The condition says that $k$ is large enough for $A$.)
 +++ A hint
 Look at the map $x \mapsto px$ from $N$ to $N$. How many elements go to $0$?
 +++ Ours
 The map $x \mapsto px$ has the image $pN$. So the kernel has as many elements as $N/pN$. This kernel consists of all $x$ in $N$ with $px = 0$. In $R$ the elements with $px = 0$ are the rows whose entries are all multiples of $p^{k-1}$. There are $p^n$ of them. And they are $p^{k-1}$ times something, so in $A$ they become $0$. That means that all of them lie in $N$.
 :::
+
+Now put them together. First count the $N$, then ask how likely each one is.
 
 :::try probability
 Let $A$ be a commutative group with $|A|$ elements and $s$ symmetries, in which $p^{k-1}x = 0$ for all $x$. Let $A/pA$ have $p^r$ elements, with $r \le n$. How likely is it that $n$ random rules give the group $A$?
@@ -466,7 +506,7 @@ For how many subgroups $N$ is $R/N$ the same as $A$? That is a question about pa
 +++ Another hint
 If $N$ is given, all $n$ rules must lie in $N$, and they must generate it.
 +++ Ours
-*How many $N$ are there?* $R/N$ is a copy of $A$ exactly if $N$ is the kernel of a homomorphism from $R$ onto $A$. And as with the patterns, two of them have the same kernel exactly if a symmetry of $A$ turns one into the other, so each $N$ is the kernel of exactly $s$ of them. A homomorphism from $R$ to $A$ is given by $n$ elements of $A$, the images of $x_1, \dots, x_n$, and any elements are allowed, because $p^k$ times each of them is $0$. So the number of subgroups $N$ is $\frac Es$, where $E$ is the number of lists of $n$ elements that generate $A$. By the second fact these are the lists whose classes generate $A/pA$, which looks like $(\mathbb Z/p)^r$. By the first fact
+*How many $N$ are there?* $R/N$ is a copy of $A$ exactly if $N$ is the kernel of a homomorphism from $R$ onto $A$. And as with the patterns, two of them have the same kernel exactly if a symmetry of $A$ turns one into the other, so each $N$ is the kernel of exactly $s$ of them. A homomorphism from $R$ to $A$ is given by $n$ elements of $A$, the images of $x_1, \dots, x_n$, and any elements are allowed, because $p^k$ times each of them is $0$. So the number of subgroups $N$ is $\frac Es$, where $E$ is the number of lists of $n$ elements that generate $A$. By the second fact these are the lists whose classes generate $A/pA$. In $A/pA$ everything becomes $0$ if one multiplies by $p$. So it is a space over the field with $p$ elements, and with $p^r$ elements it looks like $(\mathbb Z/p)^r$. By the first fact
 $$E = |A|^n \cdot \left(1 - \frac1{p^n}\right)\cdots\left(1 - \frac1{p^{n-r+1}}\right) .$$
 
 *How likely is each $N$?* That a random row lies in $N$ has the probability $\frac{|N|}{|R|} = \frac1{|A|}$. So all $n$ lie in $N$ with the probability $\frac1{|A|^n}$. Then they are random elements of $N$, and their classes are random elements of $N/pN$, because each class has equally many elements. In $N/pN$ everything becomes $0$ if one multiplies by $p$, and by the third fact it has $p^n$ elements, so it looks like $(\mathbb Z/p)^n$. So by the second fact the rules generate $N$ exactly if $n$ random rows of $(\mathbb Z/p)^n$ generate everything. The probability of this is $\left(1 - \frac1p\right)\left(1 - \frac1{p^2}\right)\cdots\left(1 - \frac1{p^n}\right)$.
@@ -477,13 +517,13 @@ $$\frac1s \cdot \left(1 - \frac1p\right)\cdots\left(1 - \frac1{p^n}\right) \cdot
 
 There it stands, $\frac1s$. The size of $A$ has cancelled, and only the symmetries are left. (For $p = 2$ and $n = 2$ one gets $\frac38$, $\frac9{32}$ and $\frac3{128}$ again.) If $n$ is large, the last product is nearly $1$, and the one before is nearly the infinite product
 $$c_p = \left(1 - \tfrac1p\right)\left(1 - \tfrac1{p^2}\right)\left(1 - \tfrac1{p^3}\right)\cdots .$$
-For example $c_2 = 0.2887\dots$ and $c_3 = 0.5601\dots$ This is the probability that a large square table of random remainders modulo $p$ has independent rows. It is not $0$: if one multiplies out, one sees that $(1 - a)(1 - b)\cdots \ge 1 - a - b - \dots$ for numbers between $0$ and $1$, so $c_p \ge \left(1 - \frac1p\right)\left(1 - \frac1{p^2} - \frac1{p^3} - \dots\right) = \left(1 - \frac1p\right)\left(1 - \frac1{p(p-1)}\right) \ge \frac14$.
+For example $c_2 = 0.2887\dots$ and $c_3 = 0.5601\dots$ The probability that a square table of random remainders modulo $p$ has independent rows goes to $c_p$ as the table grows. And $c_p$ is not $0$. If one multiplies in one factor after the other, one sees that $(1 - a)(1 - b)\cdots \ge 1 - a - b - \dots$ for numbers between $0$ and $1$, so $c_p \ge \left(1 - \frac1p\right)\left(1 - \frac1{p^2} - \frac1{p^3} - \dots\right) = \left(1 - \frac1p\right)\left(1 - \frac1{p(p-1)}\right) \ge \frac14$.
 
 :::law By chance
 Let $A$ be a finite commutative group with $s$ symmetries, in which $p^{k-1}x = 0$ for all $x$. If $k$ stays fixed and the number of elements and rules grows, the probability of $A$ goes to $\frac{c_p}s$.
 :::
 
-And now one sees where the symmetries come from. Nobody has given names. But to know $A$ from the outside means to have a map *onto* $A$. The same subgroup $N$ can be described by $s$ such maps. *The symmetries of $A$ count how often we say the same.*
+Now ask the other way round. A group $B$ with many symmetries is hard to reach. But if the random group can be mapped onto $B$ at all, then in at least $s$ ways, for one can apply a symmetry of $B$ afterwards. How many ways are there on average?
 
 :::try moment
 Let $B$ be a finite commutative group in which $p^kx = 0$ for all $x$. In how many ways can one map the random group onto $B$? Of course that depends on chance. Show that for each such $B$ the *average* number goes to $1$ as $n$ grows.
@@ -493,19 +533,21 @@ A homomorphism from $R/N$ onto $B$ is one from $R$ onto $B$ that sends all $n$ r
 From $R$ onto $B$ there are $E$ homomorphisms, one for each list of $n$ elements that generates $B$. A given one sends a random row to a random element of $B$, so all $n$ rules go to $0$ with the probability $\frac1{|B|^n}$. So the average number is $\frac E{|B|^n}$. That is the probability that $n$ random elements generate $B$. By the first two facts it is $\left(1 - \frac1{p^n}\right)\cdots\left(1 - \frac1{p^{n-r+1}}\right)$, where $B/pB$ has $p^r$ elements, and this goes to $1$.
 :::
 
-A group $B$ with many symmetries is hard to reach. If the random group can be mapped onto $B$ at all, then in at least $s$ ways, for one can apply a symmetry of $B$ afterwards. So this happens only with a probability of about $\frac1s$ or less. But then there are so many ways that the average over all random groups is still nearly $1$.
+So it happens at most with the probability $\frac1s$ that the random group can be mapped onto $B$. But then there are so many ways that the average over all random groups is still nearly $1$, for every $B$. In these averages the symmetries have disappeared.
+
+*So a group that nobody has named still pays for its symmetries. We know it only by the maps that lead to it, and the symmetries count how often we say the same.*
 
 # All groups together
 @ How heavy are they all?
 
-For a prime number $p$ take all commutative groups whose number of elements is a power of $p$, one of each shape. How much do they weigh together? Begin with those that have $p^m$ elements. Beside them we put quite different groups, all those that are made of exactly $m$ cyclic pieces. There are infinitely many of them. We do not ask how symmetric they are, but only how large.
+For a prime number $p$ take all commutative groups whose number of elements is a power of $p$, one of each shape. How much do they weigh together? Begin with those that have $p^m$ elements. Beside them we put another collection, all products of exactly $m$ cyclic pieces, where each piece has $p$ or $p^2$ or $p^3$ and so on elements. There are infinitely many of them. We do not ask how symmetric they are, but only how large.
 
 :::piece balance
 :::
 
 *Let the right side grow. What do you suspect?* On the left stands $\frac1{\text{number of symmetries}}$, on the right $\frac1{\text{number of elements}}$. Why should the one side know anything about the other?
 
-There is a second reason to look at this sum. The random groups have the probabilities $\frac{c_p}s$ in the limit. If nothing is lost, these add up to $1$, and so all weights together are $\frac1{c_p}$. For $p = 2$ this would be $3.4627\dots$ But for each number $n$ of rules the probabilities add up to $1$, and as $n$ and $k$ grow, something could move away to larger and larger groups, and in the end it would be missing. So we need another way to count. *We have it already.* It is the triangular table.
+There is a second reason to look at this sum. The random groups have the probabilities $\frac{c_p}s$ in the limit. If nothing is lost, these add up to $1$, and so all weights together are $\frac1{c_p}$. For $p = 2$ this would be $3.4627\dots$ But for each number $n$ of rules the probabilities add up to $1$, and as $n$ and $k$ grow, something could move away to larger and larger groups, and in the end it would be missing. (If one chooses one of the numbers $1, \dots, n$ by chance, the probabilities add up to $1$ for each $n$. But for each single number the probability goes to $0$ as $n$ grows, and of the $1$ nothing is left.) So we need another way to count. *We have it already.* It is the triangular table.
 
 :::try triangle
 Show that the number of subgroups $N$ of $\mathbb Z^n$ for which $\mathbb Z^n/N$ has $p^m$ elements is the sum of
@@ -516,7 +558,9 @@ For $n = 2$ you know it: $d = p^{e_1}$ and $h = p^{e_2}$, with $d$ choices for $
 +++ Ours
 Look at the elements of $N$ in which only the first entry is not $0$. They are the multiples of some $(d_1, 0, \dots, 0)$ with $d_1 \ge 1$. Then look at those in which only the first two entries can be different from $0$. Their second entries are the multiples of some $d_2 \ge 1$. Choose one element with the second entry $d_2$. Its first entry can be changed by multiples of $d_1$, so there is exactly one with a first entry from $0$ to $d_1 - 1$. Go on in this way. The $i$th element has $d_i$ at the place $i$, zeros behind it, and at each place $j < i$ an entry from $0$ to $d_j - 1$, which is fixed by $N$. These elements generate $N$, and all choices are possible.
 
-The table of these $n$ rows is again triangular. As before each class contains exactly one row with entries $0 \le x_i < d_i$, so $d_1d_2\cdots d_n = p^m$. So $d_i = p^{e_i}$, and the sum of the $e_i$ is $m$. The number $d_1$ bounds a free entry in each of the $n - 1$ later elements, $d_2$ in $n - 2$, and so on. So there are $d_1^{n-1}d_2^{n-2}\cdots d_{n-1}$ choices.
+The table of these $n$ rows is again triangular. As before each class contains exactly one row with entries $0 \le x_i < d_i$, so $d_1d_2\cdots d_n = p^m$. So $d_i = p^{e_i}$, and the sum of the $e_i$ is $m$. For $n = 3$ the table is
+$$\begin{matrix} d_1 & 0 & 0 \\ * & d_2 & 0 \\ * & * & d_3 \end{matrix}$$
+with two free entries below $d_1$ and one below $d_2$, so there are $d_1^2d_2$ choices. In general the number $d_1$ bounds a free entry in each of the $n - 1$ later elements, $d_2$ in $n - 2$, and so on. So there are $d_1^{n-1}d_2^{n-2}\cdots d_{n-1}$ choices.
 :::
 
 Now count the same subgroups by their groups $A = \mathbb Z^n/N$, as with the coloured paper. For each $A$ there are $\frac Es$, where $E$ is the number of lists of $n$ elements that generate $A$.
@@ -535,10 +579,10 @@ $$p^{-(e_1 + 2e_2 + 3e_3 + \dots + ne_n)}$$
 over all lists with $e_1 + \dots + e_n = m$. If $n$ grows, more lists are allowed, and the sum goes to the one over all lists $e_1, e_2, e_3, \dots$ with the sum $m$.
 :::
 
-What does such a list mean? Take $e_1$ copies of $\mathbb Z/p$, $e_2$ copies of $\mathbb Z/p^2$, $e_3$ copies of $\mathbb Z/p^3$, and so on. That is a commutative group $B$ with $m$ cyclic pieces, and it has $p^{e_1 + 2e_2 + 3e_3 + \dots}$ elements. So the term is $\frac1{|B|}$! And [every commutative group whose number of elements is a power of $p$ is such a product in exactly one way](A:grp.abelian.type-of-p-group-unique).
+So we have counted the same subgroups twice, once by their groups and once by their tables. What does such a list mean? Take $e_1$ copies of $\mathbb Z/p$, $e_2$ copies of $\mathbb Z/p^2$, $e_3$ copies of $\mathbb Z/p^3$, and so on. That is a commutative group $B$ with $m$ cyclic pieces, and it has $p^{e_1 + 2e_2 + 3e_3 + \dots}$ elements. So the term is $\frac1{|B|}$! And [every commutative group whose number of elements is a power of $p$ is such a product in exactly one way](A:grp.abelian.type-of-p-group-unique).
 
 :::law A strange formula
-For each $m$, the sum of $\frac1{\text{number of symmetries}}$ over the commutative groups with $p^m$ elements is equal to the sum of $\frac1{\text{number of elements}}$ over the commutative groups that are made of exactly $m$ cyclic pieces, each with a power of $p$ as the number of its elements.
+For each $m$, the sum of $\frac1{\text{number of symmetries}}$ over the commutative groups with $p^m$ elements is equal to the sum of $\frac1{\text{number of elements}}$ over the commutative groups that are made of exactly $m$ cyclic pieces, each with $p$ or $p^2$ or $p^3$ and so on elements.
 :::
 
 Philip Hall found this in $1938$. For a single group the two numbers have little to do with each other. $(\mathbb Z/2)^3$ has $8$ elements and $168$ symmetries, and $\mathbb Z/8$ has $8$ elements and $4$ symmetries. Only the sums agree. If one adds over all $m$, the same groups stand on both sides, all commutative groups with a power of $p$ as the number of elements.
@@ -581,7 +625,7 @@ There are $1 \cdot 2 \cdot 3 \cdot 4 = 24$ ways to grow, all equally likely. How
 
 *A fork.* The other $14$.
 
-So the star comes with the probability $\frac1{12}$, and not $\frac1{25}$, and fork and chain do not come equally often.
+So the star comes with the probability $\frac1{12}$, and not $\frac1{25}$. The chain comes with $\frac13$ and the fork with $\frac7{12}$, and not equally often.
 :::
 
 Here not all networks with names are equally likely, because the age of the towns plays a part. In nature things usually grow. So one must first ask how they were made.
@@ -596,9 +640,9 @@ And there are other limits.
 
 - *Count forms.* Things of one shape: the number of renamings divided by the number of symmetries.
 - *Test a list.* Add the weights. If the sum is too small, it says how much is missing.
-- *Count shapes.* The total weight times the average number of symmetries. If nearly nothing is symmetric, the total weight is nearly right.
+- *Count shapes.* The total weight times the average number of symmetries, taken over all things. If this average is nearly $1$, the total weight is nearly the number of shapes.
 - *Count what lies behind maps.* Kernels of maps onto $A$: the number of maps onto $A$ divided by the number of symmetries of $A$.
-- *Before you divide, look for things that stay as they are.* Without them one may divide. With them one gets weights and not shapes.
+- *Before you divide,* ask whether a renaming other than the neutral one leaves some thing as it is. If none does, dividing gives the number of shapes. If one does, it gives the total weight.
 
 :::answer 3
 Symmetries say how often the same thing is described. So one divides by them. This is right wherever all descriptions are equally likely, for networks, for tables, and for groups made of random numbers, even for all of them at once.

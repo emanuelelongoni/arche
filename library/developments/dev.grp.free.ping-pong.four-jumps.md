@@ -131,10 +131,24 @@ The point may stay in $A$ after $a\,a$ or come back to $B$. Of that the four con
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - To show that two elements obey no relation, watch a point. If each power of $a$ throws it to one side and each power of $b$ to the other one, no word can bring everything back.
 - For the matrices with the number $2$ the two sides are $|x| > |y|$ and $|x| < |y|$. The larger entry tells the last letter, so one can read the word from the matrix.
 - With $1$ in place of $2$ there is a relation. Not to commute and to have infinite order is not enough.
 - All powers must be tested, not only the letters.
+:::
+
+:::write from-memory proof | The game, from memory
+Let a group act on a set with two parts $A$ and $B$ that are not empty and have no common point. Let $a^n$ carry $B$ into $A$ and $b^n$ carry $A$ into $B$ for every whole number $n \ne 0$. Show without looking back that no reduced word in $a$ and $b$ except the empty one is $e$.
++++ hint
+First take words that begin and end with a power of $a$.
++++
+Let $w$ begin and end with a power of $a$, and let $p$ be a point of $B$. The last block carries $p$ into $A$, the next one into $B$, and so on by turns. The first block is a power of $a$, so $wp$ lies in $A$. As $p$ does not, $w \neq e$.
+
+Let $v$ be any other reduced word that is not empty. Choose $r \ne 0$ such that $a^r$ does not cancel completely with a power of $a$ at the beginning of $v$, nor $a^{-r}$ with one at its end. Each end forbids at most one $r$. Then $a^rva^{-r}$ begins and ends with a power of $a$, so it is not $e$. And if $v$ were $e$, it would be $e$ too.
+:::
 
 ## Problems
 
@@ -156,18 +170,22 @@ Let $A$ be the set of $(x,y)$ with $|y| < \frac25|x|$ or $|x| < \frac25|y|$, and
 *The powers of $b$* carry $A$ into $B$ by the same calculation with $u$ and $v$ in place of $x$ and $y$. So the ping-pong lemma applies.
 :::
 
-:::write commuting proof | Nothing commutes with everything
+:::write commuting proof | The remainder four, and what commutes
 Let $\Gamma$ be the group that the matrices $a$ and $b$ of the opening generate.
 
 (a) Show that $\Gamma$ does not contain $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$.
 
-(b) Show that no matrix in $\Gamma$ except the identity has a power that is the identity.
+(b) Show that no matrix in $\Gamma$ except the identity has a power, with an exponent other than $0$, that is the identity.
+
+(c) Show that only the identity commutes with all matrices in $\Gamma$.
 +++ hint
 You may calculate with remainders, or use that $\Gamma$ is free.
 +++
 (b) $\Gamma$ is a free group. The powers of $g \ne e$ form a subgroup of it. This is free and not trivial, so it is infinite.
 
 (a) The square of this matrix is the identity, so (b) excludes it. One can also see it with remainders. In $a$, $b$ and their inverses the entries on the diagonal leave the remainder $1$ on division by $4$, and the others are even. If two matrices have this property, so has their product, for in $pp' + qr'$ the second term is divisible by $4$, and in $pq' + qs'$ both are even. But $-1$ leaves the remainder $3$.
+
+(c) $\Gamma$ is free with the free basis $a$, $b$. [What commutes with $a$ and is not $e$ is a power of the same element as $a$](/read/dev.grp.letters.one-relation.same-twelve), and as $a$ is a letter, it is a power of $a$. In the same way it is a power of $b$. But no power of $a$ other than $e$ is a power of $b$.
 :::
 
 ::problem x.grp.free.ping-pong.15

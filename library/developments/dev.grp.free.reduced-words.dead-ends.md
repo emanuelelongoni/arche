@@ -32,13 +32,13 @@ What went wrong? The two blocks share the $a$ in the middle. Whoever takes the o
 
 In the second game two pairs can share a letter too, as in $a\,a^{-1}\,a$. But here it does not matter which pair one takes, for $a$ is left in both cases. This gives some hope. But a long word offers many moves, and each move opens new ones. Must one compare all of them? [One can do it that way][^diamond]. There is a view of the game in which nothing has to be compared.
 
-[^diamond]: *Comparing moves.* If any two moves can be led together again by further moves, and each game ends, then the end does not depend on the way. This is known as the *diamond lemma*. In the first game the two moves in $ababa$ cannot be led together.
+[^diamond]: *Comparing moves.* Suppose that after any two different moves the two players can always come to the same word again by further moves, and that each game ends. Then the end does not depend on the way. This is known as the *diamond lemma*. In the first game the two moves in $ababa$ lead to $ba$ and $ab$, and there both games are over.
 
 ## A town without round trips
 
-Imagine a town in which four roads meet at each crossing. They are called $a$, $a^{-1}$, $b$ and $b^{-1}$. If you walk along a road $a$, then at the other end the same road is called $a^{-1}$, because it leads you back. And there is one more rule: *in this town no walk leads round.* Whoever comes back to a crossing has walked some road back again.
+Think of a town in which four roads meet at each crossing. They are called $a$, $a^{-1}$, $b$ and $b^{-1}$. If you walk along a road $a$, then at the other end the same road is called $a^{-1}$, because it leads you back. And there is one more rule: *in this town no walk leads round.* Whoever comes back to a crossing has walked some road back again.
 
-[Such a town is easy to build][^tree]. Its crossings are the words that are finished in the second game, which we call *reduced words*. We begin at the empty word, which we write $\epsilon$. From the crossing $r$ the road $y$ leads to $ry$, if this word is reduced. If it is not reduced, then $r$ ends with $y^{-1}$, and the road $y$ leads to $r$ without this last letter.
+[Such a town is easy to build][^tree]. Its crossings are the words that are finished in the second game, which we call *reduced words*. We begin at the empty word, which we write $\epsilon$. Let $r$ be such a word and $y$ one of the four letters. If $ry$ is reduced, the road $y$ leads from $r$ to $ry$. If it is not, then $r$ ends with the partner of $y$, and the road $y$ leads to $r$ without this last letter. For example, from $ab$ the road $a$ leads to $aba$, and the road $b^{-1}$ leads back to $a$.
 
 [^tree]: ![tree]
   The crossings that can be reached with three steps. To the right is $a$, up is $b$. The word $ab^{-1}a$ is marked.
@@ -49,13 +49,15 @@ Why does the road $y^{-1}$ lead back from the end of the road $y$ to its beginni
 If $ry$ is reduced, it ends with $y$. So the road $y^{-1}$ takes this letter away again. If $r = r'y^{-1}$, the road $y$ has led to $r'$. The word $r'$ does not end with $y$, because $r$ is reduced. So the road $y^{-1}$ leads to $r'y^{-1} = r$.
 :::
 
-In mathematics a net in which any two points are joined and no walk leads round is called a *tree*.
+And why does no walk lead round? On a round trip there would be a crossing that is farthest from $\epsilon$. The walk would come to it from a shorter word and leave it to another shorter word. But a word has only one shorter neighbour, itself without its last letter.
+
+In mathematics a net of crossings and roads in which any two crossings are joined by a walk and no walk leads round is called a *tree*.
 
 :::atom grp.free.tree-of-reduced-words | The town is a tree
 The reduced words in $a$, $b$ and their partners, joined as above, form a tree. Each word except $\epsilon$ has exactly one shorter neighbour. The number of letters of a word is its distance from $\epsilon$.
 :::
 
-Now read any word as a walk. Begin at $\epsilon$, and with each letter go along the road with this name. *Then a letter beside its partner is a step out and straight back.*
+Now read any word as a walk. Begin at $\epsilon$, and with each letter go along the road with this name. *Then a letter beside its partner is a step out and straight back.* And the walk of a reduced word only ever goes further out. It ends at the crossing that has this word as its name.
 
 ::live grp-free/walk
 
@@ -77,10 +79,10 @@ So if a word $w$ has been finished as $r$, the walk of $w$ ends at $r$. It has o
 From every word one gets exactly one reduced word by striking out pairs, whatever the order. We call it the *reduced form* of the word.
 :::
 
-The proof has also found out how to finish a word fast. Go through it once from left to right and keep the crossing at which you stand. A letter that is the partner of the last one kept takes it away, and every other letter is added. For the word at the beginning this gives $a$, $ab$, $a$, $ab$, $aba^{-1}$, $ab$, $a$, $\epsilon$ and $b$. So only $b$ is left.
+The walk also shows how to finish a word fast. Go through it once from left to right and write down the crossing at which you stand. If the next letter is the partner of the last letter written, take this one away. Otherwise add the next letter. For $a\,b\,b^{-1}\,b\,a^{-1}\,a\,b^{-1}\,a^{-1}\,b$ this gives $a$, $ab$, $a$, $ab$, $aba^{-1}$, $ab$, $a$, $\epsilon$ and $b$. So only $b$ is left.
 
 :::recall guess
-In the first game two players can end with different words. In the second they cannot, neither with a shorter one nor with a different one.
+In the first game two players can end with different words, and even with words of different lengths. From $aababa$ one player comes to the empty word, by way of $aba$, and the other one is stuck at $aab$. In the second game neither can happen.
 :::
 
 ::drills reduce
@@ -99,7 +101,7 @@ Is this argument right?
 No. Take $u = ab$, $v = b^{-1}$, $w = a^{-1}$. From $v$ nothing is left. Then $a$ meets $a^{-1}$, two letters that were not neighbours at first. The two places have become one.
 :::
 
-But we need not look at the places any more.
+The argument has a gap, for $v$ may vanish completely, and then $u$ and $w$ meet. But we need not look at the places any more.
 
 :::write associative short | Without looking at places
 Show $(u \ast v) \ast w = u \ast (v \ast w)$ with the theorem on the reduced form.
@@ -115,7 +117,7 @@ The reduced words in the letters of a set $X$ and their partners form a group. T
 
 It is called [the *free group* on $X$][^loud], and we write $F(X)$. With $n$ letters it is also called $F_n$. From now on we write $uv$ for the product again.
 
-[^loud]: *Why free?* Between the letters no equation holds except those that hold in every group. Two different reduced words are two different elements.
+[^loud]: *Why free?* Between the letters no equation holds except those that hold in every group. So $aa^{-1} = e$ holds, but $ab = ba$ does not. Two different reduced words are two different elements.
 
 So in $F(a,b)$ one can see at once whether two products are equal. Finish both words and compare them letter by letter. In [other groups](/read/dev.grp.portrait.false-same-group-same-figure.different-roads) this can be hard.
 
@@ -131,7 +133,7 @@ How many of the $4^4 = 256$ words are these?
 $28$. After two steps the walk either is back, in $4$ of the $16$ cases, or it is at a crossing at distance two, in $12$ cases. In the first case it must go out and back once more, and there are $4 \cdot 4 = 16$ such words. In the second case the last two steps must be the way back, and this gives $12$ words.
 :::
 
-With eight letters it is only $2092$ of $65536$, about three in a hundred. At each crossing three of the four roads lead further away and only one leads back. So the walker gets lost. In [a town with streets like squared paper][^grid] they would come back much more often.
+With eight letters it is only $2092$ of $65536$, about three in a hundred. At each crossing except the first, three of the four roads lead further away and only one leads back. So the walker gets lost. In [a town with streets like squared paper][^grid] they would come back much more often.
 
 [^grid]: There $a$ and $b$ may be exchanged. With four steps $36$ of $256$ walks come back, and a walker who never stops comes back again and again with certainty. In the tree the certainty is gone. Both facts are known from the theory of random walks.
 
@@ -139,11 +141,21 @@ With eight letters it is only $2092$ of $65536$, about three in a hundred. At ea
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - A word is a walk in a tree. A letter beside its partner is a step out and straight back.
 - Striking out does not move the end of the walk. So each word has exactly one reduced form.
 - To finish a word, go through it once from left to right.
 - The reduced words form the free group. To see that a word is not the identity, finish it, and look whether something is left.
 - If a rule seems obvious because two places are far apart, ask what happens when nothing is left between them.
+:::
+
+:::write from-memory proof | One end, from memory
+Show without looking back that from each word in $a$, $b$ and their partners only one reduced word can be reached by striking out pairs.
++++
+Build the town whose crossings are the reduced words. The road $y$ leads from $r$ to $ry$, or, if $r$ ends with $y^{-1}$, to $r$ without this letter. The road $y^{-1}$ leads back. Read a word as a walk from $\epsilon$. If a pair $y\,y^{-1}$ is struck out, a step out and straight back is left out, and the end of the walk stays the same. The walk of a reduced word $r$ ends at the crossing $r$, since each letter is only added. So every reduced word that can be reached from $w$ is the end of the one walk of $w$.
+:::
 
 ## Problems
 
@@ -164,7 +176,7 @@ For (c), let $a$ and $b$ be the reflections in two different points. What is $ab
 
 (b) The crossings are the finished words. From $r$ the road $y$ leads to $ry$, or, if $r$ ends with $y$, to $r$ without its last letter. At each crossing two roads meet, one $a$ and one $b$. So the town is a single endless street, on which roads $a$ and $b$ alternate. If one walks a road $y$ twice, one is back at the same place. So striking out $yy$ does not move the end of the walk, and the walk of a finished word ends at this word. The rest is as before.
 
-(c) Let $a$ be the reflection $x \mapsto -x$ and $b$ the reflection $x \mapsto 2 - x$. Then $aa$ and $bb$ are the identity, so each word has the same value as its finished form. With $b$ first and then $a$ one gets $ab\colon x \mapsto x - 2$, and $(ab)^k$ is $x \mapsto x - 2k$. An alternating word with an even number of letters, not empty, is $(ab)^k$ or $(ba)^k = (ab)^{-k}$ with $k \ge 1$, so it is a translation that moves every number. An alternating word with an odd number of letters is a reflection, since $x$ gets a minus sign. So only the empty word is the identity. If two finished words $u$ and $v$ had the same value, then $uv^{-1}$ would have the value of the identity, so its finished form would be empty, and $u = v$. So the groups have the same table.
+(c) Let $a$ be the reflection $x \mapsto -x$ and $b$ the reflection $x \mapsto 2 - x$. Then $aa$ and $bb$ are the identity, so each word has the same value as its finished form. With $b$ first and then $a$ one gets $ab\colon x \mapsto x - 2$, and $(ab)^k$ is $x \mapsto x - 2k$. An alternating word with an even number of letters, not empty, is $(ab)^k$ or $(ba)^k = (ab)^{-k}$ with $k \ge 1$, so it is a translation that moves every number. An alternating word with an odd number of letters is a reflection, since $x$ gets a minus sign. So only the empty word is the identity. If two finished words $u$ and $v$ had the same value, then $uv^{-1}$ would have the value of the identity, so its finished form would be empty, and $u = v$. So the groups have the same table. (This group is called the *infinite dihedral group*. Two mirrors that cross make [its finite relatives](/read/dev.grp.zoo.dn-two-involutions.two-mirrors).)
 :::
 
 :::write own-words proof | Words that move words

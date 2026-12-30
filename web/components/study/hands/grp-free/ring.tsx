@@ -14,8 +14,9 @@ export default function Ring() {
   const [own, write] = useState<[string, string]>(PUZZLES[0]);
   const [rings, set] = useState<[string, string]>(PUZZLES[0]);
   const [which, turn] = useState(0);
-  const start = (p: [string, string]) => (write(p), set(p));
-  const put = (i: number, w: string) => set(i ? [rings[0], w] : [w, rings[1]]);
+  const [turns, count] = useState(0);
+  const start = (p: [string, string]) => (write(p), set(p), count(0));
+  const put = (i: number, w: string) => (set(i ? [rings[0], w] : [w, rings[1]]), count(0));
   const type = (w: string) => start(which ? [own[0], w] : [w, own[1]]);
   const free = n === PUZZLES.length;
   const open = rings.some((w) => clashes(w).length);
@@ -87,7 +88,7 @@ export default function Ring() {
         })}
       </div>
       <div className="choose">
-        <button type="button" disabled={rings[1].length < 2} onClick={() => put(1, turned(rings[1], 1))}>
+        <button type="button" disabled={rings[1].length < 2} onClick={() => (set([rings[0], turned(rings[1], 1)]), count(turns + 1))}>
           Turn the second ring
         </button>
         <button type="button" onClick={() => start(own)}>
@@ -101,6 +102,10 @@ export default function Ring() {
           <p>
             The rings agree, so the words are conjugate. {g !== null && <>One has <i>u</i> = <i>g v g</i><sup>−1</sup> with <i>g</i> = <Word w={g} powers />.</>}
           </p>
+        ) : rings[0].length !== rings[1].length ? (
+          <p>Nothing more can be struck out, and the rings have different numbers of beads. So the words are not conjugate.</p>
+        ) : turns >= rings[1].length - 1 ? (
+          <p>You have seen the second ring from every beginning, and it never agrees with the first one. So the words are not conjugate.</p>
         ) : (
           <p>Nothing more can be struck out. Turn the second ring. Can it look like the first one?</p>
         )}

@@ -58,7 +58,7 @@ export default function PlanOf() {
                 role="button"
                 tabIndex={0}
                 aria-pressed={on}
-                aria-label={`Arrow ${a.x} from point ${a.from + 1} to point ${a.to + 1}`}
+                aria-label={`Arrow ${a.x} from point ${a.from + (p.first ?? 1)} to point ${a.to + (p.first ?? 1)}`}
                 className={`plan__arrow plan__arrow--${a.x} ${on ? "plan__arrow--tree" : ""}`}
                 onClick={() => press(k)}
                 onKeyDown={(e) => {
@@ -80,16 +80,17 @@ export default function PlanOf() {
             <g key={i} className={i === at ? "plan__point plan__point--here" : "plan__point"}>
               <circle cx={x} cy={y} r={14} />
               <text x={x} y={y + 6}>
-                {i + 1}
+                {i + (p.first ?? 1)}
               </text>
             </g>
           ))}
         </svg>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
+            {p.says && <p>{p.says}</p>}
             {full ? (
               <>
-                <p>The {tree.length === 1 ? "thick arrow is a tree" : "thick arrows form a tree"} that reaches every point. The others give a free basis:</p>
+                <p>The {tree.length === 1 ? "thick arrow is a tree" : "thick arrows form a tree"} that reaches every point. The others give a free basis. The underlined letter is that of the arrow:</p>
                 <p className="plan__basis">
                   {outside.map((k, i) => (
                     <span key={k}>
@@ -119,7 +120,7 @@ export default function PlanOf() {
           </div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "5em" } as React.CSSProperties}>
             <p>
-              The word leads from 1 to {at + 1}, so it {at ? "is not in the subgroup." : "is in the subgroup."}{" "}
+              The word leads from {p.first ?? 1} to {at + (p.first ?? 1)}, so it {at ? "is not in the subgroup." : "is in the subgroup."}{" "}
               {at === 0 && full && (
                 <>
                   In the basis it is{" "}

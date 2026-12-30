@@ -57,6 +57,9 @@ test("a pair is struck out over the top of the ring", async ({ page }) => {
   await page.keyboard.press("Enter");
   for (let i = 0; i < 3; i++) await plate.getByRole("button", { name: "Turn the second ring" }).click();
   await expect(plate).toContainText("so the words are conjugate");
+  await plate.getByRole("button", { name: "Pair 2" }).click();
+  for (let i = 0; i < 3; i++) await plate.getByRole("button", { name: "Turn the second ring" }).click();
+  await expect(plate).toContainText("So the words are not conjugate.");
 });
 
 test("a matrix is undone letter by letter", async ({ page }) => {

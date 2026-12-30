@@ -28,9 +28,9 @@ For vectors one would argue as follows. Two vectors that generate the plane are 
 In a group one cannot solve a relation. Already in $\mathbb Z$ this breaks. The numbers $2$ and $3$ generate $\mathbb Z$, for $3 - 2 = 1$. Neither can be left out. And still they obey the relation $2 + 2 + 2 = 3 + 3$.
 
 :::atom grp.free.false-generating-set-of-free-group-is-a-basis | Generators with a relation
-"If elements of a free group generate it, and none of them can be left out, they are a free basis."
+"If elements of a free group generate it, they are a free basis."
 
-No. The group $\mathbb Z$ is free on one letter, and $2$ and $3$ are a counterexample.
+No. The group $\mathbb Z$ is free on one letter, and $2$ and $3$ generate it.
 :::
 
 Here there are more generators than letters, two in place of one. In our question their number is right. This will turn out to be what matters.
@@ -95,6 +95,8 @@ So for each letter the prescriptions are an injective map from some of the point
 For each element $g \neq e$ of a free group there is a homomorphism to a finite group that does not send $g$ to $e$.
 :::
 
+[Three roots of an equation overlook the cord $a^2ba^{-2}b^{-1}$](/read/dev.top.turns.two-nails.picture-on-two-nails), which hangs on two nails. A row of seven points sees it, and for every word there is such a row.
+
 Groups with this property are called [*residually finite*][^resid].
 
 [^resid]: *Residually finite* groups are those in which each element other than $e$ can be told from $e$ in some finite image. The integers are another example: $n \ne 0$ is not $0$ in $\mathbb Z/m$ if $m > |n|$.
@@ -137,11 +139,15 @@ With infinitely many letters this breaks down. Send the first of the letters $x_
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - If $n$ words generate the free group on $n$ letters, there is no relation between them. One need not look for one.
 - The reason is a count in finite groups. An injective map from a finite set to itself loses nothing.
 - Finite groups can lend this to an infinite group if they see every element of it.
 - To see a reduced word in a finite group, let a point walk along a row, one step for each letter.
 - Fewer words never generate, and more words always obey a relation.
+:::
 
 ## Problems
 

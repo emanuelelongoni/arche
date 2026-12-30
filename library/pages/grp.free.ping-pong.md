@@ -4,7 +4,7 @@ status: draft
 reading:
   - id: dev.grp.free.ping-pong.four-jumps
     says: Two matrices with the number $2$, and how one reads a word from a matrix.
-says: 'If each power of $a$ throws a set $B$ into $A$, and each power of $b$ throws $A$ into $B$, then no word in $a$ and $b$ is the identity, unless it is so by cancelling alone.'
+says: 'Let $A$ and $B$ be two sets that are not empty and have no common point. If $a^n$ throws $B$ into $A$ and $b^n$ throws $A$ into $B$ for every whole number $n \ne 0$, then no reduced word in $a$ and $b$, except the empty one, is the identity.'
 needs: 'A group *acts* on a set if each of its elements moves the points of the set, and products act one after the other. A *reduced word* in $a$, $b$ and their inverses is one in which no letter stands beside its inverse. That $a$ and $b$ *obey no relation* means that no reduced word except the empty one has the value $e$.'
 techniques:
   - atom: tech.play-ping-pong
@@ -72,7 +72,7 @@ Why does the arc of $ab$ lie in the arc of $a$?
 The arc of $ab$ is what $a$ makes of the arc of $b$. The arc of $b$ is not the one that $a$ could throw back, which is the arc of $a^{-1}$. So $a$ throws it into the arc of $a$.
 :::
 
-So a word is an address. The first letter tells in which of the four arcs one is, the second in which of the three arcs inside it, and so on. Different addresses lead to different places. *That is why the two matrices obey no relation: a point outside all arcs is thrown by each word into the arc of this word.*
+So a word is an address. The first letter tells in which of the four arcs one is, the second in which of the three arcs inside it, and so on. So the arc of $aba$ lies in the one of $ab$, and this in the one of $a$, and two different words never get the same arc. Different addresses lead to different places. *That is why the two matrices obey no relation: a point outside all arcs is thrown by each word into the arc of this word.*
 
 ## The move it allows
 
@@ -108,7 +108,7 @@ Let the reduced word $w$ begin with a power of $a_i$ and end with a power of $a_
 With two players and a word that begins with $a$ and ends with $b$ there is no third set in which the point could begin. This is why one conjugates there.
 :::
 
-The same proof works for any number of players, also for infinitely many.
+The same proof works for any larger number of players, also for infinitely many.
 
 ## The conditions
 
@@ -120,7 +120,7 @@ The maps $a\colon x \mapsto 2x$ and $b\colon x \mapsto 2x+1$ throw every whole n
 They do obey one. The map $t = ba^{-1}$ is $x \mapsto x+1$, and $a\,t\,a^{-1}$ is $x \mapsto x + 2$, which is $t^2$. So $a\,t\,a^{-1} = t^2$. The negative powers do not play the game. $a^{-1}$ carries the whole numbers to halves.
 :::
 
-If $a$ has finite order, it cannot satisfy the condition at all. Some power $a^n$ with $n \neq 0$ is $e$, and $e$ does not throw $B$ into $A$, if $B$ is not empty.
+If $a$ has finite order, it cannot satisfy the condition at all. Some power $a^n$ with $n \neq 0$ is $e$, and $e$ leaves $B$ where it is. So it does not throw $B$ into $A$, if $B$ is not empty and has no common point with $A$.
 
 ::drills conditions
 
@@ -150,22 +150,24 @@ For $0 < t < 1$ let $A_t$ be the set of the $(x,y)$ with $|y| < t|x|$ or $|x| < 
 If one conjugates by $g$, one sees that $b^{nN} = g\,a^{nN}g^{-1}$ carries every vector $\neq 0$ outside $gA_t = B_t$ into $B_t$, and so all of $A_t$. By the theorem $a^N$ and $b^N$ obey no relation.
 :::
 
-:::write infinite-order proof | Two reflections
-Let $s$ and $t$ be the reflections $x \mapsto -x$ and $x \mapsto 2 - x$ of the line of numbers.
+:::write order-two proof | When both can only strike once
+Let $s$ and $t$ be elements of order $2$ in a group that acts on a set, with two parts $A$ and $B$ that are not empty and have no common point. Let $s$ throw $B$ into $A$, and $t$ throw $A$ into $B$.
 
-(a) Find two sets without a common point, not empty, such that $s$ throws the one into the other and $t$ throws it back.
+(a) One would like to say: a word $s\,t\,s\,t\cdots$, taken by turns, is never $e$, except the empty one. Show with two points that this is false.
 
-(b) Show that $s\,t$ has infinite order. Do $s$ and $t$ obey a relation?
-
-(c) Let $H = \{e, s\}$ and $K = \{e, t\}$. Which words in $s$ and $t$, taken by turns, are $e$?
+(b) Now let $H$ and $K$ be subgroups in place of $s$ and $t$. Each element of $H$ except $e$ throws $B$ into $A$, and each element of $K$ except $e$ throws $A$ into $B$. Let $H$ have at least three elements, and $K$ at least two. Show that a product of elements other than $e$, taken by turns from $H$ and $K$, is never $e$.
 +++ hint
-For (a), $s$ exchanges the numbers below $0$ and above $0$, and $t$ those below $1$ and above $1$.
+For (a), what if $s = t$?
++++ hint
+For (b), where does the proof on the bench use that there are many powers of $a$?
 +++
-(a) Let $A$ be the numbers $x < 0$ and $B$ the numbers $x > 1$. Then $s$ carries $B$ to the numbers $x < -1$, so into $A$. And $t$ carries $A$ to the numbers $x > 2$, so into $B$.
+(a) Let the set have the two points $p$ and $q$, with $A = \{q\}$ and $B = \{p\}$. Let $s = t$ be the exchange of the two points. Then $s$ throws $B$ into $A$, and $t$ throws $A$ into $B$. But $st = e$.
 
-(b) $s\,t$ is $x \mapsto -(2-x) = x - 2$, and its $n$-th power is $x \mapsto x - 2n$. So it has infinite order. But $s^2 = e$ and $t^2 = e$ are relations. The theorem does not apply, since $s^2$ does not throw $B$ into $A$.
+(b) Let $w$ be such a product with at least one factor.
 
-(c) None except the empty one. A word $s\,t\,s\,t\cdots$ with an even number of letters, not $0$, is a power of $st$ or of $ts = (st)^{-1}$, with an exponent other than $0$. It is not $e$. A word with an odd number of letters is $x \mapsto c - x$ for some $c$, since an odd number of reflections has been carried out. It is not $e$ either. Here both subgroups have only two elements, so the theorem on two subgroups does not say it, and one needs this small extra step.
+*It begins and ends with factors from $H$.* Then it throws a point of $B$ by turns to $A$ and $B$ and at last to $A$. So it moves this point, and $w \ne e$. *It begins and ends with factors from $K$.* The same with a point of $A$.
+
+*It begins with $h$ from $H$ and ends with a factor from $K$.* As $H$ has at least three elements, there is an $h'$ in $H$ other than $e$ and $h$. Then $h'^{-1}w\,h'$ begins with $h'^{-1}h \neq e$ and ends with $h'$. So it is of the first kind and not $e$, and hence $w \neq e$.
+
+*It begins with a factor from $K$ and ends with one from $H$.* Then $w^{-1}$ is of the third kind. So $w^{-1} \ne e$, and $w \ne e$.
 :::
-
-::problem x.grp.free.ping-pong.15

@@ -130,10 +130,14 @@ The number $3$ of letters was convenient, because it is prime. A ring with a pri
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - Conjugate words have the same sums of exponents. This is a quick test, but it only ever says no.
 - To decide, write the word round a ring and cancel round the ring. The ring is left, not the word.
 - A conjugating element of any length only turns the ring. The proof peels it off letter by letter.
 - So conjugacy classes in a free group can be listed and counted.
+:::
 
 ## Problems
 

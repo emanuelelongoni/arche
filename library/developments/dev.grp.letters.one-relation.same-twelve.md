@@ -116,7 +116,7 @@ If $u^2 = v^2$ in a free group, then $u = v$. For $u = t^i$ and $v = t^j$ gives 
 
 Take the plane and two motions,
 $$u\colon (x,y) \mapsto (x+1,\,-y), \qquad v\colon (x,y) \mapsto (x+1,\,1-y) .$$
-Each moves one step to the right and reflects in a line, [as footprints in the snow do][^feet]. Do each twice. Both times one gets $(x,y) \mapsto (x+2, y)$. So $u^2 = v^2$, but $u \neq v$.
+Each moves one step to the right and reflects in a line. This is called a *glide reflection*. It moves the plane [as footprints in the snow do][^feet]. Do each twice. Both times one gets $(x,y) \mapsto (x+2, y)$. So $u^2 = v^2$, but $u \neq v$.
 
 [^feet]: ![feet]
   Two walkers, each with a line of their own. After two steps both have moved the plane in the same way.
@@ -133,7 +133,7 @@ Each element moves $x$ by a whole number. If this is not $0$, all its powers mov
 No. The two motions $u$ and $v$ generate a counterexample.
 :::
 
-So this group is not contained in any free group. One relation between two elements shows it, if these are not powers of one element.
+It is known as the group of the *Klein bottle*. So it is not contained in any free group. One relation between two elements shows it, if these are not powers of one element.
 
 And three elements? The theorem stops there. The elements $a$, $b$ and $ab$ obey a relation, and they are not powers of one element.
 
@@ -141,11 +141,15 @@ And three elements? The theorem stops there. The elements $a$, $b$ and $ab$ obey
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - Two elements of a free group are powers of one element, or they obey no relation at all. There is nothing between.
 - The proof counts generators of the subgroup and looks at no letter.
 - The elements that commute with $g \neq e$ are the powers of a single element.
 - To show that a group does not lie in a free group, find two elements with a relation that are not powers of one element.
 - For three elements it is different.
+:::
 
 ## Problems
 

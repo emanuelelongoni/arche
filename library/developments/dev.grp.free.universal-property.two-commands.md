@@ -41,7 +41,7 @@ This is called the *universal property* of the free group. You have met the same
 
 ## The second helper
 
-What if the helper may also exchange $a$ and $b$ when they are neighbours? Then only the number of the $a$ and the number of the $b$ count, each with its sign. *The group is now $\mathbb Z^2$*, and $a$ and $b$ stand for $(1,0)$ and $(0,1)$. Choose two motions of the square and see what the two helpers do.
+What if the helper may also exchange $a$ and $b$ when they are neighbours, and their undos too? Then only the number of the $a$ and the number of the $b$ count, each with its sign. *The group is now $\mathbb Z^2$*, and $a$ and $b$ stand for $(1,0)$ and $(0,1)$. Choose two motions of the square and see what the two helpers do.
 
 ::live grp-free/commands
 
@@ -77,7 +77,7 @@ The first helper is harmless for all commands that can be undone. The second one
 
 One may also give a letter the meaning "do nothing". Then this letter vanishes from every word. *Striking out a letter everywhere is a homomorphism*, $F(a,b) \to F(a,b)$ with $a \mapsto \epsilon$ and $b \mapsto b$.
 
-This solves a puzzle. Which word is not empty, but becomes empty if one of the two letters is struck out, no matter which? The word $aba^{-1}b^{-1}$ does it. It is the cord of [the picture on two nails that falls when either nail is pulled out][^nails]. In the language of homomorphisms, the word lies in two kernels at once.
+This solves a puzzle. Which word is not empty, but becomes empty if one of the two letters is struck out, no matter which? The word $aba^{-1}b^{-1}$ does it. It is called the *commutator* of $a$ and $b$. It is the cord of [the picture on two nails that falls when either nail is pulled out][^nails]. In the language of homomorphisms, the word lies in two kernels at once.
 
 [^nails]: *The cord.* Read $a$ as "once around the first nail" and $b$ as "once around the second". [There](/read/dev.top.turns.two-nails.picture-on-two-nails) one can see why the picture really hangs. To pull out a nail is to give its letter the meaning "do nothing".
 
@@ -92,6 +92,8 @@ Take the word $w = aba^{-1}b^{-1}$, and use it like a single letter: $w\,c\,w^{-
 :::atom grp.letters.nails | For any number of letters
 Put $w_1 = x_1$ and $w_{n+1} = w_n\,x_{n+1}\,w_n^{-1}\,x_{n+1}^{-1}$. The word $w_n$ is reduced and has $3 \cdot 2^{n-1} - 2$ letters. If any one of its $n$ letters is struck out everywhere, the empty word is left.
 :::
+
+So a picture can be hung on $n$ nails so that it falls as soon as any one of them is pulled out. And it really hangs before. For $w_n$ is reduced and not empty, so it is not $e$, and [the loops around the nails obey no relation](/read/dev.top.coverings.graph-free.spider-on-a-cube).
 
 ::drills strike
 
@@ -125,11 +127,15 @@ For $\mathbb Z^2$ in place of the free group this fails, because $g$ and $h$ nee
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - To give a homomorphism from a free group, choose the images of the letters. There is nothing to check.
 - The reason is small. Striking out a letter beside its partner never changes a value.
 - For other groups one must check the relations between the generators, as $gh = hg$ for $\mathbb Z^2$.
 - To strike out a letter everywhere is a homomorphism too.
 - A group with $n$ generators is a quotient of the free group on $n$ letters. The kernel holds the relations.
+:::
 
 ## Problems
 

@@ -60,6 +60,8 @@ Let $H$ have the finite index $k$ in the free group on $n$ letters, with $n$ fin
 $$k(n-1)+1 .$$
 :::
 
+For the net of a cube, or any other, [the same count is wires less knots plus one](/read/dev.top.coverings.graph-free.spider-on-a-cube).
+
 One may also write it so: rank less $1$ is multiplied by the index. For $n = 1$ this rank is always $1$. Subgroups of $\mathbb Z$ need only one generator, however large the index is. *From two letters on the number grows with the index.*
 
 ## Where do the many generators come from?
@@ -84,7 +86,7 @@ In $\mathbb Z^2$ it does not matter by which way one goes to a place. In the fre
 
 ## Paper without end
 
-Now both sums shall be $0$. The plan is [squared paper without end][^comb]. A point is a pair of whole numbers. For the tree take the arrows $a$ in the row through $H$, and all arrows $b$.
+Now both sums shall be $0$. These words form the *commutator subgroup* of $F(a,b)$. The plan is [squared paper without end][^comb]. A point is a pair of whole numbers. For the tree take the arrows $a$ in the row through $H$, and all arrows $b$.
 
 [^comb]: ![comb]
   A piece of the plan. The comb is red. Each arrow outside it gives a generator.
@@ -141,11 +143,15 @@ In $\mathbb Z^2$ the bound for index $100$ is $101$, and two are enough. The for
 
 ## What to take with you
 
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - A subgroup of index $k$ in the free group on $n$ letters needs exactly $k(n-1)+1$ generators.
 - It comes from counting. There are $kn$ arrows, and $k-1$ of them lie in a tree.
 - A part can need far more than the whole. In the free group each way to a point makes a new element.
 - With infinite index anything can happen: one generator, a hundred, or infinitely many.
 - In other groups the number is a bound. One goes up to the free group, counts there, and comes down again.
+:::
 
 ## Problems
 

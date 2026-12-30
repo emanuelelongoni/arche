@@ -128,7 +128,7 @@ So *most numbers are normal* is a theorem, and *most numbers are not normal* is 
 ::drills both
 
 :::recall guess
-This was your guess about the game.
+This was your guess about the game. Compare:
 :::
 
 You can bring the share back to $\frac12$ as often as you like, but you cannot hold it there against me. When nobody interferes and only the coin decides, the law holds with probability $1$. So the law speaks about chance, and the game about what can still happen after any beginning.

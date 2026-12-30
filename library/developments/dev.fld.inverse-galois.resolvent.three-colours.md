@@ -16,7 +16,7 @@ Two equations that differ in one sign:
 
 $$x^4+8x+12=0\qquad\text{and}\qquad x^4+8x-12=0 .$$
 
-The first one has $12$ symmetries, and the second one $24$. To see this nobody has to find a root. Neither polynomial factors over $\mathbb{Q}$. If one knows this, it is enough to look at two cubics:
+Over $\mathbb{Q}$ the first one has $12$ symmetries, and the second one $24$. To see this nobody has to find a root. Neither polynomial factors over $\mathbb{Q}$, as we shall check. If one knows this, it is enough to look at two cubics:
 
 $$y^3-48y-64\qquad\text{and}\qquad y^3+48y-64 .$$
 
@@ -55,7 +55,7 @@ So we have a homomorphism from the $24$ permutations of four points to the $6$ p
 
 ::live fld-ask/colours
 
-This picture contains everything about equations of degree four.
+Up to the numbering of the roots, the picture shows all possible groups of an irreducible equation of degree four with four different roots. Why there are no others is the question of the next part.
 
 ## The group in the picture
 
@@ -82,9 +82,13 @@ So for $m=6$ the group has $24$ elements, and for $m=3$ it has $12$. In the seco
 [^even]: Every exchange of two points gives an exchange of two colours. So a permutation of the points is even exactly if its effect on the colours is even.
 
 :::pause
-Now treat the two equations of the opening. The discriminants of the two cubics are $4\cdot48^3-27\cdot64^2=331776=576^2$ and $-4\cdot48^3-27\cdot64^2=-552960$.
+Now treat the two equations of the opening over $\mathbb{Q}$. First show that the polynomials are irreducible. The discriminants of the two cubics are $4\cdot48^3-27\cdot64^2=331776=576^2$ and $-4\cdot48^3-27\cdot64^2=-552960$.
 +++
-For the first cubic look modulo $5$: it is $y^3+2y+1$ with the values $1,4,3,4,3$ at $0,\dots,4$, so it is irreducible. Its discriminant is a square. So its group has three elements, $m=3$, and $G$ consists of the $12$ even permutations. For the second one put $y=4z$: $64(z^3+3z-1)$ has no rational root, since $\pm1$ are none. A negative number is no square, so $m=6$, and $G$ consists of all $24$ permutations.
+The first cubic modulo $5$ is $y^3+2y+1$ with the values $1,4,3,4,3$ at $0,\dots,4$, so it is irreducible. For the second one put $y=4z$: $64(z^3+3z-1)$ has no rational root, since $\pm1$ are none. So it is irreducible too.
+
+Now the quartics. A rational root would be a whole number. But for a whole $x$ the numbers $x^4+8x\pm12$ leave the remainder $4$ or $5$ on division by $8$, so they are not $0$. If a quartic were a product of two quadratic polynomials over $\mathbb{Q}$ with leading coefficient $1$, the sum of their constant terms would be one of the $\beta_i$. So the cubic would have a rational root, and it has none.
+
+The discriminant of the first cubic is a square. So its group has three elements, $m=3$, and $G$ consists of the $12$ even permutations. For the second one the discriminant is negative, so it is no square in $\mathbb{Q}$, $m=6$, and $G$ consists of all $24$ permutations.
 :::
 
 ::drills resolve
@@ -96,18 +100,22 @@ What remains is $m=2$. Then exactly one of the three numbers $\beta_i$ lies in $
 If it has $8$ elements, it is the whole group of the square. If it has $4$, then each root is moved to each other root by exactly one symmetry. There are only two such groups: $V$, but then $m$ would be $1$, and the four quarter turns.
 
 :::pause
-Why are there only these two? A group of four symmetries of the square moves each corner to every other one. Can it contain a reflection in a diagonal?
+Why are there only these two? Let a group of four symmetries of the square move each corner to every other one. Can it contain a reflection in a diagonal?
 +++
 No. With four elements and four images of a corner, only the identity fixes a corner. A reflection in a diagonal fixes two corners. So the group consists of four of the six other symmetries: the identity, the three turns and the two reflections that fix no corner. If it contains a quarter turn, it consists of the turns. If not, it consists of the identity, the half turn and these two reflections, and this is $V$.
 :::
 
-Eight or four? This the cubic does not say.
+Eight or four? This one does not see from the number of roots that the cubic has in $K$.
 
 :::pause no
-"The cubic of a quartic tells its group." Compare $x^4-2$ and $x^4-5x^2+5$. Their cubics are $y(y^2+8)$ and $(y+5)(y^2-20)$. Is the sentence right?
+"The number of rational roots of the cubic tells the group of an irreducible quartic over $\mathbb{Q}$, at least if there is a rational root." Compare $x^4-2$ and $x^4-5x^2+5$. Their cubics are $y(y^2+8)$ and $(y+5)(y^2-20)$. Is the sentence right?
 +++
-Both cubics have exactly one rational root, so $m=2$ in both cases. For $x^4-2$ the group has $8$ elements: the field contains the real number $\sqrt[4]2$ of degree $4$ and also $i$. For $x^4-5x^2+5$ it has $4$. The roots satisfy $x^2=\frac{5\pm\sqrt5}2$, so with $u=\sqrt{\frac{5+\sqrt5}2}$ and $v=\sqrt{\frac{5-\sqrt5}2}$ one has $uv=\sqrt{\frac{25-5}4}=\sqrt5=2u^2-5$. So $v=\frac{2u^2-5}u$, and one root generates all.
+Both cubics have exactly one rational root, so $m=2$ in both cases. For $x^4-2$ the group has $8$ elements: the field contains the real number $\sqrt[4]2$ of degree $4$ and also $i$. For $x^4-5x^2+5$ it has $4$. The roots satisfy $x^2=\frac{5\pm\sqrt5}2$, so with $u=\sqrt{\frac{5+\sqrt5}2}$ and $v=\sqrt{\frac{5-\sqrt5}2}$ one has $uv=\sqrt{\frac{25-5}4}=\sqrt5=2u^2-5$. So $v=\frac{2u^2-5}u$, and one root generates all. As the polynomial is irreducible, by Eisenstein's criterion for the prime $5$, this root has the degree $4$.
 :::
+
+These two cubics are different. But even if one knows the whole cubic, one does not always know the group. The polynomials $(x+1)^4+5$ and $x^4+6x^3+6x^2-4x-4$ have [the same cubic][^samecubic] $(y-2)(y^2-4y-16)$. The first one has $8$ symmetries over $\mathbb{Q}$, and the second one $4$.
+
+[^samecubic]: The formula gives $y^3-6y^2-8y+32$ for both. So $M=\mathbb{Q}(\sqrt5)$. For the first polynomial put $t=x+1$. By Eisenstein's criterion $t^4+5$ is irreducible over $\mathbb{Q}$. It has no real root, so none in $M$. Suppose that it is $(t^2+at+b)(t^2-at+c)$ over $M$. Then $a(c-b)=0$. For $a=0$ we would have $c=-b$ and $-b^2=5$, and this is impossible for real numbers. For $c=b$ we would have $b=\pm\sqrt5$ and $a^2=2b=\pm2\sqrt5$. One of the two embeddings of $M$ into the real numbers makes the right side negative. So $t^4+5$ stays irreducible over $M$, and the group has $8$ elements, as the theorem below says. The second polynomial is $(x^2+3x+1)^2-5(x+1)^2$, so it has the factors $x^2+(3\pm\sqrt5)x+1\pm\sqrt5$ over $M$. Their discriminants are $10\pm2\sqrt5$. The product of these two numbers is $80$, which is no square in $\mathbb{Q}$, so neither is a square in $M$. So each root has the degree $2$ over $M$. And $\sqrt5=\pm\frac{x^2+3x+1}{x+1}$ lies in the field of each root $x$. So each root has the degree $4$ over $\mathbb{Q}$, the polynomial is irreducible, and it factors over $M$.
 
 One more factorisation decides. The group $G\cap V$ is the group of $f$ over the larger field $M$. In the case of eight elements it is all of $V$, and it still carries every root to every other. So $f$ stays irreducible over $M$. In the case of the quarter turns $G\cap V$ has only two elements, and $f$ falls into two factors over $M$.
 
@@ -135,7 +143,7 @@ The size of the group is the degree of the field of all roots. But the picture s
 
 [^draw]: [Is a power of two enough?](/read/dev.fld.reach.quartic-test.two-ladders)
 
-And why does it end with the degree four? One can put questions for five roots too. But there a question with few answers other than "even or odd?" does not exist: [a subgroup of the permutations of five things][^index] that does not contain all even ones has at least the index $5$. So the polynomials of the values are as large as the equation, or larger. For the degree five one needs [a cheaper way][^next].
+And why does it end with the degree four? One can put questions for five roots too. But [a subgroup of the permutations of five things][^index] that does not contain all even ones has at least the index $5$. So if some even permutation changes an expression in five letters, at least five different expressions arise from it. The polynomial with one factor for each of them has at least the degree $5$, even if some of the values are equal. So it is as large as the equation, or larger. For the degree five one needs [a cheaper way][^next].
 
 [^index]: The subgroup that fixes one letter has index $5$. There is also one of index $6$. This is a known theorem, and only quoted here.
 
@@ -179,9 +187,9 @@ So $G$ contains every permutation whose effect on the pairings is one of those o
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Four points have three pairings. So the permutations of four points act on three colours, and four of them keep all colours.
-- The cubic resolvent shows what the group of the quartic does to the colours.
-- No rational root: $12$ or $24$, and the discriminant decides. Three rational roots: the double exchanges.
-- One rational root: $8$ or $4$. The cubic does not decide this, but one more factorisation does.
+- If the four roots are different, the cubic resolvent shows what the group of the quartic does to the colours.
+- Let the quartic be irreducible over $\mathbb{Q}$. If the cubic has no rational root, there are $12$ or $24$ symmetries, and the discriminant decides. If it has three, the group consists of the identity and the three double exchanges.
+- If it has exactly one, there are $8$ or $4$ symmetries. The cubic does not always decide this, but one more factorisation does.
 :::
 
 ## Problems
@@ -223,5 +231,5 @@ If $\alpha$ is a root, which other number is one?
 $$r=(y-2)\bigl(y^2+(2-b)y+a^2-2b\bigr) .$$
 The group is $V$ exactly if $m=1$, that is, if the quadratic factor has rational roots. Its discriminant is $(b-2)^2-4a^2+8b=(b+2)^2-4a^2$.
 
-(c) For $x^4+1$ we get $4$, a square, so the group is $V$. For $x^4+x^3+x^2+x+1$ we get $9-4=5$, so $m=2$ and $M=\mathbb{Q}(\sqrt5)$. The roots are the powers $\zeta,\zeta^2,\zeta^3,\zeta^4$ of a fifth root of $1$. So one root generates all, and the group has $4$ elements. As it is not $V$, it consists of the powers of a cycle of length four.
+(c) Both polynomials are irreducible over $\mathbb{Q}$. For if one puts $x+1$ for $x$, one gets $x^4+4x^3+6x^2+4x+2$ and $x^4+5x^3+10x^2+10x+5$, and Eisenstein's criterion applies with the primes $2$ and $5$. So (b) may be used. For $x^4+1$ we get $4$, a square, so the group is $V$. For $x^4+x^3+x^2+x+1$ we get $9-4=5$, so $m=2$ and $M=\mathbb{Q}(\sqrt5)$. The roots are the powers $\zeta,\zeta^2,\zeta^3,\zeta^4$ of a fifth root of $1$. So one root generates all. It has the degree $4$, so the group has $4$ elements. As it is not $V$, it consists of the powers of a cycle of length four.
 :::

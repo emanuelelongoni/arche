@@ -42,6 +42,6 @@ The other claims of the text are listed in `mathematics.yaml`, all without a cer
 
 ## Neighbours
 
-- The readings use a copier and lamps, the bell beyond a border, dancing guests, a walk with turns, a walk of twenty steps, the rainbow and a guitar string. None of these is told again here. The sum of powers, the friends, the game with 1.5 and 0.6, the light in the shadow, the wake, the openings and the shell occur in no other text of the library (searched on 30 December in the inquiries, readings, pages, treatises and designs).
+- The readings use a copier and lamps, the bell beyond a border, dancing guests, a walk with turns, a walk of twenty steps, the rainbow and a guitar string. None of these stories is told again here. Four single tasks are near to them: `radius` finds a top that moves and keeps its width, as `involutions.who-is-watching` does (linked); `family` stands near a pause of the Airy reading; `flat` with the fourth power and the first half of `parts` occur in the readings on Laplace and on stationary phase. The sum of powers, the friends, the game with 1.5 and 0.6, the light in the shadow, the wake, the openings and the shell occur in no other text of the library (searched on 30 December in the inquiries, readings, pages, treatises and designs).
 - `dev.ana.transform.poisson.almost-ten` has a sum that is 10 up to 135 zeros. It is another case of "less than every power", and it is not repeated here.
 - The assignment `ring-in-the-pond` of this inquiry asks for a film of what "half as fast as the crests" says.

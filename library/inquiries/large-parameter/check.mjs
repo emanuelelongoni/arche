@@ -44,6 +44,7 @@ assert(top(P, 62) < 0.0106 && top(P, 62) > 0.0099), close(top(M, 62), 0.984, 1e-
 { const g = (x) => (1 + x / 2) * (1 - 0.4 * x); close(g(0.25), 1.0125), assert(range(101).every((i) => g(i / 100) <= g(0.25)) && g(0.5) <= 1 && g(0.51) < 1), close(sqrt(1.0125), 1.006, 1e-3); }
 close((sqrt(1.5) + sqrt(0.6)) / 2, 0.99967, 1e-5), close(((sqrt(1.5) + sqrt(0.6)) / 2) ** 1000, 0.72, 1e-3), close(sqrt(1.5) / (sqrt(1.5) + sqrt(0.6)), 0.6126, 1e-4);
 for (const n of [10, 100, 1000]) for (const s of [0, 1, 37, 50, 62, 71, 99, 100]) words(X.moneyWords(n, Math.round((n * s) / 100)));
+assert(!/100\.00/.test([X.moneyWords(100, 30), X.lastWords(1000, 5000, 10)].join()));
 
 // light in the shadow
 for (const d of [0, 0.7, 1, 2.3, 9]) close(X.far(X.chain(d)), 1, 0.03), words(X.spotWords(d));
@@ -69,8 +70,8 @@ for (const V of [0.5, 1, 4]) for (const b of [0, 0.1, X.EDGE, 0.5, 2.5]) words(X
 close(1000 ** -0.5, 0.03, 0.01), close(1000 ** (-1 / 3), 0.1), close(1000 ** (1 / 6), 3, 0.06);
 
 // the planet
-for (const [k, o] of Object.entries(X.openings)) { const all = area(o.f, -1, 1); for (const l of [1, 7.3, 40]) close(o.F(l), area((x) => o.f(x) * cos(l * x), -1, 1) / all, 1e-6); for (const l of [5, 60, 350, 700]) words(X.planetWords(k, l)); }
-assert.equal(X.from("clear"), null), assert.equal(X.from("bell"), 27), assert(X.from("smooth") > 90 && X.from("smooth") < 100 && X.from("square") > 100 && X.from("square") < 120 && X.from("corner") > 600), close(X.openings.bell.f(1), 4e-6, 1e-6), close((1 / 1e5) ** 2, 1e-10, 1e-20);
+for (const [k, o] of Object.entries(X.openings)) { const all = area(o.f, -1, 1); for (const l of [1, 7.3, 40]) close(o.F(l), area((x) => o.f(x) * cos(l * x), -1, 1) / all, 1e-6); for (const l of [5, 60, 350, 700]) words(X.planetWords(k, l)); for (let l = 5; l < 700; l += 0.37) assert(o.F(l) ** 2 <= X.light(k)[Math.floor(l)] * 1.01 + 1e-20, `${k} ${l}`); }
+assert.equal(X.from("clear"), null), assert.equal(X.from("bell"), 24), assert(X.from("smooth") > 90 && X.from("smooth") < 95 && X.from("square") > 110 && X.from("square") < 114 && X.from("corner") === 632), close(X.openings.bell.f(1), 4e-6, 1e-6), close((1 / 1e5) ** 2, 1e-10, 1e-20);
 for (const l of [50, 100, 200]) assert(abs(X.openings.smooth.F(l)) < 3 * exp(-sqrt(l)));
 
 // nobody at the top

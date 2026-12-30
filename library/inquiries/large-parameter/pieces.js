@@ -7,6 +7,34 @@ const says = (node, words) => (node.innerHTML = inline(words));
 const quiet = (words) => el(`<p class="quiet">${inline(words)}</p>`);
 const path = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 
+/** The plane with its regions, and the chain. With `cover` each second ring is black, without it there is a disc. */
+const plane = (box, cover) => {
+    const svg = picture(box, "0 0 760 400", "The regions of the plane, and the chain of arrows"), words = line(), R = 27;
+    let disc = 0, open = cover ? 1 : 0;
+    const draw = () => {
+      svg.replaceChildren();
+      const last = 2 * open - 1, plate = S("g", {}, svg);
+      for (let u = 24; u >= 1; u--) {
+        const free = open ? u <= last && u % 2 : u > disc;
+        S("circle", { cx: 170, cy: 195, r: (R * 1.2 * Math.sqrt(u)).toFixed(1), class: `spot__ring${free ? "" : " spot__ring--dark"}${u % 2 ? "" : " spot__ring--even"}` }, plate);
+      }
+      if (!open && disc % 1) {
+        S("circle", { cx: 170, cy: 195, r: (R * 1.2 * Math.sqrt(disc)).toFixed(1), class: "spot__ring spot__ring--dark" }, plate);
+      }
+      const pts = open ? X.chain(0, { covered: true, to: last, fade: 0 }) : X.chain(disc), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      const box4 = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = Math.min(75, 320 / (box4[1] - box4[0] || 1), 320 / (box4[3] - box4[2] || 1)), at = ([a, b]) => [555 + k * (a - (box4[0] + box4[1]) / 2), 195 - k * (b - (box4[2] + box4[3]) / 2)];
+      S("path", { d: path(pts.map(at)), class: "spot__chain" }, svg);
+      const [a, b] = [at(pts[0]), at(pts.at(-1))];
+      S("path", { d: path([a, b]), class: "spot__sum" }, svg), S("circle", { cx: a[0], cy: a[1], r: 6, class: "spot__from" }, svg), S("circle", { cx: b[0], cy: b[1], r: 6, class: "spot__to" }, svg);
+      text(svg, [170, 390], "spot__num", "what is free"), text(svg, [555, 390], "spot__num", "the chain");
+      says(words, open ? X.ringWords(open) : X.spotWords(disc));
+    };
+    if (cover) box.append(words, quiet("How many regions are left open:"), buttons([1, 2, 3, 6, 10].map((k) => [`$${k}$`, () => ((open = k), draw())])));
+    else box.append(words, slider("The disc, in half turns:", 0, 12, 0.1, 0, (v) => ((disc = v), draw())));
+    box.append(el('<p class="quiet"><span class="spot__key"></span>from the beginning to the end of the chain</p>'));
+    draw();
+};
+
 export const pieces = {
   last(box) {
     const svg = picture(box, "0 0 760 300", "The last terms of the sum, each compared with the last one"), words = line(), SHOWN = 24;
@@ -74,29 +102,11 @@ export const pieces = {
   },
 
   spot(box) {
-    const svg = picture(box, "0 0 760 400", "The regions of the plane, and the chain of arrows"), words = line(), R = 27;
-    let disc = 0, open = 0;
-    const draw = () => {
-      svg.replaceChildren();
-      const last = 2 * open - 1, plate = S("g", {}, svg);
-      for (let u = 24; u >= 1; u--) {
-        const free = open ? u <= last && u % 2 : u > disc;
-        S("circle", { cx: 170, cy: 195, r: (R * 1.2 * Math.sqrt(u)).toFixed(1), class: `spot__ring${free ? "" : " spot__ring--dark"}${u % 2 ? "" : " spot__ring--even"}` }, plate);
-      }
-      if (!open && disc % 1) {
-        S("circle", { cx: 170, cy: 195, r: (R * 1.2 * Math.sqrt(disc)).toFixed(1), class: "spot__ring spot__ring--dark" }, plate);
-      }
-      const pts = open ? X.chain(0, { covered: true, to: last, fade: 0 }) : X.chain(disc), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-      const box4 = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = Math.min(75, 320 / (box4[1] - box4[0] || 1), 320 / (box4[3] - box4[2] || 1)), at = ([a, b]) => [555 + k * (a - (box4[0] + box4[1]) / 2), 195 - k * (b - (box4[2] + box4[3]) / 2)];
-      S("path", { d: path(pts.map(at)), class: "spot__chain" }, svg);
-      const [a, b] = [at(pts[0]), at(pts.at(-1))];
-      S("path", { d: path([a, b]), class: "spot__sum" }, svg), S("circle", { cx: a[0], cy: a[1], r: 6, class: "spot__from" }, svg), S("circle", { cx: b[0], cy: b[1], r: 6, class: "spot__to" }, svg);
-      text(svg, [170, 390], "spot__num", "what is free"), text(svg, [555, 390], "spot__num", "the chain");
-      says(words, open ? X.ringWords(open) : X.spotWords(disc));
-    };
-    const disk = slider("The disc, in half turns:", 0, 12, 0.1, 0, (v) => ((disc = v), (open = 0), draw()));
-    box.append(words, disk, quiet("Or cover each second ring, and leave so many regions open:"), buttons([1, 2, 3, 6, 10].map((k) => [`$${k}$`, () => ((open = k), draw())])), el('<p class="quiet"><span class="spot__key"></span>from the beginning to the end of the chain</p>'));
-    draw();
+    plane(box, false);
+  },
+
+  rings(box) {
+    plane(box, true);
   },
 
   duck(box) {
@@ -136,8 +146,8 @@ export const pieces = {
       S("path", { d: `M${x(at)} ${y(X.PLANET)}V318`, class: "planet__stem" }, svg);
       S("circle", { cx: x(at), cy: y(X.PLANET), r: 9, class: `planet__dot${X.light(kind)[at] < X.PLANET ? " planet__dot--seen" : ""}` }, svg);
       const f = Array.from({ length: 81 }, (_, i) => -1 + i / 40), g = S("g", {}, svg);
-      S("path", { d: `M600 112${path(f.map((t) => [660 + 60 * t, 112 - 34 * X.openings[kind].f(t)])).replace("M", "L")}L720 112${path([...f].reverse().map((t) => [660 + 60 * t, 112 + 34 * X.openings[kind].f(t)])).replace("M", "L")}Z`, class: "planet__hole" }, g);
-      text(svg, [660, 66], "planet__num", "the hole");
+      S("path", { d: `M600 66${path(f.map((t) => [660 + 60 * t, 66 - 26 * X.openings[kind].f(t)])).replace("M", "L")}L720 66${path([...f].reverse().map((t) => [660 + 60 * t, 66 + 26 * X.openings[kind].f(t)])).replace("M", "L")}Z`, class: "planet__hole" }, g);
+      text(svg, [660, 30], "planet__num", "the hole");
       says(words, X.planetWords(kind, at));
     };
     box.append(words, slider("The place of the planet, $\\lambda$:", 5, X.TOP, 1, 200, (v) => ((at = v), draw())), quiet("The opening, $f(x)$:"), choice(Object.entries(X.openings).map(([k, o]) => [k, o.name]), "clear", (v) => ((kind = v), draw())));

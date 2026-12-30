@@ -120,7 +120,7 @@ export const pieces = {
       }));
       if (!last) return say(says, `$y' = ay$ with $a = ${e.name}$. Press a prime. The steps begin with 1.`), steps.replaceChildren(el("<p><b>0</b><span>1</span></p>"));
       const c = X.chain(e, last), h = X.trim(e.under.map((k) => X.mod(k, last))), base = h.length === 1 ? "" : X.written(h);
-      say(says, `Modulo ${last}, after ${last} steps: ${X.solvable(e, last) ? "0. So there is a solution." : "not 0. So there is only the solution 0."}`);
+      say(says, `Modulo ${last}, after ${last} steps: ${X.solvable(e, last) ? "0. So there is a solution other than 0." : "not 0. So there is only the solution 0."}`);
       const show = c.length > 8 ? [0, 1, 2, 3, c.length - 2, c.length - 1] : range(c.length);
       steps.replaceChildren(...show.map((k) => { const t = X.written(c[k]), long = c[k].filter((x) => x).length > 5; return el(`<p><b>${k}</b><span>${inline(long ? `a fraction whose numerator has the degree ${c[k].length - 1}` : `$${base && k && c[k].length ? `\\frac{${t}}{${k > 1 && base !== "x" ? `(${base})` : base}${k > 1 ? `^{${k}}` : ""}}` : t}$`)}</span></p>`); }));
     };

@@ -103,7 +103,7 @@ This was your guess about more notes. Which of the two sentences did you have in
 
 ## A loop that is deformed
 
-Now bend the whole voyage a little, and then a little more. For each $t$ from $0$ to $1$ let there be a round trip, with the direction $H(s, t)$ at the time $s$, and let $H$ be continuous on the whole square. We call this [a *homotopy*][^free] from the first round trip to the last. Can the number of turns change on the way?
+Now [bend the whole voyage a little](/read/dev.top.mapping.never-opposite.cord-over-a-pond), and then a little more. For each $t$ from $0$ to $1$ let there be a round trip, with the direction $H(s, t)$ at the time $s$, and let $H$ be continuous on the whole square. We call this [a *homotopy*][^free] from the first round trip to the last. Can the number of turns change on the way?
 
 [^free]: The beginning of the round trip may move during the deformation. Only at each single $t$ the beginning and the end must agree.
 

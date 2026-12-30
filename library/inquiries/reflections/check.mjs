@@ -23,6 +23,18 @@ for (let c = 0; c < 1500; c++) {
   if (s === 1) assert.equal(p.end.indexOf(1), ((sum(x.map((a, i) => i * a)) % m) + m) % m);
 }
 assert.equal(same(X.ring(5), [-1, 2, -1, 2, -1]).pressed.length, 7), assert.equal(same(X.ring(5), [3, -4, 2, 1, -1]).end.indexOf(1), 4);
+// the pictures of the heights: a press moves only the heights that it exchanges
+for (const kind of ["row", "ring"]) for (let c = 0; c < 400; c++) {
+  const m = 5, x = Array.from({ length: m }, () => rnd(9) - 5), v = any(X.bad(x).concat(X.bad(x).length ? [] : [0])), all = (x, b) => (kind === "row" ? X.heights(x).map((h) => h + b) : [0, 1, 2].flatMap((r) => X.heights(x).slice(0, m).map((h) => h + b + r * sum(x)))), was = all(x, 0), now = all(X.press(X[kind](m), x, v), X.lift(kind, m, v, x[v]));
+  const want = [...was];
+  for (let i = v; i + 1 < was.length; i += m) [want[i], want[i + 1]] = [want[i + 1], want[i]];
+  if (kind === "ring" && v === m - 1) want[0] = was[0] - x[v], want[want.length - 1] = was.at(-1) + x[v];
+  assert.deepEqual(now.map((a) => a + 0), want.map((a) => a + 0));
+}
+// two numbers in the plane, and the drawing of the six
+for (const [name, [x, y]] of X.orders) { const h = { a: 0, b: x, c: x + y }; assert.equal(["a", "b", "c"].sort((p, q) => h[p] - h[q]).join(" < "), name); }
+for (const k of X.six) { k.P.forEach(([, , w], v) => assert.equal(2 * w, sum(X.beside(k, v)))); }
+assert.equal(X.planeSay([-1, -1]), "The heights are 0, −1, −2. 3 walls separate the point from home.");
 // the park
 const list = X.rooms(X.walls, [[0, 0], [640, 0], [640, 440], [0, 440]]);
 assert.equal(new Set(list.map((r) => r.sign)).size, list.length);

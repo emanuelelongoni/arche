@@ -36,15 +36,15 @@ const stairs = (svg, h, [x0, x1, top, low], marks) => {
 
 export const pieces = {
   row(box) {
-    const svg = picture(box, "0 0 640 300", "Four numbers in a row, and the heights of the walk below them"), says = line(), rows = { a: [3, -4, 1, -2], b: [-1, -1, -1], c: [2, -3, -1, 4, -5] };
+    const svg = picture(box, "0 0 640 300", "Four numbers in a row, and the heights of the walk below them"), says = line(), rows = { a: [2, -3, 1, -1], b: [-1, -1, -1], c: [2, -3, -1, 4, -5] };
     let k = "a", x = rows.a, count = 0, base = 0, show = false;
     const draw = keep(box, svg, () => {
       svg.replaceChildren();
       const at = (i) => [320 + (i - (x.length - 1) / 2) * 100, 46];
       x.forEach((_, i) => i && seg(svg, at(i - 1), at(i), "link"));
-      x.forEach((a, i) => place(svg, at(i), a, i, () => ((base += i === 0 ? a : 0), (x = X.press(X.row(x.length), x, i)), count++, draw())));
+      x.forEach((a, i) => place(svg, at(i), a, i, () => ((base += X.lift("row", x.length, i, a)), (x = X.press(X.row(x.length), x, i)), count++, draw())));
       if (show) stairs(svg, X.heights(x).map((v) => v + base), [60, 580, 132, 282]);
-      else text(svg, [320, 210], "small small--quiet", "The heights are hidden.");
+      else text(svg, [320, 210], "small small--quiet", "Here a second picture can be shown.");
       says.textContent = X.rowSay(x, count);
     });
     const again = () => ((x = rows[k]), (count = 0), (base = 0), draw());
@@ -60,7 +60,7 @@ export const pieces = {
       const at = (i) => { const t = (i / 5) * 2 * Math.PI - Math.PI / 2; return [320 + 118 * Math.cos(t), 152 + 110 * Math.sin(t)]; };
       x.forEach((_, i) => seg(svg, at(i), at((i + 1) % 5), "link"));
       const h = X.heights(x), S5 = h[5], all = [0, 1, 2].flatMap((r) => h.slice(0, 5).map((v) => v + r * S5 + base));
-      x.forEach((a, i) => place(svg, at(i), a, i, () => ((base += i === 0 ? a : 0), (x = X.press(X.ring(5), x, i)), count++, draw())));
+      x.forEach((a, i) => place(svg, at(i), a, i, () => ((base += X.lift("ring", 5, i, a)), (x = X.press(X.ring(5), x, i)), count++, draw())));
       stairs(svg, all, [20, 620, 344, 500], (i) => i % 5 === 0 && i > 0);
       says.textContent = X.ringSay(x, count);
     });
@@ -96,6 +96,38 @@ export const pieces = {
     again();
   },
 
+  plane(box) {
+    const svg = picture(box, "0 0 640 430", "A plane with three walls through one point. The point stands for a row of two numbers"), says = line(), u = 34, c = [320, 215], px = ([x, y]) => [c[0] + (u * (y - x)) / Math.sqrt(3), c[1] - u * (x + y)];
+    let t = [-1, -1];
+    for (const d of [[9, 0], [0, 9], [9, -9]]) seg(svg, px(d), px(d.map((v) => -v)), "wall");
+    X.orders.forEach(([name, d]) => { const s = 4.6 / Math.max(Math.abs(d[0]), Math.abs(d[1]), Math.abs(d[0] + d[1]) / 1); text(svg, px(d.map((v) => v * s * (d[0] === d[1] ? 0.95 : 1))), "small", name); });
+    text(svg, [320, 24], "small small--tag", "home");
+    text(svg, [566, 60], "small small--quiet", "x and y");
+    text(svg, [470, 24], "small small--quiet", "x = 0"), text(svg, [170, 24], "small small--quiet", "y = 0"), text(svg, [584, 206], "small small--quiet", "x + y = 0");
+    const nums = S("g", {}, svg), here = (q) => t.every((v, i) => v === q[i]);
+    const g = grip(svg, { label: () => `The point ${t.map(n).join(", ")}`, cls: "point", step: 34, at: () => px(t), to: ([X0, Y0]) => { const s = (c[1] - Y0) / u, d = ((X0 - c[0]) * Math.sqrt(3)) / u, q = [Math.round((s - d) / 2), Math.round((s + d) / 2)]; const [a, b] = px(q); if (!here(q) && a > 30 && a < 610 && b > 30 && b < 405) (t = q), draw(); } });
+    const draw = keep(box, svg, () => {
+      nums.replaceChildren(), seg(nums, [530, 100], [602, 100], "link");
+      t.forEach((a, i) => place(nums, [530 + 72 * i, 100], a, i, () => ((t = X.press(X.row(2), t, i)), draw())));
+      g.draw(), (says.textContent = X.planeSay(t));
+    });
+    box.append(side(says, buttons([["Begin with −1, −1", () => ((t = [-1, -1]), draw())]])));
+    draw();
+  },
+
+  six(box) {
+    const svg = picture(box, "0 0 640 470", "Six pictures with a weight at each place"), says = line();
+    X.six.forEach((k, i) => {
+      const g = S("g", { transform: `translate(${(i % 2) * 320} ${6 + Math.floor(i / 2) * 156})` }, svg);
+      k.L.forEach(([a, b]) => seg(g, k.P[a], k.P[b], "link link--thin"));
+      if (k.dots) { const [a, b, y] = k.dots; seg(g, [a + 24, y], [b - 22, y], "link link--dots"); }
+      k.P.forEach(([x, y, w], v) => { const q = S("g", { class: "weight" }, g); S("circle", { cx: x, cy: y, r: 17 }, q), text(q, [x, y + 7], "small", w), press(q, `Weight ${w} in the picture: ${k.name}`, () => (svg.querySelector(".weight--on")?.classList.remove("weight--on"), q.classList.add("weight--on"), (says.textContent = X.weightSay(k, v)))); });
+      text(g, [160, 142], "small small--quiet", k.name);
+    });
+    says.textContent = "Press a weight to compare it with those beside it.";
+    box.append(side(says));
+  },
+
   fold(box) {
     const H = 92, L = (2 * H) / Math.sqrt(3), at = [[320, 240 - (2 * H) / 3], [320 + L / 2, 240 + H / 3], [320 - L / 2, 240 + H / 3]];
     const svg = picture(box, "0 0 640 480", "A plane of triangles between three families of mirrors, with home in the middle"), says = line();
@@ -114,7 +146,7 @@ export const pieces = {
       g.draw();
       [...three.children].forEach((b, i) => b.setAttribute("aria-disabled", !(t[i] < -1e-9)));
       says.textContent = X.foldSay(t, count);
-      nums.textContent = `Distances from the three walls of home, if home has the height 1: ${t.map((v) => n((Math.round(v * 100) / 100 || 0).toFixed(2))).join(", ")}.`;
+      nums.textContent = `Distances from the three walls of home, if home has the height 1, and with a minus behind the wall: ${t.map((v) => n((Math.round(v * 100) / 100 || 0).toFixed(2))).join(", ")}.`;
     };
     box.append(side(says, three, nums, buttons([["Another point", () => ((s = (s + 1) % 3), (t = starts[s]), (count = 0), (way = [t]), draw())]])));
     draw();

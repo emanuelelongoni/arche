@@ -77,7 +77,8 @@ It is monic in $z$ of degree $3$. So $z$ is integral over $K[u]$, and then so ar
 
 3. One, namely $u=x-y$. From $z=0$, $z=1-u$ and $z=1+u$ one gets three lines: the points $(u,0,0)$, the points $(1,\,1-u,\,1-u)$ and the points $(-1,\,-1-u,\,1+u)$. Over each $u$ lies one point of each line. For $x$ itself this would be wrong: over $x=1$ lies a whole line.
 :::
- In general [integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
+
+In general one goes on in the same way with fewer generators. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
 
 :::atom ring.comm.normalisation | Noether's normalisation lemma
 Let $K$ be a field, and let the commutative ring $A\ne0$ contain $K$ and be generated over $K$ by $x_1,\dots,x_n$. Then there are $d\le n$ and elements $y_1,\dots,y_d\in A$ that satisfy no polynomial equation with coefficients in $K$ except the trivial one, such that $A$ is integral over $K[y_1,\dots,y_d]$.

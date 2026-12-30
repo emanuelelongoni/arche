@@ -121,7 +121,7 @@ Let $f$ be a monic polynomial with coefficients in $A$ and $f(b)=0$. Then $p$ di
 The coefficients of $p$ are, up to signs, sums of products of its roots. So they are integral over $A$. And they lie in $k$. So they lie in $A$.
 :::
 
-This is a fast test, and not only for numbers. Let $A=K[x]$ and $b=\frac{1+\sqrt x}x$, with $1+1\ne0$ in $K$. The other root is $\frac{1-\sqrt x}x$. So the irreducible polynomial has the middle coefficient $-\frac2x$, and this is not in $K[x]$. So $b$ is not integral, and no other equation has to be tried.
+This is a fast test, and not only for numbers. Let $A=K[x]$. This ring has unique factorisation, so it is [integrally closed](/atom/ring.comm.ufd-closed). Let $b=\frac{1+\sqrt x}x$, with $1+1\ne0$ in $K$. The other root is $\frac{1-\sqrt x}x$. So the irreducible polynomial has the middle coefficient $-\frac2x$, and this is not in $K[x]$. So $b$ is not integral, and no other equation has to be tried.
 
 :::pause
 The ring $A=K[s^2,s^3]$ is not integrally closed. What is the polynomial $p$ of $s$ over the field of fractions? Does the test work here?

@@ -87,7 +87,7 @@ For two unknowns there is no such algorithm with division: $X$ and $Y$ have the 
 
 How should one prove the theorem for many unknowns? Let us turn it round. *If there is no reason, we make a solution.*
 
-Let $J$ be the set of all combinations $g_1f_1+\dots+g_mf_m$. It is an ideal, and we assume that $1\notin J$. We claim that $J$ lies in a maximal ideal $\mathfrak m$. The ring of polynomials in $n$ unknowns [is Noetherian](/read/dev.ring.noether.hilbert.the-lowest-first), and in such a ring [every family of ideals has a member that lies in no other one](/read/dev.ring.noether.finish.what-is-missing). Take the ideals that contain $J$ and not $1$.
+Let $J$ be the set of all combinations $g_1f_1+\dots+g_mf_m$. It is an ideal, and we assume that $1\notin J$. We claim that $J$ lies in a maximal ideal $\mathfrak m$. The ring of polynomials in $n$ unknowns [is Noetherian](/read/dev.ring.noether.hilbert.the-lowest-first), and in such a ring [every family of ideals that is not empty has a member that lies in no other one](/read/dev.ring.noether.finish.what-is-missing). Take the ideals that contain $J$ and not $1$. One of them is $J$ itself.
 
 :::write make proof | A solution out of nothing
 Let $L=K[X_1,\dots,X_n]/\mathfrak m$. Show that $L$ is a field that contains $K$, and find a common zero of $f_1,\dots,f_m$ in $L^n$.

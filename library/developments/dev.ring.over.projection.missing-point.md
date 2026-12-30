@@ -82,7 +82,7 @@ Let $A\subseteq B$ be commutative rings with the same $1$. For $b\in B$ the foll
 
 For example let $b^2=x$. Then $1$ and $b$ are enough, for $b^3=xb$, $b^4=x^2$ and so on. In general the monic equation replaces $b^n$ by lower powers. That is why the first line implies the second one. The way back from the third line is [a small trick with a determinant](/atom/ring.comm.integral).
 
-$B$ is called *integral over* $A$ if all its elements are. It is enough to know this for generators. If $b$ and $c$ satisfy monic equations of the degrees $n$ and $m$, then all polynomials in $b$ and $c$ are combinations of the $nm$ products $b^ic^j$ with $i<n$ and $j<m$. So by the third line [sums and products of integral elements are integral](/read/dev.nt.whole.powers.which-numbers-are-whole).
+$B$ is called *integral over* $A$ if all its elements are. It is enough to know this for generators. If $b$ and $c$ satisfy monic equations of the degrees $n$ and $m$, then all polynomials in $b$ and $c$ are combinations of the $nm$ products $b^ic^j$ with $i<n$ and $j<m$. This also shows: if finitely many integral elements generate $B$ as a ring over $A$, then all of $B$ consists of the combinations of finitely many elements. And by the third line [sums and products of integral elements are integral](/read/dev.nt.whole.powers.which-numbers-are-whole).
 
 For a curve let $K$ be a field, for example $\mathbb C$, and $A=K[x]$. Let $B$ be the ring of the polynomials in $x$ and $y$, where two of them count as equal if their difference is a multiple of $f$. We assume that $x$ alone satisfies no equation in $B$. Then $A\subseteq B$. For the hyperbola $B=K[x,\frac1x]$, and $\frac1x$ is not integral over $K[x]$: multiply a monic equation for $\frac1x$ by $x^n$ and put $x=0$. This gives $1=0$.
 
@@ -118,7 +118,7 @@ Let $A\subseteq B$ be commutative rings with the same $1\ne0$, let $B$ consist o
 [A maximal ideal is the algebraic form of a point](/read/dev.ring.points.functions.a-space-from-its-ring): it consists of all functions that are $0$ there. The condition $A\subseteq B$ says that no equation for $x$ alone follows. And with monic equations for $y$ and $z$ there is a finite list. If $y^2$ and $z^2$ can be replaced, the products $1,y,z,yz$ are enough.
 
 :::write above proof | A missing point would give 1 = 0
-Let $B$ consist of the combinations $a_1b_1+a_2b_2$ with $a_i\in A$. Suppose that no maximal ideal of $B$ contains $\mathfrak m$. Then the ideal that $\mathfrak m$ generates in $B$ is all of $B$. Find a contradiction.
+Let $B$ consist of the combinations $a_1b_1+a_2b_2$ with $a_i\in A$. Suppose that the ideal that $\mathfrak m$ generates in $B$ is all of $B$. Find a contradiction.
 +++ hint
 Then $b_1$ and $b_2$ are combinations of $b_1$ and $b_2$ with coefficients in $\mathfrak m$. Write this as a matrix equation.
 +++
@@ -129,7 +129,7 @@ Multiply from the left by the matrix with the rows $(1-m_{22},\,m_{12})$ and $(m
 But multiplied out, $d=1-m$ with an $m\in\mathfrak m$. So $1=m\in\mathfrak m$, and this is wrong for a maximal ideal.
 :::
 
-With $n$ generators nothing changes except the size of the matrix. So there is always a maximal ideal $\mathfrak n$ of $B$ that contains $\mathfrak m$. Then $\mathfrak n\cap A$ contains $\mathfrak m$ and not $1$. As $\mathfrak m$ is maximal, $\mathfrak n\cap A=\mathfrak m$.
+With $n$ generators nothing changes except the size of the matrix. So the ideal that $\mathfrak m$ generates in $B$ is never all of $B$. Modulo this ideal $B$ has finite dimension over $A/\mathfrak m$. So among the proper ideals that contain it there is a largest one, by dimension. It is a maximal ideal $\mathfrak n$ of $B$ that contains $\mathfrak m$. Then $\mathfrak n\cap A$ contains $\mathfrak m$ and not $1$. As $\mathfrak m$ is maximal, $\mathfrak n\cap A=\mathfrak m$.
 
 :::write count proof | Not more than n
 Let $\mathfrak n_1,\dots,\mathfrak n_r$ be different maximal ideals of $B$ above $\mathfrak m$, and let $B$ consist of the combinations of $n$ elements. Show that $r\le n$.

@@ -52,7 +52,7 @@ So the number of classes is [the index](/read/dev.grp.cosets.lagrange.equal-cose
 :::write how-many proof | Four, three, two, one
 Let $A$ be the turn by the angle $t$. Calculate $\det(1 - A)$. What do you get for a half, a third, a quarter and a sixth of a full turn?
 +++
-$$\det\begin{pmatrix} 1 - \cos t & \sin t \\ -\sin t & 1 - \cos t \end{pmatrix} = (1 - \cos t)^2 + \sin^2 t = 2 - 2\cos t .$$
+$$\begin{aligned} \det\begin{pmatrix} 1 - \cos t & \sin t \\ -\sin t & 1 - \cos t \end{pmatrix} &= (1 - \cos t)^2 + \sin^2 t \\ &= 2 - 2\cos t . \end{aligned}$$
 This is $4$ for $180°$, $3$ for $120°$, $2$ for $90°$ and $1$ for $60°$.
 :::
 

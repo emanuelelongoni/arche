@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Put a cube inside a glass ball, both with the same centre. Now turn the cube so that it covers its old place, and stick a pin into the ball wherever a point of the ball has not moved. Do this for every such turn.
+Put a cube inside a glass ball, both with the same centre. Now turn the cube so that it covers its old place, and stick a pin into the ball wherever a point of its surface has not moved. Do this for every such turn.
 
 [In the end there are $26$ pins][^pins]: six over the middles of the faces, eight over the corners, twelve over the middles of the edges. The cube has $24$ rotations. The pins are two more.
 
@@ -24,7 +24,7 @@ Is this an accident? Try a pyramid over a square. And guess the number of pins f
 
 ## Two pins for every rotation
 
-A rotation of space other than the identity [has an axis][^axis], and it leaves no other line through the centre in its place point by point. So it leaves exactly two points of the ball alone, one opposite the other. We call them its *poles*.
+A rotation of space other than the identity [has an axis][^axis], and it leaves no other line through the centre in its place point by point. So it leaves exactly two points of the surface of the ball alone, one opposite the other. We call them its *poles*.
 
 [^axis]: That every rotation has an axis needs a proof, also for the product of two rotations. See [What does an orthogonal map look like?](/read/dev.lin.spectral.orthogonal.two-turns)
 
@@ -145,7 +145,9 @@ Every finite group of rotations about a point is one of these:
 If two finite groups of rotations are isomorphic, some rotation of space carries one to the other.
 :::
 
-The last sentence is remarkable. *Whoever knows only the multiplication table of such a group knows how it sits in space.* For the table tells the number of elements and the highest order of an element, and no two groups in the list agree in both numbers.
+The groups in (a) are the *cyclic* ones, and those in (b) are called *dihedral*. All of them are subgroups of the group $SO(3)$ of all rotations about a point.
+
+The last sentence of the theorem is remarkable. *Whoever knows only the multiplication table of such a group knows how it sits in space.* For the table tells the number of elements and the highest order of an element, and no two groups in the list agree in both numbers.
 
 For [the five regular solids](/read/dev.geo.motions.solids.three-pentagons) there are only three groups, because a cube and the octahedron with corners at the middles of its faces have the same rotations. The same is true for the dodecahedron and the icosahedron.
 
@@ -162,9 +164,11 @@ There are two more pins than rotations exactly if there are three kinds of pins.
 ## What to take with you
 
 - Every rotation other than the identity has two poles. If one counts the pairs of a rotation and a pole in two ways, one gets an equation.
-- The equation is $\sum\bigl(1 - \frac1{n_i}\bigr) = 2 - \frac2N$. It leaves two or three kinds of poles, and hardly any orders.
+- The equation is $\sum\bigl(1 - \frac1{n_i}\bigr) = 2 - \frac2N$. It leaves two or three kinds of poles, and few combinations of stabilisers: two families and three single cases.
 - The count gives numbers. That the numbers decide the group is a second step, and here it was quoted.
 - The number $N$ alone does not tell the group.
+
+On squared paper that goes on for ever there are infinitely many centres, and still one can count [their kinds](/read/dev.grp.centres.count.three-kinds) with a sum of the same form.
 
 ## Problems
 

@@ -46,7 +46,7 @@ A maximal subgroup has four elements and is a copy of $C_2 \times C_2$, with $3$
 Why seven? Write the elements as triples $(x_1, x_2, x_3)$ of numbers modulo $2$. A subgroup with index two is the set of solutions of *one linear equation*, such as $x_1 + x_3 = 0$. The equation is given by three coefficients that are not all zero, and so there are $2^3 - 1 = 7$.
 
 For ten factors there are $2^{10} - 1$ first steps, then $2^9 - 1$, and so on:
-$$1023 \cdot 511 \cdot 255 \cdot 127 \cdot 63 \cdot 31 \cdot 15 \cdot 7 \cdot 3 \cdot 1 = 10\,414\,855\,105\,976\,475 .$$
+$$\begin{aligned} &1023 \cdot 511 \cdot 255 \cdot 127 \cdot 63 \cdot 31 \cdot 15 \cdot 7 \cdot 3 \cdot 1 \\ &\qquad = 10\,414\,855\,105\,976\,475 . \end{aligned}$$
 
 ::drills first-step
 
@@ -115,7 +115,7 @@ Three ways for two factors, twenty-one for three, twelve for the cyclic group wi
 
 :::note
 *If $p$ were $1$.* For a cyclic group whose number of elements is a product of $n$ different primes there are $n!$ ways. For $C_p^n$ there are
-$$1 \cdot (1 + p) \cdot (1 + p + p^2) \cdots (1 + p + \dots + p^{n-1})$$
+$$1\,(1 + p)(1 + p + p^2) \cdots (1 + \dots + p^{n-1})$$
 ways. If one writes $1$ in place of $p$, this is $1 \cdot 2 \cdot 3 \cdots n = n!$ again. There is no field with one element, so for the time being this is only a likeness. But it is a likeness that returns so often that one should remember it.
 :::
 

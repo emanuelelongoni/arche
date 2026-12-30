@@ -111,7 +111,7 @@ Let $n \ge 5$, and let $x \ne e$ be an even permutation of $n$ points. Then some
 
 We have one cycle of length three. Any other can be reached from it by a renaming, but we have allowed only even renamings. Is there always an even one?
 
-Say that $\sigma$ carries $(a\,b\,c)$ to another circle, and that $\sigma$ is odd. Two points $d$ and $e$ [only look on][^spare]. Exchange them first: $(d\,e)$ does nothing to $(a\,b\,c)$, so $\sigma\,(d\,e)$ carries $(a\,b\,c)$ to the same place as $\sigma$. And it is even.
+Say that $\sigma$ carries $(a\,b\,c)$ to another circle, and that $\sigma$ is odd. Two points $p$ and $q$ [only look on][^spare]. Exchange them first: $(p\,q)$ does nothing to $(a\,b\,c)$, so $\sigma\,(p\,q)$ carries $(a\,b\,c)$ to the same place as $\sigma$. And it is even.
 
 [^spare]: ![spare]
   Whether the two onlookers have changed places makes no difference to the circle. But it changes odd into even.
@@ -165,7 +165,7 @@ Every use of the number $5$ should worry us. Would four points not be enough? Go
 :::pause
 Which is the first step that asks for a point that is not there?
 +++
-The first commutator is still there: $w \ne e$ needs only four points. And $w$ is again a double exchange. To make a circle of three of it, we took a fifth point $f$ into the renaming. This is the step that fails. The onlookers $d$ and $e$ are missing too, but we do not even come so far.
+The first commutator is still there: $w \ne e$ needs only four points. And $w$ is again a double exchange. To make a circle of three of it, we took a fifth point $f$ into the renaming. This is the step that fails. The two onlookers are missing too, but we do not even come so far.
 :::
 
 It is not only the proof that fails. Among four points there are three double exchanges, [one for each way to divide the points into two pairs][^pairings]. A renaming carries each of them to one of them. And the product of two different ones is the third. So whoever begins with $(1\,2)(3\,4)$ and has only four points never gets anything but these three and $e$.

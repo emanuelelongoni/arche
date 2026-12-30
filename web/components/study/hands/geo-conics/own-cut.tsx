@@ -36,7 +36,7 @@ export default function OwnCut() {
           <path className="track track--soft" d={side.d([[-30, 30], [0, 0], [30, 30]], false) + side.d([[-30, -30], [0, 0], [30, -30]], false)} />
           <path className="shy" d={side.line([Math.sin(t), Math.cos(t)], FAR)} />
         </Sheet>
-        <Sheet says={`The cut in its own plane: ${WHAT[kind]}`}>
+        <Sheet says={`The cut in its own plane: ${kind === "ellipse" ? "a closed curve" : WHAT[kind]}`}>
           {parts.map((p, i) => (
             <path key={i} className="track" d={flat.d(p, false)} />
           ))}
@@ -45,7 +45,7 @@ export default function OwnCut() {
         </Sheet>
       </div>
       <div className="duo__say" aria-live="polite">
-        <p className="big">The cut is {WHAT[kind]}.</p>
+        <p className="big">{kind === "circle" || kind === "ellipse" ? "The cut is a closed curve." : `The cut is ${WHAT[kind]}.`}</p>
         <p>
           {kind === "circle" || kind === "ellipse"
             ? `It is ${dec(2 * a, 1)} long and ${dec(2 * b, 1)} wide. The balls have the radii ${dec(balls[0] * Math.SQRT1_2, 1)} and ${dec(balls[1] * Math.SQRT1_2, 1)}.`

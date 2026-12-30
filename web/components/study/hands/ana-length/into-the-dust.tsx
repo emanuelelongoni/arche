@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { Choose } from "../kit";
-import { dec } from "../numbers";
-import { DUSTS, left, part } from "./dusts";
+import { DUSTS, left, readout } from "./dusts";
 import "./length.css";
 
 const [L, S, MOST] = [30, 900, 12];
@@ -14,8 +13,7 @@ export default function IntoTheDust() {
   const [way, set] = useState<("L" | "R")[]>([]);
   const dust = DUSTS[i];
   const n = way.length;
-  const [now, cut] = [part(dust, n), dust.cut(n + 1) / dust.stick(n)];
-  const long = dust.stick(n);
+  const say = readout(dust, n);
   return (
     <>
       <p>Go into one of the two sticks that the next cut leaves, again and again. Each stick is drawn as long as the first one.</p>
@@ -32,9 +30,9 @@ export default function IntoTheDust() {
       </p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p>
-          After {n} {n === 1 ? "step" : "steps"}{n > 0 && ` (${way.join(" ")})`} the stick has the length {long < 0.001 ? long.toPrecision(3) : dec(long, 4)}. The next cut takes {dec(cut * 100, cut < 0.01 ? 2 : 1)} per cent of it.
+          After {n} {n === 1 ? "step" : "steps"}{n > 0 && ` (${way.join(" ")})`} the stick has the length {say.stick}. The next cut takes {say.cut}.
         </p>
-        <p className="big">{i === 0 ? `${dec(now * 100, now > 0.99 ? 2 : 1)} per cent of this stick are dust.` : "No part of its length is dust."}</p>
+        <p className="big">{say.dust}</p>
         <p>
           {i === 1
             ? "Here every stick looks like the first one. However deep you go, the cuts take a third each time, and in the end they take the whole length. The points that are never cut out have together the length 0."

@@ -15,10 +15,12 @@ test("half a stick: the price of the cuts, and the way into the dust", async ({ 
   await pull(price, "The number of steps", "ArrowRight", 3);
   await expect(price).toContainText("Together 1.");
   const into = page.locator(".plate", { has: page.getByRole("button", { name: "Into the left stick" }) });
-  await expect(into).toContainText("50.0 per cent of this stick are dust.");
+  await expect(into).toContainText("1/2 of this stick is dust, that is 50.0 per cent.");
   await into.getByRole("button", { name: "Into the left stick" }).click();
   await into.getByRole("button", { name: "Into the right stick" }).click();
-  await expect(into).toContainText("80.0 per cent of this stick are dust.");
+  await expect(into).toContainText("4/5 of this stick is dust, that is 80.0 per cent.");
+  for (let k = 0; k < 5; k++) await into.getByRole("button", { name: "Into the left stick" }).click();
+  await expect(into).toContainText("the stick has the length 129/32768, that is about 0.00394. The next cut takes 1/258 of it, that is about 0.39 per cent.");
   await into.getByRole("button", { name: "always a third" }).click();
   await expect(into).toContainText("No part of its length is dust.");
 });

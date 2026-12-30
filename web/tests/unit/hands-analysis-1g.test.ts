@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DUSTS, left, part } from "../../components/study/hands/ana-length/dusts.ts";
+import { DUSTS, exactly, left, part, readout } from "../../components/study/hands/ana-length/dusts.ts";
 import { averages, hump, more, partial, plainly, powers, signed, two } from "../../components/study/hands/ana-tauberian/values.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -19,6 +19,31 @@ test("the sticks, the cuts and the dust", () => {
     assert.equal(rest + sticks.slice(1).reduce((s, [a], i) => s + a - sticks[i][1], 0), 1);
     for (let i = 1; i < sticks.length; i++) assert.ok(sticks[i][0] > sticks[i - 1][1]);
   }
+});
+
+test("what is written about a stick is exact, or it says about", () => {
+  const value = (t: string) => t.split("/").map(Number).reduce((p, q) => p / q);
+  for (const d of DUSTS)
+    for (let n = 0; n <= 12; n++) {
+      const { stick, cut, dust } = exactly(d, n);
+      near(stick[0] / stick[1], d.stick(n), 1e-15);
+      near(cut[0] / cut[1], d.cut(n + 1) / d.stick(n), 1e-12);
+      near(dust[0] / dust[1], part(d, n), 1e-12);
+      const say = readout(d, n);
+      // The written length times the number of sticks is what the whole stage measures.
+      const stage = d.total ? 0.5 + 2 ** -(n + 1) : (2 / 3) ** n;
+      near(value(say.stick.split(",")[0]) * 2 ** n, stage, 1e-15);
+      for (const [text, exact] of [[say.stick, stick], [say.cut, cut], [say.dust, dust]] as [string, [number, number]][]) {
+        const m = text.match(/that is (about )?([\d.]+)( per cent)?/);
+        if (!m) continue;
+        const v = (exact[0] / exact[1]) * (m[3] ? 100 : 1);
+        const places = m[2].split(".")[1].length;
+        near(Number(m[2]), v, 0.5001 * 10 ** -places);
+        assert.equal(!m[1], Math.abs(Number(m[2]) - v) < 1e-12, text);
+      }
+    }
+  assert.equal(readout(DUSTS[0], 7).stick, "129/32768, that is about 0.00394");
+  assert.equal(readout(DUSTS[1], 1).stick, "1/3, that is about 0.3333");
 });
 
 test("eight digits: one more, read in two ways", () => {

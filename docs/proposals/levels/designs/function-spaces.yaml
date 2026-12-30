@@ -99,6 +99,30 @@ readings:
     note: >-
       Short. Begin with the case of the rational numbers, in five lines. The tents over $\sqrt2$ do no harm yet, for $\sqrt2$ is far from $0$. One would simply choose a smaller neighbourhood of $0$. The wrong turn is that this always helps, and that the last page has only chosen its open sets badly, because it used compact ones, which contain no interval of rational numbers. So take any topology that does it. Then somebody has to name a neighbourhood $U$ of $0$ among the rational numbers, and a neighbourhood $W$ of the function $0$, with $|f(x)|<1$ for all $x\in U$ and $f\in W$. The set $U$ contains all rational numbers of some interval around $0$. Only now choose an irrational number in this interval and put the tents there. They are a film, so in the end they lie in $W$, and they have values above $1$ in $U$. For each single narrow tent a smaller $U$ would help, but $U$ comes first. Then ask what was used, and find that it is a sequence near the point of which no subsequence converges. This gives the general theorem. In the general proof the points $x_n$ move, and the tents stand over them. For the opening they all stand over one missing point, and the reader should compare the two. The reader has met tents that run to a missing end of an interval. New is the order of the choices. The last space of parameters is $1,2,3,\dots$ with one new point $\infty$, and its neighbourhoods of $\infty$ contain almost all $n$. Picture, the rational line with a hole, the interval around $0$ drawn first, and the tents that get narrower over the hole. The problem x.top.mapping.linear closes the page.
 
+  - id: may-one-glue-first
+    exists: dev.top.mapping.glue-and-move.one-nail
+    question: May one glue first and move afterwards?
+    role: spine
+    answer: >-
+      If time is a locally compact Hausdorff space, yes. A film on the old space in which glued points always have the same value is a film on the glued space, because glued points have the same history and the histories depend continuously on the point. If only fractions are moments, it can fail. For locally compact Hausdorff spaces of places and parameters the two ways to freeze a variable give homeomorphic spaces of maps.
+    opening: >-
+      Hang an endless string on one nail, so that all whole numbers of it touch the nail. Its temperature is continuous in place and time together, and at each moment the nail has one temperature. Is the temperature on the loops continuous in place and time together? Each loop allows a span of time around a given moment, and infinitely many spans may shrink to nothing.
+    able:
+      - pass a deformation from a space to a glued space
+      - decide for which times this is allowed
+      - compare two spaces of maps by their continuous families
+    needs:
+      function-spaces/which-topology-do-maps-deserve: The right topology on a set of maps, which lets exactly the films pass.
+      function-spaces/which-spaces-refuse: On functions on the fractions no topology is right.
+      gluing-spaces/how-points-are-glued: Quotient spaces, and maps out of them.
+      compact/when-limit-solvable: The tube lemma, for the direct proof.
+    atoms: [top.mapping.glue-and-move, top.mapping.exponential-homeomorphism]
+    shows:
+      proofs: [top.mapping.glue-and-move.proof, top.mapping.exponential-homeomorphism.proof]
+      refutes: [top.mapping.false-glue-and-move]
+    note: >-
+      Added on 30 December 2026 by Opus 5.6, after the readings of the inquiry were written, since no page proved the exponential law as a homeomorphism or said what it is good for. The wrong turn is to look for one span of time by hand. Turn the film round instead, and use the right topology twice, once in each direction.
+
   - id: when-must-sequence-functions-have
     exists: dev.top.mapping.ascoli.notes-in-a-grid
     question: When must a sequence of functions have a convergent subsequence?

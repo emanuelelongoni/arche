@@ -1,0 +1,16 @@
+id: top.mapping.false-glue-and-move
+kind: refuted-claim
+cluster: top-mapping
+status: draft
+title: May one always glue first?
+gist: A product of a quotient map with the identity can fail to be a quotient map.
+body: Let $q:X\to S$ be a quotient map and $T$ a topological space. Then $q\times\mathrm{id}:X\times T\to S\times T$ is a
+  quotient map.
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+requires:
+- atom: top.mapping.glue-and-move
+  capability: read
+  reason: It holds if $T$ is a locally compact Hausdorff space.

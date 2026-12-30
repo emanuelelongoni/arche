@@ -154,3 +154,22 @@ export const shorter = (from: number, to: number) => {
   return d > Math.PI ? d - TURN : d;
 };
 export const cord = (from: number, to: number) => 2 * Math.abs(Math.sin((to - from) / 2));
+
+/** The string on one nail with fractions as moments: the temperature at n + u, where `away` is the distance of the moment from √2/n. */
+export const warmth = (u: number, away: number) => ((1 - 2 * Math.abs(u)) * Math.abs(u)) / (Math.abs(u) + away);
+
+/** The widths that a reader may name on the loops 1, 2, 3, …, all of them at most 1/4. */
+export const WIDTHS: { name: string; says: string; at: (c: number, n: number) => number }[] = [
+  { name: "all alike", says: "c", at: (c) => c },
+  { name: "c/n", says: "c/n", at: (c, n) => c / n },
+  { name: "c/2ⁿ", says: "c/2ⁿ", at: (c, n) => c / 2 ** n },
+];
+
+/** The answer to a span |t| < r and widths: a loop, a place n + u inside the width, and a moment t with finitely many decimals. */
+export function lateLoop(r: number, width: (n: number) => number) {
+  const n = Math.floor(Math.SQRT2 / r) + 1;
+  const u = width(n) / 2;
+  const digits = Math.ceil(-Math.log10(u / 9));
+  const t = Math.floor((Math.SQRT2 / n) * 10 ** digits) / 10 ** digits;
+  return { n, u, t, digits, value: warmth(u, Math.SQRT2 / n - t) };
+}

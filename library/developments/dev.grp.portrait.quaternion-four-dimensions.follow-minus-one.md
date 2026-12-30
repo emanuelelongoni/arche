@@ -125,7 +125,7 @@ So we have a group of motions that is a copy of the quaternion group. It is not 
 :::pause
 And in four dimensions? Let $P$ be the figure of the eight points $\pm e_1, \dots, \pm e_4$. Add a second set of eight points, farther away from the origin, so that only the eight motions are left.
 +++
-Let $M$ be the group of the $384$ motions of $P$. Each of them permutes the four coordinates and changes some signs. Take the point $x = (1, 2, 3, 4)$. It is farther from the origin than the points of $P$. Its coordinates are positive and all different, so a motion in $M$ that leaves $x$ alone can change no sign and exchange no coordinates. It is the identity. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
+Let $M$ be the group of the $384$ motions of $P$. Each of them permutes the four coordinates and then keeps or changes the sign of each one. Take the point $x = (1, 2, 3, 4)$. It is farther from the origin than the points of $P$. Its coordinates are positive and all different, so a motion in $M$ that leaves $x$ alone can change no sign and exchange no coordinates. It is the identity. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
 
 Now let $f$ be a motion of the new figure. It keeps the centre of gravity, which is the origin, so it keeps the distances from it. So it carries $P$ to $P$ and lies in $M$. And it carries $x$ to some $gx$. Then $g^{-1}f$ lies in $M$ and leaves $x$ alone, so it is the identity, and $f = g$. *So there is a figure with sixteen points that has only these eight motions.*
 :::
@@ -150,9 +150,9 @@ So $v, av, bv, cv$ are four vectors different from $0$, and any two are perpendi
 
 ## What to take with you
 
-- To find where a group can act, follow an element other than $e$ that lies in as many subgroups as possible. If it moves a point, the stabiliser of this point is none of these subgroups. For the quaternion group and $-1$ only $\lbrace 1 \rbrace$ is left.
+- To find where a finite group with more than one element can act, try to follow an element other than $e$ that lies in as many subgroups as possible. If it moves a point, the stabiliser of this point is none of these subgroups. For the quaternion group and $-1$ only $\lbrace 1 \rbrace$ is left.
 - Every orbit looks like the cosets of a subgroup $H$ of $G$. If $N$ is a normal subgroup of the whole group $G$ and lies in $H$, then $N$ leaves every point of this orbit alone.
-- If $w$ is a linear map that keeps lengths, and $w^2v = -v$, then $wv$ is perpendicular to $v$.
+- In a real space with an inner product, if $w$ is a linear map that keeps lengths, and $w^2v = -v$, then $wv$ is perpendicular to $v$.
 - A name such as $-1$ says nothing about what the element does. That must be proved.
 
 ## Problems
@@ -174,7 +174,7 @@ What is the determinant of the transposed matrix, and what is the determinant of
 
 For odd $m$ there is none. Let $A$ be the matrix. From $\langle v, Av \rangle = 0$ for all $v$ of length one, and so for all $v$, we get $0 = \langle v + w, A(v + w) \rangle = \langle v, Aw \rangle + \langle w, Av \rangle$ for all $v$ and $w$. So the transposed matrix is $-A$. Hence $\det A = \det(-A) = (-1)^m\det A = -\det A$, and $\det A = 0$. So there is a $v$ of length one with $Av = 0$, and this is no vector of length one.
 
-That for odd $m \ge 3$ there is no field at all, linear or not, is a deeper theorem of topology.
+For odd $m \ge 3$ there is not even a field that is only continuous, linear or not. The vectors of length one in $\mathbb R^m$ form a sphere of the even dimension $m - 1$, and this is what the [hairy ball theorem](/atom/top.degree.hairy-ball) says about it.
 :::
 
 ::problem x.grp.portrait.four-at-a-time

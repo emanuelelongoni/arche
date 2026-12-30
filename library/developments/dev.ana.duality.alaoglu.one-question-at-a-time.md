@@ -87,7 +87,7 @@ Part (a) needs no countable set. How can one prove it, if no diagonal reaches al
 
 An $f$ in $B^*$ is a function on $X$ with $|f(x)| \le \|x\|$, and it is linear. Forget for a moment that it is linear. Then $f$ is a choice of one number from the interval from $-\|x\|$ to $\|x\|$ for each $x$, that is, a point of the product of all these intervals. By the [theorem of Tychonoff][^tychonoff] this product is compact. And being linear is a list of equations, $f(x + y) = f(x) + f(y)$ and $f(tx) = tf(x)$, each of which looks at three numbers or two. *Such equations survive a limit.* So the linear functions form a closed part of a compact space.
 
-[^tychonoff]: A product of compact spaces is compact, however many factors there are. [Why are products of compact spaces compact?](/read/dev.top.compact.tychonoff.points-that-touch-everything)
+[^tychonoff]: A product of compact spaces is compact, however many factors there are. [Why are products of compact spaces compact?](/read/dev.top.compact.tychonoff.shoes-and-socks)
 
 But compact need not mean that each *sequence* has a convergent part. Here is what can happen.
 

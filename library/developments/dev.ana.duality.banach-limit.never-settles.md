@@ -44,7 +44,10 @@ One familiar law gets lost. For the first lamp $x \cdot x = x$, since $0 \cdot 0
 
 In place of $x$ one may take the average of $x$ and its shifts:
 $$\frac{x + Sx + S^2x + \dots + S^{n-1}x}n , \qquad Sx = (x_2, x_3, x_4, \dots) .$$
-All these sequences get the same number, so the average gets it too. Its $m$th term is $\frac1n(x_m + x_{m + 1} + \dots + x_{m + n - 1})$: the average over a *window* of length $n$ that begins at $m$.
+All these sequences get the same number, so the average gets it too. Its $m$th term is $\frac1n(x_m + x_{m + 1} + \dots + x_{m + n - 1})$: the average over a [*window*][^window] of length $n$ that begins at $m$.
+
+[^window]: ![window]
+  The first lamp (above) and the second one. A window of $8$ seconds, at two places each. In the first lamp it always sees one half, in the second it can see everything or nothing.
 
 ::live ana-banach/lamp
 

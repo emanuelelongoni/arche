@@ -23,12 +23,15 @@ What is the most that you can earn, and which function earns it?
 ## Nearly is not enough
 
 :::pause steep
-Let $h$ fall in a straight line from $1$ to $-1$ between $\frac12 - s$ and $\frac12 + s$. How much does it earn? Can any continuous function earn exactly $1$?
+Let $h$ [fall in a straight line][^steep] from $1$ to $-1$ between $\frac12 - s$ and $\frac12 + s$. How much does it earn? Can any continuous function earn exactly $1$?
 +++
 One loses two small triangles with the area $\frac s2$ each. So the earning is $1 - s$, and it comes as near to $1$ as one likes.
 
 To earn $1$, both halves must bring $\frac12$. The left half brings $\frac12$ only if $h = 1$ on all of it, because $h \le 1$ and $h$ is continuous. In the same way $h = -1$ on the whole right half. At $\frac12$ this is a contradiction. *There is no best function.*
 :::
+
+[^steep]: ![steep]
+  Three functions that fall more and more steeply. The two red triangles are what the first one loses.
 
 :::recall guess
 This was your guess. If you named a function that jumps in the middle, you have seen the way out as well: it is the best one, only it does not belong to the space.
@@ -137,6 +140,8 @@ And what can you do with a task like the one at the beginning, if the space is n
 The bounded functions, with or without jumps, form the space $L^\infty$. It is the dual space of the space $L^1$ of the integrable functions, and $f(h) = \int g\,h$ with $g = 1$ on the left and $-1$ on the right is a question that an element $g$ of $L^1$ asks. So on this ball compactness is back, and the best function exists: $h = g$, with its jump.
 
 This is the pattern of much of modern analysis. *First enlarge the space until a best element exists for a cheap reason. Then study this element, and perhaps find that it was a good function all along.*
+
+Not every space can be enlarged so cheaply: the new space must be a dual space, and [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
 
 ## What to take with you
 

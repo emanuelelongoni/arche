@@ -19,6 +19,7 @@ In a second terminal in `web/` with the same exports, run one command at a time.
 ```sh
 node scripts/observe-reader.mjs --off
 node scripts/observe-reader.mjs
+node scripts/observe-reader.mjs --actions
 node scripts/speed.mjs http://localhost:3189 phone / /next /read/dev.grp.cosets.lagrange.equal-cosets
 node scripts/observe-mcp.mjs --off
 node scripts/observe-mcp.mjs
@@ -28,6 +29,8 @@ node scripts/observe-mcp.mjs --built --packed
 node --test tests/unit/diagnostics*.test.ts
 npm run test:browser -- tests/browser/diagnostics.spec.ts
 ```
+
+**For early text and working controls, use `--actions`.** This separate synthetic check watches from document commit every 50 ms. It reports when the first target was visible to the browser (`textMs`), when the app observer was first accessible (`observerMs`) and when that observer reported text and controls (`readableMs`, `controlsMs`). It then follows the home action, starts a placement, opens the writing toolbar or tries journey search. These elapsed lab times stay outside the application aggregate. Server text can be visible well before JavaScript arrives. The cost comparison excludes these checks.
 
 The browser script sets the opt-in only inside disposable contexts. For manual inspection, open `http://localhost:3189/next` and run the following lines separately in the console.
 
@@ -102,7 +105,7 @@ Run each variant in at least six fresh processes for a local comparison. Report 
 
 Use separate clean builds of the base and candidate with the same dependencies, route, model files and throttle. Copy just the three `scripts/observe-*.mjs` files to the older build. Use `--off --baseline` for its browser control and `--off` for its MCP control. The older build can request the two existing Vercel scripts on localhost. The harness aborts them and reports the attempts. Compare the candidate with `--off` and with explicit local observation.
 
-`observe-reader.mjs` runs three fresh Chromium visits per route by default (`--runs N`). It uses 360 × 740 CSS pixels, 4× CPU slowdown, 1.6 Mbit/s, 150 ms latency and no service worker. It samples Chromium main-thread task and script time in thread ticks through load plus four seconds (20 seconds for the planner), then sends Tab. `jsBytes` and `decodedBytes` sum encoded and decoded JavaScript resource bodies. Use medians and ranges. Small CPU differences can be noise. The PR contains the measured comparison. The separate `speed.mjs` busy time counts long-task excess and its jumps sum is different from CLS.
+`observe-reader.mjs` runs three fresh Chromium visits per route by default (`--runs N`). It uses 360 × 740 CSS pixels, 4× CPU slowdown, 1.6 Mbit/s, 150 ms latency and no service worker. It samples Chromium main-thread task and script time in thread ticks through load plus four seconds (20 seconds for the planner), then sends Tab. `jsBytes` and `decodedBytes` sum encoded and decoded JavaScript resource bodies. Use medians and ranges. Small CPU differences can be noise. The PR contains the measured comparison. In one six-visit local comparison on the three main surfaces, off added 2,520–2,587 encoded bytes per page. Local mode loaded 4,597 more. Median task CPU changed by −9 to +5.5 ms while off and −1 to +20.5 ms while on, relative to base. The ranges overlapped. The separate `speed.mjs` busy time counts long-task excess and its jumps sum is different from CLS.
 
 Tests inject storage errors, a failed placement, delayed observers, offline and slow-worker fallback, sync timeout, retry, conflicting devices, an incomplete reply, a broken index, a missing model, canaries and throwing sinks. Only the tests inject a sync timeout and slow click. Browser checks use local Next and simulated account services. The synthetic browser harness blocks nonlocal URLs, sockets, non-GET traffic and Vercel analytics paths. The MCP harness rejects JavaScript fetches and socket connections. These checks cannot rule out traffic from native libraries or other system processes.
 

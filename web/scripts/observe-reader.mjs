@@ -2,14 +2,53 @@
 import { chromium } from "@playwright/test";
 import { parseArgs } from "node:util";
 
-const { values: { port, runs, off, way, baseline } } = parseArgs({ options: {
-  port: { type: "string", default: "3189" }, runs: { type: "string", default: "3" },
+const { values: { port, runs, off, way, baseline, actions } } = parseArgs({ options: {
+  port: { type: "string", default: "3189" }, runs: { type: "string", default: "3" }, actions: { type: "boolean" },
   off: { type: "boolean", default: false }, way: { type: "boolean", default: false }, baseline: { type: "boolean", default: false },
 } });
 if (!/^\d{1,5}$/.test(port) || !/^[1-9]\d?$/.test(runs)) throw Error("Use a local port and 1–99 visits");
 if (baseline && !off) throw Error("Compare a pre-change build with --off --baseline");
+if (actions && off) throw Error("The action check needs the local observer");
 const base = "http://localhost:" + port;
 const routes = way ? { way: "/way" } : { home: "/", next: "/next", reading: "/read/dev.grp.cosets.lagrange.equal-cosets" };
+// A separate synthetic run. Watch the page from document commit, before the application can
+// observe server-rendered text. Exercise the reported control. Keep polling out of the CPU trial.
+async function exercise(page, route) {
+  const times = await page.evaluate(async (at) => {
+    const selectors = { home: ".stage__say h1", next: ".desk.next p, .desk.next h2", reading: ".page--reading :is(.prose, .atom__body, .pause__ask)", way: ".way-root #main .hero h1" };
+    const seen = {};
+    while (performance.now() < 65_000) {
+      const now = Math.round(performance.now());
+      const root = at === "way" ? Array.from(document.body?.children ?? []).find((el) => el.shadowRoot?.querySelector(".way-root"))?.shadowRoot : document;
+      const text = root?.querySelector(selectors[at]);
+      if (text?.getClientRects().length && text.checkVisibility({ visibilityProperty: true, opacityProperty: true })) seen.textMs ??= now;
+      const cells = window.__archeDiagnostics?.snapshot().cells;
+      if (cells) seen.observerMs ??= now;
+      for (const op of ["readable", "controls"]) {
+        if (cells?.some((c) => c.route === at && c.operation === op && c.outcome === "ok")) seen[op + "Ms"] ??= now;
+      }
+      if (seen.textMs && seen.readableMs && seen.controlsMs) return seen;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    throw Error("Readiness timeout");
+  }, route);
+  if (route === "home") {
+    await page.locator(".stage__read").first().click();
+    await page.waitForFunction(() => location.pathname !== "/" || !!document.querySelector(".told"));
+  } else if (route === "next") {
+    await page.getByRole("button", { name: "Begin", exact: true }).click();
+    await page.getByText(/^Question 1, of/).waitFor();
+  } else if (route === "reading") {
+    await page.locator(".case--shut button").click();
+    await page.getByRole("toolbar", { name: "Writing" }).waitFor();
+  } else {
+    await page.getByRole("link", { name: "Find a journey" }).click();
+    await page.locator("#q").fill("Sylow");
+    await page.locator("#hits .hit").first().waitFor();
+  }
+  return times;
+}
+
 const browser = await chromium.launch();
 try {
   for (const [route, path] of Object.entries(routes)) {
@@ -33,8 +72,15 @@ try {
       await tools.send("Performance.enable", { timeDomain: "threadTicks" });
       const cpu = async () => Object.fromEntries((await tools.send("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]));
       const before = await cpu();
-      const response = await page.goto(base + path, { waitUntil: "load", timeout: 120_000 });
+      const response = await page.goto(base + path, { waitUntil: actions ? "commit" : "load", timeout: 120_000 });
       if (!response.ok()) throw Error("Page unavailable: " + route);
+      if (actions) {
+        const times = await exercise(page, route);
+        if (external || telemetry) throw Error("Unexpected request");
+        console.log(JSON.stringify({ route, mode: "actions", external, telemetry, ...times, action: "ok" }));
+        await context.close();
+        continue;
+      }
       await page.waitForTimeout(way ? 20_000 : 4000);
       const after = await cpu();
       // One real keyboard interaction after the CPU interval. Fast interactions may have no INP sample.

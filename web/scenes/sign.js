@@ -272,15 +272,24 @@ const threads = {
   },
 };
 
-const signed = (v) => (Math.abs(v) < 1e-9 ? 0 : Math.sign(v));
+/** The sign of a computed number: 0 only for an established zero, and null if it is smaller than what the machine may have got wrong. */
+export const signed = (v, zero, wrong) => (zero ? 0 : Math.abs(v) > wrong ? Math.sign(v) : null);
+/** Numbers so short that their products and sums are exact. */
+const exact = (l) => l.every((x) => Number.isInteger(x * 1024) && Math.abs(x) < 1024);
 const arrows = {
   frame: (b) => ({ u: Math.min(b.w, b.h) / 6.4, x: b.x + b.w * 0.36, y: b.y + b.h * 0.68 }),
   value: (o) => o.a[0] * o.b[1] - o.a[1] * o.b[0],
-  // Zero only up to the rounding of the machine: a thin parallelogram still has its sign.
-  sign: (o) => signed(arrows.value(o)),
+  // A thin parallelogram still has its sign. It is 0 if the arrows are the same, if one has no length, if both lie along one line of the grid, or if the calculation is exact.
+  sign: (o) => {
+    const [[p, q], [r, s]] = [o.a, o.b];
+    const v = arrows.value(o);
+    const zero = (p === r && q === s) || (!p && !q) || (!r && !s) || (!p && !r) || (!q && !s) || (exact([p, q, r, s]) && !v);
+    return signed(v, zero, 1e-13 * (Math.abs(p * s) + Math.abs(q * r)));
+  },
   lines: (o) => {
     const v = arrows.value(o);
-    return [!signed(v) ? "area 0" : Math.abs(v) < 0.05 ? `area nearly 0, but ${v > 0 ? "positive" : "negative"}` : `area about ${text(v.toFixed(1))}`];
+    const s = arrows.sign(o);
+    return [s === null ? "area too near 0 to tell the sign" : !s ? "area 0" : Math.abs(v) < 0.05 ? `area nearly 0, but ${v > 0 ? "positive" : "negative"}` : `area about ${text(v.toFixed(1))}`];
   },
   draw: ({ g, o, c, b, narrow }) => {
     const f = arrows.frame(b);
@@ -487,9 +496,13 @@ const clock = {
 
 const STATES = [[1, 2], [2, 3], [1, 4], [3, 5]];
 const wave = (k, x) => Math.sin(Math.PI * k * x);
-export const pairState = ([u, v], t, x, y) => {
-  const w = (s) => mix(wave(v, s), wave(u, s), t);
-  return wave(u, x) * w(y) - w(x) * wave(u, y);
+/** For the states u and (1 - t)v + tu. The part tu falls out, and what remains is a factor. */
+export const pairState = ([u, v], t, x, y) => (1 - t) * (wave(u, x) * wave(v, y) - wave(v, x) * wave(u, y));
+/** Its sign: 0 on the diagonal, on the walls and for t = 1, and null where the sines are not known well enough. */
+export const pairSign = ([u, v], t, x, y) => {
+  const wall = [x, y].some((s) => s === 0 || s === 1);
+  const size = [u, v].reduce((s, k) => s + Math.abs(wave(k, x)) + Math.abs(wave(k, y)), 0);
+  return signed(pairState([u, v], 0, x, y), t === 1 || x === y || wall, 2e-14 * size);
 };
 const S = 120;
 const electrons = {
@@ -498,11 +511,13 @@ const electrons = {
     return { x: b.x + (b.w - s) / 2, y: b.y + (b.h - s) / 2, s };
   },
   value: (o) => pairState(STATES[o.state], o.like, ...o.pair),
-  sign: (o) => signed(electrons.value(o)),
+  sign: (o) => pairSign(STATES[o.state], o.like, ...o.pair),
   lines: (o) => {
-    if (o.like > 1 - 1e-9) return ["the same state twice:", "f = 0 everywhere"];
+    if (o.like === 1) return ["the same state twice:", "f = 0 everywhere"];
     const v = electrons.value(o);
-    if (!signed(v)) return ["f(x, y) = 0"];
+    const s = electrons.sign(o);
+    if (s === null) return ["f(x, y) too near 0", "to tell the sign"];
+    if (!s) return ["f(x, y) = 0"];
     return Math.abs(v) < 0.05 ? [`f(x, y) nearly 0, but ${v > 0 ? "positive" : "negative"}`] : [`f(x, y) ≈ ${text(v.toFixed(1))}`, `f(y, x) ≈ ${text((-v).toFixed(1))}`];
   },
   draw: ({ g, o, c, b, narrow }) => {
@@ -583,9 +598,11 @@ const places = {
   },
   hint: "Press a tile beside the gap",
   press: (o, q, b) => {
-    const i = NET.findIndex((_, k) => Math.hypot(...places.at(b, k).map((v, j) => v - q[j])) < Math.max(30, b.w * 0.1));
+    // The nearest place counts: on a low screen several of them are within reach.
+    const far = NET.map((_, k) => Math.hypot(...places.at(b, k).map((v, j) => v - q[j])));
+    const i = far.indexOf(Math.min(...far));
     const h = o.seven.indexOf(0);
-    if (i < 0 || !NET[h].includes(i)) return false;
+    if (far[i] >= Math.max(30, b.w * 0.1) || !NET[h].includes(i)) return false;
     o.queue = 0;
     o.road = [];
     o.seven = exchanged(o.seven, i, h);
@@ -813,7 +830,9 @@ const below = ({ g, o, c, narrow }, pic, P, m, foot, t) => {
     const x = P.x + m + l;
     const w = narrow ? 7 : 13;
     g.fillStyle = RED;
-    if (pic.sign(o)) {
+    const s = pic.sign(o);
+    if (s === null) word(g, "?", x, y + l * 0.62, l * 1.9, RED, 500);
+    else if (s) {
       g.fillRect(x - l, y - w / 2, 2 * l, w);
       const up = l * (1 - t);
       if (up > 0.5) g.fillRect(x - w / 2, y - up, w, 2 * up);

@@ -71,7 +71,7 @@ def check(what, ok):
     global bad
     if not ok: bad += 1; print("FAILED", what)
 
-# 1. Every 2-connected graph with 4 to 6 vertices, up to nothing (all labelled graphs), against Wilson's theorem.
+# 1. Every labelled 2-connected graph with 4 or 5 vertices that is not a cycle, and a sample of those with 6, against Wilson's theorem.
 for n in (4, 5, 6):
     E = list(itertools.combinations(range(n), 2)); seen = 0; done = {}
     for mask in range(1 << len(E)):
@@ -88,7 +88,7 @@ for n in (4, 5, 6):
         check(("wilson", n, mask), home == factorial(n - 1) // (2 if bipartite(adj) else 1))
     print("2-connected graphs, not cycles, with", n, "vertices tried:", seen)
 
-# 2. Graphs with seven vertices: all thetas, and theta(1,2,2) with one ear without or with one or two new vertices.
+# 2. Graphs with seven vertices: all thetas, and theta(1,2,2) with one ear without or with one new vertex.
 for a, b, c in [(0, 1, 4), (0, 2, 3), (1, 1, 3), (1, 2, 2)]:
     V, ix, adj = theta(a, b, c); home, total = puzzle_order(adj, 0)
     want = 120 if (a, b, c) == (1, 2, 2) else 720 // (2 if bipartite(adj) else 1)

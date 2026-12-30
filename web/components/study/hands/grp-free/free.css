@@ -1,0 +1,72 @@
+.town__road { stroke-width: 1.4; fill: none; }
+.town__road--a { stroke: var(--canopy); opacity: 0.45; }
+.town__road--b { stroke: var(--other); opacity: 0.6; }
+.town__walk { fill: none; stroke: var(--canopy); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.5; }
+.town__way { fill: none; stroke: var(--canopy); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.town__start { fill: var(--air); stroke: var(--canopy); stroke-width: 2; }
+.town__end { fill: var(--other); }
+.wordline { font-size: 1.35em; line-height: 1.9; min-height: 1.9em; }
+.word__letter { margin-right: 0.12em; white-space: nowrap; }
+.word__letter sup { font-size: 0.62em; }
+.word__pair { font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid var(--other); padding: 0 0.08em; min-width: 1.4em; cursor: pointer; }
+.sqcards { display: flex; gap: 1rem; justify-content: space-between; margin: 0.8rem 0; }
+.sqcard { flex: 1 1 0; max-width: 11rem; margin: 0; text-align: center; font-size: 0.95em; }
+.sqcard .sqcard__art { width: 100%; height: auto; }
+.sqcard__edge { fill: var(--air); stroke: var(--canopy); stroke-width: 2; }
+.sqcard__flag { fill: var(--other); stroke: var(--other); stroke-width: 3; stroke-linejoin: round; }
+.sqpick { display: inline-block; margin-right: 1.2em; }
+.sqpick select { font: inherit; padding: 0.15em 0.3em; max-width: 14em; }
+.sqcard .sqcard__art text { font-size: 17px; }
+@media (max-width: 720px) {
+  .sqcard .sqcard__art text { font-size: 24px; }
+}
+.plan__line { fill: none; stroke-width: 2.2; }
+.plan__arrow--a .plan__line { stroke: var(--canopy); }
+.plan__arrow--b .plan__line { stroke: var(--other); }
+.plan__arrow--tree .plan__line { stroke-width: 6; }
+.plan__arrow { cursor: pointer; }
+.plan__arrow text { font-style: italic; }
+.plan__hit { fill: none; stroke: transparent; stroke-width: 24; pointer-events: stroke; }
+.plan__point circle { fill: var(--air); stroke: var(--canopy); stroke-width: 2; }
+.plan__point--here circle { fill: var(--canopy); }
+.plan__point--here text { fill: var(--air); }
+.plan__basis > span { display: inline-block; margin-right: 1.3em; }
+.plan__middle { border-bottom: 2.5px solid var(--other); }
+.lost { cursor: pointer; }
+.lost__cell { fill: var(--air); stroke: var(--canopy); stroke-width: 0.8; stroke-opacity: 0.4; }
+.lost__cell--hit { fill: var(--canopy); fill-opacity: 0.35; }
+.lost__old { fill: none; stroke: var(--other); stroke-width: 3; }
+.lost__way { stroke: var(--other); stroke-width: 2; }
+.lost__new { fill: var(--other); }
+.bunch__line { stroke: var(--canopy); stroke-width: 1.6; opacity: 0.35; }
+.bunch__line--on { stroke-width: 3; opacity: 1; }
+.bunch__power { fill: var(--canopy); }
+.bunch__mark { fill: var(--other); }
+.bunch text { font-style: italic; }
+.squared { cursor: pointer; }
+.squared__line { stroke: var(--canopy); stroke-width: 1.3; opacity: 0.4; }
+.squared__line--comb { stroke-width: 4; opacity: 0.45; }
+.squared__point { fill: var(--canopy); }
+.squared__home { fill: var(--canopy); }
+.squared__walk { fill: none; stroke: var(--other); stroke-width: 2.4; stroke-dasharray: 5 4; }
+.squared__now { stroke: var(--other); stroke-width: 5; stroke-linecap: round; }
+.twoparts__a { fill: var(--canopy); opacity: 0.14; }
+.twoparts__way { fill: none; stroke: var(--other); stroke-width: 2; }
+.twoparts__was { fill: var(--other); opacity: 0.55; }
+.twoparts__now { fill: var(--other); }
+.twoparts__matrix { border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 0.6em; border-collapse: separate; border-spacing: 0.9em 0.25em; font-size: 1.25em; margin: 0.4rem 0 1rem; width: auto; }
+.twoparts__matrix td { border: 0; padding: 0; text-align: right; min-width: 1.8em; }
+.beadrings { display: flex; gap: 1.5rem; justify-content: center; margin: 1rem 0; }
+.beadring { flex: 1 1 0; max-width: 17rem; margin: 0; text-align: center; }
+.beadring .beadring__art { width: 100%; height: auto; }
+.beadring__cord { fill: none; stroke: var(--canopy); stroke-width: 1.6; opacity: 0.5; }
+.beadring__top { fill: var(--canopy); }
+.beadring__clash { fill: var(--other); opacity: 0.28; cursor: pointer; }
+.beadring__bead { pointer-events: none; }
+.beadring__bead circle { fill: var(--air); stroke: var(--canopy); stroke-width: 2.4; }
+.beadring__bead--b circle { stroke: var(--other); }
+.beadring__bead text { font-style: italic; }
+.nested__arc { fill: var(--canopy); opacity: 0.28; }
+.nested__arc--on { fill: var(--other); opacity: 0.6; }
+.nested__arc--now { fill: var(--other); opacity: 1; }
+.nested text { font-style: italic; }

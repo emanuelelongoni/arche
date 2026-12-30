@@ -1069,8 +1069,8 @@ def said_by(row):
 def discussion(hub, name):
     """([(who and when, text)], how the piece stands): all pages of the pull request; of a board or the ledger, what
     names the piece."""
-    boards = Boards(hub)
     with alone():
+        boards = Boards(hub)  # inside: a copy loaded before the lock could be saved over that of a newer poll
         boards.refresh(counts=True)
     claims = boards.claims()
     claim, _ = find(claims, name)

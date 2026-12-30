@@ -694,6 +694,59 @@ def test_a_linked_comment_that_is_gone_is_missing(long):
     assert lines[-1]["delivered"] and lines[-1]["fresh"] and not lines[-1]["complete"]
 
 
+@pytest.mark.parametrize("way, look", [("read", 1), ("stream", 1), ("stream", 2)])
+def test_a_discussion_never_undoes_a_poll_that_came_first(long, monkeypatch, way, look):
+    """The reader stands before the lock, for its first or its last look, while another client polls and a branch moves."""
+    root = long.root
+
+    def push():
+        sha = git(root, "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", f"tip {len(tips)}").strip()
+        git(root, "push", "-q", "--force", "origin", f"{sha}:refs/heads/claude/moving")
+        tips.append(sha)
+    tips = []
+    push()
+    old = long.ask("changes")["cursor"]
+    arrived, go, plain, out, entered = threading.Event(), threading.Event(), c.alone, [], []
+
+    def alone():
+        if threading.current_thread() is reader:
+            entered.append(1)
+            if len(entered) == look:
+                arrived.set()
+                assert go.wait(60)
+        return plain()
+
+    def work():
+        out.extend([c.read(Hub(long), f"discussion:{LONG}")] if way == "read" else flow(long))
+    reader = threading.Thread(target=work, daemon=True)
+    monkeypatch.setattr(c, "alone", alone)
+    reader.start()
+    assert arrived.wait(60)
+    push()
+    polled = long.ask("changes", cursor=old)
+    assert [(e["type"], e["was"], e["sha"]) for e in polled["events"]] == [("branch_moved", *tips)]
+    long.late += datetime.timedelta(minutes=2)  # so that the reader has something of its own to save
+    before = c.load("state.json")
+    go.set()
+    reader.join(60)
+    assert not reader.is_alive() and out[-1]["fresh"] and len(entered) == (1 if way == "read" else 2)
+    assert way == "read" or out[-1]["complete"]
+
+    after = c.load("state.json")
+    assert after["since"] > before["since"] and after["generation"] >= before["generation"]
+    assert [after[k] for k in ("epoch", "seq", "events", "heads", "refs")] == [before[k] for k in ("epoch", "seq", "events", "heads", "refs")]
+    assert after["refs"]["claude/moving"] == tips[1]
+    later = long.ask("changes", cursor=polled["cursor"])
+    assert later["fresh"] and later["events"] == [] and later["cursor"] == polled["cursor"]
+    assert long.ask("changes", cursor=old)["events"] == polled["events"]
+
+
+def test_others_can_poll_while_a_stream_is_being_read(long, monkeypatch):
+    monkeypatch.setattr(c, "BUSY", 0)
+    polls = []
+    assert flow(long, during=lambda: polls.append(long.ask("changes")))[-1]["complete"] and polls[0]["fresh"]
+
+
 @pytest.mark.parametrize("when", ["before", "during"])
 def test_an_outage_leaves_a_stream_incomplete(long, monkeypatch, when):
     monkeypatch.setattr(c.time, "sleep", lambda _: None)

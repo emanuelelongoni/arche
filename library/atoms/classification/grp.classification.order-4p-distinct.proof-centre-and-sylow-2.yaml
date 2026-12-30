@@ -64,7 +64,7 @@ annotations:
   - Direct computation, then comparison of invariants.
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: For each of the five groups the order of the centre and the type of the Sylow $2$-subgroup are computed.
+  citation: For each of the four groups, and for the fifth, $F_{4p}$, if $p \equiv 1 \pmod 4$, the order of the centre and the type of the Sylow $2$-subgroup are computed.
     An isomorphism preserves both, and no two of the groups agree in both.
   distance: 1
   span: whole
@@ -82,8 +82,11 @@ requires:
   capability: apply
   reason: Count elements of each order among the powers of the rotation or cyclic generator.
 - atom: grp.zoo.dn
+  capability: read
+  reason: It names the rotation and the reflection.
+- atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: Use the rotation and reflection normal form to compute the dihedral centre and element orders.
+  reason: Each element is a rotation or a rotation times the reflection in exactly one way, and the reflection inverts the rotations. The dihedral centre and the element orders are computed from this.
 - atom: grp.zoo.dicn
   capability: apply
   reason: Use the square of the outside generator in the dicyclic group to compute orders outside its cyclic subgroup.

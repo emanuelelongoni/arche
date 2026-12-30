@@ -20,8 +20,11 @@ requires:
   capability: apply
   reason: Write each abelian model as the product of its group of order nine and an order-two complement.
 - atom: grp.zoo.dn
+  capability: read
+  reason: It names the rotation and the reflection of the dihedral model.
+- atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: Use normal forms and inversion of the rotation subgroup for the dihedral model.
+  reason: Each element of the dihedral model is a rotation or a rotation times the reflection in exactly one way, and the reflection inverts the rotations. So the elements outside are counted completely.
 - atom: grp.zoo.s3
   capability: apply
   reason: Use the order-three subgroup and transposition action in the symmetric-group model.

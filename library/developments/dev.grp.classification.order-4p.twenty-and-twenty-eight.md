@@ -85,7 +85,7 @@ No two of them are isomorphic.
 :::
 
 :::atom grp.classification.order-4p.proof-semidirect-cases | Read off the actions
-For $H = C_4$ the number $1$ gives an abelian group in which $ab$ has order $4\ell$. This is $C_{4\ell}$. The number $-1$ gives $\mathrm{Dic}_\ell$. A number $t$ of order $4$ gives $F_{4\ell}$: there take $a$ to be $x \mapsto x + 1$ and $b$ to be $x \mapsto tx$, and $bab^{-1} = a^t$. The solutions of $c^4 = 1$ are the four powers of $t$, so each map in $F_{4\ell}$ is $a^kb^j$ in exactly one way.
+For $H = C_4$ the number $1$ gives an abelian group in which $ab$ has order $4\ell$. This is $C_{4\ell}$. The number $-1$ gives $\mathrm{Dic}_\ell$. A number $t$ of order $4$ gives $F_{4\ell}$: there take $a$ to be $x \mapsto x + 1$ and $b$ to be $x \mapsto tx$, and $bab^{-1} = a^t$. The solutions of $c^4 = 1$ are the four powers of $t$, so the maps in $F_{4\ell}$ are the maps $a^kb^j$, that is, $x \mapsto t^jx + k$. The value at $0$ gives $k$ modulo $\ell$, and then the value at $1$ gives $t^j$, and so $j$ modulo $4$. Doing first $a^ub^v$ and then $a^kb^j$ gives $x \mapsto t^{j+v}x + t^ju + k$, that is, $a^{k + t^ju}b^{j+v}$. So these $4\ell$ maps form a group, in which $b^{-j}a^{-k}$ is the inverse of $a^kb^j$.
 
 For $H = V_4$ the trivial action gives $C_\ell \times C_2 \times C_2$, and this is $C_{2\ell} \times C_2$.
 

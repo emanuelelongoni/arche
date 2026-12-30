@@ -248,8 +248,8 @@ theorem twist_pow {a g : G} {t n : ℕ} (ha : orderOf a = p) (h : g * a * g⁻¹
   rw [ha, ← ZMod.natCast_eq_natCast_iff] at this
   simpa using this.symm
 
-/-- Let `p` leave the remainder `3` on division by `4`, let a group have `4p` elements and let `a`
-have order `p`. If `g` conjugates `a` to a power of `a`, then `g` commutes with `a` or inverts `a`. -/
+/-- Let `p` be a prime that leaves the remainder `3` on division by `4`, let a group have `4p`
+elements and let `a` have order `p`. If `g` conjugates `a` to a power of `a`, then `g` commutes with `a` or inverts `a`. -/
 theorem commute_or_invert (hp : p.Prime) (h3 : p % 4 = 3) (hG : Nat.card G = 4 * p) {a g : G}
     {t : ℕ} (ha : orderOf a = p) (h : g * a * g⁻¹ = a ^ t) :
     g * a * g⁻¹ = a ∨ g * a * g⁻¹ = a⁻¹ := by

@@ -48,7 +48,7 @@ export const around = (l: number) => {
   return upTo(l - 1).map((k) => powerOf(g, k, l));
 };
 
-/** What an involution of the pairs modulo m does: nothing, invert the second place, exchange the places, invert both. */
+/** Four examples of what the generator of C₂ can do to the pairs modulo m, each an automorphism whose square is the identity: nothing, invert the second place, exchange the places, invert both. */
 export const DOES: ((v: [number, number], m: number) => [number, number])[] = [(v) => v, ([a, b], m) => [a, modulo(-b, m)], ([a, b]) => [b, a], ([a, b], m) => [modulo(-a, m), modulo(-b, m)]];
 export const twos = (m: number) => upTo(m).flatMap((a) => upTo(m).map((b) => [a, b] as [number, number]));
 export function split(m: number, does: number) {

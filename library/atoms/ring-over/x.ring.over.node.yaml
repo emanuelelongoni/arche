@@ -1,0 +1,31 @@
+id: x.ring.over.node
+kind: problem
+cluster: ring-over
+status: draft
+title: A curve that crosses itself
+gist: One fraction tells the two branches apart.
+body: 'Let $K$ be a field with $1+1\ne0$, and let $A=K[x,y]$ with $y^2=x^2(x+1)$, that is, the subring $A=K[t^2-1,\,t^3-t]$
+  of $K[t]$.
+
+
+  (a) Show that $t=\frac yx$ is integral over $A$ and does not lie in $A$.
+
+
+  (b) Show that $A$ consists of the polynomials $p\in K[t]$ with $p(1)=p(-1)$.
+
+
+  (c) Which point of the curve is hit twice by $t\mapsto(t^2-1,t^3-t)$, and what does $t$ say there?'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral
+  capability: read
+  reason: Know integral elements.
+exercises:
+- atom: ring.comm.integral-closure
+  capability: apply
+cue: named
+difficulty:
+- length

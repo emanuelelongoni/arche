@@ -1119,9 +1119,9 @@ Shapes given by polynomials.
 ### What do equations know about their solutions, and solutions about their equations?
 
 1. **What is a variety?** 6 atoms.
-   - *Needs, traced:* [What do points say about polynomials?](rings.md#nullstellensatz)
+   - *Needs, traced:* [What do the zeros remember of an equation?](rings.md#nullstellensatz)
 2. **What do fibres and projections do?** 2 atoms.
-   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [Which primes lie over a given one?](rings.md#integral) · [Why are maximal ideals points?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What do invariants know about a point?](rings.md#integral) · [Can a field be made from finitely many numbers?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
 3. **What space do all the lines form?** 2 atoms.
 4. **Why are there twenty-seven lines?** 4 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
@@ -1171,9 +1171,9 @@ Shapes given by polynomials.
 2. **What is a scheme known by?** 4 atoms.
    - *Needs, traced:* [What is an affine scheme?](#schemes)
 3. **What replaces Hausdorff and compact?** 2 atoms.
-   - *Needs, traced:* [What is an integral element?](rings.md#integral) · [Which primes lie over a given one?](rings.md#integral) · [What may be checked near each point?](rings.md#local) · [What is an affine scheme?](#schemes) · [What is a scheme known by?](#schemes) · [What do many coprime ideals give?](rings.md#split-ring)
+   - *Needs, traced:* [When does a shadow cover the whole line?](rings.md#integral) · [What do invariants know about a point?](rings.md#integral) · [What may be checked near each point?](rings.md#local) · [What is an affine scheme?](#schemes) · [What is a scheme known by?](#schemes) · [What do many coprime ideals give?](rings.md#split-ring)
 4. **What does $\operatorname{Spec} \mathbb{Z}$ know about primes and curves?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What does a loop do to the points above it?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [Which primes lie over a given one?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
+   - *Needs, traced:* [What does a loop do to the points above it?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [What do invariants know about a point?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
    - Joins: [When is every ideal a product of primes?](rings.md#dedekind) · [What happens to the primes when the ring is enlarged?](rings.md#integral) · [How many functions have only the poles one allows?](#riemann-surfaces)
 
 <a id="tropical"></a>

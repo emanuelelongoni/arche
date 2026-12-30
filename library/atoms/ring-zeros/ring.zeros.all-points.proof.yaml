@@ -1,0 +1,34 @@
+id: ring.zeros.all-points.proof
+kind: proof
+cluster: ring-zeros
+status: draft
+title: All functions are polynomials
+gist: Modulo the obvious equations a polynomial is a function, and ideals of functions on a finite set are known.
+body: '*Step 1.* $I(K^n)=E$, and $R/E$ is the ring of all functions $K^n\to K$. Every element of $K$ satisfies $a^q=a$,
+  so $E\subseteq I(K^n)$. Modulo $E$ every polynomial is a combination of the $q^n$ monomials with all exponents
+  below $q$. So $R/E$ has dimension at most $q^n$ over $K$. The map from $R/E$ to the functions on $K^n$ is surjective:
+  the polynomial $\prod_i\big(1-(X_i-a_i)^{q-1}\big)$ is $1$ at the point $a$ and $0$ at all others. The space of
+  functions has dimension $q^n$. So the map is bijective.
+
+
+  *Step 2.* $I(V(J))=J+E$. The image of $J+E$ in the ring of functions is an ideal with the common zeros $V(J)$.
+  By [[ring.points.finite-functions]] it consists of all functions that are $0$ on $V(J)$. So $J+E$ consists of
+  all polynomials that vanish on $V(J)$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+proves: ring.zeros.all-points
+requires:
+- atom: ring.points.finite-functions
+  capability: apply
+  reason: Know that an ideal of functions on a finite set is determined by its zeros.
+steps:
+- id: s1
+  output: $I(K^n)=E$, and $R/E$ is the ring of all functions $K^n\to K$.
+  title: Polynomials as functions
+- id: s2
+  output: $I(V(J))=J+E$.
+  title: Ideals of functions
+  after:
+  - s1

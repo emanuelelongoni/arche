@@ -24,6 +24,7 @@ export default function OwnVectors() {
   const g = prod(first, second);
   const h = Math.abs(dot(u, a) - dot(u, b));
   const size1 = Math.abs(g);
+  const one = [1, -1].some((t) => first.every((x, j) => Math.abs(x - t * second[j]) < 1e-6));
   return (
     <>
       <Choose names={["two circles", "a circle and a line"]} at={kind} on={choose} label="The figures" />
@@ -39,7 +40,7 @@ export default function OwnVectors() {
           <p>The first circle is the vector {say(first)}.</p>
           <p>{kind ? "The line" : "The second circle, of radius 2,"} is the vector {say(second)}.</p>
           <p>Their product is {dec(g, 3)}. {kind ? `The line is at the distance ${dec(h, 2)} from a, and ${dec(h, 2)} : ${dec(s, 2)} = ${dec(h / s, 3)}.` : ""}</p>
-          <p>{Math.abs(size1 - 1) < 1e-6 ? "They touch." : size1 < 1 ? `They cross at the angle ${dec((Math.acos(size1) * 180) / Math.PI, 1)}°.` : "They have no common point."}</p>
+          <p>{one ? "Both are the same circle." : Math.abs(size1 - 1) < 1e-6 ? "They touch." : size1 < 1 ? `They cross at the angle ${dec((Math.acos(size1) * 180) / Math.PI, 1)}°.` : "They have no common point."}</p>
         </div>
       </div>
     </>

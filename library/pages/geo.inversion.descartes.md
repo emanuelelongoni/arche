@@ -47,7 +47,7 @@ neighbours:
     items:
       - atom: geo.circles.six-balls
         name: Six balls around three
-        says: 'In space the equation has a whole circle of solutions.'
+        says: 'Three balls in space leave a whole circle of places.'
 ---
 
 ## A letter to a princess
@@ -103,23 +103,23 @@ where $w_i$ is the curvature times the centre. *One solves the same quadratic eq
 
 **With an exchange.** For three circles the two places are $n + 2d$ and $n - 2d$ with $n = v_1 + v_2 + v_3$ and $\langle d, d\rangle = 1$. So $k_4 = k_1 + k_2 + k_3 + 2d_0$, where $d_0$ is the first entry of $d$, and one has to compute it.
 
-**With areas.** Let the four circles lie outside of each other, with the fourth in the gap. The centres of the first three form a triangle with the sides $a + b$, $b + c$, $c + a$. Its half perimeter is $a + b + c$, and by [Heron's formula](/atom/geo.plane.heron) its area is $\sqrt{abc(a + b + c)}$. The centre of the fourth circle cuts it into three triangles with areas of the same kind. *So the sum of three square roots is a fourth one.* Squaring twice gives the equation. It is correct, long, and says nothing about the centres.
+**With areas.** Let the four circles lie outside of each other, with the fourth in the gap. The centres of the first three form a triangle with the sides $a + b$, $b + c$, $c + a$. Its half perimeter is $a + b + c$, and by [Heron's formula](/atom/geo.plane.heron) its area is $\sqrt{abc(a + b + c)}$. The centre of the fourth circle cuts it into three triangles with areas of the same kind. *So the sum of three square roots is a fourth one.* Then one has to remove the roots by squaring several times. This is correct, long, and says nothing about the centres.
 
 | | Vectors | Exchange | Areas |
 |---|---|---|---|
 | What one must see | that a curvature is a product | that two solutions belong together | that three areas add up |
 | Lines and circles around the others | included | included | need cases of their own |
 | Centres | the same formula | the same formula | not included |
-| In space | same proof | a ring instead of two places | volumes, and much longer |
+| In space | same proof | the same for four balls; three balls leave a ring | volumes, and much longer |
 
 ## From one solution to all
 
 :::claim tree | Every whole solution comes from a smallest one
 Let $k_1, k_2, k_3, k_4$ be whole numbers that satisfy the equation, with $k_1 + k_2 + k_3 + k_4 > 0$. If one exchanges the largest one, $k_4 \mapsto 2(k_1 + k_2 + k_3) - k_4$, as long as the sum becomes smaller, one arrives after finitely many steps at four numbers for which no exchange makes the sum smaller.
 +++
-The exchange gives a solution again, because the two values are the two roots of the equation for $k_4$. The new sum is $3(k_1 + k_2 + k_3) - k_4$. We show that it is again positive. Let $s = k_1 + k_2 + k_3$. From $(s + k_4)^2 = 2(k_1^2 + k_2^2 + k_3^2 + k_4^2)$ and $k_1^2 + k_2^2 + k_3^2 \ge \frac{s^2}3$ we get $(s + k_4)^2 \ge \frac23s^2 + 2k_4^2$. For $s \le 0$ and $k_4 > -s$ the left side is less than $k_4^2$ and the right one is at least $2k_4^2$, which is impossible. So $s > 0$. And for $k_4 = 3s$ the inequality would say $16s^2 \ge \frac{56}3s^2$, for larger $k_4$ it is even further from true. So $k_4 < 3s$.
+The exchange gives a solution again, because the two values are the two roots of the equation for $k_4$. The new sum is $3(k_1 + k_2 + k_3) - k_4$. We show that it is again positive. Let $s = k_1 + k_2 + k_3$. From $(s + k_4)^2 = 2(k_1^2 + k_2^2 + k_3^2 + k_4^2)$ and $k_1^2 + k_2^2 + k_3^2 \ge \frac{s^2}3$ we get $(s + k_4)^2 \ge \frac23s^2 + 2k_4^2$. For $s \le 0$ and $k_4 > -s$ the left side is at most $k_4^2$ and the right one is at least $2k_4^2$, which is impossible. So $s > 0$. And for $k_4 = 3s$ the inequality would say $16s^2 \ge \frac{56}3s^2$, for larger $k_4$ it is even further from true. So $k_4 < 3s$.
 
-So all sums are positive whole numbers. A sequence of them that becomes smaller in each step ends. At the end no exchange helps: exchanging $k_i$ changes the sum by $2(k_1 + \dots + k_4) - 4k_i$. So it helps only if $k_i$ is more than half of the sum, and only the largest one can be this.
+So all sums are positive whole numbers. A sequence of them that becomes smaller in each step ends. At the end no exchange helps: exchanging $k_i$ changes the sum by $2(k_1 + \dots + k_4) - 4k_i$. So if any exchange helps, that of the largest one does.
 :::
 
 For $15, 2, 2, 3$ one step gives $-1, 2, 2, 3$, and there the largest one, $3$, is exchanged with $3$. So this is a smallest solution. *Every figure of this kind with whole curvatures has such a root*, and the whole figure grows from it.

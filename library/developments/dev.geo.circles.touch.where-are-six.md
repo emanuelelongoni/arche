@@ -140,7 +140,7 @@ If one replaces $\rho$ by $-\rho$ and all signs by their opposites, the equation
 :::
 
 :::recall guess
-In each of three pairs the two circles become smaller or larger until both are the same coin. Two of the six vanish into each coin. This was your guess:
+In each of three pairs one circle only becomes smaller. The other one grows until it is a line, comes back from the other side and becomes smaller. In the end both are the same coin. Two of the six vanish into each coin. This was your guess:
 :::
 
 That for fixed signs there are two solutions is a case of something general. The two linear equations describe a line, and the third one a surface of degree two, and [a line meets it in at most two points or lies in it](/read/dev.geo.conics.box.always-twenty).
@@ -173,7 +173,7 @@ By subtracting, $2hx = s^2 - 4\rho$. Put this into $x^2 = (\rho - 1)^2$.
 :::
 
 :::write soddy proof | The two that remain
-Compute for three coins of radius $1$ that touch each other the radii of the two circles that touch all three, with the equations of this reading. Compare with the formula $k_\pm = k_1 + k_2 + k_3 \pm 2\sqrt{k_1k_2 + k_2k_3 + k_3k_1}$.
+Compute for three coins of radius $1$ that touch each other the radii of the two circles that touch all three, by subtracting equations. Compare with [the formula](/read/dev.geo.circles.radii.never-a-quarter) $k_\pm = k_1 + k_2 + k_3 \pm 2\sqrt{k_1k_2 + k_2k_3 + k_3k_1}$.
 +++ hint
 The centre is the middle of the triangle.
 +++

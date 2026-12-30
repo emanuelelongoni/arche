@@ -52,7 +52,7 @@ Let $o$ be the centre of the inversion and $\varrho$ its radius. Write $u$ and $
 
 $$p = |u|^2 - s^2, \qquad p' = |u'|^2 - s'^2$$
 
-the arrow $u$ becomes $\frac{\varrho^2}p u$, and the radius $s$ becomes $\frac{\varrho^2}{|p|}s$.
+(the number $p$ is called the *power of the point* $o$ with respect to the circle) the arrow $u$ becomes $\frac{\varrho^2}p u$, and the radius $s$ becomes $\frac{\varrho^2}{|p|}s$.
 
 :::pause
 First rewrite the numerator $s^2 + s'^2 - \delta^2$ with $u$, $u'$, $p$, $p'$, where $\delta^2 = |u - u'|^2$.
@@ -174,7 +174,7 @@ Let $u$ be the arrow from $c$ to the centre of $L$, and $s$ the radius of $L$. T
 
 (a) A right angle means $g = 0$, so $p = r^2$. The inversion multiplies the arrow $u$ by $\frac{r^2}p = 1$ and the radius by $\frac{r^2}{|p|} = 1$. So $L$ goes to itself.
 
-(b) If $L$ goes to itself, then $c$ is not on $L$, and the radius stays, so $|p| = r^2$. If $p = r^2$, then $g = 0$. If $p = -r^2$, then the arrow $u$ goes to $-u$, so $u = 0$ and $s = r$. This is $K$ itself, which was excluded. *So the circles perpendicular to a mirror are those that it leaves in their places*, as for lines.
+(b) If $L$ goes to itself, then $c$ is not on $L$, and the radius stays, so $|p| = r^2$. If $p = r^2$, then $g = 0$. If $p = -r^2$, then the arrow $u$ goes to $-u$, so $u = 0$ and $s = r$. This is $K$ itself, which was excluded. *So, besides the mirror circle itself, the circles that an inversion carries to themselves are those perpendicular to it*, as for lines.
 :::
 
 :::write five proof | Between four and six

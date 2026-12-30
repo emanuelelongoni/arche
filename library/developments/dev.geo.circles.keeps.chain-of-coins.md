@@ -41,7 +41,7 @@ Pull the circle until it goes through the centre of the inversion. What becomes 
 +++
 The image becomes larger and larger, and in the end it is a straight line. It has to be so: the circle contains $c$, and so its image contains $\infty$.
 
-The small ring is the image of the centre. It is almost never the centre of the image. *An inversion does not know what a centre is.* This is the trap on this page.
+The small ring is the image of the centre. It is not the centre of the image. *An inversion does not know what a centre is.* This is the trap on this page.
 :::
 
 ## One equation for circles and lines
@@ -108,11 +108,11 @@ The large circle cuts the middle line at the distances $0$ and $2$, the left hal
 The first two go through the centre, so they become lines. By symmetry these are perpendicular to the middle line, at the distances $\frac12$ and $1$. The right half goes to the circle with the diameter from $\frac12$ to $1$. *It stands between two parallel walls and touches both.* Its radius is $\frac14$ and its centre is at the distance $\frac34$.
 :::
 
-The next circle of the chain touches the large circle, the left half and the one before. So its image touches both walls and the coin before. Between two walls only one kind of circle fits. *All images are equal coins of radius $\frac14$, one on top of the other.*
+The next circle of the chain touches the large circle, the left half and the one before. So its image touches both walls and the coin before. Between two walls only one size of circle fits, and next to a coin there are two places. One of them is taken by the coin before the last. *All images are equal coins of radius $\frac14$, one on top of the other.*
 
 ::live geo-circles/own-chain
 
-[The coin with the number $n$][^stack] has its centre at $\frac34 + \frac n2i$, seen from $-1$. Now go back with the same inversion. The factor is
+Count the coins upwards from the image of the right half, which gets the number $0$. [The coin with the number $n$][^stack] has its centre at $\frac34 + \frac n2i$, seen from $-1$. Now go back with the same inversion. The factor is
 
 [^stack]: ![stack]
   The same figure before and after the inversion with the centre at the point on the left. The two circles that touch there become two walls.
@@ -124,7 +124,7 @@ So the circle with the number $n$ has the radius
 $$\rho_n = \frac4{n^2 + 2} \cdot \frac14 = \frac1{n^2 + 2} .$$
 
 :::pause
-Check this for $n = 0, 1, 2, 3, 4$. How high above the middle line is its centre?
+Check this for $n = 0, 1, 2, 3, 4$. How high above the middle line is its centre, in units of the diameter of the circle?
 +++
 $\frac12, \frac13, \frac16, \frac1{11}, \frac1{18}$, as it should be. The next one is $\frac1{27}$.
 
@@ -159,7 +159,7 @@ The whole numbers have not been explained away. They come from the squares of th
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Circles and lines are one kind of figure, with one equation. A line is a circle through $\infty$.
-- An inversion exchanges the first and the last coefficient of this equation. So it carries this kind of figure to itself.
+- The inversion in the unit circle exchanges the first and the last coefficient of this equation, and every other inversion is this one after a shift and a stretching. So it carries this kind of figure to itself.
 - It keeps touching and angles. It does not keep lengths, centres or straightness.
 - If circles that make trouble go through one point, send this point to infinity. They become lines, and one may carry back everything that is said by touching alone.
 :::
@@ -167,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write knife proof | The shoemaker's knife
-Let $0 < p < 1$. In a circle with a diameter of length $1$ lie two circles that touch each other and the large one, with the diameters $p$ and $1 - p$ on the same line. A chain begins with the second circle, and each further circle touches the large one, the first one and the one before.
+The region between a circle and two smaller ones on a diameter was called a shoemaker's knife, *arbelos*, by the Greeks. Let $0 < p < 1$. In a circle with a diameter of length $1$ lie two circles that touch each other and the large one, with the diameters $p$ and $1 - p$ on the same line. A chain begins with the second circle, and each further circle touches the large one, the first one and the one before.
 
 (a) Show that the centre of the circle with the number $n$ is $n$ of its own diameters above the line, whatever $p$ is.
 
@@ -207,5 +207,5 @@ A point $O$ is fixed. Two rods of the length $a$ lead from $O$ to the hinges $A$
 +++
 (a) $O$, $P$ and $Q$ have the same distance from $A$ and from $B$, so they lie on the line of all such points. Let $M$ be the middle of $PQ$ and of $AB$. With signs along this line $OP \cdot OQ = (OM - MP)(OM + MP) = |OM|^2 - |MP|^2$. By Pythagoras this is $(a^2 - |AM|^2) - (b^2 - |AM|^2) = a^2 - b^2$. It is positive, so $P$ and $Q$ are on the same side of $O$. So $Q$ *is the image of $P$ under the inversion with the centre $O$ and the radius $\sqrt{a^2 - b^2}$.*
 
-(b) On a part of a straight line, because the circle of $P$ goes through the centre of the inversion. Charles-Nicolas Peaucellier found this machine in 1864. Before, engineers had only curves that are almost straight.
+(b) On a part of a straight line, because the circle of $P$ goes through the centre of the inversion. Charles-Nicolas Peaucellier found this machine in 1864. It was the first one with rods and hinges in a plane that draws a line exactly. James Watt's rods draw a curve that is almost straight.
 :::

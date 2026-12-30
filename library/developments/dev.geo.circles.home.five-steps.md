@@ -59,7 +59,7 @@ In the coordinate $u$ we have $\kappa^nu = u$ with $u \ne 0, \infty$. So $\kappa
 
 This is the theorem about [rings of beads](/read/dev.geo.circles.beads.four-in-a-ring) in another form. There a turn, seen in other coordinates, carries each bead to the next, and if one bead comes home, all do.
 
-[The picture shows the ways of the points in the three cases.][^ways]
+[The picture shows the ways of the points in the three cases.][^ways] The usual names are: *elliptic* for $|\kappa| = 1$, *loxodromic* for other $\kappa$ (also *hyperbolic* if $\kappa$ is positive), and *parabolic* for one fixed point.
 
 [^ways]: ![ways]
   For $|\kappa| = 1$ one goes around the two fixed points. For other $\kappa$ one goes from one to the other. With one fixed point all ways touch in it.

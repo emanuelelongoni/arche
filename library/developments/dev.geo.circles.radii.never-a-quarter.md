@@ -13,10 +13,10 @@ Take a circle of radius $1$ with two circles of radius $\frac12$ in it. Fill eve
 
 ::live geo-circles/own-packing
 
-All radii are one over a whole number: $\frac13, \frac16, \frac1{11}, \frac1{14}, \frac1{15}, \dots$ But $\frac14$, $\frac15$ and $\frac17$ never come, however long one goes on. *Why whole numbers? And why not these?*
+The figure is called an *Apollonian packing*. All radii are one over a whole number: $\frac13, \frac16, \frac1{11}, \frac1{14}, \frac1{15}, \dots$ But $\frac14$, $\frac15$ and $\frac17$ never come, however long one goes on. *Why whole numbers? And why not these?*
 
 :::write guess line | Write your guess
-Write into each circle one over its radius. Look at three circles that touch each other and at the two circles that touch all three. What could the five numbers have to do with each other?
+Write into each circle one over its radius. (For the large circle take $-1$, because it contains the others.) Look at three circles that touch each other and at the two circles that touch all three. What could the five numbers have to do with each other?
 :::
 
 ## Two places
@@ -25,7 +25,7 @@ We use the *curvature*, one over the radius. A [line has the curvature $0$](/rea
 
 Take three circles that touch each other in three different points. How large is a fourth one that touches all three? With the Pythagorean theorem one gets a quadratic equation, and in each step a square root. That the roots always disappear then looks like luck.
 
-*But a quadratic equation has two solutions, and there are two places for the fourth circle.* One lies in the gap between the three. The other one lies on the other side, or goes around them.
+*But a quadratic equation has two solutions, and there are two places for the fourth circle.* One lies in the gap between the three. The other one lies on the other side, or goes around them, or is a line.
 
 :::pause
 Look at the first three circles, with the curvatures $-1$, $2$, $2$. Which are the two circles that touch all three? Then take $2$, $2$ and $3$. One circle that touches all three is the large one. Where is the other one?
@@ -35,11 +35,14 @@ For the first three they are the two circles of radius $\frac13$, above and belo
 
 ## The circles as vectors
 
-A circle or line with a side is a vector $v$ with $\langle v, v\rangle = 1$, and its first entry is its curvature. Choose the sides so that the insides of our three circles do not overlap. If two of them touch, then
+[A circle or line with a side is a vector $v$][^vector] with $\langle v, v\rangle = 1$, and its first entry is its curvature. Choose the sides so that the insides of our three circles do not overlap. If two of them touch, then
 
 $$\langle v_i, v_j\rangle = -1 .$$
 
 For two circles outside of each other this is the calculation $\delta = s + s'$. For a circle that contains the other the sign of its vector is changed, and $1$ becomes $-1$.
+
+[^vector]:
+  *The product.* A circle with the centre $a$ and the radius $s$ is $v = (k, w, m) = \bigl(\frac1s, \frac as, \frac{|a|^2 - s^2}s\bigr)$, and $\langle v, v'\rangle = \operatorname{Re}(w\bar w') - \frac12(km' + k'm)$. For $-v$ the inside is what lies outside of the circle. For a line it is one of the two half planes. We call $\langle v, v\rangle$ the *length*, although it can be negative.
 
 Let $u$ be the vector of a fourth circle that touches all three, with a side that does not overlap theirs. So we look for all $u$ with
 
@@ -53,9 +56,9 @@ Let $n = v_1 + v_2 + v_3$. Compute $\langle n, v_1\rangle$ and $\langle n, n\ran
 $\langle n, v_1\rangle = 1 - 1 - 1 = -1$, and the same for $v_2$ and $v_3$. *So $n$ already satisfies the three linear equations.* But $\langle n, n\rangle = -1 - 1 - 1 = -3$. So the length is wrong.
 :::
 
-So $u = n + t$ with $\langle t, v_i\rangle = 0$ for all three $i$. The space has dimension $4$. So the vectors that are perpendicular to $v_1, v_2, v_3$ form a line. (The three vectors are independent: if $\sum c_iv_i = 0$, multiply by $v_i$. This gives $2c_i = c_1 + c_2 + c_3$ for each $i$. So all $c_i$ are equal to one $c$ with $2c = 3c$, and $c = 0$.)
+So $u = n + e$ with $\langle e, v_i\rangle = 0$ for all three $i$. The space has dimension $4$. So the vectors that are perpendicular to $v_1, v_2, v_3$ form a line. (The three vectors are independent: if $\sum c_iv_i = 0$, multiply by $v_i$. This gives $2c_i = c_1 + c_2 + c_3$ for each $i$. So all $c_i$ are equal to one $c$ with $2c = 3c$, and $c = 0$.)
 
-Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then we can choose $d = td_0$ with $\langle d, d\rangle = 1$.
+Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then $d_0$ has a multiple $d$ with $\langle d, d\rangle = 1$.
 
 :::pause
 Find all solutions $u = n + td$ of $\langle u, u\rangle = 1$.
@@ -93,9 +96,9 @@ The equation for one place alone [is due to Descartes][^gap], who wrote it to El
 
 ::drills fourth
 
-## Two gaps in the argument
+## Two things still to prove
 
-Two things we have taken for granted.
+We have taken two things for granted.
 
 *Why is $\langle d_0, d_0\rangle > 0$?* In our space there are vectors with a negative length. We know one, $n$, with $\langle n, n\rangle = -3$. If also $\langle d_0, d_0\rangle \le 0$, then all vectors $xn + yd_0$ would have the length $-3x^2 + y^2\langle d_0, d_0\rangle \le 0$. So there would be a whole plane without a vector of positive length.
 
@@ -107,14 +110,14 @@ It has dimension $3$, and all its vectors except $0$ have a positive length. A p
 
 So $d$ exists, and it is the vector of a circle or line. As it is perpendicular to $v_1, v_2, v_3$, its circle crosses the three at right angles, and it goes through the three points of contact. The reflection $v \mapsto v - 2\langle v, d\rangle d$ leaves the three in their places and exchanges $u_+$ and $u_-$. *So the inversion in this circle exchanges the two places.*
 
-*Can a circle touch the three with other signs?* If it touches with a side that overlaps some of them, one gets products $1$. [One can show](/atom/geo.circles.fourth-circle.proof) that then it is one of the three circles itself.
+*Can a circle touch the three with other signs?* If each of its two sides overlaps at least one of them, one gets the product $1$ with some and $-1$ with others. [One can show](/atom/geo.circles.fourth-circle.proof) that then it is one of the three circles itself.
 
 ## Which numbers do not come?
 
 The curvatures begin with $-1, 2, 2, 3$, and in each step one of the four numbers $k$ is replaced by $2(\text{sum of the other three}) - k$. To exclude $4$, $5$ and $7$ we look for something that does not change.
 
 :::pause
-Look at the four numbers modulo $4$. What are they at the beginning? What happens to a number in one step?
+Look at the remainders of the four numbers on division by $4$. (One says *modulo $4$*, and $\equiv$ means that two numbers have the same remainder.) What are they at the beginning? What happens to a number in one step?
 +++
 $-1, 2, 2, 3$ are $3, 2, 2, 3$ modulo $4$. If one replaces a $3$, one gets $2(2 + 2 + 3) - 3 = 11 \equiv 3$. If one replaces a $2$, one gets $2(3 + 2 + 3) - 2 = 14 \equiv 2$. *So modulo $4$ nothing ever changes.* All curvatures leave the remainder $2$ or $3$.
 :::
@@ -127,7 +130,7 @@ Every curvature in this figure leaves the remainder $2$, $3$, $6$ or $11$ after 
 
 The large circle fits, too: $-1$ leaves the remainder $11$.
 
-What is excluded does not come. But does everything come that is not excluded? The first numbers are $2, 3, 6, 11, 14, 15, 18, 23, 26, 27, 30, \dots$ and none is missing for a long time. The first one that is missing is $78$. It has the right remainder, and it is no curvature. After it there are more, but they become rare. Summer Haag, Clyde Kertzer, James Rickards and Katherine Stange found by computer that up to $10^{10}$ only $61$ are missing, the largest being $97\,287$. *Whether there are any beyond, nobody knows.* For many other figures of this kind one had believed for twenty years that all large numbers with a good remainder come. In 2023 the same four people proved that this is false for most of them. For our figure their reason does not apply.
+What is excluded does not come. But does everything come that is not excluded? The first numbers are $2, 3, 6, 11, 14, 15, 18, 23, 26, 27, 30, \dots$ and none is missing for a long time. The first one that is missing is $78$. It has the right remainder, and it is no curvature. After it there are more, but they become rare. Summer Haag, Clyde Kertzer, James Rickards and Katherine Stange found by computer that up to $10^{10}$ only $61$ are missing, the largest being $97\,287$. *Whether there are any beyond, nobody knows.* For many other figures of this kind one had believed for twenty years that all large numbers with a good remainder come. In 2023 the same four people proved that this is false for all such figures (with curvatures without a common factor) except two types. Our figure belongs to one of the two, and their reason does not apply to it.
 
 ::drills remainders
 
@@ -177,7 +180,7 @@ Use the formula with the root.
 :::
 
 :::write fractions-circles proof | A circle over every fraction
-For each fraction $\frac pq$ in lowest terms with $q \ge 1$ draw the circle with the radius $\frac1{2q^2}$ above the real line that touches the line at $\frac pq$. (A whole number $p$ is $\frac p1$.)
+For each fraction $\frac pq$ in lowest terms with $q \ge 1$ draw the circle with the radius $\frac1{2q^2}$ above the real line that touches the line at $\frac pq$. (A whole number $p$ is $\frac p1$. These are the *Ford circles*.)
 
 (a) Show that two different circles of this kind never overlap, and that those of $\frac pq$ and $\frac rs$ touch exactly if $ps - qr = \pm1$.
 

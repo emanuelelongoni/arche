@@ -39,7 +39,7 @@ piles:
   - id: dev.geo.circles.beads.four-in-a-ring/concentric-few
     marks: {purpose: read-the-angle, capability: recognise, about: [geo.inversion.steiner], needs: [], world: large beads, load: 2}
     form: choice
-    question: A coin lies in the middle of a ring, and $\frac{R - r}{R + r} = 0.9$. What can one say about a chain of beads?
+    question: A coin lies in the middle of a ring, and $\frac{R - r}{R + r} = \sin72^\circ \approx 0.951$. What can one say about a chain of beads?
     options:
     - It cannot close after one round.
     - It never closes.
@@ -47,12 +47,11 @@ piles:
     - Two beads close the ring.
     notes:
     - ''
-    - It may close after several rounds, if the angle is a rational part of a full turn.
+    - It closes with five beads after two rounds, since $72^\circ = \frac{2 \cdot 180^\circ}5$.
     - This needs $\sin60^\circ \approx 0.866$.
     - This would need the quotient $1$, so a coin of radius $0$.
     answer: 0
-    explanation: One round with $n$ beads needs $\sin\frac{180^\circ}n = 0.9$. For $n = 3$ the sine is about $0.866$, and for $n = 2$ it is $1$. So $0.9$
-      lies between them, and the beads are a little too large for three. After several rounds, in which beads overlap, the chain may still come back.
+    explanation: One round with $n$ beads needs $\sin\frac{180^\circ}n \approx 0.951$. For $n = 3$ the sine is about $0.866$, and for $n = 2$ it is $1$. So the beads are a little too large for three. But $72^\circ$ is $\frac25$ of $180^\circ$, and so the chain is home after five beads and two rounds, in which the beads overlap.
     lean:
       status: open
       scope: To be written.

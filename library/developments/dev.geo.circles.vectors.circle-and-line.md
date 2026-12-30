@@ -158,7 +158,7 @@ Put the centre of the circle at $0$. It has the vector $\bigl(\frac1s, 0, -s\big
 Both have an equation with the same four coefficients, and in the equation of a line the first one is $0$. From two equations one gets a number by a product, $\operatorname{Re}(w\bar w') - \frac12(km' + k'm)$. This was your guess:
 :::
 
-The space with three plus signs and one minus sign is also the space of events in the theory of relativity, with space and time. There the vectors of length $0$ are the ways of light. Here they are the points of the plane, as circles with the radius $0$.
+The space with three plus signs and one minus sign is also the space of events in the theory of relativity, with space and time. There the vectors of length $0$ are the ways of light. Here they are the points of the plane, as circles with the radius $0$, and the point $\infty$, with the vector $(0, 0, 1)$.
 
 Vectors can do something that circles cannot: one can add them. [This will show us why certain radii are always one over a whole number](/read/dev.geo.circles.radii.never-a-quarter).
 

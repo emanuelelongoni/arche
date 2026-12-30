@@ -102,7 +102,7 @@ In every piece of the sphere, however small, there are infinitely many of them.
 Both directions of the map, $u = \frac x{1 - t}$, $v = \frac y{1 - t}$ and the formula above, use only additions, multiplications and divisions. So rational numbers go to rational numbers both ways. A piece of the sphere without its edge has a piece of the plane without its edge as its shadow (leave out $N$ if it is in it), and in this there are infinitely many points with rational coordinates.
 :::
 
-In the plane it is the same with a circle: $v = 0$ gives $\bigl(\frac{2u}{1 + u^2}, \frac{u^2 - 1}{1 + u^2}\bigr)$. With $u = \frac pq$ this is $\bigl(\frac{2pq}{p^2 + q^2}, \frac{p^2 - q^2}{p^2 + q^2}\bigr)$, and *so one finds all triangles with a right angle and whole sides*.
+In the plane it is the same with a circle: $v = 0$ gives $\bigl(\frac{2u}{1 + u^2}, \frac{u^2 - 1}{1 + u^2}\bigr)$. With $u = \frac pq$ this is $\bigl(\frac{2pq}{p^2 + q^2}, \frac{p^2 - q^2}{p^2 + q^2}\bigr)$, and *so one finds all triangles with a right angle and whole sides, up to a common factor*.
 
 ::drills rational
 

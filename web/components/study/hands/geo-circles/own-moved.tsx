@@ -54,7 +54,7 @@ export default function OwnMoved() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>{says}</p>
-        <p>{good ? "Every circle and every line goes to a circle or a line. Pull the circle over the point that goes to ∞, and the image opens to a line." : "The image of the circle is an ellipse. So this map is not on the list."}</p>
+        <p>{good ? (i < 2 ? "Every circle and every line goes to a circle or a line. Pull the circle over the point that goes to ∞, and the image opens to a line." : "Every circle goes to a circle of the same size, and every line to a line.") : "The image of the circle is an ellipse. So this map is not on the list."}</p>
       </div>
     </>
   );

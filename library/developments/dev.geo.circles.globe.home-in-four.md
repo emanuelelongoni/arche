@@ -25,7 +25,7 @@ Compute the way of $0$. Then look for a number that does not move at all. What c
 
 ## A globe over the plane
 
-Put a ball of radius $1$ so that the plane cuts it in the equator. The north pole is $N = (0, 0, 1)$. From $N$ draw the line through a point $P$ of the sphere. It meets the plane in one point $z$. *This is the shadow of $P$, if a lamp stands in the north pole.*
+Put a ball of radius $1$ so that the plane cuts it in the equator. The north pole is $N = (0, 0, 1)$. From $N$ draw the line through a point $P$ of the sphere. It meets the plane in one point $z$. *This is the shadow of $P$, if a lamp stands in the north pole.* The map from $P$ to $z$ is called *stereographic projection*.
 
 :::pause
 Let $P = (x, y, t)$ and $z$ be its shadow, written as a complex number. Find $z$. Where are the shadows of the southern half, of the equator and of points close to $N$?

@@ -41,7 +41,7 @@ export default function OwnSteps() {
             <>
               <p>{shown.map(say).join(" → ")} → …</p>
               <p>Trace {tr}, determinant {det}. The square of the trace over the determinant is {dec(tau, 2)}.</p>
-              <p>{period ? (period === 1 ? "This is the identity." : `It is home after ${period} steps.`) : tau === 4 ? "It is a shift in another coordinate, with one fixed point. It never comes home." : tau > 0 && tau < 4 ? "It turns, but not by a rational part of a full turn. It never comes home." : "It pushes all points towards one of its fixed points. It never comes home."}</p>
+              <p>{period ? (period === 1 ? "This is the identity." : `It is home after ${period} steps.`) : tau === 4 ? "It is a shift in another coordinate, with one fixed point. It never comes home." : tau > 0 && tau < 4 ? "It turns, but not by a rational part of a full turn. It never comes home." : "It pushes all points except one towards a fixed point. It never comes home."}</p>
               {!!tau && tau < 0 && <p>Here κ is negative, so the points jump from one side to the other.</p>}
             </>
           )}

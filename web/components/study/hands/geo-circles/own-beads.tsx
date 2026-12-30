@@ -21,7 +21,7 @@ export default function OwnBeads() {
   const each = (half * 360) / Math.PI;
   const total = n * each;
   const rest = total - 360 * Math.round(total / 360);
-  const home = Math.abs(rest) < 0.05;
+  const home = Math.abs(rest) < 1e-6;
   return (
     <>
       <Dial id="beads-coin" label={<>Radius of the coin {dec(r, 1)}</>} value={r} min={0.5} max={4} step={0.1} on={coin} says={dec(r, 1)} />
@@ -38,7 +38,7 @@ export default function OwnBeads() {
         <div className="duo__say" aria-live="polite">
           <p>{home ? `The next bead would be the first one again. The ring closes with ${n} beads${Math.round(total / 360) > 1 ? ` after ${Math.round(total / 360)} rounds` : ""}.` : "The next bead would not be the first one."}</p>
           <p>If one gives both circles one centre, each bead is the one before, turned by {dec(each, 2)}°. {n} times this is {dec(total, 1)}°.</p>
-          <p>Move the first bead. {home ? "The ring stays closed, although all sizes change." : "The gap changes its size and its place, but it never closes."}</p>
+          <p>Move the first bead. {home ? (d < 1e-9 ? "The ring stays closed, and all beads keep their size." : "The ring stays closed, although the sizes change.") : "The ring does not close, wherever one begins."}</p>
           <p>The ring closes with four beads for the coin of radius 1 at the distance 1.</p>
         </div>
       </div>

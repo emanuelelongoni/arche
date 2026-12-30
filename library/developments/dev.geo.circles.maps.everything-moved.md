@@ -89,7 +89,8 @@ The last sentence is still open. We know that a product of inversions keeps circ
 :::pause
 A fractional linear map with $c \ne 0$ can be written as $\frac{az + b}{cz + d} = \frac ac + \frac{e}{z + d/c}$ with a number $e \ne 0$. From which simple maps is it made? How does one get each of them from inversions?
 +++
-From a shift, from $z \mapsto \frac1z$, from the multiplication by $e$, and from another shift.
+For $c = 0$ the map is a multiplication and a shift. For $c \ne 0$ it is made from a shift, from $z \mapsto \frac1z$, from the multiplication by $e$, and from another shift.
+
 - A shift is the product of the mirrors in two parallel lines.
 - $\frac1z$ is the inversion in the unit circle and then the mirror in the real line.
 - To multiply by $e = r(\cos\varphi + i\sin\varphi)$ is a stretching and a turn. The turn comes from two mirrors in lines through $0$ with the angle $\frac\varphi2$. The stretching by $r$ comes from the inversions in the circles around $0$ with the radii $1$ and $\sqrt r$.
@@ -98,7 +99,7 @@ From a shift, from $z \mapsto \frac1z$, from the multiplication by $e$, and from
 So everything comes from inversions, each time from an even number of them. If $z \mapsto \bar z$ stands before, it is one more. [An even number of inversions gives a fractional linear map, and an odd number gives one after the mirror.][^net]
 
 [^net]: ![net]
-  A net of squares and its image under $\frac1z$. All lines have become circles through one point, and the right angles are still there.
+  A net of squares and its image under $\frac1z$. The two lines through $0$ are lines again. All others have become circles through $0$, and the right angles are still there.
 
 ::drills parity
 

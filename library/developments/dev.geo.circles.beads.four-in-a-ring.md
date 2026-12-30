@@ -123,12 +123,12 @@ The sum is $\frac{36 + 1 - 1}1 = 36$ and the product is $36$. The equation $x^2 
 Let a coin lie inside a ring without touching it. If a chain of beads between them is back at its first bead after $n$ steps, then *every* chain is back at its first bead after $n$ steps.
 :::
 
-This is Jakob Steiner's theorem of 1826. The proof never calculates a bead. It moves the figure to a place where the beads can be exchanged with each other by a turn. This symmetry was there before, only it did not look like a turn.
+This is Jakob Steiner's theorem of 1826, called *Steiner's porism*. (A porism, in this sense, is a figure that closes for every beginning or for none.) The proof never calculates a bead. It moves the figure to a place where the beads can be exchanged with each other by a turn. This symmetry was there before, only it did not look like a turn.
 
 :::pause
 And if the coin touches the ring? Which point do we send to infinity now, and does a chain of beads ever close?
 +++
-Now there is no pair of mirror images: the discriminant is $0$. Send the point where they touch to infinity. Then the ring and the coin are two parallel walls, and the beads are equal coins in one long row. *No chain ever closes.* The beads become smaller and smaller towards the point of contact. This was [the chain with the radii $\frac1{n^2 + 2}$](/read/dev.geo.circles.keeps.chain-of-coins).
+Now there is no pair of mirror images: the discriminant is $0$. Send the point where they touch to infinity. Then the ring and the coin are two parallel walls, and the beads are equal coins in one long row. *No chain ever closes.* The beads become smaller and smaller towards the point of contact. [The chain with the radii $\frac1{n^2 + 2}$](/read/dev.geo.circles.keeps.chain-of-coins) was of this kind.
 :::
 
 ::drills closes
@@ -158,7 +158,7 @@ For polygons between two conics [something very similar is true](/read/dev.geo.c
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A figure closes for every beginning if all beginnings can be carried into each other by a symmetry that keeps the rest. If one does not see the symmetry, move the figure until it is a turn.
+- A figure closes for every beginning or for none if all beginnings can be carried into each other by a symmetry that keeps the rest. If one does not see the symmetry, move the figure until it is a turn.
 - To move something to a good place, say what you want in words that the move respects. "Centre" is not such a word, but "mirror image of infinity" is.
 - Two equations of mirror images give a sum and a product, and so a quadratic equation.
 - If the two circles touch, the good place is a pair of walls, and nothing closes.

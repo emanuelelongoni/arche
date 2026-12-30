@@ -23,7 +23,7 @@ Four points have six differences. Which expression in these differences could te
 
 On a circle or a line everything is hard to see, but there is one line that a number recognises at once. It is the real line: $z$ lies on it exactly if $z$ is real. So we would like to move the figure until the circle in question is the real line.
 
-The maps that we use are the *fractional linear maps*
+The maps that we use are the *fractional linear maps*, which are also called *Möbius transformations*,
 
 $$z \mapsto \frac{pz + q}{rz + s} \qquad\text{with } ps - qr \ne 0 .$$
 
@@ -125,7 +125,7 @@ $$\begin{gathered}
 = [z_1, z_3; z_2, z_4]\;[w_1, w_3; w_2, w_4] .
 \end{gathered}$$
 
-One only has to write it out. In the numerator of the left side stand the four products $(z_1 - z_2)(w_2 - w_1)$ and $(z_3 - z_4)(w_4 - w_3)$ and all four differences $z_j - w_j$, and in the denominator again all four, with four changes of sign. *They cancel, and the edges of the floor and the lid are left.*
+One only has to write it out. In the numerator of the left side stand the two products $(z_1 - z_2)(w_2 - w_1)$ and $(z_3 - z_4)(w_4 - w_3)$ and all four differences $z_j - w_j$, and in the denominator again all four, with four changes of sign. *They cancel, and the edges of the floor and the lid are left.*
 
 The four walls give real numbers different from $0$. So does the floor. So the number of the lid is real, and this is the theorem. (If one of the points is $\infty$, first move all eight into the plane by a fractional linear map.)
 
@@ -137,7 +137,7 @@ Let $a, b, c$ be the corners, $d, e, f$ the marks on $bc$, $ca$, $ab$, and $m$ t
 The three sides of the cube at $\infty$ are the side lines of the triangle. Two more are the circles through $a, e, f, m$ and $b, f, d, m$. The sixth contains $c, e, m, d$, and this was to be shown: *the third circle goes through $m$, too.*
 :::
 
-The theorem speaks of eight different points. If $m$ falls on a corner or a mark, as for the marks $(3, 0)$, $(5, 1)$ and $(0, 1)$, it says nothing. The same holds if the first two circles only touch in $f$. Then there is no second common point.
+The theorem speaks of eight different points. If the common point is one of the marks, it says nothing. For the marks $(3, 0)$, $(5, 1)$ and $(0, 1)$ this happens: the circles at $(0, 0)$ and $(6, 0)$ only touch in $(3, 0)$, and there is no second common point. (It cannot be a corner, since no circle contains three points of a side line.)
 
 ::drills cube
 

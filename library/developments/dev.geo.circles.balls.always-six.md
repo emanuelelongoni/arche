@@ -192,5 +192,5 @@ Send the point where the balls $A$ and $B$ touch to infinity, by an inversion wi
 +++
 (a) The point opposite to the centre of the inversion on $A$ is at the distance $2a$ and goes to the distance $\frac1{2a}$. The plane is perpendicular to this direction. So the wall that comes from $A$ is at the distance $\frac1{2a}$ from the centre of the inversion, and the one that comes from $B$ at the distance $\frac1{2b}$ on the other side.
 
-(b) As for circles, a ball of radius $s$ whose centre is at the distance $D > s$ goes to a ball of radius $\frac s{D^2 - s^2}$. With $s = \frac h2$ the curvature is $\frac{D^2 - s^2}s = \frac{2D^2}h - \frac h2$. *So a ball in the ring is small if its equal image is far away. The seven images are at different distances only because the centre of the inversion is not in the middle.*
+(b) As for circles, a ball of radius $s$ whose centre is at the distance $D > s$ goes to a ball of radius $\frac s{D^2 - s^2}$. With $s = \frac h2$ the curvature is $\frac{D^2 - s^2}s = \frac{2D^2}h - \frac h2$. *So a ball in the ring is small if its equal image is far away. The six images of the ring are not all equally far from the centre of the inversion, because this centre is not above the middle of the seventh ball. It cannot be there, since it lies outside that ball.*
 :::

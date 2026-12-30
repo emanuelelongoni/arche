@@ -48,17 +48,17 @@ if reading(D + "keeps.chain-of-coins"):
         disc(f, at, -0.5, 0.5, "l", fill=False)
         ring(f, at, 0, 1)
         name(f, at, -0.5, "2", 0, 6, size=18)
-    with Fig("stack", 214) as f:
-        at = frame(78, 107, 66)
+    with Fig("stack", 236) as f:
+        at = frame(78, 112, 66)
         for c, r in chain:
             disc(f, at, c, r)
         ring(f, at, 0, 1, "l", MOSS)
         ring(f, at, -0.5, 0.5, "l", MOSS)
         dots(f, at, [-1], "a")
-        at = frame(208, 107, 100)
+        at = frame(208, 112, 100)
         for n in range(-2, 3):
             disc(f, at, 0.5j * n, 0.25)
-            name(f, at, 0.5j * n, str(abs(n)), 0, 4, size=12)
+            name(f, at, 0.5j * n, str(n).replace("-", "−"), 0, 4, size=12)
         for x in (-0.25, 0.25):
             seg(f, at, x - 1.05j, x + 1.05j, "l", MOSS)
 

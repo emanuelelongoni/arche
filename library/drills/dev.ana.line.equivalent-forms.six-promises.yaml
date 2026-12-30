@@ -69,9 +69,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
       declaration: Arche.Drills.Items.SixPromises.passed_to_a_half
-      scope: The key is right and the other option is wrong, for every closed interval of positive length, every sequence,
-        every family of sets and every set S of real numbers. In the last case the half is the one that the explanation
-        names. In every such interval there are two points, one in each half and away from the middle, so that no half contains
+      scope: The three implications hold for every closed interval of positive length, every sequence,
+        every family of sets and every set S of real numbers. In the last of them the half is the one that the explanation
+        names. The other option fails for some sets only. In every such interval there are two points, one in each half and away from the middle, so that no half contains
         both.
   - id: dev.ana.line.equivalent-forms.six-promises/every-tenth-term
     marks: {purpose: some-draw-all, capability: apply, about: [ana.line.cauchy], needs: [], world: real line, load: 3, belief: 'If
@@ -97,8 +97,8 @@ piles:
     explanation: >-
       Rising: each term from $x_{10}$ on lies between $x_{10k}$ and $x_{10k + 10}$ for some $k$, and these two both tend
       to $7$. Settling: from some place on all terms are closer than $\tfrac\varepsilon2$ to each other, and a late
-      selected term is closer than $\tfrac\varepsilon2$ to $7$. Neighbours: from each term it is at most nine steps to
-      the next selected one. If each step is shorter than $\tfrac\varepsilon{20}$ and the selected term is closer than
+      selected term is closer than $\tfrac\varepsilon2$ to $7$. Neighbours: among any ten neighbouring terms there is a
+      selected one. So from each term it is at most nine steps to a selected one (and none, if the term is selected itself). If each step is shorter than $\tfrac\varepsilon{20}$, and the selected term is closer than
       $\tfrac\varepsilon2$ to $7$, the term is closer than $\varepsilon$ to $7$. But if all terms lie between two bounds,
       the others may still do what they like between them. Let $x_{10}, x_{20}, \dots$ be $7$ and all others $0$. Then
       one part tends to $7$ and another to $0$.

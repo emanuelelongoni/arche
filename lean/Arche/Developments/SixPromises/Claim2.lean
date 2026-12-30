@@ -20,8 +20,8 @@ theorem lim_of_isLUB {x : ℕ → K} (hx : Monotone x) {s : K} (hs : IsLUB (Set.
   exact ⟨N, fun n hn => abs_lt.2
     ⟨by linarith [hx hn], by linarith [show x n ≤ s from hs.1 ⟨n, rfl⟩]⟩⟩
 
-/-- If `1, 2, 3, …` had an upper bound, it would converge to some `s`, and without its first term
-both to `s` and to `s + 1`. -/
+/-- Under Rise, an upper bound of `1, 2, 3, …` would make this sequence converge to some `s`, and without its
+first term it would converge both to `s` and to `s + 1`. -/
 theorem companion (h : Rise K) : Companion K := by
   intro y
   by_contra! bd

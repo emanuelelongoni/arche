@@ -6,7 +6,7 @@ import { clamp, dec } from "../numbers";
 import { creep, lengths, type Open } from "./creep";
 import "./line.css";
 
-/** The way from 0 to 1 has twenty steps, and the ends lie on them. */
+/** The way from 0 to 1 has twenty steps. The ends are whole numbers of steps, from -4 to 24, so they may lie outside the way. */
 const N = 20;
 const GIVEN: { name: string; all: Open[] }[] = [
   { name: "ends that touch", all: [[-2, 7], [7, 13], [12, 22]] },

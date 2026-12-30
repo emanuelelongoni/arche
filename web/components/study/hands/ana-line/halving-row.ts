@@ -42,7 +42,7 @@ export const ROWS: Row[] = [
   row("two crowds", "For odd n the term is 1/3 + 1/(3n), and for even n it is 2/3 − 1/(3n).", two, (u, v) => (holds(u, v, 1 / 3, 2 / 3) ? Infinity : first((n) => value(two(n)), u, v, 1100))),
   row("1, ½, ⅓, …", "The term with the number n is 1/n.", (n) => [1, n], (u, v) => (u === 0 ? Infinity : Math.floor(1 / u + 1e-9) - Math.ceil(1 / v - 1e-9) + 1)),
   row("1, ½, 0, 1, ½, 0, …", "The same three numbers return for ever.", three, (u, v) => (holds(u, v, 0, 0.5, 1) ? Infinity : 0)),
-  row("fractions between 0 and 1", "All fractions between 0 and 1, without 0 and 1: first the one with the denominator 2, then those with 3, and so on.", fraction, () => Infinity),
+  row("fractions between 0 and 1", "All fractions between 0 and 1, without 0 and 1, in lowest terms: first the one with the denominator 2, then those with 3, and so on, and for each denominator from the smallest to the largest.", fraction, () => Infinity),
 ];
 export type Half = 0 | 1;
 /** The intervals, from the whole one on. */

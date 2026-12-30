@@ -54,7 +54,7 @@ theorem certificate (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K
     -- from Select to Settle, and nobody is infinitely large
     (Select K → Companion K ∧ Settle K) ∧
     -- on the way, in every ordered field: a sequence that settles stays between two bounds, and if a
-    -- subsequence converges, all its terms converge to the same place
+    -- subsequence converges, the whole sequence converges to the same limit
     (∀ x : ℕ → K, Settles x → ∃ a b, ∀ n, x n ∈ Set.Icc a b) ∧
     (∀ x : ℕ → K, Settles x → ∀ i : ℕ → ℕ, StrictMono i → ∀ s,
       Lim (fun k => x (i k)) s → Lim x s) := by

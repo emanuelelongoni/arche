@@ -93,7 +93,7 @@ export const pieces = {
     const at = (t, s) => [-240 + 120 * t, 70 - 220 * s];
     S("line", { x1: -240, y1: 70, x2: 240, y2: 70, class: "pm-axis" }, svg);
     S("line", { x1: -240, y1: 70, x2: -240, y2: -130, class: "pm-axis" }, svg);
-    [0.25, 0.5, 0.75].forEach((s) => { S("line", { x1: -240, y1: at(0, s)[1], x2: 240, y2: at(0, s)[1], class: "pm-hair" }, svg); text(svg, 238, at(0, s)[1] - 5, `${100 * s} %`, "pm-name pm-end"); });
+    [0.25, 0.5, 0.75].forEach((s) => { S("line", { x1: -240, y1: at(0, s)[1], x2: 240, y2: at(0, s)[1], class: "pm-hair" }, svg); text(svg, -234, at(0, s)[1] - 5, `${100 * s} %`, "pm-name"); });
     [0, 1, 2, 3, 4].forEach((t) => text(svg, at(t, 0)[0], 88, String(t), "pm-small"));
     curve(svg, Array.from({ length: 161 }, (_, i) => at(i / 40, X.priced(i / 40).pairs)), "pm-curve");
     const d = S("circle", { r: 8, class: "pm-dot" }, svg), row = signs(svg, 24, 24, 21, 104);
@@ -128,9 +128,10 @@ export const pieces = {
     const show = () => {
       g.replaceChildren();
       for (let j = 1; j <= k; j++) { const [a, b] = X.between(j).map(x), y = -110 + 38 * (j - 1); S("rect", { x: a - 1.5, y, width: b - a + 3, height: 24, rx: 2, class: j === k ? "pm-bar pm-bar--on" : "pm-bar" }, g); text(g, b + 14, y + 17, String(2 * j), "pm-name"); }
-      say(says, X.saySheet(k));
+      say(says, X.saySheet(k) + (k === most ? " This is the last step here." : ""));
     };
-    box.append(says, buttons([["Wider by two", () => (k < most && k++, show())], ["Begin again", () => ((k = 1), show())]]));
+    const row = buttons([["Wider by two", () => (k < most && k++, show())], ["Begin again", () => ((k = 1), show())]]);
+    box.append(says, row);
     show();
   },
 };

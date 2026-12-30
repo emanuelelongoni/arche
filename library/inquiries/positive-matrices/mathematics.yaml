@@ -63,7 +63,7 @@
 - id: tenth
   place: try tenth
   claim: The number of rows of n signs 0, 1 with at most n/10 pairs of neighbouring ones is at most C (rho(t) t^(-1/10))^n for 0 < t <= 1, with rho(t) =
-    (1 + t + sqrt((1 - t)^2 + 4))/2.
+    (1 + t + sqrt((1 - t)^2 + 4))/2. The growth of this number is the least value of rho(t) t^(-1/10), about 1.908, taken at t about 0.475.
   lean:
     status: open
     scope: To be written.
@@ -101,6 +101,45 @@
   place: try dearest
   claim: Among the rules that forbid a single block of three signs the growth is about 1.839 for 000 and 111, about 1.755 for 010 and 101, and the golden
     ratio for the four others.
+  lean:
+    status: open
+    scope: To be written.
+- id: connected-groups
+  place: '"What must one remember?"'
+  claim: For a table with entries 0 and 1 whose places are not all connected the growth of the number of walks is the largest of the eigenvalues of its
+    groups of connected places.
+  lean:
+    status: open
+    scope: To be written.
+- id: fair-walk
+  place: try fair_walk
+  claim: With p_ij = a_ij v_j/(rho v_i) every walk with n steps from i to j has the chance v_j/(v_i rho^n), and the only stationary distribution is u_i
+    v_i with the sum 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: no-jump
+  place: try no_jump
+  claim: If the positive entries of an irreducible table change smoothly and stay positive, then rho and the kept vectors with the sum 1 change smoothly.
+  lean:
+    status: open
+    scope: To be written.
+- id: no-machine
+  place: try no_machine
+  claim: No machine with finitely many places allows exactly the rows of two kinds of fitting brackets.
+  lean:
+    status: open
+    scope: To be written.
+- id: row-decides
+  place: try row_decides
+  claim: A rule for rows with s places allows walks of every length if it allows a walk with s steps.
+  lean:
+    status: open
+    scope: To be written.
+- id: for-nothing
+  place: try for_nothing
+  claim: If the places of a rule are connected and one forbids a further block that occurs in allowed rows, the growth becomes smaller. For places that
+    are not connected this can fail.
   lean:
     status: open
     scope: To be written.

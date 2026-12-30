@@ -12,6 +12,8 @@ Looked up on 30 December 2026.
 | Compact disc: at least two and at most ten zeros between ones, 8 bits as 14 signs and 3 more, 17 in all | [Wikipedia, Eight-to-fourteen modulation](https://en.wikipedia.org/wiki/Eight-to-fourteen_modulation) |
 | Hard discs with (2, 7) and the rate 1/2 | [Wikipedia, Run-length limited](https://en.wikipedia.org/wiki/Run-length_limited) |
 | Adler, Coppersmith, Hassner 1983: for a rule of finite type and p/q at most its freedom there is such a machine with a bounded look when reading | B. Marcus, R. Roth, P. Siegel, [An Introduction to Coding for Constrained Systems](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/chapters1-9.pdf), Theorems 4.1 and 4.8, read there |
+| Parry 1964: only one freest writer among all, for finitely many connected places | abstract of R. Burton, J. Steif, [Non-uniqueness of measures of maximal entropy](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), seen in a search; the year 1964 (Trans. Amer. Math. Soc. 112, 55 to 65): search |
+| The machine with weights 2 and 1 | found by our own calculation; it is also Example 5.1 of the book in the row above |
 | Krieger 1974: exactly two for the brackets | reported in [arXiv 2310.18855](https://arxiv.org/abs/2310.18855), Section on the Dyck shift, read there |
 | Baxter 1980, hexagons, 1.395486; no exact solution for squares | [Wikipedia, Hard hexagon model](https://en.wikipedia.org/wiki/Hard_hexagon_model) |
 | The digits 1.503048...; no closed form known | [OEIS A085850](https://oeis.org/A085850) and [MathWorld](https://mathworld.wolfram.com/HardSquareEntropyConstant.html), seen in a search; the first digits are calculated in `check.mjs` |
@@ -24,9 +26,9 @@ Looked up on 30 December 2026.
 
 ## On trust
 
-Nothing in the main line. Told as history: the general theorem on machines, Krieger's "exactly two", the freezing of the sheet, Berger, Hochman and Meyerovitch, Baxter.
+Nothing in the main line. Told as history: the general theorem on machines, Parry's uniqueness among all writers, Krieger's "exactly two", the freezing of the sheet, Berger, Hochman and Meyerovitch, Baxter.
 
-Used without a proof in the text: the law of large numbers in one sentence after the task `tenth` (that the bound cannot be improved), and that the number for sheets is a limit in both directions.
+Used without a proof in the text: the law of large numbers for the pairs in the second half of the task `tenth`, and that the number for sheets is a limit in both directions.
 
 ## Theorems
 
@@ -38,6 +40,8 @@ Used without a proof in the text: the law of large numbers in one sentence after
 | Only one stationary distribution | `lin.positive.frobenius`, for the transposed table of chances |
 | A smaller entry | `lin.positive.monotone` |
 | A row of magnets | `prob.ising.one-dimension` |
+| Freezing for magnets in a sheet | `prob.ising.peierls` |
+| Finitely many futures | `top.symbolic.sofic` |
 | Growth of a rule by a matrix | proved here; also `top.symbolic.perron` |
 | Rayleigh's quotient for symmetric tables | used in the task `below`, stated there |
 

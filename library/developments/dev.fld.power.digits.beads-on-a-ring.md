@@ -36,10 +36,10 @@ So on both sides there is a set with $64$ elements and a map that is the identit
 :::pause
 Show that both maps have equally many rings of each length, without comparing any element with any colouring. How many elements are back after $m$ steps, and how many colourings, if $m$ divides $6$?
 +++
-In $K$ the elements with $x^{2^m}=x$ form the subfield with $2^m$ elements. A colouring is back after $m$ places if its colours repeat after $m$ beads. One may choose $m$ of them freely, so there are $2^m$. The numbers are equal for $m=1,2,3,6$. From them one finds the number of rings of length $1$, then of length $2$, and so on, by subtracting. So these numbers are equal too.
+In $K$ the elements with $x^{2^m}=x$ form the subfield with $2^m$ elements. A colouring is back after $m$ places if its colours repeat after $m$ beads. One may choose $m$ of them freely, so there are $2^m$. The numbers are equal for $m=1,2,3,6$. Let $R_d$ be the number of rings of length $d$. An element is back after $m$ steps exactly if the length $d$ of its ring divides $m$. So on both sides $2^m=\sum_{d\mid m}d\,R_d$. This gives $R_1$, then $R_2$ and $R_3$, then $R_6$: take away the elements in shorter rings, and divide what is left by $m$. So these numbers are equal too.
 :::
 
-So we know *that* the numbers agree, and for every $n$ and every number $q$ of elements in the same way. And still one is not content. I give you the polynomial $X^6+X+1$. Which necklace belongs to it? The calculation does not say. We should like to have a map that takes each element to a colouring, such that *squaring becomes turning*.
+So we know *that* the numbers agree, and for every $n\ge1$ and every finite field, with $q$ elements in the place of $2$, in the same way. And still one is not content. I give you the polynomial $X^6+X+1$. Which necklace belongs to it? The calculation does not say. We should like to have a map that takes each element to a colouring, such that *squaring becomes turning*.
 
 ## A number that turns
 
@@ -58,7 +58,7 @@ Do it with whole numbers. Let $k=142857$. Calculate $10k$ and subtract a multipl
 $10k=1428570=1\cdot999999+428571$. In general let $c$ be the first of the six digits. In $10k$ it stands for $c\cdot10^6=c\cdot999999+c$. Take $c\cdot999999$ away, and $c$ stands at the end.
 :::
 
-So *multiplying by $10$ modulo $10^6-1$ turns a number with six digits*. In the same way multiplying by $q$ modulo $q^n-1$ turns a number with $n$ digits in base $q$.
+So *multiplying by $10$ modulo $10^6-1$ turns a number with six digits*. In the same way multiplying by $q$ modulo $q^n-1$ turns a number $k$ with $n$ digits in base $q$, if $1\le k\le q^n-1$ and the result is also taken from $1$ to $q^n-1$. (So the word in which all digits are $q-1$ stays as it is and does not become $0$.)
 
 Where in a field with $q^n$ elements does one multiply by $q$ modulo $q^n-1$? In the exponents. The $q^n-1$ elements other than $0$ are [the powers of one element $a$][^generator], and $a^{q^n-1}=1$. If one raises $a^k$ to the power $q$, one gets $a^{qk}$. So the exponent is multiplied by $q$, and it matters only modulo $q^n-1$.
 
@@ -97,7 +97,7 @@ $$1\mapsto1,\qquad a\mapsto a^2,\qquad a^2\mapsto a^4=a^2+a .$$
 This is no rotation. That basis was made for multiplying by $a$. For squaring we need another one.
 
 :::pause
-What must be true of a basis $b_0,b_1,b_2$, so that squaring moves the coordinates one place round? Which single element decides about everything?
+What must be true of a basis $b_0,b_1,b_2$, so that squaring takes the coordinates $(c_0,c_1,c_2)$ to $(c_2,c_0,c_1)$? Which single element decides about everything?
 +++
 Squaring must take $b_0$ to $b_1$, $b_1$ to $b_2$ and $b_2$ to $b_0$. So $b_1=b_0^2$ and $b_2=b_0^4$, and $b_0^8=b_0$ is true in any case. So we look for an element $b$ such that $b,b^2,b^4$ is a basis.
 :::
@@ -145,14 +145,14 @@ Now the question of the beginning has an answer, and even two.
 Let $F$ be a field with $q$ elements and $n\ge1$. There are as many monic irreducible polynomials over $F$ whose degree divides $n$ as there are necklaces with $n$ beads in $q$ colours. Those of degree $d$ correspond to the necklaces that have exactly $d$ different positions when they are turned.
 :::
 
-So each of the two maps gives a list: necklace here, polynomial there. The lists are not the same. In our example $a$ is $001$ on the first ring and $110$ on the second.
+So each of the two maps gives a list: necklace here, polynomial there. The two lists can be different. In our example with $8$ elements $a$ is $001$ on the first ring and $110$ on the second. So the necklace of $a$ has one black bead in the first list and two in the second.
 
 | | The digits | The coordinates |
 | --- | --- | --- |
 | The colours are | the numbers $0,\dots,q-1$ | the elements of $F$ |
 | One must choose | a generator $a$ | an element $b$ as above |
-| One can see | products: the exponents are added | sums: one adds bead by bead |
-| One cannot see | sums | products |
+| One can see | products of elements other than $0$: the exponents are added modulo $q^n-1$ | sums: one adds bead by bead |
+| No simple rule in general | for sums | for products |
 | The element $1$ is | the word with all digits $q-1$ | a word with all beads equal, not $0$ |
 
 :::pause
@@ -163,7 +163,7 @@ $1^q=1$, so the word of $1$ does not change when it is turned. This means that a
 
 ::proofs count-or-match
 
-Neither of the two lists is *the* natural one. With another generator, or another $b$, one gets another list. What does not depend on a choice is that a field with $q^n$ elements, with the map $x\mapsto x^q$, looks like the set of all words with $n$ letters that one can turn.
+Neither of the two lists is *the* natural one. With another generator, or another $b$, one may get another list. (Not always: $a^q$ in the place of $a$, or $b^q$ in the place of $b$, only turns all the words.) What does not depend on a choice is that a field with $q^n$ elements, with the map $x\mapsto x^q$, looks like the set of all words with $n$ letters that one can turn.
 
 ::drills pictures
 
@@ -189,7 +189,7 @@ Let the word of $k$ stand for $a^k$, and $00\ldots0$ for $0$. The numbers from $
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If two sets have the same size, one can still ask for a map that explains it. Here it should carry $x\mapsto x^q$ to a rotation.
-- Multiplying by $q$ modulo $q^n-1$ turns the $n$ digits in base $q$. In a finite field this happens in the exponents.
+- Multiplying by $q$ modulo $q^n-1$ turns the $n$ digits in base $q$, for the numbers from $1$ to $q^n-1$. In a finite field this happens in the exponents.
 - In a suitable basis $b,b^q,b^{q^2},\dots$ the coordinates turn as well. Such a basis exists because a polynomial of small degree has too few roots.
 - The first picture shows products, the second one sums. Before you choose coordinates, ask which map they should make simple.
 :::
@@ -219,7 +219,7 @@ For (b), which element has the word $11\ldots1$?
 :::
 
 :::write decimal-rings proof | Other fractions
-Let $\ell$ be a prime other than $2$ and $5$, and let $h$ be the smallest number with $10^h\equiv1$ modulo $\ell$.
+Let $\ell$ be a prime other than $2$ and $5$, and let $h\ge1$ be the smallest positive integer with $10^h\equiv1$ modulo $\ell$.
 
 (a) Show that the decimal digits of $\frac r\ell$, for $1\le r<\ell$, repeat from the first digit after the point with the least period $h$.
 

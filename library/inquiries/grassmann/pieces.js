@@ -213,7 +213,7 @@ export const pieces = {
       }
       rod(...r1, -3, 7.2, "rod", "1");
       rod(...r2, -3, 7.2, "rod", "2");
-      rod(...r3, -0.8, 2.1, "rod", "3");
+      rod(...r3, -1.2, 2.2, "rod", "3");
       rod(...r4, 3.4, -3.4, "rod mine", "4");
       dot(g, see([0, 0, 0]), 4, "pin");
       name(g, X.add(see([0, 0, 0]), [-4, 24]), "0");

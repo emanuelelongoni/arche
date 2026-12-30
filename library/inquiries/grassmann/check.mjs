@@ -80,6 +80,20 @@ const names = new Set(twelve.map((m) => {
   return `${times(1 / k, w).map((x) => Math.round(x))} ${X.pitch(m) > 0}`;
 }));
 assert.equal(names.size, 12);
+// and one block up to the 48 symmetries of the cube
+{
+  const key = (p, q) => [p.join(), q.join()].sort().join("|"), at = new Map(edges.map((e, i) => [key(e.a, add(e.a, e.d)), i])), orbit = new Set();
+  const start = [[0, [0, 0, 0]], [0, [0, 0, 1]], [1, [0, 0, 0]], [1, [1, 0, 1]], [2, [0, 1, 0]], [2, [1, 1, 0]]].map(([k, a]) => edges.find((e) => e.k === k && e.a.join() === a.join()));
+  for (const p of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) for (const f of X.corners) {
+    const go = (x) => p.map((q, i) => (f[i] ? 1 - x[q] : x[q]));
+    orbit.add(start.map((e) => at.get(key(go(e.a), go(add(e.a, e.d))))).sort((a, b) => a - b).join());
+  }
+  const all = six.filter((s) => {
+    const { left } = solve(s.map((i) => edges[i].row));
+    return left.length === 1 && kind(left[0]) === "screw";
+  }).map((s) => s.join());
+  assert.deepEqual([...orbit].sort(), all.sort());
+}
 // the block that goes on with its screw begins with the velocity of the motion
 for (const _ of range(9)) {
   const x = vec(), e = 1e-4, v = times(1 / (2 * e), add(X.along(x, (e * 180) / Math.PI), X.along(x, (-e * 180) / Math.PI), -1));

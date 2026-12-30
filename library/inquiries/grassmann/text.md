@@ -98,7 +98,7 @@ Conversely $(\omega \times (x - y)) \cdot (x - y) = 0$ always holds, because a c
 (The proof uses the points $0, e_1, e_2, e_3$. If the block does not contain them, imagine them fixed to it.)
 :::
 
-So the velocity of a block is described by six numbers, three in $\omega$ and three in $t$. We call the pair $(\omega, t)$ a **motion**. It always means the state in one instant. The vector $\omega$ has to do with the turning: its direction says about which axis, and its length says how fast. The next two chapters will show this.
+So the velocity of a block is described by six numbers, three in $\omega$ and three in $t$. We call the pair $(\omega, t)$ a **motion**. It always means the state in one instant. The vector $\omega$ has to do with the turning: its direction is the direction of the axis, and its length says how fast. The next two chapters will show this.
 
 And what does a rod say? Let it be fixed to the block at the point $a$, and let $d \ne 0$ be a vector along it. It allows the motion if $d \cdot (t + \omega \times a) = 0$. Since $d \cdot (\omega \times a) = \omega \cdot (a \times d)$, this is
 
@@ -200,7 +200,7 @@ If $d$ and $\omega$ are parallel, they are dependent, and the lines are parallel
 
 If one counts parallel lines as lines that meet at infinity, there is only one case.
 
-The six numbers have a name in linear algebra. Write the point $a$ as $(1,a)$ and the direction $d$ as $(0,d)$, two vectors in $\mathbb R^4$. Then $(d,\; a \times d)$ are the coordinates of their product $(1,a) \wedge (0,d)$, [the same product that describes a rope with a force](R:dev.lin.wedge.sums.two-ropes). The product does not change if $a$ moves along the line. And the law says when the product of two such products is $0$.
+The six numbers are known in linear algebra. They are called the **Plücker coordinates** of the line. Write the point $a$ as $(1,a)$ and the direction $d$ as $(0,d)$, two vectors in $\mathbb R^4$. Then $(d,\; a \times d)$ are, up to the order and one sign, the coordinates of their product $(1,a) \wedge (0,d)$, [the same product that describes a rope with a force](R:dev.lin.wedge.sums.two-ropes). The product does not change if $a$ moves along the line. And the law says when the product of two such products is $0$.
 
 Now one can see many failures with the bare eye. *If some line meets the line of each rod or is parallel to it, the block can turn about this line.* It may meet some of them and be parallel to others.
 
@@ -229,7 +229,7 @@ The line runs in the direction $x$. It has to meet the two rods in the direction
 :::piece door
 :::
 
-*These are the six rods.* The arrows show how the block turns. Take one rod away, or put another one in its place, until the block is held with six.
+*These are the six rods.* The arrows show how the block turns. Take one rod away and put another one in its place, until the block is held with six.
 
 There is a second kind of failure. If all points have the same velocity $t \ne 0$, we have a **shift**, $\omega = 0$. A rod allows it exactly if it is perpendicular to $t$. For instance no choice of rods in the directions $x$ and $y$ alone stops the block from going up. This too can be seen. One may think of a shift as a turn about a line that is infinitely far away.
 
@@ -309,7 +309,7 @@ $\omega = (1,0,1)$ and $t = (0,0,-1)$. So $\omega \cdot t = -1$, $\omega \cdot \
 :::piece screw
 :::
 
-*Move the block along its screw.* The golden line is the axis. The rods allow only the beginning of this motion.
+*Move the block along its screw.* The golden line is the axis. The rods allow only the velocity at the beginning. If the block really went on like this, their lengths would change.
 
 Of the $424$ choices of six edges that fail, $412$ allow a turn or a shift. In the other $12$ nothing but a real screw is left. These are the failures that show neither a common line nor a direction perpendicular to all rods. All twelve are the same block, seen from different sides or in a mirror: the axis can join the middles of two opposite edges in six ways, and on each axis the screw can have two senses.
 
@@ -391,7 +391,7 @@ $$\begin{aligned} (p\omega &+ q\omega') \cdot (pt + qt') \\ &= p^2\,\omega \cdot
 It is $0$ exactly for turns and shifts. If not all three coefficients are $0$, an equation of this kind has at most two solutions, up to a common factor of $p$ and $q$.
 :::
 
-[That at most two lines meet four lines in general](R:dev.lin.wedge.four.edges-of-a-cube) is an old theorem of geometry. Here it says what a block can still do. If the equation has only the solution $p = q = 0$, no line meets all four rods. Two independent motions are left all the same, and all their combinations are real screws. The other extreme exists too. Let two of the rods run through a point $P$ and let the two others lie in a plane that contains $P$. Then every line of this plane through $P$ meets all four. If the rods are independent, every motion that is left is a turn.
+[That at most two lines meet four lines in general](R:dev.lin.wedge.four.edges-of-a-cube) is an old theorem of geometry. Here it says what a block can still do. If the equation has only the solution $p = q = 0$, no line meets all four rods. Two independent motions are left all the same, and all their combinations except $0$ are real screws. The other extreme exists too. Let two of the rods run through a point $P$ and let the two others lie in a plane that contains $P$. Then every line of this plane through $P$ meets each of the four rods or is parallel to it. If the rods are independent, every motion except $0$ that is left is a turn.
 
 :::try sense
 Let $c = 1$. The motions that are left have
@@ -408,7 +408,7 @@ $\omega \cdot t = pq + \frac{(q-p)^2}2 = \frac{p^2 + q^2}2$. This is positive un
 :::
 
 :::found
-Four independent rods leave two independent motions. How many turns are among them, one equation of degree two decides: none, one, two, or nothing but turns and shifts.
+Four independent rods leave two independent motions. One equation of degree two decides how many turns and shifts are among them, up to a factor: none, one, two, or all.
 :::
 
 # The sixth rod
@@ -460,7 +460,7 @@ A heavy square board rests on four upright legs, one at each corner, and nothing
 +++ A hint
 Let the legs push with $f_1, f_2, f_3, f_4$, in order round the table. Find a choice that is not $0$ and has no effect at all.
 +++ Ours
-No. Let two opposite legs push up with the force $1$, and let the two others pull down with the force $1$. The total force is $0$. The moments cancel too, because the two pairs have the same middle point. So $(1,-1,1,-1)$ has no effect. If $f_1, \dots, f_4$ carry the weight, so do $f_1 + s$, $f_2 - s$, $f_3 + s$, $f_4 - s$. The equations do not decide, as long as $s$ is so small that no leg has to pull. What really happens depends on how much each leg and the floor give way.
+No. Let two opposite legs push up with the force $1$, and let the two others pull down with the force $1$. The total force is $0$. The moments cancel too, because the two pairs have the same middle point. So $(1,-1,1,-1)$ has no effect. If $f_1, \dots, f_4$ carry the weight, so do $f_1 + s$, $f_2 - s$, $f_3 + s$, $f_4 - s$. As long as $s$ is so small that no leg has to pull, all these choices are possible. So the equations do not decide. What really happens depends on how much each leg and the floor give way.
 
 With three legs, not in one line, the forces are determined. A stool with three legs does not wobble, and one can say what each leg carries.
 :::
@@ -557,7 +557,7 @@ $E_1$ cuts the floor in the line $A_2A_3$ and the horizontal plane of the platfo
 
 In the usual position $TB_1$ is perpendicular to the edge $A_2A_3$. So the platform is loose exactly after *a quarter of a turn* from the usual position, to the left or to the right. The height and the size do not matter.
 
-The sense was important. If $B_1, B_2, B_3$ follow each other in the opposite sense, the three lines always meet, and the platform is loose in every position.
+The sense was important. If $B_1, B_2, B_3$ follow each other in the opposite sense, the three lines always have a common point, and the platform is loose in every position. (A calculation shows this. We leave it out.)
 :::
 
 Turn the piece to $90$ degrees and look at it once more. The arrows show how the platform can begin to move: it turns and rises or sinks at the same time. Three rods have become long and three short, as after any smaller turn. No rod looks wrong. Only the three planes give a warning. And since the height does not matter, no engineer can escape by building the platform higher.

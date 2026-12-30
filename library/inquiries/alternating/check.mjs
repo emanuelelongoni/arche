@@ -87,6 +87,13 @@ const ico = (Math.atan(2) * 180) / Math.PI;
 near(ico, 63.4, 0.05);
 for (const r of X.shrink(72, 72, ico)) near(r.angle, 72, 1e-6);
 near(X.size(72), 1.18, 0.005);
+near(2 * Math.sin(Math.PI / 5) ** 2, Math.sqrt(5) * Math.sin(Math.PI / 10));
+// a half turn has an axis, too: it is left alone
+for (let k = 0; k < 200; k++) {
+  const l = X.shrink(180, 180, 1 + 88 * rnd(), 0)[0].axis, A = X.turn(l, 180), u = X.axis(A);
+  near(Math.abs(u[0] * l[0] + u[1] * l[1] + u[2] * l[2]), 1);
+}
+assert(X.shrink(180, 180, 45, 1)[1].axis);
 assert(X.factorial(13) / 2n <= 13n ** 9n && X.factorial(14) / 2n > 13n ** 9n);
 
 // the four moves of two turns of the ball: the formula, and that below 60 degrees less is left; what the ball says
@@ -113,7 +120,7 @@ for (let k = 0; k < 200; k++) {
 }
 // six swaps, by hand
 assert.deepEqual(X.rings(left(X.pairs(12), X.ring(12, [0, 1, 2]))), [[0, 3], [1, 2]]);
-// the law of the smallest share, for the partners among 8 things: all products of the two riffles of 8 cards with one swap of partners
+// the law of the smallest share, for the partners among 8 things: all products of the two riffles of 8 cards, a swap inside one pair of partners and an exchange of two pairs
 {
   const n = 8, gens = [X.outer(n), X.inner(n), X.ring(n, [0, 7]), X.after(X.ring(n, [0, 1]), X.ring(n, [7, 6]))], G = new Map([[X.still(n).join(), X.still(n)]]);
   for (const g of G.values()) for (const h of gens) { const p = X.after(h, g); if (!G.has(p.join())) G.set(p.join(), p); }

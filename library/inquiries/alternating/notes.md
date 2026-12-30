@@ -22,7 +22,7 @@ The proof that small turns commute is the usual one after Frobenius and Bieberba
 
 ## On trust
 
-Nothing in the main line. Reported without proof, and said so: the results of Ore and his successors, Dixon and Babai, Diaconis, Graham and Kantor (that the two riffles make *all* shuffles that respect the partners), Jordan on blocks (an atom), that there is no room in space for the even shuffles of six things (an atom), and the section "Still open".
+Nothing in the main line. Reported without proof, and said so: the results of Ore and his successors, Dixon and Babai, Diaconis, Graham and Kantor (that the two riffles make *all* shuffles that respect the partners), Jordan on blocks (an atom), the list of the finite groups of turns of space (an atom), from which it follows that there is no room for the even shuffles of six things, and the section "Still open".
 
 ## Theorems
 

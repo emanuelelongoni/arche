@@ -78,8 +78,8 @@ export const saddle = ([x, y]: number[]) => [x / 2, 2 * y + x * x];
 export function decided(y: number, most = 60) {
   let p = [1, y];
   for (let n = 0; n <= most; n++) {
-    if (p[1] > 0) return { n, up: true };
-    if (p[1] < -p[0] * p[0]) return { n, up: false };
+    if (p[1] >= 0) return { n, up: true };
+    if (p[1] <= -p[0] * p[0]) return { n, up: false };
     p = saddle(p);
   }
   return null;

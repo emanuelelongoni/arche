@@ -102,7 +102,7 @@ In $\mathbb R^n$ the derivatives are matrices, and one gets $H\,DF(0) = DG(0)\,H
 Let $F$ and $G$ be maps of $\mathbb R^n$ to itself that fix $0$ and are differentiable at $0$. Let $h(F(x)) = G(h(x))$ for all $x$ near $0$, where $h(0) = 0$ and $h$ is differentiable at $0$ with an invertible derivative $H$. Then $DG(0) = H\,DF(0)\,H^{-1}$, and $DF(0)$ and $DG(0)$ have the same eigenvalues with the same multiplicities.
 :::
 
-For the sine and halving the numbers at $0$ are $1$ and $\frac12$. So *none* of the infinitely many dictionaries has a slope other than $0$ at the point $0$. All of them squeeze the neighbourhood of $0$ so strongly that no derivative survives.
+For the sine and halving the numbers at $0$ are $1$ and $\frac12$. So *none* of the infinitely many dictionaries has a slope other than $0$ at the point $0$. All of them squeeze the neighbourhood of $0$ so strongly that they start out flat there, and the dictionaries that lead back start out vertically.
 
 :::pause how-flat
 You know how the two orbits fall. About how large is $h(x)$ for a small $x$, for a dictionary from the sine to halving?
@@ -110,7 +110,7 @@ You know how the two orbits fall. About how large is $h(x)$ for a small $x$, for
 After $n$ presses one is at about $x = \sqrt{\frac3n}$, and the name is $2^{-n}$. Turned round, $n$ is roughly $\frac3{x^2}$, and $h(x)$ roughly $2^{-3/x^2}$. For $x = 0.1$ the exponent is about $-300$. Such a function is flatter at $0$ than every power.
 :::
 
-*The coarser the changes that one allows, the less one sees.* Continuous names see seven kinds. Smooth names see the eigenvalues. This is not a defect of the coarse view. What it still sees does not depend on any measuring.
+*The coarser the changes that one allows, the less one sees.* Of the multiplications of the line, continuous names see only seven kinds. Names with an invertible derivative at the fixed point see the eigenvalues. This is not a defect of the coarse view. What it still sees does not depend on any measuring.
 
 ::drills smooth
 

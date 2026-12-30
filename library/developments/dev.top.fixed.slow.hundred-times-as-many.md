@@ -37,7 +37,7 @@ $$\tfrac12,\ \ \tfrac14,\ \ \tfrac3{16},\ \ \tfrac{39}{256},\ \ \dots$$
 :::pause reciprocal
 These fractions do not look friendly. Compute instead the numbers $u_n = \frac1{x_n}$, to one decimal. What do you notice?
 +++
-$2,\ 4,\ 5.3,\ 6.6,\ 7.7,\ 8.9,\ 10.0,\ 11.1,\ \dots$ They grow, and each step adds a little more than $1$. That is a movement one can follow: after $n$ steps $u_n$ should be about $n$, and so $x_n$ about $\frac1n$.
+$2,\ 4,\ 5.3,\ 6.6,\ 7.7,\ 8.9,\ 10.0,\ 11.1,\ \dots$ They grow, and after the first steps each one adds a little more than $1$. That is a movement one can follow: after $n$ steps $u_n$ should be about $n$, and so $x_n$ about $\frac1n$.
 :::
 
 In the ruler $u = \frac1x$ the point no longer hesitates. It walks at a steady pace. Is this an accident?
@@ -72,7 +72,7 @@ $$\begin{aligned} u_{n+1} - u_n &= u_n\bigl((1 - t_n)^{-q} - 1\bigr) \\ &= u_nt_
 The first factor $u_nt_n$ tends to $c$. The last quotient tends to the slope of $(1 - t)^{-q}$ at $t = 0$, and this is $q$.
 :::
 
-So $u_n$ grows by *nearly* $qc$ in each step. Then $\frac{u_n}n$, the mean of the increases up to the constant start $\frac{u_0}n$, tends to $qc$ too. This is a [theorem of Stolz and Cesàro](/atom/ana.series.stolz): if the increases of a sequence tend to a number, so does the sequence divided by $n$.
+So $u_n$ grows by *nearly* $qc$ in each step. Then $\frac{u_n}n$, the mean of the increases up to the term $\frac{u_0}n$, which tends to $0$, tends to $qc$ too. This is a [theorem of Stolz and Cesàro](/atom/ana.series.stolz): if the increases of a sequence tend to a number, so does the sequence divided by $n$.
 
 And now one sees where the start has gone. The start is $u_0$, one number at the beginning of a sum that grows beyond every bound. *Divided by $n$ it disappears.*
 
@@ -147,7 +147,7 @@ As $\sqrt n\,x_n \to \sqrt3$, we have $x_n \ge \frac1{\sqrt n}$ from some $n$ on
 $x_n - \sin x_n = x_n - x_{n+1}$. So the sum of the first $N$ terms is $x_0 - x_N$, and this tends to $x_0 = 1$. All that is ever lost adds up to what was there.
 :::
 
-:::write two-sided proof | The ruler for a cube root
+:::write two-sided proof | The ruler for the power three halves
 Let $f(x) = x - x^{3/2}$ for $0 \le x \le \frac14$. Which ruler grows evenly, and how large is $x_n$ after a million steps, about?
 +++ hint
 Here $q + 1 = \frac32$.

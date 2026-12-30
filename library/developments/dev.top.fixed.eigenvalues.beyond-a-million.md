@@ -32,7 +32,7 @@ The first idea is: $A$ makes every vector shorter. Then the proof from the line 
 
 ## Another ruler
 
-The way out is not to change the matrix but to change what *long* means. Give the second coordinate more weight and take
+For a matrix alone, [one can wait until its powers are small](/read/dev.ana.ode.stability.worse-before-better). Here the rest $R$ interferes in every step, so we need a gain in *every* step. The way out is not to change the matrix but to change what *long* means. Give the second coordinate more weight and take
 $$|(x, y)|' = \max\bigl(|x|,\ 1000\,|y|\bigr) .$$
 
 :::pause weight
@@ -55,7 +55,7 @@ Which summands does $|Av|'$ have? For the second part look at $\frac1sA$.
 +++
 $|Av|' = |Av| + |A^2v| + \cdots = |v|' - |v|$. This is less than $|v|'$ if $v \ne 0$. One step removes exactly the first summand.
 
-Now let $D = \frac1sA$. Its eigenvalues have absolute values less than $1$. So its powers tend to zero, and even so fast that the sum $|v|' = \sum_k|D^kv|$ is finite: some power satisfies $|D^Nv| \le \frac12|v|$ for all $v$, and then each block of $N$ summands is at most half of the one before. With this length $|Dv|' \le |v|'$, that is, $|Av|' \le s\,|v|'$.
+Now let $D = \frac1sA$. Its eigenvalues have absolute values less than $1$. So [its powers tend to zero](/atom/lin.positive.powers-vanish): in $D^k$ stand sums of terms like $k^j\mu^k$ with an eigenvalue $\mu$, and $\mu^k$ wins against $k^j$. They do so even so fast that the sum $|v|' = \sum_k|D^kv|$ is finite: some power satisfies $|D^Nv| \le \frac12|v|$ for all $v$, and then each block of $N$ summands is at most half of the one before. With this length $|Dv|' \le |v|'$, that is, $|Av|' \le s\,|v|'$.
 :::
 
 The sum is at least $|v|$ and at most a fixed multiple of $|v|$. So both rulers agree about what *tends to zero* means, and they differ only by a constant factor $C$.

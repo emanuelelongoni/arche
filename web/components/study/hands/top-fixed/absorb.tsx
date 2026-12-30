@@ -8,11 +8,14 @@ import { dec } from "../numbers";
 const X = (x: number) => 230 + 100 * x;
 const Y = (y: number) => 230 - 100 * y;
 
+/** The factors for which the right multiple 1/(m − 4) lies on the scale. */
+const FACTORS = [2, 3, 3.2, 3.5, 4, 4.5, 4.8, 5, 6];
+
 /** A parabola and its image under (2x, my + x²). If they agree, y + cx² is a coordinate in which the step is linear. */
 export default function Absorb() {
-  const [m, setM] = useState(50);
+  const [at, setAt] = useState(7);
   const [c, setC] = useState(0);
-  const [M, C] = [m / 10, c / 100];
+  const [M, C] = [FACTORS[at], c / 100];
   // (x, −Cx²) goes to (2x, (1 − MC)x²).
   const D = -(1 - M * C) / 4;
   const same = Math.abs(D - C) < 1e-9;
@@ -20,7 +23,7 @@ export default function Absorb() {
   return (
     <>
       <p>
-        The step takes (<i>x</i>, <i>y</i>) to (2<i>x</i>, <Scrub value={m} min={20} max={60} px={8} label="The second factor, in tenths" show={(v) => dec(v / 10, 1)} on={setM} /><i>y</i> + <i>x</i>²). Try the coordinate <i>v</i> = <i>y</i> + <Scrub value={c} min={-200} max={200} px={3} label="The multiple of the square, in hundredths" show={(v) => dec(v / 100)} on={setC} /> <i>x</i>².
+        The step takes (<i>x</i>, <i>y</i>) to (2<i>x</i>, <Scrub value={at} min={0} max={FACTORS.length - 1} px={24} label="The second factor" show={(v) => dec(FACTORS[v], 1)} on={setAt} /><i>y</i> + <i>x</i>²). Try the coordinate <i>v</i> = <i>y</i> + <Scrub value={c} min={-200} max={200} px={3} label="The multiple of the square, in hundredths" show={(v) => dec(v / 100)} on={setC} /> <i>x</i>².
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={same ? "The curve and its image agree" : "The curve on which v is zero, and its image"}>
@@ -44,7 +47,7 @@ export default function Absorb() {
               </span>
             )}
           </p>
-          <p>{m === 40 ? "With the factor 4 no multiple helps. The term keeps step." : same ? "Now move the factor slowly towards 4." : "Look for the multiple with which the two agree."}</p>
+          <p>{M === 4 ? "With the factor 4 no multiple helps. The term keeps step." : same ? "Now move the factor nearer to 4. How large must the multiple be there?" : "Look for the multiple with which the two agree."}</p>
         </Said>
       </div>
     </>

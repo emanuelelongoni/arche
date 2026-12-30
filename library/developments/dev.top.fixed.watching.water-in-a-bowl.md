@@ -41,7 +41,7 @@ The first one tends to the origin, the second one leaves every disc. And the thi
 
 ## A bowl with water
 
-The square of the distance was given to us by luck. What must a quantity $V$ have so that the same argument works? Think of $V$ as a *height*, and of the resting point $p$ as [the bottom of a bowl][^bowl]: $V(p) = 0$, and $V(x) > 0$ for all other points $x$ of a neighbourhood. Suppose that no step raises the height.
+The square of the distance was given to us by luck. What must a quantity $V$ have so that the same argument works? Think of $V$ as a *height*, and of the resting point $p$ as [the bottom of a bowl][^bowl]: $V$ is continuous, $V(p) = 0$, and $V(x) > 0$ for all other points $x$ of a neighbourhood. Suppose that no step raises the height.
 
 [^bowl]: ![bowl]
   The rim is at the distance $\varepsilon$. Its lowest point is higher than the water line. Whoever starts under water stays under water.
@@ -159,7 +159,7 @@ By the hint, which is $\bigl(\frac x2 - y\bigr)^2 \ge 0$, we have $V(T(x, y)) \l
 :::
 
 :::write unstable proof | A height for going away
-Let $V$ be continuous near the fixed point $p$ of a continuous map $T$, with $V(p) = 0$, and let $V(T(x)) > V(x)$ for all $x \ne p$ in a compact ball $K$ around $p$. Suppose that arbitrarily near to $p$ there are points with $V > 0$. Show that $p$ is not stable.
+Let $p$ be a fixed point of a continuous map $T$ of $\mathbb R^n$ and $K$ a closed ball around $p$. Let $V$ be a continuous function on $\mathbb R^n$ with $V(p) = 0$, and let $V(T(x)) > V(x)$ for all $x \ne p$ in $K$. Suppose that arbitrarily near to $p$ there are points with $V > 0$. Show that $p$ is not stable.
 +++ hint
 Follow such a point and suppose that it stays in $K$. Where does its limit set lie?
 +++

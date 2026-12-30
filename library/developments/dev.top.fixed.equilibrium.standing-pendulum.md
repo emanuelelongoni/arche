@@ -67,7 +67,7 @@ The last line is the dictionary. *What for maps is "inside the unit circle" is f
 
 ## The answer
 
-Now let the law be $x' = f(x)$, with $f(p) = 0$ and a matrix $A = Df(p)$. After one second we have the map $\varphi_1$. If we knew its derivative at $p$, we could apply what we know about maps.
+Now let the law be $x' = f(x)$, with $f(p) = 0$ and a matrix $A = Df(p)$. After one second we have the map $\varphi_1$, for starts near $p$. If we knew its derivative at $p$, we could apply what we know about maps.
 
 Here we need [one fact from elsewhere](/atom/geo.mechanics.flow-derivative): the place $\varphi_t(x)$ depends on the start $x$ in a differentiable way, and at $p$ its derivative $M(t)$ satisfies $M' = AM$ with $M(0) = 1$. This is what one gets if one differentiates the law with respect to the start.
 
@@ -115,7 +115,7 @@ Let $A$ be a real $2 \times 2$ matrix with the trace $T$ and the determinant $\D
 - *Centre*, $\Delta > 0$ and $T = 0$. They run on ellipses.
 :::
 
-(For a node with $T > 0$ "in the end" means: looked at backwards in time.) The hanging pendulum is a focus, and the standing one is a saddle. So there are even motions that come to rest *standing*: one line of the linear law comes in. They are very rare, and whoever has tried to balance a stick knows it.
+(For a node with $T > 0$ "in the end" means: looked at backwards in time.) The hanging pendulum is a focus, and the standing one is a saddle. In the linear law of the saddle one line comes in. So one expects that there are even motions of the pendulum that come to rest *standing*, and [this is true](/read/dev.top.hyperbolic-dynamics.stable.who-comes-in). They are very rare, and whoever has tried to balance a stick knows it.
 
 ::drills plane
 

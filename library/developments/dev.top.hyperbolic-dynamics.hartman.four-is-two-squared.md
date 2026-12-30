@@ -34,7 +34,7 @@ The condition is $1 + 4c = mc$, so $c = \frac1{m - 4}$ for $m \ne 4$. In each st
 
 ::live top-fixed/absorb
 
-One says that there is a *resonance*: $4 = 2^2$, one eigenvalue is a product of others. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates with two derivatives can do it. So it seems that this map is really different from its linear part.
+One says that there is a *resonance*: $4 = 2^2$, one eigenvalue is a product of others. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates can do it that has two continuous derivatives and an invertible derivative at $0$. So it seems that this map is really different from its linear part.
 
 But we have learned that [a continuous change of names sees much less](/read/dev.top.fixed.one-step-decides.half-and-sine) than a smooth one. It does not even see the speed. Does it see this term?
 
@@ -80,6 +80,8 @@ There is no $c$. But there is a change of names that is continuous in both direc
 How does one find a dictionary $h$ for a map of which one knows only that it is nearly linear? Let us first change the question. Only a small ball around $0$ matters. There the rest $F - A$ is small and changes slowly. Outside the ball we may replace it by something harmless, so that we get a map of the whole space,
 $$f = A + \varphi ,$$
 where $\varphi$ is bounded and satisfies $|\varphi(x) - \varphi(y)| \le \varepsilon\,|x - y|$ with an $\varepsilon$ as small as we like.
+
+On the line one can see how. Let the rest $R = F - A$ have a derivative of size at most $\varepsilon$ on $[-r, r]$. Put $\varphi = R$ there, and let $\varphi$ keep the value $R(r)$ on the right of $r$ and $R(-r)$ on the left of $-r$. Now it is bounded and still changes slowly, and in $[-r, r]$ the map is the old one. In more dimensions one does the same along each ray from $0$, and the factor is at most doubled.
 
 Now look for the dictionary in the form $h(x) = x + u(x)$ with a bounded $u$. Nobody is given a name far from his place. The condition $h(f(x)) = A\,h(x)$ becomes
 $$u(f(x)) = A\,u(x) - \varphi(x) .$$
@@ -128,7 +130,7 @@ The dictionary is continuous. Can it be chosen so that it has derivatives? [If i
 
 But the resonance has not disappeared. In our example two continuous derivatives are impossible, and one is possible. In three dimensions even one is too many: for $(4x,\ 2y + 2xz,\ \frac z2)$, where $4 \cdot \frac12 = 2$, [no continuously differentiable change of names with an invertible derivative at $0$](/atom/top.hyperbolic-dynamics.false-smooth) makes the map linear.
 
-So there is a ladder. *Continuous* names absorb everything if the matrix is hyperbolic. *Smooth* names feel the terms that keep step. And with a complex derivative in one variable no term can keep step any more, and the best thing happens: [the map becomes exactly a multiplication](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
+So there is a ladder. *Continuous* names absorb everything if the map is continuously differentiable and the matrix hyperbolic. *Smooth* names feel the terms that keep step. And with a complex derivative in one variable no term can keep step any more, and the best thing happens: [the map becomes exactly a multiplication](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
 
 ::drills resonance
 
@@ -137,10 +139,10 @@ So there is a ladder. *Continuous* names absorb everything if the matrix is hype
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Near a fixed point with a hyperbolic matrix a map is its linear part under other names, and the names are continuous.
-- An eigenvalue on the unit circle, or the eigenvalue $0$, spoils it. $x - x^3$ and $x^2$ show it.
+- Near a fixed point with a hyperbolic matrix a continuously differentiable map is its linear part under other names, and the names are continuous.
+- An eigenvalue on the unit circle, or the eigenvalue $0$, can spoil it. $x - x^3$ and $x^2$ show it.
 - The dictionary is a fixed point of a contraction. What shrinks is computed forwards, what grows backwards.
-- A term like $x^2$ beside $4y$, with $x$ doubled, keeps step. No twice differentiable coordinate removes it.
+- A term like $x^2$ beside $4y$, with $x$ doubled, keeps step. No twice continuously differentiable change of coordinates with an invertible derivative at $0$ removes it.
 :::
 
 ## Problems
@@ -160,7 +162,7 @@ Use $u(x) = \frac12\bigl(u(f(x)) + \varphi(x)\bigr)$ again and again.
 +++
 Insert the equation into itself:
 $$u(x) = \tfrac12\varphi(x) + \tfrac14\varphi(f(x)) + \tfrac18\varphi(f^2(x)) + \cdots$$
-The series converges, since $\varphi$ is bounded, and even uniformly, so $u$ is continuous. One checks $u(f(x)) = 2u(x) - \varphi(x)$ directly. So $h(f(x)) = 2x + \varphi(x) + 2u(x) - \varphi(x) = 2h(x)$. We have summed up the whole future of $x$, each error with its proper weight.
+The series converges, since $\varphi$ is bounded, and even uniformly, so $u$ is continuous. One checks $u(f(x)) = 2u(x) - \varphi(x)$ directly. So $h(f(x)) = 2x + \varphi(x) + 2u(x) - \varphi(x) = 2h(x)$. We have summed up the whole future of $x$, each error with its proper weight. (If $\varphi$ is only bounded and continuous, $h$ need not be one-to-one. It is a dictionary if $\varphi$ also changes slowly, as in the theorem.) The same sum decides [who comes in to a saddle](/read/dev.top.hyperbolic-dynamics.stable.who-comes-in).
 :::
 
 :::write no-circle proof | Nothing survives on the circle

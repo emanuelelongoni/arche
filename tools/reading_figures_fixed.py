@@ -178,6 +178,22 @@ def main():
         f.text(14, 103, "_ξ_"), f.text(246, 45, "…"), f.text(246, 103, "…")
         f.text(xs[1] + 24, 20, "what grows", size=14), f.text(xs[1] + 24, 78, "what shrinks", size=14)
 
+    with Fig("incoming", 210) as f:
+        X = lambda t: 24 + 190 * t
+        Y = lambda t: 84 - 96 * t
+        f.line(10, Y(0), 246, Y(0), "h"), f.line(X(0), 8, X(0), 202, "h")
+        curve(f, lambda t: -4 / 7 * t * t, X, Y, 0, 1.13, "m")
+        for y, k in ((-.3, "a"), (-4 / 7, "b"), (-.84, "a")):
+            p, way = (1, y), []
+            while abs(p[1]) < 1.3 and len(way) < 5 and 8 < Y(p[1]) < 202:
+                way.append(p)
+                p = (p[0] / 2, 2 * p[1] + p[0] ** 2)
+            if k == "a":
+                poly(f, [(X(a), Y(b)) for a, b in way], "h")
+            for a, b in way:
+                f.dot(X(a), Y(b), k, 3.6)
+        f.text(240, Y(0) - 8, "_x_", size=15), f.text(X(0) + 13, 18, "_y_", size=15)
+
 
 if __name__ == "__main__":
     main()

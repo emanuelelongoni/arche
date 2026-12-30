@@ -64,7 +64,7 @@ Now $f^n$ is continuous, $f^n(0) = 0$ and $f^n(a) \ge q$. So some $y$ between $0
 
 This is the heart of the matter. *To get far away and come back, some runner in between would have to land exactly on another resting place and be stuck there.* On the round track there is no other resting place, because the way home does not lead back.
 
-So on the right of $0$ each step goes to the left, and on the left of $0$ each step goes to the right. Is $0$ stable now?
+So near $0$, on the right of it each step goes to the left, and on the left of $0$ each step goes to the right. Is $0$ stable now?
 
 :::pause jump
 Not yet. Which step moves every point towards the other side of $0$ and may still carry it further away?
@@ -102,9 +102,9 @@ On the track every runner arrives in the end. What is missing? Ask not *whether*
 There is no time at which all runners who started near the gate have come home. And this is the whole difference.
 
 :::pause together
-Suppose that after a certain time $N$ all orbits that started closer than $\delta$ are closer than $\varepsilon$ to $p$, and stay so. Why is $p$ then stable, if the step $T$ is continuous?
+Suppose that there is one $\delta > 0$, and for *every* $\varepsilon > 0$ a time $N$, such that from the time $N$ on all orbits that started closer than $\delta$ are closer than $\varepsilon$ to $p$. Why is $p$ then stable, if the step $T$ is continuous?
 +++
-From the time $N$ on nothing has to be shown. Before it there are only finitely many maps, $T, T^2, \dots, T^{N-1}$, and each of them is continuous and fixes $p$. So one finds one $\delta' \le \delta$ such that all of them carry the points closer than $\delta'$ to points closer than $\varepsilon$.
+Let $\varepsilon$ be given. From the time $N$ on nothing has to be shown. Before it there are only finitely many maps, $T, T^2, \dots, T^{N-1}$, and each of them is continuous and fixes $p$. So one finds one $\delta'$, at most as large as $\delta$ and $\varepsilon$, such that all of them carry the points closer than $\delta'$ to points closer than $\varepsilon$.
 :::
 
 :::atom top.fixed.common-time | A common time
@@ -113,7 +113,7 @@ Let $T$ be a continuous map of a metric space to itself with the fixed point $p$
 If some closed ball around $p$ is [compact](/read/dev.top.compact.three-forms.one-more-axis), the converse holds as well.
 :::
 
-Why does the converse hold? Each point of a small compact ball needs some time to come so near to $p$ that stability holds it there. Points close to it need no more time, by continuity. Finitely many such neighbourhoods cover the ball, so finitely many times are enough, and the longest of them serves for all.
+Why does the converse hold? Each point of a small compact ball needs some time to come so near to $p$ that stability holds it there. Points close to it need no more time, by continuity. Finitely many such neighbourhoods cover the ball, so finitely many times are enough, and the longest of them serves for all. Here stability is needed: once a point has come near enough, it stays near, and so do its neighbours. At the gate this fails, and there the times have no longest one.
 
 ::drills time
 

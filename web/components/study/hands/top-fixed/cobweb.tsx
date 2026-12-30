@@ -51,7 +51,7 @@ export default function Cobweb() {
           </p>
         </Said>
       </div>
-      <p>Look for the factor at which the picture changes its character.</p>
+      <p>Change the number before the cosine. At which value does the way stop coming in, and how large is the slope then? (On the axis: the present number. Black: the number that stays put. Dashed: the diagonal.)</p>
     </>
   );
 }

@@ -44,7 +44,7 @@ neighbours:
       - atom: top.hyperbolic-dynamics.hartman
         name: The linear part under other names
         how: more is assumed, and more follows
-        says: 'If no eigenvalue has the absolute value $0$ or $1$, the map is near $p$ its own linear part, up to a continuous change of names.'
+        says: 'If the map is continuously differentiable near $p$ and no eigenvalue has the absolute value $0$ or $1$, it is near $p$ its own linear part, up to a continuous change of names.'
   confused:
     items:
       - name: Small eigenvalues shrink every vector
@@ -70,7 +70,7 @@ A field feeds animals. How many there are next year depends on how many there ar
 $$u_{k+1} = a\,u_k\,(1 - u_{k-1}) .$$
 One number is not enough to go on. The state is a pair, $(x, y) = (u_{k-1}, u_k)$, and the step is $(x, y) \mapsto \bigl(y,\ a\,y\,(1 - x)\bigr)$. For $a = 1.9$ the size $1 - \frac1{1.9} \approx 0.474$ keeps itself. Will the animals find it?
 
-The matrix there is $\begin{pmatrix} 0 & 1 \\ -0.9 & 1 \end{pmatrix}$, with the trace $1$ and the determinant $0.9$. The eigenvalues are not real. They are conjugate, their product is $0.9$, so both have the absolute value $\sqrt{0.9} \approx 0.949$. *So the size comes in, and since the eigenvalues are not real, it does so in waves*: too many animals, too little food, too few animals. Each year takes away about five percent of the deviation.
+The matrix there is $\begin{pmatrix} 0 & 1 \\ -0.9 & 1 \end{pmatrix}$, with the trace $1$ and the determinant $0.9$. The eigenvalues are not real. They are conjugate, their product is $0.9$, so both have the absolute value $\sqrt{0.9} \approx 0.949$. *So the size comes in, and since the eigenvalues are not real, it does so in waves*: too many animals, too little food, too few animals. On the average over many years the deviation loses about five percent a year. In a single year it may grow.
 
 With $a = 2.1$ the determinant is $1.1$. Now the waves grow. No single year looks alarming. The product of two conjugate numbers has passed $1$, and that is all.
 

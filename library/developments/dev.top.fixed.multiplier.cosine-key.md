@@ -10,7 +10,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Set a calculator to radians, type any number and press the cosine key again and again. After some fifty presses the display stands still:
+Set a calculator to radians, type any number and press the cosine key again and again. After some forty presses the first seven digits stand still:
 $$0.7390851\dots$$
 This number stays put. Its cosine is the number itself.
 
@@ -34,34 +34,34 @@ $$\frac{f(x) - p}{x - p} = \frac{f(x) - f(p)}{x - p} .$$
 This is the quotient whose limit is the slope of $f$ at $p$. So near $p$ each step multiplies the error by almost the same number, $f'(p)$.
 :::
 
-That is the whole secret. For the cosine the slope at $p$ is $-\sin p \approx -0.674$. The errors shrink by about a third at each press, and they change sign, so the display jumps from one side of $p$ to the other. For the doubled cosine the slope at $1.0299$ is $-2\sin(1.0299) \approx -1.714$. Each step makes a small error almost twice as large.
+So near $p$ the error is multiplied by almost $f'(p)$, the slope at $p$. That is the whole secret. For the cosine the slope at $p$ is $-\sin p \approx -0.674$. The errors shrink by about a third at each press, and they change sign, so the display jumps from one side of $p$ to the other. For the doubled cosine the slope at $1.0299$ is $-2\sin(1.0299) \approx -1.714$. Each step makes a small error almost twice as large.
 
 The number $\lambda = f'(p)$ is called the [multiplier][^picture] of the fixed point.
 
 [^picture]: ![cobwebs]
-  Go from the curve across to the diagonal and from there up or down to the curve again. This is one step. Left the cosine, right the doubled cosine, both started near the point where the curve meets the diagonal.
+  Go from the curve across to the diagonal: this makes the result the next input. From there go up or down to the curve again. This is one step. One calls such a picture a *cobweb diagram*. Left the cosine, right the doubled cosine, both started near the point where the curve meets the diagonal.
 
 ::live top-fixed/cobweb
 
 ## What the number promises
 
-"Almost the same number" is not the same number. Can the small differences add up over a thousand steps?
+Near $p$ the factor is almost $f'(p)$, but not exactly. Can the small differences add up over a thousand steps?
 
 :::write inward proof | It really comes in
-Let $f(p) = p$ and $|f'(p)| < s < 1$. Show that there is $r > 0$ such that $|f^n(x) - p| \le s^n\,|x - p|$ for all $x$ with $|x - p| < r$ and all $n$. Here $f^n$ means $n$ steps.
+Let $f(p) = p$ and $|f'(p)| < s < 1$. Show that there is $r > 0$ such that $|f^n(x) - p| \le s^n\,|x - p|$ for all $x$ with $|x - p| < r$ and all $n$. Here $f^n$ means $n$ steps, not a power. The numbers $x, f(x), f^2(x), \dots$ are the *orbit* of $x$.
 +++ hint
 First find $r$ for one step. Why may you use the same $r$ for the next step?
 +++
 The quotient $\frac{f(x) - p}{x - p}$ tends to $f'(p)$ as $x \to p$. As $|f'(p)| < s$, there is $r > 0$ such that the quotient has at most the size $s$ for $0 < |x - p| < r$. So $|f(x) - p| \le s\,|x - p|$ for all these $x$, and also for $x = p$. As $s < 1$, the point $f(x)$ is again closer than $r$ to $p$. So the same estimate can be used for the next step, and so on. After $n$ steps we have the factor $s^n$.
 :::
 
-The differences cannot add up, because each step only needs to know that the point is still within $r$. And the first step makes sure of this for the second.
+The differences cannot add up. Within $r$ each step makes the error at most $s$ times as large, so the next point is again within $r$, and the same bound holds again.
 
 If $|f'(p)| > 1$, take $s$ between $1$ and $|f'(p)|$. Then near $p$ each step makes the error at least $s$ times as large. This goes on as long as the point is near. So it cannot stay near.
 
 For such behaviour there are words, and [they are worth keeping apart](/read/dev.top.fixed.line-attracts.two-runners).
 
-- The point $p$ is *stable* if everything that starts near enough to $p$ stays as near as you like, for ever.
+- The point $p$ is *stable* if for each distance that you prescribe, however small, everything that starts near enough to $p$ stays within this distance for ever.
 - It is *attracting* if everything that starts near enough tends to $p$.
 - It is *asymptotically stable* if it is both.
 - It is *repelling* if there is a distance $r > 0$ such that every other point nearer than $r$ has to be at least $r$ away at some time.
@@ -82,7 +82,7 @@ Nothing is asked of $f$ elsewhere, not even that it is continuous. And "repellin
 This was your guess about the difference between the two calculators. Compare:
 :::
 
-It is the slope at the resting point, or rather its size compared with $1$. For the cosine it is $0.674$, for the doubled cosine $1.714$. That there is a resting point says nothing about whether you will ever get there.
+The number to measure is the slope at the resting point. What counts is whether its size is below or above $1$. For the cosine it is $0.674$, for the doubled cosine $1.714$. That there is a resting point says nothing about whether you will ever get there.
 
 ::drills decide
 
@@ -93,14 +93,14 @@ If each step multiplies the error by about $\lambda$, then $k$ steps multiply it
 :::pause digits
 About how many presses of the cosine key does one more digit cost? And why did the display need about forty presses for seven digits?
 +++
-We need $0.674^k = \frac1{10}$, so $k = \frac{\ln 10}{-\ln 0.674} \approx 5.8$. Seven digits cost about $41$ presses. *It is always the same number of steps for each digit*, however many digits you have already.
+We need $0.674^k = \frac1{10}$, so $k = \frac{\ln 10}{-\ln 0.674} \approx 5.8$. Seven digits cost about $41$ presses. *It is always the same number of steps for each digit*, however many digits you have already. This is called *linear convergence*.
 :::
 
-The nearer the multiplier is to $0$, the cheaper the digits. If it *is* $0$, even this price falls: then the number of correct digits grows faster and faster. [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) is built so that the root which it looks for has the multiplier $0$.
+The nearer the multiplier is to $0$, the cheaper the digits. If it *is* $0$, even this price falls: then the number of correct digits grows faster and faster. [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) is built so that the root which it looks for has the multiplier $0$, if the slope of the function at this root is not $0$. One then calls the fixed point *superattracting*.
 
 ## A cycle has one number too
 
-Take the step $f(x) = 3.2\,x(1 - x)$. From $0.3$ the orbit soon jumps between two places, $0.5130$ and $0.7995$, for ever: a [cycle](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) with two points. Why does it attract?
+Take the step $f(x) = 3.2\,x(1 - x)$. From $0.3$ the orbit soon jumps, as far as the display can show, between two places, $0.5130$ and $0.7995$: a [cycle](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) with two points. Why does it attract?
 
 Look at every second step. Each of the two places is a fixed point of $f \circ f$, so each has a multiplier for two steps.
 
@@ -115,7 +115,7 @@ At one of the two places the step nearly doubles an error, and at the other it a
 :::atom top.fixed.cycle-multiplier | The multiplier of a cycle
 Let $x_0, \dots, x_{m-1}$ be a cycle of $f$ with $m$ points, and let $f$ be differentiable at each of them. The product
 $$\lambda = f'(x_0)\,f'(x_1)\cdots f'(x_{m-1})$$
-is the derivative of $f^m$ at *every* point of the cycle. If $|\lambda| < 1$, each orbit that starts near $x_i$ comes to run beside the orbit of $x_i$: the distance of the two tends to $0$. If $|\lambda| > 1$, each point of the cycle is repelling for $f^m$.
+is, by the chain rule, the derivative of $f^m$ at *every* point of the cycle. If $|\lambda| < 1$, each orbit that starts near $x_i$ comes to run beside the orbit of $x_i$: the distance of the two tends to $0$. If $|\lambda| > 1$, each point of the cycle is repelling for $f^m$.
 :::
 
 ::drills cycles
@@ -130,7 +130,7 @@ Take $x - x^3$, $x + x^3$ and $x + x^2$. All three keep $0$ in its place and hav
 With $x - x^3 = x(1 - x^2)$ each step brings the point nearer to $0$, from both sides. With $x + x^3 = x(1 + x^2)$ each step pushes it away, on both sides. And $x + x^2$ always moves to the right: from $-0.1$ towards $0$, from $0.1$ away from it.
 :::
 
-*Three functions, one slope, three fates.* No proof can decide from the slope what the slope does not decide. If the linear part changes nothing, the small rest is all there is. The orbits of $x - x^3$ do come in. But they no longer do so at the steady price of a digit: [How slowly does an orbit arrive when the derivative is one?](/read/dev.top.fixed.slow.hundred-times-as-many)
+*Three functions, one slope, three fates.* So this is no gap in the proof. The slope $1$ agrees with all three, and one calls such a fixed point *neutral*. If the linear part changes nothing, the small rest is all there is. The orbits of $x - x^3$ do come in. But they no longer do so at the steady price of a digit: [How slowly does an orbit arrive when the derivative is one?](/read/dev.top.fixed.slow.hundred-times-as-many)
 
 ::drills one
 

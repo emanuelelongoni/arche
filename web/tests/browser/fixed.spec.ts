@@ -49,7 +49,7 @@ test("a multiple of the square absorbs the term, unless it keeps step", async ({
   const plate = page.locator(".plate").first();
   await press(page, plate.getByRole("slider", { name: "The multiple of the square" }), "ArrowRight", 100);
   await expect(plate).toContainText("The curve goes to itself.");
-  await press(page, plate.getByRole("slider", { name: "The second factor" }), "ArrowLeft", 10);
+  await press(page, plate.getByRole("slider", { name: "The second factor" }), "ArrowLeft", 3);
   await expect(plate).toContainText("The term keeps step.");
 });
 

@@ -13,7 +13,7 @@ const U = (t: number) => 150 + 4 * t;
 const V = (d: number) => 130 - 3.2 * d;
 const STARTS = Array.from({ length: 12 }, (_, i) => [1.15 * Math.cos((Math.PI * i) / 6 + 0.2), 1.15 * Math.sin((Math.PI * i) / 6 + 0.2)]);
 const SAYS: Record<ReturnType<typeof face>, [string, string]> = {
-  saddle: ["A saddle", "Two of the drawn motions come near along one line, and in the end nearly all go away. The resting point is not stable."],
+  saddle: ["A saddle", "Motions that start exactly on one line come in. All others go away in the end, even those that first come nearer. The resting point is not stable."],
   "node in": ["A node, coming in", "Every motion comes to rest, and in the end along one direction."],
   "node out": ["A node, going out", "Every motion except the rest itself goes away."],
   "focus in": ["A focus, coming in", "Every motion turns round the point for ever and comes to rest."],

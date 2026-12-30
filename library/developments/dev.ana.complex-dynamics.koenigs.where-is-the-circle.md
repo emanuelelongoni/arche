@@ -83,7 +83,7 @@ for all $z$ in a disc around $0$. Any two such functions agree near $0$.
 
 ## Why there is only one
 
-[With merely continuous names](/read/dev.top.fixed.one-step-decides.half-and-sine) there were infinitely many dictionaries. Now there is one. Let $\varphi$ and $\psi$ be two coordinates, and let $k$ translate one into the other: $\psi = k \circ \varphi$. Then $k(\lambda w) = \lambda\,k(w)$.
+[With merely continuous names](/read/dev.top.fixed.one-step-decides.half-and-sine) there were infinitely many dictionaries. Now there is one, if one asks for the slope $1$ at $0$. Let $\varphi$ and $\psi$ be two coordinates, and let $k$ translate one into the other: $\psi = k \circ \varphi$. Then $k(\lambda w) = \lambda\,k(w)$.
 
 :::write unique proof | Compare the coefficients
 Let $k(w) = w + k_2w^2 + k_3w^3 + \cdots$ near $0$ with $k(\lambda w) = \lambda\,k(w)$, where $\lambda \ne 0$ and $|\lambda| \ne 1$. Show that $k(w) = w$.
@@ -103,7 +103,7 @@ For $\lambda = e^{2\pi i\alpha}$ with an irrational $\alpha$ the numbers $\lambd
 
 ## When the slope is zero
 
-A step with the slope $0$ comes in faster than every multiplication. No coordinate can make it a multiplication by $0$, since that would send everything to one point. What could be the simplest model now?
+A step with the slope $0$ comes in faster than every multiplication. No coordinate can make it a multiplication by $0$, since that would send everything to one point, and $f$ does this only if it is constant near $0$. What could be the simplest model now?
 
 Take [Newton's step for a square root](/read/dev.ana.deriv.newton.what-was-dropped), $N(x) = \frac12\bigl(x + \frac ax\bigr)$ with $a = r^2$, $r > 0$. It keeps $r$ in its place, with the slope $0$.
 
@@ -132,7 +132,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The coordinate in which a step is a multiplication need not be guessed. Go $n$ steps, multiply by $\lambda^{-n}$, and wait.
 - It converges because the error of the linear part is squared.
-- It is the only one, because $\lambda^j \ne \lambda$ for $j \ge 2$: no term keeps step.
+- It is the only one with the slope $1$ at $0$, because $\lambda^j \ne \lambda$ for $j \ge 2$: no term keeps step.
 - With the slope $0$ the model is a power. Newton's method for square roots is squaring in disguise.
 :::
 

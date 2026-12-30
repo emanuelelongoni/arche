@@ -69,7 +69,7 @@ The first coordinate of the image is $c-\frac{2tw}{1+t^2}$ with $w=tc-b+u$. It h
 $$t^3+at^2+bt+c=0 .$$
 :::
 
-So here is the surplus. A circle and a line lead to an equation of degree $2$. Two circles do so too, because their quadratic parts cancel. Two conditions for one fold lead to an equation of degree $3$, and *the term $t^3$ stays*.
+So here is the surplus. A circle and a line lead to an equation of degree $2$. Two circles with different centres do so too, because their quadratic parts cancel and a line is left. In our position the two conditions for one fold lead to an equation of degree $3$, and *the term $t^3$ stays*.
 
 :::atom geo.constructions.origami | One fold solves a cubic equation
 Let $a,b,c$ be real numbers with $c\ne0$. The folds that bring the point $(a,1)$ onto the line $y=-1$ and at the same time the point $(c,b)$ onto the line $x=-c$ have the creases
@@ -88,7 +88,9 @@ And how does a slope become a number on the axis? The crease meets the vertical 
 
 *The cube.* For $\sqrt[3]2$ take $t^3-2=0$, so $a=b=0$ and $c=-2$. One folds $(0,1)$ onto the line $y=-1$ and $(-2,0)$ onto the line $x=2$. There is exactly one crease, and its slope is $\sqrt[3]2$.
 
-*Three equal parts of an angle.* From $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $t=2\cos\frac\alpha3$ satisfies $t^3-3t-2\cos\alpha=0$. For $0<\alpha\le180°$ the number $2\cos\frac\alpha3$ is the largest solution. So one takes the steepest of the rising creases. Only for $\alpha=90°$ is the last coefficient $0$, and there no fold is needed, since $30°$ can be drawn.
+*Three equal parts of an angle.* From $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $t=2\cos\frac\alpha3$ satisfies $t^3-3t-2\cos\alpha=0$. For $0<\alpha\le180°$ the number $2\cos\frac\alpha3$ is [the largest solution][^largest]. So one takes the steepest of the rising creases. Only for $\alpha=90°$ is the last coefficient $0$, and there no fold is needed, since $30°$ can be drawn.
+
+[^largest]: Let $t=2\cos\frac\alpha3$. As $\frac\alpha3\le60°$, we have $t\ge1$. For $x>t$ the difference $(x^3-3x)-(t^3-3t)=(x-t)(x^2+xt+t^2-3)$ is positive, since $x^2+xt+t^2>3t^2\ge3$. So no larger number is a solution.
 
 *The heptagon.* Let $\zeta$ be the first corner and $t=\zeta+\zeta^{-1}=2\cos\frac{360°}7$. Then $t^2=\zeta^2+\zeta^{-2}+2$ and $t^3=\zeta^3+\zeta^{-3}+3t$. All seven corners have the sum $0$.
 
@@ -101,7 +103,7 @@ $0=1+(\zeta+\zeta^{-1})+(\zeta^2+\zeta^{-2})+(\zeta^3+\zeta^{-3})=1+t+(t^2-2)+(t
 The fold is not the only tool of this kind. Archimedes made [two marks on his ruler][^marked] and let it slide until both fitted. This, too, does two things at once.
 
 [^marked]: ![marked]
-  Between the marks $C$ and $D$ lies the radius of the circle. The ruler passes through $B$, and the marks slide until $C$ is on the circle and $D$ on the line. Then the angle at $D$ is a third of the angle at $O$. [The trisection of Archimedes](/atom/geo.constructions.marked-ruler)
+  Between the marks $C$ and $D$ lies the radius of the circle. Let the angle at $O$, between $OB$ and the line to the right, be smaller than $135°$. The ruler passes through $B$, and the marks slide until $D$ is on the line to the left of $O$ and $C$ on the circle, between $D$ and $B$. Then the angle at $D$ is a third of the angle at $O$. [The trisection of Archimedes](/atom/geo.constructions.marked-ruler)
 
 ## Can one now draw everything?
 
@@ -173,10 +175,10 @@ So both conditions together hold exactly if $u=-at-t^2$ and $t^3+at^2+bt+c=0$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A fold is a reflection. The new thing is that one finds the crease by two conditions at once.
-- A line has two parameters. The first condition leaves a family that touches a parabola, and the second one leaves a cubic equation.
+- A line has two parameters. If the first point is not on its line, the first condition leaves a family that touches a parabola. With the two perpendicular lines of our position the second one leaves a cubic equation. In any position with only finitely many creases the degree of the slope is at most $3$.
 - One fold gives $\sqrt[3]2$, a third of an angle, or the heptagon.
 - A fold costs a step of degree at most $3$. So with $11$ corners it is over.
-- For polygons the degree is also enough, because their symmetries commute.
+- For regular polygons the degree is also enough, because the symmetries of the field of the cosine commute.
 :::
 
 ## Problems
@@ -214,5 +216,5 @@ For $b<0$ look at the values of $t^3+bt+c$ at the two points where the derivativ
 
 (b) If $b\ge0$, the left side is strictly increasing, and there is exactly one root. In this case $4b^3+27c^2>0$, as $c\ne0$. Let $b<0$ and $s=\sqrt{-\frac b3}$. The function $f(t)=t^3+bt+c$ increases up to $-s$, decreases to $s$ and increases again. We have $f(\pm s)=\pm s(s^2+b)+c=c\pm\frac{2bs}3$, so $f(s)f(-s)=c^2-\frac{4b^2s^2}9=c^2+\frac{4b^3}{27}$. If this is negative, then $f(-s)>0>f(s)$ and there are three roots. If it is $0$, one of the values is $0$. Then there are two different roots, because $f(-s)\ne f(s)$. If it is positive, both values have the same sign, and there is one root.
 
-(c) For $c=0$ the point $Q=(0,b)$ lies on its line $x=0$. The second condition is $t(u-b)=0$. So either $t=0$, and the crease is horizontal, or $u=b$, and the crease passes through $Q$. With $u=-t^2$ from the first condition one gets the crease $y=0$, and for $b<0$ the two creases with $t^2=-b$. The equation $t^3+bt=0$ says the same. So the statement stays true for $c=0$, as long as one understands it in this way.
+(c) For $c=0$ the point $Q=(0,b)$ lies on its line $x=0$. The second condition is $t(u-b)=0$. So either $t=0$, and the crease is horizontal, or $u=b$, and the crease passes through $Q$. With $u=-t^2$ from the first condition one gets the crease $y=0$, and for $b<0$ the two creases with $t^2=-b$. The equation $t^3+bt=0$ says the same. So the creases still belong to the different real roots if $c=0$. The count in (b) also holds, with one exception: for $b=c=0$ the number $4b^3+27c^2$ is $0$, but $t^3=0$ has only one root, and there is only the crease $y=0$.
 :::

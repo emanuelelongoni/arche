@@ -1,0 +1,113 @@
+owner: dev.grp.self.translations.move-from-outside
+piles:
+- name: from-outside
+  title: Move it
+  show: 2
+  place: after the bench with the star
+  note: '*$ugu^{-1}$ does the same as $g$, with other names.* Rename the points.'
+  items:
+  - id: dev.grp.self.translations.move-from-outside/heptagon-move
+    marks:
+      purpose: conjugate-turn-by-multiplication
+      capability: apply
+      about:
+      - grp.self.translations
+      needs: []
+      world: heptagon
+      load: 2
+      belief: Multiplication of the corners leaves the turns alone.
+    form: choice
+    question: The corners of a regular heptagon are numbered modulo $7$. Let $r(x) = x + 1$ and $u(x) = 3x$. What is $uru^{-1}$?
+    options:
+    - $r$
+    - $r^3$
+    - $r^5$
+    - no turn at all
+    answer: 1
+    notes:
+    - ''
+    - ''
+    - This is $u^{-1}ru$, since $3 \cdot 5 = 15$ leaves the remainder $1$.
+    - ''
+    explanation: '$u(r(u^{-1}(x))) = 3(u^{-1}(x) + 1) = x + 3$, and this is $r^3$. One can see it without a calculation: $r$ carries $0$ to $1$, so $uru^{-1}$ carries $u(0) = 0$ to $u(1) = 3$. The map $u$ is not a motion of the heptagon, but it carries every motion to a motion.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.translations.move-from-outside/hexagon-in-dodecagon
+    marks:
+      purpose: octagon-trick-for-hexagon
+      capability: apply
+      about:
+      - grp.homs.automorphisms-permute-classes
+      needs: []
+      world: hexagon
+      load: 2
+      belief: A larger figure gives new symmetries only for the square.
+    form: yesno
+    question: A regular hexagon lies in a regular dodecagon. Is conjugation by the turn by $30°$ a symmetry of the hexagon's group that does not come from inside?
+    answer: true
+    explanation: 'It carries the axes through corners to the axes through middles of sides. A motion of the hexagon carries corners to corners, so it never does this. For the pentagon in the decagon the same idea fails, because there every axis goes through a corner and the middle of a side.'
+    lean:
+      status: open
+      scope: To be written.
+- name: left-over
+  title: What is left
+  show: 2
+  place: after the numbers for the small groups
+  note: '*Divide twice.* First $G$ by its centre, then the number of symmetries by the result.'
+  items:
+  - id: dev.grp.self.translations.move-from-outside/out-orders
+    marks:
+      purpose: order-of-out
+      capability: apply
+      about:
+      - grp.homs.outer-automorphism-group
+      needs: []
+      world: small groups
+      load: 2
+      belief: A group with many symmetries has many from outside.
+    form: numbers
+    question: How many elements has $\operatorname{Out}(G)$ for
+    rows:
+    - $G = V_4$, with $6$ symmetries?
+    - $G = A_4$, with $24$ symmetries?
+    - $G$ the group of the regular hexagon, with $12$ symmetries?
+    answer:
+    - 6
+    - 2
+    - 2
+    explanation: 'Two elements $g$ and $h$ give the same conjugation exactly if $h^{-1}g$ lies in the centre. So the number of conjugations from inside is the number of elements divided by that of the centre. The centres have $4$, $1$ and $2$ elements, so there are $1$, $12$ and $6$ conjugations. This gives $\frac61$, $\frac{24}{12}$ and $\frac{12}6$. In $V_4$ all symmetries come from outside except the identity.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.translations.move-from-outside/what-proves-outer
+    marks:
+      purpose: prove-not-inner
+      capability: explain
+      about:
+      - grp.homs.outer-automorphism-group-properties
+      needs: []
+      world: any group
+      load: 3
+      belief: A symmetry of a large order cannot be a conjugation.
+    form: choice
+    many: true
+    question: Which of these facts proves that a symmetry $f$ of $G$ is not a conjugation by an element of $G$?
+    options:
+    - $f$ carries some $x$ to an element that is not conjugate to $x$.
+    - $f(x) \ne x$ for some $x$.
+    - $G$ is commutative and $f$ is not the identity.
+    - $f(z) \ne z$ for some $z$ in the centre.
+    answer:
+    - 0
+    - 2
+    - 3
+    notes:
+    - ''
+    - Most conjugations do this.
+    - ''
+    - Conjugations leave the centre alone.
+    explanation: A conjugation $x \mapsto gxg^{-1}$ keeps every class and leaves every element of the centre alone.
+    lean:
+      status: open
+      scope: To be written.

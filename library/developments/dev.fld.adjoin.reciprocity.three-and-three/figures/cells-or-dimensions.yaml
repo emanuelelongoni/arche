@@ -1,0 +1,33 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that help between two irreducible polynomials is mutual, drawn as two stems on one ground. The left one counts the cells of one colour in a
+  table of roots, by rows and by columns. The right one reads one ring in two ways and compares dimensions. Both stand on the same thought: sort by all
+  equations that a pair of roots can satisfy.
+caption: 'Both proofs ask which equations a root of $f$ and a root of $g$ can satisfy together. The left one needs a field with all the roots, and different ones. The right one needs neither, and sees multiple factors too.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 416, narrow: 490}
+rooms:
+  goal:
+    text: 'As many $g_i$ as $f_i$,<br>and $m\deg g_i = n\deg f_i$'
+    wide: [50, 62, 48, 100]
+    narrow: [50, 60, 84, 100]
+    tone: goal
+  cells:
+    text: '**Count cells**<br>one colour in the<br>table, by rows and<br>by columns'
+    wide: [24, 246, 34, 130]
+    narrow: [22, 264, 42, 146]
+  ring:
+    text: '**Count dimensions**<br>one field $R/M_i$,<br>over $K(a)$ and<br>over $K(b)$'
+    wide: [76, 246, 34, 130]
+    narrow: [78, 264, 42, 146]
+  ground:
+    text: 'All equations $h(a,b)=0$ of one<br>pair belong to one factor of $g$<br>and to one factor of $f$'
+    wide: [50, 490, 56, 110]
+    narrow: [50, 566, 86, 116]
+    tone: ground
+struts:
+  - [cells, goal, 14, -20]
+  - [ring, goal, 14, 20]
+  - [ground, cells, 14, -20]
+  - [ground, ring, 14, 20]

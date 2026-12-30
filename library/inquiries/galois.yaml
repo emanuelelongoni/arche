@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-diagram
+  title: A diagram of your own
+  question: |-
+    Choose a finite Galois extension of $\mathbb{Q}$ whose group has at least six elements and that is not in the readings. Draw the diagram of its subgroups and beside it the diagram of the fields in between.
+
+    1. Name the group, and say why it is not smaller.
+    2. Give a generator for each field in between, and say with which method you found it.
+    3. Mark the fields that are Galois over $\mathbb{Q}$, and join the others with their copies.
+    4. Write down two numbers of the large field whose degrees one sees from the diagram, but not from a first look at the numbers.
+  good:
+    - "Every subgroup has its field, and you can say why there is no other one."
+    - "At least one generator is an orbit sum that you had not seen before."
+    - "A field and its copies belong to conjugate subgroups, and you have checked one case."
+  note: |-
+    All roots of $X^4-3$ or of $X^3-5$ are good beginnings. More work and more surprises: the field of the $15$th roots of $1$, or of all roots of $X^4-2X^2-2$.
+  why: |-
+    *One understands the correspondence when one has built one side from the other.* Do not begin with the fields. Begin with the group, and let it tell you what to look for.
+- id: from-functions
+  title: What a group of substitutions leaves alone
+  question: |-
+    Take the field $\mathbb{Q}(x)$ or $\mathbb{C}(x)$ and a finite group of substitutions $x\mapsto\frac{ax+b}{cx+d}$ that is not in the readings.
+
+    1. Show that the group is finite, and list its elements.
+    2. Look for a generator of the fixed field, first with the orbit sum of $x$. What do you do if it is constant?
+    3. Prove that your function generates everything that is fixed.
+    4. Explain what the generator says about points: when do two values of $x$ give the same value?
+  good:
+    - "The proof compares two degrees and does not search through functions."
+    - "You found a function that is not constant and whose orbit sum says nothing, or you say why the orbit sum of $x$ itself is not constant in your case."
+    - "The last part contains a sentence without the word \"field\"."
+  note: |-
+    Over $\mathbb{C}$ one can begin with $x\mapsto ix$ and $x\mapsto\frac1x$. A longer way: the twelve rotations of a tetrahedron, seen as substitutions on the sphere.
+  why: |-
+    *A generator of the fixed field is a way of forgetting.* It keeps exactly what does not depend on the choice within an orbit.
+- id: teach
+  title: Explain why a list is complete
+  question: |-
+    Explain to somebody who knows what a group and a field extension are, but not this theorem, why there are exactly three fields between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt2,\sqrt3)$, apart from these two.
+
+    1. Let them first find the three, and then ask how they know that there is no fourth.
+    2. Let them say which automorphisms there are, and what each one fixes.
+    3. Tell them which part of the argument is easy, and which part needs a theorem.
+    4. Ask for a prediction for $\sqrt2,\sqrt3,\sqrt5$, before they calculate.
+  good:
+    - "The other person has noticed on their own that a list of examples is no proof."
+    - "They can say why the same argument fails for $\\mathbb{Q}(\\sqrt[3]2)$."
+    - "The prediction is made by counting subgroups. (There are $16$ of them in the last case, the two ends included.)"
+  note: |-
+    Somebody will ask whether $\sqrt2+\sqrt3$ does not generate a fourth field. This question is a gift. Let the group answer it.
+  why: |-
+    *That something does not exist cannot be shown by looking.* Here a finite object, a group, speaks about infinitely many numbers.

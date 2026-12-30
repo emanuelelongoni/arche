@@ -1,0 +1,25 @@
+id: lin.positive.frobenius
+kind: statement
+cluster: lin-positive
+status: draft
+title: One positive direction, with zeros allowed
+gist: If every place can be reached from every other, there is one positive eigenvector, and its eigenvalue is as
+  large as any in absolute value.
+body: |-
+  (Frobenius) Let $A$ be an irreducible real $n$ by $n$ matrix with entries $a_{ij}\ge0$. There are a number $\rho>0$, a column $v$ with positive entries and a row $u$ with positive entries such that $Av=\rho v$ and $uA=\rho u$. Moreover
+
+  (a) every complex eigenvalue $\lambda$ of $A$ satisfies $|\lambda|\le\rho$,
+
+  (b) every complex column $w$ with $Aw=\rho w$ is a multiple of $v$, and $\rho$ is a simple root of the characteristic polynomial of $A$,
+
+  (c) if $x\ne0$ is a column with entries $x_i\ge0$ and $Ax=\mu x$, then $\mu=\rho$, and $x$ is a multiple of $v$.
+
+  So $\rho$ depends only on $A$. It is called the *Perron number* of $A$ and is written $\rho(A)$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.irreducible
+  capability: read
+  reason: Know what can be reached.

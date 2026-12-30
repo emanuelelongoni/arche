@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it finds, adds or compares the ways in which one module sits on top of another, or continues a sequence by what such ways or common multiples measure. What a sequence keeps belongs with exact sequences. Why any resolution will do and how long it must be belong with resolutions, and extensions of groups that act on the kernel belong with cocycles.
 readings:
   - id: what-new-element-may-obey
+    exists: dev.mod.glue.one-rule.sixfold-is-two
     question: What do you get if you add to the integers a new number $x$ with $6x=2$?
     role: spine
     answer: >-
@@ -34,6 +35,7 @@ readings:
       There are six rules and four groups. Say first when two extensions count as the same, since the opening leaves this open. The first wrong turn is to divide $6x=2$ by $2$. In a module one may not divide in general, and $t$ is exactly the element that dividing would kill. The second is that $6x=1$ and $6x=5$ are the same way because both give $\mathbb Z$. An equivalence fixes the old numbers and sends $x$ to $y+k$, and $6(y+k)=5+6k$ is never $1$. The proof that teaches most is the one of mod.exact.extensions. Go through it first with $P=\mathbb Z$ and one relation, where it reads as follows. Lift the generator, look at what $m$ times it has become, and change the lift. Then say it again for any $P$. Say that with a projective module instead of a free one nothing changes. In mod.glue.as-many the step to dwell on is that there are as many independent relations as generators. The picture shows the plane of the integer points $(a,k)$ with the six vectors $(a,-6)$ for $a=0,\dots,5$. The integer points on the segment from $(0,0)$ to such a vector stand for the elements of finite order, and both ends stand for $0$. Close with x.mod.glue.rules.
 
   - id: what-pair-extensions-add-up
+    exists: dev.mod.glue.sum.where-did-they-go
     question: Can one add two ways of sticking modules together?
     role: spine
     answer: >-
@@ -61,6 +63,7 @@ readings:
       The element $3x-1$ lies over $3$. A partner would be some $3y+k$, and twice the pair gives $3+2k$, which is not $0$. The wrong turn is that the sum is known from the two groups. The rules $6x=1$ and $6x=5$ both give $\mathbb Z$. But $1+1=2$ gives $\mathbb Z\oplus\mathbb Z/2$, and $1+5$ gives $\mathbb Z\oplus\mathbb Z/6$. It breaks at the words the group. What is added are the maps as well. Let the reader begin with the direct sum of the two extensions. It has two copies of $A$ and two of $C$, and the two repairs are forced. The proof that teaches most is Step 3 of mod.glue.move.proof. A section of the pairs is a lift, and a retraction is an extended map. Then coprime orders take one line, because $1=i+j$ and both summands kill the class. The picture is for $A=\mathbb Z$ and shows two staircases over the same floor plan. Over each element of $C$ there is one step on every floor, and in the sum the heights are added, up to whole floors. Close with x.mod.glue.sum.
 
   - id: what-stops-map-from-lifting
+    exists: dev.mod.glue.six.spiral-staircase
     question: What stops a map from being lifted?
     role: spine
     answer: >-
@@ -88,6 +91,7 @@ readings:
       Four steps up are one floor, so the staircase is the rule $4x=1$ of the first page. For half turns there are two staircases, one inside the other. The point $(\frac12,1)$ generates one of them, $(0,2)$ has order $2$, and the group is $\mathbb Z\oplus\mathbb Z/2$. For the zero map there is a flat ring on each floor. That the extension splits exactly if the map lifts was shown with the sum, so recall it in two lines. The wrong turn is that the story ends if there is no lift. It breaks when one asks which maps fail in the same way. Two maps give the same extension exactly if their difference can be lifted. So the failures form a group, and the sequence goes on in it. For $\mathbb Z$ in $\mathbb Q$, and an $M$ in which all elements have finite order, different maps give different extensions. Show the other case with the reduction $\mathbb Z/4\to\mathbb Z/2$, which lifts along itself and gives the same extension as $0$. Fix the module $P$ once and for all. The proof that teaches most is Step 1 of mod.glue.six.proof. The snake, which so far computed with numbers, is applied to two rows of maps. Its kernels are the maps from $M$ and its cokernels are the extensions of $M$. Do Step 2 slowly, since it says that the connecting map is the construction by pairs. The last two maps change the bottom of an extension. Read exactness at $\operatorname{Ext}(M,A)$ in these words. The extensions that split when $A$ is enlarged to $B$ are those that come from a map to $B/A$. For the integers prove part (b) of mod.glue.characters before part (c). The elements of finite order stand at the height $0$. With coverings one compares the construction, not the theorem. This page speaks of modules only. The picture shows the three buildings of the opening side by side. Close with x.mod.glue.staircase.
 
   - id: what-tor-ext-continue
+    exists: dev.mod.glue.common.twenty-four
     question: Why does the clock with $8$ hours lose as much under sixfold as the clock with $6$ hours under eightfold?
     role: spine
     answer: >-
@@ -121,6 +125,7 @@ readings:
       Both products are $24$, the only common multiple between $0$ and $48$. The wrong turn is that what is lost under sixfold belongs to the $8$ alone, or to the map. The reader arrives from modules-first with a formula for one scalar $r$, in which the two sides look different. It breaks when the same $24$ is found twice. A second trap is to read Tor as what $M$ and $N$ have in common. For $M=N=\mathbb Z$ it is $0$. The proof that teaches most is Step 2 of mod.glue.common.proof. Both tensor products are quotients of submodules of one module, and the kernel can be read off. The symmetry is then seen and not computed. For any submodule $A$ of any $B$ what $M\otimes A$ loses is $\operatorname{Tor}_1(M,B/A)$ modulo what comes from $\operatorname{Tor}_1(M,B)$. The latter is $0$ if $B$ is flat. For sums of cyclic groups add one line, that the kernel in part (a) respects finite direct sums. Use the kernel in part (a) as the definition on this page, and say that the usual definition by a resolution comes with the towers. In mod.glue.six-left.proof only name the rows and let the reader apply the snake. The picture shows the numbers from $0$ to $48$ wound eight times round a clock with $6$ hours and six times round a clock with $8$ hours. Between the two ends only $24$ stands at the top of both. Close with x.mod.glue.overlap. The first half of x.mod.homological.torsion explains the name, since $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,A)$ is isomorphic to the group of the elements of finite order in $A$. Its second half waits for the page about towers.
 
   - id: when-does-tower-stop-growing
+    exists: dev.mod.glue.towers.three-layers
     question: If it is given how the lower two of three layers are stuck together, and how the upper two are, can all three be built?
     role: spine
     answer: >-
@@ -155,6 +160,7 @@ readings:
       The answer to the last question is no. An element over the top has a double that lies over the middle, and the double of this one is not $0$. So its fourfold is not $0$. The wrong turn is to extend twice. The upper extension has the kernel $B$, and one needs an extension with the kernel $X$ that becomes the given one when $A$ is divided out. The second trap is that it is a question of size. The sum of three groups with two elements obeys the rule, but its neighbours are stuck together in another way, side by side. The proof that teaches most is Step 1 of mod.glue.towers.proof. The towers are the extensions by $X$, and dividing by $A$ is a change of the bottom. So the question is whether a class has a preimage, and an exact sequence answers it. Of mod.homological.long.proof show only the second place, where one resolution is enough and the long sequence of complexes is applied. Fold the rest. Then compute over $\mathbb Z/4$, where the relations between the relations are the same again. Say in one line that $\operatorname{Tor}_n$ is symmetric in all degrees. The picture shows three blocks with two overlapping brackets, and below it the three groups with the tower as the missing preimage. Close with x.mod.glue.three-layers.
 
   - id: when-can-corner-be-cleared
+    exists: dev.mod.glue.corner.find-the-shear
     question: When can the corner of a block matrix be cleared?
     role: spine
     answer: >-
@@ -188,6 +194,7 @@ readings:
       The answer to the opening is yes. The wrong turn is to look for the shear inside the given change of basis. It breaks because the isomorphism need not respect the two maps. The proof that teaches most is Step 1 of mod.glue.fits.proof. Nobody finds the shear. One counts the maps from $C$ to the middle module until the lift of the identity must be there. Then ask what was used. Without finiteness the claim is false, and the witness of mod.exact.false-split is an infinite sum in which there is always room for one more. For finitely generated modules over noetherian commutative rings the claim holds by a theorem of Miyata. This is quoted, not proved. Of mod.glue.corner.proof show Steps 2 and 5, and leave the others to the reader. Say that the space of the classes has the same dimension as the space of the $Y$ with $AY=YB$, while the test uses the $Z$ with $ZA=BZ$. The picture shows the plane of the corners $(s,t)$ of the opening. The shears move a point along the horizontal line through it, so the classes are these lines. Close with x.mod.glue.corner. It quotes from x.lin.bilinear.equation that every corner can be cleared if $A$ and $B$ are complex and have no common eigenvalue.
 
   - id: what-common-extensions-modules-groups
+    exists: dev.mod.glue.among-groups.commutative-sum
     question: What do groups have more than modules?
     role: bridge
     joins: [cocycle]

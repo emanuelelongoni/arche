@@ -1,0 +1,153 @@
+.fin__cell {
+  fill: color-mix(in srgb, var(--canopy) 7%, var(--air));
+}
+.fin__cell--on {
+  fill: var(--canopy);
+}
+.plate .fin__word {
+  font-family: var(--font-body);
+  font-size: 16px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.plate .fin__word--on {
+  fill: var(--air);
+}
+.plate .fin__count {
+  font-family: var(--font-body);
+  font-size: 30px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.fin__ring {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.2;
+}
+.fin__ring--on {
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.fin__dot {
+  fill: var(--air);
+  stroke: var(--sage);
+  stroke-width: 1.4;
+}
+.fin__dot--on {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.fin__root {
+  stroke-width: 1.8;
+  stroke: var(--canopy);
+}
+.fin__root--0 {
+  fill: var(--canopy);
+}
+.fin__root--1 {
+  fill: var(--other);
+  stroke: var(--other);
+}
+.fin__root--2 {
+  fill: var(--moss);
+  stroke: var(--moss);
+}
+.fin__root--3,
+.fin__root--none {
+  fill: var(--air);
+}
+.fin__root--4 {
+  fill: color-mix(in srgb, var(--other) 30%, var(--air));
+  stroke: var(--other);
+}
+.fin__root--5 {
+  fill: color-mix(in srgb, var(--canopy) 30%, var(--air));
+}
+.fin__root--6 {
+  fill: color-mix(in srgb, var(--moss) 35%, var(--air));
+  stroke: var(--moss);
+}
+.fin__root--7 {
+  fill: var(--air);
+  stroke: var(--other);
+}
+.fin__root--8 {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.fin__way {
+  fill: none;
+  stroke-width: 2;
+  stroke: var(--canopy);
+}
+.fin__way--1,
+.fin__way--4 {
+  stroke: var(--other);
+}
+.fin__way--2 {
+  stroke: var(--moss);
+}
+.fin__bead {
+  cursor: pointer;
+}
+.fin__bead .hit {
+  fill: transparent;
+}
+.fin__two {
+  display: flex;
+  gap: 4px;
+}
+.fin__fig {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+}
+.fin__fig figcaption,
+.fin__small {
+  font-size: 0.9em;
+  color: var(--ink-soft);
+}
+.fin__go {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 1px solid var(--sage);
+  border-radius: 20px;
+  background: var(--air);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.fin__go:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fin__card {
+  fill: var(--ink);
+}
+.fin__card--red {
+  fill: var(--other);
+}
+.fin__rows {
+  display: grid;
+  gap: 8px;
+}
+.fin__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fin__bar {
+  display: flex;
+  height: 18px;
+  margin: 14px 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--canopy) 9%, var(--air));
+}
+.fin__part {
+  background: var(--canopy);
+}
+.fin__part--1 {
+  background: var(--moss);
+}

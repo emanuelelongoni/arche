@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: curvature-determine-curve
     question: Does the steering wheel know the road?
+    exists: dev.geo.curves.wheel.three-drivers
     role: spine
     answer: >-
       Yes, up to the place where the road starts and the first direction. Add up the record to get the direction, and add up the directions to get the road. So if the record repeats, the road repeats up to one motion of the plane. This motion is a turn about a point or a shift. If the record is not constant, this motion decides whether the road comes home. In space one needs a second record.
@@ -32,6 +33,7 @@ readings:
 
   - id: what-must-every-closed-curve
     question: How much longer is the outer lane?
+    exists: dev.geo.curves.turn.outer-lane
     role: spine
     answer: >-
       On a closed road without crossings by $2\pi$ times the distance of the lanes, for every shape and every length, as long as no bend is too sharp for the lanes. For on such a road the direction makes exactly one full turn. If crossings are allowed, any whole number of turns can occur, and two closed roads can be deformed into each other without a kink exactly if they have the same number.
@@ -59,6 +61,7 @@ readings:
 
   - id: four-corners-of-oval
     question: Can the radius of an oval rise only once and fall only once?
+    exists: dev.geo.curves.oval.up-once-down-once
     role: spine
     answer: >-
       No. On a circle it does neither, and along every other closed convex road the radius of curvature rises at least twice and falls at least twice. The road closes only if the radii are blind to one pair of waves. So the slope of the radius lacks this pair too, and its mean is 0 because the radius comes back. Such a function must change its sign often.
@@ -82,6 +85,7 @@ readings:
 
   - id: which-curves-roll-swing-keep
     question: Must a roller be round?
+    exists: dev.geo.curves.rollers.not-round
     role: tangent
     answer: >-
       No. It must only have the same width in all directions, and there are many such shapes. For smooth ones this says that radii in opposite directions have a constant sum. Then the road is its own lane at the distance of the width, run through backwards. So all smooth shapes of the same width have the same length, and by another proof the others too.
@@ -106,6 +110,7 @@ readings:
 
   - id: where-centres-run
     question: How far inside can a lane be?
+    exists: dev.geo.curves.centres.star-in-the-park
     role: tangent
     answer: >-
       On a road that always bends to the inside, until its distance is the smallest radius of curvature. There its velocity becomes 0. The points where this happens on the lanes are the centres of the circles of curvature. The centres run in the direction of the normal, and as far as the radius changes. So as long as the radius grows, the road is drawn by the end of a string that is unwound from the way of its centres. Where the radius falls, the string is wound up again.
@@ -130,6 +135,7 @@ readings:
 
   - id: what-does-knot-cost
     question: How much must a rope bend to form a knot?
+    exists: dev.geo.curves.knots.two-full-turns
     role: spine
     answer: >-
       Every closed road in space bends by at least one full turn in all, and a knotted one by at least two. For the bending counts summits. The sum of the outer angles of a closed polygon is $2\pi$ times the mean number of its summits, over all ways to hold it. A summit is a corner that is higher than both neighbours. If a polygon without crossings can be held such that no side is level and there is only one summit, it can be straightened height by height.

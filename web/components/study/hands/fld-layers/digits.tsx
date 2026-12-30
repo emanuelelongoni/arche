@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import { Scrub } from "../kit";
+import { different, images } from "./layers";
+import "./layers.css";
+
+const [W, U] = [360, 162];
+
+/** The reader turns three digits and sees whether the four images of the number are different. */
+export default function Digits() {
+  const [[b, c, d], set] = useState<number[]>([1, 1, 0]);
+  const all = images(b, c, d);
+  const m = different(b, c, d);
+  const far = Math.max(1, ...all.map((z) => Math.abs(z.at)));
+  const turn = (k: number) => (v: number) => set((old) => old.map((x, j) => (j === k ? v : x)));
+  const sign = (s: number) => (s > 0 ? "+" : "−");
+  return (
+    <>
+      <p>
+        γ = <Scrub value={b} min={0} max={9} label="The first digit" on={turn(0)} /> · √2 + <Scrub value={c} min={0} max={9} label="The second digit" on={turn(1)} /> · √3 + <Scrub value={d} min={0} max={9} label="The third digit" on={turn(2)} /> · √6
+      </p>
+      <svg viewBox={`0 0 ${W} 178`} className="art" role="img" aria-label={`The four images of the number fall on ${m} different ${m === 1 ? "place" : "places"}`}>
+        {all.map(({ u, v, at }, k) => {
+          const [x, y] = [W / 2 + (U * at) / far, 26 + 34 * k];
+          return (
+            <g key={k}>
+              <path d={`M10 ${y}H${W - 10}`} className="lay__ring" />
+              <path d={`M${x.toFixed(1)} ${y}V160`} className="lay__fall" />
+              <circle cx={x.toFixed(1)} cy={y} r={6} className={k ? "lay__open" : "lay__dot"} />
+              <text x={at > 0 ? 14 : W - 14} y={y - 7} className="lay__t" style={{ textAnchor: at > 0 ? "start" : "end" }}>
+                √2 {sign(u)}, √3 {sign(v)}
+              </text>
+              <circle cx={x.toFixed(1)} cy={160} r={5} className="lay__root" />
+            </g>
+          );
+        })}
+        <path d={`M4 160H${W - 4}`} className="lay__axis" />
+      </svg>
+      <div aria-live="polite">
+        <p className="big">
+          {m} different {m === 1 ? "image" : "images"}. {m === 4 ? "γ generates the whole field." : "γ does not generate the field."}
+        </p>
+        <p>
+          {m === 4
+            ? "Each choice of signs sends γ to another place. So its minimal polynomial has four roots."
+            : m === 2
+              ? `Only one digit is not 0. γ has the degree 2 and generates only the field of ${b ? "√2" : c ? "√3" : "√6"}.`
+              : "γ = 0 stays in its place, whatever the signs are."}
+        </p>
+      </div>
+    </>
+  );
+}

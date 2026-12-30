@@ -7,7 +7,7 @@ gist: A reduced word that does not close is a shorter word between a letter and 
   letters is two or three according to whether the shorter word closes.
 body: |-
   *Step 1.* There are $4\cdot3^{n-1}$ reduced words of length $n$, since the first letter is arbitrary and every other letter may be anything except the inverse of the one before. Let $n\ge3$. A reduced word of length $n$ that does not close to a ring ends with the inverse of its first letter. So it is $yuy^{-1}$ with a reduced word $u$ of length $n-2\ge1$. For a given $u$ with first letter $p$ and last letter $q$, the word $yuy^{-1}$ is reduced exactly if $y\ne p^{-1}$ and $y\ne q$. If $u$ closes, then $q\ne p^{-1}$, and two of the four letters are excluded. If $u$ does not close, then $q=p^{-1}$, and one is excluded. So
-  $$4\cdot3^{n-1}-r_n=2\,r_{n-2}+3\,(4\cdot3^{n-3}-r_{n-2})=4\cdot3^{n-2}-r_{n-2},$$
+  $$\begin{aligned}4\cdot3^{n-1}-r_n&=2\,r_{n-2}+3\,(4\cdot3^{n-3}-r_{n-2})\\&=4\cdot3^{n-2}-r_{n-2},\end{aligned}$$
   and $r_n=r_{n-2}+4\cdot3^{n-1}-4\cdot3^{n-2}=r_{n-2}+8\cdot3^{n-2}$.
 
   *Step 2.* The formulas give $3+1=4$ for $n=1$ and $9+3=12$ for $n=2$. Since $3^{n-2}+8\cdot3^{n-2}=3^n$, they hold for $n$ if they hold for $n-2$. This proves (a).

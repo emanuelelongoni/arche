@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Undo the last step
+  ask: How does one read a word in $a=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $b=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ from its matrix?
+  say: The larger entry of the first column tells the last step. If it is the upper one, a power of $a$ came last, otherwise a power of $b$. Undo it so that the entry becomes smaller than the other one, and go on until $(\pm1,0)$ is left.
+- part: Where is the point?
+  ask: Why does no reduced word in these two matrices except the empty one give the identity?
+  say: Each power of $a$ throws the points with $|x|<|y|$ to $|x|>|y|$, and each power of $b$ the other way. A word that begins and ends with a power of $a$ carries a point of the second part to the first. Other words are conjugated into this form.
+- part: With one in place of two
+  ask: What goes wrong with $1$ in place of $2$?
+  say: '$(ST^{-1}S)^4 = e$, because $ST^{-1}S$ is a quarter turn. In the proof the jump fails: $S^{-1}$ carries $(1,2)$ to $(-1,2)$, on the same side.'
+- part: The game in general
+  ask: What does the ping-pong lemma ask for?
+  say: Two subsets that are not empty and have no common point, so that every power $a^n$ with $n \ne 0$ carries $B$ into $A$, and every power $b^n$ with $n \neq 0$ carries $A$ into $B$. To test only the letters is not enough.

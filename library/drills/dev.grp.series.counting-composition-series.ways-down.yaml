@@ -1,0 +1,111 @@
+owner: dev.grp.series.counting-composition-series.ways-down
+piles:
+- name: first-step
+  title: Add over the first steps
+  show: 2
+  place: after the long product
+  note: '*Maximal normal subgroups.* Find them all, then count for each.'
+  items:
+  - id: dev.grp.series.counting-composition-series.ways-down/square-group-ways
+    marks:
+      purpose: count-for-d4
+      capability: apply
+      about:
+      - grp.series.counting-composition-series
+      needs: []
+      world: D4 and Q8
+      load: 3
+      belief: Groups with the same pieces have the same number of ways.
+    form: numbers
+    question: How many composition series has
+    rows:
+    - the group of the square?
+    - the quaternion group?
+    - the group $A_4$?
+    answer:
+    - 7
+    - 3
+    - 3
+    explanation: 'The group of the square has three subgroups with four elements: the cyclic one with one way, and two copies of $C_2 \times C_2$ with three ways each. The quaternion group has three cyclic ones. $A_4$ has one first step, to $V$, which has three ways.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.counting-composition-series.ways-down/hyperplanes-mod-three
+    marks:
+      purpose: count-hyperplanes
+      capability: apply
+      about:
+      - grp.series.counting-composition-series
+      needs: []
+      world: C3 powers
+      load: 2
+      belief: Different equations have different solutions.
+    form: numbers
+    question: How many subgroups with nine elements has $C_3 \times C_3 \times C_3$, and how many composition series?
+    rows:
+    - subgroups with nine elements
+    - composition series
+    answer:
+    - 13
+    - 52
+    explanation: $\frac{27 - 1}{2} = 13$, and each of them has $\frac{9 - 1}{2} = 4$ ways.
+    lean:
+      status: open
+      scope: To be written.
+- name: orders
+  title: Chains of divisors
+  show: 2
+  place: after the bench with the divisors
+  note: '*Write the primes in a row.* Count the different orders.'
+  items:
+  - id: dev.grp.series.counting-composition-series.ways-down/cyclic-counts
+    marks:
+      purpose: count-cyclic-series
+      capability: apply
+      about:
+      - grp.series.composition-series-of-cyclic-groups
+      needs: []
+      world: cyclic groups
+      load: 2
+      belief: The number of ways is the number of divisors.
+    form: numbers
+    question: How many composition series has the cyclic group with
+    rows:
+    - $36$ elements?
+    - $210$ elements?
+    - $81$ elements?
+    answer:
+    - 6
+    - 24
+    - 1
+    explanation: $2, 2, 3, 3$ has $\frac{4!}{2!\,2!} = 6$ orders, $2, 3, 5, 7$ has $4! = 24$, and $3, 3, 3, 3$ has one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.counting-composition-series.ways-down/ways-of-product
+    marks:
+      purpose: coprime-product
+      capability: select
+      about:
+      - grp.series.counting-composition-series
+      needs: []
+      world: products
+      load: 3
+      belief: The number of ways for a product is the product of the numbers.
+    form: choice
+    question: $A$ has two pieces and one way, $B$ has one piece. The numbers of elements of $A$ and $B$ have no common divisor except $1$. How many ways has $A \times B$?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - It depends on whether $A$ is commutative.
+    answer: 2
+    notes:
+    - The piece of $B$ can be taken off at different moments.
+    - ''
+    - ''
+    - The formula uses only the numbers.
+    explanation: '$\binom{3}{1} \cdot 1 \cdot 1 = 3$: the piece of $B$ is taken off first, second or last.'
+    lean:
+      status: open
+      scope: To be written.

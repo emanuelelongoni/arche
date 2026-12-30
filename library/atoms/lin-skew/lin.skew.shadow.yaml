@@ -1,0 +1,28 @@
+id: lin.skew.shadow
+kind: statement
+cluster: lin-skew
+status: draft
+title: The shadow of a ball does not get smaller
+gist: A symplectic matrix may crush a ball in some planes, but not in a plane of a position with its own momentum.
+body: 'On $\mathbb R^{2n}$ with the coordinates $q_1,\ldots,q_n,p_1,\ldots,p_n$ let $\omega(x,y)=x^{\mathsf T}Jy$
+  with $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ in blocks of $n$ rows. For $v,w\in\mathbb R^{2n}$ let $|v\wedge
+  w|=\sqrt{|v|^2|w|^2-(v\cdot w)^2}$ be the area of their parallelogram.
+
+
+  (a) $|\omega(v,w)|\le|v\wedge w|$. If $v$ and $w$ are independent, equality holds exactly if $J$ maps their plane
+  to itself.
+
+
+  (b) Let $A$ be a real symplectic matrix, that is, $A^{\mathsf T}JA=J$. Project the image of the ball $\{|x|\le
+  r\}$ under $A$ to the plane of $q_1$ and $p_1$. The area of this shadow is at least $\pi r^2$.'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: Know symplectic matrices.
+- atom: lin.wedge.areas
+  capability: read
+  reason: Know the area of a parallelogram.

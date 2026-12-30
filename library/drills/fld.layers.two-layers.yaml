@@ -1,0 +1,170 @@
+owner: fld.layers.two-layers
+piles:
+- name: split
+  title: Two degrees
+  show: 2
+  place: after the pause on the table
+  note: '*First divide the exponents by $p$ as often as possible.* What remains is the visible part.'
+  items:
+  - id: fld.layers.two-layers/split-fifteen
+    marks:
+      purpose: read-off-layers
+      capability: apply
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: simple extensions
+      load: 2
+      belief: The hidden degree is the characteristic whenever the derivative is zero.
+    form: numbers
+    question: Let $a$ be a root of the irreducible polynomial $X^{45}+tX^{9}+t$ over $\mathbb{F}_3(t)$. Find $[S:K]$ and $[K(a):S]$.
+    rows:
+    - $[S:K]$
+    - $[K(a):S]$
+    answer:
+    - 5
+    - 9
+    explanation: All exponents are divisible by $9$ and not by $27$. With $Y=X^9$ one gets $Y^5+tY+t$, whose derivative is $5Y^4+t\neq0$. The derivative is $0$, and
+      it is tempting to take out one factor $3$ and to stop. But the polynomial in $X^3$ still has the derivative $0$. One goes on until the derivative is not $0$.
+    lean:
+      status: open
+  - id: fld.layers.two-layers/two-generators
+    marks:
+      purpose: layers-of-two-generators
+      capability: apply
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: function fields
+      load: 3
+      belief: The visible degree of a field is the largest one of its generators.
+    form: numbers
+    question: Let $K=\mathbb{F}_2(s,t)$ and $L=K(b,c)$ with $b^2=s$ and $c^2+c=t$. Find the number of embeddings of $L$ over $K$ into an algebraic closure, and $[L:S]$.
+    rows:
+    - embeddings
+    - $[L:S]$
+    answer:
+    - 2
+    - 2
+    explanation: The derivative of $X^2+X+t$ is $1$, so $c$ is separable and has two places. $b$ has one place. The degree is $4$, since $b$ is not separable and
+      so does not lie in $K(c)$.
+    lean:
+      status: open
+  - id: fld.layers.two-layers/which-separable
+    marks:
+      purpose: elements-of-the-layer
+      capability: recognise
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: simple extensions
+      load: 2
+      belief: A sum of a separable and an inseparable element may be separable.
+    form: choice
+    many: true
+    question: Let $a^6=t$ over $\mathbb{F}_2(t)$. Which elements of $K(a)$ are separable over $K$?
+    options:
+    - $a^2$
+    - $a^3$
+    - $a^4+a^2$
+    - $a^3+a^2$
+    - $a^5$
+    notes:
+    - ''
+    - It is a square root of $t$.
+    - ''
+    - $a^2$ is separable and $a^3$ is not.
+    - Its square is $a^{10}=ta^4$, so it is a square root of an element of $S$.
+    answer:
+    - 0
+    - 2
+    explanation: $S=K(a^2)$ has the basis $1,a^2,a^4$. The odd powers of $a$ do not lie in it. The sum of a separable element and one that is not separable is never
+      separable, because $S$ is a field.
+    lean:
+      status: open
+- name: use
+  title: Conclusions from degrees
+  show: 2
+  place: after the pause on roots
+  note: '*The hidden degree is a power of $p$, and degrees multiply.* Often this decides without any polynomial.'
+  items:
+  - id: fld.layers.two-layers/degree-ten
+    marks:
+      purpose: decide-by-degree
+      capability: apply
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: degrees
+      load: 1
+      belief: Only extensions of degree p can be inseparable.
+    form: choice
+    many: true
+    question: In which cases must an extension of the degree $10$ be separable?
+    options:
+    - characteristic $0$
+    - characteristic $2$
+    - characteristic $3$
+    - characteristic $5$
+    - characteristic $11$
+    notes:
+    - ''
+    - $2$ divides $10$.
+    - ''
+    - $5$ divides $10$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $p$ does not divide the degree, the hidden degree is $1$. For $p=2$ and $p=5$ the polynomial $X^{10}-t$ gives extensions that are not separable.
+    lean:
+      status: open
+  - id: fld.layers.two-layers/one-embedding
+    marks:
+      purpose: no-choice
+      capability: explain
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: embeddings
+      load: 2
+      belief: If there is only one embedding, the extension is trivial.
+    form: choice
+    question: A finite extension $L$ of $K$ has only one embedding over $K$ into an algebraic closure. What follows?
+    options:
+    - $L=K$
+    - $[L:K]$ is $1$ or a power of the characteristic.
+    - $[L:K]$ is a prime number.
+    - $L$ is separable over $K$.
+    notes:
+    - In characteristic $p$ there are other examples.
+    - ''
+    - ''
+    - Then it would be $K$.
+    answer: 1
+    explanation: The visible degree is $1$, so $[L:K]=[L:S]$. In characteristic $0$ this is $1$.
+    lean:
+      status: open
+  - id: fld.layers.two-layers/swap-fault
+    marks:
+      purpose: layers-order
+      capability: explain
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: towers
+      load: 2
+      belief: If the lower step is hidden and the upper one visible, one may exchange them.
+    form: fault
+    question: Let $K\subset M\subset L$, let $M$ be separable over $K$, let $[L:M]=p$ and let $L$ not be separable over $M$. Which line contains the mistake?
+    lines:
+    - $M\subseteq S$, and $S\neq L$.
+    - There is no field strictly between $M$ and $L$, because $p$ is a prime number.
+    - So $S=M$.
+    - So there is an $x\in L$ with $x\notin K$ and $x^p\in K$.
+    answer: 3
+    explanation: For $L=\mathbb{F}_2(s,t)(a)$ with $a^4+sa^2+t=0$ and $M=K(a^2)$ the first three lines are true and the last one is false. The first three lines describe
+      where $M$ lies. It is tempting to believe that the two steps can always be exchanged. This is possible, for example, if $L$ is normal over $K$, and not in general.
+    lean:
+      status: open

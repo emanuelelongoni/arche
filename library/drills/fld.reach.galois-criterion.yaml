@@ -1,0 +1,106 @@
+owner: fld.reach.galois-criterion
+piles:
+- name: field
+  title: All the roots
+  show: 2
+  place: after the pause on the table
+  note: '*Write down the other roots.* Then ask which of them are missing in $\mathbb{Q}(z)$, and how large the steps are with which one gets them.'
+  items:
+  - id: fld.reach.galois-criterion/degree-normal
+    marks:
+      purpose: degree-of-normal-closure
+      capability: apply
+      about:
+      - fld.reach.galois-criterion
+      needs: []
+      world: real numbers
+      load: 2
+      belief: One more root always doubles the degree.
+    form: numbers
+    question: Find the degree over $\mathbb{Q}$ of the field $N$ for $z=\sqrt2+\sqrt3$ and for $z=\sqrt[8]2$.
+    rows:
+    - $\sqrt2+\sqrt3$
+    - $\sqrt[8]2$
+    answer:
+    - 4
+    - 16
+    explanation: The roots for $\sqrt2+\sqrt3$ are $\pm\sqrt2\pm\sqrt3$, all in $\mathbb{Q}(\sqrt2,\sqrt3)$. For $\sqrt[8]2$ one needs $e^{2\pi i/8}=\frac{1+i}{\sqrt2}$,
+      and $\sqrt2=z^4$ is there already. So only $i$ is new, and the degree is $8\cdot2$.
+    lean:
+      status: open
+  - id: fld.reach.galois-criterion/six-is-bad
+    marks:
+      purpose: decide-by-normal-closure
+      capability: apply
+      about:
+      - fld.reach.galois-criterion
+      needs: []
+      world: real numbers
+      load: 2
+      belief: The degree of z must be a power of 2, and that is all.
+    form: choice
+    question: A real number $z$ has degree $8$, and the group of $N$ has $24$ elements. Can $z$ be drawn?
+    options:
+    - Yes, since $8$ is a power of $2$.
+    - No, since $24$ is not a power of $2$.
+    - This cannot happen.
+    notes:
+    - The degree of $z$ is necessary, but not enough.
+    - ''
+    - 'It can: a totally real field with the group $S_4$ contains such a number.'
+    answer: 1
+    explanation: By the criterion only the degree of $N$ counts.
+    lean:
+      status: open
+- name: use
+  title: Use it
+  show: 2
+  place: after the pause on reducible polynomials
+  note: '*What has the same field $N$ has the same answer.* So one may replace a number by another one that is easier to judge.'
+  items:
+  - id: fld.reach.galois-criterion/share-fate
+    marks:
+      purpose: same-closure-same-answer
+      capability: apply
+      about:
+      - fld.reach.galois-criterion
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Among several real roots one can sometimes draw only one.
+    form: choice
+    question: An irreducible rational polynomial has three real roots, and one of them can be drawn. What about the other two?
+    options:
+    - They can be drawn too.
+    - At most one of them can be drawn.
+    - One cannot say.
+    notes:
+    - ''
+    - All three have the same minimal polynomial.
+    - What does the second condition of the theorem depend on?
+    answer: 0
+    explanation: All three belong to the same field $N$, and its degree is a power of $2$. (An irreducible polynomial with such a root has a degree that
+      is a power of $2$. So it has a fourth root as well.)
+    lean:
+      status: open
+  - id: fld.reach.galois-criterion/find-the-gap
+    marks:
+      purpose: real-fields-needed
+      capability: explain
+      about:
+      - fld.reach.galois-criterion
+      needs: []
+      world: real fields
+      load: 3
+      belief: A chain from the trivial group up gives a drawing.
+    form: fault
+    question: 'Somebody shows: if $[N:\mathbb{Q}]=2^n$, then $z$ can be drawn. Which is the first line that does not follow?'
+    lines:
+    - The group $G$ of $N$ has $2^n$ elements.
+    - So there is a chain of subgroups from $G$ to the trivial group with steps of index $2$.
+    - To it belongs a chain of fields from $\mathbb{Q}$ to $N$ with steps of degree $2$.
+    - So this is a tower of real fields, and $z$ lies in the last one.
+    answer: 3
+    explanation: $N$ need not be real. One must choose the chain so that it passes through the group that fixes $z$, and look only at the part above it.
+    lean:
+      status: open

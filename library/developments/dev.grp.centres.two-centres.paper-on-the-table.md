@@ -1,0 +1,182 @@
+---
+id: dev.grp.centres.two-centres.paper-on-the-table
+title: Must a pattern with two centres repeat?
+status: draft
+commission: the reading "must-pattern-repeat" of the inquiry "rotations" in docs/proposals/levels
+mathematics: dev.grp.centres.two-centres.paper-on-the-table/mathematics.yaml
+assumes: []
+raised: 2026-12-29
+mathematics-changed: yes
+---
+
+Mark two points $p$ and $q$ on a table. Lay a sheet of paper over them, and make four moves:
+
+1. turn the sheet backwards by a third of a full turn about the mark $q$,
+2. backwards by a third about the mark $p$,
+3. forwards by a third about $q$,
+4. forwards by a third about $p$.
+
+The marks stay where they are on the table. Only the sheet moves. Every turn has been undone by another, so the sheet is straight again.
+
+:::write guess line
+Is it back in its place? If not, how far away is it?
+:::
+
+## The turning cancels
+
+Let $g$ be the turn about $p$ and $h$ the turn about $q$, both forwards. The motion on the right is done first. So the four moves together are $ghg^{-1}h^{-1}$. For any angles write
+$$g(x) = A(x - p) + p, \qquad h(x) = B(x - q) + q .$$
+Here $A$ and $B$ are turns about the point $0$, [the *linear parts*](/read/dev.geo.motions.centre.impossible-brooch) of $g$ and $h$. They say what happens to arrows. In a product the linear parts are multiplied, and turns about $0$ commute. So the linear part of $ghg^{-1}h^{-1}$ is $ABA^{-1}B^{-1} = 1$. The whole is a shift.
+
+:::write shift proof | How far?
+Find the vector $v$ of the shift $ghg^{-1}h^{-1}$.
++++ hint
+$ghg^{-1}h^{-1}$ is the shift by $v$ exactly if $gh(x) = hg(x) + v$ for all $x$.
++++ hint
+Calculate $gh(x) - hg(x)$. The part with $x$ must disappear.
++++
+We have
+$$\begin{aligned} gh(x) &= AB(x - q) + A(q - p) + p, \\ hg(x) &= BA(x - p) + B(p - q) + q . \end{aligned}$$
+Since $AB = BA$, the difference is
+$$\begin{aligned} v &= AB(p - q) - A(p - q) - B(p - q) + (p - q) \\ &= (1 - A)(1 - B)(p - q) . \end{aligned}$$
+:::
+
+$v = (1 - A)(1 - B)(p - q)$. What does this say? If $A$ is a turn by $\alpha$, the map $1 - A$ carries an arrow to the difference of the arrow and the turned arrow. So it multiplies all lengths by $2\sin\frac\alpha2$, and only $0$ goes to $0$, if $\alpha$ is not a whole number of full turns.
+
+:::pause
+How far has the sheet moved in our case, with thirds of a turn?
++++
+$2\sin 60° = \sqrt3$. So the factor is $\sqrt3 \cdot \sqrt3 = 3$. [The sheet has moved][^flags] by exactly three times the distance of the two marks.
+:::
+
+[^flags]: ![flags]
+  A flag on the sheet before the first move and after each of the four. At last it is upright again, three times as far away as the marks are from each other.
+
+*The turning cancels and the moving does not.* The shift is $0$ only if the centres are the same point.
+
+::live grp-centres/four-moves
+
+::drills shift
+
+## A second direction
+
+Now let the sheet carry a pattern that goes on without end, and suppose that $g$ and $h$ carry the pattern to itself. Then the shift by $v$ does it, too, and so do the shifts by $2v$, $3v$, $-v$ and so on. The pattern repeats in one direction, like a border.
+
+Can one get a second direction from this?
+
+:::pause
+Let $\tau_v$ be the shift by $v$. Which motion is $g\tau_vg^{-1}$?
++++
+It carries $g(x)$ to $g(x + v) = g(x) + Av$. So it is the shift by $Av$. [A motion turns the shifts](/read/dev.geo.motions.centre.impossible-brooch) along with everything else.
+:::
+
+$v$ and $Av$ are equally long. They lie on one line only if $Av = v$ or $Av = -v$. The first is impossible, since $g$ is not the identity. The second means that $g$ is a half turn. In every other case there are shifts in two directions.
+
+:::atom grp.centres.two-centres | Two turns about different centres
+Let a group $\Gamma$ of motions of the plane contain a rotation $g \ne 1$ about $p$ and a rotation $h \ne 1$ about another point $q$.
+
+(a) Then $ghg^{-1}h^{-1}$ is a shift by a vector other than $0$.
+
+(b) If $g$ is not a half turn, $\Gamma$ contains shifts by two linearly independent vectors.
+
+(c) If $g$ is not a half turn and $\Gamma$ is discrete, then $\Gamma$ is a crystallographic group, and each rotation in $\Gamma$ has the order $1$, $2$, $3$, $4$ or $6$.
+:::
+
+The two new words come at once. First the exception.
+
+:::pause
+What do two *half* turns about $p$ and $q$ produce? Which shifts do you find in the group that they generate?
++++
+$gh$ is already a shift, because two half turns make a full one. $gh(x) = 2p - (2q - x) = x + 2(p - q)$. All elements are shifts by multiples of $2(p - q)$ and half turns about points on the line through $p$ and $q$. So all shifts go in the same direction. The pattern may be a ribbon, such as $\ldots$ S S S S S $\ldots$
+:::
+
+::drills second
+
+## Few motions near each point
+
+What does (c) mean? Choose for $g$ a third of a turn and for $h$ a turn by $1°$. The group contains shifts in two directions, but there are so many that they carry a point arbitrarily close to every other. A picture with this symmetry would be a uniform grey. One excludes such groups by a condition.
+
+:::atom grp.crystal.group | Discrete, crystallographic
+A group $\Gamma$ of motions is *discrete* if for each distance $r$ only finitely many of its motions carry the point $0$ to a point at a distance of at most $r$.
+
+It is a *crystallographic group* if it is discrete and if there is a number $R$ such that every point of the plane has at most the distance $R$ from some image of $0$.
+:::
+
+So the first condition says "not too many motions", the second "not too few". The group of the ribbon satisfies the first and not the second.
+
+Now a hope that sounds plausible.
+
+:::pause no
+"A discrete group with infinitely many elements must contain a shift. For there are only few motions near each point, so sooner or later the motions must repeat." Is this right in the plane? In space?
++++
+In the plane it is right, but in space it is not. Take a *screw*: turn about an axis by $1$ radian and move along the axis by $1$ at the same time. Its powers are different from each other, and only finitely many move $0$ by at most $r$. So the group is discrete. But its $n$-th power turns by $n$ radians, and this is never a whole number of full turns, unless $n = 0$. So the group contains no shift except the identity.
+:::
+
+The screw does not satisfy the second condition. It leaves most of space empty. With both conditions the hope is true, in every dimension.
+
+:::atom grp.crystal.bieberbach | Bieberbach's theorem
+In a crystallographic group of dimension $n$ the vectors of the shifts form a lattice with a basis of $n$ vectors, and the linear parts of all elements form a finite group.
+:::
+
+We quote this theorem for all dimensions. In the plane, *with two centres, one of them not only for half turns*, one can see it directly. We have two independent shifts already. First we show that few shifts suffice to make all of them.
+
+:::write basis proof | A shortest shift and a next one
+Let $L$ be the set of all vectors of shifts in a discrete group of motions of the plane, and let $L$ contain two linearly independent vectors. Choose $a$ in $L$ as short as possible, but not $0$. Then choose $b$ in $L$ as short as possible, but not on the line of $a$. Show that $L$ consists of all $ma + nb$ with whole numbers $m$ and $n$.
++++ hint
+Every vector $w$ of $L$ is $xa + yb$ with real numbers. Subtract whole numbers, until $|x| \le \frac12$ and $|y| \le \frac12$.
++++ hint
+How long is the remainder at most? Treat $y \ne 0$ and $y = 0$ separately.
++++
+Such $a$ and $b$ exist, because only finitely many vectors of $L$ are shorter than a given one. With two vectors $L$ contains their sum and their difference. So all $ma + nb$ lie in $L$.
+
+Now let $w$ be in $L$. Write $w = xa + yb$ and subtract whole multiples of $a$ and $b$. The remainder $w' = x'a + y'b$ with $|x'|, |y'| \le \frac12$ lies in $L$.
+
+If $y' \ne 0$, then $w'$ is not on the line of $a$. If $x' = 0$, its length is at most $\frac12|b|$. If $x' \ne 0$, then $x'a$ and $y'b$ are not parallel, so $|w'| < \frac12|a| + \frac12|b| \le |b|$. In both cases $w'$ is shorter than $b$, against the choice of $b$.
+
+So $y' = 0$, and $|w'| \le \frac12|a|$. By the choice of $a$ this means $w' = 0$. So $w$ is a whole combination of $a$ and $b$.
+:::
+
+If $\Gamma$ contains a motion with the linear part $A$, then $A$ carries $L$ to itself, because $g\tau_vg^{-1} = \tau_{Av}$. So $A$ carries $a$ and $b$ to vectors of $L$ of the same lengths. There are only finitely many of these, and $A$ is known from the images of $a$ and $b$. So there are only finitely many linear parts. And [the rotations of a lattice](/read/dev.grp.reflections.crystal.five-arrows) come in. Only the orders $1, 2, 3, 4, 6$ remain.
+
+Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and only four kinds of turns are possible.* Nobody has asked for the repetition. It comes by itself.
+
+::drills discrete
+
+:::recall guess
+It is straight, but not in its place. It has moved by three times the distance of the marks.
+:::
+
+## What to take with you
+
+- $ghg^{-1}h^{-1}$ measures how much two motions fail to commute. For two turns about different centres it is a shift, by $(1 - A)(1 - B)(p - q)$.
+- $g\tau_vg^{-1} = \tau_{Av}$. A turn makes a second shift out of the first, if it is not a half turn.
+- Discrete means: not too many motions near a point. Crystallographic means in addition: not too few.
+- In space there are discrete groups without any shift. The screw is one.
+
+## Problems
+
+:::write parking proof | Sideways into the gap
+A car stands at the edge of the street and looks in the direction of the $x$-axis. With the wheel turned fully to the left it drives on a circle about a point $l$, at the distance $R$ to its left. With the wheel turned fully to the right it drives about a point $r$, at the distance $R$ to its right. These two points move with the car.
+
+The driver makes four moves. Each turns the car by the angle $\alpha$, in one direction or the other: forwards with the wheel to the left, forwards with the wheel to the right, backwards with the wheel to the left, backwards with the wheel to the right.
+
+(a) Let $g$ be the turn by $\alpha$ against the clock about the place of $l$ at the beginning, and let $h$ be the turn by $\alpha$ with the clock about the place of $r$ at the beginning. Let the motion $m$ carry the car from the beginning to where it stands now. Show that $m$ becomes $mg$ after one more move of the first kind. What happens with the other three moves?
+
+(b) Where does the car stand at the end? Show that it has moved exactly sideways, by $4R(1 - \cos\alpha)$ to the left.
+
+(c) How far is this for $R = 5$ metres and $\alpha = 20°$?
++++ hint
+For (a): where is the left centre when the car stands at $m$? How does one write a turn about $m(l)$ with the help of $g$ and $m$?
++++ hint
+For (b): $1 - B$ with $B = A^{-1}$. Multiply out $(1 - A)(1 - A^{-1})$.
++++
+(a) Now the left centre is at $m(l)$. The turn about this point by $\alpha$ is $mgm^{-1}$. After the move the car stands at $mgm^{-1}m = mg$. In the same way the other moves make $mh$, $mg^{-1}$ and $mh^{-1}$ out of $m$. For driving backwards with the wheel to the left turns about the left centre with the clock, so by $g^{-1}$, and so on.
+
+(b) At the beginning $m = 1$. After the four moves the car stands at $ghg^{-1}h^{-1}$. Later moves stand further to the right here, because the centres move with the car. By the theorem this is the shift by $(1 - A)(1 - A^{-1})(l - r)$, since the linear part of $h$ is $A^{-1}$. Now
+$$(1 - A)(1 - A^{-1}) = 2 - A - A^{-1} = 2 - 2\cos\alpha .$$
+This is a number and no longer a turn. And $l - r$ is the arrow of length $2R$ to the left. So the car has moved to the left by $(2 - 2\cos\alpha) \cdot 2R = 4R(1 - \cos\alpha)$, and it looks in the old direction.
+
+(c) $\cos 20° \approx 0.940$. So it is about $20 \cdot 0.060 = 1.2$ metres.
+:::
+
+::problem x.grp.centres.two-quarters

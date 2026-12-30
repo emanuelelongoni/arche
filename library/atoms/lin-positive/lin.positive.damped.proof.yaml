@@ -1,0 +1,45 @@
+id: lin.positive.damped.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: The common part cancels
+gist: The step takes two distributions closer together by the factor $c$.
+body: |-
+  *The idea*
+
+  The part $(1-c)\nu$ is the same for every distribution. It cancels in differences.
+
+  *The argument*
+
+  *Step 1.* For distributions $\mu$ and $\kappa$ we have $\|F(\mu)-F(\kappa)\|_1\le c\,\|\mu-\kappa\|_1$. The difference is $c(\mu-\kappa)P$, and $\|zP\|_1\le\|z\|_1$ for every row $z$ by [[lin.positive.markov]].
+
+  *Step 2.* The row $\pi=(1-c)\sum_{k\ge0}c^k\,\nu P^k$ is a distribution with $F(\pi)=\pi$. Each $\nu P^k$ is a distribution, and $(1-c)\sum_kc^k=1$. So the series converges, its entries are not negative, and their sum is $1$. And $c\,\pi P=(1-c)\sum_{k\ge0}c^{k+1}\nu P^{k+1}=\pi-(1-c)\nu$.
+
+  *Step 3.* Parts (a), (b) and (c) hold. By the first step $\|F^k(\mu)-\pi\|_1=\|F^k(\mu)-F^k(\pi)\|_1\le c^k\|\mu-\pi\|_1\le2c^k$, because the entries of a distribution have the sum $1$. If $\mu$ is also fixed by $F$, the left side is $\|\mu-\pi\|_1$ for all $k$, so $\mu=\pi$. Let $Q$ be the matrix in (c). The sum of each of its rows is $c+(1-c)=1$, and for a distribution $\mu$ we have $\mu Q=c\,\mu P+(1-c)\nu=F(\mu)$, because the entries of $\mu$ have the sum $1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.damped
+requires:
+- atom: lin.positive.markov
+  capability: apply
+  reason: Bound the sum of absolute values after one step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For distributions $\mu$ and $\kappa$ we have $\|F(\mu)-F(\kappa)\|_1\le c\,\|\mu-\kappa\|_1$.
+  title: Differences
+- id: s2
+  output: The row $\pi=(1-c)\sum_{k\ge0}c^k\,\nu P^k$ is a distribution with $F(\pi)=\pi$.
+  title: The series
+- id: s3
+  output: Parts (a), (b) and (c) hold.
+  title: All claims
+  after:
+  - s1
+  - s2

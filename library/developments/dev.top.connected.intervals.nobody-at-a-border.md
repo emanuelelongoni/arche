@@ -34,7 +34,7 @@ $$1, \quad \frac43, \quad \frac75, \quad \frac{24}{17}, \quad \dots$$
 Each fraction is [greater than the one before, and all are blue][^climb]. One climbs without end and never gets past $\sqrt 2$.
 :::
 
-[^climb]: Let $r' = \frac{2r + 2}{r + 2}$. Then $r' - r = \frac{2 - r^2}{r + 2}$ and $r'^2 - 2 = \frac{2(r^2 - 2)}{(r + 2)^2}$. So from $r^2 < 2$ follow $r' > r$ and $r'^2 < 2$.
+[^climb]: Let $r' = \frac{2r + 2}{r + 2}$. Then $r' - r = \frac{2 - r^2}{r + 2}$ and $r'^2 - 2 = \frac{2(r^2 - 2)}{(r + 2)^2}$. So from $r^2 < 2$ follow $r' > r$ and $r'^2 < 2$. The steps come as near to $\sqrt 2$ as one likes. For $r \ge 1$ we have $(r + 2)^2 \ge 9$, so $2 - r'^2$ is at most $\frac29$ of $2 - r^2$, and $\sqrt 2 - r = \frac{2 - r^2}{\sqrt 2 + r}$ tends to $0$ with it.
 
 So the next step is the wrong thing to ask for. We should ask for the place where the steps pile up. Among the fractions nobody is there. Among the real numbers there is always [somebody][^sup].
 
@@ -45,7 +45,7 @@ Let $T$ consist of all numbers $t$ from $1$ to $2$ such that *everything* from $
 *The place $s$ is inhabited.* It lies between $1$ and $2$, so it has been painted, and it has [a stretch of its own colour][^reach].
 
 [^reach]: ![reach]
-  The stretch around $s$ reaches back over some $t$ of $T$. So it is blue. And then it reaches forward too.
+  The stretch around $s$ reaches back over some $t$ of $T$. So it is blue. If $s < 2$, as drawn here, it also reaches beyond $s$.
 
 *The stretch reaches back.* No number smaller than $s$ is an upper bound of $T$. So some $t$ in $T$ lies in the stretch of $s$. This $t$ is blue, so the whole stretch is blue. From $1$ to $t$ everything is blue anyway. Hence everything from $1$ to $s$ is blue.
 
@@ -158,7 +158,7 @@ Let $f : X \to Y$ be continuous, and let $X$ and $Y$ be connected. If $B$ is a c
 +++
 Take the map $x \mapsto |x|$ from the line to itself. The single number $1$ is connected. Behind it lie $1$ and $-1$, and nothing between them.
 
-A painting can be carried back along a map, but not forward. If two points with different colours have the same image, what colour should the image get?
+A colouring can always be carried back along a continuous map, but not always forward. If two points with different colours have the same image, what colour should the image get?
 :::
 
 :::note
@@ -180,8 +180,8 @@ On $[0, 1]$ one knows more. A continuous real function there also [has a greates
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that a space is in one piece, paint it in two colours and show that one colour is forced on everything.
-- To show that it is not, name the two open parts, or find a continuous function that skips a value.
-- If steps become shorter and shorter, do not ask for the next one. Ask for the place where they pile up, and whether somebody is there.
+- To show that a space with a point is not, name two disjoint nonempty open parts that together are everything, or find a continuous real function that skips a value between two of its values.
+- If a walk goes forward and never gets past some number, do not ask for the next step. Ask for the least upper bound of the places it reaches, and whether that number belongs to the space.
 - A colouring can be carried back along every continuous map. That is why images of connected spaces are connected.
 - What holds near every point need not hold for the whole. In a space in one piece, one thing does carry over: what is constant near every point is constant.
 :::
@@ -230,7 +230,7 @@ For (c): [no interval with more than one point is countable](/read/dev.ana.line.
 
 (c) The function $g$ has only countably many values. So there is a number $c$ with $0 < c < d(x, y)$ that it does not take. Paint $z$ blue if $d(x, z) < c$, and red if $d(x, z) > c$. No point is left over. Since $g$ is continuous, each point has a neighbourhood in its own colour. The point $x$ is blue and $y$ is red.
 
-The painted fractions were a case of this. There the distance that does not occur was found by hand.
+The painted positive fractions are a case of this. Take $x = \frac12$, $y = 2$ and $c = \sqrt 2 - \frac12$. All distances between fractions are fractions, so $c$ does not occur, and for $z > 0$ the condition $|z - \frac12| < c$ says just that $z < \sqrt 2$.
 :::
 
 :::write roots short | The square roots of one

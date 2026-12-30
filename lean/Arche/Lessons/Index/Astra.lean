@@ -331,6 +331,8 @@ import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Angles
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Corners
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Plane
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus2.Possible
+import Arche.Lessons.Astra.ClaimsDevLinInequalitiesBestTwoOffers1.Bakery
+import Arche.Lessons.Astra.ClaimsDevLinInequalitiesBestTwoOffers1.Programs
 import Arche.Lessons.Astra.ClaimsDevLinInvariantFlagPointLinePlane1.Walk
 import Arche.Lessons.Astra.ClaimsDevLinRankProductsFallingRanks1.Rank
 import Arche.Lessons.Astra.ClaimsDevLinRankRowsThousandRows1.Shift

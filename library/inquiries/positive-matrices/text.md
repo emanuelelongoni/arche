@@ -131,7 +131,7 @@ $$\lambda^{-l_1} + \lambda^{-l_2} + \cdots + \lambda^{-l_k} = 1 .$$
 
 (If the lengths have no common divisor, [all large numbers are sums of them](A:prob.chains.aperiodic.proof), so $b(n)$ is positive from some $n$ on.) For $0$ and $10$ we get $\frac1\lambda + \frac1{\lambda^2} = 1$, and this is $\varphi$ once more.
 
-Claude Shannon wrote down this equation in [1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf), for the telegraph. There a dot takes $2$ units of time, a dash $4$, the space between letters $3$ and the space between words $6$, and no two spaces may follow each other. So the bricks are a dot, a dash, and each of the two spaces together with the dot or the dash after it. Their lengths are $2$, $4$, $5$, $7$, $8$ and $10$. The equation gives $0.539$ bits for each unit of time. *This is what a telegraph can carry, and no skill of the operator will change it.*
+Claude Shannon wrote down this equation in [1948](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), for the telegraph. There a dot takes $2$ units of time, a dash $4$, the space between letters $3$ and the space between words $6$, and no two spaces may follow each other. So the bricks are a dot, a dash, and each of the two spaces together with the dot or the dash after it. Their lengths are $2$, $4$, $5$, $7$, $8$ and $10$. The equation gives $0.539$ bits for each unit of time. *This is what a telegraph can carry, and no skill of the operator will change it.*
 
 :::found
 A rule with a finite memory is a table without negative entries. Its largest eigenvalue is the growth, and if the places are connected, one finds it also from the round trips at a single place.

@@ -8,7 +8,7 @@ Looked up on 30 December 2026.
 
 | Sentence | Source |
 |---|---|
-| Shannon 1948: the telegraph with 2, 4, 3 and 6 units, no two spaces together, the equation with 2, 4, 5, 7, 8, 10 and the value 0.539; the chances of the freest writer (Theorem 8) | C. E. Shannon, [A Mathematical Theory of Communication](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf), Sections 1 and 8, read there |
+| Shannon 1948: the telegraph with 2, 4, 3 and 6 units, no two spaces together, the equation with 2, 4, 5, 7, 8, 10 and the value 0.539; the chances of the freest writer (Theorem 8) | C. E. Shannon, [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), Sections 1 and 8, read in the copy on people.math.harvard.edu |
 | Compact disc: at least two and at most ten zeros between ones, 8 bits as 14 signs and 3 more, 17 in all | [Wikipedia, Eight-to-fourteen modulation](https://en.wikipedia.org/wiki/Eight-to-fourteen_modulation) |
 | Hard discs with (2, 7) and the rate 1/2 | [Wikipedia, Run-length limited](https://en.wikipedia.org/wiki/Run-length_limited) |
 | Adler, Coppersmith, Hassner 1983: for a rule of finite type and p/q at most its freedom there is such a machine with a bounded look when reading | B. Marcus, R. Roth, P. Siegel, [An Introduction to Coding for Constrained Systems](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/chapters1-9.pdf), Theorems 4.1 and 4.8, read there |

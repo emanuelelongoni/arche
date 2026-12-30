@@ -164,6 +164,8 @@ This is a difference of two squares, so it is $\bigl((a + b)^2 - c^2\bigr)\bigl(
 The three sides know the area, by Heron's formula. With two given sides the area is largest at the right angle. This was your guess about the hinge:
 :::
 
+The sides do not lie, but [a drawing of a triangle may](/read/dev.geo.triangle.drawing.every-triangle-isosceles). For triangles with corners on squared paper there is another way to the area: [one counts points](/read/dev.geo.incidence.area.nine-and-four).
+
 ## What to take with you
 
 :::pause

@@ -189,6 +189,8 @@ If $e < 4n$, then $I < m + 4n$. Otherwise $\frac{e^3}{64n^2} \le \frac{m^2}2$, s
 On paper the lines are a drawing, and a drawing with many edges must have many crossings. Modulo $1009$ there is no 'between', and so no crossing. This was your guess about the difference between paper and the small plane:
 :::
 
+The bound is used where nobody sees points and lines at first. If one draws numbers as points, it says something about [sets of numbers with few sums and few products](/read/dev.geo.incidence.sums.nineteen-and-forty-two). With circles in place of lines it bounds [how often the same distance can occur](/read/dev.geo.incidence.distance.root-sixty-five). And in space, [where lines meet in three directions](/read/dev.geo.incidence.joints.five-planes), one needs another idea.
+
 ## What to take with you
 
 :::pause

@@ -1,0 +1,172 @@
+owner: dev.geo.circles.home.five-steps
+piles:
+- name: simple
+  title: From the fixed points
+  show: 2
+  note: '*Send them to $0$ and $\infty$.* Then the map is a multiplication.'
+  items:
+  - id: dev.geo.circles.home.five-steps/simple-fixed
+    marks: {purpose: find-the-fixed-points, capability: apply, about: [geo.inversion.moebius], needs: [], world: a map, load: 1}
+    form: numbers
+    question: Find the two fixed points of $\dfrac{4z - 2}{z + 1}$.
+    rows:
+    - the smaller one
+    - the larger one
+    answer:
+    - 1
+    - 2
+    explanation: $z(z + 1) = 4z - 2$ is $z^2 - 3z + 2 = 0$ with the solutions $1$ and $2$. The point $\infty$ goes to $4$, so it is not fixed. A fractional
+      linear map other than the identity has at most two fixed points, since the equation has the degree two or less.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/simple-one
+    marks: {purpose: use-the-simple-form, capability: recognise, about: [geo.inversion.moebius], needs: [], world: one fixed point, load: 1}
+    form: choice
+    question: A fractional linear map has exactly one fixed point. Does it come home?
+    options:
+    - No, because in a suitable coordinate it is a shift.
+    - Yes, because all points go to the fixed point.
+    - It depends on the map.
+    - Yes, after two steps.
+    notes:
+    - ''
+    - They approach it and never arrive.
+    - All these maps are shifts in another coordinate.
+    - The shift by $2\beta$ is not the identity either.
+    answer: 0
+    explanation: Send the fixed point to $\infty$. Then the map is $\alpha u + \beta$, and $\alpha = 1$, because otherwise there would be a second fixed
+      point. After $n$ steps it is the shift by $n\beta \ne 0$. In the old coordinate all points come closer to the fixed point, along circles that touch
+      there.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/simple-twelve
+    marks: {purpose: use-one-point, capability: recognise, about: [geo.circles.period], needs: [], world: one point at home, load: 2}
+    form: choice
+    question: A point that is not fixed is home after $12$ steps. What follows for the others?
+    options:
+    - All are home after $12$ steps.
+    - Only the points on one circle are home.
+    - All are home after $12$ steps and not before.
+    - Nothing
+    notes:
+    - ''
+    - In the coordinate $u$ the condition is $\kappa^{12} = 1$, without $u$.
+    - Perhaps all were home already after $4$ or $6$ steps.
+    - For maps of this kind one point tells much.
+    answer: 0
+    explanation: $\kappa^{12}u = u$ with $u \ne 0, \infty$ gives $\kappa^{12} = 1$, and then the twelfth power of the map is the identity. The first time
+      may be earlier, if one has only looked after twelve steps. This is why one closed ring of beads makes all rings close.
+    lean:
+      status: open
+      scope: To be written.
+- name: trace
+  title: Read it off
+  show: 2
+  note: '*$\tau$ is the square of the trace over the determinant.* It does not depend on the coordinate.'
+  items:
+  - id: dev.geo.circles.home.five-steps/trace-two
+    marks: {purpose: compute-the-trace, capability: apply, about: [geo.circles.period], needs: [], world: two maps, load: 1}
+    form: numbers
+    question: After how many steps are $\dfrac{z - 1}{z + 1}$ and $\dfrac{2z - 1}{z + 1}$ home for the first time?
+    rows:
+    - $\frac{z - 1}{z + 1}$
+    - $\frac{2z - 1}{z + 1}$
+    answer:
+    - 4
+    - 6
+    explanation: 'The first has the trace $2$ and the determinant $2$, so $\tau = 2$ and $\kappa + \frac1\kappa = 0$, a right angle. The second has $3$
+      and $3$, so $\tau = 3$ and $\kappa + \frac1\kappa = 1$, an angle of $60^\circ$. For the first one check: $0 \to -1 \to \infty \to 1 \to 0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/trace-zero
+    marks: {purpose: compute-the-trace, capability: apply, about: [geo.circles.period], needs: [], world: two more maps, load: 1}
+    form: numbers
+    question: After how many steps are $\dfrac{3z + 1}{z - 3}$ and $\dfrac{z - 1}z$ home for the first time?
+    rows:
+    - $\frac{3z + 1}{z - 3}$
+    - $\frac{z - 1}z$
+    answer:
+    - 2
+    - 3
+    explanation: The first has the trace $0$. Then $\kappa + \frac1\kappa = -2$, so $\kappa = -1$, and two steps are enough. *Every map with the trace $0$
+      is home after two steps.* The second has the trace $1$ and the determinant $1$, so $\kappa + \frac1\kappa = -1$, an angle of $120^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/trace-five
+    marks: {purpose: read-the-number, capability: recognise, about: [geo.inversion.moebius], needs: [], world: a large trace, load: 2}
+    form: choice
+    question: A map has $\tau = 5$. What does it do in the long run?
+    options:
+    - It pushes all points from one fixed point towards the other.
+    - It turns about two points and comes home.
+    - It is a shift in another coordinate.
+    - It is home after five steps.
+    notes:
+    - ''
+    - For this $\tau$ lies between $0$ and $4$.
+    - For this $\tau = 4$.
+    - $\tau$ is not the number of steps.
+    answer: 0
+    explanation: $\kappa + \frac1\kappa = 3$ has two real positive solutions, about $2.62$ and $0.38$. So $u \mapsto \kappa u$ is a stretching, and after
+      many steps every point except one fixed point is close to the other. Only for $0 \le \tau < 4$ is $\kappa$ on the unit circle and different from $1$.
+    lean:
+      status: open
+      scope: To be written.
+- name: five
+  title: Why few numbers
+  show: 2
+  note: '*Rational and a solution of such an equation: then it is whole.*'
+  items:
+  - id: dev.geo.circles.home.five-steps/five-half
+    marks: {purpose: use-whole-numbers, capability: apply, about: [geo.circles.period], needs: [], world: a rational trace, load: 1}
+    form: choice
+    question: A map has $\kappa + \frac1\kappa = \frac12$. Does it come home?
+    options:
+    - Never
+    - After some large number of steps
+    - After four steps
+    - It pushes all points to a fixed point.
+    notes:
+    - ''
+    - Then $\frac12$ would solve an equation with whole coefficients and the first one $1$.
+    - For this the sum is $0$.
+    - $\kappa$ lies on the unit circle, so it turns.
+    answer: 0
+    explanation: If $\kappa^n = 1$, then the rational number $\kappa + \frac1\kappa$ is whole. As $\frac12$ is not whole, the map never comes home. It turns
+      by about $75.5^\circ$ in each step, and this is no rational part of a full turn. The points come back as close as one likes, but never exactly.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/five-sequence
+    marks: {purpose: run-the-rule, capability: apply, about: [geo.circles.period.proof], needs: [], world: a sequence of sums, load: 1}
+    form: numbers
+    question: Let $c = \kappa + \frac1\kappa = 1$ and $c_j = \kappa^j + \kappa^{-j}$. Use $c_{j + 1} = c\,c_j - c_{j - 1}$ with $c_0 = 2$ and find $c_2$,
+      $c_3$ and $c_6$.
+    rows:
+    - $c_2$
+    - $c_3$
+    - $c_6$
+    answer:
+    - -1
+    - -2
+    - 2
+    explanation: $2, 1, -1, -2, -1, 1, 2$. These are $2\cos(60^\circ j)$. With $c_6 = 2$ we have $\kappa^6 = 1$, and before that the value $2$ does not
+      occur. So the map is home after six steps and not before. If $c$ is whole, all $c_j$ are whole, and if $c$ is a fraction, the denominators grow.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.home.five-steps/five-golden
+    marks: {purpose: know-the-limit, capability: explain, about: [geo.circles.period], needs: [], world: an angle of 72 degrees, load: 2}
+    form: yesno
+    question: The number $c = 2\cos72^\circ$ satisfies $c^2 + c - 1 = 0$. Can a map with rational coefficients have $\kappa + \frac1\kappa = c$?
+    answer: false
+    explanation: $\kappa + \frac1\kappa = \tau - 2$ is rational if the coefficients are. A rational solution of $c^2 + c - 1 = 0$ would be whole and would
+      divide $1$, but $1$ and $-1$ are no solutions. So $c$ is not rational. The equation has whole coefficients and begins with $1$, but this alone does
+      not make its solutions whole. They must be rational, too.
+    lean:
+      status: open
+      scope: To be written.

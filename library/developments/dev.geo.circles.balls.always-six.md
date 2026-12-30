@@ -12,7 +12,7 @@ assumes: [dev.geo.circles.radii.never-a-quarter]
 Two balls of radius $1$ touch. In the gap between them lies a ball of radius $\frac1{12}$ and touches both. [Now put a ring of balls around the three.][^ring] Each one has to touch all three and the one before it.
 
 [^ring]: ![ring]
-  Three balls and the ring around them, cut by the plane halfway between the two large ones. Below, the six vectors.
+  The ring around the three balls, cut by the plane halfway between the two large ones. The point below is where these touch. On the right the six vectors. The numbers are one over the radius.
 
 Begin with a ball of radius $\frac1{24}$. The next ones have the radii $\frac1{19}, \frac19, \frac14, \frac19, \frac1{19}$, and then the ring is closed. Begin with a ball of any other radius between $\frac1{24}$ and $\frac14$. Again the seventh ball is the first one.
 

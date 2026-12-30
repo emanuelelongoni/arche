@@ -21,7 +21,7 @@ The game with the box of balls is known from Raymond Smullyan and Martin Gardner
 
 ## On trust
 
-In the main line: that a form without dents which lies in another one has no longer border is given with a short reason only; that a point outside a closed form without dents can be separated from it by a line is used without proof; and that no procedure decides for two programs whether they agree on all whole numbers is only mentioned. The section "Still open" reports without proof.
+In the main line these are given with a short reason only: that a form without dents which lies in another one has no longer border; that the rope around a form is not longer than its fence; and that no procedure decides for two programs whether they agree on all whole numbers. The section "Still open" reports without proof.
 
 ## Theorems
 
@@ -41,7 +41,7 @@ For the others no atom was found by a search through names and words.
 
 ## Neighbours
 
-"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the longest triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
+"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the longest triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves for smooth fences, and is linked.
 
 ## Checked, and not
 

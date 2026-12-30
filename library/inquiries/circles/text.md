@@ -52,12 +52,12 @@ The multiples of $2\alpha$, up to full turns, are the multiples of which angle?
 +++ Another hint
 Cut the plane into sectors of $\frac{180^\circ}q$. How many raisins has each?
 +++ Ours
-$2\alpha = p \cdot \frac{360^\circ}q$, and $p$ has no factor in common with $q$. So the multiples of $2\alpha$ are, up to full turns, all multiples of $\frac{360^\circ}q$. This gives $q$ places $\theta + k\frac{360^\circ}q$ and $q$ places $-\theta + k\frac{360^\circ}q$. A place of the first kind is one of the second only if $2\theta$ is a multiple of $\frac{360^\circ}q$. Then the raisin stands on a line at a multiple of $\frac{180^\circ}q$, and these lines are the mirrors and their images. We have excluded this. So there are $2q$ raisins.
+$2\alpha = p \cdot \frac{360^\circ}q$, and $p$ has no factor in common with $q$. So the multiples of $2\alpha$ are, up to full turns, all multiples of $\frac{360^\circ}q$. This gives $q$ places $\theta + k\frac{360^\circ}q$ and $q$ places $-\theta + k\frac{360^\circ}q$. A place of the first kind is one of the second only if $2\theta$ is a multiple of $\frac{360^\circ}q$. Then the raisin stands on a line at a multiple of $\frac{180^\circ}q$, and these lines are the mirrors and their images: the first mirror gives the lines at the even multiples of $\frac{180^\circ}q$, the second those at $p$ plus the even multiples, and lines count up to $180^\circ$. We have excluded this. So there are $2q$ raisins.
 
 Cut the plane by these lines into $2q$ sectors. The reflections in the lines carry the set of raisins to itself, and neighbouring sectors to each other. So each sector has one raisin. The room between the mirrors consists of $p$ sectors. *So there are $p$ raisins in it.*
 :::
 
-For $p = 1$, as for $60^\circ$ or $45^\circ$, everything is in order: the room is repeated around the edge, each copy has one raisin, and no two copies overlap. For $72^\circ = \frac25 \cdot 180^\circ$ there are ten raisins, and one of them stands in the room beside the first, although nobody has put it there. The images of the room overlap.
+For $p = 1$, as for $60^\circ$ or $45^\circ$, everything is in order: the room is repeated around the edge, each copy has one raisin, and no two copies overlap. For $72^\circ = \frac25 \cdot 180^\circ$ there are ten raisins, and one of them stands in the room beside the first, although nobody has put it there. Here each image of the room is there twice, with the raisin in two different places. We shall also call this *overlapping*: two images of the room overlap if they have inner points in common, unless they are the same with the raisin at the same place.
 
 :::try dense
 Now let $\frac\alpha{180^\circ}$ be irrational. Show that the images never end, and that every arc of the circle through the raisin, however short, contains some of them.
@@ -68,7 +68,7 @@ If two turns $2k\alpha$ and $2l\alpha$ with $k \ne l$ were equal up to full turn
 :::
 
 :::found
-Two flat mirrors with an edge show finitely many raisins exactly if their angle is a rational part of $180^\circ$. The images of the room fit together without overlapping only for $180^\circ$ divided by a whole number.
+Two flat mirrors with an edge show finitely many raisins exactly if their angle is a rational part of $180^\circ$. The images of the room, each with its raisin, fit together without overlapping only for $180^\circ$ divided by a whole number.
 :::
 
 # Two round mirrors
@@ -78,7 +78,7 @@ A round mirror is a circle. The reflection in a circle with the centre $c$ and t
 
 $$|x - c| \cdot |x' - c| = r^2 .$$
 
-The points of the circle stay, the outside goes in and the inside goes out. The centre goes to a point $\infty$, which we add to the plane and which lies on every line. This is not exactly what light does on a polished ball, where the image is a little blurred. But it is the only rule for circles that treats lines and circles alike, as we shall now see.
+The points of the circle stay, the outside goes in and the inside goes out. The centre goes to a point $\infty$, which we add to the plane and which lies on every line. This is not what light does on a polished ball: there a very distant thing is seen half a radius behind the surface, and not in the centre. But our rule treats lines and circles alike, as we shall now see.
 
 :::law What a round mirror keeps
 A reflection in a circle carries circles and lines to circles and lines. It keeps the size of all angles. Done twice, it moves nothing.
@@ -103,7 +103,7 @@ Let $\sigma$ be the reflection in a circle or line $M$, and $N$ another circle o
 +++ A hint
 Two points are images of each other in $N$ if all circles and lines through both cross $N$ at right angles. What does $\sigma$ do with this sentence?
 +++ Ours
-Let $y$ be a point off $N$ and $\tau(y)$ its image. All circles and lines through $y$ and $\tau(y)$ cross $N$ at right angles. $\sigma$ carries circles and lines to circles and lines and keeps angles. So all circles and lines through $\sigma(y)$ and $\sigma\tau(y)$ cross $\sigma(N)$ at right angles, and these two points are images of each other in $\sigma(N)$. (Two different circles through $\sigma(y)$ that cross $\sigma(N)$ at right angles have only one more point in common, and this is the image.) With $x = \sigma(y)$ this says that the reflection of $x$ in $\sigma(N)$ is $\sigma\tau\sigma(x)$. Points of $N$ stay under $\tau$, and so points of $\sigma(N)$ stay under $\sigma\tau\sigma$.
+Let $y$ be a point off $N$ and $\tau(y)$ its image. All circles and lines through $y$ and $\tau(y)$ cross $N$ at right angles. (For a line $N$ this is clear: a circle crosses $N$ at right angles exactly if its centre is on $N$, and then it goes through $\tau(y)$ if it goes through $y$.) $\sigma$ carries circles and lines to circles and lines and keeps angles. So all circles and lines through $\sigma(y)$ and $\sigma\tau(y)$ cross $\sigma(N)$ at right angles, and these two points are images of each other in $\sigma(N)$. (Two different circles through $\sigma(y)$ that cross $\sigma(N)$ at right angles have only one more point in common, and this is the image.) With $x = \sigma(y)$ this says that the reflection of $x$ in $\sigma(N)$ is $\sigma\tau\sigma(x)$. Points of $N$ stay under $\tau$, and so points of $\sigma(N)$ stay under $\sigma\tau\sigma$.
 :::
 
 So the rule for flat mirrors still holds. It gives more than an analogy. *Reflect the whole scene, mirrors, raisin and all images, in any circle: it becomes a scene of the same kind.* The images of the new raisin between the new mirrors are the old images, moved. So one may look for the circle that makes two round mirrors easy.
@@ -125,17 +125,15 @@ Let $x$ be a raisin that lies on neither of two round mirrors.
 
 *Touching.* If they touch, it has infinitely many images, and these crowd only at the point of contact.
 
-*Apart.* If they have no common point, it has infinitely many images, and these crowd at exactly two points. The two points are images of each other in both mirrors.
+*Apart.* If they have no common point, there are two points that are images of each other in both mirrors. If the raisin is not one of them, it has infinitely many images, and these crowd at exactly these two points.
 :::
-
-Here a raisin in one of the two points of the last case is left out: its only images are these two points.
 
 :::try fates_proof
 Prove the second and the third part with the simple pairs.
 +++ A hint
 What are two reflections in parallel lines, one after the other? And in circles around $0$ with the radii $1$ and $R$?
 +++ Ours
-*Touching.* Between parallel lines at the distance $a$, two reflections make a shift by $2a$ or $-2a$. So the images lie in two rows with steps of $2a$ on lines perpendicular to the mirrors, and they go to $\infty$. Going back, $\infty$ becomes the point of contact, and nowhere else do they crowd.
+*Touching.* Between parallel lines at the distance $a$, two reflections make a shift by $2a$ or $-2a$. So the images lie in two rows with steps of $2a$, both on the line through the raisin perpendicular to the mirrors, and they go to $\infty$. Going back, $\infty$ becomes the point of contact, and nowhere else do they crowd.
 
 *Apart.* Around $0$ the reflection in the circle of radius $R$ is $x \mapsto \frac{R^2}{\bar x}$. The one with the radius $1$ and then this one give $x \mapsto R^2x$. So the images are $R^{2k}x$ and $\frac{R^{2k}}{\bar x}$ for all whole $k$. They crowd at $0$ and at $\infty$ and nowhere else, and $0$ and $\infty$ are images of each other in both circles. Going back, they become two points with the same property.
 :::
@@ -143,7 +141,7 @@ What are two reflections in parallel lines, one after the other? And in circles 
 :::piece two
 :::
 
-Three words, *crossing, touching, apart*, decide whether it stops. One can read the case, and even the angle, from [one number made of the two radii and the distance](R:dev.geo.circles.number.six-beads-twice). But there is a difference between the last two cases that one does not see at once.
+Three words, *crossing, touching, apart*, and for crossing mirrors the angle, decide whether it stops. One can read the case, and even the angle, from [one number made of the two radii and the distance](R:dev.geo.circles.number.six-beads-twice). But there is a difference between the last two cases that one does not see at once.
 
 :::try speed
 (a) The mirrors are the unit circle and the line $\operatorname{Re}x = 1$, which touches it. A raisin has $x = 1 + \frac1w$. Show that both reflections, one after the other, change $w$ to $w + 1$ or $w - 1$. How far from the point of contact is the image after $n$ such rounds, roughly?
@@ -159,7 +157,7 @@ Three words, *crossing, touching, apart*, decide whether it stops. One can read 
 (b) With $a \cdot \frac1a = 1$ and $a + \frac1a = \frac52$ we get $\frac12$ and $2$. For the quotient $u$ the circle becomes $|u| = \frac12$: check it at $x = 1$ and $x = -1$, and the circle of $u$ is symmetric to the real axis. The line becomes $|u| = 1$. So one round multiplies $u$ by $4$ or divides by $4$. Near $\frac12$ the number $u$ is almost a multiple of the distance from $\frac12$. So *in each round the images come about four times closer.*
 :::
 
-After ten rounds between touching mirrors the image is still about a tenth away from its goal. Between separate mirrors it is a million times closer than at the beginning. *Touching is the slow border between "it stops" and "it hurries".* Remember these two ways to vanish: like $\frac1n$, and like the powers of a number.
+After ten rounds the image in (a) is still about a tenth away from its goal. In (b) it is about a million times closer than at the beginning. *Touching is the slow border between "it stops" and "it hurries".* Remember these two ways to vanish: like $\frac1n$, and like the powers of a number.
 
 :::answer 1
 Two round mirrors have three fates, and one gets to them by choosing which point is far away. **What does one see between round mirrors?**
@@ -186,7 +184,7 @@ With the angle $\varphi$ at $0$ between $x$ and $p$ we have $|x - p|^2 = 1 + D^2
 $|x - p'|^2 = 1 + \frac1{D^2} - \frac2D\cos\varphi = \frac1{D^2}|x - p|^2$. So $|x - p| = D\,|x - p'|$ for all points of the surface. This quotient is the same everywhere. So with the charge $q'$ at $p'$ the potential is $\frac q{|x - p|} + \frac{q'}{|x - p'|} = \frac{q + Dq'}{|x - p|}$, and it is $0$ for $q' = -\frac qD$.
 :::
 
-So an image has a place *and a price*: the charge is divided by the distance from the centre, and changes its sign. Outside the ball the metal acts exactly like a charge that sits at the place of the image. There is no charge there. But whoever stands outside cannot notice it.
+So an image has a place *and a price*: the charge is divided by the distance from the centre, and changes its sign. If the ball is kept at the potential $0$, the metal acts outside exactly like a charge that sits at the place of the image. There is no charge there. But whoever stands outside cannot notice it.
 
 Now take a single ball of radius $1$ and bring it to the potential $1$. A charge $1$ in its centre does this. So the ball carries the charge $1$. What do two balls carry, side by side?
 
@@ -225,7 +223,7 @@ Each ball holds the charges $q_0, q_2, q_4, \dots$ of one chain and $q_1, q_3, \
 Both chains have the same charges. So each ball has $q_0 + q_1 + q_2 + \dots = 1 - \frac12 + \frac13 - \frac14 + \dots = \ln2 \approx 0.693$. A ball that stands alone has $1$. So the neighbour takes away about $31$ per cent. *The logarithm of $2$ comes from two marbles.*
 :::
 
-For touching balls one has to be a little careful, since the images come so slowly to the point of contact, like $\frac1n$. The charges still have a sum, because their signs change, and on both balls, away from the point of contact, the potential is $1$. For $D = 3$ ten images give the charge with an error below a ten-thousandth. For $D = 2$ after ten images even the first decimal is not yet certain.
+For touching balls one has to be a little careful, since the images come so slowly to the point of contact, like $\frac1n$. The sum of all charges in one ball even depends on the order in which one adds them. The right order comes from balls that stand apart. For $D > 2$ the charge of each ball is $1 - \frac1{s_1} + \frac1{s_2} - \dots$, with signs that change and terms that become smaller. So after the term with $\frac1{s_n}$ the error is less than $\frac1{s_{n+1}} \le \frac1{n+2}$, for every $D \ge 2$ alike. So if $D$ goes to $2$, the charge goes to $1 - \frac12 + \frac13 - \dots = \ln2$. And on both balls, away from the point of contact, the potential is $1$. For $D = 3$ ten images give the charge with an error below a ten-thousandth. For $D = 2$ after ten images even the first decimal is not yet certain.
 
 :::try crossing_balls
 Now let the balls overlap, so that their surfaces cross at right angles. Then $D = \sqrt2$. How many charges does one need?
@@ -235,7 +233,7 @@ Compute $s_0, s_1, s_2$ and $x_2$. Where is the last charge?
 $s_0 = 1$, $s_1 = \sqrt2$, $s_2 = \sqrt2 \cdot \sqrt2 - 1 = 1$, and $x_2 = \frac{s_1}{s_2} = \sqrt2$. So the third charge has the size $1$, and it sits at the distance $\sqrt2$ from $A$, in $B$. It is the charge with which the other chain begins! So the images close up. Three charges are enough: $1$ in $A$, $1$ in $B$, and $-\frac1{\sqrt2}$ in the middle between them, which belongs to both chains. On the ball $A$ the first gives $1$, and the two others cancel each other. In all it is $2 - \frac1{\sqrt2} \approx 1.293$.
 :::
 
-So the same number of steps that decides about raisins decides here whether the sum has three terms or infinitely many. In the recurrence $s_{k+1} = Ds_k - s_{k-1}$ all three fates stand side by side: for $D < 2$ it swings, for $D = 2$ it grows by equal steps, for $D > 2$ it grows like powers.
+If the room outside the balls has the angle $180^\circ$ divided by a whole number where they cross, the chain ends, as it does here. Thomson saw this at once and named [the kaleidoscope](https://mathshistory.st-andrews.ac.uk/Extras/Boole_Thomson_correspondence/) in the same letter. If the balls touch or stand apart, the chain never ends. At other angles a charge can land outside the balls, and then the method says nothing. In the recurrence $s_{k+1} = Ds_k - s_{k-1}$ all three fates stand side by side: for $D < 2$ it swings, for $D = 2$ it grows by equal steps, for $D > 2$ it grows like powers.
 
 :::found
 An image has a place and a price. Between two balls the prices follow one simple rule, and their sum is the charge that the balls really carry. When the balls touch, it is $\ln2$.
@@ -247,19 +245,19 @@ An image has a place and a price. Between two balls the prices follow one simple
 Take three mirrors now. Three flat ones can stand around a triangular room. In a tube with three strips of mirror one sees the whole plane full of triangles. For which triangles is it in order, as for $180^\circ$ divided by a whole number at one corner?
 
 :::try flat_triangles
-At each corner of the room the angle must be $180^\circ$ divided by a whole number, or the images of the room overlap there. Which triangles have only such angles?
+At each corner of the room the angle must be $180^\circ$ divided by a whole number, or images of the room overlap there, or lie on each other with the raisin in different places. Which triangles have only such angles?
 +++ A hint
 Solve $\frac1l + \frac1m + \frac1n = 1$ with whole numbers $l \le m \le n$.
 +++ Ours
 The largest of the three fractions is at least $\frac13$, so $l \le 3$, and $l = 1$ is impossible. For $l = 3$ all are $\frac13$. For $l = 2$ we need $\frac1m + \frac1n = \frac12$, so $(m - 2)(n - 2) = 4$, which gives $(3, 6)$ and $(4, 4)$. So there are three triangles, with the angles $60, 60, 60$, with $90, 45, 45$ and with $90, 60, 30$ degrees.
 :::
 
-Three triangles, and that is all. Flat mirrors have hardly any choice, because the angles of a triangle have the sum $180^\circ$. *Between round mirrors the sum may be smaller.* Then there are infinitely many kinds of rooms. We take the most extreme one: three mirrors that touch each other, with three angles $0$.
+With these three it is in order, as one sees when one draws their images. (The triangle with $120^\circ$, $30^\circ$, $30^\circ$ also fills the plane with its images, but each image shows two raisins.) Three triangles, and that is all. Flat mirrors have hardly any choice, because the angles of a triangle have the sum $180^\circ$. *Between round mirrors the sum may be smaller.* Then there are infinitely many kinds of rooms. We take the most extreme one: three mirrors that touch each other, with three angles $0$.
 
 :::try circle_through
 Three circles touch each other in three different points, and none contains another. Show that there is a circle that crosses all three at right angles. (Send a point of contact to infinity.)
 +++ Ours
-A reflection around a point of contact makes two of the circles into parallel lines, and the third becomes a circle between them that touches both. The line through its centre that is perpendicular to the two lines crosses all three at right angles. Going back, it becomes a circle or a line with the same property. It goes through all three points of contact: these are the point $\infty$ and the two points where the circle touches the lines. As the three points are not on one line, it is a circle. (If the points of contact lay on a line, this line would cross all three circles at right angles and contain their centres. Then one of three circles in a row could not touch the two others from outside.)
+A reflection around a point of contact makes two of the circles into parallel lines, and the third becomes a circle between them that touches both. The line through its centre that is perpendicular to the two lines crosses all three at right angles. Going back, it becomes a circle or a line with the same property. It goes through all three points of contact: these are the point $\infty$ and the two points where the circle touches the lines. As the three points are not on one line, it is a circle. (If the points of contact lay on a line, this line would cross all three circles at right angles and contain their centres. Then the centres would be in a row. The distance of the two outer centres would be the sum of the two outer radii and the whole diameter of the middle circle, and the outer circles would not touch.)
 :::
 
 Now we choose the point at infinity as it suits us. One mirror is the line $\operatorname{Re}z = 0$, one the line $\operatorname{Re}z = 1$, and one the circle with the centre $\frac12$ and the radius $\frac12$. All three touch: the lines at $\infty$, and the circle touches them in $0$ and $1$. And all three cross the real line at right angles. So every reflection in them carries the real line to itself. A point above it stays above it for ever. The *room* consists of the points above the real line with $0 < \operatorname{Re}z < 1$ that lie outside the circle. It has three corners, $0$, $1$ and $\infty$, all of them on the edge of the world.
@@ -267,16 +265,16 @@ Now we choose the point at infinity as it suits us. One mirror is the line $\ope
 :::piece room
 :::
 
-Do the images of the room overlap? Do they fill all of the upper half plane? Both answers are short, and the first is one of the most useful thoughts about mirrors.
+Do the images of the room overlap? Do they fill all of the upper half plane? Both answers are short, and the first is one of the most useful thoughts about mirrors. We need one term. A chain of reflections in which no mirror is used twice in a row is called a *word*, and the mirrors in it are its letters.
 
 :::try ping_pong
-Let mirrors $M_1, \dots, M_n$ be given, circles or lines, and for each one choose a side, called *behind* the mirror. Suppose that no point is behind two mirrors. The room $R$ consists of the points that are neither on a mirror nor behind one. Take a word, a chain of reflections in which no mirror is used twice in a row. Show that it carries every point of $R$ to a point behind the mirror that was used last. Conclude that different words carry $R$ to sets without common points.
+Let mirrors $M_1, \dots, M_n$ be given, circles or lines, and for each one choose a side, called *behind* the mirror. Suppose that no point is behind two mirrors. The room $R$ consists of the points that are neither on a mirror nor behind one. Show that every word that is not empty carries every point of $R$ to a point behind the mirror that was used last. Conclude that different words carry $R$ to sets without common points.
 +++ A hint
 Where does the first reflection carry $R$? Where does the second one carry what is behind the first mirror?
 +++ Another hint
 If two different words carry points of $R$ to the same place, undo one of them.
 +++ Ours
-A reflection exchanges the two sides of its mirror. A point of $R$ is before the first mirror, so it gets behind it. A point behind one mirror is not behind any other, and it is not on another one either (near a point on a mirror there are points behind it, and what is behind the first mirror is open). So it is before the next one, and gets behind it. So it goes on. The point is always behind the mirror that was used last.
+A reflection exchanges the two sides of its mirror. A point of $R$ is before the first mirror, so it gets behind it. A point behind one mirror is not behind any other, and it is not on another one either (near a point on a mirror there are points behind it, and near a point behind the first mirror all points are behind this one). So it is before the next one, and gets behind it. So it goes on. The point is always behind the mirror that was used last.
 
 Let two different words carry points $x, y \in R$ to the same point. First apply one word to $x$ and then the other one backwards. The result is $y$. In this chain cross out two equal reflections that stand side by side, as long as there are some. As the words are different, something remains. (If all vanished, the second word would be the first.) So a word that is not empty carries $x \in R$ to $y \in R$, but it ends behind a mirror. This is impossible.
 :::
@@ -292,7 +290,7 @@ with whole numbers and $ad - bc = \pm1$, and that the image of $z = x + iy$ has 
 +++ A hint
 The three reflections are $z \mapsto -\bar z$, $z \mapsto 2 - \bar z$ and $z \mapsto \frac{\bar z}{2\bar z - 1}$.
 +++ Ours
-The first two are clear. For the third, $\frac12 + \frac{1/4}{\bar z - \frac12} = \frac{\bar z/2}{\bar z - \frac12} = \frac{\bar z}{2\bar z - 1}$. Their coefficients are whole, with $ad - bc = -1$. Putting one such map into another multiplies the tables of the coefficients, so they stay whole, and the numbers $ad - bc$ are multiplied.
+The first two are clear. For the third, $\frac12 + \frac{1/4}{\bar z - \frac12} = \frac{\bar z/2}{\bar z - \frac12} = \frac{\bar z}{2\bar z - 1}$. Their coefficients are whole, with $ad - bc = -1$. Putting one such map into another multiplies the matrices of the coefficients, so they stay whole, and the numbers $ad - bc$ are multiplied.
 
 The imaginary part of $\frac{az + b}{cz + d} = \frac{(az + b)(c\bar z + d)}{|cz + d|^2}$ is $\frac{(ad - bc)y}{|cz + d|^2}$. With $\bar z$ in the place of $z$ the sign of $y$ changes. All our maps keep the upper half plane, so the height is positive, and it is $\frac y{|cz + d|^2}$.
 :::
@@ -308,13 +306,13 @@ An image is at least as high as $z$ only if $|cz + d| \le 1$. As $|cz + d| \ge |
 :::
 
 :::law Three touching mirrors
-The images of the room, with its walls, fill the whole upper half plane. Two different images have no inner point in common. So a raisin in the room has exactly one image in each of them.
+The images of the room, with its walls, fill the whole upper half plane. Two different images have only points of their walls in common. So a raisin in the room has exactly one image in each of them.
 :::
 
-The images of the room become smaller and smaller towards the real line. For somebody who lives in this half plane they are not. If one measures lengths there so that the reflections change nothing, which means [divided by the height](A:geo.hyperbolic.half-plane), all rooms are equal, and each has [the area $\pi$](A:geo.hyperbolic.area). The edge is infinitely far away. *What looks like a crowd at the edge is only distance.*
+The images of a raisin do not crowd inside the half plane. Above a given height only finitely many pairs $c, d$ are possible, as in the last task. Two words with the same $c, d$, or with $-c, -d$, differ by a shift by a whole number, perhaps with a reflection of the plane in $\operatorname{Re}z = 0$ at the end. So in a bounded piece above this height there are only finitely many images. The rooms become smaller and smaller towards the real line. For somebody who lives in this half plane they are not. If one measures lengths there so that the reflections change nothing, which means [divided by the height](A:geo.hyperbolic.half-plane), all rooms are equal, and each has [the area $\pi$](A:geo.hyperbolic.area). The edge is infinitely far away. *What looks like a crowd at the edge is only distance.*
 
 :::found
-Three mirrors that touch each other show a world that is full and in order: each place belongs to one room, and the raisins come together only at the edge. That nothing is covered twice follows from ping-pong. That nothing is left out follows from climbing.
+Three mirrors that touch each other show a world that is full and in order: each place lies in one room or on a wall, and the raisins come together only at the edge. That nothing is covered twice follows from ping-pong. That nothing is left out follows from climbing.
 :::
 
 # Every number has an address
@@ -392,10 +390,12 @@ Each step round the corner $\frac pq$ adds $q$ to the other denominator.
 +++ Ours
 Let the wall before the run have the ends $\frac pq$ and $\frac rs$. After $a$ steps the other end has the denominator $s + aq$, and the length of the interval is $\frac1{q(s + aq)} < \frac1{aq^2}$. $x$ lies in it.
 
-For $\pi - 3$ the corner before the run of $292$ is the one that was new after the single $L$. After $6$ times $L$ one is between $0$ and $\frac17$, after $15$ times $R$ between $\frac{15}{106}$ and $\frac17$, and the next corner is $\frac{16}{113}$. One goes to its left once, so it becomes the right end. Then comes the run of $292$ to the right, and the right end $\frac{16}{113}$ stays. So $\pi$ differs from $3 + \frac{16}{113} = \frac{355}{113}$ by less than $\frac1{292 \cdot 113^2}$, which is less than $0.0000003$.
+For $\pi - 3$ the corner before the run of $292$ is the one at which one took the single $L$. After $6$ times $L$ one is between $0$ and $\frac17$, after $15$ times $R$ between $\frac{15}{106}$ and $\frac17$, and the next corner is $\frac{16}{113}$. One goes to its left once, so it becomes the right end. Then comes the run of $292$ to the right, and the right end $\frac{16}{113}$ stays. So $\pi$ differs from $3 + \frac{16}{113} = \frac{355}{113}$ by less than $\frac1{292 \cdot 113^2}$, which is less than $0.0000003$.
 :::
 
 And the other way round: the number that is hardest to reach by fractions should have no long runs at all. Its address is $RLRLRL\dots$, all digits are $1$, and it is $\frac{\sqrt5 - 1}2 = 0.618\dots$, the smaller number of the golden ratio. Its corners are $\frac12, \frac23, \frac35, \frac58, \dots$, with Fibonacci numbers above and below. [Hurwitz's theorem](A:nt.continued-fractions.hurwitz) makes this precise. So the most famous irrational number is the one whose light ray never circles round a corner.
+
+A number that is not between $0$ and $1$ is first brought there by reflections in the two lines. So each real number has an address.
 
 :::answer 2
 Three touching mirrors fill a half plane, and on its edge stand all real numbers, each with its address. **What does one see between round mirrors?**
@@ -462,7 +462,7 @@ Between separate mirrors the images crowd at a dust. Each grain has an infinite 
 :::
 
 # The newest mirror
-@ In front or behind, does it matter? And where does the order end?
+@ First or last, does it matter? And where does the order end?
 
 Let chance decide. Three mirrors stand apart as before, and a raisin lies in the room. Throw a die again and again, and let $m_1, m_2, m_3, \dots$ be the mirrors that come, each with the probability $\frac13$. Two people keep a raisin each.
 
@@ -507,7 +507,7 @@ $h = \frac13 + \frac23h^2$, because from two letters one has to come to one, and
 With the probability $\frac12$ the first letter $1$ stays for ever. Otherwise the word is empty at some time, everything begins again, and by symmetry the final first letter is $1$ with the probability $\frac13$. Together this is $\frac12 + \frac12 \cdot \frac13 = \frac23$. So one can guess the resting place from the first throw, and be right twice in three times.
 :::
 
-The order of a chain is easy to overlook. *Whoever puts the new mirror in front wanders for ever, and whoever puts it behind comes home to the dust.* At each single moment nobody can tell them apart by probabilities.
+The order of a chain is easy to overlook. *Whoever carries out the newest reflection last wanders for ever, and whoever carries it out first comes to rest in the dust.* At each single moment nobody can tell them apart by probabilities.
 
 ## Where the order ends
 
@@ -516,12 +516,17 @@ Ping-pong needs places that do not overlap. What happens if the mirrors cross?
 :::try bad_angle
 Two mirrors of a room cross at a corner with the angle $\frac pq \cdot 180^\circ$, in lowest terms and with $p \ge 2$. Show that near this corner images of the room overlap. What happens if the angle is an irrational part of $180^\circ$?
 +++ Ours
-Send the second common point of the two mirrors to infinity. Then they are two lines, and a raisin in the room near the corner has $2q$ images by these two mirrors alone, and $p \ge 2$ of them stand between the two lines. They have the same distance from the corner as the raisin. So close to the corner they are in the room. The word that carries the raisin to another place in the room carries the room to an image that overlaps it. For an irrational part the images of the raisin come as close as one likes to each point of a circle around the corner. No room can be told from the others any more.
+Send the second common point of the two mirrors to infinity. Then they are two lines, and a raisin in the room near the corner has $2q$ images by these two mirrors alone, and $p \ge 2$ of them stand between the two lines. They have the same distance from the corner as the raisin. So close to the corner they are in the room. The word that carries the raisin to another place in the room carries the room to an image that overlaps it, or that lies exactly on it with the raisin in another place. For an irrational part the images of the raisin come as close as one likes to each point of a circle around the corner. No room can be told from the others any more.
 :::
 
 So with three round mirrors one may have angles like $90^\circ$, $60^\circ$ and $0^\circ$, and all fits. With $72^\circ$ at one corner the images of the room lie on top of each other. If the angle is changed by a hair, a finite number of images can become an infinite one. No eye can see this from the first few images.
 
-There is a second limit. With four mirrors or more even mirrors that only touch do not close their dust to a smooth curve. Take four coins that touch each other, one of them perhaps around the others. For each three of them there is [a circle that crosses all three at right angles](R:dev.geo.circles.radii.never-a-quarter). Take these four circles as mirrors. Each one leaves three coins in their places and carries the fourth to the other place where a coin touches the three. So the images of the four coins are the well-known picture in which one fills the gaps between coins with smaller and smaller coins. What no coin covers is the crowd of these four mirrors. Its dimension is $1.3056867\dots$, more than a line and less than a surface. In 2024 Polina Vytnova and Caroline Wormell [computed it to 128 decimals](https://arxiv.org/abs/2406.04922), with a proof for all of them. No formula for this number is known.
+There is a second limit. Three circles that touch from outside have a circle that crosses all three at right angles, and all images crowd there. Four mirrors have such a circle only by chance. So with four mirrors, even mirrors that only touch need not close their dust to a smooth curve. Take four coins that touch each other, one of them perhaps around the others. For each three of them there is [a circle that crosses all three at right angles](R:dev.geo.circles.radii.never-a-quarter). Take these four circles as mirrors. Each one leaves three coins in their places and carries the fourth to the other place where a coin touches the three. So the images of the four coins are the well-known picture in which one fills the gaps between coins with smaller and smaller coins.
+
+:::piece coins
+:::
+
+What lies inside no coin is the crowd of these four mirrors. Its dimension is $1.3056867\dots$, more than a line and less than a surface. In 2024 Polina Vytnova and Caroline Wormell [computed it to 128 decimals](https://arxiv.org/abs/2406.04922), with a proof for all of them. No formula for this number is known.
 
 :::try count_coins
 In the picture that begins with the curvatures $-1, 2, 2, 3$ (one over the radius) there are $3328$ coins with a curvature of at most $1000$ inside the large one, and $67\,166$ with at most $10\,000$. Compare the growth with the dimension.
@@ -532,7 +537,7 @@ $\frac{67\,166}{3328} \approx 20.18$, and $10^{1.3057} \approx 20.2$. If one goe
 :::
 
 :::found
-The newest mirror in front lets the raisin wander, and behind the others it brings it to rest. Mirrors that cross at a bad angle cover everything many times. And already for four touching mirrors nobody knows a formula for the size of the crowd.
+If the newest reflection is carried out last, the raisin wanders. If it is carried out first, the raisin comes to rest. Mirrors that cross at a bad angle cover everything many times. And already for four touching mirrors nobody knows a formula for the size of the crowd.
 :::
 
 # Your turn
@@ -586,7 +591,7 @@ Take two flat mirrors at the angles $0$ and $72^\circ$, and a raisin at the angl
 
 ## Still open
 
-**Denominators without long runs.** Every fraction is a corner between three touching mirrors, and its address has runs. For the denominator $6$ the fractions $\frac16$ and $\frac56$ have the digits $6$ and $1, 5$. So with $\frac56$ no digit is greater than $5$. In 1971 Stanisław Zaremba supposed that a fixed bound is enough for all denominators, and that the bound $5$ will do: *for each $q$ there is a fraction $\frac pq$ in lowest terms with all digits at most $5$.* We have tried all $q$ up to $5000$, and it is true there. [Jean Bourgain and Alex Kontorovich](https://arxiv.org/abs/1107.3776) proved that some fixed bound is enough for almost all denominators, in the sense that the share of the exceptions goes to $0$. In 2026 the question began to move. In March [Ilya Shkredov](https://arxiv.org/abs/2603.14116) posted a proof for prime denominators, with a bound that grows, but very slowly. In May [Xin Zhang](https://arxiv.org/abs/2605.02518) announced a proof that one bound is enough for all denominators. When we wrote this, we found no word of others who had checked it. The bound $5$ remains open in any case.
+**Denominators without long runs.** Every fraction is a corner between three touching mirrors, and its address has runs. For the denominator $6$ the fractions $\frac16$ and $\frac56$ have the digits $6$ and $1, 5$. (We write the last digit so that it is not $1$.) So with $\frac56$ no digit is greater than $5$. In 1971 Stanisław Zaremba supposed that a fixed bound is enough for all denominators, and that the bound $5$ will do: *for each $q$ there is a fraction $\frac pq$ in lowest terms with all digits at most $5$.* We have tried all $q$ up to $5000$, and it is true there. [Jean Bourgain and Alex Kontorovich](https://arxiv.org/abs/1107.3776) proved that some fixed bound is enough for almost all denominators, in the sense that the share of the exceptions goes to $0$. In 2026 two more proofs were announced. In March [Ilya Shkredov](https://arxiv.org/abs/2603.14116) posted a proof that one fixed bound is enough for all prime denominators. In May [Xin Zhang](https://arxiv.org/abs/2605.02518) announced a proof that one bound is enough for all denominators. Shkredov, too, [has said](https://mathematics.stanford.edu/events/some-results-korobov-and-larcher-and-zarembas-conjecture) that his method, together with results of J. Tang and Zhang, gives all denominators. When we wrote this, we found no independent check. The bound $5$ remains open in any case.
 
 **The size of the crowd.** For the four mirrors of the coins there is a number with $128$ proved decimals and no formula. The decimals do not show whether it is a fraction.
 
@@ -597,7 +602,7 @@ You have raisins, charges, numbers, dust and dice. **What does one see between r
 :::ours
 One sees the same few things again and again, made smaller. How small, and where they crowd, depends first on how the mirrors meet. Two that cross give finitely many images or a whole circle full of them. Two that touch give images that come to one point as slowly as $\frac1n$. Two that stand apart give images that rush to two points like the powers of a number. One can choose which point is far away, and then each of these is a simple picture with lines or with circles around one centre.
 
-With three mirrors or more the images are words. If the places behind the mirrors do not overlap, different words show different rooms, and nothing is covered twice. The rooms leave out only the places with an infinite word. For touching mirrors these places are a full circle, on which one finds all real numbers, and the word is the continued fraction. For separate mirrors they are dust. And an image is more than a sight: it can carry a charge, and then the sum over all images is something that one can measure.
+With three mirrors or more the images are words. If the places behind the mirrors do not overlap, different words show different rooms, and nothing is covered twice. The rooms leave out only the places with an infinite word and, if mirrors touch, the corners. For three touching mirrors both together are a full circle, on which one finds all real numbers: the fractions are the corners, and for every other number the word is its continued fraction. For separate mirrors they are dust. And an image is more than a sight: it can carry a charge, and then the sum over all images is something that one can measure.
 :::
 
 :::found

@@ -172,4 +172,19 @@ export const pieces = {
     box.append(says, buttons([["Throw", () => roll(1)], ["Ten throws", () => roll(10)], ["Begin again", () => ((throws = []), show())]]));
     show();
   },
+
+  coins(box) {
+    const svg = picture(box, "-300 -300 600 600", "Coins that touch each other, and the four mirrors"), says = line();
+    let n = 1, seen = true;
+    const g = S("g", {}, svg), at = plane(280, 0, 0);
+    const show = () => {
+      g.replaceChildren();
+      ring(g, at, X.COINS[0], "rm-ball");
+      X.coins(n).forEach((l, k) => l.forEach((c) => ring(g, at, c, k ? "rm-disc" : "rm-round")));
+      if (seen) for (const m of X.MIRRORS) m.n ? seg(g, [-300, 0], [300, 0], "rm-glass") : ring(g, at, m, "rm-glass");
+      say(says, X.sayCoins(n));
+    };
+    box.append(says, slider("Steps", 0, 6, 1, n, (v) => ((n = v), show())), choice([[true, "With the mirrors"], [false, "Without"]], seen, (v) => ((seen = v), show())));
+    show();
+  },
 };

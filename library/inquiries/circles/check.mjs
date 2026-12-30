@@ -137,6 +137,16 @@ assert(3 * Math.sqrt(8) * 100 < 1200);
   near(n[1] / n[0], 20.18, 1e-3); near(n[2] / n[1], 20.24, 1e-3); near(10 ** 1.3057, 20.2, 2e-3);
 }
 
+// The coins of the piece: whole curvatures, the same ones as by exchange, no overlap, and less and less free.
+{
+  X.MIRRORS.forEach((m, k) => X.COINS.forEach((c, i) => { if (i !== k) { const d = m.n ? Math.abs(c.c[0] * m.n[0] + c.c[1] * m.n[1] - m.h) : Math.abs(X.far(m.c, c.c) ** 2 - m.r ** 2 - c.r ** 2); near(d, 0); } }));
+  const l = X.coins(5), all = l.flat();
+  assert.deepEqual(l.map((x) => x.length), [3, 4, 12, 36, 108, 324]);
+  all.forEach((c, i) => { near(1 / c.r, Math.round(1 / c.r), 1e-6); for (let j = 0; j < i; j++) assert(X.far(c.c, all[j].c) > (c.r + all[j].r) * (1 - 1e-6)); assert(X.len(c.c) + c.r < 1 + 1e-6); });
+  assert.deepEqual(l[1].map((c) => Math.round(1 / c.r)).sort((a, b) => a - b), [3, 6, 6, 15]);
+  assert(l.every((_, j) => !j || X.left(l.slice(0, j + 1)) < X.left(l.slice(0, j))));
+}
+
 // Zaremba: all denominators up to 5000 with the digits at most 5.
 for (let q = 2; q <= 5000; q++) {
   let ok = false;

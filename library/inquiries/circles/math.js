@@ -66,7 +66,7 @@ export function chain(mirrors, z, n, first) {
 }
 export const crowd = (d) => (d < 2 ? [] : d === 2 ? [[1, 0]] : [[(d - Math.sqrt(d * d - 4)) / 2, 0], [(d + Math.sqrt(d * d - 4)) / 2, 0]]);
 export const sayTwo = (d, z, n) => {
-  if (d < 2) return `The mirrors cross at an angle of ${say(Math.acos(Math.abs(1 - (d * d) / 2)) / RAD, 1)}°. All images lie on one circle, and they do not come to rest anywhere on it.`;
+  if (d < 2) return `The mirrors cross at an angle of ${say(Math.acos(Math.abs(1 - (d * d) / 2)) / RAD, 1)}°. All images lie on one circle or line, and they do not come to rest anywhere on it.`;
   const last = chain(twoMirrors(d), z, n, 0).at(-1), goal = crowd(d)[0], e = n ? far(last, goal) : 0;
   const where = !n ? "" : ` In the left mirror, the image after ${many(n, "reflection")} is ${e < 1e-9 ? "less than a billionth" : say(e, e < 1e-3 ? 7 : 4)} away from the point where they crowd.`;
   return (d === 2 ? "The mirrors touch." : `The mirrors are apart. The gap is ${say(d - 2, 2)}.`) + where;
@@ -143,8 +143,8 @@ export function discs(d, n) {
   return level;
 }
 export const sayDust = (d, n) => {
-  const l = discs(d, n), big = 2 * Math.max(...l.map((x) => x.r));
-  return `${d === 2 ? "The mirrors touch." : `The distance of the centres is ${say(d, 2)}.`} There are ${l.length} discs with ${many(n, "letter")}. The largest has the diameter ${say(big, big < 1e-3 ? 6 : 4)}. All their diameters together make ${say(l.reduce((s, x) => s + 2 * x.r, 0), 3)}.`;
+  const l = discs(d, n), big = 2 * Math.max(...l.map((x) => x.r)), sum = l.reduce((s, x) => s + 2 * x.r, 0);
+  return `${d === 2 ? "The mirrors touch." : `The distance of the centres is ${say(d, 2)}.`} There are ${l.length} discs with ${many(n, "letter")}. The largest has the diameter ${big < 1e-6 ? "less than a millionth" : say(big, big < 1e-3 ? 6 : 4)}. All their diameters together make ${sum < 1e-3 ? "less than a thousandth" : say(sum, 3)}.`;
 };
 
 // Two raisins and a die.
@@ -157,4 +157,40 @@ export const sayDie = (m, throws, z) => {
   const before = throws.slice(0, -1), a = far(front(m, throws, z), front(m, before, z)), b = far(back(m, throws, z), back(m, before, z)), w = reduce(throws);
   const d = (x) => (x < 1e-9 ? "by less than a billionth" : `by ${say(x, x < 1e-3 ? 7 : 4)}`);
   return `${many(n, "throw")}, the last one was ${throws.at(-1) + 1}. It moved the left raisin ${d(a)} and the right one ${d(b)}. Without equal neighbours the word has ${many(w.length, "letter")}${w.length ? ` and begins with ${w.slice(0, 8).map((x) => x + 1).join(" ")}` : ""}.`;
+};
+
+// Four coins that touch each other, the first one around the others, and the four mirrors, each perpendicular to three of them.
+export const COINS = [circle(0, 0, 1), circle(-0.5, 0, 0.5), circle(0.5, 0, 0.5), circle(0, 2 / 3, 1 / 3)];
+const touch = (a, b) => { const d = sub(b.c, a.c), l = len(d), t = a.r / l; return [a.c[0] + t * d[0], a.c[1] + t * d[1]]; };
+const through = ([a, b, c]) => {
+  const D = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+  if (Math.abs(D) < 1e-9) { const d = sub(b, a), l = len(d), n = [-d[1] / l, d[0] / l]; return wall(n, n[0] * a[0] + n[1] * a[1]); }
+  const q = (p) => p[0] ** 2 + p[1] ** 2, x = (q(a) * (b[1] - c[1]) + q(b) * (c[1] - a[1]) + q(c) * (a[1] - b[1])) / D, y = (q(a) * (c[0] - b[0]) + q(b) * (a[0] - c[0]) + q(c) * (b[0] - a[0])) / D;
+  return circle(x, y, far([x, y], a));
+};
+/** The mirror that leaves all coins but the k-th in their places. */
+export const MIRRORS = COINS.map((_, k) => { const [a, b, c] = COINS.filter((_, i) => i !== k); return through([touch(a, b), touch(a, c), touch(b, c)]); });
+const carry = (m, k) => (m.n ? { c: reflect(m, k.c), r: k.r } : reflectCircle(m, k));
+/** The new coins of each step: images by words without equal neighbours. */
+export function coins(n) {
+  const out = [COINS.slice(1)];
+  // a set of four coins that touch, and the four mirrors that belong to it
+  let level = [{ four: COINS, mirrors: MIRRORS, last: -1 }];
+  for (let j = 0; j < n; j++) {
+    const next = [];
+    for (const { four, mirrors, last } of level) for (let i = 0; i < 4; i++) if (i !== last) {
+      const m = mirrors[i], four2 = four.map((k, t) => (t === i ? carry(m, k) : k)), mirrors2 = four2.map((_, k) => { const [a, b, c] = four2.filter((_, t) => t !== k); return through([touchAny(a, b), touchAny(a, c), touchAny(b, c)]); });
+      next.push({ four: four2, mirrors: mirrors2, last: i });
+    }
+    out.push(next.map((x) => x.four[x.last]));
+    level = next;
+  }
+  return out;
+}
+/** Where two coins touch, whichever of them is around the other. */
+const touchAny = (a, b) => (a.r >= b.r ? touch(a, b) : touch(b, a));
+export const left = (list) => 1 - list.flat().reduce((s, k) => s + k.r * k.r, 0);
+export const sayCoins = (n) => {
+  const l = coins(n), all = l.flat().length;
+  return `After ${many(n, "step")} there are ${all} coins inside the large one. They leave ${say(100 * left(l), 1)} per cent of it free. The smallest has the radius ${say(Math.min(...l.at(-1).map((k) => k.r)), 5)}.`;
 };

@@ -1,0 +1,222 @@
+owner: dev.top.orbits.map-of-systems.shadow-of-a-circle
+piles:
+- name: maps
+  title: Does it respect the step?
+  show: 2
+  place: after the statement on what maps keep
+  note: '*Step and translate.* First step, then translate. First translate, then step. If both lead to the same place, for every point, it is a map of systems.'
+  items:
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/which-dictionary
+    marks:
+      purpose: check-one-step
+      capability: recognise
+      about:
+      - top.orbits.map-of-systems
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: Every simple formula respects the step.
+    form: choice
+    question: Let the step on the whole numbers be $T(n) = n + 2$. Which of these are maps of systems from $T$ to the step $S(m) = m + 1$ on the whole numbers?
+    many: true
+    options:
+    - $h(n) = 2n$
+    - $h(n)$ is the whole part of $\frac n2$
+    - $h(n) = n - 1$
+    - $h(n)$ is $5$ more than the whole part of $\frac n2$
+    notes:
+    - Compare $h(n+2)$ with $h(n) + 1$.
+    - ''
+    - Compare $h(n+2)$ with $h(n) + 1$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: We need $h(n + 2) = h(n) + 1$. For $h(n) = 2n$ the difference is $4$. For the whole part of $\frac n2$ it is $1$. For $h(n) = n - 1$ it
+      is $2$. The last one is $5$ more than the second, and adding a constant commutes with $S$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/how-many-maps
+    marks:
+      purpose: maps-out-of-a-clock
+      capability: apply
+      about:
+      - top.orbits.orbit-as-map
+      needs: []
+      world: clocks
+      load: 2
+      belief: Each cycle gives one map.
+    form: numbers
+    question: 'A system has $12$ points: three fixed points, one cycle with $2$ points, one with $4$ points, and a tail with $3$ points. How many maps of
+      systems are there from the clock with $4$ hours into it, and how many of them are injective?'
+    rows:
+    - all maps
+    - injective ones
+    answer:
+    - 9
+    - 4
+    explanation: 'The maps belong to the points with $T^4(x) = x$. These are the points whose cycle has a length that divides $4$, and that lie in no tail:
+      $3 + 2 + 4 = 9$. The map is injective if the least period is $4$, and there are $4$ such points.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/possible-image
+    marks:
+      purpose: lengths-under-a-map
+      capability: recognise
+      about:
+      - top.orbits.what-maps-keep
+      needs: []
+      world: orbits
+      load: 1
+      belief: A shorter cycle of any length is possible.
+    form: choice
+    question: The orbit of $x$ has a tail of the length $3$ and a cycle of the length $12$. Which lengths can the image under a map of systems have?
+    many: true
+    options:
+    - tail $0$, cycle $4$
+    - tail $1$, cycle $8$
+    - tail $4$, cycle $12$
+    - tail $3$, cycle $1$
+    notes:
+    - ''
+    - Does it divide?
+    - Can a tail grow?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The tail can become shorter or stay, and the new cycle has a length that divides $12$. $8$ does not divide $12$. A tail cannot become longer.
+    lean:
+      status: open
+      scope: To be written.
+- name: shadow
+  title: Light and shadow
+  show: 2
+  place: after the solution of the equation for two steps
+  note: '*Go up to the circle.* Write $t = \cos 2\pi x$ and double $x$. In the end remember that $x$ and $-x$ have the same shadow.'
+  items:
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/period-of-shadow
+    marks:
+      purpose: period-of-the-image
+      capability: apply
+      about:
+      - top.orbits.what-maps-keep
+      needs: []
+      world: circle
+      load: 2
+      belief: The shadow always has half the period.
+    form: numbers
+    question: Let $c(t) = 2t^2 - 1$. What is the least number of steps after which $\cos\frac{2\pi}7$ is back? And $\cos\frac{2\pi}{17}$?
+    rows:
+    - $\cos\frac{2\pi}7$
+    - $\cos\frac{2\pi}{17}$
+    answer:
+    - 3
+    - 4
+    explanation: Under doubling $\frac17$ has the cycle $\frac17, \frac27, \frac47$. It contains no point together with its mirror image, so the shadow
+      needs $3$ steps too. The cycle of $\frac1{17}$ has the length $8$, and after four steps one is at $\frac{16}{17} = -\frac1{17}$. So the shadow is
+      back after $4$ steps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/another-shadow
+    marks:
+      purpose: find-the-dictionary
+      capability: apply
+      about:
+      - top.orbits.map-of-systems
+      needs: []
+      world: circle
+      load: 1
+      belief: Only the fixed points of the circle count.
+    form: choice
+    question: Let $f(t) = 4t^3 - 3t$, and note that $\cos3\varphi = 4\cos^3\varphi - 3\cos\varphi$. How many solutions has $f(t) = t$, and which motion
+      of the circle casts this shadow?
+    options:
+    - two, tripling
+    - three, doubling
+    - three, tripling
+    - six, tripling
+    notes:
+    - What about points that change places with their mirror images?
+    - Look at the formula.
+    - ''
+    - Points with the same shadow count once.
+    answer: 2
+    explanation: With $t = \cos2\pi x$ the step is $x \mapsto 3x$. The equation $3x = x$ gives $x = 0, \frac12$, and $3x = -x$ gives $x = 0, \frac14, \frac12,
+      \frac34$. The shadows are $1, -1, 0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: counts
+  title: What can be heard from outside?
+  show: 2
+  place: after the theorem on counting returns
+  note: '*Take the divisors away.* The points that are back after $n$ steps lie on cycles whose length divides $n$. Subtract those with a shorter cycle.'
+  items:
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/find-the-cycles
+    marks:
+      purpose: cycles-from-returns
+      capability: apply
+      about:
+      - top.orbits.counts-decide
+      needs: []
+      world: cycles
+      load: 2
+      belief: The number after $n$ steps counts only the cycles of the length $n$.
+    form: numbers
+    question: A bijection of a finite set has $2$ points that are back after one step, $8$ after two steps, $5$ after three steps and $16$ after four steps.
+      How many cycles of the lengths $1$, $2$, $3$ and $4$ has it?
+    rows:
+    - length $1$
+    - length $2$
+    - length $3$
+    - length $4$
+    answer:
+    - 2
+    - 3
+    - 1
+    - 2
+    explanation: 'One step: $2$ fixed points. Two steps: $8 = 2 + 2 \cdot 3$. Three steps: $5 = 2 + 3 \cdot 1$. Four steps: the lengths $1$, $2$ and $4$
+      count, $16 = 2 + 6 + 4 \cdot 2$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/infinite-too
+    marks:
+      purpose: limits-of-counting
+      capability: explain
+      about:
+      - top.orbits.counts-decide
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: The numbers of returns always decide for bijections.
+    form: yesno
+    question: Two steps on infinite sets are bijective, and in both no point is ever back. Must the systems be conjugate?
+    answer: false
+    explanation: On the whole numbers, with the negative ones, let $T(n) = n + 1$ and $S(n) = n + 2$. In both no point is ever back. Under $T$ there is
+      one orbit that runs through everything, forwards and backwards. Under $S$ the even and the odd numbers never meet. A conjugacy would keep this.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.map-of-systems.shadow-of-a-circle/impossible-counts
+    marks:
+      purpose: cycles-from-returns
+      capability: explain
+      about:
+      - top.orbits.counts-decide
+      needs: []
+      world: cycles
+      load: 1
+      belief: The numbers can be prescribed at will.
+    form: yesno
+    question: Is there a bijection of a finite set with one point that is back after one step and four points that are back after two steps?
+    answer: false
+    explanation: The points that are back after two but not after one step lie on cycles with two points. So their number, here $4 - 1 = 3$, would have
+      to be even.
+    lean:
+      status: open
+      scope: To be written.

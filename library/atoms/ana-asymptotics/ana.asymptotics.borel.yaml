@@ -1,0 +1,17 @@
+id: ana.asymptotics.borel
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Every list of coefficients occurs
+gist: However fast the coefficients grow, some smooth function has them in its asymptotic expansion.
+body: |-
+  For every sequence $c_0,c_1,c_2,\ldots$ of complex numbers there is an infinitely often differentiable function $F:(0,\infty)\to\mathbb C$ with
+  $$F(\lambda)\sim\sum_{k\ge0}c_k\lambda^{-k}\qquad(\lambda\to\infty).$$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.expansion
+  capability: read
+  reason: Know what it means that a function has an expansion.

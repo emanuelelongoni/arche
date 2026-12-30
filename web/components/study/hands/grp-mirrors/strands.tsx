@@ -7,7 +7,7 @@ import "./mirrors.css";
 
 const N = 5;
 const MOST = 12;
-const FIRST = [[1, 2, 3, 2, 1, 2], [2, 1, 3, 2, 3, 1, 4, 3], [1, 2, 3, 4, 1, 2, 3, 1, 2, 1]];
+const FIRST = [[1, 2, 3, 1, 2, 3], [2, 1, 3, 2, 3, 1, 4, 3], [1, 2, 3, 4, 1, 2, 3, 1, 2, 1]];
 
 /** Five strands and their crossings. Two strands that cross twice can be pulled apart. */
 export default function Strands() {

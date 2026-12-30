@@ -72,7 +72,7 @@ test("the game returns after 4, 6, 8, 12 steps or never", () => {
 });
 
 test("strands that cross twice are pulled apart until only wrong pairs cross", () => {
-  for (const start of [[1, 2, 3, 2, 1, 2], [2, 1, 3, 2, 3, 1, 4, 3], [1, 1], [4, 3, 4, 3, 4, 1]]) {
+  for (const start of [[1, 2, 3, 1, 2, 3], [2, 1, 3, 2, 3, 1, 4, 3], [1, 1], [4, 3, 4, 3, 4, 1]]) {
     const end = (w: number[]) => strands(w, 5).rows.at(-1)!;
     let w = start;
     for (let p = pull(strands(w, 5).pairs); p; p = pull(strands(w, 5).pairs)) w = w.filter((_, i) => !p!.includes(i));

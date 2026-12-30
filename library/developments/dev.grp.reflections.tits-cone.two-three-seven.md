@@ -203,7 +203,8 @@ For three arrows in ordinary space the determinant is not negative. You need not
 (a) The determinant is $1 - a^2 - b^2 - c^2 - 2abc$.
 
 (b) Let $a = \cos\frac{180^\circ}3 = \frac12$, $b = \cos\frac{180^\circ}7$ and $c = \cos\frac{180^\circ}2 = 0$. For $v = a\alpha_1 + \alpha_2 + b\alpha_3$ one has
-$$B(v,v) = a^2 + 1 + b^2 - 2a\cdot a - 2b\cdot b = 1 - a^2 - b^2 = \tfrac34 - \cos^2\tfrac{180^\circ}7 .$$
+$$B(v,v) = a^2 + 1 + b^2 - 2a\cdot a - 2b\cdot b = 1 - a^2 - b^2 ,$$
+and this is $\frac34 - \cos^2\frac{180^\circ}7$.
 As $\frac{180^\circ}7 < 30^\circ$, the cosine is larger than $\cos 30^\circ = \frac{\sqrt3}2$, and its square is larger than $\frac34$. So $B(v,v) < 0$.
 :::
 

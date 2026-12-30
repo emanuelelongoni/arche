@@ -32,7 +32,7 @@ No. The next digit is $1$, and after the first $7$ there was an $8$. A digit tha
 
 What comes back in the division by $12$ is the *remainder* $4$. The rest of the work depends only on the remainder, on nothing that was before. So the same remainder is followed by the same digits. With $56$ the remainders are
 $$1,\ 10,\ 44,\ 48,\ 32,\ 40,\ 8,\ 24,\ 16,\ 48,\ \dots$$
-and there it is: [$48$ has come back][^rho]. The digits from this place on are $857142$, for ever. Before them stand $017$, which never return.
+and there it is: [$48$ has come back][^rho]. The digits from this place on are $857142$, for ever. Before them stand $017$, which never return. The remainders $1, 10, 44$ are the *tail* of this walk, three of them, and the six from $48$ to $24$ are its *cycle*. (If a division comes out even, as with $\frac18 = 0.125$, the remainder $0$ follows itself for ever: a cycle of one.)
 
 [^rho]: ![rho]
   The remainders of the division of $1$ by $56$. Each step multiplies by $10$ and takes the remainder.
@@ -55,9 +55,9 @@ Let $X$ have $N$ points. Why must some point of the orbit come twice? After how 
 The times $0, 1, \dots, N$ are $N + 1$ times, and there are only $N$ points. So two of these times show the same point, and this has happened after $N$ steps at the latest.
 :::
 
-So in a finite set every orbit repeats itself. One would like to say that it comes back to its beginning. The division by $12$ shows that this is wrong, and the smallest example has two points: $a \mapsto b \mapsto b$. The orbit of $a$ never sees $a$ again.
+This way to conclude is called the *pigeonhole principle*. So in a finite set every orbit repeats itself. One would like to say that it comes back to its beginning. The division by $12$ shows that this is wrong, and the smallest example has two points: $a \mapsto b \mapsto b$. The orbit of $a$ never sees $a$ again.
 
-What can one say in general? Let $t$ be the first time whose point is shown again at some later time, and let $p$ be the number of steps after which it comes back for the first time. With $56$ we have $t = 3$ and $p = 6$. The points at the times $0, \dots, t - 1$ are the *tail*, and from the time $t$ on the orbit walks round a *cycle* of $p$ points.
+What can one say in general? Let $t$ be the first time whose point is shown again at some later time, and let $p$ be the number of steps after which it comes back for the first time. With $56$ we have $t = 3$ and $p = 6$. The points at the times $0, \dots, t - 1$ are the *tail*, and from the time $t$ on the orbit walks round a *cycle* of $p$ points. The number $p$ is called the *period*. A point whose orbit repeats is also called *eventually periodic*, as the tail comes before the cycle.
 
 But have we seen all repetitions? Perhaps the orbit meets some point a third time in between, after a number of steps that does not fit.
 
@@ -100,6 +100,8 @@ Suppose that $t \ge 1$. The points at the times $t - 1$ and $t + p - 1$ are diff
 
 ::live top-orbits/arrows
 
+If at most one arrow arrives at each point, $T$ is called *injective*, if at least one arrives, *surjective*, and if exactly one arrives, *bijective*. In a finite set with $N$ points there are $N$ arrows. So if no point gets two of them, none is left without one, and the other way round.
+
 :::atom top.orbits.no-tail | Only cycles
 Let $T : X \to X$ be a map. If $T$ is injective, then every point whose orbit repeats is periodic. And if every point is periodic, $T$ is bijective. For a finite set $X$ all of these say the same: $T$ is injective, $T$ is surjective, every point is periodic.
 :::
@@ -112,7 +114,7 @@ That is why [a shuffle of cards](/read/dev.grp.permutations.cycle-decomposition.
 
 Now the question of the beginning. Can one read off the tail and the cycle from the number $56$?
 
-Let us take base two, where the bookkeeping is lighter, and look at the whole line at once. To drop the first binary digit of a number between $0$ and $1$ means to double it and to forget the whole part. So let the points be the numbers from $0$ to $1$, with $1$ counted as the same point as $0$. This is [a circle][^circle], and the step is $D(x) = 2x$, taken modulo $1$.
+Let us take base two, where the bookkeeping is lighter: there only one prime number, $2$, can make trouble, and not two as with ten. The places after the point count $\frac12, \frac14, \frac18, \dots$, so for instance $\frac13 = \frac14 + \frac1{16} + \frac1{64} + \cdots = 0.010101\dots$ To drop the first binary digit of a number between $0$ and $1$ means to double it and to forget the whole part. So let the points be the numbers from $0$ to $1$, with $1$ counted as the same point as $0$. This is [a circle][^circle], and the step is $D(x) = 2x$, taken modulo $1$. This means that only the part after the point counts.
 
 [^circle]: ![circle]
   The orbit of $\frac1{12}$ under doubling: $\frac1{12}, \frac16, \frac13, \frac23, \frac13, \dots$
@@ -135,7 +137,7 @@ A point $x$ of the circle has an orbit that repeats under doubling exactly if $x
 
 Why is there such a $p$? The remainders of $1, 2, 4, 8, \dots$ after division by $q$ are an orbit in a finite set. The step $r \mapsto 2r$ joins no two remainders, since $q$ is odd: if $q$ divides $2r - 2r'$, it divides $r - r'$. So there is no tail, and $1$ comes back. *The theorem on orbits proves that the theorem on fractions speaks about something.*
 
-And a number that is not a fraction? If two times $i < j$ show the same point, $2^i(2^{j-i} - 1)\,x$ is whole, and $x$ is a fraction. So the binary digits of $\sqrt2$ never become periodic, although nobody has seen all of them.
+And a number that is not a fraction? If two times $i < j$ show the same point, $2^i(2^{j-i} - 1)\,x$ is whole, and $x$ is a fraction. So the points of its orbit are all different. Then its digits cannot become periodic either. For if the digits from two times on were the same for ever, the two points would have the same digits, and they would be the same point. The binary digits of $\sqrt2$ never become periodic, although nobody has seen all of them.
 
 ::drills predict
 
@@ -143,7 +145,7 @@ And a number that is not a fraction? If two times $i < j$ show the same point, $
 This was your guess about $\frac1{56}$. Compare:
 :::
 
-For decimal digits the step is $x \mapsto 10x$. Now both $2$ and $5$ can cause a tail, and $56 = 2^3 \cdot 7$. The factor $2^3$ needs three multiplications by $10$ before it is used up. After that only the $7$ is left, and $\frac1{56}$ goes round in the cycle of the sevenths. The proof is yours.
+For decimal digits the step is $x \mapsto 10x$. Now both $2$ and $5$ can cause a tail, and $56 = 2^3 \cdot 7$. The factor $2^3$ needs three multiplications by $10$ before it is used up. After that only the $7$ is left, and $\frac1{56}$ goes round in the cycle of the sevenths. As $7$ divides $999999$ and none of $9, 99, 999, 9999, 99999$, this cycle has the length $6$. So there are three digits that come once, and then a block of six for ever. The proof is yours.
 
 :::write base-ten proof | Decimal digits, with nothing in front of you
 Let $m = 2^a5^bq$, where $q$ has no common factor with $10$, and let $\frac km$ be in lowest terms, between $0$ and $1$. Prove that the orbit of $\frac km$ under $x \mapsto 10x$ modulo $1$ has a tail of the length $\max(a, b)$, and that the length of its cycle is the least $p \ge 1$ for which $q$ divides $10^p - 1$. What does this say about the digits?

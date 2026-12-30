@@ -65,7 +65,7 @@ So let
 
 $$d'(x, y) = |x - y| + \sum_{n=1}^\infty \frac1{2^n} \min\left(1, \left|\frac1{|x - q_n|} - \frac1{|y - q_n|}\right|\right).$$
 
-The sum is at most $\frac12 + \frac14 + \cdots = 1$. And [the walls][^walls] still do their work.
+The sum is at most $\frac12 + \frac14 + \cdots = 1$, and $d'$ is a distance again: each term satisfies the triangle inequality, also after the cut. And [the walls][^walls] still do their work.
 
 [^walls]: ![walls]
   A wall at every fraction. The later ones on the list count less and less. Here only the first eleven are drawn.
@@ -76,11 +76,13 @@ Two things are to be shown for irrational numbers. First: if $x_k \to x$ in the 
 Each single term tends to $0$, as with one hole. But there are infinitely many terms. The weights help: the terms after the $N$th have a sum of at most $\frac1{2^N}$, whatever $x_k$ and $x$ are. So let $\varepsilon > 0$. Choose $N$ with $\frac1{2^N} < \frac\varepsilon2$. The distance $|x_k - x|$ and the first $N$ terms are finitely many numbers that tend to $0$, so from some $k$ on their sum is less than $\frac\varepsilon2$, and $d'(x_k, x) < \varepsilon$.
 :::
 
-For the second, let $(x_k)$ be a Cauchy sequence for $d'$. It is one for the usual distance, so it tends to a real number $x$. Suppose that $x$ is a fraction. Then it stands somewhere on the list, $x = q_n$. For large $k$ and $l$ the distance $d'(x_k, x_l)$ is less than $\frac1{2^n}$, by as much as we like. So at the $n$th wall the cut has no effect, and the numbers $\frac1{|x_k - q_n|}$ form a Cauchy sequence. They are bounded, and $x_k$ stays away from $q_n$. This is a contradiction. So the irrational numbers are complete with the distance $d'$.
+For the second, let $(x_k)$ be a Cauchy sequence for $d'$. It is one for the usual distance, so it tends to a real number $x$. Suppose that $x$ is a fraction. Then it stands somewhere on the list, $x = q_n$. Take any $\varepsilon < 1$. For large $k$ and $l$ the distance $d'(x_k, x_l)$ is less than $\frac\varepsilon{2^n}$. Then the $n$th term is less than this too, so the two heights at the $n$th wall differ by less than $\varepsilon$. Hence the numbers $\frac1{|x_k - q_n|}$ form a Cauchy sequence. They are bounded, and $x_k$ stays away from $q_n$. This is a contradiction. So the irrational numbers are complete with the distance $d'$.
 
 ::live top-most/holes
 
 The irrational numbers are the points that lie in all of countably many open sets, the line without $q_1$, the line without $q_2$, and so on. Nothing else was used about them. If open sets $G_1, G_2, \dots$ are given, one puts in the place of $|x - q_n|$ the distance from $x$ to the nearest points outside $G_n$. And this is as far as one can go.
+
+This has names. A distance is *complete* if each Cauchy sequence for it has a limit, and a space is *completely metrisable* if some complete distance gives its convergent sequences. If it also has a countable dense subset, it is called a *Polish space*. The common part of countably many open sets is a *$G_\delta$-set*. The next theorem is known as *Alexandrov's theorem*.
 
 :::atom top.metrisation.polish | Which parts can be made complete
 Let $X$ be a space with a countable dense subset, whose convergent sequences come from a complete distance, for instance the line. Let $Y$ be a part of $X$. Then $Y$ has a complete distance with the usual convergent sequences if and only if there are open sets $G_1, G_2, \dots$ in $X$ such that $Y$ consists of the points that lie in all of them.
@@ -149,7 +151,7 @@ The points on the line form a closed part of the set. With a complete distance o
 The sentence holds because the part above the line is open and dense. Open dense sets of the whole space are open and dense in this part, too. There the sentence is true, since it is an open part of the plane, which our method makes complete. So the common points are already dense above the line, and near every point of the line there are points above it.
 :::
 
-What exactly is it, then, that the sentence describes? There is a good answer, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn, each inside the one before. The second one can force the common points out of a given set exactly if this set is meagre.
+What exactly is it, then, that the sentence describes? There is a good answer for every space, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn, each inside the one before. The second one can force the common points out of a given set exactly if this set is meagre.
 
 ::drills without
 

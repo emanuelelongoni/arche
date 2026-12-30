@@ -155,7 +155,7 @@ But a warning belongs to it. Among the fractions every set is meagre. So there m
 ::drills words
 
 :::recall guess
-This was your guess.
+This was your guess. Compare:
 :::
 
 What one has to know is not how many points the sets have, nor how thin they look. It is that each of them is closed and contains no disc, and that they fit on a list. Did you ask for one of these? The plane has to bring something too: it is complete.
@@ -171,6 +171,8 @@ Let $B_0$ be any ball. Suppose that an open ball $B_{n-1}$ has been chosen. It i
 
 For $m \ge n$ the centre $x_m$ lies in $B_n$, so $d(x_m, x_n) < 2^{-n}$. So the centres form a Cauchy sequence, and **as $X$ is complete** they have a limit $x$. From $d(x_m, x_n) < r_n$ for all $m \ge n$ follows $d(x, x_n) \le r_n$. So $x$ is off $F_n$, for every $n$.
 :::
+
+The same theorem also finds curves, if the points of the space are functions: [a continuous function without a slope anywhere](/read/dev.ana.second-proofs.nowhere.one-more-wish), found by one wish after another.
 
 ## What to take with you
 

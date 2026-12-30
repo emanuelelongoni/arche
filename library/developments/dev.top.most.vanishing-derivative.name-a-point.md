@@ -125,7 +125,7 @@ Let us go through the hypotheses once more, for each of them has its place.
 And the theorem of the beginning was used twice, first for the line and then for the dust. It is the second time that does the work. The same second step shows that some functions are [no limits of continuous functions](/read/dev.top.most.pointwise-limit.with-more-patience).
 
 :::recall guess
-This was your guess.
+This was your guess. Compare:
 :::
 
 It is a polynomial, a single one on the whole line. If you thought of many pieces, you were on the way of the proof: on some interval inside each interval $f$ is a polynomial, and up to that point the pieces could be different. Which step then shows that there is only one?

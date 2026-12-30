@@ -102,7 +102,7 @@ These are four different solutions of an equation of degree four, so there are n
 Look at the fifths. On the circle the orbit is $\frac15, \frac25, \frac45, \frac35, \frac15, \dots$, a cycle of length four. Its image has length two, because $\frac45$ is $-\frac15$, and both have the same shadow. The third, too, lies on a cycle of length two, $\frac13, \frac23$, and has a single point as its shadow. The theorem allows a divisor of the old length, and here one sees where it comes from. *A cycle becomes shorter when it meets its own mirror image.*
 
 :::recall guess
-This was your guess about the equation.
+This was your guess about the equation. Compare:
 :::
 
 All eight solutions are real. After three steps the angle is multiplied by $8$, so $8x = x$ or $8x = -x$. That is, $7x$ or $9x$ is whole. Besides $0$ this gives six angles and eight angles, in pairs with the same cosine. So there are $1 + 3 + 4 = 8$ solutions, all between $-1$ and $1$. The last of the problems asks you to write them down.

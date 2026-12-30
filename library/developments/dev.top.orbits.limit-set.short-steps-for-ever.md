@@ -114,7 +114,7 @@ Let $T$ be a continuous map of a compact metric space to itself, and let $\omega
 :::
 
 :::recall guess
-This was your guess about the orbit of $0.5$.
+This was your guess about the orbit of $0.5$. Compare:
 :::
 
 It cannot run away from the interval, so it must come close to something again and again. Its limit set consists of the two points $0$ and $1$. It could have been a larger cycle, or an infinite set. Did you use the tool to find a step for which you cannot say what the limit set is?
@@ -132,6 +132,8 @@ Let $K$ be the set of all limits of subsequences $T^{n_k}(x)$ with $n_1 < n_2 < 
 
 *The orbit approaches $K$.* Suppose that for some $\varepsilon > 0$ there are infinitely many $n$ such that $T^n(x)$ has a distance of at least $\varepsilon$ from each point of $K$. A subsequence of these points converges to a point $q$. By the choice of $K$ it lies in $K$. But then some of these points are closer to it than $\varepsilon$, a contradiction.
 :::
+
+To find the limit set one had to follow the orbit. Sometimes this is not necessary, because some quantity is kept or falls: [How can one know the end without following the way?](/read/dev.top.orbits.watched-quantity.kept-and-falling)
 
 ## What to take with you
 

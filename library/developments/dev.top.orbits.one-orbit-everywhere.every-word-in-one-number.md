@@ -107,7 +107,7 @@ In a space without isolated points this cannot happen. There every region contai
 ::drills regions
 
 :::recall guess
-This was your guess about the number.
+This was your guess about the number. Compare:
 :::
 
 It visits every interval, and even infinitely often. One such number can be written down, and most numbers do the same. But none of the numbers that one meets every day, the fractions, is among them.
@@ -123,6 +123,8 @@ $G_k$ is dense: let $U$ be an arc of the length $l > 0$. The map $D^n$ stretches
 
 By Baire's theorem there is a point $x$ in all $G_k$. Its orbit meets each $V_k$. Every open set that is not empty contains an arc whose ends are fractions. So the orbit is dense.
 :::
+
+Suppose that one knows the start of such an orbit only nearly. How far ahead can one then say where it is? This is the subject of [Can one predict a motion whose rule one knows exactly?](/read/dev.top.orbits.predict.fifty-five-steps)
 
 ## What to take with you
 

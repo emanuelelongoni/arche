@@ -140,7 +140,7 @@ And a number that is not a fraction? If two times $i < j$ show the same point, $
 ::drills predict
 
 :::recall guess
-This was your guess about $\frac1{56}$.
+This was your guess about $\frac1{56}$. Compare:
 :::
 
 For decimal digits the step is $x \mapsto 10x$. Now both $2$ and $5$ can cause a tail, and $56 = 2^3 \cdot 7$. The factor $2^3$ needs three multiplications by $10$ before it is used up. After that only the $7$ is left, and $\frac1{56}$ goes round in the cycle of the sevenths. The proof is yours.

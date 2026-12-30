@@ -134,7 +134,7 @@ So visiting every place and being unpredictable are different things.
 ::drills which
 
 :::recall guess
-This was your guess about the computer's mistake.
+This was your guess about the computer's mistake. Compare:
 :::
 
 In none of the steps. The only error was made before the first step, when $\frac1{10}$ was stored. It was smaller than $10^{-17}$, and fifty-five doublings made it visible.

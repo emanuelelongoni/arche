@@ -11,14 +11,14 @@ assumes: []
 
 Write a time between $0$ and $1$ in base three, for example $\frac34 = 0.202020\dots$ Suppose that only the digits $0$ and $2$ occur. Read $0$ as *no* and $2$ as *yes*, and write $1$ for yes and $0$ for no. Deal the answers out in turn, the first to $x$, the second to $y$, the third to $x$ again, and so on. Then read both lists in base two.
 
-At the time $\frac34$ the answers are $1, 0, 1, 0, \dots$ So $x = 0.111\dots = 1$ and $y = 0.000\dots = 0$. At the time $\frac14 = 0.020202\dots$ one is at the opposite corner, $(0, 1)$. At $\frac13 = 0.0222\dots$ one is at $(\frac12, 1)$, and at $\frac23 = 0.2000\dots$ at $(\frac12, 0)$. *Between* $\frac13$ and $\frac23$ [there is no such time][^digit-one]. So one walks straight down from one place to the other. One does the same in every such gap.
+At the time $\frac34$ the answers are $1, 0, 1, 0, \dots$ So $x = 0.111\dots = 1$ and $y = 0.000\dots = 0$. At the time $\frac14 = 0.020202\dots$ one is at the opposite corner, $(0, 1)$. At $\frac13 = 0.0222\dots$ one is at $(\frac12, 1)$, and at $\frac23 = 0.2000\dots$ at $(\frac12, 0)$. *Between* $\frac13$ and $\frac23$ [there is no such time][^digit-one]. So one walks straight down from one place to the other, at constant speed. One does the same in every such gap: one walks at constant speed along the segment from the place at its beginning to the place at its end.
 
 [^digit-one]: The first digit of these times is $1$. The time $\frac13$ itself can be written as $0.1000\dots$ and as $0.0222\dots$, and we take the second.
 
 ::live top-compact/square-walk
 
 :::write guess line | Does it miss anything?
-A path is a thin thing, and the square has an area. Are there points of the square to which this walk never comes? And does it jump? Write down what you believe, and why.
+A walk along finitely many segments covers no area at all, and the square has an area. Are there points of the square to which this walk never comes? And does it jump? Write down what you believe, and why.
 :::
 
 ## Every place has a time
@@ -53,7 +53,7 @@ Is $S$ compact? Take any sequence of lists. Infinitely many of them have the sam
 [^diagonal]: ![diagonal]
   Each row is a selection from the row above. The marked terms form a subsequence that belongs, up to finitely many terms, to every row.
 
-Nothing in this depends on the two answers. It is enough that in each place one can choose a convergent subsequence.
+The same selection works if in each place one can only choose a convergent subsequence. Then each place of the diagonal sequence converges, and need not stand still. This is enough for the distance too. The places after the $N$-th contribute at most $2^{-N}$ together, and the first $N$ places are as near as one likes from some term on. Conversely, if the distance of two lists is small, they are near in each single place.
 
 :::atom top.compact.countable-product | A list of compact spaces
 Let $X_1, X_2, \dots$ be spaces with distances $d_n \le 1$. On the space of all lists $x = (x_1, x_2, \dots)$ with $x_n \in X_n$ let $d(x, y) = \sum 2^{-n} d_n(x_n, y_n)$. A sequence of lists converges if and only if it converges in every place. If all $X_n$ are compact, this space is compact.
@@ -71,10 +71,10 @@ If two lists agree in the first $n$ places, their times differ by at most $3^{-n
 
 Since $S$ is compact, its image $C$ is compact, and so it is a closed subset of the line. A time $t$ outside of $C$ therefore lies in a gap, between a last time $u$ of $C$ before it and a first time $v$ of $C$ after it. In this gap one walks straight from the place $g(u)$ to the place $g(v)$.
 
-*Inside a gap nothing jumps.* It remains to look at a time $t$ in $C$, and at the times after it. If a gap begins at $t$, one starts to walk straight from $g(t)$, and there is no jump. Otherwise there are times of $C$ after $t$, [as near to $t$ as one likes][^squeeze]. Let $\varepsilon > 0$. Choose a time $t'$ of $C$ after $t$, so near to $t$ that all times of $C$ between $t$ and $t'$ have their places in the disc of radius $\varepsilon$ around $g(t)$. Now let $s$ be a time in a gap, between $t$ and $t'$. This gap begins and ends between $t$ and $t'$. So both ends of the straight walk lie in the disc, and with them *the whole segment*. So $g(s)$ lies in the disc too. For times before $t$ it is the same.
+*Inside a gap nothing jumps.* It remains to look at a time $t$ in $C$. Let first $t < 1$, and look at the times after $t$. If a gap begins at $t$, one starts to walk straight from $g(t)$, and there is no jump. Otherwise there are times of $C$ after $t$, [as near to $t$ as one likes][^squeeze]. Let $\varepsilon > 0$. Choose a time $t'$ of $C$ after $t$, so near to $t$ that all times of $C$ between $t$ and $t'$ have their places in the disc of radius $\varepsilon$ around $g(t)$. Now let $s$ be a time in a gap, between $t$ and $t'$. This gap begins and ends between $t$ and $t'$. So both ends of the straight walk lie in the disc, and with them *the whole segment*. So $g(s)$ lies in the disc too. For $t > 0$ and the times before $t$ it is the same.
 
 [^squeeze]: ![squeeze]
-  Below: the times, with the gaps between them. Above: a gap between $t$ and $t'$ is walked along a segment, and a disc contains each segment between two of its points.
+  Below: the times, sketched at an early stage, with a gap between the times $t$ and $t'$ of $C$. Above: this gap is walked along a segment, and a disc contains each segment between two of its points.
 
 :::atom top.compact.peano-curve | A curve that fills a square
 There is a continuous map from the interval $[0, 1]$ to the square $[0, 1] \times [0, 1]$ that reaches every point of the square.
@@ -92,7 +92,7 @@ No. A continuous bijection from a compact space to a Hausdorff space is [a homeo
 :::
 
 :::recall guess
-The walk comes to every point, and it does not jump. If you called a path thin, you were right about every early stage of it, for these consist of finitely many segments. Only the whole walk fills the square.
+The walk comes to every point, and it does not jump. Every early stage of it consists of finitely many segments and covers no area. Only the whole walk fills the square.
 :::
 
 ## Any shape will do
@@ -104,7 +104,7 @@ What have the first two answers told us? The first answer says whether we are in
 
 Can this be done with a circle, a ball, or a crooked compact thing? One needs only pieces, and compactness gives them.
 
-:::atom top.compact.cantor | Everything compact comes from coin tosses
+:::atom top.compact.cantor | Compact spaces with a distance come from coin tosses
 Let $X$ be a nonempty compact space with a distance. There is a continuous map from the space $S$ of all endless lists of zeros and ones to $X$ that reaches every point of $X$.
 :::
 
@@ -130,8 +130,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - An endless list of yes and no is a point of a compact space. Two lists are near if they agree for long.
 - Deal the answers out to two coordinates, and every point of the square has a list. Put the lists into the interval of time and walk straight across the gaps, and a path fills the square.
 - It does not jump, because the ends of a short gap have near places, and the segment between them stays near.
-- Every compact space with a distance is a continuous image of the space of lists: cut it into finitely many small pieces, again and again.
-- Some points have more than one name. For the square and the interval this cannot be avoided.
+- Every nonempty compact space with a distance is a continuous image of the space of lists: cut it into finitely many small pieces, again and again.
+- If one names the points of the square or of the interval in this way, some points have more than one name. This cannot be avoided, because the space of lists falls into two open pieces, and these two spaces do not.
 :::
 
 ## Problems
@@ -143,7 +143,7 @@ In how many ways can $\frac12$ be written in base two?
 +++ hint
 For the last question look at the longest gap.
 +++
-The number $\frac12$ has exactly two lists, $1, 0, 0, 0, \dots$ and $0, 1, 1, 1, \dots$ So there are four ways to choose the lists for $x$ and $y$. Shuffle them.
+The number $\frac12$ has exactly two lists, $1, 0, 0, 0, \dots$ and $0, 1, 1, 1, \dots$ For after the first digit $1$ nothing may be added, and after the first digit $0$ all others are needed. So there are four ways to choose the lists for $x$ and $y$. Shuffle them.
 
 - Both $1, 0, 0, \dots$: the answers are $1, 1, 0, 0, \dots$, and the time is $\frac23 + \frac29 = \frac89$.
 - Both $0, 1, 1, \dots$: the answers are $0, 0, 1, 1, 1, \dots$, and the time is $0.00222\dots = \frac19$.
@@ -152,7 +152,9 @@ The number $\frac12$ has exactly two lists, $1, 0, 0, 0, \dots$ and $0, 1, 1, 1,
 
 Two different lists of answers never have the same time, so these are all, and they are different.
 
-There are other times. Between $\frac13$ and $\frac23$ one walks straight from $(\frac12, 1)$ to $(\frac12, 0)$, and at the time $\frac12$ one is in the middle.
+There is exactly one other time. Between $\frac13$ and $\frac23$ one walks straight from $(\frac12, 1)$ to $(\frac12, 0)$, and at the time $\frac12$ one is in the middle.
+
+In every other gap the first digit is $0$ or $2$. Its two ends have lists that agree up to some place and go on with $0, 1, 1, \dots$ and $1, 0, 0, \dots$ So one coordinate is the same at both ends, and the other one is not, for there the late digits are all $1$ at one end and all $0$ at the other. If the lists agree in the first two places or more, both ends lie in the same closed quarter of the square. The middle of the square is a corner of this quarter, so it can only be an end of the segment, and the ends belong to times that we have counted. If they agree in the first place only, the gap is the one between $\frac19$ and $\frac29$ or the one between $\frac79$ and $\frac89$. One walks from $(\frac12, \frac12)$ to $(0, \frac12)$ or from $(1, \frac12)$ to $(\frac12, \frac12)$, and again the middle is only an end.
 :::
 
 :::write memory proof | From memory

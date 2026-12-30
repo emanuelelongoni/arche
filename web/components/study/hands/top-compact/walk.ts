@@ -19,7 +19,7 @@ export const digits = (p: number, q: number, n = DEPTH): number[] => {
 /** Deal a list of zeros and ones out to x and y, and read both in base two. */
 export const deal = (a: number[]): Place => [0, 1].map((k) => a.filter((_, i) => i % 2 === k).reduce((s, d, i) => s + d * 2 ** (-i - 1), 0)) as Place;
 const pad = (head: number[], tail: number) => [...head, ...Array(DEPTH + 20 - head.length).fill(tail)];
-/** Where one is at the time p / q. In a gap one walks straight; `gap` says whether the time lies in one. */
+/** Where one is at the time p / q. In a gap one walks straight; `gap` says whether the time lies in one, which is right if the digit 1 occurs among the first 40 whenever it occurs. For q = 540, as in the tool, 7 digits are enough: after three of them they repeat with period 4. */
 export const at = (p: number, q: number): { place: Place; gap: boolean } => {
   const d = digits(p, q);
   const i = d.indexOf(1);

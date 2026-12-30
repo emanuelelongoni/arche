@@ -171,7 +171,7 @@ export const pieces = {
       for (const [p, w] of [[P, "P"], [Q, "Q"]]) spot(under, p, 17, "spot"), text(under, [p[0], p[1] + 8], "spot__name", w);
       spot(under, R, 9, "centre"), text(under, [R[0], 378], "mirror__name", "R");
       g.draw();
-      says.textContent = right ? "The angle at S is a right one. This place is marked." : `The angle at S is ${angle < 90 ? "smaller" : "larger"} than a right one, about ${num(angle, 0)}°.`;
+      says.textContent = right ? "The angle at S is a right one." : `The angle at S is ${angle < 90 ? "smaller" : "larger"} than a right one, about ${num(angle, 0)}°.`;
     };
     box.append(side(says, buttons([["Wipe the marks", () => ((marks = []), draw())]])));
     draw();
@@ -193,6 +193,7 @@ export const pieces = {
       }
       const room = 2 ** (k - 1);
       says.textContent = no ? `π = 3.14159265… is not in this half. The midpoint is ${put((now[0] + now[1]) / 2)}.` : `f(π) lies between ${put(now[0])} and ${put(now[1])}. ${k === 1 ? "The room is 1." : `The room is 1/${room}.`}${k === 19 ? " And so on, without end: no room at all is left." : ""}`;
+      if (k > 6) says.textContent += " (The numbers are rounded to six places.)";
     };
     const go = (j) => () => {
       const [a, b] = list.at(-1), m = (a + b) / 2;
@@ -258,6 +259,9 @@ export const pieces = {
       }
       where.textContent = `Left C = (${C.map(X.say).join(", ")}), right C = (${C.map(X.other).map(X.say).join(", ")}).`;
       says.textContent = "The rings are the foot of the perpendicular and the midpoint, carried over from the left. The dots are drawn anew on each side.";
+      const d = X.far(X.see(F), X.see(C));
+      if (d < 1e-9) says.textContent += " Here C lies on the line through A and B, so the foot is C itself.";
+      else if ([F, F.map(X.other)].some((p) => X.see(p).some((v) => Math.abs(v) > 4.8))) says.textContent += " The foot lies outside one of the two sheets.";
     };
     const move = (i, d) => () => {
       const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));
@@ -271,7 +275,7 @@ export const pieces = {
   },
 
   star(box) {
-    const svg = picture(box, "0 0 760 390", "A regular polygon on the left, and on the right where its corners are carried"), says = line();
+    const svg = picture(box, "0 0 760 390", "A regular polygon on the left, and on the right the images of its corners, joined in the same order"), says = line();
     let n = 5, k = 2, seen = 5;
     const names = { 5: "pentagon", 7: "polygon with seven corners", 9: "polygon with nine corners" };
     const draw = () => {

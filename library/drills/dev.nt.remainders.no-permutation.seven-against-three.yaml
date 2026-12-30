@@ -1,0 +1,191 @@
+owner: dev.nt.remainders.no-permutation.seven-against-three
+piles:
+- name: sums
+  title: Add all the powers
+  show: 2
+  place: before "The sum of all values"
+  note: '*Is there a number that moves the sum?* Look for a $c$ with $c^k \ne 1$. If you find one, the sum is $0$. But the
+    last step divides, and one may not divide everywhere.'
+  items:
+  - id: dev.nt.remainders.no-permutation.seven-against-three/sums-modulo-eleven
+    marks:
+      purpose: sum-of-powers
+      capability: apply
+      about:
+      - nt.modular.power-sum
+      needs: []
+      world: Z/n
+      load: 1
+      belief: Even powers cannot cancel, so their sum is not $0$.
+    form: numbers
+    question: Find the remainder of $1^k + 2^k + \cdots + 10^k$ on division by $11$, a number from $0$ to $10$.
+    rows:
+    - $k = 1$
+    - $k = 4$
+    - $k = 10$
+    - $k = 20$
+    answer:
+    - 0
+    - 0
+    - 10
+    - 10
+    explanation: The sum is $0$ unless $10$ divides $k$. For $k = 10$ and $k = 20$ every term is $1$, so the sum is $10$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.no-permutation.seven-against-three/squares-modulo-nine
+    marks:
+      purpose: scale-a-sum
+      capability: explain
+      about:
+      - nt.modular.power-sum
+      needs: []
+      world: Z/n
+      load: 2
+      belief: From $3S \equiv 0$ follows $S \equiv 0$ for every modulus.
+    form: fault
+    question: Somebody computes $S = 1^2 + 2^2 + \cdots + 8^2$ modulo $9$. Which is the first line that does not follow?
+    lines:
+    - Multiplying by $2$ only rearranges the classes $1, 2, \dots, 8$ modulo $9$, because $2$ has an inverse.
+    - So $S \equiv 2^2 \cdot 1^2 + 2^2 \cdot 2^2 + \cdots + 2^2 \cdot 8^2 = 4S \pmod 9$.
+    - So $3S \equiv 0 \pmod 9$.
+    - So $S \equiv 0 \pmod 9$.
+    answer: 3
+    explanation: Modulo $9$ the number $3$ has no inverse. From $3S \equiv 0$ follows only that $S$ is a multiple of $3$.
+      Indeed $S = 204 \equiv 6$. Modulo a prime every number except $0$ has an inverse, and there the last step is allowed.
+    lean:
+      scope: To be written.
+      status: open
+- name: places
+  title: Values and degrees
+  show: 2
+  place: before "Back to the shuffles"
+  note: '*Only few coefficients count.* All terms whose exponent is no positive multiple of $q - 1$ drop out of the sum of
+    the values, the constant term too.'
+  items:
+  - id: dev.nt.remainders.no-permutation.seven-against-three/add-the-values
+    marks:
+      purpose: sum-of-values
+      capability: apply
+      about:
+      - nt.remainders.value-sum
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The constant term contributes to the sum of all values.
+    form: numbers
+    question: Find the sum of all values of the polynomial, as a number from $0$ to $p - 1$.
+    rows:
+    - $2x^{12} + 5x^7 + x + 3$ modulo $13$
+    - $x^8 + x^4 + x^2$ modulo $5$
+    answer:
+    - 11
+    - 3
+    explanation: Modulo $13$ only $2x^{12}$ counts and gives $-2 \equiv 11$. The constant $3$ is added $13$ times, which is
+      $0$. Modulo $5$ the exponents $4$ and $8$ count, and give $-2 \equiv 3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.no-permutation.seven-against-three/how-high-a-degree
+    marks:
+      purpose: degree-from-values
+      capability: apply
+      about:
+      - nt.remainders.value-sum
+      needs: []
+      world: Z/n
+      load: 3
+      belief: A function with few values other than $0$ has a polynomial of small degree.
+    form: numbers
+    question: What is the smallest degree of a polynomial modulo $11$ with these values at the eleven classes?
+    rows:
+    - $1$ at $x = 4$, and $0$ elsewhere
+    - $0$ at $x = 4$, and different from $0$ elsewhere
+    - $1$ at $x = 4$, $-1$ at $x = 5$, and $0$ elsewhere
+    - $1$ at $x = 4$, $2$ at $x = 5$, and $0$ elsewhere
+    answer:
+    - 10
+    - 1
+    - 9
+    - 10
+    explanation: If the sum of the values is not $0$, the degree is at least $10$, and degree $10$ is enough for every function.
+      This holds for the first and the last. For the second take $x - 4$. For the third the sum is $0$, so a polynomial of
+      degree at most $10$ with these values has no term $x^{10}$. It has nine roots and is not $0$, so its degree is $9$.
+    lean:
+      scope: To be written.
+      status: open
+- name: shuffles
+  title: Must a value be repeated?
+  show: 2
+  place: after "The number $3$ divides $6$"
+  note: '*The theorem speaks in one direction.* If the degree divides $q - 1$, some value is repeated. If not, one has to
+    look.'
+  items:
+  - id: dev.nt.remainders.no-permutation.seven-against-three/repeat-modulo-thirteen
+    marks:
+      purpose: must-repeat
+      capability: recognise
+      about:
+      - nt.remainders.no-permutation
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The theorem needs a power of $x$.
+    form: choice
+    many: true
+    question: For which of these polynomials does the degree alone already show that some value modulo $13$ is repeated?
+    options:
+    - $x^3 + x + 1$
+    - $x^5$
+    - $x^4 - x$
+    - $x + 7$
+    - $x^6 + x^5$
+    notes:
+    - ''
+    - Does $5$ divide $12$?
+    - ''
+    - Is the degree at least $2$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The degrees $3$, $4$ and $6$ divide $12$ and are at least $2$. The degree $5$ does not divide $12$, and in
+      fact $x^5$ takes every value once. The degree $1$ divides $12$, but $x + 7$ takes every value once.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.no-permutation.seven-against-three/which-prime-allows-cubics
+    marks:
+      purpose: must-repeat
+      capability: apply
+      about:
+      - nt.remainders.no-permutation
+      - nt.remainders.power-classes
+      needs: []
+      world: Z/n
+      load: 2
+      belief: Every sufficiently large prime has a cubic that shuffles.
+    form: choice
+    many: true
+    question: For which primes $p$ is there a polynomial of degree $3$ modulo $p$ that takes every class exactly once?
+    options:
+    - $5$
+    - $7$
+    - $11$
+    - $13$
+    - $19$
+    notes:
+    - ''
+    - $3$ divides $6$.
+    - ''
+    - $3$ divides $12$.
+    - $3$ divides $18$.
+    answer:
+    - 0
+    - 2
+    explanation: If $3$ divides $p - 1$, there is none. This holds for $7$, $13$ and $19$. For $5$ and $11$ we have $\gcd(3,
+      p - 1) = 1$, so every class is a cube, and $x^3$ takes each value once.
+    lean:
+      scope: To be written.
+      status: open

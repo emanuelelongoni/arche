@@ -75,7 +75,7 @@ If you have divided a group by a normal subgroup, or a ring by an ideal, you kno
 [^groups]: For groups and rings one has to see that the classes can be multiplied. For spaces that is not needed: every equivalence relation gives a quotient. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 :::note
-*In and out.* For a part $A$ of a space it was easy to say what a map *into* $A$ is, and for a product too. For a quotient it is easy to say what a map *out of* it is. Maps into a quotient are harder. To give a walk on the clock is not the same as to give a map to $[0, 1]$: when the walk passes midnight, the number jumps from $1$ to $0$.
+*In and out.* For a part $A$ of a space it was easy to say what a map *into* $A$ is, and for a product too. For a quotient it is easy to say what a map *out of* it is. Maps into a quotient are harder. To give a walk on the clock is not the same as to give a map to $[0, 1]$: when the walk passes midnight, the number jumps from $1$ to $0$. And if a map out of a glued space also changes with time, is it continuous in place and time together? [May one glue first and move afterwards?](/read/dev.top.mapping.glue-and-move.one-nail)
 :::
 
 ::drills maps-out

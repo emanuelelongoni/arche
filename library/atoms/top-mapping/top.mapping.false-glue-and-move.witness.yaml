@@ -1,0 +1,30 @@
+id: top.mapping.false-glue-and-move.witness
+kind: witness
+cluster: top-mapping
+status: draft
+title: Infinitely many loops at one nail, and fractions as moments
+gist: At each whole number a function rises beside a moment that is missing, and these moments tend to 0.
+body: |-
+  Let $q:\mathbb R\to S$ glue all whole numbers to one point $p$ and nothing else, and let $T=\mathbb Q$. For $n\ge1$, $|u|\le\frac12$ and $t\in\mathbb Q$ let
+  $$f(n+u,t)=(1-2|u|)\,\frac{|u|}{|u|+\bigl|t-\frac{\sqrt2}n\bigr|},$$
+  and let $f(x,t)=0$ for $x\le\frac12$.
+
+  The number $\frac{\sqrt2}n$ is not a fraction, so no denominator is $0$. At $|u|=\frac12$ the formula gives $0$, so the pieces fit together, and $f$ is continuous on $\mathbb R\times\mathbb Q$. At all whole numbers $f$ is $0$. So there is a function $F$ on $S\times\mathbb Q$ with $F(q(x),t)=f(x,t)$, and $F(p,0)=0$.
+
+  *What fails*
+
+  The function $F$ is not continuous at $(p,0)$. An open set around $(p,0)$ contains all $(q(x),t)$ with $x\in U$ and $t\in\mathbb Q$, $|t|<r$, for some open set $U$ that contains all whole numbers and some $r>0$. Choose $n$ with $\frac{\sqrt2}n<r$, and then $u$ with $0<u<\frac18$ and $n+u\in U$. Choose a fraction $t$ with $|t|<r$ and $\bigl|t-\frac{\sqrt2}n\bigr|<\frac u2$. Then $f(n+u,t)>\frac34\cdot\frac23=\frac12$.
+
+  Let $V$ be the set of all points of $S\times\mathbb Q$ at which $F<\frac12$. The points behind $V$ form an open set, since $f$ is continuous, and $V$ is not open, since it contains $(p,0)$ and no neighbourhood of it. So $q\times\mathrm{id}$ is not a quotient map.
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+refutes: top.mapping.false-glue-and-move
+requires:
+- atom: top.built.quotient
+  capability: read
+  reason: Which sets are open in the glued space.
+parts:
+- id: what-fails
+  title: What fails

@@ -81,3 +81,17 @@ test("a slid walk breaks where the friends are opposite", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("there the slid walk jumps");
 });
+
+test("a late loop answers each neighbourhood of the nail", async ({ page }) => {
+  await open(page, read("glue-and-move.one-nail"));
+  const plate = page.locator(".plate").first();
+  await plate.getByRole("button", { name: "Ask for an answer" }).click();
+  await expect(plate).toContainText("Near the number 2,");
+  await plate.getByRole("button", { name: "c/2ⁿ" }).click();
+  await expect(plate).toContainText("Do you believe");
+  const span = plate.getByRole("slider", { name: "The end of the span of time" });
+  await span.focus();
+  for (let i = 0; i < 70; i++) await page.keyboard.press("ArrowDown");
+  await plate.getByRole("button", { name: "Ask for an answer" }).click();
+  await expect(plate).toContainText("Near the number 15,");
+});

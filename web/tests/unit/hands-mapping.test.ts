@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
+import { lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
@@ -94,4 +94,17 @@ test("two pairs of walks are as they are named", () => {
   near(most[1], 2, 1e-3);
   near(most[2], 2, 1e-9);
   near(shorter(0.1, 2 * Math.PI - 0.1), -0.2);
+});
+
+test("every neighbourhood of the nail and the moment 0 contains a warm place", () => {
+  for (let s = 5; s <= 150; s++)
+    for (const w of WIDTHS)
+      for (const c of [1, 7, 25]) {
+        const r = s / 100;
+        const a = lateLoop(r, (n) => w.at(c / 100, n));
+        assert.ok(Math.SQRT2 / a.n < r && (a.n === 1 || Math.SQRT2 / (a.n - 1) >= r));
+        assert.ok(a.u > 0 && a.u < w.at(c / 100, a.n) && a.t > 0 && a.t < r && a.value > 0.6, `${r} ${w.name} ${c}`);
+      }
+  // The spots of the picture: at their edge the temperature is one half.
+  for (const u of [0.02, 0.1, 0.2]) near(warmth(u, u * (1 - 4 * u)), 0.5);
 });

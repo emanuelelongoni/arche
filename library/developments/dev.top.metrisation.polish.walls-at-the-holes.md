@@ -76,16 +76,16 @@ Two things are to be shown for irrational numbers. First: if $x_k \to x$ in the 
 Each single term tends to $0$, as with one hole. But there are infinitely many terms. The weights help: the terms after the $N$th have a sum of at most $\frac1{2^N}$, whatever $x_k$ and $x$ are. So let $\varepsilon > 0$. Choose $N$ with $\frac1{2^N} < \frac\varepsilon2$. The distance $|x_k - x|$ and the first $N$ terms are finitely many numbers that tend to $0$, so from some $k$ on their sum is less than $\frac\varepsilon2$, and $d'(x_k, x) < \varepsilon$.
 :::
 
-For the second, let $(x_k)$ be a Cauchy sequence for $d'$. It is one for the usual distance, so it tends to a real number $x$. Suppose that $x$ is a fraction. Then it stands somewhere on the list, $x = q_n$. Take any $\varepsilon < 1$. For large $k$ and $l$ the distance $d'(x_k, x_l)$ is less than $\frac\varepsilon{2^n}$. Then the $n$th term is less than this too, so the two heights at the $n$th wall differ by less than $\varepsilon$. Hence the numbers $\frac1{|x_k - q_n|}$ form a Cauchy sequence. They are bounded, and $x_k$ stays away from $q_n$. This is a contradiction. So the irrational numbers are complete with the distance $d'$.
+For the second, let $(x_k)$ be a Cauchy sequence for $d'$. It is one for the usual distance, so it tends to a real number $x$. Suppose that $x$ is a fraction. Then it stands somewhere on the list, $x = q_n$. Take any $\varepsilon$ with $0 < \varepsilon < 1$. For large $k$ and $l$ the distance $d'(x_k, x_l)$ is less than $\frac\varepsilon{2^n}$. Then the $n$th term is less than this too, so the two heights at the $n$th wall differ by less than $\varepsilon$. Hence the numbers $\frac1{|x_k - q_n|}$ form a Cauchy sequence. They are bounded, and $x_k$ stays away from $q_n$. This is a contradiction. So the irrational numbers are complete with the distance $d'$.
 
 ::live top-most/holes
 
-The irrational numbers are the points that lie in all of countably many open sets, the line without $q_1$, the line without $q_2$, and so on. Nothing else was used about them. If open sets $G_1, G_2, \dots$ are given, one puts in the place of $|x - q_n|$ the distance from $x$ to the nearest points outside $G_n$. And this is as far as one can go.
+The irrational numbers are the points that lie in all of countably many open sets, the line without $q_1$, the line without $q_2$, and so on. Nothing else was used about them. If open sets $G_1, G_2, \dots$ are given, one puts in the place of $|x - q_n|$ the distance from $x$ to the complement of $G_n$: the greatest number $r$ such that no point outside $G_n$ is closer to $x$ than $r$. (If $G_n$ is the whole space, it needs no wall.) And this is as far as one can go.
 
-This has names. A distance is *complete* if each Cauchy sequence for it has a limit, and a space is *completely metrisable* if some complete distance gives its convergent sequences. If it also has a countable dense subset, it is called a *Polish space*. The common part of countably many open sets is a *$G_\delta$-set*. That each $G_\delta$-set in a Polish space is a Polish space again is known as *Alexandrov's theorem*.
+This has names. A distance is *complete* if each Cauchy sequence for it has a limit, and a space is *completely metrisable* if some complete distance gives its open sets. If it also has a countable dense subset, it is called a *Polish space*. The common part of countably many open sets is a *$G_\delta$-set*. That each $G_\delta$-set in a Polish space is a Polish space again is known as *Alexandrov's theorem*.
 
 :::atom top.metrisation.polish | Which parts can be made complete
-Let $X$ be a space with a countable dense subset, whose convergent sequences come from a complete distance, for instance the line. Let $Y$ be a part of $X$. Then $Y$ has a complete distance with the usual convergent sequences if and only if there are open sets $G_1, G_2, \dots$ in $X$ such that $Y$ consists of the points that lie in all of them.
+Let $X$ be a space with a countable dense subset, whose open sets come from a complete distance, for instance the line. Let $Y$ be a part of $X$. Its open sets are the common parts of $Y$ with the open sets of $X$. Then $Y$ has a complete distance with just these open sets if and only if there are open sets $G_1, G_2, \dots$ in $X$ such that $Y$ consists of the points that lie in all of them.
 :::
 
 :::pause
@@ -107,7 +107,7 @@ A method that fails proves nothing. Perhaps there is a complete distance of quit
 :::pause
 There is none. Prove it with [Baire's theorem](/read/dev.top.most.baire.keep-some-room), which holds for *every* complete distance.
 +++
-Suppose that there were such a distance on the rational numbers. Each single fraction is a closed set. It contains no ball, since in every ball around a fraction there are others: for instance $q + \frac1k$ converges to $q$, also for the new distance. The rational numbers are a union of countably many such sets. In a complete space this is impossible.
+Suppose that there were such a distance on the rational numbers. With the convergent sequences it also has the usual open and closed sets. Each single fraction is a closed set. It contains no ball, since in every ball around a fraction there are others: for instance $q + \frac1k$ converges to $q$, also for the new distance. The rational numbers are a union of countably many such sets. In a complete space that is not empty this is impossible.
 :::
 
 :::atom top.most.countable-complete | Countable spaces
@@ -116,48 +116,52 @@ Let $X$ be a countable space with a distance, not empty and without isolated poi
 
 So this is the answer to both questions. The holes of the irrational numbers can be pushed away, though there is one in every interval. Those of the rational numbers cannot. It is not important how close the holes are. It is important whether they can be packed into countably many closed sets, for each closed set needs only one wall. The irrational numbers cannot be packed like this.
 
-A point is *isolated* if there is no other point in some ball around it. The theorem speaks of all countable spaces without such points. In truth it speaks of [one space only](/atom/top.characterisations.rationals): each of them is a copy of the rational numbers, with the same convergent sequences.
+A point is *isolated* if there is no other point in some ball around it. The theorem speaks of all countable spaces with a distance that are not empty and have no such points. In truth it speaks of [one space only](/atom/top.characterisations.rationals): each of them is a copy of the rational numbers, with the same convergent sequences.
 
 ## A theorem that does not speak of distance
 
-How could one theorem say something about all distances at once? Look at what it claims. *If $D_1, D_2, \dots$ are open and dense, then their common points are dense.* There is no distance in this sentence. *Open* and *dense* depend only on which sequences converge. The distance stands only in the hypothesis, and it is enough that *some* complete distance exists.
+How could one theorem say something about all distances at once? Look at what it claims. *If $D_1, D_2, \dots$ are open and dense, then their common points are dense.* There is no distance in this sentence. Whoever knows the open sets knows also which sets are dense, and two distances with the same convergent sequences have the same open sets. The distance stands only in the hypothesis, and it is enough that *some* complete distance gives these open sets.
 
-So we can turn the question round. In which spaces is the sentence true? In those with a complete distance. But also in others, where nobody has spoken of a distance at all.
+So we can turn the question round. In which spaces is the sentence true? In those whose open sets come from a complete distance. But also in others, where nobody has spoken of a distance at all.
 
 :::atom top.second-proofs.baire | Compact pieces instead of a distance
 Let $X$ be a Hausdorff space in which every point has a compact neighbourhood, and let $D_1, D_2, \dots$ be open dense subsets of $X$. Then the points that lie in all of them are dense in $X$.
 :::
 
-The space is [Hausdorff](/atom/top.sep.hausdorff) if any two points lie in open sets without a common point. In such a space each open set around $x$ contains a smaller one around $x$ whose closure is compact and still lies in the first. [The first step of the proof](/atom/top.second-proofs.baire#proof) shows it. Then all goes as before. In the open set $U$ choose a smaller one, $V_1$, with its closure in $U$ and in $D_1$. In $V_1$ choose $V_2$ with its closure in $V_1$ and in $D_2$. And so on.
+The space is [Hausdorff](/atom/top.sep.pairs) if any two different points lie in open sets without a common point. Together with the compact neighbourhoods this gives more. Each open set around $x$ contains an open set around $x$ whose closure is compact and still lies in the first. [The first step of the proof](/atom/top.second-proofs.baire#proof) shows it. Then all goes as before. Let $U$ be an open set that is not empty. It contains a point of $D_1$, since $D_1$ is dense. Around this point choose an open set $V_1$ whose closure is compact and lies in $U$ and in $D_1$. In $V_1$ there is a point of $D_2$. Around it choose an open set $V_2$ whose closure is compact and lies in $V_1$ and in $D_2$. And so on.
 
 :::pause
 With a complete distance the radii went to $0$, and the centres converged. Here there are no radii. Why do the sets $V_1, V_2, \dots$ have a common point?
 +++
-Their closures are closed sets in a compact one, each inside the one before, and none is empty. If they had no common point, then the complements would cover the closure of $V_1$. Finitely many of them would be enough. But these are finitely many sets, each in the one before, and the last one is not empty. So there is a common point, and it lies in $U$ and in all $D_n$.
+Their closures are closed sets in a compact one, the closure of $V_1$. Each lies inside the one before, and none is empty. If the closures had no common point, then their complements would cover the closure of $V_1$. Finitely many of them would be enough. But the complements grow, so the last of these finitely many would be enough alone, the complement of the closure of some $V_n$. This cannot be, for the closure of $V_n$ is a part of the closure of $V_1$ and not empty. So the closures have a common point. For every $n$ it lies in the closure of $V_{n+1}$, so in $V_n$. So it lies in $U$ and in all $D_n$.
 :::
 
 ::proofs two-ways
 
-Does the sentence perhaps hold *only* for spaces with one of these two properties? For a space with a distance, this would say: if countably many open dense sets always have dense common points, then some complete distance has the same open sets. This is [false](/atom/top.most.false-converse). Take all points of the plane [above a horizontal line][^axis], and on the line only the points with a rational coordinate.
+Does the sentence perhaps hold *only* for spaces with one of these two properties? For a space with a distance, this would say: if the common points of countably many open dense sets are always dense, then some complete distance has the same open sets, or every point has a compact neighbourhood. This is [false](/atom/top.most.false-converse). Take all points of the plane [above the $x$-axis][^axis], and on the axis only the points $(q, 0)$ for which $q$ is a fraction.
 
 [^axis]: ![axis]
-  Everything above the line, and on the line the fractions.
+  Everything above the axis, and on the axis the fractions.
 
 :::pause
-Why is there no complete distance for this set? And why does the sentence hold all the same?
+Why has this set no complete distance with the same open sets? Why has a point on the axis no compact neighbourhood? And why does the sentence hold all the same?
 +++
-The points on the line form a closed part of the set. With a complete distance on the whole, a closed part would be complete as well. But this part is a copy of the rational numbers.
+The points on the axis form a closed part of the set. With a complete distance on the whole that has the same open sets, this part would be complete as well. But it is a copy of the rational numbers.
 
-The sentence holds because the part above the line is open and dense. Open dense sets of the whole space are open and dense in this part, too. There the sentence is true, since it is an open part of the plane, which our method makes complete. So the common points are already dense above the line, and near every point of the line there are points above it.
+Suppose that $(q, 0)$ had a compact neighbourhood. Its points on the axis form a closed part of it, so they would be compact, too. Among them are all $(r, 0)$ with a fraction $r$ close enough to $q$. Take fractions $r_1, r_2, \dots$ among these that tend to an irrational number. Then no subsequence of the points $(r_k, 0)$ has a limit in the set, and in a compact set with a distance some subsequence would have one.
+
+The sentence holds because the part $P$ above the axis is open and dense. If $D_n$ is open and dense in the whole set, then its part in $P$ is open and dense in $P$. For $P$ the sentence is true, since it is an open part of the plane, which our method makes complete. So the common points are already dense in $P$, and near every point of the axis there are points of $P$.
 :::
 
-What exactly is it, then, that the sentence describes? There is a good answer for every space, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn, each inside the one before. The second one can force the common points out of a given set exactly if this set is meagre.
+What exactly is it, then, that the sentence describes? There is a good answer for every space, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn. None may be empty, and each lies in the one before or is equal to it. The second player wants no common point of all these sets to lie in a given set $A$. This player can force it exactly if $A$ is [meagre](/atom/top.most.meagre), that is, a union of countably many sets whose closures contain no open set except the empty one. So the sentence holds in a space exactly if there is no open set $A$, except the empty one, for which the second player can force it.
 
 ::drills without
 
 :::recall guess
-This was your guess about the holes.
+This was your guess about the holes. Compare:
 :::
+
+One new distance pushes away all holes of the irrational numbers at once, since these holes can be put on a list. For the rational numbers no distance with the usual convergent sequences does it, however it is made.
 
 :::write whole-proof proof | The irrational numbers, with nothing in front of you
 Give a distance on the irrational numbers for which they are complete, and which has the usual convergent sequences. Prove both.
@@ -180,9 +184,9 @@ The sum converges, since its $n$th term is at most $\frac1{2^n}$. This is a dist
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Completeness belongs to the distance. Which sequences converge can stay the same while completeness comes or goes.
-- To push a hole away, add the difference of a function that grows without bound at the hole. For countably many holes cut each term off at $1$ and give it the weight $\frac1{2^n}$.
-- Baire's theorem speaks of open sets only. So it holds as soon as *some* complete distance exists, and it can show that none does.
-- To show that a space has no complete distance, look for a closed part that is countable and has no isolated point.
+- To push a hole away, add $|h(x) - h(y)|$, where the function $h$ is continuous at all points that are left and tends to infinity at the hole. For countably many holes cut each such term off at $1$ and give the $n$th the weight $\frac1{2^n}$.
+- Baire's theorem speaks of open sets only. So it holds as soon as *some* complete distance gives these open sets, and it can show that none does.
+- To show that no complete distance gives the open sets of a space, look for a closed part that is countable, not empty, and has no isolated point.
 :::
 
 ## Problems

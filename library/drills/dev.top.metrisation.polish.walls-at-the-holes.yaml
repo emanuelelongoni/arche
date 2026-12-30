@@ -103,15 +103,15 @@ piles:
     form: numbers
     question: The new distance on the irrational numbers is $|x - y| + \sum_n \frac1{2^n} \min\left(1, \left|\frac1{|x - q_n|} - \frac1{|y - q_n|}\right|\right)$.
       A sequence tends to the fraction $q_3$ in the usual sense. Which is the greatest number such that, however late one looks, some two
-      later members have at least this distance because of the wall at $q_3$ alone? And how much can all the walls after the $10$th contribute at most?
+      later members have at least this distance because of the wall at $q_3$ alone? And which bound for what all the walls after the $10$th contribute together does one get by adding up their weights?
     rows:
     - distance that comes again and again
-    - the later walls contribute at most
+    - sum of the weights after the $10$th
     answer:
     - 1/8
     - 1/1024
     explanation: For each member there is a later one whose height at the third wall is larger by more than $1$. This counts $\frac1{2^3}$. So the sequence
-      is not a Cauchy sequence. The walls after the $10$th contribute at most $\frac1{2^{11}} + \frac1{2^{12}} + \cdots = \frac1{2^{10}}$.
+      is not a Cauchy sequence. And it cannot be more, since each difference is cut off at $1$. The weights after the $10$th add up to $\frac1{2^{11}} + \frac1{2^{12}} + \cdots = \frac1{2^{10}}$, and these walls together never contribute more.
     lean:
       status: open
       scope: To be written.

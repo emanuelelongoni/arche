@@ -8,7 +8,7 @@
     scope: To be written.
 - id: m2
   place: '"Counting is not enough": the set S'
-  claim: 'Let K be the set of real numbers in [0, 1] that have a decimal expansion with the digits 0 and 9 only (0.0999... = 0.1 included). K is closed,
+  claim: 'Let K be the set of real numbers in [0, 1] that have a decimal expansion 0.d_1 d_2 ... with the digits 0 and 9 only (0.0999... = 0.1 included). K is closed,
     contains no interval of positive length, and is uncountable. So S = {(x, y): y in K} is closed in the plane, contains no disc and no segment {x} x [c,
     d] with c < d, and meets every vertical line in uncountably many points.'
   lean:
@@ -31,7 +31,9 @@
     scope: To be written.
 - id: m5
   place: '"Rooms inside rooms": the two forms'
-  claim: 'For a subset F of a metric space with complement G: F is closed iff G is open, and F contains no ball iff G is dense.'
+  claim: 'For a subset F of a metric space with complement G: F is closed iff G is open, and F contains no ball iff G is dense. If F is closed, U is open and
+    F contains no ball that lies in U, then the union of G and the complement of the closure of U is open and dense, and its points in U are the points
+    of U off F.'
   lean:
     status: open
     scope: To be written.
@@ -54,6 +56,21 @@
   place: '"A word for small": on percentages'
   claim: If each of m properties fails for one point of a finite set with 100 points, all hold together for at least 100 - m points, and this can be attained
     for each m <= 100.
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: The problem "Graphs, lying and standing"
+  claim: For a continuous f from R to R the sets {(x, y) : y = f(x)} and {(x, y) : x = f(y)} are closed in the plane and contain no disc. So for continuous
+    f_1, f_2, ... and g_1, g_2, ... every disc contains a point (x, y) with y != f_n(x) and x != g_n(y) for all n.
+  lean:
+    status: open
+    scope: To be written.
+- id: m10
+  place: The problem "Never a fraction away"
+  claim: For a point q of the plane and a real r >= 0 the set of the points at the distance r from q is closed, contains no disc and meets each line in at
+    most two points (for r = 0 it is {q}). So every disc contains a point whose distance from every point with two rational coordinates is irrational, and
+    on each line all but countably many points are of this kind.
   lean:
     status: open
     scope: To be written.

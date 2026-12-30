@@ -8,8 +8,9 @@ import { pieces, room, type P } from "./thin";
 
 const [C, ONE, LAST] = [230, 205, 24];
 const FIRST = { c: [0.02, 0.4] as P, r: 45 };
+const BILLIONS = 1e12;
 /** 1234567 as "1.2 million". */
-const times = (v: number) => (v < 1e6 ? Math.round(v).toLocaleString("en-US") : v < 1e9 ? `${(v / 1e6).toFixed(1)} million` : v < 1e12 ? `${(v / 1e9).toFixed(1)} billion` : "more than a thousand billion");
+const times = (v: number) => (v < 1e6 ? Math.round(v).toLocaleString("en-US") : v < 1e9 ? `${(v / 1e6).toFixed(1)} million` : v < BILLIONS * (1 - 1e-9) ? `${(v / 1e9).toFixed(1)} billion` : v < BILLIONS * (1 + 1e-9) ? "a thousand billion" : "more than a thousand billion");
 
 /** Discs inside discs, each off one more thin set. The set always goes through the middle of the disc that the reader has chosen. */
 export default function Rooms() {
@@ -61,7 +62,7 @@ export default function Rooms() {
                 ? "Pull it away from the set, or make it smaller. There is always a place, since the set is closed and has no room in it."
                 : "Pull it towards the middle, or make it smaller."}
           </p>
-          <p>{n === 0 ? "Nothing has been decided yet." : `Whatever happens from now on, your point is off the first ${n === 1 ? "set" : `${n} sets`}. The large disc of this picture is ${small < 1e12 ? `about ${times(small)}` : times(small)} times smaller than the first one.`}</p>
+          <p>{n === 0 ? "Nothing has been decided yet." : `Whatever happens from now on, your point is off the first ${n === 1 ? "set" : `${n} sets`}. The large disc of this picture is ${small < BILLIONS * (1 + 1e-9) ? `about ${times(small)}` : times(small)} times smaller than the first one.`}</p>
           <p className="hands__acts">
             <Act on={keep} off={now !== "free" || n >= LAST}>
               Keep this disc
@@ -70,7 +71,7 @@ export default function Rooms() {
           </p>
         </Said>
       </div>
-      <p className="lab">After each step the picture shows only the disc that you kept, enlarged.</p>
+      <p className="lab">After each step the picture shows only the disc that you kept, enlarged. A curved set is here a chain of short straight pieces, and a thick dot stands for the point in its middle.</p>
     </>
   );
 }

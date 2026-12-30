@@ -63,16 +63,16 @@ export function numberOf(s: string): number {
   const x = Number(m[2] ?? 0) + Number(m[3].replace(/\s/g, "").replace(",", ".")) / (m[4] ? Number(m[4]) : 1);
   return Number.isFinite(x) ? (m[1] && x ? -x : x) : NaN;
 }
-/** Whether a number is the one of the key. A key with two to four digits after the point may be a rounded one, so half of its last digit is allowed. For a longer one, such as 1/3, three digits are enough. */
-export function meets(x: number, key: number): boolean {
+/** Whether a number is the one of the key. A key with two digits after the point may be a rounded one, as where a question asks for two decimals, and so may one with more than four, such as 0.6666667. There half of the last digit is allowed, but for a fraction only with the longer keys. Every other key is exact. */
+export function meets(x: number, key: number, fraction = false): boolean {
   const digits = String(key).split(".")[1]?.length ?? 0;
-  return Math.abs(x - key) <= (digits > 4 ? 0.006 * Math.abs(key) : digits > 1 ? 0.5 * 10 ** -digits : 0) + 1e-9;
+  return Math.abs(x - key) <= (digits > 4 || (digits === 2 && !fraction) ? 0.5 * 10 ** -digits : 0) + 1e-9 * Math.min(1, Math.abs(key));
 }
 /** Whether what a reader typed is the number of the key. Any key may also be given rounded to three or more digits after the point, but not rounded to 0. */
 export function answers(typed: string, key: number): boolean {
   const x = numberOf(typed);
   const digits = /^\D*\d*[.,](\d{3,})\s*$/.exec(typed)?.[1].length;
-  return meets(x, key) || (!!digits && !!x && Math.abs(x - key) <= 0.5 * 10 ** -digits + 1e-12 && !Number.isInteger(key));
+  return meets(x, key, typed.includes("/")) || (!!digits && !!x && Math.abs(x - key) <= 0.5 * 10 ** -digits + 1e-12 && !Number.isInteger(key));
 }
 /** A number of the key as the reader sees it: a short decimal number, or a fraction. */
 export function shown(x: number): string {

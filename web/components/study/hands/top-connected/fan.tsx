@@ -34,6 +34,9 @@ export default function Fan() {
     go(Math.abs(near - v) < 1.5 ? near : v);
   };
   const met = holes.filter((_, i) => bad[i] !== null && Math.abs(bad[i]! - m) < 1e-6);
+  // Two pins may stand at one point, and two holes may share a mark. Count each point and each mark once.
+  const points = (hs: Hole[]) => new Set(hs.map((h) => `${h.x} ${h.y}`)).size;
+  const [marks, all, stopping] = [new Set(seen.map((h) => h.toFixed(6))).size, points(holes), points(met)];
   // A hole at p or q itself would stop every route.
   const move = (i: number, x: number, y: number) => [P, Q].every((e) => Math.hypot(x - e.x, y - e.y) > 16) && put(holes.map((h, j) => (j === i ? { x: clamp(x, 20, 620), y: clamp(y, 20, 300) } : h)));
   const free = () => {
@@ -69,9 +72,9 @@ export default function Fan() {
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
-        <p className="big">{met.length ? `This route is stopped${met.length > 1 ? `, by ${met.length} holes at once` : ""}.` : "This route is free."}</p>
+        <p className="big">{met.length ? `This route is stopped${stopping > 1 ? `, by ${stopping} holes at once` : ""}.` : "This route is free."}</p>
         <p>
-          Each hole marks at most one place on the middle line. {holes.length === 1 ? (seen.length ? "Your hole spoils one route that you can see here." : "The route that your hole spoils, if there is one, lies outside this picture.") : `You see ${seen.length} marks here for ${holes.length} holes${seen.length < holes.length ? ". What is missing lies outside the picture, or belongs to a hole beside all routes" : ""}.`}
+          Each hole marks at most one place on the middle line. {holes.length === 1 ? (seen.length ? "Your hole spoils one route that you can see here." : "The route that your hole spoils, if there is one, lies outside this picture.") : `You see ${marks} ${marks === 1 ? "mark" : "marks"} here for ${all} ${all === 1 ? "hole" : "holes"}${marks < all ? ". Some holes share a mark, or have it outside the picture, or lie beside all routes" : ""}.`}
         </p>
         {met.length > 0 && (
           <p>

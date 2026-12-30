@@ -67,7 +67,7 @@ $a=b+\omega^2\sigma(b)+\omega\sigma^2(b)$. Then $\sigma(a)=\sigma(b)+\omega^2\si
 
 This is [the sum that solved the cubic](/read/dev.fld.radical.cubic.six-and-two). There $b$ was a root. For any $n$, with a root of unity $\zeta$ of order $n$ and a symmetry $\sigma$ of order $n$, take
 
-$$b_k=b+\zeta^{-k}\sigma(b)+\zeta^{-2k}\sigma^2(b)+\cdots+\zeta^{-(n-1)k}\sigma^{n-1}(b) .$$
+$$\begin{aligned}b_k=b&+\zeta^{-k}\sigma(b)+\zeta^{-2k}\sigma^2(b)\\ &+\cdots+\zeta^{-(n-1)k}\sigma^{n-1}(b) .\end{aligned}$$
 
 In the same way one sees that $\sigma(b_k)=\zeta^kb_k$. So $b_1$ is what we are looking for. There is only one danger: it might be $0$.
 
@@ -130,7 +130,7 @@ Now put $\omega$ into the base and look for the root sign. It must exist now. Ta
 There is a symmetry $\sigma$ over $K=\mathbb Q(\omega)$ with $\sigma(\eta)=\omega\eta$. Calculate $x+\omega^2\sigma(x)+\omega\sigma^2(x)$.
 +++
 $\sigma(x)=\omega\eta+\omega^2\eta^{-1}$ and $\sigma^2(x)=\omega^2\eta+\omega\eta^{-1}$. So the sum is
-$$(1+\omega^3+\omega^3)\,\eta+(1+\omega^4+\omega^2)\,\eta^{-1}=3\eta .$$
+$$\begin{aligned}(1&+\omega^3+\omega^3)\,\eta\\ &+(1+\omega^4+\omega^2)\,\eta^{-1}=3\eta .\end{aligned}$$
 So $\eta$ generates the field $K(x)$, and $\eta^3=\omega$ lies in $K$.
 :::
 

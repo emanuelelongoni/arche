@@ -92,7 +92,7 @@ Let $g$ be any element of $G$. Show that there are $a\ne0$ and $b$ modulo $p$ wi
 $A$ is normal. What is $gcg^{-1}$?
 +++
 $gcg^{-1}$ lies in $A$ and is not the identity, so it is $c^a$ with $a\ne0$ modulo $p$. Then $gc^k=c^{ak}g$. Let $g(x_0)=x_b$. So
-$$g(x_k)=gc^k(x_0)=c^{ak}g(x_0)=c^{ak}(x_b)=x_{ak+b} .$$
+$$\begin{aligned}g(x_k)&=gc^k(x_0)=c^{ak}g(x_0)\\ &=c^{ak}(x_b)=x_{ak+b} .\end{aligned}$$
 :::
 
 This is Galois's result. We had to assume that the group is solvable. Conversely, if every element of $G$ has the form $k\mapsto ak+b$, only the identity fixes two numbers. And from this alone it follows that $G$ is solvable.
@@ -186,7 +186,7 @@ $(\alpha_1-s)(\alpha_2-s)\cdots(\alpha_5-s)=-f(s)$.
 +++
 $\alpha f'(\alpha)=5\alpha^5+p\alpha=-4p\alpha-5q$. The product of the five roots is $-q$. Let first $p\ne0$ and $s=-\frac{5q}{4p}$, so $-4p\alpha-5q=-4p(\alpha-s)$. The product of these five numbers is $(-4p)^5\cdot(-f(s))=(4p)^5f(s)$, and
 
-$$(4p)^5f(s)=-3125q^5+(4p)^5\left(-\tfrac{5q}4+q\right)=-3125q^5-256p^5q .$$
+$$\begin{aligned}(4p)^5f(s)&=-3125q^5\\ &\quad+(4p)^5\left(-\tfrac{5q}4+q\right)\\ &=-3125q^5-256p^5q .\end{aligned}$$
 
 So $-q\,D=-q\,(3125q^4+256p^5)$. If $q\ne0$, divide by $-q$. Both sides of the claim are polynomials in $p$ and $q$, and they agree whenever $pq\ne0$, so always.
 

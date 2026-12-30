@@ -17,7 +17,7 @@ with a calculator. It shows $3$, as far as it can see. And $3$ solves the equati
 
 This is no accident. For every equation $x^3+px+q=0$ with rational or real numbers $p$ and $q$ there is an old formula of this shape:
 
-$$x=\sqrt[3]{-\tfrac q2+\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}}+\sqrt[3]{-\tfrac q2-\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}} .$$
+$$\begin{aligned}x=\;&\sqrt[3]{-\tfrac q2+\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}}\\ &{}+\sqrt[3]{-\tfrac q2-\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}} .\end{aligned}$$
 
 For $p=-3$ and $q=-18$ it gives the first line. Nobody finds such a thing by trying.
 
@@ -29,7 +29,7 @@ The equation has three roots, and one looks for them all at once. Why might a *s
 
 Let $x_1,x_2,x_3$ be the three roots, in some order. We do not know them. What do we know about them? By multiplying out $(x-x_1)(x-x_2)(x-x_3)=x^3+px+q$ we get
 
-$$x_1+x_2+x_3=0,\quad x_1x_2+x_1x_3+x_2x_3=p,\quad x_1x_2x_3=-q .$$
+$$\begin{aligned}x_1+x_2+x_3&=0,\\ x_1x_2+x_1x_3+x_2x_3&=p,\\ x_1x_2x_3&=-q .\end{aligned}$$
 
 [Each expression that stays the same][^symmetric] when the roots change places can be calculated from $p$ and $q$. The single root $x_1$ is not of this kind. It becomes $x_2$ or $x_3$.
 
@@ -39,7 +39,7 @@ $$x_1+x_2+x_3=0,\quad x_1x_2+x_1x_3+x_2x_3=p,\quad x_1x_2x_3=-q .$$
 
 Let $\omega=\frac{-1+\sqrt{-3}}2$. This is a cube root of $1$, and $1+\omega+\omega^2=0$. Look at the two sums
 
-$$u=x_1+\omega x_2+\omega^2x_3,\qquad v=x_1+\omega^2x_2+\omega x_3 .$$
+$$\begin{aligned}u&=x_1+\omega x_2+\omega^2x_3,\\ v&=x_1+\omega^2x_2+\omega x_3 .\end{aligned}$$
 
 :::pause
 Suppose that somebody tells you $u$ and $v$. Find $x_1$. Then find $x_2$.
@@ -48,7 +48,7 @@ $u+v=2x_1+(\omega+\omega^2)(x_2+x_3)=2x_1-x_2-x_3=3x_1$, because $x_2+x_3=-x_1$.
 
 For $x_2$ its factor has to become $1$ in both sums. So multiply $u$ by $\omega^2$ and $v$ by $\omega$:
 
-$$\omega^2u+\omega v=(\omega^2+\omega)x_1+2x_2+(\omega^4+\omega^2)x_3=3x_2 .$$
+$$\begin{aligned}\omega^2u+\omega v&=(\omega^2+\omega)x_1+2x_2\\ &\quad+(\omega^4+\omega^2)x_3=3x_2 .\end{aligned}$$
 In the same way $\omega u+\omega^2v=3x_3$.
 :::
 
@@ -97,7 +97,7 @@ So $u^3$ and $v^3$ are the two roots of $y^2+27qy-27p^3=0$. A square root gives 
 Let $K$ be a field whose characteristic is not $3$ and which contains $\omega$ with $\omega^2+\omega+1=0$. Let $x^3+px+q$ with $p,q\in K$ have the roots $x_1,x_2,x_3$ in $K$ or in a larger field.
 
 (a) With $u$ and $v$ as above, $u^3$ and $v^3$ are the roots of $y^2+27qy-27p^3$, and
-$$x_1=\tfrac13(u+v),\quad x_2=\tfrac13(\omega^2u+\omega v),\quad x_3=\tfrac13(\omega u+\omega^2v) .$$
+$$\begin{aligned}x_1&=\tfrac13(u+v),\\ x_2&=\tfrac13(\omega^2u+\omega v),\\ x_3&=\tfrac13(\omega u+\omega^2v) .\end{aligned}$$
 
 (b) If $u'$ and $v'$ are *any* two numbers with $u'v'=-3p$ and $u'^3+v'^3=-27q$, the same three expressions with $u'$ and $v'$ give the three roots in some order.
 :::
@@ -143,7 +143,7 @@ $$\begin{aligned}u-v&=(\omega-\omega^2)(x_2-x_3),\\ u-\omega v&=(1-\omega)(x_1-x
 :::pause
 Multiply the three lines. You need $(1-\omega)(1-\omega^2)=3$ and $\omega-\omega^2=\sqrt{-3}$.
 +++
-$$u^3-v^3=3\sqrt{-3}\;(x_1-x_2)(x_1-x_3)(x_2-x_3) .$$
+$$\begin{aligned}&u^3-v^3=\\ &\;3\sqrt{-3}\,(x_1-x_2)(x_1-x_3)(x_2-x_3) .\end{aligned}$$
 :::
 
 So the square root in the formula is the product of the three differences, times a fixed number. Let us call this product $\delta$. [It only sees whether an order of the roots is even or odd](/read/dev.grp.renaming.values.three-values). First one learns this, then the rest. *The square root belongs to the exchange of two roots, and the cube root to the round of three.*

@@ -63,7 +63,7 @@ $x=\frac1{1-x}$ means $x^2-x+1=0$. The solutions are $-\omega$ and $-\omega^2$.
 Look at the quotient $\frac{x+\omega}{x+\omega^2}$. It is $0$ at one of the fixed numbers and infinite at the other one.
 +++
 Let $c=\frac{x+\omega}{x+\omega^2}$. Put $\frac1{1-x}$ for $x$ and multiply above and below by $1-x$:
-$$\sigma(c)=\frac{1+\omega-\omega x}{1+\omega^2-\omega^2x}=\frac{-\omega^2-\omega x}{-\omega-\omega^2x}=\frac{-\omega\,(x+\omega)}{-\omega^2(x+\omega^2)}=\omega^2c .$$
+$$\begin{aligned}\sigma(c)&=\frac{1+\omega-\omega x}{1+\omega^2-\omega^2x}=\frac{-\omega^2-\omega x}{-\omega-\omega^2x}\\ &=\frac{-\omega\,(x+\omega)}{-\omega^2(x+\omega^2)}=\omega^2c .\end{aligned}$$
 So $\sigma$ multiplies $c$ by $\omega^2$. Take $a=c^2$ or $a=\frac1c$, and $\sigma(a)=\omega a$.
 :::
 
@@ -149,7 +149,7 @@ Which $x$ satisfy $x=\frac{1+x}{1-x}$?
 (a) $\sigma^2(x)=\frac{1+\frac{1+x}{1-x}}{1-\frac{1+x}{1-x}}=\frac{2}{-2x}=-\frac1x$. So $\sigma^4(x)=x$, and $\sigma^2(x)\ne x$. So the order is $4$.
 
 (b) $x(1-x)=1+x$ gives $x^2=-1$, so $x=\pm i$. Let $c=\frac{x-i}{x+i}$. Then
-$$\sigma(c)=\frac{1+x-i(1-x)}{1+x+i(1-x)}=\frac{(1+i)x+(1-i)}{(1-i)x+(1+i)} .$$
+$$\begin{aligned}\sigma(c)&=\frac{1+x-i(1-x)}{1+x+i(1-x)}\\ &=\frac{(1+i)x+(1-i)}{(1-i)x+(1+i)} .\end{aligned}$$
 We have $\frac{1-i}{1+i}=-i$ and $\frac{1+i}{1-i}=i$. So above stands $(1+i)(x-i)$ and below $(1-i)(x+i)$, and $\sigma(c)=ic$. So $a=c$.
 
 (c) The group is cyclic with four elements and has exactly one subgroup with two elements, $\{1,\sigma^2\}$. To it belongs the only field strictly between. It has degree $2$ over $K$. The number $a^2$ is multiplied by $-1$ by $\sigma$, so $\sigma^2$ leaves it alone and $\sigma$ does not. So the field is $K(a^2)$ with $a^2=\left(\frac{x-i}{x+i}\right)^2$.

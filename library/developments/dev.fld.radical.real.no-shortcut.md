@@ -52,7 +52,7 @@ No. To find $2+i$ Bombelli needed the root $4$. The real part $2$ of $2+i$ is ha
 
 What would a way through real numbers be? A [tower](/read/dev.fld.radical.tower.out-and-back) in which all fields are real:
 
-$$K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m\subseteq\mathbb R,\qquad K_i=K_{i-1}(a_i),\quad a_i^{n_i}\in K_{i-1} .$$
+$$\begin{aligned}&K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m\subseteq\mathbb R,\\ &K_i=K_{i-1}(a_i),\quad a_i^{n_i}\in K_{i-1} .\end{aligned}$$
 
 We may assume that all $n_i$ are primes. For $\sqrt[6]c=\sqrt[3]{\sqrt c}$ is made in two steps, and so on.
 

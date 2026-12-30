@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 Look at three neighbours:
 
-$$x^5-5x+3,\qquad x^5-5x+12,\qquad x^5-5x+1 .$$
+$$x^5-5x+3,\;\; x^5-5x+12,\;\; x^5-5x+1 .$$
 
 The first is the product of $x^2+x-1$ and $x^3-x^2+2x-3$. So its roots can be written with square roots and cube roots.
 
@@ -29,7 +29,7 @@ What could it be that changes between $12$ and $1$? Sketch the curve $y=x^5-5x$ 
 
 [An equation is solvable by radicals exactly if its group is solvable](/read/dev.fld.radical.tower.out-and-back). That is, there is a chain of subgroups from the whole group down to the identity, each normal in the one before, with commutative quotients. The group of all $120$ permutations of five things has no such chain. In fact something stronger is true, and it can be said in one line:
 
-$$(1\,2\,3)=\sigma\tau\sigma^{-1}\tau^{-1}\quad\text{with }\sigma=(1\,2\,4),\ \tau=(1\,3\,5) .$$
+$$\begin{aligned}&(1\,2\,3)=\sigma\tau\sigma^{-1}\tau^{-1}\\ &\text{with }\sigma=(1\,2\,4),\ \tau=(1\,3\,5) .\end{aligned}$$
 
 (The factor on the right acts first.)
 

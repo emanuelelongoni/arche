@@ -11,11 +11,11 @@ const say = (z: C) => `${z[0].toFixed(1).replace("-", "−")}${Math.abs(z[1]) < 
 /** Three roots with the sum 0 that can be dragged, the six values of Lagrange's sum, and its cube. */
 export default function Six() {
   const svg = useRef<SVGSVGElement>(null);
-  const [two, put] = useState<C[]>([[1.6, 0.4], [-1.2, 1]]);
+  const [two, put] = useState<C[]>([[1.8, 0.4], [-0.4, 1.3]]);
   const [at, go] = useState(0);
   const x: C[] = [...two, [-two[0][0] - two[1][0], -two[0][1] - two[1][1]]];
   const values = ORDERS.map((o) => sum3(o.map((i) => x[i])));
-  const px = (z: C, k = 34) => [110 + k * z[0], 110 - k * z[1]];
+  const px = (z: C, k = 34) => [110 + k * z[0], 110 - k * z[1]].map((t) => Math.round(t * 100) / 100);
   const far = Math.max(1.5, ...values.map((v) => Math.hypot(...v)));
   const set = (i: number, z: C) => put(two.map((w, j) => (j === i ? ([Math.max(-2, Math.min(2, z[0])), Math.max(-2, Math.min(2, z[1]))] as C) : w)));
   const row = at < 3 ? [0, 1, 2] : [3, 4, 5];

@@ -27,7 +27,7 @@ Let somebody write a formula with a hundred root signs inside each other, throug
 
 Let $K$ be a field of characteristic $0$. A *tower* over $K$ is a chain of fields
 
-$$K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m,\qquad K_i=K_{i-1}(a_i),$$
+$$\begin{aligned}&K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m,\\ &K_i=K_{i-1}(a_i),\end{aligned}$$
 
 in which some power $a_i^{n_i}$ lies in $K_{i-1}$. So one adjoins one root sign after the other, and under a root sign everything may stand that one has already reached. We say that an equation over $K$ is *solvable by radicals* if some tower contains all its roots.
 

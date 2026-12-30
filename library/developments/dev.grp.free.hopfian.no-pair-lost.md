@@ -99,7 +99,7 @@ For each element $g \neq e$ of a free group there is a homomorphism to a finite 
 
 Groups with this property are called [*residually finite*][^resid].
 
-[^resid]: *Residually finite* groups are those in which each element other than $e$ can be told from $e$ in some finite image. The integers are another example: $n \ne 0$ is not $0$ in $\mathbb Z/m$ if $m > |n|$.
+[^resid]: *Residually finite* groups are those in which each element other than $e$ can be told from $e$ in some finite image. The integers are another example: $n \ne 0$ is not $0$ in $\mathbb Z/m$ if $m > |n|$. Not all groups are so. There is [an infinite group with no finite image but the trivial one](/read/dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle).
 
 So there is no relation $R$. Everything fits together.
 

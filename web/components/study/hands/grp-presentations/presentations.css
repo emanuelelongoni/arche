@@ -1,0 +1,97 @@
+.rules .line,
+.rules .thin,
+.rules .way {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rules .line {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.rules .way {
+  stroke-width: 3.4;
+  stroke: var(--canopy);
+}
+.rules .way--b {
+  stroke: var(--other);
+}
+.rules .dot {
+  fill: var(--canopy);
+}
+.rules .dot--b {
+  fill: var(--other);
+}
+.rules .dot--pale {
+  fill: var(--ink-5);
+}
+.rules .dot--open {
+  fill: var(--field);
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.rules .patch {
+  fill: var(--canopy);
+  fill-opacity: 0.16;
+}
+.rules .patch--b {
+  fill: var(--other);
+}
+.rules .tap {
+  cursor: pointer;
+}
+.strands {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin: 0.8rem 0;
+}
+.strands figure {
+  flex: 1 1 0;
+  max-width: 17rem;
+  margin: 0;
+  text-align: center;
+}
+.strands svg {
+  width: 100%;
+  height: auto;
+}
+.rows {
+  width: auto;
+  margin: 0.8rem auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.rows th,
+.rows td {
+  padding: 0.18rem 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid var(--ink-5);
+}
+.rows--wide th,
+.rows--wide td {
+  padding: 0.3rem 0.55rem;
+}
+.rows .new {
+  font-weight: 650;
+  color: var(--canopy);
+}
+.rows button {
+  font: inherit;
+  min-width: 2.2em;
+  min-height: 1.7em;
+  color: inherit;
+  background: none;
+  border: 1.5px dashed var(--other);
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+.rowsets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}

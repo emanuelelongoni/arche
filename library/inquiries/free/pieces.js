@@ -86,7 +86,7 @@ export const pieces = {
         text(svg, [74, y + 37], "mono", h || "no step");
       });
       says.textContent = X.machinesSay(...w, k);
-      l.textContent = w.map((h, i) => { const [a, b] = X.bar(h, k.l, k.m), s = (b - a) / p, f = (v) => (v !== 0 && Math.abs(v) < 0.001 ? v.toExponential(4).replace("-", "−") : +v.toFixed(6)); return `${i + 1}: times ${f(s)}, plus ${f(a)}`; }).join(". ") + ".";
+      l.textContent = w.map((h, i) => { const [a, b] = X.bar(h, k.l, k.m), s = (b - a) / p, f = (v) => (v !== 0 && Math.abs(v) < 0.001 ? v.toExponential(4).replace("-", "−") : +v.toFixed(6)); return `${i + 1}: times ${f(s)}, plus ${f(a)}`; }).join(". ") + ". (Rounded. The sentence above does not compare the rounded numbers.)";
     };
     const write = (t) => () => { if (w[on].length < 27) (w[on] += t), draw(); else says.textContent = "There is room for 27 steps."; };
     const pick = choice([[0, "Write history 1"], [1, "Write history 2"]], on, (v) => (on = v));
@@ -174,9 +174,9 @@ export const pieces = {
       W.forEach((p, i) => i % 2 === 0 && dot(svg, at(p), 5, "stop"));
       dot(svg, at([0, 1]), 10, "ring");
       says.textContent = X.roundsSays(m);
-      l.textContent = `The step is ${+m.toFixed(4)}. The ring is the beginning, (0, 1).`;
+      l.textContent = `The step is ${m === Math.SQRT2 - 1 ? "√2 − 1, about 0.4142" : +m.toFixed(4)}. The ring is the beginning, (0, 1).`;
     };
-    const s = slider("The step $m$", 0.1, 2.3, 0.001, m, (v) => ((m = v), draw())), to = (v) => () => ((m = v), (s.querySelector("input").value = v), draw());
+    const s = slider("The step $m$", 0.1, 2.3, 0.0005, m, (v) => ((m = v), draw())), to = (v) => () => ((m = v), (s.querySelector("input").value = v), draw());
     box.append(side(says, l, s, buttons([["A little less", () => to(Math.max(0.1, +(m - 0.0005).toFixed(4)))()], ["A little more", () => to(Math.min(2.3, +(m + 0.0005).toFixed(4)))()], ["1", to(1)], ["2", to(2)], ["√2 − 1", to(Math.SQRT2 - 1)]])));
     draw();
   },

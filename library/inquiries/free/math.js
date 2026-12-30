@@ -32,7 +32,7 @@ export const twice = (bricks) => {
   }
   return null;
 };
-/** The remnants that can ever stick out (Sardinas and Patterson). */
+/** The remnants that can stick out if the first two bricks are different and the shorter row always gets the next brick (Sardinas and Patterson). */
 export const remnants = (bricks) => {
   const out = new Set(), todo = [];
   const add = (r) => { if (r !== null && !out.has(r)) (out.add(r), todo.push(r)); };
@@ -125,7 +125,7 @@ export const shears = (m) => ({ a: [1, m, 0, 1], A: [1, -m, 0, 1], b: [1, 0, m, 
 export const matrix = (word, m) => [...word].reduce((M, s) => mul(M, shears(m)[s]), [1, 0, 0, 1]);
 /** Where one stands after each half round. */
 export const walk = (m, rounds, start = [0, 1]) => { const l = [start]; let p = start; for (let i = 0; i < rounds; i++) { const u = [p[0] + m * p[1], p[1]]; p = [u[0], u[1] - m * u[0]]; l.push(u, p); } return l; };
-/** How near the pair (0, 1) comes to its place in the first rounds: the first round that is best, and how far it is away. */
+/** The first round after which the pair (0, 1) is less than 0.02 away from its place, and how far it is away then. Null if there is none. */
 export const nearest = (m, most = 40) => {
   const l = walk(m, most).filter((_, i) => i && i % 2 === 0), far = l.map(([x, y]) => Math.hypot(x, y - 1));
   const k = far.findIndex((d) => d < 0.02);
@@ -134,8 +134,8 @@ export const nearest = (m, most = 40) => {
 export const roundsSays = (m) => {
   if (m >= 2) return "The points run away and do not come back.";
   const n = nearest(m);
-  if (!n) return "The points stay on an ellipse. In the first 40 rounds none comes back to the beginning.";
-  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001" : n.far.toFixed(4)} away.`;
+  if (!n) return "The points stay on an ellipse. After none of the first 40 rounds is the point closer than 0.02 to the beginning.";
+  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001" : n.far.toFixed(4)} away.`;
 };
 // ---- what the other pieces say
 export const lists = [["a", "aaba", "baab"], ["ab", "abb"], ["aba", "bab", "abab"], ["a", "ab", "bb"]];

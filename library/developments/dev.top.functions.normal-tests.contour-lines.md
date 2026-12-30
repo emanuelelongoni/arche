@@ -45,7 +45,7 @@ Now take the distance away. There are only open sets. What is left of the formul
 
 ## Lines that never touch
 
-Every contour line has two sides. Let $U(r)$ be the set of all points on the side of the sea of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. All of $A$ lies in $U(0)$, and $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$.
+Every contour line has two sides. Let $U(r)$ be the set of all points on the side of the sea of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. Now the line $0$ does not run along the shore itself. Draw it a little way up from the sea, below all the other lines, so that all of $A$ lies in the open set $U(0)$. And $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$.
 
 And the height of a point $x$ can be read off from these sets. It is the greatest lower bound of all $r$ with $x \in U(r)$. If there is no such $r$, it is $1$.
 
@@ -58,7 +58,7 @@ And the height of a point $x$ can be read off from these sets. It is the greates
 "If the open sets $U(r)$ are nested, the height is continuous."
 :::
 
-What went wrong? The lines lie on top of each other, or, said with open sets, a point can touch $U(r)$ without belonging to the next set $U(s)$. We must ask for more: *neighbouring lines never touch.* The set $U(r)$ together with all the points that it touches, its closure $\overline{U(r)}$, must lie in $U(s)$ if $r < s$.
+What went wrong? The lines lie on top of each other, or, said with open sets, a point can touch $U(r)$ without belonging to the next set $U(s)$. We must ask for more: *neighbouring lines never touch.* The set $U(r)$ together with all the points that it touches, its closure $\overline{U(r)}$, must lie in $U(s)$ if $r < s$. Such a family of open sets is called a *scale*.
 
 :::pause
 In the tool, let each new line lie very near to the left end of its gap, but not at the end. Is there a cliff?
@@ -122,7 +122,7 @@ No. The theorem says nothing about the other points. All of $U(0)$ gets the heig
 
 *Compact Hausdorff spaces* are normal. There [a point can be separated from a compact set, and then a compact set from another one](/read/dev.top.separation.compact.enough-opens), by a choice of finitely many open sets. In such a space there may be no distance at all. But there are always continuous functions.
 
-*And a space without functions.* On the positive whole numbers there is a choice of open sets such that [the space is in one piece, and any two points have disjoint open sets around them](/read/dev.top.connected.golomb.what-colour-has-thirty). Let $f$ be a continuous real function on it. Its values form one piece too, so with two values it takes all values between them. But these are too many: the points can be put in a list, and an interval cannot. *So every continuous function is constant.* Between two points of this space one can find a first set of a scale, but nobody will ever finish the scale.
+*And a space without functions.* On the positive whole numbers there is a choice of open sets such that [the space is in one piece, and any two points have disjoint open sets around them](/read/dev.top.connected.golomb.what-colour-has-thirty). Let $f$ be a continuous real function on it. Its values form one piece too, so with two values it takes all values between them. But these are too many: the points can be put in a list, and an interval cannot. *So every continuous function is constant.* Single points are closed sets here, and no continuous function is $0$ at one point and $1$ at another one. So the space is not normal. Between two of its points one can find a first set of a scale, but nobody will ever finish the scale.
 
 :::recall guess
 Did you ask that the lines do not cross? This is not enough. They must not touch either: the closure of each set lies inside the next larger one. Then the height has no cliff.

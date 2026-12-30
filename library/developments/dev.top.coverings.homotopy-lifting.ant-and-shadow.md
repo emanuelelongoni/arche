@@ -36,7 +36,7 @@ Let $p$ be a continuous map from $E$ to $X$. An open set $U$ in $X$ is *evenly c
 A *lift* of a continuous map $f$ from $Y$ to $X$ is a continuous map $\tilde f$ from $Y$ to $E$ with $p \circ \tilde f = f$. The points over $x$ are the *fibre* over $x$.
 :::
 
-For the wire without ends, $p(t) = e(t)$ for all real $t$, each arc that is not the whole ring [is evenly covered][^endless]. Over it lie infinitely many copies, one in each storey.
+For the wire without ends, $p(t) = e(t)$ for all real $t$, each open arc that is not the whole ring [is evenly covered][^endless]. Over it lie infinitely many copies, one in each storey.
 
 [^endless]: ![endless]
   Over a short arc lie separate copies of it. Above a path in the ring there is one path from each copy of its beginning.
@@ -44,6 +44,8 @@ For the wire without ends, $p(t) = e(t)$ for all real $t$, each arc that is not 
 :::atom top.coverings.false-local-homeomorphism | Is it true?
 "If a continuous map onto $X$ looks near each point of $E$ like a homeomorphism onto an open set, it is a covering."
 :::
+
+A map that looks like this near each point is called a *local homeomorphism*.
 
 ::drills evenly-covered
 
@@ -58,9 +60,9 @@ Let $p$ from $E$ to $X$ be a covering and $Y$ connected. If two lifts $g$ and $h
 :::
 
 :::pause
-Count the points over each point of $X$, and use the same colours. What do you get if $X$ is connected?
+Now count the points over each point of $X$. Choose a point $x$, and paint a point of $X$ green if as many points lie over it as over $x$, and red if not. What do you get if $X$ is connected?
 +++
-Over an evenly covered set there is one point in each sheet over every place. So the number of points does not change near any place. Paint a point green if as many points lie over it as over a chosen point $x$. Again there is no border. *So over every point of $X$ there are equally many points.*
+Over an evenly covered set there is one point in each sheet over every place. So the number of points does not change near any place. Again there is no border. *So over every point of $X$ there are equally many points.*
 :::
 
 :::atom top.coverings.sheets | The number of sheets
@@ -73,7 +75,7 @@ So counting alone shows that the wire with two rounds is not a covering.
 
 Let $p$ be a covering, and let a path run below, beginning under the ant. The time from $0$ to $1$ can be cut into finitely many pieces such that during each piece the shadow stays in one evenly covered set. This is [the same argument with small steps](/read/dev.top.loops.degree-homotopy.four-bearings) as for the angle. *One step now means one sheet.* During each piece the ant stays in the sheet in which it is, and there it knows exactly where to go.
 
-If the path is deformed, cut the square of the deformation into small squares, and go from square to square.
+If the path is deformed, cut the square of the deformation into small squares, each of which goes into one evenly covered set. Go through them row by row, from left to right. The first square is lifted into the sheet of the given point above its corner. Where a new square meets those that are done, along one side or two sides with a common corner, the lift is known already. This part is in one piece, so it lies in one sheet, and the new square is lifted into the same sheet. *That is why the pieces fit.*
 
 :::atom top.coverings.homotopy-lifting | Paths and deformations can be lifted
 Let $p$ from $E$ to $X$ be a covering.
@@ -84,6 +86,8 @@ Let $p$ from $E$ to $X$ be a covering.
 
 (c) More generally let $F$ be a continuous map from $Y \times [0, 1]$ to $X$, for any space $Y$. A lift that is given at the time $0$ extends in exactly one way to a lift of $F$.
 :::
+
+Part (c) is called the *homotopy lifting property*. For its proof take a point $y$ of $Y$, and cut the time into finitely many pieces such that during each of them $F$ sends a small open set around $y$ into one evenly covered set. Now $Y$ need not be in one piece. Instead, before each piece of time make the open set around $y$ smaller, until the lift that is known so far lies in one sheet at this moment. This happens only finitely many times. Over each single point $y$ the lift is the lift of a path, and there is only one. So where two pieces of $Y$ overlap, the lifts agree.
 
 :::pause
 Why does the lift of the deformation in (b) not move the end?

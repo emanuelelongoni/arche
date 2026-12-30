@@ -557,7 +557,7 @@ $E_1$ cuts the floor in the line $A_2A_3$ and the horizontal plane of the platfo
 
 In the usual position $TB_1$ is perpendicular to the edge $A_2A_3$. So the platform is loose exactly after *a quarter of a turn* from the usual position, to the left or to the right. The height and the size do not matter.
 
-The sense was important. If $B_1, B_2, B_3$ follow each other in the opposite sense, the three lines always have a common point, and the platform is loose in every position. (A calculation shows this. We leave it out.)
+The sense was important. If $B_1, B_2, B_3$ follow each other in the opposite sense, the three lines always have a common point, and the platform is loose in every position. Here is why. Let $u_1,u_2,u_3$ be the unit vectors from the centre of the base to $A_1,A_2,A_3$, seen from above, at the angles $\alpha_1,\alpha_2,\alpha_3$. The line number $i$ runs through $B_i$ perpendicular to $u_i$. Seen from $T$, it consists of the $x$ with $x\cdot u_i=B_i\cdot u_i$. In the opposite sense $B_i$ stands at an angle $\theta-\alpha_i$, with one $\theta$ for all three, and at the same distance $r$ from $T$. So $B_i\cdot u_i=r\cos(\theta-2\alpha_i)$. The angles $2\alpha_i$ differ by thirds of a turn as the $\alpha_i$ do, so these three numbers have the sum $0$. The three $u_i$ have the sum $0$ too. So a point on two of the lines lies on the third.
 :::
 
 Turn the piece to $90$ degrees and look at it once more. The arrows show how the platform can begin to move: it turns and rises or sinks at the same time. Three rods have become long and three short, as after any smaller turn. No rod looks wrong. Only the three planes give a warning. And since the height does not matter, no engineer can escape by building the platform higher.

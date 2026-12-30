@@ -1,0 +1,139 @@
+owner: ring.comm.integral
+piles:
+- name: equations
+  title: Make an equation
+  show: 2
+  note: '*Write $b\,c_i$ as combinations of the list, and take the determinant.*'
+  items:
+  - id: ring.comm.integral/characteristic-equation
+    marks:
+      purpose: equation-from-a-list
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: polynomials
+      load: 2
+      belief: The equation has to be guessed.
+    form: numbers
+    question: Let $s^2=x$ and $b=3+2s$. Then $b^2+a_1b+a_2=0$ with $a_1,a_2\in K[x]$. Give their values at $x=1$, for $K=\mathbb
+      Q$.
+    rows:
+    - $a_1$
+    - $a_2$
+    answer:
+    - -6
+    - 5
+    explanation: $b\cdot1=3+2s$ and $b\cdot s=2x+3s$. The determinant is $(X-3)^2-4x$. So $a_1=-6$ and $a_2=9-4x$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.integral/clear-denominator
+    marks:
+      purpose: multiply-by-first-coefficient
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: algebraic numbers
+      load: 2
+      belief: One has to multiply by the last coefficient.
+    form: numbers
+    question: What is the smallest positive integer $m$ such that $m\,b$ is integral over $\mathbb Z$?
+    rows:
+    - $b=\frac{\sqrt3}2$
+    - $b=\frac27$
+    - $b=\frac{\sqrt8}2$
+    answer:
+    - 2
+    - 7
+    - 1
+    explanation: '$\frac{\sqrt3}2$: $4b^2=3$, and $2b=\sqrt3$. $\frac27$: $7$. For $b=\frac{\sqrt8}2=\sqrt2$ nothing is needed.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.integral/which-list-will-do
+    marks:
+      purpose: what-the-list-must-do
+      capability: explain
+      about:
+      - ring.comm.integral
+      needs: []
+      world: fractions
+      load: 3
+      belief: Any finite list that contains b will do.
+    form: choice
+    question: The list $1,\frac12$ spans the group $C=\frac12\mathbb Z$, and $\frac12\in C$. Why does it not follow that $\frac12$
+      is integral over $\mathbb Z$?
+    options:
+    - The list does not contain $1$.
+    - $C$ is not closed under multiplication by $\frac12$.
+    - The list is too short.
+    notes:
+    - It does.
+    - ''
+    - No finite list will do, but the length is not the reason.
+    answer: 1
+    explanation: $\frac12\cdot\frac12=\frac14$ is not in $C$. So the products with $b$ are no combinations of the list.
+    lean:
+      scope: To be written.
+      status: open
+- name: smallest
+  title: The smallest equation
+  show: 2
+  note: '*Is the ring integrally closed? Then one polynomial decides.*'
+  items:
+  - id: ring.comm.integral/test-by-minimal
+    marks:
+      purpose: test-with-minimal-polynomial
+      capability: apply
+      about:
+      - ring.comm.integral
+      - ring.comm.ufd-closed
+      needs: []
+      world: algebraic numbers
+      load: 2
+      belief: An irreducible polynomial that is not monic says nothing.
+    form: choice
+    many: true
+    question: Which numbers are integral over $\mathbb Z$? The irreducible monic polynomial over $\mathbb Q$ is given.
+    options:
+    - $X^2-3X+1$
+    - $X^2-\frac13$
+    - $X^3+X-5$
+    - $X^2+\frac12X+1$
+    notes:
+    - ''
+    - The last coefficient is no integer.
+    - ''
+    - The middle coefficient is no integer.
+    answer:
+    - 0
+    - 2
+    explanation: $\mathbb Z$ is integrally closed. So all coefficients must be integers.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.integral/fault-not-closed
+    marks:
+      purpose: integrally-closed-is-needed
+      capability: explain
+      about:
+      - ring.comm.integral
+      - ring.comm.false-closed
+      needs: []
+      world: polynomials
+      load: 3
+      belief: The test works over every ring without zero divisors.
+    form: fault
+    question: Let $A=K[s^2,s^3]$. Which is the first line that is wrong?
+    lines:
+    - $s=\frac{s^3}{s^2}$ is a fraction of elements of $A$.
+    - Its irreducible polynomial over the field of fractions is $X-s$.
+    - $s$ does not lie in $A$.
+    - So $s$ is not integral over $A$.
+    answer: 3
+    explanation: $s$ is a root of $X^2-s^2$, and $s^2\in A$. The test needs a ring that is integrally closed.
+    lean:
+      scope: To be written.
+      status: open

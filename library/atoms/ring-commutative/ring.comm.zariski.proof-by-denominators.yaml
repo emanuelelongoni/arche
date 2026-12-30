@@ -1,0 +1,61 @@
+id: ring.comm.zariski.proof-by-denominators
+kind: proof
+cluster: ring-commutative
+status: draft
+title: One denominator for all
+gist: A transcendental generator would leave only finitely many irreducible polynomials.
+body: '*The idea*
+
+
+  Finitely many elements have one common denominator. But a ring of polynomials has irreducible elements that do
+  not divide it.
+
+
+  *The argument*
+
+
+  Let $L=K[b_1,\ldots,b_n]$ be a field. Use induction on $n$. For $n=0$ nothing is to be shown.
+
+
+  *Step 1.* Let $K_1=K(b_1)\subseteq L$. Then $L=K_1[b_2,\ldots,b_n]$ has finite dimension over $K_1$ by induction.
+  If $b_1$ is algebraic over $K$, then $K_1$ has finite dimension over $K$, and so has $L$.
+
+
+  *Step 2.* Suppose that $t=b_1$ is not algebraic. Each of $b_2,\ldots,b_n$ is algebraic over $K(t)$, so it is a
+  root of a polynomial with coefficients in $K[t]$ and a first coefficient other than $0$. Let $p$ be the product
+  of these first coefficients. Then $b_2,\ldots,b_n$ are integral over $A=K[t,\frac1p]$, and by [[ring.comm.integral-closure]]
+  so is $L=A[b_2,\ldots,b_n]$. By part (a) of [[ring.comm.going-up]] $A$ is a field.
+
+
+  *Step 3.* $A$ is not a field. The polynomial $q=1+tp$ is not constant. If $q$ had an inverse in $A$, there would
+  be $h\in K[t]$ and $k\ge0$ with $hq=p^k$. Since $q\equiv1$ modulo $p$, the polynomials $q$ and $p$ have no common
+  irreducible factor, so $q$ would be constant, a contradiction. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+proves: ring.comm.zariski
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Pass from the generators to the whole field.
+- atom: ring.comm.going-up
+  capability: apply
+  reason: Pass from a field to the ring below it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K_1=K(b_1)\subseteq L$.
+  title: Induction
+- id: s2
+  output: Suppose that $t=b_1$ is not algebraic.
+  title: A common denominator
+  after:
+  - s1
+- id: s3
+  output: $A$ is not a field.
+  title: A polynomial that has no inverse

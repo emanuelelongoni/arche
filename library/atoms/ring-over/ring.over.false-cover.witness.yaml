@@ -1,0 +1,35 @@
+id: ring.over.false-cover.witness
+kind: witness
+cluster: ring-over
+status: draft
+title: A hyperbola and one more point
+gist: The missing point of the hyperbola can be put back by hand, and the equation still does not become monic.
+body: 'Let $B=K[x,y]/(x(xy-1),\,y(xy-1))$. By [[ring.comm.weak-nullstellensatz]] its maximal ideals are the common
+  zeros of the two polynomials in $K^2$. These are the points of the hyperbola $xy=1$ and the point $(0,0)$. So
+  above every $x\in K$ there is exactly one point. In particular a polynomial $p(x)$ that is $0$ in $B$ is $0$ at
+  every element of the infinite field $K$, so $K[x]\subseteq B$.
+
+
+  Suppose that the class of $y$ satisfied a monic equation over $K[x]$. The map $B\to K(x)$ with $x\mapsto x$, $y\mapsto\frac1x$
+  respects it, since $x\cdot\frac1x-1=0$. So $\frac1x$ would be integral over $K[x]$. This ring has unique factorisation,
+  so $\frac1x\in K[x]$ by [[ring.comm.ufd-closed]], which is wrong.
+
+
+  *What is true*
+
+
+  If $B$ is integral over $A$, no point is missed [[ring.over.point-above]]. The converse needs more than points.
+  Over $\mathbb C$ one has to ask whether the points above a bounded set stay bounded, and here they do not: near
+  $x=0$ the values $y=\frac1x$ become as large as one likes [[ring.over.bounded]].'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+refutes: ring.over.false-cover
+requires:
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Find the maximal ideals.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Show that 1/x is not integral.

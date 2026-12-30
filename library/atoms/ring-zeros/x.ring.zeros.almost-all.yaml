@@ -1,0 +1,34 @@
+id: x.ring.zeros.almost-all
+kind: problem
+cluster: ring-zeros
+status: draft
+title: For which primes?
+gist: Integer equations, complex solutions, and the primes at which something else happens.
+body: 'For each system say whether it has a complex solution, and for which primes $p$ it has a solution in some
+  field of characteristic $p$.
+
+
+  (a) $6x=1$.
+
+
+  (b) $x^2=2$, $x^3=3$.
+
+
+  (c) $x+y=1$, $xy=1$, $x^3=1$.
+
+
+  (d) $x^2+y^2=0$, $xy=1$.'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: ring.zeros.finite-fields
+  capability: read
+  reason: Know the relation between complex solutions and finite fields.
+exercises:
+- atom: ring.zeros.finite-fields
+  capability: apply
+cue: named
+difficulty:
+- length

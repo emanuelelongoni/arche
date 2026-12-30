@@ -1,0 +1,28 @@
+id: x.ring.zeros.sphere
+kind: problem
+cluster: ring-zeros
+status: draft
+title: The complex sphere
+gist: The real sphere is bounded, and the complex one is full of lines.
+body: 'Let $S$ be the set of all $(x,y,z)\in\mathbb C^3$ with $x^2+y^2+z^2=1$.
+
+
+  (a) Show that $x$ and $y$ are algebraically independent on $S$, that is, no polynomial in two variables other
+  than $0$ vanishes at all $(x,y)$ with $(x,y,z)\in S$. Show that $z$ is integral over $\mathbb C[x,y]$.
+
+
+  (b) Find a line in $\mathbb C^3$ that lies in $S$ and runs through $(1,0,0)$. How many are there?'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: ring.zeros.unbounded
+  capability: read
+  reason: Know that infinite solution sets are unbounded.
+exercises:
+- atom: ring.comm.normalisation
+  capability: apply
+cue: named
+difficulty:
+- length

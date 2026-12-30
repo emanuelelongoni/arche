@@ -120,7 +120,7 @@ if reading("dev.grp.renaming.three-cycle.hundred-cards"):
         polygon(f, ["_a_", "_b_", "_c_"], 76, 66, 36, bend=-12)
         f.dot(186, 42, "b"); f.dot(186, 90, "b")
         f.arrow(186, 42, 186, 90, 12); f.arrow(186, 90, 186, 42, 12)
-        f.text(186, 28, "_d_"); f.text(186, 112, "_e_")
+        f.text(186, 28, "_p_"); f.text(186, 112, "_q_")
 
     with Fig("pairings", 78) as f:
         for j, pairs in enumerate((((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))):

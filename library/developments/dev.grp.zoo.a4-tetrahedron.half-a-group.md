@@ -92,7 +92,7 @@ With *four* elements: the number of times one must repeat an element until $e$ c
 $A_4$ has exactly ten subgroups: one with one element, three with two, four with three, one with four, none with six, and $A_4$ itself.
 :::
 
-There is a picture for [every one of them][^inside]. Mark an axis with an arrow, and look at the turns that keep the arrow. If the axis goes through a corner, there are three. If it goes through the middles of two edges, there are two. The group $V$ consists of the turns that keep all three axes through the middles of edges, if one draws them without arrows. And if one marks two axes with arrows, only the identity is left.
+There is a picture for [every one of them][^inside]. Without any mark all twelve turns are allowed. Now mark an axis with an arrow, and look at the turns that keep the arrow. If the axis goes through a corner, there are three. If it goes through the middles of two edges, there are two. The group $V$ consists of the turns that keep all three axes through the middles of edges, if one draws them without arrows. And if one marks two axes with arrows, only the identity is left.
 
 [^inside]: ![inside]
   The ten subgroups. A line goes up from a subgroup to the next larger ones that contain it.

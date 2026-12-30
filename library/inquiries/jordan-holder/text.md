@@ -332,6 +332,16 @@ Now let $F$ be any rule with the property. With $N = G$ it follows that $F(G) = 
 
 For the coins every such rule came from one list of numbers. Here it comes from one number for each simple group. *Whatever adds up like this sees only the pieces.*
 
+:::try more
+Can a part have more pieces than the whole? (a) Show that a normal subgroup $N$ of a finite group $G$ never has more pieces than $G$. (b) Find a finite group and a subgroup that has more pieces than the whole group.
++++ A hint
+(a) We have a rule that adds up. (b) Look for a large group with very few pieces.
++++ Ours
+(a) The number of pieces is a rule $F$ with $F(G) = F(N) + F(G/N)$, and $F(G/N)$ is not negative.
+
+(b) The even rearrangements of five things are a single piece with $60$ elements. The rearrangements among them that leave the fifth thing alone form a subgroup with $12$ elements. Three pairs of exchanges, such as $1$ with $2$ and at the same time $3$ with $4$, form together with the rearrangement that changes nothing a subgroup $V$. It is normal, because under other names a double exchange is again a double exchange. So the pieces have $3$, $2$ and $2$ elements. *One piece contains three.* The word "piece" is right for what is taken off, but it does not mean something small.
+:::
+
 :::read R:dev.grp.series.length-additive.pieces-of-the-cube | How does one find the pieces, and what do they count?
 There the pieces of Rubik's cube are found, twenty-one of them, without going down step by step.
 :::
@@ -522,16 +532,6 @@ Take the numbers from $00$ to $99$. There are two ways to add them. One can add 
 
 $$\begin{aligned} \text{with carry:} \quad & 27 + 35 = 62 , \\ \text{without:} \quad & 27 + 35 = 52 . \end{aligned}$$
 
-:::try more
-Can a part have more pieces than the whole? (a) Show that a normal subgroup $N$ of a finite group $G$ never has more pieces than $G$. (b) Find a finite group and a subgroup that has more pieces than the whole group.
-+++ A hint
-(a) We have a rule that adds up. (b) Look for a large group with very few pieces.
-+++ Ours
-(a) The number of pieces is a rule $F$ with $F(G) = F(N) + F(G/N)$, and $F(G/N)$ is not negative.
-
-(b) The even rearrangements of five things are a single piece with $60$ elements. The rearrangements among them that leave the fifth thing alone form a subgroup with $12$ elements. Three pairs of exchanges, such as $1$ with $2$ and at the same time $3$ with $4$, form together with $1$ a normal subgroup $V$ of it. So the pieces have $3$, $2$ and $2$ elements. *One piece contains three.* The word "piece" is right for what is taken off, but it does not mean something small.
-:::
-
 :::try carry
 Show that both are groups with a hundred elements, and that in both one can go down to $1$ with the same pieces. Are the two groups the same but for the names?
 +++ A hint
@@ -560,13 +560,6 @@ For the usual carry both sides are the number of tens in $a + b + d$.
 
 There it is again, a condition for *three* things, and then the way does not matter for any number of them.
 
-Let us take fewer digits. A number has two digits from $0$ to $2$, and all is counted modulo $3$. In the table stands what must be added to the tens.
-
-:::piece glue
-:::
-
-*Which tables fit?* The usual carry does, and the table of zeros. There are others.
-
 :::try forgetful
 Somebody always forgets the carry in $5 + 5$, and otherwise calculates as usual. Which sum of three numbers shows the mistake?
 +++ A hint
@@ -574,6 +567,13 @@ Let the first two numbers be $5$ and $5$. Then you can change the brackets.
 +++ Ours
 $(5 + 5) + 1$ becomes $00 + 01 = 01$. But $5 + (5 + 1) = 5 + 6 = 11$. So $c(5,5) = 0$ and all other carries as usual do not fit together. The same happens at every place $(a, b)$. Choose a digit $d$ that is neither $0$ nor $b$. Then $c(a, b)$ occurs only once in the condition for $a$, $b$, $d$, so it cannot be changed alone.
 :::
+
+Let us take fewer digits. A number has two digits from $0$ to $2$, and all is counted modulo $3$. In the table stands what must be added to the tens.
+
+:::piece glue
+:::
+
+*Which tables fit?* The usual carry does, and the table of zeros. There are others.
 
 :::try everyglue
 Let $c$ be any table that satisfies the condition. Show that with it the numbers from $00$ to $99$ really form a group.
@@ -599,7 +599,7 @@ $$s = c(0, 0) + c(1, 1) + c(2, 1)$$
 is $0$ modulo $3$. Otherwise one has reached another number with the units digit $0$. These numbers form a group with three elements, so one needs three times three steps.
 :::
 
-If one changes the names, $s$ changes by $t(0) + (2t(1) - t(2)) + (t(2) + t(1) - t(0)) = 3t(1)$, and this is $0$. So $s$ belongs to the glue and not to the names. If $s$ is $0$, the group has no element that needs nine steps. If $s$ is $1$ or $2$, the group is the clock with nine hours.
+If one changes the names, $s$ changes by $t(0) + (2t(1) - t(2)) + (t(2) + t(1) - t(0)) = 3t(1)$, and this is $0$. So $s$ belongs to the glue and not to the names. Let $s$ be $0$. If one changes the tens digit of a number by $x$, three times the number changes by $3x$ in the tens, and this is $0$. So every number with the units digit $1$ comes back after three steps, as $01$ does. The same is true for the units digit $2$, since such a number differs from $01 + 01$ only in the tens, and for $0$. So no element needs nine steps. If $s$ is $1$ or $2$, the group is the clock with nine hours.
 
 But these are not yet all the groups with two given pieces. In the group of the six motions of a triangle the three turns lie below, and above stands a piece with two elements. A reflection does not only carry something over. It turns each of the turns round, for $ada^{-1} = d^{-1}$ if $a$ is a reflection and $d$ a turn. So the glue has to say two things: what is carried over, *and how the upper piece moves the lower one*.
 

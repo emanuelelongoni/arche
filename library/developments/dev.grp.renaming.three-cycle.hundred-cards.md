@@ -165,7 +165,7 @@ Every use of the number $5$ should worry us. Would four points not be enough? Go
 :::pause
 Which is the first step that asks for a point that is not there?
 +++
-The first commutator is still there: $w \ne e$ needs only four points. And $w$ is again a double exchange. To make a circle of three of it, we took a fifth point $f$ into the renaming. This is the step that fails. The onlookers $d$ and $e$ are missing too, but we do not even come so far.
+The first commutator is still there: $w \ne e$ needs only four points. And $w$ is again a double exchange. To make a circle of three of it, we took a fifth point $f$ into the renaming. This is the step that fails. The two onlookers are missing too, but we do not even come so far.
 :::
 
 It is not only the proof that fails. Among four points there are three double exchanges, [one for each way to divide the points into two pairs][^pairings]. A renaming carries each of them to one of them. And the product of two different ones is the third. So whoever begins with $(1\,2)(3\,4)$ and has only four points never gets anything but these three and $e$.

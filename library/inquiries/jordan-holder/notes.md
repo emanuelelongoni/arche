@@ -31,7 +31,7 @@ The seven readings of this inquiry hold the theorem with the table of intersecti
 
 ## On trust
 
-In the main line three facts of the library are used by link: that the even rearrangements of five and of a hundred things form simple groups, that a commutative simple group has prime order, and the count of the groups with $1024$ elements. "Still open" reports without proof.
+In the main line these facts of the library are used by link: the theorem on homomorphisms, the third isomorphism theorem, that subgroups of a cyclic group are cyclic, that the even rearrangements of five and of a hundred things form simple groups, that a commutative simple group has prime order, and the count of the groups with $1024$ elements. "Still open" reports without proof.
 
 ## Checked, and not
 

@@ -36,7 +36,7 @@ For if all go two rooms back, then $a$ is done, and then all go two rooms forwar
 
 Now look at the signs. Whatever the sign of $s$ may be, it occurs in $s a s^{-1}$ once forward and once back. So $b$ has the same sign as $a$. Then $ba$ has the same sign as $aa$. But $aa = e$, since exchanging twice changes nothing. So $ba$ has the sign $(\pm 1)^2 = 1$. But $ba$ is a single exchange, and this should have the sign $-1$.
 
-So there is no such rule, however complicated. We have hardly used that there are only two signs. It is enough that the values commute, for then $b$ has the same value as $a$, and $ba$ the same as $aa = e$. So a single exchange always has the value $1$. And whoever moves only finitely many points can be written as a product of exchanges.
+So there is no such rule, however complicated. We have hardly used that there are only two signs. It is enough that the values commute, for then $b$ has the same value as $a$, and $ba$ the same as $aa = e$. So the exchange $(0\,1)$ has the value $1$, and the same works for any two points in place of $0$ and $1$. And every permutation that moves only finitely many points is a product of exchanges.
 
 :::atom grp.renaming.no-sign | No sign on an infinite set
 Let $X$ be an infinite set, and let $\varphi$ be a homomorphism from the group $\operatorname{Sym}(X)$ of all permutations of $X$ to a commutative group. Then $\varphi(\sigma) = 1$ for every $\sigma$ that moves only finitely many points.

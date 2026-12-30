@@ -125,7 +125,7 @@ So we have a group of motions that is a copy of the quaternion group. It is not 
 :::pause
 And in four dimensions? Let $P$ be the figure of the eight points $\pm e_1, \dots, \pm e_4$. Add a second set of eight points, farther away from the origin, so that only the eight motions are left.
 +++
-Let $M$ be the group of the $384$ motions of $P$. Each of them except the identity leaves alone only a subspace that is not the whole space. Finitely many such subspaces do not fill the space, so there is a point $x$ that no motion in $M$ except the identity leaves alone, and we can choose it farther away than the points of $P$. Add the eight points $gx$, where $g$ runs through the quaternion group.
+Let $M$ be the group of the $384$ motions of $P$. Each of them except the identity leaves alone only a subspace that is not the whole space. Finitely many such subspaces do not fill the space, so there is a point $x$ that no motion in $M$ except the identity leaves alone, and we can choose it farther away than the points of $P$. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
 
 Now let $f$ be a motion of the new figure. It keeps the centre of gravity, which is the origin, so it keeps the distances from it. So it carries $P$ to $P$ and lies in $M$. And it carries $x$ to some $gx$. Then $g^{-1}f$ lies in $M$ and leaves $x$ alone, so it is the identity, and $f = g$. *So there is a figure with sixteen points that has only these eight motions.*
 :::

@@ -14,8 +14,10 @@ piles:
     answer: [4, 6]
     explanation: 'Over the road to $3$ the path becomes $1, 2, 3, 8, 7, 6, 5, 4$. Over the road to $5$ it becomes $1, 2, 3, 4, 5, 8, 7, 6$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Doors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Doors.newEnd
+      scope: "In the stated room the available pivots are 3 and 5, and the two reversed suffixes end at 4 and 6 respectively."
 - name: pairs
   title: What pairs forbid
   show: 2
@@ -57,8 +59,10 @@ piles:
     answer: [39]
     explanation: 'Nine doors stay as they are, and each of the three others becomes $10$ doors. This gives $9 + 30 = 39$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Doors.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Doors.twelveDoors
+      scope: "With no stays at k, any list of 12 doors with exactly three passages over the specified roads has nine unchanged doors and expanded total 39."
   - id: dev.comb.corridors.long.the-second-round/how-many-levels
     marks: {purpose: exponential-against-linear, capability: apply, about: [comb.corridors.long], needs: [], world: graphs, load: 2, belief: A long walk needs a large net.}
     form: numbers
@@ -67,5 +71,7 @@ piles:
     answer: [10, 64]
     explanation: 'We have $2^9 = 512$ and $2^{10} = 1024$. The net has $6 \cdot 10 + 4 = 64$ towns. In fact fewer pieces are enough, since the walk grows faster than the promise.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Levels.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Levels.howManyLevels
+      scope: "The lower bound first promises 1000 doors at n = 10 on 64 towns, and the concrete six-layer graph already permits the first 1000 forced doors from a closing room."

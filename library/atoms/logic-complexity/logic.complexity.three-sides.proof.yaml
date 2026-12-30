@@ -3,8 +3,8 @@ kind: proof
 cluster: logic-complexity
 status: draft
 title: Wheels that can be covered in two ways
-gist: Each variable becomes a wheel of triples that has only two coverings, and what a covering leaves free can serve
-  the clauses.
+gist: Each variable becomes a wheel of triples that has only two coverings, and what a covering leaves free can
+  serve the clauses.
 body: |-
   *The idea*
 
@@ -65,8 +65,8 @@ parts:
 steps:
 - id: s1
   title: The list of triples
-  output: From a finite set of clauses one can compute in polynomial time either the answer to the question whether they
-    can be made true, or $X,Y,Z$ and $T$ of the following kind.
+  output: From a finite set of clauses one can compute in polynomial time either the answer to the question whether
+    they can be made true, or $X,Y,Z$ and $T$ of the following kind.
 - id: s2
   title: A wheel has two coverings
   output: Let $M$ be as required in (a).
@@ -93,3 +93,9 @@ hypotheses:
   used_in:
   - s4
   note: Without this the answer is no at once. In the reduction the helpers make the numbers equal.
+lean:
+  path: lean/Arche/Lessons/Astra/LogicComplexityHardQuestions1/Writer.lean
+  declaration: Arche.Lessons.Astra.LogicComplexityHardQuestions1.Writer.certificate
+  scope: Both NP-completeness assertions on explicit binary encodings, with polynomial SAT construction, cyclic
+    wheels and helpers, disjoint side tags, mask verification and malformed inputs. Three-dimensional matching uses
+    the same verifier after translation. No case omitted.

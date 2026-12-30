@@ -139,7 +139,7 @@ So one can sort the axioms.
 - *Always the same.* This is a law already.
 - *For each $x$ there is exactly one $y$ with $t(y) = x$*, where $t$ is a term, such as $yy$ above. The term may contain further letters, and then the name gets them too, as in $u y = x$ with $y = r(u, x)$. Give it a name $r(x)$ and write two laws: $t(r(x)) = x$ and $r(t(y)) = y$. If the condition on $y$ has another form, "every solution is equal to it" is in general a sentence with "if".
 - *There is at least one $y$ with …* One can give a name to a chosen solution. But then the choice belongs to the algebra. The same group with two different choices counts as two algebras.
-- *If …, then …* Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name turns it into a law, as with $r$: from $yy = zz$ follows $y = z$.
+- *If …, then …*, with one equation on each side. Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name turns it into a law, as with $r$: from $yy = zz$ follows $y = z$.
 - *… or …* In a product two places can choose differently. Often one sees this already in the sizes.
 
 :::pause
@@ -159,6 +159,8 @@ Suppose one can. Take the fields with $2$ and with $3$ elements, with the operat
 
 In the additive group of $K$ we have $6x = 0$ for all $x$. So $(1 + 1)(1 + 1 + 1) = 0$, and one factor is $0$. If $1 + 1 = 0$, then $x + x = x(1 + 1) = 0$ for all $x$. So every element other than $0$ has the additive order $2$. But by Cauchy's theorem a group with $6$ elements has an element of order $3$. If $1 + 1 + 1 = 0$, every element other than $0$ has the order $3$, and there should be one of order $2$. Both are contradictions.
 :::
+
+A class of algebras that is described by laws is called a *variety*.
 
 ## What to take with you
 

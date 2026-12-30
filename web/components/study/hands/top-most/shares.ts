@@ -24,7 +24,7 @@ export function way(turns: Turn[], points = 40) {
     const m = t.heads + t.tails;
     for (let i = n ? 0 : 1; i <= points && m; i++) {
       const k = n ? n * ((n + m) / n) ** (i / points) - n : m ** (i / points);
-      // Within one turn heads and tails are mixed evenly.
+      // Within one turn heads and tails are mixed evenly. Where they alternate this is the share after each pair, drawn as one line.
       out.push([n + k, (h + (t.heads * k) / m) / (n + k)]);
     }
     h += t.heads;

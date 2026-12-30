@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp } from "../numbers";
-import { NEAR, onCircle, onLine, step, turn, type Spot, type World } from "./people";
+import { NEAR, onCircle, onLine, step, turn, walk, type Spot, type World } from "./people";
 import "./three-people.css";
 
 const WORLDS: World[] = ["line", "circle", "field"];
@@ -30,7 +30,8 @@ export default function ThreePeople() {
     if (world === "circle") setRing(turn(ring, i, Math.atan2(CY - y, x - CX) / (2 * Math.PI), 0.06));
     if (world === "field") {
       const p: Spot = [clamp(x, 24, 616), clamp(y, 24, 276)];
-      if (field.every((q, j) => j === i || Math.hypot(p[0] - q[0], p[1] - q[1]) >= NEAR)) setField(field.map((q, j) => (j === i ? p : q)));
+      const end = walk(field, i, p);
+      setField(field.map((q, j) => (j === i ? end : q)));
     }
   };
   const nudge = (i: number, d: number, up: boolean) => {

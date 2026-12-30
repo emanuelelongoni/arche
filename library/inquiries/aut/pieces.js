@@ -208,6 +208,7 @@ export const pieces = {
         const x = (i % w) - 4, y = 6 - Math.floor(i / w), row = Math.floor(y / up), inside = (((x - row * t) % d) + d) % d === 0 && y % up === 0;
         S("rect", { x: (i % w) * size, y: Math.floor(i / w) * size, width: size - 1, height: size - 1, class: inside ? "ink0" : (Math.floor((x - row * t) / d) + row) % 2 ? "plain" : "plain2" }, svg);
       }
+      for (let row = -8; row < 8; row++) for (let j = -16; j < 16; j++) S("rect", { x: (4 + row * t + j * d) * size - 0.5, y: (7 - (row + 1) * up) * size - 0.5, width: d * size, height: up * size, class: "edge" }, svg);
       S("rect", { x: 4 * size, y: (7 - up) * size, width: d * size - 1, height: up * size - 1, class: "middle" }, svg);
       const mark = (x, y, name) => text(svg, [(x + 4) * size + 24, (6 - y) * size + 32], "ink__name ink__name--light ink__name--small", name);
       mark(0, 0, "0,0"), mark(d, 0, "d,0"), mark(t, up, "t,h");

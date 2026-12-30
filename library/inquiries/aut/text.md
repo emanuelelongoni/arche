@@ -400,7 +400,7 @@ In each class there is exactly one square of the rectangle, so one $(x, y)$ with
 
 Now two counts stand side by side. *If one adds $\frac Es$ over all commutative groups with $n$ elements, one of each shape, one gets the sum of the divisors of $n$.* On one side there are groups and their symmetries. On the other side nobody has thought of a symmetry. Four colours give $6 + 1 = 1 + 2 + 4$.
 
-This works for more than two directions and for all groups together, as we shall see. So keep in mind how the subgroups were counted. Each one has exactly one table of the form
+The same two counts also work for more than two directions and for all commutative groups together. So keep in mind how the subgroups were counted. Each one has exactly one table of the form
 $$\begin{matrix} d & 0 \\ t & h \end{matrix} \qquad\text{with } 0 \le t < d .$$
 Its rows generate $N$, and above the diagonal there is a $0$. Let us call it the *triangular table* of $N$.
 
@@ -443,7 +443,7 @@ With one rule there is nothing special yet. Now *move the slider to the right en
 :::try ratios
 Let $p = 2$ and $n = 6$. Divide the share of the trivial group by the shares of $\mathbb Z/2$, of $\mathbb Z/4$ and of $\mathbb Z/2 \times \mathbb Z/2$. Which whole numbers are these nearly? Where have you met them?
 +++ Ours
-Nearly $1$, $2$ and $6$. *These are the numbers of symmetries* of the three groups, as we have counted them for the tables. The trivial group has one symmetry too. For $\mathbb Z/8$ one gets $4$. For $\mathbb Z/2 \times \mathbb Z/2$ it is usually a little more than $6$, for this group is still rare. With more elements and rules one comes closer to $6$.
+Nearly $1$, $2$ and $6$. *These are the numbers of symmetries* of the three groups, as we have counted them for the tables. The trivial group has one symmetry too. For $\mathbb Z/8$ one gets $4$. For $\mathbb Z/2 \times \mathbb Z/2$ it is usually a little more than $6$. With only six elements and rules its share is still a little below its limit, and that of the trivial group a little above. With more elements and rules one comes closer to $6$.
 :::
 
 So the shares seem to be nearly in proportion to the weights. But who has given names here? And who has looked for symmetries? Nobody. Let us see how they come in, first for two rules and $p = 2$, where one can follow everything.

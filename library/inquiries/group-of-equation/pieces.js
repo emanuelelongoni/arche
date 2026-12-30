@@ -47,7 +47,7 @@ export const pieces = {
       draw(), say(says, X.saysPress(seen, total, last));
     };
     const fresh = () => { (G = X.boxes[turn++ % X.boxes.length]), (total = 0), (seen = new Map()), (last = undefined), (open = false), draw(), say(says, "A closed box. Nothing has been pressed."); };
-    box.append(side(buttons([["Press", () => go(1)], ["Ten presses", () => go(10)]]), says, buttons([["That is the whole list", () => { if (total && !open) (open = true), draw(), say(says, X.saysOpen(seen, G)); }], ["Another box", fresh]])));
+    box.append(side(buttons([["Press", () => go(1)], ["Ten presses", () => go(10)]]), says, buttons([["That is the whole list", () => { if (!total) say(says, "Press at least once."); else if (!open) (open = true), draw(), say(says, X.saysOpen(seen, G)); }], ["Another box", fresh]])));
     fresh();
   },
 

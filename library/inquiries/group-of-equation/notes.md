@@ -19,7 +19,7 @@ Opened on 30 December 2026.
 | Van der Waerden 1936, Bhargava's proof | [arXiv 2111.06507](https://arxiv.org/abs/2111.06507), abstract; "to appear in Annals of Math" |
 | The inverse question is open; Shafarevich; the sporadic groups | [Inverse Galois problem](https://en.wikipedia.org/wiki/Inverse_Galois_problem) |
 
-The definition of the group by equations between the roots, and the table, are Galois's in substance. The formula for the roots with $F'$ is an interpolation formula of the kind Lagrange used. The proof that a prime shows an element, by following the single number $V$, was put together here; nothing about it is claimed to be new. It leaves out finitely many primes more than the atom does, and the text says so.
+The definition of the group by equations between the roots, and the table, are Galois's in substance. The formula for the roots with $F'$ is an interpolation formula of the kind Lagrange used. The proof that a prime shows an element, with letters $u_i$ and the comparison of $m$ on both sides, is of the kind that van der Waerden's book is known for (not opened); the step "Try match", which needs only the number of factors and the symmetry in the letters, was worked out here and is not claimed to be new.
 
 ## On trust
 
@@ -46,4 +46,4 @@ The six readings of the inquiry answer: which values are known, one root from an
 
 ## Checked, and not
 
-`check.mjs` tests the pieces and the numbers in the text: all $30$ groups of shuffles of four places, all $4096$ drawings, the pairs of lines, the irreducible factors of $F$ for the three equations of the piece by trying all parts, the patterns of primes against the groups, the equation of the six stars for seven pairs $(a, b)$ with complex roots, the map of $12100$ equations against the primes below $500$. All chapters were opened in Chromium at 1280 and 390 pixels, and every piece was used and brought to its goal at both widths. Not checked: the mathematics by an independent reviewer from outside, and no Lean.
+`check.mjs` tests the pieces and the numbers in the text: all $30$ groups of shuffles of four places, all $4096$ drawings, the pairs of lines, the irreducible factors of $F$ for the three equations of the piece by trying all parts, the chance to stop too early for all $30$ groups exactly, the polynomials $m$ and $k$ of the proof for the primes, the patterns of primes against the groups, the equation of the six stars for seven pairs $(a, b)$ with complex roots, the map of $12100$ equations against the primes below $500$. All chapters were opened in Chromium at 1280 and 390 pixels, and every piece was used and brought to its goal at both widths. Not checked: the mathematics by an independent reviewer from outside, and no Lean.

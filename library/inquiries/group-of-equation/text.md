@@ -49,25 +49,27 @@ Let $g$ be a shuffle in $G$ that is not in $H$. Do first a shuffle $h$ from $H$ 
 Let $g$ be in $G$ and not in $H$. For each $h$ in $H$ let $gh$ be the shuffle that does first $h$ and then $g$. It lies in $G$. If it were in $H$, we could do first the shuffle that undoes $h$ and then $gh$. This also lies in $H$, but it is $g$. So no $gh$ lies in $H$. And different $h$ give different $gh$, since one can undo $g$. So outside $H$ there are at least as many shuffles as in $H$.
 :::
 
-There is no list on which one has seen all entries but a few. As long as something is missing, *at least half* is missing. So each press has at least the chance $\frac12$ to show something new.
+So it cannot happen that $H$ contains all entries of the list but a few. As long as something is missing in $H$, *at least half* is missing. So each press has at least the chance $\frac12$ to show something new.
 
 :::law As long as something is missing
 Let $G$ be the list of the box and $H$ a group of shuffles in $G$ that is not all of $G$. Then the chance that the next $k$ presses all show elements of $H$ is at most $\frac1{2^k}$.
 :::
 
 :::try rule
-You decide on a rule before you begin: *I stop as soon as ten presses in a row have shown nothing outside the group $H$ that I had before them.* Show that for four cups, whatever is in the box, the chance to stop too early is smaller than $\frac1{200}$.
+You decide on a rule before you begin: *I stop as soon as ten presses in a row have shown nothing outside the group $H$ that I had before them.* Show that the chance to stop too early is smaller than $\frac1{1000}$, whatever is in the box and however many cups there are.
 +++ A hint
-At the beginning $H$ contains only the shuffle that moves nothing. How often can $H$ become larger before it is all of $G$?
+While you press, $H$ becomes larger from time to time. Look at the groups through which it goes on its way to $G$, but begin at the end. Which share of $G$ can the last one have that is not yet all of $G$? And the one before it?
 +++ Another hint
-Let $H_0, H_1, H_2, \dots$ be the groups through which one goes. For each one that is not all of $G$ ask for the chance that the ten presses after it show nothing new.
+If $H$ is the share $q$ of $G$, then ten presses all stay in $H$ with the chance $q^{10}$.
 +++ Ours
-Each time the group grows, it becomes at least twice as large. It begins with one element, and at the end it has at most $24$. A group that is not yet all of $G$ has at most $12$ elements. So among the groups that one sees there are at most four of this kind: with at least $1$, $2$, $4$, $8$ elements. A fifth one would have at least $16$.
+Think of somebody who goes on pressing for ever, and let $H_0, H_1, \dots, H_r$ be the groups through which they go before they have all of $G$. Each one is at least twice as large as the one before it, and $G$ is at least twice as large as $H_r$. So $H_r$ is at most the share $\frac12$ of $G$, the group before it at most $\frac14$, the one before that at most $\frac18$, and so on.
 
-To stop too early means that after one of these at most four groups ten presses show nothing new. For each of them this has at most the chance $\frac1{2^{10}}$, whatever happened before. Together this is at most $\frac4{1024}$, and this is less than $\frac1{200}$.
+To stop too early means that right after one of these groups has been reached ten presses stay in it. For a group with the share $q$ this has the chance $q^{10}$, whatever happened before. So for every way that $H$ can take, these chances together are at most
+$$\Bigl(\frac12\Bigr)^{10} + \Bigl(\frac14\Bigr)^{10} + \Bigl(\frac18\Bigr)^{10} + \dots = \frac1{1023} ,$$
+and then this is also true on average over all ways. So the rule fails with a chance of at most $\frac1{1023}$.
 :::
 
-For seven cups there are $5040$ shuffles. A group that is not everything has at most $2520$ elements, and $2^{11} = 2048$. So there are at most $12$ such groups on the way. The same rule fails with a chance of at most $\frac{12}{1024}$. The number of cups hardly matters.
+The number of cups does not occur in this. With a hundred cups there are more shuffles than atoms in the universe, and the rule is as good as with four. (It may take longer until ten presses in a row bring nothing new.)
 
 :::answer 1
 **How does one get to know a group that nobody can see?** You now have a rule that is almost never wrong. Is it a proof?
@@ -76,7 +78,7 @@ For seven cups there are $5040$ shuffles. A group that is not everything has at 
 # What the box leaves alone
 @ How can one prove that nothing more will come?
 
-Somebody has pressed a thousand times and has always seen one of the same eight shuffles. We believe that these eight are the whole list. But no number of presses *proves* it. A box in which a ninth shuffle has the same chance as the others can hide it for a thousand presses, although nobody will ever live to see this.
+Somebody has pressed a thousand times and has always seen one of the same eight shuffles. We believe that these eight are the whole list. But no number of presses *proves* it. A box with all $24$ shuffles can also show only these eight for a thousand presses, although nobody will ever live to see this.
 
 What would be a proof? Draw something on the table under the cups.
 
@@ -94,7 +96,7 @@ Show that the shuffles that keep a drawing form a group. Then find a drawing tha
 +++ Ours
 If two shuffles leave the drawing as it is, so do both one after the other. For finitely many shuffles this is enough to have a group, as we have seen.
 
-The quarter turn $1 \to 2 \to 3 \to 4 \to 1$ has to be a shuffle that keeps the drawing. Take the four arrows $1 \to 2$, $2 \to 3$, $3 \to 4$, $4 \to 1$. A reflection turns them round. So exactly the four turns keep the drawing. Without the points of the arrows, that is, with arrows in both directions, all eight symmetries of the square keep it.
+The quarter turn $1 \to 2 \to 3 \to 4 \to 1$ has to be a shuffle that keeps the drawing. Take the four arrows $1 \to 2$, $2 \to 3$, $3 \to 4$, $4 \to 1$. A reflection turns them round. And if a shuffle keeps the drawing and one knows where $1$ goes, then the arrows say where $2$, $3$ and $4$ go. So at most four shuffles keep it, and these are the four turns. Without the points of the arrows, that is, with arrows in both directions, all eight symmetries of the square keep it.
 :::
 
 Now we can prove something. Suppose that somebody who knows how the box is built tells us: *this box never destroys the drawing of the square.* Then the list has at most eight entries. Those that we have seen generate eight. So the list is known, without any doubt.
@@ -103,7 +105,7 @@ Now we can prove something. Suppose that somebody who knows how the box is built
 What one has seen, together with everything that follows from it, is a group $H$ inside $G$. The shuffles that keep everything the box is known to keep form a group $K$ around $G$. If $H = K$, then $G$ is known.
 :::
 
-Pressing makes $H$ larger. Drawings make $K$ smaller. Neither of the two can replace the other.
+Pressing makes $H$ larger. Drawings make $K$ smaller. Only at the two ends is one of them enough: if what one has seen generates all $n!$ shuffles, or if only the shuffle that moves nothing keeps the drawings. In between one needs both.
 
 ## Is there a drawing for every box?
 
@@ -232,7 +234,7 @@ Two lines through the four points divide the points into two pairs. Let $a, b$ b
 +++ A hint
 The line through $(a, a^2)$ and $(b, b^2)$ has the slope $a + b$. And $a + b + c + d = 0$.
 +++ Ours
-The line through $(a, a^2)$ and $(b, b^2)$ is $y = (a + b)x - ab$. The other one is $y = (c + d)x - cd$, and $c + d = -(a + b)$. So both together are
+The line through $(a, a^2)$ and $(b, b^2)$ is $y = (a + b)x - ab$. The other one is $y = (c + d)x - cd$, and $c + d = -(a + b)$. So both together are the following equation, in which the terms with $xy$ cancel:
 $$\bigl(y - (a + b)x + ab\bigr)\bigl(y + (a + b)x + cd\bigr) = 0 .$$
 Here $x^2$ has the coefficient $-(a + b)^2$, and $y^2$ has the coefficient $1$. The curve for $t$ has the coefficients $t$ and $1$. If one replaces $y^2$ in the equation of the lines by $x^4$ and $y$ by $x^2$, one gets a polynomial with the leading coefficient $1$ and the roots $a, b, c, d$, so it is ours. So the equation of the lines differs from $y^2 - 8y + 4x + 7$ by a multiple of $x^2 - y$, and this multiple is $t = -(a + b)^2$.
 :::
@@ -304,7 +306,7 @@ If one permutes the roots, the summands change places among themselves. So the c
 Now put in $y = V_\pi$. In each summand except the one for $\pi$ a factor $0$ occurs. The one that remains is $\alpha_{\pi(i)}$ times the product of all $V_\pi - V_\rho$ with $\rho \ne \pi$, and this is $F'(V_\pi)$. It is not $0$, because the $V_\rho$ are different.
 :::
 
-So *one* number carries everything: put $V$ into $n$ fixed formulas, and the roots come out in order. But for $V$ one could just as well take any other of the $n!$ numbers $V_\pi$. Then the roots come out in the order $\pi$. (The three short formulas at the beginning cannot do this. They are the remainders that are left after a division by $y^3 - 9y - 9$, so they are right only for the roots of this polynomial.) Which of these orders are unnoticed?
+So *one* number carries everything: put $V$ into $n$ fixed formulas, and the roots come out in order. But for $V$ one could just as well take any other of the $n!$ numbers $V_\pi$. Then the roots come out in the order $\pi$. (The three short formulas at the beginning cannot do this. They come from such fractions if one calculates with $y^3 = 9y + 9$. So they are right only for the roots of $y^3 - 9y - 9$.) Which of these orders are unnoticed?
 
 ## The factor decides
 
@@ -338,7 +340,7 @@ The box has as many elements as the degree of the factor that belongs to the cho
 
 ## Known, and left alone
 
-Now we can say exactly what a drawing on the roots is. An expression $P$ in the roots has a value. It is *known* if this value is rational.
+Now we can say exactly what a drawing on the roots is. An expression $P$ in the roots, with rational coefficients, has a value. It is *known* if this value is rational.
 
 :::law What is known and what is left alone
 The value $P(\alpha_1, \dots, \alpha_n)$ is rational exactly if no permutation in the box changes this value.
@@ -377,7 +379,25 @@ The same table for the cube roots of $2$, and what changes in it if one allows m
 # Clocks
 @ Is there a button?
 
-For an equation we now have drawings: expressions whose value is rational. They bound the box from above. But we have not seen one shuffle in it. Is there a button?
+For an equation we now have drawings: expressions whose value is rational. They bound the box from above. Do we also know a shuffle in it?
+
+One of them everybody has in hand.
+
+:::try mirror
+Show that the exchange of $i$ and $-i$ in the complex numbers gives an unnoticed permutation of the roots of every $f$. What does it do with the roots of $x^5 - 4x + 2$? Conclude that the box of this equation contains all $120$ shuffles. You may use that the polynomial is irreducible, [by the criterion of Eisenstein](A:ring.reduction.eisenstein) for the prime $2$ and [the lemma of Gauss](A:ring.content.gauss).
++++ A hint
+How many real roots does $x^5 - 4x + 2$ have? The derivative is $5x^4 - 4$.
++++ Another hint
+Since the box carries each root to each other one, $5$ divides the number of its elements. [So it contains an element of order $5$](A:grp.actions.cauchy).
++++ Ours
+If one replaces $i$ by $-i$ in all numbers of a true equation made of sums and products, it stays true, and rational numbers do not change. So with $P(\alpha_1, \dots, \alpha_n) = 0$ also $P(\overline{\alpha_1}, \dots, \overline{\alpha_n}) = 0$. With coefficients that are rational the conjugate of a root is a root. So this is a permutation of the roots, and it is unnoticed.
+
+The polynomial has the values $-22, 2, -1, 26$ at $-2, 0, 1, 2$, so it has at least three real roots. Its derivative has only two real zeros, so there are not more. So two roots are not real, and the permutation exchanges these two and leaves three alone.
+
+The shuffles in the box that keep $\alpha_1$ are as many as those that carry $\alpha_1$ to any other given root. So $5$ divides the number of elements, and there is an element of order $5$. This is a round of all five roots. [A round of five and an exchange generate everything](R:dev.grp.permutations.transposition-graph.five-chairs), because $5$ is a prime number: some repetition of the round carries one of the two exchanged roots to the other, and in the order of that round they are neighbours.
+:::
+
+But the mirror is a button that always shows the same shuffle. For $x^4 - 8x^2 + 4x + 7$ all roots are real, and it shows nothing at all. We need a better one.
 
 Take a prime number $p$ and calculate with the remainders modulo $p$, as on a clock with $p$ hours. The polynomial $x^5 - 4x + 2$ is irreducible over the rational numbers. On the clock with $7$ hours it falls apart:
 $$x^5 - 4x + 2 = (x^2 + 4x + 6)(x^3 + 3x^2 + 3x + 5) \pmod 7 .$$
@@ -393,44 +413,54 @@ Two and three. This is what a shuffle of five cups looks like that moves two of 
 
 The roots of $x^5 - 4x + 2$ are complex numbers, and a number such as $1.24\dots$ has no remainder modulo $7$. But modulo $7$ the polynomial has roots too, in a larger field in which $1 + 1 + \dots + 1 = 0$ with seven summands. There one can do something that is impossible with complex numbers. In such a field
 $$(a + b)^p = a^p + b^p ,$$
-since [all the terms in between are multiples of $p$](A:ring.characteristic.additive-power). And $c^p = c$ for each remainder $c$. So if $a$ is a root of a polynomial with coefficients modulo $p$, then $a^p$ is again a root of it. *The $p$th power shuffles the roots modulo $p$.*
+since [all the terms in between are multiples of $p$](A:ring.characteristic.additive-power). And $c^p = c$ for each remainder $c$, since $c = 1 + 1 + \dots + 1$. So if $a$ is a root of a polynomial with coefficients modulo $p$, then $a^p$ is again a root of it. *The $p$th power shuffles the roots modulo $p$.*
 
-It remains to carry this shuffle over to the complex roots. For this we need the one number that knows them all.
+It remains to carry this shuffle over to the complex roots. Again we want one number that knows them all, $V = c_1\alpha_1 + \dots + c_n\alpha_n$. But on a clock with few hours two of the whole numbers $c_i$ may become equal, and then $V$ no longer knows the order. The way out is not to choose the $c_i$ at all. We take *letters* $u_1, \dots, u_n$ and
+$$V_\pi = u_1\alpha_{\pi(1)} + \dots + u_n\alpha_{\pi(n)} .$$
+On every clock the letters stay what they are.
 
-Let $f$ have whole coefficients and leading coefficient $1$, and let the $c_i$ be whole. Then $F$ has whole coefficients, and so has its factor $m$, by [the lemma of Gauss](A:ring.content.gauss). Since $F'(V) \ne 0$, one can write each root as a *polynomial* $\alpha_i = A_i(V)$ with rational coefficients. (One can always divide [by a number that satisfies an equation](A:fld.extensions.one-element) without leaving the polynomials in this number.) We leave out the finitely many primes $p$ that divide a denominator in some $A_i$, and those for which $F$ has a double root modulo $p$.
+Let $f$ have whole coefficients and leading coefficient $1$, and let $G$ be its box. Let $F$ be the product of all $y - V_\pi$, and let $m$ be the product of only those with $\pi$ in $G$. Both are polynomials in $y$ and the letters $u_i$.
 
-For the others we can put the clock beside the complex numbers. In a large field in which $p = 0$ let $v$ be a root of $m$, read modulo $p$. Put $a_i = A_i(v)$, with the coefficients read modulo $p$.
-
-:::try transfer
-Let $Q$ be a polynomial with rational coefficients in which $p$ divides no denominator, and let $Q(V) = 0$. Show that $Q(v) = 0$ on the clock. Conclude that $a_1, \dots, a_n$ are the roots of $f$ modulo $p$, that $v = c_1a_1 + \dots + c_na_n$, and that the $a_i$ are different for $n \ge 2$.
+:::try letters
+Show: (a) the coefficients of $m$ are whole numbers. (b) $F$ is a product $m \cdot k$, where $k$ also has whole coefficients. (c) If one permutes the letters $u_1, \dots, u_n$ by a shuffle in $G$, then $m$ does not change.
 +++ A hint
-$m$ divides $Q$. Which denominators can the quotient have?
+For (a): a coefficient of $m$ is an expression in the roots with whole coefficients. What does the box do with it? And which equation does such a value satisfy?
 +++ Another hint
-For the last part look at the product of all $y - \sum_i c_iA_{\pi(i)}(V)$ over all $\pi$. Which polynomial is it?
+A rational number that satisfies an equation $y^k + \dots = 0$ with whole coefficients is whole. For (c) write down what becomes of $V_\pi$ if each $u_i$ is replaced by $u_{\tau(i)}$.
 +++ Ours
-$m$ has whole coefficients and the leading coefficient $1$. So in the division of $Q$ by $m$ no new denominators appear. $Q = m \cdot q$, and one can read this modulo $p$. As $m(v) = 0$, also $Q(v) = 0$.
+(a) A coefficient of $m$ is a value $P(\alpha_1, \dots, \alpha_n)$, where $P$ has whole coefficients. A shuffle $\tau$ in $G$ turns the factor for $\pi$ into the one for $\tau\pi$, so it only exchanges the factors of $m$. So the value stays the same, and it is rational. It is also a root of the product of all $y - P_j$ over the pictures of $P$, evaluated at the roots, and this polynomial has whole coefficients and the leading coefficient $1$. So the value [is whole](A:nt.approx.rational-root).
 
-Now take the coefficients of $\prod_i(x - A_i(y)) - f(x)$, as polynomials in $y$. They are $0$ at $y = V$. So they are $0$ at $v$, and $\prod_i(x - a_i) = f(x)$ modulo $p$. In the same way $V = \sum c_iA_i(V)$ gives $v = \sum c_ia_i$.
+(b) $k$ is the product of the $y - V_\pi$ with $\pi$ not in $G$. The shuffles in $G$ exchange these factors too, so the same reason applies.
 
-Finally $\prod_\pi\bigl(x - \sum_i c_iA_{\pi(i)}(V)\bigr) = F(x)$. So on the clock the $n!$ numbers $\sum_i c_ia_{\pi(i)}$ are the roots of $F$ modulo $p$. We have left out the primes for which two of them are equal. If two of the $a_i$ were equal, then two of these numbers would be equal as well.
+(c) If each $u_i$ is replaced by $u_{\tau(i)}$, then $V_\pi$ becomes $\sum_i u_{\tau(i)}\alpha_{\pi(i)}$. The letter $u_j$ now stands before $\alpha_{\pi(i)}$ with $\tau(i) = j$. So this is $V_{\pi\tau^{-1}}$. If $\pi$ runs through $G$, so does $\pi\tau^{-1}$. So the factors of $m$ only change places.
 :::
 
-So the complex roots $\alpha_i$ and the roots $a_i$ on the clock have the same numbers $1, \dots, n$. The $p$th power shuffles the $a_i$: there is a permutation $\sigma$ with $a_i^p = a_{\sigma(i)}$ for all $i$. (Different elements of a field have different $p$th powers here, since $a^p - b^p = (a - b)^p$.)
+Now let $p$ be a prime for which $f$ has no double root modulo $p$. All others divide the whole number $\Delta^2 \ne 0$, where $\Delta$ is the product of all differences $\alpha_i - \alpha_j$ with $i < j$. So only finitely many are left out. In a large field in which $p = 0$ let $a_1, \dots, a_n$ be the roots of $f$ modulo $p$. They are different. We do not know yet how to match them with the $\alpha_i$. Put
+$$v_\pi = u_1a_{\pi(1)} + \dots + u_na_{\pi(n)} .$$
+These are $n!$ different expressions in the letters.
+
+The coefficients of $F$ are symmetric in the roots. So one calculates them from the coefficients of $f$ in the same way for the complex roots and on the clock. So modulo $p$ the polynomial $F$ is the product of all $y - v_\pi$. And $m$ is a factor of it. So modulo $p$ the polynomial $m$ is the product of *some* of the $y - v_\pi$, as many as $G$ has elements. We give the $a_i$ their numbers in such a way that $y - v_1$ is one of them, where $v_1 = u_1a_1 + \dots + u_na_n$.
+
+:::try match
+Show that modulo $p$ the polynomial $m$ is the product of exactly those $y - v_\pi$ for which $\pi$ is in $G$.
++++ A hint
+Use (c). It is a statement on polynomials with whole coefficients, so it holds on the clock too.
++++ Ours
+On the clock $m$ does not change either if one permutes the letters by $\tau$ in $G$. This turns $v_\pi$ into $v_{\pi\tau^{-1}}$. So with $y - v_\pi$ also $y - v_{\pi\tau^{-1}}$ is a factor of $m$. As $y - v_1$ is a factor, all $y - v_{\tau^{-1}}$ with $\tau$ in $G$ are factors. These are as many as $G$ has elements, and $m$ has no more.
+:::
+
+So the numbers of the $a_i$ now fit those of the $\alpha_i$. The $p$th power shuffles the $a_i$: there is a permutation $\sigma$ with $a_i^p = a_{\sigma(i)}$ for all $i$. (Different elements have different $p$th powers here, since $a^p - b^p = (a - b)^p$.)
 
 :::law A prime presses the button
-This $\sigma$ lies in the box of $f$. If $f$ modulo $p$ is the product of different irreducible polynomials of the degrees $n_1, \dots, n_r$, then $\sigma$ moves the $n$ roots in rounds of the lengths $n_1, \dots, n_r$.
+Let $f$ have whole coefficients, leading coefficient $1$ and no double root modulo the prime $p$. Then this $\sigma$ lies in the box of $f$. If $f$ modulo $p$ is the product of irreducible polynomials of the degrees $n_1, \dots, n_r$, then $\sigma$ moves the $n$ roots in rounds of the lengths $n_1, \dots, n_r$.
 :::
 
 :::try button
-Prove that $\sigma$ lies in the box. Suppose that it does not. Then $V_\sigma$ is not a root of $m$, but of $k = \frac Fm$.
+Prove that $\sigma$ lies in the box.
 +++ A hint
-Calculate $v^p$ in two ways. It is a root of $m$ modulo $p$. Why?
-+++ Another hint
-$k\bigl(\sum_i c_iA_{\sigma(i)}(V)\bigr) = 0$. Read this on the clock.
+In a polynomial with coefficients in the large field replace every coefficient by its $p$th power, and leave $y$ and the letters $u_i$ as they are. This respects sums and products. What does it do with $m$? And with $y - v_1$?
 +++ Ours
-$m$ has coefficients modulo $p$. So with $v$ also $v^p$ is a root of $m$ on the clock. And $v^p = \bigl(\sum c_ia_i\bigr)^p = \sum c_ia_i^p = \sum c_ia_{\sigma(i)}$.
-
-Suppose that $\sigma$ is not in the box. By the table of Galois $V_\sigma = \sum c_i\alpha_{\sigma(i)}$ is not a root of $m$. It is a root of $F = m \cdot k$, so $k(V_\sigma) = 0$. Here $k$ has whole coefficients. So the polynomial $k\bigl(\sum_i c_iA_{\sigma(i)}(y)\bigr)$ is $0$ at $V$, and so it is $0$ at $v$. This says $k(v^p) = 0$ on the clock. So $v^p$ is a root of both $m$ and $k$, and a double root of $F$ modulo $p$. But such primes were left out.
+We replace every coefficient by its $p$th power. Because of $(a + b)^p = a^p + b^p$ and $(ab)^p = a^pb^p$, sums and products of polynomials go to sums and products. The coefficients of $m$ are remainders modulo $p$, so $m$ stays as it is. So a factor of $m$ goes to a factor of $m$. The factor $y - v_1 = y - \sum u_ia_i$ goes to $y - \sum u_ia_i^p = y - \sum u_ia_{\sigma(i)} = y - v_\sigma$. So $y - v_\sigma$ is a factor of $m$ on the clock. So $\sigma$ lies in $G$.
 :::
 
 :::try rounds
@@ -441,23 +471,21 @@ Let $a$ be a root of the irreducible factor $g$ modulo $p$. Take the whole round
 All elements of the round are roots of $g$, since the $p$th power carries roots of $g$ to roots of $g$. Let $q(x) = \prod(x - b)$ over the round. If one takes the $p$th power of all $b$, the factors only change places. So each coefficient $c$ of $q$ satisfies $c^p = c$. The polynomial $x^p - x$ has at most $p$ roots in a field, and the $p$ remainders are roots. So $c$ is a remainder modulo $p$. So $q$ is a polynomial on the clock with the root $a$, and the irreducible polynomial $g$ divides it. On the other hand all roots of $q$ are roots of $g$, and each is a simple root of $q$. So $q$ and $g$ are equal up to a constant factor. So the roots of $g$ are one round, and its length is the degree of $g$.
 :::
 
-(The law holds [for every prime for which $f$ itself has no double root modulo $p$](A:fld.equation.prime-shows-element). We have left out a few more, to have a shorter proof.)
-
 So the button exists. But it has a cover over the display. It shows only the lengths of the rounds, and not *which* roots go round.
 
 :::try enough
-Prove that the box of $x^5 - 4x + 2$ contains all $120$ permutations. The clock with $7$ hours shows $2 + 3$. The clock with $3$ hours shows one round of length $5$.
-+++ A hint
-What does the shuffle for $7$ do if one repeats it three times?
+Now find the box of $x^4 - 8x^2 + 4x + 7$. We know that it contains at most eight shuffles. The clock with $3$ hours shows one round of length $4$, and the clock with $7$ hours shows $1 + 1 + 2$.
 +++ Ours
-Three times the shuffle with rounds of the lengths $2$ and $3$: the round of three comes back, and the two others are exchanged. So the box contains an exchange of two roots and a round of all five. [These generate everything](R:dev.grp.permutations.transposition-graph.five-chairs), whichever two are exchanged, because $5$ is a prime number: some repetition of the round carries one of the two to the other, and in the order of that round they are neighbours.
+The box contains a round of all four roots. With it come its repetitions, four shuffles in all. In a round of four and its repetitions no shuffle keeps exactly two places. But the clock with $7$ hours shows such a shuffle. So the box has more than four elements, and so at least twice as many. So it has at least eight. And it has at most eight, because $(\alpha_2 + \alpha_4)^2$ is rational. So these are the eight symmetries of a square, and the two diagonals join the roots of the two pairs.
 :::
+
+Here the two bounds have met, one from the button and one from a drawing, and the box is known without any doubt.
 
 ## What is seen in the long run
 
 The box in the beginning gave every shuffle the same chance. Do the primes do this too?
 
-One can press for a while and look. Among the primes below $550$ that are not left out, $x^3 - 3x + 1$ shows three different factors for about a third of them and none for the others. Georg Frobenius proved that in the long run each pattern of rounds appears as often as it is found in the box, and in 1922 Nikolai Chebotarev [proved more](https://en.wikipedia.org/wiki/Chebotarev_density_theorem): this holds for each class of shuffles that differ only in the names of the roots. The proof is long, and [the library has it only for some equations](A:nt.frobenius.density). None of our proofs uses it. But it tells us what to expect.
+One can press for a while and look. Among the primes below $550$ that are not left out, $x^3 - 3x + 1$ has three different factors for about a third of them, and for the others it does not factor. Georg Frobenius proved that in the long run each pattern of rounds appears as often as it is found in the box. In 1922 Nikolai Chebotarev [proved more](https://en.wikipedia.org/wiki/Chebotarev_density_theorem): this holds for each class of shuffles that become one another if one renames the roots *by a shuffle of the box itself*. For $x^3 - 3x + 1$ the two rounds of three have the same pattern, but they are two classes, and each has its third of the primes. The proof is long, and [the library has it only for some equations](A:nt.frobenius.density). None of our proofs uses it. But it tells us what to expect.
 
 :::try average
 In a box $G$ with $n$ cups, how many cups stay where they are, on average over all shuffles in $G$? Show that the average is the number of *kinds* of places, where two places are of the same kind if some shuffle in $G$ carries one to the other.
@@ -470,7 +498,7 @@ Let $i$ be a place that can be carried to exactly $b$ places. The shuffles that 
 For an equation this is a curious statement. The kinds of roots are the irreducible factors. So if one counts the roots of $f$ among the remainders modulo $p$, for one prime after the other, then in the long run the average is *the number of irreducible factors of $f$* over the rational numbers. An irreducible equation has one root per clock, on average, whatever its degree is.
 
 :::read R:dev.fld.equation.prime-shows-element.two-discs | What does an equation modulo $2$ know about its complex roots?
-Another proof for the button, without the number $V$: a letter in front of each root.
+Another proof for the button: one maps all numbers made of the roots to the clock, and asks how much two such maps can differ.
 :::
 
 # Six stars
@@ -512,7 +540,7 @@ $$(y + 2a)^4\,(y^2 + 16a^2) = 3125\,b^4\,(y + 3a) .$$
 This is a form of a calculation of Arthur Cayley. David Dummit [wrote it down for all equations of degree five](https://www.ams.org/journals/mcom/1991-57-195/S0025-5718-1991-1079014-X).
 
 :::try twenty
-Show that $x^5 + 15x + 12$ is irreducible, and that its box has at most $20$ elements. How can one see that the double star that is kept is really kept, and does not only happen to have a rational value?
+Show that $x^5 + 15x + 12$ is irreducible, and that its box has at most $20$ elements. (A solution is called *simple* if it is a root only once. At a simple solution the derivative of the difference of the two sides is not $0$.) Which double star does the box keep, and why?
 +++ A hint
 For the first part look at the prime $3$. For the second part try small whole numbers for $y$.
 +++ Ours
@@ -556,11 +584,11 @@ The two rounds one after the other give: $0 \to 1 \to 2$, $1 \to 4 \to 0$, $2 \t
 So for an irreducible equation of degree five two questions are enough to choose between $5$ or $10$, $20$, $60$ and $120$: does it keep a double star, and [are all its shuffles even](A:fld.inverse-galois.discriminant)? The second question belongs to the expression $\Delta$, the product of all differences $\alpha_i - \alpha_j$ with $i < j$. It has only two pictures, $\Delta$ and $-\Delta$. For $x^5 + ax + b$ one finds $\Delta^2 = 256a^5 + 3125b^4$. (Of the twenty shuffles of a double star ten are even, namely $u = 1$ and $u = 4$. So if a double star is kept and $\Delta$ is rational, $5$ or $10$ are left.)
 
 :::try ten
-Find the size of the box for $x^5 - 5x + 12$ and for $x^5 + 20x + 16$. Both are irreducible. For the first one you may use that $y = 40$ is a simple solution of the equation of the six stars, and that modulo $3$ the polynomial has the factors $x$ and two of degree $2$. For the second one the equation of the six stars has no rational solution.
+Find the size of the box for $x^5 - 5x + 12$ and for $x^5 - 55x + 88$. Both are irreducible. For the first one you may use that $y = 40$ is a simple solution of the equation of the six stars, and that modulo $3$ the polynomial has the factors $x$ and two of degree $2$. For the second one the equation of the six stars has no rational solution.
 +++ Ours
 For the first equation $\Delta^2 = -800000 + 64800000 = 64000000 = 8000^2$. So all shuffles in the box are even, and it keeps a double star. So it has $5$ or $10$ elements. The clock with $3$ hours shows a shuffle with rounds of the lengths $1, 2, 2$. It has order $2$, so $5$ is excluded. The box has $10$ elements, the symmetries of a pentagon.
 
-For the second one $\Delta^2 = 819200000 + 204800000 = 1024000000 = 32000^2$. So all shuffles are even. A box that kept a double star would leave its value alone, and the value would be rational. So the box keeps no double star, and it consists of all $60$ even shuffles.
+For the second one $\Delta^2 = -128840800000 + 187404800000 = 58564000000 = 242000^2$. So all shuffles are even. A box that kept a double star would leave its value alone, and the value would be rational. So the box keeps no double star, and it consists of all $60$ even shuffles.
 :::
 
 The double stars decide something else as well. [An irreducible equation of degree five has a formula with roots](A:fld.inverse-galois.prime-degree), made of $+$, $-$, $\cdot$, $:$ and $\sqrt[k]{\phantom x}$, exactly if one can number its roots in such a way that all shuffles in the box have the form $i \to ui + w$, that is, exactly if the box keeps a double star. So $x^5 - 4x + 2 = 0$ has none, and [for $x^5 - 5x + 12 = 0$ one can write it down](A:fld.radical.eg-solvable-neighbour).
@@ -588,9 +616,11 @@ In a large field with $p = 0$ let $r^2 = 2$ and $s^2 = 3$. The roots of $A$ are 
 The $p$th power sends $r$ to $\pm r$ and $s$ to $\pm s$. If both stay, all roots of $A$ and of $B$ stay. If $r$ stays and $s$ changes its sign, then $\pm r$ stay, and in $A$ the pairs $\pm s$ and $\pm rs$ change places: $1, 1, 2, 2$. In $B$ the roots $0$ and $1$ stay, and $r + s$ is exchanged with $r - s$, and $-r + s$ with $-r - s$: also $1, 1, 2, 2$. In the same way for the other two cases: if both signs change, $\pm rs$ stay in $A$.
 :::
 
-So no clock shows a difference between $A$ and $B$. And yet the two boxes are quite different. Both contain four shuffles of six roots. In the box of $B$ the same two roots always stay. In the box of $A$ each root moves at some time, but never all at once. This also shows that $A$ has a root on every clock with more than $3$ hours, and no rational root. (On the clocks with $2$ and $3$ hours it has the root $0$.)
+So no clock with more than $3$ hours shows a difference between $A$ and $B$. And yet the two boxes are quite different. Both contain four shuffles of six roots. In the box of $B$ the same two roots always stay. In the box of $A$ each root moves at some time, but never all at once. This also shows that $A$ has a root on every clock with more than $3$ hours, and no rational root. (On the clocks with $2$ and $3$ hours it has the root $0$.)
 
 A drawing sees the difference at once: is there a root that is left alone? So the button alone cannot always tell the box, even if one may press for ever, since its display is covered. One learns how many shuffles of each pattern there are, but not how they fit together.
+
+The clocks can deceive in another way too. The box of $x^4 + 1$ contains the shuffle that moves nothing and the three double exchanges, and no round of four. So this polynomial [factors on every clock](A:fld.equation.everywhere-reducible), and yet it is irreducible.
 
 ## A rational value by accident
 
@@ -608,9 +638,9 @@ The third obstacle is size. An expression that exactly the box $G$ keeps has $\f
 
 For example, there is a remarkable group $M_{23}$ of shuffles of $23$ places, one of five that [Émile Mathieu found](https://en.wikipedia.org/wiki/Mathieu_group) between 1861 and 1873. It has $10200960$ elements. An expression that it keeps and no other shuffle does has
 $$\frac{23!}{10200960} = 2534272925184000$$
-pictures. Nobody writes down the polynomial of their values. In August 2026 six mathematicians [found an equation of degree 23 with this box](https://arxiv.org/abs/2608.08538). How did they know?
+pictures. Nobody writes down the polynomial of their values. In a preprint of August 2026 six mathematicians [give an equation of degree 23 with this box](https://arxiv.org/abs/2608.08538). How do they know?
 
-They used what we have seen, in a cleverer way. Their equation contains a letter $t$. That all its shuffles are even they could check. Shuffles that they knew, and a list of all groups of this kind, left only two possibilities: $M_{23}$, or *all* even shuffles. Which question tells the two apart? Take any four of the $23$ places. Both groups can carry them to any other four. But with *five* places there is a difference. For the even shuffles all sets of five are of one kind. For $M_{23}$ there are two kinds: there are certain sets of seven places, and some sets of five lie in one of them and some do not.
+They use what we have seen, in a cleverer way. Their equation contains a letter $t$. One can check that all its shuffles are even. Some shuffles that are known, and a list of all groups of this kind, leave only two possibilities: $M_{23}$, or *all* even shuffles. Which question tells the two apart? Take any four of the $23$ places. Both groups can carry them to any other four. But with *five* places there is a difference. For the even shuffles all sets of five are of one kind. For $M_{23}$ there are two kinds: there are certain sets of seven places, and some sets of five lie in one of them and some do not.
 
 So the number of kinds has to be found, one or two. And the number of kinds is an average: count for every shuffle the sets of five that it keeps.
 
@@ -622,7 +652,7 @@ On average over the box the number of kept sets of five is the number of their k
 
 The authors took the prime $p = 411000011$, read the equation modulo $p$, and put for $t$ one remainder after the other, except three, and at the end "infinitely large" as well. Each of them presses the button. The sum was $N = 411207463$.
 
-Is this a proof, or only a very good reason to believe it? For primes one after the other it would be the second. But for the values of $t$ on *one* clock a theorem of André Weil says how far such a sum can be from what one expects. If all even shuffles were there, $N$ could not be larger than $10108\sqrt p + 14686$, which is less than $205$ million. So on this clock the box is $M_{23}$, and further arguments lead from there back to the rational numbers. *Here counting was a proof*, because one knew how far such a sum can be off. This is what was missing in the case of the thousand presses.
+Is this a proof, or only a very good reason to believe it? For primes one after the other the known bounds for the error are weak, and one would need very many of them. But for the values of $t$ on *one* clock a theorem of André Weil says how far such a sum can be from what one expects. If all even shuffles were there, $N$ could not be larger than $10108\sqrt p + 14686$, which is less than $205$ million. So on this clock the box is $M_{23}$, and further arguments lead from there back to the rational numbers. *Here counting was a proof*, because one knew for certain how far such a sum can be off. This is what was missing in the case of the thousand presses.
 
 :::found
 The button shows only patterns, and different boxes can show the same patterns equally often. A drawing can have a rational value by accident. And the drawing that fits exactly may have too many pictures. Then one asks a smaller question that separates the boxes that are left.
@@ -636,7 +666,7 @@ The button shows only patterns, and different boxes can show the same patterns e
 
 *Each small square stands for an equation $x^5 + ax + b = 0$. Choose $a$ and $b$. Where nothing is drawn, the box is full: all $120$ shuffles. Grey squares are polynomials that are a product. The dark ones are irreducible and have a smaller box. Which sizes occur, and why is there a dark line at $a = 0$?*
 
-Nearly every equation has the full box. Bartel van der Waerden supposed in 1936 how rare the others are: among the equations $x^n + \dots = 0$ whose coefficients are whole numbers between $-H$ and $H$ there should be, for a given $n$ and large $H$, no more than a constant times $H^{n-1}$ whose box is not full. (There are about $(2H)^n$ equations, and those with the last coefficient $0$ are already $(2H + 1)^{n-1}$.) Manjul Bhargava [has proved this](https://arxiv.org/abs/2111.06507) for all $n$.
+Nearly every equation has the full box. Bartel van der Waerden supposed in 1936 how rare the others are: among the equations $x^n + \dots = 0$ whose coefficients are whole numbers between $-H$ and $H$ there should be, for a given $n \ge 2$ and large $H$, no more than a constant times $H^{n-1}$ whose box is not full. (There are about $(2H)^n$ equations, and those with the last coefficient $0$ are already $(2H + 1)^{n-1}$.) Manjul Bhargava [has proved this](https://arxiv.org/abs/2111.06507) for all $n$.
 
 ## Four problems
 
@@ -686,7 +716,7 @@ Conversely, $K$ contains an expression that is kept by $G$ only. By the lists of
 
 ## Still open
 
-If the rational numbers have to be the known ones, nobody knows whether every group is the box of some equation. [The question goes back to the nineteenth century](https://en.wikipedia.org/wiki/Inverse_Galois_problem). For all groups that belong to equations with formulas Igor Shafarevich found equations, and $M_{23}$ was the last of the $26$ groups that are called sporadic. For all finite groups together there is no proof and no counterexample.
+If the rational numbers have to be the known ones, nobody knows whether every group is the box of some equation. [The question goes back to the nineteenth century](https://en.wikipedia.org/wiki/Inverse_Galois_problem). For all groups that belong to equations with formulas Igor Shafarevich found equations, and with the preprint of 2026 the last of the $26$ groups that are called sporadic, $M_{23}$, has one too. For all finite groups together there is no proof and no counterexample.
 
 :::answer 3
 **How does one get to know a group that nobody can see?** Say what you would do with a box, and what with an equation. When are you sure?
@@ -695,7 +725,7 @@ If the rational numbers have to be the known ones, nobody knows whether every gr
 :::ours
 **Our answer.** From two sides. From inside one looks at single elements, and at everything that follows from them. This goes fast, because a group of which one does not know everything is at least twice as large as the part that one knows. From outside one looks for something that the group leaves alone. When both sides meet, one is sure.
 
-For an equation the group consists of the permutations of the roots that no equation between them notices. A thing that it leaves alone is an expression with a rational value, and one finds such values without names for the roots, since the list of the values of all pictures of an expression can be calculated from the coefficients. The single elements are shown by the prime numbers, for on a clock with $p$ hours the $p$th power permutes the roots. The display shows only the lengths of the rounds. Therefore one can never do entirely without the other side, unless one knows, as for an equation with a letter on one clock, how much chance can deceive.
+For an equation the group consists of the permutations of the roots that no equation between them notices. A thing that it leaves alone is an expression with a rational value, and one finds such values without names for the roots, since the list of the values of all pictures of an expression can be calculated from the coefficients. The single elements are shown by the prime numbers, for on a clock with $p$ hours the $p$th power permutes the roots. The display shows only the lengths of the rounds. And whatever a button shows, it shows only what is there. So one needs the other side as soon as the box is not full, unless one knows, as for an equation with a letter on one clock, how far a count can be off.
 
 The skill lies in the question. It must be large enough to separate the groups that are still possible, and small enough that one can calculate its list of answers: pairs for four roots, double stars for five, sets of five for twenty-three.
 :::

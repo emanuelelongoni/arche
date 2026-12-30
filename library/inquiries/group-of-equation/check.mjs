@@ -5,7 +5,7 @@ const range = (n) => Array.from({ length: n }, (_, i) => i), same = (a, b, m) =>
 const S = { 4: X.perms(4), 5: X.perms(5) }, id = (n) => range(n);
 
 // ---- the button
-same(X.boxes.map((g) => g.length), [8, 12, 6, 4, 24, 4, 3]);
+same(X.boxes.map((g) => g.length), [6, 12, 8, 4, 24, 4, 3]);
 assert.equal(X.closure([[1, 2, 3, 0], [2, 1, 0, 3]], 4).length, 8);
 same(X.after([1, 2, 0], [0, 2, 1]), [1, 0, 2]); // first the exchange of 1 and 2, then the round
 // all groups of shuffles of four places; chains that begin with the one that moves nothing
@@ -13,12 +13,14 @@ const subgroups = new Map();
 for (const a of S[4]) for (const b of S[4]) { const g = X.closure([a, b], 4); subgroups.set(g.map((p) => p.join("")).sort().join(), g); }
 assert.equal(subgroups.size, 30);
 for (const G of subgroups.values()) for (const H of subgroups.values()) if (H.length < G.length && H.every((h) => G.some((g) => g.join() === h.join()))) assert(2 * H.length <= G.length);
-{ // the longest way through proper subgroups of the whole list has at most four groups that are not everything
-  const L = [...subgroups.values()], keys = L.map((g) => new Set(g.map((p) => p.join()))), inside = (a, b) => keys[a].size < keys[b].size && [...keys[a]].every((k) => keys[b].has(k)), memo = {};
-  const depth = (i) => (memo[i] ??= Math.max(0, ...range(L.length).filter((j) => inside(j, i)).map((j) => 1 + depth(j))));
-  assert.equal(Math.max(...range(L.length).map(depth)), 4);
+near(range(40).reduce((s, k) => s + 0.5 ** (10 * (k + 1)), 0), 1 / 1023);
+{ // the rule with k presses, exactly: the chance to stop too early, for every box with four cups
+  const L = [...subgroups.values()], key = (g) => g.map((p) => p.join("")).sort().join(), join = (H, g) => key(X.closure([...H, g], 4));
+  for (const k of [2, 3, 10]) for (const G of L) {
+    const memo = {}, fail = (h) => { const H = subgroups.get(h); if (H.length === G.length) return 0; return (memo[h] ??= (() => { const q = H.length / G.length; let out = 0; for (const g of G.filter((x) => !H.some((y) => y.join() === x.join()))) out += fail(join(H, g)); return q ** k + ((1 - q ** k) * out) / (G.length - H.length); })()); };
+    assert(fail("0123") <= 1 / (2 ** k - 1) + 1e-12, `${k} ${G.length}`);
+  }
 }
-assert(4 / 1024 < 1 / 200 && 5040 / 2 === 2520 && 2 ** 11 <= 2520 && 2 ** 12 > 2520);
 assert.equal(X.saysOpen(new Map([["a", [1, 2, 3, 0]]]), X.boxes[3]), "The list has 4 entries. You have seen 1. The others follow from these.");
 
 // ---- drawings
@@ -75,13 +77,23 @@ const quintic = [1, 0, 0, 0, -4, 2], prod = (f, g) => { const h = Array(f.length
 same(m7(prod([1, 4, 6], [1, 3, 3, 5])), m7(quintic)), same(X.degrees(quintic, 7), [2, 3]), same(X.degrees(quintic, 3), [5]), assert.equal(X.degrees(quintic, 2), undefined);
 const tally = (f, N) => { const t = {}; for (const p of X.primes.filter((p) => p < N)) { const d = X.degrees(f, p); if (d) t[d] = (t[d] ?? 0) + 1; } return t; };
 { const t = tally([1, 0, -3, 1], 550); same(Object.keys(t).sort(), ["1,1,1", "3"]); assert(t["1,1,1"] > 25 && t["1,1,1"] < 40 && t[3] > 60); }
-for (const [f, G] of [[X.clocks[0].f, X.boxes[0]], [quintic, S[5]], [X.clocks[3].f, S[5].filter((p) => X.starTo(0, p) === 0 && X.even(p))]]) {
+for (const [f, G] of [[X.clocks[1].f, X.boxes[2]], [quintic, S[5]], [X.clocks[3].f, S[5].filter((p) => X.starTo(0, p) === 0 && X.even(p))]]) {
   const t = tally(f, 4000), total = Object.values(t).reduce((a, b) => a + b), want = {};
   for (const p of G) want[X.pattern(p)] = (want[X.pattern(p)] ?? 0) + 1 / G.length;
   same(Object.keys(t).sort(), Object.keys(want).sort());
   for (const k in want) assert(Math.abs(t[k] / total - want[k]) < 0.05, `${k} ${t[k] / total} ${want[k]}`);
 }
 for (const G of subgroups.values()) { const kinds = new Set(range(4).map((i) => [...new Set(G.map((p) => p[i]))].sort().join())).size; assert.equal(G.reduce((s, p) => s + p.filter((x, i) => x === i).length, 0), kinds * G.length); }
+
+// the proof with letters: coefficients at random whole numbers instead of letters, m and k whole, and m the same if the box permutes them
+{
+  const w = X.realRoots([1, 0, -8, 4, 7], -5, 5), G = X.known[2].box, V = (u, p) => u.reduce((s, c, i) => s + c * w[p[i]], 0), at = (u, y, l) => l.reduce((s, p) => s * (y - V(u, p)), 1), rest = S[4].filter((p) => !G.some((g) => g.join() === p.join()));
+  for (const u of [[1, 2, 3, 5], [0, 1, 4, -1], [2, -1, 1, 3]]) for (const y of [0, 1, -2]) { const m = at(u, y, G); near(m, Math.round(m), 1e-6), near(at(u, y, rest), Math.round(at(u, y, rest)), 1e-6); for (const t of G) near(at(range(4).map((i) => u[t[i]]), y, G), m, 1e-6); }
+  assert(rest.some((t) => Math.abs(at(range(4).map((i) => [1, 2, 3, 5][t[i]]), 1, G) - at([1, 2, 3, 5], 1, G)) > 1));
+}
+same(X.realRoots(quintic).length, 3), same([-2, 0, 1, 2].map((x) => x ** 5 - 4 * x + 2), [-22, 2, -1, 26]);
+same(X.degrees([1, 0, -8, 4, 7], 3), [4]), same(X.degrees([1, 0, -8, 4, 7], 7), [1, 1, 2]);
+for (const p of X.primes.slice(0, 200)) { const d = X.degrees([1, 0, 0, 0, 1], p); assert(p === 2 ? !d : d.length > 1); }
 
 // ---- six stars
 assert.equal(X.stars.length, 6), assert.equal(new Set(X.stars.map((s) => s.key)).size, 6);
@@ -108,7 +120,7 @@ for (const [a, b] of [[15, 12], [-5, 12], [20, 16], [-4, 2], [3, -7], [-1, 1], [
   near(d[0], X.delta2(a, b));
 }
 assert(30 ** 4 * 16 * 225 === 2916000000 && 3125 * 12 ** 4 * 45 === 2916000000 && 4 * 30 ** 3 * 16 * 225 === 388800000 && 3125 * 12 ** 4 === 64800000);
-assert(X.delta2(-5, 12) === 8000 ** 2 && X.delta2(20, 16) === 32000 ** 2 && -5 * 5 ** 4 * 256 === -800000 && 256 * 20 ** 5 === 819200000 && 3125 * 16 ** 4 === 204800000);
+assert(X.delta2(-5, 12) === 8000 ** 2 && X.delta2(-55, 88) === 242000 ** 2 && -5 * 5 ** 4 * 256 === -800000 && 256 * 55 ** 5 === 128840800000 && 3125 * 88 ** 4 === 187404800000);
 { const F = (y) => (y - 10) ** 4 * (y * y + 400) - 3125 * 12 ** 4 * (y - 15); assert(F(40) === 0 && F(40.001) * F(39.999) < 0); }
 same(X.degrees([1, 0, 0, 0, -5, 12], 3), [1, 2, 2]);
 same([X.size(15, 12), X.size(-5, 12), X.size(20, 16), X.size(-4, 2), X.size(-55, 88), X.size(11, 44)], [20, 10, 60, 120, 60, 10]);

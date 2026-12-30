@@ -22,7 +22,7 @@ export function closure(gens, n) {
 
 // ---- the box with four cups
 const four = [[1, 2, 3, 0]], swap = [2, 1, 0, 3], turn3 = [1, 2, 0, 3], doubles = [[1, 0, 3, 2], [2, 3, 0, 1]];
-export const boxes = [[...four, swap], [...doubles, turn3], [turn3, [1, 0, 2, 3]], four, [...four, [1, 0, 2, 3]], doubles, [turn3]].map((g) => closure(g, 4));
+export const boxes = [[turn3, [1, 0, 2, 3]], [...doubles, turn3], [...four, swap], four, [...four, [1, 0, 2, 3]], doubles, [turn3]].map((g) => closure(g, 4));
 export const press = (G, chance) => G[Math.min(G.length - 1, Math.floor(chance * G.length))];
 export const saysPress = (seen, total, p) => {
   const moved = p.filter((x, i) => x !== i).length;
@@ -30,7 +30,7 @@ export const saysPress = (seen, total, p) => {
 };
 export const saysOpen = (seen, G) => {
   const all = seen.size === G.length, rest = closure([...seen.values()], 4).length;
-  return `The list has ${many(G.length, "entry").replace("entrys", "entries")}. ${all ? "You have seen all of them." : `You have seen ${seen.size}. ${rest === G.length ? "The others follow from these." : `From these only ${rest} follow.`}`}`;
+  return `The list has ${many(G.length, "entry").replace("entrys", "entries")}. ${all ? "You have seen all of them." : `You have seen ${seen.size}. ${rest === G.length ? "The others follow from these." : rest === 1 ? "Nothing else follows from this." : `From these only ${rest} follow.`}`}`;
 };
 
 // ---- drawings on four places: a set of arrows "ij"
@@ -127,8 +127,8 @@ export function degrees(f, p) {
 }
 export const primes = range(4000).slice(2).filter((n) => { for (let k = 2; k * k <= n; k++) if (n % k === 0) return false; return true; });
 export const clocks = [
-  { name: "x^4 - 8x^2 + 4x + 7", f: [1, 0, -8, 4, 7] },
   { name: "x^5 - 4x + 2", f: [1, 0, 0, 0, -4, 2] },
+  { name: "x^4 - 8x^2 + 4x + 7", f: [1, 0, -8, 4, 7] },
   { name: "x^3 - 3x + 1", f: [1, 0, -3, 1] },
   { name: "x^5 + 11x + 44", f: [1, 0, 0, 0, 11, 44] },
 ];

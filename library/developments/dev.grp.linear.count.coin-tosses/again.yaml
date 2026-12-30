@@ -6,14 +6,15 @@
 - part: One vector after the other
   ask: What must the next vector avoid, and why does it not matter which vectors came before?
   say: 'It must avoid the span of the vectors that are there. Over a field with $q$ elements the span of $k$ independent vectors has $q^k$ elements, whichever
-    they are. So there are $q^n - q^k$ choices. It is not enough to avoid zero after dividing out the old vectors: multiples of them may still be added.'
-- part: Only the last columns are in danger
+    they are. So there are $q^n - q^k$ choices. If one divides out the old vectors, the next vector has to avoid the class of zero, and this is enough. But each class consists of $q^k$ vectors, and all of them count.'
+- part: Most of the danger lies in the last columns
   ask: Why does the share of the invertible matrices over a given finite field not tend to zero as the matrices grow?
-  say: The column after $k$ independent ones spoils the list with the chance $q^{k-n}$. This is tiny except for the last few columns, and the chances add
-    up to a geometric series. So the losses have a bound that does not depend on $n$.
+  say: The column after $k$ independent ones spoils the list with the chance $q^{k-n}$. This is tiny except for the last few columns. For $q = 2$ and
+    $n \ge 2$ keep the factors of the last two columns, $\frac12 \cdot \frac34 = \frac38$. The chances of all the others add up to less than $\frac18 + \frac1{16} + \dots = \frac14$. So
+    the share is at least $\frac38 \cdot \frac34 = \frac9{32}$, whatever $n$ is. For $q \ge 3$ all the chances together add up to less than $\frac1{q - 1} \le \frac12$, so the share stays above $\frac12$.
 - part: One danger on the average
-  ask: On the average one sum of columns is zero in a large matrix of coin tosses. Why do many matrices have none?
-  say: The average does not say how the sums are spread. Their number is always one less than a power of two, and the matrices with three or seven of them
+  ask: On the average almost one sum of columns is zero in a large matrix of coin tosses. Why do many matrices have none?
+  say: The average does not say how the sums are spread. Their number is always one less than a power of two, and the matrices with three or more of them
     make up for those with none.
 - part: The matrices of determinant one
   ask: Why do equally many matrices belong to each determinant other than zero?

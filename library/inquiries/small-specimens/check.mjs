@@ -42,7 +42,7 @@ for (let k = 0; k < 500; k++) {
   same(mul(line(O, a), line(O, b), line(O, c)), line(O, a - b + c));
   const w = mul(line(P, a), line(Q, a), line(R, a));
   assert(glide(w)); same(mul(w, w), X.none);
-  // the middle lines, and the bisectors of the angles
+  // the middle lines of the sides, and the third fold as the product of three; the bisectors of the angles are not tested
   const u = X.middleLine(P, Q), v = X.middleLine(Q, R), M = X.crossing(u, v);
   near(X.far(M, P), X.far(M, R), 1e-5 * (1 + X.far(M, P)));
   if (X.far(M, P) < 50) same(mul(X.mirror(...v), X.mirror(...u), X.mirror(M, [P[0] - M[0], P[1] - M[1]])), X.mirror(...X.middleLine(P, R)));

@@ -103,7 +103,7 @@ export const pieces = {
       poly(under, [P, Q, R, P], "tri");
       const flat = !O || Math.hypot(O[0] - 360, O[1] - 220) > 6000;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
-      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [O, [P[0] - O[0], P[1] - O[1]]], "mid mid--d"), spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
+      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d"), spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
       const name = (l, w, p, q) => {
         const d = Math.hypot(...l[1]) || 1, s = (l[1][0] * ((p[0] + q[0]) / 2 - 360) + l[1][1] * ((p[1] + q[1]) / 2 - 220)) > 0 ? 1 : -1;
         text(under, [held(l[0][0] + (s * 34 * l[1][0]) / d + 14, 14, 700), held(l[0][1] + (s * 34 * l[1][1]) / d, 24, 430)], "mid__name", w);
@@ -261,12 +261,12 @@ export const pieces = {
       says.textContent = "The rings are the foot of the perpendicular and the midpoint, carried over from the left. The dots are drawn anew on each side.";
       const d = X.far(X.see(F), X.see(C));
       if (d < 1e-9) says.textContent += " Here C lies on the line through A and B, so the foot is C itself.";
-      else if ([F, F.map(X.other)].some((p) => X.see(p).some((v) => Math.abs(v) > 4.8))) says.textContent += " The foot lies outside one of the two sheets.";
+      else if ([F, F.map(X.other)].some((p) => X.see(p).some((v, i) => Math.abs(v) > (i ? 190 : 185) / 38))) says.textContent += " The foot lies outside one of the two sheets.";
     };
     const move = (i, d) => () => {
       const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));
       if (ok) (C = D), draw();
-      else says.textContent = "This step would carry C off one of the two sheets. Try another one.";
+      else says.textContent = "This step would carry C too near to the edge of one of the two sheets, or over it. Try another one.";
     };
     const row = (i, w) => buttons([[`${w} + 1`, move(i, [1, 0])], [`${w} − 1`, move(i, [-1, 0])], [`${w} + √2`, move(i, [0, 1])], [`${w} − √2`, move(i, [0, -1])]]);
     where.classList.add("where");

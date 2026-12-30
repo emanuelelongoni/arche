@@ -13,14 +13,14 @@ Somebody turns a cube so that it stands in the same place as before. There are $
 :::piece cube
 :::
 
-*Choose what you want to see, and turn.* Can it happen that all numbers are back in their places, although the cube has been turned?
+*Choose what you want to see, and turn.* The turns are done one after the other. To try a single one, go back to the beginning first. Can it happen that all numbers are back in their places, although the cube has been turned?
 
 We call such a set of things a *picture* of the group. Each turn rearranges the things, and to do one turn after the other is to do one rearrangement after the other. (The usual word is *action*.) The cube has many pictures: $3$ axes through the middles of the faces, $4$ long diagonals, $6$ faces, $8$ corners, $12$ edges.
 
 :::try blind
-What does a picture not show? (a) Show that the turns that leave everything in a picture in its place form a normal subgroup. (b) Find it for the five pictures of the cube.
+What does a picture not show? (a) Show that the turns that leave everything in a picture in its place form a normal subgroup. (b) Find it for the axes, the long diagonals, the faces, the corners and the edges. An axis that is only turned round, end for end, counts as being in its place, and so does a diagonal.
 +++ A hint
-For (b): a turn that keeps the axes in their places may still turn some of them round.
+For (b), begin with the axes. Which turns keep the axis from left to right in its place, and what do these do to the other two?
 +++ Ours
 (a) If two turns leave everything in its place, so do their product and their inverses. If $k$ is such a turn and $g$ is any turn, then $gkg^{-1}$ first carries a thing $gx$ to $x$, leaves it there, and carries it back. So it leaves everything in its place too.
 
@@ -54,11 +54,11 @@ $c$ leaves $ax$ alone exactly if $a^{-1}ca$ leaves $x$ alone. That is, $c$ lies 
 :::
 
 :::try twelve
-On each face of the cube draw both diagonals. That makes $12$ short diagonals. There are also $12$ edges. Do the two pictures show the same? In other words, can one give each edge a short diagonal, so that every turn carries partners to partners?
+On each face of the cube draw both diagonals. That makes $12$ short diagonals. There are also $12$ edges. Do the two pictures show the same? In other words, can one pair each edge with a short diagonal, one to one, so that every turn carries partners to partners?
 +++ A hint
-Find the keeper of an edge and the keeper of a short diagonal.
+If a turn keeps an edge where it is, what must it do to the partner of this edge? So compare the keeper of an edge with the keeper of a short diagonal.
 +++ Ours
-No. An edge is kept by the half turn about the axis through its middle, and by nothing else except to do nothing. A short diagonal is kept by the half turn about the axis of its face. If an edge and a short diagonal were partners, they would have the same keeper. But a half turn about the axis of a face keeps no edge. So no edge can have a short diagonal as its partner.
+No. An edge is kept by the half turn about the axis through its middle, and by nothing else except to do nothing. A short diagonal is kept by the half turn about the axis of its face. If an edge $x$ and a short diagonal $y$ were partners, they would have the same keeper. For a turn that keeps $x$ carries the pair $x, y$ to a pair with $x$ in it, and that is the same pair, so it keeps $y$ too. In the same way it goes from $y$ to $x$. But a half turn about the axis of a face keeps no edge. So no edge can have a short diagonal as its partner.
 :::
 
 So the *number* of things does not decide. But here a simple count betrays the difference. The half turn about the axis of a face leaves $4$ short diagonals in their places and no edge. Let us remember this. For each element of the group one can count how many things it leaves alone. We call this list of numbers the *fingerprint* of the picture.
@@ -66,7 +66,7 @@ So the *number* of things does not decide. But here a simple count betrays the d
 If two pictures show the same, they have the same fingerprint. *Is the reverse true?*
 
 :::answer 0
-Two pictures in one piece show the same if a thing in the one has the same keeper as a thing in the other. The number of things does not decide. Perhaps the fingerprint does.
+Two pictures in one piece show the same exactly if a thing in the one has the same keeper as a thing in the other. The number of things does not decide. Perhaps the fingerprint does.
 :::
 
 # The smallest picture
@@ -124,13 +124,13 @@ They are triples of axes at right angles to each other, and each turn rearranges
 :::
 
 :::answer 1
-A picture consists of pieces, and each piece has as many things as the keeper fits into the group. Few things are possible only if there are large subgroups that together keep nothing hidden.
+A picture consists of pieces, and each piece has as many things as the keeper fits into the group. Few things are possible only if there are large subgroups such that no element except $1$ lies in the keepers of all things.
 :::
 
 # Fingerprints
 @ Is it enough to count what stays?
 
-Two pictures of the same group are given. Somebody tells you for each element of the group how many things it leaves in their places, in the one picture and in the other. All numbers agree. Must the pictures show the same? They need not be in one piece now. To show the same means again: one can give each thing of the first a partner in the second, so that partners are carried to partners.
+Two pictures of the same group are given. Somebody tells you for each element of the group how many things it leaves in their places, in the one picture and in the other. All numbers agree. Must the pictures show the same? They need not be in one piece now. To show the same means again: one can pair the things of the first with the things of the second, one to one and with none left over, so that partners are carried to partners.
 
 Begin with a single rearrangement $\sigma$ and its powers.
 
@@ -165,7 +165,7 @@ A half turn leaves the two faces on its axis in their places and moves the other
 But the pictures do not show the same. On the right there is a thing that all turns leave alone. On the left there is none.
 :::
 
-So the fingerprint is not enough. But this example is a little cheap, because the pictures fall into pieces. The fingerprint says how many pieces there are, and still it does not say which ones.
+So the fingerprint is not enough. The fingerprint says how many pieces there are, and still it does not say which ones.
 
 :::try pieces
 Show that the number of pieces is the average of the numbers in the fingerprint.
@@ -175,12 +175,30 @@ Count the pairs of an element $a$ and a thing $x$ with $ax = x$ in two ways.
 If a piece has $n$ things, the keeper of each of them has $\frac gn$ elements, where $g$ is the number of all elements. So the things of this piece add $n \cdot \frac gn = g$ pairs. So there are $g$ times as many pairs as pieces. On the other side the number of pairs is the sum of the fingerprint. Divide by $g$. (For the brick this is $\frac{6 + 2 + 2 + 2}4 = 3$, on both sides.)
 :::
 
-*And if both pictures are in one piece?* Then each is given by a keeper. For a commutative group nothing can happen: all things of a piece have the same keeper, so an element leaves all alone or none, and the fingerprint tells the keeper.
+What would be enough? The brick was betrayed by a thing that *all* turns leave alone. One element at a time does not see this.
 
-So we need a group that is not commutative, and we must look for quite a while. The smallest examples have seven things in each picture.
+:::try subgroups
+For each subgroup $K$ count the things that every element of $K$ leaves alone. Let two pictures of a finite group, with finitely many things each, have the same number for each $K$. Show that they show the same.
++++ A hint
+Look at the keepers of all things in both pictures, and choose one with as many elements as possible.
++++ Another hint
+Let $K$ be this keeper, of a thing $x$ in the first picture. What do you know about a thing in the second one that $K$ leaves alone? Then take a piece away from each picture.
++++ Ours
+Let $K$ be a keeper with as many elements as possible among all keepers in both pictures. Say it is the keeper of $x$ in the first one. So $K$ leaves something alone there, and by assumption also some thing $y$ in the second picture. The keeper of $y$ contains $K$ and does not have more elements, so it is $K$. So the piece of $x$ and the piece of $y$ show the same, by the law on keepers.
+
+Take both pieces away. From each number the same is subtracted, so the numbers still agree. Go on in the same way. As the subgroup $\{1\}$ leaves everything alone, both pictures always have the same number of things left, and they are used up together.
+:::
+
+:::law One by one is less
+Two finite pictures of a finite group show the same exactly if every *subgroup* leaves equally many things alone in both. The fingerprint counts this only for the subgroups that consist of the powers of a single element.
+:::
+
+The example of the brick is a little cheap, because its pictures fall into pieces. *And if both pictures are in one piece?* Then each is given by a keeper. For a commutative group nothing can happen: all things of a piece have the same keeper, because $aHa^{-1} = H$. So an element leaves all alone or none, and the fingerprint tells the keeper.
+
+So we need a group that is not commutative, and one must look for quite a while. The smallest examples have seven things in each picture. (We take this on trust.) Here is one.
 
 :::answer 2
-For a single rearrangement the fingerprint decides. For two or more it does not. It tells the number of pieces, but not what they are.
+For a single rearrangement and its powers the fingerprint decides. For larger groups it need not. It tells the number of pieces, but not what they are. If one counts for all subgroups, one knows everything.
 :::
 
 # Seven secrets
@@ -190,7 +208,7 @@ Seven people have formed seven committees with three members each:
 $$246, \ 145, \ 347, \ 123, \ 257, \ 167, \ 356 .$$
 Any two people sit together in exactly one committee, and any two committees have exactly one person in common.
 
-Each person has a secret number. The numbers are not told. But each committee tells the *sum* of the numbers of its members. Can one find the secrets?
+Each person has a secret number. The numbers are not told. But each committee tells the *sum* of the numbers of its members, $s_1$ for the first committee $246$, $s_2$ for the second one $145$, and so on up to $s_7$ for $356$. Can one find the secrets?
 
 :::piece secrets
 :::
@@ -198,19 +216,19 @@ Each person has a secret number. The numbers are not told. But each committee te
 *Press a person to change the number, until all sums are right.* Is there only one solution?
 
 :::try secrets
-(a) Let $s_1, \dots, s_7$ be the sums. How does one find the number of person $1$ from them? (b) Why does it follow that for all numbers $s_1, \dots, s_7$ there is exactly one solution, if fractions are allowed?
+(a) How does one find the number of person $1$ from $s_1, \dots, s_7$? (b) Why does it follow that for all numbers $s_1, \dots, s_7$ there is exactly one solution, if fractions are allowed?
 +++ A hint
 Add the sums of the three committees in which person $1$ sits. How often does each person occur?
 +++ Ours
 (a) Person $1$ sits in three committees. Each other person shares exactly one committee with person $1$. So the sum $A$ of these three sums is $3x_1$ and all other numbers once, $A = 2x_1 + S$, where $S$ is the sum of all seven secrets. If one adds all seven sums, each person is counted three times, so this is $3S$. So
 $$x_1 = \frac12\left(A - \frac{s_1 + \dots + s_7}3\right) .$$
-(b) The formula shows that there is at most one solution. The table of these seven equations with seven unknowns therefore has an inverse, and so there is always a solution.
+(b) The formula shows that there is at most one solution. The matrix of these seven equations with seven unknowns therefore has an inverse, and so there is always a solution.
 :::
 
-Now comes the group. A *renaming* is a rearrangement of the seven people under which every committee becomes a committee. [There are $168$ of them](A:grp.linear.fano-plane). They move the seven people, and they also move the seven committees. So we have two pictures with seven things each.
+Now comes the group. A *renaming* is a rearrangement of the seven people under which every committee becomes a committee. [There are $168$ of them](A:grp.linear.fano-plane), and some renaming carries any two different people to any two different people. (Both facts we take on trust.) They move the seven people, and they also move the seven committees. So we have two pictures with seven things each.
 
 :::try different
-Show that the two pictures do not show the same. You may use that the renamings can carry any two different people to any two different people.
+Show that the two pictures do not show the same.
 +++ A hint
 Suppose a person $x$ and a committee $C$ had the same keeper. Does $x$ belong to $C$?
 +++ Ours
@@ -219,21 +237,25 @@ Suppose that the renamings that keep the person $x$ were the same as those that 
 
 But the two pictures have something in common, and it is just the mixing of the secrets. Let the people have numbers $x_1, \dots, x_7$, and let $T$ be the rule that makes the seven sums out of them. *If one first renames the people and then forms the sums, one gets the same as if one first forms the sums and then renames the committees.* For the members of a committee go where the committee goes.
 
-In tables: let $P$ be the table that rearranges the seven numbers of the people, and $Q$ the one that rearranges the seven numbers of the committees, for the same renaming. Then
+For example, let the renaming exchange $2$ and $3$, and also $6$ and $7$. The first committee $246$ goes to $347$, which is the third. So the new third sum is the old first one, whether one renames first or adds first.
+
+Now write $T$ as a matrix. Each row belongs to a committee and each column to a person:
+$$T = \begin{pmatrix} 0&1&0&1&0&1&0 \\ 1&0&0&1&1&0&0 \\ 0&0&1&1&0&0&1 \\ 1&1&1&0&0&0&0 \\ 0&1&0&0&1&0&1 \\ 1&0&0&0&0&1&1 \\ 0&0&1&0&1&1&0 \end{pmatrix}$$
+For a renaming let $P$ be the matrix that carries the number of each person $j$ to the place $i$ to which $j$ goes. It has a $1$ in the row $i$ and the column $j$ if $j$ goes to $i$, and $0$ elsewhere. Let $Q$ be the same for the committees. Then our sentence says
 $$TP = QT .$$
 
 :::law Mixing
-Let two pictures of a group with the same number of things be given, and a table $T$ of numbers that has an inverse. If $TP = QT$ for the rearrangements $P$ and $Q$ of each element, the two pictures have the same fingerprint.
+Let two pictures of a group with the same number of things be given, and a matrix $T$ that has an inverse. If $TP = QT$ for the rearrangements $P$ and $Q$ of each element, the two pictures have the same fingerprint.
 :::
 
 :::try mixing
 Prove it.
 +++ A hint
-How does one read off from the table of a rearrangement how many things stay in their places?
+How does one read off from the matrix of a rearrangement how many things stay in their places?
 +++ Another hint
 $AB$ and $BA$ have the same sum of the numbers on the diagonal.
 +++ Ours
-The table $P$ has a $1$ at the place $(i, j)$ if $j$ goes to $i$, and $0$ elsewhere. So there is a $1$ on the diagonal exactly for the things that stay. So the number of things that stay is the sum of the numbers on the diagonal, the *trace* of $P$. From $TP = QT$ it follows that $Q = TPT^{-1}$. And the trace of $T(PT^{-1})$ is the trace of $(PT^{-1})T = P$.
+$P$ has a $1$ on the diagonal exactly for the things that stay. So the number of things that stay is the sum of the numbers on the diagonal, the *trace* of $P$. From $TP = QT$ it follows that $Q = TPT^{-1}$. And the trace of $T(PT^{-1})$ is the trace of $(PT^{-1})T = P$.
 :::
 
 So each renaming keeps as many committees as people. Nobody has looked at a single renaming. And still no person can be a partner of a committee.
@@ -245,10 +267,10 @@ There the $168$ renamings become tables of zeros and ones, and the count is foun
 :::try undo
 If the pictures *do* show the same, there is a very simple $T$. Which one? What is different about the $T$ of the seven sums?
 +++ Ours
-If each thing has a partner, let $T$ carry the number of each thing to its partner. In each row and column this table has a single $1$. The $T$ of the sums has three ones in each row and in each column. It does not say which committee belongs to a person. It gives each committee a mixture.
+If each thing has a partner, let $T$ carry the number of each thing to its partner. In each row and column this matrix has a single $1$. The $T$ of the sums has three ones in each row and in each column. It does not say which committee belongs to a person. It gives each committee a mixture.
 :::
 
-One can also go back: if two pictures have the same fingerprint, there is always such a $T$, perhaps with complex numbers in it. ([This is a theorem on characters.](A:grp.extensions.character-determines-representation)) So "same fingerprint" and "same up to mixing" mean the same.
+One can also go back: if two pictures have the same fingerprint, there is always such a $T$, perhaps with complex numbers in it. ([This is a theorem on characters.](A:grp.extensions.character-determines-representation)) So "same fingerprint" and "same up to mixing" mean the same thing, and the people and the committees are the same up to mixing without being the same.
 
 # Two drums
 @ Can one hear which picture it is?
@@ -264,12 +286,15 @@ Take a triangle of paper with a right angle and two equal legs. Its three sides 
 
 *Put a stone on a triangle and press a letter.* The stone goes through this side into the next triangle. If there is none, because the side lies on the rim, it stays. Press several letters one after the other, for all seven stones at once. How many stones are at their beginning again, on the left and on the right?
 
+On the left the triangles are the seven people. On the right they are the seven committees, with these numbers:
+$$\begin{array}{ccccccc} 1&2&3&4&5&6&7 \\ 246&145&347&123&257&167&356 \end{array}$$
+
 :::try letters
 In the left drum the stones move like this:
 $$a:\ 2 \leftrightarrow 3,\ 6 \leftrightarrow 7, \qquad b:\ 1 \leftrightarrow 3,\ 5 \leftrightarrow 7, \qquad c:\ 1 \leftrightarrow 4,\ 2 \leftrightarrow 7 .$$
 Show that $a$, $b$ and $c$ are renamings of the seven people. How do they move the committees?
 +++ A hint
-The committees have the numbers $1$ to $7$ in the order in which they stood with the secrets: $1$ is $246$, $2$ is $145$, and so on.
+Begin with $a$, which exchanges $2$ with $3$ and $6$ with $7$. Where does it carry $246$?
 +++ Ours
 $a$ carries $246$ to $347$, $145$ to $145$, $123$ to $123$, $257$ to $356$, and $167$ to $167$. So it exchanges the committees $1$ and $3$, and also $5$ and $7$, and it keeps the others.
 
@@ -280,7 +305,7 @@ $c$ carries $246$ to $167$ and $347$ to $123$, and it keeps $145$, $257$ and $35
 And these are exactly the rules by which the stones move in the right drum.
 :::
 
-So the left drum is the picture of the people, and the right one is the picture of the committees! Every word made of the letters $a$, $b$, $c$ is a renaming. So it brings as many stones back on the left as on the right.
+So the left drum really is the picture of the people, and the right one is the picture of the committees! Every word made of the letters $a$, $b$, $c$ is a renaming. So it brings as many stones back on the left as on the right.
 
 Now let the left drum vibrate. At a certain moment each point of the skin has a certain height $u$, and at the rim $u = 0$. A *pure tone* is a height $u$ for which
 $$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = -\lambda u$$
@@ -288,10 +313,17 @@ with a number $\lambda$. Then the skin can swing so that each point goes up and 
 
 Fold the drum together until all seven triangles lie on top of each other. Then the height $u$ becomes seven heights $u_1, \dots, u_7$ on a single triangle. *Seven secrets!* Let us mix them.
 
+First we must know what the seven heights have to do with each other. The *slope of $u$ across a side* tells how fast $u$ grows if one walks straight across this side.
+
+:::piece folding
+:::
+
+*Two neighbours are folded together.* The arrows show somebody who walks across the common side. Watch what becomes of the way in the second triangle.
+
 :::try fold
-What must the seven functions $u_1, \dots, u_7$ on the triangle fulfil, so that they come from a pure tone $u$ of the left drum? Look at a side, for instance $a$.
+The seven functions $u_1, \dots, u_7$ on the triangle come from a pure tone $u$ of the left drum. So on the drum the height goes on over each common side without a jump and without a kink. Take a side, for instance $a$, and measure all slopes *outwards*, out of the one triangle on which all lie now. What do $u_i$ and $u_j$ have to do with each other on this side, if $i$ and $j$ are neighbours there? And what holds if the side lies on the rim?
 +++ A hint
-If two triangles are neighbours, the height must go on without a jump and without a kink. After the folding, what does "without a kink" mean?
+Who walks out of the triangle $i$ walks into the triangle $j$.
 +++ Ours
 Inside the triangle each $u_i$ fulfils the equation with the same $\lambda$, because it does not notice turns and mirrors.
 
@@ -300,7 +332,7 @@ If $i$ and $j$ are neighbours at the side $a$, then $u_i = u_j$ on this side. An
 If the side $a$ of the triangle $i$ lies on the rim, then $u_i = 0$ there, and nothing is said on the slope.
 :::
 
-The rim is a nuisance. A trick helps. Colour the triangles of each drum black and white, so that neighbours have different colours. (In both drums this is possible.) On the black triangles change the sign: $w_i = u_i$ for white ones and $w_i = -u_i$ for black ones.
+So inside there are two rules, equal heights and opposite slopes, and on the rim there is another one. We would like to have the same rules for all sides, so that the stones can tell them. A trick helps. Colour the triangles of each drum black and white, so that neighbours have different colours. (In both drums this is possible.) On the black triangles change the sign: $w_i = u_i$ for white ones and $w_i = -u_i$ for black ones.
 
 :::try signs
 Show that the seven functions $w_i$ fulfil for each side $s$ a single rule. If the stone goes from $i$ to $j$ when one presses $s$, where $j = i$ is allowed, then on this side
@@ -311,7 +343,9 @@ If $i \ne j$, the triangles are neighbours, and exactly one of them is black. So
 If $i = j$, the side lies on the rim. The first rule says $w_i = -w_i$, so $w_i = 0$, which is right. The second says nothing.
 :::
 
-So the stones say everything, the rim included. And now comes the whole secret. For each committee add the three functions of its members.
+So the stones say everything, the rim included. It also goes back: if seven functions $w_i$ fulfil these rules and the equation inside, change the signs on the black triangles again and unfold. Then there is no jump, no kink, and the height is $0$ on the rim, so they come from a pure tone of the drum.
+
+And now comes the whole secret. For each committee add the three functions of its members.
 
 :::try mixdrums
 Let $w_1, \dots, w_7$ come from a pure tone of the left drum. Let $v_1 = w_2 + w_4 + w_6$ be the sum for the first committee, and in the same way $v_2, \dots, v_7$. Show that $v_1, \dots, v_7$ fulfil the rules of the *right* drum, with the same $\lambda$.
@@ -321,7 +355,11 @@ Press $s$. The members of a committee go to the members of a committee.
 A sum of functions that fulfil the equation with $\lambda$ fulfils it too.
 
 Now let $s$ carry the committee $C$ to $C'$. If the people $i$ in $C$ go to $j$, these $j$ are just the people in $C'$. On the side $s$ each $w_i = -w_j$, so the sum over $C$ is minus the sum over $C'$, so $v_C = -v_{C'}$. For the slopes it is the same without the minus. And in the right drum the letter $s$ carries the stone from the triangle $C$ to $C'$. So these are the rules of the right drum.
+
+In matrices this is one line. The heights obey $w = -Pw$ on the side $s$, where $P$ belongs to the letter $s$. So $Tw = -TPw = -Q\,(Tw)$.
 :::
+
+Now colour the right drum black and white as well, change the signs on its black triangles, and unfold. The seven functions $v_C$ become a height on the right drum.
 
 :::law Two drums
 The two drums have the same tones, and each tone equally often.
@@ -332,9 +370,9 @@ Finish the proof. Why does no tone get lost? And why do the two drums not have t
 +++ A hint
 The secrets can be found again from the sums.
 +++ Ours
-If all $v_C$ were $0$, all $w_i$ would be $0$, because one can find the secrets from the sums. So from a tone of the left drum one gets a tone of the right one. More exactly, the pure tones to one $\lambda$ form a space, and the mixing maps the left one into the right one so that nothing goes to $0$. The way back works in the same way. The formula for the secrets is a mixture too, and it carries the rules of the right drum to those of the left one. So both spaces have the same dimension.
+If all $v_C$ were $0$, all $w_i$ would be $0$, because one can find the secrets from the sums. So from a tone of the left drum one gets a tone of the right one. More exactly, the pure tones to one $\lambda$ form a space, and the mixing maps the left one into the right one so that nothing goes to $0$. The way back works in the same way. From $TP = QT$ it follows that $PT^{-1} = T^{-1}Q$. So if $v = -Qv$ on the side $s$, then $T^{-1}v = -T^{-1}Qv = -P\,(T^{-1}v)$. The formula for the secrets carries the rules of the right drum to those of the left one. So both spaces have the same dimension.
 
-The shapes are different. If the legs have the length $1$, the two corners of the left drum that are farthest from each other have the distance $\sqrt{10}$. In the right drum there are two with the distance $\sqrt{13}$.
+The shapes are different. If the legs have the length $1$, no two corners of the left drum have a distance larger than $\sqrt{10}$. In the right drum there are two with the distance $\sqrt{13}$.
 :::
 
 (One small thing we have passed over. A height that goes on without a jump and without a kink over all sides is really a pure tone there, also at the corners where triangles meet. [The library has a complete proof](A:geo.drums.transplant).)
@@ -342,17 +380,17 @@ The shapes are different. If the legs have the length $1$, the two corners of th
 :::piece tones
 :::
 
-*Both drums with the same tone.* Go through the tones. The heights look quite different. The number $\lambda$ has been calculated for each drum from its own shape, on squared paper with six steps on each leg. The heights on the right have not. They are mixed from those on the left.
+*Both drums with the same tone.* Green parts are up, orange parts are down. Go through the tones. The heights look quite different. The number $\lambda$ has been calculated for each drum from its own shape, on squared paper with six steps on each leg. So it is only an approximation of the tone of the skin, and the higher the tone, the worse it is. But on the paper too the numbers for both drums agree. The heights on the right have not been calculated from the shape. They are mixed from those on the left.
 
 :::found
-Carolyn Gordon, David Webb and Scott Wolpert found the first such pair in $1992$. Two drums with different shapes can sound exactly the same.
+Carolyn Gordon, David Webb and Scott Wolpert found the first such pair in the plane in $1992$. Two drums with different shapes can sound exactly the same.
 :::
 
 # What one can hear
 @ What do the tones betray after all?
 
 :::try rectangle
-A drum has the shape of a rectangle with the sides $A \ge B$. [Its tones are](A:x.geo.drums.rectangles)
+A drum has the shape of a rectangle with the sides $A \ge B$. Then the heights $\sin\frac{m\pi x}A \sin\frac{n\pi y}B$ are pure tones, and there are no others except sums of those with the same $\lambda$. (We take this on trust.) So the tones are
 $$\lambda = \pi^2\left(\frac{m^2}{A^2} + \frac{n^2}{B^2}\right) \qquad (m, n = 1, 2, 3, \dots) .$$
 Show that one can hear $A$ and $B$, if one knows that the drum is a rectangle. Two tones are enough.
 +++ A hint
@@ -363,36 +401,54 @@ $$\lambda_2 - \lambda_1 = \frac{3\pi^2}{A^2} .$$
 This gives $A$, and then $\lambda_1$ gives $B$.
 :::
 
-So among the rectangles one can hear the shape. [One can always hear the area](A:geo.drums.weyl). It decides how fast the number of tones grows if one goes up. Both our drums have the area $\frac72$.
+So among the rectangles one can hear the shape. ([The library does it in another way](A:x.geo.drums.rectangles), with the area and the lowest tone.) [One can always hear the area](A:geo.drums.weyl). It decides how fast the number of tones grows if one goes up. Both our drums have the area $\frac72$.
 
-But what lies behind the fingerprint cannot be heard. How far does this idea reach?
+But two pictures that are the same up to mixing are hard to tell apart by ear. How far does this idea reach?
 
 :::try hearpieces
-Take any picture of the $168$ renamings with $n$ things, and glue $n$ triangles by the rules for $a$, $b$ and $c$, not on the table but as a surface that may cross itself. (Then the drums need not lie flat.) Which surfaces have the same tones, as far as the argument with the mixing goes? Which ones does it not reach?
+Take any picture of the $168$ renamings with $n$ things, and glue $n$ triangles by the rules for $a$, $b$ and $c$, not on the table but as a surface that may cross itself. (Then the drums need not lie flat.) Let the rim swing *freely*. Then at the rim nothing is said on the height, but the slope across the rim is $0$. Show that pictures with the same fingerprint give surfaces with the same tones.
 +++ A hint
-What did we use of the seven people?
+Which rules do the heights $u_i$ fulfil now, without any change of signs?
++++ Another hint
+You may use that for the same fingerprint there is a matrix $T$ with an inverse and with $TP = QT$. It can be chosen with real numbers.
 +++ Ours
-We have used only a table $T$ with an inverse and with $TP = QT$. So all pictures with the same fingerprint as the first one give surfaces with the same tones. The colouring in black and white is needed only for a rim that is held fast. If the rim swings freely, the slope is $0$ there, and the rules hold without signs.
-
-If the fingerprints differ, the argument says nothing. It does not say that the tones are different.
+If $s$ carries $i$ to $j$, then on the side $s$ one has $u_i = u_j$, and the slopes outwards are opposite, $\text{slope of } u_i = -\text{slope of } u_j$. For $i = j$ the second rule says that the slope is $0$, and that is just the free rim. So the rules hold for all sides, without signs. In matrices they are $u = Pu$ for the heights and the same with a minus for the slopes. With $TP = QT$ the functions $Tu$ fulfil the rules of the other surface, and $T^{-1}$ leads back.
 :::
 
-- *It needs a group with two such pictures.* Without them nobody has found two drums in the plane that sound the same. All known pairs consist of copies of one piece, laid down in two ways.
-- *It needs corners.* The known pairs are polygons, and none of them is convex.
-- *It needs seven.* With fewer than seven things in one piece no group has two such pictures. (Robert Perlis proved this in $1977$.)
+For a rim that is held fast we needed a colouring in black and white, so that neighbours always differ. Is that only a trick, and could one do without it?
 
-The same coincidence occurs where nobody would look for a drum. There are two sets of numbers, one made with a root of an equation of the seventh degree and the other with a root of another one, in which every prime number falls apart into parts of the same sizes. But the two sets are not the same. Again the group of the seven committees stands behind them, and again seven is the smallest degree.
+:::try colouring
+Here are four pictures of the $168$ renamings, all in one piece, with the numbers of things that stay. The elements are sorted by their order, that is, by the smallest $n \ge 1$ for which the $n$-th power is $1$. Other orders do not occur.
+$$\begin{array}{r|rrrrr} & 1 & 2 & 3 & 4 & 7 \\ \hline A & 7 & 3 & 1 & 1 & 0 \\ B & 14 & 2 & 2 & 0 & 0 \\ C & 42 & 2 & 0 & 2 & 0 \\ D & 56 & 0 & 2 & 0 & 0 \end{array}$$
+Let the first surface be made from $D$ and two copies of $A$, and the second one from $C$ and two copies of $B$. Compare the fingerprints. Then show that the two surfaces do *not* have the same tones if every rim is held fast.
++++ A hint
+In $D$ the renamings $a$, $b$ and $c$ leave nothing alone. What does that mean for the rim?
++++ Ours
+The fingerprints are the same: $56 + 14 = 70 = 42 + 28$, then $0 + 6 = 2 + 4$, then $2 + 2 = 0 + 4$, then $0 + 2 = 2 + 0$, and $0 = 0$.
+
+Each of $a$, $b$, $c$ is not $1$, but its square is. In $D$ such an element leaves nothing alone, so no side of a triangle lies on a rim. This surface has no rim at all. The height that is $1$ everywhere on it is a pure tone with $\lambda = 0$, since nothing holds it fast. In $C$ and in $B$ each of $a$, $b$, $c$ leaves two things alone, so each piece has a rim. There a height with $\lambda = 0$ must be $0$: a skin without any force lies flat between its fixed edges. So $0$ is a tone of the first surface and not of the second.
+
+So $D$ cannot be coloured. The trick was not only a trick.
+:::
+
+For a rim held fast the argument needs a mixing *and* a colouring of both drums. If one of them is missing, it says nothing. What else is known?
+
+- *Copies of one piece.* The pairs of drums in the plane that we know of are made in this way, from copies of one piece that are laid down in two ways.
+- *Corners.* All these drums have corners on the rim, and none of them is convex.
+- *Seven.* With fewer than seven things in one piece no group has two pictures with the same fingerprint that do not show the same.
+
+The same coincidence occurs where nobody would look for a drum. There are two sets of numbers, one made with a root of an equation of the seventh degree and the other with a root of another one, in which every prime number falls apart into parts of the same sizes. But no renaming of the numbers that respects adding and multiplying carries the one set to the other. Again the group of the seven committees stands behind them, and again seven is the smallest degree.
 
 ## What you have in your hand
 
 - *Keepers.* A picture in one piece is a subgroup, up to $aHa^{-1}$.
 - *A picture shows everything* if no element except $1$ lies in all keepers.
-- *Fingerprints.* Count for each element what stays. The average is the number of pieces.
-- *Mixing.* If a table with an inverse carries one picture to the other, the fingerprints agree, and everything that can be added can be carried over, even the vibrations of a drum.
+- *Fingerprints.* Count for each element what stays. The average is the number of pieces. If one counts for each subgroup, one knows the whole picture.
+- *Mixing.* If a matrix with an inverse carries one picture to the other, the fingerprints agree. Whatever obeys rules made of sums can be carried over, even the vibrations of a drum.
 - *What mixing does not see.* Who is the partner of whom. For this there must be equal keepers.
 
 :::answer 3
-Two pictures can agree in every count and still not show the same. Then one can only be mixed out of the other. What depends only on sums cannot tell them apart, and the tones of a drum are of this kind.
+Two pictures can agree in the count for every single element and still not show the same. Then one can only be mixed out of the other. The tones of our two drums cannot tell them apart. Only a whole subgroup can: the $24$ renamings that keep one person leave no committee alone.
 :::
 
 # Your turn
@@ -407,13 +463,13 @@ Two pictures can agree in every count and still not show the same. Then one can 
 :::
 
 :::try walks
-Two networks of seven towns each. In the first there are roads with the names $a$, $b$, $c$ as in the left drum: a road $a$ joins $2$ and $3$, and so on, and where a letter does not lead to another town there is a road from the town to itself. The second network is made in the same way from the right drum. Show that for each $n$ there are equally many round trips with $n$ roads in both networks. (A round trip has a beginning, follows $n$ roads and ends where it began.)
+Two networks of seven towns each. In the first there are roads with the names $a$, $b$, $c$ as in the left drum: a road $a$ joins $2$ and $3$, and so on, and where a letter does not lead to another town there is a road from the town to itself. The second network is made in the same way from the right drum. A *round trip* begins at a town, follows some roads and ends where it began. Show that for all $i, j, k$ both networks have equally many round trips that use $i$ roads $a$, $j$ roads $b$ and $k$ roads $c$. And are the two networks the same?
 +++ A hint
-A trip is a town and a word with $n$ letters.
+A trip is a town and a word.
 +++ Ours
-A trip that begins at the town $i$ with $n$ roads is given by $i$ and a word made of $n$ letters. It is a round trip exactly if the word carries $i$ to $i$. So the number of round trips is the sum over all $3^n$ words of the number of towns that the word leaves alone. For each word this number is the same in both networks, because each word is a renaming and the fingerprints agree.
+A trip is given by the town where it begins and by a word made of the letters $a$, $b$, $c$. It is a round trip exactly if the word carries this town to itself. So the number of round trips is the sum of a number for each word with $i$ letters $a$, $j$ letters $b$ and $k$ letters $c$, namely the number of towns that the word leaves alone. Each word is a renaming, and the fingerprints agree. So the sums agree too.
 
-And how do the networks differ? If one leaves out the names of the roads and the roads from a town to itself, there is a chain $4 - 1 - 3 - 2 - 7$ on the left, with $5$ and $6$ also joined to $7$. On the right there is a chain $5 - 7 - 6 - 1 - 3$, with $2$ and $4$ also joined to $3$. That is the same shape. Only the names of the roads are different.
+In each network one town has three neighbours. From it two roads lead to towns where nothing goes on, and one road leads to a long arm with four more towns. On the left this is the town $7$, and the long arm begins with the road $c$ to $2$. On the right it is the town $3$, and the long arm begins with the road $a$ to $1$. So with the names of the roads the networks are different. Without the names they are the same!
 :::
 
 :::try planes
@@ -442,14 +498,14 @@ Let $\beta(a, b) = 0$ if $ab = ba$, and $1$ if $ab = zba$. This depends only on 
 
 ## Still open
 
-Nobody knows two convex drums in the plane with the same tones, and nobody knows whether there are any. Nobody knows two drums with a smooth rim and the same tones. The circle can be heard: among all drums with the same area it has the lowest first tone, and no other shape has a first tone as low. So if a drum has the tones of a circle, it is one.
+[Can one hear the shape of a convex drum? Can one hear the shape of a drum with a smooth rim?](https://arxiv.org/abs/2406.18369) Nobody knows two such drums in the plane with different shapes and the same tones, and nobody knows whether there are any. The circle can be heard: among all drums with the same area it has the lowest first tone, and no other shape has a first tone as low. So if a drum has the tones of a circle, it is one.
 
-And there is a question on the smallest pictures. A group is given by a few rearrangements of many things. How can a computer find the smallest number of things that show it? A fast way is known [if the group has no commutative normal subgroup except the trivial one](https://arxiv.org/abs/2501.16039). For all other groups none is known.
+And there is a question on the smallest pictures. A group is given by a few rearrangements of many things. How can a computer find the smallest number of things that show it? A fast way is known [if the group has no commutative normal subgroup except the trivial one](https://arxiv.org/abs/2501.16039). For groups in general none is known. (For the clocks we have found one.)
 
 :::ours
 A group is not something that one can look at. One sees the things that it moves. If one sees too few, a part of the group stays in the dark. If one sees enough, one can still have different pictures of the same group, and a picture in one piece is nothing else than a subgroup.
 
-The simplest thing to do with a picture is to count what stays. This says much. It gives the number of pieces, and for a single rearrangement it says everything. But for the seven people and the seven committees all numbers agree, and still there is no way to give each person a committee.
+The simplest thing to do with a picture is to count what stays. This says much. It gives the number of pieces, and for a single rearrangement it says everything. But for the seven people and the seven committees all numbers agree, and still there is no way to pair people with committees that every renaming respects.
 
-What there is instead is a mixture. From the numbers of the people one gets the sums of the committees, and back again. Whatever can be added goes along. This is why two drums can have the same tones and different shapes. The skin only adds, and by adding one cannot find out who is who.
+What there is instead is a mixture. From the numbers of the people one gets the sums of the committees, and back again. Whatever can be added goes along. This is why two drums can have the same tones and different shapes. The skin obeys rules made of sums, and from sums alone one cannot find out who is who.
 :::

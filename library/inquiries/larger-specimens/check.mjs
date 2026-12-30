@@ -60,4 +60,13 @@ assert.deepEqual([far(0), far(1)], [10, 13]);
   const grow = (H) => { const name = [...H].sort((x, y) => x - y).join(); if (seen.has(name)) return; seen.add(name); most = Math.max(most, H.length);
     for (let g = 0; g < 128; g++) if (!H.includes(g)) { const N = new Set(H), todo = [g]; while (todo.length && !N.has(Z)) { const x = todo.pop(); if (N.has(x)) continue; N.add(x); for (const h of [...N]) todo.push(M[x][h], M[h][x]); } if (!N.has(Z)) grow([...N]); } };
   grow([one]); assert.equal(most, 8); }
+// four pictures of the renamings as cosets: 7, 14, 42, 56 things; the two mixtures with 70 things
+{ const id = [0, 1, 2, 3, 4, 5, 6], mul = (g, x) => x.map((v) => g[v]), R = X.group([..."abc"].map((s) => id.map((i) => X.step(0, s, i))), mul, key, id), inv = (g) => id.map((i) => g.indexOf(i));
+  const order = (g) => { let n = 1, x = g; while (key(x) !== key(id)) (x = mul(g, x)), n++; return n; }, gen = (g) => X.group(g, mul, key, id), of = (n) => R.filter((g) => order(g) === n);
+  const twelve = (() => { for (const g of of(3)) for (const h of of(2)) { const H = gen([g, h]); if (H.length === 12) return H; } })();
+  const keepers = { A: R.filter((g) => g[0] === 0), B: twelve, C: gen([of(4)[0]]), D: gen([of(3)[0]]) }, table = {};
+  for (const [name, H] of Object.entries(keepers)) { const has = new Set(H.map(key)), stays = (g) => R.filter((x) => has.has(key(mul(inv(x), mul(g, x))))).length / H.length; table[name] = [1, 2, 3, 4, 7].map((n) => { const v = new Set(of(n).map(stays)); assert.equal(v.size, 1); return [...v][0]; }); }
+  assert.deepEqual(table, { A: [7, 3, 1, 1, 0], B: [14, 2, 2, 0, 0], C: [42, 2, 0, 2, 0], D: [56, 0, 2, 0, 0] });
+  assert.deepEqual(table.D.map((v, i) => v + 2 * table.A[i]), table.C.map((v, i) => v + 2 * table.B[i]));
+  assert.equal(keepers.A.length, 24); assert(X.committees.every((c) => keepers.A.some((g) => !c.every((i) => c.includes(g[i - 1] + 1))))); }
 console.log("larger-specimens: all numbers agree");

@@ -1,5 +1,5 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { el, S, picture, line, buttons, choice, press, focused } from "../draw.js";
+import { el, S, picture, line, buttons, choice, slider, press, focused } from "../draw.js";
 import * as X from "./math.js";
 
 const side = (...nodes) => {
@@ -43,7 +43,7 @@ export const pieces = {
       const moved = `${now}` !== `${X.still}`;
       says.textContent = !moved ? "The cube stands as at the beginning." : home === things.length ? "All numbers are back in their places. But the cube has been turned!" : `The cube has been turned. ${home} of ${times(things.length, "number")} ${home === 1 ? "is" : "are"} in ${home === 1 ? "its place" : "their places"}.`;
       const ways = to.flatMap((v, i) => (v === i ? [] : [`${i + 1} → ${v + 1}`]));
-      l.textContent = show === "short" ? "Only the three faces in front are shown." : ways.length ? `To the place of: ${ways.join(", ")}.` : "";
+      l.textContent = show === "short" ? "Only the three faces in front are shown, so you see 6 of the 12." : ways.length ? `To the place of: ${ways.join(", ")}.` : "";
     };
     const turn = (k) => () => ((now = X.times(X.turns[k], now)), draw());
     box.append(side(says, l, choice([["axes", "3 axes"], ["diagonals", "4 long diagonals"], ["faces", "6 faces"], ["corners", "8 corners"], ["edges", "12 edges"], ["short", "12 short diagonals"]], show, (v) => ((show = v), draw())), el('<p class="which">Turn the cube</p>'), buttons([["A quarter turn", turn("quarter")], ["A half turn", turn("half")], ["A third, about a diagonal", turn("third")], ["A half turn, about an edge", turn("edge")], ["As at the beginning", () => ((now = X.still), draw())]])));
@@ -52,7 +52,7 @@ export const pieces = {
 
   wheels(box) {
     const svg = picture(box, "0 0 640 250", "A clock and the wheels that have been chosen"), says = line(), l = log(), pick = el("<div></div>");
-    let m = 12, on = [2, 3], t = 0;
+    let m = 12, on = [2, 3], t = 0, full = false;
     const wheel = ([x, y], r, n, name, cls) => {
       S("circle", { cx: x, cy: y, r, class: `wheel ${cls}` }, svg);
       for (let i = 0; i < n; i++) { const a = (2 * Math.PI * i) / n; S("circle", { cx: x + (r - 9) * Math.sin(a), cy: y - (r - 9) * Math.cos(a), r: i ? 3 : 5, class: i ? "tooth" : "tooth tooth--first" }, svg); }
@@ -67,9 +67,9 @@ export const pieces = {
       on.forEach((n, i) => wheel([225 + w / 2 + i * w, 105], r, n, n, ""));
       const all = X.lcm(on), sum = on.reduce((a, b) => a + b, 0);
       says.textContent = on.length ? `${times(sum, "tooth", "teeth")} altogether. The wheels all stand at the beginning again after ${times(all, "tick")}. ${all === m ? "So they show the clock." : `The clock needs ${m}.`}` : "No wheel is chosen.";
-      l.textContent = `${times(t, "tick")} so far.${t && on.length && t % all === 0 ? " All wheels stand at the beginning." : ""}${t && t % m === 0 ? " The clock does too." : ""}`;
+      l.textContent = full ? "There is room for six wheels. Take one away first." : `${times(t, "tick")} so far.${t && on.length && t % all === 0 ? " All wheels stand at the beginning." : ""}${t && t % m === 0 ? " The clock does too." : ""}`;
     };
-    const ask = () => pick.replaceChildren(...[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => { const b = buttons([[`${n}`, () => ((on = on.includes(n) ? on.filter((v) => v !== n) : [...on, n].sort((a, c) => a - c).slice(0, 6)), (t = 0), ask(), draw(), pick.querySelector(`[data-n="${n}"]`).focus())]]).firstChild; b.dataset.n = n; b.setAttribute("aria-pressed", on.includes(n)); return b; }));
+    const ask = () => pick.replaceChildren(...[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => { const b = buttons([[`${n}`, () => ((full = !on.includes(n) && on.length === 6), full || (on = on.includes(n) ? on.filter((v) => v !== n) : [...on, n].sort((a, c) => a - c)), (t = 0), ask(), draw(), pick.querySelector(`[data-n="${n}"]`).focus())]]).firstChild; b.dataset.n = n; b.setAttribute("aria-pressed", on.includes(n)); return b; }));
     pick.className = "buttons";
     box.append(side(says, l, buttons([["One tick", () => (t++, draw())], ["Back to the beginning", () => ((t = 0), draw())]]), el('<p class="which">Wheels with so many teeth</p>'), pick, el('<p class="which">Hours of the clock</p>'), choice([[12, "12"], [30, "30"], [60, "60"]], m, (v) => ((m = +v), (t = 0), draw()))));
     ask(), draw();
@@ -125,7 +125,7 @@ export const pieces = {
     const svg = picture(box, "0 0 640 330", "Two drums, each made of seven triangles, with a stone on each triangle"), says = line(), l = log();
     let word = "", at;
     const start = () => ((word = ""), (at = [0, 1].map(() => [0, 1, 2, 3, 4, 5, 6])));
-    const place = [([x, y]) => [225 + 95 * x, 215 - 95 * y], ([x, y]) => [440 + 88 * x, 210 - 88 * y]];
+    const place = [([x, y]) => [215 + 90 * x, 212 - 90 * y], ([x, y]) => [440 + 90 * x, 212 - 90 * y]];
     const draw = () => {
       svg.replaceChildren();
       const n = [0, 1].map((d) => {
@@ -145,10 +145,28 @@ export const pieces = {
     start(), draw();
   },
 
+  folding(box) {
+    const svg = picture(box, "0 0 640 300", "Two triangles with a common side, and a way across this side"), says = line(); let turn = 0;
+    const draw = () => {
+      svg.replaceChildren();
+      // the common side stands upright at x = 320; the second triangle turns about it
+      const c = Math.cos((turn * Math.PI) / 180), put = ([x, y]) => [320 + (x > 0 ? x * c : x), 150 - y], up = [0, 125], down = [0, -125];
+      const arrow = (from, to, cls) => { const [a, b] = put(from), [d, e] = put(to), h = Math.sign(d - a) || 1; if (Math.abs(d - a) < 12) return; seg(svg, [a, b], [d, e], cls); S("polyline", { points: `${d - 13 * h},${e - 9} ${d},${e} ${d - 13 * h},${e + 9}`, class: `${cls} ring` }, svg); };
+      const tri = (tip, cls) => S("polygon", { points: [up, down, tip].map((p) => put(p).join()).join(" "), class: cls }, svg);
+      tri([-125, 0], "leaf leaf--one"), tri([125, 0], "leaf leaf--two");
+      seg(svg, put(up), put(down), "side--a side--rim");
+      arrow([-78, 24], [-6, 24], "way"), arrow([6, -24], [78, -24], "way way--two");
+      text(svg, put([-30, 58]), "small", "i"); if (Math.abs(c) > 0.3) text(svg, put([30, -68]), "small", "j");
+      says.textContent = turn === 180 ? "Both triangles lie on the same place. Look at the two arrows." : turn ? "The triangle j is turned about the common side." : "The way goes on from i to j.";
+    };
+    box.append(side(says, slider("Fold", 0, 180, 5, 0, (v) => ((turn = v), draw()))));
+    draw();
+  },
+
   tones(box) {
     const n = 6, svg = picture(box, "0 0 640 330", "Two drums with the heights of the same tone"), says = line(), many = 12, left = X.tones(0, n, many), right = X.tones(1, n, many);
     let k = 0;
-    const place = [([x, y]) => [225 + 95 * x, 215 - 95 * y], ([x, y]) => [440 + 88 * x, 210 - 88 * y]];
+    const place = [([x, y]) => [215 + 90 * x, 212 - 90 * y], ([x, y]) => [440 + 90 * x, 212 - 90 * y]];
     const draw = () => {
       svg.replaceChildren();
       const u = X.folded(0, n, left[k].height), both = [u, X.mixed(u)];
@@ -162,7 +180,7 @@ export const pieces = {
         for (const [p, v] of cells) { const s = Math.abs(v) / top; S("polygon", { points: p.map((q) => q.map((z) => z.toFixed(1)).join()).join(" "), class: v > 0 ? "up" : "down", "fill-opacity": (0.04 + 0.96 * s).toFixed(2), "stroke-opacity": (0.04 + 0.96 * s).toFixed(2) }, svg); }
         X.drums[d].forEach((t, i) => { for (const s of "abc") { const [p, q] = X.sides[s].map((j) => place[d](t[j])); seg(svg, p, q, X.step(d, s, i) === i ? "rim" : "fold"); } });
       });
-      says.textContent = `Tone ${k + 1}: λ = ${left[k].tone.toFixed(8)} on the left and ${right[k].tone.toFixed(8)} on the right.`;
+      says.textContent = `Tone ${k + 1}: λ = ${left[k].tone.toFixed(6)} on the left and ${right[k].tone.toFixed(6)} on the right.`;
     };
     const go = (d) => () => ((k = (k + d + many) % many), draw());
     box.append(side(says, buttons([["Next tone", go(1)], ["The one before", go(-1)]])));

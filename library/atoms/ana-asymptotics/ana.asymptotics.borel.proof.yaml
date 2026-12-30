@@ -20,7 +20,8 @@ body: |-
   *Step 3.* For $k\ge1$ and all $\lambda>0$ the $k$th term is at most $2^{-k}\lambda^{-(k-1)}$ in absolute value. It is $0$ unless $\lambda>\rho_k\ge2^k|c_k|$. In that case $|c_k|\lambda^{-k}\le\frac{|c_k|}{\rho_k}\lambda^{-(k-1)}\le2^{-k}\lambda^{-(k-1)}$.
 
   *Step 4.* The expansion holds. Fix $N$, and let $\lambda\ge1$ be at least $2\rho_k$ for all $k\le N$. Then the first $N+1$ terms are $c_k\lambda^{-k}$ exactly. So by the third step
-  $$\Bigl|F(\lambda)-\sum_{k<N}c_k\lambda^{-k}\Bigr|\le|c_N|\lambda^{-N}+\sum_{k>N}2^{-k}\lambda^{-(k-1)}\le(|c_N|+1)\lambda^{-N}.\qquad\blacksquare$$
+  $$\Bigl|F(\lambda)-\sum_{k<N}c_k\lambda^{-k}\Bigr|\le|c_N|\lambda^{-N}+\sum_{k>N}2^{-k}\lambda^{-(k-1)}\le(|c_N|+1)\lambda^{-N}.$$
+  So the remainder after $N$ terms is of the size of the next power, for every $N$. $\blacksquare$
 source:
   path: docs/proposals/levels/designs/large-parameter.yaml
   original: true

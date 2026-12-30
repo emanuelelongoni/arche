@@ -70,7 +70,7 @@ if reading("dev.grp.reflections.matsumoto.two-lists"):
         return x, y, z
 
     # corner of an order of the volumes: volume v stands at the place q[v]
-    seat = lambda q: (128 + 44 * turn(q)[0], 108 - 44 * turn(q)[1])
+    seat = lambda q: (128 + 40 * turn(q)[0], 108 - 40 * turn(q)[1])
 
     def front(p, q):
         """Is some face that contains the edge turned to the reader?"""
@@ -96,7 +96,9 @@ if reading("dev.grp.reflections.matsumoto.two-lists"):
         for k in (1, 2, 1, 3, 2, 1):
             p, q = seat(here), seat(step(here, k))
             f.arrow(*p, *q, 0, "x")
-            f.text((p[0] + q[0]) / 2 + 8, (p[1] + q[1]) / 2 - 3, str(k), size=12)
+            x, y = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+            r = 11 / math.hypot(x - 128, y - 108)
+            f.text(x + r * (x - 128), y + r * (y - 108) + 4, str(k), size=12)
             here = step(here, k)
         f.dot(*seat(here), "b", 5)
     with Fig("around", 200) as f:

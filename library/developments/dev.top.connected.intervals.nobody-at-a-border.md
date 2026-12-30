@@ -166,7 +166,7 @@ A painting can be carried back along a map, but not forward. If two points with 
 *One place below, two above.* Below the graph of $|x|$ lie the points, beside it their images.
 :::
 
-Look at your own set once more, now together with its image under $x \mapsto |x|$ or another map that you choose.
+Look at your own set once more, now together with its image under $x \mapsto |x - 4|$. This map folds the line at $4$.
 
 ::live top-connected/own-set show=image
 

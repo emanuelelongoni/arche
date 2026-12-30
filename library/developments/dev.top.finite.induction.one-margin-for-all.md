@@ -34,7 +34,7 @@ Let a space with a distance be covered by a family of open sets. We say that the
 A space is *compact* if every family of open sets that covers it has finitely many members that already cover it.
 :::
 
-That $[0, 1]$ has this property is [the theorem of Heine and Borel](/atom/ana.line.heine-borel). Here is the idea. Go from $0$ to the right as long as finitely many sets are enough, and let $s$ be the least upper bound of the numbers that one reaches. Some set of the family contains $s$ and a small interval around it. So with this one set more one gets to $s$ and beyond it, unless $s = 1$.
+That $[0, 1]$ has this property is [the theorem of Heine and Borel](/atom/ana.line.heine-borel). Here is the idea. Go from $0$ to the right as long as finitely many sets are enough, and let $s$ be the least upper bound of the numbers that one reaches. Some set of the family contains $s$ and a small interval around it. So with this one set more one gets to $s$, and beyond it if $s < 1$. But beyond it is impossible, since $s$ was an upper bound. So $s = 1$, and $1$ itself is reached.
 
 So keep finitely many sets. In the opening two are enough, the set $[0, \frac1{10})$ of the number $0$ and the set of the number $1$, which contains everything but $0$. In them $0$ has the margin $\frac1{10}$ and $1$ has the margin $1$. The smaller of these two numbers is $\frac1{10}$. Is this a margin for all?
 

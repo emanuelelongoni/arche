@@ -45,7 +45,7 @@ Now take the distance away. There are only open sets. What is left of the formul
 
 ## Lines that never touch
 
-Every contour line has two sides. Let $U(r)$ be the set of all points on the side of the sea of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. Only the first set is an exception. For $U(0)$ take any open set that contains all of $A$, the sea with a strip of its shore. And $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$.
+Every contour line has two sides. Let $U(r)$ be the set of all points on the side of the sea of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. Now the line $0$ does not run along the shore itself. Draw it a little way up from the sea, below all the other lines, so that all of $A$ lies in the open set $U(0)$. And $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$.
 
 And the height of a point $x$ can be read off from these sets. It is the greatest lower bound of all $r$ with $x \in U(r)$. If there is no such $r$, it is $1$.
 

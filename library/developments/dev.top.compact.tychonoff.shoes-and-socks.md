@@ -122,7 +122,7 @@ The axiom of choice was used in two places: for a covering that is as large as p
 
 ## Rays
 
-Alexander's lemma is useful also where no product is in sight. Let $X$ be a set with a *total order*, so that of any two different elements one is the smaller one. Call the *rays* open, all $x < a$ and all $x > a$, and what one can make from them. This is the *order topology*. On the real line this gives the usual open sets.
+Alexander's lemma is useful also where no product is in sight. Let $X$ be a set with a *total order*, so that of any two different elements exactly one is the smaller one, and from $x < y$ and $y < z$ follows $x < z$. Call the *rays* open, all $x < a$ and all $x > a$, and what one can make from them. This is the *order topology*. On the real line this gives the usual open sets.
 
 :::atom top.finite.order | When is an ordered set compact?
 A nonempty set with a total order is compact if and only if every subset has a least upper bound in it.

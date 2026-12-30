@@ -64,14 +64,14 @@ These open sets form a topology on the positive whole numbers. Every row $B(a, b
 [^apart2]: Otherwise $x$ and $y$ would leave the same remainder after division by $p$, and $p$ would divide $y - x$. But $0 < y - x < p$. A space in which any two points lie in disjoint open sets is called a *Hausdorff* space. [When are there enough opens to tell points apart?](/read/dev.top.separation.compact.enough-opens)
 
 :::note
-*Where it comes from.* The space is called *Golomb space*, after Solomon Golomb, who studied it in 1959. That $m$ touches a set is often said in this way: $m$ lies in the *closure* of the set. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions) (there on all whole numbers, with rows that go on in both directions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
+*Where it comes from.* The space is called *Golomb space*, after Solomon Golomb, who studied it in 1959. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions) (there on all whole numbers, with rows that go on in both directions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
 :::
 
 ::drills rows
 
 ## Everything touches
 
-Now our argument about $30$ says something about the space. A number $m$ *touches* a set if each open set that contains $m$ also contains a number of the set.
+Now our argument about $30$ says something about the space. A number $m$ *touches* a set if each open set that contains $m$ also contains a number of the set. One also says that $m$ lies in the *closure* of the set.
 
 Let $a$ and $b$ have no common factor, and let $m$ be a multiple of $b$. An open set around $m$ contains a row $B(m, e)$ whose step has no common factor with $m$. So $e$ has none with $b$. Hence the numbers $m + ke$ run through all remainders after division by $b$, and [some of them belong to $B(a, b)$][^thirty].
 

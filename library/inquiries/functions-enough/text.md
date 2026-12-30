@@ -384,7 +384,7 @@ Take five sheets of glass, as large as the square. On each of them draw a patter
 :::piece sheets
 :::
 
-*Move the point.* On how many of the five sheets does it lie in a dark square?
+*Move the point.* In the large square the darker cells are dark on more sheets. On how many of the five sheets does it lie in a dark square?
 
 This is how the patterns are made. Cut the stretch from $0$ to $1$ into $5n$ equal cells and number them. For the sheet $q$ take out all the cells whose number leaves the same remainder as $q$ on division by $5$. These are the streets, and we take them without their ends. What is left are *blocks*, at most four cells long, with their ends. If the first or the last cell is a street, the point $0$ or $1$ is left over, and it is a block by itself. A dark square of the sheet $q$ is a block for $x$ times a block for $y$.
 

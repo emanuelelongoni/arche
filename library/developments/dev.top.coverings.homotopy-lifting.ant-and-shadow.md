@@ -75,7 +75,7 @@ So counting alone shows that the wire with two rounds is not a covering.
 
 Let $p$ be a covering, and let a path run below, beginning under the ant. The time from $0$ to $1$ can be cut into finitely many pieces such that during each piece the shadow stays in one evenly covered set. This is [the same argument with small steps](/read/dev.top.loops.degree-homotopy.four-bearings) as for the angle. *One step now means one sheet.* During each piece the ant stays in the sheet in which it is, and there it knows exactly where to go.
 
-If the path is deformed, cut the square of the deformation into small squares, each of which goes into one evenly covered set. Go through them row by row, from left to right. Where a new square meets those that are done, along one side or two sides with a common corner, the lift is known already. This part is in one piece, so it lies in one sheet, and the new square is lifted into the same sheet. *That is why the pieces fit.*
+If the path is deformed, cut the square of the deformation into small squares, each of which goes into one evenly covered set. Go through them row by row, from left to right. The first square is lifted into the sheet of the given point above its corner. Where a new square meets those that are done, along one side or two sides with a common corner, the lift is known already. This part is in one piece, so it lies in one sheet, and the new square is lifted into the same sheet. *That is why the pieces fit.*
 
 :::atom top.coverings.homotopy-lifting | Paths and deformations can be lifted
 Let $p$ from $E$ to $X$ be a covering.
@@ -87,7 +87,7 @@ Let $p$ from $E$ to $X$ be a covering.
 (c) More generally let $F$ be a continuous map from $Y \times [0, 1]$ to $X$, for any space $Y$. A lift that is given at the time $0$ extends in exactly one way to a lift of $F$.
 :::
 
-Part (c) is called the *homotopy lifting property*. For its proof do the same over a small piece of $Y$ at a time. Over each single point $y$ the lift is the lift of a path, and there is only one. So where two pieces of $Y$ overlap, the lifts agree.
+Part (c) is called the *homotopy lifting property*. For its proof take a point $y$ of $Y$, and cut the time into finitely many pieces such that during each of them $F$ sends a small open set around $y$ into one evenly covered set. Now $Y$ need not be in one piece. Instead, before each piece of time make the open set around $y$ smaller, until the lift that is known so far lies in one sheet at this moment. This happens only finitely many times. Over each single point $y$ the lift is the lift of a path, and there is only one. So where two pieces of $Y$ overlap, the lifts agree.
 
 :::pause
 Why does the lift of the deformation in (b) not move the end?

@@ -1,0 +1,151 @@
+owner: dev.top.hyperbolic-dynamics.stable.who-comes-in
+piles:
+- name: manifold
+  title: Which points come in?
+  show: 2
+  place: after the stable manifold
+  note: '*The dimension from the eigenvalues, the direction from the eigenvectors, the shape from the map.*'
+  items:
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/dimension
+    marks:
+      purpose: dimension-and-tangent
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: space
+      load: 1
+      belief: It is the plane of the eigenvectors itself.
+    form: choice
+    question: A continuously differentiable map of $\mathbb R^3$ keeps $0$ fixed and has there the matrix with the diagonal $\frac12, -\frac13, 4$ and zeros
+      elsewhere. What does the set $W$ of the points that stay near look like?
+    options:
+    - a curve that touches the third axis
+    - a piece of a surface that touches the plane of the first two axes
+    - the plane of the first two axes itself
+    - a ball
+    notes:
+    - That is the part that goes out.
+    - ''
+    - It touches this plane, but it may be curved.
+    - Then all eigenvalues would lie inside.
+    answer: 1
+    explanation: Two eigenvalues lie inside the unit circle. So $W$ is a piece of a surface over the plane of the first two coordinates, and it touches
+      this plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/linear-case
+    marks:
+      purpose: when-it-is-flat
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 1
+      belief: A nonlinear map has a curved stable manifold.
+    form: yesno
+    question: 'For the step $(x, y) \mapsto \bigl(\frac x2 + y^3,\ 3y\bigr)$: is the set of the points that stay near $(0, 0)$ a piece of the line $y =
+      0$?'
+    answer: true
+    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the curve
+      of the points that go out.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/formula-second
+    marks:
+      purpose: find-the-curve
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 2
+      belief: The curve is the same for each second factor.
+    form: numbers
+    question: Let $F(x, y) = \bigl(\frac x2,\ 3y + x^2\bigr)$. For which $c$ does $F$ carry the curve $y = c\,x^2$ into itself?
+    rows:
+    - $c$
+    answer:
+    - -4/11
+    explanation: $(x, cx^2)$ goes to $\bigl(\frac x2, (3c + 1)x^2\bigr)$. This lies on the curve if $3c + 1 = \frac c4$, so $\frac{11}4c = -1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/future
+    marks:
+      purpose: from-the-future
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: sequences
+      load: 2
+      belief: It is a trick to save calculation.
+    form: choice
+    question: Why does one compute the growing part $x_k^u$ from $x_{k+1}^u$ and not from $x_{k-1}^u$?
+    options:
+    - Because backwards mistakes shrink.
+    - Because the past is not known.
+    - Because $A$ is not invertible on this part.
+    notes:
+    - ''
+    - The past begins with $x_0$, and $x_0^u$ is what we look for.
+    - It is invertible there, and this is used.
+    answer: 0
+    explanation: Forwards a mistake is enlarged in each step, backwards it is made smaller. So only backwards one gets a contraction. The equation is the
+      same.
+    lean:
+      status: open
+      scope: To be written.
+- name: near
+  title: What the ball hides
+  show: 2
+  place: after the last remark
+  note: '*Read the definition of $W$ again.* All images have to stay in the ball.'
+  items:
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/return
+    marks:
+      purpose: read-the-definition
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: plane
+      load: 1
+      belief: The set $W$ contains all points that tend to $0$.
+    form: yesno
+    question: An orbit of a map with a saddle at $0$ tends to $0$. Must its first point lie in the local stable manifold $W$?
+    answer: false
+    explanation: It may start far away, or it may start in the ball and leave it once. But from some time on its points lie in $W$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/attracting-case
+    marks:
+      purpose: extreme-case
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.stable
+      needs: []
+      world: space
+      load: 2
+      belief: Then the theorem says nothing.
+    form: choice
+    question: All eigenvalues lie inside the unit circle. What does the theorem say then?
+    options:
+    - It does not apply, since there is no unstable space.
+    - $W$ is a curve.
+    - $W$ is the whole small ball.
+    notes:
+    - One of the spaces may be $\{0\}$.
+    - What is $E^s$?
+    - ''
+    answer: 2
+    explanation: $E^u = \{0\}$ and $E^s$ is the whole space. So $g = 0$, $W$ is the whole ball in the fitting norm, and everything in it comes in with a
+      geometric rate. This is the theorem on eigenvalues again.
+    lean:
+      status: open
+      scope: To be written.

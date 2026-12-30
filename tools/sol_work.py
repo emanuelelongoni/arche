@@ -23,13 +23,16 @@ def lane_of(library, row):
 
 def select(lane, library, claims):
     # Exclude old jobs, even expired ones. Only the original queue may resume them.
-    prior = {u for c in claims if c["kind"] == "certify" and c["state"] != "back" for u in c["units"]}
+    prior = {u for c in claims if w.certificate_history(c) for u in c["units"]}
     busy, dealt = w.taken(claims)
     scan = w.uncertified(library, busy | prior, dealt, everything=True)
     rows = [r for r in scan if lane_of(library, r) == lane]
     piece = w.to_certify(library, claims, rows=rows, limit=min(w.CERTIFY, 5))
     if piece:
         piece["sol_lane"] = lane
+    else:
+        print(f"No eligible first-round {lane} work. Held units and prior certificates "
+              "(including returned deliveries) are excluded. Astra handles follow-ups.")
     return piece
 
 

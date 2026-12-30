@@ -6,7 +6,7 @@ import { cube, sum3, type C } from "./radical";
 import "../fld-between/between.css";
 
 const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
-const say = (z: C) => `${z[0].toFixed(1).replace("-", "−")}${Math.abs(z[1]) < 0.05 ? "" : `${z[1] < 0 ? " − " : " + "}${Math.abs(z[1]).toFixed(1)}i`}`;
+const say = (z: C, d = 1) => `${z[0].toFixed(d).replace("-", "−")}${Math.abs(z[1]) < 0.05 ? "" : `${z[1] < 0 ? " − " : " + "}${Math.abs(z[1]).toFixed(d)}i`}`;
 
 /** Three roots with the sum 0 that can be dragged, the six values of Lagrange's sum, and its cube. */
 export default function Six() {
@@ -26,7 +26,7 @@ export default function Six() {
   };
   return (
     <>
-      <p>Drag the first or the second root. The third one keeps the sum at 0. Then change the order.</p>
+      <p>Drag one of the two filled points. The third root keeps the sum at 0. Then change the order. On the right are the six values of u, on a smaller scale.</p>
       <div className="duo duo--even">
         <svg ref={svg} viewBox="0 0 220 220" className="art" style={{ maxWidth: 300 }} role="group" aria-label="The three roots">
           <path d="M4 110H216M110 4V216" className="btw__axis" />
@@ -47,7 +47,7 @@ export default function Six() {
         <svg viewBox="0 0 220 220" className="art" style={{ maxWidth: 300 }} role="img" aria-label="The six values of u, in two triangles">
           <path d="M4 110H216M110 4V216" className="btw__axis" />
           {[[0, 1, 2], [3, 4, 5]].map((t, i) => (
-            <path key={i} d={`M${t.map((k) => px(values[k], 92 / far).join(" ")).join("L")}Z`} className={i ? "btw__dash" : "btw__line"} />
+            <path key={i} d={`M${t.map((k) => px(values[k], 92 / far).join(" ")).join("L")}Z`} className={(i === 0) === at < 3 ? "btw__dash" : "btw__line"} />
           ))}
           {values.map((v, k) => {
             const [a, b] = px(v, 92 / far);
@@ -59,7 +59,7 @@ export default function Six() {
         <button type="button" onClick={() => next("round")}>All move round</button> <button type="button" onClick={() => next("swap")}>Exchange the last two</button>
       </p>
       <div aria-live="polite">
-        <p className="big"><i>u</i> = {say(values[at])}, and <i>u</i>³ = {say(cube(values[at]))}</p>
+        <p className="big"><i>u</i> = {say(values[at], 2)}, and <i>u</i>³ = {say(cube(values[at]))}</p>
         <p>The large point is the value of <i>u</i> for this order. The values in its triangle all have the same third power. The other triangle has the third power {say(cube(values[row[0] ? 0 : 3]))}.</p>
       </div>
     </>

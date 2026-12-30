@@ -45,7 +45,7 @@ So for real roots the cube root of a complex number is [a third of an angle](/re
 :::pause no
 "So for each cubic with three real roots one only has to look carefully, and the complex cube root can be found in the same way." Is this right?
 +++
-No. To find $2+i$ Bombelli needed the root $4$. The real part $2$ of $2+i$ is half of a root. If no root is rational, there is no cube root $a+bi$ with a rational $a$, because $2a$ would be a root. Then one is where we began.
+No. The real part $2$ of $2+i$ is half of the root $4$. So to know it is to know a root. If no root is rational, there is no cube root $a+bi$ with a rational $a$, because $2a$ would be a root. Then one is where we began.
 :::
 
 ## A real root sign has lonely roots
@@ -74,7 +74,7 @@ Where are the other roots of $x^q-b^q$? For which $q$ do they lie in $E(b)$?
 They are $b$ times the $q$th roots of $1$. For $q=2$ there is only $-b$ besides $b$, and it lies in $E(b)$. For an odd $q$ only $1$ is a real $q$th root of $1$. So all other roots are not real, and they do not lie in the real field $E(b)$.
 :::
 
-*A real root sign with an odd prime exponent is never Galois. A square root always is.* This is the whole difference, and it decides everything.
+*A real root sign with an odd prime exponent that does something is never Galois. A square root always is.* This is the whole difference, and it decides everything.
 
 ::drills lonely
 
@@ -102,7 +102,7 @@ $E$ does not contain $L$. So what is $L\cap E$? What can you say about [the grou
 $L\cap E$ lies between $F$ and $L$ and is not $L$, so it is $F$. So the smallest field $LE$ that contains $L$ and $E$ is Galois over $E$ of degree $p$, as $L$ was over $F$.
 :::
 
-*Third step.* [So $LE$ lies between $E$ and $E(b)$][^first], and it is larger than $E$. The step has the prime degree $q$, so $LE=E(b)$ and $q=p$. And $LE$ is Galois over $E$. But a real root sign with an odd prime exponent is never Galois. This is a contradiction.
+*Third step.* [So $LE$ lies between $E$ and $E(b)$][^first], and it is larger than $E$. The step has the prime degree $q$, so $LE=E(b)$ and $q=p$. And $LE$ is Galois over $E$. But a real root sign with an odd prime exponent and $b\notin E$ is never Galois. This is a contradiction.
 
 [^first]: ![first]
   The step at which the tower reaches $L$ for the first time. The dark line is Galois of degree $p$. If $E(b)$ is the same field as $LE$, it would have to be Galois too.
@@ -145,7 +145,7 @@ The equation $x^3=2$ is solved by the real root $\sqrt[3]2$. Why does this not c
 Its other two roots are not real. The theorem needs that *all* roots are real. Here the field $\mathbb Q(\sqrt[3]2)$ is not Galois, and no Galois step is needed to reach one root.
 :::
 
-It is strange. *A cubic with one real root is solved by real root signs, and one with three real roots is not.* The more real roots, the less one gets from real roots of real numbers.
+It is strange. *An irreducible cubic with one real root is solved by real root signs, and one with three real roots is not.*
 
 :::pause
 Let $p$ and $q$ be rational and let $x^3+px+q$ have only one real root. Why does the formula stay real?
@@ -177,7 +177,7 @@ You had asked for a real way. One can know that there is none, without trying a 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - For three real roots the cube root in the formula is a third of an angle. To calculate it with real numbers leads back to the same equation.
-- A real root sign with an odd prime exponent $q$ has degree $q$ or does nothing, and it is never Galois, since the other roots are not real.
+- A real root sign with an odd prime exponent $q$ has degree $q$ or does nothing. In the first case it is not Galois, since the other roots are not real.
 - If all roots are real, the field of the roots is a real Galois extension. A real tower that reaches it needs a Galois step.
 - So real root signs reach such roots only if the degree is a power of $2$, and then square roots are enough.
 :::

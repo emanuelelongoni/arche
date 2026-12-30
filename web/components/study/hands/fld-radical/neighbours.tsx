@@ -36,12 +36,12 @@ export default function Neighbours() {
         </svg>
       </div>
       <div aria-live="polite">
-        <p className="big">{real} real root{real > 1 ? "s" : ""}. {split || n === 12 ? "There is a formula." : "There is no formula."}</p>
+        <p className="big">{real}{n === 4 ? " different" : ""} real root{real > 1 ? "s" : ""}. {split || n === 12 ? "There is a formula." : "There is no formula."}</p>
         <p>
           {split
             ? `The polynomial splits: ${split}.`
             : n === 12
-              ? "The polynomial does not split, and yet it has a formula. A computer found this."
+              ? "The polynomial does not split, and yet its real root is a sum of four fifth roots."
               : real === 3
                 ? "The polynomial does not split. Conjugation exchanges just two roots, so all 120 permutations are symmetries."
                 : `The polynomial does not split. Conjugation exchanges two pairs, so our proof is silent for t = ${signed(t)}. A computer finds that there is no formula.`}

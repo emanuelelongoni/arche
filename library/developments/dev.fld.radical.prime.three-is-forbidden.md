@@ -9,14 +9,14 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Sketch the curve $y=x^7-7x+1$. It meets the axis three times. The polynomial does not split over $\mathbb Q$, and $7$ is a prime. *These facts alone* show that no root of it can be written with root signs.
+Sketch the curve $y=x^7-7x+1$. It meets the axis three times. The polynomial is irreducible over $\mathbb Q$, and $7$ is a prime. *These facts alone* show that no root of it can be written with root signs.
 
 For the degree five there was [another reason](/read/dev.fld.radical.fifth.three-neighbours): if only two roots are not real, conjugation exchanges just these two. Here it moves four roots, in two pairs. This reason is gone. And yet the same sketch works for $x^{11}-11x+1$, for $x^{13}-13x+1$, and so on.
 
 If such an equation has *one* real root, or if all are real, the sketch says nothing.
 
 :::write guess line
-Why should three be a forbidden number, while one and seven are allowed? Do you have an idea what is special about the numbers in between?
+Why should three be a forbidden number, while one and seven are allowed? (Two, four and six do not occur, since the roots that are not real come in pairs.) What could be special about three and five?
 :::
 
 ## The roots on a wheel
@@ -40,7 +40,7 @@ $$k\mapsto ak+b\quad\text{modulo }5,\qquad a\ne0 .$$
 There are $4\cdot5=20$ such maps, and [the group has $20$ elements](/read/dev.fld.radical.tower.out-and-back). So they all occur. With $a=1$ the [wheel][^wheel] turns by $b$ places. The others also change the order around the wheel.
 
 [^wheel]: ![wheel]
-  The five roots of $x^5-2$. The map $k\mapsto2k$ fixes the root $0$ and moves the others in one cycle.
+  The five roots of $x^5-2$. The map $k\mapsto2k$ fixes the root with the number $0$ and moves the others in one cycle.
 
 ::live fld-radical/wheel
 
@@ -50,7 +50,7 @@ A map $k\mapsto ak+b$ fixes two different numbers $k$ and $l$. What is it?
 From $ak+b=k$ and $al+b=l$ follows $a(k-l)=k-l$. As $k-l\ne0$ modulo the prime $5$, one can divide: $a=1$, and then $b=0$. So it is the identity.
 :::
 
-*Whoever knows where two roots go knows where all go.* For [the field](/read/dev.fld.galois.correspondence.two-missing-fields) this says: any two of the five roots generate all the others.
+*Whoever knows where two roots go knows where all go.* So only the identity fixes two of the roots. And [a field that only the identity fixes is the whole field](/read/dev.fld.galois.correspondence.two-missing-fields). So any two of the five roots generate all the others.
 
 Let us call the last sentence *the property of two*, and see at once what it is good for.
 
@@ -60,7 +60,7 @@ Let $K$ be a field of real numbers, and let $f$ over $K$ have an odd degree $p$ 
 The degree is odd, so there is at least one real root. If there is a second one, both generate a field that consists of real numbers. It contains all the roots.
 :::
 
-*So this is why three is forbidden.* If two roots are on the line, they pull all others onto it. It only remains to see that every solvable equation of prime degree has the property of two, and not only $x^5-2$.
+*So this is why three is forbidden.* If two roots are on the line, they pull all others onto it. It only remains to see that every *irreducible* solvable equation of prime degree has the property of two, and not only $x^5-2$. (For $x^5-5x=x(x^4-5)$ it fails: there are three real roots, and there is a formula.)
 
 ::drills wheel
 
@@ -68,10 +68,10 @@ The degree is odd, so there is at least one real root. If there is a second one,
 
 Let now $f$ be any irreducible polynomial of prime degree $p$ over a field $K$ of characteristic $0$. Suppose that it is solvable by radicals. Its group $G$ permutes the $p$ roots, it carries each root to each other one, and it is solvable. We know nothing else. Where should a numbering of the roots come from?
 
-In a solvable group one can [form commutators, and commutators of these, and so on](/read/dev.grp.solvable.rounds.four-books). At last only the identity is left. Let $A$ be the last group before it. It is commutative, since its commutators are $1$. And it is normal in all of $G$.
+The *commutators* $ghg^{-1}h^{-1}$ of a group generate a subgroup, and its quotient is the largest commutative one. Of this subgroup one can form the commutators again, and so on. [A group is solvable exactly if at last only the identity is left.](/read/dev.grp.solvable.rounds.four-books) Let $A$ be the last subgroup before it. It is commutative, since its commutators are $1$. And it is normal in all of $G$: conjugation by an element of $G$ sends commutators to commutators, so it maps each of these subgroups to itself.
 
 :::pause
-[The orbits of a normal subgroup all have the same size](/read/dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup). What does this say about $A$ and the $p$ roots?
+The *orbit* of a root under $A$ consists of all roots to which $A$ carries it. [For a normal subgroup all orbits have the same size](/read/dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup). What does this say about $A$ and the $p$ roots?
 +++
 The size divides $p$, so it is $1$ or $p$. If it were $1$, then $A$ would fix every root, and $A$ would be the identity. So it is $p$: already $A$ carries each root to each other one.
 :::
@@ -95,7 +95,7 @@ $gcg^{-1}$ lies in $A$ and is not the identity, so it is $c^a$ with $a\ne0$ modu
 $$\begin{aligned}g(x_k)&=gc^k(x_0)=c^{ak}g(x_0)\\ &=c^{ak}(x_b)=x_{ak+b} .\end{aligned}$$
 :::
 
-This is Galois's result. We had to assume that the group is solvable. Conversely, if every element of $G$ has the form $k\mapsto ak+b$, only the identity fixes two numbers. And from this alone it follows that $G$ is solvable.
+This is Galois's result. We had to assume that the group is solvable. Conversely, if every element of $G$ has the form $k\mapsto ak+b$, then $G$ is solvable.
 
 :::pause
 Suppose that $G$ consists of maps $k\mapsto ak+b$. Look at the elements with $a=1$. Why do they form a normal subgroup with a commutative quotient?
@@ -113,7 +113,7 @@ Let $p$ be a prime, and let $G$ be a group of permutations of $p$ points that ca
 (c) Only the identity in $G$ fixes two different points.
 :::
 
-What is left is the way from (c) to the other two, for a group of which one knows only that. [It needs a count of the elements without a fixed point.](/atom/fld.inverse-galois.affine-group.proof)
+We have shown that (a) and (b) are equivalent, and that (c) follows from them. The way back from (c) we do not show here. [It needs a count of the elements without a fixed point.](/atom/fld.inverse-galois.affine-group.proof)
 
 ::drills proof-steps
 
@@ -125,9 +125,9 @@ Let $f$ be irreducible over a field $K$ of characteristic $0$, and let its degre
 
 Together with the remark on real roots this gives a test that a pencil can carry out. Leopold Kronecker found it.
 
-:::atom x.fld.inverse-galois.real-roots.solution | One, or all
-Let $K$ be a field of real numbers, and let $f$ over $K$ be irreducible, solvable by radicals, and of prime degree $p\ge3$. Then $f$ has exactly one real root or $p$ real roots.
-:::
+::problem x.fld.inverse-galois.real-roots
+
+With the test one sees what the sketch at the beginning is worth.
 
 :::write seven proof | The opening
 Let $p\ge5$ be a prime. Show that $x^p-px+1$ is irreducible over $\mathbb Q$ and has exactly three real roots.
@@ -159,11 +159,11 @@ Every equation of degree four is solvable by radicals. And $x^4-2$ is irreducibl
 
 ::drills real-roots
 
-## The ten symmetries of a neighbour
+## A group with ten elements
 
 Which groups are possible? The turns must all be there, since $A$ has $p$ elements. The numbers $a$ that occur form [a subgroup of a cyclic group](/read/dev.grp.foundations.primitive-root-mod-p.units-of-a-prime) with $p-1$ elements. So for each divisor $d$ of $p-1$ there is exactly one possible group, up to the names of the roots, and it has $pd$ elements. For $p=5$ these are $5$, $10$ and $20$.
 
-Now take $x^5-5x+12$, for which [there is a formula](/atom/fld.radical.eg-solvable-neighbour). Which of the three groups belongs to it?
+Now take $x^5-5x+12$. We take from elsewhere that [there is a formula](/atom/fld.radical.eg-solvable-neighbour), a sum of four fifth roots. Which of the three groups belongs to it?
 
 :::pause
 It has only one real root. So one group is excluded. Which one?
@@ -174,31 +174,31 @@ Conjugation is a symmetry that is not the identity, and it has order $2$. So the
 To decide between $10$ and $20$ look at the sign. The map $k\mapsto2k$ moves $1\to2\to4\to3\to1$. This is a cycle of length four, and so it is odd. The turns are even, and so is $k\mapsto-k$, which exchanges two pairs. So the group with $20$ elements contains odd permutations, and the one with $10$ does not. [The square of the product of all differences tells which](/read/dev.fld.equation.resolvent.three-out-of-four): if it is the square of a rational number, all symmetries are even.
 
 :::write ten proof | The square decides
-For $f=x^5+px+q$ with the roots $\alpha_1,\ldots,\alpha_5$ let $D$ be the square of the product of all differences $\alpha_i-\alpha_j$ with $i<j$. You may use that $D=f'(\alpha_1)f'(\alpha_2)\cdots f'(\alpha_5)$. Show that
+For $f=x^5+ux+w$ with the roots $\alpha_1,\ldots,\alpha_5$ let $D$ be the square of the product of all differences $\alpha_i-\alpha_j$ with $i<j$. You may use that $D=f'(\alpha_1)f'(\alpha_2)\cdots f'(\alpha_5)$. Show that
 
-$$D=256p^5+3125q^4 .$$
+$$D=256u^5+3125w^4 .$$
 
 Then find the group of $x^5-5x+12$.
 +++ hint
-Calculate $\alpha f'(\alpha)$ with the help of $\alpha^5=-p\alpha-q$.
+Calculate $\alpha f'(\alpha)$ with the help of $\alpha^5=-u\alpha-w$.
 +++ hint
 $(\alpha_1-s)(\alpha_2-s)\cdots(\alpha_5-s)=-f(s)$.
 +++
-$\alpha f'(\alpha)=5\alpha^5+p\alpha=-4p\alpha-5q$. The product of the five roots is $-q$. Let first $p\ne0$ and $s=-\frac{5q}{4p}$, so $-4p\alpha-5q=-4p(\alpha-s)$. The product of these five numbers is $(-4p)^5\cdot(-f(s))=(4p)^5f(s)$, and
+$\alpha f'(\alpha)=5\alpha^5+u\alpha=-4u\alpha-5w$. The product of the five roots is $-w$. Let first $u\ne0$ and $s=-\frac{5w}{4u}$, so $-4u\alpha-5w=-4u(\alpha-s)$. The product of these five numbers is $(-4u)^5\cdot(-f(s))=(4u)^5f(s)$, and
 
-$$\begin{aligned}(4p)^5f(s)&=-3125q^5\\ &\quad+(4p)^5\left(-\tfrac{5q}4+q\right)\\ &=-3125q^5-256p^5q .\end{aligned}$$
+$$\begin{aligned}(4u)^5f(s)&=-3125w^5\\ &\quad+(4u)^5\left(-\tfrac{5w}4+w\right)\\ &=-3125w^5-256u^5w .\end{aligned}$$
 
-So $-q\,D=-q\,(3125q^4+256p^5)$. If $q\ne0$, divide by $-q$. Both sides of the claim are polynomials in $p$ and $q$, and they agree whenever $pq\ne0$, so always.
+So $-w\,D=-w\,(3125w^4+256u^5)$. If $w\ne0$, divide by $-w$. Both sides of the claim are polynomials in $u$ and $w$, and they agree whenever $uw\ne0$, so always.
 
-For $p=-5$ and $q=12$ we get $D=-800000+64800000=64000000=8000^2$. So the product of the differences is $\pm8000$, a rational number, and every symmetry leaves it alone. So all symmetries are even. As $f$ is irreducible and solvable by radicals, the group has $5$, $10$ or $20$ elements. The one with $20$ contains odd permutations, and $5$ is excluded by conjugation. So it has $10$ elements, those of a regular pentagon.
+For $u=-5$ and $w=12$ we get $D=-800000+64800000=64000000=8000^2$. So the product of the differences is $\pm8000$, a rational number, and every symmetry leaves it alone. So all symmetries are even. As $f$ is irreducible and solvable by radicals, the group has $5$, $10$ or $20$ elements. The one with $20$ contains odd permutations, and $5$ is excluded by conjugation. So it has $10$ elements, those of a regular pentagon.
 :::
 
-*So one has the group without any computer*, from three facts: there is a formula, one root is real, and one number is a square.
+*So three facts give the group*: there is a formula, only one root is real, and one number is a square. No computer has to list the symmetries.
 
 ::drills groups
 
 :::recall guess
-Two real roots would generate all the others, and all would be real. So nothing is possible between one and all. Three is not special, and neither are two or five.
+Two real roots would generate all the others, and all would be real. So for an irreducible solvable equation of prime degree nothing is possible between one and all. Three is not special, and neither is five.
 :::
 
 ## What to take with you
@@ -206,7 +206,7 @@ Two real roots would generate all the others, and all would be real. So nothing 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a solvable equation of prime degree the roots sit on a wheel. Each symmetry is a map $k\mapsto ak+b$.
+- In an irreducible solvable equation of prime degree the roots sit on a wheel. Each symmetry is a map $k\mapsto ak+b$.
 - The wheel is the last group before the identity if one forms commutators again and again. It is normal, and a prime number of roots cannot fall into smaller equal parts.
 - A map $k\mapsto ak+b$ is known from two values. So two roots generate all the others.
 - So there is one real root, or all are real. This test only excludes.
@@ -215,7 +215,25 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
-::problem x.fld.inverse-galois.real-roots
+:::write what-the-sketch-says proof | What a sketch can say
+For each of these polynomials find the number of its real roots. Is it solvable by radicals over $\mathbb Q$? Say each time whether the number of real roots decides.
+
+(a) $x^7-14x+2$
+
+(b) $x^7-2$
+
+(c) $x^6-4x^3+2$
++++ hint
+For irreducibility use Eisenstein's criterion with the prime $2$.
++++
+All three are irreducible by Eisenstein's criterion with the prime $2$.
+
+(a) The slope $7x^6-14$ is $0$ at $\pm s$ with $s=\sqrt[6]2$. The heights there are $\pm s(14-2)+2=\pm12s+2$, with the plus sign at $-s$. So one is positive and the other negative, and there are exactly three real roots. The degree $7$ is a prime. So the sketch decides: there is no formula.
+
+(b) The slope is never negative, so there is one real root. The sketch does not decide. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula.
+
+(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Between one and all lies two. This is no contradiction, since $6$ is not a prime.
+:::
 
 :::write memory proof | The wheel from memory
 Let $p$ be a prime and $G$ a solvable group of permutations of a set $X$ with $p$ elements that carries each element of $X$ to each other one. Prove that the elements of $X$ can be numbered modulo $p$ so that each $g\in G$ has the form $x\mapsto ax+b$ with $a\ne0$.

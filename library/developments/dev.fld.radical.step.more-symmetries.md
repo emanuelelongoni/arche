@@ -42,8 +42,10 @@ $\sigma(\tau(a))=\sigma(\chi(\tau)\,a)=\chi(\tau)\,\sigma(a)=\chi(\tau)\chi(\sig
 So $\chi$ turns the composition of symmetries into the multiplication of numbers. The group of $K(a)$ over $K$ is a part of the group of the $n$th roots of $1$. This group is cyclic, and [so is each part of it](/read/dev.grp.foundations.subgroups-of-cyclic.every-divisor).
 
 :::atom fld.radical.step-embeds-in-roots-of-unity | One root sign, one cyclic group
-Let $K$ contain $n$ different $n$th roots of $1$, and let $L=K(a)$ with $a\ne0$ and $a^n\in K$. Then $L/K$ is Galois, and $\sigma\mapsto\frac{\sigma(a)}a$ is an injective homomorphism from its group to the group of the $n$th roots of $1$. So the group is cyclic, and its order divides $n$.
+Let $K$ contain $n$ different $n$th roots of $1$, and let $L=K(a)$ with $a\ne0$ and $a^n\in K$. Then $L/K$ is Galois, and $\sigma\mapsto\frac{\sigma(a)}a$ is an injective homomorphism from its group to the group of the $n$th roots of $1$.
 :::
+
+*So the group is cyclic, and its order divides $n$*, as for every subgroup of a cyclic group with $n$ elements.
 
 :::pause
 Why "divides", and not "is"? Look at $\sqrt[4]4$ over $\mathbb Q(i)$.
@@ -116,7 +118,7 @@ The field $L$ is now [cut into $n$ lines][^lines] $K,\ Ka,\ Ka^2,\ldots,Ka^{n-1}
 
 ## A cyclic group that is not a cube root
 
-The number $x=2\cos40°$ is a root of $x^3-3x+1$. [Its field over $\mathbb Q$ has a cyclic group of order three](/read/dev.fld.galois.correspondence.two-missing-fields): $x\mapsto x^2-2$ sends $2\cos\varphi$ to $2\cos2\varphi$, so $40°$ to $80°$, to $160°$, and to $320°$, which has the same cosine as $40°$.
+The number $x=2\cos40°$ is a root of $x^3-3x+1$. [Its field over $\mathbb Q$ has a cyclic group of order three](/atom/fld.galois.eg-cubics): $x\mapsto x^2-2$ sends $2\cos\varphi$ to $2\cos2\varphi$, so $40°$ to $80°$, to $160°$, and to $320°$, which has the same cosine as $40°$.
 
 :::pause no
 "The group is cyclic of order three. So $\mathbb Q(2\cos40°)=\mathbb Q(\sqrt[3]c)$ for some rational $c$." Is this right?
@@ -142,12 +144,12 @@ The field $\mathbb Q(2\cos40°)$ is Galois over $\mathbb Q$ with a group of orde
 
 ## Which numbers under the root sign?
 
-The number $a$ is not unique. For which $a'\in L$ is also $\sigma(a')=\zeta a'$?
+The number $a$ is not unique. For which $a'\ne0$ in $L$ is also $\sigma(a')=\zeta a'$?
 
 :::pause
 Look at $\frac{a'}a$. And which root sign do you get if you take $a^2$ in the place of $a$?
 +++
-$\sigma$ fixes $\frac{a'}a$, so $a'=ea$ with $e\in K$. The number under the root sign becomes $e^nc$. So $\sqrt[3]2$ and $\sqrt[3]{16}=2\sqrt[3]2$ make the same field.
+$\sigma$ fixes $\frac{a'}a$, so $a'=ea$ with $e\ne0$ in $K$. The number under the root sign becomes $e^nc$. So $\sqrt[3]2$ and $\sqrt[3]{16}=2\sqrt[3]2$ make the same field.
 
 $a^2$ is multiplied by $\zeta^2$. If $\zeta^2$ has the order $n$ as well, so if $n$ is odd, $a^2$ generates the same field. So $\sqrt[3]2$ and $\sqrt[3]4$ make the same field.
 :::

@@ -1,6 +1,11 @@
 export type C = [number, number];
 export const plus = (a: C, b: C): C => [a[0] + b[0], a[1] + b[1]];
 export const times = (a: C, b: C): C => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+export const minus = (a: C, b: C): C => [a[0] - b[0], a[1] - b[1]];
+export const over = (a: C, b: C): C => {
+  const n = b[0] ** 2 + b[1] ** 2 || 1e-18;
+  return [(a[0] * b[0] + a[1] * b[1]) / n, (a[1] * b[0] - a[0] * b[1]) / n];
+};
 export const turn = (deg: number): C => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 export const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -27,10 +32,6 @@ export const cyclesOf = (f: (k: number) => number, n: number) => {
 /** The five complex roots of x⁵ − 5x + t, the real ones first. */
 export const quintic = (t: number): C[] => {
   let z = Array.from({ length: 5 }, (_, k): C => times(turn(72 * k + 20), [1.2 + Math.abs(t) ** 0.2, 0]));
-  const over = (a: C, b: C): C => {
-    const n = b[0] ** 2 + b[1] ** 2 || 1e-18;
-    return [(a[0] * b[0] + a[1] * b[1]) / n, (a[1] * b[0] - a[0] * b[1]) / n];
-  };
   for (let i = 0; i < 400; i++)
     z = z.map((x, k) => {
       const x4 = times(times(x, x), times(x, x));

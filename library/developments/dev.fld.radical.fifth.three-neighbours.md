@@ -17,7 +17,7 @@ The first is the product of $x^2+x-1$ and $x^3-x^2+2x-3$. So its roots can be wr
 
 The second does not split into factors with rational coefficients. But its real root is $-1.84208\ldots$, and this is a sum of four fifth roots of numbers made from square roots.
 
-For the third one *nobody will ever* find an expression with root signs, for none of its five roots. This is not a lack of skill.
+For the third one *nobody will ever* find an expression with root signs, not for a single one of its five roots. This is not a lack of skill.
 
 Only the last number is different.
 
@@ -68,9 +68,9 @@ An exchange is a small thing. We need a second symmetry that moves everything.
 
 ## A cycle of length five
 
-If the polynomial does not split over $\mathbb Q$, [the group carries each root to each other one](/read/dev.fld.symmetry.relations.which-permutations).
+If the polynomial is irreducible over $\mathbb Q$, that is, not a product of two polynomials of smaller degree, then [the group carries each root to each other one](/read/dev.fld.symmetry.relations.which-permutations).
 
-:::write irreducible proof | It does not split
+:::write irreducible proof | It is irreducible
 Show that $x^5-5x+1$ is irreducible over $\mathbb Q$.
 +++ hint
 [Eisenstein's criterion](/read/dev.ring.factoring.one-edge.a-tilted-line) does not fit at once. Put $x-1$ in the place of $x$.
@@ -102,7 +102,7 @@ So all $120$ permutations of the roots of $x^5-5x+1$ are symmetries. The chain n
 The group of $x^5-5x+1$ over $\mathbb Q$ consists of all $120$ permutations of the five roots. No root of this polynomial lies in a field that one reaches from $\mathbb Q$ by adjoining root signs.
 :::
 
-Count what we have used. The polynomial does not split, its degree is a prime, and exactly two of its roots are not real. That is all.
+Count what we have used. For the $120$ symmetries we needed that the polynomial is irreducible, that its degree is a prime, and that exactly two roots are not real. That there is no formula needs one thing more: the prime is at least $5$. For $x^3-2$ the first three hold too.
 
 ::live fld-radical/neighbours
 
@@ -126,15 +126,15 @@ and take the real fifth roots of the four numbers
 
 $$\begin{aligned}&-1+\tfrac2{\sqrt5}+\tfrac35r,&&-1+\tfrac2{\sqrt5}-\tfrac35r,\\ &-1-\tfrac2{\sqrt5}+\tfrac35r',&&-1-\tfrac2{\sqrt5}-\tfrac35r' .\end{aligned}$$
 
-Their sum is the real root.
+Their sum is the real root. The four fifth roots do not fall from the sky. They are $\frac15$ of the sums $\alpha_0+\zeta^k\alpha_1+\zeta^{2k}\alpha_2+\zeta^{3k}\alpha_3+\zeta^{4k}\alpha_4$ for $k=1,2,3,4$, with a fifth root of unity $\zeta$, [Lagrange's sums](/read/dev.fld.radical.cubic.six-and-two) for five roots in a suitable order. For most equations of degree five the fifth powers of these sums have $24$ values. Here there are so few symmetries that square roots reach them.
 
 :::pause
 Check it with a calculator. The four numbers under the fifth roots are about $0.064821$, $-0.275967$, $-0.004727$ and $-3.784127$.
 +++
-The fifth roots are about $0.57855$, $-0.77299$, $-0.34271$ and $-1.30495$. Their sum is $-1.84209$. And $(-1.84209)^5+5\cdot1.84209+12$ is $0$ up to a few units in the fourth decimal.
+The fifth roots are about $0.57855$, $-0.77299$, $-0.34271$ and $-1.30495$. Their sum, calculated with more digits, is $-1.842086$. And $(-1.84209)^5+5\cdot1.84209+12$ is $0$ up to a few units in the fourth decimal.
 :::
 
-That the sum is exactly a root [can be checked by multiplying out](/atom/fld.radical.eg-solvable-neighbour), and the calculation is finite and not beautiful. This equation has only ten symmetries, those of a regular pentagon. [One can prove this without a computer](/read/dev.fld.radical.prime.three-is-forbidden), once one knows that there is a formula.
+That it is exactly a root [can be checked by multiplying out](/atom/fld.radical.eg-solvable-neighbour), and the calculation is finite and not beautiful. This equation has only ten symmetries, those of a regular pentagon. [One can prove this without a computer](/read/dev.fld.radical.prime.three-is-forbidden), once one knows that there is a formula.
 
 :::atom fld.radical.false-degree-five | Is the degree to blame?
 "An irreducible polynomial of degree $5$ with rational coefficients is not solvable by radicals."
@@ -142,7 +142,7 @@ That the sum is exactly a root [can be checked by multiplying out](/atom/fld.rad
 No. $x^5-2$ and $x^5-5x+12$ are irreducible over $\mathbb Q$, and both are solvable by radicals.
 :::
 
-So how rare are the solvable ones? Let $t$ run through the whole numbers from $1$ to $30$. Then $x^5-5x+t$ splits for $t=3,4,22,28$. For $t=12$ it does not split and has a formula. For the other $25$ values, a computer says, there is none. For $t=1$ and $t=2$ we have seen why. [There is a deeper reason](/read/dev.fld.radical.prime.three-is-forbidden) why exactly three real roots exclude a formula, and it works in every prime degree from five on.
+So how rare are the solvable ones? Let $t$ run through the whole numbers from $1$ to $30$. Then $x^5-5x+t$ splits for $t=3,4,22,28$. For $t=12$ it does not split and has a formula. For the other $25$ values, a computer says, there is none. For $t=1$ we have seen why, and for $t=2$ the same proof works with $x-2$ in the place of $x$. (How does a computer know the group? [Prime numbers show its elements](/read/dev.fld.equation.prime-shows-element.two-discs).) [There is a deeper reason](/read/dev.fld.radical.prime.three-is-forbidden) why exactly three real roots exclude a formula, and it works in every prime degree from five on.
 
 ::drills which-neighbour
 

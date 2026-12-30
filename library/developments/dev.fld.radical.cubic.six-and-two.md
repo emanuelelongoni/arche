@@ -31,7 +31,7 @@ Let $x_1,x_2,x_3$ be the three roots, in some order. We do not know them. What d
 
 $$\begin{aligned}x_1+x_2+x_3&=0,\\ x_1x_2+x_1x_3+x_2x_3&=p,\\ x_1x_2x_3&=-q .\end{aligned}$$
 
-[Each expression that stays the same][^symmetric] when the roots change places can be calculated from $p$ and $q$. The single root $x_1$ is not of this kind. It becomes $x_2$ or $x_3$.
+[Each expression that stays the same][^symmetric] when the roots change places can be calculated from $p$ and $q$. For example $x_1^2+x_2^2+x_3^2=(x_1+x_2+x_3)^2-2(x_1x_2+x_1x_3+x_2x_3)=-2p$. The single root $x_1$ is not of this kind. It becomes $x_2$ or $x_3$.
 
 [^symmetric]: [What can one know about the roots of an equation without finding them?](/read/dev.fld.equation.symmetric.whole-sums)
 
@@ -52,15 +52,15 @@ $$\begin{aligned}\omega^2u+\omega v&=(\omega^2+\omega)x_1+2x_2\\ &\quad+(\omega^
 In the same way $\omega u+\omega^2v=3x_3$.
 :::
 
-So the two numbers $u$ and $v$, together with the sum $0$, know all three roots. [A triangle in the plane is taken apart in the same way][^triangle] into a point and two equilateral triangles that run round in opposite directions.
+So the two numbers $u$ and $v$, together with the sum $0$, know all three roots. These three sums are what the title of this section means.[^triangle]
 
-[^triangle]: [Is every polygon made of regular ones?](/read/dev.geo.triangle.rounds.crooked-quadrilateral)
+[^triangle]: The same sums [take a triangle in the plane apart](/read/dev.geo.triangle.rounds.crooked-quadrilateral).
 
 But are $u$ and $v$ easier to find than the roots?
 
 ## What six orders do to a sum
 
-The names $x_1,x_2,x_3$ were given in some order. There are six orders, and each of them gives a value of $u$. If the letters are really free, the six values are different. This looks worse than before: three unknown roots have become six unknown sums.
+The names $x_1,x_2,x_3$ were given in some order. There are six orders, and each of them gives a value of $u$. If the $x_i$ are variables and not special numbers, the six values are different. This looks worse than before: three unknown roots have become six unknown sums.
 
 Now let the roots move round by one place, so that $x_1,x_2,x_3$ become $x_2,x_3,x_1$.
 
@@ -102,7 +102,7 @@ $$\begin{aligned}x_1&=\tfrac13(u+v),\\ x_2&=\tfrac13(\omega^2u+\omega v),\\ x_3&
 (b) If $u'$ and $v'$ are *any* two numbers with $u'v'=-3p$ and $u'^3+v'^3=-27q$, the same three expressions with $u'$ and $v'$ give the three roots in some order.
 :::
 
-If one puts $U=\frac u3$ and $V=\frac v3$, one gets the old formula: $x=U+V$, where $U^3$ and $V^3$ are the two expressions under the cube roots. To solve the quadratic equation with a square root one also needs that the characteristic is not $2$.
+If one puts $U=\frac u3$ and $V=\frac v3$, one gets the old formula: $x=U+V$, where $U^3$ and $V^3$ are the two expressions under the cube roots. That (b) holds for any such pair, and not only for the $u$ and $v$ that we began with, is what makes the formula useful. We shall see the reason in the next section. To solve the quadratic equation with a square root one also needs that the characteristic is not $2$.
 
 ## Which cube roots?
 
@@ -118,7 +118,7 @@ $$(\omega U)^3+V^3+3\,\omega UV(\omega U+V)=18+3\omega(\omega U+V),$$
 since $UV=\frac{9-5}4=1$. For a root of the equation it should be $18+3(\omega U+V)$. As $\omega\ne1$ and $\omega U+V\ne0$, this is not so.
 :::
 
-*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So three pairs out of nine are right. The formula with its two cube root signs does not say this. One has to know it.
+*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So exactly three of the nine pairs have the right product, and their sums are the three roots. (Another pair can give a root only by accident, namely $0$ if $q=0$.) If $p=0$, then $U$ or $V$ is $0$, and there are only three sums. The formula with its two cube root signs does not say this. One has to know it.
 
 With this rule one can even begin at the end. Put $x=U+V$. Then
 
@@ -127,7 +127,7 @@ $$x^3=3UV\,x+U^3+V^3 .$$
 :::pause
 Compare with $x^3=-px-q$. Which two conditions on $U$ and $V$ are enough? Finish the solution without any permutation.
 +++
-It is enough that $3UV=-p$ and $U^3+V^3=-q$. Then $U^3$ and $V^3$ have the sum $-q$ and the product $-\frac{p^3}{27}$, so they are the roots of $y^2+qy-\frac{p^3}{27}$. Three lines, and the equation is solved.
+It is enough that $3UV=-p$ and $U^3+V^3=-q$. Then $U^3$ and $V^3$ have the sum $-q$ and the product $-\frac{p^3}{27}$, so they are the roots of $y^2+qy-\frac{p^3}{27}$. With $U,V$ also $\omega U,\omega^2V$ and $\omega^2U,\omega V$ satisfy the two conditions. This gives the three roots.
 :::
 
 This is how it was found in Italy in the first half of the sixteenth century, by Scipione del Ferro and again by Niccolò Tartaglia. Gerolamo Cardano printed it in 1545. The way is short, but it does not say why one should put $x=U+V$, why just two cube roots, and what to put for four roots or five. Joseph-Louis Lagrange asked this around 1770. His answer is the sum $u$.
@@ -136,17 +136,17 @@ This is how it was found in Italy in the first half of the sixteenth century, by
 
 ## What the square root says
 
-The formula first takes a square root. What is this number? It is, up to a factor, the difference $u^3-v^3$. Each difference of two of the numbers $u,\omega v,\ldots$ is simple:
+The formula first takes a square root. What is this number? It is, up to a factor, the difference $u^3-v^3$. If one takes $v$, $\omega v$ or $\omega^2v$ from $u$, only two roots are left:
 
 $$\begin{aligned}u-v&=(\omega-\omega^2)(x_2-x_3),\\ u-\omega v&=(1-\omega)(x_1-x_2),\\ u-\omega^2v&=(1-\omega^2)(x_1-x_3) .\end{aligned}$$
 
 :::pause
-Multiply the three lines. You need $(1-\omega)(1-\omega^2)=3$ and $\omega-\omega^2=\sqrt{-3}$.
+Multiply the three lines. On the left use $(u-v)(u-\omega v)(u-\omega^2v)=u^3-v^3$, and on the right $(1-\omega)(1-\omega^2)=3$ and $\omega-\omega^2=\sqrt{-3}$.
 +++
 $$\begin{aligned}&u^3-v^3=\\ &\;3\sqrt{-3}\,(x_1-x_2)(x_1-x_3)(x_2-x_3) .\end{aligned}$$
 :::
 
-So the square root in the formula is the product of the three differences, times a fixed number. Let us call this product $\delta$. [It only sees whether an order of the roots is even or odd](/read/dev.grp.renaming.values.three-values). First one learns this, then the rest. *The square root belongs to the exchange of two roots, and the cube root to the round of three.*
+So the square root in the formula is the product of the three differences, times a fixed number. Let us call this product $\delta$. [It only sees whether an order of the roots is even or odd](/read/dev.grp.renaming.values.three-values). So this is the answer to the question at the beginning. *The square root belongs to the exchange of two roots, and the cube root to the round of three.* The square root tells $u^3$ from $v^3$, and these change places if two roots do. The cube root tells $u$ from $\omega u$ and $\omega^2u$, and these change places if the roots move round.
 
 And there is a surprise. Let $p$ and $q$ be real.
 
@@ -156,9 +156,9 @@ Suppose that the three roots are real and different. Is $u^3$ real?
 No. $\delta$ is real and not $0$, so $u^3-v^3=3\sqrt{-3}\,\delta$ is not real. But $u^3+v^3=-27q$ is real. So $u^3$ is not real.
 :::
 
-[Exactly when all three roots are real and different][^casus], one has to take a cube root of a number that is not real. In 1572 Rafael Bombelli was not frightened by this and calculated with $\sqrt{-1}$ until the result was real again. [Whether the detour can be avoided](/read/dev.fld.radical.real.no-shortcut) is a question of its own.
+[Exactly when all three roots are real and different][^casus], the number $\frac{q^2}4+\frac{p^3}{27}$ under the square root is negative, and one has to take a cube root of a number that is not real. In 1572 Rafael Bombelli was not frightened by this and calculated with $\sqrt{-1}$ until the result was real again. [Whether the detour can be avoided](/read/dev.fld.radical.real.no-shortcut) is a question of its own.
 
-[^casus]: If only one root is real, the other two are $a\pm bi$ with $b\ne0$. Then $\delta$ is $i$ times a real number, and $u^3-v^3=3\sqrt{-3}\,\delta$ is real.
+[^casus]: The number is $-\frac{\delta^2}{108}$. If all roots are real and different, $\delta^2>0$. If two roots are $a\pm bi$ with $b\ne0$, then $\delta$ is $i$ times a real number, and $\delta^2<0$. If two roots coincide, $\delta=0$.
 
 ::drills reading
 
@@ -182,7 +182,7 @@ $2$, $6$ and $24$. Exactly the $n$ permutations that move the letters round keep
 
 For three roots the number has fallen from three to two. For four roots it has grown from four to six. There one is lucky in another way: $x_1x_2+x_3x_4$ has [three values](/read/dev.grp.renaming.values.three-values), and an equation of degree four comes down to one of degree three.
 
-For five roots the sum leads to an equation of degree $24$. Is there a better expression? The product of the differences has two values, so a square root can be the first step here too. After it only the even orders count. And among them each expression with more than one value [has at least five](/atom/grp.permutations.small-index-in-an).
+For five roots the sum leads to an equation of degree $24$. Is there a better expression? The product of the differences has two values, so a square root can be the first step here too. After it one may use only the even permutations. But [these are stubborn](/atom/grp.permutations.small-index-in-an): if they give an expression more than one value, they give it at least five.
 
 :::pause
 So five roots have no expression that brings the degree down as $u^3$ did for three roots. Have we proved that there is no formula?
@@ -203,7 +203,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Look for an expression in the roots that changes little when the roots change places. The fewer values it has, the easier it is to find.
 - $x_1+\omega x_2+\omega^2x_3$ is multiplied by a cube root of $1$ if the roots move round. So its cube has only two values.
-- The cube roots $U$ and $V$ belong together by $UV=-\frac p3$. Three pairs of the nine are right, if $p\ne0$.
+- The cube roots $U$ and $V$ belong together by $UV=-\frac p3$. If $p\ne0$, exactly three of the nine pairs have this product.
 - The square root in the formula is the product of the differences of the roots, up to a factor.
 - For five roots the method stops. This alone does not prove that there is no formula.
 :::
@@ -247,5 +247,5 @@ In (b) it is enough to look at the exchanges of $x_1$ with each of the others, s
 
 (b) If $x_1$ and $x_2$ change places, $w_1$ stays, $w_2$ becomes $-x_1+x_2+x_3-x_4=-w_3$, and $w_3$ becomes $-w_2$. So the squares change places, and the product stays $w_1w_2w_3$. The exchanges of $x_1$ with $x_3$ and with $x_4$ do the same with other indices: one of the $w$ stays, and the other two change places and both change their sign. The three exchanges generate all permutations.
 
-(c) The sum, the sum of the products in pairs and the product of $w_1^2,w_2^2,w_3^2$ do not change under any permutation, so they can be calculated from $p,q,r$. So the squares are the roots of a known cubic. Solve it, and take square roots. The product $w_1w_2w_3$ is known too. So if no $w_i$ is $0$, two signs can be chosen freely, and the third is then settled. Any of the four choices gives the same four numbers $x_i$ in some order, since to change two signs only permutes the four lines in (a). If some $w_i=0$, its sign does not matter, and the others may be chosen freely: to change one more sign is the same as to change it together with that of the $w_i$ that is $0$.
+(c) The sum, the sum of the products in pairs and the product of $w_1^2,w_2^2,w_3^2$ do not change under any permutation, so they can be calculated from $p,q,r$. So the squares are the roots of a known cubic. Solve it, and take square roots. The product $w_1w_2w_3$ is known too. So if no $w_i$ is $0$, two signs can be chosen freely, and the third is then settled. Any of the four choices gives the same four numbers $x_i$ in some order, since to change two signs only permutes the four lines in (a). If some $w_i=0$, its sign does not matter, and the signs of the two others may be chosen freely.
 :::

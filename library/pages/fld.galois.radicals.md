@@ -89,7 +89,7 @@ What it does not give: a short formula, one with real numbers only, or one that 
 
 Let a tower over $K$ contain the roots of $f$, and let $L$ be the field of the roots.
 
-**Repair, then read.** Take a large Galois extension of $K$ that contains the tower and a root of $1$ whose order is a multiple of all exponents. Adjoin this root of $1$ to $K$, then all images of the first root sign, then all images of the second, and so on. The result $N$ is again a tower, and all symmetries map it to itself. So $N$ is Galois over $K$. Each step has a commutative group: the first, because the symmetries send $\zeta$ to powers of $\zeta$, and the others, because each image of a root sign is the root sign times a root of $1$ in the base. So the group of $N$ is solvable. The group of $L$ is a quotient of it.
+**Repair, then read.** Take a large Galois extension of $K$ that contains the tower and a root of $1$ whose order is a multiple of all exponents. Adjoin this root of $1$ to $K$, then all images of the first root sign, then all images of the second, and so on. The result $N$ is again a tower, and all symmetries map it to itself. So $N$ is Galois over $K$. Each step has a commutative group: the first, because the symmetries send $\zeta$ to powers of $\zeta$, and the others, because a symmetry that fixes the field before can only multiply the new root sign by a root of $1$, and this lies in the base. So the group of $N$ is solvable. The group of $L$ is a quotient of it.
 
 **Carry the equation up.** Do not repair anything. First adjoin to $K$ a root of $1$ whose order is a multiple of all exponents, and then the root signs $a_1,a_2,\ldots$ as they come. Let $G_i$ be the group of $f$ over the field $F_i$ that one has reached. From $F_i$ to $F_{i+1}$ the step is Galois with a commutative group. So $G_{i+1}$ is a normal subgroup of $G_i$ with a commutative quotient.
 
@@ -131,7 +131,7 @@ If $q\ne p$, then $k$ and so $F$ contains $q$ different $q$th roots of $1$. So $
 If $q=p$, the degree of $F(a)$ over $F$ is at most $p$. So $F(a)=F(\alpha)$. The element $\alpha$ is a root of a polynomial with $p$ different roots, so there are $p$ symmetries of $F(\alpha)$ over $F$. But a symmetry sends $a$ to a root of $x^p-a^p=(x-a)^p$, so to $a$. So there is only one, a contradiction.
 :::
 
-If one also allows a sign for the roots of $x^p-x=c$, [the theorem becomes true again](/atom/fld.galois.artin-schreier) for equations with different roots. For then each cyclic layer of order $p$ has its sign.
+If one also allows a sign for the roots of $x^p-x=c$, [each cyclic layer of order $p$ has its sign too](/atom/fld.galois.artin-schreier). With it the theorem becomes true again for equations with different roots. We do not prove this here.
 
 ::drills conditions
 

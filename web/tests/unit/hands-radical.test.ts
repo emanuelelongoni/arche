@@ -1,6 +1,6 @@
 import { test as check } from "node:test";
 import assert from "node:assert/strict";
-import { cube, cyclesOf, fromTwo, MIRROR, mod, quintic, SPLITS, sum3, turn, type C } from "../../components/study/hands/fld-radical/radical.ts";
+import { cube, cyclesOf, fromTwo, minus, MIRROR, mod, over, plus, quintic, SPLITS, sum3, times, turn, type C } from "../../components/study/hands/fld-radical/radical.ts";
 
 const near = (a: C, b: C, e = 1e-6) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < e, `${a} ${b}`);
 
@@ -49,4 +49,9 @@ check("two images settle the map, and it fixes one place, none or all", () => {
         const still = cyclesOf(f, p).filter((r) => r.length === 1).length;
         assert.ok(still === p || still === (a === 1 ? 0 : 1));
       }
+});
+
+check("x to 1/(1 - x) is a turn by 240 degrees in the variable (x + ω)/(x + ω²)", () => {
+  const right = (x: C) => over(plus(x, turn(120)), plus(x, turn(240)));
+  for (const x of [[1.2, 1.4], [-2, 0.3], [3, 0]] as C[]) near(right(over([1, 0], minus([1, 0], x))), times(turn(240), right(x)));
 });

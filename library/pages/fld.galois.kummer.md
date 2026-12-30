@@ -19,7 +19,7 @@ neighbours:
     items:
       - atom: fld.radical.step-embeds-in-roots-of-unity
         name: The other direction
-        says: 'If the roots of $1$ are in the base, a root sign gives a cyclic group. Its order divides the exponent.'
+        says: 'If the roots of $1$ are in the base, a root sign gives a group that is a part of the group of the roots of $1$. So it is cyclic, and its order divides the exponent.'
       - atom: fld.galois.theorem-90
         name: Numbers of norm $1$
         says: 'In a cyclic extension each number of norm $1$ is a quotient $\frac b{\sigma(b)}$. For $\zeta^{-1}$ this gives the theorem again.'
@@ -69,7 +69,7 @@ So $\sigma$ multiplies $c$ by $\omega^2$. Take $a=c^2$ or $a=\frac1c$, and $\sig
 
 So if one writes $c$ in the place of $x$, the strange map $x\to\frac1{1-x}$ is a turn by a third of a circle.
 
-::live fld-radical/weights
+::live fld-radical/turns
 
 ## The same move in several places
 

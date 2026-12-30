@@ -125,6 +125,8 @@ Now $\varphi(t) = \ln t - t$ has the slope $\frac1t - 1$, and its highest point 
 
 So Laplace's method gives $n! \sim n^{n + 1}e^{-n}\sqrt{\frac{2\pi}n} = \sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$, which is Stirling's formula. [With a pack of cards][^cards] it takes a whole page to find out which number stands under the root. Here it is the area under a bell. One thing is missing: the interval is not bounded. That is a problem for you, further down.
 
+The change $x = nt$ brought the running top to rest. [It is not always so easy](/read/dev.ana.asymptotics.involutions.who-is-watching): sometimes one has to run beside it.
+
 [^cards]: There a sum of logarithms is compared with an area, and the constant comes from a game of heads and tails. [How is a sum compared with an integral?](/read/dev.ana.series.stirling.pack-of-cards)
 
 ## What to take with you

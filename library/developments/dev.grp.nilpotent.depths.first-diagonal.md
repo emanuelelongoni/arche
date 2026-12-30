@@ -73,13 +73,13 @@ For all elements $x, y, z$ of a group
 $${}^{y}[[y^{-1}, x], z] \cdot {}^{z}[[z^{-1}, y], x] \cdot {}^{x}[[x^{-1}, z], y] = e .$$
 :::
 
-It looks like something that nobody can remember. [But its proof can be remembered][^atoms]. Write out the first factor. With $[y^{-1}, x] = y^{-1}xyx^{-1}$ one gets
+It looks like something that nobody can remember. [But its proof can be remembered][^other-books]. Write out the first factor. With $[y^{-1}, x] = y^{-1}xyx^{-1}$ one gets
 
-$$y \cdot y^{-1}xyx^{-1} \cdot z \cdot xy^{-1}x^{-1}y \cdot z^{-1} \cdot y^{-1} = \underbrace{x\,y\,x^{-1}z\,x}_{u} \cdot \underbrace{y^{-1}x^{-1}y\,z^{-1}y^{-1}}_{v^{-1}}$$
+$$\begin{aligned} & y \cdot y^{-1}xyx^{-1} \cdot z \cdot xy^{-1}x^{-1}y \cdot z^{-1} \cdot y^{-1} \\ &\quad = \underbrace{x\,y\,x^{-1}z\,x}_{u} \cdot \underbrace{y^{-1}x^{-1}y\,z^{-1}y^{-1}}_{v^{-1}} \end{aligned}$$
 
 with $u = xyx^{-1}zx$ and $v = yzy^{-1}xy$.
 
-[^atoms]: Other books write $[a, b] = a^{-1}b^{-1}ab$ and put the exponents in other places. It is the same law, read from right to left. No subgroup $[H, K]$ depends on this choice.
+[^other-books]: Other books write $[a, b] = a^{-1}b^{-1}ab$ and put the exponents in other places. It is the same law, read from right to left. No subgroup $[H, K]$ depends on this choice.
 
 :::pause
 Replace $x$ by $y$, $y$ by $z$ and $z$ by $x$. What becomes of $u$? What does this say about the three factors?

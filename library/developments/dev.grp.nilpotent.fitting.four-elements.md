@@ -47,7 +47,10 @@ It does not bring anything up. Each $\gamma_m(H)$ is mapped to itself by all aut
 So a commutator with at least $m$ entries $H$ lies in $\gamma_m(H)$. If there are $c + d + 1$ entries, at least $c + 1$ of them are $H$, or at least $d + 1$ are $K$. In both cases the commutator is $\{e\}$.
 :::
 
-*So the class is at most $c + d$*, and this number can be reached. In the group of the square the four turns are a commutative normal subgroup. So are $e$, the half turn and two reflections in opposite positions. Both have class $1$. Together they generate the whole group, and it has class $2$.
+*So the class is at most $c + d$*, and this number can be reached. In the group of the square the four turns are a commutative normal subgroup. So are $e$, the half turn and two reflections in opposite positions. Both have class $1$. [Together they generate the whole group][^fours], and it has class $2$.
+
+[^fours]: ![two-fours]
+  The turns $e, r, r^2, r^3$ and the normal subgroup $e, r^2, s, r^2s$. Their common part is $\{e, r^2\}$, so the product has $\frac{4 \cdot 4}2 = 8$ elements.
 
 A finite group has only finitely many normal subgroups. So the product of all nilpotent ones is nilpotent and normal again.
 

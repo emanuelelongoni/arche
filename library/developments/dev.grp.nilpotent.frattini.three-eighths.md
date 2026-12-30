@@ -27,9 +27,12 @@ The group of the square has three maximal subgroups, each with four elements: th
 They have two elements in common, $e$ and the half turn. For each maximal subgroup there are $4 \cdot 4 = 16$ pairs in it. Pairs that lie in two of them lie in the common part, and so in all three: there are $2 \cdot 2 = 4$. So $3 \cdot (16 - 4) + 4 = 40$ pairs fail, and $24$ generate the group. The chance is $\frac{24}{64} = \frac38$.
 :::
 
-Whether an element lies in a maximal subgroup does not change if one multiplies it by [the half turn][^same]. So for generating only the *cosets* of $\{e, r^2\}$ matter. There are four of them, and they form a group in which every element is its own inverse. In it $6$ of the $16$ pairs generate.
+Whether an element lies in a maximal subgroup does not change if one multiplies it by [the half turn][^same]. So for generating only the *cosets* of $\{e, r^2\}$ matter. [There are four of them][^cosets], and they form a group in which every element is its own inverse. In it $6$ of the $16$ pairs generate.
 
 [^same]: The half turn lies in all three maximal subgroups. If $x$ is in $M$, so is $xr^2$, and the other way round.
+
+[^cosets]: ![cosets]
+  Each maximal subgroup consists of the coset $\{e, r^2\}$ and one of the other three. Two elements generate the group if they lie in two different ones of these three.
 
 ::live grp-nilpotent/generate
 

@@ -124,7 +124,7 @@ You may use the lemma on three subgroups. Let $G = G_0 \supseteq \cdots \supsete
 Work in the semidirect product of $G$ and $A$. How far does an element of $\gamma_j(A)$ move an element of $G_k$?
 +++
 In the semidirect product of $G$ and $A$ one has $[a, x] = a(x)x^{-1}$. So $[A, G_k] \subseteq G_{k+1}$, and all $G_k$ are normal there. Put $G_i = \{e\}$ for $i > n$. We show $[\gamma_j, G_k] \subseteq G_{k+j}$ for all $j \ge 1$ and $k \ge 0$ by induction on $j$, where $\gamma_j$ are the terms of the lower central series of $A$. For $j = 1$ this is known. Let it be true for $j$ and all $k$. Then
-$$[[A, G_k], \gamma_j] \subseteq [G_{k+1}, \gamma_j] \subseteq G_{k+j+1}, \qquad [[G_k, \gamma_j], A] \subseteq [G_{k+j}, A] \subseteq G_{k+j+1} .$$
+$$\begin{aligned} [[A, G_k], \gamma_j] &\subseteq [G_{k+1}, \gamma_j] \subseteq G_{k+j+1}, \\ [[G_k, \gamma_j], A] &\subseteq [G_{k+j}, A] \subseteq G_{k+j+1} . \end{aligned}$$
 By the lemma $[\gamma_{j+1}, G_k] = [[\gamma_j, A], G_k] \subseteq G_{k+j+1}$.
 
 For $j = n$ and $k = 0$ we get $[\gamma_n, G] = \{e\}$, so $a(x) = x$ for all $a \in \gamma_n$ and $x \in G$. So $\gamma_n = \{e\}$, and $A$ has class at most $n - 1$.

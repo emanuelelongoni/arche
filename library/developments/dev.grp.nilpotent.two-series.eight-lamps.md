@@ -84,7 +84,7 @@ $$\gamma_1 = G, \qquad \gamma_2 = [\gamma_1, G], \qquad \gamma_3 = [\gamma_2, G]
 
 This is the *lower central series*. Read $\gamma_i$ as what may still be there [after $i - 1$ rounds][^off]. All these subgroups are normal, and each lies in the one before.
 
-[^off]: The numbering is unlucky at first sight, but everybody uses it. The next reading shows what it is good for.
+[^off]: The numbering is unlucky at first sight, but everybody uses it. It pays as soon as one takes commutators of commutators: [there the numbers add](/read/dev.grp.nilpotent.depths.first-diagonal).
 
 :::pause
 Find the lower central series for the symmetries of a square and of a regular polygon with $8$ corners. For which polygons does it reach $\{e\}$?

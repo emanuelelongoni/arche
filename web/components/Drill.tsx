@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { DrillView } from "../lib/drill";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { answers, numberOf, shown, type DrillView } from "../lib/drill";
 import type { Result } from "../lib/study/drilled";
+import { shows } from "../lib/study/signs";
 import { Html } from "./Html";
 import { MAKERS, type Tried } from "./study/Make";
+
+// Fetched only when a wrong answer calls for it.
+const Mistake = lazy(() => import("./Mistake").then((x) => ({ default: x.Mistake })));
 
 const VERDICT: Record<Result, string> = { right: "Right.", wrong: "Not yet.", helped: "The answer." };
 const YESNO = ["Yes", "No", "Not sure"];
@@ -35,25 +39,25 @@ export function Bubble({ answer, onAnswer, silent, was }: { answer: number; onAn
   );
 }
 
-/** What the reader typed as a whole number, with any sign for minus. */
-const whole = (s: string) => (/^[-−–]?\d+$/.test(s.trim()) ? Number(s.trim().replace(/[−–]/, "-")) : NaN);
-
 interface Props {
   drill: DrillView;
   onDone: (r: Result, given: unknown) => void;
   /** In a placement: the answer is taken and nothing is said about it. */
   silent?: boolean;
+  /** Asked about a mistake: a wrong answer leads to no further question from here. */
+  alone?: boolean;
   /** Shown again as it was answered. */
-  was?: { result: Result; given: unknown };
+  was?: { result: Result; given?: unknown };
 }
 /** One drill. `onDone` is told once how it went, and what was answered. */
-export function Drill({ drill: d, onDone, silent, was }: Props) {
+export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
   const before = Array.isArray(was?.given) ? (was.given as number[]) : typeof was?.given === "number" ? [was.given] : [];
   const [picked, pick] = useState<number[]>(d.form === "numbers" ? [] : before);
-  const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (before[i] === undefined ? "" : String(before[i]))) ?? []);
+  const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (before[i] === undefined ? "" : shown(before[i]))) ?? []);
   const [tried, setTried] = useState<{ t: Tried | null; given: unknown }>({ t: null, given: null });
   const [result, setResult] = useState<Result | null>(was?.result ?? null);
   const [remark, setRemark] = useState("");
+  const [mistake, setMistake] = useState<string | null>(null);
   const after = useRef<HTMLDivElement>(null);
   const over = result !== null;
 
@@ -62,13 +66,14 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
     if (!silent) {
       setResult(r);
       setRemark(more);
+      if (r === "wrong" && !alone) setMistake(shows(d.signs, given));
     }
     onDone(r, given);
   };
-  const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(whole(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
+  const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(numberOf(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
   const check = async () => {
     if (!ready || over) return;
-    if (d.form === "numbers") return finish(typed.every((t, i) => whole(t) === d.answer[i]) ? "right" : "wrong", typed.map(whole));
+    if (d.form === "numbers") return finish(typed.every((t, i) => answers(t, d.answer[i])) ? "right" : "wrong", typed.map(numberOf));
     if (d.form === "make") {
       const { t, given } = tried;
       return finish(t!.ok ? "right" : "wrong", given, (await import("../lib/say")).line(t!.say));
@@ -89,6 +94,8 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
     if (result && !was) after.current?.scrollIntoView({ block: "nearest" });
   }, [result, was]);
 
+  // The key has a number that is not whole, so the reader is told how to write one.
+  const broken = d.form === "numbers" && d.answer.some((x) => !Number.isInteger(x));
   const Options = d.form === "fault" ? "ol" : "div";
   const Option = d.form === "fault" ? "li" : "div";
   return (
@@ -105,6 +112,7 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
           ))}
         </Options>
       )}
+      {broken && <p className="drill__tip">Write 0.75 or 3/4, and 1000 without a comma.{d.answer.every((k) => !k || Math.abs(k) >= 0.0005) && " Three digits after the point are enough."}</p>}
       {d.rows?.map((r, i) => (
         <label key={i} className="drill__row">
           <span>
@@ -113,15 +121,15 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
           </span>
           <input
             // A telephone's number pad has no minus.
-            inputMode={d.answer[i] < 0 || d.case ? "text" : "numeric"}
+            inputMode={d.answer[i] < 0 || broken || d.case ? "text" : "numeric"}
             autoComplete="off"
             value={typed[i]}
             disabled={over}
-            data-mark={!over ? undefined : whole(typed[i]) === d.answer[i] ? "right" : "wrong"}
+            data-mark={!over ? undefined : answers(typed[i], d.answer[i]) ? "right" : "wrong"}
             onChange={(e) => type((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
             onKeyDown={(e) => e.key === "Enter" && void check()}
           />
-          {over && whole(typed[i]) !== d.answer[i] && <output>{String(d.answer[i]).replace("-", "−")}</output>}
+          {over && !answers(typed[i], d.answer[i]) && <output>{shown(d.answer[i])}</output>}
         </label>
       ))}
       {d.form === "make" && (MAKERS[d.make ?? ""]?.({ set: (t, given) => setTried({ t, given }), over }) ?? <p>Nothing here can test an answer to this.</p>)}
@@ -142,6 +150,11 @@ export function Drill({ drill: d, onDone, silent, was }: Props) {
               <span className={result === "right" ? "chip-ok" : result === "wrong" ? "chip-miss" : "drill__shown"}>{VERDICT[result]}</span> <span dangerouslySetInnerHTML={{ __html: remark }} />
             </p>
             <Html html={d.explanation} />
+            {mistake && (
+              <Suspense>
+                <Mistake id={mistake} from={d.id} />
+              </Suspense>
+            )}
           </div>
         )}
       </div>

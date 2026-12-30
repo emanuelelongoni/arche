@@ -1,0 +1,99 @@
+owner: grp.permutations.an-simple
+piles:
+- name: use
+  title: All or nothing
+  show: 2
+  place: after the two uses of the theorem
+  note: '*Two questions.* Is something forgotten? Or is something described without naming the points?'
+  items:
+  - id: grp.permutations.an-simple/actions-of-a7
+    marks: {purpose: simple-group-acts, capability: apply, about: [grp.permutations.an-simple], needs: [], world: A7, load: 2,
+      belief: 'A large group can act on few things in many ways.'}
+    form: choice
+    question: 'The group $A_7$ acts on a set with six elements. What can be said about the action?'
+    options:
+    - Every element of $A_7$ leaves everything where it is.
+    - Only the $3$-cycles leave everything where it is.
+    - It has one orbit with six elements.
+    - Nothing without knowing the action.
+    answer: 0
+    notes:
+    - ''
+    - The elements that leave everything alone form a normal subgroup.
+    - Then the action would not be trivial, and it would have to be faithful.
+    - The sizes are enough.
+    explanation: 'The kernel is $\lbrace e \rbrace$ or $A_7$. In the first case $2520$ elements would fit into the $720$ permutations of six things.'
+    lean: {status: open, scope: To be written.}
+  - id: grp.permutations.an-simple/which-sets-generate
+    marks: {purpose: invariant-set-generates, capability: select, about: [grp.permutations.an-simple], needs: [], world: A6, load: 3,
+      belief: 'A set of even permutations generates $A_n$ if it is large enough.'}
+    form: choice
+    many: true
+    question: 'For which of these sets is every even permutation of six points a product of elements of the set?'
+    options:
+    - all even permutations that leave the point $6$ alone
+    - all products of two disjoint cycles of length three
+    - all even permutations that leave no point alone
+    - all even permutations that send $\lbrace 1, 2, 3 \rbrace$ to itself
+    answer:
+    - 1
+    - 2
+    notes:
+    - It names the point $6$. The products leave this point alone too.
+    - ''
+    - ''
+    - It names three points.
+    explanation: 'The second and the third set do not change under renaming, and they contain more than $e$. So their products form a normal subgroup other than $\lbrace e \rbrace$, and this is $A_6$. The other two are subgroups, and not all of $A_6$.'
+    lean: {status: open, scope: To be written.}
+  - id: grp.permutations.an-simple/four-elements-same-value
+    marks: {purpose: something-forgotten, capability: apply, about: [grp.permutations.an-simple], needs: [], world: A5, load: 2,
+      belief: 'A homomorphism can identify elements of the same order without identifying everything.'}
+    form: yesno
+    question: 'A homomorphism $f$ from $A_5$ satisfies $f((1\,2\,3)) = f((1\,2\,4))$. Is $f((1\,2\,3\,4\,5)) = e$?'
+    answer: true
+    explanation: 'The two elements are different and have the same value. So the kernel is more than $\lbrace e \rbrace$, and then it is $A_5$.'
+    lean: {status: open, scope: To be written.}
+- name: five
+  title: With and without the word normal
+  show: 2
+  place: after the part on five points
+  note: '*Every word counts.* Which subgroups are forbidden, and for which $n$?'
+  items:
+  - id: grp.permutations.an-simple/for-which-n
+    marks: {purpose: range-of-the-theorem, capability: state, about: [grp.permutations.an-simple], needs: [], world: any, load: 1,
+      belief: '$A_n$ is simple exactly for $n \ge 5$.'}
+    form: choice
+    many: true
+    question: 'For which of these $n$ is $A_n$ simple?'
+    options:
+    - $n = 2$
+    - $n = 3$
+    - $n = 4$
+    - $n = 5$
+    - $n = 100$
+    answer:
+    - 1
+    - 3
+    - 4
+    notes:
+    - The group has one element. This is not called simple.
+    - Three elements, and three is a prime.
+    - The products of two disjoint exchanges and $e$ form a normal subgroup.
+    - ''
+    - ''
+    explanation: 'It is simple for $n = 3$ and for all $n \ge 5$.'
+    lean: {status: open, scope: To be written.}
+  - id: grp.permutations.an-simple/subgroup-of-size
+    marks: {purpose: normal-is-essential, capability: recognise, about: [grp.permutations.an-simple], needs: [], world: A5, load: 2,
+      belief: 'A simple group has no subgroups except the trivial ones.'}
+    form: fault
+    question: 'Somebody shows that $A_5$ has no subgroup with $12$ elements. Which is the first line that does not follow?'
+    options:
+    - 'Suppose that $H$ is a subgroup of $A_5$ with $12$ elements.'
+    - 'Then $H$ contains some $x \ne e$, and $x^{-1}$ too.'
+    - 'So $H$ contains $gxg^{-1}x^{-1}$ for every $g$ in $A_5$.'
+    - 'For a suitable $g$ this is not $e$ and moves at most five points.'
+    - 'So $H$ contains a cycle of length three, and then all of them. So $H = A_5$.'
+    answer: 2
+    explanation: '$H$ need not be normal. For $g$ outside $H$ nothing says that $gxg^{-1}$ lies in $H$. In fact the even permutations that leave the point $5$ alone form a subgroup with $12$ elements.'
+    lean: {status: open, scope: To be written.}

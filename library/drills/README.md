@@ -21,7 +21,7 @@ An entry of `items` is one of four things:
 |---|---|---|
 | `yesno` | says yes, no or not sure; the answer opens at once | `true` or `false` |
 | `choice` | picks one, or with `many: true` all that apply; `notes` say what is wrong with an option | a place, counted from 0, or a list of places |
-| `numbers` | fills in whole numbers | a list |
+| `numbers` | fills in numbers, best whole ones; else as a fraction `"3/8"` or a decimal number. The page takes 3/8, 0.375, 0,375 and 1 1/2, and every key rounded to three or more digits after the point; a key with two to four digits after the point counts as rounded itself | a list |
 | `fault` | finds the first line that does not follow | a place |
 | `make` | builds an example that a small program tests, so there are many right answers | none |
 | `tool` | picks the fact that opens a problem, from the list `tools` | a place |
@@ -42,7 +42,7 @@ Every drill carries `marks`. The reader never sees them. They are there so that 
 | `needs` | What it asks for, in the question, the notes or the explanation, beyond what its owner assumes: names from [background.yaml](background.yaml). |
 | `world` | Where it is set: `S3`, `Z/n`, `GL2`, … |
 | `capability`, `about` | Which of the seven capabilities, and which atoms. |
-| `belief` | The wrong belief that a wrong answer points to. |
+| `belief` | The wrong belief that a wrong answer points to. Mistakes that come back in several drills are gathered in [library/mistakes](../mistakes/README.md), with the answers that show them; only those are followed up on the page. |
 | `load` | 1 for one step, 2 for two or three, 3 for more. A judgement of the writer. |
 
 A reader who does not know determinants meets the drill on matrices of determinant 1. Its `needs` is `determinants` and its purpose is `what-a-coset-shares`, which five other drills have too. So a page that knows this reader can deal another one, and nothing has to be written again. Two rules follow for a writer: **a drill that needs more than its owner assumes must have a sibling with the same purpose that does not** (`tools/drills.py` checks that every purpose has a drill whose `needs` is empty; the explanation and the notes count too), and an answer is recorded with the drill's id, and for a family with its `case`, never only as right or wrong.

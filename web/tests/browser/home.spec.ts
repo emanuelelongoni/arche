@@ -9,6 +9,8 @@ test("a visitor is told what this place is, and can try a question", async ({ pa
   await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
+  // The question changes with the day. One of them asks for numbers, and its button waits until they are written.
+  for (const field of await card.getByRole("textbox").all()) await field.fill("1");
   await card.getByRole("button").first().click();
   await expect(page.getByRole("link", { name: "Find where to begin" })).toBeVisible();
   // To try the question is not to begin.
@@ -31,20 +33,29 @@ test("somebody who studies here has their next step and their way, and no advert
   await page.goto("/");
   const yours = page.getByRole("region", { name: "Your day" });
   await expect(yours.getByText("Your next step")).toBeVisible();
-  await expect(yours.locator("[data-goal]")).toHaveCount(1);
-  await expect(yours.locator('[aria-current="step"]')).toHaveCount(1);
+  await expect(yours.getByRole("heading", { name: "Your goal for the next weeks" })).toBeVisible();
+  await expect(yours.locator('.weeks__steps [data-state="now"]')).toHaveCount(1);
+  await expect(yours.getByText(/you seem to have \d+ of \d+ readings/)).toBeVisible();
+  // What they study comes before the page of the day, until they choose otherwise.
+  await expect(page.locator(".stage")).toHaveCount(0);
+  // The page of the day is fetched first, and the mark follows it a moment later. check() would look too early.
+  await page.getByLabel("The page of the day").click();
+  await expect(page.getByLabel("The page of the day")).toBeChecked();
+  await expect(page.locator(".stage")).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".stage")).toBeVisible();
   await expect(page.locator(".welcome")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
-test("without a goal some are offered, and one press lays the way there", async ({ page }) => {
+test("without an aim there is a goal for the next weeks all the same, from the subjects one chose", async ({ page }) => {
   await page.goto("/about");
   await page.evaluate(() => localStorage.setItem("arche-next", JSON.stringify({ v: 1, far: { groups: 0.3 }, focus: ["groups"], began: 1, ended: 2 })));
   await page.goto("/");
-  const way = page.getByRole("navigation", { name: "Your way" });
-  await expect(way.getByRole("button")).toHaveCount(3);
-  await way.getByRole("button").first().click();
-  await expect(way.locator("[data-goal]")).toHaveCount(1);
+  const yours = page.getByRole("region", { name: "Your day" });
+  await expect(yours.locator(".weeks__parts > li").first()).toContainText("Mainly, in groups");
+  const parts = await yours.locator(".weeks__parts h4").allTextContents();
   await page.reload();
-  await expect(way.locator("[data-goal]")).toHaveCount(1);
+  await expect(yours.locator(".weeks__parts > li").first()).toBeVisible();
+  expect(await yours.locator(".weeks__parts h4").allTextContents()).toEqual(parts);
 });

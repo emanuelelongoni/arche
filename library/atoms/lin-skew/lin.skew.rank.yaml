@@ -1,0 +1,27 @@
+id: lin.skew.rank
+kind: statement
+cluster: lin-skew
+status: draft
+title: Pairs, and a part that nobody sees
+gist: Every alternating form consists of pairs of partners and of vectors without a partner.
+body: 'Let $V$ be a vector space of finite dimension over a field $K$, and let $b\colon V\times V\to K$ be an alternating
+  bilinear form. That is, $b(v,v)=0$ for all $v$. There are $r\ge0$ and a basis
+
+  $$e_1,f_1,\ldots,e_r,f_r,\,g_1,\ldots,g_s$$
+
+  of $V$ with $b(e_i,f_i)=1=-b(f_i,e_i)$, and with $b=0$ for all other pairs of basis vectors.
+
+
+  The numbers $r$ and $s$ depend only on $b$. So an alternating matrix, one with $a_{ji}=-a_{ij}$ and $a_{ii}=0$,
+  always has an even rank $2r$. If its size is odd, its determinant is $0$.'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: lin.forms.alternating
+  capability: apply
+  reason: Know the case in which every vector has a partner.
+- atom: lin.nearest.gram
+  capability: read
+  reason: Know the matrix of a form and its rank.

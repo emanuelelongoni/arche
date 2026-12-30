@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import { Field } from "../geo-helly/field";
+import { Dial } from "../geo-conics/parts";
+import { Choose } from "../kit";
+import { dec } from "../numbers";
+import "../geo-helly/helly.css";
+import "../geo-conics/conics.css";
+import "./triangle.css";
+
+import { add, area, by, len, mul, parts, unit, V, W, type P, type T } from "./plane";
+import { seen } from "./seen";
+
+const v = seen(56, [0, 0]);
+const s = Math.sqrt(3) / 2;
+const FIRST: [string, P[]][] = [["z³ − 6z − 9", [[3, 0], [-1.5, s], [-1.5, -s]]], ["crooked", [[2, 2], [-2.5, 0.5], [1, -2.5]]], ["nearly equilateral", [[2.5, 0], [-1.25, 2.25], [-1.25, -2]]]];
+
+/** The ellipse in a triangle, drawn by two arrows, and the triangles that share it. */
+export default function OwnNails() {
+  const [k, choose] = useState(0);
+  const [ps, put] = useState<P[]>(FIRST[0][1]);
+  const [mode, set] = useState(0);
+  const [t, run] = useState(40);
+  const { g, Q, P: R } = parts(ps as unknown as T);
+  const [q, r] = mode ? [mul(Q, unit(t)), mul(R, unit(-t))] : [Q, R];
+  const tri = mode ? [add(g, q, r), add(g, mul(W, q), mul(V, r)), add(g, mul(V, q), mul(W, r))] : ps;
+  const curve = (f: number) => Array.from({ length: 73 }, (_, i) => add(g, by(f, mul(q, unit(5 * i))), by(f, mul(r, unit(-5 * i)))));
+  const [m, n] = [len(Q), len(R)];
+  const w = mul(Q, R);
+  const root = by(Math.sqrt(len(w)), unit((Math.atan2(w[1], w[0]) * 90) / Math.PI));
+  const [A, B] = [(m + n) / 2, Math.abs(m - n) / 2];
+  const one = add(g, by(0.5, mul(Q, unit(t))));
+  const tip = add(one, by(0.5, mul(R, unit(-t))));
+  const flat = Math.abs(area(ps as unknown as T)) < 1e-9;
+  return (
+    <>
+      <Choose names={FIRST.map((x) => x[0])} at={k} on={(i) => { choose(i); put(FIRST[i][1]); }} label="A triangle to begin with" />
+      <div className="duo duo--even">
+        <Field v={v} points={tri} names="abc" step={0.25} move={(i, p) => { choose(-1); if (mode) run(0); put(tri.map((x, j) => (j === i ? p : x))); }} says="A triangle whose corners can be moved, with the ellipse that touches its sides in their middles">
+          {mode === 1 && <path className="hair hair--dash" d={v.d(curve(1))} />}
+          <path className="tri-side" d={v.d(tri)} />
+          <path className="with" d={v.d(curve(0.5))} />
+          {mode === 0 && <><path className="hair" d={v.d([g, one], false)} /><path className="against" d={v.d([one, tip], false)} /><circle className="spot" cx={v.x(tip)} cy={v.y(tip)} r={4} /></>}
+          {[root, by(-1, root)].map((p, i) => <circle key={i} className="spot" cx={v.x(add(g, p))} cy={v.y(add(g, p))} r={5} />)}
+        </Field>
+        <div className="duo__say" aria-live="polite">
+          <Choose names={["two arrows", "turn the triangle"]} at={mode} on={set} label="What to move" />
+          <Dial id="nails-turn" label={mode ? <>The parts have turned by {t}°</> : <>The arrows have turned by {t}°</>} value={t} min={0} max={360} step={5} on={run} says={`${t} degrees`} />
+          <p>{flat ? "The three corners are on one line, and the ellipse is only a segment." : `The half axes are ${dec(A, 2)} and ${dec(B, 2)}. The thread has the length ${dec(2 * A, 2)}.`}</p>
+          <p>{len(root) < 0.05 ? "The two nails are almost in the same place. The triangle is almost equilateral." : `The nails are at a distance of ${dec(len(root), 2)} from the centroid. They are the zeros of the derivative.`}</p>
+          {mode === 1 && <p>The triangle slides along a second ellipse, twice as large. The first ellipse and its nails stay.</p>}
+        </div>
+      </div>
+    </>
+  );
+}

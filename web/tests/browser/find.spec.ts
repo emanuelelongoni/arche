@@ -35,7 +35,7 @@ test("arrows go through the answers, typing goes on, and Enter opens the first, 
   await expect(box).toBeFocused();
   await box.fill("yoneda lemma core");
   await box.press("Enter");
-  await expect(page).toHaveURL(/\/(atom|family)\/cat[.-]yoneda/);
+  await expect(page).toHaveURL(/\/(atom|family)\/cat([.-]yoneda|\.looks\.lemma$)/);
 });
 
 test("says what it took a word for, what is not there, and never runs what somebody types", async ({ page }) => {

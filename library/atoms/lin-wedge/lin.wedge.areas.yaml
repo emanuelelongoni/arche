@@ -1,0 +1,31 @@
+id: lin.wedge.areas
+kind: statement
+cluster: lin-wedge
+status: draft
+title: Pythagoras for areas
+gist: The square of the area of a parallelogram is the sum of the squares of its shadows on all coordinate planes.
+body: 'Let $v_1,\ldots,v_k,w_1,\ldots,w_k\in\mathbb R^n$. For a set $S$ of $k$ elements of $\{1,\ldots,n\}$ let
+  $p_S(v)$ be the determinant of the coordinates of $v_1,\ldots,v_k$ with the numbers in $S$. So $p_S(v)$ is the
+  coordinate of $v_1\wedge\cdots\wedge v_k$ at $S$. Then
+
+  $$\det\bigl(v_i\cdot w_j\bigr)_{i,j}=\sum_S p_S(v)\,p_S(w).$$
+
+
+  In particular $\det(v_i\cdot v_j)=\sum_Sp_S(v)^2$. The $k$-dimensional volume of the parallelepiped with the sides
+  $v_1,\ldots,v_k$ is the root of this number. For two vectors it is $|v|^2|w|^2-(v\cdot w)^2$, the square of the
+  area of the parallelogram.
+
+
+  So the sum of the squares of the coordinates of $v_1\wedge\cdots\wedge v_k$ is the same in every orthonormal basis
+  of $\mathbb R^n$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+  reason: Know the determinant of a product of rectangular matrices.
+- atom: lin.exterior.power
+  capability: read
+  reason: Know the coordinates of a product of vectors.

@@ -1,0 +1,30 @@
+id: lin.positive.eg-beetles
+kind: example
+cluster: lin-positive
+status: draft
+title: Beetles that come back every three years
+gist: A population with three ages repeats itself after three years, whatever its beginning.
+body: |-
+  (Bernardelli) Beetles live for at most three years. Of the young ones half reach the second year, and of these a third reach the third year. Each beetle in its third year has $6$ young ones, and then it dies. If the column $x$ counts the three ages in one year, the next year has $Ax$ with
+  $$A=\begin{pmatrix}0&0&6\\\frac12&0&0\\0&\frac13&0\end{pmatrix}.$$
+
+  *The powers*
+
+  Here $A^3=I$, since $6\cdot\frac12\cdot\frac13=1$. So every population is repeated after three years. From $(600,0,0)$ one gets $(0,300,0)$, then $(0,0,100)$, and then $(600,0,0)$ again.
+
+  *The theorem*
+
+  The arrows are $1\to2\to3\to1$. The arrows form one ring through all places, so the matrix is irreducible. All round trips have lengths that are multiples of $3$, so its period is $3$. The Perron number is $1$ with $v=(6,3,1)$, and the eigenvalues are the three complex numbers with $\lambda^3=1$. Only the multiples of $v$ stay as they are. The number of beetles, weighted by the positive row $u=(1,2,6)$, is the same every year: $uA=u$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.primitive
+  capability: read
+  reason: Know what the period says.
+parts:
+- id: the-powers
+  title: The powers
+- id: the-theorem
+  title: The theorem

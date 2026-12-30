@@ -1,0 +1,18 @@
+id: lin.positive.growth
+kind: statement
+cluster: lin-positive
+status: draft
+title: What is left of the beginning
+gist: After many steps only one number of the beginning is left, the value that the positive row gives it.
+body: |-
+  Let $A$ be a primitive matrix with the Perron number $\rho$. Let $v$ be a positive column with $Av=\rho v$ and $u$ a positive row with $uA=\rho u$, and choose the factors so that $uv=1$. Then
+  $$\lim_{k\to\infty}\rho^{-k}A^k=vu .$$
+  So for every column $x$ the vectors $\rho^{-k}A^kx$ tend to $(ux)v$. If $x\ne0$ has entries $x_i\ge0$, then $ux>0$, and the shares of the coordinates of $A^kx$ in their sum tend to the shares of the coordinates of $v$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.primitive
+  capability: read
+  reason: Know that all other eigenvalues are smaller.

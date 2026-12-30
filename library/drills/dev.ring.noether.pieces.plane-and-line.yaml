@@ -1,0 +1,165 @@
+owner: dev.ring.noether.pieces.plane-and-line
+piles:
+- name: find
+  title: Find the bottom
+  show: 2
+  place: before "What is a piece, really"
+  note: '*First a product, then the minimal ones.* Find prime ideals over $I$ whose product lies in $I$. Then strike out those
+    that contain another one.'
+  items:
+  - id: dev.ring.noether.pieces.plane-and-line/minimal-over-monomials
+    marks:
+      purpose: minimal-primes
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: polynomials
+      load: 2
+      belief: Each factor that occurs gives a minimal prime ideal.
+    form: choice
+    many: true
+    question: Which prime ideals of $\mathbb{Q}[x, y, z]$ are minimal over the ideal $(xy, yz)$?
+    options:
+    - $(y)$
+    - $(x, z)$
+    - $(x, y)$
+    - $(x)$
+    - $(x, y, z)$
+    notes:
+    - ''
+    - ''
+    - It contains $(y)$.
+    - $yz$ does not lie in it.
+    - It contains both of the others.
+    answer:
+    - 0
+    - 1
+    explanation: The zeros are the plane $y = 0$ and the line $x = z = 0$. The product $(y)(x, z)$ is $(xy, yz)$, so every
+      prime ideal over it contains $(y)$ or $(x, z)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.pieces.plane-and-line/in-the-integers
+    marks:
+      purpose: minimal-primes
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: integers
+      load: 1
+      belief: Each prime factor counts as often as it occurs.
+    form: numbers
+    question: How many prime ideals of the integers are minimal over $(n)$?
+    rows:
+    - $n = 360$
+    - $n = 49$
+    - $n = 0$
+    - $n = 1$
+    answer:
+    - 3
+    - 1
+    - 1
+    - 0
+    explanation: For $n \ne 0$ they are the $(p)$ with a prime $p$ that divides $n$, each once. $360 = 2^3 \cdot 3^2 \cdot
+      5$. Over $(0)$ only the prime ideal $(0)$ itself is minimal, and over $(1)$ there is no prime ideal.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.pieces.plane-and-line/power-in-the-ideal
+    marks:
+      purpose: elements-with-a-power
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: polynomials
+      load: 3
+      belief: An element with a power in $I$ lies in $I$.
+    form: choice
+    many: true
+    question: Which of these polynomials have a power in $I = (x^2y, xy^3)$, in $\mathbb{Q}[x, y]$?
+    options:
+    - $xy$
+    - $x$
+    - $x + y$
+    - $x^2y^2 + 5xy$
+    notes:
+    - ''
+    - All elements of $I$ are $0$ where $y = 0$. Is $x$?
+    - Look at the point $(1, 0)$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The minimal prime ideals are $(x)$ and $(y)$. An element has a power in $I$ exactly if it lies in both, that
+      is, if $xy$ divides it. $(xy)^2 = x^2y \cdot y$ lies in $I$.
+    lean:
+      scope: To be written.
+      status: open
+- name: count
+  title: Too many pieces
+  show: 1
+  place: before "What to take with you"
+  note: '*Count the minimal ones.* Infinitely many prime ideals over an ideal are nothing unusual. Infinitely many *minimal*
+    ones are impossible in a Noetherian ring.'
+  items:
+  - id: dev.ring.noether.pieces.plane-and-line/what-shows-it
+    marks:
+      purpose: not-noetherian-by-primes
+      capability: select
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: any commutative
+      load: 3
+      belief: Infinitely many prime ideals show that a ring is not Noetherian.
+    form: choice
+    question: Which of these facts shows that a commutative ring $R$ is not Noetherian?
+    options:
+    - $R$ has infinitely many prime ideals.
+    - $R$ has infinitely many maximal ideals.
+    - There are infinitely many minimal prime ideals over $(0)$.
+    - $R$ lies in a larger ring that is Noetherian.
+    notes:
+    - So have the integers.
+    - So have the integers.
+    - ''
+    - This is true for the integers.
+    answer: 2
+    explanation: The integers have infinitely many prime ideals, and all but $(0)$ are maximal. For the last fact take $\mathbb{Z}
+      \subset \mathbb{Q}$ as an example, where both are Noetherian. But over an ideal of a Noetherian ring there are only
+      finitely many minimal prime ideals.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.pieces.plane-and-line/how-many-pieces
+    marks:
+      purpose: count-the-pieces
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: real space
+      load: 2
+      belief: Each factor gives a piece, also if it occurs twice.
+    form: numbers
+    question: Look at the real points of space where the polynomial or all the polynomials are $0$. How many pieces has this
+      set?
+    rows:
+    - $x^2y$
+    - $xyz$
+    - $xy$ and $z$
+    - $x^2 + y^2$
+    answer:
+    - 2
+    - 3
+    - 2
+    - 1
+    explanation: $x^2y = 0$ says $x = 0$ or $y = 0$, two planes. The square adds no points. $xyz = 0$ gives three planes.
+      If $xy = 0$ and $z = 0$, the points lie in the plane $z = 0$ on one of two lines. And $x^2 + y^2 = 0$ holds in real
+      space only for $x = y = 0$, on one line.
+    lean:
+      scope: To be written.
+      status: open

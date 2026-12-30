@@ -1,0 +1,169 @@
+owner: dev.grp.zoo.dn-two-involutions.two-mirrors
+piles:
+- name: calculate
+  title: Calculate with a mirror
+  show: 2
+  place: after the first pause
+  note: '*Move the mirror to the right.* Each time $x$ passes a turn, the turn is reversed: $x r^k = r^{-k} x$.'
+  items:
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/normal-forms
+    marks:
+      purpose: calculate-in-dn
+      capability: apply
+      about:
+      - grp.zoo.dn-normal-form
+      needs: []
+      world: D7
+      load: 2
+      belief: Powers of $r$ and $x$ may be put in any order.
+    form: numbers
+    question: Let $r$ have the order $7$, and let $x$ be of order two with $xrx = r^{-1}$. Each of these elements is $r^k$ or $r^kx$ with $0 \le k \le 6$. Find $k$.
+    rows:
+    - $x\,r^2$
+    - $r^3x \cdot r$
+    - $r^3x \cdot r^3x$
+    - $x\,r\,x\,r\,x\,r\,x$
+    answer:
+    - 5
+    - 2
+    - 0
+    - 6
+    explanation: $xr^2 = r^{-2}x$. $r^3xr = r^{3-1}x$. A reflection is its own inverse. In the last one, $xrx = r^{-1}$, then $r$ cancels it, and $xrx$ is left.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/order-of-long-word
+    marks:
+      purpose: odd-words-are-mirrors
+      capability: apply
+      about:
+      - grp.zoo.dn-two-involutions
+      needs: []
+      world: any
+      load: 2
+      belief: A long product has a large order.
+    form: yesno
+    question: Let $x$ and $y$ have order two, in any group. Has the product $xyxyxyxyx$ of nine factors the order two?
+    answer: true
+    explanation: It is $w\,x\,w^{-1}$ with $w = xyxy$, so it is conjugate to the factor in the middle.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-mirrors
+  title: Which mirrors are enough?
+  show: 2
+  place: after the theorem on two mirrors
+  note: '*Look at the turn.* How many steps lie between the mirrors, and what order has this turn?'
+  items:
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/group-sizes
+    marks:
+      purpose: size-from-two-mirrors
+      capability: apply
+      about:
+      - grp.zoo.dn-minimal-generating-sets
+      needs: []
+      world: D12
+      load: 2
+      belief: Two different mirrors generate the whole group, or only four elements.
+    form: numbers
+    question: A regular polygon with $12$ corners has the mirrors $0, 1, \dots, 11$, numbered as they follow one another. How many motions do these two mirrors generate?
+    rows:
+    - $0$ and $1$
+    - $1$ and $5$
+    - $3$ and $9$
+    - $2$ and $5$
+    - $4$ and $11$
+    answer:
+    - 24
+    - 6
+    - 4
+    - 8
+    - 24
+    explanation: The number of steps between them is $1, 4, 6, 3, 7$, and its greatest common divisor with $12$ is $1, 4, 6, 3, 1$. Divide $24$ by this.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/two-matrices
+    marks:
+      purpose: two-involutions-anywhere
+      capability: recognise
+      about:
+      - grp.zoo.dn-two-involutions
+      needs: []
+      world: matrices
+      load: 3
+      belief: Two elements of order two generate a finite group.
+    form: choice
+    question: The matrices $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} -1 & 1 \\ 0 & 1 \end{pmatrix}$ have order two. What do they generate?
+    options:
+    - a group with four elements
+    - the group of the triangle
+    - an infinite group
+    - all invertible matrices
+    answer: 2
+    notes:
+    - They do not commute.
+    - Then their product would have the order three.
+    - ''
+    - All products are upper triangular.
+    explanation: The product is $\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, and its $k$th power has $-k$ in the corner. So it never comes back. It is the endless row.
+    lean:
+      status: open
+      scope: To be written.
+- name: classes
+  title: Of the same kind
+  show: 2
+  place: after the pause on the half turn
+  note: '*What can be carried to what?* A turn of the polygon by one step moves the number of a mirror by two.'
+  items:
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/class-counts
+    marks:
+      purpose: classes-in-dn
+      capability: apply
+      about:
+      - grp.zoo.dn-conjugacy-classes
+      needs: []
+      world: D8 and D9
+      load: 2
+      belief: The number of classes is the number of elements divided by two.
+    form: numbers
+    question: Into how many classes of conjugate elements does the group fall?
+    rows:
+    - $D_5$
+    - $D_6$
+    - $D_9$
+    answer:
+    - 4
+    - 6
+    - 6
+    explanation: In $D_5$ there are $e$, two pairs of turns, and the reflections. In $D_6$ there are $e$, the half turn, two pairs of turns, and two classes of reflections. In $D_9$ there are $e$, four pairs, and one class of reflections.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.dn-two-involutions.two-mirrors/mirror-and-half-turn
+    marks:
+      purpose: even-odd-distinction
+      capability: select
+      about:
+      - grp.zoo.dn-conjugacy-classes
+      needs: []
+      world: Dn
+      load: 3
+      belief: What is true for the square is true for every polygon with sufficiently many corners.
+    form: choice
+    question: For which $n$ is there a turn other than $e$ that commutes with every motion of the regular polygon with $n$ corners?
+    options:
+    - for no $n \ge 3$
+    - exactly for even $n$
+    - for all $n \ge 3$
+    - exactly for $n$ divisible by $4$
+    answer: 1
+    notes:
+    - Try the square.
+    - ''
+    - In the triangle a reflection reverses every turn.
+    - The hexagon has a half turn.
+    explanation: A reflection reverses every turn. So a turn that commutes with it is its own inverse, and this is the half turn.
+    lean:
+      status: open
+      scope: To be written.

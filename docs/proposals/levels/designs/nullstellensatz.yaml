@@ -1,0 +1,102 @@
+title: Equations and their zeros
+question: When does a system of polynomial equations have a solution?
+answer: >-
+  Over an algebraically closed field exactly if $1$ is not a combination of the equations. So there is always either a solution or a reason that anybody can check. The proof makes a solution in a larger field and shows that this field is not larger, because finitely many elements have one common denominator. From this it follows that a polynomial which is zero at all solutions has a power that is a combination of the equations, so ideals and sets of solutions are two languages for the same thing, up to powers.
+belongs: >-
+  A reading belongs if it asks what polynomial equations and their solutions know about each other. Monic equations as such belong with integral, finite sets of equations with noetherian, the length of chains of prime ideals with dimension-ring, and the calculation with leading terms with groebner.
+readings:
+  - id: when-is-there-a-reason
+    question: How does one prove that equations have no solution?
+    role: spine
+    exists: dev.ring.zeros.reason.eight-and-nine
+    answer: >-
+      By a combination of the equations that gives $1=0$. Over an algebraically closed field there is always one if there is no solution. Over the real numbers there may be neither. If no combination gives $1$, one makes a solution out of the unknowns themselves, modulo a maximal ideal. A reason can be much longer than the equations: for $x^d=0$, $xy^{d-1}=1$ one needs the degree $d(d-1)$.
+    opening: >-
+      Is there a number, in any field, with $x^2=2$ and $x^3=3$? No, for then $x^6$ would be $8$ and $9$, and $0=1$. Is there always such a calculation if there is no solution?
+    able:
+      - find and check a combination of equations that gives $1$
+      - make a solution in a larger field if there is no reason
+      - write the colourings of a graph as solutions of equations
+    needs:
+      noetherian/why-one-more-variable-no: Every ideal of polynomials that is not the whole ring lies in a maximal one.
+      adjoin/there-field-where-nothing-missing: Every field lies in an algebraically closed one.
+    atoms: [ring.comm.weak-nullstellensatz, ring.zeros.steep]
+    shows:
+      proofs: [ring.zeros.steep.proof]
+      refutes: [ring.zeros.false-real]
+    leads:
+      nullstellensatz/why-maximal-ideals-points: The solution lies in a larger field at first. Why is this field not larger?
+      nullstellensatz/what-points-say-about-polynomials: If there are solutions, what else follows from the equations?
+    note: >-
+      The word reason stands for the certificate. It is a calculation that holds in all fields that contain the coefficients. Prove the case of one unknown with Euclid's algorithm, and say why it breaks for two. The example with the degree $d(d-1)$ is proved by going along the second curve. Quote Kollár's bound without a proof. Close with x.ring.zeros.four-vertices.
+
+  - id: why-maximal-ideals-points
+    question: Can a field be made from finitely many numbers?
+    role: spine
+    exists: dev.ring.zeros.denominators.one-denominator
+    answer: >-
+      Not without dividing, unless it is finite. If all elements of a smaller field $K$ may be used too, one gets exactly the fields of finite dimension over $K$. Finitely many fractions have one common denominator, and finitely many algebraic elements are integral over the ring with one denominator. A field cannot be integral over a ring that is no field. So a field that is generated over $K$ by finitely many elements as a ring has finite dimension, and over an algebraically closed field every maximal ideal of polynomials is a point. The same argument over the integers carries solutions from the complex numbers into finite fields.
+    opening: >-
+      Choose finitely many fractions, and then add, subtract and multiply them as often as you like. Can one get all fractions in this way? From $\frac12$ and $\frac13$ one never gets $\frac15$. Is there a cleverer choice?
+    able:
+      - find what cannot be generated without dividing
+      - prove that a maximal ideal of polynomials over an algebraically closed field is a point
+      - decide in which characteristics an integer system can fail to have a solution
+    needs:
+      nullstellensatz/when-is-there-a-reason: Reasons, and a solution modulo a maximal ideal.
+      integral/what-integral-element: Integral elements, and that no point is missing.
+    atoms: [ring.comm.zariski, ring.comm.countable-dimension, ring.comm.artin-tate, ring.zeros.finite-fields, logic.types.ax]
+    shows:
+      proofs: [ring.comm.zariski.proof-by-denominators, ring.zeros.finite-fields.proof]
+    leads:
+      nullstellensatz/how-many-coordinates-free: If the solutions are infinitely many, how many coordinates can one choose?
+    note: >-
+      The infinity of the prime numbers is the heart of the proof, and it should be felt before any field is mentioned. The second proof counts, and it works only for large fields. The theorem of Ax and Grothendieck shows what reasons are good for, since a reason is a finite calculation and can be carried into a finite field. Close with x.ring.zeros.almost-all.
+
+  - id: how-many-coordinates-free
+    question: How many free coordinates has a set of solutions?
+    role: spine
+    exists: dev.ring.zeros.turn.free-coordinates
+    answer: >-
+      As many as its dimension $d$ says. After a turn one equation becomes monic in one unknown, and one goes on with one unknown less. In the end everything is integral over $d$ free elements. Every choice of their values occurs over an algebraically closed field, and only finitely often. Over a finite field all directions can be bad, and then one uses curves instead of lines. It follows that an infinite set of complex solutions is unbounded.
+    opening: >-
+      Three complex numbers satisfy $xy+yz+zx=1$. If one chooses $x$ and $y$, then sometimes there is no $z$. Can one measure two other numbers such that every pair occurs, and each only finitely often?
+    able:
+      - make an equation monic by a turn or by a substitution with a power
+      - find free elements and count them
+      - show that a complex curve does not fit into a ball
+    needs:
+      integral/what-integral-element: Bad directions of light, and that no point is missing.
+      nullstellensatz/why-maximal-ideals-points: A maximal ideal is a point.
+    atoms: [ring.comm.normalisation, ring.comm.normalisation-linear, ring.zeros.unbounded, ring.comm.dimension]
+    shows:
+      proofs: [ring.comm.normalisation.proof, ring.zeros.unbounded.proof]
+      refutes: [ring.comm.false-linear]
+    leads:
+      dimension-ring/what-one-equation: The number of free coordinates is the length of a chain of prime ideals. How does it change with one more equation?
+    note: >-
+      The trick for finite fields is a number written with digits, and one should see it on two terms that would cancel. The last section shows what the lemma is good for. The real circle is the warning. Close with x.ring.zeros.sphere.
+
+  - id: what-points-say-about-polynomials
+    question: What do the zeros remember of an equation?
+    role: spine
+    exists: dev.ring.zeros.remember.forgotten-powers
+    answer: >-
+      Everything except powers, over an algebraically closed field. If $f$ is zero at all solutions, then some power of $f$ is a combination of the equations. One proves it by adding $Tf=1$ with a new unknown, for then there is no solution and so there is a reason. Over a field with $q$ elements one adds the equations $X^q=X$, and then no power is needed. As an application the only polynomials in the entries of a matrix that respect products are $0$ and the powers of the determinant.
+    opening: >-
+      The equation $A^2=0$ for a $2$ by $2$ matrix consists of four equations. Every solution has the trace $0$. Can one get this by calculating with the four equations?
+    able:
+      - find which power of a polynomial lies in an ideal
+      - translate between ideals and sets of solutions
+      - use the zeros of a polynomial to find its factors
+    needs:
+      nullstellensatz/when-is-there-a-reason: If there is no solution, there is a reason.
+      nullstellensatz/why-maximal-ideals-points: A point is a maximal ideal.
+      spectrum/which-functions-vanish-everywhere: The radical of an ideal.
+    atoms: [geo.vanish.strong, geo.vanish.galois, geo.vanish.reversal, geo.vanish.radical, geo.vanish.finite, geo.varieties.correspondence, ring.zeros.all-points, ring.zeros.multiplicative, ring.zeros.det-irreducible]
+    shows:
+      proofs: [geo.vanish.strong.proof, ring.zeros.all-points.proof, ring.zeros.multiplicative.proof, ring.zeros.det-irreducible.proof]
+    leads:
+      dimension-ring/what-one-equation: A solution set falls into pieces, and each piece has a dimension.
+    note: >-
+      The trace of a matrix with $A^2=0$ is a good first example, because the degree alone shows that it is no combination. Its cube is one. The ideal $(y,x^2)$ of a line that touches a parabola shows that what the points forget can be what one wants to know. Close with x.ring.zeros.square-zero.

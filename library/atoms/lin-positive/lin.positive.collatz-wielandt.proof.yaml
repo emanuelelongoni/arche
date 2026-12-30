@@ -1,0 +1,40 @@
+id: lin.positive.collatz-wielandt.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Weigh with the positive row
+gist: The positive row turns the ratios into one weighted average.
+body: |-
+  *The idea*
+
+  The number $\rho$ is an average of the ratios, and all weights are positive.
+
+  *The argument*
+
+  *Step 1.* With $w_i=\frac{u_ix_i}{ux}$ we have $\rho=\sum_iw_i\frac{(Ax)_i}{x_i}$, and the $w_i$ are positive with the sum $1$. Here $u$ is the positive row with $uA=\rho u$ from [[lin.positive.frobenius]]. The sum is $\frac{uAx}{ux}=\frac{\rho ux}{ux}=\rho$.
+
+  *Step 2.* All claims follow. An average with positive weights lies between the least and the greatest value, and it is equal to one of them only if all values are equal. Then all ratios are $\rho$, so $Ax=\rho x$. For $x=v$ this is the case, so both bounds are reached. For the column of ones the ratios are the sums of the rows. The transpose of $A$ has the same Perron number by the row $u$, and its rows are the columns of $A$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.collatz-wielandt
+requires:
+- atom: lin.positive.frobenius
+  capability: apply
+  reason: Use the positive row.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $w_i=\frac{u_ix_i}{ux}$ we have $\rho=\sum_iw_i\frac{(Ax)_i}{x_i}$, and the $w_i$ are positive with
+    the sum $1$.
+  title: An average
+- id: s2
+  output: All claims follow.
+  title: The bounds
+  after:
+  - s1

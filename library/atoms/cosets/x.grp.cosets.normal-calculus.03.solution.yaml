@@ -24,12 +24,17 @@ references:
 - x.grp.cosets.normal-subgroups.18
 annotations:
   technique_note:
-  - None from the registry. The solution computes meets and joins from the element lists and the product
-    formula, and reads the distributive failure off three subgroups above a common one, as in [[grp.cosets.eg-normal-subgroup-lattices]].
+  - None from the registry. The solution computes meets and joins from the element lists and the product formula,
+    and reads the distributive failure off three subgroups above a common one, as in [[grp.cosets.eg-normal-subgroup-lattices]].
   related_uses:
-  - The list of normal subgroups is [[x.grp.cosets.normal-subgroups.18]]. The modular law for subgroups
-    is [[grp.cosets.dedekind-law]], and lattices in general are in [[grp.order.modular-lattice]].
+  - The list of normal subgroups is [[x.grp.cosets.normal-subgroups.18]]. The modular law for subgroups is [[grp.cosets.dedekind-law]],
+    and lattices in general are in [[grp.order.modular-lattice]].
 requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Counts the products BA and PP'.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.normal_calculus_03
+  scope: The seven orders, all inclusions, normality, the modular law for the given triple and for normal subgroups
+    of the group, and the failure of distributivity.

@@ -25,8 +25,8 @@ source:
 solves: x.grp.cosets.normal-subgroups.09
 techniques:
 - atom: tech.show-normal-as-a-kernel
-  citation: '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each
-    non-normal case is settled by one explicit conjugate.'
+  citation: '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each non-normal
+    case is settled by one explicit conjugate.'
 references:
 - grp.cosets.abelian-all-normal
 - grp.linear.centre-of-gl
@@ -35,12 +35,11 @@ references:
 - tech.show-normal-as-a-kernel
 annotations:
   technique_note:
-  - '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each non-normal
-    case is settled by one explicit conjugate.'
+  - '[[tech.show-normal-as-a-kernel]] for (d). The other parts use no registered technique: each non-normal case
+    is settled by one explicit conjugate.'
   related_uses:
-  - That $SL_n$ is normal is [[grp.linear.sl-normal-in-gl]], and that the scalars are the whole centre
-    is [[grp.linear.centre-of-gl]]. The upper triangular group is not normal, but it contains the unitriangular
-    group as a normal subgroup ([[grp.linear.unitriangular-normal-in-triangular]]).
+  - That $SL_n$ is normal is [[grp.linear.sl-normal-in-gl]], and that the scalars are the whole centre is [[grp.linear.centre-of-gl]].
+    The upper triangular group is not normal, but it contains the unitriangular group as a normal subgroup ([[grp.linear.unitriangular-normal-in-triangular]]).
 requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
@@ -48,3 +47,10 @@ requires:
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The determinant is multiplicative, so conjugation preserves it.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal09
+  scope: For every n at least 2 the scalar and determinant one subgroups are normal and the diagonal, upper triangular
+    and orthogonal ones are not; the two by two computations, the n equal to 1 case and the field with two elements
+    remark are included. The witnesses for general n are built directly, using a coordinate swap for the orthogonal
+    case.

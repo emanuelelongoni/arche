@@ -16,3 +16,10 @@ source:
 references:
 - grp.foundations.false-maximal-subgroups-same-order
 - grp.foundations.q-no-maximal-subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The definition compares subgroups by inclusion.
+- atom: grp.order.extremal-elements
+  capability: recognise
+  reason: A maximal subgroup is a maximal element among the proper subgroups.

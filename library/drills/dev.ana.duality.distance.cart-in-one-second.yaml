@@ -1,0 +1,188 @@
+owner: dev.ana.duality.distance.cart-in-one-second
+piles:
+- name: blind
+  title: Blind to what is free
+  show: 2
+  place: after the two problems of the cart
+  note: '*Two questions for each candidate.* Is it blind to everything that is free? And does it never show too much?'
+  items:
+  - id: dev.ana.duality.distance.cart-in-one-second/honest-blind
+    marks:
+      purpose: both-conditions
+      capability: recognise
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 1
+      belief: Any measurement that shows the right number is a proof.
+    form: choice
+    question: In the plane let the length of $(a, b)$ be $|a| + |b|$. The vectors $(s, s)$ are free. Which measurement proves that $(3, 1)$ has the distance
+      $2$ from them?
+    options:
+    - $f(a, b) = a - 1$
+    - $f(a, b) = a - b$
+    - $f(a, b) = \frac23a$
+    - $f(a, b) = 2(a - b)$
+    notes:
+    - It is not linear.
+    - ''
+    - It shows $2$, but it is not blind to $(s, s)$.
+    - 'It shows more than there is: at $(1, 0)$ it shows $2$.'
+    answer: 1
+    explanation: $f(a, b) = a - b$ is $0$ on $(s, s)$, it shows $2$ at $(3, 1)$, and $|a - b| \le |a| + |b|$. The point $(1, 1)$ is indeed at the distance
+      $2$, so the proof is complete. A measurement that is not blind says something about the length of $(3, 1)$ and nothing about the distance.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.distance.cart-in-one-second/weak-line
+    marks:
+      purpose: what-another-line-gives
+      capability: apply
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 1
+      belief: A measurement that is not the best one proves nothing.
+    form: numbers
+    question: Somebody multiplies the force of the cart by $\frac14 - t$ and not by $\frac12 - t$. Then $1 = \int_0^1(\frac14 - t)w\,dt \le \frac5{16}\max|w|$.
+      Which lower bound for the force do they get, in newton?
+    answer: 3.2
+    explanation: It is $\frac{16}5 = 3.2$, a correct bound, only not the best one. The area between $1 - t$ and the constant $\frac34$ is $\frac12(\frac1{16}
+      + \frac9{16}) = \frac5{16}$. Every blind measurement gives a true statement. Only the best one meets a plan.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.distance.cart-in-one-second/meeting
+    marks:
+      purpose: when-both-are-best
+      capability: explain
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 1
+      belief: One has still to show that no other vector is nearer.
+    form: choice
+    question: You have found a $u$ in $U$ with $\|x - u\| = 7$ and an honest measurement $f$, blind to $U$, with $f(x) = 7$. What do you know?
+    options:
+    - Only that $f$ is the best measurement
+    - Only that $u$ is a good attempt
+    - That $u$ is nearest and $f$ is best
+    notes:
+    - Compare $f(x - u')$ with $\|x - u'\|$ for any other $u'$.
+    - What does $f$ say about all the others?
+    - ''
+    answer: 2
+    explanation: From $f$ the distance is at least $7$, from $u$ it is at most $7$. So both are best, and neither needs a further proof. If the numbers
+      were $7$ and $6.5$, you would know that the distance lies between them.
+    lean:
+      status: open
+      scope: To be written.
+- name: distance
+  title: Distances without angles
+  show: 2
+  place: after the theorem on the distance
+  note: '*A nearest vector gives an upper bound, a blind measurement a lower one.*'
+  items:
+  - id: dev.ana.duality.distance.cart-in-one-second/area-median
+    marks:
+      purpose: distance-from-constants
+      capability: apply
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 2
+      belief: The nearest constant is always the mean.
+    form: numbers
+    question: Take functions on $[0, 1]$ with the area under $|g|$ as length. Let $g = 1$ on $[0, \frac13]$ and $g = 0$ elsewhere. How far is $g$ from the
+      constants? Give a fraction or a decimal number.
+    answer: 1/3
+    explanation: 'For a constant $c$ between $0$ and $1$ the area is $\frac13(1 - c) + \frac23c = \frac13 + \frac c3$, so $c = 0$ is best. The proof by
+      a measurement: integrate against $+1$ on $[0, \frac13]$ and $-\frac12$ elsewhere. This is blind to constants, it never exceeds the area, and it shows
+      $\frac13$. The nearest constant is the median and not the mean.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.distance.cart-in-one-second/inf-max
+    marks:
+      purpose: which-side-is-reached
+      capability: explain
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 2
+      belief: If one side is reached, the other is too.
+    form: choice
+    question: In the theorem the distance is an infimum over $U$ and a maximum over measurements. What does this mean?
+    options:
+    - There is always a nearest vector in $U$.
+    - The best measurement always exists, a nearest vector perhaps not.
+    - Both exist only in complete spaces.
+    notes:
+    - Not even if $U$ is closed.
+    - ''
+    - For the measurement no completeness is needed.
+    answer: 1
+    explanation: 'Hahn and Banach give a best measurement in every normed space. A nearest vector can be missing: in the polynomials with $\max|p|$ on $[0,
+      1]$, those with $p''(1) = 0$ come as near as one likes to $x$ and never reach it.'
+    lean:
+      status: open
+      scope: To be written.
+- name: dense
+  title: Near to everything?
+  show: 2
+  place: after the power series
+  note: '*Look for a blind measurement.* If there is one besides $0$, something is out of reach.'
+  items:
+  - id: dev.ana.duality.distance.cart-in-one-second/three-families
+    marks:
+      purpose: find-a-blind-one
+      capability: recognise
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 1
+      belief: Infinitely many functions always reach everything.
+    form: choice
+    question: Take the continuous functions on $[0, 1]$ with $\max|h|$ as length. For which families is some measurement different from $0$ blind?
+    many: true
+    options:
+    - $x, x^2, x^3, \dots$
+    - $1, x, x^2, \dots$
+    - $x(1 - x),\ x^2(1 - x),\ x^3(1 - x),\ \dots$
+    notes:
+    - ''
+    - Weierstrass.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: For $x, x^2, x^3, \dots$ the value at $0$ is blind. For $x(1 - x)$ times polynomials both the value at $0$ and the value at $1$ are blind.
+      All powers together come near to everything, by the theorem of Weierstrass, so nothing but $0$ is blind to them.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.distance.cart-in-one-second/flaw-finite
+    marks:
+      purpose: blind-to-a-list
+      capability: explain
+      about:
+      - ana.duality.distance
+      needs: []
+      world: real
+      load: 1
+      belief: Being blind may be lost in the limit.
+    form: yesno
+    question: '"$f$ is bounded, linear and blind to each of the vectors $v_1, v_2, v_3, \dots$. So it is blind to every vector that is a limit of combinations
+      of them." Is this right?'
+    answer: true
+    explanation: Blind to the $v_k$ means blind to all combinations, because $f$ is linear, and then to all limits of these, because $f$ is continuous.
+      This is the easy half of the theorem. Without continuity it fails.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,90 @@
+.rz {
+  display: block;
+  width: 100%;
+  margin: 8px auto;
+}
+.rz rect {
+  fill: var(--air);
+  stroke: var(--rule-strong);
+}
+.rz rect[data-in] {
+  fill: var(--moss-soft);
+}
+.rz text {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.rz .step {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.rz .b {
+  fill: var(--other);
+}
+.rz-list {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+}
+.rz-list button {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--air);
+  border: 1px solid var(--rule-strong);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.rz-list button[aria-pressed="true"] {
+  background: var(--moss-soft);
+  border-color: var(--canopy);
+}
+.rz-list small {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+.rz-primes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.rz-primes > div {
+  padding: 6px 4px;
+  text-align: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 9px;
+}
+.rz-primes > div[data-none] {
+  border-color: var(--other);
+  border-width: 2px;
+}
+.rz-bars {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.rz-bars > div {
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+  align-items: center;
+}
+.rz-bars span {
+  display: block;
+  min-width: 2.2em;
+  padding: 2px 8px;
+  text-align: right;
+  background: var(--moss-soft);
+  border-radius: 7px;
+}
+.rz-bars [data-twice] span {
+  outline: 2px solid var(--other);
+}

@@ -1,0 +1,28 @@
+id: ana.duality.corners-of-balls
+kind: statement
+cluster: ana-duality
+status: draft
+title: The corners of some unit balls
+gist: The unit balls of the usual spaces have very different sets of extreme points, and some have none.
+body: |-
+  An *extreme point* of a convex set $K$ is a point $e\in K$ such that $e=\frac12(x+y)$ with $x,y\in K$ is possible only for $x=y=e$. All spaces here are real. The extreme points of the closed unit ball are the following.
+
+  (a) In $\ell^1$: the sequences $e_n$ and $-e_n$, where $e_n$ has $1$ at the place $n$ and $0$ elsewhere.
+
+  (b) In $\ell^\infty$: the sequences with $|x_n|=1$ for all $n$.
+
+  (c) In the space of the continuous functions on $[0,1]$ with the norm $\max|h|$: the two constant functions $1$ and $-1$.
+
+  (d) In $L^1([0,1])$: none.
+
+  (e) In a Hilbert space different from $0$: all vectors of norm $1$.
+
+  In particular neither $C([0,1])$ nor $L^1([0,1])$ is isomorphic, with the same norm, to the dual space of a real normed space.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.duality.krein-milman
+  capability: read
+  reason: Know extreme points and what they say about a compact convex set.

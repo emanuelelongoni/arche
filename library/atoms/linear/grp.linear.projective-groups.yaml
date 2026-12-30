@@ -24,3 +24,16 @@ references:
 - grp.cosets.quotient-group
 - grp.linear.centre-of-gl
 - grp.linear.order-of-sl
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The first group is a quotient of it.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The second group is a quotient of it.
+- atom: grp.linear.centre-of-gl
+  capability: state
+  reason: It says that the centres consist of scalar matrices.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both groups are quotient groups.

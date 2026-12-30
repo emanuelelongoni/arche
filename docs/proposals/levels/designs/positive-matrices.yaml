@@ -1,0 +1,176 @@
+title: One direction wins
+question: What does a matrix with positive entries do in the long run?
+answer: >-
+  It turns every positive vector towards one direction, and in the end it multiplies by one number in each step. The reason is that averages with positive weights bring numbers closer together. Zeros in the matrix can spoil this only
+  if some coordinates never hear of others, or if they hear of them only at fixed times. The number can be enclosed between two bounds after each step, with no equation to solve. It decides how fast a population grows, whether an
+  economy can feed itself, and, for sums in place of products, the pace of a timetable.
+belongs: >-
+  A reading belongs if it is about real matrices without negative entries and uses the order of the numbers. The random walker, his meetings and his times of return belong to chains. The calculation of eigenvalues of general matrices
+  belongs to numerics, and the fixed-point theorem behind another proof of existence to loops-first.
+readings:
+  - id: why-there-one-dominant-direction
+    question: Why does the beginning not matter?
+    exists: dev.lin.positive.direction.any-fraction
+    role: spine
+    answer: >-
+      Compare two positive vectors by the least and the greatest ratio of their coordinates. A matrix with positive entries makes new ratios which are averages of the old ones, each with a weight that is not too small. So the gap between
+      the least and the greatest ratio shrinks by a fixed factor in each step. The directions of all positive vectors come together, and their common limit is kept by the matrix. This is the only positive eigenvector up to a factor, and
+      its eigenvalue is greater than the absolute value of every other one.
+    opening: >-
+      Write down any fraction with a positive numerator and a positive denominator, $\frac{17}3$ for example. Make a new one: the new numerator is the old one plus twice the denominator, and the new denominator is the sum of the two.
+      Go on like this. After eight steps you have $1.41421\ldots$, and so has your neighbour, who began with $\frac1{100}$. Where does the number come from, and where has the beginning gone?
+    able:
+      - find the growth and the direction of a positive matrix by repetition, with a bound for the error after each step
+      - prove that there is only one positive direction that a positive matrix keeps
+      - explain why no other eigenvalue is as large in absolute value
+    needs:
+      invariant/what-eigenvalue-depend-on: Eigenvalues and eigenvectors.
+      positive-weights/what-lies-between: An average with positive weights lies between the least and the greatest value.
+    atoms: [lin.positive.perron, lin.positive.perron-dominant, top.loops.perron]
+    shows:
+      proofs: [lin.positive.perron.proof-by-oscillation, lin.positive.perron-dominant.proof]
+      compares: [lin.positive.perron.comparison]
+    leads:
+      positive-matrices/which-zeros-harmless: All entries were positive. How many zeros does the theorem bear?
+      positive-matrices/how-bound-growth: The least and the greatest ratio enclose the number. Does this work for every vector, without repetition?
+      loops-first/what-can-turning-number-prove: For three coordinates the direction is a fixed point of a map of a triangle. That proof gives existence and no speed.
+      numerics/how-can-eigenvalues-found-at: The same repetition for matrices with negative entries, where a poor start can hide the largest eigenvalue.
+    note: >-
+      Begin with the fraction and with the matrix $\begin{pmatrix}1&2\\1&1\end{pmatrix}$. The wrong turn: the start must leave some trace, as it does for a sum. It leaves one in the length, and none in the direction. The proof that
+      teaches most is the first step by oscillation: ratios are averaged. Show the interval between the least and the greatest ratio on a line, step after step. Say that the fraction squared tends to two because the kept direction
+      has $x+2y=\rho x$ and $x+y=\rho y$. Then the largest modulus, by the rescaling to rows with the sum one.
+
+  - id: which-zeros-harmless
+    question: How many zeros can growth bear?
+    exists: dev.lin.positive.zeros.three-year-beetles
+    role: spine
+    answer: >-
+      Draw an arrow from $j$ to $i$ whenever $a_{ij}\ne0$. If every place can be reached from every other, there is still one positive direction and one number for it. But other eigenvalues can have the same absolute value, and then the
+      vector may go round for ever. This happens exactly if the lengths of all round trips have a common divisor greater than one. If they have none, some power of the matrix has only positive entries, and everything is as before.
+    opening: >-
+      A beetle lives for at most three years. Half of the beetles survive the first year, a third of these the second, and each one that reaches the third year leaves six young ones and dies. Begin with $600$ young beetles. After three
+      years there are again $600$ young ones and no others, and so on for ever. Begin with $600$, $300$ and $100$ of the three ages, and nothing ever changes. Why does this population remember its beginning?
+    able:
+      - read from the arrows whether there is one positive direction, and whether the start is forgotten
+      - find the period of a matrix from two round trips
+      - decide after how many steps all entries must be positive
+    needs:
+      positive-matrices/why-there-one-dominant-direction: The theorem for positive entries.
+      division/reached-from-two: The numbers that one reaches with steps of two lengths have the greatest common divisor as their measure.
+    atoms: [lin.positive.frobenius, lin.positive.primitive, lin.positive.wielandt]
+    shows:
+      terms: [lin.positive.irreducible]
+      examples: [lin.positive.eg-beetles]
+    leads:
+      positive-matrices/how-links-rank: A net of links has many places without a way back. One can add a small number to every entry.
+      chains/what-chain: For a random walk the period is what two walkers have who never meet.
+      symbols/when-two-shifts-same: The entries of the powers count ways. So the number of the theorem says how fast the number of ways grows.
+    note: >-
+      The beetles are from a paper by Bernardelli of 1941. The wrong turn: if every place can be reached, then after many steps every place is reached from every other at the same time. The beetles break it. Existence without all
+      positive entries follows by a trick worth showing: $(I+A)^{n-1}$ is positive and commutes with $A$. Close with the bound of Wielandt and the matrix that needs all of it.
+
+  - id: how-bound-growth
+    question: How can one enclose the growth without calculating it?
+    exists: dev.lin.positive.bounds.ten-numbers
+    role: spine
+    answer: >-
+      Take any positive vector and look at the ratios of its coordinates after one step and before. The number of growth lies between the least and the greatest of them. The best vector makes both equal. So a guess is a proof, from
+      both sides. The row sums are the bounds for the vector of ones, and the positive row that the matrix keeps says what each coordinate is worth for the future.
+    opening: >-
+      A savings club has a table with ten rows and ten columns of positive numbers, and each year the ten accounts are multiplied by it. Its treasurer says that in the long run the money grows by less than $5$ percent a year, and as a
+      proof they write down ten numbers, nothing else. You check it in a minute with a pencil. How can ten numbers prove something about all years to come?
+    able:
+      - bound the growth from both sides with one vector
+      - say how the growth changes when an entry grows
+      - use the left eigenvector to compare what two starts leave behind
+    needs:
+      positive-matrices/why-there-one-dominant-direction: The number and the direction.
+    helps:
+      inequalities/what-certifies-there-none: A bound with a certificate that anybody can check.
+    atoms: [lin.positive.collatz-wielandt, lin.positive.monotone, lin.positive.growth]
+    leads:
+      positive-matrices/when-economy-feeds-itself: The case in which the number must be less than one.
+      perturb/where-must-eigenvalues-lie: For general matrices, circles take the place of the two bounds.
+    note: >-
+      The certificate: ten positive numbers $x$ with $Ax\le1.05x$. The wrong turn is that the largest entry decides the growth, or the largest row sum. Show two tables with the same row sums in another order. The proof is one line with
+      the left eigenvector: $\rho\,ux=uAx$. The limit $\rho^{-k}A^k\to vu$ with $uv=1$ says that the past is remembered by one number, $ux$.
+
+  - id: when-economy-feeds-itself
+    question: When can an economy feed itself?
+    exists: dev.lin.positive.economy.steel-for-steel
+    role: spine
+    answer: >-
+      If making one unit of each good uses up amounts of the others, a demand $d$ needs a production $x$ with $x=Ax+d$. This is possible for every demand without negative production exactly if the growth number of $A$ is less than one,
+      and exactly if one single plan exists that leaves something of every good. Then $x=d+Ad+A^2d+\cdots$: the demand, what is needed for it, what is needed for that, and so on.
+    opening: >-
+      For a tonne of steel one needs $0.3$ tonnes of coal, and for the machines steel again. For a tonne of coal one needs steel for the mine. Everything needs everything. Someone wants to buy one more car. How much more steel must be
+      made, if one counts the steel for the coal for the steel? And can it happen that the chain never ends?
+    able:
+      - decide from one plan whether every demand can be met
+      - calculate the whole need by a series and by a system of equations, and explain why they agree
+      - say why no negative number can appear in the answer
+    needs:
+      positive-matrices/how-bound-growth: One vector as a certificate.
+      contraction/why-has-contraction-fixed-point: The series of the powers.
+    atoms: [lin.positive.productive, lin.positive.neumann, lin.positive.powers-vanish, lin.positive.dominant]
+    leads:
+      inequalities/what-best-value-linear-function: If a good can be made in several ways, one looks for the best plan.
+      chains/which-goal-comes-first: The same series counts how often a walker is at each place before he leaves.
+    note: >-
+      Name Leontief. Keep the units clear: the entries depend on them, and the growth number does not, since a change of units is a diagonal change of basis. The wrong turn: a column sum above one means that the good eats more than it
+      gives. It depends on the units. Prices are the row version: $p=pA+w$.
+
+  - id: how-links-rank
+    question: How can links decide which page comes first?
+    exists: dev.lin.positive.links.thousand-pages
+    role: spine
+    answer: >-
+      A page is important if important pages point to it. This sentence is an equation for an eigenvector. It can have many solutions, or keep going round. If each reader leaves the links now and then and opens any page, all entries
+      become positive. Then there is one solution, and each step of the repetition brings two guesses closer by the chance of staying with the links.
+    opening: >-
+      Counting links is a bad way to rank pages, since anyone can make a thousand pages that point to their own. One wants to count a link the more, the more important the page is from which it comes. But this is what one wants to find
+      out. How can one begin?
+    able:
+      - write down the equation and solve it for a small net
+      - bound the number of steps for a wanted accuracy, whatever the size of the net
+      - find out what a group of pages can gain by linking to each other
+    needs:
+      positive-matrices/which-zeros-harmless: What goes wrong without positive entries.
+    atoms: [lin.positive.convergence, lin.positive.damped]
+    shows:
+      terms: [lin.positive.markov]
+      proofs: [lin.positive.damped.proof]
+      refutes: [lin.positive.false-convergence]
+    leads:
+      chains/how-often-is-it-there: The same numbers as shares of time of a walker, and as waiting times.
+    note: >-
+      The contraction has a two-line proof in the sum of absolute values: the common part of the two guesses cancels. The number of steps does not depend on the number of pages. The wrong turn: one must solve a system with a billion
+      unknowns. Say what is known about the present ranking of search engines only with a source.
+
+  - id: what-becomes-this-when-plus
+    question: What is the pace of a timetable?
+    exists: dev.lin.positive.pace.four-minutes
+    role: tangent
+    answer: >-
+      Trains wait for each other. The next departure is the greatest of several sums, so plus takes the place of times and the maximum that of plus. The theorem survives: if every station depends on every other, there is one pace, and it
+      is the largest mean time of a round trip. No average over all trips counts, only the slowest round.
+    opening: >-
+      Two stations have one circle line each, with rounds of $2$ and $3$ minutes, and there is a line between them, with $5$ minutes one way and $3$ minutes back. One train is on each of the four ways, and at each departure all trains wait for each other so that one can change. How often can a train leave? There are
+      four numbers and one answer, $4$ minutes. Which of the four trips would you shorten?
+    able:
+      - find the pace of a small timetable and the trips that decide it
+      - carry a calculation from plus and times to maximum and plus and back
+      - say what remains of the theorem and what is lost
+    needs:
+      positive-matrices/which-zeros-harmless: Every place can be reached from every other.
+    atoms: [geo.tropical.eigenvalue, lin.positive.log-limit]
+    shows:
+      terms: [geo.tropical.semiring]
+    leads:
+      positive-matrices/how-bound-growth: The two bounds hold here as well, with differences in place of ratios.
+    note: >-
+      The atom has the minimum. Say once that signs change it to the maximum. The round trips have the means 2, 3 and (5+3)/2 = 4, so the pace is 4, and only the ways between the stations are worth shortening, down to a mean of 3. The bridge is $h^{-1}\ln\rho(e^{hA})$ for large $h$.
+leaves:
+  geo.convex.birkhoff: Tables with the sum one in all rows and columns are averages of permutations. It stands on the page on extreme points and belongs with matchings.
+  lin.positive.detailed-balance: Balance between every two states belongs to chains.
+  lin.positive.graph-walk: The walk on a graph belongs to chains.

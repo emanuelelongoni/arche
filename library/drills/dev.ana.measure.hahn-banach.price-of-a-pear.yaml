@@ -1,0 +1,201 @@
+owner: dev.ana.measure.hahn-banach.price-of-a-pear
+piles:
+- name: sublinear
+  title: Is it sublinear?
+  show: 2
+  place: after the word sublinear
+  note: '*Two tests.* Is the whole never dearer than its parts? Does $t$ times the heap cost exactly $t$ times as much, for every $t \ge 0$?'
+  items:
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/which-sublinear
+    marks:
+      purpose: test-both-laws
+      capability: recognise
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: Everything that satisfies one of the two laws is sublinear.
+    form: choice
+    question: Which of these functions on the plane are sublinear?
+    many: true
+    options:
+    - $\max(a, b)$
+    - $a^2 + b^2$
+    - $a + |b|$
+    - $\min(a, b)$
+    notes:
+    - ''
+    - Try the double of a vector.
+    - ''
+    - Add $(1, 0)$ and $(0, 1)$.
+    answer:
+    - 0
+    - 2
+    explanation: 'The maximum of two linear functions is sublinear, since each of them respects sums and factors $t \ge 0$. The function $a + |b|$ is linear
+      plus sublinear. The square $a^2 + b^2$ fails with factors: at $2x$ it is four times as large. And $\min(a, b)$ fails with sums: at $(1, 0)$ and $(0,
+      1)$ it is $0$, at their sum it is $1$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/at-zero
+    marks:
+      purpose: negative-values
+      capability: apply
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: A sublinear function is symmetric like a norm.
+    form: choice
+    question: Let $p$ be sublinear with $p(v) = 5$. What can $p(-v)$ be?
+    options:
+    - Only $5$
+    - Any number from $-5$ on
+    - Only $-5$
+    - Any number at all
+    notes:
+    - This would be so for a norm.
+    - ''
+    - This would be so for a linear function.
+    - Add $v$ and $-v$.
+    answer: 1
+    explanation: 'From $p(0) = 0$ and $0 = p(v + (-v)) \le p(v) + p(-v)$ we get $p(-v) \ge -5$. Nothing else is forced. For the dealer: whoever returns
+      a good at once can never earn.'
+    lean:
+      status: open
+      scope: To be written.
+- name: step
+  title: One more direction
+  show: 2
+  place: after the problem on the square
+  note: '*Two bounds for each known vector.* From above by $p(u + v) - f(u)$, from below by $f(u) - p(u - v)$.'
+  items:
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/apple-free
+    marks:
+      purpose: interval-without-knowledge
+      capability: apply
+      about:
+      - ana.duality.freedom
+      needs: []
+      world: real
+      load: 1
+      belief: Without other prices nothing can be said.
+    form: numbers
+    question: Suppose that you have not fixed any price yet. By buying and returning parts of baskets one can get an apple for $2.40$ at best, and give
+      one away for $1.70$ at best. What are the lowest and the highest price that you may put on an apple?
+    rows:
+    - lowest
+    - highest
+    answer:
+    - 1.7
+    - 2.4
+    explanation: 'With $U = \{0\}$ the interval goes from $-p(-v)$ to $p(v)$. If you then choose $2$, the interval for the pear becomes smaller than it
+      was: from $3$ to $3.75$ instead of from $2.80$ to $3.90$. What one fixes first takes freedom away from the rest.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/later-choice
+    marks:
+      purpose: order-of-choice
+      capability: explain
+      about:
+      - ana.duality.freedom
+      needs: []
+      world: real
+      load: 2
+      belief: Values that are possible one by one are possible together.
+    form: yesno
+    question: A pear alone may cost anything from $2.80$ to $3.90$, and an apple alone anything from $1.70$ to $2.40$. May you choose $1.70$ for the apple
+      and $2.80$ for the pear at the same time?
+    answer: false
+    explanation: The first basket would be worth $3 \cdot 1.70 + 2.80 = 7.90$ with you, and the dealer takes it back for $9$. Each interval was computed
+      as if the other price were still free. As soon as one price is fixed, the interval of the other has to be computed again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/flaw-different
+    marks:
+      purpose: bounds-from-different-vectors
+      capability: explain
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 2
+      belief: If each single condition can be satisfied, all together can.
+    form: choice
+    question: '"For each $u$ we have $f(u) - p(u - v) \le p(u + v) - f(u)$. So there is a number $c$ between the lower and the upper bounds." What is missing?'
+    options:
+    - Nothing. This is the proof.
+    - The lower bound of one $u$ must be compared with the upper bound of another.
+    - One has to know that $p$ is continuous.
+    notes:
+    - Think of the intervals $[0, 1]$ and $[2, 3]$.
+    - ''
+    - Continuity is nowhere used.
+    answer: 1
+    explanation: For a common $c$ every lower bound must be at most every upper bound, also if they come from different vectors $u$ and $w$. Intervals $[0,
+      1]$ and $[2, 3]$ are both not empty and have no common point. The proof with $u$ and $w$ is as short as the one with $u$ alone.
+    lean:
+      status: open
+      scope: To be written.
+- name: zorn
+  title: What the lemma does and does not
+  show: 2
+  place: after the theorem of Hahn and Banach
+  note: '*The step is a calculation. The end is a lemma.*'
+  items:
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/union
+    marks:
+      purpose: union-of-domains
+      capability: explain
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: Every union of subspaces is a subspace.
+    form: choice
+    question: Why is the union of the domains of a chain of extensions a subspace?
+    options:
+    - Every union of subspaces is a subspace.
+    - Because $V$ is a vector space.
+    - Any two of the domains are nested, so two vectors lie together in one of them.
+    notes:
+    - Try two lines in the plane.
+    - That does not say anything about the union.
+    - ''
+    answer: 2
+    explanation: Take $x$ and $y$ from two of the domains. One of the two contains the other, so both vectors lie in the larger one, and with them $x +
+      y$. For two lines in the plane, neither inside the other, this fails.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.hahn-banach.price-of-a-pear/maximal
+    marks:
+      purpose: why-everything
+      capability: explain
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: Because one has made infinitely many steps.
+    form: choice
+    question: An extension $(W, g)$ cannot be continued. Why is $W$ the whole space?
+    options:
+    - Otherwise one more step would be possible.
+    - Because infinitely many steps have been made.
+    - Because $W$ contains $U$.
+    notes:
+    - ''
+    - Infinitely many steps may leave much out.
+    - $U$ itself does this too.
+    answer: 0
+    explanation: If a vector $v$ were missing, the interval for its value would not be empty, and $g$ could be continued to $W + \mathbb Rv$. The one step
+      works for every subspace, however large it is. This is why it had to be proved for an arbitrary $U$.
+    lean:
+      status: open
+      scope: To be written.

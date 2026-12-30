@@ -19,3 +19,10 @@ source:
 references:
 - grp.abelian.finitely-generated-structure
 - grp.abelian.free-abelian-group
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The summands are cyclic groups.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group is a direct sum of a family.

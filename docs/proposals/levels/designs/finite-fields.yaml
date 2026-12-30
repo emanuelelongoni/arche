@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: why-there-one-field-for
     question: Is there a field with $8$ elements, and is there only one?
+    exists: dev.fld.power.one-field.eight-elements
     role: spine
     answer: >-
       There is one for each power $q=p^n$ of a prime with $n\ge1$, and any two with the same number of elements are isomorphic. The elements of a field with $q$ elements are exactly the roots of $X^q-X$. In characteristic $p$ and for $q=p^n$ these roots form a field by themselves.
@@ -43,6 +44,7 @@ readings:
 
   - id: which-contains-which
     question: Which finite field lies in which?
+    exists: dev.fld.power.returning.steps-that-return
     role: spine
     answer: >-
       A field with $q^d$ elements lies in one with $q^n$ elements exactly if $d$ divides $n$, and then it does so in only one place. It consists of the elements that return after $d$ steps of the map $x\mapsto x^q$. The powers of this map are all the symmetries over the field with $q$ elements, and there are $n$ of them.
@@ -79,6 +81,7 @@ readings:
 
   - id: what-orbits-frobenius-count
     question: How many polynomials do not factor?
+    exists: dev.fld.power.orbit-polynomial.counted-by-orbits
     role: spine
     answer: >-
       Over a field with $q$ elements about one in $n$ of the monic polynomials of degree $n$ is irreducible if $q^n$ is large, and there is an exact formula. For the monic irreducible polynomials whose degree divides $n$ correspond to the orbits of $x\mapsto x^q$ on the field with $q^n$ elements. Count the elements by orbits, and the polynomials are counted.
@@ -109,6 +112,7 @@ readings:
 
   - id: why-as-many-as-necklaces
     question: Why are there as many irreducible polynomials as necklaces?
+    exists: dev.fld.power.digits.beads-on-a-ring
     role: spine
     answer: >-
       Because the $q$th power is a rotation of beads. Write each nonzero element as a power of one element, and the exponent with $n$ digits in base $q$. Then the $q$th power moves the digits one place round. In a suitable basis it also moves the coordinates one place round. The first picture shows products and the second one sums.
@@ -140,6 +144,7 @@ readings:
 
   - id: how-long-can-short-rule-run
     question: How long can a rule with a short memory go on before it repeats?
+    exists: dev.fld.power.longest-sequence.five-cards
     role: tangent
     answer: >-
       Take a linear rule over a field with $q$ elements that computes each term from the $n$ terms before it and really uses the oldest one. Its sequences repeat after at most $q^n-1$ steps, and for a suitable rule this number is reached. It is not enough that the polynomial of the rule is irreducible. If it is, the sequences are the powers of one element of the field with $q^n$ elements, seen through a linear map.
@@ -169,6 +174,7 @@ readings:
 
   - id: why-finite-division-ring-commutative
     question: Can there be finite quaternions?
+    exists: dev.ring.witt.wedderburn.no-finite-quaternions
     role: bridge
     answer: >-
       No. If in a finite ring with $1\ne0$ every element except $0$ has an inverse, then $ab=ba$ for all elements. Let the centre have $q$ elements, and sort the nonzero elements into conjugacy classes. There are $q-1$ classes with one element. If there were other classes, their sizes and the number of all nonzero elements would have a common factor larger than $q-1$. It would divide $q-1$, and this is impossible.

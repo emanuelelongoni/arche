@@ -1,0 +1,176 @@
+owner: dev.geo.circles.beads.four-in-a-ring
+piles:
+- name: concentric
+  title: The coin in the middle
+  show: 2
+  note: '*Every bead is the one before, turned.* So only the angle matters.'
+  items:
+  - id: dev.geo.circles.beads.four-in-a-ring/concentric-size
+    marks: {purpose: measure-the-beads, capability: apply, about: [geo.inversion.steiner], needs: [], world: a ring and a coin, load: 1}
+    form: numbers
+    question: A ring of radius $5$ and a coin of radius $3$ have the same centre. How large is the radius of a bead, and how far is its centre from the
+      middle?
+    rows:
+    - the radius
+    - the distance
+    answer:
+    - 1
+    - 4
+    explanation: The gap is $5 - 3 = 2$ wide, and this is the *diameter* of a bead. So the radius is $1$. The centre is halfway between the two circles,
+      at the distance $\frac{5 + 3}2 = 4$. Both numbers are the same for all beads, and so a turn carries each to the next.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/concentric-six
+    marks: {purpose: close-the-ring, capability: apply, about: [geo.inversion.steiner], needs: [], world: six beads, load: 1}
+    form: numbers
+    question: Six beads close the ring around a coin of radius $4$ in the middle. How large are the ring and a bead?
+    rows:
+    - the radius of the ring
+    - the radius of a bead
+    answer:
+    - 12
+    - 4
+    explanation: 'For six beads $\frac{R - r}{R + r} = \sin30^\circ = \frac12$, so $R = 3r = 12$. The bead has the radius $\frac{12 - 4}2 = 4$, as large
+      as the coin. One sees this also without a formula: six equal coins fit around a seventh.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/concentric-few
+    marks: {purpose: read-the-angle, capability: recognise, about: [geo.inversion.steiner], needs: [], world: large beads, load: 2}
+    form: choice
+    question: A coin lies in the middle of a ring, and $\frac{R - r}{R + r} = \sin72^\circ \approx 0.951$. What can one say about a chain of beads?
+    options:
+    - It cannot close after one round.
+    - It never closes.
+    - Three beads close the ring.
+    - Two beads close the ring.
+    notes:
+    - ''
+    - It closes with five beads after two rounds, since $72^\circ = \frac{2 \cdot 180^\circ}5$.
+    - This needs $\sin60^\circ \approx 0.866$.
+    - This would need the quotient $1$, so a coin of radius $0$.
+    answer: 0
+    explanation: One round with $n$ beads needs $\sin\frac{180^\circ}n \approx 0.951$. For $n = 3$ the sine is about $0.866$, and for $n = 2$ it is $1$. So the beads are a little too large for three. But $72^\circ$ is $\frac25$ of $180^\circ$, and so the chain is home after five beads and two rounds, in which the beads overlap.
+    lean:
+      status: open
+      scope: To be written.
+- name: pair
+  title: Two points for two circles
+  show: 2
+  note: '*A centre is the mirror image of $\infty$.* Look for a common pair.'
+  items:
+  - id: dev.geo.circles.beads.four-in-a-ring/pair-find
+    marks: {purpose: find-the-pair, capability: apply, about: [geo.circles.one-centre], needs: [], world: a ring and a coin, load: 2}
+    form: numbers
+    question: A ring has the centre $0$ and the radius $16$, a coin the centre $7$ and the radius $5$. Which two points are mirror images in both circles?
+    rows:
+    - the smaller one
+    - the larger one
+    answer:
+    - 8
+    - 32
+    explanation: 'The product is $16^2 = 256$ and the sum is $\frac{256 + 49 - 25}7 = 40$. So the points are $8$ and $32$. Check with the coin: $(8 - 7)(32
+      - 7) = 25 = 5^2$. The smaller one lies in the coin, but it is not its centre.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/pair-centre
+    marks: {purpose: avoid-the-trap, capability: explain, about: [geo.circles.one-centre], needs: [], world: a coin that is not in the middle, load: 2,
+      belief: One has to invert in a circle around the centre of the coin}
+    form: choice
+    question: Why does an inversion around the centre of the coin not give both circles one centre?
+    options:
+    - The centre of the coin and $\infty$ are mirror images in the coin, but not in the ring.
+    - The coin becomes a line.
+    - The ring becomes a line.
+    - An inversion never gives a circle a new centre.
+    notes:
+    - ''
+    - It would only do so if the centre of the inversion lay on it.
+    - It does not go through the centre of the coin.
+    - It changes the centres of almost all circles.
+    answer: 0
+    explanation: With the centre of the coin at the centre of the inversion, the coin keeps its centre. For the ring this point is not special. To give
+      both circles one centre, the point that goes to $\infty$ needs *one* partner for both circles. That is the reason for looking for a common pair.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/pair-infinity
+    marks: {purpose: use-mirror-images, capability: recognise, about: [geo.circles.mirror-pairs], needs: [], world: a circle and its centre, load: 1}
+    form: choice
+    question: A circle $K$ has the centre $a$. Which point is the mirror image of $a$ in $K$?
+    options:
+    - $\infty$
+    - $a$ itself
+    - There is none.
+    - The point of $K$ next to $a$
+    notes:
+    - ''
+    - Only the points of $K$ are their own images.
+    - We have added a point to the plane for this.
+    - All points of $K$ are equally far from $a$.
+    answer: 0
+    explanation: The closer a point is to the centre, the farther away is its image. So the centre goes to the point $\infty$ that we have added. This sentence
+      looks like a mere agreement. But it lets us say "centre" in words that every inversion respects, and the whole proof of the closing ring rests on
+      it.
+    lean:
+      status: open
+      scope: To be written.
+- name: closes
+  title: For all or for none
+  show: 2
+  note: '*Where is the turn?* It is hidden until both circles have one centre.'
+  items:
+  - id: dev.geo.circles.beads.four-in-a-ring/closes-seven
+    marks: {purpose: use-steiner, capability: recognise, about: [geo.inversion.steiner], needs: [], world: a chain with two rounds, load: 1}
+    form: yesno
+    question: A chain of beads between a ring and a coin is home after seven beads and two rounds. Another chain between the same circles begins with a
+      bead of another size. Is it home after seven beads, too?
+    answer: true
+    explanation: After an inversion to one centre each bead is the one before, turned by a fixed angle. Seven times this angle are two full turns, wherever
+      one begins. The sizes of the beads in the first figure do not matter for this, because they come only from the way back.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/closes-touch
+    marks: {purpose: see-the-exception, capability: apply, about: [geo.inversion.steiner], needs: [], world: a coin at the edge, load: 2}
+    form: choice
+    question: The coin touches the ring from inside. What happens to a chain of beads?
+    options:
+    - It never closes, and the beads become as small as one likes.
+    - It closes, but one needs more beads.
+    - It closes for some first beads.
+    - It closes after two rounds.
+    notes:
+    - ''
+    - However many beads one takes, there is always room for more.
+    - The question whether it closes never depends on the first bead.
+    - No bead passes the point where the two touch.
+    answer: 0
+    explanation: Send the point of contact to infinity. The two circles become parallel walls, and the beads become equal coins in a row without an end.
+      There is no turn here but a shift, and a shift never comes home. On the way back the far coins become the tiny beads near the point of contact.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.beads.four-in-a-ring/closes-outside
+    marks: {purpose: check-a-step, capability: explain, about: [geo.inversion.steiner.proof], needs: [], world: the centre of the inversion, load: 2}
+    form: choice
+    question: In the proof one inverts around the point $z'$ outside the ring. What is this good for?
+    options:
+    - The space between ring and coin goes to the space between the two images.
+    - Only then are the images circles.
+    - Only then do beads go to circles.
+    - The images would be too small otherwise.
+    notes:
+    - ''
+    - For this it is enough that the point lies on neither circle.
+    - No bead goes through the point $z$ in the coin either.
+    - The size of the images plays no part.
+    answer: 0
+    explanation: From a point outside the ring the inside of the ring goes to the inside of its image, and everything keeps its order. With the other point
+      of the pair, which lies in the coin, the images also get one centre. But then inside and outside are exchanged, and one would have to say why this
+      does no harm.
+    lean:
+      status: open
+      scope: To be written.

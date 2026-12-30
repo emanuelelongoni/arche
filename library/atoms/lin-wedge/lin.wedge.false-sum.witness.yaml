@@ -1,0 +1,22 @@
+id: lin.wedge.false-sum.witness
+kind: witness
+cluster: lin-wedge
+status: draft
+title: Two planes with nothing in common
+gist: In four dimensions the sum of two products need not be a product.
+body: 'Let $V=K^4$ with the basis $e_1,\ldots,e_4$ and $\omega=e_1\wedge e_2+e_3\wedge e_4$. Suppose that $\omega=v\wedge
+  w$. Then $v\wedge\omega=v\wedge v\wedge w=0$. But for $v=\sum a_ie_i$ one has
+
+  $$v\wedge\omega=a_3\,e_1\wedge e_2\wedge e_3+a_4\,e_1\wedge e_2\wedge e_4+a_1\,e_1\wedge e_3\wedge e_4+a_2\,e_2\wedge
+  e_3\wedge e_4.$$
+
+  So $v=0$ and $\omega=0$, which is false. The same holds for every multiple $c\,\omega$ with $c\ne0$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+refutes: lin.wedge.false-sum
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Know the basis of products.

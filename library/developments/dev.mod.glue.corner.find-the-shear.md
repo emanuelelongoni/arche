@@ -13,9 +13,9 @@ Here is a matrix with three rows, in four blocks. The upper left block has two r
 
 $$\left(\begin{array}{cc|c}0&1&s\\0&0&t\\\hline0&0&0\end{array}\right).$$
 
-Let $t=0$. Then one can clear the corner: add a suitable multiple of the second basis vector to the third one, and $s$ disappears. Such a change of basis is called a *shear*. Now let $t=1$. Then no change of basis at all removes the corner. For the square of this matrix is not $0$, and with an empty corner it would be.
+Let $t=0$. Then one can clear the corner: add a suitable multiple of the second basis vector to the third one, and $s$ disappears. Such a change of basis is called a *shear*. Now let $t=1$. Then no change of basis at all gives a matrix with the same two blocks and zeros everywhere else. For the square of such a matrix is $0$, and the square of this one is not.
 
-This was easy. Now somebody has a matrix with $200$ rows, two blocks and a corner. With a computer they find a change of basis after which the corner is empty and both blocks are as before. But this change mixes everything with everything.
+This was easy. Now somebody has a matrix with $200$ rows, two blocks and a corner. With a computer they find a change of basis after which both blocks are as before and everything outside of them is $0$. But this change mixes everything with everything.
 
 :::write guess line
 Must there also be a *shear* that clears the corner? What do you think, and how could one know?
@@ -23,7 +23,7 @@ Must there also be a *shear* that clears the corner? What do you think, and how 
 
 ## What a shear does
 
-Let $A$ be a matrix with $m$ rows and columns, $B$ one with $n$ rows and columns, and $X$ one with $m$ rows and $n$ columns, over a field. Let
+Let $m,n\ge1$. Let $A$ be a matrix with $m$ rows and columns, $B$ one with $n$ rows and columns, and $X$ one with $m$ rows and $n$ columns, over a field. Let
 $$M_X=\begin{pmatrix}A&X\\0&B\end{pmatrix}.$$
 [Such a matrix](/read/dev.lin.invariant.blocks.deck-of-cards) belongs to an operator that keeps the space of the first $m$ coordinates. There it acts by $A$, and on the quotient it acts by $B$. A shear adds to each of the last $n$ basis vectors a combination of the first $m$. It leaves $A$ and $B$ as they are.
 
@@ -67,14 +67,14 @@ For $A=B=1$ we have $AY-YB=0$ for every $Y$. So no corner except $0$ can be clea
 *What cannot be cleared is as much as what the two blocks have in common.* What if they have nothing in common?
 
 :::pause
-Let $p$ be a polynomial with $p(A)=0$. Let $AY=YB$. Show that $Y\,p(B)=0$. Conclude: if $A$ and $B$ have no common eigenvalue, even in a larger field, then every corner can be cleared.
+Let $p$ be a polynomial with $p(A)=0$. Let $AY=YB$. Show that $Y\,p(B)=0$. Conclude: if $A$ and $B$ have no common eigenvalue in any larger field, then every corner can be cleared.
 +++
-From $AY=YB$ we get $A^2Y=AYB=YB^2$, and so on. So $p(A)Y=Y\,p(B)$, and the left side is $0$. Take for $p$ the product of the $t-\lambda$ over the eigenvalues of $A$, with multiplicities. [Then $p(A)=0$](/read/dev.lin.annihilate.own.four-zeros). The matrix $p(B)$ is the product of the $B-\lambda$. Each factor is invertible, because $\lambda$ is no eigenvalue of $B$. So $Y=0$. The kernel is $0$, and so each matrix is of the form $AY-YB$.
+From $AY=YB$ we get $A^2Y=AYB=YB^2$, and so on. So $p(A)Y=Y\,p(B)$, and the left side is $0$. Calculate in a larger field in which the characteristic polynomials of $A$ and $B$ are products of linear factors. Take for $p$ the characteristic polynomial of $A$. It is the product of the $t-\lambda$ over the eigenvalues of $A$, with multiplicities. [Then $p(A)=0$](/read/dev.lin.annihilate.own.four-zeros). The matrix $p(B)$ is the product of the $B-\lambda$. Each factor is invertible, because $\lambda$ is no eigenvalue of $B$. So $Y=0$. This holds for $Y$ with entries in the larger field, and so also for those with entries in the first one. The kernel is $0$, and so each matrix is of the form $AY-YB$.
 :::
 
-The converse holds too. Let $\lambda$ be a common eigenvalue, perhaps in a larger field. Take a column $v\ne0$ with $Av=\lambda v$ and a row $w\ne0$ with $wB=\lambda w$. Then $Y=vw$ is not $0$, and $AY=\lambda vw=YB$. So the kernel is not $0$, and some corner stays. (A linear system over a field that has a solution $\ne0$ in a larger field has one in the field itself.)
+The converse holds too. Let $\lambda$ be a common eigenvalue, perhaps in a larger field. Take a column $v\ne0$ with $Av=\lambda v$ and a row $w\ne0$ with $wB=\lambda w$. There is such a row, because $B$ and its transpose have the same characteristic polynomial. Then $Y=vw$ is not $0$, and $AY=\lambda vw=YB$. So in the larger field the kernel is not $0$. The map $Y\mapsto AY-YB$ has a square matrix with entries in the first field. Its determinant is $0$, and it is the same number in both fields. So there is a $Y\ne0$ in the kernel with entries in the first field too, and some corner stays.
 
-This is the theorem on [coprime parts](/read/dev.mod.glue.sum.where-did-they-go) once more, now with polynomials in the place of numbers.
+The first direction is the theorem on [coprime parts](/read/dev.mod.glue.sum.where-did-they-go) once more, now with the two characteristic polynomials in the place of numbers. The converse needed the matrix $vw$.
 
 ## A test
 
@@ -103,14 +103,14 @@ For the third part: if a vector does not lie in a subspace, there is a linear fu
 :::pause
 Let $A=B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Which $Z$ satisfy $ZA=BZ$? Which corners $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ can be cleared?
 +++
-The $Z$ that commute with this matrix are $p+qA$ with numbers $p,q$. The traces are $\operatorname{tr}(X)=a+d$ and $\operatorname{tr}(AX)=c$. So exactly the corners with $c=0$ and $a+d=0$ can be cleared, and the classes form a space of dimension $2$.
+The $Z$ that commute with this matrix are $p+qA$ with numbers $p,q$. The traces are $p\operatorname{tr}(X)+q\operatorname{tr}(AX)=p(a+d)+qc$. So exactly the corners with $c=0$ and $a+d=0$ can be cleared, and the classes form a space of dimension $2$.
 :::
 
 ::drills test
 
 ## Count, and do not look
 
-Now to the matrix with $200$ rows. There is some invertible $T$, not a shear, with $TM_XT^{-1}=M_0$. One is tempted to look into $T$ and to find a shear in it. This does not work. $T$ need not respect the two parts.
+Now to the matrix with $200$ rows. There is some invertible $T$, not a shear, with $TM_XT^{-1}=M_0$. One is tempted to look into $T$ and to find a shear in it. Let $P$ and $Q$ be the two upper blocks of $T$. From $TM_X=M_0T$ one reads $PA=AP$ and $PX=AQ-QB$. If $P$ is invertible, then $Y=P^{-1}Q$ is what we look for. But $P$ need not be invertible. For example $T$ may exchange two equal blocks, and then $P=0$. So we need another way.
 
 Here is a proof that finds nothing and yet shows everything. Say it first for finite abelian groups. Let $A$ be a subgroup of a finite abelian group $E$, let $C=E/A$, and suppose that $E$ is isomorphic to $A\oplus C$ *in some way or other*. We look for a section, a homomorphism $C\to E$ that lies over the identity of $C$.
 
@@ -123,7 +123,7 @@ Those that go to $0$ are the ones with values in $A$. So the number that arrives
 We never said how $E$ is isomorphic to $A\oplus C$. Only the number was used.
 
 :::recall guess
-Yes, there must be a shear. For matrices one counts dimensions instead of elements. A linear map from the module of $B$ to the module of $M_X$ that respects the operators is a matrix, and these matrices form a space of finite dimension. The rest is the same. And a section is a shear.
+Yes, there must be a shear. For matrices one counts dimensions instead of elements. A linear map from the module of $B$ to the module of $M_X$ that respects the operators is a matrix, and these matrices form a space of finite dimension. The rest is the same. And a section gives a shear: it sends $v$ to $(Hv,v)$ with a matrix $H$, and that it respects the operators says $AH+X=HB$. So $Y=-H$ satisfies $AY-YB=X$.
 :::
 
 :::atom mod.glue.fits | If the two sides fit at all, a shear does it
@@ -137,7 +137,7 @@ For matrices this is *Roth's theorem*. [A similar count](/read/dev.lin.canonical
 :::pause no
 "If a module $E$ is isomorphic to $A\oplus E/A$, then the extension splits. We have just proved it." Is this right?
 +++
-No. We have counted, and for this the numbers must be finite. Let $C$ be the sum of infinitely many copies of $\mathbb Z/2$, and let $E=\mathbb Z\oplus C$. Take the even numbers $2\mathbb Z$ in the first place as $A$. Then $E/A\cong\mathbb Z/2\oplus C$. *There is always room for one more*, so this is isomorphic to $C$. And $A\cong\mathbb Z$. So $E\cong A\oplus E/A$. But the extension does not split. An element over the class of $(1,0)$ is $(n,c)$ with an odd $n$. Its double is $(2n,0)\ne0$, though the double of the class is $0$.
+No. We have counted, and for this the numbers must be finite. Let $C$ be the sum of infinitely many copies of $\mathbb Z/2$, and let $E=\mathbb Z\oplus C$. Take the even numbers $2\mathbb Z$ in the first place as $A$. Then $E/A\cong\mathbb Z/2\oplus C$. *There is always room for one more*, so this is isomorphic to $C$. And $A\cong\mathbb Z$. So $E\cong A\oplus E/A$. But the extension does not split. The elements over the class of $(1,0)$ are the $(n,0)$ with an odd $n$. The double of such an element is $(2n,0)\ne0$, though the double of the class is $0$.
 :::
 
 :::atom mod.exact.false-split | Too much to hope for
@@ -160,7 +160,7 @@ Let $AY-YB=-X$. Put $u=x-Yy$. What is $u'$?
 $u'=Ax+Xy-YBy=A(u+Yy)+Xy-YBy=Au+(AY-YB+X)y=Au$. *So $u$ goes its own way*, and $x=u+Yy$.
 :::
 
-If the corner cannot be cleared, the two parts really are entangled. The smallest example is $x'=ax+y$, $y'=ay$ with numbers. Here $AY-YB=aY-Ya=0$, and the corner is $1$. The solution with $y(0)=1$ and $x(0)=0$ is $x=t\,e^{at}$. The factor $t$ is new, and neither part has it alone. A swing that is pushed in its own rhythm behaves like this. *One calls it resonance: two parts with a common eigenvalue, and a corner that does not go away.*
+If the corner cannot be cleared, then no change of variables by a constant matrix separates the system into one part with $A$ and one with $B$. This is the theorem above. The smallest example is $x'=ax+y$, $y'=ay$ with numbers. Here $AY-YB=aY-Ya=0$, and the corner is $1$. The solution with $y(0)=1$ and $x(0)=0$ is $x=t\,e^{at}$. The factor $t$ is new, and neither part has it alone. A swing that is pushed in its own rhythm behaves like this. *One calls it resonance: two parts with a common eigenvalue, and a corner that does not go away.*
 
 ## What to take with you
 
@@ -168,9 +168,9 @@ If the corner cannot be cleared, the two parts really are entangled. The smalles
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A block matrix with zeros below on the left is an extension of one operator by another. Shears change the corner by the matrices $AY-YB$.
-- Every corner can be cleared exactly if $A$ and $B$ have no common eigenvalue, even in a larger field.
+- Every corner can be cleared exactly if $A$ and $B$ have no common eigenvalue in any larger field.
 - To show that a corner cannot be cleared, find $Z$ with $ZA=BZ$ and $\operatorname{tr}(ZX)\ne0$.
-- If the matrix is similar to the one with the empty corner in any way at all, then a shear does it. One does not find it in the given change of basis. One counts.
+- If the matrix is similar to the one with the empty corner in any way at all, then a shear does it. One need not find it in the given change of basis. One counts dimensions.
 - The count needs that something is finite. For infinite sums the claim can fail.
 :::
 

@@ -131,7 +131,7 @@ Euclid's algorithm knows a still shorter way. Divide $773$ by $317$, then $317$ 
 
 $$139,\ 39,\ 22,\ 17,\ 5,\ 2,\ 1 .$$
 
-Stop at the first one whose square is less than $773$. This is $22$, and the next one is $17$. *These are the two squares.* [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it.
+Stop at the first one whose square is less than $773$. This is $22$, and the next one is $17$. *Their squares add up to $773$.* [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it. There one stops in the middle of the list of digits. This is the same place: if $x > y$ are the two numbers there, the number before them is at least $x + y$, and $(x + y)^2 > x^2 + y^2 = p$.
 
 ::drills start
 

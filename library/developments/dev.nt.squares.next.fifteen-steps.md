@@ -125,7 +125,7 @@ Show that for each $k \ge 1$ there is a sum of two squares $s$ such that none of
 +++ hint
 Use $2k$ different primes that are $3$ modulo $4$, one for each neighbour. Why can $s$ not be a square? Which other numbers are surely sums of two squares?
 +++ another hint
-Let $s$ be a prime. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo $M$, if this remainder and $M$ have no common factor.
+Let $s$ be a prime that is $1$ modulo $4$. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo a number $M$, if this remainder and $M$ have no common factor. Which $M$ do you need?
 +++
 Choose $2k$ different primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them $3$ modulo $4$ and larger than $k$. By the Chinese remainder theorem there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
 

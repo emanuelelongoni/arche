@@ -56,7 +56,7 @@ For $r \ge 0$ let $N(r)$ be the number of points $(x, y)$ with integer coordinat
 $$|N(r) - \pi r^2| \le \sqrt2\,\pi r + \frac\pi2 .$$
 :::
 
-This goes back to Carl Friedrich Gauss. The error is at most of the size of [the edge][^disc], and the area grows like its square. So $N(R)$ divided by $R^2$ goes to $\pi$. In truth the error is much smaller than the edge. How small it really is, is a famous open question, the *Gauss circle problem*.
+This goes back to Carl Friedrich Gauss. The error is at most of the size of [the edge][^disc], and the area grows like its square. So $N(R)$ divided by $R^2$ goes to $\pi$. For large discs the error is in truth much smaller than the edge. How small it really is, is a famous open question, the *Gauss circle problem*.
 
 [^disc]: ![disc]
   Unit squares around the crossings of a disc. Only at the edge does the figure differ from the disc.

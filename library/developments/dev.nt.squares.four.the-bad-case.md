@@ -31,7 +31,7 @@ How many different remainders do the squares $0^2, 1^2, 2^2, \dots, 15^2$ have m
 If $a^2 \equiv c^2$, then $31$ divides $(a - c)(a + c)$. For different numbers between $0$ and $15$ this cannot be, since $a + c \le 29$. So there are $16$ different remainders. The numbers $-1 - b^2$ have $16$ different ones too, for the same reason.
 :::
 
-Together these are $32$ remainders, and there are only $31$. *So one of them occurs in both lists:* $a^2 \equiv -1 - b^2$. [The same count solves many equations modulo $p$.](/read/dev.nt.quadratic.formulas.every-second-number) Here $31$ can be replaced by any odd prime $p$: there are $\frac{p+1}2$ remainders in each list, together $p + 1$.
+Together these are $32$ remainders, and there are only $31$. *So one of them occurs in both lists:* $a^2 \equiv -1 - b^2$. Here $31$ can be replaced by any odd prime $p$: there are $\frac{p+1}2$ remainders in each list, together $p + 1$. [The same count solves many equations modulo $p$.](/read/dev.nt.quadratic.formulas.every-second-number)
 
 :::atom nt.counting-squares.minus-one | Minus one is a sum of two squares modulo a prime
 Let $p$ be an odd prime. There are integers $a, b$ with $|a|, |b| < \frac p2$ and an integer $m$ with $1 \le m < p$ such that $a^2 + b^2 + 1 = mp$.

@@ -81,6 +81,7 @@ The sum is $36$. With squares $1, 9, 25$ one has $9 + 9 + 9 + 9$ in one order an
 :::
 
 Is this always so? This is the heart of the whole matter, and the next two sections prove it.
+
 :::atom nt.counting-squares.four-odd | Four odd squares
 Let $u \ge 1$ be odd. The number of quadruples of positive odd integers with $a^2 + b^2 + c^2 + d^2 = 4u$ is the sum $\sigma(u)$ of the positive divisors of $u$.
 :::
@@ -89,7 +90,7 @@ Let $u \ge 1$ be odd. The number of quadruples of positive odd integers with $a^
 
 ## From four squares to two products
 
-The number of all $(x, d, y, e)$ with $xd + ye = 2u$ will play the main part. Here is how it comes in. We split the four squares into two and two: $a^2 + b^2 = 2m$ and $c^2 + d^2 = 2m'$. Here $m$ and $m'$ are odd, since odd squares are $1$ modulo $4$, and $m + m' = 2u$.
+The solutions $(x, d, y, e)$ of $xd + ye = 2u$ in positive odd numbers will play the main part, each counted with a sign. Here is how they come in. We split the four squares into two and two: $a^2 + b^2 = 2m$ and $c^2 + d^2 = 2m'$. Here $m$ and $m'$ are odd, since odd squares are $1$ modulo $4$, and $m + m' = 2u$.
 
 [For two squares we know the number of ways](/read/dev.nt.squares.ways.twenty-four-points). $2m$ has $4\sum \chi(d)$ ways, where $d$ runs through the divisors of $2m$. Here $\chi(d)$ is $1$ for $d \equiv 1$ modulo $4$, $-1$ for $d \equiv 3$ and $0$ for even $d$. In each of them $a$ and $b$ are odd, so none is $0$, and a quarter of the ways has two positive entries. So their number is $\sum_{d \mid m} \chi(d)$. We write $m = xd$ and $m' = ye$. Then
 
@@ -154,7 +155,7 @@ In general one divides $x + 2lt$ by $2l$. Since $0 < x < 2l$, the quotient is $t
 
 ::live nt-squares/partners
 
-The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. Such a pairing is called a *sign-reversing involution*. In the same way for $d < e$. *What is left are the solutions with $d = e$, and these count the divisors.*
+The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. The map that sends each solution to its partner is called a *sign-reversing involution*: done twice it leads back, and it changes the sign. In the same way for $d < e$. *What is left are the solutions with $d = e$, and these count the divisors.*
 
 [^seven]: ![seven]
   The ten solutions $(k, l, x, e)$ with $d > e$ for $u = 7$. Above those with the sign $+$, below those with $-$.

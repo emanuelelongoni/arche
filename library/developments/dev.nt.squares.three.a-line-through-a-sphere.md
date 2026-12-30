@@ -106,7 +106,7 @@ The estimate failed, and not the line. If all four coordinates are halves of odd
 
 ## Three parts make a theorem
 
-Now we have to find three *fractions*. For this there is a strong tool: the theorem of Hasse and Minkowski. [An equation of this kind has a solution in fractions, if it fails neither at a prime nor among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
+Now we have to find three *fractions*. For this there is a strong tool: the theorem of Hasse and Minkowski. [An equation of this kind has a solution in fractions, if it fails neither at a prime nor among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). (It *fails at* a prime $p$ if it has no solution other than zero in the $p$-adic numbers.) There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
 
 :::pause
 Put the parts together. And why do the numbers $4^a(8b + 7)$ fail even with fractions?

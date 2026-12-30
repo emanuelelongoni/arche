@@ -1,0 +1,115 @@
+owner: grp.free.ping-pong
+piles:
+- name: find-sets
+  title: Find the sets
+  show: 2
+  place: after the pause on powers
+  note: '*Where do high powers send everything?*'
+  items:
+  - id: grp.free.ping-pong/where
+    marks:
+      purpose: where-powers-send
+      capability: apply
+      about:
+      - grp.free.ping-pong
+      needs: []
+      world: a matrix that stretches
+      load: 2
+      belief: One set for the positive powers is enough.
+    form: choice
+    question: The matrix $a = \begin{pmatrix}5&0\\0&1\end{pmatrix}$ acts on the directions in the plane. Near which directions must the set $A$ lie, if all powers of $a$ with exponents other than $0$ shall throw into it?
+    options:
+    - Near both axes
+    - Near the $x$-axis only
+    - Near the diagonals
+    answer: 0
+    notes:
+    - High positive powers turn every direction, except the $y$-axis, towards the $x$-axis. High negative powers turn every direction, except the $x$-axis, towards the $y$-axis.
+    - The negative powers send the directions towards the $y$-axis.
+    - No high power sends a direction there.
+    explanation: Positive and negative powers have different aims. Both belong to the same player.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.free.ping-pong/smallest-shear
+    marks:
+      purpose: smallest-power
+      capability: apply
+      about:
+      - grp.free.sanov-subgroup
+      needs: []
+      world: powers of two shears
+      load: 2
+      belief: Every pair of high powers needs a new proof.
+    form: numbers
+    question: Let $S=\begin{pmatrix}1&\frac13\\0&1\end{pmatrix}$ and $T=\begin{pmatrix}1&0\\\frac13&1\end{pmatrix}$. For which smallest $N \ge 1$ does the theorem with the parts $|x|>|y|$ and $|x|<|y|$ apply to $S^N$ and $T^N$?
+    rows:
+    - $N$
+    answer:
+    - 6
+    explanation: $S^N$ is the shear with $\frac N3$. One needs $\frac N3 \ge 2$, so $N = 6$. For $\frac N3 < 2$ the point $(-1, 1+\varepsilon)$ with a small $\varepsilon > 0$ goes to $(-1 + \frac N3(1+\varepsilon), 1+\varepsilon)$, and this is not in the part $|x|>|y|$.
+    lean:
+      status: open
+      scope: To be written.
+- name: conditions
+  title: Is the game fair?
+  show: 2
+  place: after the remark on finite order
+  note: '*Is there a point? Are the sides apart? Every power?*'
+  items:
+  - id: grp.free.ping-pong/finite-order
+    marks:
+      purpose: finite-order-players
+      capability: explain
+      about:
+      - grp.free.ping-pong
+      needs: []
+      world: an element of finite order
+      load: 1
+      belief: Elements of finite order can play too.
+    form: yesno
+    question: Can an element $a$ with $a^{12} = e$ satisfy the condition on $a$, if $B$ is not empty and $A$ and $B$ have no common point?
+    answer: false
+    explanation: $a^{12} = e$ leaves $B$ where it is and does not throw it into $A$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.free.ping-pong/converse
+    marks:
+      purpose: sets-always-exist
+      capability: explain
+      about:
+      - grp.free.eg-every-free-basis-plays-ping-pong
+      needs: []
+      world: sets for free elements
+      load: 3
+      belief: If no sets are found, there is a relation.
+    form: yesno
+    question: Let $a$ and $b$ obey no relation. Is there always a set on which the group acts, with two parts for which the game works?
+    answer: true
+    explanation: Let the group that they generate act on itself by multiplication from the left. Each element is one reduced word. Take for $A$ those that begin with a power of $a$ and for $B$ those that begin with a power of $b$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.free.ping-pong/wrong-start
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.free.ping-pong
+      needs: []
+      world: proof without conjugation
+      load: 3
+      belief: Every point serves for every word.
+    form: fault
+    question: Somebody proves the theorem. Which line is the first that is wrong?
+    options:
+    - Take a reduced word $w$ that is not empty, and a point $p$ of $B$.
+    - The last block of $w$ throws $p$ to the other side.
+    - So the point goes to and fro, and at the end it lies on the side of the first block.
+    - If this is $A$, then $w \ne e$. If it is $B$, take a point of $A$ in place of $p$.
+    answer: 1
+    explanation: If the last block is a power of $b$, nothing is known about what it does with a point of $B$. The condition speaks only of points of $A$.
+    lean:
+      status: open
+      scope: To be written.

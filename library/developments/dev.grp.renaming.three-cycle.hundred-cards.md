@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 A hundred cards lie in a row. One move is allowed: the first card changes places with the second, the third with the fourth, and so on, all fifty pairs at once.
 
-You may also use the move after the places have been given other numbers, as long as [the renumbering is even][^even]. Then other pairs change places, but again there are fifty of them.
+You may also use the move after the places have been given other numbers, as long as [the renumbering is even][^even]. Then other pairs may change places, but again there are fifty of them.
 
 Can you make three cards change places in a circle, and leave the other $97$ where they are?
 
@@ -71,13 +71,13 @@ There is the circle of three. How many uses of the move are in it? Two in $w$ an
 Each use moves everything. But what two uses do *differently* can be as small as the difference between their names.
 :::
 
-Take it in hand. Below there are eight places. You choose the renaming, a circle of three, and see what is left when the move is undone under the new names. Then you can go on with what is left.
+Take it in hand. Below there are eight places. You choose the renaming, a circle of three. The move is first undone and then done again under the new names, and you see what is left. Then you can go on with what is left.
 
 ::live grp-renaming/own-use
 
 ## For every permutation
 
-Was it important that the move consists of pairs? Let $x$ now be any even permutation of $n$ points, only not $e$. By a *use* of $x$ we mean $gxg^{-1}$ or $gx^{-1}g^{-1}$ with an even $g$. (For the cards we did not need the second kind, because the move is its own inverse.)
+Was it important that the move consists of pairs? Let $n \ge 5$, and let $x$ now be any even permutation of $n$ points, only not $e$. We shall see where the fifth point is needed. By a *use* of $x$ we mean $gxg^{-1}$ or $gx^{-1}g^{-1}$ with an even $g$. (For the cards we did not need the second kind, because the move is its own inverse.)
 
 We want a renaming $g$ that moves few points and does not go unnoticed. Since $x \ne e$, some point $a$ is moved. Let $b = x(a)$, and let $g = (a\,b\,c)$ with a third point $c$. Then
 
@@ -86,7 +86,7 @@ $$w = g\cdot(xg^{-1}x^{-1})$$
 is a product of two circles of three. The second runs, backwards, through $x(a)$, $x(b)$, $x(c)$. And because $x(a) = b$, [they share a point][^five]. So $w$ moves at most five points.
 
 [^five]: ![five]
-  One circle is the renaming, the other is its image under $x$. The point $b = x(a)$ lies on both.
+  One circle is the renaming $g$, the other is its image $xgx^{-1}$. In $w$ the second one is run through against its arrows, from $b = x(a)$ to $x(c)$, to $x(b)$ and back to $b$. The point $b$ lies on both.
 
 :::pause
 Could $w$ be $e$ after all? Then the renaming would have been unnoticed, $xgx^{-1} = g$. Where do the two sides send $b$? How must $c$ be chosen, so that this cannot happen?
@@ -136,7 +136,9 @@ Let us say the same thing about subgroups. The even permutations of $n$ points f
 Let $n \ge 5$. The only normal subgroups of $A_n$ are $\lbrace e \rbrace$ and $A_n$.
 :::
 
-For five points this can be seen without any renaming, by [adding up the sizes of the classes](/read/dev.grp.actions.class-equation.conjugating-itself). A normal subgroup consists of whole classes, and for $A_5$ no sum of some of the sizes, with $1$ for $e$, is a proper divisor of $60$ except $1$. This works just as well for six, seven and eight points. [For nine it stops][^nine]: there are classes that together have exactly a third of all elements. They do not form a subgroup, but the count cannot know that. Our proof does not mind how many points there are.
+For five points this can be seen without any renaming, by [adding up the sizes of the classes](/read/dev.grp.actions.class-equation.conjugating-itself). A normal subgroup consists of whole classes, and for $A_5$ no sum of some of the sizes, with $1$ for $e$, is a proper divisor of $60$ except $1$. This works just as well for [six, seven and eight points][^six-seven-eight]. [For nine it stops][^nine]: there are classes that together have exactly a third of all elements. They do not form a subgroup, but the count cannot know that. Our proof does not mind how many points there are.
+
+[^six-seven-eight]: The sizes of the classes other than that of $e$ are, for six points, $40, 40, 45, 72, 72, 90$. For seven points they are $70, 105, 210, 280, 360, 360, 504, 630$. For eight points they are $105$, $112$, $210$, $1120$, $1260$, three times $1344$, $1680$, $2520$, twice $2880$ and $3360$. One forms all sums of $1$ and some of these numbers and keeps the divisors of $360$, of $2520$ and of $20160$. Each time only $1$ and the whole group are left.
 
 [^nine]: The classes are listed at [[grp.renaming.false-class-sums]]. A sum of sizes can only show that something is impossible.
 
@@ -148,7 +150,7 @@ There are other ways from $x$ to a circle of three, and it is instructive to hol
 
 One can **look at the shape of $x$**. If $x$ has a cycle with at least four points, one well-chosen commutator is already a circle of three. If $x$ has two cycles of length three, a commutator is a circle of five. If there is one of length three and otherwise only exchanges, then $x^2$ is a circle of three. And if there are only exchanges, one goes the way of the cards. This is longer, but it says for every $x$ what to do.
 
-Or one can **go down by one point**. The first commutator $w$ moves at most five points. So if there are six or more, it leaves some point $i$ where it is. The even permutations that leave $i$ alone form a copy of $A_{n-1}$, and $N$ contains an element of it that is not $e$. If $A_{n-1}$ is already known to be simple, then $N$ contains this whole copy, and so a circle of three. In this way everything is carried back to $A_5$, and there one can count.
+Or one can **go down by one point**. The first commutator $w$ moves at most five points. So if there are six or more, it leaves some point $i$ where it is. The even permutations that leave $i$ alone form a copy $H$ of $A_{n-1}$, and $w$ lies in $N$ and in $H$. The elements that lie in both form a normal subgroup of $H$, since conjugation by an element of $H$ leads out of neither. It is not $\lbrace e \rbrace$. If $A_{n-1}$ is already known to be simple, it is all of $H$. So $N$ contains $H$, and in it a circle of three. In this way everything is carried back to $A_5$, and there one can count.
 
 Our way did not need to know the shape of $x$, nor the case of five points.
 
@@ -171,7 +173,7 @@ The first commutator is still there: $w \ne e$ needs only four points. And $w$ i
 It is not only the proof that fails. Among four points there are three double exchanges, [one for each way to divide the points into two pairs][^pairings]. A renaming carries each of them to one of them. And the product of two different ones is the third. So whoever begins with $(1\,2)(3\,4)$ and has only four points never gets anything but these three and $e$.
 
 [^pairings]: ![pairings]
-  The three ways to divide four points into pairs. The group $V$ of the three exchanges and $e$ is the [kernel of the action on these three pictures](/read/dev.grp.actions.coset-spaces.kernel-is-the-core).
+  The three ways to divide four points into pairs. The group $V$ of the three double exchanges and $e$ is the [kernel of the action on these three pictures](/read/dev.grp.actions.coset-spaces.kernel-is-the-core).
 
 :::atom grp.permutations.false-a4-is-simple | Four points are enough?
 "$A_n$ is simple for every $n \ge 4$."
@@ -183,7 +185,7 @@ With three points there are only $e$ and two circles, a group of order $3$. It h
 
 ::drills four-points
 
-So four points are an exception. The solution of the equation of degree four with roots rests on this exception. And that from five points on [every circle of three is a commutator of two circles of three][^perfect] has to do with the fact that for degree five there is no such formula.
+So four points are an exception. From $S_4$ one can go down in steps, to $A_4$, to $V$ and to $\lbrace e \rbrace$, and each group divided by the next is commutative. From five points on one gets stuck at $A_n$, because [every circle of three is a commutator of two circles of three][^perfect]. If one divides $A_n$ by a normal subgroup and the result is commutative, then all commutators become $e$, and with them all of $A_n$. Whether one can go down like this in the group of an equation decides [whether the equation can be solved by roots](/atom/fld.galois.radicals).
 
 [^perfect]: For example $(1\,2\,4)$ is $ghg^{-1}h^{-1}$ with $g = (1\,2\,3)$ and $h = (1\,4\,5)$. The two circles that one needs for it can be written in the same way, and so on without end. See [[grp.solvable.an-perfect]].
 
@@ -207,7 +209,7 @@ As $w$ is even and moves at most five points, it is a cycle of length three, a d
 - Place the brackets in more than one way. Each way shows something else.
 - If a renaming has the wrong sign, look for something that may be exchanged without anybody noticing.
 - Ask of every number in a theorem where the proof uses it. Then try the next smaller one.
-- A normal subgroup that contains one thing contains everything that can be made of it under all names.
+- If a normal subgroup of $G$ contains $x$, it contains everything that can be made of $x$ and $x^{-1}$ under all names that the elements of $G$ give.
 
 ## Problems
 

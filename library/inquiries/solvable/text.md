@@ -429,7 +429,7 @@ If both show the same, the number of presses since then is even, and otherwise i
 :::piece forget
 :::
 
-*Press $t$ and $r$ as you like.* Above you see the machine that was asked for, below it the wheel and the switch.
+*Press $t$ and $r$ as you like.* One box is the machine that was asked for. The other two are the wheel, and the switch below it.
 
 :::law Every machine
 Every machine with $n$ states can be built, one part under another, from switches and from parts that show a rearrangement of at most $n$ things, and whose buttons put another one after it.

@@ -1152,6 +1152,7 @@ import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.GeoRipplesQFlatRing1.Lengths
 import Arche.Lessons.Astra.GeoRipplesQFlatRing1.NoCrossing
+import Arche.Lessons.Astra.GeoRipplesQFlatRing2.NoSmooth
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows

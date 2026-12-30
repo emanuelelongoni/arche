@@ -1,0 +1,247 @@
+owner: dev.top.fixed.equilibrium.standing-pendulum
+piles:
+- name: steps
+  title: Speed or factor?
+  show: 2
+  place: after the flow in steps
+  note: '*First ask: map or flow?* For a map compare $|\mu|$ with $1$, for a flow compare $\operatorname{Re}\mu$ with $0$.'
+  items:
+  - id: dev.top.fixed.equilibrium.standing-pendulum/both-readings
+    marks:
+      purpose: map-or-flow
+      capability: recognise
+      about:
+      - top.fixed.flow-by-steps
+      needs: []
+      world: space
+      load: 1
+      belief: An eigenvalue means the same for maps and flows.
+    form: choice
+    question: The only eigenvalue of a matrix $A$ is $-3$. What is true near $0$?
+    options:
+    - $0$ attracts for $x \mapsto Ax$ and for $x' = Ax$.
+    - $0$ attracts only for $x \mapsto Ax$.
+    - $0$ attracts only for $x' = Ax$.
+    - $0$ attracts for neither of them.
+    notes:
+    - How large is $|-3|$?
+    - Compare with $1$ for the map.
+    - ''
+    - What does $e^{-3t}$ do?
+    answer: 2
+    explanation: For the map $|-3| > 1$, so $0$ is not stable. For the flow the real part $-3$ is negative, and after one unit of time the map $e^A$ has
+      the eigenvalue $e^{-3} \approx 0.05$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/translate
+    marks:
+      purpose: use-the-dictionary
+      capability: apply
+      about:
+      - top.fixed.flow-by-steps
+      needs: []
+      world: plane
+      load: 2
+      belief: The imaginary part changes the size.
+    form: numbers
+    question: A linear flow has the eigenvalue $\mu = -\ln2 + i\pi$. What is the eigenvalue of the map after one unit of time, and after two?
+    rows:
+    - after one
+    - after two
+    answer:
+    - -1/2
+    - 1/4
+    explanation: $e^\mu = \frac12\,e^{i\pi} = -\frac12$. After two units it is $\bigl(-\frac12\bigr)^2 = \frac14$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/why-compact
+    marks:
+      purpose: where-time-is-compact
+      capability: explain
+      about:
+      - top.fixed.flow-by-steps
+      needs: []
+      world: flow
+      load: 2
+      belief: It is enough to look infinitely often.
+    form: choice
+    question: In the proof that nothing happens between two looks, what would go wrong for looks at the times $1, 2, 4, 8, 16, \dots$?
+    options:
+    - Nothing, the proof is the same.
+    - The times between two looks no longer stay in one bounded interval.
+    - The map between two looks is no longer continuous.
+    notes:
+    - Which subsequence converges?
+    - ''
+    - Each $\varphi_t$ is continuous.
+    answer: 1
+    explanation: The gaps get longer and longer. For each single gap there is an $\eta$, but there need not be one for all gaps, because the times $s_k$
+      need not have a convergent subsequence.
+    lean:
+      status: open
+      scope: To be written.
+- name: decide
+  title: Read it off at rest
+  show: 2
+  place: after the pendulum
+  note: '*Find the resting points, differentiate, look at the real parts.*'
+  items:
+  - id: dev.top.fixed.equilibrium.standing-pendulum/one-dimension
+    marks:
+      purpose: equilibria-on-the-line
+      capability: apply
+      about:
+      - top.fixed.equilibrium
+      - ana.ode.linearise
+      needs: []
+      world: line
+      load: 1
+      belief: The outer points attract.
+    form: choice
+    question: The law $x' = x^3 - x$ has the resting points $-1$, $0$ and $1$. Which of them attract what is near?
+    many: true
+    options:
+    - $-1$
+    - $0$
+    - $1$
+    notes:
+    - Is $3 - 1$ positive?
+    - ''
+    - Is $3 - 1$ positive?
+    answer:
+    - 1
+    explanation: The derivative is $3x^2 - 1$. It is $2$ at $\pm1$ and $-1$ at $0$. In one dimension the matrix is a number, and its sign decides.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/silent
+    marks:
+      purpose: when-the-matrix-is-silent
+      capability: explain
+      about:
+      - top.fixed.equilibrium
+      - ana.ode.linearise
+      needs: []
+      world: line
+      load: 1
+      belief: If the derivative is zero, near points stay where they are.
+    form: yesno
+    question: For the laws $x' = x^3$ and $x' = -x^3$ the derivative at $0$ is $0$. Do the solutions near $0$ behave in the same way?
+    answer: false
+    explanation: For $-x^3$ they come in, for $x^3$ they go away. The largest real part is $0$, and here the derivative does not decide.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/large-friction
+    marks:
+      purpose: sign-of-the-determinant
+      capability: apply
+      about:
+      - top.fixed.equilibrium
+      needs: []
+      world: plane
+      load: 2
+      belief: Enough friction makes every rest stable.
+    form: choice
+    question: 'The pendulum gets a much stronger friction: $\theta'''' = -\sin\theta - 100\,\theta''$. What happens with the upright position?'
+    options:
+    - It becomes asymptotically stable.
+    - It becomes stable but not attracting.
+    - It stays unstable, only slower.
+    notes:
+    - What is the sign of the determinant?
+    - What is the sign of the determinant?
+    - ''
+    answer: 2
+    explanation: The matrix is $\begin{pmatrix}0&1\\1&-100\end{pmatrix}$ with the determinant $-1$. So one eigenvalue is still positive, about $0.01$. The
+      fall begins very slowly, but it begins.
+    lean:
+      status: open
+      scope: To be written.
+- name: plane
+  title: Trace and determinant
+  show: 2
+  place: after the four faces
+  note: '*First the sign of $\Delta$, then the sign of $T$, then $T^2 - 4\Delta$.*'
+  items:
+  - id: dev.top.fixed.equilibrium.standing-pendulum/name-faces
+    marks:
+      purpose: classify-by-trace-determinant
+      capability: apply
+      about:
+      - ana.plane-flows.linear
+      needs: []
+      world: plane
+      load: 2
+      belief: A positive entry on the diagonal pushes things out.
+    form: choice
+    question: What is the resting point $0$ of $x' = Ax$ with $A = \begin{pmatrix}1&-5\\1&-3\end{pmatrix}$?
+    options:
+    - a focus, coming in
+    - a focus, going out
+    - a node, coming in
+    - a saddle
+    notes:
+    - ''
+    - What is the sign of the trace?
+    - Compare $T^2$ with $4\Delta$.
+    - What is the sign of the determinant?
+    answer: 0
+    explanation: $T = -2$, $\Delta = -3 + 5 = 2$ and $T^2 - 4\Delta = -4 < 0$. So the solutions turn and come in.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/swap-sign
+    marks:
+      purpose: reverse-the-time
+      capability: explain
+      about:
+      - ana.plane-flows.linear
+      needs: []
+      world: plane
+      load: 1
+      belief: Everything unstable becomes stable.
+    form: choice
+    question: Replace $A$ by $-A$. What becomes of the four faces?
+    options:
+    - Saddles become nodes.
+    - Coming in becomes going out, saddles and centres stay.
+    - Nothing changes.
+    notes:
+    - What happens to the determinant of a $2 \times 2$ matrix?
+    - ''
+    - Time runs backwards now.
+    answer: 1
+    explanation: The trace changes its sign, the determinant does not. Coming in and going out are exchanged. For a saddle the two lines exchange their
+      roles, and it stays a saddle. A centre stays a centre.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.equilibrium.standing-pendulum/small-change
+    marks:
+      purpose: which-faces-survive
+      capability: explain
+      about:
+      - ana.plane-flows.linear
+      needs: []
+      world: plane
+      load: 2
+      belief: All faces survive small changes.
+    form: choice
+    question: One changes the entries of $A$ by very little. Which face can be lost by this, however small the change is?
+    options:
+    - a saddle
+    - a focus that comes in
+    - a centre
+    notes:
+    - It needs only $\Delta < 0$.
+    - It needs only inequalities.
+    - ''
+    answer: 2
+    explanation: A centre needs $T = 0$ exactly, and the smallest change of the trace makes it a focus. $\Delta < 0$, or $\Delta > 0$ with $T < 0$, survives
+      if the change is small enough. This is why one distrusts a centre in a model.
+    lean:
+      status: open
+      scope: To be written.

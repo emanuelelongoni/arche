@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FIELDS, SYMMETRIES, bunches, fieldOf, move, no, orbit, point, same, type Num } from "./between";
+import { FIELDS, SYMMETRIES, crowds, fieldOf, move, no, orbit, point, same, type Num } from "./between";
 import { Diagram } from "./diagram";
 import "./between.css";
 
@@ -18,14 +18,7 @@ export default function Ten() {
   const images = orbit(z).map(point);
   const far = Math.max(1.2, ...images.map(([x, y]) => Math.hypot(x, y)));
   const places = images.map(([x, y]) => [100 + (76 * x) / far, 100 - (76 * y) / far]);
-  // marks that overlap get their number, a little further out than their middle
-  const close = bunches(places, 11).filter((b) => b.length > 1).map((b) => {
-    const [x, y] = [0, 1].map((i) => b.reduce((s, p) => s + p[i], 0) / b.length);
-    const r = Math.hypot(x - 100, y - 100);
-    const [u, v] = r > 1 ? [(x - 100) / r, (y - 100) / r] : [0.7, -0.7];
-    const out = 14 + Math.max(...b.map((p) => (p[0] - x) * u + (p[1] - y) * v));
-    return { n: b.length, x: x + out * u, y: y + out * v + 4.5 };
-  });
+  const close = crowds(places, 100);
   const degree = 8 / fix.length;
   return (
     <>

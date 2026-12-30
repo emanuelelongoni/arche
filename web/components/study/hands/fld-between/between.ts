@@ -47,6 +47,16 @@ export function bunches(points: number[][], d: number) {
   return out;
 }
 
+/** For marks that overlap: how many there are, and a place for this number a little further out than their middle. The middle of the picture is (c, c). */
+export const crowds = (points: number[][], c: number) =>
+  bunches(points, 11).filter((b) => b.length > 1).map((b) => {
+    const [x, y] = [0, 1].map((i) => b.reduce((s, p) => s + p[i], 0) / b.length);
+    const r = Math.hypot(x - c, y - c);
+    const [u, v] = r > 1 ? [(x - c) / r, (y - c) / r] : [0.7, -0.7];
+    const out = 14 + Math.max(...b.map((p) => (p[0] - x) * u + (p[1] - y) * v));
+    return { n: b.length, x: x + out * u, y: y + out * v + 4.5 };
+  });
+
 /** The ten fields with their groups, in the numbering of SYMMETRIES, and their places in the diagram. */
 export const FIELDS: { name: string; group: number[]; x: number; y: number }[] = [
   { name: "L", group: [0], x: 180, y: 22 },

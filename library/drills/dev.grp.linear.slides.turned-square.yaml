@@ -1,0 +1,159 @@
+owner: dev.grp.linear.slides.turned-square
+piles:
+- name: reach
+  title: What can be reached?
+  show: 3
+  place: before "Who cannot see a slide?"
+  note: '*One number decides.* You need not look for the slides. Compare what they keep. And remember that it has a sign.'
+  items:
+  - id: dev.grp.linear.slides.turned-square/which-pairs
+    marks: {purpose: slides-keep-the-determinant, capability: recognise, about: [grp.linear.transvections-generate], needs: [], world: the real plane, load: 1,
+      belief: 'Slides keep the lengths of the arrows, or they can do anything that keeps the area without its sign.'}
+    form: choice
+    many: true
+    question: Begin with the arrows $u = (1, 0)$ and $v = (0, 1)$ of the real plane. A move adds a multiple of one arrow to the other. Which ordered pairs
+      can be reached?
+    options:
+    - $(2u,\ \frac12v)$
+    - $(v,\ u)$
+    - $(-u,\ -v)$
+    - $(u + v,\ v)$
+    - $(2u,\ v)$
+    notes:
+    - ''
+    - Which way round do the arrows go?
+    - ''
+    - ''
+    - How large is the area?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The determinants are $1, -1, 1, 1, 2$. Exactly the pairs with the determinant $1$ can be reached. For $(2u, \frac12v)$ one needs a few
+      moves, although no single arrow may be stretched.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.slides.turned-square/follow-a-chain
+    marks: {purpose: slides-by-hand, capability: apply, about: [grp.linear.elementary-matrix-relations], needs: [], world: the real plane, load: 1}
+    form: choice
+    question: Two independent vectors $(u, v)$ of the real plane are changed three times. First the second is added to the first. Then twice the new first
+      is subtracted from the second. Then the new second is added to the first. What is the result?
+    options:
+    - $(-u,\ -2u - v)$
+    - $(u + 2v,\ -2u - v)$
+    - $(u,\ -2u - v)$
+    - $(-u,\ v - 2u)$
+    notes:
+    - ''
+    - Is the last step done with the new second vector?
+    - Watch the sign in the last step.
+    - The new first vector is $u + v$. Subtract it twice.
+    answer: 0
+    explanation: $(u + v,\ v)$, then $(u + v,\ v - 2u - 2v) = (u + v,\ -2u - v)$, then $(-u,\ -2u - v)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.slides.turned-square/rows-that-generate
+    marks: {purpose: slides-keep-the-determinant, capability: explain, about: [grp.linear.false-transvections-generate-gl], needs: [], world: any field,
+      load: 2, belief: Row reduction shows that slides make all invertible matrices.}
+    form: fault
+    question: Someone wants to show that every invertible matrix over a field, with at least two rows, is a product of matrices $E_{ij}(c)$ (ones on the
+      diagonal and one more entry). Which is the first line that does not follow?
+    lines:
+    - By adding multiples of rows to other rows one can make the corner entry of an invertible matrix $1$.
+    - With its help one clears the rest of the first column and of the first row.
+    - One goes on in the same way with the smaller matrix that is left, as long as it has at least two rows.
+    - In the end the identity matrix is left.
+    - So the matrix is a product of the inverses of the matrices that were used, and these have the same form.
+    answer: 3
+    explanation: To make the corner $1$ one needs a second row. The last entry has none. It is the determinant $d$, so what is left is a diagonal matrix
+      with ones and $d$. Only for $d = 1$ is this the identity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.slides.turned-square/undo-numbers
+    marks: {purpose: slides-by-hand, capability: apply, about: [grp.linear.transvections-generate], needs: [], world: rational numbers, load: 2}
+    form: numbers
+    question: Write $E(c) = \begin{pmatrix} 1 & c \\ 0 & 1 \end{pmatrix}$ and $E'(c) = \begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$. Find whole numbers
+      $a, b, c$ with $\begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix} = E(a)\,E'(b)\,E(c)$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 3
+    - 2
+    - 0
+    explanation: 'Subtract $3$ times the second row from the first: $\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} = E''(2)$. So the matrix is $E(3)E''(2)$,
+      and $c = 0$. In general $E(a)E''(b)E(c)$ has the entry $b$ in the lower left corner, which gives $b = 2$. The corner above it is $1 + ab = 7$, and
+      the lower right one is $bc + 1 = 1$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: blind
+  title: What an abelian group sees
+  show: 2
+  place: before "The one exception"
+  note: '*First the determinant.* A homomorphism to an abelian group can be found from its values at diagonal matrices with one entry that is not $1$.'
+  items:
+  - id: dev.grp.linear.slides.turned-square/value-from-one-value
+    marks: {purpose: only-the-determinant, capability: apply, about: [grp.invertible.abelian-image], needs: [], world: the field with five elements, load: 2,
+      belief: One value of a homomorphism says nothing about matrices of another shape.}
+    form: choice
+    question: Let $F$ be the field with $5$ elements, and let $\varphi$ be a homomorphism from the invertible $2 \times 2$ matrices over $F$ to the group
+      $\lbrace 1, i, -1, -i \rbrace$ of complex numbers. Suppose that $\varphi\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} = i$. What is $\varphi\begin{pmatrix}
+      1 & 2 \\ 3 & 4 \end{pmatrix}$?
+    options:
+    - $i$
+    - $-i$
+    - $-1$
+    - This cannot be known from what is given.
+    notes:
+    - Calculate the determinant modulo $5$.
+    - ''
+    - For which determinant would this be right?
+    - The value depends only on the determinant. Is it a power of $2$?
+    answer: 1
+    explanation: The determinant is $4 - 6 = -2 = 3$, and $3 = 2^3$ modulo $5$. So the value is $i^3 = -i$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.slides.turned-square/signs-of-matrices
+    marks: {purpose: only-the-determinant, capability: apply, about: [grp.invertible.abelian-image], needs: [], world: a finite field, load: 2}
+    form: numbers
+    question: Let $\psi$ be a homomorphism from the invertible $3 \times 3$ matrices over the field with $7$ elements to an abelian group.
+    rows:
+    - There are $342 \cdot 336 \cdot 294 = 33784128$ invertible matrices. How many different values can $\psi$ have at most?
+    - Suppose that $\psi$ has only the values $1$ and $-1$, and that both occur. What is $\psi$ at $\operatorname{diag}(2, 1, 1)$, given that $2 = 3^2$
+      in this field?
+    answer:
+    - 6
+    - 1
+    explanation: The value depends only on the determinant, and this has $6$ possible values. For the second question let $D = \operatorname{diag}(3, 1,
+      1)$. Then $\operatorname{diag}(2, 1, 1) = D^2$ has the value $(\pm1)^2 = 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.slides.turned-square/is-a-slide-a-square
+    marks: {purpose: blind-to-slides, capability: explain, about: [grp.invertible.abelian-image], needs: [], world: the real numbers, load: 2, belief: 'The
+        trace, or something like it, might see more than the determinant.'}
+    form: choice
+    question: Someone looks for a function $f$ on the invertible real $2 \times 2$ matrices, with positive real values, such that $f(gh) = f(g)f(h)$ for
+      all $g, h$. They want $f(g) \ne f(h)$ for some two matrices with the same determinant. Which reason shows that this is impossible?
+    options:
+    - Such a function would have to be continuous, and there is no continuous one.
+    - $g$ and $h$ differ by a matrix of determinant $1$. This is a product of commutators, and $f$ is $1$ at each commutator.
+    - $g$ and $h$ have the same eigenvalues, and $f$ is a function of the eigenvalues.
+    - The positive numbers do not form a group.
+    notes:
+    - Nothing is said about continuity, and the reason has to work without it.
+    - ''
+    - Do two matrices with the same determinant have the same eigenvalues?
+    - They do, with multiplication.
+    answer: 1
+    explanation: $gh^{-1}$ has the determinant $1$, so it is a product of slides. The real numbers have elements other than $0$ and $1$, so each slide is
+      a commutator. The positive numbers form an abelian group under multiplication, and there every commutator goes to $1$.
+    lean:
+      status: open
+      scope: To be written.

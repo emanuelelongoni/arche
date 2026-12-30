@@ -28,7 +28,7 @@ export default function Film() {
   return (
     <>
       <p>Run the clip back towards the time 0, and watch your pixel.</p>
-      <Choose names={["the spot keeps its light", "the spot fades (all times √x)"]} at={fades} on={choose} label="The clip" />
+      <Choose names={["the spot keeps its light", "the spot fades (brightness multiplied by √x)"]} at={fades} on={choose} label="The clip" />
       <svg ref={svg} viewBox="0 0 640 370" className="art maps" role="group" aria-label="A strip of pixels and the graph of its brightness">
         {Array.from({ length: N }, (_, k) => {
           const from = k / N;

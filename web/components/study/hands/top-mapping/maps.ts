@@ -101,7 +101,7 @@ export function margin(i: number, n: number, x: number, e: number) {
   for (let k = 1; k <= n; k++) {
     const here = f(k, x);
     const bad = (d: number) => (x + d <= 1 && Math.abs(f(k, x + d) - here) >= e) || (x - d >= 0 && Math.abs(f(k, x - d) - here) >= e);
-    for (let s = 1; s <= best * N; s++) {
+    for (let s = 1; s <= Math.round(best * N); s++) {
       if (!bad(s / N)) continue;
       // The first bad step: all steps before it serve.
       best = (s - 1) / N;

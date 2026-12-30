@@ -34,7 +34,7 @@ export default function Forms() {
   return (
     <>
       <p>Choose a pixel and read its form: which neighbours, and how long, are darker than ½.</p>
-      <Choose names={["the spot keeps its light", "the spot fades (all times √x)"]} at={fades} on={(i) => (setFades(i), setRead([]))} label="The clip" />
+      <Choose names={["the spot keeps its light", "the spot fades (brightness multiplied by √x)"]} at={fades} on={(i) => (setFades(i), setRead([]))} label="The clip" />
       <svg ref={svg} viewBox="0 0 640 310" className="art maps" role="group" aria-label="Places to the right, times upwards, with the bright region and the forms">
         <defs>
           <clipPath id="maps-forms">

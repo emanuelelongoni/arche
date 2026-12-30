@@ -134,7 +134,7 @@ These three groups are isomorphic: the group of the motions of an equilateral tr
 
 So the three vectors are the corners. Each of them belongs to a matrix of order two, the one that leaves this vector alone.
 
-Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.eg-cubics) exchange the three solutions in all six ways. Each of the three symmetries of order two leaves exactly one solution alone. So whoever knows only the table finds three things in it that move as the solutions do. Which numbers the solutions are, the table does not say: with suitable names the equation $x^3 = 3$ has the same table.
+Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.eg-cubics) exchange the three solutions in all six ways. Each of the three symmetries of order two leaves exactly one solution alone. So whoever knows only the table finds three things in it that move as the solutions do. Which numbers the solutions are, the table does not say. For the equation $x^3 = 3$ gives the same table, with suitable names. This polynomial $x^3 - 3$ has no rational zero, so it is irreducible over $\mathbb Q$. Its discriminant is $-27 \cdot 3^2 = -243$, and this is not the square of a rational number. So by [the test for cubic equations](/atom/fld.galois.cubic) its three solutions, too, are exchanged in all six ways.
 
 :::write whole-proof proof | All automorphisms, from memory
 Let $G$ be the group of all permutations of three points. Show that every automorphism of $G$ is a conjugation, and that different elements of $G$ give different conjugations.
@@ -153,7 +153,7 @@ For $g$ in $G$ the element $gt_ig^{-1}$ has order two and leaves the point $g(i)
 ## What to take with you
 
 - To find a thing in a group, ask which elements leave it alone. This can tell two things apart only if the answers are different.
-- The points that $gxg^{-1}$ leaves alone are the images under $g$ of the points that $x$ leaves alone. In the triangle each reflection leaves exactly one corner alone, and each corner has its own reflection. So the reflections move as the corners do.
+- The points that $gxg^{-1}$ leaves alone are exactly the images under $g$ of the points that $x$ leaves alone. For $gxg^{-1}(d) = d$ says the same as $x(g^{-1}(d)) = g^{-1}(d)$: apply $g^{-1}$ to the first equation, or $g$ to the second. In the triangle each reflection leaves exactly one corner alone, and each corner has its own reflection. So the reflections move as the corners do.
 - To list all automorphisms of a finite group, choose a few elements that generate it, ask where they can go, and compare with those you know already.
 - Equal numbers are no proof. Three elements of order two are three corners only if the group moves them in this way.
 

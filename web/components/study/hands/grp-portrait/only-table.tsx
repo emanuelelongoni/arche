@@ -13,7 +13,8 @@ const NAMES = [
   [[2, 5, 4, 0, 3, 1], [3, 0, 2, 1]],
   [[5, 0, 2, 3, 4, 1], [2, 3, 1, 0]],
 ];
-const AT = [[150, 38], [250, 200], [50, 200]];
+// all sides are equal, so that every exchange of two corners is a mirror of the triangle that is drawn
+const AT = [[150, 206 - 100 * Math.sqrt(3)], [250, 206], [50, 206]];
 
 /** Nothing but a table with invented names. The reader picks an element and sees what it does to the elements of order two. */
 export default function OnlyTable() {

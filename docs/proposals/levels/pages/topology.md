@@ -932,7 +932,7 @@ How often it went round, if there is one hole to go round. This whole number can
    - *Afterwards the reader can* give maps without a fixed point on a disc without its rim and on a ring, and say where the proof fails for them
    - *Needs* [How does one measure the angle along a path?](#loops-first): The number of turns, and that it does not change during a deformation.
    - *Helped by* [How many maps are there, if a map may be deformed?](#function-spaces): Two walkers who are never opposite go round a pond equally often. The leash is the same argument.
-   - *Leads to* [Why is there one dominant direction?](linear.md#positive-matrices): A matrix with three rows, three columns and positive entries moves the points of a triangle, so it has an eigenvector with positive entries. That is a theorem, top.loops.perron.
+   - *Leads to* [Why does the beginning not matter?](linear.md#positive-matrices): A matrix with three rows, three columns and positive entries moves the points of a triangle, so it has an eigenvector with positive entries. That is a theorem, top.loops.perron.
    - *Leads to* [How can an integral take only whole numbers as values?](analysis.md#residues): For holomorphic functions the number of turns on the rim counts the zeros inside, each as often as its order. That is a theorem, ana.complex.argument with ana.forms.winding. Here the number says only that there is one.
    - *Leads to* [What can a functor prove about spaces?](categories.md#same-everywhere): That a disc cannot be pulled to its rim follows again when loops form a group.
    - *Leads to* [What is certain about the weather on the whole earth?](#loops-first): Two discs fill the equator of the earth, one from each side.

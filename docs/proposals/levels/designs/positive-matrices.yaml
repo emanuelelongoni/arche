@@ -33,7 +33,7 @@ readings:
       positive-matrices/which-zeros-harmless: All entries were positive. How many zeros does the theorem bear?
       positive-matrices/how-bound-growth: The least and the greatest ratio enclose the number. Does this work for every vector, without repetition?
       loops-first/what-can-turning-number-prove: For three coordinates the direction is a fixed point of a map of a triangle. That proof gives existence and no speed.
-      numerics/how-can-poor-guess-repair-itself: The same repetition for matrices with negative entries, where a poor start can hide the largest eigenvalue.
+      numerics/how-can-eigenvalues-found-at: The same repetition for matrices with negative entries, where a poor start can hide the largest eigenvalue.
     note: >-
       Begin with the fraction and with the matrix $\begin{pmatrix}1&2\\1&1\end{pmatrix}$. The wrong turn: the start must leave some trace, as it does for a sum. It leaves one in the length, and none in the direction. The proof that
       teaches most is the first step by oscillation: ratios are averaged. Show the interval between the least and the greatest ratio on a line, step after step. Say that the fraction squared tends to two because the kept direction
@@ -54,12 +54,15 @@ readings:
       - decide after how many steps all entries must be positive
     needs:
       positive-matrices/why-there-one-dominant-direction: The theorem for positive entries.
-      integer-line/which-numbers-reached: The numbers that one reaches with steps of two lengths have the greatest common divisor as their measure.
-    atoms: [lin.positive.irreducible, lin.positive.frobenius, lin.positive.primitive, lin.positive.wielandt, lin.positive.eg-beetles]
+      division/reached-from-two: The numbers that one reaches with steps of two lengths have the greatest common divisor as their measure.
+    atoms: [lin.positive.frobenius, lin.positive.primitive, lin.positive.wielandt]
+    shows:
+      terms: [lin.positive.irreducible]
+      examples: [lin.positive.eg-beetles]
     leads:
       positive-matrices/how-links-rank: A net of links has many places without a way back. One can add a small number to every entry.
       chains/what-chain: For a random walk the period is what two walkers have who never meet.
-      symbols/how-many-sequences: The entries of the powers count ways. So the number of the theorem says how fast the number of ways grows.
+      symbols/when-two-shifts-same: The entries of the powers count ways. So the number of the theorem says how fast the number of ways grows.
     note: >-
       The beetles are from a paper by Bernardelli of 1941. The wrong turn: if every place can be reached, then after many steps every place is reached from every other at the same time. The beetles break it. Existence without all
       positive entries follows by a trick worth showing: $(I+A)^{n-1}$ is positive and commutes with $A$. Close with the bound of Wielandt and the matrix that needs all of it.
@@ -128,8 +131,9 @@ readings:
       - find out what a group of pages can gain by linking to each other
     needs:
       positive-matrices/which-zeros-harmless: What goes wrong without positive entries.
-    atoms: [lin.positive.markov, lin.positive.convergence, lin.positive.damped, lin.positive.false-convergence]
+    atoms: [lin.positive.convergence, lin.positive.damped]
     shows:
+      terms: [lin.positive.markov]
       proofs: [lin.positive.damped.proof]
       refutes: [lin.positive.false-convergence]
     leads:
@@ -153,7 +157,9 @@ readings:
       - say what remains of the theorem and what is lost
     needs:
       positive-matrices/which-zeros-harmless: Every place can be reached from every other.
-    atoms: [geo.tropical.eigenvalue, geo.tropical.semiring, lin.positive.log-limit]
+    atoms: [geo.tropical.eigenvalue, lin.positive.log-limit]
+    shows:
+      terms: [geo.tropical.semiring]
     leads:
       positive-matrices/how-bound-growth: The two bounds hold here as well, with differences in place of ratios.
     note: >-

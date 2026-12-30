@@ -169,6 +169,8 @@ The span has $q^k$ elements, for the $q^k$ lists $(c_1, \dots, c_k)$ give differ
 About $29$ of a hundred. For large matrices the chance does not tend to $0$, but to about $0.289$. This was your guess about a hundred matrices of coins:
 :::
 
+To count the matrices one asked where a basis can go. One can also ask which steps lead there: [what can be done if only slides are allowed?](/read/dev.grp.linear.slides.turned-square)
+
 ## What to take with you
 
 :::pause

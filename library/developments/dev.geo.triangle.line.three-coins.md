@@ -180,6 +180,8 @@ The circumcentre is $0$ and the centroid is $\frac13h$. So all three points are 
 The new points have the distance $R$ from the point $x + y + z$, since $(x + y + z) - (x + y) = z$. This was your guess about the coins:
 :::
 
+These three centres are only a beginning. [What makes a point a centre of the triangle](/read/dev.geo.triangle.centres.seventy-thousand-points), and which rules can find one? And from any other point one can [drop perpendiculars to the three sides](/read/dev.geo.triangle.feet.three-sticks) and look at the triangle of their feet.
+
 ## What to take with you
 
 :::pause

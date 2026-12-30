@@ -195,6 +195,8 @@ If $e < 4n$, then $u \le e + n < 5n$. Otherwise $\frac{e^3}{64n^2} < n^2$, so $e
 $65$ is a sum of two squares in two ways, $1 + 64$ and $16 + 49$. So a grid has sixteen arrows of this length, more than for any smaller number. This was your guess about the number $65$:
 :::
 
+The drawing with circles is treated as one treats [a drawing with lines](/read/dev.geo.incidence.meet.thousand-and-nine), where the same count of crossings gives the bound for points and lines.
+
 ## What to take with you
 
 :::pause

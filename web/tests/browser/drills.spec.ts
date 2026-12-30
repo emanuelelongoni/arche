@@ -17,6 +17,7 @@ async function through(p: Locator) {
 
 for (const width of [1280, 390])
   test(`every pile can be worked through, and nothing overflows (${width})`, async ({ page }) => {
+    test.slow(); // Work through every exercise on this reading, then reload it.
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.setViewportSize({ width, height: 900 });

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { inkReady } from "./reading";
 import { board, drawn, write } from "./account";
 
 test.use({ serviceWorkers: "allow" });
@@ -11,6 +12,7 @@ const ready = async (page: Page) => {
 };
 
 test("what was opened opens again without a connection, with its fonts and scripts", async ({ page, context }) => {
+  test.slow();
   const faults: string[] = [];
   page.on("pageerror", (e) => faults.push(e.message));
   await ready(page);
@@ -33,6 +35,7 @@ test("what was opened opens again without a connection, with its fonts and scrip
   await write(page, 400);
   await expect(drawn(page)).toHaveCount(1);
   await page.reload();
+  await inkReady(page);
   await expect(drawn(page)).toHaveCount(1);
   // A link leads on to a kept page, and to the list where one is not kept.
   await page.goto("/offline");

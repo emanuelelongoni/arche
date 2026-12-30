@@ -1,4 +1,4 @@
-"""tools/lint_readings.py: a guess that nobody answers is found."""
+"""tools/lint_readings.py: a guess that nobody answers is found, and a question that Yes and No do not answer."""
 import sys
 from pathlib import Path
 
@@ -26,3 +26,14 @@ def test_it_must_come_back_with_something():
     assert back("It is $199$, and $198$ are not enough.") is None
     assert back("This was your guess. The answer is two.") is None
     assert back("This was your guess about $4$. What about $8$?") is None
+
+
+def asks(question, word="no"):
+    return lint_readings.yes_no(f":::pause {word}\n{question}\n+++\nNo. Why not?\n:::\n")
+
+
+def test_yes_and_no_need_a_question_of_yes_or_no():
+    assert asks('"Then $a$ is a square." Where is the mistake?') and asks("So most $n$ are impossible. Which ones?", "yes")
+    assert asks("Test this with $X^9 - t$.")
+    assert asks("Is $9$ prime?") == asks("Is $9$ prime? Why?") == asks("Which rule holds? And does it hold for $0$?") == []
+    assert lint_readings.yes_no(":::pause\nWhich ones?\n+++\nAll.\n:::\n") == []

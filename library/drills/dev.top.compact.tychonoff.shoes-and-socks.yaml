@@ -106,8 +106,8 @@ piles:
   title: Compact orders
   show: 2
   place: after the theorem on ordered sets
-  note: '*Look for a gap or an open end.* In a compact order nothing is missing: there is a first element, a last one, and
-    every set below a gap has a least upper bound.'
+  note: '*Look for a gap or an open end.* In a nonempty compact order nothing is missing: there is a first element, a last
+    one, and every subset has a least upper bound.'
   items:
   - id: dev.top.compact.tychonoff.shoes-and-socks/which-orders
     marks:
@@ -126,7 +126,7 @@ piles:
     - the numbers $0, 1, 2, \dots, 100$
     - the numbers $1, 2, 3, \dots$ with one more element $\infty$ greater than all
     - the numbers $\dots, -2, -1, 0, 1, 2, \dots$ with one more element $\infty$ greater than all
-    - all real numbers $x$ with $0 \le x < 1$ and $x = 5$ together with $x$ between $5$ and $6$
+    - all real numbers $x$ with $0 \le x < 1$ or $5 \le x < 6$
     - all real numbers $x$ with $0 \le x < 1$, and the number $5$
     notes:
     - ''
@@ -138,9 +138,13 @@ piles:
     - 0
     - 1
     - 4
-    explanation: In the last one the number $5$ is the least upper bound of all others. The order knows nothing of the space
-      between. In the third there is no smallest element, so the empty set has no least upper bound. In the fourth the whole
-      set has none.
+    explanation: In the first every nonempty subset has a greatest element. In the second this is so for each nonempty bounded
+      set of numbers and for each set that contains $\infty$, and for the other nonempty sets $\infty$ is the least upper
+      bound. In the last one take a nonempty set of numbers less than $1$. If its least upper bound on the line is less than
+      $1$, this serves, and if it is $1$, the number $5$ takes its place. The order knows nothing of the space between. A
+      set that contains $5$ has $5$ as its greatest element. In these three orders the first element is the least upper bound
+      of the empty set. In the third there is no smallest element, so the empty set has no least upper bound. In the fourth
+      the whole set has none.
     lean:
       status: open
       scope: To be written.

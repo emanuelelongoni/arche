@@ -14,6 +14,7 @@ export default function Digits() {
   const m = different(b, c, d);
   const far = Math.max(1, ...all.map((z) => Math.abs(z.at)));
   const turn = (k: number) => (v: number) => set((old) => old.map((x, j) => (j === k ? v : x)));
+  const places = all.map((z) => z.at).filter((at, k, a) => a.findIndex((z) => Math.abs(z - at) < 1e-9) === k).sort((p, q) => p - q);
   const sign = (s: number) => (s > 0 ? "+" : "−");
   return (
     <>
@@ -40,6 +41,9 @@ export default function Digits() {
       <div aria-live="polite">
         <p className="big">
           {m} different {m === 1 ? "image" : "images"}. {m === 4 ? "γ generates the whole field." : "γ does not generate the field."}
+        </p>
+        <p>
+          On the axis: {places.map((at) => (Math.abs(at) < 1e-9 ? "0" : at.toFixed(2).replace("-", "−"))).join(", ")}.{places.some((at, k) => k > 0 && (U * (at - places[k - 1])) / far < 10) ? " Some of these marks overlap in the picture, but the numbers are different." : ""}
         </p>
         <p>
           {m === 4

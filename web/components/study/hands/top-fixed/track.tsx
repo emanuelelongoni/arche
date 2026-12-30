@@ -19,7 +19,7 @@ export default function Track() {
   const x = o[n];
   // Before the first step from which on the runner is within one hundredth of the gate.
   let home = LAST;
-  while (home > 0 && toGate(o[home - 1]) <= 0.01) home--;
+  while (home > 0 && (o[home - 1] <= 0.01 || o[home - 1] >= 0.99)) home--;
   return (
     <>
       <p>
@@ -37,10 +37,10 @@ export default function Track() {
         </svg>
         <Said tall="15em">
           <p className="big">
-            After {n === 1 ? "1 step" : `${n} steps`}: {dec(x, 3)}
+            After {n === 1 ? "1 step" : `${n} steps`}: about {dec(x, 3)}
           </p>
           <p>
-            On the whole way the runner gets as far as {dec(far, 3)} of the track from the gate{home === 0 ? ", and is within one hundredth from the beginning." : `, and comes within one hundredth for good after ${home === 1 ? "1 step" : `${home} steps`}.`}
+            On the whole way the runner gets as far as about {dec(far, 3)} of the track from the gate{home === 0 ? ", and is at most one hundredth away from the beginning." : `, and is at most one hundredth away for good after ${home === 1 ? "1 step" : `${home} steps`}.`}
           </p>
           <p>Is there a start behind the gate, as near to it as you like, that stays near on the way?</p>
           <p className="hands__acts">

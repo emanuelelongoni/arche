@@ -64,7 +64,9 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
   const over = result !== null;
   const keys = d.written ?? writtenOf(d.answer);
   // What was right when it was answered stays right, also if it was judged by an older rule.
-  const good = (i: number) => result === "right" || answers(typed[i], keys[i]);
+  const good = (i: number) => (result === "right" && typed[i] !== "") || answers(typed[i], keys[i]);
+  // Of an older answer sometimes nothing is left, or only rounded numbers. Then no row is marked, and the key is shown.
+  const lost = (result === "wrong" && typeof before[0] === "number" && keys.every((_, i) => good(i))) || (result === "right" && typed.includes(""));
 
   const finish = (r: Result, given: unknown, more = "") => {
     if (over) return;
@@ -130,11 +132,11 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
             autoComplete="off"
             value={typed[i]}
             disabled={over}
-            data-mark={!over ? undefined : good(i) ? "right" : "wrong"}
+            data-mark={!over || lost ? undefined : good(i) ? "right" : "wrong"}
             onChange={(e) => type((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
             onKeyDown={(e) => e.key === "Enter" && void check()}
           />
-          {over && !good(i) && <output>{shown(d.answer[i])}</output>}
+          {over && (lost || !good(i)) && <output>{shown(d.answer[i])}</output>}
         </label>
       ))}
       {d.form === "make" && (MAKERS[d.make ?? ""]?.({ set: (t, given) => setTried({ t, given }), over }) ?? <p>Nothing here can test an answer to this.</p>)}

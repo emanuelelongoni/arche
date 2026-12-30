@@ -205,7 +205,8 @@ def web(report, fork, full):
     for step in ("check:types", "check:inquiries", "test:unit", "build", "test:browser"):
         if not report.add(f"web {step}", run(["npm", "run", step], folder)) and step == "build":
             return
-    server = subprocess.Popen(["npx", "next", "start", "-p", "3100"], cwd=folder, start_new_session=True,
+    # A slow render can leave a new request unread on a reused socket past Node's five-second idle limit.
+    server = subprocess.Popen(["npx", "next", "start", "-p", "3100", "--keepAliveTimeout", "65000"], cwd=folder, start_new_session=True,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         wait = "until curl -sf -o /dev/null http://localhost:3100/desk; do sleep 1; done"

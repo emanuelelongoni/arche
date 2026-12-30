@@ -157,6 +157,8 @@ Two closed roads in the plane, with crossings allowed, can be changed into each 
 
 ::drills wire
 
+In space neither lanes nor left and right are left. [What a closed way in space still has to do](/read/dev.geo.curves.knots.two-full-turns) is a question of its own.
+
 ## What to take with you
 
 :::pause

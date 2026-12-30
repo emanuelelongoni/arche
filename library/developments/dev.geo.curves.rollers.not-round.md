@@ -172,7 +172,11 @@ Compute $\varrho(\theta) + \varrho(\theta + \pi)$.
 :::write rounded proof | Round off the corners
 A Reuleaux triangle with sides of length $1$ is given. Let $K$ be the set of all points whose distance from it is at most $r$.
 
-(a) Show that $K$ has constant width. (b) Describe the border of $K$: which arcs with which radii does it have? (c) Check Barbier's theorem for $K$ by adding up the arcs.
+(a) Show that $K$ has constant width.
+
+(b) Describe the border of $K$: which arcs with which radii does it have?
+
+(c) Check Barbier's theorem for $K$ by adding up the arcs.
 +++ hint
 What happens to the two parallel tangents if all points within the distance $r$ are added?
 +++

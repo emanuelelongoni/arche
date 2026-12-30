@@ -15,7 +15,7 @@ export default function OwnSummits() {
   const [i, choose] = useState(0);
   const [a, round] = useState(20);
   const [b, tilt] = useState(50);
-  const [n, many] = useState(20);
+  const [n, many] = useState(200);
   const way = WAYS[i][1];
   const [right, , up] = frame((a * Math.PI) / 180, (b * Math.PI) / 180);
   const flat = way.map((p): P => [dot(p, right), dot(p, up)]);

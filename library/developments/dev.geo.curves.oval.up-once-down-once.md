@@ -104,7 +104,7 @@ In a full turn the sign of $\varrho'$ changes an even number of times, because a
 On every oval that is not a circle the radius of curvature rises at least twice and falls at least twice in one round.
 :::
 
-A place where the radius goes from rising to falling or from falling to rising is called a *vertex*. It is no corner: the road is smooth there. The ellipse shows that four vertices are enough. They are the ends of its two axes.
+A place where the radius goes from rising to falling or from falling to rising is called a *vertex*. It is no corner: the road is smooth there. The ellipse shows that four vertices are enough. They are the ends of its two axes. (On [the star of the centres](/read/dev.geo.curves.centres.star-in-the-park) they become the four tips.)
 
 :::figure waves
 The radius over all directions. Above, $2 + \cos\theta$: a weight cuts the axis at the two changes of the slope. Below, $2 + \cos2\theta$: the slope changes its sign four times, and the road closes.
@@ -150,7 +150,7 @@ The number of changes of sign in a period is even (or there are infinitely many,
 No such road closes. If the radius rises once and falls once, the road is driven off sideways, whatever the exact rule is. And the radius of an egg rises and falls twice, because the flanks count, too. This was your guess:
 :::
 
-That a function without slow waves must change its sign often is true for more waves as well: if the first $n$ waves and the mean are missing, there are at least $2n + 2$ changes. [One can also ask](/read/dev.ana.fourier.unique.invisible-to-powers) whether a function can lack all waves.
+That a function without slow waves must change its sign often is true for more waves as well: if the first $n$ waves and the mean are missing, there are at least $2n + 2$ changes. [Shapes that roll without being round](/read/dev.geo.curves.rollers.not-round) lack two waves, and have six vertices. [One can also ask](/read/dev.ana.fourier.unique.invisible-to-powers) whether a function can lack all waves.
 
 ## What to take with you
 

@@ -181,9 +181,13 @@ Let $c = \frac mq$ in lowest terms. After $q$ periods the driver is home. If the
 :::
 
 :::write mirror proof | Three changes of the record
-A road $\gamma$ of length $L$ has the record $\kappa(s)$, $0 \le s \le L$. Which roads have the records
+A road $\gamma$ of length $L$ has the record $\kappa(s)$, $0 \le s \le L$. Which road has the record
 
-(a) $-\kappa(s)$, (b) $-\kappa(L - s)$, (c) $\frac12\kappa\bigl(\frac s2\bigr)$ for $0 \le s \le 2L$?
+(a) $-\kappa(s)$?
+
+(b) $-\kappa(L - s)$?
+
+(c) $\frac12\kappa\bigl(\frac s2\bigr)$ for $0 \le s \le 2L$?
 
 Say it in words, and prove it.
 +++ hint

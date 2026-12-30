@@ -54,8 +54,28 @@ export interface FamilyView {
   cases: { case: string; world?: string; variant?: string; slots: Record<string, string>; options?: string[]; notes?: string[]; answer: boolean | number | number[] }[];
 }
 
-/** Places of the right options, whatever form the file gives them in. */
-export const keyOf = (answer: unknown): number[] => (typeof answer === "boolean" ? [answer ? 0 : 1] : Array.isArray(answer) ? answer.map(Number) : typeof answer === "number" ? [answer] : []);
+/** A number as a reader or a file writes it: whole, with a point or a comma, or as a fraction, with any sign for minus. */
+export function numberOf(s: string): number {
+  const m = /^(-?)(\d+|\d*[.,]\d+)(?:\/(\d+))?$/.exec(s.replace(/\s/g, "").replace(/[−–]/g, "-"));
+  if (!m) return NaN;
+  const x = Number(m[2].replace(",", ".")) / (m[3] ? Number(m[3]) : 1);
+  return Number.isFinite(x) ? (m[1] && x ? -x : x) : NaN;
+}
+/** Whether a number is the one of the key. A key with two to four digits after the point may be a rounded one, so half of its last digit is allowed. For a longer one, such as 1/3, three digits are enough. */
+export function meets(x: number, key: number): boolean {
+  const digits = String(key).split(".")[1]?.length ?? 0;
+  return Math.abs(x - key) <= (digits > 4 ? 0.006 * Math.abs(key) : digits > 1 ? 0.5 * 10 ** -digits : 0) + 1e-9;
+}
+/** A number of the key as the reader sees it: a short decimal number, or a fraction. */
+export function shown(x: number): string {
+  if (x && Math.abs(x) < 1e-3 && Math.abs(1 / x - Math.round(1 / x)) < 1e-6) return `${x < 0 ? "−" : ""}1/${Math.abs(Math.round(1 / x))}`;
+  if ((String(x).split(".")[1]?.length ?? 0) < 5) return String(x).replace("-", "−");
+  for (let q = 2; q <= 100; q++) if (Math.abs(x * q - Math.round(x * q)) < 1e-5) return `${x < 0 ? "−" : ""}${Math.abs(Math.round(x * q))}/${q}`;
+  for (let q = 101; q <= 5000; q++) if (Math.abs(x * q - Math.round(x * q)) < 1e-9) return `${x < 0 ? "−" : ""}${Math.abs(Math.round(x * q))}/${q}`;
+  return String(Number(x.toPrecision(4))).replace("-", "−");
+}
+/** Places of the right options, or the right numbers, whatever form the file gives them in. */
+export const keyOf = (answer: unknown): number[] => (typeof answer === "boolean" ? [answer ? 0 : 1] : Array.isArray(answer) ? answer.map((a) => (typeof a === "string" ? numberOf(a) : Number(a))) : typeof answer === "number" ? [answer] : []);
 
 /** Whether options are short enough to stand side by side: their length without the marks of LaTeX. */
 export const isBrief = (options: string[]) => options.every((o) => o.replace(/\\[A-Za-z]+|[$\\{},]/g, "").length < 16);

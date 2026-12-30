@@ -9,7 +9,8 @@
     status: open
 - id: m2
   place: '"A subsequence that converges at many places"'
-  claim: sin(2^j pi m/2^i) = 0 for j >= i, and sin(2^j pi/3) is (-1)^(j+1) sqrt(3)/2 for j >= 1.
+  claim: 'For integers i, m, j with 0 <= i <= j: sin(2^j pi m/2^i) = 0, so (1 + sin(2^j pi m/2^i))/2 = 1/2. For integers j
+    >= 1, sin(2^j pi/3) = (-1)^(j+1) sqrt(3)/2, so (1 + sin(2^j pi/3))/2 = 1/2 + (-1)^(j+1) sqrt(3)/4.'
   lean:
     scope: To be written.
     status: open
@@ -22,8 +23,9 @@
     status: open
 - id: m4
   place: '"What is each condition for?"'
-  claim: Two different functions among sin(2^j pi x) on [0, 1] have a greatest distance of at least 1. The closed unit ball
-    of C([0, 1], R) is not compact.
+  claim: For integers 0 <= i < j, at x = 2^(-(i+1)) one has sin(2^i pi x) = 1 and sin(2^j pi x) = 0. So two different functions
+    among sin(2^j pi x) on [0, 1] have a greatest distance of at least 1, and no subsequence converges uniformly. The closed
+    unit ball of C([0, 1], R) is not compact.
   lean:
     scope: To be written.
     status: open
@@ -31,6 +33,20 @@
   place: '"An integral makes functions hesitate"'
   claim: For a continuous kernel k on the square, T maps the continuous functions with |g| <= 1 to a set with compact closure
     in C([0, 1], R), and T is not the identity.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"Is it necessary?"'
+  claim: Let K be a nonempty compact space, Y a metric space and F a subset of C(K, Y) with the greatest distance. If each
+    sequence in F has a subsequence that converges in C(K, Y), then the closure of F in C(K, Y) is compact.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: the drill count-the-lists
+  claim: Two functions [0, 1] -> [0, 1] that are 1-Lipschitz and have the same whole parts of 4 f(i/4) for i = 0, ..., 4 differ
+    by less than 1/2 everywhere, and no number smaller than 1/2 has this property for all such pairs.
   lean:
     scope: To be written.
     status: open

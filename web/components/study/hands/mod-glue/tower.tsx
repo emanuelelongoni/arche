@@ -16,7 +16,8 @@ export default function Tower() {
     <>
       <p>The lower two layers:</p>
       <Choose names={["a clock with four hours", "pairs, side by side"]} at={kind} on={(i) => (setKind(i), setV(0))} label="The lower two layers" />
-      <p>Let <i>e</i> lie over the top. Its double 2<i>e</i> lies in the lower two layers. Say which element it is.{kind === 1 && " The first entry belongs to the lowest layer."}</p>
+      <p>Let <i>e</i> lie over the top. Its double 2<i>e</i> lies in the lower two layers. Choose it.{kind === 1 && " The first entry belongs to the lowest layer."}</p>
+      <p className="mg-eq">2<i>e</i> =</p>
       <Choose names={NAMES[kind]} at={v} on={setV} label="The double of e" />
       <div className="mg-layers" aria-hidden="true">
         <span>top layer: <i>e</i></span>

@@ -9,8 +9,8 @@ const term = (n: number, k: number) => `${n ? `${n} − ` : "−"}${k === 1 ? ""
 
 /** The plane of the elements n + kx. The reader sets the rule mx = a and sees which elements lie on the way from 0 to a − mx. */
 export default function Rules() {
-  const [m, setM] = useState(8);
-  const [a, setA] = useState(3);
+  const [m, setM] = useState(6);
+  const [a, setA] = useState(2);
   const [c, setC] = useState(0);
   const on = between(a, m);
   const g = common(a, m);
@@ -37,7 +37,7 @@ export default function Rules() {
           <p>{on.length ? `On the way: ${on.map(([n, k]) => term(n, k)).join(", ")}. ${g} times each of them is 0.` : "No other point lies on the way. Only 0 becomes 0 if one multiplies it."}</p>
           <p className="big">{groupName(g)}</p>
           <p>
-            With another name: <i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} /> has the {m}-fold {signed(a + m * c)}.
+            With another name: {m} · (<i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} />) = {signed(a + m * c)}. This is the same way.
           </p>
         </div>
       </div>

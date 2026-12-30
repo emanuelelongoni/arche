@@ -110,7 +110,7 @@ What does one know at the end? That there is a complement, but not which. For ma
 
 ## What if it is infinite?
 
-The count needs that a surjective map cannot be missed "by infinitely little". For infinite sums [there is always room for one more](/atom/mod.exact.false-split.witness), and the claim is false. But finiteness of the numbers is not the last word. $\mathbb Z\oplus\mathbb Z/2$ has infinitely many endomorphisms, and still the claim holds for all finitely generated abelian groups, by a theorem of Miyata for finitely generated modules over commutative noetherian rings. It needs another proof, which we do not give here.
+The count needs that a surjective map cannot be missed "by infinitely little". For infinite sums [there is always room for one more](/atom/mod.exact.false-split.witness), and the claim can fail. But finiteness of the numbers is not the last word. $\mathbb Z\oplus\mathbb Z/2$ has infinitely many endomorphisms, and still the claim holds for all finitely generated abelian groups, by a theorem of Miyata for finitely generated modules over commutative noetherian rings. It needs another proof, which we do not give here.
 
 ## Techniques
 

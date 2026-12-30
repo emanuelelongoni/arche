@@ -13,10 +13,10 @@ Count modulo $4$, and send $k$ to $\frac k4$ of a full turn: nothing, a quarter 
 
 Can one lift it to the fractions? One would like a homomorphism $\mathbb Z/4\to\mathbb Q$ that sends $k$ to some fraction that is $\frac k4$ up to a whole number. This fails at once. Four times the image of $1$ would have to be $0$, so the image of $1$ would be $0$, and not $\frac14$ or $\frac54$.
 
-But do not stop here. *Build what one would need.* Over each $k$ put a point at every height $\frac k4+n$ with a whole number $n$. This is [a spiral staircase][^stairs] with four steps on each floor.
+But do not stop here. *Build what one would need.* Over each $k$ put a point at every height $\frac k4+n$ with a whole number $n$. This is [a spiral staircase][^one] with four steps on each floor.
 
-[^stairs]: ![stairs]
-  Three buildings over the four elements of $\mathbb Z/4$. The heights over $k$ are $\frac k4+n$ on the left, $\frac k2+n$ in the middle, and $n$ on the right.
+[^one]: ![one]
+  The lowest four points are marked with their $k$. The numbers on the left are the heights. One step up is a quarter.
 
 :::write guess line
 What do you get if $k$ goes to $\frac k2$ of a turn? And if every $k$ goes to $0$? Describe the two buildings.
@@ -32,15 +32,18 @@ Which rule belongs to it? Take $x=(\frac14,1)$ over $1$.
 $4x=(1,0)$. So the rule is $4x=1$, and $x$ generates the group: go up one step after the other.
 :::
 
-For half turns take $x=(\frac12,1)$. Now $4x=(2,0)$, and the rule is $4x=2$.
+For half turns take $x=(\frac12,1)$. Now $4x=(2,0)$, and the rule is $4x=2$. [Here are all three buildings][^stairs].
+
+[^stairs]: ![stairs]
+  Three buildings over the four elements of $\mathbb Z/4$. The heights over $k$ are $\frac k4+n$ on the left, $\frac k2+n$ in the middle, and $n$ on the right. The thick line is the staircase that begins at the height $0$ over $k=0$.
 
 :::recall guess
-For $\frac k2$ there are *two* staircases, one inside the other. Each has two steps on a floor. One goes from $(0,0)$ to $(\frac12,1)$, $(1,2)$, $(\frac32,3)$, $(2,0)$ and so on. The other one contains $(0,2)$, a point at the height $0$, and its double is $0$. For the zero map there is no staircase at all. There is a flat ring with four points on each floor, and nobody comes from one floor to the next.
+For $\frac k2$ there are *two* staircases, one inside the other. Each has two steps on a floor. One goes from $(0,0)$ to $(\frac12,1)$, $(1,2)$, $(\frac32,3)$, $(2,0)$ and so on. The other one contains $(0,2)$, a point at the height $0$, and its double is $0$. For the zero map there are four, one over each $k$, and each goes straight up. Nobody comes from one $k$ to another. On each floor the four points form a flat ring.
 :::
 
 ::live mod-glue/stairs
 
-Nothing here depends on turns. Let $B$ be a module with a submodule $A$, and let $g:B\to B/A$ be the projection. Let $f:M\to B/A$ be a linear map. The pairs $(b,m)$ with $g(b)=f(m)$ form a module $Bf$. It is an extension of $M$ by $A$, and [it splits exactly if $f$ can be lifted](/read/dev.mod.glue.sum.where-did-they-go) to a linear map $M\to B$. For a section must have the form $m\mapsto(\text{lift of }f(m),\,m)$.
+Nothing here depends on turns. Let $B$ be a module with a submodule $A$, and let $g:B\to B/A$ be the projection. Let $f:M\to B/A$ be a linear map. The pairs $(b,m)$ with $g(b)=f(m)$ form a module. We write $Bf$ for it, which is one name and not a product. For $\mathbb Z$ in $\mathbb Q$ it is the staircase. It is an extension of $M$ by $A$, and [it splits exactly if $f$ can be lifted](/read/dev.mod.glue.sum.where-did-they-go) to a linear map $M\to B$. For to split means that there is a linear map $M\to Bf$ that sends each $m$ to a pair over $m$, a *section*. Such a pair is $(h(m),m)$ with $g(h(m))=f(m)$, and then $h$ is a lift of $f$.
 
 So we know what stops a map: *an extension that does not split*.
 
@@ -64,9 +67,13 @@ Where does $w$ send the relations? What does this have to do with $Bf$?
 For $k\in K$ we have $g(w(k))=f(\pi(k))=0$. So $w(k)$ lies in $A$. And $p\mapsto(w(p),\pi(p))$ lifts the generators of $M$ to $Bf$. A relation $k$ becomes $(w(k),0)$ there. So $w$, restricted to $K$, describes the extension $Bf$.
 :::
 
-We write $\delta(f)$ for the class of $Bf$ in $\operatorname{Ext}(M,A)$. If $w$ lifts $f\pi$ and $w'$ lifts $f'\pi$, then $w+w'$ lifts $(f+f')\pi$. So $\delta(f+f')=\delta(f)+\delta(f')$. *Two maps fail in the same way exactly if their difference can be lifted.*
+We write $\delta(f)$ for the class of $Bf$ in $\operatorname{Ext}(M,A)$. [Classes of extensions are added](/read/dev.mod.glue.sum.where-did-they-go) if one adds the maps $K\to A$ that describe them. If $w$ lifts $f\pi$ and $w'$ lifts $f'\pi$, then $w+w'$ lifts $(f+f')\pi$. So $\delta(f+f')=\delta(f)+\delta(f')$. *Two maps fail in the same way exactly if their difference can be lifted.*
 
-So the sequence of the linear maps from $M$ does not end where a lift is missing. It goes on with extensions. For linear maps we write $\operatorname{Hom}(M,A)$, and an extension by $A$ becomes one by $B$ if one enlarges its bottom.
+Let $C=B/A$, and write $\operatorname{Hom}(M,A)$ for the group of the linear maps from $M$ to $A$. Composing with $A\to B\to C$ gives
+
+$$\begin{aligned}0\to\operatorname{Hom}(M,A)&\to\operatorname{Hom}(M,B)\\ &\to\operatorname{Hom}(M,C) .\end{aligned}$$
+
+The last map need not be surjective, for it reaches only the maps that have a lift. So far the sequence broke off here. Now it goes on, for $\delta$ leads from $\operatorname{Hom}(M,C)$ to $\operatorname{Ext}(M,A)$. And from there one goes on by composing once more. A map $K\to A$ is also a map $K\to B$, and a map $K\to B$ composed with $g$ is a map $K\to C$. For the extensions this means that [the bottom is changed](/read/dev.mod.glue.sum.where-did-they-go), first from $A$ to $B$ and then from $B$ to $C$.
 
 :::atom mod.glue.six | The sequence goes on with extensions
 Let $A$ be a submodule of $B$ and $C=B/A$. For every module $M$ this sequence is exact:
@@ -74,7 +81,15 @@ $$\begin{aligned}0\to\operatorname{Hom}(M,A)&\to\operatorname{Hom}(M,B)\\ &\to\o
 If the relations of $M$ form a module with a basis, the last map is surjective.
 :::
 
-[Exact](/read/dev.mod.sequences.ends.twice-on-four-hours) means here, for example: an extension of $M$ by $A$ comes loose when $A$ is enlarged to $B$ exactly if it is $Bf$ for some map $f:M\to B/A$. One can read this as advice. *If something does not split, make the bottom larger until it does. Then it has been a map all the time.*
+[Exact](/read/dev.mod.sequences.ends.twice-on-four-hours) means here, for example: an extension of $M$ by $A$ comes loose when $A$ is enlarged to $B$ exactly if it is $Bf$ for some map $f:M\to B/A$. So an extension that comes loose in a larger bottom has been a map all the time.
+
+:::pause
+Take $M=\mathbb Z/2$, and let $A=2\mathbb Z$ in $B=\mathbb Z$. Find all six groups. Then find the maps, without calculating them.
++++
+$\operatorname{Hom}(\mathbb Z/2,\mathbb Z)=0$, twice, and $\operatorname{Hom}(\mathbb Z/2,\mathbb Z/2)$ has two elements. The rules $2x=a$ give $\operatorname{Ext}(\mathbb Z/2,\mathbb Z)\cong\mathbb Z/2$, twice, and $\operatorname{Ext}(\mathbb Z/2,\mathbb Z/2)\cong\mathbb Z/2$. So the sizes are $1,1,2,2,2,2$.
+
+$\delta$ is injective, because $0$ stands before. So it is an isomorphism. Then the next map is $0$, and so the last one is injective and an isomorphism too.
+:::
 
 :::write six-exact proof | Every place in the sequence
 Write $M=P/K$, where $P$ has a basis. An element of $\operatorname{Ext}(M,A)$ is a map $u:K\to A$, up to those that extend to $P$. Show that the sequence is exact
@@ -86,6 +101,8 @@ Write $M=P/K$, where $P$ has a basis. An element of $\operatorname{Ext}(M,A)$ is
 and that the last map is surjective if $K$ has a basis.
 +++ hint
 In (1) two maps $w$ and $v$ on $P$ agree on $K$. So their difference is a map on $M$.
++++ hint
+In (2) let $u:K\to A$ be the restriction of a map $w:P\to B$. What does $gw$ do with $K$?
 +++ hint
 In (3) a map $K\to C$ extends to $P\to C$. Lift this extension to $B$ and subtract it.
 +++
@@ -102,14 +119,6 @@ And if the relations have relations among themselves? Then the last map may miss
 
 The beginning of the sequence is quickly checked: a map to $B$ that $g$ kills has its values in $A$. The same argument, told once for all diagrams of this form, is called [the snake lemma](/atom/mod.exact.snake).
 
-:::pause
-Take $M=\mathbb Z/2$, and let $A=2\mathbb Z$ in $B=\mathbb Z$. Find all six groups. Then find the maps, without calculating them.
-+++
-$\operatorname{Hom}(\mathbb Z/2,\mathbb Z)=0$, twice, and $\operatorname{Hom}(\mathbb Z/2,\mathbb Z/2)$ has two elements. The rules $2x=a$ give $\operatorname{Ext}(\mathbb Z/2,\mathbb Z)\cong\mathbb Z/2$, twice, and $\operatorname{Ext}(\mathbb Z/2,\mathbb Z/2)\cong\mathbb Z/2$. So the sizes are $1,1,2,2,2,2$.
-
-$\delta$ is injective, because $0$ stands before. So it is an isomorphism. Then the next map is $0$, and so the last one is injective and an isomorphism too.
-:::
-
 ::drills six
 
 ## All ways to stand on the whole numbers
@@ -118,12 +127,12 @@ Back to the staircases. Let $M$ be an abelian group in which each element has fi
 
 $$\begin{aligned}\operatorname{Hom}(M,\mathbb Q)&\to\operatorname{Hom}(M,\mathbb Q/\mathbb Z)\\ &\xrightarrow{\delta}\operatorname{Ext}(M,\mathbb Z)\to\operatorname{Ext}(M,\mathbb Q) .\end{aligned}$$
 
-On the left stands $0$, as we have seen in the first lines. And on the right too.
+On the left stands $0$. This is the argument of the first lines: an element of finite order can only go to $0$ in $\mathbb Q$. And on the right stands $0$ too. We show it for finite $M$. For the others it holds [because $\mathbb Q$ is divisible](/atom/mod.lost.divisible-injective).
 
 :::pause
 Let $M=P/K$ be finite with $n$ elements. Show that every homomorphism $u:K\to\mathbb Q$ extends to $P$. How do you have to define it?
 +++
-For $p\in P$ the element $np$ lies in $K$, because $n$ kills $M$. If $v$ extends $u$, then $n\,v(p)=v(np)=u(np)$. So put $v(p)=\frac{u(np)}n$. This is additive, and for $p\in K$ it is $u(p)$. *In $\mathbb Q$ one may divide, and this is all that was missing.* (For infinite $M$ the claim holds as well, [because $\mathbb Q$ is divisible](/atom/mod.lost.divisible-injective).)
+For $p\in P$ the element $np$ lies in $K$, because $n$ kills $M$. If $v$ extends $u$, then $n\,v(p)=v(np)=u(np)$. So put $v(p)=\frac{u(np)}n$. This is additive, and for $p\in K$ it is $u(p)$. *In $\mathbb Q$ one may divide, and this is all that was missing.*
 :::
 
 :::atom mod.glue.characters | Extensions by the integers are characters
@@ -134,7 +143,7 @@ Let $M$ be an abelian group in which each element has finite order. For a homomo
 - If $M$ is finite, $E_\chi$ is isomorphic to $\mathbb Z\oplus\ker\chi$.
 :::
 
-Such a homomorphism into the turns is called a *character* of $M$.
+Such a homomorphism into the turns is called a *character* of $M$. The first claim is what we have just seen: between two zeros $\delta$ is an isomorphism, and it sends $\chi$ to the class of $E_\chi$.
 
 :::pause
 Prove the second claim. What does it say for the quarter turns and for the half turns?
@@ -144,7 +153,7 @@ If a multiple $r\,(q,m)$ with $r\ge1$ is $0$, then $rq=0$, so $q=0$, and $q$ lie
 For quarter turns $\ker\chi=0$, and there is one staircase. For half turns $\ker\chi=\{0,2\}$, and there are two. *The kernel counts the staircases*, if $M$ is finite.
 :::
 
-For the third claim look at the heights that occur. The heights $q$ form a group of fractions that contains $\mathbb Z$. If $M$ is finite, they all have a common denominator, and so they are the multiples of a smallest one, $\frac1d$. Choose a point $x$ at the height $\frac1d$. Then each point is in exactly one way a multiple of $x$ plus a point at the height $0$. So $E_\chi\cong\mathbb Z\oplus\ker\chi$.
+For the third claim look at the heights that occur. The heights $q$ form a group of fractions that contains $\mathbb Z$. If $M$ is finite, they all have a common denominator $N$. So their $N$-folds form a subgroup of $\mathbb Z$, and this consists of the multiples of one number. As $1$ is one of the heights, the heights are the multiples of some $\frac1d$. Choose a point $x$ at the height $\frac1d$. Then each point is in exactly one way a multiple of $x$ plus a point at the height $0$. So $E_\chi\cong\mathbb Z\oplus\ker\chi$.
 
 If you know [the lifting of paths to a covering](/read/dev.top.coverings.homotopy-lifting.ant-and-shadow), you know this staircase already. The line lies over the circle like a spiral, and $E_\chi$ consists of the points of the spiral over four points of the circle. There a closed path may end on another floor. Here a sum that should be $0$ may end on another floor.
 
@@ -183,7 +192,7 @@ A homomorphism from $\mathbb Z/m$ to $A$ is an element of $A[m]$, and a rule $mx
 
 By hand at $C[m]$: if $mb\in mA$, say $mb=ma$, then $b-a$ lies in $B[m]$ and is over $c$. Conversely, if $c$ comes from $b\in B[m]$, then $mb=0$. At $A/mA$: if $a=mb$ with $b\in B$, then the image $c$ of $b$ satisfies $mc=0$, and $c$ goes to the class of $a$. Conversely, the class of $mb$ is $0$ in $B/mB$.
 
-3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. After the equalities this is true for every such sequence. So the count gives nothing new, and only the maps do.
+3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. By the equalities both sides are $|B[m]|\cdot|A/mA|\cdot|C/mC|$ anyway. *The sizes alone tell nothing new. What is new are the maps.*
 :::
 
 :::write more-ways proof | More ways than fractions

@@ -26,13 +26,15 @@ export default function Stairs() {
         1 goes to <Scrub value={a} min={0} max={m - 1} label="Which part of a turn" on={(n) => (setA(n), follow(0))} />⁄{m} of a turn
       </p>
       <div className="duo">
-        <svg viewBox="0 0 260 300" className="mg" style={{ maxWidth: 320 }} role="img" aria-label={`${all.length} parts, each with ${m / all.length} points on a floor`}>
+        <svg viewBox="0 0 260 326" className="mg" style={{ maxWidth: 320 }} role="img" aria-label={`${all.length} parts, each with ${m / all.length} points on a floor`}>
           {[0, 1, 2, 3].map((f) => <ellipse key={f} cx={130} cy={262 - 72 * f} rx={92} ry={24} className="g" />)}
+          {[1, 2, 3].map((f) => <text key={f} x={16} y={267 - 72 * f}>{f}</text>)}
+          {Array.from({ length: m }, (_, k) => Math.cos((2 * Math.PI * k) / m) > -0.6 && <text key={k} x={(130 + 112 * Math.sin((2 * Math.PI * k) / m)).toFixed(1)} y={(267 + 44 * Math.cos((2 * Math.PI * k) / m)).toFixed(1)}>{k}</text>)}
           {a > 0 && <path d={`M${all[now].map((p) => at(p).join(" ")).join("L")}`} className="l" />}
           {all.map((s, l) => s.map((p, q) => <circle key={`${l} ${q}`} cx={at(p)[0]} cy={at(p)[1]} r={5} className={l === now ? "a" : "r"} />))}
         </svg>
         <div className="duo__say" aria-live="polite">
-          <p>Begin at the height 0 over <i>k</i> = {all[now][0].k}, and always go to the next higher point that repeats the first step.</p>
+          <p>The height is the part of a turn. The thick line begins at the height 0 over <i>k</i> = {all[now][0].k} and goes up by the smallest step that can be repeated.</p>
           <p className="big">{a === 0 ? "One climbs straight up and never comes over another k." : <>Each step climbs <Frac n={all.length} d={m} />.</>}</p>
           <p>On each floor one meets {m / all.length} of the {m} points.</p>
           {all.length > 1 && <p><button type="button" className="btn" onClick={() => follow((now + 1) % all.length)}>Begin at another point at the height 0</button></p>}

@@ -18,7 +18,7 @@ piles:
       load: 2
       belief: What looks like a fraction of $1$ has infinite order.
     form: numbers
-    question: Add $x$ to $\mathbb Z$ with the rule in the row. How often must one take the element at least to get $0$?
+    question: Add $x$ to $\mathbb Z$ with the rule in the row. What is the order of the element?
     rows:
     - $12x=8$, the element $3x-2$
     - $9x=6$, the element $3x-2$
@@ -105,17 +105,19 @@ piles:
       load: 2
       belief: The rule can be read off only from a splitting.
     form: numbers
-    question: In each row $A$ is a subgroup of $E$, and $E/A$ is cyclic with $m$ elements. Lift the class of $1$ to $1$. Which
-      element of $A$ is its $m$-fold?
+    question: In each row $A$ is a subgroup of $E$, and $E/A$ is cyclic with $m$ elements. The class of $1$ is lifted to the
+      given element. Which element of $A$ is the $m$-fold of this lift?
     rows:
-    - $E=\mathbb Z/12$, $A=\{0,3,6,9\}$
-    - $E=\mathbb Z/12$, $A=\{0,4,8\}$
-    - $E=\mathbb Z/20$, $A=\{0,5,10,15\}$
+    - $E=\mathbb Z/12$, $A=\{0,3,6,9\}$, lift $1$
+    - $E=\mathbb Z/12$, $A=\{0,3,6,9\}$, lift $4$
+    - $E=\mathbb Z/20$, $A=\{0,5,10,15\}$, lift $6$
     answer:
     - 3
-    - 4
-    - 5
-    explanation: The $m$-fold of $1$ is $m$ itself, taken in $E$.
+    - 0
+    - 10
+    explanation: In the first two rows $m=3$. Another lift of the same class has another threefold. The threefold of $4$ is
+      $0$ in $\mathbb Z/12$, so this extension splits. In the third row $m=5$, and $5\cdot6=30$, which is $10$ in $\mathbb
+      Z/20$.
     lean:
       scope: To be written.
       status: open

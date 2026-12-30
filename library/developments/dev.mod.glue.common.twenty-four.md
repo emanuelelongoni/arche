@@ -36,7 +36,7 @@ $h$ is lost exactly if $n$ divides $mh$, that is, if $N=mh$ is a common multiple
 In this description $m$ and $n$ play the same part. So for the clock with $m$ hours, multiplied by $n$, one gets the same list.
 
 :::recall guess
-The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ only $0$ and $24$ are there between $0$ and $47$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one that stands at the top of both clocks.
+The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ only $0$ and $24$ are there between $0$ and $47$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one between $0$ and $48$ that stands at the top of both clocks.
 :::
 
 [^wound]: ![wound]
@@ -83,7 +83,7 @@ For ideals $I$ and $J$ one gets $\operatorname{Tor}_1(R/I,R/J)\cong(I\cap J)/IJ$
 
 The word comes from *torsion*, [an old name][^torsion] for elements that a multiple kills.
 
-[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for surfaces that are twisted like [a strip of paper](/read/dev.top.choices.classes.paper-rings).
+[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist, such as the Klein bottle.
 
 :::write tor-symmetric proof | Why both sides lose the same
 Tensoring has one good property: [if $L\to Q\to N\to0$ is exact, then so is $K\otimes L\to K\otimes Q\to K\otimes N\to0$](/atom/mod.exact.tensor). So $K\otimes N$ is $K\otimes Q$ modulo the image of $K\otimes L$. Use this to prove the theorem.

@@ -9,10 +9,10 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Take three layers with two elements each. Stick the lower two together, so that they become a clock with four hours. Stick the upper two together in the same way. What stands there is a clock with eight hours: the multiples of $4$ are the lowest layer, the multiples of $2$ are the lower two layers, and [modulo $4$ one sees the upper two][^tower].
+Take three layers with two elements each. A layer is what one sees of a group between two of its subgroups, so it is a quotient. Stick the lower two together, so that they become a clock with four hours. Stick the upper two together in the same way. What stands there is a clock with eight hours: the multiples of $4$ are the lowest layer, the multiples of $2$ are the lower two layers, and [modulo $4$ one sees the upper two][^tower].
 
 [^tower]: ![tower]
-  Three layers of $\mathbb Z/8$. The lower bracket is the submodule $\{0,2,4,6\}$. The upper bracket is what one sees modulo $\{0,4\}$.
+  Three layers of $\mathbb Z/8$. In the top layer all odd numbers together are one element, and in the middle layer $2$ and $6$ are one. The other element of these layers is $0$. The lower bracket is the submodule $\{0,2,4,6\}$. The upper bracket is what one sees modulo $\{0,4\}$.
 
 Now build under a rule: *four times anything is $0$.* The lower two layers obey it, for they are a clock with four hours. So do the upper two.
 
@@ -48,7 +48,7 @@ $$\begin{aligned}0&\to A\to X\to B\to0 ,\\ 0&\to B\to Y\to C\to0 .\end{aligned}$
 
 A *tower* for them is a module $E$ with $X$ inside, such that $C$ stands on $X$, and such that one sees the extension $Y$ if one divides by $A$. When is there one?
 
-It is tempting to begin with $Y$ and to push something under it. Begin with $E$ instead. It is an extension of $C$, and at its bottom lies all of $X$. If one divides by $A$, this [changes the bottom](/read/dev.mod.glue.sum.where-did-they-go) along $q:X\to B$. So we ask:
+It is tempting to begin with $Y$ and to push something under it. Begin with $E$ instead. It is an extension of $C$, and at its bottom lies all of $X$. Divide by $A$. Then $E/A$ is an extension of $C$ by $X/A=B$, and it is to be $Y$. Let $q:X\to B$ be the projection. One says that [the bottom has been changed](/read/dev.mod.glue.sum.where-did-they-go) along $q$. So we ask:
 
 *Which extensions of $C$ by $B$ come from an extension of $C$ by $X$?*
 
@@ -59,9 +59,11 @@ It is tempting to begin with $Y$ and to push something under it. Begin with $E$ 
 Describe $C$ by generators and relations, $C=P/K$, where $P$ has a basis. Then $Y$ is described by [what the relations become](/read/dev.mod.glue.one-rule.sixfold-is-two), a linear map $u:K\to B$. An extension of $C$ by $X$ is described by a linear map $\hat u:K\to X$. If one divides by $A$, it becomes $q\hat u$.
 
 :::pause
-So when is there a tower? Take care: $q\hat u$ and $u$ need not be equal, they only have to give equivalent extensions.
+So when is there a tower? First suppose that $q\hat u=u$. Then take care: $q\hat u$ and $u$ need not be equal, they only have to give equivalent extensions.
 +++
-The difference $q\hat u-u$ has to be the restriction of some linear map $v:P\to B$. As $P$ has a basis, $v$ can be lifted to $\hat v:P\to X$. Take $\hat u-\hat v|_K$ in place of $\hat u$. This gives an equivalent extension by $X$, and now $q\hat u=u$. *So there is a tower exactly if $u:K\to B$ can be lifted to $X$.*
+If $q\hat u=u$, then $\hat u$ is a lift of $u$. Conversely each lift of $u$ gives a tower.
+
+Now let $q\hat u$ and $u$ only be equivalent. Then they differ by a map that comes from all of $P$, so $q\hat u-u=v|_K$ with $v:P\to B$. As $P$ has a basis, $v$ has a lift $\hat v:P\to X$. Replace $\hat u$ by $\hat u-\hat v|_K$. This gives an equivalent extension by $X$, and now $q$ sends it exactly to $u$. *So there is a tower exactly if $u:K\to B$ can be lifted to $X$.*
 :::
 
 This is a surprise. The question on three layers has become a question on one map, and [we know what stops a map from being lifted](/read/dev.mod.glue.six.spiral-staircase). It is an extension, this time one of $K$ by $A$. It consists of the pairs of an element of $X$ and a relation $k$ that lie over the same element of $B$.
@@ -71,7 +73,7 @@ This is a surprise. The question on three layers has become a question on one ma
 :::pause
 Work over the ring $\mathbb Z/4$, with $C=\mathbb Z/2$ and $X=Y=\mathbb Z/4$. What are $P$, $K$ and $u$? Why can $u$ not be lifted?
 +++
-$P=\mathbb Z/4$, and $K=\{0,2\}$. The map $u$ sends $2$ to $1\in B=\mathbb Z/2$. Twice the relation $2$ is $0$. So a lift would have to send $2$ to an element of $X=\mathbb Z/4$ that is odd and whose double is $0$. There is none.
+$P=\mathbb Z/4$, and $K=\{0,2\}$. Lift $1\in C$ to $1\in Y$. Its double is $2\in Y$, the element of $B$ that is not $0$. So $u$ sends the relation $2$ to $1\in B=\mathbb Z/2$. Twice the relation $2$ is $0$. So a lift would have to send $2$ to an element of $X=\mathbb Z/4$ that is odd and whose double is $0$. There is none.
 :::
 
 And over $\mathbb Z$? There $K=2\mathbb Z$, and this has a basis. The relation $2$ obeys no further relation, so one may send it to any odd element of $X$. *It is a relation between the relations that forbids the tower.*
@@ -79,7 +81,7 @@ And over $\mathbb Z$? There $K=2\mathbb Z$, and this has a basis. The relation $
 :::atom mod.glue.towers | When can three layers be built?
 Let $A\subseteq X$ with $X/A=B$, let $Y$ be an extension of $C$ by $B$, and let $C=P/K$, where $P$ has a basis. Let $Y$ be described by $u:K\to B$.
 
-- A tower for $X$ and $Y$ exists exactly if $u$ can be lifted to a linear map $K\to X$. This is so exactly if a certain element of $\operatorname{Ext}(K,A)$ is $0$.
+- A tower for $X$ and $Y$ exists exactly if $u$ can be lifted to a linear map $K\to X$. This is so exactly if a certain element of $\operatorname{Ext}(K,A)$ is $0$, namely the class of the pairs of an element of $X$ and a relation over the same element of $B$.
 - If $K$ has a basis, there is always a tower. So over $\mathbb Z$, and over the polynomials in one variable over a field, every such tower with finitely generated $C$ can be built.
 :::
 
@@ -97,12 +99,16 @@ and $\operatorname{Ext}^1$ for the $\operatorname{Ext}$ that we had. To calculat
 
 $$\cdots\to P_2\to P_1\to P_0\to C\to0 ,$$
 
-is called a [*resolution*](/atom/mod.homological.resolution) of $C$. One can read off $\operatorname{Ext}^n(C,A)$ at the $n$th place. *A linear map $P_n\to A$ is counted if its composition with $P_{n+1}\to P_n$ is $0$. It counts as $0$ if it is the composition of $P_n\to P_{n-1}$ with some linear map $P_{n-1}\to A$.*
+is called a [*resolution*](/atom/mod.homological.resolution) of $C$. One can read off $\operatorname{Ext}^n(C,A)$ at the $n$th place. It is again a quotient:
+
+$$\begin{aligned}&\{\text{linear maps }P_n\to A\text{ that are }0\\ &\ \text{ on the image of }P_{n+1}\}\\ &\big/\,\{\text{those that come from }P_{n-1}\} .\end{aligned}$$
+
+To come from $P_{n-1}$ means to be the composition of $P_n\to P_{n-1}$ with a linear map $P_{n-1}\to A$. For $n=0$ there is no $P_{-1}$, and nothing is divided out. What remains are the linear maps $C\to A$, so $\operatorname{Ext}^0(C,A)=\operatorname{Hom}(C,A)$.
 
 :::pause
 Check that for $n=1$ this is $\operatorname{Ext}(C,A)$.
 +++
-The image of $P_1\to P_0$ is $K$, and $P_1$ modulo the image of $P_2$ is $K$ as well. So the maps $P_1\to A$ that become $0$ on $P_2$ are the maps $K\to A$. Those that come from $P_0$ are the restrictions of maps $P_0\to A$ to $K$. The quotient is $\operatorname{Ext}(C,A)$.
+The image of $P_1\to P_0$ is $K$, and $P_1$ modulo the image of $P_2$ is $K$ as well. So the maps $P_1\to A$ that become $0$ on $P_2$ are the maps $K\to A$. Those that come from $P_0$ are the restrictions of maps $P_0\to A$ to $K$. The quotient is $\operatorname{Ext}(C,A)$. If one leaves out $P_0$, the list is a resolution of $K$. So for $n=2$ the same argument gives $\operatorname{Ext}(K,A)$, as it should.
 :::
 
 That another resolution gives the same groups, up to isomorphism, is [a theorem on resolutions](/atom/mod.homological.lifting). Its proof is not told here.
@@ -115,9 +121,11 @@ $$\cdots\xrightarrow{2}\mathbb Z/4\xrightarrow{2}\mathbb Z/4\xrightarrow{2}\math
   Each step doubles. What is killed at one place, $\{0,2\}$, is what arrives from the place before.
 
 :::pause
-Calculate $\operatorname{Ext}^n(\mathbb Z/2,\mathbb Z/2)$ over $\mathbb Z/4$ for all $n\ge0$.
+Calculate $\operatorname{Ext}^n(\mathbb Z/2,A)$ over $\mathbb Z/4$ for $n\ge1$, first for $A=\mathbb Z/2$ and then for $A=\mathbb Z/4$.
 +++
-There are two linear maps $\mathbb Z/4\to\mathbb Z/2$, namely $0$ and the reduction. Composed with the doubling each becomes $0$. So every map is counted, and only the map $0$ counts as $0$. Each of the groups has two elements.
+There are two linear maps $\mathbb Z/4\to\mathbb Z/2$, namely $0$ and the reduction. Composed with the doubling each becomes $0$. So both are allowed, and only $0$ comes from the place before. Each of the groups has two elements.
+
+A linear map $\mathbb Z/4\to\mathbb Z/4$ is a multiplication by some $a$, and composed with the doubling it is the multiplication by $2a$. This is $0$ for $a=0$ and $a=2$. And exactly these two come from the place before. So all these groups are $0$. *Under the rule $\mathbb Z/2$ never sticks on top of $\mathbb Z/4$. This is once more why the building of the opening is missing.*
 :::
 
 :::pause no
@@ -126,7 +134,7 @@ There are two linear maps $\mathbb Z/4\to\mathbb Z/2$, namely $0$ and the reduct
 No. If there were a resolution that ends, with $P_n=0$ from some place on, then $\operatorname{Ext}^n(\mathbb Z/2,\mathbb Z/2)$ would be $0$ from there on. But it has two elements for every $n$, and it does not depend on the resolution. *A finite thing may need an endless description.*
 :::
 
-Over $\mathbb Z$ it always ends after one step, since the relations have a basis. There $\operatorname{Ext}^2=0$, and this is once more the reason why all towers can be built.
+Over $\mathbb Z$ it ends after one step if $C$ is finitely generated, since then the relations have a basis. There $\operatorname{Ext}^2=0$, and this is once more the reason why such towers can be built.
 
 ## One long sequence
 
@@ -135,10 +143,10 @@ The [sequence with six terms](/read/dev.mod.glue.six.spiral-staircase) began wit
 :::atom mod.homological.long | The long sequence
 Let $A$ be a submodule of $X$ and $B=X/A$. For every module $C$ over the same commutative ring there is an exact sequence
 $$\begin{aligned}\cdots&\to\operatorname{Ext}^1(C,X)\to\operatorname{Ext}^1(C,B)\\ &\xrightarrow{\ \delta\ }\operatorname{Ext}^2(C,A)\to\operatorname{Ext}^2(C,X)\\ &\to\operatorname{Ext}^2(C,B)\xrightarrow{\ \delta\ }\operatorname{Ext}^3(C,A)\to\cdots\end{aligned}$$
-It begins with $0\to\operatorname{Hom}(C,A)$.
+It begins with $0\to\operatorname{Hom}(C,A)\to\operatorname{Hom}(C,X)\to\operatorname{Hom}(C,B)\to\operatorname{Ext}^1(C,A)$.
 :::
 
-There the theorem on towers takes one line. *A tower is a preimage of $Y$ in $\operatorname{Ext}^1(C,X)$, and it exists exactly if $\delta(Y)=0$.*
+In this sequence the theorem on towers takes one line. *A tower is a preimage of $Y$ in $\operatorname{Ext}^1(C,X)$, and it exists exactly if $\delta(Y)=0$.*
 
 :::write long-step proof | One step of the long sequence
 Prove that the sequence is exact at $\operatorname{Ext}^2(C,A)$ and at $\operatorname{Ext}^2(C,X)$. Use $\operatorname{Ext}^2(C,A)=\operatorname{Ext}(K,A)$ and the sequence with six terms.
@@ -154,7 +162,7 @@ At $\operatorname{Ext}(K,X)=\operatorname{Ext}^2(C,X)$ this is already the claim
 A map $K\to B$ that extends to $P\to B$ can be lifted to $X$, because $P$ has a basis. So $\delta_K$ sends it to $0$. So $\delta_K$ gives a map on the quotient, $\delta:\operatorname{Ext}^1(C,B)\to\operatorname{Ext}^2(C,A)$, with the same image. This image is the kernel of $\operatorname{Ext}(K,A)\to\operatorname{Ext}(K,X)$. That is the claim at $\operatorname{Ext}^2(C,A)$.
 :::
 
-The next steps are the same, with the relations of $K$ in place of those of $C$. For [the tensor product](/read/dev.mod.glue.common.twenty-four) there is such a sequence too. It goes on to the left, with groups $\operatorname{Tor}_2,\operatorname{Tor}_3,\ldots$, and they too are symmetric.
+The next steps are the same, with the relations of $K$ in place of those of $C$. For [the tensor product](/read/dev.mod.glue.common.twenty-four) there is such a sequence too, and it goes on to the left.
 
 ::drills resolution
 
@@ -165,7 +173,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the lower two layers and the upper two are given, there need not be a building with all three.
 - It exists exactly if the map that describes the upper joint can be lifted from the relations of the top to the lower two layers.
-- What stands in the way are relations between relations. Over $\mathbb Z$ there are none, and so all such towers with a finitely generated top exist.
+- What stands in the way are relations between relations. If the top is a finitely generated module over $\mathbb Z$, there are none, and the tower exists.
 - $\operatorname{Ext}^2$ of $C$ is $\operatorname{Ext}$ of the relations of $C$. Over $\mathbb Z/4$ the relations of $\mathbb Z/2$ are $\mathbb Z/2$ again, and the list never ends.
 :::
 
@@ -188,7 +196,17 @@ For the third part, $E_2$ has four elements and is one of three subgroups.
 
 2. Exactly for $n\le k$. Over $\mathbb Z/2^k$ every element is killed by $2^k$. So $n\le k$ by the first part. And $\mathbb Z/2^n$ is a module over $\mathbb Z/2^k$ for $n\le k$, with the layers from the multiples of $2^{n-i}$.
 
-3. The subgroups with four elements are $\langle(1,0)\rangle$, $\langle(1,1)\rangle$ and the group $V$ of all elements whose double is $0$. In each of the first two the only subgroup with two elements is $\langle(2,0)\rangle$. Then the lower joint sticks, and $E/\langle(2,0)\rangle\cong\mathbb Z/2\oplus\mathbb Z/2$, so the upper joint does not. For $E_2=V$ the lower joint does not stick. For $E_1=\langle(2,0)\rangle$ the upper one does not stick either. For $E_1=\langle(0,1)\rangle$ or $\langle(2,1)\rangle$ the quotient is generated by the class of $(1,0)$, whose double $(2,0)$ is not in $E_1$. So it is $\mathbb Z/4$, and the upper joint sticks. *Never do both stick*, as the first part says.
+3. The subgroups with four elements are $\langle(1,0)\rangle$, $\langle(1,1)\rangle$ and the group $V$ of all elements whose double is $0$. In the first two $(2,0)$ is the only element of order $2$. So there are five chains.
+
+| $E_2$ | $E_1$ | lower joint | upper joint |
+|---|---|---|---|
+| $\langle(1,0)\rangle$ | $\langle(2,0)\rangle$ | sticks | loose |
+| $\langle(1,1)\rangle$ | $\langle(2,0)\rangle$ | sticks | loose |
+| $V$ | $\langle(2,0)\rangle$ | loose | loose |
+| $V$ | $\langle(0,1)\rangle$ | loose | sticks |
+| $V$ | $\langle(2,1)\rangle$ | loose | sticks |
+
+The lower joint sticks if $E_2$ is cyclic. For the upper one look at $E/E_1$. Modulo $(2,0)$ every double is $0$. Modulo $(0,1)$ or $(2,1)$ the double of $(1,0)$ is not $0$, so there the quotient is $\mathbb Z/4$. *Never do both stick*, as the first part says.
 :::
 
 :::write squarefree proof | Rules that never stand in the way
@@ -197,11 +215,15 @@ Over the ring $\mathbb Z/4$ a tower may be missing. For which $m\ge2$ does this 
 1. Let $m$ be a product of different primes. Show that every extension of $\mathbb Z/m$-modules splits. So all towers exist.
 2. Let $m$ be divisible by the square of a prime $p$. Find three layers and two joints for which there is no tower.
 +++ hint
-For the first part one may multiply by $p$ and by $\frac mp$. Which of these numbers have no common factor?
+For the first part take the numbers $\frac mp$, one for each prime $p\mid m$. What is their greatest common divisor? Use it to write each element as a sum of elements that are killed by one prime each.
 +++ hint
-For the second part look for a module over $\mathbb Z/m$ with the longest possible chain in which each element outside of the layer below is sent into the next layer by $p$.
+For the second part begin with $m=p^2$ and repeat the example $X=Y=\mathbb Z/4$ with $p$ in place of $2$.
 +++
-1. Let $E$ be an extension of $C$ by $A$. For each prime $p\mid m$ the numbers $p$ and $\frac mp$ are coprime. The greatest common divisor of all the numbers $\frac mp$ is $1$. So $1=\sum_pc_p\frac mp$ with whole numbers $c_p$, and it is enough to show that $\frac mp$ times the class of $E$ is $0$ for each $p$. Multiply by $\frac mp$ on top. What comes out splits if the map $c\mapsto\frac mpc$ from $C$ to $C$ can be lifted to $E$. In $E$ the submodule $\frac mpE$ is killed by $p$. So it is a vector space over $\mathbb Z/p$, and it is mapped onto $\frac mpC$. Between vector spaces there is a section $\frac mpC\to\frac mpE$, and it is linear over $\mathbb Z/m$. Its composition with $C\to\frac mpC$, $c\mapsto\frac mpc$, is the lift.
+1. The numbers $\frac mp$ have no common prime factor, for $p$ does not divide $\frac mp$. So $1=\sum_pc_p\frac mp$ with whole numbers $c_p$. Let $E$ be a module over $\mathbb Z/m$, and let $E_p$ consist of the elements that $p$ kills. Each $e\in E$ is the sum of the $c_p\frac mpe$, and this summand lies in $E_p$, since $me=0$.
+
+   There is only one way to write $e$ as a sum of elements $e_p\in E_p$. For let $\sum_pe_p=0$. Multiply by $\frac mq$. This kills all $e_p$ with $p\ne q$, so $\frac mqe_q=0$. Also $qe_q=0$. As $q$ and $\frac mq$ are coprime, $e_q=0$.
+
+   Now let $A$ be a submodule of $E$. If $a\in A$, its parts $c_p\frac mpa$ lie in $A$ too, so they lie in $A_p=A\cap E_p$. Each $E_p$ is a vector space over $\mathbb Z/p$, and so $A_p$ has a complement $D_p$ in it. The sum of all $D_p$ is a complement of $A$ in $E$. So the extension splits.
 
 2. Let $p^a$ be the highest power of $p$ that divides $m$, so $a\ge2$. Put $A=\mathbb Z/p$, $B=\mathbb Z/p^{a-1}$, $C=\mathbb Z/p$ with $X=\mathbb Z/p^a$, where $B=X/p^{a-1}X$, and with $Y=\mathbb Z/p^a$, where $B=pY$. Both are modules over $\mathbb Z/m$. Let $E$ be a tower and $e\in E$ over a generator of $C$. In $E/A\cong Y$ the element $pe$ generates $B$. So in $X$ the element $pe$ lies over a generator of $X/p^{a-1}X$ and, as $a\ge2$, it generates $X$. So $pe$ has the order $p^a$, and $e$ has the order $p^{a+1}$. But $me=0$, and $p^{a+1}$ does not divide $m$.
 :::

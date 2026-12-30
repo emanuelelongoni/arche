@@ -60,11 +60,13 @@ Here one must read exactly. If one looks at $H$ as an extension of a group with 
 
 ## Two kinds of information
 
-Now let $Q$ and $A$ be any abelian groups, and let $E$ be a group with $A$ in its centre and $E/A=Q$. This is called a *central extension*. We write $A$ and $Q$ additively, and choose an element $s(x)\in E$ over each $x\in Q$, with $s(0)=1$. Then the products have [errors](/read/dev.grp.sections.cocycle.square-roots):
+Now let $Q$ and $A$ be any abelian groups, and let $E$ be a group with $A$ in its centre and $E/A=Q$. This is called [a *central extension* of $Q$ by $A$][^by]. We write $A$ and $Q$ additively, and choose an element $s(x)\in E$ over each $x\in Q$, with $s(0)=1$. Then the products have [errors](/read/dev.grp.sections.cocycle.square-roots):
 
 $$s(x)\,s(y)=f(x,y)\cdot s(x+y)$$
 
 with $f(x,y)\in A$.
+
+[^by]: Many authors say "extension of $A$ by $Q$" for groups. We keep the order of the modules: $A$ lies below, and $Q$ stands on top.
 
 The table $f$ knows everything on $E$. How does one see in it whether $E$ is commutative?
 
@@ -109,7 +111,7 @@ Check this. Then try $f=\frac12\beta$. When does it work?
 +++
 For bilinear $f$ both sides are $f(x,y)+f(x,z)+f(y,z)$.
 
-$\frac12\beta(x,y)-\frac12\beta(y,x)=\beta(x,y)$, since $\beta$ is alternating. So it works if one can divide by $2$ in $A$, for example if $A$ is finite with an odd number of elements. In $\mathbb Z/2$ one cannot, and $D$ and $H$ are just there.
+$\frac12\beta(x,y)-\frac12\beta(y,x)=\beta(x,y)$, since $\beta$ is alternating. So it works if each element of $A$ has exactly one half, for then $\frac12\beta$ is again bilinear. This is so, for example, if $A$ is finite with an odd number of elements. In $\mathbb Z/2$ one cannot, and $D$ and $H$ are just there.
 :::
 
 What can one do without dividing? Do not take half of every value. *Take all of one half of the values.*
@@ -145,7 +147,7 @@ Check the number for our eight extensions. Then count the central extensions of 
 +++
 There are four rules $2x=a$, $2y=b$ with $a,b\in\mathbb Z/2$, so $|\operatorname{Ext}(Q,A)|=4$. An alternating map is known from its value at the two generators, so there are $2$. And $4\cdot2=8$.
 
-For a cyclic $Q$ the only alternating map is $0$. So there are none. *If a group is cyclic modulo a part of its centre, it is commutative.* You may know this [from the count of small groups](/read/dev.grp.classification.order-statistics.counting-orders).
+For a cyclic $Q$ the only alternating map is $0$. So there are none. *If a group is cyclic modulo a part of its centre, it is commutative.* [For the whole centre](/atom/grp.cosets.quotient-by-centre-cyclic) this is a well-known exercise.
 :::
 
 ::drills count

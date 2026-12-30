@@ -23,7 +23,7 @@ Is $x$ one third? What is $3x$? Guess, and say how you would find out.
 
 Each element can be written as $n+kx$ with whole numbers $n$ and $k$. Two of these expressions mean the same if the rule makes them equal, and *only* then. So $n+kx=n'+k'x$ holds exactly if the difference is a multiple of $6x-2$.
 
-Because of the rule one can always bring $k$ into the range $0,1,\ldots,5$. After that nothing more can be done, since a multiple of $6x-2$ with $|k|<6$ is $0$. So *each element is written in exactly one way as $n+kx$ with $0\le k\le5$.*
+Because of the rule one can always bring $k$ into the range $0,1,\ldots,5$. After that nothing more can be done, since a multiple of $6x-2$ is $0$ or contains at least six $x$, with plus or minus. So *each element is written in exactly one way as $n+kx$ with $0\le k\le5$.*
 
 :::pause
 Let $t=3x-1$. Calculate $2t$. Is $t=0$?
@@ -32,7 +32,7 @@ $2t=6x-2=0$. But $t=-1+3x$ is one of our expressions with $0\le k\le5$, and it i
 :::
 
 :::recall guess
-So $x$ is not one third. We know $6x=2$ and would like to divide by $2$. But in a group one can only add, and from $2t=0$ one may not conclude $t=0$. *The element $t$ is exactly what the division would have thrown away.*
+So $x$ is not one third, and $3x$ is not $1$ but $1+t$. We know $6x=2$ and would like to divide by $2$. But in a group one can only add, and from $2t=0$ one may not conclude $t=0$. *The element $t$ is exactly what the division would have thrown away.*
 :::
 
 What does the new group look like? It contains the multiples of $x$, and it contains $t$. That is all, because $1=3x-t$. So $n+kx=(3n+k)x-nt$, and since $-t=t$, we may write each element as $jx$ or $jx+t$ with a whole number $j$. The group is $\mathbb Z\oplus\mathbb Z/2$, where [one writes $\oplus$ for the pairs][^oplus].
@@ -42,7 +42,7 @@ What does the new group look like? It contains the multiples of $x$, and it cont
 One can also [see the element $t$][^plane]. Draw $n+kx$ as the point $(n,k)$ of the plane. The rule says that the vector $(2,-6)$ counts as $0$. Halfway there is another point with whole coordinates, $(1,-3)$. Twice this point is $0$, but the point itself is not.
 
 [^plane]: ![plane]
-  Six rules. From $0$ a line leads to each point that is to count as $0$. The hollow dots on the way are elements that become $0$ if one multiplies them.
+  The element $n+kx$ stands $n$ steps to the right of $0$. Each step down takes away one $x$. Below stand $0-6x$, $1-6x$, up to $5-6x$. Each of the six rules $6x=a$ says that one of these points counts as $0$. The hollow dots on the way to it are elements that become $0$ if one multiplies them.
 
 ::live mod-glue/rules
 
@@ -50,14 +50,16 @@ One can also [see the element $t$][^plane]. Draw $n+kx$ as the point $(n,k)$ of 
 
 Now ask for $6x=8$ in place of $6x=2$. This is nothing new: if $6x=2$, then $6(x+1)=8$. One has only given the name $x$ to another element.
 
-To say this exactly, let $A$ be an abelian group and $m\ge1$. Let $E_a$ be the group that arises from $A$ by a new element $x$ with the only rule $mx=a$. It contains the old elements $A$. If one counts all old elements as $0$, only the multiples of $x$ are left, with $mx=0$. So this quotient is $\mathbb Z/m$, and $x$ stands over $1$. Thus we have a [short exact sequence](/read/dev.mod.sequences.short.lock-and-counter)
+To say this exactly, let $A$ be an abelian group and $m\ge1$. Let $E_a$ be the group that arises from $A$ by a new element $x$ with the only rule $mx=a$. It contains the old elements $A$, and no two of them become equal: a multiple of $mx-a$ in which no $x$ is left is $0$ times it, since $m\ne0$. If one counts all old elements as $0$, only the multiples of $x$ are left, with $mx=0$. So this quotient is $\mathbb Z/m$. We say that an element of $E_a$ *stands over* its image in the quotient. So $x$ stands over $1$, and the old elements stand over $0$. Thus we have a [short exact sequence](/read/dev.mod.sequences.short.lock-and-counter)
 
 $$0\to A\to E_a\to\mathbb Z/m\to0 .$$
 
-Such a sequence is called an *extension* of $\mathbb Z/m$ by $A$. The group $A$ lies below, and $\mathbb Z/m$ stands on top. *Two extensions are equivalent if there is an isomorphism between the groups in the middle that leaves each old element where it is and does not change what an element is over.*
+Such a sequence is called [an *extension* of $\mathbb Z/m$ by $A$][^by]. The group $A$ lies below, and $\mathbb Z/m$ stands on top. *Two extensions are called equivalent if there is an isomorphism between the groups in the middle that leaves each old element where it is and does not change what an element stands over.*
+
+[^by]: Some authors name the two groups the other way round and say "extension of $A$ by $\mathbb Z/m$". For groups that are not commutative this is common, and some pages here do so too. What lies below is always the subgroup.
 
 :::pause
-Let $6x=a$ in one group and $6y=b$ in another one, with whole numbers $a$ and $b$. An equivalence must send $x$ to an element over the same class as $y$. Which elements are these? When does this work?
+Let $6x=a$ in one group and $6y=b$ in another one, with whole numbers $a$ and $b$. An equivalence sends $x$ to an element that stands over $1$, as $y$ does. Which elements are these? When does this work?
 +++
 $x$ must go to $y+k$ with an old number $k$. The rule must remain true, so $a=6(y+k)=b+6k$. This is possible exactly if $6$ divides $a-b$. Then $x\mapsto y+k$ respects the rule, and $y\mapsto x-k$ leads back.
 :::
@@ -70,7 +72,7 @@ So there are six ways, one for each remainder of $a$ modulo $6$.
 No. Both groups are $\mathbb Z$, and in both the old numbers are the multiples of $6$. But $5-1$ is not a multiple of $6$, so there is no equivalence. The difference lies in what the elements are over. In the first group the element with the sixfold $1$ stands over $1$. In the second one it is $g=1-y$, and it stands over $-1$.
 :::
 
-This is why one does not count groups here. One counts groups *together with* the two maps. [For tables of errors](/read/dev.grp.extensions.group-from-cocycle.one-equation-is-enough) it is the same.
+*The group in the middle does not tell which way it was built.* So one does not count groups here, but groups together with the two maps.
 
 :::atom mod.glue.one-rule | One new element and one rule
 Let $A$ be an abelian group, $m\ge1$ and $a\in A$. Let $E_a$ arise from $A$ by a new element $x$ with the only rule $mx=a$.
@@ -85,9 +87,9 @@ Let $0\to A\to E\to\mathbb Z/m\to0$ be any extension of abelian groups. Find $a\
 +++ hint
 Take an element of $E$ over $1$. What is $m$ times this element?
 +++ hint
-Every element of $E$ can be written as an old element plus $ke$ with $0\le k<m$. In how many ways?
+Call this element $e$. Every element of $E$ can be written as an old element plus $ke$ with $0\le k<m$. In how many ways?
 +++
-Let $e\in E$ stand over $1$. Then $me$ stands over $m\cdot1=0$, so $me$ lies in $A$. Call it $a$. As $e$ satisfies the rule of $x$, there is a homomorphism $E_a\to E$ that leaves $A$ alone and sends $x$ to $e$. It does not change what an element is over.
+Let $e\in E$ stand over $1$. Then $me$ stands over $m\cdot1=0$, so $me$ lies in $A$. Call it $a$. Send $c+kx$ to $c+ke$. This is well defined, because $mx-a$, the only thing that counts as $0$ in $E_a$, goes to $me-a=0$. So we have a homomorphism $E_a\to E$ that leaves $A$ alone and sends $x$ to $e$. It does not change what an element is over.
 
 It is bijective. For let an element of $E$ stand over $k$ with $0\le k<m$. Then it differs from $ke$ by an old element. So it is $c+ke$ with exactly one $k$ and exactly one $c\in A$. In $E_a$ the elements are written as $c+kx$ in the same way.
 :::
@@ -95,9 +97,9 @@ It is bijective. For let an element of $E$ stand over $k$ with $0\le k<m$. Then 
 For the third part one needs the plane again. Let $a=ga'$ and $m=gm'$. Then $a'$ and $m'$ are coprime.
 
 :::pause
-The vector $w=(a',-m')$ counts as something that gives $0$ if one multiplies it by $g$. Find a second vector $w'$ such that $w$ and $w'$ form a basis of $\mathbb Z^2$. Do it first for $a=4$ and $m=6$.
+The vector $w=(a',-m')$ counts as something that gives $0$ if one multiplies it by $g$. Find a second vector $w'$ such that each whole vector is a combination of $w$ and $w'$ in exactly one way. For this the determinant of the two must be $1$ or $-1$. Begin with $a=4$ and $m=6$. In general use that there are whole numbers $r,s$ with $ra'+sm'=1$.
 +++
-For $a=4$, $m=6$ we have $w=(2,-3)$. With $w'=(-1,2)$ the determinant is $2\cdot2-(-3)(-1)=1$, so every whole vector is a combination of the two in exactly one way. In general choose whole numbers $r,s$ with $ra'+sm'=1$, and $w'=(s,r)$. The determinant is $a'r+m's=1$.
+For $a=4$, $m=6$ we have $w=(2,-3)$. With $w'=(-1,2)$ the determinant is $2\cdot2-(-3)(-1)=1$. In general take $w'=(s,r)$. The determinant is $a'r+m's=1$.
 
 In the basis $w,w'$ the rule says only that $gw=0$. So the group is $\mathbb Z/g\oplus\mathbb Z$.
 :::
@@ -117,15 +119,19 @@ This gives the list:
 
 ## Any module on top of any other
 
-What if there are more new elements, and more rules? And what if one may multiply by other things than whole numbers? The idea remains the same. We only have to say it once more.
+What if there are more new elements, and more rules? And what if one may multiply by other things than whole numbers? The idea remains the same. We tell the example once more, in words that fit every case.
 
-Let $R$ be a ring, and let $C$ be a module that is to stand on top of a module $A$. Describe $C$ by generators and relations. So take a module $P$ [with a basis](/read/dev.mod.free.basis.exactly-one-way), one basis element for each generator, and a surjective map $P\to C$. What it kills are the relations. They form a submodule $K$ of $P$.
+On top stands $C=\mathbb Z/6$. It has one generator, so we send $P=\mathbb Z$ onto it. What goes to $0$ are the *relations*, and here they are $K=6\mathbb Z$. Over the generator $1$ we have chosen $x$, so over $k$ we have $w(k)=kx$. In $C$ the relation $6$ is $0$. In $E$ it is $w(6)=6x=a$. *This need not be $0$, but it lies in $A$.*
 
-Now let $E$ be any extension of $C$ by $A$. Over each generator of $C$ choose an element of $E$, a *lift*. As $P$ has a basis, this gives a linear map $w:P\to E$. In $C$ the relations hold. In $E$ they need not hold any more. *But what has become of them lies over $0$, so it lies in $A$.* So one gets a linear map
+Now let $R$ be any ring, and let $C$ be a module that is to stand on top of a module $A$. Again [there are two rows][^rows].
 
+- *The upper row.* Take a module $P$ [with a basis](/read/dev.mod.free.basis.exactly-one-way), one basis element for each generator of $C$. It is mapped onto $C$. The relations are what goes to $0$. They form a submodule $K$ of $P$.
+- *The way down.* Let $E$ be any extension of $C$ by $A$. For each generator of $C$ choose an element of $E$ over it, a *lift*. As $P$ has a basis, this gives a linear map $w:P\to E$.
+- *What becomes of the relations.* A relation is $0$ in $C$. So $w$ sends it to an element over $0$, and this lies in $A$. So one gets a linear map
 $$u:K\to A .$$
 
-For $C=\mathbb Z/6$ there is one generator and one relation, $K=6\mathbb Z$, and $u$ sends $6$ to $a$. This was our rule.
+[^rows]: ![rows]
+  Above: the relations $K$, the free module $P$, and $C$. Below: an extension. The map $w$ chooses lifts, and $u$ tells what has become of the relations. For our rule $u$ sends $6$ to $a$.
 
 :::pause
 What happens to $u$ if one chooses other lifts?
@@ -139,6 +145,8 @@ $$\begin{aligned}\operatorname{Ext}(C,A)=\ &\{\text{linear maps }K\to A\}\\ &\bi
 The extension that belongs to $0$ is the one that [splits](/read/dev.mod.sequences.sections.two-small-clocks).
 :::
 
+The name $\operatorname{Ext}$ comes from *extension*. Linear maps can be added, so $\operatorname{Ext}(C,A)$ is a group. That $E$ splits means that $C$ stands in it a second time, as a submodule beside $A$, so that $E$ consists of the pairs.
+
 The proof uses only one property of $P$: every linear map from $P$ to $C$ can be lifted along a surjective map $E\to C$. Modules with this property are called *projective*, and the theorem holds for them too.
 
 :::write back proof | From the relations back to an extension
@@ -147,7 +155,7 @@ Let $u:K\to A$ be linear. In $A\oplus P$ let $U$ be the set of all $(u(k),-k)$ w
 1. Show that $E_u$ is an extension of $C$ by $A$, and that lifts can be chosen in it that give back $u$.
 2. Show that every extension $E$ with lifts that give $u$ is equivalent to $E_u$.
 +++ hint
-To divide by $U$ means to say: the relation $k$, written with the new elements, shall be $u(k)$.
+For one rule we took the pairs $c+kx$ and let $mx-a$ count as $0$. Here it is the same: each relation $k$, written with the new elements, shall be $u(k)$.
 +++ hint
 For the second part send $(a,p)$ to $a+w(p)$. Which pairs go to $0$?
 +++
@@ -178,17 +186,17 @@ Let $A$ be a finite abelian group. Show that there are as many ways to put $\mat
 The ways are the elements of $A/mA$. A homomorphism sends $1$ to an element $a$ with $ma=0$. So compare the image and the kernel of the map $a\mapsto ma$ from $A$ to itself. Each element of the image comes from as many elements as the kernel has. So $|A|=|mA|\cdot|\{a:ma=0\}|$, and $|A/mA|=|A|:|mA|$ is the size of the kernel.
 :::
 
-*One map from $A$ to itself, and its loss on the left is as large as its loss on the right.* The general case is the same.
+*For a map from a finite group to itself, what it kills is as large as what it misses.* The general case is the same.
 
 :::atom mod.glue.as-many | As many extensions as maps
 Let $C$ and $A$ be finite abelian groups. Then there are as many extensions of $C$ by $A$, up to equivalence, as homomorphisms $C\to A$.
 :::
 
-For let $C$ have $n$ generators. Then $P=\mathbb Z^n$, and $K$ [has a basis with $n$ elements as well][^rank]. So the linear maps from $P$ to $A$ and those from $K$ to $A$ are both given by $n$ elements of $A$. Restricting from $P$ to $K$ is a map between two groups with $|A|^n$ elements. It kills the maps that vanish on $K$, that is, the maps from $C$. What it does not reach is counted by $\operatorname{Ext}(C,A)$.
+For let $C$ have $n$ generators. Then $P=\mathbb Z^n$, and $K$ [has a basis with $n$ elements as well][^rank]. So the linear maps from $P$ to $A$ and those from $K$ to $A$ are both given by $n$ elements of $A$. Restricting from $P$ to $K$ is a map between two groups with $|A|^n$ elements. It kills the maps that vanish on $K$, that is, the maps from $C$. So its image has $|A|^n:|\operatorname{Hom}(C,A)|$ elements, where $\operatorname{Hom}(C,A)$ is the group of these maps. And $\operatorname{Ext}(C,A)$ is the target modulo the image. So it has $|\operatorname{Hom}(C,A)|$ elements.
 
 [^rank]: Every subgroup of $\mathbb Z^n$ [has a basis with at most $n$ elements](/atom/mod.pid.submodule-free). If $C$ has $c$ elements, $K$ contains $c\,\mathbb Z^n$, and this has $n$ independent elements. So the number is $n$.
 
-The same holds [over the polynomials](/read/dev.lin.annihilate.module.times-t) in one variable over a field, if one counts dimensions. There an extension is [a block matrix, and the rule is its corner](/read/dev.mod.glue.corner.find-the-shear). But $A$ must be finite, or of finite dimension. For $\mathbb Z/6$ on top of $\mathbb Z$ there are six ways, and the only homomorphism $\mathbb Z/6\to\mathbb Z$ is $0$.
+But $A$ must be finite. For $\mathbb Z/6$ on top of $\mathbb Z$ there are six ways, and the only homomorphism $\mathbb Z/6\to\mathbb Z$ is $0$. (There is a twin of this theorem in linear algebra, where one counts dimensions in place of elements. [There the rule is the corner of a block matrix](/read/dev.mod.glue.corner.find-the-shear).)
 
 ::drills count
 
@@ -240,7 +248,7 @@ The only danger is that old elements become equal.
 
 2. Do it one after the other. Or take $A\oplus\mathbb Z^r$ modulo the combinations of the $(a_i,-m_ie_i)$. If such a combination has the form $(c,0)$, all its coefficients are $0$, since all $m_i\ne0$. So $c=0$.
 
-3. Exactly if $a\in mA$, that is, if $E_a$ is equivalent to $E_0$. So exactly if the extension splits. For $a=mc$ the element $x-c$ has the $m$-fold $0$ and stands over $1$, and it gives the section.
+3. Exactly if $a\in mA$, that is, if $E_a$ is equivalent to $E_0$. So exactly if the extension splits. For $a=mc$ the element $x-c$ has the $m$-fold $0$ and stands over $1$. So its multiples are a copy of $\mathbb Z/m$ beside $A$.
 
 4. The rule $0\cdot x=a$ says $a=0$. If $a\ne0$, an old element is lost. In the first part we used $m\ne0$ when we concluded $k=0$ from $km=0$.
 :::

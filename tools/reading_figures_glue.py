@@ -33,7 +33,7 @@ with Fig("plane", 262) as f:
         f.text(at(a, 6)[0], at(a, 6)[1] + 22, str(a), size=14)
     f.dot(*at(0, 0), "a")
     f.text(at(0, 0)[0], 26, "0", size=16)
-    f.text(at(1, 3)[0] - 34, at(1, 3)[1] + 5, "1 − 3_x_", "end", 14)
+    f.arrow(43, 118, *at(1, 3), -6, "h", cut=(2, 7)); f.text(42, 121, "1 − 3_x_", "end", 14)
 
 # ---------------------------------------------------------------- heights are added
 folder("sum.where-did-they-go")
@@ -50,6 +50,17 @@ with Fig("steps", 188) as f:
 
 # ---------------------------------------------------------------- three buildings
 folder("six.spiral-staircase")
+with Fig("one", 262) as f:
+    at = lambda h, k: (128 + 74 * math.sin(math.pi * k / 2 + 0.35), 200 - 68 * h + 22 * math.cos(math.pi * k / 2 + 0.35))
+    for fl in range(3):
+        f.raw(f'<ellipse class="h" cx="128" cy="{200 - 68 * fl}" rx="74" ry="22"/>')
+        f.text(30, 205 - 68 * fl, str(fl), size=15)
+    f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (at(j / 4, j % 4) for j in range(9))), "l")
+    for j in range(9):
+        f.dot(*at(j / 4, j % 4), "a", 4.4)
+    for k, (dx, dy) in enumerate(((0, 20), (15, 5), (0, -11), (-15, 5))):
+        x, y = at(k / 4, k)
+        f.text(x + dx, y + dy, str(k), size=15)
 with Fig("stairs", 232) as f:
     for i, (a, name) in enumerate(((1, "_k_/4"), (2, "_k_/2"), (0, "0"))):
         cx = 45 + 84 * i
@@ -67,6 +78,18 @@ with Fig("stairs", 232) as f:
                     second = (a == 2 and k in (2, 3)) or a == 0 and k
                     f.dot(*at(h, k), "b" if second else "a", 4)
         f.text(cx, 220, name, size=15)
+
+# ---------------------------------------------------------------- relations above, an extension below
+folder("one-rule.sixfold-is-two")
+with Fig("rows", 146) as f:
+    for y, row in ((32, "KPC"), (116, "AEC")):
+        for x, n in zip((40, 128, 216), row):
+            f.text(x, y + 6, f"_{n}_", size=17)
+        for x in (52, 140):
+            f.arrow(x, y, x + 64, y, 0, "h", cut=(2, 2))
+    f.arrow(40, 46, 40, 100, 0, "l", cut=(2, 2)); f.arrow(128, 46, 128, 100, 0, "l", cut=(2, 2))
+    f.line(213, 48, 213, 98, "h"); f.line(219, 48, 219, 98, "h")
+    f.text(26, 78, "_u_", size=16); f.text(114, 78, "_w_", size=16)
 
 # ---------------------------------------------------------------- 0 to 48 on two clocks
 folder("common.twenty-four")

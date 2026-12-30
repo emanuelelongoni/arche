@@ -72,6 +72,8 @@ Let $p$ be a polynomial with $p(A)=0$. Let $AY=YB$. Show that $Y\,p(B)=0$. Concl
 From $AY=YB$ we get $A^2Y=AYB=YB^2$, and so on. So $p(A)Y=Y\,p(B)$, and the left side is $0$. Take for $p$ the product of the $t-\lambda$ over the eigenvalues of $A$, with multiplicities. [Then $p(A)=0$](/read/dev.lin.annihilate.own.four-zeros). The matrix $p(B)$ is the product of the $B-\lambda$. Each factor is invertible, because $\lambda$ is no eigenvalue of $B$. So $Y=0$. The kernel is $0$, and so each matrix is of the form $AY-YB$.
 :::
 
+The converse holds too. Let $\lambda$ be a common eigenvalue, perhaps in a larger field. Take a column $v\ne0$ with $Av=\lambda v$ and a row $w\ne0$ with $wB=\lambda w$. Then $Y=vw$ is not $0$, and $AY=\lambda vw=YB$. So the kernel is not $0$, and some corner stays. (A linear system over a field that has a solution $\ne0$ in a larger field has one in the field itself.)
+
 This is the theorem on [coprime parts](/read/dev.mod.glue.sum.where-did-they-go) once more, now with polynomials in the place of numbers.
 
 ## A test
@@ -139,7 +141,7 @@ No. We have counted, and for this the numbers must be finite. Let $C$ be the sum
 :::
 
 :::atom mod.exact.false-split | Too much to hope for
-*"If $0\to A\to E\to C\to0$ is exact and $E\cong A\oplus C$, then the sequence splits."* This is false for infinite sums of modules. For finitely generated modules over a commutative noetherian ring it is true, by a theorem of Miyata that we do not prove here.
+*"If $0\to A\to E\to C\to0$ is exact and $E\cong A\oplus C$, then the sequence splits."* This can fail for infinite sums of modules. For finitely generated modules over a commutative noetherian ring it is true, by a theorem of Miyata that we do not prove here.
 :::
 
 ::drills count
@@ -166,10 +168,10 @@ If the corner cannot be cleared, the two parts really are entangled. The smalles
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A block matrix with zeros below on the left is an extension of one operator by another. Shears change the corner by the matrices $AY-YB$.
-- If $A$ and $B$ have no common eigenvalue, even in a larger field, every corner can be cleared.
+- Every corner can be cleared exactly if $A$ and $B$ have no common eigenvalue, even in a larger field.
 - To show that a corner cannot be cleared, find $Z$ with $ZA=BZ$ and $\operatorname{tr}(ZX)\ne0$.
 - If the matrix is similar to the one with the empty corner in any way at all, then a shear does it. One does not find it in the given change of basis. One counts.
-- The count needs that something is finite. For infinite sums the claim is false.
+- The count needs that something is finite. For infinite sums the claim can fail.
 :::
 
 ## Problems

@@ -139,6 +139,26 @@ Exit 0 means no discrepancies in scope, 1 means evidence needs inspection and 2 
 coverage. A command failure without JSON is not a report. Follow the acceptance procedure below for
 the actual review. Preserve closed turns and record any follow-up on the certificate PR.
 
+## Monitoring between handoffs
+
+For read-only progress reporting run `python3 tools/board_snapshot.py` from the controller.
+It writes a private local copy of issue comments to `build/monitor/boards.json`. Read each
+issue’s items by comment ID. The first read covers all configured boards and the ledger.
+Later reads overlap by five minutes, refresh edits and reconcile counts. A changed count the
+delta cannot explain triggers a full issue read. Every six hours the tool rereads the issue.
+Use `--full` after a gap, suspected discrepancy or corrupted local snapshot. Keep one collector
+per checkout. Use the live dispatcher for claims and turn changes.
+
+For verification handoffs add `--evidence` to the usual `python3 tools/check.py` command.
+Share the resulting local JSON from `build/checks/` with the reviewer. It includes the command,
+commit, tree, base, fork, dirty state before and after, Python package versions and timed outcomes.
+Skipped parts have no step entries. A dirty checkout or changed inputs require a fresh run.
+This record explains the run and never suppresses a check or substitutes for the PR record.
+
+When reproducing the website catalogue, use the matching `web/`, `library/`, `design/` and
+`docs/proposals/levels/` from the same commit. The latter supplies the plan read by
+`web/lib/plan.ts`. Run web commands inside `web/` and retain the tree ID with the result.
+
 ## How a finished batch is accepted
 
 Astra merges nothing. A session here (Opus 5.6) takes the certificates that wait on the board, several in one pull request into `claude/inquiry-uniform-fibres`:

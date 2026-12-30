@@ -101,7 +101,7 @@ export const worldWords = (p, u) => {
 
 /* seven lines on the second sheet */
 export const sheet = [11, 7];
-export const lineStarts = [[[-10, 6], [10, -4]], [[-10, 2], [10, 3]], [[-11, -5], [9, 6]], [[-4, 7], [-1, -7]], [[-8, -6], [8, 0]], [[2, 7], [6, -7]], [[-11, 4], [7, -7]]];
+export const lineStarts = [[[10, -2], [-9.5, 4]], [[1, 4], [-7, -5]], [[-8.5, 0.5], [5.5, 1.5]], [[-7.5, -6.5], [-1.5, 6]], [[8, -4.5], [-2.5, 6]], [[-6.5, 0.5], [7.5, -1]], [[-8, -4], [8, 3]]];
 export const sixRows = [[[-3, 7], [5, -1]], [[-11, -5], [7, -5]], [[-11, -6], [11, 5]], [[1, -7], [1, 6]], [[-7, 5], [5, -2.5]], [[0.5, -6.5], [5, 7]], [[-6.5, -3], [6, 7]]];
 const coef = ([[a, b], [c, d]]) => [d - b, a - c, (d - b) * a + (a - c) * b];
 export const cross = (g, h) => {
@@ -148,6 +148,29 @@ export const lineWords = (n, xs) => {
   const say = k.map((j) => `${t[j]} of ${word(j)} lines`).join(", "), far = xs.some((x) => Math.abs(x.at[0]) > sheet[0] + 0.7 || Math.abs(x.at[1]) > sheet[1] + 0.7);
   return `**Crossings: ${say}.** The lines cut the sheet into ${pieceCount(n, xs)} pieces.${t[2] === 3 ? " There are only three crossings of two lines." : ""}${far ? " Some crossings lie outside the picture." : ""}`;
 };
+
+/** Which shore of each line a point is on: 1, −1, or 0 on the line. */
+export const shores = (ls, [x, y]) => ls.map(coef).map(([a, b, c]) => { const z = a * x + b * y - c; return Math.abs(z) < 1e-7 ? 0 : Math.sign(z); });
+/** The endless pieces, one of each opposite pair, each as its list of shores. */
+export const endless = (ls) => {
+  const turn = ls.map(([[a, b], [c, d]]) => (Math.atan2(d - b, c - a) + 2 * Math.PI) % Math.PI).sort((x, y) => x - y);
+  return turn.map((t, i) => {
+    const m = i + 1 < turn.length ? (t + turn[i + 1]) / 2 : (t + turn[0] + Math.PI) / 2;
+    return shores(ls, [1e7 * Math.cos(m), 1e7 * Math.sin(m)]);
+  });
+};
+/** The part of the rectangle from (−w, −h) to (w, h) that is on these shores. */
+export const cell = (ls, sh, w, h) => ls.map(coef).reduce((poly, [a, b, c], i) => {
+  const f = ([x, y]) => sh[i] * (a * x + b * y - c);
+  return poly.flatMap((p, k) => {
+    const q = poly[(k + 1) % poly.length], u = f(p), v = f(q), out = u >= 0 ? [p] : [];
+    if (u * v < 0) out.push([p[0] + (u / (u - v)) * (q[0] - p[0]), p[1] + (u / (u - v)) * (q[1] - p[1])]);
+    return out;
+  });
+}, [[-w, -h], [w, -h], [w, h], [-w, h]]);
+/** The corners of the piece with these shores. */
+export const corners = (ls, xs, sh) => xs.filter((x) => shores(ls, x.at).every((s, i) => s === 0 || s === sh[i])).length;
+export const fieldWords = (a, b) => `The two blue pieces lie opposite each other and are one field. One has ${many(a, "corner")}, the other ${many(b, "corner")}, together ${word(a + b)}.`;
 
 /* two colours */
 export const circle = { 7: [0, 1, 3], 13: [0, 1, 3, 9] };
@@ -200,8 +223,9 @@ export const bentWords = (xs, bent) => {
   const m = miss(xs, bent);
   if (!m) return "Two of the lines that should cross are parallel now. Pull a coin.";
   const far = pappus(xs, bent).last.some(([x, y]) => Math.abs(x) > 11 || Math.abs(y) > 9) ? " One of the three crossings lies outside the picture." : "";
-  if (Math.abs(m.gap) < 1e-9) return `${bent ? "Broken lines, and here the ninth row is there. The lines that matter are not broken, or not enough." : "**Straight lines: L, M and N are in a row.**"}${far}`;
-  return `**Broken lines: M misses the line through L and N** by ${Math.abs(m.gap).toFixed(2)} of a step.${far}`;
+  if (Math.abs(m.gap) < 1e-9) return `${bent ? "Broken lines, and here the ninth row is there. Not enough of the lines are broken between the coins." : "**Straight lines: L, M and N are in a row.**"}${far}`;
+  const g = Math.abs(m.gap);
+  return `**Broken lines: M misses the line through L and N** by ${g < 0.01 ? "less than 0.01" : g.toFixed(2)} of a step.${far}`;
 };
 
 /* a line of their own */

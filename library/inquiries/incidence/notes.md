@@ -11,7 +11,8 @@ Looked up on 29 and 30 December 2026. "Search" means that only the summary of a 
 | Jackson 1821, Sylvester 1868; at least $n/2$ lines with two points for large $n$; the exceptions with 7 and 13 points; the statement that no others are known | B. Green, T. Tao, [On sets defining few ordinary lines](https://arxiv.org/abs/1208.4714), introduction. They write "It is possible that Theorem 1.2 remains true for all n with the exception of these two examples". The paper was printed in 2013: search |
 | Melchior 1940; Sylvester 1893, the question asked again in 1943, Gallai 1944; that Melchior was noticed later | J. Lenchner, R. Sengupta, [In search of Melchior's ordinary points](https://arxiv.org/abs/2608.24656), introduction. The conjecture for all $n$ is called open there, in 2026 |
 | Moulton 1902 | [Moulton plane](https://en.wikipedia.org/wiki/Moulton_plane) |
-| Some point lies on $\frac n3 + 1$ lines, October 2026 | M. Kroeker, B. Lund, [Ordinary lines, point degrees, and matroid density](https://arxiv.org/abs/2610.21415), abstract: $n + 1 - \frac{2n}{d+1}$ in dimension $d$, also over the complex numbers |
+| Some point lies on at least $\frac n3 + 1$ lines, 2017 | Z. Han, [A note on weak Dirac conjecture](https://arxiv.org/abs/1701.06266), abstract |
+| The like in every dimension, October 2026 | M. Kroeker, B. Lund, [Ordinary lines, point degrees, and matroid density](https://arxiv.org/abs/2610.21415), abstract: $n + 1 - \frac{2n}{d+1}$ in dimension $d$, also over the complex numbers |
 | Families of bent lines, none with more than $\frac{4n}9$ crossings | B. Lund, G. Purdy, J. Smith, [A pseudoline counterexample to the strong Dirac conjecture](https://arxiv.org/abs/1202.3110), abstract |
 | Székely's way to the theorem of Szemerédi and Trotter | common knowledge; the proof is that of the atom |
 | Jamison; Brouwer and Schrijver; planes with about $\frac43q$ points | M. De Boeck, G. Van de Voorde, [A new lower bound for the size of an affine blocking set](https://arxiv.org/abs/1804.09511), introduction, which names De Beule, Héger, Szőnyi and Van de Voorde for the last |
@@ -35,16 +36,17 @@ Nothing in the main line. Used with a link to the library: that $n$ points have 
 | The crossing lemma; Szemerédi and Trotter | `comb.probabilistic.crossing`, `comb.probabilistic.incidences` |
 | Rich lines | `x.geo.incidence.rich-lines` with its solution |
 | The plane of Moulton | `geo.projective.moulton` |
+| Desargues, and that it gives numbers | `geo.plane.desargues`, `geo.coordinates.theorem` |
 | A polynomial that is zero at all corners of a cube but one | `comb.algebraic.cube-planes` (a relative of the theorem on hitting every line) |
 
 Everything else that the text states and proves is in `mathematics.yaml`, without a certificate.
 
 ## Neighbours
 
-The six readings of `incidence` prove the theorem on a line with two points by a smallest distance, the crossing lemma, the bounds for lines, circles and joints, and the sums and products. None of them has the inequality of Melchior, two colours, bent lines, equations of drawings, the theorem of Beck or points that hit every line. "A game with 81 cards" in `polynomial-choices` uses that values decide a polynomial, for another end. The treatise `horizon` calculates with arrows for conics.
+The six readings of `incidence` prove the theorem on a line with two points by a smallest distance, the crossing lemma, the bounds for lines, circles and joints, and the sums and products. None of them has the inequality of Melchior, two colours, bent lines, equations of drawings, the theorem of Beck or points that hit every line. "A game with 81 cards" in `polynomial-choices` uses that values decide a polynomial, for another end. The reading `dev.geo.projective.moulton.half-of-glass` has the plane of Moulton, that two points have one line there, and Pappus and Desargues as laws of numbers. Here the plane is the example of bent lines that keep all theorems about shores, and the page links to the reading. The treatise `horizon` calculates with arrows for conics.
 
 ## Checked, and not
 
 `check.mjs` tests by numbers: the greatest number of rows that the rule allows for 7, 8 and 9 names, by a complete search; drawings with 6, 7 and 10 rows; the eight coins modulo all primes up to 19, with exactly these eight rows; the arrows of Pappus; the number of pieces of two arrangements; Melchior's inequality and the theorem on two colours for some thousand random sets of points, and that the second sheet has the same numbers; all paintings of the planes with 7 and 13 points; one broken line through each two points, that straight lines close the figure of Pappus, that the broken ones in the picture do not, and that each two of the nine cross once; the lines of the planes modulo 2, 3, 5 and 7; that eight points never hit all 30 lines and nine can.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece at both widths. No Lean, and no review by Astra yet.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece at both widths. The pattern of eight rows of eight coins is said to be impossible on paper only. The independent reader found by a computer search that bent lines cannot have it either; the text does not say so, because the search has not been repeated. No Lean, and no review by Astra yet.

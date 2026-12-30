@@ -85,7 +85,7 @@ Here is what the rule allows, and beside it the most that anybody has laid on a 
 $$\begin{array}{r|ccc}\text{coins}&7&8&9\\\hline\text{rows allowed by the rule}&7&8&12\\\text{rows on a table}&6&7&10\end{array}$$
 Ten rows of nine coins are an old puzzle, and the piece at the top has room for it. In 1821 a book of amusements by John Jackson had a whole section of puzzles of this kind, and in 1868 James Joseph Sylvester asked for the greatest number of rows of three.
 
-So the table knows something that the rule does not say. It forbids the seventh row, the eighth and the eleventh. What does it know, and how does it know it?
+Nobody has laid the seventh row, the eighth or the eleventh. If they are impossible, the table knows something that the rule does not say. What does it know, and how does it know it?
 
 :::answer 0
 The rule that two points have only one line allows more than one can draw. **What does the paper know besides this rule?**
@@ -109,7 +109,7 @@ Take the coins $A$, $B$, $C$, $P$, $D$, $E$, $F$ with their six rows, wherever t
 +++ A hint
 $D$ lies in the plane of $B$ and $C$, and also in the plane of $A$ and $P$.
 +++ Another hint
-$D = (0,1,1)$. Now look at $E + F - D$.
+With these lengths $D = (0,1,1)$. Find $E$ and $F$ in the same way, and look for a combination of the three that is simple.
 +++ Ours
 No coordinate of $P$ is $0$, because $P$ lies on no side of the triangle. So we can choose the lengths of the three arrows such that $P = A + B + C = (1,1,1)$.
 
@@ -133,7 +133,7 @@ Seven rows use all $21$ pairs. So each coin is together with each other one, and
 Three rows are left. The pair $B$, $C$ is in none of the four rows so far. Its third coin cannot be $P$, $E$ or $F$, because these are already together with $B$ or $C$. It cannot be $A$ either. For then the pairs of $E$ and $F$ with $A$ would be missing: $A$ would be with $P$, $D$, $B$, $C$, and its last row would have to be $AEF$, but $E$ and $F$ are together already. So the row is $BCD$. In the same way we get $CAE$ and $ABF$.
 :::
 
-So a table never has seven rows of seven coins. In a world where $1+1=0$ it does. There one calculates only with $0$ and $1$, and the points are the seven triples of $0$ and $1$ other than $(0,0,0)$. Three of them are in a row if their sum is $(0,0,0)$.
+So a table never has seven rows of seven coins. In a world where $1+1=0$ it does. There one calculates only with $0$ and $1$, and the points are the seven triples of $0$ and $1$ other than $(0,0,0)$. Three of them are in a row if their sum is $(0,0,0)$. This is the *Fano plane*, the smallest projective plane.
 
 ## A drawing is an equation
 
@@ -142,7 +142,7 @@ The same way of calculating settles the eight coins.
 :::try eighth
 Eight coins shall have the eight rows
 $$\begin{array}{c}A12,\ A34,\ A56,\ B23,\\B45,\ B61,\ 135,\ 246.\end{array}$$
-Take $1 = (1,0,0)$, $3 = (0,1,0)$ and $A = (0,0,1)$. Show that one can choose $5 = (1,1,0)$, $2 = (1,0,1)$, $4 = (0,1,t)$, $6 = (1,1,u)$ for some numbers $t$ and $u$. What do the last three rows say?
+Take $1 = (1,0,0)$, $3 = (0,1,0)$ and $A = (0,0,1)$. Show that one can choose $5 = (1,1,0)$, $2 = (1,0,1)$, $4 = (0,1,t)$, $6 = (1,1,u)$ for some numbers $t$ and $u$. What do the other four rows say?
 +++ A hint
 The row $246$ says something about $t$ and $u$.
 +++ Another hint
@@ -158,7 +158,7 @@ The coin $5$ lies with $1$ and $3$ and is neither of them. So it is $(a,b,0)$ wi
 $$u^2 - u + 1 = 0.$$
 :::
 
-For a number $u$ of the number line, $u^2 - u + 1 = (u - \tfrac12)^2 + \tfrac34$ is always greater than $0$. So the eight rows cannot be laid on paper. And here, too, the eight rows of the rule are the only pattern, up to the names.
+For a number $u$ of the number line, $u^2 - u + 1 = (u - \tfrac12)^2 + \tfrac34$ is always greater than $0$. So the eight rows cannot be laid on paper. (The pattern is named after Möbius and Kantor.) And here, too, the eight rows of the rule are the only pattern, up to the names.
 
 :::try eightnames
 Show this: if eight names have eight rows, they can be renamed so that the rows are those above.
@@ -183,10 +183,14 @@ Suppose there were eleven. How many places for coins do these rows have?
 +++ Another hint
 If all nine coins were in four rows or more, there would be at least $36$ places. Take away a coin that is in few rows.
 +++ Ours
-Suppose that nine coins make at least eleven rows. We keep eleven of them. They have $33$ places, and $9\cdot4 = 36$ is more. So some coin is in at most three of the rows. Take it away. The other eight coins still make at least eight rows of three, on lines which now contain exactly these three. That is impossible on paper. So there are at most ten rows, and ten can be laid.
+Suppose that nine coins make at least eleven rows. We keep eleven of them. They have $33$ places, and $9\cdot4 = 36$ is more. So some coin is in at most three of the rows. Take it away. The other eight coins still make at least eight rows of three, on lines which now contain exactly these three. That is impossible on paper. So there are at most ten rows.
+
+Ten can be laid. Put three coins in each of three columns, with these coordinates:
+$$\begin{array}{c}(0,1),\ (0,3),\ (0,5),\\(3,2),\ (3,3),\ (3,4),\\(6,1),\ (6,3),\ (6,5).\end{array}$$
+If one takes away a coin that lies in three of the rows, eight coins with seven rows are left.
 :::
 
-So the numbers $6$, $7$ and $10$ are right, and the paper knows them because it knows numbers. What a drawing demands is an equation. The seventh row asks for $1 + 1 = 0$, the eighth for $u^2 - u + 1 = 0$. The small worlds of remainders have other numbers.
+So the numbers $6$, $7$ and $10$ are right, and the paper knows them because it knows numbers. What a drawing demands is that some equations hold, and that no two coins fall together. The seventh row asks for $1 + 1 = 0$, the eighth for $u^2 - u + 1 = 0$. The small worlds of remainders have other numbers.
 
 :::piece world
 :::
@@ -199,7 +203,7 @@ Modulo $7$ the number $u = 3$ does it, for $9 - 3 + 1 = 7$. So in the plane of r
 
 Sometimes the equation is true for all numbers. Then the last row lays itself.
 
-Take three coins $A$, $B$, $C$ on one line and three coins $A'$, $B'$, $C'$ on another. Cross over from one line to the other. Let $AB'$ and $A'B$ meet in $N$, let $AC'$ and $A'C$ meet in $M$, and $BC'$ and $B'C$ in $L$. Lay coins there. Nine coins, and eight rows by construction, if nothing falls together. Now look at $L$, $M$ and $N$.
+Take three coins $A$, $B$, $C$ on one line and three coins $A'$, $B'$, $C'$ on another. Cross over from one line to the other. Let $AB'$ and $A'B$ meet in $N$, let $AC'$ and $A'C$ meet in $M$, and $BC'$ and $B'C$ in $L$. Lay coins there. None of the six coins shall lie on both long lines. Then there are nine coins, and eight rows by construction, if nothing falls together. Now look at $L$, $M$ and $N$.
 
 :::try pappus
 Show that $L$, $M$ and $N$ lie on one line. You may take $A = (1,0,0)$, $B = (0,1,0)$, $A' = (0,0,1)$, $B' = (1,1,1)$, $C = (1,c,0)$ and $C' = (1,1,d)$.
@@ -217,7 +221,7 @@ $$L - M = \bigl(0,\ d - dc,\ d - cd\bigr) = d(1-c)\,N.$$
 So the three arrows lie in one plane.
 :::
 
-This was known to Pappus of Alexandria. Look at the last line of the calculation. The second coordinate has $dc$, the third has $cd$. The row exists because these are equal. In a world of numbers in which $cd$ and $dc$ can differ, the ninth row can fail, and the library has [the exact statement](A:geo.plane.pappus): the theorem holds in a plane exactly if its numbers can be multiplied in either order.
+This was known to Pappus of Alexandria. Look at the last line of the calculation. The second coordinate has $dc$, the third has $cd$. The row exists because these are equal. In a world of numbers in which $cd$ and $dc$ can differ, the ninth row can fail, and the library has [the exact statement](A:geo.plane.pappus), in the form in which the last three coins lie on the horizon, so that parallels take their place. The theorem holds in a plane exactly if its numbers can be multiplied in either order.
 
 One can also go the other way and lay an equation with coins. Let parallel lines be allowed. (They are lines that meet on the horizon, so this is only a row with one coin very far away.) Two lines cross in a coin $0$, and on each of them one coin is called $1$.
 
@@ -240,7 +244,7 @@ A parallel to the line from $1$ on the first line to $x$ on the second stretches
 In the same way every equation with whole numbers and the signs $+$ and $\cdot$ becomes a drawing. "There is a number with $x^2 + 1 = 0$" is a drawing that no paper has. So the question what can be drawn is as rich as the question which equations can be solved.
 
 :::answer 1
-A drawing with coins and rows is an equation, and each equation is a drawing. The paper has the real numbers. In them $1 + 1$ is not $0$, and $u^2 - u + 1$ is greater than $0$. **Must one then calculate anew for each drawing? For a hundred coins nobody could.**
+A drawing with coins and rows asks for equations, and each equation can be asked by a drawing. The paper has the real numbers. In them $1 + 1$ is not $0$, and $u^2 - u + 1$ is greater than $0$. **Must one then calculate anew for each drawing? For a hundred coins nobody could.**
 :::
 
 :::found
@@ -252,7 +256,7 @@ We calculate with arrows whose length does not matter. The seventh row of seven 
 
 For a coin $P$ inside the triangle we had a proof with other means. It used only that a line has two shores. It covered one case, but it needed no numbers. Can this be done for all cases and for any number of coins?
 
-It is hard to see shores as long as the coins are points and the lines run between them. So we exchange the two.
+It is hard to see shores as long as the coins are points and the lines run between them. So we exchange the two. This is called *duality*.
 
 ## Coins become lines
 
@@ -276,7 +280,7 @@ So from now on we have $n$ lines, each two of which cross, and they do not all g
 :::piece regions
 :::
 
-*Pull a line by one of its two handles.* The piece counts the crossings and the pieces into which the lines cut the sheet. It paints each piece with three corners. Where two crossings come close together, they join.
+*Pull a line by one of its two handles.* The piece counts the crossings and the pieces into which the lines cut the sheet. It paints the triangles. Where two crossings come close together, they join.
 
 :::try fewtwos
 Work with the seven lines in the piece. Make as few crossings of exactly two lines as you can.
@@ -285,7 +289,7 @@ One can do well by making many crossings with three lines.
 +++ Another hint
 Six rows of seven coins are a good model.
 +++ Ours
-With six triple crossings $21 - 6\cdot3 = 3$ pairs of lines are left, and they cross alone. The button *Six rows* shows it. Nobody finds fewer than three, and we shall see why.
+With six triple crossings $21 - 6\cdot3 = 3$ pairs of lines are left, and they cross alone. The button *One solution* shows it: four lines cross in six points, and three more lines join these points in pairs. Nobody finds fewer than three, and we shall see why.
 :::
 
 ## Counting pieces and corners
@@ -307,6 +311,8 @@ All $n$ lines together add $n$ for the ones. The rest is the number of all pairs
 :::
 
 Some of the pieces go on without end. Far away from all crossings each of the $n$ lines has two ends, and between neighbouring ends lies one endless piece. So there are $2n$ of them. Opposite each endless piece lies another, between the other ends of the same two lines.
+
+The button *An endless field* in the picture above shows such a pair.
 
 Now we glue: *an endless piece and the one opposite to it count as one field.* Each other piece is a field by itself. So the number of fields is
 $$f = 1 + n + \sum_k (k-1)t_k - n = 1 + \sum_k (k-1)\,t_k.$$
@@ -344,16 +350,16 @@ The crossings of three lines are not in it. Their factor is $0$.
 Let $n \ge 3$ lines in the plane be given, each two of which cross, and which do not all go through one point. Then $t_2 \ge 3 + t_4 + 2t_5 + 3t_6 + \cdots$. So there are at least three points at which exactly two of the lines cross.
 :::
 
-Back on the first sheet: *if $n$ coins do not all lie on one line, at least three lines contain exactly two of them.* Eberhard Melchior published the inequality in 1940. Sylvester had asked in 1893 whether there is always one such line, the question was asked again in 1943, and Tibor Gallai answered it in 1944. That Melchior's result contained the answer was noticed later.
+Back on the first sheet: *if $n$ coins do not all lie on one line, at least three lines contain exactly two of them.* Eberhard Melchior published the inequality in 1940. Sylvester had asked in 1893 whether there is always one such line, the question was asked again in 1943, and Tibor Gallai answered it in 1944. That Melchior's result contained the answer was noticed later. That there is at least one such line is now called the theorem of Sylvester and Gallai.
 
 :::try seventwo
-Conclude, without coordinates, that seven coins on paper make at most six rows. What do you get for $n$ coins?
+Conclude, without coordinates, that seven coins on paper make at most six rows. What do you get for $n \ge 4$ coins?
 +++ A hint
 There are $21$ pairs of coins. At least three of them are not in a row.
 +++ Ours
-If all coins are on one line, there is no row. Otherwise at least three pairs lie alone on their line. The rows use three pairs each. So $3t_3 \le 21 - 3 = 18$ and $t_3 \le 6$.
+If all seven coins are on one line, there is no row. Otherwise at least three pairs lie alone on their line. The rows use three pairs each. So $3t_3 \le 21 - 3 = 18$ and $t_3 \le 6$.
 
-For $n$ coins in the same way
+For $n \ge 4$ coins in the same way
 $$t_3 \le \frac13\Bigl(\frac{n(n-1)}2 - 3\Bigr).$$
 For nine coins this is $11$, and we know from the calculation that $10$ is right. So the count does not see everything that the numbers see.
 :::
@@ -362,7 +368,7 @@ For nine coins this is $11$, and we know from the calculation that $10$ is right
 Another proof finds one line with exactly two coins by looking for a smallest distance. It is shorter, and it says less. The page also shows how many lines $n$ points have at least.
 :::
 
-We calculated nothing but numbers of pieces. The small plane with its seven points and seven lines satisfies the rule, and $t_3 = 7$, all others $0$. The inequality is false there. Where does the proof break? A line of three points has no shores. There are no pieces, no neighbouring ends, no angles. *That* is what the paper has.
+The small plane with its seven points and seven lines satisfies the rule, and $t_3 = 7$, all others $0$. The inequality is false there. Where does the proof break? A line of three points has no shores. There are no pieces, no neighbouring ends, no angles. *That* is what the paper has.
 
 How far can one go with more coins? Ben Green and Terence Tao proved in a paper of 2013 that for large $n$ there are always at least $\frac n2$ lines with exactly two of the coins. For seven coins there can be three, as we saw, and for thirteen coins there can be six. No other exceptions are known.
 
@@ -402,8 +408,6 @@ How many red points are needed at least, if each line shall have one? Each point
 Six red and seven blue points are enough. Begin with a line, and exchange one of its points for others.
 +++ Ours
 For instance paint $0, 1, 2, 3, 8, 10$ red and the others blue. One goes through the thirteen lines and finds both colours on each.
-
-At least six of each colour are needed, though it takes more work to show this. So one must hit very evenly.
 :::
 
 So the rule alone does not decide the game. On paper something does.
@@ -444,7 +448,7 @@ It is the same number, counted at the same corners. So $4\sum t_k \le 4\sum t_k 
 Let finitely many points in the plane be painted red or blue, and let them not all lie on one line. Then there is a line that contains at least two of the points, and only points of one colour.
 :::
 
-The proof has used the same few facts as the one before: how many fields there are, that each has three corners, and that a line goes on behind a crossing. With one more colour the game changes. Three coins that are not on a line can be red, blue and green, and no line is of one colour. And with two colours one line of one colour can be all that there is, as with two red coins and a blue one.
+Two colours matter. Three coins that are not on a line can be red, blue and green, and no line is of one colour.
 
 Whoever paints a thousand coins on a wall can be sure that somewhere a line is of one colour, and nobody has said where.
 
@@ -455,7 +459,7 @@ On paper one cannot paint coins with two colours so that each line has both. In 
 # Bent lines
 @ Did the lines have to be straight?
 
-Go back to the proofs with fields and colours and read them like a suspicious lawyer. The word *straight* does not have to occur in them. Where was it used?
+Go back to the proofs with fields and colours and read them like a suspicious lawyer. Where was it used?
 
 :::try lawyer
 Make a list of all facts about lines on a sheet that the proofs of the inequality of Melchior and of the theorem of Motzkin and Rabin use on the second sheet. Do not take more than is needed.
@@ -478,11 +482,11 @@ So let a *family of bent lines* be finitely many curves on the sheet with these 
 Let $n \ge 3$ bent lines be given, each two of which cross exactly once, and which do not all go through one point. Then $t_2 \ge 3 + t_4 + 2t_5 + \cdots$. And if the lines are painted with two colours, there is a crossing through which only lines of one colour go.
 :::
 
-One could think that bent lines are only straight lines, badly drawn, and that with some patience each such picture can be pulled straight. Then nothing new would have been said.
+One could think that bent lines are only straight lines, badly drawn, and that each such picture can be pulled straight. Then nothing new would have been said.
 
 ## Light in water
 
-In 1902 the astronomer Forest Ray Moulton described a plane with bent lines. Take the sheet with its two axes. Vertical lines stay as they are, and so do lines that run level or uphill, from left to right. A line that runs downhill is broken where it crosses the vertical axis. On the right of it, it is twice as steep as on the left.
+Is there a plane with bent lines in which every two points still have one line? In 1902 the astronomer Forest Ray Moulton described a plane with bent lines. Take the sheet with its two axes. Vertical lines stay as they are, and so do lines that run level or uphill, from left to right. A line that runs downhill is broken where it crosses the vertical axis. On the right of it, it is twice as steep as on the left.
 
 :::try moulton
 Show that through each two points there goes exactly one line of this kind.
@@ -491,7 +495,7 @@ If both points are on the same side of the axis, only one side matters.
 +++ Another hint
 Let one point be on the left at $(x_1,y_1)$ and one on the right at $(x_2,y_2)$, with $y_2 < y_1$. How far does a line with the slope $m$ on the left go down between them?
 +++ Ours
-Points one above the other have only the vertical line. Two points on the same side of the axis, or on it, have one straight line there, and it determines how it goes on. Now let $x_1 < 0 < x_2$. If $y_2 \ge y_1$, the straight line through them does not go downhill, so it is allowed. A broken line does not go through both, because it goes down. If $y_2 < y_1$, no line that is level or runs uphill goes through both. A broken line with the slope $m < 0$ on the left goes from the first point to the axis and then to the second, and changes its height by
+Two points one above the other have only the vertical line. Two points on the same side of the axis, or on it, have one straight line there, and it says how to go on. Now let $x_1 < 0 < x_2$. If $y_2 \ge y_1$, only an unbroken line will do, and there is one. If $y_2 < y_1$, the line runs downhill. With the slope $m < 0$ on the left its height changes between the points by
 $$m(0 - x_1) + 2m(x_2 - 0) = m(2x_2 - x_1).$$
 As $2x_2 - x_1 > 0$, there is exactly one $m$ for which this is $y_2 - y_1$, and it is negative.
 :::
@@ -503,7 +507,7 @@ So the rule holds. Now lay the coins of Pappus with these lines.
 
 *Pull the six coins on the two long lines*, and change between straight and broken lines. The three other coins are always laid on the crossings. The line through two of them is drawn, and the piece says how far the third is away from it.
 
-With straight lines the three coins are in a row, wherever you pull. With broken lines they are not, as soon as some of the lines run downhill across the axis. Eight rows are there, and the ninth is missing.
+With straight lines the three coins are in a row, wherever you pull. With broken lines they need not be. In the picture as it opens, eight rows are there, and the ninth is missing. If all nine coins lie on one side of the axis, the ninth row is there again, for on one side the lines are straight.
 
 :::try unbendable
 In the piece, take the nine bent lines, namely the two long lines, the six that cross over, and the line through two of the last three coins. Eight times three of them meet in a point, and the ninth time two of them meet and the third passes close by. Show that no nine straight lines meet in this way.
@@ -513,11 +517,15 @@ Which theorem tells you what straight lines do?
 Suppose that there were nine straight lines which meet in threes in the same eight points. Two of them carry the coins $A$, $B$, $C$ and $A'$, $B'$, $C'$. The six others are the lines that cross over, and three crossings of pairs of them are $L$, $M$ and $N$. The ninth line goes through two of these. By the theorem of Pappus it goes through the third one as well. So the ninth time, too, three lines meet in a point. This is not the pattern that we have.
 :::
 
+:::read R:dev.geo.projective.moulton.half-of-glass | What do Pappus and Desargues know about numbers?
+There the plane of Moulton is looked at from the side of the numbers: which of the two theorems belongs to which law of calculating.
+:::
+
 This picture cannot be pulled straight. Every single line of it can, and every pair, but not all nine together.
 
 So the paper knows two different things. It knows *shores*: what a line separates and what lies between. This is common to straight and bent lines. And it knows *numbers*, with $cd = dc$ and with squares that are not negative. This one sees only with straight lines. The seventh row of seven coins is forbidden twice, once by each. The ninth row of Pappus comes only from the numbers.
 
-Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Matthew Kroeker and Ben Lund proved in October 2026 that some coin lies on at least $\frac n3 + 1$ of them, and it is conjectured that one can nearly reach $\frac n2$. On the second sheet this says that one of $n$ lines has nearly $\frac n2$ crossings on it. For bent lines this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
+Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Zeye Han proved in 2017 that some coin lies on at least $\frac n3 + 1$ of them, and in October 2026 Matthew Kroeker and Ben Lund proved the like in every dimension, also over the complex numbers. It is conjectured that one can nearly reach $\frac n2$. (A weaker form of this is called Dirac's conjecture.) On the second sheet this says that one of $n$ lines has nearly $\frac n2$ crossings on it. For bent lines, which are called *pseudolines* in the literature, this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
 
 :::answer 2
 The paper knows that a line has two shores. From this alone it follows that some lines contain exactly two coins, and that two colours are not enough. Bent lines have shores too. That lines are straight is something else, and this is said by numbers. **Does all this still matter when there are very many coins?**
@@ -549,7 +557,7 @@ Lines are $y = mx + c$ and $x = c$.
 There are $p^2$ lines $y = mx + c$ and $p$ lines $x = c$, in all $p^2 + p$. Each has $p$ points. Through each point go $p + 1$ lines, one for each slope and the vertical one. So with $n = p^2$ points there are only $n + \sqrt n$ lines, no line has more than $\sqrt n$ of the points, and all are treated alike.
 :::
 
-So in the small plane hardly any pair has a line of its own. Each line must serve $\frac{p(p-1)}2$ pairs. On paper this economy is impossible, and it is not a matter of a few lines.
+So in the small plane, for $p \ge 3$, no pair has a line of its own. Each line must serve $\frac{p(p-1)}2$ pairs. On paper this economy is impossible, and it is not a matter of a few lines.
 
 ## Too many meetings
 
@@ -579,6 +587,8 @@ If it is $4n$, then $m \le \frac{8n}{k-1}$. If it is $4(mn)^{2/3}$, then $m^{1/3
 
 For comparison, count pairs only. A line with $k$ coins uses $\frac{k(k-1)}2$ pairs, and so there are at most $\frac{n(n-1)}{k(k-1)}$ such lines. This is what the rule knows, and the small plane reaches it. The paper divides once more by about $k$, as long as $k$ is not greater than $\sqrt n$. This one factor changes everything.
 
+So lines of middle size are few, and they serve few pairs. This is the whole secret, and now it is counted.
+
 :::try lonelypairs
 Let $K$ be a large number. Count the pairs of coins that lie on lines with at least $K$ and fewer than $\frac nK$ coins. Show that there are at most $\frac{C\,n^2}K$ of them, with a number $C$ that depends on nothing.
 +++ A hint
@@ -591,7 +601,7 @@ $$\frac{8192\,n^2}k + 32\,nk$$
 pairs. Now add for $k = K, 2K, 4K, \dots$ below $\frac nK$. The first terms add up to at most $\frac{16384\,n^2}K$, because each is half of the one before. The second ones double each time, so their sum is less than twice the last one, less than $64\,n\cdot\frac nK$. So $C = 16448$ will do.
 :::
 
-That is the whole secret. If $K$ is large enough, lines of middle size serve only a small part of all pairs. So most pairs lie either on lines with few coins or on lines with a fixed part of all coins.
+If $K$ is large enough, this is only a small part of all pairs. So most pairs lie either on lines with few coins or on lines with a fixed part of all coins.
 
 :::try beck
 Show that there is a number $c > 0$ such that for all $n$ coins on paper, $n \ge 2$, one of two things is true: some line contains at least $cn$ of the coins, or there are at least $cn^2$ different lines through two or more of them.
@@ -634,7 +644,7 @@ On paper lines of middle size serve only few pairs of coins. So either a fixed p
 
 The paper has won each time. It knew of shores and of crossings, and the small plane had nothing to say. That is unfair. We have asked only questions for the paper.
 
-Here is another one. How many points must one mark so that *every* line contains a marked point? On paper no finite number is enough. In the small plane it is a game.
+Here is another one. How many points must one mark so that *every* line contains a marked point? (Such a set is called a *blocking set*.) On paper no finite number is enough. In the small plane it is a game.
 
 :::piece hit
 :::
@@ -693,21 +703,15 @@ Let $p$ be a prime number. A set of points in the plane of remainders modulo $p$
 
 So the nine points were best. Robert Jamison, and Andries Brouwer with Alexander Schrijver, found this independently in the 1970s, and for every finite field.
 
-:::try rulefails
-In which step did we use more than the rule that two points have one line and that through a point outside a line goes exactly one parallel?
-+++ A hint
-A line had an equation. Where do equations come from?
-+++ Ours
-At the very beginning. We wrote each line as $ax + by = 1$, and the points as pairs of remainders. The factor $sa + tb - 1$ says that a point lies on a line, and it is linear in $(a,b)$. This is only possible if the plane has numbers. With the rule alone there are names for points and lines, but no polynomial.
-:::
+Where did we use more than the rule? At the very beginning. We wrote each line as $ax + by = 1$, and the factor $sa + tb - 1$ says that a point lies on it. This needs a plane whose points are pairs of numbers. With the rule alone there are names for points and lines, but no polynomial.
 
 And here it really makes a difference. There are finite planes that obey the rule, with exactly one parallel through each point outside a line, and that have no numbers behind them. In some of them fewer points are enough. Jan De Beule, Tamás Héger, Tamás Szőnyi and Geertrui Van de Voorde found planes with $q$ points on each line in which about $\frac43 q$ points hit every line, instead of $2q - 1$. So the theorem is no consequence of the rule. It is something that the numbers know, and it needs no shores, no order and no paper.
 
-Look back at the theorem of Pappus. It holds in the small plane too, with the same calculation as on paper. The numbers are common to both.
+The theorem of Pappus holds in the small plane, too, with the same calculation as on paper.
 
-$$\begin{array}{l|ccc}&\text{small}&\text{bent}&\text{paper}\\\hline n\text{ points, }n\text{ lines}&\text{yes}&\text{yes}&\text{yes}\\\text{crossings of two}&\text{no}&\text{yes}&\text{yes}\\\text{Beck}&\text{no}&\text{yes}&\text{yes}\\\text{Pappus}&\text{yes}&\text{no}&\text{yes}\end{array}$$
+$$\begin{array}{l|ccc}&\text{small}&\text{bent}&\text{paper}\\\hline n\text{ points, }n\text{ lines}&\text{yes}&\text{yes}&\text{yes}\\\text{Melchior}&\text{no}&\text{yes}&\text{yes}\\\text{one colour}&\text{no}&\text{yes}&\text{yes}\\\text{Beck}&\text{no}&\text{yes}&\text{yes}\\\text{Pappus}&\text{yes}&\text{no}&\text{yes}\end{array}$$
 
-The columns are the small plane, bent lines and straight lines on paper. The rows are the four theorems: at least as many lines as points, at least three crossings of only two lines, very many lines unless one is very rich, and the ninth row.
+A *no* says that the theorem fails in some of these planes. *One colour* is the theorem on two colours. The $2p - 1$ points are not in the table, because on paper nobody can ask for them.
 
 :::answer 3
 There are three sources. The rule that two points have one line gives a little, everywhere. Shores give the missing rows, the colours and the many lines, also when the lines are bent. Numbers give Pappus and the $2p - 1$ points, also when there are no shores. **Are there more sources than these three?**
@@ -735,7 +739,7 @@ Let $t = t_2$ be the number of crossings. Each has four corners, so there are $4
 $$4f - 4t = 4.$$
 Only fields with three corners have a positive number, namely $1$. So there are at least four of them.
 
-For $n = 3$ there are $f = 4$ fields, and all have three corners. For $n = 4$ there are $7$ fields, and the sum $4$ allows four triangles and three fields with four corners. Four lines have no other choice, because a field of four lines has at most four corners. With more lines there are always more triangles, but this needs another idea. The proof used only shores. So the statement also holds for bent lines.
+For $n = 3$ there are $f = 4$ fields, and all have three corners. For $n = 4$ there are $7$ fields. None has more than four corners, so four are triangles and three have four corners. The proof used only shores. So the statement also holds for bent lines.
 :::
 
 :::try whichprimes
@@ -745,9 +749,9 @@ One needs a remainder $u$ with $u^2 - u + 1 = 0$. Calculate $u^3$.
 +++ Another hint
 $(u+1)(u^2 - u + 1) = u^3 + 1$. So $u^3 = -1$. Which numbers can be the order of $u$, and what does the order divide?
 +++ Ours
-As for the eight coins on paper, such points give a remainder $u$ with $u^2 - u + 1 = 0$. Conversely, let $u$ be such a remainder. Then $u$ is neither $0$ nor $1$, since both give $1$. With $t = u - 1$ and $B = (u,1,u)$ the eight arrows have the eight rows, and one checks that they are different points and that no line has four of them. (We have arrows here, and want points of a plane that does not go through $0$. There are $p^2 + p + 1$ planes through $0$, and $8(p+1) - 16 - 4 = 8p - 12$ of them contain one of the arrows, since eight planes contain three and four contain two. As $p^2 - 7p + 13 > 0$, some plane through $0$ contains none of the arrows. The sheet parallel to it is a plane of remainders, and it meets all eight.)
+As for the eight coins on paper, such points give a remainder $u$ with $u^2 - u + 1 = 0$. Conversely, let $u$ be such a remainder. Then $u$ is neither $0$ nor $1$, since both give $1$. With $t = u - 1$ and $B = (u,1,u)$ the eight arrows have the eight rows, and they are different points, because $u$, $t$ and $1 - u$ are not $0$. No line contains four of them. For two of the four would be in a row, so the line would contain this row and another coin. This coin is in rows with two of the three, and these rows would bring two more coins. Each coin outside would be in a row with two of these six. So all eight would be on the line, but $1$, $3$ and $A$ are not. (We have arrows here, and want points of a plane that does not go through $0$. There are $p^2 + p + 1$ planes through $0$, and $8(p+1) - 16 - 4 = 8p - 12$ of them contain one of the arrows, since eight planes contain three and four contain two. As $p^2 - 7p + 13 > 0$, some plane through $0$ contains none of the arrows. The sheet parallel to it is a plane of remainders, and it meets all eight.)
 
-Let $p > 3$. From $u^2 - u + 1 = 0$ we get $u^3 = -1$. So $u^6 = 1$ and $u^3 \ne 1$, and $u^2 \neq 1$, because $u^2 = u - 1$ would give $u = 2$ and $u^2 - u + 1 = 3 \ne 0$. So $u$ has the order $6$, and $6$ divides $p - 1$. Conversely, if $6$ divides $p - 1$, there is an element of order $6$. It has $u^3 = -1$ and $u \ne -1$, and so $u^2 - u + 1 = 0$.
+For $p = 2$ both remainders give $1$, so there is none. For $p = 3$ take $u = 2$. Let $p > 3$. From $u^2 - u + 1 = 0$ we get $u^3 = -1$. So $u^6 = 1$ and $u^3 \ne 1$. If $u^2 = 1$, then $u - 1 = u^2 = 1$, so $u = 2$ and $u^2 - u + 1 = 3 \ne 0$. So $u^2 \ne 1$. So $u$ has the order $6$, and $6$ divides $p - 1$. Conversely, if $6$ divides $p - 1$, there is an element of order $6$. It has $u^3 = -1$ and $u \ne -1$, and so $u^2 - u + 1 = 0$.
 
 So the primes are $3$ and those that leave the remainder $1$ when divided by $6$. Below $20$ these are $3$, $7$, $13$ and $19$. The source is the numbers alone.
 :::
@@ -765,7 +769,7 @@ Fewer are not. A line that avoids $(0,0)$ has an equation $ax + by - 1 = 0$. Mul
 :::
 
 :::try shadow
-Two triangles $ABC$ and $A'B'C'$ lie on paper so that the lines $AA'$, $BB'$ and $CC'$ are different and go through one point $S$. Suppose that $AB$ and $A'B'$ cross in $Z$, that $BC$ and $B'C'$ cross in $X$, and $CA$ and $C'A'$ in $Y$. Show, without any calculation, that $X$, $Y$ and $Z$ lie on one line. Is this true with the broken lines of Moulton?
+Two triangles $ABC$ and $A'B'C'$ lie on paper so that the lines $AA'$, $BB'$ and $CC'$ are different and go through one point $S$. The point $S$ is none of the six corners, no corner is the same for both triangles, and corresponding sides are different lines. Suppose that $AB$ and $A'B'$ cross in $Z$, that $BC$ and $B'C'$ cross in $X$, and $CA$ and $C'A'$ in $Y$. Show, without any calculation, that $X$, $Y$ and $Z$ lie on one line. Is this true with the broken lines of Moulton?
 +++ A hint
 Look at the drawing as a picture of something in space. Three rays go out from $S$, and they need not lie in one plane.
 +++ Another hint
@@ -773,16 +777,18 @@ In space the two triangles lie in two planes. Where do the lines $AB$ and $A'B'$
 +++ Ours
 *In space.* Let three rays go out from a point $S$ that do not lie in one plane. Put $A$, $A'$ on the line of the first, $B$, $B'$ on that of the second, $C$, $C'$ on that of the third. Suppose that the planes $ABC$ and $A'B'C'$ are different. The lines $AB$ and $A'B'$ lie in one plane, that of the first two rays. So if they cross, their crossing lies in the plane $ABC$ and in the plane $A'B'C'$. The same is true for the two other pairs. Two different planes have only one line in common, and so all three crossings lie on it.
 
-*On paper.* Hold a lamp at a point $L$ above the paper, not on it, and lift the picture off. We leave $S$, $A$, $A'$, $B$, $B'$ where they are. We choose a point $C_1 \ne C$ on the line $LC$. The line $LC'$ lies in the plane of $L$, $S$ and $C$, and in this plane it meets the line $SC_1$ in a point $C_1'$, if we choose $C_1$ so that the two are not parallel. The shadow of $C_1$ is $C$, and that of $C_1'$ is $C'$. Now the lines $SA$, $SB$ and $SC_1$ do not lie in one plane, and the triangles $ABC_1$ and $A'B'C_1'$ lie in different planes, unless $AB$ and $A'B'$ are the same line, which was excluded, since they cross in one point $Z$. So their crossings lie on one line. The shadow of a line is a line. (If in space two of the lines should be parallel, move $C_1$ a little.) The shadows of the three crossings are $X$, $Y$ and $Z$.
+*On paper.* Hold a lamp at a point $L$ above the paper, not on it, and lift the picture off. We leave $S$, $A$, $A'$, $B$, $B'$ where they are. We choose a point $C_1$ on the line $LC$, neither $C$ nor $L$. The line $LC'$ lies in the plane of $L$, $S$ and $C$, and in this plane it meets the line $SC_1$ in a point $C_1'$, if we choose $C_1$ so that the two are not parallel. The shadow of $C_1$ is $C$, and that of $C_1'$ is $C'$. Now the lines $SA$, $SB$ and $SC_1$ do not lie in one plane, and the triangles $ABC_1$ and $A'B'C_1'$ lie in different planes, because these planes meet the paper in the different lines $AB$ and $A'B'$. So their crossings lie on one line. The shadow of a line is a line. (If in space two of the lines should be parallel, move $C_1$ a little.) The shadows of the three crossings are $X$, $Y$ and $Z$.
 
-*With broken lines* it is false in general. Moulton made his plane to show this, and the library has [an example](A:geo.projective.moulton). So the proof tells us something about the plane of Moulton. It cannot be a sheet in a space where planes meet in lines and shadows of lines are lines. This is a fourth source: what the paper owes to the space around it. The plane of remainders lies in a space, too, and the same proof works there.
+*With broken lines* it is false in general, and Moulton made his plane to show this. The library has [an example](A:geo.projective.moulton).
+
+Is the space around the paper a fourth source, then? No. The fact is the theorem of Desargues, and [a plane in which it holds has numbers](A:geo.coordinates.theorem), though perhaps with $cd \ne dc$. So the space around the paper shows us the numbers from another side.
 :::
 
 ## Still open
 
 Is it true for all $n$ except $7$ and $13$ that $n$ coins, not all on one line, have at least $\frac n2$ lines with exactly two of them? Green and Tao have proved it for all large $n$.
 
-Does some coin always lie on nearly $\frac n2$ of the lines? In October 2026 the best that was proved was $\frac n3 + 1$.
+Does some coin always lie on nearly $\frac n2$ of the lines? The best that has been proved is $\frac n3 + 1$.
 
 The rule alone still has its own secrets. A finite plane with $q$ points on each line is known for every power $q$ of a prime number, and for no other $q$. Nobody knows whether there is one with $q = 12$.
 
@@ -791,7 +797,7 @@ A sheet of paper knows more about points and lines than the rule that two points
 
 It knows *shores*. A line cuts it in two, and lines cut it into fields with corners. Therefore some lines contain exactly two of the coins, therefore two colours are not enough, and therefore very many coins have very many lines, unless a fixed part of them lies on one. All this remains true if the lines are bent, as long as each two cross once.
 
-It knows *numbers*. Each drawing is an equation, and the paper has just the drawings whose equations the real numbers can solve. So the ninth row of Pappus comes by itself, and the eighth row of eight coins never comes. Bent lines know nothing of this. But the small planes do, which have numbers without shores, and they have their own theorems.
+It knows *numbers*. Each drawing asks for equations, and for coins that do not fall together and are not in a row by accident. The paper has just the drawings for which the real numbers can do both. So the ninth row of Pappus comes by itself. Bent lines know nothing of it. The small planes do, which have numbers without shores, and they have theorems of their own.
 
-Where we do not calculate and do not look at shores, only the rule is left. It holds in all these worlds. That is why it says so little.
+The rule and these two were enough for everything that we have seen, and the space around the paper only showed the numbers once more.
 :::

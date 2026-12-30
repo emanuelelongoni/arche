@@ -92,6 +92,24 @@ for (let i = 0; i < 4000; i++) {
   const dual = pts.map(([a, b]) => [[0, -b], [1, a - b]]), xs = X.crossings(dual);
   assert.deepEqual(X.tally(xs), t);
 }
+// corners of all fields: endless ones in opposite pairs have at least three together
+for (const ls of [X.sixRows, X.lineStarts]) {
+  const xs = X.crossings(ls), e = X.endless(ls), sums = e.map((s) => X.corners(ls, xs, s) + X.corners(ls, xs, s.map((v) => -v)));
+  assert.equal(new Set(e.map(String)).size, ls.length);
+  assert(sums.every((s) => s >= 3));
+  const all = new Set();
+  for (const x of xs) for (let k = 0; k < 720; k++) {
+    const p = [x.at[0] + 1e-4 * Math.cos(((k + 0.5) * Math.PI) / 360), x.at[1] + 1e-4 * Math.sin(((k + 0.5) * Math.PI) / 360)];
+    all.add(X.shores(ls, p).join());
+  }
+  const every = [...all].map((s) => X.corners(ls, xs, s.split(",").map(Number)));
+  assert.equal(every.reduce((a, b) => a + b, 0), xs.reduce((a, x) => a + 2 * x.on.length, 0));
+}
+// eight of the nine coins with ten rows
+{
+  const rows = X.linesOf(X.laid[9]).filter((l) => l.length === 3), i = X.range(9).find((k) => rows.filter((l) => l.includes(k)).length === 3);
+  assert.equal(three(X.laid[9].filter((_, k) => k !== i)), 7);
+}
 // the painted planes
 const wins = (n) => X.range(2 ** n).map((m) => X.range(n).map((i) => (m >> i) & 1)).filter((c) => !X.single(n, c).length);
 assert.equal(wins(7).length, 0);

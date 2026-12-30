@@ -126,22 +126,31 @@ export const pieces = {
 
   regions(box) {
     const K = 40, [W, H] = X.sheet, says = line();
-    let ls = X.lineStarts.map((l) => l.map((p) => [...p]));
-    const put = (l) => ((ls = l.map((r) => r.map((p) => [...p]))), draw());
-    box.append(says, buttons([["Six rows", () => put(X.sixRows)], ["From the beginning", () => put(X.lineStarts)]]));
+    let ls = X.lineStarts.map((l) => l.map((p) => [...p])), field = null;
+    const put = (l) => ((field = null), (ls = l.map((r) => r.map((p) => [...p]))), draw());
+    box.append(says, buttons([["An endless field", () => ((field = field === null ? 0 : (field + 1) % ls.length), draw())], ["One solution", () => put(X.sixRows)], ["From the beginning", () => put(X.lineStarts)]]));
     const svg = picture(box, `${-(W + 1) * K} ${-(H + 1) * K} ${2 * (W + 1) * K} ${2 * (H + 1) * K}`, "Seven lines, their crossings, and the pieces with three corners");
     const under = S("g", {}, svg), over = S("g", {}, svg), at = ([x, y]) => [x * K, -y * K];
     const draw = () => {
       under.replaceChildren();
       const xs = X.crossings(ls);
       if (xs) for (const t of X.triangles(ls, xs)) S("path", { d: `M${t.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "regions__three" }, under);
+      let words = X.lineWords(ls.length, xs);
+      if (xs && xs.length > 1 && field !== null) {
+        const s = X.endless(ls)[field], both = [s, s.map((v) => -v)];
+        for (const z of both) {
+          const c = X.cell(ls, z, W + 1, H + 1);
+          if (c.length > 2) S("path", { d: `M${c.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "regions__field" }, under);
+        }
+        words = X.fieldWords(...both.map((z) => X.corners(ls, xs, z)));
+      }
       for (const [a, b] of ls) {
         const d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [((b[0] - a[0]) / d) * 60, ((b[1] - a[1]) / d) * 60];
         seg(under, at([a[0] - e[0], a[1] - e[1]]), at([b[0] + e[0], b[1] + e[1]]), "regions__line");
       }
       xs?.forEach((x) => dot(under, at(x.at), x.on.length === 2 ? 7 : 11, `regions__x regions__x--${Math.min(x.on.length, 4)}`));
       grips.forEach((g) => g.draw());
-      say(says, X.lineWords(ls.length, xs));
+      say(says, words);
     };
     const grips = ls.flatMap((_, i) =>
       [0, 1].map((e) =>
@@ -154,6 +163,7 @@ export const pieces = {
             const p = [clamp(Math.round((2 * x) / K) / 2, -W, W), clamp(Math.round((-2 * y) / K) / 2, -H, H)], o = ls[i][1 - e];
             if (Math.hypot(p[0] - o[0], p[1] - o[1]) < 2) return;
             ls[i][e] = p;
+            field = null;
             draw();
           },
         }),

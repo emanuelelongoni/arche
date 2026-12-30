@@ -38,7 +38,7 @@ So the other two roots satisfy a quadratic equation. They are $\frac12\bigl(-a\p
 In the formula of the opening the difference of the other two roots is $6a^2+9a-28$. Check that its square is $28-3a^2$. Use $a^3=7a-7$ to get rid of high powers.
 +++
 $a^4=7a^2-7a$. So $(6a^2+9a-28)^2=36a^4+108a^3+(81-336)a^2-504a+784$, and this is
-$$(252a^2-252a)+(756a-756)-255a^2-504a+784=-3a^2+28 .$$
+$$\begin{aligned}(252a^2-252a)&+(756a-756)\\-255a^2-504a+784&=-3a^2+28 .\end{aligned}$$
 :::
 
 So the formula is right. But where does it come from? And how could one know in advance that such a square root exists? For the second equation $28-3a^2$ stands under the root as well, and there it is no square. We need a question that does not begin with one root. *All three roots must be treated alike.*
@@ -216,7 +216,7 @@ In (c), could $r=-\frac1{1+r}$ hold?
 (a) The leading coefficient is $1$ and the last one is $-1$, so a rational root is $1$ or $-1$. But $f_m(1)=1-m-m-3-1=-2m-3$ is odd, so it is not $0$. And $f_m(-1)=-1-m+m+3-1=1$. As the degree is $3$, $f_m$ is irreducible.
 
 (b) By (a) $r\ne-1$. We calculate
-$$(1+x)^3f_m\bigl(-\tfrac1{1+x}\bigr)=-1-m(1+x)+(m+3)(1+x)^2-(1+x)^3 .$$
+$$\begin{aligned}(1+x)^3&f_m\bigl(-\tfrac1{1+x}\bigr)\\&=-1-m(1+x)+(m+3)(1+x)^2-(1+x)^3 .\end{aligned}$$
 The coefficient of $x^3$ is $-1$. That of $x^2$ is $m+3-3=m$. That of $x$ is $-m+2(m+3)-3=m+3$. The constant one is $-1-m+m+3-1=1$. So this is $-f_m(x)$. For $x=r$ it is $0$.
 
 (c) Let $\varphi(r)=-\frac1{1+r}$. If $\varphi(r)=r$, then $r^2+r+1=0$. This is impossible, since $r$ has the degree $3$. So $\varphi(r)$ is a second root in $\mathbb{Q}(r)$. As the sum of the roots is $m$, the third one lies there too. The roots are different, since $f_m$ is irreducible and the characteristic is $0$. So $\mathbb{Q}(r)$ is the field of all roots, and it has the degree $3$. So the group has three elements.

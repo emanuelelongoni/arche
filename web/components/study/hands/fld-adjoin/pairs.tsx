@@ -16,8 +16,8 @@ const names = POLYNOMIALS.map((p) => name(p.x));
 
 /** Two polynomials of the reader's choice, and all pairs of their roots. Pairs that satisfy the same rational equations have the same number. */
 export default function Pairs() {
-  const [f, setF] = useState(8);
-  const [g, setG] = useState(2);
+  const [f, setF] = useState(5);
+  const [g, setG] = useState(4);
   const [F, G] = [POLYNOMIALS[f], POLYNOMIALS[g]];
   const table = colours(F.roots, G.roots);
   const p = pieces(table);

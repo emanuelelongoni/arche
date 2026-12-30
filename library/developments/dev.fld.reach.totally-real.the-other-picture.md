@@ -113,9 +113,9 @@ Part (a) would be hard with polynomials: who can see from two polynomials with r
 [^all]: Here one uses that a picture of the small field $\mathbb{Q}(c)$ can be continued to a picture of $K$. So no root is forgotten. [Embeddings extend](/atom/fld.embeddings.extend)
 
 :::pause no
-"And with $a$ also $\sqrt a$ is totally real, if $a>0$. For one can take the root in each picture." Where is the mistake?
+"And with $a$ also $\sqrt a$ is totally real, if $a>0$. For one can take the root in each picture." Is that right?
 +++
-In some pictures $a$ may become negative. For $a=2\sqrt2-2$ this happens. What one may use is not $a>0$, but that $\sigma(a)\ge0$ in *all* pictures. For a sum of two squares $a^2+b^2$ this is true, since $\sigma(a^2+b^2)=\sigma(a)^2+\sigma(b)^2$ and both squares are squares of real numbers.
+No. In some pictures $a$ may become negative. For $a=2\sqrt2-2$ this happens. What one may use is not $a>0$, but that $\sigma(a)\ge0$ in *all* pictures. For a sum of two squares $a^2+b^2$ this is true, since $\sigma(a^2+b^2)=\sigma(a)^2+\sigma(b)^2$ and both squares are squares of real numbers.
 :::
 
 Part (b) follows by looking at the moves. At the beginning there are rational coordinates. The ruler uses the four operations, and the stick divides by $\sqrt{a^2+b^2}$. By (a) one never leaves the field of the totally real numbers.
@@ -140,7 +140,7 @@ In the other picture it is $\frac{5-\sqrt5}2>0$, so there is no obstacle. We hav
 
 A theorem of Hilbert says that this is no accident. The stick finds *every* totally real number that ruler and compass find. We only report this. The proof needs a theorem about sums of squares: a number that is positive in every picture is a sum of squares.
 
-So compass and stick differ exactly in the numbers that are real for us, but not in every picture.
+So among the numbers that ruler and compass find, the stick misses exactly those that are real for us, but not in every picture. A field of real numbers that contains with $a$ and $b$ also $\sqrt{a^2+b^2}$ is called *Pythagorean*. The stick finds the smallest one.
 
 ::drills stick
 

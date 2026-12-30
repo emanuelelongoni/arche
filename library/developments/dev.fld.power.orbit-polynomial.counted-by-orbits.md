@@ -135,7 +135,9 @@ Seen from one polynomial, this gives its degree $n$. There are $q^n$ polynomials
 
 Now look at it from the side of an irreducible $P$ of degree $d$. If $P$ stands $e$ times in $f$, then $f$ is divisible by $P$, by $P^2$, …, by $P^e$. So we may count the pairs of $f$ and $k\ge1$ for which $P^k$ divides $f$. The polynomials $f=P^kg$ of degree $n$ are as many as the monic $g$ of degree $n-kd$. There are $q^{n-kd}$ of them if $kd\le n$. So
 
-$$nq^n=\sum_{kd\le n}d\,N_d\,q^{n-kd}=\sum_{m=1}^n q^{n-m}\,S_m,\qquad\text{where } S_m=\sum_{d\mid m}d\,N_d .$$
+$$nq^n=\sum_{kd\le n}d\,N_d\,q^{n-kd}=\sum_{m=1}^n q^{n-m}\,S_m ,$$
+
+where $S_m=\sum_{d\mid m}d\,N_d$.
 
 :::pause
 We want to know that $S_n=q^n$. Write down the same equation for $n-1$, multiply it by $q$, and subtract.

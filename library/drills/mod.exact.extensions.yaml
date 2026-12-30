@@ -1,0 +1,125 @@
+owner: mod.exact.extensions
+piles:
+- name: read
+  title: Read the relations
+  show: 2
+  note: '*Lift, and look.* What the relation has become lies below.'
+  items:
+  - id: mod.exact.extensions/carry-of-minutes
+    marks:
+      purpose: class-from-a-lift
+      capability: apply
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: clocks
+      load: 2
+      belief: A carry is a mistake of the notation.
+    form: choice
+    question: Count minutes modulo $120$, two hours. Below stand the full hours $\{0,60\}$, on top the minutes modulo $60$.
+      Which rule describes this extension of $\mathbb Z/60$ by $\mathbb Z/2$?
+    options:
+    - $60x=0$
+    - $60x=1$, where $1$ is the full hour
+    - $2x=1$
+    notes:
+    - Then the extension would split.
+    - ''
+    - The relation on top is $60x=0$.
+    answer: 1
+    explanation: Lift the minute $1$ to $1$. Its sixtyfold is $60$, which is the full hour, not $0$. In $\mathbb Z/2$ all
+      sixtyfolds are $0$, so no choice removes it.
+    lean:
+      scope: To be written.
+      status: open
+  - id: mod.exact.extensions/mirror-rule
+    marks:
+      purpose: class-from-a-lift
+      capability: apply
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: grids in the plane
+      load: 2
+      belief: The rule depends on the point that one chooses.
+    form: numbers
+    question: A grid with the mirror $(x,y)\to(-x,y)$ consists of the whole combinations of the two vectors. The points on
+      the mirror line are the multiples of $a$. Take $e$ one step to the side, $e+s(e)=na$. Write $0$ if $n$ is even, and
+      $1$ if it is odd.
+    rows:
+    - $(1,0)$ and $(0,1)$
+    - $(1,1)$ and $(-1,1)$
+    - $(1,3)$ and $(0,2)$
+    - $(1,4)$ and $(0,2)$
+    answer:
+    - 0
+    - 1
+    - 1
+    - 0
+    explanation: 'For $(1,0),(0,1)$: $a=(0,1)$ and $e=(1,0)$, $e+s(e)=0$. For $(1,1),(-1,1)$: $a=(0,2)$, $e=(1,1)$, $e+s(e)=(0,2)$.
+      For $(1,3),(0,2)$: $a=(0,2)$, $e+s(e)=(0,6)=3a$. For $(1,4),(0,2)$: $(0,8)=4a$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: classes
+  title: The same extension?
+  show: 2
+  note: '*Below fixed, and on top fixed.* Then the middle has no freedom to hide.'
+  items:
+  - id: mod.exact.extensions/is-it-an-equivalence
+    marks:
+      purpose: test-an-equivalence
+      capability: apply
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: Z/9
+      load: 2
+      belief: Every isomorphism of the middle modules is an equivalence.
+    form: choice
+    many: true
+    question: $E=\mathbb Z/9$ is an extension of $\mathbb Z/3$ by $\{0,3,6\}$, with the remainder modulo $3$. Which multiplications
+      are equivalences of $E$ with itself?
+    options:
+    - by $2$
+    - by $4$
+    - by $7$
+    - by $8$
+    notes:
+    - It sends $3$ to $6$.
+    - ''
+    - ''
+    - It sends $3$ to $6$.
+    answer:
+    - 1
+    - 2
+    explanation: One needs $3k=3$ and $k=1$ modulo $3$. So $k$ is $1$, $4$ or $7$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: mod.exact.extensions/how-many-with-one-middle
+    marks:
+      purpose: classes-and-middles
+      capability: apply
+      about:
+      - mod.exact.extensions
+      - mod.exact.eg-extensions
+      needs: []
+      world: abelian groups
+      load: 3
+      belief: Each class has another middle module.
+    form: numbers
+    question: How many classes of extensions of $\mathbb Z/m$ by $\mathbb Z/m$ have a cyclic group in the middle?
+    rows:
+    - $m=5$
+    - $m=4$
+    - $m=6$
+    answer:
+    - 4
+    - 2
+    - 2
+    explanation: The rule $mx=a$ gives a cyclic group with $m^2$ elements exactly if $a$ generates $\mathbb Z/m$. So one counts
+      the numbers below $m$ without a common factor with $m$.
+    lean:
+      scope: To be written.
+      status: open

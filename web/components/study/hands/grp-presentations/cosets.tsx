@@ -25,13 +25,14 @@ function Net({ list }: { list: [number, Record<string, number>][] }) {
         // Each arrow bends towards the middle, so that it does not run behind the points between.
         const pull = d ? Math.min(0.75, 28 / Math.max(1, Math.hypot(320 - (x + (b ? b[0] : x)) / 2, 132 - (y + (b ? b[1] : y)) / 2))) : 0;
         const bow = b && d ? [((x + b[0]) / 2) * (1 - pull) + 320 * pull, ((y + b[1]) / 2) * (1 - pull) + 132 * pull] : [0, 0];
-        const t = b && d ? Math.hypot(b[0] - bow[0], b[1] - bow[1]) : 1;
-        const [dx, dy] = b && d ? [(b[0] - bow[0]) / t, (b[1] - bow[1]) / t] : [0, 0];
+        const [ux, uy] = b && d ? [(b[0] - x) / d, (b[1] - y) / d] : [0, 0];
+        // The head stands in the middle of the arrow, where no other arrow begins or ends.
+        const [mx, my] = b && d ? [(x + 2 * bow[0] + b[0]) / 4 + 5 * ux, (y + 2 * bow[1] + b[1]) / 4 + 5 * uy] : [0, 0];
         return (
           <g key={row}>
             {a && to.a > row && <path className="way" d={`M${x} ${y}L${a[0]} ${a[1]}`} />}
             {to.a === row && <circle className="way" cx={u} cy={v} r="12" />}
-            {b && d > 0 && <path className="way way--b" strokeWidth="2" d={`M${x} ${y}Q${bow[0]} ${bow[1]} ${b[0] - 9 * dx} ${b[1] - 9 * dy}M${b[0] - 19 * dx - 5 * dy} ${b[1] - 19 * dy + 5 * dx}L${b[0] - 9 * dx} ${b[1] - 9 * dy}L${b[0] - 19 * dx + 5 * dy} ${b[1] - 19 * dy - 5 * dx}`} />}
+            {b && d > 0 && <path className="way way--b" d={`M${x} ${y}Q${bow[0]} ${bow[1]} ${b[0]} ${b[1]}M${mx - 10 * ux - 5 * uy} ${my - 10 * uy + 5 * ux}L${mx} ${my}L${mx - 10 * ux + 5 * uy} ${my - 10 * uy - 5 * ux}`} />}
             {to.b === row && <circle className="way way--b" cx={u} cy={v} r="16" />}
           </g>
         );

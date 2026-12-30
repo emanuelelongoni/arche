@@ -1,0 +1,236 @@
+owner: dev.mod.glue.corner.find-the-shear
+piles:
+- name: shear
+  title: Move the corner
+  show: 2
+  place: before "How many corners are there?"
+  note: '*Compute $AY-YB$ first.* It is all that a shear can take away.'
+  items:
+  - id: dev.mod.glue.corner.find-the-shear/numbers-as-blocks
+    marks:
+      purpose: solve-the-corner-equation
+      capability: apply
+      about:
+      - mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 1
+      belief: A corner can never be cleared by a formula.
+    form: numbers
+    question: The blocks are numbers. Which $y$ clears the corner, so $ay-yb=x$?
+    rows:
+    - $a=5$, $b=2$, $x=12$
+    - $a=1$, $b=3$, $x=8$
+    - $a=-1$, $b=-2$, $x=7$
+    answer:
+    - 4
+    - -4
+    - 7
+    explanation: $y=\frac x{a-b}$, if $a\ne b$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.corner.find-the-shear/equal-numbers
+    marks:
+      purpose: which-corners-are-equivalent
+      capability: apply
+      about:
+      - mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 2
+      belief: Different corners give matrices that are not similar.
+    form: choice
+    question: $A=B=(3)$, and the corner is a number. Which corners give equivalent extensions?
+    options:
+    - all of them
+    - all except $0$
+    - only equal ones
+    notes:
+    - $0$ gives a diagonal matrix, and the others do not.
+    - These matrices are similar, but the similarity is not a shear.
+    - ''
+    answer: 2
+    explanation: $AY-YB=3y-3y=0$. So only equal corners give equivalent extensions, although all matrices with a corner other
+      than $0$ are similar.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.corner.find-the-shear/what-a-shear-keeps
+    marks:
+      purpose: what-is-a-shear
+      capability: explain
+      about:
+      - mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 2
+      belief: A shear is any change of basis that keeps the zeros.
+    form: choice
+    question: Which change of basis is a shear in the sense of the text?
+    options:
+    - any change that keeps the zeros below on the left
+    - adding combinations of the first $m$ basis vectors to the last $n$
+    - adding combinations of the last $n$ basis vectors to the first $m$
+    notes:
+    - It may also change $A$ and $B$.
+    - ''
+    - This destroys the zeros in general.
+    answer: 1
+    explanation: Only the last vectors are changed, and only by combinations of the first ones. So $A$ and $B$ stay the same.
+    lean:
+      scope: To be written.
+      status: open
+- name: test
+  title: Can it be cleared?
+  show: 2
+  place: before "Count, and do not look"
+  note: '*Common eigenvalues first.* Then the traces that no shear changes.'
+  items:
+  - id: dev.mod.glue.corner.find-the-shear/surely-clearable
+    marks:
+      purpose: coprime-blocks
+      capability: select
+      about:
+      - mod.glue.corner
+      - x.mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 2
+      belief: A corner can be cleared if $A\ne B$.
+    form: choice
+    many: true
+    question: 'Over the real numbers: for which pairs of blocks can *every* corner be cleared?'
+    options:
+    - $A=\begin{pmatrix}1&5\\0&2\end{pmatrix}$, $B=(3)$
+    - $A=\begin{pmatrix}1&5\\0&2\end{pmatrix}$, $B=(2)$
+    - $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $B=(1)$
+    - $A=B$
+    notes:
+    - ''
+    - $2$ is a common eigenvalue.
+    - ''
+    - Every eigenvalue is common.
+    answer:
+    - 0
+    - 2
+    explanation: This is so exactly if there is no common eigenvalue, also not a complex one. The triangular matrices show
+      theirs on the diagonal.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.corner.find-the-shear/dimension-of-classes
+    marks:
+      purpose: count-corner-classes
+      capability: apply
+      about:
+      - mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 2
+      belief: The number of dimensions is always $mn$.
+    form: numbers
+    question: 'Over the real numbers: how many dimensions has the space of the corners modulo $AY-YB$?'
+    rows:
+    - $A=\operatorname{diag}(1,2)$, $B=\operatorname{diag}(2,3)$
+    - $A=\operatorname{diag}(1,1)$, $B=(1)$
+    - $A=\operatorname{diag}(1,2,2)$, $B=\operatorname{diag}(2,2)$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: It is the dimension of the space of all $Y$ with $AY=YB$. For diagonal matrices one counts the pairs of equal
+      entries.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.corner.find-the-shear/find-the-witness
+    marks:
+      purpose: trace-test
+      capability: apply
+      about:
+      - mod.glue.corner
+      needs: []
+      world: block matrices
+      load: 3
+      belief: One shows that a corner cannot be cleared by trying many $Y$.
+    form: choice
+    question: $A=\operatorname{diag}(1,2)$, $B=(2)$, and the corner is the column $\begin{pmatrix}5\\7\end{pmatrix}$. Which
+      row $Z$ shows that it cannot be cleared?
+    options:
+    - $(1,0)$
+    - $(0,1)$
+    - $(1,1)$
+    - none, for the corner can be cleared
+    notes:
+    - It does not satisfy $ZA=BZ$.
+    - ''
+    - It does not satisfy $ZA=BZ$.
+    - The entry $7$ stays.
+    answer: 1
+    explanation: $ZA=BZ$ says $(z_1,2z_2)=(2z_1,2z_2)$. So $z_1=0$. The row $(0,1)$ gives the trace $7\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: count
+  title: Why a count is enough
+  show: 2
+  place: before "What it is good for"
+  note: '*Which numbers must be finite?*'
+  items:
+  - id: dev.mod.glue.corner.find-the-shear/where-counting-fails
+    marks:
+      purpose: use-of-finiteness
+      capability: explain
+      about:
+      - mod.glue.fits
+      - mod.exact.false-split
+      needs: []
+      world: modules
+      load: 3
+      belief: The count proves the claim for all modules.
+    form: fault
+    question: Let $A\subseteq E$, $C=E/A$ and $E\cong A\oplus C$. Which is the first line that needs that the numbers are
+      finite?
+    lines:
+    - The maps $C\to E$ that go to $0$ in $\operatorname{Hom}(C,C)$ are the maps $C\to A$.
+    - A map $C\to A\oplus C$ is a pair of maps.
+    - So as many maps arrive in $\operatorname{Hom}(C,C)$ as it has elements, and all of them are reached.
+    - A map $C\to E$ over the identity is a section.
+    answer: 2
+    explanation: One divides by $|\operatorname{Hom}(C,A)|$ and compares sizes. For infinite sets a proper part may be as
+      large as the whole.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.corner.find-the-shear/similar-to-the-empty-corner
+    marks:
+      purpose: use-roths-theorem
+      capability: apply
+      about:
+      - mod.glue.fits
+      needs: []
+      world: block matrices
+      load: 2
+      belief: Similar matrices are related by a shear.
+    form: choice
+    many: true
+    question: $M_X$ is similar to $M_0$. What follows?
+    options:
+    - There is a shear that clears the corner.
+    - Every change of basis from $M_X$ to $M_0$ is a shear.
+    - $X=0$.
+    - $\operatorname{tr}(ZX)=0$ for every $Z$ with $ZA=BZ$.
+    notes:
+    - ''
+    - For $X=0$ any matrix that commutes with $M_0$ is one.
+    - A corner that can be cleared need not be empty.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The theorem gives some $Y$ with $X=AY-YB$. It does not say that the given change of basis is a shear, nor
+      that $X=0$.
+    lean:
+      scope: To be written.
+      status: open

@@ -32,7 +32,7 @@ No. The next digit is $1$, and after the first $7$ there was an $8$. A digit tha
 
 What comes back in the division by $12$ is the *remainder* $4$. The rest of the work depends only on the remainder, on nothing that was before. So the same remainder is followed by the same digits. With $56$ the remainders are
 $$1,\ 10,\ 44,\ 48,\ 32,\ 40,\ 8,\ 24,\ 16,\ 48,\ \dots$$
-and there it is: [$48$ has come back][^rho]. The digits from this place on are $857142$, for ever. Before them stand $017$, which never return. The remainders $1, 10, 44$ are the *tail* of this walk, three of them, and the six from $48$ to $24$ are its *cycle*. (If a division comes out even, as with $\frac18 = 0.125$, the remainder $0$ follows itself for ever: a cycle of one.)
+and there it is: [$48$ has come back][^rho]. The digits from this place on are $857142$, for ever. Before them stand $017$, which never return. The remainders $1, 10, 44$ are the *tail* of this walk, three of them, and the six from $48$ to $16$ are its *cycle*. (If a division comes out even, as with $\frac18 = 0.125$, the remainder $0$ follows itself for ever: a cycle of one.)
 
 [^rho]: ![rho]
   The remainders of the division of $1$ by $56$. Each step multiplies by $10$ and takes the remainder.

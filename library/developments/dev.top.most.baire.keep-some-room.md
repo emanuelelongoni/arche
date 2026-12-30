@@ -36,7 +36,7 @@ So it does not help to count the points of the sets. What we know about them is 
 
 ## A point, and then a better one
 
-Call the sets $F_1, F_2, F_3, \dots$ The set $F_1$ contains no disc, so there is a point $p_1$ off $F_1$. Perhaps there is close to $p_1$ a point $p_2$ that is off $F_2$ as well, close to that one a point $p_3$ off $F_3$ as well, and so on. (For lines there always is. For other sets this will have to be shown.) If each step is much shorter than the one before, the points settle down to some point $p$ of the plane. Is it on none of the sets?
+Call the sets $F_1, F_2, F_3, \dots$ The set $F_1$ contains no disc, so there is a point $p_1$ off $F_1$. Perhaps there is close to $p_1$ a point $p_2$ that is off $F_2$ as well, close to that one a point $p_3$ off $F_3$ as well, and so on. (For lines there always is. For other sets we shall have to look again.) If each step is much shorter than the one before, the points settle down to some point $p$ of the plane. Is it on none of the sets?
 
 :::pause no
 Can one be sure?
@@ -76,7 +76,7 @@ Now the whole construction. We are given closed sets $F_1, F_2, \dots$, none of 
   A disc, a set that crosses it, a disc off this set, the next set, and so on.
 
 :::pause
-The discs get smaller and smaller. How small would you make the radii, so that the centres surely come together at a point, and why does this point lie in all the discs?
+The discs get smaller and smaller. How small would you make the radii, so that the centres surely come together at a point, and why does this point lie in every disc, or at worst on its rim?
 +++
 Let the $n$th disc have a radius of at most $\frac1{2^n}$. Let $x_n$ be its centre. All later centres lie in the $n$th disc, so they are closer than $\frac1{2^n}$ to $x_n$. So the centres crowd together, they are a Cauchy sequence, and in the plane they have a limit $x$. From the $n$th on all centres lie in the $n$th disc with its rim, and this is a closed set. So their limit $x$ lies in it too, for every $n$.
 :::
@@ -116,7 +116,7 @@ So the game is not lost among the fractions. It finds something, but what it fin
 
 It shows more than that. Nothing was used about the fractions except that they stand on a list. Take *any* list of real numbers, and let $F_n$ contain only the $n$th of them. The theorem gives a number that is not on the list. For this argument the space must be complete, and a single point must never be a ball. A point that has a ball for itself alone is called *isolated*.
 
-:::atom top.most.baire | Without isolated points no list is enough
+:::atom top.most.baire | Complete and without isolated points: no list is enough
 Let $X$ be a complete metric space without isolated points, let $G_1, G_2, \dots$ be open and dense, and let $U$ be open and not empty. Then the points of $U$ that lie in all $G_n$ do not fit on a list.
 :::
 

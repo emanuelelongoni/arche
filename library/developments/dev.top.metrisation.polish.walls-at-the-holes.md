@@ -82,7 +82,7 @@ For the second, let $(x_k)$ be a Cauchy sequence for $d'$. It is one for the usu
 
 The irrational numbers are the points that lie in all of countably many open sets, the line without $q_1$, the line without $q_2$, and so on. Nothing else was used about them. If open sets $G_1, G_2, \dots$ are given, one puts in the place of $|x - q_n|$ the distance from $x$ to the nearest points outside $G_n$. And this is as far as one can go.
 
-This has names. A distance is *complete* if each Cauchy sequence for it has a limit, and a space is *completely metrisable* if some complete distance gives its convergent sequences. If it also has a countable dense subset, it is called a *Polish space*. The common part of countably many open sets is a *$G_\delta$-set*. The next theorem is known as *Alexandrov's theorem*.
+This has names. A distance is *complete* if each Cauchy sequence for it has a limit, and a space is *completely metrisable* if some complete distance gives its convergent sequences. If it also has a countable dense subset, it is called a *Polish space*. The common part of countably many open sets is a *$G_\delta$-set*. That each $G_\delta$-set in a Polish space is a Polish space again is known as *Alexandrov's theorem*.
 
 :::atom top.metrisation.polish | Which parts can be made complete
 Let $X$ be a space with a countable dense subset, whose convergent sequences come from a complete distance, for instance the line. Let $Y$ be a part of $X$. Then $Y$ has a complete distance with the usual convergent sequences if and only if there are open sets $G_1, G_2, \dots$ in $X$ such that $Y$ consists of the points that lie in all of them.

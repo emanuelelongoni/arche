@@ -42,7 +42,7 @@ export default function Division() {
           <p>{all.at(-1) === 0 ? "The remainder 0 follows itself for ever: the division comes to an end." : "The digits under the line are repeated for ever. The others come once."}</p>
           <p>
             {b === 0
-              ? "Change the number 12. Which numbers give a tail of 2 and a cycle of 3? What do all numbers without a tail have in common?"
+              ? "Change the number 12. Find one with a tail of 2 and a cycle of 3. What do all numbers without a tail have in common?"
               : "Now try 7, 14, 28 and 56. Which part of the number is responsible for the tail?"}
           </p>
         </Said>

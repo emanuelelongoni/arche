@@ -156,7 +156,7 @@ How long does it take? For $1 + 2 + \dots + k$ cards [never more than](https://a
 
 The game has a story. Around 1980, it is told, a stranger on a train to Leningrad showed the problem to the mathematician Konstantin Oskolkov, who took it to his colleagues in Moscow. In 1981 solutions were printed in Moscow, in Bulgaria and in Sweden, and in 1983 Martin Gardner made it known all over the world under the name of *Bulgarian solitaire*.
 
-Three thoughts have done the work. *There are finitely many positions*: so there is a ring. *Something falls and cannot fall for ever*: so from some move on nothing falls. *What remains must put up with this for ever*: the wheels turn at different speeds, and so each hole comes to stand beside each card at some time. This tells us what the rings look like, and for ten cards it tells us the ring itself. For eight cards there are two rings, and to learn which of them a given beginning reaches we still have to play.
+Three thoughts have done the work. *There are finitely many positions*: so there is a ring. *Something falls and cannot fall for ever*: so from some move on nothing falls. *What remains must put up with this for ever*: neighbouring wheels turn at different speeds, and so a hole and a card one level above it come to stand side by side at some time. Then something would fall. This tells us what the rings look like, and for ten cards it tells us the ring itself. For eight cards there are two rings, and to learn which of them a given beginning reaches we still have to play.
 
 :::read R:dev.top.orbits.watched-quantity.kept-and-falling | How can one know the end without following the way?
 More quantities that stay or fall, among them one that falls for ever and by less and less. Then the argument needs more care.
@@ -402,7 +402,8 @@ What tells you a raisin's place, if you know all its future?
 Let the pushed raisin keep a diary. Compare it with the honest raisin that has the same diary.
 +++ Ours
 Read off the diary of the pushed raisin. By the law there is an honest raisin with this diary. Let $x_i$ be its places. Both are always in the same half, so the inequality of the last task holds for every $i$:
-$$|x_i - y_i| \le \tfrac12\bigl(|x_{i+1} - y_{i+1}| + e\bigr).$$ Use it $k$ times, one after the other: the distance at the time $i$ is at most
+$$|x_i - y_i| \le \tfrac12\bigl(|x_{i+1} - y_{i+1}| + e\bigr).$$
+Use it $k$ times, one after the other: the distance at the time $i$ is at most
 $$\tfrac12 e + \tfrac14 e + \dots + \tfrac1{2^k}e + \tfrac1{2^k}\,|x_{i+k} - y_{i+k}|,$$
 and this is less than $e + \frac1{2^k}$, since no distance in the strip is greater than $1$. As it is true for every $k$, the distance is at most $e$.
 :::
@@ -540,9 +541,9 @@ The machine carries the cards of heap $B$ to heap $A$, one at a time, and adds o
 The list is $\frac{14}5, \frac5{21}, \frac17$, and the beginning is $5 \cdot 2^a 3^b$. The first fraction is line 1. The second is the first half of line 2: it needs a factor $7$, which says "we are in line 2", and a factor $3$, which is a card on heap $B$. If there is no factor $3$, the third fraction removes the $7$, and then no fraction will do. The list stops at $2^{a + b + 1}$.
 :::
 
-Nothing in this was special. Take any number of heaps and any number of lines, each of which puts a card on a heap or takes one away if it can. Give each heap a prime number and each line another one (or two that take turns, if a line leads back to itself). Then a line that adds becomes one fraction, and a line that takes away becomes two. [This always works.](A:logic.machines.fractions)
+Nothing in this was special. Take any number of heaps and any number of lines, each of which puts a card on a heap or takes one away if it can. Give each heap a prime number and each line another one (or two that take turns, if a line leads back to itself). Then a line that adds becomes one fraction, and a line that takes away becomes two (twice as many, if the line has two primes). [This always works.](A:logic.machines.fractions)
 
-Such machines look poor. But one can add with them, compare, multiply, and step by step build everything that a computer does. *Whatever a computer program can calculate, a list of fractions can calculate too*, and there is a fixed recipe that turns the program into the list, such that the run of the list stops if and only if the program stops. So a method that finds the end of every list would find the end of every program.
+Such machines look poor. But one can add with them, compare, multiply, and step by step build everything that a computer does. *Whatever a computer program can calculate, a list of fractions can calculate too*, and there is a fixed recipe that turns the program and its input into a list and a beginning, such that the run of the list stops if and only if the program stops. So a method that finds the end of every list would find the end of every program.
 
 :::try halt
 Suppose that there were a method that says for each program $p$ and each input whether $p$ stops with this input or runs for ever. A program is a text, so it can be its own input. Find a program for which the method is wrong.
@@ -576,7 +577,7 @@ Then there are at most $B$ situations. If the run has not stopped after $B$ step
 So there is no formula, either, for how high a run can climb before it stops.
 :::
 
-There are two ways, then, of not knowing the end. *The raisin*: the rule is simple, we know all futures that there can be, and each of them belongs to one diary. We only do not know exactly enough which raisin we have. *The list*: we know the beginning exactly, and each step is without error. For some lists one sees the end at once. But no method is right about all of them. A method that never says anything false is silent about some list and some beginning, and there we can only walk, without knowing whether the walk will end.
+There are two ways, then, of not knowing the end. *The raisin*: the rule is simple, we know all futures that there can be, and each of them belongs to one diary. We only do not know exactly enough which raisin we have. *The list*: we know the beginning exactly, and each step is without error. For some lists one sees the end at once. But no method is right about all of them. A method that never says anything false is silent about some list and some beginning. Another method may answer there, but it is silent somewhere else.
 
 # Your turn
 @ What stops, what goes round, and what cannot be told?

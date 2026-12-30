@@ -24,7 +24,7 @@ Titles and statements of the atoms were read. Their certificates were not looked
 
 | Claim | Atom |
 |---|---|
-| Most raisins come near to every place | `top.orbits.one-orbit-everywhere` |
+| Near every place there is a raisin that comes near to every place | `top.orbits.one-orbit-everywhere` |
 | A finite limit set is a single ring, for continuous steps in compact spaces | `top.orbits.finite-limit-set` |
 | The share of a letter tends to one half with probability $1$ | `prob.limits.normal-numbers`. The letter number $n + 1$ is $L$ exactly if the binary digits $n$ and $n + 1$ agree, so the share follows from the shares of the blocks of two digits |
 | The way from $27$ | `logic.machines.eg-collatz` |

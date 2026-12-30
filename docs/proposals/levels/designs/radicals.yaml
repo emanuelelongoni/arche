@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: where-does-formula-come-from
     question: Where does the formula for the cubic come from?
+    exists: dev.fld.radical.cubic.six-and-two
     role: spine
     answer: >-
       From the expression $u=x_1+\omega x_2+\omega^2x_3$ in the roots, where $\omega$ is a cube root of $1$ and not $1$. The six orders of the roots give up to six values of $u$, but at most two values of $u^3$. So $u^3$ satisfies a quadratic equation with known coefficients, and a square root and cube roots lead back to the three roots. This works if the characteristic is not $2$ or $3$.
@@ -39,6 +40,7 @@ readings:
 
   - id: what-radical-step-look-like
     question: What does one root sign look like in the group?
+    exists: dev.fld.radical.step.more-symmetries
     role: spine
     answer: >-
       Let the field contain an element of order $n$, so that there are $n$ different $n$th roots of $1$. If one adjoins an $n$th root $a$ of an element of the field, a symmetry can only multiply $a$ by a root of $1$. So the group is a group of roots of $1$, and it is cyclic. Conversely each cyclic extension of degree $n$ is made by one $n$th root.
@@ -73,6 +75,7 @@ readings:
 
   - id: when-does-a-tower-reach
     question: When do root signs, one inside the other, reach the roots of an equation?
+    exists: dev.fld.radical.tower.out-and-back
     role: spine
     answer: >-
       In characteristic $0$ exactly if the group of the equation is solvable. One starts from the field of the coefficients and adjoins root signs one after the other, and at the end all roots must lie in the field that one has reached. It may be larger than the field of the roots. Solvable means that the group has a chain of subgroups from the whole group to the identity, each normal in the one before, with commutative quotients. If the equation is irreducible and one of its roots can be reached, all can.
@@ -100,6 +103,7 @@ readings:
 
   - id: why-must-cubic-equations-with
     question: What can real root signs do if all roots are real?
+    exists: dev.fld.radical.real.no-shortcut
     role: tangent
     answer: >-
       No more than square roots. Let an equation be irreducible over a field of real numbers, and let all its roots be real. If one root can be written with real radicals of any order, then all of them can be written with real square roots, and the degree of the field of all roots is a power of $2$. For a cubic this never happens. So the formula has to go through numbers that are not real.
@@ -130,6 +134,7 @@ readings:
 
   - id: why-fifth-degree-fail
     question: Why does the fifth degree fail?
+    exists: dev.fld.radical.fifth.three-neighbours
     role: spine
     answer: >-
       Because there are equations of degree five over the rational numbers whose group consists of all $120$ permutations, and this group has no chain with commutative quotients. The degree alone is not the reason. Other irreducible equations of degree five have a smaller group and a formula.
@@ -168,6 +173,7 @@ readings:
 
   - id: which-equations-prime-degree-can
     question: Can one see from the roots whether there is a formula?
+    exists: dev.fld.radical.prime.three-is-forbidden
     role: spine
     answer: >-
       For an irreducible equation of prime degree in characteristic $0$ one can. It is solvable by radicals exactly if any two different roots generate all the others. Then the roots can be numbered by the remainders modulo the prime $p$, and each symmetry is a map $x\mapsto ax+b$. So an equation of this kind over a field of real numbers has one real root or only real ones, if the prime is odd.

@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 Four people sit at the corners of a square table. They are called $0, 1, 2, 3$, as they follow one another. The table can be turned and reflected in eight ways, and each way sends the four people to new places. Somebody writes down the eight permutations:
 
-$$e,\quad (0\,1\,2\,3),\quad (0\,2)(1\,3),\quad (0\,3\,2\,1),\quad (1\,3),\quad (0\,2),\quad (0\,1)(2\,3),\quad (0\,3)(1\,2) .$$
+$$\begin{aligned} &e,\quad (0\,1\,2\,3),\quad (0\,2)(1\,3),\quad (0\,3\,2\,1), \\ &(1\,3),\quad (0\,2),\quad (0\,1)(2\,3),\quad (0\,3)(1\,2) . \end{aligned}$$
 
 Now the four people exchange their name tags. This can be done in $24$ ways. Then the eight permutations are written down again with the new names. For which of the $24$ ways does one get *the same list*, perhaps in another order?
 
@@ -76,7 +76,7 @@ $$\pi(g(x)) = \alpha(g)(y) .$$
 [^forced]: ![forced]
   Above the old names, below the new ones. As soon as $x$ is called $y$, the name of every other point is known, because the arrow $g$ above is the arrow $\alpha(g)$ below.
 
-$$g(x) = h(x) \iff h^{-1}g \in G_x \iff \alpha(h)^{-1}\alpha(g) \in G_y \iff \alpha(g)(y) = \alpha(h)(y) .$$
+$$\begin{aligned} g(x) = h(x) &\iff h^{-1}g \in G_x \\ &\iff \alpha(h)^{-1}\alpha(g) \in G_y \\ &\iff \alpha(g)(y) = \alpha(h)(y) . \end{aligned}$$
 
 Read this from left to right: the same point gets only one name. Read it from right to left: different points get different names. In the middle stands our assumption, and it is used exactly once, for both.
 

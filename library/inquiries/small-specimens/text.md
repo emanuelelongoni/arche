@@ -370,7 +370,7 @@ A positive number need not be a square here, so our sentence for "between" is no
 
 The paper with fractions forgets only its size, the paper with $\sqrt2$ forgets much more, and the whole plane again only its size. So the gaps do not decide it. What decides is whether *the numbers themselves* can be renamed so that sums and products are kept. The fractions cannot: $1$ stays, and with it everything. The numbers $a + b\sqrt2$ can, because nothing in their sums and products distinguishes $\sqrt2$ from $-\sqrt2$. In the full plane this is distinguished: $\sqrt2$ is a square there, and $-\sqrt2$ is not.
 
-And nothing else can make such a freedom. A map of the paper that keeps lines is affine, up to a renaming of the numbers. The reading that follows shows this. An affine map that also keeps right angles is a similarity: the images of $(1,0)$ and $(0,1)$ are perpendicular, and so are those of $(1,1)$ and $(1,-1)$, so the first two are equally long.
+And nothing else can make such a freedom. A map of the paper that keeps lines is affine, up to a renaming of the numbers. The reading that follows shows this. An affine map that also keeps right angles is a similarity: the images of the vectors $(1,0)$ and $(0,1)$ are perpendicular, and so are those of $(1,1)$ and $(1,-1)$, so the first two are equally long.
 
 :::read R:dev.geo.affine.lines.where-did-it-go | Must a map that keeps straight lines be linear?
 There one asks for less, only that lines go to lines, and nothing about right angles. The answer shows that every freedom beyond the affine maps comes from a renaming of the numbers.

@@ -77,7 +77,7 @@ There are six orders. If both have drawn the same triangle, a motion carries one
 
 But perhaps the table permits stranger exchanges, which have nothing to do with a motion of the triangle? A renaming of the six elements under which the table remains the same is an isomorphism from the group to itself, an *automorphism*. For every $g$ there is one, $x \mapsto gxg^{-1}$, since
 $$(gxg^{-1})(gyg^{-1}) = g(xy)g^{-1} .$$
-It is called the *conjugation* by $g$. Are there others?
+It is called the *conjugation* by $g$, or an *inner* automorphism, because it comes from an element of the group itself. Are there others?
 
 :::pause
 Suppose that an automorphism leaves $r$ and $v$ where they are. Why does it leave everything where it is?
@@ -91,7 +91,7 @@ An automorphism does not change the order of an element. So it exchanges $r$, $v
 Let $G$ be the group of the six motions of the triangle. Every automorphism of $G$ is $x \mapsto gxg^{-1}$ for exactly one $g$ in $G$. So $G$ has exactly six automorphisms, and they form a group isomorphic to $G$.
 :::
 
-So the table has forgotten nothing that belongs to the triangle, and it does not permit anything that the triangle would not permit.
+So one can recover the triangle from the table, up to the names of its corners. What the table cannot say is which of the two turns goes to the left. But it does not permit anything that the triangle would not permit.
 
 ::drills renamings
 
@@ -99,7 +99,7 @@ So the table has forgotten nothing that belongs to the triangle, and it does not
 
 We found three elements of order two, and there were three corners. It looks as if this were the reason. Let us test it with another figure.
 
-A rectangle that is not a square has [four motions][^rectangle]: $e$, two reflections and a half turn. All three except $e$ have the order two, and the product of any two of them is the third.
+A rectangle that is not a square has [four motions][^rectangle]: $e$, two reflections and a half turn. All three except $e$ have the order two, and the product of any two of them is the third. This group is called the *Klein four-group*.
 
 [^rectangle]: ![rectangle]
   Two mirrors and a half turn. The table cannot say which of the three is the turn.

@@ -1,0 +1,161 @@
+owner: dev.grp.linear.su2-covers-so3.half-the-angle
+piles:
+- name: angles
+  title: Half and double
+  show: 2
+  place: after the circle that is wound twice
+  note: '*Halve the angle first.* Then take cosine and sine.'
+  items:
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/sixth-turn
+    marks:
+      purpose: quaternion-of-given-rotation
+      capability: apply
+      about:
+      - geo.quaternions.rotation
+      needs: []
+      world: axis k
+      load: 1
+      belief: The angle of the quaternion is the angle of the rotation.
+    form: choice
+    question: Which quaternion belongs to the turn by $60°$ about the axis $k$?
+    options:
+    - $\frac12 + \frac{\sqrt3}2k$
+    - $\frac{\sqrt3}2 + \frac12k$
+    - $-\frac{\sqrt3}2 + \frac12k$
+    answer: 1
+    notes:
+    - This turns by $120°$.
+    - ''
+    - Here the half angle is $150°$, so it turns by $300°$.
+    explanation: Half of $60°$ is $30°$, with the cosine $\frac{\sqrt3}2$ and the sine $\frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/orders
+    marks:
+      purpose: order-of-quaternion-and-rotation
+      capability: apply
+      about:
+      - grp.linear.su2-covers-so3
+      needs: []
+      world: axis i
+      load: 2
+      belief: A quaternion has the same order as its rotation.
+    form: numbers
+    question: Let $q = \cos 36° + \sin 36°\, i$. Find the smallest $m \ge 1$ with
+    rows:
+    - $\rho_q^m = e$
+    - $q^m = 1$
+    answer:
+    - 5
+    - 10
+    explanation: $\rho_q$ is the turn by $72°$. The powers of $q$ have the angles $36°, 72°, \dots$, and $360°$ is reached with the tenth. The fifth power is $-1$.
+    lean:
+      status: open
+      scope: To be written.
+- name: products
+  title: One product
+  show: 2
+  place: after the product of two quarter turns
+  note: '*Multiply, then read.* Take care of the order: the factor on the right turns first.'
+  items:
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/half-half-angle
+    marks:
+      purpose: product-of-half-turns
+      capability: apply
+      about:
+      - geo.quaternions.algebra
+      needs: []
+      world: two axes at 45 degrees
+      load: 2
+      belief: The product of two half turns is a half turn.
+    form: choice
+    question: Two half turns have axes $u$ and $v$ with an angle of $45°$ between them. What is their product?
+    options:
+    - a half turn about the axis in the middle
+    - a turn by $45°$ about $u \times v$
+    - a turn by $90°$ about the axis perpendicular to both
+    answer: 2
+    notes:
+    - ''
+    - The half angle is $45°$, up to the sign.
+    - ''
+    explanation: $uv = -\cos 45° + \sin 45°\, w$ with $w$ perpendicular to both. So the half angle is $135°$, and the turn is one by $270°$ about $w$, or by $90°$ in the other direction.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/quarter-half
+    marks:
+      purpose: quarter-then-half
+      capability: apply
+      about:
+      - geo.quaternions.rotation
+      needs: []
+      world: axes i and k
+      load: 3
+      belief: Angles about different axes add up.
+    form: numbers
+    question: First a quarter turn about $i$, then a half turn about $k$. The product is $k \cdot \frac{1 + i}{\sqrt2} = \frac{k + j}{\sqrt2}$. How large is
+    rows:
+    - the angle of the result, in degrees
+    - the real part of the quaternion
+    answer:
+    - 180
+    - 0
+    explanation: The real part is $0$, so half the angle is $90°$. The axis is $(0, 1, 1)$.
+    lean:
+      status: open
+      scope: To be written.
+- name: signs
+  title: Signs that stay
+  show: 2
+  place: after the finite groups
+  note: '*Count the elements of order two.* There is only one.'
+  items:
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/klein-in-s3
+    marks:
+      purpose: klein-group-of-quaternions
+      capability: explain
+      about:
+      - grp.linear.finite-subgroups-of-su2
+      needs: []
+      world: brick
+      load: 2
+      belief: Every group of rotations also occurs as a group of quaternions.
+    form: yesno
+    question: The four rotations of a brick form a group in which every element is its own inverse. Is there a group of four quaternions of length $1$ that is a copy of it?
+    answer: false
+    explanation: It has three elements of order $2$, and there is only one such quaternion. The four rotations need all eight quaternions $\pm1, \pm i, \pm j, \pm k$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.su2-covers-so3.half-the-angle/which-lift
+    marks:
+      purpose: when-rotations-lift
+      capability: select
+      about:
+      - grp.linear.false-su2-is-so3-times-c2
+      needs: []
+      world: finite groups of rotations
+      load: 3
+      belief: The sign can never be chosen well.
+    form: choice
+    many: true
+    question: For which groups $K$ of rotations can one choose one quaternion for each element so that products fit?
+    options:
+    - the turns by multiples of $120°$ about one axis
+    - the turns by multiples of $90°$ about one axis
+    - the rotations of the cube
+    - the turns by multiples of $72°$ about one axis
+    answer:
+    - 0
+    - 3
+    notes:
+    - $1$, $\cos 120° + \sin 120°\,u$ and $\cos 240° + \sin 240°\,u$.
+    - It contains a half turn.
+    - They contain half turns.
+    - ''
+    explanation: A half turn has no quaternion with the square $1$. If the number of elements is odd, there are no half turns, and the powers of a quaternion of this odd order do it.
+    lean:
+      status: open
+      scope: To be written.

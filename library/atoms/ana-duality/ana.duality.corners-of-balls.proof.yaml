@@ -1,0 +1,75 @@
+id: ana.duality.corners-of-balls.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Is there room to move both ways?
+gist: A point is not extreme if one can go from it a little in some direction and as far in the opposite one.
+body: |-
+  *The idea*
+
+  If $x+w$ and $x-w$ lie in the ball for some $w\ne0$, then $x$ is not extreme, and conversely. So look for $w$. It is also enough to write $x=tu+(1-t)w$ with $u\ne w$ in the ball and $0<t<1$, since then a short piece of the segment around $x$ has $x$ as its middle.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $e_n=\frac12(u+w)$ with $\|u\|_1,\|w\|_1\le1$. Then $u_n+w_n=2$ and $u_n,w_n\le1$, so $u_n=w_n=1$, and there is nothing left for the other entries. So $e_n$ is extreme, and so is $-e_n$. Let $x$ be another point of the ball. If $x=0$ or $0<\|x\|_1<1$, then $x$ is the middle of $\pm e_1$ or of $(1\pm\varepsilon)x$. If $\|x\|_1=1$, some $n$ has $0<|x_n|<1$. With $t=|x_n|$ we have $x=tu+(1-t)w$, where $u=\frac{x_n}{t}e_n$ and $w=\frac{x-x_ne_n}{1-t}$ have the norm $1$ and are different.
+
+  *Step 2.* Part (b) holds. If $|x_n|<1$ for some $n$, then $x\pm(1-|x_n|)e_n$ lie in the ball. If all $|x_n|=1$ and $x=\frac12(u+w)$, then $u_n=w_n=x_n$ for each $n$, as in the first step.
+
+  *Step 3.* Part (c) holds. For $h$ in the ball let $g=1-|h|$. This is continuous, and $|h\pm g|\le1$. So if $h$ is extreme, $g=0$, that is, $|h|=1$ everywhere, and by the intermediate value theorem $h$ is constant. The two constants are extreme, as one sees at each point of $[0,1]$.
+
+  *Step 4.* Part (d) holds. If $\|f\|_1<1$, argue as in the first step, with any function of norm $1$ in place of $e_1$. If $\|f\|_1=1$, the function $s\mapsto\int_0^s|f|$ is continuous and goes from $0$ to $1$. So there is $s$ where it is $\frac12$. Let $u=2f$ on $[0,s]$ and $0$ elsewhere, and $w=2f-u$. Both have the norm $1$, they are different, and $f=\frac12(u+w)$.
+
+  *Step 5.* Part (e) holds. If $\|x\|<1$, argue as in the first step. If $\|x\|=1$ and $x=\frac12(u+w)$ with $\|u\|,\|w\|\le1$, then by the parallelogram law
+  $$1=\Bigl\|\frac{u+w}2\Bigr\|^2=\frac{\|u\|^2+\|w\|^2}2-\Bigl\|\frac{u-w}2\Bigr\|^2\le1-\Bigl\|\frac{u-w}2\Bigr\|^2,$$
+  so $u=w$.
+
+  *Step 6.* The last claim holds. The unit ball of a dual space is compact and convex in the weak-star topology by [[ana.duality.alaoglu]], so by [[ana.duality.krein-milman]] it is the weak-star closure of the set of the convex combinations of its extreme points. For $L^1([0,1])$ there are none, but the ball is not empty. For $C([0,1])$ the convex combinations are the constants between $-1$ and $1$. They form a segment, which is compact and so closed in the weak-star topology. But the ball contains functions that are not constant. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.corners-of-balls
+requires:
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: The ball of a dual space is weak-star compact.
+- atom: ana.duality.krein-milman
+  capability: apply
+  reason: A compact convex set is the closure of the averages of its extreme points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Summable sequences
+  output: Part (a) holds.
+- id: s2
+  title: Bounded sequences
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Continuous functions
+  output: Part (c) holds.
+- id: s4
+  title: Integrable functions
+  output: Part (d) holds.
+  after:
+  - s1
+- id: s5
+  title: Hilbert spaces
+  output: Part (e) holds.
+  after:
+  - s1
+- id: s6
+  title: No dual spaces
+  output: The last claim holds.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $h$ is continuous on $[0,1]$.
+  used_in:
+  - s3

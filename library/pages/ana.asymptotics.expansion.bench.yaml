@@ -1,0 +1,40 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\alpha_0 < \alpha_1 < \alpha_2 < \cdots$'
+- id: B
+  says: 'the promise holds for every $N$, for both lists'
+- id: C
+  says: '$\lambda$ may be as large as one likes'
+lines:
+- says: 'Suppose that the lists differ, and let $k$ be the first place with $c_k \ne d_k$.'
+  uses: []
+- says: 'For $N = k + 1$ both sums are at most $C\lambda^{-\alpha_{k+1}}$ away from $F(\lambda)$, for all large $\lambda$ and one number $C$.'
+  uses: [1, B]
+- says: 'So they are at most $2C\lambda^{-\alpha_{k+1}}$ away from each other.'
+  uses: [2]
+- says: 'The terms before $k$ are the same. Hence $|c_k - d_k|\,\lambda^{-\alpha_k} \le 2C\lambda^{-\alpha_{k+1}}$.'
+  uses: [1, 3]
+- says: 'So $|c_k - d_k| \le 2C\lambda^{-(\alpha_{k+1} - \alpha_k)}$, and the exponent is negative.'
+  uses: [4, A]
+- says: 'For $\lambda \to \infty$ the right side tends to $0$. So $c_k = d_k$, against the choice of $k$.'
+  uses: [5, C]
+without:
+  A:
+    instead: 'two exponents may be equal'
+    stands: [1, 2, 3, 4]
+    why: 'Line 5 falls. The right side need not become small.'
+    still: 'The first four lines only compare the two sums.'
+    example: 'With the exponents $1, 1, 2, 3, \dots$ the function $\frac1\lambda$ has the lists $1, 0, 0, \dots$ and $0, 1, 0, \dots$. For $N = 1$ the promise is that the difference is at most $C\lambda^{-1}$, and both keep it.'
+  B:
+    instead: 'the promise holds only for $N = 1$'
+    stands: [1]
+    why: 'Line 2 falls for $k \ge 1$.'
+    still: 'Line 1 is only a choice.'
+    example: 'With the exponents $0, 1, 2, \dots$ the function $1$ would have every list that begins with $c_0 = 1$.'
+  C:
+    instead: 'only $\lambda$ between $1$ and $2$ are allowed'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. The right side does not tend to anything.'
+    still: 'The estimates hold for each single $\lambda$.'
+    example: 'On a closed bounded interval of positive $\lambda$ every bounded $F$ has every list, if $C$ is chosen large enough for each $N$.'

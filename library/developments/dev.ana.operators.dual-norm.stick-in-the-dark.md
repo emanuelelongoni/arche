@@ -79,7 +79,7 @@ The heart is the second part, and it is nothing but the triangle inequality. The
 
 In a space without a finite basis finitely many steps from the line of $x$ never reach every vector, and in general not even an infinite sequence of steps is enough. For such spaces there is a theorem which we take over without a proof. It takes our step, and repeats it with [the axiom of choice][^choice] until no direction is left.
 
-[^choice]: It also gives [every vector space a basis](/read/dev.lin.bases.existence.always-a-basis). In general nobody can write the extension down.
+[^choice]: It also gives [every vector space a basis](/read/dev.lin.bases.existence.always-a-basis). In general nobody can write the extension down. [How much freedom is there at each step?](/read/dev.ana.measure.hahn-banach.price-of-a-pear)
 
 :::atom ana.duality.extension | Hahn and Banach
 Let $U$ be a subspace of a real normed space $X$, let $C \ge 0$, and let $f$ be a linear map from $U$ to the numbers with $|f(x)| \le C\,\|x\|$ for all $x$ in $U$. Then there is a linear map $F$ from $X$ to the numbers with the same bound $|F(x)| \le C\,\|x\|$ for all $x$ in $X$, and $F = f$ on $U$.

@@ -1,0 +1,55 @@
+id: ana.duality.weak-bounded.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Let the vectors act on the measurements
+gist: As functions on the dual space, which is complete, the vectors are a family that is bounded at every point.
+body: |-
+  *The idea*
+
+  One measurement that shows the full length of $x$ settles (a) and (c). For (b) all measurements are needed at once, and completeness is found in the dual space.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (c) hold. If $f(x)=f(x')$ for all $f\in X^*$, then $x=x'$ by [[ana.operators.dual-norm]]. By the same theorem there is $f$ with $\|f\|\le1$ and $f(x)=\|x\|$. Then $\|x_n\|\ge f(x_n)\to\|x\|$.
+
+  *Step 2.* Part (b) holds. Let $J(x_n)$ be the function $f\mapsto f(x_n)$ on $X^*$. It is linear and continuous, with $\|J(x_n)\|=\|x_n\|$. The space $X^*$ is complete by [[ana.operators.space]]. For each single $f\in X^*$ the numbers $J(x_n)(f)=f(x_n)$ converge, so they are bounded. By [[ana.fourier.uniform-boundedness]] the norms $\|J(x_n)\|$ are bounded. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.weak-bounded
+requires:
+- atom: ana.operators.dual-norm
+  capability: apply
+  reason: Find a measurement that shows the full length.
+- atom: ana.operators.space
+  capability: apply
+  reason: The dual space is complete.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Pass from a bound for each measurement to one bound for the norms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One measurement
+  output: Parts (a) and (c) hold.
+- id: s2
+  title: All measurements
+  output: Part (b) holds.
+hypotheses:
+- hypothesis: $f(x_n)\to f(x)$ for all $f\in X^*$
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: Each vector is replaced by the function that it is on the dual space. This space is complete even if $X$ is
+    not.
+  distance: 2
+  span:
+  - s2

@@ -1,0 +1,155 @@
+owner: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece
+piles:
+- name: copies
+  title: Count the pieces
+  show: 2
+  place: after the first refuted claim
+  note: '*Can $l = l + 1$ happen?* Look for a copy of the group inside itself or among its quotients.'
+  items:
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/which-have-none
+    marks:
+      purpose: no-composition-series
+      capability: apply
+      about:
+      - grp.pieces.no-copy
+      needs: []
+      world: infinite groups
+      load: 2
+      belief: Only infinite groups with a generator have no composition series.
+    form: choice
+    many: true
+    question: Which of these groups have a composition series?
+    options:
+    - $\mathbb Z \times \mathbb Z$
+    - the symmetries of a cube
+    - all complex numbers other than $0$, with multiplication
+    - $\mathbb Z/1000$
+    answer:
+    - 1
+    - 3
+    notes:
+    - The quotient by $\mathbb Z \times 2\mathbb Z$ is finite, and this subgroup is a copy of the whole.
+    - It is finite.
+    - Squaring is onto and has a kernel with two elements.
+    - It is finite.
+    explanation: Every finite group has one. For the two infinite groups a normal subgroup or a quotient is a copy of the whole.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/product-copies
+    marks:
+      purpose: infinite-product-copy
+      capability: apply
+      about:
+      - grp.pieces.no-copy
+      needs: []
+      world: products
+      load: 3
+      belief: A group in which every element has order two is small.
+    form: yesno
+    question: Let $G$ be the group of all sequences $(a_1, a_2, a_3, \dots)$ of zeros and ones, added modulo $2$. Is $G$ isomorphic to $G/N$ for some normal subgroup $N \ne \lbrace e \rbrace$?
+    answer: true
+    explanation: Strike out the first entry. This is a homomorphism onto $G$, and its kernel has two elements.
+    lean:
+      status: open
+      scope: To be written.
+- name: ladders
+  title: Rising and falling
+  show: 2
+  place: after the statement on the two ladders
+  note: '*Two questions.* Is there always a next step? Does one arrive?'
+  items:
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/which-condition
+    marks:
+      purpose: which-chain-fails
+      capability: recognise
+      about:
+      - grp.series.max-and-min-are-independent
+      needs: []
+      world: infinite groups
+      load: 2
+      belief: If falling chains stop, then rising ones do too.
+    form: choice
+    question: In the group of all rational numbers with addition, which chains of subgroups can go on for ever?
+    options:
+    - rising ones and falling ones
+    - only rising ones
+    - only falling ones
+    - none
+    answer: 0
+    notes:
+    - ''
+    - $\mathbb Z > 2\mathbb Z > 4\mathbb Z > \cdots$ falls for ever.
+    - $\mathbb Z < \frac12\mathbb Z < \frac14\mathbb Z < \cdots$ rises for ever.
+    - ''
+    explanation: The multiples of $2^k$, for all whole numbers $k$, form a chain without end in both directions.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/steps-from-tn
+    marks:
+      purpose: descend-in-t
+      capability: apply
+      about:
+      - grp.series.max-and-min-are-independent
+      needs: []
+      world: roots of unity
+      load: 1
+      belief: From an element of high order one never arrives.
+    form: numbers
+    question: Let $T_n$ be the group of all complex $z$ with $z^{2^n} = 1$.
+    rows:
+    - How many pieces has $T_{10}$?
+    - How many elements has $T_{10}/T_4$?
+    answer:
+    - 10
+    - 64
+    explanation: '$T_{10}$ is cyclic with $2^{10}$ elements, and $1024 : 16 = 64$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: infinite-pieces
+  title: Infinite groups with a list
+  show: 2
+  place: after the refuted claim on subgroups
+  note: '*Simple or not?* A simple group is one piece, whatever its size.'
+  items:
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/hotel-pieces
+    marks:
+      purpose: pieces-of-finitary
+      capability: apply
+      about:
+      - grp.series.eg-infinite-simple-group
+      needs: []
+      world: finitary permutations
+      load: 3
+      belief: A finite list needs a finite group.
+    form: numbers
+    question: Take all permutations of the points $1, 2, 3, \dots$ that move only finitely many points, odd ones included. How many composition factors has this group?
+    rows:
+    - in all
+    - with finitely many elements
+    answer:
+    - 2
+    - 1
+    explanation: The even ones form a normal subgroup of index two, and it is simple. So the pieces are $C_2$ and an infinite group.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/subgroup-normal
+    marks:
+      purpose: normal-subgroup-inherits
+      capability: select
+      about:
+      - grp.series.false-subgroups-inherit-composition-series
+      needs: []
+      world: any
+      load: 2
+      belief: If subgroups need not inherit a composition series, neither do normal subgroups.
+    form: yesno
+    question: Let $G$ have a composition series and let $N$ be a normal subgroup. Does $N$ have one?
+    answer: true
+    explanation: 'Cut the route of $G$ with $N$. The images in the simple pieces are everything or nothing, because $N$ is normal. For a subgroup that is not normal this can fail: the images may be any subgroups of the pieces, and an infinite simple piece can have a subgroup without a route.'
+    lean:
+      status: open
+      scope: To be written.

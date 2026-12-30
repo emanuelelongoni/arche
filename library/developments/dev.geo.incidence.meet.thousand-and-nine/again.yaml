@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Count pairs of points
+  ask: Why do $n$ points and $n$ lines meet at most about $n^{3/2}$ times in every plane? And why can one not do better with this idea?
+  say: Two points have only one line, so $\sum k_\ell(k_\ell - 1) \le n^2$, and the square of the mean of the $k_\ell$ is at most the mean of the squares.
+    The plane modulo a prime obeys the same rule and reaches the bound.
+- part: Nobody can draw the small plane
+  ask: How do points and lines become a drawing, and what is few in it?
+  say: The points are the vertices, and on each line neighbouring points are joined. There are $I - m$ edges and at most $\frac{m^2}2$ crossings, since
+    two lines cross only once.
+- part: Throw coins
+  ask: How does the weak bound $\mathrm{cr} \ge e - 3n$ become a strong one?
+  say: Keep each vertex with the probability $p$. An edge survives with $p^2$ and a crossing with $p^4$. The weak bound for the means gives $p^4\mathrm{cr}
+    \ge p^2e - 3pn$, and $p = \frac{4n}e$ gives $\frac{e^3}{64n^2}$.
+- part: Back to the lines
+  ask: What is the bound on paper, and which example shows that its exponent is right?
+  say: 'At most $4(mn)^{2/3} + m + 4n$ meetings. In a grid of $k$ columns and $2k^2$ rows the lines $y = sx + t$ with $s \le k$, $t \le k^2$ contain $k$
+    points each: $2k^3$ points, $k^3$ lines, $k^4$ meetings.'

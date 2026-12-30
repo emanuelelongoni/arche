@@ -1,0 +1,139 @@
+owner: dev.grp.averaging.split.centre-of-six
+piles:
+- name: centre
+  title: Images and their average
+  show: 3
+  note: '*Three steps.* Any choice, all its images, the average.'
+  items:
+  - id: dev.grp.averaging.split.centre-of-six/average-line
+    marks: {purpose: average-the-images, capability: apply, about: [grp.extensions.maschke], needs: [], world: lists of numbers, load: 1}
+    form: numbers
+    question: The four turns of a square move the four places of a list around. Begin with the list $u = (1, 2, 0, 1)$ and take the average of its four
+      images.
+    rows:
+    - Each entry of the average is
+    answer:
+    - 1
+    explanation: Each number stands once in each place. So each entry is $\frac{1 + 2 + 0 + 1}4 = 1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.split.centre-of-six/two-elements
+    marks: {purpose: average-a-projection, capability: apply, about: [grp.extensions.maschke.proof-average-a-projection], needs: [], world: a map of the
+        plane, load: 2}
+    form: numbers
+    question: Let $t(x, y) = (x + 4y, \, -y)$. Then $t^2 = 1$, and the line $y = 0$ is kept. Begin with the projection $\pi_0(x, y) = (x, 0)$. The average
+      of $\pi_0$ and $t\pi_0t^{-1}$ is $\pi(x, y) = (x + cy, \, 0)$.
+    rows:
+    - $c$
+    answer:
+    - 2
+    explanation: $t^{-1} = t$, so $t\pi_0t(x, y) = t(x + 4y, 0) = (x + 4y, 0)$. The average is $(x + 2y, 0)$. Its kernel is spanned by $(-2, 1)$, and $t(-2,
+      1) = (2, -1)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.split.centre-of-six/which-primes
+    marks: {purpose: check-where-one-divides, capability: recognise, about: [grp.extensions.maschke], needs: [], world: a group of order twelve, load: 1}
+    form: choice
+    many: true
+    question: A group with $12$ elements acts on spaces of finite dimension. Over which fields does Maschke's theorem promise that every kept subspace has
+      a kept complement?
+    options:
+    - the rational numbers
+    - $\mathbb F_2$
+    - $\mathbb F_3$
+    - $\mathbb F_5$
+    notes:
+    - ''
+    - Is $12$ zero in this field?
+    - Is $12$ zero in this field?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: $12$ is zero exactly modulo $2$ and modulo $3$ among these.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.split.centre-of-six/why-projections
+    marks: {purpose: choose-what-to-average, capability: explain, about: [grp.extensions.maschke.proof-average-a-projection], needs: [], world: a proof,
+      load: 2, belief: One can average anything.}
+    form: choice
+    question: Why does the proof average projections onto $W$, and not vectors that span a complement?
+    options:
+    - The average of projections onto $W$ is again one, while the average of vectors outside $W$ may lie in $W$.
+    - Vectors cannot be added over every field.
+    - There are too many vectors in a complement.
+    - A projection never changes under the group.
+    notes:
+    - ''
+    - Addition of vectors is always possible.
+    - One vector may be enough, if the complement is a line.
+    - If it did not change, one would not have to average.
+    answer: 0
+    explanation: If the group contains $-1$, the average of $u$ and $-u$ is zero. With projections this cannot happen, since each of them sends $w \in W$
+      to $w$.
+    lean:
+      status: open
+      scope: To be written.
+- name: fail
+  title: When one may not divide
+  show: 2
+  note: '*Look for a list that nobody moves.* What is its sum?'
+  items:
+  - id: dev.grp.averaging.split.centre-of-six/places-and-primes
+    marks: {purpose: test-the-constant-list, capability: apply, about: [grp.extensions.maschke-converse], needs: [], world: lists modulo a prime, load: 2}
+    form: choice
+    many: true
+    question: All permutations of the places act on the lists of $6$ numbers modulo $p$. For which $p$ have the lists with the sum zero a kept complement?
+    options:
+    - $p = 2$
+    - $p = 3$
+    - $p = 5$
+    - $p = 7$
+    notes:
+    - What is the sum of a constant list?
+    - What is the sum of a constant list?
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: The complement would be spanned by a constant list with the sum one, $6a = 1$. This is possible modulo $5$ and $7$. Modulo $5$ the order
+      $720$ of the group is zero, and still this subspace can be split off.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.split.centre-of-six/count-kept-lines
+    marks: {purpose: find-what-is-kept, capability: apply, about: [grp.extensions.linear-representation], needs: [], world: a group modulo three, load: 2}
+    form: numbers
+    question: Let $g(x, y) = (x + y, \, y)$ on pairs of numbers modulo $3$. It generates a group of order three.
+    rows:
+    - How many lines does the group keep?
+    answer:
+    - 1
+    explanation: $(x, y)$ with $y \ne 0$ goes to $(x + y, y)$, and this is no multiple. So only the line $y = 0$ is kept, and it has no kept complement.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.split.centre-of-six/order-zero-means
+    marks: {purpose: read-the-converse, capability: explain, about: [grp.extensions.maschke-converse], needs: [], world: a claim, load: 2, belief: 'If the
+        order is zero in the field, nothing can be split.'}
+    form: choice
+    question: A finite group acts on a space over a field in which its order is zero. What can you say for certain?
+    options:
+    - Some action of this group over this field has a kept subspace without a kept complement.
+    - This action has a kept subspace without a kept complement.
+    - This action is irreducible.
+    - This action has only finitely many kept subspaces.
+    notes:
+    - ''
+    - Let every element act as the identity.
+    - Let every element act as the identity on a plane.
+    - Let every element act as the identity on a plane over an infinite field.
+    answer: 0
+    explanation: The regular representation is such an action. The given one may be harmless, for example if every element acts as the identity.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,21 @@
+id: ana.duality.almost-convergent
+kind: statement
+cluster: ana-duality
+status: draft
+title: What all Banach limits agree on
+gist: The Banach limits of a bounded sequence fill an interval whose ends are limits of moving averages.
+body: |-
+  A *Banach limit* is a linear $L:\ell^\infty\to\mathbb R$ on the bounded real sequences $x=(x_1,x_2,\ldots)$ with $L(1,1,\ldots)=1$, with $L(x)\ge0$ if all $x_n\ge0$, and with $L(x_2,x_3,\ldots)=L(x)$. For $x\in\ell^\infty$ let
+  $$p(x)=\lim_{n\to\infty}\ \sup_{m\ge1}\ \frac{x_m+x_{m+1}+\cdots+x_{m+n-1}}n.$$
+
+  (a) The limit exists, and the numbers $L(x)$ for all Banach limits $L$ are exactly the numbers of the interval $[-p(-x),p(x)]$.
+
+  (b) (Lorentz) All Banach limits have the same value $s$ at $x$ if and only if the averages $\frac1n(x_m+\cdots+x_{m+n-1})$ tend to $s$ for $n\to\infty$, uniformly in $m$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.duality.banach-limit
+  capability: read
+  reason: Know limits for all bounded sequences.

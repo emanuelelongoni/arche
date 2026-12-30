@@ -1,0 +1,175 @@
+owner: dev.ana.asymptotics.watson.stop-in-time
+piles:
+- name: stop
+  title: Stop in time
+  show: 2
+  place: after the two promises
+  note: '*First $N$, then $\lambda$.* And for a given $\lambda$ look for the smallest term.'
+  items:
+  - id: dev.ana.asymptotics.watson.stop-in-time/where-to-stop
+    marks:
+      purpose: smallest-term
+      capability: apply
+      about:
+      - ana.asymptotics.watson
+      - ana.asymptotics.eg-divergent
+      needs: []
+      world: real
+      load: 1
+      belief: The smallest term is the last one.
+    form: numbers
+    question: The terms of a series have the sizes $\frac{k!}{\lambda^{k + 1}}$ for $k = 0, 1, 2, \dots$, with $\lambda = 7.5$. For which $k$ is the size
+      smallest?
+    answer: 7
+    explanation: From $k$ to $k + 1$ the size is multiplied by $\frac{k + 1}{7.5}$. This is less than $1$ up to $k + 1 = 7$. So the term with $k = 7$ is
+      the smallest.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.watson.stop-in-time/promise
+    marks:
+      purpose: order-of-quantifiers
+      capability: explain
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 2
+      belief: An asymptotic series converges slowly.
+    form: choice
+    question: Which sentence says that $F(\lambda) \sim \sum c_k\lambda^{-k}$?
+    options:
+    - For each large $\lambda$ the partial sums tend to $F(\lambda)$.
+    - For each $N$ the error after the terms $k < N$ is at most $C_N\lambda^{-N}$ for all large $\lambda$.
+    - There is one $C$ such that for all $N$ and all large $\lambda$ the error is at most $C\lambda^{-N}$.
+    notes:
+    - This is convergence. Which of $N$ and $\lambda$ is fixed first?
+    - ''
+    - Here $C$ does not depend on $N$. That is more than the definition asks.
+    answer: 1
+    explanation: For each number $N$ of terms there is one bound, good for all large $\lambda$. How large, and which constant, may depend on $N$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.watson.stop-in-time/convergent-too
+    marks:
+      purpose: convergent-is-asymptotic
+      capability: explain
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 2
+      belief: Asymptotic means divergent.
+    form: yesno
+    question: The series $\sum_{k \ge 1}\frac{2^k}{\lambda^k}$ converges for $\lambda > 2$, to $\frac2{\lambda - 2}$. Is it also an asymptotic expansion
+      of this function for $\lambda \to \infty$?
+    answer: true
+    explanation: The error after the powers below $N$ is $\frac{2^N}{\lambda^N}\cdot\frac{\lambda}{\lambda - 2}$, at most a constant times $\lambda^{-N}$.
+      Every convergent series in powers of $\frac1\lambda$ is asymptotic. The converse fails.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.watson.stop-in-time/flaw-more
+    marks:
+      purpose: more-terms
+      capability: explain
+      about:
+      - ana.asymptotics.eg-divergent
+      needs: []
+      world: real
+      load: 1
+      belief: More terms make a better value.
+    form: choice
+    question: 'Somebody calculates $F(4)$ from $\frac14 - \frac1{16} + \frac2{64} - \frac6{256} + \frac{24}{1024} - \cdots$, adds thirty terms and says:
+      "Now it must be very exact." What do you say?'
+    options:
+    - Right. More terms are better.
+    - Thirty terms are not enough. Take a hundred.
+    - After four or five terms the sums only get worse.
+    notes:
+    - By which factor does the size change from $k$ to $k + 1$?
+    - What do the terms do for large $k$?
+    - ''
+    answer: 2
+    explanation: The terms are smallest for $k = 3$ and $k = 4$ and then grow without bound. After thirty terms the sum is far away. The best that this
+      series gives here is an error of about $0.01$.
+    lean:
+      status: open
+      scope: To be written.
+- name: half
+  title: Between two sums
+  show: 2
+  place: after the half of the last term
+  note: '*The truth cuts the step in two.* Two neighbouring errors add up to the term between them.'
+  items:
+  - id: dev.ana.asymptotics.watson.stop-in-time/bracket
+    marks:
+      purpose: use-the-sign
+      capability: apply
+      about:
+      - ana.asymptotics.eg-divergent
+      needs: []
+      world: real
+      load: 1
+      belief: The next sum is always the better one.
+    form: choice
+    question: For $F(10)$ you have $S_4 = 0.0914$ and $S_5 = 0.09164$. What is certain?
+    options:
+    - $0.0914 < F(10) < 0.09164$
+    - $F(10) > 0.09164$
+    - $S_{N + 1}$ is nearer to $F(10)$ than $S_N$, for every $N$
+    notes:
+    - ''
+    - Which sign has the first term left out after $S_5$?
+    - What do the sums do for large $N$?
+    answer: 0
+    explanation: The error of $S_N$ has the sign of the first term left out. So $F$ lies between $S_N$ and $S_{N + 1}$ for every $N$. Where in between is
+      not said.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.watson.stop-in-time/which-share
+    marks:
+      purpose: which-place-wins
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      - ana.asymptotics.eg-divergent
+      needs: []
+      world: real
+      load: 2
+      belief: The share is always one half.
+    form: numbers
+    question: The remainder of another function is $\int_0^\infty\frac1{1 + 2t}(te^{-t})^N\,dt$ for $\lambda = N$, and the first term left out is the same
+      integral without the fraction. Which share of this term is the error, for large $N$?
+    answer: 1/3
+    explanation: The place that wins is $t = 1$, and there the fraction is $\frac13$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.watson.stop-in-time/double
+    marks:
+      purpose: accuracy-and-lambda
+      capability: apply
+      about:
+      - ana.asymptotics.eg-divergent
+      needs: []
+      world: real
+      load: 1
+      belief: Twice the parameter gives half the error.
+    form: choice
+    question: For $\lambda = 10$ the best stop gives an error of about $2 \cdot 10^{-5}$. What will it be for $\lambda = 20$?
+    options:
+    - about $10^{-5}$
+    - about $5 \cdot 10^{-6}$
+    - below $10^{-8}$
+    notes:
+    - Half the error would be the law $\frac1\lambda$. How small is the smallest term?
+    - A quarter of the error would be the law $\frac1{\lambda^2}$.
+    - ''
+    answer: 2
+    explanation: The best error is about $e^{-\lambda}$, up to a slowly changing factor. If $\lambda$ doubles, the number of good digits doubles.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,234 @@
+owner: dev.top.metrisation.polish.walls-at-the-holes
+piles:
+- name: wall
+  title: Where does the sequence run?
+  show: 2
+  place: after the line without 0
+  note: '*Look at the ways out.* A distance with the usual convergent sequences is complete if every sequence that runs into a hole, or to infinity, stops
+    coming together.'
+  items:
+  - id: dev.top.metrisation.polish.walls-at-the-holes/two-ways
+    marks:
+      purpose: distance-with-a-wall
+      capability: apply
+      about:
+      - top.metrisation.polish
+      needs: []
+      world: real line
+      load: 1
+      belief: Nothing can get past the wall.
+    form: numbers
+    question: On the line without $0$ let $d'(x, y) = |x - y| + \left|\frac1{|x|} - \frac1{|y|}\right|$. How long are these ways?
+    rows:
+    - from $1$ to $\frac12$
+    - from $\frac1{10}$ to $\frac1{11}$
+    - from $1$ to $-1$
+    answer:
+    - 3/2
+    - 111/110
+    - 2
+    explanation: '$\frac12 + |1 - 2| = \frac32$. Then $\frac1{110} + |10 - 11| = \frac{111}{110}$: near the hole the line counts little and the wall counts
+      much. And from $1$ to $-1$ it is $2 + 0$. The wall does not separate the two sides, since only the difference of the heights is counted.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.polish.walls-at-the-holes/half-line-distances
+    marks:
+      purpose: complete-or-not
+      capability: recognise
+      about:
+      - top.metrisation.polish
+      needs: []
+      world: real line
+      load: 2
+      belief: A wall at the hole is always enough.
+    form: choice
+    question: The numbers $x > 0$ have two ways out, to $0$ and to infinity. All these distances have the usual convergent sequences. With which of them
+      are the numbers $x > 0$ complete?
+    many: true
+    options:
+    - $|x - y|$
+    - $|x - y| + \left|\frac1x - \frac1y\right|$
+    - $|\ln x - \ln y|$
+    - $\left|\frac1x - \frac1y\right|$
+    notes:
+    - Which sequence has lost its limit?
+    - ''
+    - ''
+    - How far is it from $1000$ to $2000$?
+    answer:
+    - 1
+    - 2
+    explanation: A sequence that comes together for the second distance has a limit in the line, and its values $\frac1x$ are bounded, so the limit is not
+      $0$. The third is the usual distance of the logarithms, and these fill the whole line, which is complete. For the first $1, \frac12, \frac13, \dots$
+      come together, and for the last the numbers $1, 2, 3, \dots$
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.polish.walls-at-the-holes/no-sequence-changes
+    marks:
+      purpose: same-convergent-sequences
+      capability: explain
+      about:
+      - top.metrisation.polish
+      needs: []
+      world: real line
+      load: 1
+      belief: Convergence decides which sequences come together.
+    form: yesno
+    question: Two distances on a set have the same convergent sequences with the same limits. Must they have the same Cauchy sequences?
+    answer: false
+    explanation: On the numbers other than $0$ the distances $|x - y|$ and $|x - y| + \left|\frac1{|x|} - \frac1{|y|}\right|$ have the same convergent sequences.
+      But $1, \frac12, \frac13, \dots$ is a Cauchy sequence only for the first.
+    lean:
+      status: open
+      scope: To be written.
+- name: holes
+  title: Can the holes be listed?
+  show: 2
+  place: after the theorem on countable intersections of open sets
+  note: '*A wall at each hole.* It needs a list of closed sets that were taken away. If there is one, there is a new distance. If you believe that there
+    is none, a proof is still to be given.'
+  items:
+  - id: dev.top.metrisation.polish.walls-at-the-holes/small-weights
+    marks:
+      purpose: weights-of-the-walls
+      capability: apply
+      about:
+      - top.metrisation.polish
+      needs: []
+      world: real line
+      load: 2
+      belief: A wall with a small weight can be climbed.
+    form: numbers
+    question: The new distance on the irrational numbers is $|x - y| + \sum_n \frac1{2^n} \min\left(1, \left|\frac1{|x - q_n|} - \frac1{|y - q_n|}\right|\right)$.
+      A sequence tends to the fraction $q_3$ in the usual sense. Which is the greatest number such that, however late one looks, some two
+      later members have at least this distance because of the wall at $q_3$ alone? And which bound for what all the walls after the $10$th contribute together does one get by adding up their weights?
+    rows:
+    - distance that comes again and again
+    - sum of the weights after the $10$th
+    answer:
+    - 1/8
+    - 1/1024
+    explanation: For each member there is a later one whose height at the third wall is larger by more than $1$. This counts $\frac1{2^3}$. So the sequence
+      is not a Cauchy sequence. And it cannot be more, since each difference is cut off at $1$. The weights after the $10$th add up to $\frac1{2^{11}} + \frac1{2^{12}} + \cdots = \frac1{2^{10}}$, and these walls together never contribute more.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.polish.walls-at-the-holes/which-can-be
+    marks:
+      purpose: sets-with-a-complete-distance
+      capability: recognise
+      about:
+      - top.metrisation.polish
+      - top.most.countable-complete
+      needs: []
+      world: real line
+      load: 2
+      belief: A set with many holes cannot be made complete.
+    form: choice
+    question: For which of these sets of real numbers is there a complete distance with the usual convergent sequences?
+    many: true
+    options:
+    - the irrational numbers
+    - the rational numbers
+    - $1, \frac12, \frac13, \frac14, \dots$
+    - the numbers between $0$ and $1$, without $0$ and $1$
+    notes:
+    - ''
+    - How many holes does it have?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first loses countably many points of the line, so each gets a wall. The rational numbers are countable and have no isolated point,
+      so there is none for them. In the third all points are isolated, and one can use $|x - y| + |\frac1x - \frac1y|$. The last is an open interval.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.polish.walls-at-the-holes/list-of-irrationals
+    marks:
+      purpose: weights-of-the-walls
+      capability: explain
+      about:
+      - top.metrisation.polish
+      - top.most.countable-complete
+      needs: []
+      world: real line
+      load: 2
+      belief: Each hole can be walled off, so all of them can.
+    form: fault
+    question: Someone “proves” that there is a complete distance on the rational numbers with the usual convergent sequences. Which is the first line that
+      is wrong?
+    lines:
+    - A number is rational if and only if it is different from every irrational number.
+    - So the rational numbers are the common part of the open sets “the line without $r$”, one for each irrational $r$.
+    - Write the irrational numbers as a list $r_1, r_2, \dots$
+    - Give the wall at $r_n$ the weight $\frac1{2^n}$, and add all of them to $|x - y|$.
+    answer: 2
+    explanation: The irrational numbers do not fit on a list. This is the only mistake, and it cannot be repaired, since by Baire’s theorem there is no
+      such distance.
+    lean:
+      status: open
+      scope: To be written.
+- name: without
+  title: Only open sets
+  show: 1
+  place: after the version with compact pieces
+  note: '*What does the sentence need?* Open dense sets, and at the end a point. The point comes from a complete distance, or from closed sets in a compact
+    one.'
+  items:
+  - id: dev.top.metrisation.polish.walls-at-the-holes/empty-common-part
+    marks:
+      purpose: closed-sets-in-each-other
+      capability: explain
+      about:
+      - top.second-proofs.baire
+      needs: []
+      world: real line
+      load: 1
+      belief: Closed sets inside each other always leave a point.
+    form: yesno
+    question: Let $F_1 \supseteq F_2 \supseteq F_3 \supseteq \cdots$ be closed sets of real numbers, none of them empty. Must they have a common point?
+    answer: false
+    explanation: Let $F_n$ be the set of all numbers $x \ge n$. Each is closed and not empty, and no number lies in all of them. If $F_1$ is bounded, it
+      is compact, and then there is a common point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.polish.walls-at-the-holes/baire-spaces
+    marks:
+      purpose: where-the-sentence-holds
+      capability: recognise
+      about:
+      - top.second-proofs.baire
+      - top.most.countable-complete
+      needs: []
+      world: real line
+      load: 2
+      belief: The usual distance must be complete.
+    form: choice
+    question: In which of these spaces, with the usual distance, is the common part of any countably many open dense sets again dense?
+    many: true
+    options:
+    - the numbers between $0$ and $1$, without $0$ and $1$
+    - the rational numbers
+    - the irrational numbers
+    - the whole numbers
+    notes:
+    - ''
+    - Take out one point after the other.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The interval has compact pieces, and it also has a complete distance. The irrational numbers have one, too, though the usual one is not
+      complete. In the whole numbers every point is open, so only the whole space is dense. In the rational numbers the sets “all without $q_n$” are open
+      and dense, and they have no common point.
+    lean:
+      status: open
+      scope: To be written.

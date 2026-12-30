@@ -1,0 +1,167 @@
+.routes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 10px 0;
+}
+.page .plate .routes p {
+  margin: 0;
+}
+.routes__wide {
+  overflow-x: auto;
+}
+.page .plate .places {
+  width: auto;
+  margin: 12px 0;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+.page .plate .places th {
+  padding: 2px 8px;
+  border: 0;
+  font-weight: 400;
+  font-size: 16px;
+  font-style: normal;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+.page .plate .places td {
+  padding: 0;
+  border: 0;
+}
+.places button {
+  width: 100%;
+  min-width: 64px;
+  min-height: 44px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: var(--air);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.places button[data-full] {
+  background: var(--canopy);
+  color: var(--air);
+}
+.places button[aria-pressed="true"] {
+  border-color: var(--other);
+}
+.page .plate .blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 60px;
+  align-items: center;
+}
+.block {
+  min-width: 34px;
+  padding: 5px 9px;
+  border: 1.5px solid var(--canopy);
+  border-radius: 8px;
+  background: var(--air);
+  text-align: center;
+}
+.block[data-large] {
+  padding: 14px 40px;
+  background: var(--canopy);
+  color: var(--air);
+}
+.movers__one {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.movers__one:focus {
+  outline: none;
+}
+.movers__one:focus-visible circle {
+  stroke-width: 4;
+}
+.movers__in {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.movers__out {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+.movers__way {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.movers__tip {
+  fill: var(--other);
+}
+.page .plate .movers text {
+  font-size: 19px;
+  text-anchor: middle;
+}
+@media (max-width: 720px) {
+  .routes {
+    grid-template-columns: 1fr;
+  }
+}
+.places--still span {
+  display: block;
+  min-width: 64px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--air);
+  text-align: center;
+}
+.places--still span[data-full] {
+  background: var(--canopy);
+  color: var(--air);
+}
+.page .plate .divisors text {
+  font-size: 16px;
+  text-anchor: middle;
+}
+.divisors__on {
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.divisors__off {
+  stroke: var(--canopy);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.divisors__here {
+  fill: var(--air);
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.lattice__dot {
+  fill: var(--canopy);
+  opacity: 0.5;
+}
+.lattice__line {
+  fill: var(--canopy);
+}
+.lattice__open {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.lattice__image {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.lattice__ring {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.page .plate .lattice text {
+  font-size: 20px;
+  text-anchor: middle;
+}

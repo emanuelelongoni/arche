@@ -1,0 +1,164 @@
+owner: dev.grp.centres.count.three-kinds
+piles:
+- name: classes
+  title: Up to shifts
+  show: 2
+  place: after the pause on sixths
+  note: '*Count with the determinant.* $2 - 2\cos t$.'
+  items:
+  - id: dev.grp.centres.count.three-kinds/honeycomb-classes
+    marks:
+      purpose: classes-in-honeycomb
+      capability: apply
+      about:
+      - grp.centres.count.proof
+      needs: []
+      world: honeycomb
+      load: 2
+      belief: Each linear part has one centre.
+    form: numbers
+    question: For the honeycomb the linear parts are the turns by $0°, 60°, 120°, 180°, 240°, 300°$. How many classes of centres up to shifts belong to
+    rows:
+    - the turn by $60°$?
+    - the turn by $120°$?
+    - the turn by $180°$?
+    - all five turns together?
+    answer:
+    - 1
+    - 3
+    - 4
+    - 12
+    explanation: $1 + 3 + 4 + 3 + 1 = 12 = 2 \cdot 6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.count.three-kinds/chessboard-middle
+    marks:
+      purpose: same-kind-or-not
+      capability: recognise
+      about:
+      - grp.centres.count
+      needs: []
+      world: chessboard
+      load: 2
+      belief: Centres of the same order are of one kind.
+    form: choice
+    question: Take an endless chessboard and only the shifts and turns that carry black to black. The middles of black and of white squares are centres for quarter turns, the corners for half turns. Which kinds are there?
+    options:
+    - one kind of order $4$ and one of order $2$
+    - two kinds of order $4$ and one of order $2$
+    - two kinds of order $4$ and two of order $2$
+    answer: 1
+    notes:
+    - No motion carries a black square to a white one.
+    - ''
+    - Any corner can be carried to any other, by a shift or by a quarter turn about the middle of a square.
+    explanation: $\frac34 + \frac34 + \frac12 = 2$ leaves room for only one kind of order $2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: count
+  title: The sum
+  show: 2
+  place: after the bench with the kinds
+  note: '*The sum must be $2$.* What is missing?'
+  items:
+  - id: dev.grp.centres.count.three-kinds/one-missing
+    marks:
+      purpose: find-missing-centre
+      capability: apply
+      about:
+      - grp.centres.count
+      needs: []
+      world: patterns of turns
+      load: 1
+      belief: The missing order must be found in the picture.
+    form: numbers
+    question: A pattern of shifts and turns has three kinds of centres. Two of them have the orders given. Find the third.
+    rows:
+    - $6$ and $2$
+    - $4$ and $2$
+    - $3$ and $3$
+    answer:
+    - 3
+    - 4
+    - 3
+    explanation: The numbers $\frac1m$ add up to $1$ for three kinds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.count.three-kinds/one-centre-per-turn
+    marks:
+      purpose: centres-per-linear-part
+      capability: reconstruct
+      about:
+      - grp.centres.count.proof
+      needs: []
+      world: a pattern with half turns only
+      load: 3
+      belief: A turn has one centre, so a linear part has one class.
+    form: fault
+    question: Somebody counts for a pattern whose only linear parts are $1$ and $-1$. Where is the mistake?
+    options:
+    - A half turn has exactly one centre.
+    - So the linear part $-1$ has one class of centres up to shifts.
+    - A centre of order $2$ makes a kind with $\frac22 = 1$ class.
+    - So there is one kind of centre.
+    answer: 1
+    explanation: Two half turns with the same linear part can have centres that differ by half a vector of $L$. There are four classes, since $\det(1 - (-1)) = \det 2 = 4$.
+    lean:
+      status: open
+      scope: To be written.
+- name: lists
+  title: Which list?
+  show: 2
+  place: after the table that compares sphere and plane
+  note: '*Largest order first.* It is the number of linear parts.'
+  items:
+  - id: dev.grp.centres.count.three-kinds/five-kinds
+    marks:
+      purpose: five-kinds-impossible
+      capability: explain
+      about:
+      - grp.centres.count
+      needs: []
+      world: any pattern
+      load: 1
+      belief: A complicated pattern may have many kinds of centres.
+    form: yesno
+    question: Is there a pattern of shifts and turns with five kinds of centres?
+    answer: false
+    explanation: Five brackets of at least $\frac12$ make more than $2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.centres.count.three-kinds/sphere-or-plane
+    marks:
+      purpose: sphere-plane-or-neither
+      capability: select
+      about:
+      - grp.linear.pole-counting-equation
+      needs: []
+      world: lists of orders
+      load: 3
+      belief: Every list of three orders belongs to a sphere or a plane.
+    form: choice
+    many: true
+    question: Which of these lists of orders belong neither to a finite group of rotations of the sphere nor to a pattern of shifts and turns in the plane?
+    options:
+    - $(5, 3, 2)$
+    - $(7, 3, 2)$
+    - $(6, 3, 2)$
+    - $(4, 4, 4)$
+    answer:
+    - 1
+    - 3
+    notes:
+    - The icosahedron.
+    - The sum is $2 + \frac1{42}$.
+    - The honeycomb.
+    - The sum is $\frac94$.
+    explanation: On the sphere the sum is less than $2$, in the plane it is $2$. Lists with more than $2$ belong to another geometry.
+    lean:
+      status: open
+      scope: To be written.

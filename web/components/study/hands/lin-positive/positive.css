@@ -1,0 +1,70 @@
+/* The tools of the readings on matrices without negative entries. */
+.table-of {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(44px, max-content));
+  gap: 6px 10px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  justify-items: center;
+  align-items: center;
+}
+.table-of button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-3);
+  background: var(--air);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.table-of button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.table-of button:disabled {
+  border-style: dotted;
+  cursor: default;
+}
+.table-of span.head {
+  color: var(--ink-3);
+}
+.line-of {
+  margin: 0 0 14px;
+  text-align: center;
+}
+.art .pos-axis {
+  stroke: var(--ink-5);
+  stroke-width: 1.2;
+  fill: none;
+}
+.art .pos-a {
+  stroke: var(--canopy);
+  fill: none;
+  stroke-width: 2.2;
+}
+.art .pos-b {
+  stroke: var(--other);
+  fill: none;
+  stroke-width: 2.2;
+}
+.art .pos-fill-a {
+  fill: var(--canopy);
+}
+.art .pos-fill-b {
+  fill: var(--other);
+}
+.art .pos-soft {
+  fill: var(--moss-soft);
+}
+.art .pos-text {
+  font-family: var(--font-body);
+  font-size: 17px;
+  fill: var(--ink-2);
+}
+.art .pos-text--wide {
+  font-size: 12px;
+}

@@ -1,0 +1,98 @@
+.lay__poly {
+  white-space: nowrap;
+}
+.lay__ring {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1;
+}
+.lay__axis {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.6;
+}
+.lay__fall {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.lay__dot {
+  fill: var(--canopy);
+}
+.lay__halo {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.lay__open {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.lay__root {
+  fill: var(--other);
+}
+.lay__seen {
+  fill: color-mix(in srgb, var(--canopy) 26%, var(--air));
+}
+.lay__hidden {
+  fill: color-mix(in srgb, var(--other) 20%, var(--air));
+}
+.lay__plane {
+  fill: color-mix(in srgb, var(--other) 14%, transparent);
+}
+.lay__arrow {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.lay__cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 14px;
+}
+.lay__cell {
+  display: grid;
+  justify-items: center;
+  min-width: 38px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 1px solid var(--sage);
+  border-bottom-width: 4px;
+  border-radius: 6px;
+  background: var(--air);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lay__cell--1 {
+  border-bottom-color: var(--canopy);
+}
+.lay__cell--2 {
+  border-bottom-color: var(--other);
+}
+.lay__rows {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 0 0 12px;
+}
+.lay__rows dt,
+.lay__rows dd {
+  margin: 0;
+}
+.lay__r1 {
+  color: var(--canopy);
+  font-weight: 600;
+}
+.lay__r2 {
+  color: var(--other);
+  font-weight: 600;
+}
+.plate .art .lay__t {
+  font-family: var(--font-body);
+  font-size: 14px;
+  fill: var(--ink);
+}

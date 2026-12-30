@@ -1,0 +1,122 @@
+// By numbers: what the pieces and the text say.
+import assert from "node:assert/strict";
+import * as X from "./math.js";
+const near = (a, b, e = 1e-6) => assert(Math.abs(a - b) <= e * (1 + Math.abs(b)), `${a} is not ${b}`);
+const { TAU, area, length, polar, step } = X, PI = Math.PI;
+const flow = (z, t, n) => { for (let k = 0; k < n; k++) z = step(z, t / n); return z; };
+const integral = (f, a, b, n = 20000) => { let s = 0; for (let k = 0; k < n; k++) s += f(a + ((k + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+let seed = 5;
+const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+
+// Two islands.
+near(area(X.STAR), PI);
+assert(length(X.STAR) > 2 * TAU);
+near(Math.max(...flow(polar(() => 1), 0.3, 600).map((p) => X.far(p, [0, 0]))), Math.sqrt(0.4), 2e-3);
+for (const z of [X.star(1000), X.lake(800), X.handed([1, 1.4, 0.6, 1.5, 0.8, 1.2, 1, 0.5, 1.6, 0.9], 1200)]) {
+  const w = flow(z, 0.02, 400);
+  near((area(z) - area(w)) / 0.02, TAU, 0.03);
+  // the square of the length falls at least as fast as 8π² for each unit of time
+  assert(length(z) ** 2 - length(w) ** 2 > 8 * PI * PI * 0.02 * 0.98);
+}
+const L = X.life(X.STAR);
+L.forEach((z, k) => k && assert(length(z) ** 2 - 4 * PI * area(z) < length(L[k - 1]) ** 2 - 4 * PI * area(L[k - 1]) + 0.02));
+{ const z = L.at(-1), c = [0, 1].map((i) => z.reduce((s, p) => s + p[i], 0) / z.length), r = z.map((p) => X.far(p, c)); assert(Math.max(...r) / Math.min(...r) < 1.02); }
+L.forEach((z, k) => near(area(z), PI * (1 - (0.985 * k) / 60), 0.01));
+
+for (const [p, q] of X.speeds(X.DISC, 12)) near(X.far(p, q), 0.09, 1e-2);
+assert.equal(X.speeds(X.STAR, 20).length, 20);
+
+// Two coasts keep their distance.
+{
+  let y = X.LAKE, z = X.SMALL.map(([a, b]) => [a + 0.55, b + 0.2]), d = X.nearest(y, z)[0];
+  assert(!X.crossing(y, z));
+  for (let k = 0; k < 40; k++) { (y = flow(y, 0.004, 4)), (z = flow(z, 0.004, 4)); const e = X.nearest(y, z)[0]; assert(e > d - 2e-3); d = e; }
+}
+
+// The reaper: κ = cos θ with θ = x; the speed for the width w.
+for (const x of [-1.2, 0, 0.7]) { const f = (u) => -Math.log(Math.cos(u)), h = 1e-4, f1 = (f(x + h) - f(x - h)) / (2 * h), f2 = (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); near(f2 / (1 + f1 * f1), 1, 1e-5); }
+// The paperclip: outward speed −F_t/|∇F| against the curvature, and its area.
+for (const T of [0.2, 1, 3, 20]) {
+  if (T < 5) for (const [x, y] of X.paperclip(T).filter((_, i) => i % 17 === 3)) {
+    const e = Math.exp(T), Fx = e * Math.sin(x), Fy = Math.sinh(y), g = Math.hypot(Fx, Fy), Fxx = e * Math.cos(x), Fyy = Math.cosh(y);
+    near((e * Math.cos(x)) / g, (Fxx * Fy * Fy + Fyy * Fx * Fx) / g ** 3, 1e-5);
+  }
+  const a = Math.acos(Math.exp(-T));
+  near(integral((x) => Math.acosh(Math.max(1, Math.exp(T) * Math.cos(x))), -a, a), PI * T, 1e-4);
+}
+assert(Math.abs(2 * Math.acosh(Math.exp(20)) - 41.4) < 0.05);
+near(integral((x) => -Math.log(Math.cos(x)), -PI / 2, PI / 2, 200000), PI * Math.LN2, 1e-4);
+near(area(X.paperclip(1, 2000)), TAU, 1e-3);
+near(area(flow(X.even(X.paperclip(1), 300), 0.5, 400)), PI, 0.01);
+
+// Small waves: the motion of a circle with waves, against ε = c R^(n² − 1).
+for (const n of [2, 3, 5]) {
+  const e = 0.004, z = flow(polar((t) => 1 + e * Math.cos(n * t), 480), 0.095, 1500), r = z.map((p) => X.far(p, [0, 0])), R = Math.sqrt(0.81);
+  near((Math.max(...r) - Math.min(...r)) / 2 / R / e, R ** (n * n - 2), 0.05);
+}
+assert(Math.abs(0.9 ** -23 - 11.3) < 0.1);
+assert(Math.abs(2 ** 99 / 6.3e29 - 1) < 0.01 && Math.abs(2 ** 99 * 1e-25 - 63000) < 500);
+
+// Rings: the mean number of meetings, never zero between the two radii, Bonnesen and Gage.
+for (const [name, z] of X.SHAPES) {
+  const [a, b] = X.DISCS[name], A = area(z), l = length(z);
+  for (const r of [a, (a + b) / 2, b]) assert(r * l >= A + PI * r * r - 1e-2 * (name === "disc"));
+  for (const r of [0.3, (a + b) / 2 + 0.01, 2]) {
+    let sum = 0, none = 0;
+    for (let k = 0; k < 4000; k++) { const h = X.hits(z, X.thrown(z, r, rnd), r); (sum += h), (none += h === 0); assert(h % 2 === 0); }
+    near(sum / 4000, X.meanHits(z, r), 0.05);
+    if (r > a && r < b) assert.equal(none, 0);
+  }
+}
+for (const [p, q] of [[1, 1], [2, 1], [5, 1]]) {
+  const v = (t) => Math.hypot(p * Math.sin(t), q * Math.cos(t)), k2 = integral((t) => (p * q) ** 2 / v(t) ** 5, 0, TAU), l = integral(v, 0, TAU), A = PI * p * q;
+  assert(k2 >= (PI * l) / A - 1e-9);
+  assert((PI * l) / A >= (4 * PI * PI) / l - 1e-9);
+  near(integral((t) => ((p * q) / v(t)) * ((p * q) / v(t) ** 3) * v(t), 0, TAU), l);
+}
+
+// Cells: the inner angle is 120 degrees, and the walls keep the law at every moment.
+for (let n = 2; n <= 10; n++) {
+  const z = X.cellPath(n, 1, 400), k = 400, a = z[k], u = [z[k + 1][0] - a[0], z[k + 1][1] - a[1]], v = [z[k - 1][0] - a[0], z[k - 1][1] - a[1]];
+  near(Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)) / PI, 2 / 3, 1e-2);
+  assert(area(z) > 0);
+  near(X.cellArea(n, 0.3) - X.cellArea(n, 0.1), ((n - 6) * PI * 0.2) / 3);
+  if (n < 6) near(X.cellArea(n, X.cellEnd(n)), 0);
+}
+assert(Math.abs(X.cellEnd(2) - 0.24) < 0.005 && Math.abs(X.cellEnd(5) - 0.95) < 0.006 && Math.abs(1 / TAU - 0.16) < 0.005);
+
+const words = [];
+// Two discs with a tongue between them: the length of the shores, the area, and the inequality that fails.
+for (const l of [2, 10, 48, 100, 1000]) {
+  const { z, L, A, K } = X.tongue(l);
+  near(length(z), L, 0.02);
+  assert(A < 8 && K < 12 * PI && (l < 48 || (L > 2 * l && (PI * L) / A > K)));
+  words.push(X.sayTongue(l));
+}
+// Lines with a crossing: the difference of the loops stays, each loses between π and 2π.
+{
+  const l = X.crossedLife(X.EIGHT), of = (z) => X.loops(z).map((p) => Math.abs(area(p))), [a, b] = of(X.EIGHT);
+  assert(l.length === 51);
+  for (const [, z] of l) { const [c, d] = of(z); near(c - d, a - b, 0.005); }
+  const [t, z] = l[25], loss = (b - of(z)[1]) / t;
+  assert(loss > PI && loss < TAU);
+  assert(l.at(-1)[0] < Math.min(a, b) / PI);
+  const m = X.crossedLife(X.INNER), w = of(X.INNER);
+  assert(m.at(-1)[0] < Math.min(...w) / PI);
+  console.log("eight", a.toFixed(2), b.toFixed(2), "until", l.at(-1)[0].toFixed(3), "inner", w.map((x) => x.toFixed(2)), "until", m.at(-1)[0].toFixed(3));
+}
+// The problems: rectangle and disc; the time of the ball.
+near(0.81 / 2, (0.81 * PI) / TAU);
+assert(Math.abs(200 / TAU - 31.8) < 0.05);
+
+// Every sentence that a piece can say.
+for (const f of [0, 0.3, 0.98]) words.push(X.sayIslands(f, X.STAR));
+for (const t of [0, 0.2]) words.push(X.sayPull(X.STAR, t));
+for (const w of [0.4, 1, 3]) for (const t of [0, 0.7]) words.push(X.sayCape(w, t));
+for (const n of [1, 2, 3, 5, 8]) for (const R of [1, 0.9, 0.5, 0.3]) words.push(X.sayRipples(n, R));
+for (const [s] of X.SHAPES) for (const r of [0.2, 1, 2]) words.push(X.sayRings(s, r, []), X.sayRings(s, r, [0, 2, 4]), X.sayThrows([]), X.sayThrows([2, 1]));
+words.push(X.sayHoney(0), X.sayHoney(1));
+for (const T of [0.05, 1, 3.25]) words.push(X.sayClip(T));
+for (let n = 2; n <= 10; n++) words.push(X.sayCell(n, 0), X.sayCell(n, Math.min(0.5, X.cellEnd(n))));
+for (const s of words) assert(!/NaN|undefined|Infinity/.test(s), s);
+console.log(words.filter((_, i) => i % 9 === 0).join("\n"));

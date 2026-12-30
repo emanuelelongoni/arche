@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, type Belief } from "../../lib/study/known";
 import {
@@ -94,7 +95,11 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data().then(setData, () => fail(true));
+    const end = begin("placement");
+    data().then(
+      (next) => { end?.("ok"); setData(next); },
+      (e) => { end?.(failure(e)); fail(true); },
+    );
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;

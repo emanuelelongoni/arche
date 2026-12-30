@@ -11,13 +11,29 @@
   place: 'The law "Two first steps"'
   claim: 'Let $\to$ be a relation on a set without an infinite chain $P_0 \to P_1 \to \cdots$. Suppose that for all $P \to A$ and $P \to B$ there is a $Q$ that can be reached from $A$ and from $B$ by finitely many steps, perhaps none. Then from each $P$ exactly one element without a further step can be reached.'
   lean: {status: open, scope: To be written.}
+- id: no-newman-without-ends
+  place: 'Try forever'
+  claim: 'There is a relation on four elements in which, for all $P \to A$ and $P \to B$, some $Q$ can be reached from $A$ and from $B$, and in which two different elements without a further step can be reached from one element.'
+  lean: {status: open, scope: To be written.}
+- id: wrong-neighbours
+  place: 'Try sorting'
+  claim: 'If one exchanges two neighbours of a finite row of different numbers whenever the larger one stands on the left, every play ends with the sorted row, after as many moves as there were pairs in the wrong order.'
+  lean: {status: open, scope: To be written.}
 - id: same-steps
   place: 'The law "The same steps in another order"'
-  claim: 'Let the steps of a relation carry names. Suppose that for any two different steps from $P$, one named $s$ to $A$ and one named $t$ to $B$, there is a $Q$ with a step named $t$ from $A$ to $Q$ and a step named $s$ from $B$ to $Q$. If one maximal chain of steps from $P$ is finite with $n$ steps, then every chain from $P$ is finite, and all maximal chains from $P$ have $n$ steps, the same end and the same names, counted with multiplicity.'
+  claim: 'Let the steps of a relation carry names. Suppose that for every $P$ and any two different steps from $P$, one named $s$ to $A$ and one named $t$ to $B$, there is a $Q$ with a step named $t$ from $A$ to $Q$ and a step named $s$ from $B$ to $Q$. If one maximal chain of steps from $R$ is finite with $n$ steps, then every chain from $R$ is finite, and all maximal chains from $R$ have $n$ steps, the same end and the same names, counted with multiplicity.'
+  lean: {status: open, scope: To be written.}
+- id: two-coins
+  place: 'Chapter "Two first steps", after try forever'
+  claim: 'Let a step take one or two coins from a heap. All plays end with the empty heap, and from four coins there are plays with two and with four steps.'
   lean: {status: open, scope: To be written.}
 - id: sand
   place: 'Try sandpair, try sandstops'
   claim: 'On a finite rectangular board let a square with at least four grains lose four and give one to each neighbour on the board. Every play ends, and all plays from one position have the same end, with each square falling equally often.'
+  lean: {status: open, scope: To be written.}
+- id: three-people
+  place: 'Chapter "Sand", try closed'
+  claim: 'Let three people have coins, and let anybody with at least two give one to each of the others. If they have $2, 1, 0$ coins, the play goes on for ever, and if all have one, no step is possible.'
   lean: {status: open, scope: To be written.}
 - id: sand-adds
   place: 'Try sandadd'
@@ -30,6 +46,18 @@
 - id: jordan-holder
   place: 'The law "Jordan and Hölder"'
   claim: 'If a group has a composition series with $n$ factors, then every descending chain of subgroups in which each is a maximal normal subgroup of the one before reaches the trivial group after exactly $n$ steps if it is continued as long as possible, and the factors are the same up to isomorphism and order.'
+  lean: {status: open, scope: To be written.}
+- id: fractions
+  place: 'After the law "Jordan and Hölder"'
+  claim: 'The additive group $\mathbb Q$ has no normal subgroup $M$ for which $\mathbb Q/M$ is simple.'
+  lean: {status: open, scope: To be written.}
+- id: hexagon
+  place: 'Piece routes'
+  claim: 'The group of the twelve motions of a regular hexagon has exactly four composition series. Its subgroups of index two are the rotations, the motions of the triangle with every second corner, and the motions of the triangle whose corners are the midpoints of every second side.'
+  lean: {status: open, scope: To be written.}
+- id: all-rules
+  place: 'Try rules'
+  claim: 'The functions $F$ from finite groups to the real numbers that are equal on isomorphic groups and satisfy $F(G) = F(N) + F(G/N)$ for every normal subgroup $N$ of every $G$ are exactly the sums $F(G) = \sum f(S)$ over the composition factors $S$ of $G$, counted with multiplicity, for an arbitrary function $f$ on isomorphism classes of finite simple groups.'
   lean: {status: open, scope: To be written.}
 - id: changes
   place: 'Try connect, try cards'
@@ -51,6 +79,10 @@
   place: 'The law "A table for two"'
   claim: 'Let $G = H_0 \ge \dots \ge H_m = 1$ and $G = K_0 \ge \dots \ge K_n = 1$ be chains in which each group is normal in the one before, and $Q_{ij} = (H_i \cap K_j)/(H_{i+1} \cap K_j)(H_i \cap K_{j+1})$. Then there is a chain of subgroups from $H_i$ to $H_{i+1}$, each normal in the one before, with the factors $Q_{i0}, \dots, Q_{i,n-1}$, and one from $K_j$ to $K_{j+1}$ with the factors $Q_{0j}, \dots, Q_{m-1,j}$.'
   lean: {status: open, scope: To be written.}
+- id: table-for-z
+  place: 'Try zed'
+  claim: 'For $\mathbb Z > 6\mathbb Z > 0$ and $\mathbb Z > 10\mathbb Z > 0$ the groups $Q_{ij}$ are $\mathbb Z/2$, $\mathbb Z/3$, $\mathbb Z/5$ and $\mathbb Z$.'
+  lean: {status: open, scope: To be written.}
 - id: without-normal
   place: 'Try notnormal'
   claim: 'The alternating group $A_4$ has maximal chains of subgroups with two steps and with three steps.'
@@ -58,6 +90,10 @@
 - id: glue
   place: 'Try glue, try carry'
   claim: 'For a map $c$ from pairs of digits to $\mathbb Z/10$ the addition $(s, a) + (t, b) = (s + t + c(a, b), a + b)$ on $\mathbb Z/10 \times \mathbb Z/10$ is associative exactly if $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all $a, b, d$. The usual carry satisfies this, and the groups $\mathbb Z/100$ and $\mathbb Z/10 \times \mathbb Z/10$ have the same composition factors and are not isomorphic.'
+  lean: {status: open, scope: To be written.}
+- id: glue-gives-groups
+  place: 'Try everyglue, try forgetful'
+  claim: 'Every $c$ with $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all digits makes this addition a group, with the neutral element $(-c(0,0), 0)$. The usual carry changed only at $c(5,5) = 0$ does not satisfy the condition.'
   lean: {status: open, scope: To be written.}
 - id: board
   place: 'Try board'
@@ -69,7 +105,7 @@
   lean: {status: open, scope: To be written.}
 - id: dimension
   place: 'Try space'
-  claim: 'If a vector space has a chain of subspaces down to $0$ with $n$ one-dimensional factors, then every chain in which each subspace is maximal in the one before, continued as long as possible, has $n$ steps.'
+  claim: 'If a vector space has a chain of subspaces down to $0$ with $n$ one-dimensional factors, then every chain in which each subspace is maximal in the one before, continued as long as possible, has $n$ steps. If the space has a basis with $n$ vectors, every basis has $n$ vectors.'
   lean: {status: open, scope: To be written.}
 - id: coins-on-a-line
   place: 'Try line'

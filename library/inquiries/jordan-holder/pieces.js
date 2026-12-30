@@ -52,7 +52,7 @@ export const pieces = {
 
   merge(box) {
     const svg = picture(box, "0 0 720 120", "A row of signs with gaps between them"), says = line(), log = el('<p class="log" aria-live="polite"></p>');
-    const first = [2, 0, 1, 2, 1, 0], words = { sum: "x + y, without multiples of 3", large: "the larger one", beats: "the one that beats the other: 1 beats 0, 2 beats 1, and 0 beats 2" };
+    const first = [2, 2, 0, 1, 0, 0], words = { sum: "x + y, without multiples of 3", large: "the larger one", beats: "the one that beats the other: 1 beats 0, 2 beats 1, and 0 beats 2" };
     let table = "sum", row = [...first], seen = [];
     const draw = () => {
       svg.replaceChildren();
@@ -127,7 +127,7 @@ export const pieces = {
       }
       const list = X.piecesOf(way).join(", ");
       says.textContent = here === "nothing" ? `The pieces have ${list} elements.` : way.length > 1 ? `Pieces so far: ${list}. The group that is left has ${X.groups[here].size} elements.` : "The whole group has 12 elements. Choose the first step.";
-      log.textContent = `Ways found: ${found.length}. ${found.map((f) => X.piecesOf(f).join("·")).join(", ")}`;
+      log.textContent = found.length ? `Ways found: ${found.map((f) => `${f.slice(1, -1).map((g) => X.groups[g].name).join(", ")} (${X.piecesOf(f).join("·")})`).join("; ")}.` : "No way is found yet.";
     };
     box.append(side(says, log, buttons([["From the top again", () => ((way = ["all"]), draw())]])));
     draw();
@@ -154,7 +154,7 @@ export const pieces = {
         if (i !== mid) press(g, `Change to ${names[i]}`, () => ((mid = i), (up = down), walk.push(i), keep(svg, draw)));
       });
       const n = walk.length - 1;
-      says.textContent = n === 0 ? "The upper piece is red, and the lower one is blue." : `${times(n, "change")}. The ${up} piece is now the upper one.${mid === 0 ? (up === "red" ? " You are back on the first way, and the pieces stand as at first." : " You are back on the first way, but the pieces have changed places.") : ""}`;
+      says.textContent = n === 0 ? "The upper piece is red, and the lower one is blue." : `${times(n, "change")}. The ${up} piece is now the upper one.${mid === 0 ? " You are back on the first way." : ""}`;
     };
     box.append(side(says, buttons([["Begin again", () => ((mid = 0), (up = "red"), (walk = [0]), draw())]])));
     draw();
@@ -176,9 +176,36 @@ export const pieces = {
       [0, 1].forEach((r) => show([510, ys[r] + 12], v[2 * r] * v[2 * r + 1], p.rows[r], ok[r]));
       [0, 1].forEach((c) => show([xs[c], 282], v[c] * v[c + 2], p.columns[c], ok[c + 2]));
       const good = ok.filter(Boolean).length;
-      says.textContent = good === 4 ? "All four products are right. Both consist of the same four numbers." : `${good === 0 ? "None" : good} of the four products ${good === 1 ? "is" : "are"} right.`;
+      says.textContent = good === 4 ? "All four products are right. Both consist of the same four numbers." : `${good === 0 ? "None" : good} of the four products ${good < 2 ? "is" : "are"} right.`;
     };
     box.append(side(says, choice([[0, "12 · 35 = 20 · 21"], [1, "30 · 77 = 42 · 55"], [2, "9 · 49 = 21 · 21, only 1, 5, 9, 13, …"]], 0, (k) => ((p = X.puzzles[k]), (v = [1, 1, 1, 1]), draw()))));
+    draw();
+  },
+
+  grid(box) {
+    const svg = picture(box, "0 0 720 400", "A table with a row for each step of one way and a column for each step of the other"), says = line();
+    const ways = X.waysDown(), names = ways.map((w) => w.slice(1, -1).map((g) => X.groups[g].name).join(", "));
+    let pick = [0, 3];
+    const draw = () => {
+      svg.replaceChildren();
+      const [H, K] = pick.map((k) => ways[k]), q = X.refine(H, K), a = X.piecesOf(H), b = X.piecesOf(K);
+      text(svg, [130, 48], "grid__word", "pieces");
+      q.forEach((r, i) => {
+        text(svg, [130, 142 + i * 100], "cellbox__num", a[i]);
+        text(svg, [280 + i * 150, 54], "cellbox__num", b[i]);
+        r.forEach((v, j) => {
+          S("rect", { x: 209 + j * 150, y: 80 + i * 100, width: 142, height: 92, rx: 10, class: `share ${v > 1 ? `share--${v}` : ""}` }, svg);
+          text(svg, [280 + j * 150, 142 + i * 100], `cellbox__num ${v > 1 ? "share__num" : "share__one"}`, v);
+        });
+      });
+      says.textContent = `Rows: the way over ${names[pick[0]]}. Columns: the way over ${names[pick[1]]}.`;
+    };
+    const chooser = (k, word) => {
+      const d = el(`<div><p class="which">${word}</p></div>`);
+      d.append(choice(names.map((n, i) => [i, n]), pick[k], (i) => ((pick[k] = i), draw())));
+      return d;
+    };
+    box.append(side(says, chooser(0, "The way for the rows"), chooser(1, "The way for the columns")));
     draw();
   },
 
@@ -196,7 +223,7 @@ export const pieces = {
         text(g, [x, 234], "place__num", `${i - m}`.replace("-", "−"));
         if (v > 1) press(g, `Place ${i - m} with ${v} coins`, () => ((row = X.push(row, i)), count++, keep(svg, draw)));
       });
-      says.textContent = high.length ? `${times(count, "step")} so far. Press a place with two coins or more.` : `At rest after ${times(count, "step")}.`;
+      says.textContent = high.length ? `${times(count, "push", "pushes")} so far. Press a place with two coins or more.` : `At rest after ${times(count, "push", "pushes")}.`;
     };
     box.append(side(says, choice([2, 3, 4, 5, 6, 7, 8, 9].map((k) => [k, `${k}`]), n, (k) => ((n = k), start(), draw())), buttons([["Begin again", () => (start(), draw())]])));
     start(), draw();

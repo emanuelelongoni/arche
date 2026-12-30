@@ -36,11 +36,11 @@ export const push = (row, i) => row.map((v, j) => (j === i ? v - 2 : Math.abs(j 
 // ---- The motions of the hexagon: the groups on the ways down, with the elements as pairs [turn by 60 degrees k times, reflected or not]
 const six = [0, 1, 2, 3, 4, 5];
 export const groups = {
-  all: { name: "all", size: 12, has: six.flatMap((k) => [[k, 0], [k, 1]]), at: [300, 50] },
-  turns: { name: "turns", size: 6, has: six.map((k) => [k, 0]), at: [130, 170] },
+  all: { name: "all twelve", size: 12, has: six.flatMap((k) => [[k, 0], [k, 1]]), at: [300, 50] },
+  turns: { name: "six turns", size: 6, has: six.map((k) => [k, 0]), at: [130, 170] },
   one: { name: "triangle 1", size: 6, has: [0, 2, 4].flatMap((k) => [[k, 0], [k, 1]]), at: [330, 170] },
   two: { name: "triangle 2", size: 6, has: [0, 2, 4].flatMap((k) => [[k, 0], [k + 1, 1]]), at: [510, 170] },
-  thirds: { name: "thirds", size: 3, has: [0, 2, 4].map((k) => [k, 0]), at: [330, 300] },
+  thirds: { name: "three turns", size: 3, has: [0, 2, 4].map((k) => [k, 0]), at: [330, 300] },
   half: { name: "half turn", size: 2, has: [[0, 0], [3, 0]], at: [130, 300] },
   nothing: { name: "1", size: 1, has: [[0, 0]], at: [240, 415] },
 };
@@ -48,6 +48,12 @@ export const steps = [["all", "turns"], ["all", "one"], ["all", "two"], ["turns"
 export const next = (g) => steps.flatMap(([a, b]) => (a === g ? [b] : []));
 export const waysDown = (g = "all") => (g === "nothing" ? [[g]] : next(g).flatMap((h) => waysDown(h).map((w) => [g, ...w])));
 export const piecesOf = (way) => way.slice(1).map((h, i) => groups[way[i]].size / groups[h].size);
+
+/** The number of elements of (H_i ∩ K_j) / (H_i ∩ K_{j+1})(H_{i+1} ∩ K_j), for all i and j. */
+export const refine = (H, K) => {
+  const both = (a, b) => groups[a].has.filter((x) => groups[b].has.some((y) => `${x}` === `${y}`)).length;
+  return H.slice(1).map((h, i) => K.slice(1).map((k, j) => (both(H[i], K[j]) * both(h, k)) / (both(H[i], k) * both(h, K[j]))));
+};
 
 // ---- The table for two
 export const puzzles = [

@@ -8,7 +8,7 @@ form: chapters
 # Split the heap
 @ Can one get more by choosing well?
 
-Ten coins lie in a heap. Split the heap into two, in any way you like, and multiply the sizes of the two parts. So many points you get. Then take one of the heaps and split it again, and again you get the product of the two parts. The game is over when every coin lies alone.
+Ten coins lie in a heap. Split the heap into two, in any way you like, and multiply the sizes of the two parts. The product is what you earn. Then take one of the heaps and split it again, and again you earn the product of the two parts. The game is over when every coin lies alone.
 
 :::piece heaps
 :::
@@ -25,7 +25,7 @@ One always gets $45$ points.
 Look at two coins. In the beginning they lie in the same heap, and in the end they do not. So there is exactly one split that separates them. A split into parts of sizes $a$ and $b$ separates exactly $ab$ pairs of coins, because each coin on the left is separated from each coin on the right. So the points count the pairs that are being separated, and each pair is counted once. Ten coins have $\frac{10 \cdot 9}2 = 45$ pairs, and $n$ coins have $\frac{n(n-1)}2$.
 :::
 
-There was nothing to choose, although one could choose at every step. The points had been lying in the heap from the beginning, as pairs. The game only picked them up in a different order each time.
+At every step you could choose, and no choice made any difference. The points had been lying in the heap from the beginning, as pairs. The game only picked them up in a different order each time.
 
 Is that the case with every rule? Suppose that one gets the *sum* $a + b$ of the two parts and not the product.
 
@@ -76,7 +76,7 @@ Here is a row of signs. Two neighbours may be pressed together. Then one sign st
 
 *Press on a gap between two signs.* There are three tables. For which of them does the last sign depend on the order in which you press? The row stays the same for all of them.
 
-With the first table one can say what stays the same: the sum of all signs, up to multiples of $3$. With the second it is the largest sign in the row. But suppose that you get a table with a hundred signs, and nobody tells you a meaning. It would take too long to try all orders. What would you test?
+With the first table one can say what stays the same: the sum of all signs, up to multiples of $3$. With the second it is the largest sign in the row. But suppose that you get a table with a hundred signs, and nobody tells you a meaning. It would take too long to try all rows and all orders. What would you test?
 
 :::try three
 Let $xy$ be the sign that the table gives for the neighbours $x$ and $y$. Suppose that for every row of *three* signs the order does not matter. Show that it does not matter for any row.
@@ -95,6 +95,8 @@ In each case the first player can end as from this common row, and so can the se
 :::
 
 (One says that the table is *associative* if $(xy)z = x(yz)$ for all $x, y, z$. The numbers with addition have this property, and so do motions that are done one after the other. This is why nobody writes brackets there.)
+
+For the table with a hundred signs one million little calculations are enough, one for each three signs. After that you know something about every row, however long.
 
 Look at what the proof did *not* need. It says nothing about what is kept from the beginning to the end. It looks only at one position and two different steps from it, and asks: *can the two meet again?*
 
@@ -116,9 +118,19 @@ Suppose that $P$ is bad, and that every position that is one step away from $P$ 
 So from a bad position a step leads to another bad one, from this again to a bad one, and so on without end. But no play goes on for ever. So there is no bad position.
 :::
 
-The law was found by Max Newman in $1942$. It is known as *Newman's lemma*, or as the *diamond lemma*, because of the picture: from the top $P$ two ways go down, and below they meet again.
+The law was found by Max Newman in $1942$, and Gérard Huet later gave it a very short proof. It is known as *Newman's lemma*, or as the *diamond lemma*. Draw it: from the top $P$ two ways go down, and below they meet again.
 
-What it saves is enormous. The number of plays grows without measure, and one has to look only at pairs of first steps.
+At first sight this is the opposite of what happened with the coins. There one saw what stays the same. Here one sees nothing of the kind. *And yet it is there.* Give each position a mark: the end that all plays from it reach. No step changes this mark. So something was fixed from the beginning, as the pairs were, and the two first steps prove it without saying what it is.
+
+:::try sorting
+Some cards with different numbers lie in a row. If two *neighbours* stand in the wrong order, the larger one on the left, you may exchange them. From $3\,2\,1$ there are two first moves. Where can they meet again, and after how many more moves? Show that all plays end with the same row, and that they all have the same number of moves.
++++ A hint
+For the number of moves count pairs again. Which pairs stand in the wrong order, and what does a move do with them?
++++ Ours
+The two moves lead to $2\,3\,1$ and to $3\,1\,2$. From each only one move is possible, to $2\,1\,3$ and to $1\,3\,2$, and again only one, and now both are at $1\,2\,3$. So they meet, but only after two more moves each. If the two first moves have no card in common, they meet after one move each.
+
+A move changes the order of one pair only, and this pair stood wrong. So the number of wrong pairs falls by exactly one each time. No play goes on for ever, and every play has as many moves as there were wrong pairs. In the end no two neighbours stand wrong, so the row is sorted, and there is only one sorted row.
+:::
 
 :::try forever
 Is it really necessary that no play goes on for ever? Find a game with four positions in which any two first steps can meet again, and which nevertheless has two different ends.
@@ -127,6 +139,10 @@ Let two positions lead to each other.
 +++ Ours
 Let the positions be $X, P, Q, Y$, with the steps $P \to X$, $P \to Q$, $Q \to P$, $Q \to Y$. From $P$ one can go to $X$ or to $Q$. From $Q$ one comes back to $P$, and so to $X$, so the two can meet in $X$. For the two steps from $Q$ it is the same with $Y$. But $X$ and $Y$ are two different ends.
 :::
+
+And the *number* of steps? The law is silent about it. From a heap of coins let one take away one coin or two at a time. If two first moves differ, the one who took a single coin can take another one, and the two have met. The end is always the empty table. But with four coins one play has four moves and another one only two.
+
+What must one know about the first two steps, so that all plays are also equally long?
 
 # Sand
 @ How many steps does it take?
@@ -141,7 +157,7 @@ On each square of a board lie some grains of sand. A square with four grains or 
 :::try sandpair
 Two squares are too high at the same time. One player lets the first fall, the other one the second. Can they meet again, and after how many steps?
 +++ Ours
-Yes, after one step each. When the first square falls, the second loses nothing. It may even get a grain. So it is still too high and may fall. In the end each square has lost and won the same, in whichever order the two fall. So both players come to the same position.
+Yes, after one step each. When the first square falls, the second loses nothing. It may even get a grain, so it is still too high and may fall. In the end each square has lost and won the same, in whichever order the two fall. So both players come to the same position.
 :::
 
 If no play goes on for ever, the law tells us that the sand always comes to rest in the same way. But here we know more than the law wants: the two meet after *one* step each, and each does what the other one has already done. Let us use this.
@@ -149,10 +165,10 @@ If no play goes on for ever, the law tells us that the sand always comes to rest
 Give a name to each step. For the sand it is the square that falls.
 
 :::law The same steps in another order
-Suppose that for any two different steps from a position $P$, one with the name $s$ to $A$ and one with the name $t$ to $B$, there is a position $Q$ such that a step with the name $t$ leads from $A$ to $Q$ and a step with the name $s$ from $B$ to $Q$. If *one* play from $P$ comes to an end after $n$ steps, then *every* play from $P$ comes to an end after $n$ steps. The end is always the same, and each name occurs equally often in all plays.
+Suppose that the following is true at *every* position $P$. For any two different steps from $P$, one with the name $s$ to $A$ and one with the name $t$ to $B$, there is a position $Q$ such that a step with the name $t$ leads from $A$ to $Q$ and a step with the name $s$ from $B$ to $Q$. Now let $R$ be some position. If *one* play from $R$ comes to an end after $n$ steps, then *every* play from $R$ comes to an end after $n$ steps. The end is always the same, and each name occurs equally often in all plays.
 :::
 
-Nothing is said here about plays that go on for ever. It is a result of the law that there are none, as soon as one play ends.
+This time we did not have to suppose that every play ends. If one play from $R$ ends, the law tells us that none goes on for ever.
 
 :::try strong
 Prove it, by induction on $n$.
@@ -161,9 +177,9 @@ Let the given play begin with the step to $A$. What do you know about all plays 
 +++ Another hint
 Some other play begins with the step to $B$. You want to use the induction for $B$. For this you need one play from $B$ that ends after $n - 1$ steps. Take one through $Q$.
 +++ Ours
-If $n = 0$, there is no step from $P$, and nothing to show. Let $n \ge 1$. Let the given play begin with the step to $A$ with the name $s$. From $A$ it ends after $n - 1$ steps. By induction every play from $A$ does so, always in the same end $E$ and with the same list of names $L$, up to order.
+If $n = 0$, there is no step from the position $P$ in which we begin, and nothing to show. Let $n \ge 1$. Let the given play begin with the step to $A$ with the name $s$. From $A$ it ends after $n - 1$ steps. By induction every play from $A$ does so, always in the same end $E$ and with the same list of names $L$, up to order.
 
-Now take any other play from $P$. If its first step is the same one, we are done. Otherwise its first step has a name $t$ and leads to some $B$. Take $Q$ as in the assumption. The step from $A$ to $Q$ with the name $t$ is the beginning of a play from $A$. So however one goes on from $Q$, one ends in $E$ after $n - 2$ further steps, and the names of these steps together with $t$ make the list $L$.
+Now take any other play from $P$. If its first step is the same one, we are done. Otherwise its first step has a name $t$ and leads to some $B$. Take $Q$ as in the assumption. As there is a step from $A$ to $Q$, the position $A$ is not an end, so $n \ge 2$. The step from $A$ to $Q$ with the name $t$ is the beginning of a play from $A$. So however one goes on from $Q$, one ends in $E$ after $n - 2$ further steps, and the names of these steps together with $t$ make the list $L$.
 
 So there is a play from $B$ through $Q$ that ends in $E$ after $n - 1$ steps. Its names are $s$ and the list $L$ without one $t$. By induction this is so for every play from $B$. With the first step $t$ the other play therefore has $n$ steps, the end $E$, and the names $s$ and $L$. These are the names of the given play.
 :::
@@ -230,9 +246,11 @@ Take the twelve motions of a regular hexagon: six turns and six reflections. The
 
 *Choose a way down.* Each line is a step, and beside it stands the number of elements of the piece. Find all the ways. What do they have in common?
 
-The six turns are one of the three groups with six elements. The other two consist of the three turns by $0°$, $120°$ and $240°$ and of three reflections. They are the motions of the two triangles whose corners are every second corner of the hexagon.
+The six turns are one of the three groups with six elements. The other two consist of the three turns by $0°$, $120°$ and $240°$ and of three reflections. One of them belongs to a triangle whose corners are every second corner of the hexagon. The other one belongs to a triangle whose corners are the midpoints of every second side.
 
 It is like a game with positions and steps, and each step has a name, namely the piece that is taken off. Groups that are the same but for the names of their elements count as the same piece. So we ask the question of the law: *if two different steps lead from $G$ to $M$ and to $N$, can the two meet again after one step each, and with exchanged pieces?*
+
+Look at the hexagon first. Let one person go to the six turns and another one to the motions of the first triangle. Both took off a piece with two elements. What the two groups have in common are the three turns. From the six turns to these is a step, from the triangle to these is a step, and each time a piece with two elements is taken off. If the first person goes to the six turns and on to the half turn, and the second person begins with the first triangle, they do not meet after one step each. But they *could* have met, and more is not needed.
 
 :::try meet
 Let $M \ne N$ be two steps from $G$. Where could they meet? Prove that it works.
@@ -255,14 +273,16 @@ Suppose that a group can be taken apart down to $1$ in $n$ steps. Then every way
 :::
 
 :::try jh
-Check that the law on the same steps in another order really gives this. What is an end of the game? Why is it enough that *one* way comes to $1$?
+Check that the law on the same steps in another order really gives this. What is an end of the game? Must it be the group $1$? Why is it enough that *one* way comes to $1$?
 +++ Ours
 The positions are the groups that one can reach, and the name of a step is its piece, where isomorphic groups have the same name. Two different steps from a group $G$ lead to two different subgroups $M$ and $N$, and by the last task they meet in $M \cap N$ with exchanged names. That is the assumption of the law.
 
-The way that comes to $1$ is a play that ends, since from $1$ there is no step. So every play ends after the same number of steps, in the same end, that is, in $1$, and with the same names. The group need not even be finite.
+An end is a group from which no step leads. The group $1$ is one, but there are others. Take all fractions with addition. If one could take a simple piece off them, this piece would have a prime number $p$ of elements, and $p$ times any fraction would lie in the group that is left. But every fraction is $p$ times a fraction. So nothing would be taken off. The group of the fractions is an end, although it is very large.
+
+The way that comes to $1$ is a play that ends, since from $1$ there is no step. So every play ends after the same number of steps, in the same end, that is, in $1$, and with the same names. The group need not even be finite. For example there are infinite simple groups, and from such a group a single step leads to $1$.
 :::
 
-[The theorem](A:grp.series.jordan-holder) bears the names of Camille Jordan and Otto Hölder. Hölder proved in 1889 that not only the numbers of elements but the pieces themselves agree. Every finite group has such a way down, because one can always go to a largest normal subgroup, and the number of elements falls.
+[The theorem](A:grp.series.jordan-holder) bears the names of Camille Jordan and Otto Hölder. Hölder proved in 1889 that not only the numbers of elements but the pieces themselves agree. Every finite group has such a way down. Go to a normal subgroup that is not the whole group and lies in no larger one, then do the same with it. The number of elements falls each time.
 
 :::try clock
 The hours of a clock with $n$ hours form a group with addition, $\mathbb Z/n$. Find its steps. What does the law say about the number $n$?
@@ -274,9 +294,47 @@ A subgroup with $d$ elements consists of the multiples of $\frac nd$, and it loo
 The law says that two such products for the same $n$ have the same factors up to order. *Prime factors are unique.*
 :::
 
-:::read R:dev.grp.series.jordan-holder.two-routes-down | Do two complete dismantlings give the same pieces?
-The same theorem with another proof. There the two ways are laid across each other in a table, and one sees at once which piece is which.
+## Pieces that are no prime numbers
+
+So far every piece had a prime number of elements. If it were always so, one would not need the theorem: the number of elements of the group would already tell all. But take the $120$ ways to rearrange five things. The even ones form a normal subgroup with $60$ elements, and [this group is simple](A:grp.permutations.an-simple). So there are only two steps, with pieces of $2$ and of $60$ elements. The rearrangements of a hundred things are a group whose number of elements has $158$ digits, and it also has only two pieces.
+
+:::try sixty
+Somebody says: "The numbers of elements of the pieces have the product $|G|$, and prime factors are unique. So the theorem is clear." Where is the mistake?
++++ A hint
+Factorise $60$.
++++ Ours
+The numbers of the pieces need not be prime. From $60$ alone one cannot tell whether a group with $60$ elements is one piece or falls into pieces with $2$, $2$, $3$ and $5$ elements. Both occur, the first for the even rearrangements of five things, the second for the clock with $60$ hours. That it cannot happen in *one* group on two different ways is just what the theorem says. And two pieces with equally many elements need not be the same group.
 :::
+
+## All rules once more
+
+With the heap of coins there were many rules for which the choice does not matter, and we found all of them. Now we can do the same with groups.
+
+Give each finite group $G$ a number $F(G)$, the same number for groups that differ only in the names of their elements. We want that one can calculate it from the parts:
+$$F(G) = F(N) + F(G/N)$$
+for every normal subgroup $N$ of every finite group $G$. Two such rules are easy to find. One is the number of pieces, another one the logarithm of the number of elements.
+
+:::try rules
+Find *all* of them.
++++ A hint
+What must $F(1)$ be? How does one get $F(G)$ if one knows $F$ for the simple groups?
++++ Another hint
+You need that the pieces of $G$ are the pieces of $N$ together with those of $G/N$. Is there a way down from $G$ that goes over $N$?
++++ Ours
+*Choose a number for each finite simple group, in any way you like, and let $F(G)$ be the sum of the numbers of the pieces of $G$.* These are all.
+
+First, $F(G)$ is well defined, by the theorem of Jordan and Hölder. To see that it has the property, go down from $G$ over $N$. If $N \ne G$, take a normal subgroup $H \ne G$ that contains $N$ and lies in no larger one. That is a step, and from $H$ one goes on in the same way until one arrives at $N$. If one divides all groups on this way by $N$, one gets a way down for $G/N$ with the same pieces. From $N$ one goes on to $1$. So the pieces of $G$ are those of $G/N$ and those of $N$ together, and the sums add up.
+
+Now let $F$ be any rule with the property. With $N = G$ it follows that $F(G) = F(G) + F(1)$, so $F(1) = 0$. Along a way down $F(G) = F(G/G_1) + F(G_1)$, then $F(G_1) = F(G_1/G_2) + F(G_2)$, and so on. In the end $F(G)$ is the sum of the numbers that $F$ gives to the pieces.
+:::
+
+For the coins every such rule came from one list of numbers. Here it comes from one number for each simple group. *Whatever adds up like this sees only the pieces.*
+
+:::read R:dev.grp.series.length-additive.pieces-of-the-cube | How does one find the pieces, and what do they count?
+There the pieces of Rubik's cube are found, twenty-one of them, without going down step by step.
+:::
+
+But two lists that agree raise a new question. If there are two pieces on my way and two on yours, which of mine is which of yours?
 
 # Which piece is which?
 @ Can one follow a piece on its way?
@@ -286,7 +344,7 @@ The pieces on two ways are the same, up to their order. Then one would like to k
 The meeting of two first steps gives an idea. If one goes from $G$ over $M$ to $M \cap N$, and somebody else over $N$, then the upper piece of the one is the lower piece of the other. Let us call it a *change* if on a way down one group is replaced by another, and all the others stay.
 
 :::try connect
-Show that one can get from any way down to any other one by changes, one group at a time.
+Take two ways from a group down to $1$. Show that one can get from the one to the other by changes, one group at a time.
 +++ A hint
 Use induction on the number of steps. Let the first way begin with $M$ and the second with $N$.
 +++ Another hint
@@ -297,14 +355,14 @@ Let the ways have $n$ steps. For $n \le 1$ there is only one way. If both begin 
 Let them begin with $M \ne N$. From $M \cap N$ there is a way down to $1$, because every play from $M$ ends. By induction the first way can be changed below $M$ until it goes over $M \cap N$ and then along this way. Now change $M$ to $N$. What we get begins with $N$, and by induction it can be changed below $N$ into the second way.
 :::
 
-With each change two neighbouring pieces exchange their places. So one can follow every piece, from any way to any other one.
+With each change two neighbouring pieces exchange their places. For let $M$ be replaced by $N$ between $G$ and $L$. Then $L$ lies in $M \cap N$, and $M \cap N$ is not all of $M$. As from $M$ to $L$ is a step, $L = M \cap N$, and this is the meeting of two first steps. So one can follow every piece, from any way to any other one.
 
 :::try cards
 Let $n$ be a product of $k$ *different* prime numbers. Then each way down in the clock with $n$ hours is an order of these $k$ numbers. How many changes does one need to get from one order to another one?
 +++ A hint
 A change exchanges two neighbours. How many pairs does it bring into another order?
 +++ Ours
-Count the pairs of primes that stand in a different order in the two ways. A change alters the order of exactly one pair, so one needs at least so many changes. And so many are enough: as long as the orders are different, there are two neighbours in the first that stand the other way round in the second. For if all neighbours stood right, all would stand right. Exchange these two. Then the number of wrong pairs falls by one.
+Count the pairs of primes that stand in a different order in the two ways. A change alters the order of exactly one pair, so one needs at least so many changes. And so many are enough: as long as the orders are different, there are two neighbours in the first that stand the other way round in the second. These are cards in the wrong order, and we have seen that without wrong neighbours the row is sorted. Exchange the two. Then the number of wrong pairs falls by one.
 
 With $k$ primes one never needs more than $\frac{k(k-1)}2$ changes. This is the number of pairs again, as with the coins.
 :::
@@ -317,21 +375,19 @@ If the pieces are different groups, there is no question which is which. But wha
 *Here are the four motions of a rectangle that is not a square.* Between the whole group and $1$ stand three groups with two elements, for the turn and the two reflections. The two pieces have the same size, but we have painted them. Press another middle group, and look at where the colours go. *Then come back to the first way.*
 
 :::try round
-Go from the first group to the second, to the third, and back to the first. What has happened to the two pieces?
+Which walks from the first group back to itself exchange the two pieces, and which do not? Give the reason.
 +++ A hint
 Let $a$, $b$, $c$ be the three groups. Which isomorphism belongs to the change from $a$ to $b$?
 +++ Ours
-At each change the upper piece becomes the lower one and the lower one the upper one. Three changes exchange them three times. So one is back on the old way, and the two pieces have changed places.
-
-If one goes from $a$ to $b$ and straight back, they stand as before.
+At the change from $a$ to $b$ the whole group $V$ stands above and $1$ below, and $V/a \cong b$ and $V/b \cong a$. So the upper piece becomes the lower one and the lower one the upper one, and this is so at every change. After an even number of changes the pieces stand as before, for example if one goes from $a$ to $b$ and straight back. After an odd number they have changed places, for example if one goes from $a$ to $b$, to $c$ and back to $a$.
 :::
 
-So the question of which piece is which has no answer. It has one for each *way of changing*, and two ways of changing can give different answers. *The list of the pieces belongs to the group. That a piece in the one list is a certain piece in the other does not.*
+For two different ways $a$ and $b$ there is a clear rule: a change exchanges the pieces. But these rules do not fit together. From $a$ to $b$ directly the red piece goes down. Over $c$ it goes down and up again. *The list of the pieces belongs to the group. Names for the pieces that are valid on all ways at once do not exist*, as long as one names them by following the changes.
 
 It is like two equal coins in a purse. One can count them, but after some time nobody can say which was the first.
 
 :::found
-If two first steps can always meet again after one step each, with exchanged names, then the end, the number of steps and the list of names are fixed. For groups this is so, because $M/(M \cap N)$ and $G/N$ are the same. Which piece is which is not fixed.
+Suppose that two first steps can always meet again after one step each, with exchanged names, and that one play comes to an end. Then the end, the number of steps and the list of names are fixed. For groups the meeting place is $M \cap N$, because $M/(M \cap N)$ and $G/N$ are the same.
 :::
 
 # A table for two
@@ -339,7 +395,7 @@ If two first steps can always meet again after one step each, with exchanged nam
 
 The whole numbers with addition are a group $\mathbb Z$, too. From $\mathbb Z$ one can go to the even numbers, from there to the multiples of $4$, then to the multiples of $8$. But the multiples of $8$ look just like $\mathbb Z$. *Nobody ever comes to the end.* The law of Jordan and Hölder says nothing here.
 
-Two people take $\mathbb Z$ apart in larger steps. The first goes to the multiples of $4$ and then to $0$, and the second to the multiples of $6$ and then to $0$. Their pieces are $\mathbb Z/4$ and $\mathbb Z$, and $\mathbb Z/6$ and $\mathbb Z$. Can one compare them at all?
+Two people take $\mathbb Z$ apart in larger steps. The first goes to the multiples of $6$ and then to $0$, and the second to the multiples of $10$ and then to $0$. Their pieces are $\mathbb Z/6$ and $\mathbb Z$, and $\mathbb Z/10$ and $\mathbb Z$. Can one compare them at all?
 
 Let us first try with numbers. We have $12 \cdot 35 = 420$ and $20 \cdot 21 = 420$. None of the factors is a prime number, and none occurs twice.
 
@@ -355,7 +411,9 @@ What must $x$ be, if it should be as large as possible?
 +++ Another hint
 Take the greatest common divisor $x$ of $a$ and $c$. If $a = xy$ and $c = xz$, then $y$ and $z$ have no common divisor except $1$.
 +++ Ours
-Let $x$ be the greatest common divisor of $a$ and $c$, and $a = xy$, $c = xz$. Then $y$ and $z$ have no common divisor greater than $1$. From $ab = cd$ it follows that $yb = zd$. So $z$ divides $yb$, and as it has no common divisor with $y$, it divides $b$. Let $b = zw$. Then $yzw = zd$, so $d = yw$.
+Let $x$ be the greatest common divisor of $a$ and $c$, and $a = xy$, $c = xz$. Then $y$ and $z$ have no common divisor greater than $1$. From $ab = cd$ it follows that $yb = zd$.
+
+The sums of a multiple of $y$ and a multiple of $z$ form a subgroup of $\mathbb Z$, so they are the multiples of one number. It divides $y$ and $z$, so it is $1$. So there are whole numbers $u$ and $v$ with $1 = uy + vz$. Then $b = uyb + vzb = z(ud + vb)$. So $b = zw$ with $w = ud + vb$. Now $yzw = zd$ gives $d = yw$.
 :::
 
 This table with four places contains more than one would think.
@@ -366,7 +424,7 @@ A prime number $p$ divides a product $cd$. Use the table to show that it divides
 Let $pb = cd$. There is a table with $p = xy$, $c = xz$, $d = yw$. As $p$ is prime, $x = p$ or $y = p$. In the first case $p$ divides $c$, and in the second it divides $d$.
 :::
 
-From this the uniqueness of the prime factors follows once more, and one needs no group for it. But it is not a matter of course. Take only the numbers $1, 5, 9, 13, 17, \dots$, which leave the remainder $1$ when divided by $4$. The product of two of them is again one of them. Choose them in the piece.
+From this the uniqueness of the prime factors follows once more, and one needs no group for it. But it could be otherwise. Take only the numbers $1, 5, 9, 13, 17, \dots$, which leave the remainder $1$ when divided by $4$. The product of two of them is again one of them. Choose them in the piece.
 
 :::try hilbert
 In this world of numbers $9 \cdot 49 = 21 \cdot 21$. Show that there is no table for it. Which numbers are "prime" here? What becomes of the uniqueness?
@@ -382,27 +440,55 @@ Now back to the groups. They have what is missing there, for two subgroups alway
 Let $G = H_0 \ge H_1 \ge \dots \ge H_m = 1$ and $G = K_0 \ge K_1 \ge \dots \ge K_n = 1$ be two ways down, where every group is normal in the one before, and the steps may be as large as one likes. Then there is a table of groups $Q_{ij}$ with $m$ rows and $n$ columns. The step from $H_i$ to $H_{i+1}$ can be cut into smaller steps whose pieces are the groups in its row, and the step from $K_j$ to $K_{j+1}$ into smaller steps whose pieces are the groups in its column.
 :::
 
-The groups are
-$$Q_{ij} = (H_i \cap K_j) \,/\, (H_{i+1} \cap K_j)(H_i \cap K_{j+1}) .$$
-In this formula the letters $H$ and $K$ can be exchanged, and rows become columns. This is the reason why the two lists agree. [The theorem](A:grp.series.schreier-refinement) is named after Otto Schreier.
+What should stand in the table? Let us go one step of the first way, from $H_i$ to $H_{i+1}$, and look at the piece $S = H_i/H_{i+1}$ that is taken off. Meanwhile let the *whole* second way pass by. In the beginning it is all of $G$, and one sees all of $S$. In the end it is $1$, and one sees nothing. What disappears in between, step by step?
+
+:::try passing
+Let $B_j$ be the image of $H_i \cap K_j$ in $S$. Show that $B_{j+1}$ is normal in $B_j$. Which elements of $H_i \cap K_j$ go to $1$ in the quotient $B_j/B_{j+1}$?
++++ A hint
+An element $x$ goes to $1$ if in $S$ it looks like an element $d$ of $H_i \cap K_{j+1}$. What do you know about $d^{-1}x$?
++++ Ours
+$K_{j+1}$ is normal in $K_j$. So $H_i \cap K_{j+1}$ is normal in $H_i \cap K_j$, and the image of the one is normal in the image of the other.
+
+Let $x \in H_i \cap K_j$ go to $1$ in $B_j/B_{j+1}$. Then there is a $d \in H_i \cap K_{j+1}$ with the same image in $S$, so $g = d^{-1}x$ lies in $H_{i+1}$. As $d$ and $x$ lie in $K_j$, so does $g$. So $x = dg$ is a product of an element of $H_i \cap K_{j+1}$ and one of $H_{i+1} \cap K_j$. Conversely every such product goes to $1$. By the theorem on homomorphisms
+$$B_j/B_{j+1} \cong (H_i \cap K_j) \,/\, (H_i \cap K_{j+1})(H_{i+1} \cap K_j) .$$
+:::
+
+We call the group on the right $Q_{ij}$. This is what disappears from the piece $S$ when the second way goes from $K_j$ to $K_{j+1}$.
+
+:::try both
+Finish the proof of the law. Why do the columns belong to the second way, although we have only spoken of the first?
++++ A hint
+Exchange the letters $H$ and $K$, and the numbers $i$ and $j$, in the formula for $Q_{ij}$.
++++ Ours
+The images $S = B_0 \ge B_1 \ge \dots \ge B_n = 1$ are a way down through $S$, with the pieces $Q_{i0}, Q_{i1}, \dots, Q_{i,n-1}$. The elements of $H_i$ whose image lies in $B_j$ form a group between $H_i$ and $H_{i+1}$. These groups cut the step from $H_i$ to $H_{i+1}$ into smaller ones with the same pieces. That is the row.
+
+If one exchanges the letters $H$ and $K$ and the two numbers, $Q_{ij}$ stays the same, because the product of the two normal subgroups does not depend on their order. So the same calculation with exchanged roles says that the groups in the column $j$ are the pieces into which the step from $K_j$ to $K_{j+1}$ is cut.
+:::
+
+It is the formula that does the work: *it does not prefer one of the two ways.* [The theorem](A:grp.series.schreier-refinement) is named after Otto Schreier.
+
+:::piece grid
+:::
+
+*Choose two ways down from the twelve motions of the hexagon.* In the table stands the number of elements of each $Q_{ij}$. What do you see in each row and in each column? What happens if both ways are the same?
 
 :::try zed
 Find the table for the two people who took $\mathbb Z$ apart.
 +++ A hint
-$4\mathbb Z \cap 6\mathbb Z = 12\mathbb Z$, and all sums of a multiple of $4$ and a multiple of $6$ are $2\mathbb Z$.
+$6\mathbb Z \cap 10\mathbb Z = 30\mathbb Z$, and the sums of a multiple of $6$ and a multiple of $10$ are the even numbers.
 +++ Ours
-$$\begin{aligned} Q_{00} &= \mathbb Z/(4\mathbb Z + 6\mathbb Z) = \mathbb Z/2\mathbb Z , \\ Q_{01} &= 6\mathbb Z/12\mathbb Z \cong \mathbb Z/2 , \\ Q_{10} &= 4\mathbb Z/12\mathbb Z \cong \mathbb Z/3 , \\ Q_{11} &= 12\mathbb Z/0 \cong \mathbb Z . \end{aligned}$$
-The first row makes the piece $\mathbb Z/4$ of $2$ and $2$. The first column makes the piece $\mathbb Z/6$ of $2$ and $3$. So both people can go on until each has the pieces $2, 2, 3$ and $\mathbb Z$.
+$$\begin{aligned} Q_{00} &= \mathbb Z/(6\mathbb Z + 10\mathbb Z) = \mathbb Z/2\mathbb Z , \\ Q_{01} &= 10\mathbb Z/30\mathbb Z \cong \mathbb Z/3 , \\ Q_{10} &= 6\mathbb Z/30\mathbb Z \cong \mathbb Z/5 , \\ Q_{11} &= 30\mathbb Z/0 \cong \mathbb Z . \end{aligned}$$
+The first row cuts the piece $\mathbb Z/6$ into $2$ and $3$, and the first column cuts the piece $\mathbb Z/10$ into $2$ and $5$. So both people can go on until each has the pieces with $2$, $3$ and $5$ elements and the infinite piece $\mathbb Z$.
 :::
 
-If the pieces are already simple, nothing can be cut any more. Then in each row all places but one hold the group $1$, and in each column as well. So the table shows an order of the pieces, and it is Jordan and Hölder's theorem again. But it holds also where no way comes to an end by smallest steps.
+If the pieces are already simple, nothing can be cut any more. Then in each row all places but one hold the group $1$, and in each column as well. That is the theorem of Jordan and Hölder again, with a second proof. And the table says for two ways which piece belongs to which. But for three ways $a$, $b$, $c$ through the rectangle the tables do not fit together: from $a$ to $b$, from $b$ to $c$ and from $c$ to $a$ each one exchanges the pieces, and the table of $a$ with itself does not.
 
 :::read R:dev.grp.series.schreier-refinement.four-and-six | What can be compared if the pieces are not the last ones?
-The proof that the table does what it should, and a number that one can read off for infinite groups.
+How often the infinite piece occurs is a number that nobody can change. It behaves like a dimension.
 :::
 
 :::answer 2
-Steps can meet, or a table can show that two ways consist of the same parts. **When does the way not matter?** What must the steps have in common with each other?
+Steps can meet, and a table can show that two ways consist of the same parts. **When does the way not matter?** What must the steps have in common with each other?
 :::
 
 # What the list does not say
@@ -418,7 +504,7 @@ A subgroup $A$ with $3$ elements, the turns about one corner, lies in no larger 
 The first steps lead to $A$ and to $V$, and $A \cap V = 1$. From $A$ to $1$ is one step. From $V$ to $1$ are two. In the proof we used that $M/(M \cap N)$ and $G/N$ are the same. But $A$ is not normal, and there is no group $G/A$ at all.
 :::
 
-So the rule that a piece must be a *group* is what makes the pieces the same.
+The rule that every piece must be a *group* is what makes the pieces the same.
 
 And the list itself? Two things that consist of the same parts need not be the same thing. With numbers it is so: whoever knows the prime factors knows the number. With groups it is not, and one learned the reason at school.
 
@@ -452,7 +538,29 @@ for all digits, where the tens are again counted modulo $10$. This is also enoug
 For the usual carry both sides are the number of tens in $a + b + d$.
 :::
 
-So there it is again, a condition for *three* things, and then the way does not matter for any number of them. Each table $c$ with this property glues the two pieces into a group. The table that is $0$ everywhere gives the group without carry. To find all groups with given pieces means to find all such glue, and that is far more difficult than to find the pieces.
+There it is again, a condition for *three* things, and then the way does not matter for any number of them.
+
+:::try forgetful
+Somebody always forgets the carry in $5 + 5$, and otherwise calculates as usual. Which sum of three numbers shows the mistake?
++++ A hint
+Let the first two numbers be $5$ and $5$. Then you can change the brackets.
++++ Ours
+$(5 + 5) + 1$ becomes $00 + 01 = 01$. But $5 + (5 + 1) = 5 + 6 = 11$. So $c(5,5) = 0$ and all other carries as usual do not fit together. One cannot change the glue at a single place.
+:::
+
+:::try everyglue
+Let $c$ be any table that satisfies the condition. Show that with it the numbers from $00$ to $99$ really form a group.
++++ A hint
+Which element is neutral? It need not be $00$. Put $a = b = 0$ into the condition, and then $b = d = 0$.
++++ Ours
+The brackets do not matter. With $a = b = 0$ the condition says $c(0,0) + c(0,d) = c(0,d) + c(0,d)$, so $c(0,d) = c(0,0)$ for all $d$. With $b = d = 0$ it says in the same way $c(a,0) = c(0,0)$ for all $a$. So the number with the units digit $0$ and the tens digit $-c(0,0)$ changes nothing, on whichever side it is added. And for each number there is one that leads to this neutral one: choose the units digit so that the sum of the units digits is $0$, and then the tens digit that fits.
+:::
+
+So each such table glues the two pieces into a group. The table that is $0$ everywhere gives the group without carry.
+
+But these are not yet all the groups with two given pieces. In the group of the six motions of a triangle the three turns lie below, and above stands a piece with two elements. A reflection does not only carry something over. It turns each of the turns round, for $ada^{-1} = d^{-1}$ if $a$ is a reflection and $d$ a turn. So the glue has to say two things: what is carried over, *and how the upper piece moves the lower one*.
+
+The list of the pieces says nothing about either. And the glue is where the variety is. There are two groups with two pieces of two elements each, the clock with four hours and the motions of a rectangle. With ten such pieces there are more than $49$ thousand million, [as a count by computer has shown](A:grp.classification.eg-census-of-small-groups).
 
 :::read R:dev.grp.pieces.large-lower-piece.two-blocks | When do the pieces determine the group?
 Two small pieces leave a choice. Two very large ones can leave none.
@@ -498,7 +606,7 @@ What does the space $V/U$ look like, if nothing lies between $U$ and $V$?
 +++ Ours
 If nothing lies between, then $V/U$ is a line: it is not $0$, and each vector other than $0$ in it spans all of it. Let $U \ne U'$ be two steps. Then $U + U' = V$, since it is larger than $U$. The map from $U'$ to $V/U$ reaches everything, and its kernel is $U \cap U'$. So $U'/(U \cap U') \cong V/U$ is a line as well, and from $U'$ to $U \cap U'$ is a step. The same holds with the letters exchanged.
 
-So if one way down to $0$ has $n$ steps, then all have. If $v_1, \dots, v_n$ is a basis, one can leave out one vector after the other, and this is a way with $n$ steps. So any two bases have the same number of vectors. The number of steps is the *dimension*. Here all pieces are the same, and nothing is left of the list but its length.
+So if one way down to $0$ has $n$ steps, then all have. If $v_1, \dots, v_n$ is a basis, one can leave out one vector after the other, and this is a way with $n$ steps. So any two finite bases have the same number of vectors. An infinite one cannot stand beside a finite one either, because with it one could make more than $n$ steps down. The number of steps is the *dimension*. Here all pieces are the same, and nothing is left of the list but its length.
 :::
 
 :::piece line
@@ -521,27 +629,31 @@ Two pushes at different places can be done in any order. So by the law it is eno
 
 If the place $0$ is empty and the others are filled, one coin more fills it. That is the step from $2k$ to $2k + 1$.
 
-Now let the places $-k, \dots, k$ be filled, and put one more coin on $0$. Push at $0$. Then $0$ is empty, and at $1$ and $-1$ lie two coins. We claim: if $0$ is empty, two coins lie at $j$ and at $-j$, and one lies on each other place from $-k$ to $k$, then one can reach the same with $j + 1$ in place of $j$. Push at $j$ and at $-j$. Now these are empty, and at $j + 1$ there is one coin more, and at $j - 1$, too. If $j > 1$, there are two at $j - 1$. Push there, then at $j - 2$, and so on down to $1$. Each push fills the place that was emptied just before. Do the same on the other side. In the end one coin comes to $0$ from each side, and there are two. Push at $0$. This fills $1$ and $-1$, and $0$ is empty again. (If $j = 1$, the two pushes at $1$ and $-1$ bring two coins to $0$ at once, and one pushes there.) So the claim holds. When $j = k$, the new coins come to $k + 1$ and $-k - 1$, where nothing was, and lie there alone. All is at rest, and it is the picture for $2k + 2$.
+Now let the places $-k, \dots, k$ be filled, and put one more coin on $0$. Push at $0$. Then $0$ is empty, and at $1$ and $-1$ there is one coin more. If $k = 0$, nothing lay there, and all is at rest. Otherwise two coins lie at each of the two places. We claim: if $0$ is empty, two coins lie at $j$ and at $-j$, and one lies on each other place from $-k$ to $k$, then one can reach the same with $j + 1$ in place of $j$. Push at $j$ and at $-j$. Now these are empty, and at $j + 1$ there is one coin more, and at $j - 1$, too. If $j > 1$, there are two at $j - 1$. Push there, then at $j - 2$, and so on down to $1$. Each push fills the place that was emptied just before. Do the same on the other side. In the end one coin comes to $0$ from each side, and there are two. Push at $0$. This fills $1$ and $-1$, and $0$ is empty again. (If $j = 1$, the two pushes at $1$ and $-1$ bring two coins to $0$ at once, and one pushes there.) So the claim holds. When $j = k$, the new coins come to $k + 1$ and $-k - 1$, where nothing was, and lie there alone. All is at rest, and it is the picture for $2k + 2$.
 
-A push at the place $x$ replaces $x^2 + x^2$ by $(x-1)^2 + (x+1)^2 = 2x^2 + 2$. So the sum of the squares grows by $2$ each time. It begins with $0$ and ends with $2(1^2 + 2^2 + \dots + k^2)$. So there are
+Count the pushes. From $j$ to $j + 1$ one needs $j$ pushes on each side and one in the middle, together $2j + 1$. With the first push the new pair of coins therefore costs $1 + 3 + 5 + \dots + (2k+1) = (k+1)^2$ pushes. So for $2k$ or $2k + 1$ coins there are
 $$1^2 + 2^2 + \dots + k^2$$
-steps, for $2k$ coins and for $2k + 1$. Nobody can do it faster, and nobody slower.
+pushes. Nobody can do it faster, and nobody slower.
+
+One can also see this without any play. A push at the place $x$ replaces $x^2 + x^2$ by $(x-1)^2 + (x+1)^2 = 2x^2 + 2$. So the sum of the squares grows by $2$ each time. It begins with $0$ and ends with $2(1^2 + 2^2 + \dots + k^2)$.
 :::
 
 ## Still open
 
-**One rule.** Take a single rule like $ba \to aab$: wherever a certain row of letters stands, another one may be written. Does every play come to an end? For each rule one can ask this, and it is not known whether there is a method that decides it for all rules. With several rules at once it is known that there is none. [A survey of 2026](https://arxiv.org/abs/2608.19397) calls it one of the cleanest open problems of the field.
+**One rule.** Take a single rule like $ba \to aab$: wherever a certain row of letters stands, another one may be written. Does every play come to an end? For each rule one can ask this, and it is not known whether there is a method that decides it for all rules. If several rules are allowed, it is known that there is no such method. Assaf Kfoury calls the question for one rule "one of the cleanest and best-known open problems", in [notes of 2026](https://arxiv.org/abs/2608.19397).
 
-**The shape of the sand.** Put $n$ grains on one square of an endless board, and let the sand come to rest. By our law the picture depends only on $n$. For large $n$ it shows a pattern of triangles and curves, always the same one if it is made smaller in the right way. That it comes closer and closer to one picture was proved by Wesley Pegden and Charles Smart ([2011](https://arxiv.org/abs/1105.0111)). When they wrote this, hardly anything else about the picture was proved, not even that its edge is not a circle.
+**The shape of the sand.** Put $n$ grains on one square of an endless board, and let the sand come to rest. By our law the picture depends only on $n$. For large $n$ it shows a pattern of triangles and curves, always the same one if it is made smaller in the right way. That it comes closer and closer to one picture was proved by Wesley Pegden and Charles Smart ([2011](https://arxiv.org/abs/1105.0111)). When they wrote this, hardly anything else about the picture was proved, not even that its edge is not a circle. Together with Lionel Levine they later found an equation behind the patterns of triangles ([2012](https://arxiv.org/abs/1208.4839)).
 
 :::answer 3
 **When does the way not matter?** What would you look at first, in a game that you have never seen?
 :::
 
 :::ours
-There are two ways to know it. Either one sees something that no step changes, or that every step only uses up: the pairs of coins, the product on the board. Then one also knows the result. Or one sees nothing of the kind, and looks at two first steps. If they can always meet again, and no play goes on for ever, all plays have the same end. If they meet after one step each, with exchanged names, all plays even consist of the same steps.
+Sometimes one sees something that no step changes, or that each step only uses up: the pairs of coins, the product on the board. Then one knows the result before the game begins.
+
+Often one sees nothing of the kind. Then look at two first steps. If they can always meet again, and no play goes on for ever, all plays have the same end. If they meet after one step each, with exchanged names, and one play comes to an end, then all plays consist of the same steps. And then there *was* something that no step changes, namely the end itself. The two first steps have proved that it exists, without showing it.
 
 For groups the meeting place is the intersection, and the names are the pieces. For numbers it is the greatest common divisor. Where the meeting place is missing, one number has two products of primes.
 
-What stays the same is the list. It is not the thing. How the pieces are put together, and which piece is which, the list does not say.
+What stays the same is the list. It is not the thing. How the pieces are put together, the list does not say.
 :::

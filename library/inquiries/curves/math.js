@@ -189,5 +189,5 @@ export function tongue(l) {
   const z = [...right, ...right.map(([x, y]) => [-x, -y])];
   return { z, L, A: Math.abs(area(z)), K: 2 * (TAU - 2 * u) + (4 * turn) / q };
 }
-export const sayTongue = (l) => { const { L, A, K } = tongue(l), low = K > (Math.PI * L) / A; return `Length of the tongue ${l}, width ${say(1 / l, 3)}. Here $\\int\\kappa^2\\,ds$ is ${say(K, 1)}, and $\\frac{\\pi L}A$ is ${say((Math.PI * L) / A, 1)}. So the island becomes ${low ? "rounder" : "less round"} at first.`; };
+export const sayTongue = (l) => { const { L, A, K } = tongue(l), low = K > (Math.PI * L) / A; return `Length of the tongue ${l}, width ${say(1 / l, 3)}. Here $\\int\\kappa^2\\,ds$ is ${say(K, 1)}, and $\\frac{\\pi L}A$ is ${say((Math.PI * L) / A, 1)}. The ${low ? "first" : "second"} number is larger, so the island becomes ${low ? "rounder" : "less round"} at first.`; };
 export const sayHoney = (e) => `All walls are straight, and all angles are 120 degrees. The cells of the middle row have ${e === 0 ? "the same area as all others" : `${say(1 + (2 * e) / 3)} times the area of the others`}.`;

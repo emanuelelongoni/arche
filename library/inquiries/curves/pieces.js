@@ -183,7 +183,7 @@ export const pieces = {
       }
       say(says, X.sayHoney(e));
     };
-    box.append(says, slider("The middle row", 0, 2, 0.05, 0, show));
+    box.append(says, slider("Stretch the middle row", 0, 2, 0.05, 0, show));
     show(0);
   },
 

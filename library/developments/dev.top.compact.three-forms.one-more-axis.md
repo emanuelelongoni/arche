@@ -166,7 +166,7 @@ Let a family of open sets cover $X$, and suppose that no finite part covers $X$.
 :::
 
 :::write isometry proof | A copy of the space inside itself
-Let $X$ be a compact metric space, and let $f : X \to X$ keep all distances, $d(f(x), f(y)) = d(x, y)$. Show that every point of $X$ is a value of $f$. Then find a space that is not compact and for which this is false.
+Let $X$ be a compact metric space, and let $f : X \to X$ [keep all distances](/read/dev.top.mapping.isometry-group.forty-four-turns), $d(f(x), f(y)) = d(x, y)$. Show that every point of $X$ is a value of $f$. Then find a space that is not compact and for which this is false.
 +++ hint
 Suppose that $y$ is missed. Follow $y, f(y), f(f(y)), \dots$
 +++ hint

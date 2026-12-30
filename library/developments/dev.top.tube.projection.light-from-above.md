@@ -158,7 +158,7 @@ So the hyperbola from the beginning is not one example among many. Every space t
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "For which $a$ is there an $x$?" asks for a shadow. The shadow of a closed set is closed if the unknown ranges over a compact space. If not, the solutions may run away.
-- Around a compact line there is always a tube. So a strict inequality that holds for all points of a compact space survives a small change.
+- Around a compact line there is always a tube. So a strict inequality that holds for all points of a compact space [survives a small change](/read/dev.top.mapping.compact-films.bright-ridge).
 - "For some" keeps open conditions open. "For all" keeps closed ones closed. For the other two one needs a compact unknown.
 - Compactness can be said with closed sets: if any finitely many have a common point, all have one.
 - Compact spaces are exactly the spaces of unknowns for which shadows of closed sets are always closed.

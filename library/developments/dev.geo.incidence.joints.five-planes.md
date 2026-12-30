@@ -39,7 +39,7 @@ Both times the exponent is $\frac32$. Is this the end, or can cleverer rods do m
 
 ## A shadow is not enough
 
-For points and lines in the plane you know a strong bound. So project the rods on a wall. Lines become lines, and joints become points on at least three of them. (Choose the direction of the light such that nothing falls together.)
+For points and lines in the plane there is a strong bound, [the theorem of Szemerédi and Trotter](/read/dev.geo.incidence.meet.thousand-and-nine): $n$ points and $n$ lines meet at most $4n^{4/3} + 5n$ times. So project the rods on a wall. Lines become lines, and joints become points on at least three of them. (Choose the direction of the light such that nothing falls together.)
 
 :::pause
 In the plane, $L$ lines can have many points in which three of them meet. Take the lines $x = i$ and $y = j$ with $1 \le i, j \le m$, and [all lines $x + y = s$][^shadow] with $2 \le s \le 2m$. How many lines are there, and in how many points do three of them meet? What does this mean for the plan?
@@ -56,6 +56,8 @@ There are $m + m + (2m - 1) = 4m - 1$ lines, and in each of the $m^2$ points $(i
 
 ## A polynomial that sees directions
 
+What follows is an example of the *polynomial method*.
+
 Which object notices if one moves in three independent directions? A function of three variables, by its derivatives. If the derivative of $f$ at a point is zero in three independent directions, all three partial derivatives are zero there.
 
 And which functions feel straight lines? Polynomials do. On a line a polynomial $f$ of degree $d$ is a polynomial in one variable, of degree at most $d$. *If it has more than $d$ zeros on the line, it is zero on the whole line.*
@@ -70,7 +72,7 @@ A polynomial in $x, y, z$ of degree at most $d$ has $\binom{d+3}3$ coefficients.
 As $\binom{d+3}3 = \frac{(d+3)(d+2)(d+1)}6 > \frac{(d+1)^3}6$, one may take the whole number $d$ with $d \le (6J)^{1/3} < d + 1$.
 :::
 
-*So $J$ points always lie in the zeros of a polynomial of degree at most about $J^{1/3}$.* For a million joints a degree of $181$ is enough. This is small. If there are many joints on each line, there are more of them than the degree.
+*So $J$ points always lie in the zeros of a polynomial of degree at most $(6J)^{1/3}$, about $1.8\,J^{1/3}$.* For a million joints a degree of $181$ is enough. This is small. Let us see what happens if each line has more joints than the degree.
 
 :::pause
 Let $f \ne 0$ be a polynomial of the smallest possible degree that is zero in all joints. Suppose that *each* line contains more joints than the degree of $f$. What follows on the lines? What follows for the derivatives in the joints? And why is this impossible?
@@ -192,7 +194,7 @@ Now let $f$ have a degree smaller than $m$ and vanish in all of them. Write $f$ 
 :::
 
 :::write more-dimensions proof | More dimensions
-Let $n \ge 2$. A joint of a set of lines in $\mathbb{R}^n$ is a point that lies on $n$ of the lines with linearly independent directions. Show that $L$ lines have at most $(nL)^{n/(n-1)}$ joints. What does this say for $n = 2$, and what is the true number there?
+Let $n \ge 2$. A joint of a set of lines in $\mathbb{R}^n$ is a point that lies on $n$ of the lines with linearly independent directions. Show that $L$ lines have at most $(nL)^{n/(n-1)}$ joints. What does this say for $n = 2$, and what is the largest possible number there?
 
 You may use that polynomials in $n$ variables of degree at most $d$ have $\binom{d+n}n$ coefficients, and that $n! \le n^n$.
 +++ hint

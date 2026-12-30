@@ -77,7 +77,7 @@ $aN \cdot bN = bN \cdot aN$ means $abN = baN$. As $ab = [a, b]ba$, this says tha
 Let $G$ be a group. Then $G'$ is a normal subgroup, and $G/G'$ is commutative. A quotient $G/N$ is commutative if and only if $G' \subseteq N$.
 :::
 
-$G'$ is normal, because conjugating turns commutators into commutators. So among all $N$ that make the quotient commutative, $G'$ is the smallest one. *$G/G'$ is the largest commutative image of $G$.* This also shows how to find $G'$ without computing all commutators. A normal subgroup with commutative quotient bounds it from above, and a few commutators bound it from below.
+$G'$ is normal, because conjugating turns commutators into commutators. So among all $N$ that make the quotient commutative, $G'$ is the smallest one. *$G/G'$ is the largest commutative image of $G$.* It is called the *abelianisation* of $G$. The criterion also shows how to find $G'$ without computing all commutators. A normal subgroup with commutative quotient bounds it from above, and a few commutators bound it from below.
 
 [For example][^square] take the eight symmetries of a square, with the quarter turn $r$ and a reflection $s$. We have $srs^{-1} = r^{-1}$, so $[s, r] = r^{-2} = r^2$. And the quotient by $\{e, r^2\}$ has four elements, so it is commutative. Hence $G' = \{e, r^2\}$.
 
@@ -118,7 +118,11 @@ Let $G$ be a group. Then every element of $G'$ is of the form $aba^{-1}b^{-1}$.
 
 This is false. A product of two commutators need not be one. Small groups do not warn us: [among all groups with fewer than $96$ elements][^ninetysix] there is no example.
 
-A group in which one can see it [is made from vectors](/atom/grp.solvable.false-derived-subgroup-is-set-of-commutators.witness). Its elements are pairs of a vector $u$ with four entries modulo $2$ and a matrix. Every commutator belongs to two vectors $u$ and $v$, and only few matrices arise in this way. But all their sums belong to $G'$. *Counting shows it:* many pairs of vectors give the same matrix. $G'$ has $64$ elements, and only $36$ of them are commutators.
+A group in which one can see it [is made from vectors](/atom/grp.solvable.false-derived-subgroup-is-set-of-commutators.witness). Its elements are pairs $(u, A)$. Here $u$ is a vector with four entries modulo $2$, and $A$ is a table with one entry modulo $2$ for each of the six pairs of places $i < j$. One multiplies by
+
+$$(u, A)(v, B) = (u + v,\; A + B + C),$$
+
+where $C$ has the entry $u_iv_j$ for $i < j$. In the other order $v_iu_j$ stands there instead. So the commutator of the two is $(0, D)$ with the entries $u_iv_j + v_iu_j$. All sums of such tables belong to $G'$, and these are all $64$ tables, for with two different unit vectors $D$ has a single $1$, in any place one likes. *Now count.* If $u$ and $v$ span a plane, $D$ depends only on this plane, for $u + v$ and $v$ give the same $D$. Otherwise $D = 0$. There are $35$ planes in the space with $16$ vectors, since $15 \cdot 14$ pairs belong to them and $3 \cdot 2$ to each. So at most $36$ of the $64$ elements are commutators.
 
 [^ninetysix]: This was found by a computer that went through all of them.
 
@@ -136,7 +140,7 @@ Let $N$ be normal. The cosets $aN$ and $bN$ commute exactly if $abN = baN$, that
 This was your guess about what decides:
 :::
 
-It is the coset of $G'$. For the quaternion group $G' = \{1, -1\}$. So a product of as many quaternions as you like has at most two results, and they differ only in the sign. Take four of the eight elements and try to get both.
+What decides is the coset of $G'$ in which the product lies. The order only chooses an element of this coset. For the quaternion group $G' = \{1, -1\}$. So a product of as many quaternions as you like has at most two results, and they differ only in the sign. Take four of the eight elements and try to get both.
 
 ## What to take with you
 

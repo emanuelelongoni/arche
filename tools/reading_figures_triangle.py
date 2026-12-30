@@ -395,3 +395,23 @@ if reading("dev.geo.triangle.thirds.seven-pieces"):
         poly(f, at, [p, q, r], "l", MOSS)
         for z, t, dx, dy in ((a, "a", 0, -6), (b, "b", -4, 15), (c, "c", 4, 15), (p, "p", -9, 2), (q, "q", 0, 15), (r, "r", 10, 0)):
             name(f, at, z, t, dx, dy)
+
+    with Fig("mirrors", 190) as f:
+        al, be = 28, 14
+        a, b = 0, 1
+        # p is on the ray from a beside ab, and on the ray from b beside ab.
+        p = cmath.rect(math.sin(math.radians(be)) / math.sin(math.radians(al + be)), math.radians(al))
+        assert abs(math.degrees(cmath.phase((p - b) / (a - b))) + be) < 1e-9
+        c = cmath.rect(math.sin(math.radians(3 * be)) / math.sin(math.radians(3 * al + 3 * be)), math.radians(3 * al))
+        at = frame(46, 160, 164)
+        poly(f, at, [a, b, c], "h")
+        seg(f, at, a - 0.1, b + 0.08, "l", WARM)
+        seg(f, at, p * -0.18, p * 2.4, "l", MOSS)
+        seg(f, at, b + (p - b) * -0.08, b + (p - b) * 1.22, "l", MOSS)
+        ring(f, at, a, 0.17, "h", "", 0, al)
+        ring(f, at, b, 0.26, "h", "", 180 - be, 180)
+        dots(f, at, [p])
+        for z, s, dx, dy in ((a, "a", -4, 16), (b, "b", 4, 16), (c, "c", 0, -6), (p, "p", 0, 18), (p * 2.4, "ℓ", 8, 4), (b + (p - b) * 1.22, "m", -2, -7)):
+            name(f, at, z, s, dx, dy)
+        name(f, at, 0.215 * cmath.rect(1, math.radians(al / 2)), "α", 2, 3, size=11)
+        name(f, at, b + 0.34 * cmath.rect(1, math.radians(180 - be / 2)), "β", -1, 4, size=11)

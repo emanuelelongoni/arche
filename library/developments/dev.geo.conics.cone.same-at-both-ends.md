@@ -32,7 +32,7 @@ One could calculate. But the two balls know the answer.
 
 ## Two tangents to one ball
 
-Take a point $X$ on the edge of the cut, and look at the small ball. Two lines from $X$ touch it. One lies in the plane and touches the ball at the point $F_1$, where the ball touches the plane. The other one runs along the paper towards the tip, and touches the ball where the ball touches the cone.
+Take a point $X$ on the edge of the cut, and look at the small ball. Many lines from $X$ touch it, and we take two of them. One lies in the plane and touches the ball at the point $F_1$, where the ball touches the plane. The other one runs along the paper towards the tip, and touches the ball where the ball touches the cone.
 
 :::pause
 Which of the two pieces is longer, from $X$ to the ball?
@@ -51,7 +51,7 @@ Down to one circle and up to the other: together this is the piece of a line of 
 [^space]: ![space]
   The two circles of contact on the cone. Each line of the cone has a piece of the same length between them, and the edge of the cut divides this piece into the two distances.
 
-*This is the whole secret.* A curve on which the sum of the distances to two points is constant is an ellipse. Nothing in the argument knows which ball is the small one. So the ellipse cannot know it either, and it has the same shape at both ends. Germinal Pierre Dandelin found this proof in 1822.
+*This is the whole secret.* A curve on which the sum of the distances to two points is constant is an ellipse. Nothing in the argument knows which ball is the small one. So the ellipse cannot know it either, and it has the same shape at both ends. Germinal Pierre Dandelin found this proof in 1822, and the two balls are called *Dandelin spheres*.
 
 :::pause
 One step was too quick. "Down to one circle and up to the other" is the whole piece only if $X$ lies *between* the two circles. Why does it?
@@ -63,7 +63,7 @@ Now walk along the line of the cone from the tip through $X$. The walk begins on
 
 ## All points with this sum
 
-So each point of the cut has the right sum of distances. But is every point of the plane with this sum on the cone? For this one has to look at points beside the cone, too, and here a calculation is best. Let $n$ be the unit vector along the axis, $\alpha$ the angle between the axis and the lines of the cone, and $h = \langle X, n\rangle$ the height of $X$.
+So each point of the cut has the right sum of distances. But is every point of the plane with this sum on the cone? For this one has to look at points beside the cone, too, and here a calculation is best. Let the tip be the origin. Let $n$ be the unit vector along the axis, $\alpha$ the angle between the axis and the lines of the cone, and $h = \langle X, n\rangle$ the height of $X$.
 
 :::atom geo.conics.dandelin | The plane, the ball and the cone
 Let the ball with the centre $sn$ and the radius $|s|\sin\alpha$ touch the plane $E$ in $F$, where $s \ne 0$ and $E$ does not contain the tip. Then for *every* point $X$ of $E$
@@ -91,7 +91,7 @@ Let the plane $\langle X, m\rangle = \delta$ with $|m| = 1$ and $\delta > 0$ sat
 $$|X - F_1| + |X - F_2| = (s_2 - s_1)\cos\alpha .$$
 :::
 
-In our cone $\alpha = 45^\circ$. A ball with the radius $\rho$ has its centre at the height $\rho\sqrt2$. So the sum is $(9\sqrt2 - \sqrt2) \cdot \frac1{\sqrt2} = 8$. [The two points $F_1$ and $F_2$](/atom/geo.table.eg-cone) have the distance $2\sqrt7 \approx 5.29$. They are called the *foci*.
+In our cone $\alpha = 45^\circ$. A ball with the radius $\rho$ has its centre at the height $\rho\sqrt2$. So the sum is $(9\sqrt2 - \sqrt2) \cdot \frac1{\sqrt2} = 8$. [The two points $F_1$ and $F_2$](/atom/geo.table.eg-cone) have the distance $2\sqrt7 \approx 5.29$. For the centres have the distance $8\sqrt2$, the balls lie on different sides of the plane, and so $|F_1F_2|^2 = (8\sqrt2)^2 - (1 + 9)^2 = 28$. They are called the *foci*.
 
 ## Write it down
 
@@ -109,7 +109,7 @@ Now square once. From $(x - c)^2 + y^2 = \left(a - \frac{cx}a\right)^2$ the term
 
 $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 .$$
 
-*This is an equation of degree two.* It does not change if $x$ is replaced by $-x$. So the calculation, too, says that there is no egg. For our cut $a = 4$, $c = \sqrt7$ and $b = 3$. The cut is $8$ long and $6$ wide. We shall keep this ellipse, as a table of $8$ by $6$.
+*This is an equation of degree two.* It does not change if $x$ is replaced by $-x$. So the calculation, too, says that there is no egg. For our cut $a = 4$, $c = \sqrt7$ and $b = 3$. The cut is $2a = 8$ long and $2b = 6$ wide, and $a$ and $b$ are called its *half axes*. We shall keep this ellipse, as a table of $8$ by $6$.
 
 :::atom geo.conics.focal | Conics by distances
 (a) For $a \ge b > 0$ and $c = \sqrt{a^2 - b^2}$ the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ consists of all points whose distances from $(c, 0)$ and $(-c, 0)$ have the *sum* $2a$.

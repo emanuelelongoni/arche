@@ -100,7 +100,7 @@ Let $\lambda$ grow from $0$. The weights with $c_i > 0$ go down, and the others 
 If there are still more than $n + 1$ points with a weight other than $0$, slide again.
 :::
 
-*So in the plane every average of a thousand points is already an average of three of them.* Two are not always enough. The middle of a triangle lies on none of its sides.
+*So in the plane every average of a thousand points is already an average of three of them*, and in $\mathbb{R}^n$ of $n + 1$. This is Carathéodory's theorem. Two are not always enough. The middle of a triangle lies on none of its sides.
 
 :::atom geo.convex.false-n-points | Too few again
 Let $n \ge 1$ and $S \subseteq \mathbb{R}^n$. Every point of the hull of $S$ is an average of at most $n$ points of $S$, with weights that are not negative.
@@ -152,7 +152,7 @@ Finitely many of them always have a common point, the largest of their left ends
 Let $\mathcal{F}$ be an infinite family of closed convex sets in $\mathbb{R}^n$. If any $n + 1$ members have a common point, then all members have a common point.
 :::
 
-If the sets are compact, the common point cannot run away. Any finite number of them have a common point by part (a). And for compact sets this is enough. The parts that the other sets cut out of one fixed member are closed subsets of a compact set, and if no finite number of them has an empty intersection, then all of them together have not.
+If the sets are compact, that is, closed and bounded, the common point cannot run away. Any finite number of them have a common point by part (a). And for compact sets this is enough. The parts that the other sets cut out of one fixed member are closed subsets of a compact set, and if no finite number of them has an empty intersection, then all of them together have not.
 
 ::drills helly
 
@@ -162,7 +162,7 @@ If the sets are compact, the common point cannot run away. Any finite number of 
 Let $K \subseteq \mathbb{R}^n$ be compact, convex and not empty, and let $S \subseteq \mathbb{R}^n$, possibly infinite. If every subset of $S$ with at most $n + 1$ points lies in a set $x + K$ with $x \in \mathbb{R}^n$, then all of $S$ lies in one set $x + K$.
 :::
 
-The proof is what you did with the coin. For each point $s$ the places $x$ from which $s$ is covered form a compact convex set, a copy of $K$ turned by a half turn. Now ask for a common point. The shape may be a coin, a stamp or a triangle. But it may only be shifted, and not be turned.
+The proof is what you did with the coin. For each point $s$ the places $x$ from which $s$ is covered form a compact convex set, a copy of $K$ reflected in a point. (In the plane this is a half turn.) Now ask for a common point. The shape may be a coin, a stamp or a triangle. But it may only be shifted, and not be turned.
 
 [In how many dimensions the crumbs lie][^places] is not what counts. What counts is *in how many dimensions one looks for the place*. For a coin on the table the place has two coordinates, so one tests three at a time.
 

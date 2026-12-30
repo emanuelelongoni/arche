@@ -46,11 +46,11 @@ export default function Steps() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "5.5em" } as CSSProperties}>
         <p className="big">
           {steps} step{steps === 1 ? "" : "s"} so far.{" "}
-          {at !== n ? "Choose the next smaller ideal." : steps === all ? "Slower is not possible." : `There is a slower way, with ${all} steps.`}
+          {at !== n ? "Choose the next smaller ideal." : steps === all ? "Slower is not possible." : "There is a slower way."}
         </p>
-        <p>
+        {at === n && <p>
           {n} has {all} prime factor{all === 1 ? "" : "s"}, counted with repetition, and the ring has as many layers.
-        </p>
+        </p>}
       </div>
     </>
   );

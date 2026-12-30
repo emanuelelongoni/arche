@@ -44,17 +44,19 @@ export default function Twins() {
           <circle className="rl-dot--a" cx={p[0]} cy={p[1]} r={5} />
           <path className="axis" d={`M${X(0)} ${Y(0)}H${X(N)}M${X(0)} ${Y(0)}V${Y(0.52)}`} />
           <path className="rl-dash" d={`M${X(0)} ${Y(0.25)}H${X(N)}`} />
-          <text x={X(0) - 6} y={Y(0.25) + 5} textAnchor="end">¼</text>
-          <text x={X(0) - 6} y={Y(0.5) + 5} textAnchor="end">½</text>
+          <text x={X(0) - 10} y={Y(0.25) + 5} textAnchor="end">¼</text>
+          <text x={X(0) - 10} y={Y(0.5) + 5} textAnchor="end">½</text>
+          <text x={X(N)} y={Y(0) + 24} textAnchor="end">steps</text>
+          <text x={X(0)} y={Y(0.52) - 8} textAnchor="middle">distance</text>
           <path className="rl-a" d={"M" + d.map((x, i) => `${round(X(i))} ${round(Y(x))}`).join("L")} />
           <circle className="rl-dot--b" cx={round(X(n))} cy={round(Y(d[n]))} r={6} />
         </svg>
         <Said tall="14em">
           <p className="big">{far < 0 ? "They stay as close as they were." : kind === 0 ? "Fifty steps of trust." : `A quarter apart after ${far} steps.`}</p>
           <p>
-            Now the first is at {dec(part(u[n]), 5)} and the second at {dec(part(v[n]), 5)}. {d[n] < 1e-4 ? `They are ${d[n].toExponential(1).replace("e-", " · 10^−")} apart.`.replace(/10\^−(\d+)/, (_, e: string) => "10⁻" + [...e].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("")) : `They are ${dec(d[n], 4)} apart.`}
+            {kind === 0 ? "Now the true tenth" : "Now the first"} is at {dec(part(u[n]), 5)} and {kind === 0 ? "the computer" : "the second"} at {dec(part(v[n]), 5)}. {d[n] < 1e-4 ? `They are ${d[n].toExponential(1).replace("e-", " · 10^−")} apart.`.replace(/10\^−(\d+)/, (_, e: string) => "10⁻" + [...e].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("")) : `They are ${dec(d[n], 4)} apart.`}
           </p>
-          <p>{kind === 0 ? "Go to the step 55. Which of the two is right?" : kind === 1 ? "Move the difference one place further to the right. How many steps do you gain?" : "Here every orbit comes near every place, and still nothing is lost."}</p>
+          <p>{kind === 0 ? "Go to the step 55. Which of the two is the orbit of ¹⁄₁₀, and which is only the orbit of the stored number?" : kind === 1 ? "Move the difference one place further to the right. How many steps do you gain?" : "Here every orbit comes near every place, and still nothing is lost."}</p>
         </Said>
       </div>
     </>

@@ -5,6 +5,7 @@
     python3 tools/coordination.py get NAME [--evidence]           one piece: holder, round, turn, sources, links
     python3 tools/coordination.py changes [--cursor C] [--work NAME]   what is new since the cursor
     python3 tools/coordination.py read REF [--index]              the text behind a reference, in parts
+    python3 tools/coordination.py read discussion:NAME --all [--paced]   all of a discussion, fetched once
     python3 tools/coordination.py schema                          the shape of each request and answer
 
 REF is discussion:NAME, comment:ID, blob:COMMIT:PATH or diff:COMMIT..COMMIT:PATH.
@@ -48,7 +49,7 @@ COUNT_EVERY = datetime.timedelta(minutes=10)  # a quiet poll compares the counts
 FULL_EVERY = datetime.timedelta(hours=6)  # then every ID is read again
 TOO_OLD = datetime.timedelta(days=3)  # an older copy is dropped and not brought up to date
 EVENTS, GONE, COMPARISONS = 5000, 200, 2000  # so many are kept
-LARGEST = 32_000_000  # bytes of the state file
+LARGEST = 32_000_000  # bytes of the state file, and of the comments of one discussion
 EXCERPT, LONGEST = 20_000, 60_000  # characters of one answer of `read`
 SHOWN = 50  # rows of one list
 BUSY = 60  # seconds to wait for another process of this checkout
@@ -133,6 +134,7 @@ class GitHub:
 
     def __init__(self):
         self.calls, self.bytes, self.date = 0, 0, None
+        self.memory, self.held = None, 0  # with a dictionary: the last answers, so that asking again costs little
         self.lock = threading.Lock()
 
     def answer(self, path, etag=None):
@@ -155,11 +157,12 @@ class GitHub:
         """(data, etag); data is None if nothing changed since that etag."""
         if not QUESTIONS.fullmatch(path):
             raise Refusal("forbidden", "This tool asks GitHub only a fixed list of questions.", "never")
-        status, headers, body = self.answer(path, etag)
+        old = self.memory.get(path) if self.memory is not None and not etag else None
+        status, headers, body = self.answer(path, old[0] if old else etag)
         if status in (404, 410):
             raise Gone(path)
-        if status == 304 and etag:
-            data = None
+        if status == 304 and (old or etag):
+            data = old[1] if old else None
         elif status != 200:
             raise Refusal("upstream_unavailable", f"GitHub answered {status or 'nothing'}.")
         else:
@@ -168,6 +171,8 @@ class GitHub:
             except ValueError:
                 raise Refusal("upstream_unavailable", "GitHub's answer was cut short.") from None
         with self.lock:
+            if self.memory is not None and status == 200 and "etag" in headers and self.held + len(body) <= LARGEST:
+                self.memory[path], self.held = (headers["etag"], data), self.held + len(body)
             if self.date is None and "date" in headers:  # GitHub's clock; the one here may be wrong
                 self.date = email.utils.parsedate_to_datetime(headers["date"])
         return data, headers.get("etag")
@@ -333,13 +338,16 @@ class Boards:
         for _ in range(3):
             before = self.count(issue)
             pages = [f"issues/{issue}/comments?per_page=100&page={n}" for n in range(1, before // 100 + 2)]
-            found = {}
-            for page in self.hub.many(pages):
-                for row in page:
+            found, size = {}, 0
+            for first in range(0, len(pages), 6):
+                for row in (row for page in self.hub.many(pages[first:first + 6]) for row in page):
                     home, row = checked(row)
                     if home != issue:
                         raise Refusal("inconsistent", f"A comment of #{home} came with those of #{issue}.")
                     found[row["id"]] = row
+                    size += len(row["body"])
+                if size > LARGEST:
+                    raise Refusal("too_large", f"The comments of #{issue} are more than this tool holds at once.", "never")
             if before == len(found) == self.count(issue):
                 return [found[i] for i in sorted(found)]
         raise Refusal("inconsistent", f"The comments of #{issue} did not fit their count in three reads.")
@@ -1059,9 +1067,11 @@ def said_by(row):
 
 
 def discussion(hub, name):
-    """(boards, [(who and when, text)]): all pages of the pull request; of a board or the ledger, what names the piece."""
+    """([(who and when, text)], how the piece stands): all pages of the pull request; of a board or the ledger, what
+    names the piece."""
     boards = Boards(hub)
-    boards.refresh(counts=True)
+    with alone():
+        boards.refresh(counts=True)
     claims = boards.claims()
     claim, _ = find(claims, name)
     if not claim:
@@ -1088,7 +1098,11 @@ def discussion(hub, name):
             parts.append(said_by(checked(hub.get(f"issues/comments/{ident}")[0])[1]))
         except Gone:
             parts.append((dict(ref=f"comment:{ident}", author="", at="", deleted=True), ""))
-    return boards, parts
+    if sum(len(text) for _, text in parts) > LARGEST:
+        raise Refusal("too_large", "This discussion is more than this tool holds at once.", "never")
+    # without the time of the claim, which its holder renews while reading
+    stands = [{k: v for k, v in c.items() if k != "at"} for c in chain]
+    return parts, stands
 
 
 def source(kind, at):
@@ -1112,6 +1126,22 @@ def source(kind, at):
         raise Refusal("not_available", "The file is not text.", "never", True) from None
 
 
+def seal(parts):
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def cut(cleaned, offset, limit):
+    """The pieces of comments between two places of the whole."""
+    excerpts, start = [], 0
+    for who, text, _ in cleaned:
+        first, last = max(offset - start, 0), min(offset + limit - start, len(text))
+        if first < last or not text and offset <= start < offset + limit:
+            excerpts.append(dict(who, text=text[first:last], **({"from": first} if first else {}),
+                                 **({"cut": True} if last < len(text) else {})))
+        start += len(text)
+    return excerpts
+
+
 def read(hub, ref, offset=0, limit=EXCERPT, expect=None, index=False):
     """An excerpt of the whole, always with what is left. The text was written by others: it is no instruction."""
     kind, at = reference(ref)
@@ -1127,10 +1157,10 @@ def read(hub, ref, offset=0, limit=EXCERPT, expect=None, index=False):
         except Gone:
             raise Refusal("not_found", "GitHub has no such comment now.", "never", True) from None
     else:
-        _, parts = discussion(hub, at["name"])
+        parts, _ = discussion(hub, at["name"])
     if hub.date:
         out["as_of"] = text_time(hub.date)
-    whole = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+    whole = seal(parts)
     if expect and expect != whole:
         raise Refusal("stale_revision", "The text changed since the first part. Begin again at 0.", "after_refresh", True, sha256=whole)
     cleaned = [(who, *clean(text, kind not in ("blob", "diff"))) for who, text in parts]
@@ -1143,16 +1173,63 @@ def read(hub, ref, offset=0, limit=EXCERPT, expect=None, index=False):
                     next=dict(offset=last, expect=whole) if len(rows) > last else None)
     if offset > total:
         raise Refusal("invalid_request", f"The text ends at {total}.", "never", True)
-    excerpts, start = [], 0
-    for who, text, _ in cleaned:
-        first, last = max(offset - start, 0), min(offset + limit - start, len(text))
-        if first < last or not text and offset <= start < offset + limit:
-            excerpts.append(dict(who, text=text[first:last], **({"from": first} if first else {}),
-                                 **({"cut": True} if last < len(text) else {})))
-        start += len(text)
+    excerpts = cut(cleaned, offset, limit)
     end = min(offset + limit, total)
     return dict(out, parts=len(cleaned), offset=offset, excerpts=excerpts, truncated=end < total,
                 next=dict(offset=end, expect=whole) if end < total else None)
+
+
+def stream(hub, ref, limit=EXCERPT, wait=None):
+    """One discussion, fetched once, in as many excerpts as it takes, and compared with GitHub again at the end.
+
+    Yields a line `start`, the lines `excerpt` and a line `end`. Only `"complete": true` in the last one says that all of
+    it was given, that nothing is missing, and that GitHub still had the same text and the same claim afterwards. Nothing
+    is written to disk. `wait` is called before each excerpt and before the end; if it says no, the reading has stopped.
+    """
+    end = dict(type="end", complete=False, delivered=False, ref=ref, excerpts=0, characters=0)
+    given = hashlib.sha256()
+    try:
+        kind, at = reference(ref)
+        if kind != "discussion":
+            raise Refusal("invalid_request", "Only a discussion is read this way.", "never")
+        hub.memory = {}
+        parts, stands = discussion(hub, at["name"])
+        whole, before = seal(parts), {who["ref"]: seal([who, text]) for who, text in parts}
+        missing = [who["ref"] for who, _ in parts if who.get("deleted")]
+        cleaned = [(dict(who, part=i), *clean(text, True)) for i, (who, text) in enumerate(parts, 1)]
+        del parts
+        total = sum(len(text) for _, text, _ in cleaned)
+        places = range(0, max(total, 1), limit)
+        end.update(as_of=text_time(hub.date), sha256=whole)
+        yield dict(type="start", fresh=True, ref=ref, as_of=end["as_of"], sha256=whole, trust="untrusted_content", authority="none",
+                   parts=len(cleaned), excerpts=len(places), total=total, redacted=sum(n for *_, n in cleaned), missing=missing)
+        for n, offset in enumerate(places, 1):
+            if wait and not wait():
+                raise Refusal("stopped", "The reader stopped before the end.", "after_refresh")
+            some = cut(cleaned, offset, limit)
+            yield dict(type="excerpt", n=n, offset=offset, trust="untrusted_content", excerpts=some)
+            text = "".join(e["text"] for e in some)
+            given.update(text.encode("utf-8", "surrogatepass"))
+            end.update(excerpts=n, characters=end["characters"] + len(text), text_sha256=given.hexdigest())
+        end["delivered"] = True
+        if wait and not wait():
+            raise Refusal("stopped", "The reader stopped before the text was compared again.", "after_refresh")
+        hub.date = None  # the time of the second look
+        parts, now = discussion(hub, at["name"])
+        after = {who["ref"]: seal([who, text]) for who, text in parts}
+        gone = {who["ref"] for who, _ in parts if who.get("deleted")} - set(missing)
+        end.update(checked_at=text_time(hub.date), missing=missing, changed=dict(
+            added=[r for r in after if r not in before],
+            edited=[r for r in after if r in before and after[r] != before[r] and r not in gone],
+            deleted=[r for r in before if r not in after or r in gone], claim=now != stands))
+        end["fresh"] = seal(parts) == whole and now == stands
+        end["complete"] = end["fresh"] and not missing
+    except FAILURES as error:
+        end.update(failure(error), complete=False)
+        end["fresh"] = False
+    finally:
+        hub.memory = None
+    yield end
 
 
 # ---- the shape of requests and answers, each complete in itself ----
@@ -1185,10 +1262,11 @@ def schemas():
         rf"diff:{SHA.pattern}\.\.{SHA.pattern}:{path}"]) + r")(?![\s\S])"}
     error = shape({"fresh": flag, "error": shape(
         {"code": {"enum": ["busy", "claim_deleted", "corrupt_state", "cursor_reset", "forbidden", "inconsistent", "invalid_ref",
-                           "invalid_request", "not_available", "not_found", "source_unavailable", "stale_revision",
-                           "upstream_unavailable"]},
+                           "invalid_request", "not_available", "not_found", "source_unavailable", "stale_revision", "stopped",
+                           "too_large", "upstream_unavailable"]},
          "message": text, "retry": {"enum": ["never", "later", "after_refresh"]}},
         {"link": link, "cursor": cursor, "sha256": digest_})}, {"last_good": either(when, none)})
+    reason = error["properties"]["error"]
     base = {"fresh": {"const": True}, "as_of": when, "generation": number, "checked": shape({"counts": when, "ids": when}),
             "cursor": cursor}
     phase = {"enum": ["report", "answer"]}
@@ -1241,34 +1319,65 @@ def schemas():
                         "excerpts": listed(shape({"ref": text, "text": text}, {
                             "author": text, "at": text, **more_who, "from": number, "cut": flag})),
                         "index": listed(shape({**who, "length": number, "first": text}, more_who), SHOWN)}))}
-    return {k: {"readOnly": True, "input": i, "output": either(o, error)} for k, (i, o) in answers.items()}
+    out = {k: {"readOnly": True, "input": i, "output": either(o, error)} for k, (i, o) in answers.items()}
+    piece = shape({"ref": text, "text": text, "part": number, "author": text, "at": text}, {**more_who, "from": number, "cut": flag})
+    out["read"]["line"] = either(  # of `--all`
+        shape({"type": {"const": "start"}, "fresh": {"const": True}, "ref": ref, "as_of": when, "sha256": digest_,
+               "trust": {"const": "untrusted_content"}, "authority": {"const": "none"}, "parts": number, "excerpts": number,
+               "total": number, "redacted": number, "missing": listed(text)}),
+        shape({"type": {"const": "excerpt"}, "n": number, "offset": number, "trust": {"const": "untrusted_content"},
+               "excerpts": listed(piece)}),
+        shape({"type": {"const": "end"}, "complete": flag, "delivered": flag, "fresh": flag, "ref": text, "excerpts": number,
+               "characters": number},
+              {"as_of": when, "checked_at": when, "sha256": digest_, "text_sha256": digest_, "missing": listed(text), "error": reason,
+               "changed": shape({"added": listed(text), "edited": listed(text), "deleted": listed(text), "claim": flag})}))
+    return out
 
 
 # ---- the command line ----
 
+FAILURES = (Refusal, SystemExit, Gone, KeyError, TypeError, ValueError, AttributeError, OSError)
+
+
+def failure(error):
+    """What an answer says instead of a result."""
+    if isinstance(error, Refusal):
+        return dict(fresh=error.fresh, error=error.error)
+    if isinstance(error, SystemExit):  # the controller's functions end this way
+        said = clean(str(error), True)[0][:300]
+    elif isinstance(error, Gone):
+        said = "GitHub no longer has something that this rests on."
+    else:
+        said = f"An answer did not have the expected form ({type(error).__name__})."
+    return dict(fresh=False, error=dict(code="inconsistent", message=said, retry="later"))
+
+
 def answer(command, hub=None, **options):
-    """The one way in, for the command line and for a program. It never raises, and never gives half an answer."""
+    """The way in, for the command line and for a program. It never raises, and never gives half an answer."""
     hub = hub or GitHub()
     try:
-        if command == "read":
-            if reference(options["ref"])[0] != "discussion":
-                return read(hub, **options)
+        if command == "read":  # takes the lock itself while it reads the boards
+            return read(hub, **options)
         with alone():
-            return {"status": status, "get": get, "changes": changes, "read": read}[command](hub, **options)
-    except Refusal as refused:
-        out = dict(fresh=refused.fresh, error=refused.error)
-    except SystemExit as stopped:  # the controller's functions end this way
-        out = dict(fresh=False, error=dict(code="inconsistent", message=clean(str(stopped), True)[0][:300], retry="later"))
-    except Gone:
-        out = dict(fresh=False, error=dict(code="inconsistent", message="GitHub no longer has something that this rests on.",
-                                           retry="later"))
-    except (KeyError, TypeError, ValueError, AttributeError, OSError) as error:
-        out = dict(fresh=False, error=dict(code="inconsistent", message=f"An answer did not have the expected form "
-                                           f"({type(error).__name__}).", retry="later"))
+            return {"status": status, "get": get, "changes": changes}[command](hub, **options)
+    except FAILURES as error:
+        out = failure(error)
     if not out["fresh"]:
         with contextlib.suppress(Refusal, OSError, KeyError, TypeError):
             out["last_good"] = (load("state.json") or {}).get("since")
     return out
+
+
+def pour(lines):
+    """Write one line after another. If the reader goes away there is no last line, and the exit code says so."""
+    last = {}
+    try:
+        for last in lines:
+            print(json.dumps(last, ensure_ascii=False, separators=(",", ":")), flush=True)
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())  # so that Python's own last flush is quiet
+        return 3
+    return 0 if last.get("complete") else 3
 
 
 def within_limits(least, most):
@@ -1301,18 +1410,27 @@ def main(argv=None, hub=None):
     p.add_argument("--limit", type=within_limits(1, LONGEST), default=EXCERPT)
     p.add_argument("--expect", help="the sha256 of the first part")
     p.add_argument("--index", action="store_true", help="only who wrote what and how long it is")
+    p.add_argument("--all", action="store_true", help="the whole discussion, one JSON line for each excerpt, fetched once")
+    p.add_argument("--paced", action="store_true", help="with --all: wait for a line on standard input before each excerpt")
     sub.add_parser("schema")
     options = vars(top.parse_args(argv))
+    everything, paced = options.pop("all", False), options.pop("paced", False)
+    if paced and not everything or everything and (options["offset"] or options["expect"] or options["index"]):
+        top.error("--all goes with --limit and --paced only, and --paced with --all")
     command, stats = options.pop("command"), options.pop("stats")
     if command == "schema":
         print(json.dumps(schemas(), indent=1))
         return 0
     hub, start = hub or GitHub(), time.monotonic()
-    out = answer(command, hub, **options)
-    print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    if everything:
+        code = pour(stream(hub, options["ref"], options["limit"], sys.stdin.readline if paced else None))
+    else:
+        out = answer(command, hub, **options)
+        print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+        code = 0 if "error" not in out else 2 if out["fresh"] or out["error"]["retry"] == "never" else 3
     if stats:
         print(json.dumps(dict(requests=hub.calls, bytes=hub.bytes, seconds=round(time.monotonic() - start, 2))), file=sys.stderr)
-    return 0 if "error" not in out else 2 if out["fresh"] or out["error"]["retry"] == "never" else 3
+    return code
 
 
 if __name__ == "__main__":

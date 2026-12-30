@@ -2,12 +2,15 @@
 of the controller stays in them. Each answer is checked against its published schema."""
 import collections
 import datetime
+import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import threading
+import tracemalloc
 from pathlib import Path
 
 import jsonschema
@@ -64,7 +67,14 @@ class Hub(c.GitHub):
             data = part(world.pulls())
         if world.after:
             world.after(path)
-        return (200, headers, json.dumps(data)) if data is not None else (404, headers, "{}")
+        if data is None:
+            return 404, headers, "{}"
+        body = json.dumps(data)
+        headers["etag"] = headers.get("etag") or f'"{hashlib.md5(body.encode()).hexdigest()}"'
+        if etag == headers["etag"]:
+            return 304, headers, ""
+        self.bytes += len(body)
+        return 200, headers, body
 
 
 class World:
@@ -552,6 +562,195 @@ def test_a_discussion_over_all_pages_in_parts(world, tmp_path):
     assert world.ask("read", ref=ref, offset=150, expect=expect)["error"]["code"] == "stale_revision"
 
 
+LONG = "ReadLong1"
+
+
+@pytest.fixture
+def long(world):
+    """A piece discussed on a pull request: 134 comments, over 800,000 characters, 41 excerpts of the usual length."""
+    rows = [world.say(7, f"**{LONG if i % 9 else 'ReadOther1'}, round 1. Next: {w.OPUS}.**\n\nPoint {i}: é𝔽 "
+                      + hashlib.sha256(str(i).encode()).hexdigest() * 94) for i in range(134)]
+    for row in rows:
+        row["created_at"] = row["updated_at"] = c.text_time(world.now() - datetime.timedelta(hours=1))
+    at = w.now().isoformat(timespec="seconds")
+    world.say(w.BOARD, w.written(dict(name=LONG, kind="review", units=["reading:dev.a"], shas={}, place=7, state="done",
+                                      turn=w.OPUS, at=at, said=rows[1]["html_url"]), "x"))
+    world.ask("status")
+    world.long = rows
+    return world
+
+
+def flow(world, name=LONG, during=None, **options):
+    """All lines of a stream. `during` is called after the third excerpt."""
+    hub, lines = Hub(world), []
+    for line in c.stream(hub, f"discussion:{name}", **options):
+        jsonschema.validate(line, SCHEMAS["read"]["line"])
+        lines.append(line)
+        if during and line.get("n") == 3:
+            during()
+    world.hub = hub
+    return lines
+
+
+def words(lines):
+    return "".join(e["text"] for line in lines if line["type"] == "excerpt" for e in line["excerpts"])
+
+
+def test_a_long_discussion_is_fetched_once_however_many_excerpts(long, monkeypatch):
+    lines = flow(long)
+    start, end = lines[0], lines[-1]
+    calls, size = long.hub.calls, long.hub.bytes
+    assert start["parts"] == 135 and start["excerpts"] == end["excerpts"] == len(lines) - 2 >= 40
+    assert end["complete"] and end["fresh"] and end["characters"] == start["total"] == len(words(lines))
+    assert end["text_sha256"] == hashlib.sha256(words(lines).encode()).hexdigest() and start["authority"] == "none"
+
+    # the same comments in the same order as the controller reads them, each to its last character
+    theirs = [(f"comment:{r['id']}", r["body"]) for r in astra.comments(7)]
+    ours = collections.OrderedDict()
+    for line in lines[1:-1]:
+        for e in line["excerpts"]:
+            ours[e["ref"]] = ours.get(e["ref"], "") + e["text"]
+    assert list(ours.items())[1:] == theirs and len(theirs) == 134
+
+    # the budget: two looks of 9 requests, the second answered by "not modified"; one ordinary excerpt costs one look
+    first = world_read(long)
+    assert first["sha256"] == start["sha256"] and long.hub.calls == 9
+    assert calls <= 2 * long.hub.calls and size <= 1.1 * long.hub.bytes
+    small = flow(long, limit=5000)
+    assert small[-1]["excerpts"] > 3 * end["excerpts"] and words(small) == words(lines) and long.hub.calls == calls
+
+    # by the ordinary way each excerpt costs all of it again
+    offset, expect, asked, received = 0, None, 0, 0
+    while offset is not None:
+        out = world_read(long, offset=offset, expect=expect)
+        asked, received = asked + long.hub.calls, received + long.hub.bytes
+        offset, expect = (out["next"]["offset"], out["next"]["expect"]) if out["next"] else (None, None)
+    assert asked == end["excerpts"] * 9 and received > 35 * size
+    # a poll is another matter, and as cheap as before
+    cursor = long.ask("changes")["cursor"]
+    assert long.ask("changes", cursor=cursor)["events"] == [] and long.hub.calls == 2 and long.hub.bytes < 1_100_000
+
+
+def world_read(world, **options):
+    return world.ask("read", ref=f"discussion:{LONG}", **options)
+
+
+def test_the_memory_of_a_stream_is_bounded_and_nothing_stays(long, monkeypatch):
+    before = {p.name for p in c.folder().iterdir()}
+    tracemalloc.start()
+    size = sum(len(json.dumps(line)) for line in c.stream(Hub(long), f"discussion:{LONG}"))
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert peak < 20 * size  # the characters beyond the usual ones take four bytes each in Python
+    assert {p.name for p in c.folder().iterdir()} == before
+    assert not any(b"Point 5" in p.read_bytes() for p in c.folder().iterdir())
+    monkeypatch.setattr(c, "LARGEST", 500_000)
+    end, = flow(long)
+    assert end["error"]["code"] == "too_large" and not end["complete"] and end["excerpts"] == 0
+
+
+@pytest.mark.parametrize("what", ["edit", "delete", "add", "claim", "claim gone"])
+def test_a_change_during_the_reading_shows_at_the_end(long, what):
+    row = long.long[100]
+    claim = w.board()[-1]
+
+    def change():
+        if what == "edit":
+            long.edit(row["id"], "corrected")
+        if what == "delete":
+            long.remove(row["id"])
+        if what == "add":
+            long.say(7, "one more")
+        if what == "claim":
+            w.update(dict(claim, turn=w.ASTRA))
+        if what == "claim gone":
+            long.remove(claim["comment"])
+    before = words(flow(long))
+    lines = flow(long, during=change)
+    end = lines[-1]
+    assert words(lines) == before and end["delivered"]  # one text throughout, the one of the start
+    assert not end["complete"] and not end["fresh"]
+    if what == "claim gone":
+        assert end["error"]["code"] == "not_found"
+        return
+    changed = end["changed"]
+    assert changed["claim"] == (what == "claim")
+    assert changed["edited"] == ([f"comment:{row['id']}"] if what == "edit" else [])
+    assert changed["deleted"] == ([f"comment:{row['id']}"] if what == "delete" else [])
+    assert len(changed["added"]) == (what == "add")
+    assert flow(long)[-1]["complete"]
+
+
+def test_a_renewed_claim_is_no_change(long):
+    claim = w.board()[-1]
+    later = (w.now() + datetime.timedelta(seconds=9)).isoformat(timespec="seconds")
+    assert flow(long, during=lambda: w.update(dict(claim, at=later)))[-1]["complete"]
+
+
+def test_a_linked_comment_that_is_gone_is_missing(long):
+    long.remove(long.long[1]["id"])
+    lines = flow(long)
+    assert lines[0]["missing"] == lines[-1]["missing"] == [f"comment:{long.long[1]['id']}"]
+    assert lines[-1]["delivered"] and lines[-1]["fresh"] and not lines[-1]["complete"]
+
+
+@pytest.mark.parametrize("when", ["before", "during"])
+def test_an_outage_leaves_a_stream_incomplete(long, monkeypatch, when):
+    monkeypatch.setattr(c.time, "sleep", lambda _: None)
+
+    def cut():
+        long.down = lambda path: True
+    if when == "before":
+        cut()
+    end = flow(long, during=cut)[-1]
+    assert not end["complete"] and not end["fresh"] and end["error"]["code"] == "upstream_unavailable"
+    assert end["delivered"] == (when == "during") and "changed" not in end
+
+
+def test_a_reader_that_goes_away_gets_no_last_line(long, monkeypatch):
+    far, near = os.pipe()
+    out = open(near, "w", encoding="utf-8")
+    monkeypatch.setattr(sys, "stdout", out)
+    got = []
+
+    def reader():
+        while len(b"".join(got)) < 50_000:
+            got.append(os.read(far, 4096))
+        os.close(far)
+    thread = threading.Thread(target=reader)
+    thread.start()
+    code = c.main(["read", f"discussion:{LONG}", "--all"], Hub(long))
+    thread.join()
+    monkeypatch.undo()
+    out.close()
+    assert code == 3 and b'"type":"start"' in b"".join(got) and b'"type":"end"' not in b"".join(got)
+
+
+def test_a_paced_stream_waits_for_the_reader_and_can_be_stopped(long, monkeypatch, capsys):
+    def lines(asked):
+        monkeypatch.setattr(sys, "stdin", io.StringIO("\n" * asked))
+        code = c.main(["read", f"discussion:{LONG}", "--all", "--paced"], Hub(long))
+        return code, [json.loads(x) for x in capsys.readouterr().out.splitlines()]
+    code, some = lines(5)
+    assert code == 3 and len(some) == 7 and some[-1]["error"]["code"] == "stopped" and not some[-1]["complete"]
+    code, some = lines(some[0]["excerpts"])  # all was given, and the comparison was not asked for
+    assert code == 3 and some[-1]["delivered"] and not some[-1]["complete"]
+    code, some = lines(some[0]["excerpts"] + 1)
+    assert code == 0 and some[-1]["complete"]
+    with pytest.raises(SystemExit):
+        c.main(["read", "comment:1", "--paced"], Hub(long))
+
+
+def test_a_stream_hides_secrets_and_takes_only_a_discussion(long):
+    token = "ghp_" + "b2" * 18
+    long.edit(long.long[60]["id"], f"key {token} of a@b.org")
+    lines = flow(long)
+    assert token not in json.dumps(lines) and lines[0]["redacted"] == 2 and "key [removed]" in words(lines)
+    for ref in (f"comment:{long.long[0]['id']}", "https://example.org"):
+        end, = c.stream(Hub(long), ref)
+        assert not end["complete"] and end["error"]["code"] in ("invalid_request", "invalid_ref")
+
+
 def test_text_of_others_is_data(world):
     w.main(["next", "review"])
     cursor = world.ask("changes")["cursor"]
@@ -703,7 +902,7 @@ def test_the_tool_can_be_removed_and_offers_only_four_reads():
     assert "$ref" not in json.dumps(SCHEMAS) and "$defs" not in json.dumps(SCHEMAS)
     for one in SCHEMAS.values():
         assert one["readOnly"]
-        for part in ("input", "output"):
+        for part in {"input", "output", "line"} & set(one):
             jsonschema.Draft202012Validator.check_schema(one[part])
 
 

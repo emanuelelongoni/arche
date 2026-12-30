@@ -13,7 +13,7 @@ import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
+import { type Own, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -342,6 +342,19 @@ test("an equation of the reader's own: its group, its powers and its table", () 
   assert.equal(discriminant({ p: 0, q: 8, r: 12 }), 576 ** 2);
   const P = sums({ p: 2, q: -3, r: 5 }, 13);
   for (const p of [2, 3, 5, 7, 11, 13]) assert.equal(Math.abs(P[p] % p), 0);
+});
+
+test("an equation of one's own: roots that are equal or touch in the picture keep their numbers", () => {
+  assert.deepEqual(equal({ p: 0, q: 0, r: 0 }, ownRoots({ p: 0, q: 0, r: 0 })), ["The roots 1, 2, 3 and 4 are equal."]);
+  assert.equal(equal({ p: -2, q: 0, r: 1 }, ownRoots({ p: -2, q: 0, r: 1 })).length, 2);
+  assert.deepEqual(equal({ p: 0, q: -1, r: -1 }, ownRoots({ p: 0, q: -1, r: -1 })), []);
+  for (let p = -12; p <= 12; p++) for (let q = -12; q <= 12; q++) for (let r = -12; r <= 12; r++) {
+    const at = ownRoots({ p, q, r }), far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
+    const all = numbers(at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), 80);
+    assert.deepEqual(all.flatMap((a) => a.text.split(", ")).sort(), ["1", "2", "3", "4"]);
+    assert.equal(equal({ p, q, r }, at).length > 0, discriminant({ p, q, r }) === 0);
+    all.forEach((a, i) => all.slice(i + 1).forEach((b) => assert(Math.abs(a.y - b.y) >= 17 || Math.abs(a.x - b.x) >= half(a.text) + half(b.text), `${p} ${q} ${r}: ${JSON.stringify([a, b])}`)));
+  }
 });
 
 test("the images of a number: as many as its degree, and marks that overlap are counted together", () => {

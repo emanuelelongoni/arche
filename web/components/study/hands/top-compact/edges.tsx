@@ -28,7 +28,7 @@ export default function Edges() {
   const move = (v: number) => setN(clamp(Math.round(v), 0, MOST));
   return (
     <>
-      <p>Each bar is an edge. Pull the cut: the edges to its right are dropped.</p>
+      <p>Each bar is an edge. Pull the cut: the edges to its right are dropped. The dropped edges together may have less than half of ε. The other half is for the first coordinates. (Very short edges are drawn a little too high, so that one can see them.)</p>
       <Choose names={GIVEN.map((g) => g.name)} at={at} on={choose} label="The edges" />
       <div>
         <Choose names={RADII.map((v) => `ε = ${v}`)} at={r} on={pick} label="The radius" />
@@ -52,9 +52,9 @@ export default function Edges() {
           </>
         ) : (
           <>
-            <p className="big">{lost < eps / 2 ? `${N} coordinates are enough.` : "Too much is dropped."}</p>
+            <p className="big">{lost < eps / 2 ? `${N} coordinates are enough.` : "More is dropped than our half of ε."}</p>
             <p>
-              Together the dropped edges have the length {dec(lost, 3)}, and it has to be less than ε/2 = {dec(eps / 2, 2)}.{lost < eps / 2 && N > need && ` ${need} would do as well.`} In the first coordinates finitely many points are enough.
+              Together the dropped edges have the length {dec(lost, 3)}, and our half is ε/2 = {dec(eps / 2, 2)}.{lost < eps / 2 && N > need && ` ${need} would do as well.`} In the first coordinates finitely many points are enough.
             </p>
           </>
         )}

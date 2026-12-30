@@ -47,7 +47,7 @@ export default function Turning() {
         <Said tall="13em">
           <p className="big">{out < 0 ? `The distance is now ${dec(r[n], 4)}.` : `Out of the picture after ${out} steps.`}</p>
           <p>{c === 0 ? "This step keeps every distance. It is stable, but nothing comes in." : c > 0 ? "In each step the distance is multiplied by 1 − s." : "In each step the distance is multiplied by 1 + s."}</p>
-          <p>{c > 0 ? "How many steps halve the distance? And how many halve it again?" : c < 0 ? "Start nearer. Does it help?" : "Its derivative at the origin is the same as that of the two others."}</p>
+          <p>{c > 0 ? "Start at the distance 0.5. After how many steps is it at most 0.25 for the first time? And at most 0.125?" : c < 0 ? "Start nearer. Does it help?" : "Its derivative at the origin is the same as that of the two others."}</p>
         </Said>
       </div>
     </>

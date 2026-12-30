@@ -132,8 +132,68 @@ def update(claim, text=None):
     astra.gh(f"issues/comments/{claim['comment']}", {"body": written(claim, text)}, "PATCH")
 
 
+def certificate_history(c):
+    # A first attempt put back before delivery can still go through the ordinary queue.
+    return c["kind"] == "certify" and (c["state"] != "back" or any(
+        key in c for key in ("place", "said", "left", "turn", "pending", "rejected")))
+
+
+def certificate_conflict(claim, claims):
+    """Check the prefix before this claim, so posting a successor cannot hide its predecessor."""
+    units = set(claim["units"])
+    lane = claim.get("sol_lane") if claim.get("round", 1) == 1 else None
+    if "rejected" in claim and "after" not in claim:
+        old = claim["rejected"]
+        trail = [c for c in claims if c["kind"] == "certify" and
+                 (c["name"] == old["name"] or not units.isdisjoint(c["units"]))]
+        if history_digest(trail) != old["history"]:
+            return True
+    if "after" in claim:
+        prior = next((c for c in claims if c["comment"] == claim["after"]), None)
+        if not prior or followed(prior, claims) or prior.get("pending"):
+            return True
+        if prior["state"] == "done" and prior.get("turn") == ASTRA:
+            expected = again(prior, round=prior.get("round", 1) + 1)
+        elif prior["state"] == "working" and not holds(prior, claims):
+            expected = again(prior)
+        else:
+            return True
+        if expected != {k: v for k, v in claim.items() if k not in ("state", "at", "comment", "url")}:
+            return True
+    branch = branch_of(claim["name"])
+    for other in claims:
+        if other["kind"] != "certify":
+            if (other["name"] == claim["name"] or not units.isdisjoint(other["units"])) and holds(other, claims):
+                return True
+            continue
+        same = branch_of(other["name"]) == branch
+        overlap = not units.isdisjoint(other["units"])
+        if same and other["state"] == "back":
+            return True  # a continuation must not revive another owner's returned branch
+        if "after" not in claim:
+            if same or (lane and overlap and certificate_history(other)):
+                return True
+            if overlap and other["state"] == "working" and not followed(other, claims):
+                return True  # expired work also requires an explicit continuation
+        if lane and other.get("sol_lane") == lane and other.get("round", 1) == 1 and (
+                other["state"] == "working" and holds(other, claims)):
+            return True
+        if other["comment"] == claim.get("after"):
+            continue
+        if (same or overlap) and (other.get("pending") or holds(other, claims) and
+                                  (same or not units.isdisjoint(taken([other])[0]))):
+            return True
+    return False
+
+
 def take(claim):
     """Post the claim. True if no earlier claim holds one of its units or its name."""
+    if claim["kind"] == "certify":
+        before = board()
+        if getattr(before, "paused", False):
+            sys.exit("New assignments paused by the owner.")
+        if certificate_conflict(claim, before):
+            return False
     text = f"**{claim['name']}**: {astra.NAME} is at work on\n\n" + "\n".join(f"- `{u}`" for u in claim["units"])
     posted = astra.gh(f"issues/{BOARD}/comments", {"body": written(claim, text)})
     claim.update(comment=posted["id"], url=posted["html_url"])
@@ -142,11 +202,19 @@ def take(claim):
     if getattr(claims, "paused", False):
         astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
         sys.exit("Paused during claim. No new work taken.")
+    if claim["kind"] == "certify":
+        if claim not in claims:
+            sys.exit("astra: cannot confirm the posted certificate claim. Reconcile before retrying.")
+        earlier = [c for c in claims if c["comment"] < claim["comment"]]
+        if certificate_conflict(claim, earlier):
+            astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
+            return False
+        return True
     units = set(claim["units"])
     for other in claims:
         if other["comment"] >= claim["comment"] or not holds(other, claims):
             continue
-        busy = held_for_review(other) if claim["kind"] == "review" else taken([other])[0]
+        busy = held_for_review(other)
         if other["name"] == claim["name"] or not units.isdisjoint(busy):
             astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
             print(f"Conflict with {other['name']} on {sorted(units.intersection(busy)) or 'piece name'} "
@@ -298,7 +366,7 @@ def camel(text):
 
 
 def fresh_name(stem, claims, folders=()):
-    taken = {c["name"] for c in claims if c["state"] != "back"} | set(folders)
+    taken = {c["name"] for c in claims if c["state"] != "back" or c["kind"] == "certify"} | set(folders)
     n = 1
     while f"{stem}{n}" in taken:
         n += 1
@@ -337,6 +405,9 @@ def taken(claims):
 
 def to_certify(library, claims, *, rows=None, limit=CERTIFY):
     busy, dealt = taken(claims)
+    if rows is None:
+        busy.update(u for c in claims if c["state"] == "back" and certificate_history(c)
+                    for u in c["units"] if u.startswith("file:"))
     todo = uncertified(library, busy, dealt) if rows is None else rows
     if not todo:
         return None
@@ -344,7 +415,8 @@ def to_certify(library, claims, *, rows=None, limit=CERTIFY):
     todo = [t for t in todo if t[0] == tier]
     first = min(todo, key=lambda t: (-t[6], t[5], t[3]))
     some = sorted((t for t in todo if t[4] == first[4]), key=lambda t: (-t[6], t[5], t[3]))[:limit]
-    folders = {p.split("/")[4] for p in library.base.files if p.startswith(f"{FOLDER}/") and p.count("/") > 4}
+    folders = {p.split("/")[4] for tree in (library.base, first[1]) for p in tree.files
+               if p.startswith(f"{FOLDER}/") and p.count("/") > 4}
     stem = camel(" ".join(first[4])) if first[0][2] >= 0 else camel("claims " + about(first[3]))
     piece = {"name": fresh_name(stem, claims, folders), "kind": "certify",
              "units": [t[3] for t in some], "start": first[2]}
@@ -581,8 +653,121 @@ def packages():
     return "MISSING: run `lake exe cache get` in build/work/lean (it can take twenty minutes)"
 
 
+def certificate_identity(claim, library, claims):
+    """Allocate a fresh destination, or verify a continuation against the fetched refs."""
+    from astra_acceptance import remote_heads
+
+    heads = remote_heads()
+    start = claim["start"]
+    if "rejected" in claim and "after" not in claim:
+        old = claim["rejected"]
+        if heads.get(start) != old["source_sha"] or heads.get(branch_of(old["name"])) != old["head"]:
+            sys.exit("astra: source or declined proposal branch missing or changed.")
+    if "after" in claim:
+        branch = branch_of(claim["name"])
+        local = astra.git("rev-parse", "--verify", "--quiet", f"origin/{branch}", fails=True).strip()
+        if local != heads.get(branch, ""):
+            sys.exit("astra: certificate branch changed during selection.")
+        if claim.get("place") and claim["place"] not in BOARDS:
+            pr = astra.gh(f"pulls/{claim['place']}")
+            if (pr["state"] != "open" or pr["head"]["ref"] != branch or not local
+                    or pr["head"]["sha"] != local or pr["base"]["ref"] != start):
+                sys.exit("astra: cannot resume this certificate PR. Check its state and branches.")
+        return
+    if not heads.get(start) or astra.git("rev-parse", "--verify", f"origin/{start}").strip() != heads[start]:
+        sys.exit("astra: source branch missing or changed. Refresh before claiming.")
+    used = {branch_of(c["name"]) for c in claims}
+    # A branch deleted since refresh may still be visible to prepare.
+    used.update(astra.git("for-each-ref", "--format=%(refname:strip=3)", "refs/remotes/origin").splitlines())
+    folders = {p.split("/")[4] for tree in (library.main, library.base, *(t for _, _, t, _ in library.pulls))
+               for p in tree.files if p.startswith(f"{FOLDER}/") and p.count("/") > 4}
+    name = claim["name"]
+    for _ in range(100):
+        branch = branch_of(name)
+        if branch not in used and branch not in heads and name not in folders:
+            pulls = astra.gh(f"pulls?state=all&head={astra.REPO.split('/')[0]}:{branch}&per_page=100")
+            if not isinstance(pulls, list) or any(p["head"]["ref"] != branch for p in pulls):
+                sys.exit("astra: cannot establish certificate PR history.")
+            if not pulls:
+                claim["name"] = name
+                return
+        if "asked" in claim:
+            sys.exit(f"astra: manual certificate name {name} already used.")
+        stem, number = re.fullmatch(r"(.*?)([0-9]+)", name).groups()
+        name = stem + str(int(number) + 1)
+    sys.exit("astra: no unused certificate destination found. Inspect branch and PR history.")
+
+
+def history_digest(trail):
+    return hashlib.sha256(json.dumps(trail, sort_keys=True).encode()).hexdigest()
+
+
+def returned_file(library, claims, args):
+    """An explicit rejection, never an inference from a missing branch or an empty left list."""
+    import yaml
+    from astra_acceptance import links
+
+    old = next((c for c in claims if c["comment"] == args.comment), None)
+    if (not old or old["kind"] != "certify" or old["state"] != "back" or followed(old, claims)
+            or not old.get("place") or old["place"] in BOARDS or not old.get("said")
+            or len(old["units"]) != 1 or not old["units"][0].startswith("file:")):
+        sys.exit("astra: expected the last returned file delivery with its PR discussion.")
+    unit, = old["units"]
+    path, start, pr = unit[5:], old["start"], old["place"]
+    trail = [c for c in claims if c["kind"] == "certify" and (c["name"] == old["name"] or unit in c["units"])]
+    previous = None
+    for c in trail:
+        if (c["state"] != "back" or c.get("pending") or c.get("after") != previous
+                or any(c.get(k) != old[k] for k in ("name", "units", "start", "place"))):
+            sys.exit("astra: conflicting certificate history. Reconcile ownership first.")
+        previous = c["comment"]
+    sources = [tree for n, branch, tree, _ in library.pulls if n == args.source and branch == start]
+    if (len(sources) != 1 or sources[0].sha != args.source_sha or not library.offers(unit)
+            or path not in library.changed[start] or path not in sources[0].files):
+        sys.exit("astra: source PR, file or revision unavailable or changed.")
+    tree = sources[0]
+    source = astra.gh(f"pulls/{args.source}")
+    if (source["state"] != "open" or source["draft"] or source["head"]["ref"] != start
+            or source["head"]["repo"]["full_name"] != astra.REPO or source["head"]["sha"] != tree.sha):
+        sys.exit("astra: source PR changed. Recheck the revision.")
+    proposal = astra.gh(f"pulls/{pr}")
+    branch = branch_of(old["name"])
+    if (proposal["state"] != "closed" or proposal["merged"] is not False
+            or proposal["head"]["repo"]["full_name"] != astra.REPO or proposal["head"]["ref"] != branch
+            or proposal["head"]["sha"] != args.head or proposal["base"]["ref"] != start
+            or not re.fullmatch(r"[a-f0-9]{40}", args.head)):
+        sys.exit("astra: expected the unchanged head of a closed, unmerged certificate PR.")
+    note = astra.gh(f"issues/comments/{args.rejection}")
+    discussion = f"https://github.com/{astra.REPO}/pull/{pr}#issuecomment-"
+    url = discussion + str(args.rejection)
+    said = old["said"].removeprefix(discussion)
+    if (note["html_url"] != url or not astra.ours(note) or not said.isdecimal()
+            or not old["comment"] < int(said) < args.rejection):
+        sys.exit("astra: rejection must belong to the certificate discussion.")
+    manifest = astra.shown(f"{args.head}:{FOLDER}/{old['name']}/certificates.txt")
+    rows = [line.split("|", 3) for line in (manifest or "").splitlines() if line.strip()]
+    if any(len(row) != 4 or not all(field.strip() for field in row) for row in rows):
+        sys.exit("astra: malformed proposal manifest.")
+    targets = [row[0].strip() for row in rows]
+    try:
+        data = yaml.safe_load(tree.read(path))
+    except yaml.YAMLError:
+        sys.exit("astra: unreadable source file.")
+    ids = pending(library, tree, path, taken(claims)[1])
+    if not ids or any(not i or targets.count(f"{path}#{i}") != 1 or f"`{path}#{i}`" not in note["body"]
+                      or [link.get("status") for link in links(data, i)] != ["open"]
+                      or i not in old.get("only", ids) for i in ids):
+        sys.exit("astra: current open IDs do not match the rejection and proposal. Check the evidence.")
+    evidence = dict(history=history_digest(trail), comment=old["comment"], name=old["name"], place=pr, said=old["said"],
+                    rejection=url, head=args.head, source=args.source, source_sha=tree.sha)
+    return dict(name=fresh_name(camel("claims " + about(unit)), claims), kind="certify", start=start,
+                units=[unit], only=ids, rejected=evidence)
+
+
 def prepare(claim):
     if not astra.git("rev-parse", "--verify", "--quiet", f"origin/{claim['start']}", fails=True):
+        if "after" not in claim:
+            sys.exit("astra: source branch unavailable. Reconcile before starting.")
         claim["start"] = astra.AHEAD.removeprefix("origin/")  # the pull request has been merged and its branch deleted
     if not work().exists():
         run("git", "worktree", "add", "--detach", work(), f"origin/{claim['start']}", cwd=astra.ROOT)
@@ -590,7 +775,9 @@ def prepare(claim):
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     mine = f"origin/{branch_of(claim['name'])}"
     old = subprocess.run(["git", "rev-parse", "--verify", "--quiet", mine], cwd=work(), capture_output=True)
-    begun = not old.returncode  # left behind, or put back
+    begun = not old.returncode
+    if begun and "after" not in claim:
+        sys.exit(f"astra: unexpected existing branch {mine}. Stop and reconcile ownership.")
     run("git", "checkout", "-q", "--detach", mine if begun else f"origin/{claim['start']}")
     if begun and claim.get("round", 1) > 1:  # the text may have changed since; what Astra wrote stands
         run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com",
@@ -685,11 +872,15 @@ def next_piece(kind, wait, lane=None, *, selector=None):
                 if c.get("lane") == lane:
                     sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
         if selector:
-            return selector(library, claims)
-        records = astra.ledger()
-        if lane not in SHARED_LANES and note_same(library, *records):
+            claim = selector(library, claims)
+        else:
             records = astra.ledger()
-        return choose(kind, claims, library, todo, records, lane)
+            if lane not in SHARED_LANES and note_same(library, *records):
+                records = astra.ledger()
+            claim = choose(kind, claims, library, todo, records, lane)
+        if claim and claim["kind"] == "certify":
+            certificate_identity(claim, library, claims)
+        return claim
 
     for _ in range(6):
         claim = pick()
@@ -710,6 +901,10 @@ def next_piece(kind, wait, lane=None, *, selector=None):
     desk(claim["name"]).parent.mkdir(parents=True, exist_ok=True)
     desk(claim["name"]).write_text(json.dumps(claim))
     print(f"{claim['name']}: {claim['kind']}\n")
+    if "rejected" in claim:
+        old = claim["rejected"]
+        print(f"Returned {old['name']} at {old['head']}. Read {old['said']} and {old['rejection']}.\n"
+              f"Source #{old['source']} at {old['source_sha']}. Use only the new folder and branch.")
     if claim.get("round", 1) > 1:
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
               f"Read the whole discussion there: gh api --paginate 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
@@ -1104,6 +1299,12 @@ def main(argv=None):
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     p.add_argument("--lane", help="only the texts that the plan keeps under this name")
+    p = sub.add_parser("reclaim", help="Astra only: reclaim a rejected file certificate on a fresh branch")
+    p.add_argument("comment", type=int, help="last returned board comment ID")
+    p.add_argument("--source", type=int, required=True, help="open source PR")
+    p.add_argument("--source-sha", required=True)
+    p.add_argument("--head", required=True, help="rejected certificate PR SHA")
+    p.add_argument("--rejection", type=int, required=True, help="writer comment identifying rejected file IDs")
     p = sub.add_parser("board")
     group = p.add_mutually_exclusive_group()
     group.add_argument("--explain", metavar="UNIT", help="explain review eligibility without a claim")
@@ -1127,6 +1328,8 @@ def main(argv=None):
     if args.command != "board" and os.environ.get("ARCHE_GITHUB_STALE"):
         top.error("unset ARCHE_GITHUB_STALE before changing shared state")
     os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
+    if args.command == "reclaim":
+        return next_piece("certify", False, selector=lambda lib, claims: returned_file(lib, claims, args))
     if args.command == "next":
         return next_piece(args.kind, args.wait, args.lane)
     if args.command == "board":

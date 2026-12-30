@@ -227,6 +227,23 @@ branch and SHA, checks, public link and next action before stopping. Resume from
 in a new session. Astra owns follow-ups. A live first-round worker holds the lane, while an
 Astra follow-up reserves only its units. Existing pinned helpers remain separate until upgraded.
 
+### Reclaiming a declined file certificate
+
+Sol skips prior deliveries even after a return. A first attempt put back before delivery stays
+eligible under a fresh name. For a rejected delivery, Astra first reads the entire discussion,
+checks the open IDs against the current source and the declined manifest, and confirms the
+writer explicitly declined those IDs. Then use
+
+```sh
+python3 tools/astra_work.py reclaim LAST_BOARD_COMMENT_ID --source SOURCE_PR --source-sha SOURCE_SHA --head DECLINED_PR_SHA --rejection WRITER_COMMENT_ID
+```
+
+Use full commit IDs. The writer comment must name each open target as a backticked
+`path#id` on the closed proposal. The operator judges the rejection. The tool checks the links,
+revisions and targets. Stop on uncertainty or a missing branch. Keep the old PR and folder as
+evidence. Work only on the listed IDs under the new name and use normal Astra delivery.
+An ordinary reply or expired claim still goes through `next` under its existing name.
+
 ### Overnight readers
 
 Use a separate clean controller per Astra reader. Run `python3 tools/astra_work.py board --status`,

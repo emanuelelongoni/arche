@@ -8,6 +8,34 @@ const quiet = (words) => el(`<p class="quiet">${inline(words)}</p>`);
 const path = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 const clip = (v, a, b) => Math.min(b, Math.max(a, v));
 
+/** Three villages and a well. With `arrows` the ways are measured along the arrows that prove the best place. */
+const village = (box, arrows) => {
+  const svg = picture(box, "0 0 700 480", "Three villages and a well"), words = line(), U = 80;
+  let A = [[90, 380], [360, 60], [620, 330]], P = [520, 200];
+  const back = S("g", {}, svg), front = S("g", { class: "towns__front" }, svg), stay = ([x, y]) => [clip(x, 25, 675), clip(y, 25, 415)];
+  const homes = A.map((_, i) => grip(svg, { label: () => `Village ${i + 1}`, cls: "towns__home", step: 10, at: () => A[i], to: (p) => ((A[i] = stay(p)), draw()) }));
+  const well = grip(svg, { label: () => "The well", cls: "towns__well", step: 5, at: () => P, to: (p) => ((P = stay(p)), draw()) });
+  const draw = () => {
+    back.replaceChildren(), front.replaceChildren();
+    const e = arrows ? X.best(A).arrows : null;
+    for (const a of A) S("path", { d: path([P, a]), class: "towns__pipe" }, back);
+    const bar = (y, l, cls) => S("path", { d: `M20 ${y}H${20 + 660 * Math.min(1, l / 1700)}`, class: cls }, back);
+    bar(448, X.total(P, A), "towns__sum");
+    if (e) {
+      bar(468, X.along(P, A, e), "towns__sum towns__sum--arrows");
+      for (const d of e) if (Math.hypot(...d) > 0.02) {
+        const [x, y] = [P[0] + 62 * d[0], P[1] + 62 * d[1]], n = [-d[1], d[0]];
+        S("path", { d: `${path([P, [x, y]])}M${x - 12 * d[0] + 7 * n[0]} ${y - 12 * d[1] + 7 * n[1]}L${x} ${y}L${x - 12 * d[0] - 7 * n[0]} ${y - 12 * d[1] - 7 * n[1]}`, class: "towns__arrow" }, front);
+      }
+    }
+    homes.forEach((h) => h.draw()), well.draw();
+    const km = ([x, y]) => [x / U, y / U];
+    says(words, X.townWords(km(P), A.map(km), e));
+  };
+  box.append(words);
+  draw();
+};
+
 export const pieces = {
   clones(box) {
     const U = 52, svg = picture(box, "0 0 470 450", "A board that begins in the corner at the lower left and goes on to the right and upwards"), words = line(), cells = {};
@@ -70,7 +98,7 @@ export const pieces = {
 
   fingers(box) {
     const svg = picture(box, "0 0 640 230", "What you won or lost in the last rounds"), words = line(), SHOWN = 24;
-    let moves, wins, sum, n, last, k = 6;
+    let moves, wins, sum, n, last, k = 50;
     const play = (mine, other) => ((last = [mine, other]), (n += 1), (sum += X.WIN[mine][other]), wins.push(X.WIN[mine][other]), moves.push(mine), wins.length > SHOWN && wins.shift());
     const draw = () => {
       svg.replaceChildren();
@@ -80,41 +108,22 @@ export const pieces = {
     };
     const own = (m) => () => (play(m, X.answer(X.habit(moves.slice(-60)))), draw());
     const lot = (r) => () => {
-      for (let i = 0; i < r; i++) play(Math.random() * 12 < k ? 0 : 1, X.answer(k / 12));
+      for (let i = 0; i < r; i++) play(Math.random() * 100 < k ? 0 : 1, X.answer(k / 100));
       draw();
     };
     const start = () => ((moves = []), (wins = []), (sum = 0), (n = 0), (last = null));
-    const tell = quiet(""), say = () => says(tell, `The lot says "one" in $${k}$ of $12$ cases.`);
+    const tell = quiet(""), say = () => says(tell, `The lot says "one" in $${k}$ of $100$ cases.`);
     say();
-    box.append(words, quiet("You show"), buttons([["one finger", own(0)], ["two fingers", own(1)]]), slider("How often the lot says one finger:", 0, 12, 1, 6, (v) => ((k = v), say())), tell, quiet("Let the lot play"), buttons([["one round", lot(1)], ["$100$ rounds", lot(100)], ["$10\\,000$ rounds", lot(10000)], ["Begin again", () => (start(), draw())]]));
+    box.append(words, quiet("The columns are your last rounds: up what you won, down what you lost. You show"), buttons([["one finger", own(0)], ["two fingers", own(1)]]), slider("How often the lot says one finger:", 0, 100, 1, 50, (v) => ((k = v), say())), tell, quiet("Let the lot play"), buttons([["one round", lot(1)], ["$100$ rounds", lot(100)], ["$10\\,000$ rounds", lot(10000)], ["Begin again", () => (start(), draw())]]));
     start(), draw();
   },
 
   towns(box) {
-    const svg = picture(box, "0 0 700 480", "Three villages and a well"), words = line(), U = 80;
-    let A = [[90, 380], [360, 60], [620, 330]], P = [520, 200], arrows = false;
-    const back = S("g", {}, svg), front = S("g", { class: "towns__front" }, svg), stay = ([x, y]) => [clip(x, 25, 675), clip(y, 25, 415)];
-    const homes = A.map((_, i) => grip(svg, { label: () => `Village ${i + 1}`, cls: "towns__home", step: 10, at: () => A[i], to: (p) => ((A[i] = stay(p)), draw()) }));
-    const well = grip(svg, { label: () => "The well", cls: "towns__well", step: 5, at: () => P, to: (p) => ((P = stay(p)), draw()) });
-    const draw = () => {
-      back.replaceChildren(), front.replaceChildren();
-      const e = arrows ? X.best(A).arrows : null;
-      for (const a of A) S("path", { d: path([P, a]), class: "towns__pipe" }, back);
-      const bar = (y, l, cls) => S("path", { d: `M20 ${y}H${20 + 660 * Math.min(1, l / 1700)}`, class: cls }, back);
-      bar(448, X.total(P, A), "towns__sum");
-      if (e) {
-        bar(468, X.along(P, A, e), "towns__sum towns__sum--arrows");
-        for (const d of e) if (Math.hypot(...d) > 0.02) {
-          const [x, y] = [P[0] + 62 * d[0], P[1] + 62 * d[1]], n = [-d[1], d[0]];
-          S("path", { d: `${path([P, [x, y]])}M${x - 12 * d[0] + 7 * n[0]} ${y - 12 * d[1] + 7 * n[1]}L${x} ${y}L${x - 12 * d[0] - 7 * n[0]} ${y - 12 * d[1] - 7 * n[1]}`, class: "towns__arrow" }, front);
-        }
-      }
-      homes.forEach((h) => h.draw()), well.draw();
-      const km = ([x, y]) => [x / U, y / U];
-      says(words, X.townWords(km(P), A.map(km), e));
-    };
-    box.append(words, choice([[false, "the pipes"], [true, "along the arrows"]], false, (v) => ((arrows = v), draw())));
-    draw();
+    village(box, false);
+  },
+
+  arrows(box) {
+    village(box, true);
   },
 
   rain(box) {
@@ -131,20 +140,20 @@ export const pieces = {
 
   road(box) {
     const svg = picture(box, "0 0 700 330", "The best plans of both sides, as needles above and below a line"), words = line(), MAX = 33;
-    let kind = "larger", n = 3;
+    let kind = "distance", n = 3;
     const draw = () => {
       svg.replaceChildren();
-      const { at, first, second } = X.plans(kind, n), x = (v) => (kind === "larger" ? 40 + (620 * (v - 1)) / (MAX - 1) : 40 + 620 * v), top = Math.max(...first, ...second);
+      const { at, first, second } = X.plans(kind, n), x = (v) => (kind === "larger" ? 40 + (620 * (v - 1)) / (MAX - 1) : 40 + 620 * v);
       S("path", { d: "M25 160H675", class: "road__line" }, svg);
       at.forEach((v, i) => {
         S("circle", { cx: x(v), cy: 160, r: 4, class: "road__place" }, svg);
-        if (first[i]) S("path", { d: `M${x(v)} 156V${156 - (125 * first[i]) / top}`, class: "road__first" }, svg);
-        if (second[i]) S("path", { d: `M${x(v)} 164V${164 + (125 * second[i]) / top}`, class: "road__second" }, svg);
+        if (first[i]) S("path", { d: `M${x(v)} 156V${156 - 125 * first[i]}`, class: "road__first" }, svg);
+        if (second[i]) S("path", { d: `M${x(v)} 164V${164 + 125 * second[i]}`, class: "road__second" }, svg);
       });
-      text(svg, [350, 20], "road__num", kind === "larger" ? "the one side" : "who hides"), text(svg, [350, 316], "road__num", kind === "larger" ? "the other side" : "who digs");
+      text(svg, [350, 20], "road__num", kind === "larger" ? "you" : "who hides"), text(svg, [350, 316], "road__num", kind === "larger" ? "the other one" : "who digs");
       says(words, X.roadWords(kind, n));
     };
-    box.append(words, quiet("What one side wins from the other:"), choice(Object.entries(X.GAMES).map(([k, g]) => [k, g.name]), kind, (v) => ((kind = v), draw())), quiet("The number of places:"), choice([3, 5, 9, 17, 33].map((v) => [v, `$${v}$`]), 3, (v) => ((n = v), draw())));
+    box.append(words, quiet("What the upper side wins from the lower one:"), choice(Object.entries(X.GAMES).map(([k, g]) => [k, g.name]), kind, (v) => ((kind = v), draw())), quiet("The number of places:"), choice([3, 5, 9, 17, 33].map((v) => [v, `$${v}$`]), 3, (v) => ((n = v), draw())));
     draw();
   },
 

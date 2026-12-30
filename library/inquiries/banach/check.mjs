@@ -40,7 +40,7 @@ close(X.average(7 / 12), 1 / 12), close(X.average(0.5), -0.5);
 for (const i of range(121)) { assert(X.average(i / 120) <= 1 / 12 + 1e-12); const q = 7 / 12; for (const r of X.WIN) close(r[0] * q + r[1] * (1 - q), 1 / 12); }
 { // each fixed habit loses, against the one who watches
   for (const plan of [() => 0, () => 1, (i) => i % 2]) { const m = []; let s = 0; for (let i = 0; i < 100; i++) { const a = plan(i); s += X.WIN[a][X.answer(X.habit(m))]; m.push(a); } assert(s < -150, s); }
-  for (const k of [5, 6, 7, 8]) { let s = 0; for (let i = 0; i < 400000; i++) s += X.WIN[rnd() * 12 < k ? 0 : 1][X.answer(k / 12)]; assert(abs(s / 400000 - X.average(k / 12)) < 0.02); }
+  for (const k of [42, 50, 58, 70]) { let s = 0; for (let i = 0; i < 400000; i++) s += X.WIN[rnd() * 100 < k ? 0 : 1][X.answer(k / 100)]; assert(abs(s / 400000 - X.average(k / 100)) < 0.02); }
 }
 words(X.fingerWords(0, 0, null)), words(X.fingerWords(1, -2, [0, 0])), words(X.fingerWords(2, 0, [0, 1])), words(X.fingerWords(3, 1, [1, 0]));
 
@@ -82,7 +82,7 @@ assert.equal(X.words(6).length, 1 + 4 * (3 ** 6 - 1) / 2), assert.equal(new Set(
 { let c = 0; const share = {}; for (let i = 1; i < 2e6; i++) { c += `${i}`[0] === "1"; if (i === 999999 || i === 1999999) share[i] = c / i; } close(share[999999], 1 / 9, 1e-5), close(share[1999999], 5 / 9, 1e-5); }
 
 // whole things, squares
-{ const can = range(60).filter((t) => range(20).some((i) => t >= 3 * i && (t - 3 * i) % 5 === 0)); assert.deepEqual(range(60).filter((t) => !can.includes(t)), [1, 2, 4, 7]); }
+{ const can = range(60).filter((t) => range(20).some((i) => t >= 4 * i && (t - 4 * i) % 7 === 0)); assert.deepEqual(range(20).filter((t) => can.includes(t)), [0, 4, 7, 8, 11, 12, 14, 15, 16, 18, 19]), assert(range(60).filter((t) => t > 17).every((t) => can.includes(t))); }
 for (let r = 0; r < 500; r++) {
   const x = 4 * rnd() - 2, y = 4 * rnd() - 2, M = x ** 4 * y ** 2 + x ** 2 * y ** 4 - 3 * x * x * y * y + 1;
   assert(M >= -1e-12), close((x * x + y * y + 1) * M, (x * x * y - y) ** 2 + (x * y * y - x) ** 2 + (x * x * y * y - 1) ** 2 + (x * y ** 3 - x ** 3 * y) ** 2 / 4 + 0.75 * (x * y ** 3 + x ** 3 * y - 2 * x * y) ** 2, 1e-8);
@@ -93,3 +93,5 @@ for (let r = 0; r < 500; r++) {
 { const s = (sqrt(5) - 1) / 2; let all = 0; for (let k = 5; k < 120; k++) for (let x = -120; x <= 120; x++) all += s ** (k + abs(x)); close(all, 1, 1e-9), close((1 + s) / (1 - s), (1 + s) / s ** 2); }
 { const m2 = (p) => p(-1) - 2 * p(0) + p(1), m3 = (p) => p(1) - 2 * p(0.5) + 2 * p(-0.5) - p(-1); for (let r = 0; r < 50; r++) { const [b, c, d] = [rnd(), rnd(), rnd()]; close(m2((x) => x * x + b * x + c), 2), close(m3((x) => x ** 3 + b * x * x + c * x + d), 1.5); }
   for (const i of range(201)) { const x = -1 + i / 100; assert(abs(x * x - 0.5) <= 0.5 + 1e-12 && abs(x ** 3 - 0.75 * x) <= 0.25 + 1e-12); } }
+{ const w = X.words(9), at = (n) => w.filter((x) => x.length === n).length; close(at(9) / w.length, 2 / 3, 1e-3); }
+close(X.plans("root", 3).first[0], 0.387, 1e-3);

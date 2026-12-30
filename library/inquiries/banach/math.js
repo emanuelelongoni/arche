@@ -108,12 +108,12 @@ export const netLength = (pts) => pts.slice(1).reduce((s, p, i) => s + len(sub(p
 export const passes = (pts, x) => pts.slice(1).reduce((s, p, i) => s + (pts[i][0] < x && p[0] >= x ? 1 : pts[i][0] >= x && p[0] < x ? -1 : 0), 0);
 export function rainWords(pts, threads) {
   const r = netLength(pts) / (pts.at(-1)[0] - pts[0][0]), n = threads.reduce((s, x) => s + passes(pts, x), 0);
-  return `The net is $${show(r)}$ times as long as the frame is wide. Threads of rain that pass through it: $${n}$. A passage from below through a fold counts as minus one.`;
+  return `The net is $${show(r)}$ times as long as the frame is wide. Threads of rain that pass through it: $${n}$. Where the net is folded back, a thread passes it from the wrong side, and this counts as minus one.`;
 }
 
 // road: three games, both plans on n places
 export const GAMES = {
-  larger: { name: "the larger number", f: (x, y) => Math.sign(x - y) },
+  larger: { name: "a coin, for the larger number", f: (x, y) => Math.sign(x - y) },
   distance: { name: "the distance", f: (x, y) => Math.abs(x - y) },
   root: { name: "the root of the distance", f: (x, y) => Math.sqrt(Math.abs(x - y)) },
 };
@@ -140,7 +140,7 @@ export function roadWords(kind, n) {
   const { first, value } = plans(kind, n);
   if (kind === "larger") return `Numbers from $1$ to $${n}$ are allowed. Both write $${n}$, the last one, and the value is $0$. If more numbers are allowed, both needles move on to the right.`;
   if (kind === "distance") return `$${n}$ places are allowed. The treasure is at one of the two ends, each with the chance $\\frac12$. The other side digs in the middle. The value is $0.5$.`;
-  return `$${n}$ places are allowed. Both sides use all of them, with the same chances: $${show(100 * first[0], 1)}$ per cent at each end, $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is $${show(value, 3)}$.`;
+  return `$${n}$ places are allowed. Both sides use all places, and both have the same plan: $${show(100 * first[0], 1)}$ per cent at each end, $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is $${show(value, 3)}$.`;
 }
 
 // tree: words in a, A = a⁻¹, b, B = b⁻¹
@@ -159,5 +159,5 @@ export const branch = (s, depth) => words(depth).filter((w) => w[0] === s);
 export const moved = (s, depth) => branch(s, depth + 1).map((w) => times(INV[s], w));
 const SIDE = { a: "right", A: "left", b: "upper", B: "lower" }, SIGN = { a: "a", A: "a^{-1}", b: "b", B: "b^{-1}" };
 export const treeWords = (s, away) => away
-  ? `Each word of the ${SIDE[s]} branch has lost its first letter $${SIGN[s]}$. The moved branch covers the whole net, except the ${SIDE[INV[s]]} branch.`
+  ? `Each word of the ${SIDE[s]} branch has lost its first letter $${SIGN[s]}$. Which part of the net is still empty?`
   : `The ${SIDE[s]} branch: all words that begin with $${SIGN[s]}$. To move it, multiply from the left with $${SIGN[INV[s]]}$.`;

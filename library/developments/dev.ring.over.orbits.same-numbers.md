@@ -99,6 +99,14 @@ The product $\prod_ggx$ is invariant, and it lies in $Q'$ because $x$ is a facto
 
 Each element of $Q'$ lies in *some* $gQ$. It could be another one for each element. [But an ideal cannot be spread over finitely many prime ideals](/atom/ring.comm.avoidance) without lying in one of them. So $Q'\subseteq gQ$ for one $g$. And above the same prime ideal no prime ideal is properly contained in another one, [if the extension is integral](/atom/ring.comm.going-up). So $Q'=gQ$.
 
+A prime ideal need not be a point. It can be a whole curve.
+
+:::pause
+Let the group consist of $1$ and the change of both signs on $\mathbb C^2$. Let $Q$ be the ideal of all polynomials that are $0$ on the line $y=x+1$. Which other prime ideal contains the same invariants?
++++
+The ideal of the line $y=x-1$. The change of signs sends $(x,x+1)$ to $(-x,-x-1)$, and this is a point $(t,t-1)$ with $t=-x$. An invariant that is $0$ on one line is $0$ on the other one. The two lines are one orbit.
+:::
+
 ::drills orbits
 
 ## Prime numbers as points
@@ -115,7 +123,7 @@ Above each prime number lies exactly one orbit: *two ideals, or one*. In this wa
 
 ## Real numbers
 
-Everything about values used that $K$ is algebraically closed. Without this, one half of the theorem stays: points with the same invariants still form one orbit. The other half does not.
+That every list of values comes from a point used that $K$ is algebraically closed. Without this, one half of the theorem stays: points with the same invariants still form one orbit. The other half does not.
 
 :::pause
 Let $x^2=-1$, $xy=0$, $y^2=0$. The equation $uw=v^2$ holds. Where is the pair?
@@ -124,9 +132,9 @@ It is $(i,0)$ or $(-i,0)$. No real pair belongs to these three real numbers.
 :::
 
 :::pause no
-"If all invariants of a complex point are real, then its orbit contains a real point." Is this right?
+Let the group act by real matrices. "If all invariants with real coefficients have real values at a complex point, then its orbit contains a real point." Is this right?
 +++
-No. The point $(i,0)$ has the real invariants $-1,0,0$. Its orbit is $(i,0),(-i,0)$. What one can say is that the complex conjugate point lies in the same orbit, since it has the same invariants.
+No. The point $(i,0)$ has the real invariants $-1,0,0$. Its orbit is $(i,0),(-i,0)$. What one can say is that the complex conjugate point lies in the same orbit. Since the matrices are real, it has the same invariants.
 :::
 
 ## Where a finite group is needed

@@ -3,7 +3,7 @@ id: ring.comm.integral
 status: draft
 reading:
   - id: dev.ring.over.projection.missing-point
-    says: Why a shadow covers the whole line exactly if no point runs away, and what this has to do with the first coefficient.
+    says: Why a shadow covers the whole line if no point runs away, why the converse fails, and what this has to do with the first coefficient.
   - id: dev.nt.whole.powers.which-numbers-are-whole
     says: The same definition over the integers. Which numbers deserve to be called whole?
   - id: dev.ring.over.closed.slope-at-the-tip
@@ -91,7 +91,7 @@ $$b^3-3x\,b-(x+x^2)=0 .$$
 Test it: $(s+s^2)^3=s^3+3s^4+3s^5+s^6=x+3xs+3xs^2+x^2$, and this is $3xb+x+x^2$.
 :::
 
-In general the matrix $b-M$ kills the column of the $c_i$. Multiply by the matrix of its minors with signs: the determinant $d$ satisfies $dc_i=0$ for all $i$. So $d$ kills all of $C$, in particular $1$. So $d=0$, and this is a monic equation.
+In general the matrix $b-M$ kills the column of the $c_i$. Multiply from the left by the transposed matrix of its minors with signs: the determinant $d$ satisfies $dc_i=0$ for all $i$. So $d$ kills all of $C$, in particular $1$. So $d=0$, and this is a monic equation.
 
 :::pause
 Where was used that $1\in C$? And where that $C$ is closed under multiplication by $b$?
@@ -109,7 +109,7 @@ No. For some rings a submodule of a finitely generated module need not be finite
 
 ## Which equation is the smallest?
 
-Let $A$ have no zero divisors, and let $b$ be integral over $A$. Over the field of fractions $k$ of $A$ there is one irreducible monic polynomial $p$ with $p(b)=0$. Does it have its coefficients in $A$?
+Let $b$ lie in a field that contains $A$, and let it be integral over $A$. Over the field of fractions $k$ of $A$ there is one irreducible monic polynomial $p$ with $p(b)=0$. Does it have its coefficients in $A$?
 
 :::write minimal proof | If A is integrally closed
 Suppose that every fraction that is integral over $A$ lies in $A$. Show that $p$ has its coefficients in $A$.
@@ -121,7 +121,7 @@ Let $f$ be a monic polynomial with coefficients in $A$ and $f(b)=0$. Then $p$ di
 The coefficients of $p$ are, up to signs, sums of products of its roots. So they are integral over $A$. And they lie in $k$. So they lie in $A$.
 :::
 
-This is a fast test. The number $b=\frac{1+\sqrt3}2$ has the irreducible polynomial $X^2-X-\frac12$. So it is not integral over $\mathbb Z$, and no other equation has to be tried.
+This is a fast test, and not only for numbers. Let $A=K[x]$ and $b=\frac{1+\sqrt x}x$, with $1+1\ne0$ in $K$. The other root is $\frac{1-\sqrt x}x$. So the irreducible polynomial has the middle coefficient $-\frac2x$, and this is not in $K[x]$. So $b$ is not integral, and no other equation has to be tried.
 
 :::pause
 The ring $A=K[s^2,s^3]$ is not integrally closed. What is the polynomial $p$ of $s$ over the field of fractions? Does the test work here?

@@ -41,7 +41,7 @@ export default function Reason() {
         {two(1, "plus")}
         {two(-1, "minus")}
       </div>
-      <p className="big" aria-live="polite">{done ? "This number is 0 at every solution. So there is no solution." : rows.length >= 12 ? "Twelve lines are enough. Go back and try another way." : "One of the four systems has a solution. Which one?"}</p>
+      <p className="big" aria-live="polite">{done ? "This number is 0 at every solution. So there is no solution in a field where it is not 0." : rows.length >= 12 ? "Twelve lines are enough. Go back and try another way." : "One of the four systems has a solution. Which one?"}</p>
       <p>
         <button type="button" className="btn" disabled={rows.length === SYSTEMS[i].fs.length} onClick={() => (put(rows.slice(0, -1)), pick([]))}>Take the last line away</button>{" "}
         <button type="button" className="btn" onClick={() => start(i)}>Begin again</button>

@@ -58,7 +58,26 @@ What should one do if no equation holds between $x_1,\dots,x_n$? And if there is
 In the first case take the $x_i$ themselves. In the second case turn: with $u_i=x_i-c_ix_n$ for $i<n$ and good $c_i$, the element $x_n$ is integral over $K[u_1,\dots,u_{n-1}]$. Now there are only $n-1$ generators. Ask the same question about them.
 :::
 
-After at most $n$ rounds this ends. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
+After at most $n$ rounds this ends. Let us do it once by hand.
+
+:::write rounds proof | Two rounds
+Take the two equations $xy=z$ and $xz=y$ in three unknowns.
+
+1. Put $x=u+y$. Which monic equation for $y$ over $K[u,z]$ do you get?
+2. Now find an equation between $u$ and $z$ alone. Is it monic in $z$?
+3. How many coordinates are free? Find all solutions, and see how many points lie over a number $u$.
++++ hint
+The second equation becomes $(z-1)\,y=-uz$. Multiply the first one by $(z-1)^2$.
++++
+1. $y^2+uy-z=0$.
+
+2. The hint gives $u^2z^2-u^2z(z-1)-z(z-1)^2=0$, and this is
+$$z\,\big((z-1)^2-u^2\big)=0 .$$
+It is monic in $z$ of degree $3$. So $z$ is integral over $K[u]$, and then so are $y$ and $x=u+y$.
+
+3. One, namely $u=x-y$. From $z=0$, $z=1-u$ and $z=1+u$ one gets three lines: the points $(u,0,0)$, the points $(1,\,1-u,\,1-u)$ and the points $(-1,\,-1-u,\,1+u)$. Over each $u$ lies one point of each line. For $x$ itself this would be wrong: over $x=1$ lies a whole line.
+:::
+ In general [integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
 
 :::atom ring.comm.normalisation | Noether's normalisation lemma
 Let $K$ be a field, and let the commutative ring $A\ne0$ contain $K$ and be generated over $K$ by $x_1,\dots,x_n$. Then there are $d\le n$ and elements $y_1,\dots,y_d\in A$ that satisfy no polynomial equation with coefficients in $K$ except the trivial one, such that $A$ is integral over $K[y_1,\dots,y_d]$.

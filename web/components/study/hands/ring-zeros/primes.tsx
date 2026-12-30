@@ -14,7 +14,7 @@ export default function Primes() {
   return (
     <>
       <Choose names={INTEGER.map((s) => s.name)} at={i} on={(j) => (choose(j), show(false))} label="The system" />
-      <p>For which prime numbers <i>p</i> is there no solution in any field of characteristic <i>p</i>? Decide first, then look.</p>
+      <p>For which prime numbers <i>p</i> is there a solution in some field of characteristic <i>p</i>? Decide first, then look.</p>
       {open ? (
         <>
           <div className="rz-primes">

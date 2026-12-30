@@ -137,7 +137,7 @@ A negative number cannot be paid. So every $n>c$ can be paid, for $c-n<0$ cannot
 There are integers $u,v$ with $ua+vb=1$. So $s=(s^a)^u(s^b)^v$. One of the exponents may be negative, and then this is a fraction.
 :::
 
-For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. *The number of missing conditions measures how bad the point is.*
+For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. *The number of conditions that a polynomial in the parameter has to satisfy measures how bad the point is.*
 
 ::drills coins
 
@@ -170,5 +170,5 @@ For the second part look for the smallest exponents that one cannot do without.
 
 2. None of $3$, $4$, $5$ is a sum of the others, for the smallest sum is $6$. So each of the three is needed.
 
-3. The product of two polynomials in the coordinates is one too. $\{1,3\}$ is possible: $2$ and $5$ generate $2,4,5,6,\dots$ But $\{2\}$ is not possible: if $s$ is not missing, then $s^2$ is not missing either.
+3. The product of two polynomials in the coordinates is one too. $\{1,3\}$ is possible: $2$ and $5$ generate $2,4,5,6,\dots$ But $\{2\}$ is not possible: if $s$ is not missing, then $s^2$ is not missing either. In general the exponents that are left have to contain $0$, and with $m$ and $n$ also $m+n$. This is also enough, for then the combinations of these powers form a ring.
 :::

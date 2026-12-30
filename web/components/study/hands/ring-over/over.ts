@@ -15,10 +15,10 @@ export function roots([a, b, c]: number[]): Root[] | null {
 }
 
 /** Curves as equations for y above a given x. */
-export const ABOVE: { name: string; eq: (x: number) => number[] }[] = [
-  { name: "xy = 1", eq: (x) => [0, x, -1] },
-  { name: "xy² − y + 1 = 0", eq: (x) => [x, -1, 1] },
-  { name: "y² + xy − 1 = 0", eq: (x) => [1, x, -1] },
+export const ABOVE: { name: string; eq: (x: number) => number[]; x: (y: number) => number }[] = [
+  { name: "xy = 1", eq: (x) => [0, x, -1], x: (y) => 1 / y },
+  { name: "xy² − y + 1 = 0", eq: (x) => [x, -1, 1], x: (y) => (y - 1) / (y * y) },
+  { name: "y² + xy − 1 = 0", eq: (x) => [1, x, -1], x: (y) => (1 - y * y) / y },
 ];
 
 /** Curves as equations for y on the ray x = u + c·y. */

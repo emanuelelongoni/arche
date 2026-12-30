@@ -15,7 +15,8 @@ body: '*The idea*
 
   Let $J=I(V)$ and $A=\mathbb C[X_1,\ldots,X_n]/J$. By [[geo.vanish.reversal]] the zeros of $J$ are exactly the
   points of $V$, and $V\neq\varnothing$ gives $A\ne0$. By [[ring.comm.normalisation]] $A$ is integral over $\mathbb
-  C[y_1,\ldots,y_d]$ with algebraically independent $y_i$.
+  C[y_1,\ldots,y_d]$ with algebraically independent $y_i$. As $A$ is generated as a ring by finitely many elements,
+  it is a finitely generated module over this ring by [[ring.comm.integral-closure]].
 
 
   *Step 1.* If $V$ is infinite, then $d\ge1$. If $d=0$, each coordinate $x_i$ satisfies a monic equation over $\mathbb
@@ -41,6 +42,9 @@ requires:
 - atom: ring.comm.normalisation
   capability: apply
   reason: Find free elements.
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Pass from integral generators to a finitely generated module.
 - atom: ring.over.point-above
   capability: apply
   reason: Find a point above each value.

@@ -10,6 +10,7 @@ check("the points on a ray lie on the curve", () => {
   for (let u = -4; u <= 4; u += 0.5) assert.ok(roots(RAYS[0].eq(u, 0.25))!.length >= 1);
   assert.deepEqual(roots(ABOVE[1].eq(2 / 9))!.map((r) => r.re.toFixed(6)).sort(), ["1.500000", "3.000000"]);
   assert.equal(roots(ABOVE[1].eq(0))!.length, 1);
+  for (const c of ABOVE) for (const y of [-3, 0.4, 2]) { const [a, b, d] = c.eq(c.x(y)); assert.ok(Math.abs(a * y * y + b * y + d) < 1e-9); }
 });
 
 check("the two curves and their fractions", () => {

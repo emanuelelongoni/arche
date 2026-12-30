@@ -34,7 +34,7 @@ export default function Fraction() {
           <div aria-live="polite">
             <p className="big">{at ? "Here the fraction says 0/0." : `${f ? "y/x²" : "y/x"} = ${dec(v as number)}`}</p>
             <p>{at ? "Go one step to each side. What do the values tell?" : "Go through the point (0, 0), and watch the value on both sides."}</p>
-            <p>The orange line runs from (0, 0) to the point. Its slope is y/x.</p>
+            <p>{at ? "The orange line has the slope that the values y/x come near to." : "The orange line runs through (0, 0) and the point. Its slope is y/x."}</p>
           </div>
         </div>
       </div>

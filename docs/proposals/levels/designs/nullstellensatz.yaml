@@ -28,14 +28,14 @@ readings:
       nullstellensatz/why-maximal-ideals-points: The solution lies in a larger field at first. Why is this field not larger?
       nullstellensatz/what-points-say-about-polynomials: If there are solutions, what else follows from the equations?
     note: >-
-      The word reason stands for the certificate. It is a calculation that holds in all fields at once. Prove the case of one unknown with Euclid's algorithm, and say why it breaks for two. The example with the degree $d(d-1)$ is proved by going along the second curve. Quote Kollár's bound without a proof. Close with x.ring.zeros.four-vertices.
+      The word reason stands for the certificate. It is a calculation that holds in all fields that contain the coefficients. Prove the case of one unknown with Euclid's algorithm, and say why it breaks for two. The example with the degree $d(d-1)$ is proved by going along the second curve. Quote Kollár's bound without a proof. Close with x.ring.zeros.four-vertices.
 
   - id: why-maximal-ideals-points
     question: Can a field be made from finitely many numbers?
     role: spine
     exists: dev.ring.zeros.denominators.one-denominator
     answer: >-
-      Not without dividing, unless it has finite dimension over a smaller field. Finitely many fractions have one common denominator, and finitely many algebraic elements are integral over the ring with one denominator. A field cannot be integral over a ring that is no field. So a field that is generated over $K$ by finitely many elements as a ring has finite dimension, and over an algebraically closed field every maximal ideal of polynomials is a point. The same argument over the integers carries solutions from the complex numbers into finite fields.
+      Not without dividing, unless it is finite. If all elements of a smaller field $K$ may be used too, one gets exactly the fields of finite dimension over $K$. Finitely many fractions have one common denominator, and finitely many algebraic elements are integral over the ring with one denominator. A field cannot be integral over a ring that is no field. So a field that is generated over $K$ by finitely many elements as a ring has finite dimension, and over an algebraically closed field every maximal ideal of polynomials is a point. The same argument over the integers carries solutions from the complex numbers into finite fields.
     opening: >-
       Choose finitely many fractions, and then add, subtract and multiply them as often as you like. Can one get all fractions in this way? From $\frac12$ and $\frac13$ one never gets $\frac15$. Is there a cleverer choice?
     able:
@@ -82,7 +82,7 @@ readings:
     role: spine
     exists: dev.ring.zeros.remember.forgotten-powers
     answer: >-
-      Everything except powers, over an algebraically closed field. If $f$ is zero at all solutions, then some power of $f$ is a combination of the equations. One proves it by adding $Tf=1$ with a new unknown, for then there is no solution and so there is a reason. Over a field with $q$ elements one adds the equations $X^q=X$, and then no power is needed. As an application the only polynomials in the entries of a matrix that respect products are the powers of the determinant.
+      Everything except powers, over an algebraically closed field. If $f$ is zero at all solutions, then some power of $f$ is a combination of the equations. One proves it by adding $Tf=1$ with a new unknown, for then there is no solution and so there is a reason. Over a field with $q$ elements one adds the equations $X^q=X$, and then no power is needed. As an application the only polynomials in the entries of a matrix that respect products are $0$ and the powers of the determinant.
     opening: >-
       The equation $A^2=0$ for a $2$ by $2$ matrix consists of four equations. Every solution has the trace $0$. Can one get this by calculating with the four equations?
     able:

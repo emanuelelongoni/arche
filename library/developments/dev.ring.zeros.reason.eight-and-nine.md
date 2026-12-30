@@ -38,6 +38,8 @@ $$y^2\cdot x^2-(xy+1)(xy-1)=1 .$$
 
 ::live ring-zeros/reason
 
+How does one *find* a reason? One tries to solve the system, and one writes down for each new equation how it comes from the given ones. When the contradiction appears, the reason stands there. [For linear equations](/read/dev.lin.systems.obstruction.no-solution) this is elimination, and numbers are enough as factors. In general the factors are polynomials.
+
 A reason speaks about all fields at once that contain the coefficients. If there is one, then there is no solution in *any* of them.
 
 If there *are* solutions, one can ask what else follows from the equations. [This is another story](/read/dev.ring.zeros.remember.forgotten-powers), with the same hero.
@@ -85,7 +87,7 @@ For two unknowns there is no such algorithm with division: $X$ and $Y$ have the 
 
 How should one prove the theorem for many unknowns? Let us turn it round. *If there is no reason, we make a solution.*
 
-Let $J$ be the set of all combinations $g_1f_1+\dots+g_mf_m$. It is an ideal, and we assume that $1\notin J$. Then $J$ lies in a maximal ideal $\mathfrak m$. [Among all ideals that contain $J$ and not $1$ there is one that is not contained in another one](/read/dev.ring.noether.hilbert.the-lowest-first).
+Let $J$ be the set of all combinations $g_1f_1+\dots+g_mf_m$. It is an ideal, and we assume that $1\notin J$. We claim that $J$ lies in a maximal ideal $\mathfrak m$. The ring of polynomials in $n$ unknowns [is Noetherian](/read/dev.ring.noether.hilbert.the-lowest-first), and in such a ring [every family of ideals has a member that lies in no other one](/read/dev.ring.noether.finish.what-is-missing). Take the ideals that contain $J$ and not $1$.
 
 :::write make proof | A solution out of nothing
 Let $L=K[X_1,\dots,X_n]/\mathfrak m$. Show that $L$ is a field that contains $K$, and find a common zero of $f_1,\dots,f_m$ in $L^n$.
@@ -110,7 +112,7 @@ For the theorem one thing is missing. We need the solution in $K$, not in a larg
 :::pause
 Let the $f_i$ have rational coefficients and no common zero in $\mathbb C^n$. Then there is a reason with complex coefficients. Why is there also one with rational coefficients?
 +++
-Fix how large the degrees of the $g_i$ may be. Then $\sum g_if_i=1$ is a system of *linear* equations for the coefficients of the $g_i$, with rational numbers in it. [Elimination](/read/dev.lin.spaces.solutions.one-and-all) uses only rational operations. If there is a complex solution, it does not end in a contradiction, and then there is a rational solution.
+Fix how large the degrees of the $g_i$ may be. Then $\sum g_if_i=1$ is a system of *linear* equations for the coefficients of the $g_i$, with rational numbers in it. [Elimination](/read/dev.lin.systems.how-many-solutions) uses only rational operations. If there is a complex solution, it does not end in a contradiction, and then there is a rational solution.
 :::
 
 ## A puzzle as a system of equations
@@ -161,7 +163,7 @@ No. The degree $6$ is needed. With $d$ in place of $3$ the same argument gives $
 Let $f_1=x^d$ and $f_2=1-xy^{d-1}$ with $d\ge1$. They have no common zero in any field. If $g_1f_1+g_2f_2=1$, then $y$ occurs in $g_1$ with an exponent of at least $d(d-1)$. There is such an equation with $g_1=y^{d(d-1)}$.
 :::
 
-Here the product $g_1f_1$ has the degree $d^2$. János Kollár proved in 1988 that it never has to be worse: for polynomials of degree at most $d$ in $n$ unknowns, with $d\ge3$, there is always a reason in which all products $g_if_i$ have at most the degree $d^n$. We do not prove this. It means that one can *decide* whether there is a solution. One writes down the linear equations for the coefficients up to this degree and solves them. For many unknowns there are too many of them for any computer.
+Here the product $g_1f_1$ has the degree $d^2$. János Kollár proved in 1988 that it never has to be worse: for polynomials of degree at most $d$ in $n$ unknowns, with $n\ge2$ and $d\ge3$, there is always a reason in which all products $g_if_i$ have at most the degree $d^n$, if there is one at all. We do not prove this. It means that one can *decide* whether there is a solution. One writes down the linear equations for the coefficients up to this degree and solves them. For many unknowns there are too many of them for any computer.
 
 ::drills length
 
@@ -170,7 +172,7 @@ Here the product $g_1f_1$ has the degree $d^2$. János Kollár proved in 1988 th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A reason is an equation $\sum g_if_i=1$. Whoever has it knows that there is no solution in any field, and anybody can check it.
+- A reason is an equation $\sum g_if_i=1$. Whoever has it knows that there is no solution in any field that contains the coefficients, and anybody can check it.
 - Over an algebraically closed field there is always a solution or a reason. Over $\mathbb R$ there may be neither.
 - If there is no reason, one makes a solution: the unknowns themselves modulo a maximal ideal. It lies in a larger field at first.
 - Colourings of graphs are solutions of polynomial equations.
@@ -181,18 +183,24 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ::problem x.ring.zeros.four-vertices
 
-:::write linear proof | Linear equations have short reasons
-Let $f_1,\dots,f_m$ have the degree at most $1$, over any field $K$, and let them have no common zero in $K^n$.
+:::write books proof | Keep the books
+Take the equations $x^2=y$, $xy=2$, $y^2=1$. Write them as $f_1=x^2-y$, $f_2=xy-2$ and $f_3=y^2-1$.
 
-1. Show that there are *numbers* $c_i\in K$ with $c_1f_1+\dots+c_mf_m=1$.
-2. Find them for $x+y+z=1$, $x-y=2$, $x+3y+2z=1$ over $\mathbb Q$.
-3. Conclude: a system of linear equations that has no solution in $K^n$ has none in any larger field either.
+1. Show that there is no solution in the rational numbers. Which equations for $x$ alone do you find?
+2. Write $x^3-2$ and $2x-1$ as combinations of $f_1,f_2,f_3$.
+3. Write a number other than $0$ as a combination, with integer coefficients.
+4. In which fields could there be a solution? Find one there.
 +++ hint
-Elimination ends with a line in which no unknown is left.
+For the second part: $x\cdot x^2=xy$. And calculate $x^4$ in two ways.
++++ hint
+For the third part use that $2x-1$ divides $8x^3-1$.
 +++
-1. In elimination one only adds multiples of equations to others and changes their order. So each line that occurs is a combination of the $f_i$ with numbers as coefficients. If there is no solution, a line $c=0$ with a constant $c\ne0$ occurs. Divide by $c$.
+1. $x^3=xy=2$, and $x^4=y^2=1$. So $1=x\cdot x^3=2x$, and $x=\frac12$. But then $x^3=\frac18$ and not $2$.
 
-2. $2(x+y+z-1)-(x-y-2)-(x+3y+2z-1)=1$.
+2. $x^3-2=xf_1+f_2$. And $2x-1=yf_1-xf_2+f_3$. Multiply out to check.
 
-3. The reason holds in every larger field.
+3. $8x^3-1=(4x^2+2x+1)(2x-1)$. So
+$$\begin{aligned}15&=(8x^3-1)-8(x^3-2)\\&=(4x^2+2x+1)(yf_1-xf_2+f_3)\\&\quad-8\,(xf_1+f_2) .\end{aligned}$$
+
+4. Only where $15=0$, so in characteristic $3$ or $5$. Modulo $3$ take $x=2$, $y=1$. Modulo $5$ take $x=3$, $y=4$. A reason with integers tells where one has to look. [This works for all integer equations](/read/dev.ring.zeros.denominators.one-denominator).
 :::

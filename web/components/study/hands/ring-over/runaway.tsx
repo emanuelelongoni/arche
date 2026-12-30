@@ -14,11 +14,15 @@ export default function Runaway() {
   const x = (k / 12) ** 3;
   const ys = roots(ABOVE[i].eq(x)) ?? [];
   const real = ys.filter((r) => r.im === 0).map((r) => r.re);
-  // One dot for each root over many x. Neighbouring dots run together.
+  // Dots over many x and beside many y. Neighbouring dots run together.
   const dots: string[] = [];
   for (let n = -240; n <= 240; n++) {
     const u = n / 240;
     for (const r of (n && roots(ABOVE[i].eq(u))) || []) if (r.im === 0 && Math.abs(r.re) <= TOP) dots.push(`M${(u * S).toFixed(1)} ${(-r.re * T).toFixed(1)}h.01`);
+  }
+  for (let n = -400; n <= 400; n++) {
+    const y = (n / 400) * TOP, u = n ? ABOVE[i].x(y) : 9;
+    if (Math.abs(u) <= 1) dots.push(`M${(u * S).toFixed(1)} ${(-y * T).toFixed(1)}h.01`);
   }
   return (
     <>
@@ -36,7 +40,7 @@ export default function Runaway() {
             {real.length > 0 && <p><i>y</i> = {real.map((y) => dec(y, 2)).join(" and ")}</p>}
             {ys.length > real.length && <p>{real.length ? "" : "Two points that are not real."}</p>}
             {ys.length === 0 && <p className="big">There is no point.</p>}
-            <p>{real.some((y) => Math.abs(y) > TOP) ? "An arrow marks a point that has left the picture." : "Bring x nearer to 0, from both sides."}</p>
+            <p>Only real points are drawn. {real.some((y) => Math.abs(y) > TOP) ? "An arrow marks a point that has left the picture." : "Bring x nearer to 0, from both sides."}</p>
           </div>
         </div>
       </div>

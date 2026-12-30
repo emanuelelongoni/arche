@@ -67,7 +67,7 @@ This is the trick of J. L. Rabinowitsch, from 1929. His paper is one page long.
 Let $K$ be an algebraically closed field and $J$ an ideal of $K[X_1,\dots,X_n]$. A polynomial $f$ is $0$ at all common zeros of $J$ if and only if $f^k\in J$ for some $k\ge1$.
 :::
 
-The polynomials with a power in $J$ form an ideal, [the radical $\sqrt J$](/read/dev.ring.spec.radical.zero-everywhere). There it was the set of the elements that are $0$ at all prime ideals. Now we know that the points of $K^n$ are enough.
+The polynomials with a power in $J$ form an ideal, [the radical $\sqrt J$](/read/dev.ring.spec.radical.zero-everywhere). There it was the set of the elements that lie in all prime ideals that contain $J$. Now we know that the maximal ones among them are enough, the points of $V(J)$.
 
 ::drills powers
 
@@ -155,7 +155,7 @@ In the second part apply the theorem to the ideal of all multiples of $f$.
 :::
 
 :::recall findothers
-There are the constants $0$ and $1$, $\det$, $\det^2$, $\det^3$ and so on. And there are *no* others.
+There are the constants $0$ and $1$, $\det$, $\det^2$, $\det^3$ and so on. And over an algebraically closed field there are *no* others.
 :::
 
 :::atom ring.zeros.multiplicative | Multiplicative polynomials are powers of the determinant
@@ -177,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If $f$ is $0$ at all solutions, then over an algebraically closed field a power of $f$ can be calculated from the equations. The first power need not be enough.
 - The trick: add $Tf=1$ with a new unknown. Then there is no solution, and there is a reason. Insert $T=\frac1f$.
-- Radical ideals and solution sets are two languages for the same thing.
+- Over an algebraically closed field radical ideals and solution sets are two languages for the same thing.
 - The points forget powers. An ideal like $(y,x^2)$ remembers that a line touches a curve.
 - Over a field with $q$ elements one adds the equations $X^q=X$, and then nothing else is missing.
 :::

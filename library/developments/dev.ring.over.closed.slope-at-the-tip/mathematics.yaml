@@ -1,8 +1,9 @@
 # The mathematics that the reading and its tools state in their own words and that no atom holds (R16).
 - id: m1
   place: A fraction with a value everywhere
-  claim: The map s ↦ (s², s³) is a bijection from K to the curve y² = x³. The polynomials in s² and s³ are the polynomials
-    in s without a term of degree 1.
+  claim: The map s ↦ (s², s³) is a bijection from K to the curve y² = x³. The polynomials in s² and s³ are the polynomials in s without
+    a term of degree 1. Inserting s² and s³ gives an isomorphism of K[x, y]/(y² − x³) with K[s², s³]. No polynomial in x and y has the values s at
+    all points with s ≠ 0, if K is infinite.
   lean:
     scope: To be written.
     status: open
@@ -14,7 +15,8 @@
     status: open
 - id: m3
   place: The closure
-  claim: K[s] is the integral closure of K[s², s³], and K[t] is the integral closure of K[t² − 1, t³ − t].
+  claim: K[s] is the integral closure of K[s², s³]. For 1 + 1 ≠ 0 K[t] is the integral closure of K[t² − 1, t³ − t], and this ring is
+    isomorphic to K[x, y]/(y² − x²(x + 1)).
   lean:
     scope: To be written.
     status: open
@@ -25,3 +27,6 @@
   lean:
     scope: To be written.
     status: open
+- id: m5
+  place: A fraction with a value everywhere
+  claim: In K[s², s³] the elements s² and s³ are irreducible and do not differ by a unit only, and (s²)³ = (s³)².

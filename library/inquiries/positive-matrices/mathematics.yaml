@@ -9,14 +9,35 @@
 - id: crossroads
   place: try crossroads
   claim: For a finite directed graph the number of walks with n steps grows exponentially exactly if some place has two different first returns; otherwise
-    it is at most C n^s with the number s of places.
+    it is at most C (n + 1)^s with the number s of places.
   lean:
     status: open
     scope: To be written.
 - id: bricks
   place: The law "The law of the bricks" and try bricks
-  claim: Let l_1, ..., l_k have the greatest common divisor 1 and let x be the positive number with the sum of x^(-l_i) equal to 1. The number b(n) of series
+  claim: Let k >= 1, let l_1, ..., l_k be positive whole numbers with the greatest common divisor 1 and let x be the positive number with the sum of x^(-l_i) equal to 1. The number b(n) of series
     of bricks with the total length n satisfies c x^n <= b(n) <= x^n for all large n with a fixed c > 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: brick-ends
+  place: '"What must one remember?", after the law of the bricks'
+  claim: If every row of bricks is allowed, different rows of bricks give different rows, and every allowed row is a row of bricks with at most B more signs
+    at each end, then the number a(n) of allowed rows has the same growth as b(n).
+  lean:
+    status: open
+    scope: To be written.
+- id: disc-ends
+  place: try discs
+  claim: For the rule of at least two and at most ten zeros between ones, with nothing said about the zeros at the ends, there are at most (n + 1)^2 x^n
+    + 1 allowed rows, where x > 1 has x^(-3) + ... + x^(-11) = 1, and the growth is x.
+  lean:
+    status: open
+    scope: To be written.
+- id: joined-words
+  place: '"Can one really use the freedom?", after try dictionary'
+  claim: If allowed words, as many as one likes, can always be joined by exactly B signs between each two, then every rate below log2(lambda) is reached by a
+    dictionary of words of one length.
   lean:
     status: open
     scope: To be written.
@@ -49,7 +70,7 @@
 - id: coin
   place: try best_coin
   claim: For 0 <= p <= 1 the number (p log2(1/p) + (1 - p) log2(1/(1 - p)))/(1 + p) is at most log2 of the golden ratio, with equality only for p = (3 -
-    sqrt 5)/2.
+    sqrt 5)/2. A term 0 log2(1/0) counts as 0.
   lean:
     status: open
     scope: To be written.
@@ -63,7 +84,15 @@
 - id: tenth
   place: try tenth
   claim: The number of rows of n signs 0, 1 with at most n/10 pairs of neighbouring ones is at most C (rho(t) t^(-1/10))^n for 0 < t <= 1, with rho(t) =
-    (1 + t + sqrt((1 - t)^2 + 4))/2. The growth of this number is the least value of rho(t) t^(-1/10), about 1.908, taken at t about 0.475.
+    (1 + t + sqrt((1 - t)^2 + 4))/2. The growth of this number is the least value of rho(t) t^(-1/10), about 1.908, taken at exactly one t, about 0.4749. The share of pairs
+    t rho'(t)/rho(t) grows with t.
+  lean:
+    status: open
+    scope: To be written.
+- id: cold
+  place: '"What if nothing is forbidden, but everything costs?", after try no_jump'
+  claim: For an irreducible pattern of arrows with real prices c_ij and the weights 2^(-h c_ij) the number -log2(rho)/h tends for h to infinity to the least
+    mean price of a round trip.
   lean:
     status: open
     scope: To be written.
@@ -76,6 +105,26 @@
 - id: two-writers
   place: try two_writers
   claim: The two writers of the text have the mean surprise log2 3 for each sign in the limit, and the shares 2/3 and 1/3 of opening brackets.
+  lean:
+    status: open
+    scope: To be written.
+- id: never-closed
+  place: try two_writers
+  claim: With the chance 1, in the rows of the writer from the left the share of the opening brackets among the first n signs that are never closed tends to
+    1/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: stationary-brackets
+  place: '"What if the memory has no end?", after the piece'
+  claim: If before the row infinitely many brackets are open, whose kinds are independent and fair, the rows of the writer from the left have a law that is
+    the same from every sign on, and it is the law of the writer who begins with nothing open and takes a fair coin there.
+  lean:
+    status: open
+    scope: To be written.
+- id: sheet-limit
+  place: '"What if there are neighbours above and below?", before try below'
+  claim: The mn-th root of a(m, n) tends to its infimum kappa when both sides grow, and the m-th root of rho_m tends to kappa when m grows.
   lean:
     status: open
     scope: To be written.
@@ -106,21 +155,21 @@
     scope: To be written.
 - id: connected-groups
   place: '"What must one remember?"'
-  claim: For a table with entries 0 and 1 whose places are not all connected the growth of the number of walks is the largest of the eigenvalues of its
+  claim: For a table with entries 0 and 1 that has a round trip but whose places need not be connected, the growth of the number of walks is the largest of the eigenvalues of its
     groups of connected places.
   lean:
     status: open
     scope: To be written.
 - id: fair-walk
   place: try fair_walk
-  claim: With p_ij = a_ij v_j/(rho v_i) every walk with n steps from i to j has the chance v_j/(v_i rho^n), and the only stationary distribution is u_i
-    v_i with the sum 1.
+  claim: Let A be a finite irreducible matrix with entries 0 and 1, Av = rho v, uA = rho u, both positive, with uv = 1. With p_ij = a_ij v_j/(rho v_i)
+    a walk that stands at i takes each given way with n steps to j with the chance v_j/(v_i rho^n), and the only stationary distribution is u_i v_i.
   lean:
     status: open
     scope: To be written.
 - id: no-jump
   place: try no_jump
-  claim: If the positive entries of an irreducible table change smoothly and stay positive, then rho and the kept vectors with the sum 1 change smoothly.
+  claim: If the positive entries of an irreducible table change smoothly and stay positive, and the zeros stay zeros, then rho and the kept vectors with the sum 1 change smoothly.
   lean:
     status: open
     scope: To be written.
@@ -138,8 +187,8 @@
     scope: To be written.
 - id: for-nothing
   place: try for_nothing
-  claim: If the places of a rule are connected and one forbids a further block that occurs in allowed rows, the growth becomes smaller. For places that
-    are not connected this can fail.
+  claim: If a rule is given by a finite list of blocks, its places are connected and one forbids a further block that occurs in allowed rows, the growth
+    becomes smaller. For places that are not connected this can fail.
   lean:
     status: open
     scope: To be written.

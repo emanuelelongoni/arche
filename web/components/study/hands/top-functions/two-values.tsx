@@ -24,12 +24,13 @@ export default function TwoValues() {
   const same = t > 0 && d < 0.02;
   return (
     <>
-      <p>The points of a stretch get two functions as coordinates. Pull the point. When does its image come near to the image of 0?</p>
+      <p>The points of a stretch get two functions as coordinates. Pull the point. When does its image come near to the image of 0?{pair === 1 ? " The half-circle lacks its end (−1, 0)." : ""}</p>
       <Choose names={PAIRS.map((p) => p.name)} at={pair} on={setPair} label="Two functions" />
       <svg ref={svg} viewBox="0 0 640 340" className="art two-values" role="group" aria-label="A stretch, and its image in the plane">
         <path className="guide" d="M190 135H450M320 15V255" />
         <path className="image" d={`M${path}`} />
         <circle className="zero" cx={zx} cy={zy} r="8" />
+        {pair === 1 && <circle className="hole" cx={P([-1, 0])[0]} cy={P([-1, 0])[1]} r="6" />}
         <circle className="moving" cx={px} cy={py} r="8" />
         <path className="image" d={`M${L} ${Y}H${L + W}`} />
         <circle className="zero" cx={L} cy={Y} r="8" />
@@ -46,7 +47,7 @@ export default function TwoValues() {
         <p className="big">
           Distance from 0 on the stretch {dec(t)}, distance of the images {dec(d)}
         </p>
-        <p>{t < 0.8 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "At π both functions are 0 again. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : "Here the two values tell the point from 0 clearly."}</p>
+        <p>{t < 0.8 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "The images are very near. At t = π itself both functions are 0, as at t = 0. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : "Here the two values tell the point from 0 clearly."}</p>
       </div>
     </>
   );

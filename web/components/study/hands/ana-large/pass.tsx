@@ -32,7 +32,7 @@ export default function Pass() {
         </svg>
         <Said tall="14em">
           <p className="big">The average is {dec(mean, 4)}, and the largest value is {nice(top)}.</p>
-          <p>The curve shows the real part once round the circle, with the positive real axis in the middle. Between the dashed curves it has room. The straight line is the average.</p>
+          <p>The curve shows the real part once round the circle, with the positive real axis in the middle. The dashed curves are plus and minus the size. The straight line is the average.</p>
           <p>{at === 0 ? "On this circle hardly anything has to cancel. What remains is one hill." : "The average is the same on every circle. Look for the one where the largest value is smallest."}</p>
           <p>The picture is always drawn to the same height.</p>
         </Said>

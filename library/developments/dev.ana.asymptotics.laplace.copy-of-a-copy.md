@@ -10,7 +10,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-A copying machine makes grey darker. A place with the brightness $b$, a number between $0$ and $1$, gets the brightness $b^2$ on the copy. White stays white, and everything else loses.
+A copying machine makes grey darker. A place with the brightness $b$, a number between $0$ and $1$, gets the brightness $b^2$ on the copy. White stays white, black stays black, and every grey gets darker.
 
 Now take a long strip of paper under a lamp. At the distance $t$ from the middle its brightness is $\frac1{1 + t^2}$. Copy the strip, copy the copy, and so on, and each time measure the whole light, the area under the curve of brightness:
 $$3.142,\ 1.571,\ 0.982,\ 0.658,\ 0.454,\ 0.317,\ 0.223,\ \dots$$
@@ -28,10 +28,11 @@ $$\int_{-\infty}^\infty\frac{dt}{(1 + t^2)^n}$$
 when $n$ is large. At $t = 0$ the brightness is $1$ for ever. At every other place it tends to $0$. In the limit the picture is a single bright point, and a point has no area. [Nothing is left to calculate with][^needle].
 
 [^needle]: ![needle]
-  The brightness after $0$, $2$, $4$ and $6$ copies. Below, the last three once more, each enlarged by its own $\sqrt n$ in width. They hardly differ.
+  The brightness after $0$, $2$, $4$ and $6$ copies, from the widest curve to the narrowest. Below, the last three once more, each enlarged by its own $\sqrt n$ in width. They hardly differ.
 
 So do not go to the limit yet. Take a magnifying glass, and put it on the place $0$. A place $t$ near $0$ has the brightness
 $$\frac1{(1 + t^2)^n} = e^{-n\ln(1 + t^2)} \approx e^{-nt^2} .$$
+(The next term in the exponent has the size $nt^4$. At the distances that will count, this is about $\frac1n$.)
 
 :::pause width
 At which distance from the middle has the brightness fallen to about $\frac1e$? By which factor must the glass enlarge, so that one sees the same picture for every large $n$?
@@ -39,7 +40,7 @@ At which distance from the middle has the brightness fallen to about $\frac1e$? 
 Where $nt^2 = 1$, that is, at $t = \frac1{\sqrt n}$. So enlarge $\sqrt n$ times: put $t = \frac u{\sqrt n}$. Then the brightness is about $e^{-u^2}$, whatever $n$ is.
 :::
 
-In the new unit the picture comes to rest, and one can calculate there. The area under $e^{-u^2}$ is $\sqrt\pi$, [the area under the bell][^bell]. In the old unit all widths are $\sqrt n$ times smaller. So
+In the new unit the picture comes to rest, and one can calculate there. (That the areas come to rest with it needs a reason. We shall give it with the theorem.) The area under $e^{-u^2}$ is $\sqrt\pi$, [the area under the bell][^bell]. In the old unit all widths are $\sqrt n$ times smaller. So
 $$\int_{-\infty}^\infty\frac{dt}{(1 + t^2)^n} \approx \sqrt{\frac\pi n} .$$
 
 [^bell]: If you want to see where this comes from: [Which areas can be calculated?](/read/dev.ana.integral.gaussian.under-the-bell)
@@ -50,13 +51,13 @@ For $n = 64$, after six copies, this gives $0.2216$. We measured $0.2229$.
 This was your guess about the share that each copy keeps. Compare:
 :::
 
-Each copy doubles $n$, and so it divides the light by $\sqrt2$. The share is $\frac1{\sqrt2} = 0.7071\dots$ And the lamp? It gave only one thing to this calculation: near the middle its brightness falls like $1 - t^2$. Any lamp whose brightness falls like $1 - at^2$, with some $a > 0$, gives $\sqrt{\frac\pi{an}}$, and the share is the same.
+Each copy doubles $n$, and so, when $n$ is large, it divides the light by about $\sqrt2$. The share is $\frac1{\sqrt2} = 0.7071\dots$ Was your number near $0.7$? Then you had seen it. And the lamp? It gave only one thing to this calculation: near the middle its brightness falls like $1 - t^2$. Take any other lamp with finite light. If its brightness falls like $1 - at^2$ near the middle, with some $a > 0$, and stays below some number smaller than $1$ away from it, it gives $\sqrt{\frac\pi{an}}$, and the share is the same.
 
 ::drills width
 
 ## Height beats width
 
-Now put two lamps over the strip, far from each other. The first is as before. The second is ten times as wide, but not quite as bright: at the distance $t$ from its middle the brightness is $0.99 \cdot \frac1{1 + (t/10)^2}$. On the first strip it gives ten times as much light, nearly. Which lamp gives more light after many copies?
+Now put two lamps over the strip, far from each other. The first is as before. The second is ten times as wide, but not quite as bright: at the distance $t$ from its middle the brightness is $0.99 \cdot \frac1{1 + (t/10)^2}$. Before any copy is made, it gives nearly ten times as much light. Which lamp gives more light after many copies?
 
 ::live ana-large/copies
 
@@ -66,11 +67,11 @@ After $k$ copies, with $n = 2^k$, the wide lamp gives $10 \cdot 0.99^n$ times as
 The curve of the wide lamp is the other one, stretched ten times in width, and with the height $0.99^n$. So its light is $10 \cdot 0.99^n$ times the other. For $n = 128$ this is $2.8$, and for $n = 256$ it is $0.76$. So the narrow lamp leads from the eighth copy on.
 :::
 
-One per cent of height is worth more than any width. The width counts only as a factor. A lack of height counts as a factor *in every step*, and so it becomes a power. This is why only the highest place matters, and why nobody has to know what the function does elsewhere.
+After enough copies one per cent of height beats any width. The width counts only as a factor. A lack of height counts as a factor *in every step*, and so it becomes a power. This is why only the highest place matters. Of all the others one has to know only that they stay clearly lower.
 
 ## The theorem
 
-We take a function $e^{\lambda\varphi(t)}$ and let $\lambda$ grow, over all real numbers if you like. Copying is the case $\varphi = \ln b$ and $\lambda = n$. Another factor $g(t)$, which does not know of $\lambda$, may stand beside it.
+We take a function $e^{\lambda\varphi(t)}$ and let $\lambda$ grow. Here $\lambda$ may be any positive real number, not only a whole number. Copying is the case $\varphi = \ln b$ and $\lambda = n$. Another factor $g(t)$, which does not know of $\lambda$, may stand beside it.
 
 :::pause second
 Let $\varphi$ have its largest value at the inner point $c$, and let $\varphi''(c) < 0$. What does $\varphi$ look like near $c$, up to second order? What is then the width of the bell, and what should come out?
@@ -84,7 +85,7 @@ Let $\varphi, g : [a, b] \to \mathbb R$ be continuous, and let $c$ be a point in
 $$\sqrt\lambda\,e^{-\lambda\varphi(c)}\int_a^b g(t)\,e^{\lambda\varphi(t)}\,dt \to g(c)\sqrt{\frac{2\pi}{|\varphi''(c)|}} .$$
 :::
 
-If $g(c) \ne 0$, this says that the quotient of the integral and the formula tends to $1$. One writes $\sim$ for this: $\int \sim g(c)\,e^{\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$. The difference of the two need not tend to $0$.
+If $g(c) \ne 0$, this says that the quotient of the integral and the formula tends to $1$. One writes $\sim$ for this: $\int \sim g(c)\,e^{\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$. The difference of the two need not tend to $0$. For $n!$ and Stirling's formula, further down, it even grows beyond all bounds.
 
 The proof has two parts. Outside a small neighbourhood of $c$ nothing is there that counts. Inside, the glass shows a bell.
 
@@ -101,14 +102,16 @@ and this tends to $0$. On an unbounded interval $\varphi(t)$ could come as near 
 :::write near proof | What lies near
 Let $\kappa = |\varphi''(c)|$. Choose $\delta$ so small that $\varphi'' \le -\frac\kappa2$ on $[c - \delta, c + \delta]$. Put $t = c + \frac u{\sqrt\lambda}$ in the part with $|t - c| \le \delta$. To which function does the integrand tend for a fixed $u$? Find a bound that does not depend on $\lambda$, and finish the proof.
 +++ hint
-By Taylor's formula $\varphi(c + h) - \varphi(c) = \frac12\varphi''(\xi)h^2$ with $\xi$ between $c$ and $c + h$.
+By Taylor's formula $\varphi(c + h) - \varphi(c) = \frac12\varphi''(\xi)h^2$ with $\xi$ between $c$ and $c + h$, because $\varphi'(c) = 0$.
 +++
 The part, multiplied by $\sqrt\lambda\,e^{-\lambda\varphi(c)}$, becomes
 $$\int_{-\delta\sqrt\lambda}^{\delta\sqrt\lambda} g\Bigl(c + \frac u{\sqrt\lambda}\Bigr)\,e^{\frac12\varphi''(\xi)u^2}\,du .$$
-For fixed $u$ and $\lambda \to \infty$ the point $\xi$ tends to $c$. So the integrand tends to $g(c)\,e^{-\kappa u^2/2}$. And its size is always at most $\max|g|\cdot e^{-\kappa u^2/4}$, a function with a finite integral. So [the limit may go under the integral](/read/dev.ana.measure.dominated.moving-block), and we get $g(c)\int e^{-\kappa u^2/2}\,du = g(c)\sqrt{\frac{2\pi}\kappa}$.
+For fixed $u$ and $\lambda \to \infty$ the point $\xi$ tends to $c$. So the integrand tends to $g(c)\,e^{-\kappa u^2/2}$. And its size is always at most $\max|g|\cdot e^{-\kappa u^2/4}$, a function with a finite integral. Let the integrand be $0$ outside $[-\delta\sqrt\lambda, \delta\sqrt\lambda]$. Then by dominated convergence [the limit may go under the integral](/read/dev.ana.measure.dominated.moving-block), and we get $g(c)\int e^{-\kappa u^2/2}\,du = g(c)\sqrt{\frac{2\pi}\kappa}$.
 :::
 
 The bound is the point where care is needed. That the integrand tends to a bell for each $u$ would not be enough: a part of the area could walk away to infinity.
+
+The opening strip is not covered word for word, since it has no ends. But there the far part is small for a simple reason: for $|t| \ge \delta$ the brightness is at most $(1 + \delta^2)^{-(n - 1)}\frac1{1 + t^2}$. The rest of the proof stays the same.
 
 ::drills compute
 
@@ -136,7 +139,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In a large power, or in $e^{\lambda\varphi}$, only the neighbourhood of the highest point counts. Height beats width.
 - Enlarge it by $\sqrt\lambda$. If $\varphi''(c) < 0$, one sees a bell, and the bell has a known area.
-- The size is height times width: $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
+- The size is value times height times width: $g(c)$ times $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
 - Two things have to be shown: that nothing counts outside, and that inside one bound serves for all $\lambda$.
 :::
 
@@ -161,7 +164,7 @@ A lamp with the brightness $e^{-t^4}$ is copied again and again. Which share of 
 +++ hint
 Which enlargement brings $e^{-nt^4}$ to rest?
 +++
-Put $t = n^{-1/m}u$. Then $\int e^{-n|t|^m}\,dt = n^{-1/m}\int e^{-|u|^m}\,du$, exactly. So each copy multiplies the light by $2^{-1/m}$. For $m = 4$ this is $0.841$. The flatter the top, the more is kept, because there is more at nearly the full height. A corner such as $e^{-|t|}$ gives $\frac12$. So the number $\frac1{\sqrt2}$ is a sign of a second derivative that is not $0$.
+Put $t = n^{-1/m}u$. Then $\int e^{-n|t|^m}\,dt = n^{-1/m}\int e^{-|u|^m}\,du$, exactly. So each copy multiplies the light by $2^{-1/m}$. For $m = 4$ this is $0.841$. The flatter the top, the more is kept, because there is more at nearly the full height. A corner such as $e^{-|t|}$ gives $\frac12$. A second derivative that is not $0$ gives $\frac1{\sqrt2}$, and other tops can give other numbers.
 :::
 
 :::write zero proof | Nothing at the top
@@ -169,7 +172,7 @@ Let $g(c) = 0$. Then the theorem says only that the limit is $0$. Show for $\var
 +++ hint
 Use the same enlargement, and $\int_{-\infty}^\infty u^2e^{-u^2}\,du = \frac{\sqrt\pi}2$.
 +++
-With $t = \frac u{\sqrt\lambda}$ the integral is $\lambda^{-3/2}\int_{-\sqrt\lambda}^{\sqrt\lambda}u^2e^{-u^2}\,du$, and this integral tends to $\frac{\sqrt\pi}2$. (Integrate $u \cdot ue^{-u^2}$ by parts to see this value.) Now the exact middle gives nothing. The two places with $u = \pm1$, at the distance $\frac1{\sqrt\lambda}$ from the middle, give most. But this is still the neighbourhood of the highest point of the *exponent*. The factor $g$ cannot move the winner to a fixed other place.
+With $t = \frac u{\sqrt\lambda}$ the integral is $\lambda^{-3/2}\int_{-\sqrt\lambda}^{\sqrt\lambda}u^2e^{-u^2}\,du$, and this integral tends to $\frac{\sqrt\pi}2$. (Integrate $u \cdot ue^{-u^2}$ by parts to see this value.) Now the exact middle gives nothing. The two places with $u = \pm1$, at the distance $\frac1{\sqrt\lambda}$ from the middle, give most. But this is still the neighbourhood of the highest point of the *exponent*. As long as $g$ is not $0$ on a whole neighbourhood of $c$, it cannot move the winner to another place.
 :::
 
 :::write norm proof | The highest value as a limit

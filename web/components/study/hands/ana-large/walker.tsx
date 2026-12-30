@@ -47,8 +47,8 @@ export default function Walker() {
         <Said tall="13em">
           <p className="big">From start to end: {dec(far, 3)}</p>
           <p>{say === null ? "The phase stands still nowhere." : `The formula gives ${dec(say, 3)}.`} The whole way is {dec(way.reduce((s, _, j) => s + (6 / N) * bump(-3 + (6 * j) / N), 0), 2)} long.</p>
-          <p>{at.length ? "The strong part is walked while the phase nearly stands still. The dashed line leads from the start to the end." : "Make λ larger. How fast does the distance become small?"}</p>
-          <p>The picture is always enlarged to the same size.</p>
+          <p>{at.length ? "The thick part is walked while the phase nearly stands still. The dashed line leads from the start, the green dot, to the end." : "Make λ larger. How fast does the distance become small?"}</p>
+          <p>The picture is always enlarged to the same size, so read the distance from the number.</p>
         </Said>
       </div>
     </>

@@ -42,7 +42,7 @@ neighbours:
   confused:
     items:
       - name: A convergent series
-        says: 'There $\lambda$ is fixed and the number of terms grows. Here the number of terms is fixed and $\lambda$ grows. Neither implies the other.'
+        says: 'There $\lambda$ is fixed and the number of terms grows. Here the number of terms is fixed and $\lambda$ grows. If the series converges to $F$ for all large $\lambda$, it is also an expansion of $F$. The converse fails.'
       - name: The sum of the series is the function
         says: 'Even if the series converges, its sum may be another function. $e^{-\lambda}$ has the expansion $0 + 0 + \cdots$'
 ---

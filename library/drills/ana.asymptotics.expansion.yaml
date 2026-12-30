@@ -100,12 +100,12 @@ piles:
       needs: []
       world: real
       load: 2
-      belief: The numbers C and Lambda belong to the function alone.
+      belief: The number C belongs to the function alone.
     form: yesno
-    question: Is there one $\Lambda$ that serves for all $N$ at once, for every function that has an expansion?
+    question: Does every function that has an expansion have one number $C$ that serves for all $N$ at once?
     answer: false
-    explanation: The definition allows another $\Lambda$ and another $C$ for every $N$. For example, by Borel's construction the later terms may begin later
-      and later.
+    explanation: For $F(\lambda) = \int_0^\infty\frac{e^{-\lambda t}}{1 + t}\,dt$ the error after $N$ terms, multiplied by $\lambda^{N + 1}$, tends to $N!$
+      in size. So $C$ must be at least $N!$ for this $N$.
     lean:
       status: open
       scope: To be written.

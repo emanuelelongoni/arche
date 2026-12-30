@@ -25,7 +25,7 @@ neighbours:
     items:
       - atom: ana.asymptotics.airy
         name: When two standstills meet
-        says: 'Where $\varphi''''(c) = 0$ too, the formula fails. Near such a place Airy’s function takes over, and the power is $\lambda^{-1/3}$.'
+        says: 'Where $\varphi''''(c) = 0$ too, the formula fails. If the third derivative is not $0$ there, Airy’s function takes over near this place, and the power is $\lambda^{-1/3}$.'
   weaker:
     items:
       - atom: ana.asymptotics.van-der-corput
@@ -50,7 +50,7 @@ neighbours:
       - name: The integral is large where the integrand is large
         says: 'The size of $e^{i\lambda\varphi}$ is $1$ everywhere. What counts is whether neighbours agree in direction.'
       - name: The fast part does not matter
-        says: 'It gives $O\bigl(\frac1\lambda\bigr)$ only if $g$ is smooth there. A sharp cut leaves a piece of the size $\frac1\lambda$, and an infinite place of $g$ can leave more.'
+        says: 'If $g$ is smooth there, it gives less than every power of $\frac1\lambda$. A sharp cut leaves a piece of the size $\frac1\lambda$, and an infinite place of $g$ can leave more.'
 ---
 
 ## A stone in a pond

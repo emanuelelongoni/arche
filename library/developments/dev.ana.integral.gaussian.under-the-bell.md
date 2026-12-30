@@ -235,4 +235,4 @@ What is the slope of $\ln(\ln x)$?
 2. Let $f$ be $0$ but for a narrow peak of the height $1$ over each $n$, a triangle with $n$ in the middle of its base, which has the width $2^{-n}$. Its area is $\frac12 \cdot 2^{-n}$. All of them together have less than $1$. The areas stay bounded, and the sum $1 + 1 + 1 + \cdots$ does not.
 :::
 
-This area appears wherever a large number stands in an exponent: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)
+This area appears again and again where a large number stands in an exponent: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

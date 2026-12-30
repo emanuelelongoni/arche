@@ -161,7 +161,7 @@ $$\int_1^\lambda\frac{e^s}s\,ds = \Bigl[e^s\sum_{k = 1}^N\frac{(k - 1)!}{s^k}\Bi
 Multiply by $e^{-\lambda}$. The upper end gives the sum of the first terms. The lower end and $C$ give a constant times $e^{-\lambda}$, which is flat. In the last integral cut at $\frac\lambda2$, for $\lambda \ge 2$. The first piece is at most $\int_0^{\lambda/2}e^s\,ds \le e^{\lambda/2}$, and the second at most $\bigl(\frac2\lambda\bigr)^{N + 1}e^\lambda$. After multiplying by $e^{-\lambda}$ all this is at most a constant times $\lambda^{-N - 1}$. So the expansion holds for every $C$. Two solutions differ by a multiple of $e^{-\lambda}$, and the expansion cannot say which one is meant.
 :::
 
-:::write needle proof | Small, but not its integral
+:::write needle proof | The integral is small, the function is not
 Give a continuous function $F \ge 0$ on $(0, \infty)$ with $\int_1^\infty F(s)\,ds$ finite that does not tend to $0$ for $\lambda \to \infty$. Which rule for expansions does this throw light on?
 +++ hint
 Needles of the height $1$, narrower and narrower.

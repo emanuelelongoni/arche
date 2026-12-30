@@ -130,6 +130,18 @@ $$\frac{(b - a)\,e^{\lambda(\varphi(c) - \eta)}}{\ell\,e^{\lambda(\varphi(c) - \
 Hence the average differs from $g(c)$ by at most $\varepsilon + 2\max|g| \cdot \frac{b - a}\ell e^{-\lambda\eta/2}$, and this is less than $2\varepsilon$ for large $\lambda$.
 :::
 
+:::write next-term proof | The next term
+Let $\varphi$ and $g = 1$ satisfy the conditions, and let $\varphi$ have derivatives of every order near $c$. With $\kappa = |\varphi''(c)|$ the quotient of the integral and the formula is $1 + \frac k\lambda + O\bigl(\frac1{\lambda^2}\bigr)$. Find $k$. Test it with $\varphi(t) = \ln t - t$ and Stirling's formula. (Take for granted that one may integrate term by term.)
++++ hint
+Under the glass the exponent is $-\frac\kappa2u^2 + \frac{\varphi^{(3)}(c)}{6\sqrt\lambda}u^3 + \frac{\varphi^{(4)}(c)}{24\lambda}u^4 + \cdots$. Expand $e$ to the last two terms. The averages of $u^4$ and $u^6$ over the bell $e^{-\kappa u^2/2}$ are $\frac3{\kappa^2}$ and $\frac{15}{\kappa^3}$.
++++
+With $p = \varphi^{(3)}(c)$ and $q = \varphi^{(4)}(c)$ the factor beside the bell is
+$$1 + \frac p{6\sqrt\lambda}u^3 + \frac1\lambda\Bigl(\frac q{24}u^4 + \frac{p^2}{72}u^6\Bigr) + \cdots .$$
+The odd power $u^3$ has the average $0$, and so has all that stands with $\lambda^{-3/2}$. So
+$$k = \frac q{24}\cdot\frac3{\kappa^2} + \frac{p^2}{72}\cdot\frac{15}{\kappa^3} = \frac q{8\kappa^2} + \frac{5p^2}{24\kappa^3} .$$
+For $\ln t - t$ at $c = 1$ we have $\kappa = 1$, $p = 2$ and $q = -6$. So $k = -\frac34 + \frac56 = \frac1{12}$, and $n! \approx \sqrt{2\pi n}\bigl(\frac ne\bigr)^n\bigl(1 + \frac1{12n}\bigr)$. For $n = 5$ this is $119.99$.
+:::
+
 :::write two-tops proof | Two tops of the same height
 Let $\varphi$ be largest at exactly two inner points $c_1$ and $c_2$, with $\varphi(c_1) = \varphi(c_2)$ and negative second derivatives. What takes the place of the formula? A point is thrown at random with chances in proportion to $e^{\lambda\varphi}$. With which chance is it near $c_1$, for large $\lambda$?
 +++ hint

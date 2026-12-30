@@ -104,7 +104,7 @@ Q(x) &\approx e^{-x^2/2}\Bigl(\frac1x - \frac12\cdot\frac2{x^3} + \frac18\cdot\f
 
 This is what we wanted. But may one do this? Usually the expansion of $f$ is good only near $0$, and we have integrated its terms to infinity. The answer is a theorem, and its proof is a small surprise. We need a word first.
 
-One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$, with exponents $\alpha_0 < \alpha_1 < \cdots$, if for every $N$ the difference between $F(\lambda)$ and the first $N$ terms is at most a constant times $\lambda^{-\alpha_N}$, for all large $\lambda$. So the error is never larger in size than the first term left out, up to a constant factor. This is called an [asymptotic expansion][^expansion]. Nobody says that the series converges.
+One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$, with exponents $\alpha_0 < \alpha_1 < \cdots$, if for every $N$ the difference between $F(\lambda)$ and the first $N$ terms is at most a constant times $\lambda^{-\alpha_N}$, for all large $\lambda$. So the error is never larger in size than the first power left out, up to a constant factor. This is called an [asymptotic expansion][^expansion]. Nobody says that the series converges.
 
 [^expansion]: :::embed ana.asymptotics.expansion
 

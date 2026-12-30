@@ -116,6 +116,8 @@ def main():
         assert g(1) == top
         poly(f, [P(cmath.exp(1j * (i - 40) / 40 * .7)) for i in range(81)], "m")
         f.dot(*P(1), "b", 4.4)
+        f.text(36, 112, "up", size=14), f.text(187, 112, "up", size=14)
+        f.text(176, 32, "down", size=14), f.text(176, 196, "down", size=14)
 
     reading("dev.ana.asymptotics.airy.inside-the-rainbow")
     with Fig("brightness", 130) as f:

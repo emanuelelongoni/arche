@@ -16,7 +16,7 @@ Walk at a steady pace, one metre in each second. Begin straight ahead, but turn 
 How far from your start will you get? What does your way look like after ten minutes?
 :::
 
-You never get further than $13$ metres. [Your way winds up][^way] round one point, in ever smaller circles, and this point is *exactly* $\sqrt{90}$ metres from the start, at an angle of $45$ degrees to your first direction. Where do the root and the $45$ degrees come from?
+You never get further than $13$ metres. The furthest point, at $12.7$ metres, is reached after about $16$ seconds. [Your way winds up][^way] round one point, in ever smaller circles, and this point is *exactly* $\sqrt{90}$ metres from the start, at an angle of $45$ degrees to your first direction. Where do the root and the $45$ degrees come from?
 
 [^way]: ![spiral]
   The first forty-eight seconds of the walk. The start is at the lower left, and the first step goes to the right.
@@ -31,7 +31,7 @@ So every integral $\int e^{i\varphi(t)}\,dt$ is a walk with the speed $1$ in the
 :::pause late
 Think of the walk after $200$ seconds. You are turning at $200$ degrees per second. How large is one of your circles, about? Why does the walk after this time hardly change where you end?
 +++
-A full turn takes less than two seconds, so the way round is less than two metres, and the circle is about $0.3$ metres wide in radius. And after each turn you are almost where you were before. All the later steps cancel each other, nearly.
+A full turn takes less than two seconds, so the way round is less than two metres, and the radius of the circle is about $0.3$ metres. And after each turn you are almost where you were before. All the later steps cancel each other, nearly.
 :::
 
 Only the first seconds, when you have hardly begun to turn, bring you forward. So here, as in [Laplace's method][^laplace], one place counts more than all others. It is not the place where something is large. *It is the place where the phase stands still.*
@@ -40,10 +40,10 @@ Only the first seconds, when you have hardly begun to turn, bring you forward. S
 
 ## Where the phase moves, waves cancel
 
-Let the phase be $\lambda\varphi(t)$ with a large number $\lambda$, and put a factor $g(t)$ before the wave, the length of the step.
+Let the phase be $\lambda\varphi(t)$ with a large number $\lambda$, and put a factor $g(t)$ before the wave. It changes the length of the step, and also its direction if it is not positive.
 
 :::write cancel proof | One over lambda
-Let $g$ and $\varphi$ be infinitely often differentiable, $g = 0$ outside a bounded interval, and $\varphi' \ne 0$ wherever $g \ne 0$ and at the ends of these places. Write
+Let $g$ and $\varphi$ be infinitely often differentiable. Let $g = 0$ outside a closed bounded interval, and $\varphi' \ne 0$ on this whole interval. Write
 $$g\,e^{i\lambda\varphi} = \frac g{i\lambda\varphi'}\cdot\bigl(e^{i\lambda\varphi}\bigr)'$$
 and integrate by parts. How large is $\int g\,e^{i\lambda\varphi}\,dt$ at most?
 +++ hint
@@ -65,17 +65,20 @@ Compare it with the bell. For a real number $A > 0$ we know $\int_{-\infty}^\inf
 :::pause bold
 Be bold and put $A = -ia$ into the formula. What comes out? Remember that $\frac1{-i} = i$, and that $\sqrt i$ is the number of size $1$ at the angle of $45$ degrees.
 +++
+Of the two roots we mean the one with positive real part, as it belongs to the bell for real $A$.
 $$\int_{-\infty}^\infty e^{iat^2/2}\,dt = \sqrt{\frac{2\pi}{-ia}} = \sqrt{\frac{2\pi}a}\,\sqrt i = \sqrt{\frac{2\pi}a}\,e^{i\pi/4} .$$
-Half of this belongs to the times after $0$. With $a = \frac\pi{180}$ its size is $\frac12\sqrt{360} = \sqrt{90}$.
+Half of this belongs to the times after $0$, since $t$ and $-t$ give the same. With $a = \frac\pi{180}$ its size is $\frac12\sqrt{360} = \sqrt{90}$.
 :::
 
-There they are, the root and the $45$ degrees. The angle is half of the right angle between $1$ and $i$.
+There they are, the root and the $45$ degrees. The integral is named after Fresnel, who needed it for light, and the curve after Euler. The angle is half of the right angle between $1$ and $i$.
 
 :::recall guess
 This was your guess about how far you would get. Compare:
 :::
 
-But is one allowed to put a complex number into the formula? If $A$ has a positive real part, yes: both sides are holomorphic there, and [two holomorphic functions that agree on a half line agree][^identity]. Our $A = -ia$ stands just at the border, where the integrand does not become small any more.
+And after ten minutes? Then you turn at $600$ degrees per second. You walk round circles of about ten centimetres in radius, more than one and a half each second, and you get dizzy.
+
+But is one allowed to put a complex number into the formula? If $A$ has a positive real part, yes: both sides are holomorphic there (the integral may be differentiated under the integral sign), and [two holomorphic functions that agree on a half line agree][^identity]. Our $A = -ia$ stands just at the border, where the integrand does not become small any more.
 
 [^identity]: [How much of such a function decides all of it?](/read/dev.ana.complex.identity.halving-each-time)
 
@@ -88,7 +91,7 @@ Integrate by parts as before, with $e^{iat^2/2} = \frac1{iat}\bigl(e^{iat^2/2}\b
 +++
 Integrating from $T$ to $T'$ by parts gives the end terms $\frac{h_\varepsilon(T')}{aT'}$ and $\frac{h_\varepsilon(T)}{aT}$ in size, and an integral of size at most $\frac1a\int_T^{T'}\bigl|\bigl(\frac{h_\varepsilon}t\bigr)'\bigr|\,dt$. As $\frac{h_\varepsilon}t$ falls, this is $\frac1a\bigl(\frac{h_\varepsilon(T)}T - \frac{h_\varepsilon(T')}{T'}\bigr)$. All together it is at most $\frac{2h_\varepsilon(T)}{aT} \le \frac2{aT}$. The same bound, with larger and larger $T$, shows that the limit for $T' \to \infty$ exists.
 
-Now compare $\varepsilon > 0$ with $\varepsilon = 0$. Beyond $T$ both integrals are at most $\frac2{aT}$, whatever $\varepsilon$ is. Up to $T$ the one tends to the other for $\varepsilon \to 0$. So the whole integrals do too. And for $\varepsilon > 0$ the formula holds, with $A = \varepsilon - ia$. Its right side $\sqrt{\frac{2\pi}{\varepsilon - ia}}$ is continuous up to $\varepsilon = 0$.
+Now compare $\varepsilon > 0$ with $\varepsilon = 0$. Beyond $T$ both integrals are at most $\frac2{aT}$, whatever $\varepsilon$ is. So choose first $T$ so large that both rests are small, and then $\varepsilon$ so small that the parts up to $T$ are close to each other. Hence the whole integrals tend to each other too. And for $\varepsilon > 0$ the formula holds, with $A = \varepsilon - ia$. Its right side $\sqrt{\frac{2\pi}{\varepsilon - ia}}$ is continuous up to $\varepsilon = 0$.
 :::
 
 The bound also says how the circles shrink: at the time $T$ you are at most $\frac2{aT}$ from the centre.
@@ -97,9 +100,11 @@ The bound also says how the circles shrink: at the time $T$ you are at most $\fr
 
 ## The theorem
 
+Here $O\bigl(\frac1\lambda\bigr)$ stands for something that is at most a constant times $\frac1\lambda$ for large $\lambda$. Functions such as $g$, smooth and $0$ far out, do exist. The best known is $e^{-1/(1 - t^2)}$ on $(-1, 1)$ and $0$ elsewhere, a *bump function*.
+
 :::atom ana.asymptotics.stationary-phase | Stationary phase
-Let $\varphi : \mathbb R \to \mathbb R$ and $g : \mathbb R \to \mathbb C$ be infinitely often differentiable, and $g = 0$ outside a closed bounded interval. On this interval let $\varphi'$ have exactly one zero $c$, with $\varphi''(c) \ne 0$, and let $\epsilon = \pm1$ be the sign of $\varphi''(c)$. Then for $\lambda \to \infty$
-$$\int_{-\infty}^\infty g(t)\,e^{i\lambda\varphi(t)}\,dt = g(c)\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}\;e^{i\lambda\varphi(c)}\,e^{\epsilon i\pi/4} + O\Bigl(\frac1\lambda\Bigr) .$$
+Let $\varphi : \mathbb R \to \mathbb R$ and $g : \mathbb R \to \mathbb C$ be infinitely often differentiable, and $g = 0$ outside a closed bounded interval. On this interval let $\varphi'$ have exactly one zero $c$, with $\varphi''(c) \ne 0$, and let $\sigma = \pm1$ be the sign of $\varphi''(c)$. Then for $\lambda \to \infty$
+$$\int_{-\infty}^\infty g(t)\,e^{i\lambda\varphi(t)}\,dt = g(c)\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}\;e^{i\lambda\varphi(c)}\,e^{\sigma i\pi/4} + O\Bigl(\frac1\lambda\Bigr) .$$
 If $\varphi'$ has no zero there, the integral is $O\bigl(\frac1\lambda\bigr)$.
 :::
 
@@ -108,13 +113,13 @@ Compare this with Laplace's formula. The size is the same, height times width. N
 ::live ana-large/walker
 
 :::write reduce proof | From the walk to the theorem
-Assume that near $c$ one can choose a new coordinate $u$ with $u(c) = 0$ and $\varphi = \varphi(c) + \epsilon u^2$ exactly. Then near $c$ the integral becomes $e^{i\lambda\varphi(c)}\int G(u)\,e^{\epsilon i\lambda u^2}\,du$ with a function $G$ that is $0$ outside a bounded interval. Write $G(u) = G(0)\,e^{-u^2} + uH(u)$, and find the leading part and the size of the rest.
+Write $g = g_1 + g_2$ with smooth functions, where $g_1$ is $0$ outside a small neighbourhood of $c$ and $g_2$ is $0$ near $c$. By the first proof $g_2$ contributes $O\bigl(\frac1\lambda\bigr)$. So only $g_1$ is left. Assume that near $c$ one can choose a new coordinate $u$ with $u(c) = 0$ and $\varphi = \varphi(c) + \sigma u^2$ exactly. Then the integral with $g_1$ becomes $e^{i\lambda\varphi(c)}\int G(u)\,e^{\sigma i\lambda u^2}\,du$ with a function $G$ that is $0$ outside a bounded interval. Write $G(u) = G(0)\,e^{-u^2} + uH(u)$, and find the leading part and the size of the rest.
 +++ hint
-The factor $u$ in $uH(u)$ is what one needs to integrate by parts at a stationary point. For the other part use the formula with $A = 2(1 - \epsilon i\lambda)$.
+The factor $u$ in $uH(u)$ is what one needs to integrate by parts at a stationary point. For the other part use the formula with $A = 2(1 - \sigma i\lambda)$.
 +++
-As $G(u) - G(0)e^{-u^2}$ is $0$ at $u = 0$, it is $u$ times an infinitely often differentiable function $H$. So
-$$\int uH(u)\,e^{\epsilon i\lambda u^2}\,du = -\frac1{2\epsilon i\lambda}\int H'(u)\,e^{\epsilon i\lambda u^2}\,du = O\Bigl(\frac1\lambda\Bigr) .$$
-(For large $|u|$ we have $H(u) = -\frac{G(0)}ue^{-u^2}$, so $H'$ has a finite integral.) The other part is $G(0)\sqrt{\frac\pi{1 - \epsilon i\lambda}}$, by the bell with a complex $A$ of positive real part. For large $\lambda$ this is $G(0)\sqrt{\frac\pi\lambda}\,e^{\epsilon i\pi/4}$ up to an error of the size $\lambda^{-3/2}$. As $u'(c) = \sqrt{\frac{|\varphi''(c)|}2}$, we have $G(0) = g(c)\sqrt{\frac2{|\varphi''(c)|}}$. This gives the formula. What lies away from $c$ is $O\bigl(\frac1\lambda\bigr)$ by the first proof.
+As $G(u) - G(0)e^{-u^2}$ is $0$ at $u = 0$, it is $u$ times an infinitely often differentiable function $H$. (If $F(0) = 0$, then $F(u) = u\int_0^1F'(su)\,ds$.) So
+$$\int uH(u)\,e^{\sigma i\lambda u^2}\,du = -\frac1{2\sigma i\lambda}\int H'(u)\,e^{\sigma i\lambda u^2}\,du = O\Bigl(\frac1\lambda\Bigr) .$$
+(For large $|u|$ we have $H(u) = -\frac{G(0)}ue^{-u^2}$, so $H'$ has a finite integral.) The other part is $G(0)\sqrt{\frac\pi{1 - \sigma i\lambda}}$, by the bell with a complex $A$ of positive real part. For large $\lambda$ this is $G(0)\sqrt{\frac\pi\lambda}\,e^{\sigma i\pi/4}$ up to an error of the size $\lambda^{-3/2}$. As $u'(c) = \sqrt{\frac{|\varphi''(c)|}2}$, we have $G(0) = g(c)\sqrt{\frac2{|\varphi''(c)|}}$. This gives the formula.
 :::
 
 That such a coordinate exists is not hard. By Taylor's formula $\varphi(t) - \varphi(c) = (t - c)^2\psi(t)$ with $\psi(c) = \frac{\varphi''(c)}2 \ne 0$, and $u = (t - c)\sqrt{|\psi(t)|}$ does it.
@@ -129,7 +134,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $\int e^{i\varphi}\,dt$ is a walk with speed $1$ in the direction $\varphi$. The size of the integral is the distance from start to end.
 - Where $\varphi' \ne 0$, a fast wave cancels itself, up to $\frac1\lambda$. The reason is integration by parts.
 - A stationary point with $\varphi'' \ne 0$ leaves $\sqrt{\frac{2\pi}{\lambda|\varphi''|}}$, turned by an eighth of a turn.
-- The eighth of a turn is the angle of $\sqrt i$: the bell with an imaginary width.
+- The eighth of a turn is the angle of $\sqrt i$: the bell $\sqrt{\frac{2\pi}A}$ with an imaginary $A$.
 :::
 
 ## Problems
@@ -141,7 +146,7 @@ Cut $g$ into two pieces, each with one stationary point in it.
 +++
 $\varphi'(t) = t^2 - 1$ is $0$ at $1$ and $-1$, with $\varphi''(\pm1) = \pm2$ and $\varphi(\pm1) = \mp\frac23$. Write $g$ as a sum of two such functions, one $0$ near $-1$ and the other near $1$. The theorem gives
 $$\sqrt{\frac\pi\lambda}\,\Bigl(e^{-\frac23i\lambda + i\pi/4} + e^{\frac23i\lambda - i\pi/4}\Bigr) = 2\sqrt{\frac\pi\lambda}\cos\Bigl(\tfrac23\lambda - \tfrac\pi4\Bigr) .$$
-This is $0$ where $\frac23\lambda - \frac\pi4$ is an odd multiple of $\frac\pi2$. The two contributions have the same size, but they walk in different directions. At these $\lambda$ they are opposite, and only the $O\bigl(\frac1\lambda\bigr)$ is left. Such a pair makes stripes of light and dark.
+This is $0$ where $\frac23\lambda - \frac\pi4$ is an odd multiple of $\frac\pi2$. The two contributions have the same size, but they walk in different directions. At these $\lambda$ they are opposite, and only the $O\bigl(\frac1\lambda\bigr)$ is left. This is *interference*: two waves of light that meet in this way make stripes of light and dark.
 :::
 
 :::write ends proof | A walk that is cut off
@@ -149,7 +154,7 @@ Show that $\int_0^1e^{i\lambda t}\,dt$ has the size $\frac2\lambda\bigl|\sin\fra
 +++ hint
 Compute it. Which condition on $g$ in the first proof is violated here?
 +++
-The integral is $\frac{e^{i\lambda} - 1}{i\lambda}$, and $|e^{i\lambda} - 1| = 2\bigl|\sin\frac\lambda2\bigr|$. The walk goes round a circle of the radius $\frac1\lambda$ and stops somewhere on it. The factor $g$ is $1$ on the interval and $0$ outside. It jumps at the ends, and integration by parts leaves the end terms. An end counts for $\frac1\lambda$, a stationary point for $\frac1{\sqrt\lambda}$, and with a smooth $g$ everything else counts for nothing.
+The integral is $\frac{e^{i\lambda} - 1}{i\lambda}$, and $|e^{i\lambda} - 1| = 2\bigl|\sin\frac\lambda2\bigr|$. The walk goes round a circle of the radius $\frac1\lambda$ and stops somewhere on it. The factor $g$ is $1$ on the interval and $0$ outside. It jumps at the ends, and integration by parts leaves the end terms. An end counts for $\frac1\lambda$, and a stationary point with $\varphi'' \ne 0$ for $\frac1{\sqrt\lambda}$. With a smooth $g$ everything else counts for less than every power of $\frac1\lambda$.
 :::
 
 :::write flatphase proof | Standing still for longer
@@ -162,4 +167,4 @@ It is $\lambda^{-1/4}\int e^{iu^4}\,du$. The phase $t^4$ is flatter at $0$ than 
 
 ::problem x.ana.asymptotics.bessel
 
-In all this we knew the phase exactly. What can one say if one knows only that the rate of turning grows? [How far can one get if one turns more and more?](/read/dev.ana.asymptotics.van-der-corput.wheel-to-the-left)
+In all this we knew the phase near the stationary point. What can one say if one knows only that the rate of turning grows? [How far can one get if one turns more and more?](/read/dev.ana.asymptotics.van-der-corput.wheel-to-the-left)

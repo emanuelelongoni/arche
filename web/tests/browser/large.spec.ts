@@ -39,7 +39,7 @@ test("one stops at the smallest term", async ({ page }) => {
 test("each term begins late", async ({ page }) => {
   const plate = await plateOf(page, "borel.what-falls-too-fast");
   await press(page, plate.getByRole("slider", { name: "The large number" }), "ArrowRight", 34);
-  await expect(plate).toContainText("Each of them was small when it began.");
+  await expect(plate).toContainText("was small when it began.");
 });
 
 test("four times as many guests, about twice as many watching", async ({ page }) => {

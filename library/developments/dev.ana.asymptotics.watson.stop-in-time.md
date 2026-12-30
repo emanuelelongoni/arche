@@ -93,7 +93,7 @@ $$\Bigl|F(\lambda) - \sum_{k < N}c_k\lambda^{-\alpha_k}\Bigr| \le C\lambda^{-\al
 The series need not converge.
 :::
 
-Look at the order of the choices. *First $N$ is fixed, then $\lambda$ grows.* For convergence it is the other way round: $\lambda$ is fixed, and $N$ grows. The two promises have nothing to do with each other, and $C$ may depend on $N$ as badly as it likes.
+Look at the order of the choices. *First $N$ is fixed, then $\lambda$ grows.* For convergence it is the other way round: $\lambda$ is fixed, and $N$ grows. The second promise does not follow from the first, and $C$ may depend on $N$ as badly as it likes.
 
 ::drills stop
 
@@ -122,7 +122,7 @@ With such thoughts, carried further, Euler could get a value even for $\lambda =
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An asymptotic series promises: with $N$ terms the error is of the size of the first term left out, for large $\lambda$. It does not promise to converge.
+- An asymptotic series promises: with $N$ terms the error is at most of the size of the first power left out, for large $\lambda$. It does not promise to converge.
 - Stop near the smallest term. There the error is about $e^{-\lambda}$, and further terms spoil it.
 - For fixed $\lambda$ the accuracy has a limit. For fixed $N$ it improves with $\lambda$.
 - If the terms change their signs and the remainder has the sign of the next term, the truth lies between two neighbouring sums.

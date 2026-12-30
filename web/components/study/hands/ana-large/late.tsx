@@ -48,7 +48,7 @@ export default function Late() {
           <p>
             The {N} terms add up to {big(plain)}. What has begun gives {dec(soft, 4)}.
           </p>
-          <p>{on < N ? `The next one begins at λ = ${terms[on].from.toLocaleString("en-US")}. How large will it be then?` : "Each of them was small when it began."}</p>
+          <p>{on < N ? `The next one begins at λ = ${terms[on].from.toLocaleString("en-US")}. How large will it be then?` : "Each of them, except the constant first one, was small when it began."}</p>
         </Said>
       </div>
     </>

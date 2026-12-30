@@ -36,7 +36,7 @@ export default function Copies() {
         </svg>
         <Said tall="14em">
           <p className="big">The first lamp gives {percent} per cent of the light.</p>
-          <p>The bar below shows the two shares, and its mark is at one half. The light of each lamp is the area under its curve.</p>
+          <p>The bar below shows the two shares, and its mark is at one half. The light of each lamp is the area under its whole curve. The picture cuts off the far ends, the numbers do not.</p>
           <p>
             In the picture each brightness is raised to the power {n}. In its middle the second lamp has now {high ** n < 0.0005 ? "less than 0.001" : dec(high ** n, 3)}, and the first still has 1.
           </p>

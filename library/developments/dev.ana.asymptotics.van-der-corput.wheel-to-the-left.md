@@ -111,7 +111,7 @@ This was your guess about the drive of a whole day. Compare:
 
 One degree per second in each second is $\mu = \frac\pi{180}$. So $\frac8{\sqrt\mu} \approx 60.6$ seconds of driving, that is $606$ metres. Nobody claims that you can really get so far. If the rate grows evenly from $0$, you get no further than $128$ metres.
 
-Before, with [a phase that we knew](/read/dev.ana.asymptotics.stationary-phase.thirteen-metres), the size $\frac1{\sqrt\lambda}$ came from a formula. Here the same power comes from a promise about $\varphi''$ alone. Such bounds are worth much where one phase has to be compared with many others, or where nobody can compute the stationary points.
+Before, with [a phase that we knew near one point](/read/dev.ana.asymptotics.stationary-phase.thirteen-metres), the size $\frac1{\sqrt\lambda}$ came from a formula. Here the same power comes from a promise about $\varphi''$ alone. Such bounds are worth much where one phase has to be compared with many others, or where nobody can compute the stationary points.
 
 ::drills bend
 

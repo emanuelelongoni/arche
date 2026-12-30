@@ -59,7 +59,7 @@ The first term is $0$ by the choice of $S$. The second is $0$ if $2a'S' + aS'' =
 
 Here is the power $-\frac14$. For the octave $q$ becomes four times as large, and the width is divided by $4^{1/4} = \sqrt2$.
 
-What remains, $a''\cos(\lambda S)$, does not contain $\lambda$ any more, while each of the terms that cancel has the size $\lambda^2$. That is promising. But a small error in the equation is not yet a small error in the solution.
+What remains, $a''\cos(\lambda S)$, does not contain $\lambda$ any more, while the terms that cancel have the sizes $\lambda^2$ and $\lambda$. That is promising. But a small error in the equation is not yet a small error in the solution.
 
 So let us do it exactly. We measure the time with the clock $s = S(t)$, which runs with the phase, and the deflection in the unit $p = q^{-1/4}$.
 
@@ -104,19 +104,19 @@ Physicists call the method WKB, after three of them who used it in 1926 for elec
 
 ## Where it matters that the hand is slow
 
-[How slow is slow?][^swings] Let the octave be reached during $N$ swings, by a smooth motion of the hand. One can compute the quotient of the energies, at the end and at the beginning, for all positions of the string at the start:
+[How slow is slow?][^swings] Let the frequency be $\lambda(1 + 3t^2 - 2t^3)$, so that the hand begins and ends softly, and let the string make $N$ swings on the way. One can compute the quotient of the energies, at the end and at the beginning, for all positions of the string at the start:
 
 | swings during the turning | energy at the end : energy at the beginning |
 |---|---|
 | $\frac12$ | between $1.54$ and $2.60$ |
 | $1$ | between $1.80$ and $2.22$ |
-| $2$ | between $1.95$ and $2.05$ |
+| $2$ | between $1.94$ and $2.06$ |
 | $5$ | between $1.99$ and $2.01$ |
 
 [^swings]: ![octave]
   Twelve swings of the string while its frequency is doubled. The thin curves are $\pm q^{-1/4}$.
 
-A string makes some hundred swings per second. So a hand is always slow.
+Another motion of the hand gives other numbers, but they close in on $2$ in the same way. A string makes some hundred swings per second. So a hand is always slow.
 
 :::pause jerk
 Now the frequency is doubled *at once*, so that $q$ jumps from $1$ to $4$. Position and speed cannot jump. What happens to the energy if this occurs just as the string passes through the middle? And if it occurs at the end of a swing, when the string stands still for a moment?

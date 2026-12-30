@@ -112,7 +112,7 @@ export const pieces = {
       says.textContent = X.reportWords(w, said);
     };
     const say = (yes) => () => said.length < 7 && ((said = [...said, yes]), draw());
-    box.append(side(buttons([["Up", say(true)], ["Down", say(false)], ["One step back", () => ((said = said.slice(0, -1)), draw())], ["Another walk", () => ((which = (which + 1) % X.walks.length), (said = []), draw())]]), says));
+    box.append(side(buttons([["Yes, up", say(true)], ["No, down", say(false)], ["One step back", () => ((said = said.slice(0, -1)), draw())], ["Another walk", () => ((which = (which + 1) % X.walks.length), (said = []), draw())]]), says));
     draw();
   },
 
@@ -204,6 +204,29 @@ export const pieces = {
       says.textContent = X.clockWords(rate, T, allowed);
     };
     box.append(side(says, slider("How long you look", 0, 5.56, 0.02, 2, (v) => ((T = 10 ** v), draw())), slider("The gap you allow", 0.01, 1, 0.01, allowed, (v) => ((allowed = v), draw())), slider("Error of the clock", -6, 2, 0.05, 1, (v) => ((rate = 10 ** v), draw()))));
+    draw();
+  },
+
+  screw(box) {
+    const svg = picture(box, "0 0 640 270", "The gap at each time from 0 to 10"), says = line(), at = ([t, g]) => [44 + 57 * t, 226 - 100 * g];
+    let name = "clock", v = 0, time = 4;
+    [0, 1, 2].forEach((g) => (S("path", { d: join([at([0, g]), at([10, g])]), class: g ? "report__grid" : "report__axis" }, svg), text(svg, [24, 232 - 100 * g], "report__name", String(g))));
+    [0, 5, 10].forEach((t) => text(svg, [44 + 57 * t, 256], "report__name", String(t)));
+    const curve = S("path", { class: "report__mine" }, svg), mark = S("path", { class: "screw__mark" }, svg), end = dot(svg, [0, 0], 8, "screw__dot");
+    const cards = el('<div class="judges__cards"></div>'), out = ["at your time", "greatest up to 10", "greatest for all time"].map((n) => {
+      const c = el(`<div class="judges__card"><small>${n}</small><b></b></div>`);
+      cards.append(c);
+      return c.querySelector("b");
+    });
+    const draw = () => {
+      const f = X.families[name], z = X.screwAt(v), times = name === "clock" ? X.range(201).map((k) => k / 20) : [0, z, 2 * z, 10], g = f.gap(z, time);
+      curve.setAttribute("d", join(times.map((t) => at([t, f.gap(z, t)]))));
+      mark.setAttribute("d", join([at([time, 0]), at([time, 2])]));
+      move(end, at([time, g]));
+      [g, f.upTo(z, 10), f.ever()].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
+      says.textContent = `The screw stands at z = ${+z.toPrecision(2)}. Your time is ${time.toFixed(1)}.`;
+    };
+    box.append(side(cards, says, slider("Screw, towards 0", 0, 3, 0.05, v, (x) => ((v = x), draw())), slider("Your time", 0, 10, 0.1, time, (x) => ((time = x), draw())), choice(Object.entries(X.families).map(([k, f]) => [k, f.name]), name, (n) => ((name = n), draw()))));
     draw();
   },
 };

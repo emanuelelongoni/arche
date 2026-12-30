@@ -80,7 +80,22 @@ for (const c of Object.values(X.channels)) {
 // the forest: two sides of the triangle; widths
 const s = 2 / Math.sqrt(3), two = [[0, 0], [s / 2, 1], [s, 0]];
 close(X.narrowest(two).width, 1, 1e-6), close(X.lengthOf(two), 4 / Math.sqrt(3)), close(4 / Math.sqrt(3), 2.309, 1e-3);
-close(X.needed([[0.08, -0.02], [0.26, 0.44], [0.49, 0.81], [0.79, 0.4], [0.97, 0]]), 2.282, 0.01);
+// the width does not depend on how the walk is turned, and agrees with a fine search over directions
+for (let k = 0; k < 400; k++) {
+  const P = k % 2 ? [two[0], [s / 4, 0.5], two[1], [(3 * s) / 4, 0.5], two[2]] : range(5).map(() => [3 * rnd(), 2 * rnd()]), a = 7 * rnd(), Q = P.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+  close(X.needed(P), X.needed(Q), 1e-6 * X.needed(P));
+  if (k % 2) assert(X.forestWords(Q).endsWith("Can you make it shorter?"));
+  const w = X.narrowest(P).width, wide = range(3000).map((i) => P.map((p) => p[0] * Math.cos((i * Math.PI) / 3000) + p[1] * Math.sin((i * Math.PI) / 3000))).map((v) => Math.max(...v) - Math.min(...v));
+  assert(w <= Math.min(...wide) + 1e-12 && Math.min(...wide) <= w + 0.01);
+}
+// the best walk with five points, by a search that only goes down
+let P5 = [[0.08, -0.02], [0.26, 0.44], [0.49, 0.81], [0.79, 0.4], [0.97, 0]], v5 = X.needed(P5);
+for (let k = 0, h = 0.05; k < 60000; k++, h = Math.max(1e-6, h * 0.9998)) {
+  const Q = P5.map((p) => p.map((c) => c + h * (rnd() - 0.5))), n = X.needed(Q);
+  if (n < v5) [P5, v5] = [Q, n];
+}
+console.log("best walk with five points", v5.toFixed(4));
+assert(v5 > 2.27829 && v5 < 2.285 && X.forestWords(P5).includes("very close"));
 close(Math.sqrt(27 / 28), 0.982, 1e-3);
 assert(X.needed([[0.5, 0.75], [1.05, 1.15], [1.6, 0.8], [2.1, 1.2], [2.65, 0.85]]) > 3);
 
@@ -100,6 +115,26 @@ for (let k = 0; k < 300; k++) {
   let most = 0;
   for (let i = 0; i <= 4000; i++) most = Math.max(most, 2 * Math.abs(Math.sin(X.lagAngle(r, (T * i) / 4000) / 2)));
   close(X.clockGap(r, T), most, 2e-2 + (X.lagAngle(r, T) > 3000 ? 0.5 : 0));
+}
+
+// the words never contradict their numbers
+for (let a = 0; a <= 5.56; a += 0.02) for (let b = -6; b <= 2; b += 0.05) for (const allowed of [0.01, 0.1, 0.25, 1]) {
+  const said = X.clockWords(10 ** b, 10 ** a, allowed), g = said.match(/tips is ([\d.]+),/);
+  assert(!/(^|[^.\d])1 (days|years|seconds)/.test(said), said);
+  if (g && said.includes("You allow only")) assert(+g[1] > allowed, said);
+}
+assert(!X.leashWords([0.997, 1], 1.7).includes("Neither"));
+// the screw
+for (const [k, f] of Object.entries(X.families)) for (const z of [1, 0.3, 0.02, 0.001]) for (const T of [0.5, 10]) {
+  const place = k === "clock" ? (z, t) => [Math.cos((1 - z) * t), Math.sin((1 - z) * t)] : (z, t) => [z ? (t <= z ? t / z : Math.max(0, 2 - t / z)) : 0, 0];
+  const times = [...range(5001).map((i) => (i * T) / 5000), Math.min(z, T)], gaps = times.map((t) => Math.hypot(...place(z, t).map((v, i) => v - place(0, t)[i])));
+  gaps.forEach((g, i) => close(g, f.gap(z, times[i]), 1e-9));
+  close(Math.max(...gaps), f.upTo(z, T), 1e-3);
+}
+// roots; the peak of the best imitation
+for (let k = 0; k < 2000; k++) {
+  const s = rnd(), t = rnd(), c = rnd() / 50;
+  assert(Math.abs(Math.sqrt(s + c) - Math.sqrt(t + c)) <= Math.sqrt(Math.abs(s - t)) + 1e-12);
 }
 
 // hills and hollows: nowhere steeper than 1 for the greatest difference of the coordinates

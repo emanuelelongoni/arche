@@ -12,12 +12,16 @@
   claim: 'The least possible greatest distance over all chains of steps from $(1,1)$ to $(m,n)$, each raising one or both indices by $1$, satisfies the recursion of the text.'
   lean: { status: open, scope: To be written. }
 - id: number-of-reports
-  place: 'Law: As many answers as steps'
+  place: 'Law: One answer fewer than parts'
   claim: 'For $n \ge 1$ the least number of functions $r$ on $[0,1]$ such that each $f$ with $f(0) = 0$ and $|f(s) - f(t)| \le |s - t|$ has $|f - r| \le \frac1n$ for one of them is $2^{n-1}$.'
   lean: { status: open, scope: To be written. }
 - id: walkers-crowd
   place: 'Law: Walkers crowd together'
   claim: 'Let $K \subseteq \mathbb R^3$ be compact and $L \ge 0$. Each sequence of maps $[0,1] \to K$ with the Lipschitz constant $L$ has a subsequence that converges uniformly to such a map.'
+  lean: { status: open, scope: To be written. }
+- id: speed-not-needed
+  place: 'Try roots'
+  claim: 'The functions $t \mapsto \sqrt{t + \frac1k}$ on $[0,1]$ have no common Lipschitz constant, and $|\sqrt{t + \frac1k} - \sqrt{s + \frac1k}| \le \sqrt{|s - t|}$ for all $k$, $s$, $t$.'
   lean: { status: open, scope: To be written. }
 - id: tacking
   place: 'Try channel'
@@ -29,7 +33,7 @@
   lean: { status: open, scope: To be written. }
 - id: round-forest
   place: 'Try disc'
-  claim: 'For each curve that is shorter than $2$ there is a placement inside the open unit disc.'
+  claim: 'For each curve that is shorter than $2$ there is a placement inside the open unit disc, and for a segment of the length $2$ there is none.'
   lean: { status: open, scope: To be written. }
 - id: strip-width
   place: 'Try strip'
@@ -46,6 +50,14 @@
 - id: at-most-one-meaning
   place: 'Try one'
   claim: 'There is at most one topology on $C([0,\infty), \mathbb R^2)$ for which, for every space $Z$, the continuous maps from $Z$ are exactly the families $z \mapsto w_z$ with $(z,t) \mapsto w_z(t)$ continuous.'
+  lean: { status: open, scope: To be written. }
+- id: three-meanings
+  place: 'Try meanings'
+  claim: 'The map $(z,t) \mapsto \max(0, 1 - |t - z|/z)$, with the value $0$ for $z = 0$, is not continuous at $(0,0)$ on $[0,\infty)^2$, although for each fixed $t$ it tends to $0$ as $z$ tends to $0$.'
+  lean: { status: open, scope: To be written. }
+- id: times-with-holes
+  place: 'Try holes'
+  claim: 'On $C(\mathbb Q \cap [0,1], \mathbb R)$ there is no topology for which, for every space $Z$, the continuous maps from $Z$ are exactly the families $z \mapsto w_z$ with $(z,t) \mapsto w_z(t)$ continuous.'
   lean: { status: open, scope: To be written. }
 - id: many-variables
   place: 'Try bumps'

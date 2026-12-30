@@ -10,7 +10,7 @@ test("two polynomials break each other into equally many pieces", async ({ page 
   await choose("columns", 2);
   await expect(plate).toContainText("3 numbers, so 3 pieces on both sides.");
   await choose("columns", 0);
-  await expect(plate).toContainText("The common divisor 2 of the degrees would have allowed help.");
+  await expect(plate).toContainText("The common divisor 2 of the degrees does not exclude help, but there is none.");
 });
 
 test("exchanging two numbers leads to another island", async ({ page }) => {

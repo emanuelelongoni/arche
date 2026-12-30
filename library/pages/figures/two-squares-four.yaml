@@ -1,0 +1,48 @@
+# How four of the proofs of the theorem on two squares hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Four proofs that a prime with the remainder 1 modulo 4 is a sum of two squares. Three of them begin with a multiple of p of the form a² + 1. They get from this multiple to p by factoring, by
+  descent, or by a small pair. The fourth goes past this and shows that a number of solutions is odd.
+caption: 'Three proofs share a room: $p$ divides some $a^2+1$. They differ in how they come from this multiple to $p$. The fourth passes by outside and never learns what $a$ is.'
+height: {wide: 700, narrow: 800}
+ground: {wide: 556, narrow: 640}
+rooms:
+  goal:
+    text: '$p$ is a sum of<br>two squares'
+    wide: [50, 56, 36, 90]
+    narrow: [50, 54, 70, 90]
+    tone: goal
+  factors:
+    text: '**Factor**<br>$p$ falls apart<br>in $\mathbb Z[i]$'
+    wide: [14, 230, 24, 116]
+    narrow: [26, 196, 44, 112]
+  descent:
+    text: '**Descend**<br>halve the multiple<br>again and again'
+    wide: [39, 230, 24, 116]
+    narrow: [74, 196, 46, 112]
+  pair:
+    text: '**A small pair**<br>only one multiple<br>is left'
+    wide: [64, 230, 24, 116]
+    narrow: [26, 336, 46, 112]
+  odd:
+    text: '**Count**<br>the solutions<br>are odd in number'
+    wide: [88, 230, 22, 116]
+    narrow: [76, 336, 42, 112]
+  root:
+    text: '$p$ divides<br>some $a^2+1$'
+    wide: [39, 430, 32, 96]
+    narrow: [34, 510, 56, 92]
+  ground:
+    text: '$p$ has the remainder $1$<br>modulo $4$'
+    wide: [50, 626, 48, 90]
+    narrow: [50, 720, 80, 96]
+    tone: ground
+struts:
+  - [factors, goal, 12, -14]
+  - [descent, goal, 12, -5]
+  - [pair, goal, 12, 5]
+  - [odd, goal, 12, 14]
+  - [root, factors, 12, -12]
+  - [root, descent, 12, 0]
+  - [root, pair, 12, 12]
+  - [ground, root, 12, -8]
+  - [ground, odd, 12, 18]

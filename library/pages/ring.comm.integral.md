@@ -69,7 +69,7 @@ If the first coefficient is $1$, one can express $b^n$ by lower powers, and then
 Let $cb^n+a_1b^{n-1}+\cdots+a_n=0$ with $c,a_i\in A$. Find a multiple of $b$ that is integral over $A$.
 +++
 Multiply the equation by $c^{n-1}$. Then
-$$(cb)^n+a_1(cb)^{n-1}+a_2c\,(cb)^{n-2}+\cdots+a_nc^{n-1}=0 .$$
+$$\begin{aligned}(cb)^n&+a_1(cb)^{n-1}+a_2c\,(cb)^{n-2}\\&+\cdots+a_nc^{n-1}=0 .\end{aligned}$$
 So $cb$ is integral.
 :::
 

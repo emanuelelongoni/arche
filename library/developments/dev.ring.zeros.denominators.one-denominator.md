@@ -151,7 +151,7 @@ In a finite set a map that sends different points to different points hits every
 Let $K$ be an algebraically closed field, and let $f\colon K^n\to K^n$ be a map whose components are polynomials. If $f$ is injective, it is surjective.
 :::
 
-James Ax and Alexander Grothendieck found this in the 1960s. Everything that is needed for a proof is on this page.
+James Ax and Alexander Grothendieck found this in the 1960s. For a proof one needs only reasons and finite fields.
 
 :::write ax proof | Carry two reasons into a finite field
 Suppose that $f$ is injective and does not hit the point $c$.

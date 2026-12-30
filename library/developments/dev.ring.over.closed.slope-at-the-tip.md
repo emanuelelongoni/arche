@@ -50,7 +50,7 @@ Let $A$ have unique factorisation, and let the fraction $\frac pq$ in lowest ter
 Multiply by $q^n$. What does a prime factor of $q$ divide?
 +++
 From $\left(\frac pq\right)^n+a_1\left(\frac pq\right)^{n-1}+\dots+a_n=0$ follows
-$$p^n=-q\,(a_1p^{n-1}+a_2p^{n-2}q+\dots+a_nq^{n-1}) .$$
+$$p^n=-q\,(a_1p^{n-1}+\dots+a_nq^{n-1}) .$$
 A prime factor of $q$ would divide $p^n$, and so $p$. But $\frac pq$ is in lowest terms. So $q$ has no prime factor. It is a unit, and $\frac pq\in A$.
 :::
 

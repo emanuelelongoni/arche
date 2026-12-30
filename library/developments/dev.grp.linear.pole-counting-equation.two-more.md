@@ -164,11 +164,11 @@ There are two more pins than rotations exactly if there are three kinds of pins.
 ## What to take with you
 
 - Every rotation other than the identity has two poles. If one counts the pairs of a rotation and a pole in two ways, one gets an equation.
-- The equation is $\sum\bigl(1 - \frac1{n_i}\bigr) = 2 - \frac2N$. It leaves two or three kinds of poles, and only a short list of possible stabilisers.
+- The equation is $\sum\bigl(1 - \frac1{n_i}\bigr) = 2 - \frac2N$. It leaves two or three kinds of poles, and few combinations of stabilisers: two families and three single cases.
 - The count gives numbers. That the numbers decide the group is a second step, and here it was quoted.
 - The number $N$ alone does not tell the group.
 
-On squared paper that goes on for ever there are infinitely many centres, and still one can count [their kinds](/read/dev.grp.centres.count.three-kinds) with the same sum.
+On squared paper that goes on for ever there are infinitely many centres, and still one can count [their kinds](/read/dev.grp.centres.count.three-kinds) with a sum of the same form.
 
 ## Problems
 

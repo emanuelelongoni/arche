@@ -104,7 +104,7 @@ First the number of elements, then the centre, then the vector space.
 
 ## Finite fields
 
-Now a surprise. We have said nothing about multiplication so far. Take a finite field, or a finite ring with $1 \ne 0$ in which every element other than $0$ has an inverse from both sides. That the multiplication is commutative is not used in what follows.
+Now a surprise. So far we have asked about the symmetries of a group. Now the multiplication of a ring will give us symmetries of its group with addition. Take a finite field, or a finite ring with $1 \ne 0$ in which every element other than $0$ has an inverse from both sides. That the multiplication is commutative is not used in what follows.
 
 Take two elements $a, b$ other than $0$. Consider the map
 $$x \mapsto (ba^{-1})\,x .$$
@@ -123,7 +123,7 @@ Let $R$ be a finite ring with $1 \ne 0$ in which every element other than $0$ ha
 
 So there is no field with $6$, $10$ or $12$ elements. Two mathematicians who would search for one with a computer would search in vain, and one line of group theory saves them the work.
 
-The usual proof is different. It looks at the elements $0$, $1$, $1 + 1$, and so on. In a finite field they repeat after $p$ steps, and $p$ is a prime. For if $p = ab$ with smaller $a$ and $b$, then the sum of $a$ ones times the sum of $b$ ones would be $0$, and neither of them is $0$. So these elements form a small field with $p$ elements, and the whole field is a vector space over it. That proof uses the $1$ and the multiplication. Ours uses the multiplication only to see that all elements other than $0$ are alike.
+The usual proof is different. It looks at the elements $0$, $1$, $1 + 1$, and so on. In a finite field two of these sums are equal, and their difference is a sum of ones that is $0$. Let $p$ be the *smallest* positive number of ones with the sum $0$. As $1 \ne 0$, it is larger than $1$. And $p$ is a prime. For if $p = ab$ with smaller $a$ and $b$, then the sum of $a$ ones times the sum of $b$ ones would be $0$, but neither of them is $0$, because $p$ is the smallest. So these elements form a small field with $p$ elements, and the whole field is a vector space over it. That proof uses the $1$ and the multiplication. Ours uses the multiplication only to see that all elements other than $0$ are alike.
 
 ::drills numbers
 

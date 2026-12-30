@@ -307,7 +307,7 @@ The open rings give half circles which all begin in the same direction. So the c
 
 *Leave more and more regions open, and see what the chain does.*
 
-It is used for [X-rays](https://en.wikipedia.org/wiki/Zone_plate), which hardly any glass can bend. What we take away here is just what cancels.
+Such a picture of rings is used for [X-rays](https://en.wikipedia.org/wiki/Zone_plate), which hardly any glass can bend. What we take away here is just what cancels.
 
 In general a chain does not turn evenly. The angle is $\lambda\varphi(t)$ with a large number $\lambda$, and where the slope $\varphi'$ is not $0$, the arrows turn quickly and the chain winds itself up.
 
@@ -352,7 +352,7 @@ There you walk the chain on foot, turning faster and faster, and find the root a
 :::
 
 :::found
-If the parts turn, the longest arrow does not win, because its neighbours cancel it. What wins is where the turning begins or ends and, more strongly, where it stands still. One can also help it, by covering what cancels.
+If the parts turn, being long does not help an arrow if its neighbours cancel it. What wins is where the turning begins or ends and, more strongly, where it stands still. One can also help it, by covering what cancels.
 :::
 
 # The angle of the duck
@@ -397,7 +397,7 @@ Draw the line from the duck that touches a circle.
 +++ Ours
 The circle for the distance $D$ has the radius $\frac D4$, and its middle is $\frac34D$ away from the duck. A line from the duck that touches it makes an angle $\alpha$ with the way, and
 $$\sin\alpha = \frac{D/4}{3D/4} = \frac13 .$$
-Here $D$ has gone. All circles lie in the same wedge, with $\alpha = 19.47\dots$ degrees to each side. And since $D$ can have every size, each point inside the wedge lies on one of them. The speed $V$ has gone too, and so has the acceleration of fall. *On the moon it would be the same angle.*
+Here $D$ has gone. All circles lie in the same wedge, with $\alpha = 19.47\dots$ degrees to each side. Each half line from the duck inside the wedge meets such a circle, and $D$ can have every size. So each point inside the wedge lies on at least one of them. The speed $V$ has gone too, and so has the acceleration of fall. *On the moon it would be the same angle.*
 :::
 
 :::try two
@@ -574,14 +574,12 @@ Take the logarithm, and its first two derivatives.
 The logarithm is $(n - 1)\ln r - \frac{r^2}2$, with the derivative $\frac{n - 1}r - r$. It is $0$ for $r = \sqrt{n - 1}$. The second derivative is $-\frac{n - 1}{r^2} - 1$, and at the top this is $-2$, for each $n$. So near the top the weight looks like $e^{-(r - \sqrt{n - 1})^2}$. The top moves outwards, and its width stays the same.
 :::
 
-A top that moves away and keeps its width is also met [among dancing guests](R:dev.ana.asymptotics.involutions.who-is-watching).
-
-So the method was not wrong. It was the wrong top. The sum is height times width, and in $n$ dimensions the neighbourhood of the middle has the volume "width to the power $n$". As long as $n$ is fixed, this loses against a large number in the exponent. But if $n$ itself is the large number, the room grows as fast as the height falls, and the two have to be weighed together. That was so with the money, too: the richest row is the one with heads in every round. But it is only one.
+So the method was not wrong. It was the wrong top. The sum is height times width, and in $n$ dimensions the neighbourhood of the middle has the volume "width to the power $n$". As long as $n$ is fixed, this loses against a large number in the exponent. But if $n$ itself is the large number, the room grows as fast as the height falls, and the two have to be weighed together. (The same happens [among dancing guests](R:dev.ana.asymptotics.involutions.who-is-watching).) That was so with the money, too: the richest row is the one with heads in every round. But it is only one.
 
 :::try heads
 A bent coin shows heads with the chance $0.6$. It is thrown $100$ times. Which single row of heads and tails is the likeliest? Will it come?
 +++ Ours
-The likeliest single row is heads a hundred times, because each tails instead of heads makes a row less likely by the factor $\frac23$. But its chance is $0.6^{100}$, about $6.5 \cdot 10^{-23}$. Rows with about $60$ heads are each much rarer, by a factor of about $\bigl(\frac23\bigr)^{40}$, that is $10^{-7}$. But there are about $10^{28}$ rows with exactly $60$ heads. So nearly certainly one of the many will come, and not the likeliest.
+The likeliest single row is heads a hundred times, because each tails instead of heads makes a row less likely by the factor $\frac23$. But its chance is $0.6^{100}$, about $6.5 \cdot 10^{-23}$. Rows with about $60$ heads are each much rarer, by a factor of about $\bigl(\frac23\bigr)^{40}$, that is $10^{-7}$. But there are about $10^{28}$ rows with exactly $60$ heads. So nearly certainly a row with somewhere near $60$ heads will come, one of very many, and not the likeliest.
 :::
 
 The top can also be so flat that no power of the large number says how wide it is.

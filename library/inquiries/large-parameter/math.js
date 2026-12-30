@@ -40,8 +40,9 @@ const tail = (a, k) => a.slice(k).reduce((x, y) => x + y, 0);
 export function moneyWords(n, k) {
   const each = Math.exp(k * Math.log(1.5) + (n - k) * Math.log(0.6)), a = Math.min(1, tail(people(n), k)), b = Math.min(1, tail(money(n), k));
   if (!k) return `With no heads in ${n} rounds one has $${big(each)}$ coins. To the right of the border are all the people and all the money.`;
-  const share = (x) => (x < 1e-4 ? `the part $${big(x)}$` : percent(x));
-  return `With ${k} heads in ${n} rounds one has $${big(each)}$ coins. At least ${k} heads: these are ${share(a)} of the people, and ${share(b)} of the calculated average comes from them.`;
+  const share = (x) => (x < 1e-4 ? `only $${big(x)}$` : percent(x));
+  const heads = k === 1 ? "one head" : `${k} heads`;
+  return `With ${heads} in ${n} rounds one has $${big(each)}$ coins. At least ${heads}: these are ${share(a)} of the people, and ${share(b)} of the calculated average comes from them.`;
 }
 
 // spot: the angle is π times the number of half turns, s/(Lz)

@@ -111,7 +111,7 @@ export const pieces = {
 
   duck(box) {
     const svg = picture(box, "0 0 760 420", "The lake behind the duck, seen from above"), words = line(), D = [716, 210], U = 62;
-    let place = [330, 150], V = 0.5, rings = false;
+    let place = [330, 110], V = 0.5, rings = false;
     S("path", { d: `M${D}L0 ${(210 - 716 * Math.tan(X.EDGE)).toFixed(1)}V${(210 + 716 * Math.tan(X.EDGE)).toFixed(1)}Z`, class: "duck__wedge" }, svg);
     for (let n = 1; n < 14; n++) S("path", { d: path(X.crest(n).map(([a, b]) => [D[0] - U * a, D[1] - U * b])), class: "duck__crest" }, svg);
     const circles = S("g", {}, svg), back = S("g", {}, svg);

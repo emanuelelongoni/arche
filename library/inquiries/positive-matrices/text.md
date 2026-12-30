@@ -33,7 +33,7 @@ $a(1) = 2$ and $a(2) = 3$. An allowed row with $n$ signs ends with $0$, and befo
 
 One in sixty: is this much or little? With thirty signs it would be one in five hundred. Such a share says more about the length than about the rule. So let us ask in another way. How many signs that are really free would give the same number of rows? We have $2^{14} = 16\,384$, and this is a little less than $17\,711$. *Twenty signs under the rule carry about as much as fourteen free ones.*
 
-This is a unit that can be used. If there are $N$ possibilities, we say that they carry $\log_2 N$ *bits*, and one free sign carries one bit. For our rule each sign carries on average $\frac1n\log_2a(n)$ bits. The numbers of Fibonacci grow like the powers of $\varphi = \frac{1 + \sqrt5}2 \approx 1.618$, because $\varphi^2 = \varphi + 1$. So in long rows a sign carries $\log_2\varphi \approx 0.694$ bits. *Each further sign multiplies the number of rows neither by $2$ nor by $1$, but by $1.618$.*
+This is a unit that can be used. If there are $N$ possibilities, we say that they carry $\log_2 N$ *bits*, and one free sign carries one bit. For our rule each sign carries on average $\frac1n\log_2a(n)$ bits. The numbers of Fibonacci grow like the powers of $\varphi = \frac{1 + \sqrt5}2 \approx 1.618$, because $\varphi^2 = \varphi + 1$. So in long rows a sign carries $\log_2\varphi \approx 0.694$ bits. *In long rows each further sign multiplies the number of rows by about $1.618$, neither by $2$ nor by $1$.*
 
 :::try twins
 Another rule: *no three equal signs in a row.* So $001101$ is allowed and $0111$ is not. How much does a sign carry now?
@@ -320,7 +320,7 @@ $$\sum_jq_{ij}\ln\frac{p_{ij}}{q_{ij}} \le \sum_j(p_{ij} - q_{ij}) \le 0 .$$
 So the mean surprise of $q$ is at most $\log_2\rho$. If it is equal, then $q_{ij} = p_{ij}$ for all $i$ with $q_i > 0$ and all $j$. As $p_{ij} > 0$ along every arrow, from such an $i$ one gets with positive shares to every place that can be reached. These are all places.
 :::
 
-A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same, and the best chances are the same, too. *So among all writers with a finite memory there is only one freest.*
+A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same, and the best chances are the same, too. *So among all writers who look back at a fixed number of signs there is only one freest.*
 
 Already Shannon's paper of 1948 has these chances (its Theorem 8). Now take the $17\,711$ rows with twenty signs once more, and draw one of them, *each with the same chance*. Nobody writes it from the left to the right. It is there at once.
 
@@ -402,7 +402,7 @@ A prohibition is an infinite price. The same table, the same number and the same
 # Brackets
 @ What if the memory has no end?
 
-No price has made a jump and no rule has had two freest writers. All of this rested on finitely many places. Now take four signs: two kinds of brackets, ( and ), [ and ]. The rule is the one that every calculation obeys. *A closing bracket must fit the last bracket that is still open.* So ([]) is allowed, and (] and ([]] are not. Our rows are pieces from the middle of a long text. So at the beginning there may be closing brackets whose partner is not seen, and at the end some brackets may still be open: )](( is allowed.
+As long as the places were connected, no price made a jump and no rule had two freest writers. But there were always finitely many places. Now take four signs: two kinds of brackets, ( and ), [ and ]. The rule is the one that every calculation obeys. *A closing bracket must fit the last bracket that is still open.* So ([]) is allowed, and (] and ([]] are not. Our rows are pieces from the middle of a long text. So at the beginning there may be closing brackets whose partner is not seen, and at the end some brackets may still be open: )](( is allowed.
 
 :::try no_machine
 Why is a machine with finitely many places not enough for this rule?
@@ -453,7 +453,7 @@ Two thirds of the signs are opening brackets in the long run. So more and more b
 :::piece brackets
 :::
 
-Wolfgang Krieger showed in 1974 that there are exactly these two, if one counts only those that are not a mixture of others. (That he did is [reported here](https://arxiv.org/abs/2310.18855).) For a rule with finitely many connected places there is only one. We have proved this for writers with a finite memory, and [it is true for all](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), as William Parry showed in 1964. So the proof must break down here. It needs a number $v_i$ for the future of each place, and one kept vector for infinitely many places is not certain at all. Here there are two ways to be free: to begin much and to finish little, or the other way round.
+Wolfgang Krieger showed in 1974 that there are exactly these two, if one counts only those that are not a mixture of others. (That he did is [reported here](https://arxiv.org/abs/2310.18855).) For a rule with finitely many connected places there is only one. We have proved this for writers who look back at a fixed number of signs, and [it is true for all](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), as William Parry showed in 1964. So the proof must break down here. It needs a number $v_i$ for the future of each place, and one kept vector for infinitely many places is not certain at all. Here there are two ways to be free: to begin much and to finish little, or the other way round.
 
 :::found
 With an endless memory the number is still there, but it no longer has a single face.

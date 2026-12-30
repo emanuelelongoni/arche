@@ -51,7 +51,7 @@ Does the second polynomial $X^3+X^2+1$ have a root in this field? Try $a+1$.
 $(a+1)^2=a^2+1$, and $(a+1)^3=(a^3)^3=a^9=a^2$. So $(a+1)^3+(a+1)^2+1=a^2+a^2+1+1=0$. Yes, $a+1$ is a root.
 :::
 
-So the friend's field fits into yours, and both have $8$ elements. They are one field again. And these two are the only polynomials of degree $3$ with leading coefficient $1$ and without a root modulo $2$. So whoever invents a root in this way gets this field, and every field with $8$ elements arises in this way. For in such a field the sums of ones form a smaller field, over which it is a vector space. As $8$ is a power of $2$ only, this smaller field is $\{0,1\}$, and the dimension is $3$. An element outside $\{0,1\}$ has a degree that divides $3$ and is not $1$. So it is a root of one of these two polynomials. For $8$ elements the matter is settled.
+So the friend's field fits into yours, and both have $8$ elements. They are one field again. And these two are the only polynomials of degree $3$ with leading coefficient $1$ and without a root modulo $2$. For let $X^3+uX^2+vX+w$ be one. As $0$ is no root, $w=1$. As $1$ is no root, $1+u+v+1=1$, so exactly one of $u$ and $v$ is $1$. So whoever invents a root in this way gets this field, and every field with $8$ elements arises in this way. For in such a field the sums of ones form a smaller field, over which it is a vector space. As $8$ is a power of $2$ only, this smaller field is $\{0,1\}$, and the dimension is $3$. An element outside $\{0,1\}$ has a degree that divides $3$ and is not $1$. So it is a root of one of these two polynomials. For $8$ elements the matter is settled.
 
 But it was settled by trying. For $2^{100}$ elements one would need an irreducible polynomial of degree $100$ modulo $2$. Does one exist? If there are several, do they all give the same field? Trying does not get us far here.
 
@@ -103,7 +103,7 @@ $$R=\{x\in L: x^q=x\} .$$
 
 If a field with $q$ elements lies in $L$ at all, it is this set. So the question is: is $R$ a field?
 
-One should not expect it. A set of roots is hardly ever a field. Take $x^3=x$ modulo $5$. The solutions are $0,1,4$. Products of solutions are solutions, and so are inverses. But $1+1=2$, and $2^3=3\ne2$. The equation is about *multiplying*. Why should it know anything about *adding*?
+One should not expect it. A set of roots is hardly ever a field. Take $x^3=x$ modulo $5$. The solutions are $0,1,4$. Products of solutions are solutions, and so are the inverses of the solutions other than $0$. But $1+1=2$, and $2^3=3\ne2$. The equation is about *multiplying*. Why should it know anything about *adding*?
 
 ::live fld-finite/powers
 
@@ -173,7 +173,7 @@ By the way, the second description gives something back to the first. The group 
 ::drills calculate
 
 :::recall guess
-This was your guess about the two polynomials of degree $3$. Could you now answer the same question for two irreducible polynomials of degree $57$, without seeing them?
+This was your guess about the two polynomials of degree $3$. Take two irreducible polynomials of degree $57$ modulo $2$, and invent a root of each. Could you now say, without seeing them, whether the two fields are isomorphic?
 :::
 
 :::write whole-proof proof | The field from its equation, with nothing in front of you
@@ -196,10 +196,12 @@ Let $R=\{x\in L:x^q=x\}$. In $L$ we have $p\cdot1=0$, so $(x+y)^p=x^p+y^p$, and 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a field with $q$ elements every element satisfies $x^q=x$. So the field is the set of all roots of $X^q-X$.
-- This works backwards. For $q=p^n$ the $q$ roots are different and form a field. The reason is that the $p$th power of a sum is the sum of the $p$th powers.
-- So for each power of a prime there is one field, and for other numbers there is none. "One" means: any two are isomorphic, and usually in more than one way.
+- This works backwards. Let $p$ be a prime, $q=p^n$ with $n\ge1$, and take a field of characteristic $p$ in which $X^q-X$ splits. The derivative is $-1$, so the $q$ roots are different. The $q$th power respects sums and products, so the roots form a field.
+- So for each power $p^n$ of a prime with $n\ge1$ there is one field, and for other finite numbers there is none. "One" means: any two are isomorphic. For $n=1$ in exactly one way, and [for $n>1$ in several][^several].
 - If a construction depends on a choice, look for a description in which there is nothing to choose.
 :::
+
+[^several]: An isomorphism sends $1$ to $1$. For $n=1$ this decides everything, as all elements are sums of ones. In general $x\mapsto x^p$ respects sums and products and is injective, so it is an isomorphism of a finite field with itself. It fixes at most $p$ elements, the roots of $X^p-X$. So for $n>1$ it is not the identity, and after any isomorphism one can apply it to get another.
 
 ## Problems
 
@@ -216,7 +218,7 @@ Let $F$ be a field with $q$ elements.
 +++ hint
 For the first two parts compare coefficients in $X^q-X=\prod(X-c)$.
 +++ hint
-For (c), choose $c\ne0$ with $c^k\ne1$, and multiply all elements by $c$.
+For (c), if $q-1$ divides $k$, calculate each term. Otherwise choose a generator $c$ of the group of nonzero elements, and multiply all elements by $c$.
 +++
 (a) Divide $X^q-X=\prod_{c}(X-c)$ by the factor $X$ that belongs to $c=0$. This gives $X^{q-1}-1=\prod_{c\ne0}(X-c)$. Put $X=0$. Then $-1=(-1)^{q-1}P$, where $P$ is the product of all $c\ne0$. If $q$ is odd, $(-1)^{q-1}=1$ and $P=-1$. If $q$ is even, then $-1=1$ in $F$, and again $P=1=-1$. For $F=\mathbb{F}_p$ this says $(p-1)!\equiv-1$ modulo $p$.
 

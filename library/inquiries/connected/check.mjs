@@ -60,13 +60,16 @@ const sticks = (f) => {
 };
 assert.deepEqual(X.frames.map(X.pieces), [2, 1, 2, 1]);
 X.frames.forEach(sticks);
+let tested = 0;
 for (let k = 0; k < 300; k++) {
   const f = Array.from({ length: 4 }, () => 1 + 5 * rnd()), s = f.reduce((x, y) => x + y), flat = [0, 1, 2, 3, 4, 5, 6, 7].some((m) => Math.abs(f.reduce((x, y, i) => x + (m & (1 << i) ? -y : y), 0)) < 0.3);
   if (Math.max(...f) < s / 2 && !flat) {
     const [low, high] = X.doors(f);
     assert.equal(low === high ? 2 : 1, X.pieces(f), String(f));
+    tested++;
   }
 }
+assert.equal(tested, 222);
 
 // roots: pull at random, the partners stay mirror images, the number of real ones is even; and the way to two real ones
 {
@@ -140,6 +143,14 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
     assert.equal(inside, A || B, `${s} ${t} ${u}`);
   }
   assert(same > 1000);
+  // the table is that of the points in the drawing, also where a total weight is negative; and where a total is 0 a point is lost
+  const flat = (p) => p.map((w) => [(0.3 * w[0] * X.unit[0] + 2 * w[1] * X.unit[1] + w[2]) / X.total(w), (w[0] * X.unit[0] + 0.5 * w[1] * X.unit[1] + 3 * w[2]) / X.total(w)]);
+  const side = Math.sign(X.area(...flat(X.thirteen(...X.one)).slice(0, 3)));
+  const drawn = (p) => ((q) => X.all.map((t) => ((a) => (Math.abs(a) < 1e-7 ? 0 : side * Math.sign(a)))(X.area(...t.map((i) => q[i])))))(flat(p));
+  for (const v of [X.one, X.two, [0.1, 0.1, 0.6]]) assert.deepEqual(X.table(X.thirteen(...v)).map((x) => x + 0), drawn(X.thirteen(...v)).map((x) => x + 0));
+  assert.equal(X.changed(X.thirteen(0.1, 0.1, 0.6)).length, 76);
+  assert.deepEqual(X.lost(X.thirteen(0.035, 0.063, 0.376)), [10]);
+  assert.deepEqual([...X.lost(X.thirteen(...X.one)), ...X.lost(X.thirteen(...X.two))], []);
 }
 
 // painting: only the square without a line and the two discs can be painted without a seam

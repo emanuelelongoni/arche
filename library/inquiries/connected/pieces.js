@@ -150,7 +150,7 @@ export const pieces = {
       });
       grips.forEach((g) => g.draw());
       frame.classList.toggle("there", near);
-      says.textContent = near ? "The frame lies on its mirror image." : been ? "You have been at the mirror image. Take other sticks." : "Pull C and D. If one of them is stuck, pull the other.";
+      says.textContent = near ? "The frame lies almost exactly on its mirror image." : been ? "You have been at the mirror image. Take other sticks." : "Pull C and D. If one of them is stuck, pull the other.";
     };
     const take = (k) => {
       f = X.frames[k];
@@ -214,7 +214,7 @@ export const pieces = {
       mark.setAttribute("cx", f1(across(here[0])));
       mark.setAttribute("cy", y(r));
       const e = (hi - lo) * 0.02, door = here[0] < lo + e ? 0 : here[0] > hi - e ? 1 : -1;
-      says.textContent = X.doorWords(here, door < 0 ? "" : ["B", "D"][X.doors(f)[door]]);
+      says.textContent = X.doorWords(here, door < 0 ? "" : ["B", "D"][X.doors(f)[door]], Math.min(here[0] - lo, hi - here[0]) < 1e-6);
     };
     const bar = slider("Along the circuit", 0, 1, 0.002, 0, (v) => ((i = Math.min(ring.length - 1, Math.round(v * ring.length))), draw()));
     const start = () => ((ring = X.circuit(f, half ? [-1, -1] : [1, 1])), (i = Math.round(ring.length * 0.1)), (bar.querySelector("input").value = 0.1), sheet(), draw());
@@ -330,7 +330,7 @@ export const pieces = {
 
   thirteen(box) {
     const svg = picture(box, "-20 -25 660 560", "Thirteen numbered points and the lines on which three or more of them lie"), says = line();
-    const corners = [[20, 510], [620, 510], [278, 15]], unit = [0.96, 1.27, 1]; // chosen so that no two of the points come close
+    const corners = [[20, 510], [620, 510], [278, 15]], unit = X.unit; // chosen so that in the two given pictures no two of the points come close
     let v = [...X.one];
     const place = (w) => {
       const g = w.map((x, i) => x * unit[i]), t = g[0] + g[1] + g[2];
@@ -345,15 +345,18 @@ export const pieces = {
     });
     const bars = ["s", "t", "u"].map((n, k) => slider(`$${n}$`, 0.02, k === 2 ? 0.6 : 0.98, 0.001, v[k], (x) => ((v[k] = x), draw())));
     const draw = () => {
-      const p = X.thirteen(...v), q = p.map(place), list = X.changed(p);
+      const p = X.thirteen(...v), q = p.map(place), gone = X.lost(p), list = gone.length ? [] : X.changed(p);
+      dots.forEach((g, i) => (g.style.display = gone.includes(i) ? "none" : ""));
       for (const [t, l] of lines) {
+        l.style.display = t.some((i) => gone.includes(i)) ? "none" : "";
+        if (l.style.display) continue;
         const ends = t.map((i) => q[i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
         for (const [k, x] of Object.entries({ x1: ends[0][0], y1: ends[0][1], x2: ends[2][0], y2: ends[2][1] })) l.setAttribute(k, f1(x));
       }
       three.setAttribute("d", list.length ? `M${list[0].map((i) => q[i].map(f1).join(" ")).join("L")}Z` : "");
-      dots.forEach((g, i) => g.setAttribute("transform", `translate(${q[i].map(f1).join(" ")})`));
+      dots.forEach((g, i) => gone.includes(i) || g.setAttribute("transform", `translate(${q[i].map(f1).join(" ")})`));
       bars.forEach((b, k) => ((b.querySelector("input").value = v[k]), (b.querySelector("output").textContent = v[k].toFixed(3))));
-      says.textContent = X.tableWords(list) + (list.length ? ` ${list.length === 1 ? "It" : "One of them"} belongs to the points ${list[0].map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1")}.` : "");
+      says.textContent = gone.length ? `The point ${gone[0] + 1} has run away to infinity. So this is no picture of thirteen points.` : X.tableWords(list) + (list.length ? ` ${list.length === 1 ? "It" : "One of them"} belongs to the points ${list[0].map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1")}.` : "");
     };
     bars.forEach((b) => b.append(el("<output></output>")));
     box.append(side(...bars, says, buttons([["First picture", () => ((v = [...X.one]), draw())], ["Second picture", () => ((v = [...X.two]), draw())]])));

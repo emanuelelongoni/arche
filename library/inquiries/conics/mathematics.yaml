@@ -1,7 +1,7 @@
 # What the text states in its own words, and what no atom was found to hold in this form.
 - id: ladder-dot
   place: 'Try mark and try longer'
-  claim: 'Let a segment of length $p + q$ have its ends on two perpendicular lines, and let a point of its line have the distance $p$ from the end on the second line and $q$ from the end on the first one (inside or outside of the segment), $p, q \ne 0$. If the segment takes all positions, the point runs exactly over the ellipse $\frac{x^2}{p^2} + \frac{y^2}{q^2} = 1$. (For a point outside the length of the segment is $|p - q|$.)'
+  claim: 'Let a segment have its ends on two perpendicular lines, and let a point of its line have the distance $p$ from the end on the second line and $q$ from the end on the first one (inside or outside of the segment), $p, q \ne 0$. If the segment takes all positions, the point runs exactly over the ellipse $\frac{x^2}{p^2} + \frac{y^2}{q^2} = 1$. (The segment has the length $p + q$, or $|p - q|$ if the point lies outside.)'
   lean:
     status: open
     scope: To be written.
@@ -19,7 +19,7 @@
     scope: To be written.
 - id: nails-by-squares
   place: 'Try nails and try everypoint'
-  claim: 'Let $\alpha > \beta > 0$. For $|v| = 1$ and $p = \alpha v^2 + \beta v^{-2}$ we have $p \mp 2\sqrt{\alpha\beta} = (\sqrt\alpha\,v \mp \sqrt\beta\,v^{-1})^2$, and the distances of $p$ from $\pm2\sqrt{\alpha\beta}$ have the sum $2(\alpha + \beta)$. Every point with this sum is such a point $p$.'
+  claim: 'Let $\alpha > \beta > 0$. For $|v| = 1$ and $p = \alpha v^2 + \beta v^{-2}$ we have $p \mp 2\sqrt{\alpha\beta} = (\sqrt\alpha\,v \mp \sqrt\beta\,v^{-1})^2$, and the distances of $p$ from $\pm2\sqrt{\alpha\beta}$ have the sum $2(\alpha + \beta)$. Every point with this sum is such a point $p$. (For $\beta = 0$ both points are $0$, and the curve is a circle.)'
   lean:
     status: open
     scope: To be written.
@@ -122,6 +122,24 @@
 - id: fifth-power
   place: 'Try fifth'
   claim: 'Let a point move, without reaching $0$, on a circle through $0$ under a pull towards $0$, with $L \ne 0$. Then the pull is $\frac c{r^5}$ with a constant $c > 0$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: push-squares
+  place: 'Try push and try border'
+  claim: 'Let $z = Ae^{\kappa t} + Be^{-\kappa t}$ with $\kappa > 0$, and suppose that $A, B$ do not lie on one line through $0$. Then $w = z^2$ satisfies $|w - 4AB| - |w| = -4\langle A, B\rangle$. For $\kappa = 1$ and the clock $\frac{ds}{dt} = |z|^2$ it satisfies $\frac{d^2w}{ds^2} = -\mu\frac w{|w|^3}$ with the constant $\mu = 2(|\dot z|^2 - |z|^2)$, which can have either sign or be $0$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: middles-of-chords
+  place: 'Try centre'
+  claim: 'In an ellipse the middles of all chords of one direction lie on a line through the centre, and different directions give different lines.'
+  lean:
+    status: open
+    scope: To be written.
+- id: starting-point
+  place: 'Try fastslow'
+  claim: 'With $w'' = \frac\mu L n + C$ as in the atom geo.mechanics.velocity-circle, $2E = |C|^2 - \frac{\mu^2}{L^2}$.'
   lean:
     status: open
     scope: To be written.

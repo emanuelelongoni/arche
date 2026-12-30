@@ -112,3 +112,18 @@ for (let i = 0; i < 100; i++) { // the circle through the centre of the pull
   const acc = X.by((o.uu * o.uu) / (2 * h), X.sub(at(T + h).d, at(T - h).d)), want = X.by(-2 * X.dot(v, v) / X.len(o.w) ** 6, o.w);
   acc.forEach((x, j) => near(x, want[j], 1e-4 * (1 + X.len(want))));
 }
+// the push: the sentence of the piece agrees with the sign of the strength, and the squares of a push
+for (let i = 0; i < 300; i++) {
+  const A = [1.9, 0], B = [rnd(-2, 2), rnd(-2.6, 2.6)], m = X.dot(B, B) - X.dot(A, A), says = X.squareWords(-1, A, B);
+  if (Math.abs(X.area(A, B)) < 0.05) { assert(says.includes("line through the Sun")); continue; }
+  assert(says.includes(m > 0.06 ? "is pulled" : m < -0.06 ? "bends the other way" : "straight line"));
+  const z = X.place(-1, A, B, 0.7), v = X.speed(-1, A, B, 0.7);
+  near(X.dot(v, v) - X.dot(z, z), m, 1e-6);
+}
+for (let i = 0; i < 200; i++) { // the board and its conic, in both directions; the focus of a throw; the starting point of the velocities
+  const e = rnd(0, 2), q = rnd(0.5, 3), t = rnd(0, 7), r = X.lidR(q, e, t);
+  if (Math.abs(e - 1) > 0.05 && r < 50) { const a = q / Math.abs(1 - e * e), f = e < 1 ? 2 * a * e : -2 * a * e, d = X.len(X.sub(X.by(r, X.dir(t)), [f, 0])); near(d, e < 1 ? 2 * a - r : 2 * a + r, 1e-6); }
+  const A = pt(), B = pt(), mu = 2, L = X.area(A, B), r0 = X.len(A), n = X.by(1 / r0, [-A[1], A[0]]), C = X.sub(B, X.by(mu / L, n));
+  if (Math.abs(L) > 0.1) near(X.dot(B, B) - (2 * mu) / r0, X.dot(C, C) - (mu / L) ** 2, 1e-6);
+}
+near(4.5 ** 2 - 1.5 ** 2, 18);

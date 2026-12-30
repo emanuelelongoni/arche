@@ -129,7 +129,7 @@ export const pieces = {
     const at = plane(88), near = plane(46, -40), wide = plane(30, -40);
     let k = 1, B = [0.4, 1.1], u = 0;
     const A = [1.9, 0], gl = S("g", {}, left), gr = S("g", {}, right);
-    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(1.6, X.sub(at.back(p), A))), show()) });
+    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), show()) });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
@@ -151,13 +151,13 @@ export const pieces = {
       kick.draw();
       say(says, X.squareWords(k, A, B));
     };
-    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, (v) => ((k = v), show())), slider("Let both points run", 0, 1, 0.005, 0, (v) => ((u = v), show())), says));
+    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, (v) => ((k = v), (B = v < 0 ? [0.6, 2.2] : [0.4, 1.1]), show())), slider("Let both points run", 0, 1, 0.005, 0, (v) => ((u = v), show())), says));
     show();
   },
 
   throw(box) {
     const svg = picture(box, "-370 -330 740 660", "Curves of throws from one point"), says = line();
-    let sun = false, deg = 70, all = [70];
+    let sun = false, foci = false, deg = 70, all = [70];
     const g = S("g", {}, svg);
     const show = () => {
       g.replaceChildren();
@@ -168,17 +168,17 @@ export const pieces = {
         if (sun) draw(g, X.orbit(X.sunFocus(a), X.SUN.a).map(at), now ? "trace" : "old");
         else if (d === 90) seg(g, at([0, 0]), at([0, 1]), now ? "trace" : "old");
         else draw(g, X.range(81).map((i) => ((i / 80) * 2.3) * Math.sign(Math.cos(a))).map((x) => [x, X.flat(a, x)]).filter(([, y]) => y > -1.25).map(at), now ? "trace" : "old");
-        dot(g, at(sun ? X.sunFocus(a) : X.flatFocus(a)), now ? 9 : 6, now ? "ring ring--now" : "ring");
+        if (foci) dot(g, at(sun ? X.sunFocus(a) : X.flatFocus(a)), now ? 9 : 6, now ? "ring ring--now" : "ring");
       }
       if (sun) dot(g, at([0, 0]), 15, "sun");
       dot(g, at(here), 11, "ball");
       arrow(g, at(here), X.add(at(here), X.by(80, [Math.cos(deg * RAD), -Math.sin(deg * RAD)])), "shaft--you");
-      say(says, X.throwWords(all.length, sun));
+      say(says, X.throwWords(all.length, sun, foci));
     };
     const place = el("<div></div>");
     const make = () => place.replaceChildren(slider("Direction of the throw", sun ? 10 : 6, sun ? 170 : 174, 4, deg, (v) => ((deg = v), all.includes(v) || all.push(v), show())));
     const begin = () => ((deg = 70), (all = [70]), make(), show());
-    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in all directions", () => ((all = X.range(sun ? 41 : 43).map((i) => (sun ? 10 : 6) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Begin again", begin]]), says));
+    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in all directions", () => ((all = X.range(sun ? 41 : 43).map((i) => (sun ? 10 : 6) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Show the foci", () => ((foci = !foci), show())], ["Begin again", begin]]), says));
     make();
     show();
   },

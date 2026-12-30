@@ -47,10 +47,8 @@ export const halves = (A, B) => {
 };
 export const springWords = (A, B, t) => {
   const z = place(1, A, B, t), v = speed(1, A, B, t), [a, b] = halves(A, B);
-  return `$|z|^2 = ${say(dot(z, z), 2)}$ and $|z'|^2 = ${say(dot(v, v), 2)}$, together $${say(dot(z, z) + dot(v, v), 2)}$. ${b < 0.03 ? "The ball swings on a segment." : `The curve is $${say(2 * a, 2)}$ long and $${say(2 * b, 2)}$ wide. Each of the twelve wedges has the area $${say(Math.abs(wedge(A, B)), 2)}$.`}`;
+  return `$|z|^2 = ${say(dot(z, z), 2)}$ and $|z'|^2 = ${say(dot(v, v), 2)}$. ${b < 0.03 ? "The ball swings on a segment." : `The curve is $${say(2 * a, 2)}$ long and $${say(2 * b, 2)}$ wide.`}`;
 };
-/** The area over which the thread sweeps in a twelfth of the time. */
-export const wedge = (A, B) => (area(A, B) * TAU) / 24;
 
 /* The square of it, with the clock ds = |z|² dt. */
 export const square = (z) => mul(z, z);
@@ -71,12 +69,14 @@ export const ticks = (k, A, B, from, to, m) => {
 };
 export const squareWords = (k, A, B) => {
   const flat = Math.abs(area(A, B)) < 0.05;
-  if (flat) return "The point runs straight through the centre. Its square falls into the Sun.";
+  if (flat) return "The point runs on a line through the centre, and its square on a line through the Sun.";
   if (k > 0) {
     const [a, b] = halves(A, B);
     return `Left the ellipse has the half axes $${say(a, 2)}$ and $${say(b, 2)}$, and the pull comes from its centre. Right they are $${say((a * a + b * b) / 2, 2)}$ and $${say(a * b, 2)}$, and the Sun is $${say((a * a - b * b) / 2, 2)}$ away from the centre.`;
   }
-  return k ? "Left the point is pushed away from the centre. Right it bends around the Sun and is pulled." : "Left nothing pulls, and the point goes on evenly on a line. Right it bends around the Sun and is pulled.";
+  if (!k) return "Left nothing pulls, and the point goes on evenly on a line. Right it bends around the Sun and is pulled.";
+  const m = dot(B, B) - dot(A, A);
+  return `Left the point is pushed away from the centre. ${m > 0.06 ? "Right it bends around the Sun and is pulled." : m < -0.06 ? "Right it is pushed away by the Sun and bends the other way. No planet does this." : "Right it runs nearly on a straight line. The Sun has nearly no strength."}`;
 };
 
 /* The fountain. On Earth H = 1. Around the Sun at 0 the thrower is at (2, 0), and all orbits have a = 2, μ = 1. */
@@ -90,7 +90,7 @@ export const orbit = (f, a, n = 180) => range(n + 1).map((i) => {
   const u = dir((TAU * i) / n), q = (4 * a * a - dot(f, f)) / (4 * a);
   return by(q / (1 - dot(f, u) / (2 * a)), u);
 });
-export const throwWords = (n, sun) => (n < 2 ? "One throw. The small ring is a focus of its curve." : `${n} throws${sun ? " around the Sun" : ""}, all with the same speed. Each small ring is a focus.`);
+export const throwWords = (n, sun, foci) => `${n < 2 ? "One throw" : `${n} throws`}${sun ? " around the Sun" : ""}${n < 2 ? "" : ", all with the same speed"}.${foci ? (n < 2 ? " The small ring is a focus of its curve." : " Each small ring is a focus.") : ""}`;
 
 /* The disc of paper: the Sun in the centre, the edge at 2a = 10, the mark at (8, 0). */
 export const DISC = { a: 5, c: 4, b: 3 };
@@ -109,7 +109,7 @@ export const foldWords = (f, n) => `${n === 1 ? "One fold" : `${n} folds`}. The 
 export const lidR = (q, e, t) => { const d = 1 - e * Math.cos(t); return d > 1e-6 ? q / d : Infinity; };
 export const lidWords = (q, e) => {
   const near = q / (1 + e);
-  if (e < 1e-6) return `The board is level, $${say(q, 2)}$ above the Sun. The shadow is a circle.`;
+  if (e < 1e-6) return `The board is level, $${say(q, 2)}$ above the Sun.`;
   return `The board rises by $${say(e, 2)}$ for each unit. ${e < 1 ? `Its cut is closed. The shadow comes as near as $${say(near, 2)}$ to the Sun and goes as far as $${say(q / (1 - e), 2)}$.` : `The cut runs away and does not close. The shadow comes as near as $${say(near, 2)}$ to the Sun.`}`;
 };
 

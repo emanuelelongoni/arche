@@ -254,4 +254,18 @@ The claim temporarily stores the public report and delivery details before publi
 A claim with `state=done` and `turn=handoff pending` still reserves the work. Neither side should answer it.
 Recovery checks all pages for the same claim comment ID, phase and step. It reuses matching posts, and can recreate missing ones, so investigate intentional deletions before recovery.
 The discussion precedes its review records on #1242. The final turn changes after delivery.
+
+Claude Code's access to GitHub puts its attribution at the very end of a comment, behind the hidden records, and moves it
+there if the text holds it already. The tool therefore takes one attribution off the end of a report before it stores the
+report, and refuses a report that holds it anywhere else. A retry recognises a post with that exact attribution at its end.
+An answer stored before this rule, whose attribution stands behind the claim record, can be recovered: the tool puts the
+exact suffix back and goes on only if the stored digest then agrees. Every other difference stops it.
+
+The board cannot prevent everything. All sessions write through shared GitHub accounts, and GitHub edits a comment without
+asking whether it changed. Between the tool's last look and its write another session can still
+- edit the claim, which one of the two edits then overwrites;
+- post the same step, so that two copies stand there. A later retry uses the earliest if they are equal and stops if they differ.
+
+If an answer is stored over one that was already delivered, the piece stays pending and `recover` stops with the address of
+the delivered one. Nothing here is delivered exactly once by guarantee: a repeated attempt finds what is there and adds what is missing.
 Older handoffs without a pending record require manual reconciliation.

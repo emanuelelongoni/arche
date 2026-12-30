@@ -47,7 +47,7 @@ No. Conjugation by [the turn by $45°$](/read/dev.grp.self.translations.move-fro
 So there are two ways of answering such a question. If something *can* be described by products alone, one gives the description. If it cannot, one gives a symmetry that moves it. [This idea is much more general](/read/dev.logic.sentences.symmetry.which-hand). Here we apply it to subgroups.
 
 :::atom grp.homs.characteristic-subgroup | Kept by every symmetry
-A subgroup $H$ of $G$ is called *characteristic* if $f(H) \subseteq H$ for every symmetry $f$ of $G$.
+A subgroup $H$ of $G$ is called *characteristic* if $f(H) \subseteq H$ for every symmetry $f$ of $G$, that is, for every automorphism.
 :::
 
 :::atom grp.homs.characteristic-equivalent-forms | It says a little more

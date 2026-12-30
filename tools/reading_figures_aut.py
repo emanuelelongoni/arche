@@ -32,6 +32,26 @@ if reading("dev.grp.zoo.q8-automorphisms.names-on-a-cube"):
         f.arrow(x + 15 * math.cos(math.radians(412)), y - 15 * math.sin(math.radians(412)), x + 15 * math.cos(math.radians(440)), y - 15 * math.sin(math.radians(440)), 0, cut=(0, 0))
 
 if reading("dev.grp.self.translations.move-from-outside"):
+    with Fig("glass", 96) as f:
+        import math
+        # the angle of each corner, seen from the middle, after no, one, two and three moves; the line is the diagonal at 45 degrees
+        for i in range(4):
+            cx, cy, R = 34 + 64 * i, 48, 30
+            at = [45 + 90 * k for k in range(4)]
+            if i >= 1:
+                at = [a - 45 for a in at]
+            if i >= 2:
+                at = [90 - a for a in at]
+            if i >= 3:
+                at = [a + 45 for a in at]
+            spot = lambda a, r=R: (cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a)))
+            old = [spot(45 + 90 * k) for k in range(4)]
+            for k in range(4):
+                f.line(*old[k], *old[(k + 1) % 4], "h")
+            f.line(*spot(45, 40), *spot(225, 40), "x")
+            for k in range(4):
+                f.line(*spot(at[k]), *spot(at[(k + 1) % 4]), "l")
+            f.dot(*spot(at[1]), "a")
     with Fig("star", 124) as f:
         for cx, a in ((66, 1), (190, 2)):
             pts = [place(a * i % 5, 5, cx, 64, 42) for i in range(5)]

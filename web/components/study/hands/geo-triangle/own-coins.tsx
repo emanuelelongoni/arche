@@ -32,7 +32,9 @@ export default function OwnCoins() {
         ? "Two of the coins only touch at the marked point, and one of the new points has fallen on it. The fourth coin still fits."
         : "The three coins pass through the marked point. The fourth one fits on the three new points."
       : show === 1
-        ? "The lines from the new points through the marked point are perpendicular to the opposite sides."
+        ? touch
+          ? "One corner of the triangle is the marked point. Its altitude is the perpendicular from there to the opposite side, and the two other altitudes meet it in the marked point."
+          : "The lines from the new points through the marked point are perpendicular to the opposite sides."
         : straight
           ? "There is a right angle, and several of the nine points have become equal."
           : "The middles of the sides, the feet of the altitudes and the middles between the corners and the marked point lie on one circle with half the radius of the coin.";

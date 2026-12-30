@@ -4,8 +4,8 @@ piles:
   title: Sums of differences
   show: 2
   place: after the question why weights are needed
-  note: '*What can the far terms still add?* After the first $N$ places all others together are worth at most $2^{-N}$. So
-    near means that the first functions agree, up to a little.'
+  note: '*What can the far terms still add?* With the weights $2^{-n}$ all places after the first $N$ are together worth at
+    most $2^{-N}$. With other weights look at the sum of the weights that are left. So near means that the first digits agree.'
   items:
   - id: dev.top.functions.countable-distance.half-of-the-half/distance-of-lists
     marks:
@@ -46,8 +46,8 @@ piles:
       load: 2
       belief: To be near, two lists must agree everywhere.
     form: numbers
-    question: Two lists of digits agree at the first $N$ places. For which smallest $N$ is it certain that their distance
-      is less than the number?
+    question: The distance of two lists of digits is again the sum of $\frac1{2^n}$ over all places $n$ at which they differ.
+      Two lists agree at the first $N$ places. For which smallest $N$ is it certain that their distance is less than the number?
     rows:
     - $1$
     - $\frac1{10}$
@@ -91,8 +91,10 @@ piles:
     answer:
     - 0
     - 3
-    explanation: All weights must be positive, and their sum must be finite. Nothing else is needed. In the last case two
-      lists that differ only at the first place would have the distance $0$.
+    explanation: All weights must be positive, and their sum must be finite. This is also enough. For each $\varepsilon >
+      0$ the weights after some place $N$ add up to less than $\varepsilon$, so lists that agree up to $N$ are nearer than
+      $\varepsilon$. And if the distance is less than each of the weights $w_1, \dots, w_N$, the lists agree up to the place
+      $N$. In the last case two lists that differ only at the first place would have the distance $0$.
     lean:
       status: open
       scope: To be written.
@@ -100,8 +102,9 @@ piles:
   title: Is there a distance?
   show: 2
   place: after the theorem of Nagata and Smirnov
-  note: '*Countably many or not?* To find a distance, look for a list of functions that tell the points apart. To exclude
-    one, show that every list of functions misses something.'
+  note: '*Countably many or not?* For a *compact Hausdorff* space look for a list of continuous functions to $[0, 1]$ that
+    tell the points apart. To exclude a distance there, show that every such list misses something. For other spaces this
+    test is not enough.'
   items:
   - id: dev.top.functions.countable-distance.half-of-the-half/has-a-distance
     marks:
@@ -130,9 +133,13 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Countably many coordinates tell the points of the first space apart. The third is a sequence with its limit.
-      The second contains the lists with a digit for every real number. In a compact space with a distance every sequence
-      has a convergent subsequence, and in the space of ultrafilters the sequence $1, 2, 3, \dots$ has none.
+    explanation: 'Countably many coordinates tell the points of the first space apart. The third is a sequence with its limit:
+      every open set around the new point leaves out only finitely many numbers, because the space is compact, and so $n \mapsto
+      \frac1n$, with $0$ for the new point, is a homeomorphism to its image. The second contains the lists with a digit for
+      every real number. In a compact space with a distance every sequence has a convergent subsequence, and in the space
+      of ultrafilters the sequence $1, 2, 3, \dots$ has none. Here a number $n$ stands for the ultrafilter of all sets that
+      contain $n$, and the ultrafilters that contain a given set $A$ form a set that is open and closed. For any subsequence
+      let $A$ consist of every second number in it. Then its terms lie in this set and outside in turn, so they do not converge.'
     lean:
       status: open
       scope: To be written.
@@ -194,8 +201,8 @@ piles:
     question: An uncountable set, in which every point is open by itself, has no countable base. Does its topology come from
       a distance?
     answer: true
-    explanation: Let any two different points have the distance $1$. So a countable base is enough together with regularity,
-      but it is not necessary.
+    explanation: Let any two different points have the distance $1$. So for a regular Hausdorff space a countable base is
+      enough, but it is not necessary.
     lean:
       status: open
       scope: To be written.

@@ -9,7 +9,7 @@ const ALL = SOLIDS.map((s) => poles(s.turns));
 const at = (v: number) => (150 + 118 * v).toFixed(1);
 const down = (v: number) => (150 - 118 * v).toFixed(1);
 
-/** A solid in a glass ball, with a pin wherever some rotation of the solid leaves the ball alone. */
+/** A solid in a glass ball, with a pin at each point of the ball that some rotation of the solid other than the identity leaves alone. */
 export default function Poles() {
   const [i, go] = useState(0);
   const [turned, spin] = useState(25);

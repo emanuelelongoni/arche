@@ -49,7 +49,7 @@ From $y$ to $x$ every second time. Then $\pi_y \cdot \frac12 = \pi_x$, and as mu
 Let $\pi_x > 0$ for all $x$ in a finite set, and let a rule propose $y$ from $x$ with the chance $q_{xy} = q_{yx}$. Accept the proposal with the chance $\min\left(1, \frac{\pi_y}{\pi_x}\right)$, and otherwise stay at $x$. This chain is in balance with $\pi$. If one can get everywhere with the proposals, $\pi$ is its only stationary distribution.
 :::
 
-*Only the quotients of the weights are needed.* If each state has a weight and one cannot calculate the sum of all weights, this does not matter: it cancels. Nicholas Metropolis and his coauthors used this in 1953 to calculate how atoms arrange themselves. Drawing in this way is called *Markov chain Monte Carlo*.
+*Only the quotients of the weights are needed.* If each state has a weight and one cannot calculate the sum of all weights, this does not matter: it cancels. Nicholas Metropolis and his coauthors used this in 1953 to calculate how particles arrange themselves. Drawing in this way is called *Markov chain Monte Carlo*.
 
 For our grid all right colourings have the same weight and the wrong ones have the weight $0$. The rule becomes very simple.
 

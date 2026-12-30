@@ -175,11 +175,11 @@ Before, the time was $\frac{2e}{d(x)}$, and now it is $\frac{2(e - 1)}{d(x)}$, b
 :::
 
 :::write die proof | The die that is read
-A walker goes along an endless row of dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is the chance that the die at $n$ is read, nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
+A walker goes along an endless row of dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is [the chance that the die at $n$ is read](/atom/x.prob.mixing.die-is-read), nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
 +++ hint
 From the state $r \ge 1$ one goes to $r - 1$. Where does one go from $0$?
 +++
 From $r \ge 1$ the state is $r - 1$ at the next place. From $0$ the die at $n$ is read and shows $1, \ldots, 6$. So the next state is one of $0, \ldots, 5$, each with the chance $\frac16$. A stationary distribution satisfies $\pi_5 = \frac16\pi_0$ and $\pi_r = \pi_{r+1} + \frac16\pi_0$ for $r < 5$. So $\pi_r = \frac{6 - r}6\pi_0$. The sum is $\frac{21}6\pi_0 = 1$, and $\pi_0 = \frac27$.
 
-From every state one can be at $0$ after five steps, because one can stay at $0$. So the chain forgets its start, and the chance tends to $\frac27$. With the formula of Kac one sees it at once: the way from one die that is read to the next one takes $\frac{1 + 2 + \cdots + 6}6 = \frac72$ places on average. [The same argument in the library](/atom/x.prob.mixing.die-is-read).
+From every state one can be at $0$ after five steps, because one can stay at $0$. So the chain forgets its start, and the chance tends to $\frac27$. With the formula of Kac one sees it at once: the way from one die that is read to the next one takes $\frac{1 + 2 + \cdots + 6}6 = \frac72$ places on average.
 :::

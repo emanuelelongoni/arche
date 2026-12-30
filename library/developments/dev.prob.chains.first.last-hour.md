@@ -45,7 +45,7 @@ And now the same for the hour one. Is anything different?
 The walker begins at the twelve, *beside the one*. To make the one the last hour, they must reach the two by going round the other way. This is again the gambler with one coin who wants eleven. So the chance is $q$, too.
 :::
 
-For each hour the walk begins afresh at the moment at which the walker stands beside it for the first time. Nothing in this depends on where the twelve is. And one of the eleven hours must be the last one, so $11q = 1$.
+For each hour the walk [begins afresh, since only the present counts](/read/dev.prob.chains.forget.six-starts), at the moment at which the walker stands beside it for the first time. Nothing in this depends on where the twelve is. And one of the eleven hours must be the last one, so $11q = 1$.
 
 :::atom prob.chains.last-on-circle | The last place on a circle
 A fair walk on a circle with $n \ge 3$ places visits every place with certainty. Each place except the start is the last one with the same chance $\frac1{n - 1}$.
@@ -121,7 +121,7 @@ The way back has become shorter, from $3$ to $2$. The way there and back took $4
 Let every street be a wire with the resistance $1$. The average time from $a$ to $b$ and back is $2e$ times the electric resistance between $a$ and $b$, where $e$ is the number of streets.
 :::
 
-We do not prove it here. A new wire never makes a resistance larger. *So what cannot grow is the time for the way there and back, divided by the number of streets.*
+We do not prove it here. A new wire never makes a resistance larger. *So what cannot grow is the time for the way there and back, divided by the number of streets.* With such times one can also ask [how long a walker needs to forget where they began](/read/dev.prob.chains.slowest.last-memory).
 
 ::live prob-chains/own-streets
 

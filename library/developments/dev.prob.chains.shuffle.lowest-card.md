@@ -48,7 +48,7 @@ Take all $x$ with $\mu_x > \nu_x$ and no others. Each of them makes the differen
 :::
 
 :::figure heaps
-Two distributions as heaps on one board. The dark part of one and the light part of the other are equally large, and each is the distance.
+Two distributions as heaps on one board. The pale part belongs to both. Green is what the first has more, brown what the second has more. These two parts are equally large, and each of them is the distance.
 :::
 
 One event is enough to show that a deck is *not* shuffled. To show that it is, one needs all events at once. How can one do this for so many orders?

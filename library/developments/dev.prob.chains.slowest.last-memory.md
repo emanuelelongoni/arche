@@ -81,7 +81,7 @@ On a ring with an odd number $n \ge 3$ of places let $\rho = \cos\frac\pi n$. Af
 
 For $n = 101$ a computer finds $8585$ steps until $d \le 0.01$, and for $n = 201$ it finds $34\,004$. *Twice as many places need four times as many steps.*
 
-Why is it a square? "After $101$ steps the walker has been everywhere" sounds good, but steps to the left and to the right cancel. The average of the square of the way after $t$ steps is only $t$. (In $(s_1 + \cdots + s_t)^2$ each $s_i^2$ is $1$, and each product of two different steps is $0$ on average.) So after $101$ steps one is typically ten places away. To come about $n$ places far one needs about $n^2$ steps.
+Why is it a square? "After $101$ steps the walker has been everywhere" sounds good, but steps to the left and to the right cancel. The average of the square of the way after $t$ steps is only $t$. (In $(s_1 + \cdots + s_t)^2$ each $s_i^2$ is $1$, and each product of two different steps is $0$ on average.) So after $101$ steps one is typically ten places away. To come about $n$ places far one needs about $n^2$ steps. ([A gambler who begins in the middle](/read/dev.prob.chains.first.last-hour) finds the same square.)
 
 ::drills ring
 

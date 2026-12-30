@@ -107,7 +107,7 @@ $\ell$ arises from $ab$ by the turn by $\alpha$ about $a$, so $f_1 = s_\ell s_{a
 [The point $p$ lies on $\ell$ and on $m$][^mirrors]. So both mirrors leave it where it is. *The point $p$ is the fixed point of $f_1f_2$.* In the same way $q$ is the fixed point of $f_2f_3$, and $r$ is that of $f_3f_1$.
 
 [^mirrors]: ![mirrors]
-  The side $ab$, and the mirrors $\ell$ and $m$. The turn about $a$ carries $ab$ to $\ell$ by $\alpha$, and the turn about $b$ carries $m$ to $ab$ by $\beta$.
+  The side $ab$, and the mirrors $\ell$ and $m$. A turn by $\alpha$ about $a$ carries $ab$ to $\ell$, and a turn by $\beta$ about $b$ carries $m$ to $ab$. The turns $f_1$ and $f_2$ go twice as far.
 
 :::pause
 $f_1^3$ is the turn about $a$ by $6\alpha$, twice the angle of the triangle. Write it with the mirrors in the sides. What is $f_1^3f_2^3f_3^3$?

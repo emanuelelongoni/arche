@@ -1,0 +1,26 @@
+id: lin.positive.productive
+kind: statement
+cluster: lin-positive
+status: draft
+title: When every demand can be met
+gist: One plan that leaves something of everything shows that every demand can be met.
+body: |-
+  (Leontief; Hawkins, Simon) Let $A$ be a real $n$ by $n$ matrix with entries $a_{ij}\ge0$. The following are equivalent.
+
+  (1) There is a column $x$ with entries $x_i\ge0$ such that all entries of $x-Ax$ are positive.
+
+  (2) For every column $d$ with entries $d_i\ge0$ there is a column $x$ with entries $x_i\ge0$ and $x-Ax=d$.
+
+  (3) All entries of $A^k$ tend to $0$ as $k\to\infty$.
+
+  (4) Every complex eigenvalue $\lambda$ of $A$ satisfies $|\lambda|<1$.
+
+  In this case $I-A$ is invertible, $(I-A)^{-1}=I+A+A^2+\cdots$ has no negative entry, and $x=d+Ad+A^2d+\cdots$ is the only solution in (2).
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.neumann
+  capability: read
+  reason: Know the geometric series for matrices.

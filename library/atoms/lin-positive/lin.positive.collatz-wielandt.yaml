@@ -1,0 +1,20 @@
+id: lin.positive.collatz-wielandt
+kind: statement
+cluster: lin-positive
+status: draft
+title: A guess encloses the growth
+gist: For every positive column the Perron number lies between the least and the greatest ratio after one step.
+body: |-
+  (Collatz, Wielandt) Let $A$ be an irreducible real matrix with entries $a_{ij}\ge0$ and the Perron number $\rho$. For every column $x$ with positive entries
+  $$\min_i\frac{(Ax)_i}{x_i}\le\rho\le\max_i\frac{(Ax)_i}{x_i}.$$
+  If one of the two inequalities is an equality, both are, and $Ax=\rho x$.
+
+  So $\rho$ is the greatest of all lower bounds that are found in this way, and the least of all upper bounds. For the column of ones it follows that $\rho$ lies between the least and the greatest sum of a row. In the same way it lies between the least and the greatest sum of a column.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.frobenius
+  capability: read
+  reason: Know the Perron number.

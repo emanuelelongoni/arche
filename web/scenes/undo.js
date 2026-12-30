@@ -214,10 +214,14 @@ const disc = (g, x, y, r, fill, edge, w = 2) => {
   g.lineWidth = w;
   g.stroke();
 };
+/** The sides of a cell of a board. On a low screen the cells are wider than high, so that a finger still finds them. */
+const cells = (pen, w, h) => {
+  const [sx, sy] = [w / NX, h / NY];
+  return [Math.min(sx, Math.max(sy, pen.px * 1.6)), Math.min(sx, sy)];
+};
 /** A row of lamps under the columns, with its name at the left. */
-const lamps = (pen, x0, y, s, on, name, colour, sign = "") => {
+const lamps = (pen, x0, y, s, on, name, colour, sign = "", h = Math.min(s * 0.62, pen.px * 1.35)) => {
   const { g, px } = pen;
-  const h = Math.min(s * 0.62, px * 1.35);
   on.forEach((q, x) => rect(g, x0 + x * s + 2, y, s - 4, h, q ? colour : "rgba(247,242,228,.28)", INK, q ? 1.6 : 0.8));
   word(g, name, x0 - px * 0.5, y + h * 0.5 + px * 0.33, px * 0.92, INK, "right", 600);
   if (sign) word(g, sign, x0 + on.length * s + px * 0.35, y + h * 0.5 + px * 0.33, px * 1.05, INK, "left", 600);
@@ -229,21 +233,21 @@ const shades = (pen) => {
   const { g, o, px } = pen;
   const a = above(pen);
   const label = px * 3.3;
-  const s = Math.min((a.w - label) / NX, (a.h - px * 4.4) / NY);
+  const [s, t] = cells(pen, a.w - label, a.h - px * 4.4);
   const x0 = a.x + label + (a.w - label - s * NX) / 2;
-  const y0 = a.y + (a.h - s * NY - px * 4.4) / 2;
+  const y0 = a.y + (a.h - t * NY - px * 4.4) / 2;
   const [lo, hi] = [some(o.fig), every(o.fig)];
   o.fig.forEach((c, x) => {
     const mark = o.show === "over" ? lo[x] : o.show === "under" ? hi[x] : false;
-    c.forEach((q, y) => rect(g, x0 + x * s, y0 + y * s, s, s, q ? (mark && o.show === "under" ? WINE : o.show === "under" ? "#B9768B" : WINE) : mark ? GOLD : PAPER, LINE));
-    if (mark) rect(g, x0 + x * s, y0, s, s * NY, null, INK, 3);
+    c.forEach((q, y) => rect(g, x0 + x * s, y0 + y * t, s, t, q ? (mark && o.show === "under" ? WINE : o.show === "under" ? "#B9768B" : WINE) : mark ? GOLD : PAPER, LINE));
+    if (mark) rect(g, x0 + x * s, y0, s, t * NY, null, INK, 3);
   });
-  rect(g, x0, y0, s * NX, s * NY, null, INK, 2);
-  const h = lamps(pen, x0, y0 + s * NY + px * 0.7, s, lo, "some", GOLD);
-  lamps(pen, x0, y0 + s * NY + px * 1.5 + h, s, hi, "every", WINE);
-  const cell = (q) => [clamp(Math.floor((q[0] - x0) / s), 0, NX - 1), clamp(Math.floor((q[1] - y0) / s), 0, NY - 1)];
+  rect(g, x0, y0, s * NX, t * NY, null, INK, 2);
+  const h = lamps(pen, x0, y0 + t * NY + px * 0.7, s, lo, "some", GOLD);
+  lamps(pen, x0, y0 + t * NY + px * 1.5 + h, s, hi, "every", WINE);
+  const cell = (q) => [clamp(Math.floor((q[0] - x0) / s), 0, NX - 1), clamp(Math.floor((q[1] - y0) / t), 0, NY - 1)];
   o.spots.push({
-    x: x0, y: y0, w: s * NX, h: s * NY,
+    x: x0, y: y0, w: s * NX, h: t * NY,
     begin: (q) => {
       const [x, y] = cell(q);
       return !o.fig[x][y];
@@ -289,33 +293,38 @@ const sentence = (pen) => {
   const a = above(pen);
   const label = px * 5.6;
   const right = px * 1.5;
-  const s = Math.min((a.w - label - right) / NX, (a.h - px * 7.6) / NY);
+  // On a low screen the four rows of lamps are flat, and the rest of the height is for the board.
+  const low = a.h - px * 7.6 < NY * px * 1.1;
+  const under = low ? 50 : px * 7.6;
+  const [s, t] = cells(pen, a.w - label - right, a.h - under);
   const x0 = a.x + label + (a.w - label - right - s * NX) / 2;
-  const y0 = a.y + (a.h - s * NY - px * 7.6) / 2;
+  const y0 = a.y + (a.h - t * NY - under) / 2;
   const [f, h] = o.two;
   const join = o.join === "either" ? either : common;
   const both = join(f, h);
   f.forEach((c, x) => c.forEach((_, y) => {
     const [p, q] = [f[x][y], h[x][y]];
-    const [cx, cy] = [x0 + x * s, y0 + y * s];
-    rect(g, cx, cy, s, s, PAPER, LINE);
-    if (p) rect(g, cx, cy, q ? s / 2 : s, s, WINE);
-    if (q) rect(g, cx + (p ? s / 2 : 0), cy, p ? s / 2 : s, s, BLUE);
-    if (both[x][y]) rect(g, cx + 2, cy + 2, s - 4, s - 4, null, GOLD, Math.max(2, s * 0.07));
+    const [cx, cy] = [x0 + x * s, y0 + y * t];
+    rect(g, cx, cy, s, t, PAPER, LINE);
+    if (p) rect(g, cx, cy, q ? s / 2 : s, t, WINE);
+    if (q) rect(g, cx + (p ? s / 2 : 0), cy, p ? s / 2 : s, t, BLUE);
+    if (both[x][y]) rect(g, cx + 2, cy + 2, s - 4, t - 4, null, GOLD, Math.max(2, t * 0.07));
   }));
-  rect(g, x0, y0, s * NX, s * NY, null, INK, 2);
+  rect(g, x0, y0, s * NX, t * NY, null, INK, 2);
   const pair = (m) => m(f).map((p, x) => (o.join === "either" ? p || m(h)[x] : p && m(h)[x]));
   const same = (p, q) => (p.join() === q.join() ? "=" : "≠");
   const way = o.join === "either" ? "or" : "and";
-  let y = y0 + s * NY + px * 0.6;
+  const names = low ? { ...pen, px: 11 } : pen;
+  const [tall, near, far] = low ? [10, 1, 4] : [undefined, px * 0.25, px * 0.65];
+  let y = y0 + t * NY + (low ? 4 : px * 0.6);
   for (const [m, name, colour] of [[some, "some", GOLD], [every, "every", INK]]) {
     const [p, q] = [m(both), pair(m)];
-    y += lamps(pen, x0, y, s, p, `${name} (${way})`, colour) + px * 0.25;
-    y += lamps(pen, x0, y, s, q, `${name} ${way} ${name}`, colour, same(p, q)) + px * 0.65;
+    y += lamps(names, x0, y, s, p, `${name} (${way})`, colour, "", tall) + near;
+    y += lamps(names, x0, y, s, q, `${name} ${way} ${name}`, colour, same(p, q), tall) + far;
   }
-  const cell = (q) => [clamp(Math.floor((q[0] - x0) / s), 0, NX - 1), clamp(Math.floor((q[1] - y0) / s), 0, NY - 1)];
+  const cell = (q) => [clamp(Math.floor((q[0] - x0) / s), 0, NX - 1), clamp(Math.floor((q[1] - y0) / t), 0, NY - 1)];
   o.spots.push({
-    x: x0, y: y0, w: s * NX, h: s * NY,
+    x: x0, y: y0, w: s * NX, h: t * NY,
     begin: (q) => {
       const [x, z] = cell(q);
       return !o.two[o.brush][x][z];
@@ -332,19 +341,30 @@ const sentence = (pen) => {
 const table = (pen) => {
   const { g, o, px } = pen;
   const a = above(pen);
+  // On a low screen the names are small, and where there is room they stand above their columns without a slope.
+  const low = (a.h - px * 5.6) / KINDS.length < px;
   const label = px * 5;
-  const head = px * 5.6;
-  const s = Math.min((a.w - label - px * 3) / HAS.length, 70);
+  const s = Math.min((a.w - label - px * 3) / HAS.length, low ? 90 : 70);
+  // In two lines, broken at the last blank: "has a" and "backbone".
+  const halves = HAS.map((q) => [q.slice(0, q.lastIndexOf(" ")), q.slice(q.lastIndexOf(" ") + 1)]);
+  g.font = `600 10.5px ${FACE}`;
+  const level = low && Math.max(...halves.flat().map((q) => g.measureText(q).width)) < s - 4;
+  const head = level ? 27 : (low ? 10.5 : px) * 5.6;
   const h = Math.min((a.h - head) / KINDS.length, px * 2.3);
+  const pt = low ? Math.min(10.5, h * 1.05) : px;
   const x0 = a.x + label + (a.w - label - px * 3 - s * HAS.length) / 2;
   const y0 = a.y + head + (a.h - head - h * KINDS.length) / 2;
   const cols = shared(o.rows);
   const back = holders(cols);
   HAS.forEach((t, j) => {
     g.save();
-    g.translate(x0 + (j + 0.5) * s, y0 - px * 0.5);
-    g.rotate(-0.82);
-    word(g, t, 0, 0, px * 0.95, INK, "left", cols[j] ? 600 : 400);
+    g.translate(x0 + (j + 0.5) * s, y0 - px * (low ? 0.3 : 0.5));
+    const weight = cols[j] ? 600 : 400;
+    if (level) halves[j].forEach((q, i) => word(g, q, 0, 11 * (i - 1), 10.5, INK, "center", weight));
+    else {
+      g.rotate(-0.82);
+      word(g, t, 0, 0, (low ? 10.5 : px) * 0.95, INK, "left", weight);
+    }
     g.restore();
   });
   KINDS.forEach((k, i) => {
@@ -355,8 +375,8 @@ const table = (pen) => {
       rect(g, x0 + j * s, y, s, h, lit ? WINE : o.rows[i] ? GOLD : PAPER, LINE);
       if (q) disc(g, x0 + (j + 0.5) * s, y + h / 2, Math.min(s, h) * 0.2, lit ? PAPER : INK);
     });
-    word(g, k.name, x0 - px * 0.5, y + h / 2 + px * 0.35, px, INK, "right", o.rows[i] ? 600 : 400);
-    if (back[i] && !o.rows[i]) word(g, "too", x0 + s * HAS.length + px * 0.4, y + h / 2 + px * 0.35, px, INK, "left", 600);
+    word(g, k.name, x0 - px * 0.5, y + h / 2 + pt * 0.35, pt, INK, "right", o.rows[i] ? 600 : 400);
+    if (back[i] && !o.rows[i]) word(g, "too", x0 + s * HAS.length + px * 0.4, y + h / 2 + pt * 0.35, pt, INK, "left", 600);
     o.spots.push({ x: x0 - label, y, w: label + s * HAS.length, h, act: () => (o.rows = o.rows.map((q, r) => (r === i ? !q : q))) });
   });
   rect(g, x0, y0, s * HAS.length, h * KINDS.length, null, INK, 2);
@@ -429,8 +449,11 @@ const rubber = (pen) => {
 const letters = (pen) => {
   const { g, o, px, small } = pen;
   const a = above(pen);
-  const key = Math.min(a.w / 7, px * 3);
-  const c = { x: a.x, y: a.y, w: a.w, h: a.h - key - px * 3.2 };
+  // On a low and wide screen the word and the keys stand beside the way, and otherwise below it.
+  const beside = a.h - px * 6.2 < px * 6 && a.w > px * 30;
+  const key = Math.min(a.w / (beside ? 11 : 7), px * 3);
+  const c = beside ? { x: a.x, y: a.y, w: a.w * 0.45, h: a.h } : { x: a.x, y: a.y, w: a.w, h: a.h - key - px * 3.2 };
+  const [mid, room] = beside ? [a.x + a.w * 0.74, a.w * 0.5] : [a.x + a.w / 2, a.w];
   const way = drive(o.text);
   const [xs, ys] = [way.map((q) => q.x), way.map((q) => q.y)];
   const [l, r, b, t] = [Math.min(-1, ...xs), Math.max(3, ...xs), Math.min(-1, ...ys), Math.max(3, ...ys)];
@@ -456,16 +479,16 @@ const letters = (pen) => {
   g.stroke();
   g.restore();
   // The word, and the three letters to press.
-  const y = c.y + c.h + px * 1.9;
+  const y = beside ? a.y + (a.h - key * 0.9) / 2 + px * 0.2 : c.y + c.h + px * 1.9;
   // Written apart, so that two letters f do not grow together.
   g.letterSpacing = "1.5px";
   const shown = o.text.length > 26 ? `…${o.text.slice(-25)}` : o.text;
   g.font = `600 ${px * 1.5}px ${FACE}`;
   const w = g.measureText(shown).width;
-  word(g, shown || "the empty word", a.x + a.w / 2, y, px * 1.5 * Math.min(1, a.w / (w || 1)), INK, "center", shown ? 600 : 400);
+  word(g, shown || "the empty word", mid, y, px * 1.5 * Math.min(1, room / (w || 1)), INK, "center", shown ? 600 : 400);
   g.letterSpacing = "0px";
   ["f", "l", "r", "⌫"].forEach((q, i) => {
-    const x = a.x + a.w / 2 + (i - 2) * key * 1.2 + key * 0.1;
+    const x = mid + (i - 2) * key * 1.2 + key * 0.1;
     rect(g, x, y + px * 0.8, key, key * 0.9, PAPER, INK, 2);
     word(g, q, x + key / 2, y + px * 0.8 + key * 0.6, px * 1.2, INK, "center", 600);
     o.spots.push({ x, y: y + px * 0.8, w: key, h: key * 0.9, act: () => (o.text = i === 3 ? o.text.slice(0, -1) : o.text.length < 60 ? o.text + q : o.text) });
@@ -481,46 +504,89 @@ const brackets = (pen) => {
   const nested = WORDS[o.nested];
   const v = VALUES[o.value];
   const show = fraction;
-  const u = Math.min(a.w / 11, px * 2.4);
+  const flat = nested.flat();
+  const inner = nested.map(v.of);
+  const [one, two] = [v.of(inner), v.of(flat)];
+  g.font = `400 ${px * 0.92}px ${FACE}`;
+  const [long, short] = ["brackets away", "value"].map((q) => g.measureText(q).width + 14);
+  // Three rows one below the other, with at least 22 pixels for each arrow. If the picture is too low for this, both ways go from left to right.
+  const H = a.h - 4;
+  const widths = 2 * flat.length + (nested.length - 1) * 0.45 + 1;
+  const [down, across] = [Math.min(a.w / 11, px * 2.4, (H - 78) / 3), Math.min((a.w - 34 - long - short) / widths, px * 2.4, H * 0.4 - 8)];
+  const lying = down < px * 1.7 && across > down;
+  // A cell is u high and c wide.
+  const u = lying ? across : down;
+  const c = lying ? across : Math.min(a.w / 11, px * 2.4);
+  const gap = c * 0.45;
+  const wide = flat.length * c + (nested.length - 1) * gap;
   const row = (l, cx, y, colour) => {
-    const x0 = cx - (l.length * u) / 2;
-    rect(g, x0 - 5, y - u / 2 - 5, l.length * u + 10, u + 10, colour, INK, 2);
+    const x0 = cx - (l.length * c) / 2;
+    rect(g, x0 - 4, y - u / 2 - 4, l.length * c + 8, u + 8, colour, INK, 2);
     l.forEach((q, i) => {
-      rect(g, x0 + i * u + 3, y - u / 2 + 3, u - 6, u - 6, PAPER, LINE);
-      word(g, show(q), x0 + (i + 0.5) * u, y + px * 0.36, px * (show(q).length > 3 ? 0.8 : 1.05), INK, "center", 600);
+      const size = Math.min(px * (show(q).length > 3 ? 0.8 : 1.05), u * 0.95, (c * 1.7) / show(q).length);
+      rect(g, x0 + i * c + 2, y - u / 2 + 2, c - 4, u - 4, PAPER, LINE);
+      word(g, show(q), x0 + (i + 0.5) * c, y + size * 0.35, size, INK, "center", 600);
     });
   };
-  const arrow = (p, q, text, side) => {
+  const arrow = (p, q, text, x, y, align) => {
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     const [dx, dy] = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
     stroke(g, [p, q], INK, 2.5);
-    stroke(g, [[q[0] - dx * 10 - dy * 7, q[1] - dy * 10 + dx * 7], q, [q[0] - dx * 10 + dy * 7, q[1] - dy * 10 - dx * 7]], INK, 2.5);
-    word(g, text, (p[0] + q[0]) / 2 + side * px * 0.9, (p[1] + q[1]) / 2 + px * 0.2, px * 0.92, INK, side < 0 ? "right" : "left");
+    stroke(g, [[q[0] - dx * 9 - dy * 6, q[1] - dy * 9 + dx * 6], q, [q[0] - dx * 9 + dy * 6, q[1] - dy * 9 - dx * 6]], INK, 2.5);
+    word(g, text, x, y, px * 0.92, INK, align);
   };
-  const flat = nested.flat();
-  const inner = nested.map(v.of);
-  const [m, y1, y2, y3] = [a.x + a.w / 2, a.y + a.h * 0.13, a.y + a.h * 0.52, a.y + a.h * 0.9];
-  const gap = u * 0.45;
-  const wide = flat.length * u + (nested.length - 1) * gap;
-  rect(g, m - wide / 2 - 14, y1 - u / 2 - 14, wide + 28, u + 28, "rgba(247,242,228,.35)", INK, 2);
-  let x = m - wide / 2;
-  nested.forEach((l) => {
-    row(l, x + (l.length * u) / 2, y1, GOLD);
-    x += l.length * u + gap;
-  });
-  const [cl, cr] = [a.x + a.w * 0.2, a.x + a.w * (small ? 0.72 : 0.74)];
-  row(inner, cl, y2, "#E39AAE");
-  row(flat, cr, y2, GOLD);
-  const [one, two] = [v.of(inner), v.of(flat)];
-  row([one], cl, y3, "#E39AAE");
-  row([two], cr, y3, "#E39AAE");
-  const d = u / 2 + 16;
-  arrow([m - a.w * 0.12, y1 + d], [cl + 10, y2 - d + 6], small ? "inside" : "value inside", -1);
-  arrow([m + a.w * 0.08, y1 + d], [cr - 6, y2 - d + 6], "brackets away", 1);
-  arrow([cl, y2 + d - 6], [cl, y3 - d + 6], "value", 1);
-  arrow([cr, y2 + d - 6], [cr, y3 - d + 6], "value", 1);
+  const word2 = (m, y) => {
+    rect(g, m - wide / 2 - 9, y - u / 2 - 9, wide + 18, u + 18, "rgba(247,242,228,.35)", INK, 2);
+    let x = m - wide / 2;
+    nested.forEach((l) => {
+      row(l, x + (l.length * c) / 2, y, GOLD);
+      x += l.length * c + gap;
+    });
+  };
+  let sign;
+  if (lying) {
+    const all = wide + 18 + long + flat.length * u + 8 + short + u + 8;
+    const x0 = a.x + (a.w - all) / 2;
+    const [y1, y2, mid] = [a.y + H * 0.25, a.y + H * 0.75, a.y + H / 2];
+    const xa = x0 + wide + 18;
+    const xb = xa + long;
+    const xc = xb + flat.length * u + 8;
+    const xd = xc + short;
+    word2(x0 + wide / 2 + 9, mid);
+    row(inner, xb + 4 + (inner.length * u) / 2, y1, "#E39AAE");
+    row(flat, xb + 4 + (flat.length * u) / 2, y2, GOLD);
+    row([one], xd + 4 + u / 2, y1, "#E39AAE");
+    row([two], xd + 4 + u / 2, y2, "#E39AAE");
+    const [over, below] = [y1 - 9, y2 + 7 + px * 0.8];
+    arrow([xa + 4, mid - 8], [xb - 4, y1], "inside", (xa + xb) / 2, over, "center");
+    arrow([xa + 4, mid + 8], [xb - 4, y2], "brackets away", (xa + xb) / 2, below, "center");
+    const end = xb + 8 + inner.length * u;
+    arrow([end + 4, y1], [xd - 4, y1], "value", (end + xd) / 2, over, "center");
+    arrow([xc + 4, y2], [xd - 4, y2], "value", (xc + xd) / 2, below, "center");
+    sign = [xd + 4 + u / 2, mid + px * 0.5, px * 1.4];
+  } else {
+    const m = a.x + a.w / 2;
+    const free = (H - 3 * u - 34) / 2;
+    const y1 = a.y + u / 2 + 9;
+    const y2 = y1 + u + 13 + free;
+    const y3 = y2 + u + 8 + free;
+    const [cl, cr] = [a.x + a.w * 0.2, a.x + a.w * (small ? 0.72 : 0.74)];
+    word2(m, y1);
+    row(inner, cl, y2, "#E39AAE");
+    row(flat, cr, y2, GOLD);
+    row([one], cl, y3, "#E39AAE");
+    row([two], cr, y3, "#E39AAE");
+    const [from, to] = [y1 + u / 2 + 12, y2 - u / 2 - 7];
+    const [below, end] = [y2 + u / 2 + 7, y3 - u / 2 - 7];
+    const [p, q] = [m - a.w * 0.12, m + a.w * 0.08];
+    arrow([p, from], [cl + 10, to], small ? "inside" : "value inside", free < 35 ? cl : (p + cl + 10) / 2 - px * 0.9, (from + to) / 2 + px * 0.2, "right");
+    arrow([q, from], [cr - 6, to], "brackets away", free < 35 ? cr + 4 : (q + cr - 6) / 2 + px * 0.9, (from + to) / 2 + px * 0.2, "left");
+    arrow([cl, below], [cl, end], "value", cl + px * 0.9, (below + end) / 2 + px * 0.3, "left");
+    arrow([cr, below], [cr, end], "value", cr + px * 0.9, (below + end) / 2 + px * 0.3, "left");
+    sign = [(cl + cr) / 2, y3 + px * 0.6, px * 2];
+  }
   const ok = Math.abs(one - two) < 1e-9;
-  word(g, ok ? "=" : "≠", (cl + cr) / 2, y3 + px * 0.6, px * 2, INK, "center", 600);
+  word(g, ok ? "=" : "≠", sign[0], sign[1], sign[2], INK, "center", 600);
   foot(pen, `a word of words, and ${v.name} as its value`, ok ? "both ways give the same" : "the two ways differ");
 };
 

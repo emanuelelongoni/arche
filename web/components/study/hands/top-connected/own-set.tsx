@@ -55,7 +55,7 @@ function Alone({ s }: { s: Cells }) {
     return (
       <>
         <p className="big">Nothing is left.</p>
-        <p>The empty set cannot be painted in two colours, but we do not call it connected.</p>
+        <p>The empty set has one colouring only, which uses neither colour. But a connected space must have a point, so we do not call it connected.</p>
       </>
     );
   if (p.length === 1)

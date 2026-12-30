@@ -31,9 +31,9 @@ for (let k = 0; k < 60; k++) {
   close(X.hops(d), all(0, 0));
 }
 const best = X.shortest();
-console.log("shortest leash in the piece", best.toFixed(3));
+console.log("leash for hopping on the grid with 160 parts", best.toFixed(3));
 assert(best > 1.25 && best < 2.3);
-// with a leash a little longer somebody who pulls well arrives: search over the grid with the piece's own step
+// with a leash a little longer one arrives on the grid with 125 parts, by steps whose ends alone are tested
 const reach = (leash) => {
   const N = 125, ok = range(N + 1).map(() => Array(N + 1).fill(false));
   for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) ok[i][j] = X.apart(i / N, j / N) <= leash && (i + j === 0 || (i && ok[i - 1][j]) || (j && ok[i][j - 1]) || (i && j && ok[i - 1][j - 1]));
@@ -88,13 +88,13 @@ for (let k = 0; k < 400; k++) {
   const w = X.narrowest(P).width, wide = range(3000).map((i) => P.map((p) => p[0] * Math.cos((i * Math.PI) / 3000) + p[1] * Math.sin((i * Math.PI) / 3000))).map((v) => Math.max(...v) - Math.min(...v));
   assert(w <= Math.min(...wide) + 1e-12 && Math.min(...wide) <= w + 0.01);
 }
-// the best walk with five points, by a search that only goes down
+// a good walk with five points, by a search that only goes down; it does not prove that there is no better one
 let P5 = [[0.0691, -0.0137], [0.1826, 0.4217], [0.4803, 0.9569], [0.8665, 0.4814], [1.0537, 0.0724]], v5 = X.needed(P5);
 for (let k = 0, h = 0.01; k < 60000; k++, h = Math.max(1e-6, h * 0.9998)) {
   const Q = P5.map((p) => p.map((c) => c + h * (rnd() - 0.5))), n = X.needed(Q);
   if (n < v5) [P5, v5] = [Q, n];
 }
-console.log("best walk with five points", v5.toFixed(4));
+console.log("best walk with five points that this search has found", v5.toFixed(4));
 assert(v5 > 2.27829 && v5 < 2.2825 && X.forestWords(P5).includes("very close"));
 close(Math.sqrt(27 / 28), 0.982, 1e-3);
 assert(X.needed([[0.5, 0.75], [1.05, 1.15], [1.6, 0.8], [2.1, 1.2], [2.65, 0.85]]) > 3);
@@ -123,7 +123,19 @@ for (let a = 0; a <= 5.56; a += 0.02) for (let b = -6; b <= 2; b += 0.05) for (c
   assert(!/(^|[^.\d])1 (days|years|seconds)/.test(said), said);
   if (g && said.includes("You allow only")) assert(+g[1] > allowed, said);
 }
-assert(!X.leashWords([0.997, 1], 1.7).includes("Neither"));
+assert(!X.leashWords([0.997, 1], 1.7).includes("too much"));
+assert(X.leashWords([1, 1], 1.7).includes("arrived") && !X.leashWords([0.9995, 0.9995], 1.7).includes("arrived"));
+// a step past a corner of a line is tested at the corner too
+assert(X.apart(0.782, 0.878) < 1.7 && X.apart(0.786, 0.878) < 1.7 && !X.allows([0.782, 0.878], [0.786, 0.878], 1.7));
+for (let k = 0; k < 4000; k++) {
+  const from = [0.99 * rnd(), 0.99 * rnd()], to = from.map((v) => v + 0.004 * rnd()), most = Math.max(...range(41).slice(1).map((i) => X.apart(...from.map((v, j) => v + ((to[j] - v) * i) / 40))));
+  const start = X.apart(...from);
+  assert(X.allows(from, to, Math.max(start, most) + 0.01) && (most <= start || !X.allows(from, to, most - 1e-9)));
+}
+// the bounds of the third judge, met exactly
+assert.equal(X.moods(X.toothed(1, 0.1, 0.15))[2], 0), assert.equal(X.moods(X.toothed(5, 0.12, 0.22))[2], 2);
+// a narrow walk is not a flat one
+assert(X.forestWords([[0.5, 0.75], [1, 0.76], [1.5, 0.75], [2, 0.76], [2.5, 0.75]]).includes("very narrow") && X.forestWords(range(5).map((i) => [0.5 + i / 2, 0.75])).includes("one line"));
 // the screw
 for (const [k, f] of Object.entries(X.families)) for (const z of [1, 0.3, 0.02, 0.001]) for (const T of [0.5, 10]) {
   const place = k === "clock" ? (z, t) => [Math.cos((1 - z) * t), Math.sin((1 - z) * t)] : (z, t) => [z ? (t <= z ? t / z : Math.max(0, 2 - t / z)) : 0, 0];
@@ -156,4 +168,6 @@ for (let k = 0; k < 200; k++) {
   close(Math.max(...g.map((v, i) => Math.abs(v - h[i]))), e, 1e-12);
   g.forEach((v, i) => i && assert(Math.abs(v - g[i - 1]) <= 1 / N + 1e-12));
 }
+// several best imitations of one peak
+for (const c of [-0.075, 0, 0.05, 0.075]) close(Math.max(...range(4001).map((i) => Math.abs(i / 4000 - 0.5)).map((r) => Math.abs(Math.max(c, 0.125 - r) - Math.max(0, 0.2 - 4 * r)))), 0.075, 1e-12);
 console.log("all numbers hold");

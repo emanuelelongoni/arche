@@ -1,0 +1,29 @@
+id: x.lin.wedge.cube
+kind: problem
+cluster: lin-wedge
+status: draft
+title: Three edges and a diagonal of a cube
+gist: Three edges of a cube that pairwise miss each other are met by many lines.
+body: 'In the cube with the corners $(x,y,z)$, $x,y,z\in\{0,1\}$, let $L_1$ be the line $y=0,z=1$, let $L_2$ be
+  the line $z=0,x=1$, and let $L_3$ be the line $x=0,y=1$. Each contains an edge.
+
+
+  (a) Show that for $a\ne0,1$ exactly one line meets $L_1$ in the point $(a,0,1)$ and also meets $L_2$ and $L_3$.
+  Where does it meet them?
+
+
+  (b) Which of these lines meet the diagonal $x=y=z$? Answer for the real and for the complex numbers.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.four-lines
+  capability: read
+  reason: Know what to expect.
+exercises:
+- atom: lin.wedge.four-lines
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

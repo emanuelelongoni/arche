@@ -157,14 +157,14 @@ Paths that make something stationary, and what they keep.
    - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction)
 2. **Why do planets move on ellipses?** 4 atoms.
 3. **How do coupled things oscillate?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 
 <a id="slow-change"></a>
 
 ### What stays when a law changes slowly?
 
 1. **Which changes of coordinates keep the laws of motion?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can a ball be pressed into a thin tube?](linear.md#symplectic)
    - *Missing, statement:* A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form. The library does not state it.
    - *Missing, statement:* A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change. The library does not state it.
 2. **What does a swing keep while its thread is slowly shortened?** 2 atoms.
@@ -457,6 +457,7 @@ Hilbert space as a place where things happen.
 ### What can a wave do in a box?
 
 1. **Why does being shut in make steps?** 2 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* Every well on the line, however shallow, holds at least one bound state. The library does not state it.
 2. **How can something get through a wall it cannot climb?** 0 atoms.
    - *Missing, statement:* The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor. The library does not state it.
@@ -722,6 +723,7 @@ Why the things around us behave so differently, although they are made of the sa
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
    - *Missing, statement:* A loaded beam obeys an equation of fourth order, and the end sags with a power of the length. The library does not state it.
 3. **When does a column buckle?** 1 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* The least load at which a column buckles is an eigenvalue and goes with the inverse square of the length. The library does not state it.
 4. **What do two waves of one earthquake tell?** 1 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)

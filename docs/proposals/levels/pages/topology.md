@@ -1316,7 +1316,7 @@ Cut the space into triangles and let every piece have a border with signs. The s
 1. **What can be multiplied?** 4 atoms.
    - *Needs, traced:* [What can be lifted?](#coverings) · [Does a finer net catch more holes?](#homology) · [Can one count the holes of a whole from two halves?](#homology) · [Which round trips go around a hole?](#homology) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
 2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
-   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [Does a finer net catch more holes?](#homology) · [Do the holes belong to the space or to its triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why are there only even dimensions?](linear.md#symplectic)
+   - *Needs, traced:* [What can be multiplied?](#cohomology) · [Where does what is lost go?](algebra.md#exact) · [Does a finer net catch more holes?](#homology) · [Do the holes belong to the space or to its triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [What did the proof use of groups?](groups.md#jordan-holder) · [Why do alternating forms come in pairs?](linear.md#symplectic)
 3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
 
 <a id="sheaves"></a>

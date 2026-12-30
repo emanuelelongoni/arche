@@ -1,0 +1,41 @@
+id: lin.skew.rank.proof
+kind: proof
+cluster: lin-skew
+status: draft
+title: First set aside the vectors without a partner
+gist: On a complement of the radical the form has partners for all vectors.
+body: '*The argument*
+
+
+  *Step 1.* There is such a basis. Let $N=\{v\in V:b(v,w)=0\text{ for all }w\in V\}$, and choose a subspace $V''$
+  with $V=V''\oplus N$. If $v\in V''$ has $b(v,w)=0$ for all $w\in V''$, then also for all $w\in V$, so $v\in V''\cap
+  N=0$. So $b$ is nondegenerate on $V''$. Take the basis of $V''$ from [[lin.forms.alternating]] and a basis $g_1,\ldots,g_s$
+  of $N$.
+
+
+  *Step 2.* The numbers do not depend on the basis. The matrix of $b$ in this basis has the rank $2r$, and by [[lin.nearest.gram]]
+  the rank is the same in every basis. If the size $n=2r+s$ is odd, then $2r<n$, and the determinant is $0$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+proves: lin.skew.rank
+requires:
+- atom: lin.forms.alternating
+  capability: apply
+  reason: Find partners on the complement.
+- atom: lin.nearest.gram
+  capability: apply
+  reason: Know that the rank does not depend on the basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is such a basis.
+  title: The basis
+- id: s2
+  output: The numbers do not depend on the basis.
+  title: The rank
+  after:
+  - s1

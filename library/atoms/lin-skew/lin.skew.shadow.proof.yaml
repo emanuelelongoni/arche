@@ -1,0 +1,53 @@
+id: lin.skew.shadow.proof
+kind: proof
+cluster: lin-skew
+status: draft
+title: The form sees at most the whole area
+gist: One factor may be replaced by its part perpendicular to the other one.
+body: '*The argument*
+
+
+  *Step 1.* Part (a) holds. For $w=0$ both sides are $0$. Let $w\ne0$ and $v=v''+cw$ with $v''$ perpendicular to
+  $w$. Neither side changes if $v$ is replaced by $v''$. Now $|v''\wedge w|=|v''||w|$ and $\omega(v'',w)=v''\cdot
+  Jw$. As $J$ preserves lengths, $|v''\cdot Jw|\le|v''||Jw|=|v''||w|$. Let $v''\ne0$. Equality holds exactly if
+  $v''$ is a multiple of $Jw$. The vector $Jw$ is perpendicular to $w$, since $w\cdot Jw=\omega(w,w)=0$. So this
+  means exactly that $Jw$ lies in the plane of $v$ and $w$. Then $J$ maps this plane to itself, because $J(Jw)=-w$.
+
+
+  *Step 2.* Let $a,c\in\mathbb R^{2n}$ be independent. The image of the ball $\{|x|\le r\}$ under $x\mapsto(a\cdot
+  x,\,c\cdot x)$ has the area $\pi r^2|a\wedge c|$. Vectors perpendicular to $a$ and $c$ go to $0$. So one may restrict
+  the map to the plane of $a$ and $c$, where the ball gives a disc of radius $r$. In an orthonormal basis of this
+  plane the map has a matrix with the rows $a$ and $c$, and the absolute value of its determinant is $|a\wedge c|$.
+
+
+  *Step 3.* Part (b) holds. Let $a$ and $c$ be the rows of $A$ for $q_1$ and $p_1$. In the proof [[geo.mechanics.squeezing.proof]]
+  it is shown that $AJA^{\mathsf T}=J$. So $\omega(a,c)=1$. In particular they are independent. By the first step
+  $|a\wedge c|\ge1$. Use the second step. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+proves: lin.skew.shadow
+requires:
+- atom: geo.mechanics.squeezing
+  capability: read
+  reason: Know that the transpose of a symplectic matrix is symplectic.
+- atom: lin.wedge.areas
+  capability: apply
+  reason: Compute with areas.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The form and the area
+- id: s2
+  output: Let $a,c\in\mathbb R^{2n}$ be independent.
+  title: The shadow of a ball
+- id: s3
+  output: Part (b) holds.
+  title: Two rows
+  after:
+  - s1
+  - s2

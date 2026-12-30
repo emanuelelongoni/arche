@@ -1582,7 +1582,7 @@ Linear algebra with limits.
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit)
 3. **What does the index count?** *(tangent)* 6 atoms.
@@ -1593,7 +1593,7 @@ Linear algebra with limits.
 ### What replaces eigenvectors when there are none?
 
 1. **Why is a spectrum never empty?** 4 atoms.
-   - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
+   - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit) · [What if points come closer and closer, and there is nothing where they should meet?](#nearness)
 2. **What is a function of an operator?** 3 atoms.
    - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [Can polynomials imitate every function?](#function-limits) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
@@ -1769,6 +1769,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 ### When does an operator generate a motion?
 
 1. **What is the exponential of an unbounded operator?** 4 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](#riemann-integral)
 2. **What do these motions do in the long run?** 4 atoms.
    - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [What is the exponential of an unbounded operator?](#evolution)
 3. **Why do unitary motions come from self-adjoint operators?** 1 atoms.
@@ -1779,6 +1780,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 ### When is there a best function?
 
 1. **What equation must a best function satisfy?** 5 atoms.
+   - *Needs, traced:* [Which areas can be calculated?](#riemann-integral)
 2. **Is there a best one at all?** 3 atoms.
    - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [What is no longer compact?](#banach) · [What equation must a best function satisfy?](#best-function) · [When does a law of change fix the future?](#contraction) · [Why is uniform convergence the right notion?](#function-limits) · [What does the slope promise?](#optimise)
 3. **When does a continuous symmetry give a conserved quantity?** *(bridge)* 3 atoms.
@@ -1801,6 +1803,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 ### How fast can one walk downhill?
 
 1. **What does the slope promise?** 4 atoms.
+   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How is a product of sums bounded?](#inequalities-ana) · [Why are area and slope inverse to each other?](#riemann-integral)
 2. **What can be done with noise?** *(tangent)* 2 atoms.
    - *Needs, traced:* [What does the slope promise?](#optimise)
 

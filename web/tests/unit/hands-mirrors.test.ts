@@ -6,6 +6,8 @@ import { SHELF, SOLID, reach } from "../../components/study/hands/grp-mirrors/mo
 import { sum, tiles, total } from "../../components/study/hands/grp-mirrors/orders.ts";
 import { arrows, returns, run } from "../../components/study/hands/grp-mirrors/game.ts";
 
+import { pull, strands, wrong } from "../../components/study/hands/grp-mirrors/strands.ts";
+
 const near = (a: number[], b: number[]) => a.every((x, i) => Math.abs(x - b[i]) < 1e-6);
 
 test("six candles at 60 degrees, ten at 72, and five in the middle", () => {
@@ -67,4 +69,15 @@ test("the game returns after 4, 6, 8, 12 steps or never", () => {
   for (const [p, q] of [[2, 2], [1, 4], [4, 1], [5, 1], [3, 2], [0, 1], [2, 0]]) assert.equal(returns(p, q), Infinity);
   assert.deepEqual(run(1, 3, 6), [[1, 0], [1, 1], [2, 1], [2, 1], [1, 1], [1, 0], [-1, 0]]);
   assert.equal(arrows(2, 2), null);
+});
+
+test("strands that cross twice are pulled apart until only wrong pairs cross", () => {
+  for (const start of [[1, 2, 3, 2, 1, 2], [2, 1, 3, 2, 3, 1, 4, 3], [1, 1], [4, 3, 4, 3, 4, 1]]) {
+    const end = (w: number[]) => strands(w, 5).rows.at(-1)!;
+    let w = start;
+    for (let p = pull(strands(w, 5).pairs); p; p = pull(strands(w, 5).pairs)) w = w.filter((_, i) => !p!.includes(i));
+    assert.deepEqual(end(w), end(start));
+    assert.equal(w.length, wrong(end(start)));
+  }
+  assert.equal(wrong(strands([1, 2, 3, 4, 1, 2, 3, 1, 2, 1], 5).rows.at(-1)!), 10);
 });

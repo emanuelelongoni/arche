@@ -190,25 +190,26 @@ export const pieces = {
 
   push(box) {
     const ROWS = 14, svg = picture(box, `0 0 760 ${ROWS * 30 + 16}`, "A pushed raisin and an honest one, one row for each fold"), words = line();
-    let e = 0.05, first = 0.3, ys = [first];
+    let e = 5, first = 30, ys = [first];
     const draw = () => {
       svg.replaceChildren();
-      const xs = X.shadow(ys), from = Math.max(0, ys.length - ROWS), x = (v) => 50 + 660 * v, y = (k) => 20 + (k - from) * 30;
+      const at = ys.map((a) => a / 100), xs = X.shadow(ys).map(([a, q]) => Number(a) / Number(q) / 100), from = Math.max(0, ys.length - ROWS), x = (v) => 50 + 660 * v, y = (k) => 20 + (k - from) * 30;
       for (let k = from; k < ys.length; k++) S("path", { d: `M50 ${y(k)}H710`, class: "push__row" }, svg), text(svg, [24, y(k) + 6], "dough__num", k);
       const way = (v) => v.map((a, k) => [a, k]).slice(from).map(([a, k], i) => `${i ? "L" : "M"}${x(a).toFixed(1)} ${y(k)}`).join("");
-      S("path", { d: way(ys), class: "push__way" }, svg), S("path", { d: way(xs), class: "push__way push__way--shadow" }, svg);
-      for (let k = from; k < ys.length; k++) S("circle", { cx: x(ys[k]).toFixed(1), cy: y(k), r: 9, class: "raisin raisin--now" }, svg), S("circle", { cx: x(xs[k]).toFixed(1), cy: y(k), r: 6, class: "raisin--shadow" }, svg);
+      S("path", { d: way(at), class: "push__way" }, svg), S("path", { d: way(xs), class: "push__way push__way--shadow" }, svg);
+      for (let k = from; k < ys.length; k++) S("circle", { cx: x(at[k]).toFixed(1), cy: y(k), r: 9, class: "raisin raisin--now" }, svg), S("circle", { cx: x(xs[k]).toFixed(1), cy: y(k), r: 6, class: "raisin--shadow" }, svg);
       says(words, X.pushWords(ys, e));
     };
     const go = (by) => (ys.length > 60 ? says(words, "Sixty folds, and the shadow is still there.") : (ys.push(X.pushed(ys.at(-1), by * e)), draw()));
     const start = () => ((ys = [first]), draw());
-    box.append(words, buttons([["Fold and push left", () => go(-1)], ["Fold only", () => go(0)], ["Fold and push right", () => go(1)], ["Begin again", start]]), el('<p class="quiet"><span class="key"></span>the pushed raisin <span class="key key--shadow"></span>an honest one</p>'), el('<p class="quiet">How strong is a push?</p>'), choice([[0.02, "$0.02$"], [0.05, "$0.05$"], [0.1, "$0.1$"]], e, (v) => ((e = v), start())), slider("The pushed raisin begins at:", 0, 100, 1, 30, (v) => ((first = v / 100), start())));
+    box.append(words, buttons([["Fold and push left", () => go(-1)], ["Fold only", () => go(0)], ["Fold and push right", () => go(1)], ["Begin again", start]]), el('<p class="quiet"><span class="key"></span>the pushed raisin <span class="key key--shadow"></span>an honest one</p>'), el('<p class="quiet">How strong is a push?</p>'), choice([[2, "$0.02$"], [5, "$0.05$"], [10, "$0.1$"]], e, (v) => ((e = v), start())), slider("The pushed raisin begins at this number of hundredths:", 0, 100, 1, 30, (v) => ((first = v), start())));
     draw();
   },
 
   list(box) {
     const row = el('<ol class="list__row"></ol>'), now = el('<p class="list__now" aria-live="polite"></p>'), words = line(), start2 = el('<div class="list__start"></div>');
     let kind = "add", a = 3, b = 2, n, steps, used, stopped, found;
+    const MOST = 50000;
     const begin = () => ((n = kind === "primes" ? 2n : 2n ** BigInt(a) * 3n ** BigInt(b)), (steps = 0), (used = -1), (stopped = false), (found = []), draw());
     const draw = () => {
       row.innerHTML = X.lists[kind].of.map(([p, q], i) => `<li class="${i === used ? "list__used" : ""}">${inline(`$\\frac{${p}}{${q}}$`)}</li>`).join("");
@@ -224,8 +225,10 @@ export const pieces = {
       return !e;
     };
     const go = (many) => {
-      for (let i = 0; i < many && step(); i++);
+      let more = true;
+      for (let i = 0; i < many && more; i++) more = step();
       draw();
+      if (more && many === MOST) says(words, `After $${steps}$ steps no new power of $2$ has come yet. Press the button again to go on.`);
     };
     const choose = () => {
       start2.replaceChildren();
@@ -234,7 +237,7 @@ export const pieces = {
       last.textContent = kind === "primes" ? "Go on to the next power of 2" : "Go on to the end";
       begin();
     };
-    const row2 = buttons([["One step", () => go(1)], ["Go on to the end", () => go(6000)], ["Begin again", begin]]), last = row2.children[1];
+    const row2 = buttons([["One step", () => go(1)], ["Go on to the end", () => go(MOST)], ["Begin again", begin]]), last = row2.children[1];
     box.append(choice(Object.entries(X.lists).map(([k, v]) => [k, v.name]), kind, (k) => ((kind = k), choose())), row, now, words, row2, start2);
     choose();
   },

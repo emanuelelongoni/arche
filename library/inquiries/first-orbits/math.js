@@ -58,7 +58,7 @@ export const mapWords = (h) => {
   return `${list(h)}. ${f.tail ? `After ${moves(f.tail)} it ${end}.` : f.ring === 1 ? "This position rests." : `This position lies on a ring of $${f.ring}$.`} ${back ? "" : "No move leads here."}`.trim();
 };
 /** Is there a position from which one gets to h? */
-export const canBefore = (h) => h[0] >= h.length - 1;
+export const canBefore = (h) => !h.length || h[0] >= h.length - 1;
 
 // ---- the slanted board: a card is [i, j], the j-th from below in the i-th heap ----
 export const cardsOf = (h) => h.flatMap((s, i) => Array.from({ length: s }, (_, j) => [i + 1, j + 1]));
@@ -111,21 +111,31 @@ export const diaryWords = (word) => {
   return `The raisin is between ${frac([left, parts])} and ${frac([left + 1, parts])}. If ${many ? "these letters are" : "this letter is"} repeated for ever, it is at ${frac(ringPlace(word))}.`;
 };
 
-// ---- a pushed raisin and its shadow, in numbers ----
+// ---- a pushed raisin and its shadow ----
 export const T = (x) => 1 - Math.abs(1 - 2 * x);
-export const pushed = (y, by) => Math.min(1, Math.max(0, T(y) + by));
-/** The honest raisin that ends where the pushed one is, and that was always in the same half. */
+/** Fold and push, without any rounding: the places and the pushes are whole numbers of hundredths. */
+export const pushed = (y, by) => Math.min(100, Math.max(0, Math.min(2 * y, 200 - 2 * y) + by));
+/** The honest raisin that ends where the pushed one is, and that was always in the same half. A place [a, q] means a/q hundredths, exactly. */
 export const shadow = (ys) => {
-  const xs = [ys.at(-1)];
-  for (let i = ys.length - 2; i >= 0; i--) xs.unshift(ys[i] <= 0.5 ? xs[0] / 2 : 1 - xs[0] / 2);
+  const xs = [[BigInt(ys.at(-1)), 1n]];
+  for (let i = ys.length - 2; i >= 0; i--) {
+    const [a, q] = xs[0];
+    xs.unshift([ys[i] <= 50 ? a : 200n * q - a, 2n * q]);
+  }
   return xs;
 };
-export const gap = (ys, xs) => Math.max(...ys.map((y, i) => Math.abs(y - xs[i])));
+/** The greatest distance of the two, in thousandths of the strip, rounded up. */
+export const gap = (ys, xs) =>
+  Math.max(...ys.map((y, i) => {
+    const [a, q] = xs[i], d = BigInt(y) * q - a;
+    return Number((10n * (d < 0n ? -d : d) + q - 1n) / q);
+  }));
 export const pushWords = (ys, e) => {
   const n = ys.length - 1;
-  if (!n) return `Each push has the size $${e}$ of the strip. Fold, and push.`;
+  const push = `A push moves the raisin by $${e / 100}$, or less if it comes to an end of the strip.`;
+  if (!n) return `${push} Fold, and push.`;
   const g = gap(ys, shadow(ys));
-  return `$${n}$ ${n === 1 ? "fold" : "folds"}. The honest raisin was never farther away than ${g < 0.0005 ? "$0.001$" : `$${(Math.ceil(g * 1000) / 1000).toFixed(3)}$`}. One push is $${e}$.`;
+  return `$${n}$ ${n === 1 ? "fold" : "folds"}. The honest raisin was ${g ? `never farther away than $${(g / 1000).toFixed(3)}$` : "always at the same place"}. ${push}`;
 };
 
 // ---- lists of fractions ----
@@ -135,11 +145,12 @@ export const lists = {
   times: { name: "six fractions", of: [[455, 33], [11, 13], [1, 11], [3, 7], [11, 2], [1, 3]] },
   primes: { name: "Conway's fourteen", of: [[17, 91], [78, 85], [19, 51], [23, 38], [29, 33], [77, 29], [95, 23], [77, 19], [1, 17], [11, 13], [13, 11], [15, 2], [1, 7], [55, 1]] },
 };
-/** The next number and the place of the fraction that was used, or null at the end. */
+/** The next number and the place of the fraction that was used, or null at the end. The fractions are positive. */
 export const next = (of, n) => {
-  const i = of.findIndex(([, q]) => n % BigInt(q) === 0n);
-  return i < 0 ? null : { n: (n / BigInt(of[i][1])) * BigInt(of[i][0]), i };
+  const i = of.findIndex(([p, q]) => (n * BigInt(p)) % BigInt(q) === 0n);
+  return i < 0 ? null : { n: (n * BigInt(of[i][0])) / BigInt(of[i][1]), i };
 };
+/** The prime factors of a positive whole number that has none above 29, as in all lists here. */
 export const factors = (n) => {
   const out = [];
   for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n]) {
@@ -147,17 +158,15 @@ export const factors = (n) => {
     while (n % p === 0n) (n /= p), e++;
     if (e) out.push([Number(p), e]);
   }
+  if (n !== 1n) throw new RangeError("a prime factor above 29");
   return out;
 };
 export const product = (n) => (n === 1n ? "$1$" : `$${factors(n).map(([p, e]) => (e === 1 ? p : `${p}^{${e}}`)).join(" \\cdot ")}$`);
-/** The exponent if n is a power of 2, or 0. */
-export const powerOf2 = (n) => {
-  const f = factors(n);
-  return f.length === 1 && f[0][0] === 2 ? f[0][1] : 0;
-};
+/** For a positive whole number: the exponent if it is a power of 2, or 0. */
+export const powerOf2 = (n) => (n & (n - 1n) ? 0 : n.toString(2).length - 1);
 export const listWords = (steps, stopped, found) => {
   const s = steps === 1 ? "one step" : `$${steps}$ steps`;
   if (stopped) return `No fraction will do. The run has stopped after ${steps ? s : "no step at all"}.`;
-  if (found?.length) return `${steps ? `After ${s}.` : ""} Powers of $2$ so far have the exponents $${found.join(", ")}$.`;
+  if (found?.length) return `${steps ? `After ${s}.` : ""} After the first number the powers of $2$ so far have the exponents $${found.join(", ")}$.`;
   return steps ? `After ${s}. The fraction that was used is marked.` : "Take a step: the first fraction that gives a whole number is used.";
 };

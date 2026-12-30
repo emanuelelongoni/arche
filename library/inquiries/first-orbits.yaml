@@ -2,7 +2,7 @@
 - id: random-step
   title: A step chosen at random
   question: |-
-    Take a set with $N$ points. For each point choose at random where the step leads, every point with the same chance. Then start somewhere and walk. The orbit has a tail of $t$ points and a cycle of $p$ points.
+    Take a set with $N \ge 1$ points. For each point choose at random where the step leads, every point with the same chance, and without looking at the choices for the other points. Several points may be sent to the same one. Then walk, beginning at a point that was fixed before the choices were made. The orbit has a tail of $t$ points and a cycle of $p$ points.
 
     1. Let a computer do this for several $N$, many times each. How large is $t + p$ on average, compared with $N$? How are $t$ and $p$ related?
     2. What is the chance that the first $k$ points of the orbit are all different? Use this to explain the size that you have seen.
@@ -40,12 +40,12 @@
 
     1. Calculate the orbit of $0.1$ with $8$, with $16$ and with $32$ correct digits. After how many steps do two of the calculations have nothing more to do with each other? Compare with what you expect from doubling on the circle.
     2. The computer has only finitely many numbers. So its orbit has a tail and a cycle. Find them for calculations with few digits. How do their lengths grow with the number of digits?
-    3. Draw how often the orbit visits each part of the interval, once from the calculation with $8$ and once from the one with $32$ digits. Why do the pictures agree although the orbits do not? Find the curve that they come near to, with the help of $x = \sin^2(\pi u)$.
-    4. For doubling itself a computer with binary digits ends at $0$. For $T$ it does not. Where is the difference, if both are the same motion with other names?
+    3. Draw how often the orbit visits each part of the interval, once from the calculation with $8$ and once from the one with $32$ digits. Say how you round, which steps you count, and how wide the parts are. When do the pictures agree although the orbits do not, and when do they differ? If $u$ is chosen evenly between $0$ and $1$, how is $x = \sin^2(\pi u)$ distributed? Find the curve and compare. Why need a rounded orbit not follow it?
+    4. For doubling itself a computer with finitely many binary digits must end at $0$. For $T$ the rounded orbit may end at $0$ or in another cycle. Find examples. With $h(u) = \sin^2(\pi u)$ we have $T(h(u)) = h(2u)$, but $u$ and $1 - u$ give the same point $h(u)$. Where does the difference come from?
     5. Which statements about the true motion would you now believe if they rest on a calculation? Which not? For at least one statement of each kind give a reason that is more than experience.
   good:
     - "The number of steps until two calculations separate is predicted before it is measured."
     - "It is said which results depend on the way of rounding."
-    - "The curve of the third part is derived, and it is said what is still missing for a proof that the pictures come near to it."
+    - "The curve of the third part is derived, and it is said for which way of rounding and counting the pictures come near to it, and what is missing for a proof."
   why: |-
     *Dynamics and computing.* The single prediction fails after a short time. Something else survives, and one can say what.

@@ -1246,6 +1246,7 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
 import Arche.Lessons.Astra.NtDedekindZetaSmallGapsAlgebra1.ClassPrimes
+import Arche.Lessons.Astra.NtDedekindZetaSmallGapsAlgebra2.FourColours
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers

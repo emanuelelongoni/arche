@@ -160,7 +160,7 @@ Let $X$ and $Y$ be complete and $T : X \to Y$ bounded, linear and surjective, wi
 Use $T$ as the machine with rough answers for $S$.
 +++
 Let $y$ be given, and take $x$ with $Tx = y$ and $\|x\| \le C\|y\|$. As an answer to $Sx = y$ it has the error
-$$\|y - Sx\| = \|(T - S)x\| \le \|S - T\|\,C\,\|y\| = q\,\|y\| \quad\text{with } q < 1 .$$
+$$\|y - Sx\| = \|(T - S)x\| \le \|S - T\|\,C\,\|y\| = q\,\|y\| , \quad q < 1 .$$
 So $S$ can be solved up to the factor $q$ at a bounded price. Asking again gives exact solutions, with $\|x\| \le \frac C{1 - q}\|y\|$. *A map that reaches everything goes on doing so if one changes it a little.*
 :::
 

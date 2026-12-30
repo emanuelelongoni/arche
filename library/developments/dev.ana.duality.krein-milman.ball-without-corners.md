@@ -73,7 +73,7 @@ How does one find a corner if one cannot see the set? In $\mathbb R^n$ one goes 
 A *face* of a convex set $K$ is a nonempty closed convex part $F$ with this property: if a point of $F$ is the middle of two points of $K$, both belong to $F$. [A side of a square is a face][^faces], and so is the whole square. *A face that consists of one point is a corner.*
 
 [^faces]: ![faces]
-  A half disc set on a square. Red: some of its faces, a side, two corners, a point of the arc.
+  A half disc set on a square, and some of its faces: the lower side, two corners, a point of the arc.
 
 :::pause faces
 Let $f$ be a continuous linear function, and let $K$ be compact. Why is the set of the points of $K$ at which $f$ is largest a face?

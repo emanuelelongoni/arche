@@ -33,7 +33,7 @@ $$\int_0^1 w(t)\,dt = 0, \qquad \int_0^1 (1 - t)\,w(t)\,dt = 1 .$$
 :::pause combine
 Subtract half of the first equation from the second. What do you get, and what does it say about the greatest value of $|w|$?
 +++
-$$1 = \int_0^1\Bigl(\frac12 - t\Bigr)w(t)\,dt \le \max|w| \cdot \int_0^1\Bigl|\frac12 - t\Bigr|\,dt = \frac14\max|w| .$$
+$$1 = \int_0^1\Bigl(\frac12 - t\Bigr)w\,dt \le \max|w| \cdot \int_0^1\Bigl|\frac12 - t\Bigr|\,dt = \tfrac14\max|w| .$$
 So $\max|w| \ge 4$.
 :::
 

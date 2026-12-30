@@ -55,7 +55,7 @@ Let $x_1, x_2, \dots$ be vectors that come near to every vector of a normed spac
 Take an $x_i$ near $x$. By how much can $f_k(x)$ and $f_k(x_i)$ differ?
 +++
 Let $\varepsilon > 0$, and choose $i$ with $\|x - x_i\| \le \varepsilon$. Then
-$$|f_k(x) - f_l(x)| \le |f_k(x - x_i)| + |f_k(x_i) - f_l(x_i)| + |f_l(x_i - x)| \le 2\varepsilon + |f_k(x_i) - f_l(x_i)| .$$
+$$\begin{aligned}|f_k(x) - f_l(x)| &\le |f_k(x - x_i)| + |f_k(x_i) - f_l(x_i)| \\ &\quad + |f_l(x_i - x)| \\ &\le 2\varepsilon + |f_k(x_i) - f_l(x_i)| .\end{aligned}$$
 For large $k$ and $l$ the last term is less than $\varepsilon$. So the numbers $f_k(x)$ form a Cauchy sequence, and they converge. In the limit, $f(x + y) = f(x) + f(y)$, $f(tx) = tf(x)$, and $|f(x)| \le \|x\|$.
 :::
 

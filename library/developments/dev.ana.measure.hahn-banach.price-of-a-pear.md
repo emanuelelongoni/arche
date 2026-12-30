@@ -75,12 +75,12 @@ There is one lower and one upper bound for every $u$ in $U$.
 
 That is a crowd of conditions, one from above and one from below for each heap of apples. Why should there be a number that satisfies all of them? Only a lower bound that is greater than an upper one could spoil it, and [the two may come from different heaps][^crowd] $u$ and $w$. But
 
-$$f(u) + f(w) = f(u + w) \le p\bigl((u - v) + (w + v)\bigr) \le p(u - v) + p(w + v) .$$
+$$\begin{aligned}f(u) + f(w) = f(u + w) &\le p\bigl((u - v) + (w + v)\bigr) \\ &\le p(u - v) + p(w + v) .\end{aligned}$$
 
 Move two terms to the other side, and you read: *every lower bound is at most every upper bound.* The pear has cancelled. Whoever could earn with the help of a pear that is bought here and sold there could have earned without any pear.
 
 [^crowd]: ![crowd]
-  Lower bounds (blue) and upper bounds (red) for the price of a pear, one of each for every number of apples in the heap. They never cross.
+  Lower bounds, drawn from below, and upper bounds, drawn from above, for the price of a pear, one of each for every number of apples in the heap. They never cross.
 
 So the greatest lower bound and the least upper bound leave an interval, perhaps a single point. Take any $c$ in it. For $u + v$ and $u - v$ the condition holds, and [stretching gives all $u + tv$][^stretch].
 
@@ -88,7 +88,7 @@ So the greatest lower bound and the least upper bound leave an interval, perhaps
 
 :::atom ana.duality.freedom | How much freedom there is
 Let $p$ be sublinear on a real vector space $X$, let $U$ be a subspace, and let $f : U \to \mathbb R$ be linear with $f \le p$ on $U$. For $v \in X$ let
-$$m = \sup_{u \in U}\bigl(f(u) - p(u - v)\bigr), \qquad M = \inf_{u \in U}\bigl(p(u + v) - f(u)\bigr) .$$
+$$m = \sup_{u \in U}\bigl(f(u) - p(u - v)\bigr), \quad M = \inf_{u \in U}\bigl(p(u + v) - f(u)\bigr) .$$
 Then $m \le M$, and the numbers $F(v)$, for all linear $F : X \to \mathbb R$ with $F = f$ on $U$ and $F \le p$ on $X$, are exactly the numbers from $m$ to $M$.
 :::
 

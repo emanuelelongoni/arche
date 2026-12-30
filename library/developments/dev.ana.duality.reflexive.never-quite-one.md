@@ -31,7 +31,7 @@ To earn $1$, both halves must bring $\frac12$. The left half brings $\frac12$ on
 :::
 
 [^steep]: ![steep]
-  Three functions that fall more and more steeply. The two red triangles are what the first one loses.
+  Three functions that fall more and more steeply. The two shaded triangles are what the first one loses.
 
 :::recall guess
 This was your guess. If you named a function that jumps in the middle, you have seen the way out as well: it is the best one, only it does not belong to the space.

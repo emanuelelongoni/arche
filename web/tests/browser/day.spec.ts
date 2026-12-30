@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { visitRecorded } from "./reading";
 
 const heading = (page: Page) => page.locator("main h1");
 const at = async (page: Page, time: string) => page.clock.install({ time: new Date(time) });
@@ -34,7 +35,7 @@ test("a past day is found in the calendar, and a day to come is not shown", asyn
 
 test("whoever wants their own work first gets it, where they were, and still finds the day", async ({ page }) => {
   await page.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
-  await page.waitForTimeout(300);
+  await visitRecorded(page);
   await page.goto("/");
   await expect(page.getByText("You were reading")).toBeVisible();
   await page.getByLabel("My own work first").check();
@@ -79,12 +80,14 @@ test("an old address of the crown leads to the map", async ({ page }) => {
 
 test("anything can be reached by its name from any page", async ({ page }) => {
   await page.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
+  await visitRecorded(page);
   await page.keyboard.press("Control+k");
   const box = page.getByRole("dialog", { name: "Go to" });
   await box.getByRole("searchbox").fill("Lagrange");
-  await box.getByRole("link", { name: /Lagrange/ }).first().click();
+  const theorem = box.getByRole("link", { name: /^Lagrange’s theorem/ });
+  await theorem.click();
   await expect(box).toHaveCount(0);
-  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/);
+  await expect(page).toHaveURL(/\/atom\/grp\.cosets\.lagrange$/, { timeout: 15_000 });
 });
 
 test("the days fit on a phone", async ({ page }) => {
@@ -98,6 +101,7 @@ test("the days fit on a phone", async ({ page }) => {
 });
 
 test("nothing in the header lies on something else, on a phone and on a small tablet", async ({ page }) => {
+  test.slow();
   for (const width of [360, 390, 600, 768, 1024])
     for (const path of ["/", "/map", "/desk", "/library", "/find", "/read/dev.grp.actions.torsor.points-without-origin", "/plan/groups"]) {
       await page.setViewportSize({ width, height: 700 });

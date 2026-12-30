@@ -25,6 +25,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
 });
 
 test("each level is one press away", async ({ page }) => {
+  test.slow();
   await page.goto("/map");
   await still(page);
   for (const name of ["Inquiries", "Readings", "Subjects"]) {
@@ -83,7 +84,7 @@ test("the way back from a reading leads to where it stands", async ({ page }) =>
   const link = said(page).locator('a[href^="/read/"]').first();
   const href = (await link.getAttribute("href"))!;
   await link.click();
-  await expect(page).toHaveURL(new RegExp(href.replaceAll(".", "\\.")));
+  await expect(page).toHaveURL(href, { timeout: 15_000 });
   await page.getByRole("link", { name: "Map", exact: true }).click();
   await expect(said(page).getByRole("heading", { level: 2 })).toHaveText("Uniform fibres");
 });

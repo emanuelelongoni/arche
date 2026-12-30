@@ -18,6 +18,7 @@ function useSelected() {
       if (s && !s.isCollapsed && s.anchorNode?.parentElement?.closest("main")) last.current = s.toString().replace(/\s+/g, " ").trim().slice(0, 1000);
     };
     document.addEventListener("selectionchange", look);
+    look(); // A reader may already have selected a passage while the scripts were loading.
     return () => document.removeEventListener("selectionchange", look);
   }, []);
   return last;

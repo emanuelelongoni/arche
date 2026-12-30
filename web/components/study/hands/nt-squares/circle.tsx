@@ -37,7 +37,7 @@ export default function Circle() {
         </p>
         <p aria-live="polite">
           Four times this is <b>{shown}</b>
-          {shown === crossings(r) ? ", the number of crossings." : `, ${Math.abs(shown - crossings(r))} too ${shown > crossings(r) ? "many" : "few"}.`} The area is {(Math.PI * n).toFixed(1)}.
+          {shown === crossings(r) ? ", the number of crossings." : `, ${Math.abs(shown - crossings(r))} too ${shown > crossings(r) ? "many" : "few"}.`} The area is about {(Math.PI * n).toFixed(1)}.
         </p>
       </div>
     </div>

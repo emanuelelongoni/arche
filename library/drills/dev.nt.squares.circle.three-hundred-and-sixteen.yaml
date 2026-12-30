@@ -43,7 +43,8 @@ piles:
       load: 2
       belief: The error is a fixed share of the area.
     form: choice
-    question: The radius of a disc is made ten times as large. What happens to Gauss's bound for the difference between the area and the number of crossings?
+    question: The radius $r$ of a large disc is made ten times as large. What happens to Gauss's bound $\sqrt2\,\pi r + \frac\pi2$ for the difference between the area
+      and the number of crossings?
     options:
     - It becomes about ten times as large.
     - It becomes about a hundred times as large.
@@ -53,10 +54,11 @@ piles:
     - ''
     - So does the area. But errors come only from the edge.
     - More unit squares lie across the edge.
-    - The difference divided by the area becomes smaller, but not the bound for the difference itself.
+    - The bound divided by the area becomes smaller, but not the bound itself.
     answer: 0
     explanation: The unit squares differ from the disc only near the circle, and the circle becomes ten times as long. The area becomes a hundred times
-      as large. So the error *divided by the area* becomes smaller and goes to $0$.
+      as large. So the bound *divided by the area* becomes about one tenth of what it was. This shows that for large discs the error divided by the area
+      goes to $0$. It need not become smaller in every single step, because a small disc can have a very small error by chance.
     lean:
       status: open
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/other-grid

@@ -39,6 +39,11 @@ test("counts the crossings of a disc twice", () => {
   for (let r = 1; r <= 30; r++) assert.equal(crossings(r), 4 * alternating(r * r, r * r));
   assert.equal(crossings(10), 316);
 });
+test("the square of the distance is next / t, also next to 0 and to 1", () => {
+  assert.equal(along({ x: 10579, y: -21622, t: 10765 }, [1, -2], 5).next, 4);
+  assert.equal(along({ x: -5953, y: -7002, t: 2549 }, [-3, -2], 13).next, 2548);
+});
+
 test("follows a line to a second point", () => {
   assert.deepEqual(along({ x: 11, y: 2, t: 5 }, [2, 0], 5), { to: { x: 1, y: -2, t: 1 }, next: 1 });
   assert.deepEqual(along({ x: 61, y: 6, t: 17 }, [4, 0], 13), { to: { x: -1, y: 18, t: 5 }, next: 5 });

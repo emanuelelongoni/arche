@@ -353,7 +353,7 @@ The third direction did not help, and the fourth one does. How far does it help?
 
 One solution is
 $$\begin{pmatrix} a & b & c & d \\ -b & a & -d & c \\ -c & d & a & -b \\ -d & -c & b & a \end{pmatrix} .$$
-In the upper left corner stands the square on the paper with the side $(a, b)$ and the next side $(-b, a)$.
+If $a$ and $b$ are not both $0$, the square on the paper with the side $(a, b)$ and the next side $(-b, a)$ stands in the upper left corner.
 
 So whenever a whole number $n \ge 1$ is a sum $a^2 + b^2 + c^2 + d^2$ of four squares of whole numbers, there is a four-dimensional cube with the edge $\sqrt n$ on the dots. For $n = 3$ it has the edges $(1, 1, 1, 0)$, $(-1, 1, 0, 1)$, $(-1, 0, 1, -1)$, $(0, -1, 1, 1)$. *Which numbers are sums of four squares?*
 

@@ -159,8 +159,8 @@ piles:
       load: 3
       belief: If the rule for products holds, the descent works.
     form: choice
-    question: For $x^2 + ny^2$ there is a rule for products for every $n$. For which $n \ge 1$ does the estimate with the smallest remainders give a multiple
-      that is surely smaller than $m$?
+    question: For $x^2 + ny^2$ there is a rule for products for every $n$. For which $n \ge 1$ does the estimate with the smallest remainders alone show
+      that the new multiple is smaller than $m$?
     options:
     - only for $n = 1$ and $n = 2$
     - for all $n$
@@ -173,6 +173,8 @@ piles:
     - For $n = 5$ we have seen a step that leads up.
     answer: 0
     explanation: The remainders are at most $\frac m2$, so $u^2 + nv^2 \le (1 + n)\frac{m^2}4$. This is smaller than $m^2$ exactly for $n < 3$. For $n =
-      3$ the new multiple may be equal to $m$, and one has to look more closely.
+      3$ it leaves open whether the new multiple is equal to $m$, and one has to look more closely. (In the descent from $mp = x^2 + 3y^2$ with a prime
+      $p$ and $1 < m < p$ this never happens. Then $|u| = |v| = \frac m2$, so $x$ and $y$ would be odd multiples of $\frac m2$. An odd square plus three
+      times an odd square is divisible by $4$, so $m^2$ would divide $mp$, and $m$ would divide $p$.)
     lean:
       status: open

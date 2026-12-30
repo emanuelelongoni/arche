@@ -167,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write knife proof | The shoemaker's knife
-The region between a circle and two smaller ones on a diameter was called a shoemaker's knife, *arbelos*, by the Greeks. Let $0 < p < 1$. In a circle with a diameter of length $1$ lie two circles that touch each other and the large one, with the diameters $p$ and $1 - p$ on the same line. A chain begins with the second circle, and each further circle touches the large one, the first one and the one before.
+Cut a circle and two smaller ones in it along their common diameter. The region between the three half circles was called a shoemaker's knife, *arbelos*, by the Greeks. Let $0 < p < 1$. In a circle with a diameter of length $1$ lie two circles that touch each other and the large one, with the diameters $p$ and $1 - p$ on the same line. A chain begins with the second circle, and each further circle touches the large one, the first one and the one before.
 
 (a) Show that the centre of the circle with the number $n$ is $n$ of its own diameters above the line, whatever $p$ is.
 

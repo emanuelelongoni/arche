@@ -140,7 +140,7 @@ If one replaces $\rho$ by $-\rho$ and all signs by their opposites, the equation
 :::
 
 :::recall guess
-In each of three pairs one circle only becomes smaller. The other one grows until it is a line, comes back from the other side and becomes smaller. In the end both are the same coin. Two of the six vanish into each coin. This was your guess:
+In each of three pairs one circle only becomes smaller. The other one becomes very large at some moment, is a line, comes back from the other side and then becomes smaller. In the end both are the same coin. Two of the six vanish into each coin. This was your guess:
 :::
 
 That for fixed signs there are two solutions is a case of something general. The two linear equations describe a line, and the third one a surface of degree two, and [a line meets it in at most two points or lies in it](/read/dev.geo.conics.box.always-twenty).

@@ -78,7 +78,7 @@ Then $xyxy = e$, so $xy = yx$. There are the four elements $e$, $x$, $y$, $xy$, 
 
 ## The polygon
 
-Now we can say where the pentagon is. Let $n \ge 3$, and draw a regular polygon with $n$ corners. Number the corners $0, 1, \dots, n-1$ as they follow one another, and count modulo $n$. The reflection in the line that lies half of $j$ steps after the corner $0$ brings each corner $k$ to $j - k$. There is one such line for each $j$, and no other mirror, since a mirror is known by the corner $j$ to which it brings the corner $0$. So there are $n$ mirrors, and from each to the next the angle is half of $\frac1n$ of a full turn.
+Now we can say where the pentagon is. Let $n \ge 3$, and draw a regular polygon with $n$ corners. Number the corners $0, 1, \dots, n-1$ as they follow one another, and count modulo $n$. The reflection in the line that lies half of $j$ steps after the corner $0$ brings each corner $k$ to $j - k$. There is one such line for each $j$, and there is no other mirror. For let a mirror bring the corner $0$ to the corner $j$. If $j \ne 0$, it can only be the line that halves the segment between the two at a right angle. If $j = 0$, it goes through the corner $0$. It also goes through the centre of the polygon, because every motion of the polygon keeps the centre of the circle through all corners. So it is one line again. So there are $n$ mirrors, and from each to the next the angle is half of $\frac1n$ of a full turn.
 
 Take two mirrors that are next to each other. Reflecting first in one and then in the other gives [a turn by twice the angle][^twice] from the first to the second, so by one step of the polygon. This turn has the order $n$.
 
@@ -96,7 +96,7 @@ For $n \ge 3$ the group of all motions of a regular polygon with $n$ corners is 
 :::
 
 :::atom grp.zoo.dn-normal-form | Calculating in $D_n$
-For $n \ge 3$ let $r$ be the turn by one step and $x$ a reflection. For $n = 2$ let $r$ be the half turn of the rectangle, and for $n = 1$ let $r = e$. Then $r^n = e$, $x^2 = e$ and $xr = r^{-1}x$. The $2n$ elements are the turns $e, r, \dots, r^{n-1}$ and the reflections $x, rx, \dots, r^{n-1}x$.
+For $n \ge 3$ let $r$ be the turn by one step and $x$ a reflection. For $n = 2$ let $r$ be the half turn of the rectangle and $x$ one of its two reflections. For $n = 1$ let $r = e$, let $x$ be the element other than $e$, and call it the reflection. Then $r^n = e$, $x^2 = e$ and $xr = r^{-1}x$. The $2n$ elements are the turns $e, r, \dots, r^{n-1}$ and the reflections $x, rx, \dots, r^{n-1}x$.
 :::
 
 So whenever two elements of order two meet somewhere in the world, and their product has a finite order $n \ge 3$, there is a polygon with $n$ corners. For $n = 2$ there is a rectangle that is not a square. What happens if the product never comes back, we shall see at the end.
@@ -131,7 +131,7 @@ If $n$ is a prime number, any two different mirrors will do. And if $i = j$, the
 
 In a square, two mirrors go through corners and two through the middles of sides. In a regular pentagon every mirror goes through a corner and through the middle of the opposite side. How does [the group](/read/dev.grp.actions.class-equation.conjugating-itself) say this?
 
-Carry the mirror $r^kx$ by the turn $r$:
+Let $r$ be the turn by one step in the direction in which we count, and let $x$ now be the reflection in the mirror $0$. It brings the corner $i$ to $-i$, so $r^kx$ brings it to $k - i$. So $r^kx$ is the reflection in the mirror $k$. Carry it by the turn $r$:
 $$r\,(r^kx)\,r^{-1} = r^{k+1}\,(x r^{-1}) = r^{k+1}\,r\,x = r^{k+2}x .$$
 
 So the number of a mirror changes by *two*. If one goes round the polygon by one corner, one passes two mirrors. If $n$ is odd, one reaches all mirrors in this way: after $0, 2, 4, \dots, n - 1$ comes $n + 1$, which is the mirror $1$, and then the other odd numbers follow. If $n$ is even, the mirrors with even numbers remain among themselves, and so do those with odd numbers.

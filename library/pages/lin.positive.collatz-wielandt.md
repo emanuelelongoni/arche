@@ -85,7 +85,8 @@ Let $A$ and $B$ have the same size and no negative entries, and let $c_{ij} = \s
 $$\rho(C) \le \sqrt{\rho(A)\,\rho(B)} .$$
 +++
 Every arrow of $C$ is one of $A$ and one of $B$, so they are irreducible. Let $Ax = \rho(A)x$ and $By = \rho(B)y$ with positive $x$ and $y$. The guess is $z_i = \sqrt{x_iy_i}$. By the inequality of Cauchy and Schwarz
-$$(Cz)_i = \sum_j\sqrt{a_{ij}x_j}\,\sqrt{b_{ij}y_j} \le \sqrt{\sum_ja_{ij}x_j}\,\sqrt{\sum_jb_{ij}y_j} = \sqrt{\rho(A)x_i\,\rho(B)y_i} = \sqrt{\rho(A)\rho(B)}\;z_i .$$
+$$(Cz)_i = \sum_j\sqrt{a_{ij}x_j}\,\sqrt{b_{ij}y_j} \le \sqrt{\sum_ja_{ij}x_j}\,\sqrt{\sum_jb_{ij}y_j} .$$
+The two sums are $\rho(A)x_i$ and $\rho(B)y_i$, so the right side is $\sqrt{\rho(A)\rho(B)}\;z_i$.
 So all ratios of $Cz$ to $z$ are at most $\sqrt{\rho(A)\rho(B)}$.
 :::
 

@@ -133,7 +133,7 @@ Each element moves $x$ by a whole number. If this is not $0$, all its powers mov
 No. The two motions $u$ and $v$ generate a counterexample.
 :::
 
-It is known as the group of the *Klein bottle*. So it is not contained in any free group. One relation between two elements shows it, if these are not powers of one element.
+The group that $u$ and $v$ generate is known as the group of the *Klein bottle*. It is not contained in any free group, because $u^2 = v^2$ and $u \ne v$. One relation between two elements shows it, if these are not powers of one element.
 
 And three elements? The theorem stops there. The elements $a$, $b$ and $ab$ obey a relation, and they are not powers of one element.
 

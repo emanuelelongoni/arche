@@ -95,7 +95,7 @@ So for each letter the prescriptions are an injective map from some of the point
 For each element $g \neq e$ of a free group there is a homomorphism to a finite group that does not send $g$ to $e$.
 :::
 
-[Three roots of an equation overlook the cord $a^2ba^{-2}b^{-1}$](/read/dev.top.turns.two-nails.picture-on-two-nails), which hangs on two nails. A row of seven points sees it, and for every word there is such a row.
+[Three roots of an equation overlook the cord $a^2ba^{-2}b^{-1}$](/read/dev.top.turns.two-nails.picture-on-two-nails), which hangs on two nails. A row of seven points sees it, and for every reduced word that is not empty there is such a row.
 
 Groups with this property are called [*residually finite*][^resid].
 

@@ -177,7 +177,7 @@ Let $\Gamma$ be the group that the matrices $a$ and $b$ of the opening generate.
 
 (b) Show that no matrix in $\Gamma$ except the identity has a power, with an exponent other than $0$, that is the identity.
 
-(c) Show that only the identity commutes with all matrices in $\Gamma$.
+(c) Show that no matrix in $\Gamma$ except the identity commutes with all matrices in $\Gamma$.
 +++ hint
 You may calculate with remainders, or use that $\Gamma$ is free.
 +++
@@ -185,7 +185,7 @@ You may calculate with remainders, or use that $\Gamma$ is free.
 
 (a) The square of this matrix is the identity, so (b) excludes it. One can also see it with remainders. In $a$, $b$ and their inverses the entries on the diagonal leave the remainder $1$ on division by $4$, and the others are even. If two matrices have this property, so has their product, for in $pp' + qr'$ the second term is divisible by $4$, and in $pq' + qs'$ both are even. But $-1$ leaves the remainder $3$.
 
-(c) $\Gamma$ is free with the free basis $a$, $b$. [What commutes with $a$ and is not $e$ is a power of the same element as $a$](/read/dev.grp.letters.one-relation.same-twelve), and as $a$ is a letter, it is a power of $a$. In the same way it is a power of $b$. But no power of $a$ other than $e$ is a power of $b$.
+(c) Let $g$ in $\Gamma$ commute with all of $\Gamma$. The group is free with the free basis $a$, $b$. [What commutes with $a$ and is not $e$ is a power of the same element as $a$](/read/dev.grp.letters.one-relation.same-twelve), and as $a$ is a letter, it is a power of $a$. So $g$ is a power of $a$. In the same way it is a power of $b$. But no power of $a$ other than $e$ is a power of $b$.
 :::
 
 ::problem x.grp.free.ping-pong.15

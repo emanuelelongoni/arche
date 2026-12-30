@@ -87,7 +87,7 @@ $$ba^{-1}\cdot a^2 \cdot (ab)^{-1} \cdot (ba^{-1})^{-1} \cdot ab .$$
 
 ## Nobody reaches the middle
 
-Now the main point. *These generators obey no relation.* Here is the idea. A product of generators is a walk that goes along some arrows outside the tree, one after the other, and between them it travels in the tree. After each generator it should go home to $H$ and out again. But home and out again shortens to the direct way in the tree. This never uses an arrow outside the tree, so it cannot cancel the letter of such an arrow. *The letters in the middle stay.*
+Now the main point. *These generators obey no relation.* Here is the idea. A product of generators is a walk that goes along some arrows outside the tree, one after the other, and between them it travels in the tree. After each generator it should go home to $H$ and out again. But home and out again shortens to the direct way in the tree. This never uses an arrow outside the tree, so it cannot cancel the letter of such an arrow. And if two such arrows follow each other directly, they cancel only if a generator stands beside its own inverse. *The letters in the middle stay.*
 
 :::write free proof | No relation
 Let $g_1, \dots, g_n$ with $n \ge 1$ be generators as above or their inverses, so that no generator stands beside its own inverse. Show that $g_1 g_2 \cdots g_n \ne e$.
@@ -206,6 +206,7 @@ The points are the remainders $0, 1, 2$. From $i$ the arrows $a$ and $b$ both le
 
 *First tree:* $a$ from $0$ to $1$ and $a$ from $1$ to $2$. So $t_0 = e$, $t_1 = a$, $t_2 = a^2$. The other arrows give
 $$u = b\,a^{-1}, \quad v = a\,b\,a^{-2}, \quad w = a^3, \quad z = a^2 b .$$
+(The names are not those of the drawing.)
 
 *Second tree:* $a$ from $0$ to $1$ and $b$ from $2$ to $0$, walked backwards. So $t_0 = e$, $t_1 = a$, $t_2 = b^{-1}$. The other arrows are $b$ from $0$ to $1$, $a$ from $1$ to $2$, $b$ from $1$ to $2$ and $a$ from $2$ to $0$. They give
 $$b\,a^{-1}, \quad a\cdot a\cdot b = a^2b, \quad a\cdot b\cdot b = ab^2, \quad b^{-1}a .$$

@@ -60,7 +60,7 @@ Let $H$ have the finite index $k$ in the free group on $n$ letters, with $n$ fin
 $$k(n-1)+1 .$$
 :::
 
-For the net of a cube, or any other, [the same count is wires less knots plus one](/read/dev.top.coverings.graph-free.spider-on-a-cube).
+The same count works for every finite connected net, such as that of a cube. [The number of its independent loops is wires less knots plus one](/read/dev.top.coverings.graph-free.spider-on-a-cube).
 
 One may also write it so: rank less $1$ is multiplied by the index. For $n = 1$ this rank is always $1$. Subgroups of $\mathbb Z$ need only one generator, however large the index is. *From two letters on the number grows with the index.*
 
@@ -86,7 +86,7 @@ In $\mathbb Z^2$ it does not matter by which way one goes to a place. In the fre
 
 ## Paper without end
 
-Now both sums shall be $0$. These words form the *commutator subgroup* of $F(a,b)$. The plan is [squared paper without end][^comb]. A point is a pair of whole numbers. For the tree take the arrows $a$ in the row through $H$, and all arrows $b$.
+Now both sums shall be $0$. These words form the *commutator subgroup* of $F(a,b)$, which all commutators $uvu^{-1}v^{-1}$ generate. The plan is [squared paper without end][^comb]. A point is a pair of whole numbers. For the tree take the arrows $a$ in the row through $H$, and all arrows $b$.
 
 [^comb]: ![comb]
   A piece of the plan. The comb is red. Each arrow outside it gives a generator.

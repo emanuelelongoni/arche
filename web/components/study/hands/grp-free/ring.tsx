@@ -104,7 +104,7 @@ export default function Ring() {
           </p>
         ) : rings[0].length !== rings[1].length ? (
           <p>Nothing more can be struck out, and the rings have different numbers of beads. So the words are not conjugate.</p>
-        ) : turns >= rings[1].length - 1 ? (
+        ) : turns >= rings[1].length - 1 && g === null ? (
           <p>You have seen the second ring from every beginning, and it never agrees with the first one. So the words are not conjugate.</p>
         ) : (
           <p>Nothing more can be struck out. Turn the second ring. Can it look like the first one?</p>

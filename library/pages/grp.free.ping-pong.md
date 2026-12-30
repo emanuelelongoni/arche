@@ -155,7 +155,7 @@ Let $s$ and $t$ be elements of order $2$ in a group that acts on a set, with two
 
 (a) One would like to say: a word $s\,t\,s\,t\cdots$, taken by turns, is never $e$, except the empty one. Show with two points that this is false.
 
-(b) Now let $H$ and $K$ be subgroups in place of $s$ and $t$. Each element of $H$ except $e$ throws $B$ into $A$, and each element of $K$ except $e$ throws $A$ into $B$. Let $H$ have at least three elements, and $K$ at least two. Show that a product of elements other than $e$, taken by turns from $H$ and $K$, is never $e$.
+(b) Now let $H$ and $K$ be subgroups in place of $s$ and $t$. Each element of $H$ except $e$ throws $B$ into $A$, and each element of $K$ except $e$ throws $A$ into $B$. Let $H$ have at least three elements, and $K$ at least two. Show that a product of at least one element other than $e$, taken by turns from $H$ and $K$, is never $e$.
 +++ hint
 For (a), what if $s = t$?
 +++ hint

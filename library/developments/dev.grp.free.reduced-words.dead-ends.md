@@ -49,7 +49,7 @@ Why does the road $y^{-1}$ lead back from the end of the road $y$ to its beginni
 If $ry$ is reduced, it ends with $y$. So the road $y^{-1}$ takes this letter away again. If $r = r'y^{-1}$, the road $y$ has led to $r'$. The word $r'$ does not end with $y$, because $r$ is reduced. So the road $y^{-1}$ leads to $r'y^{-1} = r$.
 :::
 
-And why does no walk lead round? On a round trip there would be a crossing that is farthest from $\epsilon$. The walk would come to it from a shorter word and leave it to another shorter word. But a word has only one shorter neighbour, itself without its last letter.
+And why does no walk lead round? On a round trip there would be a crossing whose word has the most letters. The walk would come to it from a shorter word and leave it to another shorter word. But a word has only one shorter neighbour, itself without its last letter.
 
 In mathematics a net of crossings and roads in which any two crossings are joined by a walk and no walk leads round is called a *tree*.
 
@@ -176,7 +176,7 @@ For (c), let $a$ and $b$ be the reflections in two different points. What is $ab
 
 (b) The crossings are the finished words. From $r$ the road $y$ leads to $ry$, or, if $r$ ends with $y$, to $r$ without its last letter. At each crossing two roads meet, one $a$ and one $b$. So the town is a single endless street, on which roads $a$ and $b$ alternate. If one walks a road $y$ twice, one is back at the same place. So striking out $yy$ does not move the end of the walk, and the walk of a finished word ends at this word. The rest is as before.
 
-(c) Let $a$ be the reflection $x \mapsto -x$ and $b$ the reflection $x \mapsto 2 - x$. Then $aa$ and $bb$ are the identity, so each word has the same value as its finished form. With $b$ first and then $a$ one gets $ab\colon x \mapsto x - 2$, and $(ab)^k$ is $x \mapsto x - 2k$. An alternating word with an even number of letters, not empty, is $(ab)^k$ or $(ba)^k = (ab)^{-k}$ with $k \ge 1$, so it is a translation that moves every number. An alternating word with an odd number of letters is a reflection, since $x$ gets a minus sign. So only the empty word is the identity. If two finished words $u$ and $v$ had the same value, then $uv^{-1}$ would have the value of the identity, so its finished form would be empty, and $u = v$. So the groups have the same table. (This group is called the *infinite dihedral group*. Two mirrors that cross make [its finite relatives](/read/dev.grp.zoo.dn-two-involutions.two-mirrors).)
+(c) Let $a$ be the reflection $x \mapsto -x$ and $b$ the reflection $x \mapsto 2 - x$. Then $aa$ and $bb$ are the identity, so each word has the same value as its finished form. With $b$ first and then $a$ one gets $ab\colon x \mapsto x - 2$, and $(ab)^k$ is $x \mapsto x - 2k$. An alternating word with an even number of letters, not empty, is $(ab)^k$ or $(ba)^k = (ab)^{-k}$ with $k \ge 1$, so it is a translation that moves every number. An alternating word with an odd number of letters is a reflection, since $x$ gets a minus sign. So only the empty word is the identity. If two finished words $u$ and $v$ had the same value, then $uv^{-1}$ would have the value of the identity, so its finished form would be empty, and $u = v$. So the groups have the same table. (This group is called the *infinite dihedral group*. Two mirrors of a regular polygon make [its finite relatives](/read/dev.grp.zoo.dn-two-involutions.two-mirrors).)
 :::
 
 :::write own-words proof | Words that move words

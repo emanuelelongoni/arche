@@ -18,8 +18,8 @@ export const pieces = {
     const g = S("g", {}, svg);
     const show = (on) => {
       g.replaceChildren();
-      if (on) both.forEach(([z, at], f) => X.speeds(z, f ? 6 : 12).forEach(([p, q]) => { seg(g, at(p), at(q), "si-go"); dot(g, at(q), 4, "si-tip"); }));
-      say(says, on ? "Each stroke begins at the coast and goes the way that the coast would go in a very short time at this speed. At the capes it is long. In the bays it points to the sea." : X.sayIslands(0, X.STAR));
+      if (on) both.forEach(([z, at], f) => X.speeds(z, f ? 20 : 12).forEach(([p, q]) => { seg(g, at(p), at(q), "si-go"); dot(g, at(q), 3, "si-tip"); }));
+      say(says, on ? "Each stroke begins at the coast and goes the way that the coast would go in a very short time at this speed. At the capes it is long and points inland. In the narrow bays it is longer still and points to the sea." : X.sayIslands(0, X.STAR));
     };
     box.append(says, choice([[false, "The coasts"], [true, "The speeds"]], false, show));
     show(false);

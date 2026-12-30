@@ -23,8 +23,8 @@ L.forEach((z, k) => k && assert(length(z) ** 2 - 4 * PI * area(z) < length(L[k -
 { const z = L.at(-1), c = [0, 1].map((i) => z.reduce((s, p) => s + p[i], 0) / z.length), r = z.map((p) => X.far(p, c)); assert(Math.max(...r) / Math.min(...r) < 1.02); }
 L.forEach((z, k) => near(area(z), PI * (1 - (0.985 * k) / 60), 0.01));
 
-for (const [p, q] of X.speeds(X.DISC, 12)) near(X.far(p, q), 0.13, 1e-2);
-assert.equal(X.speeds(X.STAR, 6).length, 40);
+for (const [p, q] of X.speeds(X.DISC, 12)) near(X.far(p, q), 0.09, 1e-2);
+assert.equal(X.speeds(X.STAR, 20).length, 20);
 
 // Two coasts keep their distance.
 {

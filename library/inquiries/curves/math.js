@@ -92,7 +92,7 @@ export const LAKE = lake(200);
 export const SMALL = sized(polar((t) => 1 + 0.45 * Math.cos(4 * t), 200), 1.5);
 
 // The reaper: a cape of the width w whose tip is at the height h, land above.
-export const reaper = (w, h = 0, top = 6, n = 80) => { const a = Math.acos(Math.exp((-Math.PI * (top - h)) / w)); return range(n + 1).map((k) => { const u = a * (-1 + (2 * k) / n); return [(w / Math.PI) * u, h - (w / Math.PI) * Math.log(Math.cos(u))]; }); };
+export const reaper = (w, h = 0, top = 6, n = 80) => { const a = Math.acosh(Math.exp((Math.PI * (top - h)) / w)); return range(n + 1).map((k) => { const s = a * (-1 + (2 * k) / n); return [(w / Math.PI) * Math.atan(Math.sinh(s)), h + (w / Math.PI) * Math.log(Math.cosh(s))]; }); };
 export const paperclip = (T, n = 120) => { const a = Math.acos(Math.exp(-T)), up = range(n + 1).map((k) => { const x = a * Math.cos((Math.PI * k) / n); return [x, Math.acosh(Math.max(1, Math.exp(T) * Math.cos(x)))]; }); return [...up, ...up.slice(1, -1).reverse().map(([x, y]) => [x, -y])]; };
 export const sayCape = (w, t) => `Time ${say(t)}. The tip of your cape has the speed ${say(Math.PI / w)}. It has gone back by ${say((Math.PI / w) * t)}, and your cape has lost the area ${say(Math.PI * t)}. So have the two others.`;
 
@@ -171,8 +171,8 @@ export function crossedLife(z, n = 50) {
 }
 export const sayLoop = (name, [t, z]) => { const l = loops(z), [a, b] = l.map((p) => Math.abs(area(p))).sort((x, y) => y - x); return name === "eight" ? `Time ${say(t)}. The loops have the areas ${say(a)} and ${say(b)}. Difference: ${say(a - b)}.` : `Time ${say(t)}. The small loop has the area ${say(b)}. The piece between it and the outer line has the area ${say(a - b)}.`; };
 
-/** At `n` places for each fifth of the coast (or in all, for a round one): the place, and where its speed would bring it in a short time. */
+/** At `n` places of the coast, the first of them at a tip: the place, and where its speed would bring it in a short time. */
 export function speeds(z, n) {
-  const w = even(z, z.length), all = n === 6 ? 40 : n, l = length(w) / w.length;
-  return range(all).map((k) => { const i = Math.round((k * w.length) / all) % w.length, m = w.length, [a, b, c] = [w[(i + m - 2) % m], w[i], w[(i + 2) % m]], h = 0.13 / (4 * l * l); return [b, [b[0] + h * (a[0] - 2 * b[0] + c[0]), b[1] + h * (a[1] - 2 * b[1] + c[1])]]; });
+  const w = even(z, z.length), m = w.length, l = length(w) / m, h = 0.09 / (4 * l * l), r = w.map((p) => far(p, [0, 0])), tip = r.indexOf(Math.max(...r));
+  return range(n).map((k) => { const i = (tip + Math.round((k * m) / n)) % m, [a, b, c] = [w[(i + m - 2) % m], w[i], w[(i + 2) % m]]; return [b, [b[0] + h * (a[0] - 2 * b[0] + c[0]), b[1] + h * (a[1] - 2 * b[1] + c[1])]]; });
 }

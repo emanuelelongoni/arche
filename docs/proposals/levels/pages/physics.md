@@ -588,7 +588,7 @@ What can be said when nobody can follow each part.
 ### How does heat arise from motion that can be reversed?
 
 1. **Why does everything come back and yet look as if it did not?** 3 atoms.
-   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
 2. **What is a temperature?** 3 atoms.
    - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [How is uncertainty measured?](probability.md#entropy) · [How long does it take to leave a valley by chance?](#jitter)
 
@@ -652,7 +652,7 @@ What can be said when nobody can follow each part.
 ### How does a gas forget?
 
 1. **Where does the direction of time come in?** 2 atoms.
-   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy)
    - *Missing, statement:* For Boltzmann's equation the entropy does not go down, and it stands still only for Maxwell's distributions. The library does not state it.
 2. **Why is thin air as sticky as thick air?** 1 atoms.
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
@@ -1053,7 +1053,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 ### How is a weak signal found in noise?
 
 1. **What does it help to know the pitch?** 1 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](linear.md#nearest) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
    - *Missing, statement:* In noise that is equally strong at all pitches, among all linear filters the one that is matched to the signal has the greatest ratio of signal to noise. The library does not state it.
 2. **How often must one look?** 2 atoms.
    - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [May one integrate in either order?](analysis.md#limit-integral)
@@ -1068,7 +1068,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
    - *Missing, statement:* A step that keeps the symplectic form keeps a nearby energy for a long time. The library does not state it.
    - *Missing, statement:* Euler's step multiplies the energy of a swing by a factor greater than one. The library does not state it.
 2. **How can chance calculate a balance?** 2 atoms.
-   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Can one see whether the film runs backwards?](probability.md#chains)
 3. **What does one check before one believes?** 0 atoms.
    - *Missing, statement:* If the error goes with a power of the step, three step sizes show the power and the limit. The library does not state it.
 

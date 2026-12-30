@@ -1,0 +1,159 @@
+owner: ana.measure.open-mapping
+piles:
+- name: price
+  title: Find the price
+  show: 2
+  place: after the diagonal maps
+  note: '*The price is one over the radius of the largest ball around 0 inside the image of the unit ball, or slightly more if the edge is not reached.*'
+  items:
+  - id: ana.measure.open-mapping/row-price
+    marks:
+      purpose: price-of-a-functional
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 1
+      belief: The price is the length of the row.
+    form: numbers
+    question: $T(a, b, c) = 2a - b + 2c$ maps space to the line, with the usual lengths. What is the smallest possible $C$?
+    rows:
+    - $C$
+    answer:
+    - 1/3
+    explanation: The shortest solution points along $(2, -1, 2)$, a vector of length $3$. So it has the length $\frac{|y|}3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.open-mapping/diagonal-solvable
+    marks:
+      purpose: bounded-below-iff-surjective
+      capability: recognise
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 2
+      belief: It is enough that no factor is zero.
+    form: choice
+    question: On $\ell^2$ let $T$ multiply the $n$th entry by $d_n$. For which $d_n$ is every $y$ the image of some $x$?
+    many: true
+    options:
+    - $1 + \frac1n$
+    - $\frac1{\ln(n + 1)}$
+    - $2 + (-1)^n$
+    - $2^{-n}$
+    notes:
+    - ''
+    - Does $\frac1{d_n}$ stay bounded?
+    - ''
+    - Does $\frac1{d_n}$ stay bounded?
+    answer:
+    - 0
+    - 2
+    explanation: The numbers $|d_n|$ need a positive lower bound. For $1 + \frac1n$ it is $1$, and for $2 + (-1)^n$ it is $1$ too. For $\frac1{\ln(n + 1)}$
+      and $2^{-n}$ the prices $\frac1{d_n}$ grow without bound, however slowly.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.open-mapping/two-steps
+    marks:
+      purpose: price-of-composition
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 1
+      belief: Prices of steps add up.
+    form: numbers
+    question: '$T : X \to Y$ has the price $3$, and $S : Y \to Z$ has the price $5$. Which price is certainly enough for $z = S(T(x))$?'
+    rows:
+    - price
+    answer:
+    - 15
+    explanation: First find $y$ with $Sy = z$ and $\|y\| \le 5\|z\|$, and then $x$ with $Tx = y$ and $\|x\| \le 3\|y\| \le 15\|z\|$.
+    lean:
+      status: open
+      scope: To be written.
+- name: reading
+  title: What follows?
+  show: 2
+  place: after "What it does not say"
+  note: '*Complete, complete, linear, continuous, onto. Then there is a price.*'
+  items:
+  - id: ana.measure.open-mapping/growing
+    marks:
+      purpose: read-backwards
+      capability: recognise
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 2
+      belief: Some right sides are just very expensive.
+    form: choice
+    question: $X$ and $Y$ are complete, and $T$ is linear and continuous. For every $n$ there is a $y_n$ of length $1$ all of whose solutions are longer
+      than $n$. What follows?
+    options:
+    - every $y$ has a solution, but not a cheap one
+    - some $y$ has no solution
+    - $T$ is not injective
+    notes:
+    - The theorem forbids just this.
+    - ''
+    - A map with $d_n = \frac1n$ is injective and has such $y_n$.
+    answer: 1
+    explanation: 'If $T$ were surjective, there would be one price $C$ for all, and $y_n$ with $n > C$ would contradict it. Whether the $y_n$ themselves
+      have solutions is another question: perhaps they have long ones, perhaps none.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.open-mapping/where-gap
+    marks:
+      purpose: find-missing-condition
+      capability: explain
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 2
+      belief: A continuous bijection between normed spaces always has a continuous inverse.
+    form: choice
+    question: '"The map $h \mapsto h$ from the continuous functions on $[0, 1]$ with the maximum to the same functions with $\sqrt{\int h^2}$ is linear,
+      continuous and bijective. So by the open mapping theorem $\max|h| \le C\sqrt{\int h^2}$." What is wrong?'
+    options:
+    - The map is not continuous.
+    - The map is not surjective.
+    - The second space is not complete.
+    - Nothing is wrong.
+    notes:
+    - $\int h^2 \le \max|h|^2$.
+    - Every function is its own image.
+    - ''
+    - Try $h(t) = t^n$.
+    answer: 2
+    explanation: 'With $\sqrt{\int h^2}$ the continuous functions are not complete: steep ramps converge to a jump. For $h(t) = t^n$ the left side is $1$
+      and the right side is $\frac C{\sqrt{2n + 1}}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.open-mapping/closed-image
+    marks:
+      purpose: closed-set-image
+      capability: explain
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 1
+      belief: A map that respects open sets respects closed sets too.
+    form: yesno
+    question: $T$ is as in the theorem. Must $T$ map every closed set to a closed set?
+    answer: false
+    explanation: The theorem speaks of open sets. The curve $ab = 1$ is closed in the plane, and the map $(a, b) \mapsto a$ sends it to all numbers except
+      $0$.
+    lean:
+      status: open
+      scope: To be written.

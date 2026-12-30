@@ -20,7 +20,7 @@ The year 1963 for Cohen's method was seen only in the results of a search. Schmi
 
 ## On trust
 
-Nothing in the main line. Named without a proof, each with an atom: Weierstrass on polynomials, Gauss on reciprocity, Dirichlet on primes, the share of the digits with probability $1$, and the two sentences on axioms.
+Nothing in the main line. Named without a proof, each with an atom: Weierstrass on polynomials, Gauss on reciprocity, Dirichlet on primes, the theorem that puts remainders together, the share of the digits with probability $1$, the list of the roots of polynomials, and the three sentences on axioms (Gödel, Cohen, Martin). That the consistency of the usual axioms is assumed is said in the text. That a smaller collection *can* fill everything under other axioms is neither claimed nor excluded.
 
 ## Theorems
 
@@ -43,8 +43,8 @@ The other claims of the text are listed in `mathematics.yaml`, all without a cer
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the list of the fractions and that each of my turns rules out the first one that is left; the eight digits $0.51505150$; the digits of the root; that a row which comes out of a game follows the plan at each of my turns; that my arrows never change an arrow of the reader, close all chains and add a ring; the rings of the roots; that the drawing with the digits is obliging for 40 pairs of groups, and that joining primes does not depend on the order; partners for seven points; the first terms of a series that comes within $\frac1{10}$ of three curves, with two different numbers of points; the gaps in the stick. It proves none of the general statements.
+`check.mjs` tests by numbers: the list of the fractions and that each of my turns rules out the first one that is left; the eight digits $0.51505150$; the digits of the root; that a row which comes out of a game follows the plan at each of my turns; that my arrows never change an arrow of the reader, close all chains and add a ring of each length up to the number of the turn; the rings of the roots; that the drawing with the digits is obliging for 40 pairs of groups, and that joining primes does not depend on the order; partners for seven points; the first terms of a series that at more than two thousand points, both ends among them, comes within $\frac1{10}$ of three curves, with two different numbers of points, and of four curves that jump between the heights $1$ and $-1$ or until the search ends; the gaps in the stick. It proves none of the general statements.
 
-In the drawing with two sides the piece looks for a partner only up to a bound. In about one game in five a partner lies above it, and the piece says so. The piece with the series stops at the power $x^{4000}$, which it reaches after three or four curves, and says so.
+In the drawing with two sides the piece looks for a partner only up to a bound. In 13 of the 60 games that `check.mjs` plays with its fixed random choices a partner lies above it, and the piece says so. This is no probability for the games of a reader. The piece with the series looks at the sums only at its points and proves nothing between them. It stops at the power $x^{4000}$ and says so. How many curves it can follow before that depends on the curves.
 
 All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and every piece was used at both widths. Safari, Firefox and a real phone were not tried.

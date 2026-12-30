@@ -88,7 +88,7 @@ export const plans = {
   last: { name: "the last digit once more", says: (q) => [q.at(-1)] },
   all: { name: "everything once more", says: (q) => [...q] },
   seven: { name: "a $7$", says: () => [7] },
-  next: { name: "the last digit plus $1$", says: (q) => [(q.at(-1) + 1) % 10] },
+  next: { name: "the next digit, and $0$ after $9$", says: (q) => [(q.at(-1) + 1) % 10] },
 };
 /** For each beginning of the row: has the row gone on as the plan says? "yes", "no" or "open" (too early to say). */
 export const followed = (plan, row) =>
@@ -119,14 +119,16 @@ export const walks = (to) => {
   }
   return { rings, chains };
 };
-/** My turn: close the chains, give number `n` an arrow, and make one ring of new numbers with the length `n`. */
+/** My turn: close the chains, give number `n` an arrow, and make one ring of new numbers of each length 1, …, n, as long as there is room. */
 export const myArrows = (to, n, most) => {
   const t = new Map(to);
   for (const w of walks(t).chains) t.set(w.at(-1), w[0]);
   if (!t.has(n)) t.set(n, n);
-  const fresh = [];
-  for (let x = 1; x <= most && fresh.length < n; x++) if (!t.has(x)) fresh.push(x);
-  if (fresh.length === n) fresh.forEach((x, i) => t.set(x, fresh[(i + 1) % n]));
+  for (let l = 1; l <= n; l++) {
+    const fresh = [];
+    for (let x = 1; x <= most && fresh.length < l; x++) if (!t.has(x)) fresh.push(x);
+    if (fresh.length === l) fresh.forEach((x, i) => t.set(x, fresh[(i + 1) % l]));
+  }
   return t;
 };
 export const arrowWords = (to) => {
@@ -180,12 +182,13 @@ export const curve = (h) => {
 };
 /**
  * Continue a sum that uses the powers up to x^m, with the values `s` on the points `at`, by powers from x^(m+1) on,
- * until it is within `eps` of the values `f`. In exact numbers this is the best mean square approximation by
- * x^(m+1) times a polynomial, written with the polynomials that are perpendicular for the weight x^(2m+2).
+ * until it is within `eps` of the values `f` at all these points. With exact integrals the coefficients would be those of
+ * the best mean square approximation by x^(m+1) times a polynomial, written with the polynomials that are perpendicular
+ * for the weight x^(2m+2). Here the integrals are estimated by sums. Between the points nothing is checked.
  */
 export const follow = (at, wt, s, f, m, eps, most) => {
   const b = 2 * m + 2, n = at.length, g = f.map((v, i) => v - s[i]), out = [...s];
-  const L = at.map((x) => (m + 1) * Math.log(x || 1e-300)), v0 = Array(n).fill(0), v1 = Array(n).fill(1);
+  const L = at.map((x) => (x ? (m + 1) * Math.log(x) : -Infinity)), v0 = Array(n).fill(0), v1 = Array(n).fill(1);
   for (let j = 0; m + 1 + j <= most; j++) {
     const val = v1.map((v, i) => (L[i] < -700 ? 0 : v * Math.exp(L[i])));
     let c = 0;
@@ -205,7 +208,7 @@ export const follow = (at, wt, s, f, m, eps, most) => {
   }
   return null;
 };
-/** Gauss points would be exact; many points that crowd at both ends are enough. */
+/** Points and weights for estimating integrals over [0, 1]: n points that crowd at both ends, and the ends themselves with the weight 0, so that the sums are looked at there too. */
 export const points = (n) => {
   const at = [], wt = [];
   for (let i = 0; i < n; i++) at.push((1 - Math.cos((Math.PI * (i + 0.5)) / n)) / 2), wt.push(0);
@@ -216,17 +219,18 @@ export const points = (n) => {
     for (let k = 1; k <= n / 2; k++) w -= (2 * Math.cos(2 * k * th)) / (4 * k * k - 1);
     wt[i] = w / n;
   }
-  return { at, wt };
+  return { at: [0, ...at, 1], wt: [0, ...wt, 0] };
 };
 export const EPS = 0.1, MOST = 4000;
 export const seriesWords = (stages, failed) => {
-  if (failed) return `I stopped looking at the power $x^{${MOST}}$. The series could follow this curve too, but with very many more terms. Begin again with an empty series.`;
+  if (failed) return `I stopped looking at the power $x^{${MOST}}$. By the theorem finitely many further terms can follow this curve too, but this search has not found them. Begin again with an empty series, or try another curve.`;
   if (!stages.length) return "Shape the curve, then let the series follow it.";
   const [a, b] = stages.at(-1);
-  return `The powers from $x^{${a}}$ to $x^{${b}}$ were added. Now the sum is within $\\frac1{10}$ of your curve everywhere. ${stages.length > 1 ? "The terms before them are still what they were." : "Shape another curve."}`;
+  return `The powers from $x^{${a}}$ to $x^{${b}}$ were added. I looked at more than two thousand points, both ends among them. There the sum is now within $\\frac1{10}$ of your curve. ${stages.length > 1 ? "The terms before them are still what they were." : "Shape another curve."}`;
 };
 
 // ---- the stick ----
+export const LIMIT = 600;
 export const firstPieces = [[0, 0.18], [0.8, 1]];
 export const gaps = (list) => list.slice(1).map((p, i) => [list[i][1], p[0]]);
 /** A gap narrower than a thousand-millionth stays as it is: the picture and the computer's numbers end there. */
@@ -237,10 +241,12 @@ export const lay = (list, g, part) => {
   return [...list.slice(0, g + 1), [a + r, b - r], ...list.slice(g + 1)];
 };
 export const open = (list) => gaps(list).reduce((s, [a, b]) => s + b - a, 0);
-export const cutWords = (list, touched, narrow) => {
+/** `why` tells why nothing more was laid: "narrow" or "full". */
+export const cutWords = (list, touched, why) => {
   const n = list.length;
   if (touched) return "This piece would touch its neighbours. Then each end of the gap would belong to two pieces.";
-  if (narrow) return `${n} pieces, and ${n - 1} gaps between them. They have become too narrow for this picture, but not one is closed.`;
+  if (why === "narrow") return `${n} pieces, and ${n - 1} gaps between them. What you pressed has become too narrow for this picture, but no gap is closed.`;
+  if (why === "full") return `This picture has reached its limit of ${n} pieces. There are ${n - 1} gaps, and not all of them got a new piece.`;
   const left = open(list) * 100;
   return `${n} pieces, and ${n - 1} ${n === 2 ? "gap" : "gaps"} between them. ${left < 0.01 ? "Less than $0.01$" : `About $${left.toFixed(left < 10 ? 2 : 0)}$`} hundredths of the stick are uncovered.`;
 };

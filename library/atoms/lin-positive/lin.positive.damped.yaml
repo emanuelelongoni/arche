@@ -1,0 +1,24 @@
+id: lin.positive.damped
+kind: statement
+cluster: lin-positive
+status: draft
+title: Ranking with restarts
+gist: If one leaves the links with a fixed chance in each step, there is one ranking, and the error shrinks by a
+  fixed factor.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$, let $\nu$ be a distribution on $S$, and let $0\le c<1$. For a distribution $\mu$ let
+  $$F(\mu)=c\,\mu P+(1-c)\,\nu .$$
+
+  (a) There is exactly one distribution $\pi$ with $F(\pi)=\pi$, and $\pi=(1-c)\sum_{k\ge0}c^k\,\nu P^k$.
+
+  (b) For every distribution $\mu$ and every $k\ge0$ the sum of the absolute values of the entries of $F^k(\mu)-\pi$ is at most $2c^k$.
+
+  (c) The row $\pi$ is the stationary distribution of the stochastic matrix with the entries $c\,p_{xy}+(1-c)\nu_y$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stochastic matrices and distributions.

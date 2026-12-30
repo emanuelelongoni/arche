@@ -35,10 +35,11 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The derivatives of the first set are between $-1$ and $1$, and those of the third between $-5$ and $5$. For
-      finitely many functions take the common part of their margins. The powers have a common margin at each $x < 1$, but
-      at $1$ the values fall from $1$ to nearly $0$ on a shorter and shorter way. In the third set the values are not bounded,
-      and for a margin this does not matter.
+    explanation: 'The derivatives of the first set are between $-1$ and $1$, and those of the third between $-5$ and $5$.
+      For finitely many functions take the common part of their margins. The powers have a common margin at each $x < 1$,
+      but at $1$ the values fall from $1$ to nearly $0$ on a shorter and shorter way. In the third set the values are not
+      bounded, and for a margin this does not matter. The fourth set fails at $0$: for large $a$ the place $\frac1a$ is as
+      near to $0$ as one likes, and on the way there $ax$ grows by $1$.'
     lean:
       status: open
       scope: To be written.
@@ -57,7 +58,7 @@ piles:
       \frac34, 1$. One writes down the whole part of $4 f(x)$, which is one of $0, 1, 2, 3, 4$.
     rows:
     - By how much can two neighbouring numbers of the list differ at most?
-    - Two functions with the same list differ everywhere by less than
+    - The smallest number $c$ such that any two of these functions with the same list differ everywhere by less than $c$
     - The bound for the number of lists that one gets in this way is $5 \cdot 3^n$ with $n =$
     answer:
     - '1'
@@ -65,7 +66,9 @@ piles:
     - '4'
     explanation: From one place to the next the value moves by at most $\frac14$, so $4f$ moves by at most $1$. Each $x$ is
       at most $\frac18$ from a noted place, and there the values differ by less than $\frac14$. The three terms are $\frac18
-      + \frac14 + \frac18$. The first number has five possibilities, and there are four steps.
+      + \frac14 + \frac18 = \frac12$. No smaller number will do. Let $d(x)$ be the distance to the nearest noted place, and
+      $0 < \eta < \frac14$. The functions $\frac14 - d$ and $\frac12 - \eta + d$ have the same list, and at $\frac18$ they
+      differ by $\frac12 - \eta$. The first number has five possibilities, and there are four steps.
     lean:
       status: open
       scope: To be written.
@@ -88,9 +91,10 @@ piles:
     - So there is a number $p = \frac m{2^i}$ with $|g_k(x) - g_k(p)| < \varepsilon$ for all $k$.
     - Since the values $g_k(p)$ converge, $|g_k(x) - g_m(x)| < 3 \varepsilon$ for all large $k$ and $m$.
     answer: 2
-    explanation: 'For each single $k$ there is such a $p$. That one $p$ serves for all $k$ is the common margin, and it was
-      not assumed. With it the last line would follow. The sines are a counterexample: at all numbers $\frac m{2^i}$ they
-      are finally $0$, and at $\frac13$ they jump for ever.'
+    explanation: For each single $k$ there is such a $p$. A common margin at $x$ would supply one $p$ for all $k$, since the
+      numbers $\frac m{2^i}$ come as near to $x$ as one likes. But it was not assumed. The functions $\frac12 \bigl( 1 + \sin(2^k
+      \pi x) \bigr)$ are a counterexample. At all numbers $\frac m{2^i}$ they are finally $\frac12$, and at $\frac13$ they
+      jump for ever.
     lean:
       status: open
       scope: To be written.
@@ -151,15 +155,18 @@ piles:
     notes:
     - ''
     - Which values can they have at $0$?
-    - They come close to every continuous function between $-1$ and $1$.
+    - All the powers $x^k$ belong to them.
     - ''
     - Is there a common margin at $0$?
     answer:
     - 0
     - 3
-    explanation: In the first set $|f| \le 3$ follows from the start at $0$. The fourth is the image of a compact disc under
-      a continuous map. The second fails because the values are not bounded, the other two because there is no common margin.
-      A bound at one place together with a common margin on an interval is enough for a bound everywhere.
+    explanation: 'In the first set $|f| \le 3$ follows from the start at $0$. The fourth is the image of a compact disc under
+      a continuous map. The second fails because the values are not bounded, the other two because a common margin is missing.
+      The polynomials contain the powers $x^k$, which have none at $1$. For the cosines look at $0$ and at $y = \frac\pi k$:
+      the values are $1$ and $-1$, and $y$ is as near to $0$ as one likes. On $[0, 1]$ a common bound at *one* place is enough,
+      if there are common margins. Since $[0, 1]$ is compact, one $\delta$ serves for the error $1$ at all places. Cut the
+      interval into $N$ pieces shorter than $\delta$. Then no value is further than $N$ from the value at the one place.'
     lean:
       status: open
       scope: To be written.
@@ -177,9 +184,10 @@ piles:
     question: Let $F$ be a set of differentiable functions on $[0, 1]$ whose closure in $C([0, 1], \mathbb R)$ is compact.
       Must there be a common bound for all derivatives?
     answer: false
-    explanation: A common margin for each error is needed, and nothing more. The functions $\frac1k \sin(k^2 x)$ tend uniformly
-      to $0$, so together with $0$ they form a compact set. Their derivatives $k \cos(k^2 x)$ are not bounded. A bound for
-      the steepness is a comfortable reason for a common margin, and not the only one.
+    explanation: What is needed is a common margin at each place for each error, and a bound for the values at each place.
+      The derivatives need no common bound. The functions $\frac1k \sin(k^2 x)$ tend uniformly to $0$, so together with $0$
+      they form a compact set. Their derivatives $k \cos(k^2 x)$ are not bounded. A bound for the steepness is a comfortable
+      reason for a common margin, and not the only one.
     lean:
       status: open
       scope: To be written.
@@ -229,9 +237,10 @@ piles:
     - ''
     - Each of them is.
     answer: 2
-    explanation: At each place almost all tents are $0$, and all the slopes are at most $1$. But infinitely many places with
-      their margins are needed to cover the line. So finitely many values do not nearly determine a function there. On each
-      interval $[-r, r]$ the sequence does converge uniformly, to $0$.
+    explanation: At each place almost all tents are $0$, and all the slopes are at most $1$. But on the line finitely many
+      values do not nearly determine a function of this set. Whatever finitely many places one proposes, there are two tents
+      so far out that both are $0$ at all of them. They agree there, and still they differ by $1$ at a peak. On each interval
+      $[-r, r]$ the sequence does converge uniformly, to $0$.
     lean:
       status: open
       scope: To be written.

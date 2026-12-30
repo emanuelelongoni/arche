@@ -98,20 +98,33 @@ export const FAMILIES: { name: string; f: (k: number, x: number) => number; most
   { name: "sin(2ʲ π x)", f: (k, x) => Math.sin(2 ** (k - 1) * Math.PI * x), most: 9 },
   { name: "√(x + 1/k)", f: (k, x) => Math.sqrt(x + 1 / k), most: 60 },
 ];
-/** A margin at x for the error e that serves for the first n functions of a family: the greatest one, rounded down to four decimals. */
-export function margin(i: number, n: number, x: number, e: number) {
-  const { f } = FAMILIES[i];
-  const N = 10000;
-  let best = 1;
-  for (let k = 1; k <= n; k++) {
-    const here = f(k, x);
-    const bad = (d: number) => (x + d <= 1 && Math.abs(f(k, x + d) - here) >= e) || (x - d >= 0 && Math.abs(f(k, x - d) - here) >= e);
-    for (let s = 1; s <= Math.round(best * N); s++) {
-      if (!bad(s / N)) continue;
-      // The first bad step: all steps before it serve.
-      best = (s - 1) / N;
-      break;
+/** The places from 0 to 1 at which the kth function of a family has the value v. */
+function places(i: number, k: number, v: number): number[] {
+  const found: number[] = [];
+  // A place or a sine that leaves its range by the rounding of the machine only is put back to the end.
+  const put = (y: number) => {
+    if (y > -1e-12 && y < 1 + 1e-12) found.push(Math.min(1, Math.max(0, y)));
+  };
+  const waves = (s: number, w: number) => {
+    if (Math.abs(s) > 1 + 1e-12) return;
+    const a = Math.asin(Math.min(1, Math.max(-1, s)));
+    for (let n = -1; 2 * Math.PI * n <= w + Math.PI; n++) {
+      put((a + 2 * Math.PI * n) / w);
+      put((Math.PI - a + 2 * Math.PI * n) / w);
     }
+  };
+  if (i === 0 && v > -1e-12) put(Math.max(v, 0) ** (1 / k));
+  if (i === 1) waves(k * v, k);
+  if (i === 2) waves(v, 2 ** (k - 1) * Math.PI);
+  if (i === 3 && v > -1e-12) put(v * v - 1 / k);
+  return found;
+}
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+export function margin(i: number, n: number, x: number, e: number) {
+  let best = Infinity;
+  for (let k = 1; k <= n; k++) {
+    const here = FAMILIES[i].f(k, x);
+    for (const v of [here - e, here + e]) for (const y of places(i, k, v)) best = Math.min(best, Math.abs(y - x));
   }
   return best;
 }

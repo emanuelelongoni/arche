@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
+import { FAMILIES, lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
@@ -86,6 +86,30 @@ test("margins settle or shrink", () => {
   assert.ok(margin(1, 60, 0.3, 0.2) >= 0.2);
   assert.ok(margin(2, 9, 0.3, 0.5) < 0.01);
   assert.ok(margin(3, 60, 0, 0.5) >= 0.25);
+});
+
+test("the greatest radius is found exactly", () => {
+  near(margin(3, 1, 0.96, 0.4), 0.96);
+  for (const [p, e, n] of [[0.05, 0.1, 25], [0.06, 0.1, 16], [0.11, 0.1, 4], [0.24, 0.2, 4], [0.32, 0.4, 25], [0.44, 0.2, 1], [0.45, 0.5, 25]]) assert.ok(margin(3, n, p, e) <= p + 1e-12, `${p}`);
+  near(margin(0, 1, 0, 0.5), 0.5);
+  near(margin(2, 9, 0, 0.1), Math.asin(0.1) / (256 * Math.PI));
+  assert.equal(margin(1, 1, 0.5, 0.9), Infinity);
+  // Against a search on a grid: closer places serve, and some place at the radius does not.
+  for (let i = 0; i < 4; i++)
+    for (const n of [1, 3, 9])
+      for (let q = 0; q <= 100; q += 5)
+        for (const e of [0.1, 0.4, 0.9]) {
+          const p = q / 100;
+          const r = margin(i, n, p, e);
+          const { f } = FAMILIES[i];
+          let worst = 0;
+          for (let k = 1; k <= n; k++) for (let j = 0; j <= 1000; j++) if (Math.abs(j / 1000 - p) < r - 1e-9) worst = Math.max(worst, Math.abs(f(k, j / 1000) - f(k, p)));
+          assert.ok(worst < e + 1e-9, `${i} ${n} ${p} ${e}`);
+          if (r < Infinity) {
+            const reached = [p - r, p + r].filter((y) => y > -1e-9 && y < 1 + 1e-9).some((y) => Array.from({ length: n }, (_, k) => k + 1).some((k) => Math.abs(Math.abs(f(k, Math.min(1, Math.max(0, y))) - f(k, p)) - e) < 1e-6));
+            assert.ok(reached, `${i} ${n} ${p} ${e} ${r}`);
+          }
+        }
 });
 
 test("the polygons come to the bucket that runs out", () => {

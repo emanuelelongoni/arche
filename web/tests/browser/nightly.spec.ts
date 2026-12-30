@@ -63,6 +63,30 @@ test("the schedule makes a private copy and a new owner of the address inherits 
 });
 
 const boards = (page: Page) => page.locator(".boards__face");
+test("a fresh paper version reaches a stale browser without re-offering an erased board", async ({ browser }) => {
+  const pad = await device(browser);
+  await signIn(pad, "returning");
+  await board(pad);
+  await settled(pad);
+  await expect(boards(pad)).toHaveCount(1);
+  await pad.context().setOffline(true);
+
+  // Simulate the resulting server state. Another device erased this board, and an unrelated
+  // recovered board is now above the cursor. The reader's life has not changed.
+  const [[id, body]] = await sql("select id, body::text from study_papers where reader = 'user-returning' and id like 'board:%'");
+  const [[head]] = await sql("update study_readers set version = version + 2 where reader = 'user-returning' returning version");
+  await sql("update study_papers set body = null, size = 0, version = $1::bigint - 1 where reader = 'user-returning' and id = $2", [head, id]);
+  const recovered = body.replace(id, "board:recovered");
+  await sql("insert into study_papers values ('user-returning', 'board:recovered', $1, $2::json, $3)", [head, recovered, String(recovered.length)]);
+
+  await pad.context().setOffline(false);
+  await settled(pad);
+  await expect(boards(pad)).toHaveCount(1);
+  await expect(boards(pad)).toHaveAttribute("href", "/board/recovered");
+  expect(await sql("select body is null from study_papers where reader = 'user-returning' and id = $1", [id])).toEqual([["t"]]);
+  expect(await sql("select version, life from study_readers where reader = 'user-returning'")).toEqual([[head, "0"]]);
+});
+
 test("after a copy was brought back, a browser puts together what it holds and what the account holds", async ({ browser }) => {
   const pad = await device(browser);
   await signIn(pad, "back");

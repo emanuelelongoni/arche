@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { after, beforeEach, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { PGlite } from "@electric-sql/pglite";
+import { nightly } from "../../lib/account/nightly.ts";
 import { prepareRecovery, type Evidence } from "../../scripts/recovery.ts";
 
 const now = Date.now();
@@ -37,7 +38,7 @@ const copy = Buffer.concat([gzipSync(lines()[0]), gzipSync(lines().slice(1).join
 const digest = createHash("sha256").update(copy).digest("hex");
 // Independently known losses. No discovery from the archive or from absent rows.
 const loss = (reader: string) => ({ reader, createdAt, life: 7, head: 5, id, version: 2 });
-const current = (): Evidence => ({ digest, through: Date.now() - 1000, expires: Date.now() + 60_000, losses: [loss(a), loss(b)] });
+const current = (): Evidence => ({ digest, captured: now - 50_000, through: Date.now() - 1000, expires: Date.now() + 60_000, losses: [loss(a), loss(b)] });
 let evidence: Evidence | null;
 
 // No connection string, network client or inherited database settings. One disposable Postgres.
@@ -65,7 +66,12 @@ beforeEach(async () => {
 });
 
 test("two readers with the same paper key recover only their own work, even after an address change", async () => {
-  await db.exec(`insert into study_assistants values ('${a}', 'revoked'); delete from study_assistants`);
+  await db.exec(`
+    update neon_auth."user" set email = '${user(a).email}' where id = '${b}';
+    insert into study_assistants values ('${a}', 'revoked'), ('${b}', 'kept');
+    delete from study_assistants where reader = '${a}';
+    insert into study_reviews values ('${review.id}', '${a}', null);
+  `);
   const before = await state();
   const plan = await prepareRecovery(copy, stage);
   assert.equal(plan.summary.recoverable, 2);
@@ -75,14 +81,41 @@ test("two readers with the same paper key recover only their own work, even afte
   assert.equal(await plan.apply(), 2);
   const restored = await state();
   assert.deepEqual(restored, [[a, 6, 7, 6, first.body.title], [b, 6, 7, 6, second.body.title]]);
-  assert.deepEqual(await rows("select body from study_papers order by reader"), [[first.body], [second.body]]);
-  assert.deepEqual(await rows("select email from neon_auth.\"user\" order by id"), [["changed@example.invalid"], [user(b).email]]);
-  assert.deepEqual(await rows("select * from study_assistants"), []);
-  assert.deepEqual(await rows("select * from study_reviews"), []);
+  assert.deepEqual(await rows("select id, body, size, stored from study_papers order by reader"),
+    [first, second].map((p) => [p.id, p.body, p.size, new Date(p.stored)]));
+  assert.deepEqual(await rows("select email from neon_auth.\"user\" order by id"), [["changed@example.invalid"], [user(a).email]]);
+  assert.deepEqual(await rows("select * from study_assistants"), [[b, "kept"]]);
+  assert.deepEqual(await rows("select * from study_reviews"), [[review.id, a, null]]);
+  assert.equal(await plan.apply(), 0);
   const again = await prepareRecovery(copy, stage);
   assert.equal(again.summary.recoverable, 0);
   assert.equal(await again.apply(), 0);
   assert.deepEqual(await state(), restored);
+});
+
+test("the v1 exporter crosses a page of erasures and only confirmed losses get new versions", async (t) => {
+  await db.exec(`
+    update study_readers set version = 1002 where reader = '${a}';
+    insert into study_papers select '${a}', 'board:gone-' || n, n, null, 0, now() from generate_series(1,1000) n;
+  `);
+  const losses = [1001, 1002].map((version) => ({ ...loss(a), head: 1002, version, id: `board:written-${version}` }));
+  for (const { id, version } of losses) {
+    const body = JSON.stringify({ ...first.body, id });
+    await db.sql`insert into study_papers values (${a}, ${id}, ${version}, ${body}::json, ${body.length}, now())`;
+  }
+  // The exporter uses just the tagged query part of the driver, here backed entirely by PGlite.
+  const sql = async (parts: TemplateStringsArray, ...values: string[]) => (await db.sql(parts, ...values)).rows;
+  const bytes = gzipSync((await Array.fromAsync(nightly(sql as Parameters<typeof nightly>[0]))).join(""));
+  const captured = Date.now();
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  await db.exec("delete from study_papers where version in (1001, 1002)");
+  t.mock.method(Date, "now", () => captured + 100);
+  evidence = { digest, captured, through: captured + 50, expires: captured + 1000, losses };
+  const plan = await prepareRecovery(bytes, stage);
+  assert.equal(plan.summary.quarantined.papers, 1000);
+  assert.equal(await plan.apply(), 2);
+  assert.deepEqual(await rows("select count(*) from study_papers where body is null"), [[1000]]);
+  assert.deepEqual(await rows("select version from study_papers where body is not null order by id"), [[1003], [1004]]);
 });
 
 test("a new holder of the old address, a deleted account and a missing reader cannot inherit", async () => {
@@ -121,8 +154,9 @@ test("a tombstone and newer writing win even over an approval, without waking st
 
 test("only explicit losses covered through a current freeze of these exact bytes qualify", async () => {
   const before = await state();
-  for (const bad of [null, { losses: [] }, { through: now - 61_000 }, { through: now + 60_000 }, { expires: now - 1 },
+  for (const bad of [null, { losses: [] }, { captured: now - 61_000 }, { through: now - 55_000 }, { through: now + 60_000 }, { expires: now - 1 },
     { expires: now + 86_400_000 }, { digest: "0".repeat(64) }, { losses: [loss(a), loss(a)] },
+    { losses: [loss(a), { ...loss(a), id: "board:else", head: 4 }] },
     { losses: [{ ...loss(a), version: 1 }, { ...loss(b), head: 4 }] }]) {
     evidence = bad && { ...current(), ...bad };
     const plan = await prepareRecovery(copy, stage);
@@ -139,6 +173,7 @@ test("changes between preview and apply abort the entire plan, including loss of
   for (const change of [
     () => db.exec(`delete from neon_auth."user" where id = '${b}'`),
     () => db.exec(`update study_readers set version = version + 1 where reader = '${b}'`),
+    () => db.exec(`update neon_auth."user" set email = email where id = '${b}'`),
     () => db.exec(`insert into study_papers values ('${b}', '${id}', 5, null, 0, now())`),
     () => { evidence = null; },
   ]) {
@@ -163,6 +198,28 @@ test("a failure during the second insertion rolls back the first paper and both 
   assert.equal(await (await prepareRecovery(copy, stage)).apply(), 2);
 });
 
+test("losing the freeze before commit rolls back every pending row", async () => {
+  const before = await state();
+  let asked = 0;
+  const plan = await prepareRecovery(copy, { db, evidence: async () => ++asked === 3 ? null : evidence });
+  assert.equal(plan.summary.recoverable, 2);
+  await assert.rejects(plan.apply(), /interrupted/);
+  assert.deepEqual(await state(), before);
+});
+
+test("a fresh proof cannot extend retention, authorise modified bytes or override capacity", async () => {
+  const expired = gzipSync(lines().join("").replaceAll(made, new Date(now - 30 * 86_400_000).toISOString()));
+  evidence = { ...current(), digest: createHash("sha256").update(expired).digest("hex") };
+  assert.equal((await prepareRecovery(expired, stage)).summary.recoverable, 0);
+  evidence = current();
+  const altered = gzipSync(lines().join("").replace("first-canary", "wrong-canary"));
+  assert.equal((await prepareRecovery(altered, stage)).summary.recoverable, 0);
+  await db.exec(`insert into study_papers values ('${a}', 'board:full', 5, '{}', 100000000, now());
+                 update study_readers set version = 9007199254740991 where reader = '${b}'`);
+  evidence.losses[1].head = Number.MAX_SAFE_INTEGER;
+  assert.equal((await prepareRecovery(copy, stage)).summary.recoverable, 0);
+});
+
 test("the entire copy must validate before even asking the destination or authority", async () => {
   const full = lines().join("");
   const damaged = [
@@ -173,6 +230,7 @@ test("the entire copy must validate before even asking the destination or author
     full.replace('"version":3', '"version":1'), full.replace('"version":2', '"version":0'), full.replace('"version":2', '"version":1.5'),
     full.replace('"size":' + first.size, '"size":0'), full.replace('"body":{', '"body":{"extra":1,'),
     full.replace('"pts":[[1,2,0.5]]', '"pts":[[1,2,"x"]]'), full.replace('"title"', '"lost"'),
+    full.replace('"made":1,', '"made":-1,'), full.replace('"id":"board:ink-canary"', '"id":"board:ink-others"'),
     full.replace('"study_reviews"', '"study_assistants"'), full.replace('"user"', '"session"'), full.replace('"user"', '"bearer_token"'),
     full.replace('"remarks":[]', '"remarks":{}'), full.replace('"disputed":false', '"disputed":0'),
     ...Object.keys(tables).map((key) => {
@@ -185,7 +243,8 @@ test("the entire copy must validate before even asking the destination or author
   let calls = 0;
   const guard = { db, evidence: async () => { calls++; return evidence; } };
   const before = await state();
-  for (const input of [Buffer.of(1, 2), copy.subarray(0, -1), gzipSync(Buffer.of(0xff)), ...damaged.map((s) => gzipSync(s))])
+  for (const input of [Buffer.of(1, 2), copy.subarray(0, -1), Buffer.concat([copy, Buffer.of(0, 42)]), gzipSync(Buffer.of(0xff)),
+    Buffer.alloc(16_000_001), gzipSync("\n".repeat(100_004)), ...damaged.map((s) => gzipSync(s))])
     await assert.rejects(prepareRecovery(input, guard), /Invalid nightly copy/);
   assert.equal(calls, 0);
   assert.deepEqual(await state(), before);

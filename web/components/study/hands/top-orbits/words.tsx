@@ -25,7 +25,7 @@ export default function Words() {
       <p>
         Take a word of <Scrub value={m} min={1} max={6} px={26} label="The number of digits" on={setM} /> digits, the one with the number <Scrub value={i} min={0} max={2 ** m - 1} px={Math.max(4, 120 / 2 ** m)} label="Which word" on={setK} />.
       </p>
-      <svg viewBox="0 0 460 150" className="art" role="img" aria-label={`The interval of the word ${word}, and the places of the number until it is there`}>
+      <svg viewBox="0 0 460 150" className="art" role="img" aria-label={`The interval of the word ${word}, and the places of the number from step ${Math.max(0, n - 59)} to step ${n}, when it is there`}>
         <rect className="rl-wash--b" x={round(X(a))} y={34} width={round(X(b) - X(a))} height={62} />
         <path className="axis" d={`M${X(0)} 96H${X(1)}M${X(0)} 90v12M${X(1)} 90v12`} />
         <text x={X(0)} y={124} textAnchor="middle" style={{ fontSize: 13 }}>0</text>
@@ -45,7 +45,7 @@ export default function Words() {
           {DIGITS.slice(n + m, n + m + 14)} …
         </p>
         <p>
-          Then the number is {dec(orbit[n], 4)}, between {dec(a, 4)} and {dec(b, 4)}. It is there again after {again} steps.
+          Then the number is about {dec(orbit[n], 6)}, in the interval from {dec(a, 6)} up to, but without, {dec(b, 6)}. The next time is at step {again}, {again - n} {again - n === 1 ? "step" : "steps"} later.{n > 59 && ` The picture shows only the last 60 places, from step ${n - 59} on.`}
         </p>
         <p>Which word of four digits has to wait longest?</p>
       </Said>

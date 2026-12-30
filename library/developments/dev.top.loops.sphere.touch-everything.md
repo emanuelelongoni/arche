@@ -11,7 +11,7 @@ assumes: []
 
 Put a rubber band around an orange, and it slips off. For a proof, choose a point of the orange that the band does not touch, and look from there. What remains of the skin is spread out before you like a plane. In a plane one can pull the band straight to a point.
 
-But is there always such a point? There is [a path that passes through every point of a square](/read/dev.top.compact.peano-curve.yes-and-no). It begins in one corner and ends in another. Now glue the whole border of the square to one point. *The square becomes a sphere*, and the path becomes [a loop that touches everything][^everything].
+But is there always such a point? There is [a path that passes through every point of a square](/read/dev.top.compact.peano-curve.yes-and-no). Such a path is called a *space-filling curve*. It begins in one corner and ends in another. Now glue the whole border of the square to one point. *The square becomes a sphere*, and the path becomes [a loop that touches everything][^everything].
 
 [^everything]: ![everything]
   An early stage of such a path. In the limit no point of the square is free.
@@ -22,7 +22,7 @@ Can this loop also be pulled to a point? What would you try?
 
 ## One free point is enough
 
-Let $S^2$ be the surface of a ball with radius $1$ and centre $0$. Take away one point $q$. The rest is homeomorphic to the plane: [look from $q$ through the ball][^look] to a plane behind it. In the plane any two paths with the same ends are homotopic with fixed ends, by the averages $(1 - t) \alpha(s) + t \beta(s)$. So we know:
+Let $S^2$ be the surface of a ball with radius $1$ and centre $0$. Take away one point $q$. The rest is homeomorphic to the plane: [look from $q$ through the ball][^look] to a plane behind it. This is the *stereographic projection*. In the plane any two paths with the same ends are homotopic with fixed ends, by the averages $(1 - t) \alpha(s) + t \beta(s)$. So we know:
 
 **In the sphere without one point, any two paths with the same ends are homotopic.**
 
@@ -49,6 +49,8 @@ Do this with every piece. *The loop is homotopic to one that consists of finitel
 ::live top-loops/arcs
 
 Finitely many arcs do not cover the sphere. Each arc lies in a plane through the centre. Finitely many planes through $0$ do not contain all of space. For example, a plane through $0$ that is given by $c_0 x + c_1 y + c_2 z = 0$ contains the vector $(1, t, t^2)$ for at most two values of $t$, for these are roots of a polynomial. So some vector $(1, t, t^2)$ lies in none of the planes, and its direction is a free point $q$. Now look from $q$.
+
+In higher dimensions the same steps lead to the goal. There the vectors $(1, t, t^2, \dots, t^n)$ show that finitely many planes do not contain all of space.
 
 :::atom top.loops.sphere | No loop is caught on a sphere
 For $n \ge 2$ the sphere $S^n$, the set of all $x$ in $\mathbb R^{n + 1}$ with $|x| = 1$, is *simply connected*: any two points are joined by a path, and every loop can be pulled to its base point.
@@ -79,7 +81,7 @@ For $n \ge 3$ there is no homeomorphism between the plane and $\mathbb R^n$.
 :::
 
 :::note
-*Another proof* comes from [two opposite places on the earth](/read/dev.top.loops.borsuk-ulam.equally-warm). It shows more: not even a small open piece of space can be mapped to the plane without a double point.
+*Another proof* comes from [two opposite places on the earth](/read/dev.top.loops.borsuk-ulam.equally-warm). It shows more: every *continuous* map from an open piece of space to the plane has a double point, however small the piece is.
 :::
 
 ## What stops a walker, and what catches a loop?

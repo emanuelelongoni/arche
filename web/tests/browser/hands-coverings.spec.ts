@@ -8,7 +8,7 @@ test("the ant falls off where the wire ends", async ({ page }) => {
   const plate = page.locator(".plate").first();
   const slider = plate.getByRole("slider", { name: "The way of the shadow" });
   await slider.focus();
-  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowLeft");
+  for (let i = 0; i < 30; i++) await page.keyboard.press("ArrowLeft");
   await expect(plate).toContainText("The ant has fallen off.");
   await plate.getByRole("button", { name: "for ever in both directions" }).click();
   await expect(plate).toContainText("The ant is at the height 0.00.");

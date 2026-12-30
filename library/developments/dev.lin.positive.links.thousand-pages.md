@@ -169,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Weight that is only passed on inside a group does not grow.
 :::
 
-Where a single reader is after many steps, how often they are there, and how long they need for a way back, this is told by [the chain of their steps](/atom/prob.chains.chain).
+Where a single reader is after many steps, how often they are there, and how long they need for a way back, this is told by [the chain of their steps](/read/dev.prob.chains.share.knight-in-the-corner).
 
 ## Problems
 

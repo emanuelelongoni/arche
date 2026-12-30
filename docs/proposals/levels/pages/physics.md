@@ -164,7 +164,7 @@ Paths that make something stationary, and what they keep.
 ### What stays when a law changes slowly?
 
 1. **Which changes of coordinates keep the laws of motion?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can a ball be pressed into a thin tube?](linear.md#symplectic)
    - *Missing, statement:* A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form. The library does not state it.
    - *Missing, statement:* A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change. The library does not state it.
 2. **What does a swing keep while its thread is slowly shortened?** 2 atoms.

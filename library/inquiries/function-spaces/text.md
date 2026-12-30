@@ -551,6 +551,10 @@ Suppose that a right meaning has been found.
 For which spaces of times there is a right meaning, and for which there is none.
 :::
 
+:::read R:dev.top.mapping.glue-and-move.one-nail | May one glue first and move afterwards?
+What the right meaning is good for if places are glued together, and what goes wrong with holes in time.
+:::
+
 *Where it becomes too expensive.* Finitely many reports are enough for walks. But how many?
 
 :::try bumps

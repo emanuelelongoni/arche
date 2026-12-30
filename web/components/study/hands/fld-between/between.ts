@@ -34,6 +34,19 @@ export const move = ([a, b]: Sym, z: Num): Num =>
 export const same = (y: Num, z: Num) => y.every(([u, v], k) => u === z[k][0] && v === z[k][1]);
 export const point = (z: Num) => z.reduce(([x, y], [u, v], k) => [x + u * 2 ** (k / 4), y + v * 2 ** (k / 4)], [0, 0]);
 
+/** The different numbers among the images of z under the eight symmetries, z itself first. */
+export const orbit = (z: Num) => SYMMETRIES.map((s) => move(s, z)).filter((y, k, all) => all.findIndex((w) => same(w, y)) === k);
+/** Points sorted into bunches: two points nearer than d are in the same bunch. */
+export function bunches(points: number[][], d: number) {
+  const out: number[][][] = [];
+  for (const p of points) {
+    const near = out.filter((b) => b.some((r) => Math.hypot(p[0] - r[0], p[1] - r[1]) < d));
+    for (const b of near) out.splice(out.indexOf(b), 1);
+    out.push([...near.flat(), p]);
+  }
+  return out;
+}
+
 /** The ten fields with their groups, in the numbering of SYMMETRIES, and their places in the diagram. */
 export const FIELDS: { name: string; group: number[]; x: number; y: number }[] = [
   { name: "L", group: [0], x: 180, y: 22 },

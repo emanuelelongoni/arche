@@ -51,7 +51,11 @@ piles:
     - ''
     answer: [0, 2, 3]
     explanation: Mixed products such as $xy$ have no second derivative in one variable. For squares the coefficients must add up to $0$. This is so for $2 - 1 - 1$, and for $(x + iy)^2 = x^2 - y^2 + 2ixy$. The square $z^2$ alone is not such a polynomial. On the sphere it is the constant $\frac13$ plus a pattern of order $2$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe2/Polynomials.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.Polynomials.order_two
+      scope: "The four listed complex polynomials have Laplacians 0, 2, 0 and 0, respectively, in the three real coordinates."
 - name: factors
   title: What a rule must do
   show: 2
@@ -76,7 +80,11 @@ piles:
     - 7
     - 1
     explanation: The pattern $x$ is in the family of $z$, and $x^2 - y^2$ is in the family of $xy$. So $Tf = 3 + 2x + 2(x^2 - y^2)$. The values are $3 + 2 + 2$ and $3 + 0 - 2$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.Rules.two_tests
+      scope: "For every complex-linear rotation-equivariant rule satisfying the three specified tests, its value on the stated signal is 7 at (1,0,0) and 1 at (0,1,0)."
   - id: dev.ana.sphere.one-factor.half-a-globe/new-order
     marks:
       purpose: nothing-new-from-a-rule
@@ -90,7 +98,11 @@ piles:
     question: Is there a linear rule that sends continuous functions on the unit sphere to continuous functions, respects all turns of the sphere, and sends the function $z^2$ to the function $z$?
     answer: false
     explanation: On the sphere $z^2 = \frac13 + \frac13(3z^2 - 1)$, a constant plus a pattern of order $2$. The rule multiplies each of the two by a number. So the result has the same value at opposite places, and $z$ has not.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe2/Rules.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.Rules.new_order
+      scope: "No complex-linear rotation-equivariant rule on continuous sphere functions carries the square of the height to the height."
 - name: circles
   title: All the way round
   show: 2
@@ -121,7 +133,11 @@ piles:
     - ''
     answer: [0, 2, 3]
     explanation: 'These are the functions with $f(-x) = -f(x)$, and all terms of odd degree have this property. The function $xy$ has equal values at opposite places. On the great circle in the plane $x = y$ it is never negative, and not always $0$.'
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe2/GreatCircles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.GreatCircles.hidden_from_circles
+      scope: "The first, third and fourth listed functions have zero average over every great circle. The second has a nonzero average over the great circle in the plane x = y."
   - id: dev.ana.sphere.one-factor.half-a-globe/two-circles
     marks:
       purpose: factor-on-a-circle
@@ -140,7 +156,11 @@ piles:
     - -1
     - 1/2
     explanation: On the equator $f$ is $-1$ everywhere. On a circle through the pole $z = \cos t$, and the average of $\cos^2t$ is $\frac12$. So the average of $f$ is $\frac12$. Both times it is $-\frac12$ times the value of $f$ a quarter of the way round from the circle, at $(0, 0, 1)$, where $f = 2$, and at a point of the equator, where $f = -1$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe2/GreatCircles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.GreatCircles.two_circles
+      scope: "The function three times the squared height minus one averages to -1 on the equator and one half on every great circle through the north pole."
 - name: windows
   title: What does a window miss?
   show: 2

@@ -112,7 +112,8 @@ function complexRoots(f) {
   for (let k = 0; k < 500; k++) z = z.map((x, i) => sub(x, div(f.reduce((s, c) => { const t = mul(s, x); return [t[0] + c, t[1]]; }, [0, 0]), z.reduce((m, y, j) => (i === j ? m : mul(m, sub(x, y))), [1, 0]))));
   return { z, mul };
 }
-for (const [a, b] of [[15, 12], [-5, 12], [20, 16], [-4, 2], [3, -7], [-1, 1], [0, 2]]) {
+for (const y of range(13)) assert(((y - 110) ** 4 * (y * y + 16 * 3025) % 13 - (3125 * 88 ** 4 % 13) * (y - 165)) % 13 !== 0);
+for (const [a, b] of [[15, 12], [-5, 12], [-55, 88], [20, 16], [-4, 2], [3, -7], [-1, 1], [0, 2]]) {
   const { z, mul } = complexRoots([1, 0, 0, 0, a, b]), add = (u, v) => [u[0] + v[0], u[1] + v[1]];
   const values = X.stars.map(({ c }) => range(5).reduce((s, i) => add(s, mul(mul(z[c[i]], z[c[i]]), add(mul(z[c[(i + 1) % 5]], z[c[(i + 4) % 5]]), mul(z[c[(i + 2) % 5]], z[c[(i + 3) % 5]])))), [0, 0]));
   for (const y of [1, -2, 7.5]) { const p = values.reduce((m, v) => mul(m, [y - v[0], -v[1]]), [1, 0]); near(p[0], (y + 2 * a) ** 4 * (y * y + 16 * a * a) - 3125 * b ** 4 * (y + 3 * a), 1e-6), assert(Math.abs(p[1]) < 1e-3 * Math.max(1, Math.abs(p[0]))); }

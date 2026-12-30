@@ -69,7 +69,7 @@ $$\Bigl(\frac12\Bigr)^{10} + \Bigl(\frac14\Bigr)^{10} + \Bigl(\frac18\Bigr)^{10}
 and then this is also true on average over all ways. So the rule fails with a chance of at most $\frac1{1023}$.
 :::
 
-The number of cups does not occur in this. With a hundred cups there are more shuffles than atoms in the universe, and the rule is as good as with four. (It may take longer until ten presses in a row bring nothing new.)
+The number of cups does not occur in this. With a hundred cups there are more shuffles than atoms in the observable universe, and the rule is as good as with four. (It may take longer until ten presses in a row bring nothing new.)
 
 :::answer 1
 **How does one get to know a group that nobody can see?** You now have a rule that is almost never wrong. Is it a proof?
@@ -439,7 +439,7 @@ Now let $p$ be a prime for which $f$ has no double root modulo $p$. All others d
 $$v_\pi = u_1a_{\pi(1)} + \dots + u_na_{\pi(n)} .$$
 These are $n!$ different expressions in the letters.
 
-The coefficients of $F$ are symmetric in the roots. So one calculates them from the coefficients of $f$ in the same way for the complex roots and on the clock. So modulo $p$ the polynomial $F$ is the product of all $y - v_\pi$. And $m$ is a factor of it. So modulo $p$ the polynomial $m$ is the product of *some* of the $y - v_\pi$, as many as $G$ has elements. We give the $a_i$ their numbers in such a way that $y - v_1$ is one of them, where $v_1 = u_1a_1 + \dots + u_na_n$.
+The coefficients of $F$ are symmetric in the roots. So one calculates them from the coefficients of $f$ in the same way for the complex roots and on the clock. So modulo $p$ the polynomial $F$ is the product of all $y - v_\pi$. And $m$ is a factor of it. The $y - v_\pi$ have degree $1$ and cannot be factored further, and polynomials in several letters over a field factor in only one way. So modulo $p$ the polynomial $m$ is the product of *some* of the $y - v_\pi$, as many as $G$ has elements. We give the $a_i$ their numbers in such a way that $y - v_1$ is one of them, where $v_1 = u_1a_1 + \dots + u_na_n$.
 
 :::try match
 Show that modulo $p$ the polynomial $m$ is the product of exactly those $y - v_\pi$ for which $\pi$ is in $G$.
@@ -476,7 +476,7 @@ So the button exists. But it has a cover over the display. It shows only the len
 :::try enough
 Now find the box of $x^4 - 8x^2 + 4x + 7$. We know that it contains at most eight shuffles. The clock with $3$ hours shows one round of length $4$, and the clock with $7$ hours shows $1 + 1 + 2$.
 +++ Ours
-The box contains a round of all four roots. With it come its repetitions, four shuffles in all. In a round of four and its repetitions no shuffle keeps exactly two places. But the clock with $7$ hours shows such a shuffle. So the box has more than four elements, and so at least twice as many. So it has at least eight. And it has at most eight, because $(\alpha_2 + \alpha_4)^2$ is rational. So these are the eight symmetries of a square, and the two diagonals join the roots of the two pairs.
+The box contains a round of all four roots. With it come its repetitions, four shuffles in all. In a round of four and its repetitions no shuffle keeps exactly two places. But the clock with $7$ hours shows such a shuffle. So the box has more than four elements, and so at least twice as many. So it has at least eight. And it has at most eight, because $(\alpha_2 + \alpha_4)^2$ is rational and the other two divisions into pairs have other values. So these are the eight symmetries of a square, and the two diagonals join the roots of the two pairs.
 :::
 
 Here the two bounds have met, one from the button and one from a drawing, and the box is known without any doubt.
@@ -589,6 +589,8 @@ Find the size of the box for $x^5 - 5x + 12$ and for $x^5 - 55x + 88$. Both are 
 For the first equation $\Delta^2 = -800000 + 64800000 = 64000000 = 8000^2$. So all shuffles in the box are even, and it keeps a double star. So it has $5$ or $10$ elements. The clock with $3$ hours shows a shuffle with rounds of the lengths $1, 2, 2$. It has order $2$, so $5$ is excluded. The box has $10$ elements, the symmetries of a pentagon.
 
 For the second one $\Delta^2 = -128840800000 + 187404800000 = 58564000000 = 242000^2$. So all shuffles are even. A box that kept a double star would leave its value alone, and the value would be rational. So the box keeps no double star, and it consists of all $60$ even shuffles.
+
+($x^5 - 55x + 88$ is irreducible by the criterion of Eisenstein for $11$. The equation of the six stars begins with $y^6$ and has whole coefficients, so a rational solution would be whole. But on the clock with $13$ hours it has no solution.)
 :::
 
 The double stars decide something else as well. [An irreducible equation of degree five has a formula with roots](A:fld.inverse-galois.prime-degree), made of $+$, $-$, $\cdot$, $:$ and $\sqrt[k]{\phantom x}$, exactly if one can number its roots in such a way that all shuffles in the box have the form $i \to ui + w$, that is, exactly if the box keeps a double star. So $x^5 - 4x + 2 = 0$ has none, and [for $x^5 - 5x + 12 = 0$ one can write it down](A:fld.radical.eg-solvable-neighbour).
@@ -620,7 +622,7 @@ So no clock with more than $3$ hours shows a difference between $A$ and $B$. And
 
 A drawing sees the difference at once: is there a root that is left alone? So the button alone cannot always tell the box, even if one may press for ever, since its display is covered. One learns how many shuffles of each pattern there are, but not how they fit together.
 
-The clocks can deceive in another way too. The box of $x^4 + 1$ contains the shuffle that moves nothing and the three double exchanges, and no round of four. So this polynomial [factors on every clock](A:fld.equation.everywhere-reducible), and yet it is irreducible.
+The clocks can deceive in another way too. The polynomial $x^4 + 1$ is irreducible. Its roots are $\zeta, \zeta^3, \zeta^5, \zeta^7$ with $\zeta^4 = -1$. Whoever knows where $\zeta$ goes knows where all go, and a shuffle that carries $\zeta$ to $\zeta^k$ carries $\zeta^k$ to $\zeta$, since $k^2$ leaves the remainder $1$ when divided by $8$ for $k = 3, 5, 7$. So the box contains the shuffle that moves nothing and three double exchanges, and no round of four. So $x^4 + 1$ [factors on every clock](A:fld.equation.everywhere-reducible), although it is irreducible.
 
 ## A rational value by accident
 

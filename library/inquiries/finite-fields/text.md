@@ -228,7 +228,7 @@ At $4$ the list is silent, for $1 + g^4 = 0$.
 
 *Press two numbers on the circle. The piece adds them and shows the triangle that it uses.* Press other pairs with the same distance. What happens to the triangle?
 
-It is turned, and nothing else. For each distance $k$ there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums with this distance are this one in another place. (For $k = 0$, or where the list is silent, only a line is left of it.) The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* Among the rules of the beginning this is the only one in which both operations occur.
+It is turned, and nothing else. For each distance $k$ there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums with this distance are this one in another place. (For $k = 0$, or where the list is silent, only a line or a single point is left of it.) The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* Among the rules of the beginning this is the only one in which both operations occur.
 
 :::try shortlist
 The list has much less in it than it seems. Show for all $k$ for which it is not silent
@@ -492,7 +492,7 @@ In the product the terms with $i$ and with $j$ cancel. The terms with $ij$ and $
 
 With a power of $2$ it is no better. Then $-1 = 1$, so $ij = ji$, and $(1 + i)^2 = 1 + i^2 = 0$.
 
-This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, then it has this one too* ([with a proof](A:ring.witt.wedderburn)). So if a finite system has all the other rules and one can divide in it, the order of the factors does not matter.
+This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, and also $(y + z)x = yx + zx$, then it has $xy = yx$ too* ([with a proof](A:ring.witt.wedderburn)). So where both rules for brackets hold and one can divide, a finite system cannot make the order of the factors matter.
 
 *A formula is more than its values.* Over the real numbers two polynomials with the same values are the same polynomial. Here $x^q - x$ has the value $0$ everywhere and is not the polynomial $0$. In return every function has a formula.
 
@@ -510,7 +510,7 @@ In an infinite field this is false: a polynomial that is $0$ everywhere except a
 
 *No finite world is complete.* Take the product of all $x - c$ and add $1$. This polynomial has the value $1$ everywhere. So in each finite world there is an equation without a solution. One can always go on to a larger one, and the largest does not exist.
 
-*Nearly the same is not the same.* What if one gives up another rule? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no field describes](R:dev.geo.affine.coordinates.nine-players).
+*Nearly the same is not the same.* What if one also gives up the second rule for brackets? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no field describes](R:dev.geo.affine.coordinates.nine-players).
 
 ## Your own worlds
 

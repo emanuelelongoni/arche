@@ -27,10 +27,12 @@ Is there still a point on none of the sets? What would you like to know about th
 
 For the lines there is a second argument, without any arithmetic. Take a vertical line over some number $x$. It meets each of our lines in one point. So on it only the points of a list are lost. And [the points of a line do not fit on a list](/atom/top.trace.interval-uncountable). Something is left over.
 
-This argument knows more than $(\sqrt2, \sqrt3)$ does. It works whenever there is one vertical line that all the sets meet only in the points of a list. But now take the set $S$ of all points $(x, y)$ for which $y$ can be written with [the digits $0$ and $9$ only][^dust], such as $0.9909\dots$ This set contains no disc, not even a vertical piece of a line, however short. Yet it meets *every* vertical line in more points than fit on a list. After $S$ alone we cannot say any more that hardly anything is lost, and countably many such sets are still to come.
+This argument knows more than $(\sqrt2, \sqrt3)$ does. It works whenever there is one vertical line that all the sets meet only in the points of a list. But now take the set $S$ of all points $(x, y)$ for which $y$ can be written as $0.d_1d_2d_3\dots$ with [the digits $0$ and $9$ only][^dust], such as $0.9909\dots$ or $0.999\dots = 1$. This set contains no disc, not even a vertical piece of a line, however short. Yet it meets *every* vertical line in [more points than fit on a list][^flip]. After $S$ alone we cannot say any more that hardly anything is lost, and countably many such sets are still to come.
 
 [^dust]: ![dust]
-  Which heights are allowed? Those in all the rows. Each row leaves the lowest and the highest tenth of every piece of the row above. Here $0.1 = 0.0999\dots$ is allowed, so the pieces have their ends.
+  Which heights are allowed? Those in all the rows. Each row leaves the lowest and the highest tenth of every piece of the row above. Here $0.1 = 0.0999\dots$ is allowed, so the pieces have their ends. A piece of the $n$th row is only $\frac1{10^n}$ long, so no interval fits into all the rows.
+
+[^flip]: Suppose that these heights are on a list. Form a new one: its $n$th digit is $0$ if the $n$th height on the list has there a $9$, and $9$ if it has a $0$. Then it differs from each height on the list in some digit. And two different rows of the digits $0$ and $9$ never give the same number. If they differ for the first time at the $m$th digit, this makes a difference of $\frac9{10^m}$, and all later digits together can take back at most $\frac1{10^m}$.
 
 So it does not help to count the points of the sets. What we know about them is something else, that there is no room in them. Let us use that.
 
@@ -53,7 +55,7 @@ What was wrong? A point off $F_1$ was found and then left again. The steps after
 
 Is there such a disc? Around $p_1$ there might be none. If $F_1$ consists of all points whose two coordinates are fractions, it contains no disc, and yet every disc contains points of it. This set has to be excluded, and with good reason. For together with the set of all other points, which contains no disc either, it fills the plane: off the first set there is a point, but no point is off the second one as well.
 
-So here is what we should have asked about the sets before we began. A set $F$ is *closed* if every point off $F$ has a disc around it that is off $F$ entirely. Lines and circles are closed, and so is $S$: its complement consists of the open gaps between the pieces, in all the rows. From now on, let all the sets be closed.
+So here is what we should have asked about the sets before we began. A set $F$ is *closed* if every point off $F$ has a disc around it that is off $F$ entirely. Lines and circles are closed, and so is $S$: its complement consists of the points above the height $1$, the points below the height $0$, and the open gaps between the pieces, in all the rows. From now on, let all the sets be closed.
 
 Then one move is always possible, and it is the only move we shall need.
 
@@ -92,9 +94,9 @@ Let $X$ be a complete metric space and $U$ an open subset that is not empty.
 - If $G_1, G_2, G_3, \dots$ are open and dense, then some point of $U$ lies in all of them.
 :::
 
-A set is *dense* if it has a point in every ball. The two sentences [say the same thing][^same], once about what is lost and once about what remains. In the first form the theorem is turned round. We began with sets that contain no ball, and found that they do not fill $U$. This is the *Baire category theorem*. So if sets do fill $U$, not all of them can be of this kind.
+A set is *dense* if it has a point in every ball. The two sentences [say the same thing][^same], once about what is lost and once about what remains. In the first form the theorem is turned round. We began with closed sets that contain no ball, and found that they do not fill $U$. For this it is enough that none of them contains a ball *that lies in* $U$, since all our balls were chosen inside $U$. So if countably many closed sets do fill $U$, one of them contains such a ball. This is the *Baire category theorem*.
 
-[^same]: Let $F$ be the complement of $G$. Then $F$ is closed exactly if $G$ is open. And $F$ contains no ball exactly if every ball has a point in $G$, that is, if $G$ is dense.
+[^same]: Let $F$ be the complement of $G$. Then $F$ is closed exactly if $G$ is open. And $F$ contains no ball exactly if every ball has a point in $G$, that is, if $G$ is dense. So the first sentence gives the second. For the way back, suppose that no $F_n$ contains a ball that lies in $U$. Outside $U$ the set $F_n$ may well contain balls. So let $G_n$ consist of all points off $F_n$ and all points that have a ball around them without points of $U$. This set is open. It is dense: a ball without points of the second kind meets $U$, so it contains a ball that lies in $U$, and there it has a point off $F_n$. By the second sentence some point of $U$ lies in all $G_n$, and this point is off all $F_n$.
 
 For the lines of the beginning we now have three arguments. They need very different things.
 
@@ -141,14 +143,14 @@ The closure of $A$ consists of [all points that $A$ touches](/read/dev.top.nearn
 | On the line | nowhere dense? | meagre? |
 | --- | --- | --- |
 | the whole numbers | yes | yes |
-| the numbers with digits $0$ and $9$ only | yes | yes |
+| the heights in $S$: $0.d_1d_2d_3\dots$ with digits $0$ and $9$ only | yes | yes |
 | the fractions | no, they touch every number | yes, they are countably many points |
 | the numbers that are not fractions | no | no |
 | an interval with more than one point | no | no |
 
 In the last two lines the theorem speaks. An interval is not meagre: closed sets without a ball do not fill it. And if the numbers that are not fractions were a union of countably many nowhere dense sets, we could add the single fractions to them, and the whole line would be meagre.
 
-The gain of the word is this. *If each of countably many properties holds for most points, then most points have all of them.* For countably many meagre sets together are again meagre, a list of lists being again a list. No percentage behaves like this. Two properties that hold for $99$ points in a hundred may hold together for only $98$, and after a hundred properties nothing need be left. (The two ways to speak can even [contradict each other](/read/dev.top.most.two-mosts.halving-the-umbrellas).) So it is enough to deal with one property at a time. For a walker with equal strides, for instance, it is enough to show for each $N$ that most strides hit one of infinitely many small targets after the step number $N$. Then most strides [hit infinitely many of them](/read/dev.top.most.one-bound.hair-wide-targets).
+The gain of the word is this. *If each of countably many properties holds for most points, then most points have all of them.* For countably many meagre sets together are again meagre, a list of lists being again a list. No fixed percentage below a hundred behaves like this. Two properties that hold for $99$ points in a hundred may hold together for only $98$, and after a hundred properties nothing need be left. (The two ways to speak can even [contradict each other](/read/dev.top.most.two-mosts.halving-the-umbrellas).) So it is enough to deal with one property at a time. For a walker with equal strides, for instance, it is enough to show for each $N$ that most strides hit one of infinitely many small targets after the step number $N$. Then most strides [hit infinitely many of them](/read/dev.top.most.one-bound.hair-wide-targets).
 
 But a warning belongs to it. Among the fractions every set is meagre. So there most points have any property you like, also one that no point has at all. The word *most* is honest only in a space where no open set is meagre, except the empty one. Baire's theorem says that the complete spaces are of this kind. So are some spaces that look full of holes, [the numbers that are not fractions among them](/read/dev.top.metrisation.polish.walls-at-the-holes).
 
@@ -180,9 +182,9 @@ The same theorem also finds curves, if the points of the space are functions: [a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To keep a condition for ever, do not keep a point. Keep a little room around it.
-- Whoever has to satisfy countably many demands can take them one at a time, if each demand leaves room for the next.
-- A set can be small because it has few points, or because it has no room. The second kind of smallness survives countable unions, in a complete space.
-- If closed sets fill a complete space and there are only countably many, look for the ball in one of them.
+- In a complete space countably many demands can be met one at a time, if *every* ball contains a smaller one in which the next demand is met everywhere. Choose each ball with its rim inside the one before, and let the radii go to $0$.
+- A set can be small because it has few points, or because there is no room even in its closure: it is nowhere dense. Countably many nowhere dense sets together are called meagre, and countably many meagre sets together are meagre again, in every space. What a complete space adds is that a meagre set never contains a ball.
+- If countably many closed sets fill a complete space that is not empty, look for the ball in one of them.
 - *Most* is a promise. Ask first whether the space can keep it.
 :::
 

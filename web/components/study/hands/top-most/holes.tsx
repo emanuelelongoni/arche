@@ -42,7 +42,7 @@ export default function Holes() {
       </svg>
       <Said tall="7.5em">
         <p className="big">
-          Usual distance of the two neighbours: {(y - x).toFixed(y - x < 0.0001 ? 9 : 5)}. New distance: about {sum.toFixed(4)}.
+          Usual distance of the two neighbours: {(y - x).toFixed(y - x < 0.0001 ? 9 : 5)}. With these {COUNT} walls: about {sum.toFixed(4)}. All the later walls together add at most 1/{2 ** COUNT}.
         </p>
         <p>
           {k < 8
@@ -52,7 +52,7 @@ export default function Holes() {
               : "Each single wall becomes quiet sooner or later. The sequence comes together, and its limit has not been taken away."}
         </p>
       </Said>
-      <p className="lab">The walls stand in the order of the list. So that the later ones can be seen, their frames are drawn higher than their weights allow.</p>
+      <p className="lab">The walls stand in the order of the list, which begins here with fractions from 0 to 1. All the others, below 0 and above 1 too, have their places later. So that the later ones can be seen, their frames are drawn higher than their weights allow.</p>
     </>
   );
 }

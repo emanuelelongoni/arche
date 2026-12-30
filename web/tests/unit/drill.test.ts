@@ -63,6 +63,9 @@ test("a reader may write a number that is not whole in several ways", () => {
   assert.ok(ok("0.333", 1 / 3) && ok("1/3", 1 / 3) && ok("0.667", 2 / 3) && ok("1.5915", 1.59) && ok("3/8", 0.375) && ok("5", 5));
   assert.ok(ok("0.063", 0.0625) && ok("0.001", 1 / 1024) && ok("−0.017", -1 / 60) && ok("0.0333", 1 / 30));
   assert.ok(!ok("0.3", 1 / 3) && !ok("0", 1 / 1024) && !ok("0.000", 1e-8) && !ok("0.06", 0.0625) && !ok("0.062", 0.0637) && !ok("5.0001", 5) && !ok("1", 111 / 110) && !ok("0.39", 0.4) && !ok("5.001", 5) && !meets(NaN, 1));
+  // A fraction is right only if it is equal, and a decimal number only if it is rounded rightly.
+  assert.ok(ok("111/110", 111 / 110) && ok("1.009", 111 / 110) && ok("1/1024", 1 / 1024) && ok("2/2048", 1 / 1024) && ok("0.00098", 1 / 1024));
+  assert.ok(!ok("101/100", 111 / 110) && !ok("1.004", 111 / 110) && !ok("1/1030", 1 / 1024) && !ok("333/1000", 1 / 3));
   assert.deepEqual([shown(1 / 3), shown(-0.5), shown(299 / 4096), shown(7)], ["1/3", "−0.5", "299/4096", "7"]);
 });
 test("every number in a key can be typed, and is then right", () => {

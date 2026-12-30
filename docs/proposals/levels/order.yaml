@@ -588,6 +588,8 @@ real-roots/what-signs-coefficients-show:
   adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
 semisimple/what-schur-s-lemma-say:
   choice/how-many-forms-choice-appear: ring.noncomm.semisimple uses grp.order.zorn
+semisimple/which-matrices-generate-everything:
+  semisimple/what-schur-s-lemma-say: ring.noncomm.density uses ring.noncomm.schur, and 1 more
 semisimple/when-group-algebra-fall-apart:
   hopf-algebras/what-antipode: ring.hopf.maschke uses ring.hopf.antipode
   hopf-algebras/what-integrals-average: ring.hopf.maschke uses ring.hopf.integral
@@ -1264,7 +1266,7 @@ points-and-holes/count-as-trace:
 function-limits/why-uniform-convergence-right-notion:
   riemann-integral/why-area-slope-inverse-each: ana.integral.uniform-limit uses ana.integral.rules
 inequalities-ana/what-convexity-give-for-nothing:
-  derivative-first/what-sign-say: ana.inequalities-two.jensen-gap uses ana.deriv.convex, and 1 more
+  derivative-first/what-sign-say: ana.ineq.power-convex uses ana.deriv.sign, and 2 more
   series/what-e: ana.ineq.young uses ana.ineq.exponential-tangent, and 1 more
 inequalities-ana/how-product-sums-bounded:
   inequalities-ana/what-convexity-give-for-nothing: ana.ineq.holder uses ana.ineq.young, and 1 more
@@ -1272,27 +1274,6 @@ inequalities-ana/what-derivative-control:
   inequalities-ana/how-product-sums-bounded: ana.inequalities-two.hardy uses ana.inequalities-two.hoelder, and 3 more
   inequalities-ana/what-convexity-give-for-nothing: ana.ineq.nesbitt uses ana.ineq.amgm-two, and 2 more
   limit-integral/may-one-integrate-either-order: ana.inequalities-two.hardy uses ana.measure.fubini, and 1 more
-residues/what-happens-near-hole:
-  holomorphic/how-rigid-such-function: ana.complex.removable uses ana.complex.local-form
-  holomorphic/what-circle-know-about-inside: ana.complex.removable uses ana.complex.analytic, and 1 more
-residues/how-integral-count-zeros:
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
-residues/which-definite-integrals-fall-residues:
-  continuation/what-functions-with-given-zeros: ana.gamma.reflection uses ana.gamma.sine
-  continuation/what-gamma-function: ana.gamma.reflection uses ana.gamma.beta
-  holomorphic/what-circle-know-about-inside: ana.complex.residue uses ana.complex.cauchy-formula
-  residues/what-happens-near-hole: ana.complex.residue uses ana.complex.removable
-residues/why-integral-only-whole-numbers:
-  cohomology/what-can-integrals-differential-forms: ana.forms.winding uses ana.forms.homotopy
-  compact-operators/what-can-known-about-operator: ana.fredholm.toeplitz uses ana.fredholm.atkinson
-  compact-operators/what-index-count: ana.fredholm.toeplitz uses ana.fredholm.toeplitz-products
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity
-  loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
 continuation/what-functions-with-given-zeros:
   holomorphic/what-circle-know-about-inside: ana.conformal.mittag-leffler uses ana.complex.analytic, and 1 more
 continuation/why-has-zeta-function-symmetry:
@@ -1406,10 +1387,6 @@ multipliers/how-rough-may-multiplier-be:
 oscillation/what-remains-when-everything-else:
   limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 3 more
-oscillation/how-large-coefficients-large-power:
-  irrational/what-about-e-pi: comb.partitions.growth uses ana.series.basel
-  limit-integral/what-three-theorems: ana.asymptotics.involutions uses ana.measure.dominated, and 1 more
-  riemann-integral/what-can-calculated: ana.asymptotics.involutions uses ana.integral.gaussian
 oscillation/can-transform-be-restricted:
   fourier-transform/how-function-recovered-from-transform: ana.restriction.stein-tomas uses ana.transform.plancherel
   multipliers/how-one-operator-bound-follow: ana.restriction.stein-tomas uses ana.sobolev.marcinkiewicz
@@ -1426,9 +1403,10 @@ banach/what-convex-compact-sets-look:
   banach/what-no-longer-compact: ana.duality.krein-milman uses ana.duality.alaoglu
   homology/what-follows-from-bare-fact: ana.duality.schauder uses top.simplicial.brouwer
 compact-operators/which-operators-almost-finite:
-  banach/there-enough-continuous-linear-measurements: ana.hilbert.orthonormal uses ana.measure.projection
+  banach/there-enough-continuous-linear-measurements: ana.hilbert.compact uses ana.measure.projection, and 1 more
   limit-integral/may-one-integrate-either-order: ana.hilbert.integral-operators uses ana.measure.fubini
   limit-integral/what-fills-gaps-between-functions: ana.hilbert.integral-operators uses ana.measure.continuous-dense
+  line-gaps/how-many-ways-can-one: ana.hilbert.compact uses ana.line.bolzano-weierstrass
   nearest/what-gram-schmidt-s-procedure: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
 compact-operators/what-can-known-about-operator:
   banach/there-enough-continuous-linear-measurements: ana.fredholm.alternative uses ana.measure.projection, and 2 more
@@ -1442,6 +1420,7 @@ spectral-ana/why-spectrum-never-empty:
   holomorphic/how-rigid-such-function: ana.hilbert.spectrum uses ana.complex.liouville
   holomorphic/what-circle-know-about-inside: ana.hilbert.spectrum uses ana.complex.analytic
   implicit/what-invertible-derivative-give: ana.hilbert.spectrum uses ana.contract.perturbation
+  nearness/what-is-complete: ana.banach-algebras.algebra uses ana.near.absolute-series
 spectral-ana/what-function-operator:
   compact/why-products-compact-spaces-compact: ana.banach-algebras.characters uses top.compact.tychonoff
   function-limits/can-polynomials-imitate-every-function: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
@@ -1477,7 +1456,7 @@ heat-wave/how-heat-spread:
   riemann-integral/what-can-calculated: ana.pde.heat-kernel uses ana.integral.gaussian
 heat-wave/how-string-sound:
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
-  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one, and 1 more
 heat-wave/when-smooth-solution-stop-being:
   limit-integral/may-one-integrate-either-order: ana.conservation.jump uses ana.measure.fubini, and 1 more
 heat-wave/what-charge-want:
@@ -1505,11 +1484,15 @@ distributions/why-some-solutions-smoother-than:
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing, and 1 more
   function-limits/why-uniform-convergence-right-notion: ana.sobolev.many-derivatives uses ana.contract.sup-norm
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value, and 1 more
+evolution/what-exponential-unbounded-operator:
+  riemann-integral/why-area-slope-inverse-each: ana.semigroups.semigroup uses ana.integral.fundamental-one
 evolution/what-these-motions-long-run:
   brownian/such-motion-exist: ana.semigroups.heat uses prob.brownian.gaussian
   evolution/what-exponential-unbounded-operator: ana.semigroups.chernoff uses ana.semigroups.semigroup, and 1 more
 evolution/why-unitary-motions-come-from:
   evolution/what-exponential-unbounded-operator: ana.semigroups.stone uses ana.semigroups.dissipative
+best-function/what-equation-must-best-function:
+  riemann-integral/what-can-calculated: ana.variations.chain uses ana.integral.parts, and 1 more
 best-function/there-best-one-at-all:
   averages/when-function-integral-derivative: ana.variations.direct uses ana.lebesgue.absolutely-continuous
   banach/what-no-longer-compact: ana.variations.direct uses ana.hilbert.weak
@@ -1534,6 +1517,10 @@ control/what-fastest-way:
   control/what-can-reached-what-can: ana.control.bang-bang uses ana.control.kalman, and 1 more
   exponential/what-equation-many-derivatives-ask: ana.control.bang-bang uses ana.ode.constant-coefficients, and 1 more
   limit-integral/what-three-theorems: ana.control.maximum uses ana.measure.dominated
+optimise/what-slope-promise:
+  continuity/what-closed-interval-give: ana.optimisation.bounds uses ana.cont.extreme
+  inequalities-ana/how-product-sums-bounded: ana.optimisation.bounds uses ana.ineq.cauchy-schwarz
+  riemann-integral/why-area-slope-inverse-each: ana.optimisation.bounds uses ana.integral.fundamental-two
 optimise/what-can-done-with-noise:
   optimise/what-slope-promise: ana.optimisation.stochastic uses ana.optimisation.bounds
 orthogonal-polys/how-orthogonality-make-recursion:
@@ -1547,21 +1534,6 @@ orthogonal-polys/where-should-one-sample-function:
   polynomial-choices/when-do-values-decide: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
 to-algebra/how-sudden-push:
   exponential/how-linear-law-change-solved: ana.ode.variation uses ana.ode.exponential
-large-parameter/which-place-wins:
-  continuation/what-gamma-function: ana.asymptotics.watson uses ana.gamma.integral
-  limit-integral/what-three-theorems: ana.asymptotics.laplace uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.laplace uses ana.integral.gaussian
-large-parameter/what-cancels:
-  holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
-  holomorphic/when-does-a-round-trip-cost-nothing: ana.asymptotics.airy uses ana.complex.goursat
-  limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 2 more
-large-parameter/through-the-pass:
-  limit-integral/what-three-theorems: ana.asymptotics.large-powers uses ana.measure.dominated
-large-parameter/fast-wave-slow-medium:
-  holomorphic/when-does-a-round-trip-cost-nothing: ana.asymptotics.airy uses ana.complex.goursat
-  limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian
 thin-layers/two-clocks:
   contraction/when-law-change-fix-future: ana.plane-flows.averaging uses ana.contract.gronwall
   derivative-first/what-sign-say: ana.plane-flows.averaging uses ana.deriv.mean-inequality
@@ -1994,6 +1966,7 @@ conserved/why-symmetry-conserve-something:
 conserved/how-coupled-things-oscillate:
   contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
   function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 slow-change/which-coordinates:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
   implicit/when-equation-solvable: geo.mechanics.hamilton uses ana.contract.implicit-function
@@ -2114,6 +2087,8 @@ entangled/what-can-done-with-shared:
   interference/what-sunglasses-know: ana.quantum.no-cloning uses ana.quantum.eg-qubit
 spin/what-quaternions-know-about-rotation:
   clifford/how-sign-rule-make-rotations: ring.clifford.exceptional uses ring.clifford.graded, and 1 more
+wave-in-box/why-steps:
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 wave-in-box/how-wave-spread:
   holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
   riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
@@ -2220,6 +2195,8 @@ unsteady/how-whirls-hand-down:
 yielding/why-long-ruler-sag:
   rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
   who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+yielding/when-column-buckle:
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 yielding/what-earthquake-tell:
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 seeing-crystals/which-grids:

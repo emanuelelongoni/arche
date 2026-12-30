@@ -50,7 +50,7 @@ Whoever looks at the colours loses a factor of four, and always the same one.
 A turn carries opposite corners to opposite corners. So it permutes the four long diagonals. Can it hide here, too?
 
 Put the middle of the cube at $0$ and its corners at $(\pm1, \pm1, \pm1)$. The four diagonals are the pairs $\pm u_1, \dots, \pm u_4$ with
-$$u_1 = (1,1,1), \quad u_2 = (-1,1,1), \quad u_3 = (1,-1,1), \quad u_4 = (1,1,-1) .$$
+$$\begin{aligned} u_1 &= (1,1,1), & u_2 &= (-1,1,1), \\ u_3 &= (1,-1,1), & u_4 &= (1,1,-1) . \end{aligned}$$
 
 :::write faithful proof | Nothing hides
 Let $g$ be a turn of the cube that carries every long diagonal to itself. Show that $g$ is the identity.

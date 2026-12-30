@@ -55,6 +55,10 @@
   place: 'Piece routes'
   claim: 'The group of the twelve motions of a regular hexagon has exactly four composition series. Its subgroups of index two are the rotations, the motions of the triangle with every second corner, and the motions of the triangle whose corners are the midpoints of every second side.'
   lean: {status: open, scope: To be written.}
+- id: not-prime
+  place: 'Chapter "Taking a group apart"'
+  claim: 'For $n \ge 5$ the symmetric group $S_n$ has the composition factors $C_2$ and $A_n$. The cyclic group with $60$ elements has the factors $C_2, C_2, C_3, C_5$.'
+  lean: {status: open, scope: To be written.}
 - id: all-rules
   place: 'Try rules'
   claim: 'The functions $F$ from finite groups to the real numbers that are equal on isomorphic groups and satisfy $F(G) = F(N) + F(G/N)$ for every normal subgroup $N$ of every $G$ are exactly the sums $F(G) = \sum f(S)$ over the composition factors $S$ of $G$, counted with multiplicity, for an arbitrary function $f$ on isomorphism classes of finite simple groups.'
@@ -83,6 +87,10 @@
   place: 'Try zed'
   claim: 'For $\mathbb Z > 6\mathbb Z > 0$ and $\mathbb Z > 10\mathbb Z > 0$ the groups $Q_{ij}$ are $\mathbb Z/2$, $\mathbb Z/3$, $\mathbb Z/5$ and $\mathbb Z$.'
   lean: {status: open, scope: To be written.}
+- id: three-tables
+  place: 'Try threetables'
+  claim: 'For the three composition series of the group of the regular hexagon over the group of order three, the tables $Q_{ij}$ of any two different ones match the first factor of order two of the one with the second of the other.'
+  lean: {status: open, scope: To be written.}
 - id: without-normal
   place: 'Try notnormal'
   claim: 'The alternating group $A_4$ has maximal chains of subgroups with two steps and with three steps.'
@@ -93,7 +101,15 @@
   lean: {status: open, scope: To be written.}
 - id: glue-gives-groups
   place: 'Try everyglue, try forgetful'
-  claim: 'Every $c$ with $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all digits makes this addition a group, with the neutral element $(-c(0,0), 0)$. The usual carry changed only at $c(5,5) = 0$ does not satisfy the condition.'
+  claim: 'Every $c$ with $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all digits makes this addition a group, with the neutral element $(-c(0,0), 0)$. If one changes the usual carry at exactly one pair of digits, the condition fails.'
+  lean: {status: open, scope: To be written.}
+- id: three-digits
+  place: 'Try nine'
+  claim: 'Among the maps $c$ from pairs of elements of $\mathbb Z/3$ to $\mathbb Z/3$ that satisfy the condition, $s = c(0,0) + c(1,1) + c(2,1)$ does not change if $t(a) + t(b) - t(a+b)$ is added to $c(a,b)$. The group belonging to $c$ is cyclic of order nine if $s \ne 0$, and has no element of order nine if $s = 0$.'
+  lean: {status: open, scope: To be written.}
+- id: part-with-more
+  place: 'Try more'
+  claim: 'A normal subgroup of a finite group has at most as many composition factors as the group. The simple group $A_5$ has a subgroup with three composition factors.'
   lean: {status: open, scope: To be written.}
 - id: board
   place: 'Try board'

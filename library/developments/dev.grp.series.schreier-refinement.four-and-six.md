@@ -9,6 +9,8 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
+A *subnormal series*, or a *route*, goes down from a group to $\lbrace e \rbrace$ through subgroups, each of them normal in the one before. The quotients of neighbours are its *factors*, or its *pieces*.
+
 One person goes down from $\mathbb Z$ to the multiples of $4$ and then to $0$. Another one goes to the multiples of $6$ and then to $0$.
 
 The first finds the pieces $C_4$ and $\mathbb Z$, because the multiples of $4$ look like $\mathbb Z$. The second finds $C_6$ and $\mathbb Z$. Neither has made a mistake. And [there are no last pieces that one could compare](/read/dev.grp.series.composition-series-iff-chain-conditions.no-last-piece), since one can go on for ever.
@@ -44,7 +46,7 @@ A subnormal series is a *refinement* of another one if it arises from it by inse
 :::
 
 :::note
-*A trick that works only here.* In $\mathbb Z$ both could simply insert one multiple of both numbers and more: $\mathbb Z > 4\mathbb Z > 24\mathbb Z > 0$ has the pieces $4, 6, \mathbb Z$, and $\mathbb Z > 6\mathbb Z > 24\mathbb Z > 0$ has $6, 4, \mathbb Z$. This uses the numbers. Intersections and products work in every group.
+*A trick with the numbers.* In $\mathbb Z$ both could simply insert one multiple of both numbers and more: $\mathbb Z > 4\mathbb Z > 24\mathbb Z > 0$ has the pieces $4, 6, \mathbb Z$, and $\mathbb Z > 6\mathbb Z > 24\mathbb Z > 0$ has $6, 4, \mathbb Z$. This uses that $24$ is a multiple of both numbers. Intersections and products work in every group.
 :::
 
 ::live grp-pieces/refine
@@ -79,11 +81,11 @@ Let $A_0$ be normal in $A$ and $B_0$ normal in $B$, all of them subgroups of one
 $$\frac{A_0(A \cap B)}{A_0(A \cap B_0)} \;\cong\; \frac{A \cap B}{(A_0 \cap B)(A \cap B_0)} \;\cong\; \frac{B_0(A \cap B)}{B_0(A_0 \cap B)} .$$
 :::
 
-:::atom grp.series.schreier-refinement | Any two routes can be refined until they agree
+:::atom grp.series.schreier-refinement | Schreier's refinement theorem
 Any two subnormal series of a group, each with at least one step, have refinements that are equivalent.
 :::
 
-If the routes are already complete, nothing can be inserted, and the refinements only repeat groups. So [the theorem on complete routes](/atom/grp.series.jordan-holder) is a special case.
+If the routes are already complete, nothing can be inserted, and the refinements only repeat groups. Each repetition gives a piece with one element. The two refinements have equally many of these, because their pieces agree and the others all have more elements. Strike them out, and the original pieces agree. So [the theorem on complete routes](/atom/grp.series.jordan-holder) is a special case.
 
 :::pause
 Do the refinements also pass through the same *groups*?
@@ -105,7 +107,7 @@ What is this good for, if there are no last pieces? Look at all routes through $
 
 *Refining cannot change this.* Let an infinite cyclic piece be cut further, by a chain $\mathbb Z = A_0 \ge A_1 \ge \dots \ge A_r = 0$. Let $A_j$ be the last group that is not $0$. It is $a\mathbb Z$ with $a \ne 0$, so $A_j/0$ is infinite cyclic. All steps before go from one such group to another, because [every subgroup of $\mathbb Z$ except $0$ has this form](/read/dev.grp.foundations.subgroups-of-z.least-element). And a step from $a\mathbb Z$ to $ab\mathbb Z$ with $b \ge 1$ has only $b$ cosets. So *an infinite cyclic piece, however it is cut, leaves exactly one infinite piece*. And a finite cyclic piece leaves none.
 
-Now take any two routes with cyclic pieces through the same group. Refine them until the pieces agree. The number of infinite pieces has not changed in either. So it was the same from the beginning.
+Now take any two routes with cyclic pieces through the same group. Refine them until the pieces agree. The number of infinite pieces has not changed in either. So it was the same from the beginning. It is called the *Hirsch length* of the group.
 
 :::atom grp.pieces.infinite-pieces | The number of infinite pieces
 Let a group $G$ have a subnormal series with cyclic factors. Then all such series of $G$ have the same number $h(G)$ of infinite factors. If $N$ is a normal subgroup of $G$, then $h(G) = h(N) + h(G/N)$. For the group $\mathbb Z^m$ of all vectors with $m$ whole entries $h(\mathbb Z^m) = m$. So $\mathbb Z^m \cong \mathbb Z^n$ only if $m = n$.

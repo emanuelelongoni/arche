@@ -55,6 +55,24 @@ export const refine = (H, K) => {
   return H.slice(1).map((h, i) => K.slice(1).map((k, j) => (both(H[i], K[j]) * both(h, k)) / (both(H[i], k) * both(h, K[j]))));
 };
 
+// ---- Two digits from 0 to 2: what is added to the tens, as a list of nine
+export const carries = { usual: [0, 0, 0, 0, 0, 1, 0, 1, 1], zeros: [0, 0, 0, 0, 0, 0, 0, 0, 0] };
+/** The sums a + b + d whose brackets matter, with the tens digits of (a + b) + d and of a + (b + d). */
+export const misfits = (c) => {
+  const at = (a, b) => c[3 * (a % 3) + (b % 3)], out = [];
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let d = 0; d < 3; d++) {
+    const l = (at(a, b) + at(a + b, d)) % 3, r = (at(b, d) + at(a, b + d)) % 3;
+    if (l !== r) out.push([a, b, d, l, r]);
+  }
+  return out;
+};
+/** 01, 01 + 01, ... as [tens, units], until the units digit is 0 and adding changes nothing. */
+export const walk = (c) => {
+  const out = [[0, 1]], e = (3 - c[0]) % 3;
+  while (!(out.at(-1)[1] === 0 && out.at(-1)[0] === e)) { const [x, a] = out.at(-1); out.push([(x + c[3 * a + 1]) % 3, (a + 1) % 3]); }
+  return out;
+};
+
 // ---- The table for two
 export const puzzles = [
   { rows: [12, 35], columns: [20, 21], allowed: () => true },

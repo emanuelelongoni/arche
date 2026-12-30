@@ -30,7 +30,7 @@ Let us first find the group. Two people $x \ne y$ determine a third, the other m
 
 This is an addition that we know. Write the numbers $1$ to $7$ with the digits $0$ and $1$, for instance $6 = 110$ and $3 = 011$, and add digit by digit without carrying. Then $110 + 011 = 101$, and indeed $6$, $3$ and $5$ form a committee.
 
-So the people are the vectors other than $0$ of the space $\mathbb F_2^3$, whose coordinates are $0$ and $1$ with $1 + 1 = 0$. [The committees are the lines][^plane] $\lbrace x, y, x + y \rbrace$. We say *points* and *lines* from now on.
+So the people are the vectors other than $0$ of the space $\mathbb F_2^3$, whose coordinates are $0$ and $1$ with $1 + 1 = 0$. [The committees are the lines][^plane] $\lbrace x, y, x + y \rbrace$. We say *points* and *lines* from now on. This plane with seven points is called the *Fano plane*.
 
 :::write additive proof | A renaming is a matrix
 Let $\sigma$ be a renaming. Put $\sigma(0) = 0$. Show that $\sigma(x + y) = \sigma(x) + \sigma(y)$ for all $x, y \in \mathbb F_2^3$.
@@ -97,7 +97,7 @@ The $24$ renamings keep a point, and they keep no line. If the two actions were 
 :::
 
 :::pause no
-Two actions on seven things, and each element of the group keeps as many things in the one as in the other. So one can match the two sets such that the group moves both in the same way?
+Two actions on seven things, and each element of the group keeps as many things in the one as in the other. Is it always possible to match the two sets such that the group moves both in the same way?
 +++
 No. If $\beta$ were such a matching from points to lines, with $\beta(gx) = g\beta(x)$, then every $g$ that keeps $p$ would keep the line $\beta(p)$. But the $24$ renamings that keep $p$ keep no line at all. For a single $g$ one can always find a matching, since it has cycles of the same lengths on both sets. There is no matching that serves for all $g$ at once.
 :::
@@ -105,6 +105,8 @@ No. If $\beta$ were such a matching from points to lines, with $\beta(gx) = g\be
 :::atom grp.linear.points-and-hyperplanes | Points and lines are different things
 Each invertible matrix over a finite field keeps as many points of the projective space as hyperplanes. But in dimension three and more, counted for the vectors, there is no bijection from points to hyperplanes that is compatible with all invertible matrices. For our plane, the hyperplanes are the lines.
 :::
+
+Here a *point* of the projective space is a subspace of dimension one, a line through $0$ in the space of the vectors. A *hyperplane* is a subspace with one dimension less than the whole. Over $\mathbb F_2$ a subspace of dimension one contains only one vector other than $0$, and so our seven points are vectors.
 
 The same can be said about subgroups. [Two actions on orbits are the same exactly if the stabilisers are conjugate](/read/dev.grp.actions.coset-spaces.conjugate-subgroups). The stabilisers of the points are seven subgroups with $24$ elements, conjugate to each other. The stabilisers of the lines are another seven, also conjugate to each other. The two families have nothing in common.
 

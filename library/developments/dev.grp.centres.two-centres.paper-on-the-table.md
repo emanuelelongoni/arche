@@ -36,9 +36,9 @@ $ghg^{-1}h^{-1}$ is the shift by $v$ exactly if $gh(x) = hg(x) + v$ for all $x$.
 Calculate $gh(x) - hg(x)$. The part with $x$ must disappear.
 +++
 We have
-$$gh(x) = AB(x - q) + A(q - p) + p, \qquad hg(x) = BA(x - p) + B(p - q) + q .$$
+$$\begin{aligned} gh(x) &= AB(x - q) + A(q - p) + p, \\ hg(x) &= BA(x - p) + B(p - q) + q . \end{aligned}$$
 Since $AB = BA$, the difference is
-$$v = AB(p - q) - A(p - q) - B(p - q) + (p - q) = (1 - A)(1 - B)(p - q) .$$
+$$\begin{aligned} v &= AB(p - q) - A(p - q) - B(p - q) + (p - q) \\ &= (1 - A)(1 - B)(p - q) . \end{aligned}$$
 :::
 
 $v = (1 - A)(1 - B)(p - q)$. What does this say? If $A$ is a turn by $\alpha$, the map $1 - A$ carries an arrow to the difference of the arrow and the turned arrow. So it multiplies all lengths by $2\sin\frac\alpha2$, and only $0$ goes to $0$, if $\alpha$ is not a whole number of full turns.

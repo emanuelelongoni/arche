@@ -31,8 +31,8 @@ The seven readings of this inquiry hold the theorem with the table of intersecti
 
 ## On trust
 
-In the main line three facts of the library are used by link: that the even rearrangements of a hundred things form a simple group, that $\mathbb Z/60$ and that group for five things have the pieces named, and the count of the groups with $1024$ elements. "Still open" reports without proof.
+In the main line three facts of the library are used by link: that the even rearrangements of five and of a hundred things form simple groups, that a commutative simple group has prime order, and the count of the groups with $1024$ elements. "Still open" reports without proof.
 
 ## Checked, and not
 
-`check.mjs` tests: all plays of the heap up to eleven coins for three rules; the three tables of signs; 200 random plays for each heap of sand; the groups below the motions of the hexagon, that the steps in the picture are all steps, and the four ways; the table of two ways for all sixteen pairs; the moves of five cards; the table for numbers below 40; the carry for all digits, and for two and three digits that every table which fits gives a group; random plays for the rows of letters and the coins on a line. It proves none of the general statements.
+`check.mjs` tests: all plays of the heap up to eleven coins for three rules; the three tables of signs; 200 random plays for each heap of sand; the groups below the motions of the hexagon, that the steps in the picture are all steps, and the four ways; the table of two ways for all sixteen pairs; the moves of five cards; the table for numbers below 40; the carry for all digits, and for two and three digits that every table which fits gives a group; all tables for two digits from 0 to 2; random plays for the rows of letters and the coins on a line. It proves none of the general statements.

@@ -209,6 +209,27 @@ export const pieces = {
     draw();
   },
 
+  glue(box) {
+    const svg = picture(box, "0 0 640 408", "A table with a row and a column for each units digit and the carry in each place"), says = line(), log = el('<p class="log"></p>');
+    let c = [0, 0, 0, 0, 0, 1, 0, 1, 0];
+    const draw = () => {
+      svg.replaceChildren();
+      const bad = X.misfits(c);
+      [0, 1, 2].forEach((k) => (text(svg, [240 + k * 130, 46], "cellbox__num", k), text(svg, [130, 132 + k * 116], "cellbox__num", k)));
+      c.forEach((v, i) => {
+        const a = Math.floor(i / 3), b = i % 3, g = S("g", { "data-at": i }, svg);
+        S("rect", { x: 181 + b * 130, y: 64 + a * 116, width: 118, height: 104, rx: 10, class: "cellbox" }, g);
+        text(g, [240 + b * 130, 132 + a * 116], `cellbox__num ${v ? "" : "share__one"}`, v);
+        press(g, `Carry for ${a} + ${b}: ${v}`, () => ((c = c.map((x, j) => (j === i ? (x + 1) % 3 : x))), keep(svg, draw)));
+      });
+      const [a, b, d, l, r] = bad[0] ?? [];
+      says.textContent = bad.length ? `In ${bad.length} of the 27 sums of three digits the brackets matter. For example (${a} + ${b}) + ${d} has the tens digit ${l}, and ${a} + (${b} + ${d}) has ${r}.` : "In none of the 27 sums of three digits do the brackets matter. This table fits.";
+      log.textContent = bad.length ? "" : `Adding 01 again and again: ${X.walk(c).map((x) => x.join("")).join(", ")}, and then 01 again.`;
+    };
+    box.append(side(says, log, buttons([["Usual carry", () => ((c = X.carries.usual), draw())], ["All zero", () => ((c = X.carries.zeros), draw())]])));
+    draw();
+  },
+
   line(box) {
     const m = 6, svg = picture(box, "0 0 720 250", "A row of places with coins"), says = line();
     let n = 5, row, count;

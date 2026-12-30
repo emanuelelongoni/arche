@@ -86,13 +86,13 @@ With *two* elements: the identity and a half turn. There are three.
 
 With *three* elements: the turns about an axis through a corner. There are four.
 
-With *four* elements: the number of times one must repeat an element until $e$ comes divides $4$, so it is no turn by a third. Only the identity and the three half turns remain, and these are just four. Are they a group? The half turn $(1\,2)(3\,4)$ after $(1\,3)(2\,4)$ sends $1 \to 3 \to 4$ and $2 \to 4 \to 3$. It is $(1\,4)(2\,3)$, the third half turn. So they are a group, and it is called $V$.
+With *four* elements: the number of times one must repeat an element until $e$ comes divides $4$, so it is no turn by a third. Only the identity and the three half turns remain, and these are just four. Are they a group? The half turn $(1\,2)(3\,4)$ after $(1\,3)(2\,4)$ sends $1 \to 3 \to 4$ and $2 \to 4 \to 3$. It is $(1\,4)(2\,3)$, the third half turn. So they are a group. It is called $V$, or the *Klein four-group*.
 
 :::atom grp.zoo.a4-subgroup-lattice | The ten subgroups
 $A_4$ has exactly ten subgroups: one with one element, three with two, four with three, one with four, none with six, and $A_4$ itself.
 :::
 
-There is a picture for [every one of them][^inside]. Mark an axis, and look at the turns that keep the mark.
+There is a picture for [every one of them][^inside]. Mark an axis with an arrow, and look at the turns that keep the arrow. If the axis goes through a corner, there are three. If it goes through the middles of two edges, there are two. The group $V$ consists of the turns that keep all three axes through the middles of edges, if one draws them without arrows. And if one marks two axes with arrows, only the identity is left.
 
 [^inside]: ![inside]
   The ten subgroups. A line goes up from a subgroup to the next larger ones that contain it.
@@ -159,7 +159,7 @@ One gets $2$, $3$, $4$ or $12$ turns, never six. One half turn and one turn by a
 - A half of a group contains all squares. Here eight elements are squares, and a half would have room for six.
 - The three half turns and the identity form a normal subgroup, because every turn permutes the axes of the half turns.
 - A normal subgroup of a normal subgroup need not be normal in the whole group.
-- Clockwise and anticlockwise are different at a corner, because at the other end of the axis there is no corner. Only a mirror exchanges the two.
+- Clockwise and anticlockwise are different at a corner, because at the other end of the axis there is no corner. No turn exchanges the two. That needs something like a mirror.
 
 ## Problems
 

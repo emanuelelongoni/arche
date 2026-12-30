@@ -34,9 +34,9 @@ $$b = s a s^{-1} .$$
 
 For if all go two rooms back, then $a$ is done, and then all go two rooms forward, the pair $0, 1$ has become the pair $2, 3$. And together the two actions give $ba = (0\,1)$.
 
-Now look at the signs. Whatever the sign of $s$ may be, it occurs in $s a s^{-1}$ once forward and once back. So $b$ has the same sign as $a$. Then $ba$ has the sign $(\pm 1)^2 = 1$. But $ba$ is a single exchange, and this should have the sign $-1$.
+Now look at the signs. Whatever the sign of $s$ may be, it occurs in $s a s^{-1}$ once forward and once back. So $b$ has the same sign as $a$. Then $ba$ has the same sign as $aa$. But $aa = e$, since exchanging twice changes nothing. So $ba$ has the sign $(\pm 1)^2 = 1$. But $ba$ is a single exchange, and this should have the sign $-1$.
 
-So there is no such rule, however complicated. We have not used that there are only two signs. It is enough that the values commute.
+So there is no such rule, however complicated. We have hardly used that there are only two signs. It is enough that the values commute, for then $b$ has the same value as $a$, and $ba$ the same as $aa = e$. So a single exchange always has the value $1$. And whoever moves only finitely many points can be written as a product of exchanges.
 
 :::atom grp.renaming.no-sign | No sign on an infinite set
 Let $X$ be an infinite set, and let $\varphi$ be a homomorphism from the group $\operatorname{Sym}(X)$ of all permutations of $X$ to a commutative group. Then $\varphi(\sigma) = 1$ for every $\sigma$ that moves only finitely many points.
@@ -124,7 +124,11 @@ Think of two mirrors. Let $r(k) = -k$ and $r'(k) = 1 - k$. Then $r'(r(k)) = 1 + 
 
 Every permutation of an infinite set moves its points in separate cycles. Some have finite length, others are endless in both directions. On an endless one do as in the pause, and on [a circle do the same with its turns and reflections](/read/dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle). Do it on all cycles at once. So $\rho = r'r$, both factors lie in $N$ by the third step, and $\rho$ lies in $N$. So $N$ is everything.
 
-And if $N$ contains only finitary permutations? Then the argument is [the one for finitely many points](/read/dev.grp.permutations.normal-subgroups-of-sn.two-notes): meet $N$ with $\operatorname{FAlt}(\mathbb{N})$. As this group is simple, only the three small cases remain.
+And if $N$ contains only finitary permutations? Then we meet $N$ with $\operatorname{FAlt}(\mathbb{N})$, as [with finitely many points](/read/dev.grp.permutations.normal-subgroups-of-sn.two-notes). What they have in common is normal in $\operatorname{FAlt}(\mathbb{N})$, and this group is simple. So it is everything or only $e$.
+
+*Only $e$.* Suppose that some $n \ne e$ lies in $N$, say $n(a) = b$ with $b \ne a$. Let $t = (a\,c\,d)$ with $c$ and $d$ different from $a$ and $b$. Then $ntn^{-1}t^{-1}$ lies in $N$, and it is even, so it is $e$. Hence $ntn^{-1} = t$. But $ntn^{-1} = (b\;n(c)\;n(d))$ moves $b$, and $t$ does not. So $N = \lbrace e \rbrace$.
+
+*Everything.* Then $N$ lies between $\operatorname{FAlt}(\mathbb{N})$ and $\operatorname{FSym}(\mathbb{N})$. The first is a half of the second, so $N$ is one of the two.
 
 :::atom grp.renaming.normal-in-sym | Four normal subgroups
 The normal subgroups of the group of all permutations of $\mathbb{N}$ are exactly

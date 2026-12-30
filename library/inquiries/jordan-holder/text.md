@@ -250,7 +250,9 @@ The six turns are one of the three groups with six elements. The other two consi
 
 It is like a game with positions and steps, and each step has a name, namely the piece that is taken off. Groups that are the same but for the names of their elements count as the same piece. So we ask the question of the law: *if two different steps lead from $G$ to $M$ and to $N$, can the two meet again after one step each, and with exchanged pieces?*
 
-Look at the hexagon first. Let one person go to the six turns and another one to the motions of the first triangle. Both took off a piece with two elements. What the two groups have in common are the three turns. From the six turns to these is a step, from the triangle to these is a step, and each time a piece with two elements is taken off. If the first person goes to the six turns and on to the half turn, and the second person begins with the first triangle, they do not meet after one step each. But they *could* have met, and more is not needed.
+Look at the hexagon first. Let one person go to the six turns and another one to the motions of the first triangle. Both took off a piece with two elements. Is there a group in the picture to which a step leads from both? Which motions does it contain? And if the first person goes to the six turns and on to the half turn, and the second person begins with the first triangle, they do not meet after one step each. But they *could* have met, and more is not needed.
+
+For the proof we need one tool. If a homomorphism from a group $A$ reaches every element of a group $B$, then $A$ divided by the *kernel*, the elements that go to $1$, is the same group as $B$. This is [the theorem on homomorphisms](A:grp.homs.first-isomorphism).
 
 :::try meet
 Let $M \ne N$ be two steps from $G$. Where could they meet? Prove that it works.
@@ -277,7 +279,7 @@ Check that the law on the same steps in another order really gives this. What is
 +++ Ours
 The positions are the groups that one can reach, and the name of a step is its piece, where isomorphic groups have the same name. Two different steps from a group $G$ lead to two different subgroups $M$ and $N$, and by the last task they meet in $M \cap N$ with exchanged names. That is the assumption of the law.
 
-An end is a group from which no step leads. The group $1$ is one, but there are others. Take all fractions with addition. If one could take a simple piece off them, this piece would have a prime number $p$ of elements, and $p$ times any fraction would lie in the group that is left. But every fraction is $p$ times a fraction. So nothing would be taken off. The group of the fractions is an end, although it is very large.
+An end is a group from which no step leads. The group $1$ is one, but there are others. Take all fractions with addition. Suppose that one could take a simple piece off them. The fractions are commutative, so the piece would be commutative too, and [a commutative simple group has a prime number $p$ of elements](A:grp.homs.simple-abelian). Then $p$ times any fraction would lie in the group that is left. But every fraction is $p$ times a fraction. So nothing would be taken off. The group of the fractions is an end, although it is very large.
 
 The way that comes to $1$ is a play that ends, since from $1$ there is no step. So every play ends after the same number of steps, in the same end, that is, in $1$, and with the same names. The group need not even be finite. For example there are infinite simple groups, and from such a group a single step leads to $1$.
 :::
@@ -296,14 +298,14 @@ The law says that two such products for the same $n$ have the same factors up to
 
 ## Pieces that are no prime numbers
 
-So far every piece had a prime number of elements. If it were always so, one would not need the theorem: the number of elements of the group would already tell all. But take the $120$ ways to rearrange five things. The even ones form a normal subgroup with $60$ elements, and [this group is simple](A:grp.permutations.an-simple). So there are only two steps, with pieces of $2$ and of $60$ elements. The rearrangements of a hundred things are a group whose number of elements has $158$ digits, and it also has only two pieces.
+So far every piece had a prime number of elements. If it were always so, one would not need the theorem: the number of elements of the group would already tell what the pieces are. But take the $120$ ways to rearrange five things. Half of them are *even*, that is, one can make them by an even number of exchanges of two things. The even ones form a normal subgroup with $60$ elements, and [this group is simple](A:grp.permutations.an-simple). So there are only two steps, with pieces of $2$ and of $60$ elements. The rearrangements of a hundred things are a group whose number of elements has $158$ digits, and it also has only two pieces.
 
 :::try sixty
 Somebody says: "The numbers of elements of the pieces have the product $|G|$, and prime factors are unique. So the theorem is clear." Where is the mistake?
 +++ A hint
 Factorise $60$.
 +++ Ours
-The numbers of the pieces need not be prime. From $60$ alone one cannot tell whether a group with $60$ elements is one piece or falls into pieces with $2$, $2$, $3$ and $5$ elements. Both occur, the first for the even rearrangements of five things, the second for the clock with $60$ hours. That it cannot happen in *one* group on two different ways is just what the theorem says. And two pieces with equally many elements need not be the same group.
+The numbers of the pieces need not be prime. From $60$ alone one cannot tell whether a group with $60$ elements is one piece or falls into pieces with $2$, $2$, $3$ and $5$ elements. Both occur, the first for the even rearrangements of five things, the second for the clock with $60$ hours. That it cannot happen in *one* group on two different ways is just what the theorem says.
 :::
 
 ## All rules once more
@@ -323,7 +325,7 @@ You need that the pieces of $G$ are the pieces of $N$ together with those of $G/
 +++ Ours
 *Choose a number for each finite simple group, in any way you like, and let $F(G)$ be the sum of the numbers of the pieces of $G$.* These are all.
 
-First, $F(G)$ is well defined, by the theorem of Jordan and Hölder. To see that it has the property, go down from $G$ over $N$. If $N \ne G$, take a normal subgroup $H \ne G$ that contains $N$ and lies in no larger one. That is a step, and from $H$ one goes on in the same way until one arrives at $N$. If one divides all groups on this way by $N$, one gets a way down for $G/N$ with the same pieces. From $N$ one goes on to $1$. So the pieces of $G$ are those of $G/N$ and those of $N$ together, and the sums add up.
+First, $F(G)$ is well defined, by the theorem of Jordan and Hölder. To see that it has the property, go down from $G$ over $N$. If $N \ne G$, take a normal subgroup $H \ne G$ that contains $N$ and lies in no larger one. That is a step, and from $H$ one goes on in the same way until one arrives at $N$. If one divides all groups on this way by $N$, one gets a way down for $G/N$. The pieces are the same, because for groups $H \ge K$ on the way [$(H/N)/(K/N)$ is the same as $H/K$](A:grp.homs.third-isomorphism). From $N$ one goes on to $1$. So the pieces of $G$ are those of $G/N$ and those of $N$ together, and the sums add up.
 
 Now let $F$ be any rule with the property. With $N = G$ it follows that $F(G) = F(G) + F(1)$, so $F(1) = 0$. Along a way down $F(G) = F(G/G_1) + F(G_1)$, then $F(G_1) = F(G_1/G_2) + F(G_2)$, and so on. In the end $F(G)$ is the sum of the numbers that $F$ gives to the pieces.
 :::
@@ -390,6 +392,8 @@ It is like two equal coins in a purse. One can count them, but after some time n
 Suppose that two first steps can always meet again after one step each, with exchanged names, and that one play comes to an end. Then the end, the number of steps and the list of names are fixed. For groups the meeting place is $M \cap N$, because $M/(M \cap N)$ and $G/N$ are the same.
 :::
 
+And if a way never comes to $1$, is there nothing left to compare?
+
 # A table for two
 @ What if there are no last pieces?
 
@@ -413,7 +417,7 @@ Take the greatest common divisor $x$ of $a$ and $c$. If $a = xy$ and $c = xz$, t
 +++ Ours
 Let $x$ be the greatest common divisor of $a$ and $c$, and $a = xy$, $c = xz$. Then $y$ and $z$ have no common divisor greater than $1$. From $ab = cd$ it follows that $yb = zd$.
 
-The sums of a multiple of $y$ and a multiple of $z$ form a subgroup of $\mathbb Z$, so they are the multiples of one number. It divides $y$ and $z$, so it is $1$. So there are whole numbers $u$ and $v$ with $1 = uy + vz$. Then $b = uyb + vzb = z(ud + vb)$. So $b = zw$ with $w = ud + vb$. Now $yzw = zd$ gives $d = yw$.
+The sums of a multiple of $y$ and a multiple of $z$ form a subgroup of $\mathbb Z$, so [they are the multiples of one number](A:grp.foundations.subgroups-of-cyclic-are-cyclic). It divides $y$ and $z$, so it is $1$. So there are whole numbers $u$ and $v$ with $1 = uy + vz$. Then $b = uyb + vzb = z(ud + vb)$. So $b = zw$ with $w = ud + vb$. Now $yzw = zd$ gives $d = yw$.
 :::
 
 This table with four places contains more than one would think.
@@ -447,7 +451,7 @@ Let $B_j$ be the image of $H_i \cap K_j$ in $S$. Show that $B_{j+1}$ is normal i
 +++ A hint
 An element $x$ goes to $1$ if in $S$ it looks like an element $d$ of $H_i \cap K_{j+1}$. What do you know about $d^{-1}x$?
 +++ Ours
-$K_{j+1}$ is normal in $K_j$. So $H_i \cap K_{j+1}$ is normal in $H_i \cap K_j$, and the image of the one is normal in the image of the other.
+$K_{j+1}$ is normal in $K_j$. So $H_i \cap K_{j+1}$ is normal in $H_i \cap K_j$. In the same way $H_{i+1} \cap K_j$ is normal in $H_i \cap K_j$. And the image of the one is normal in the image of the other.
 
 Let $x \in H_i \cap K_j$ go to $1$ in $B_j/B_{j+1}$. Then there is a $d \in H_i \cap K_{j+1}$ with the same image in $S$, so $g = d^{-1}x$ lies in $H_{i+1}$. As $d$ and $x$ lie in $K_j$, so does $g$. So $x = dg$ is a product of an element of $H_i \cap K_{j+1}$ and one of $H_{i+1} \cap K_j$. Conversely every such product goes to $1$. By the theorem on homomorphisms
 $$B_j/B_{j+1} \cong (H_i \cap K_j) \,/\, (H_i \cap K_{j+1})(H_{i+1} \cap K_j) .$$
@@ -481,7 +485,13 @@ $$\begin{aligned} Q_{00} &= \mathbb Z/(6\mathbb Z + 10\mathbb Z) = \mathbb Z/2\m
 The first row cuts the piece $\mathbb Z/6$ into $2$ and $3$, and the first column cuts the piece $\mathbb Z/10$ into $2$ and $5$. So both people can go on until each has the pieces with $2$, $3$ and $5$ elements and the infinite piece $\mathbb Z$.
 :::
 
-If the pieces are already simple, nothing can be cut any more. Then in each row all places but one hold the group $1$, and in each column as well. That is the theorem of Jordan and Hölder again, with a second proof. And the table says for two ways which piece belongs to which. But for three ways $a$, $b$, $c$ through the rectangle the tables do not fit together: from $a$ to $b$, from $b$ to $c$ and from $c$ to $a$ each one exchanges the pieces, and the table of $a$ with itself does not.
+If the pieces are already simple, nothing can be cut any more. Then in each row all places but one hold the group $1$, and in each column as well. That is the theorem of Jordan and Hölder again, with a second proof. And the table says for two ways which piece belongs to which. 
+
+:::try threetables
+Take the ways over the six turns, over triangle $1$ and over triangle $2$, each with the three turns. Look at the tables for the first and the second, for the second and the third, and for the third and the first. Which piece belongs to which?
++++ Ours
+In each of the three tables the *first* piece with two elements belongs to the *second* one. If one follows them round, the two have changed places after three tables. But the table of a way with itself says that each piece belongs to itself. So here, too, the rules do not fit together, although each table alone is clear.
+:::
 
 :::read R:dev.grp.series.schreier-refinement.four-and-six | What can be compared if the pieces are not the last ones?
 How often the infinite piece occurs is a number that nobody can change. It behaves like a dimension.
@@ -512,6 +522,16 @@ Take the numbers from $00$ to $99$. There are two ways to add them. One can add 
 
 $$\begin{aligned} \text{with carry:} \quad & 27 + 35 = 62 , \\ \text{without:} \quad & 27 + 35 = 52 . \end{aligned}$$
 
+:::try more
+Can a part have more pieces than the whole? (a) Show that a normal subgroup $N$ of a finite group $G$ never has more pieces than $G$. (b) Find a finite group and a subgroup that has more pieces than the whole group.
++++ A hint
+(a) We have a rule that adds up. (b) Look for a large group with very few pieces.
++++ Ours
+(a) The number of pieces is a rule $F$ with $F(G) = F(N) + F(G/N)$, and $F(G/N)$ is not negative.
+
+(b) The even rearrangements of five things are a single piece with $60$ elements. The rearrangements among them that leave the fifth thing alone form a subgroup with $12$ elements. Three pairs of exchanges, such as $1$ with $2$ and at the same time $3$ with $4$, form together with $1$ a normal subgroup $V$ of it. So the pieces have $3$, $2$ and $2$ elements. *One piece contains three.* The word "piece" is right for what is taken off, but it does not mean something small.
+:::
+
 :::try carry
 Show that both are groups with a hundred elements, and that in both one can go down to $1$ with the same pieces. Are the two groups the same but for the names?
 +++ A hint
@@ -540,12 +560,19 @@ For the usual carry both sides are the number of tens in $a + b + d$.
 
 There it is again, a condition for *three* things, and then the way does not matter for any number of them.
 
+Let us take fewer digits. A number has two digits from $0$ to $2$, and all is counted modulo $3$. In the table stands what must be added to the tens.
+
+:::piece glue
+:::
+
+*Which tables fit?* The usual carry does, and the table of zeros. There are others.
+
 :::try forgetful
 Somebody always forgets the carry in $5 + 5$, and otherwise calculates as usual. Which sum of three numbers shows the mistake?
 +++ A hint
 Let the first two numbers be $5$ and $5$. Then you can change the brackets.
 +++ Ours
-$(5 + 5) + 1$ becomes $00 + 01 = 01$. But $5 + (5 + 1) = 5 + 6 = 11$. So $c(5,5) = 0$ and all other carries as usual do not fit together. One cannot change the glue at a single place.
+$(5 + 5) + 1$ becomes $00 + 01 = 01$. But $5 + (5 + 1) = 5 + 6 = 11$. So $c(5,5) = 0$ and all other carries as usual do not fit together. The same happens at every place $(a, b)$. Choose a digit $d$ that is neither $0$ nor $b$. Then $c(a, b)$ occurs only once in the condition for $a$, $b$, $d$, so it cannot be changed alone.
 :::
 
 :::try everyglue
@@ -557,6 +584,22 @@ The brackets do not matter. With $a = b = 0$ the condition says $c(0,0) + c(0,d)
 :::
 
 So each such table glues the two pieces into a group. The table that is $0$ everywhere gives the group without carry.
+
+:::try nine
+Take digits from $0$ to $2$ again. (a) Give each units digit $a$ a number $t(a)$, and change the usual carry into $c(a, b) + t(a) + t(b) - t(a \oplus b)$. Show that the new table fits, and that the new group is the old one with other names. (b) For a table that fits, when does one come back after three steps if one adds $01$ again and again, and when only after nine?
++++ A hint
+(a) Write the number with the units digit $a$ and the tens digit $x$ with the tens digit $x - t(a)$ from now on.
++++ Another hint
+(b) The neutral element has the tens digit $-c(0, 0)$. Which one has $01 + 01 + 01$?
++++ Ours
+(a) Under the new names $(a, x)$ and $(b, y)$ belong to the old tens digits $x + t(a)$ and $y + t(b)$. The sum has the old tens digit $x + t(a) + y + t(b) + c(a, b)$, so the new one is $x + y + c(a, b) + t(a) + t(b) - t(a \oplus b)$. That is addition with the new table. So nothing has changed but the names, and the brackets still do not matter.
+
+(b) The units digit of $01 + 01 + 01$ is $0$, and the tens digit is $c(1, 1) + c(2, 1)$. So one is back after three steps exactly if
+$$s = c(0, 0) + c(1, 1) + c(2, 1)$$
+is $0$ modulo $3$. Otherwise one has reached another number with the units digit $0$. These numbers form a group with three elements, so one needs three times three steps.
+:::
+
+If one changes the names, $s$ changes by $t(0) + (2t(1) - t(2)) + (t(2) + t(1) - t(0)) = 3t(1)$, and this is $0$. So $s$ belongs to the glue and not to the names. If $s$ is $0$, the group has no element that needs nine steps. If $s$ is $1$ or $2$, the group is the clock with nine hours.
 
 But these are not yet all the groups with two given pieces. In the group of the six motions of a triangle the three turns lie below, and above stands a piece with two elements. A reflection does not only carry something over. It turns each of the turns round, for $ada^{-1} = d^{-1}$ if $a$ is a reflection and $d$ a turn. So the glue has to say two things: what is carried over, *and how the upper piece moves the lower one*.
 
@@ -642,7 +685,7 @@ One can also see this without any play. A push at the place $x$ replaces $x^2 + 
 
 **One rule.** Take a single rule like $ba \to aab$: wherever a certain row of letters stands, another one may be written. Does every play come to an end? For each rule one can ask this, and it is not known whether there is a method that decides it for all rules. If several rules are allowed, it is known that there is no such method. Assaf Kfoury calls the question for one rule "one of the cleanest and best-known open problems", in [notes of 2026](https://arxiv.org/abs/2608.19397).
 
-**The shape of the sand.** Put $n$ grains on one square of an endless board, and let the sand come to rest. By our law the picture depends only on $n$. For large $n$ it shows a pattern of triangles and curves, always the same one if it is made smaller in the right way. That it comes closer and closer to one picture was proved by Wesley Pegden and Charles Smart ([2011](https://arxiv.org/abs/1105.0111)). When they wrote this, hardly anything else about the picture was proved, not even that its edge is not a circle. Together with Lionel Levine they later found an equation behind the patterns of triangles ([2012](https://arxiv.org/abs/1208.4839)).
+**The shape of the sand.** Put $n$ grains on one square of an endless board, and let the sand come to rest. By our law the picture depends only on $n$. For large $n$ it shows a pattern of triangles and curves, always the same one if it is made smaller in the right way. That it comes closer and closer to one picture was proved by Wesley Pegden and Charles Smart ([2011](https://arxiv.org/abs/1105.0111)). When they wrote this, hardly anything else about the picture was proved, not even that its edge is not a circle. They described the picture by an equation. Together with Lionel Levine they later proved that this equation has solutions with a fractal pattern, which helps to explain what one sees ([2012](https://arxiv.org/abs/1208.4839)).
 
 :::answer 3
 **When does the way not matter?** What would you look at first, in a game that you have never seen?
@@ -655,5 +698,5 @@ Often one sees nothing of the kind. Then look at two first steps. If they can al
 
 For groups the meeting place is the intersection, and the names are the pieces. For numbers it is the greatest common divisor. Where the meeting place is missing, one number has two products of primes.
 
-What stays the same is the list. It is not the thing. How the pieces are put together, the list does not say.
+What stays the same is the list. It is not the group. How the pieces are put together, the list does not say.
 :::

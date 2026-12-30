@@ -53,6 +53,7 @@ for (const H of X.waysDown()) for (const K of X.waysDown()) {
   const q = X.refine(H, K), a = X.piecesOf(H), b = X.piecesOf(K), prod = (l) => l.reduce((x, y) => x * y, 1);
   a.forEach((v, i) => { assert.equal(prod(q[i]), v); assert.equal(q[i].filter((x) => x > 1).length, 1); }); b.forEach((v, j) => assert.equal(prod(q.map((r) => r[j])), v));
 }
+{ const three = X.waysDown().filter((w) => w[2] === "thirds"); assert.equal(three.length, 3); for (const H of three) for (const K of three) assert.deepEqual(X.refine(H, K), H === K ? [[2, 1, 1], [1, 2, 1], [1, 1, 3]] : [[1, 2, 1], [2, 1, 1], [1, 1, 3]]); }
 // two first steps from the whole and the meeting: what the text says of the hexagon
 assert.deepEqual(X.next("turns").filter((g) => X.next("one").includes(g)), ["thirds"]);
 // the mirrors of the second triangle group go through midpoints of sides, those of the first through corners
@@ -88,6 +89,14 @@ for (const n of [2, 3]) for (let t = 0; t < n ** (n * n); t++) {
   const add = ([a, x], [b, y]) => [(a + b) % n, (x + y + w(a, b)) % n], all = R.flatMap((a) => R.map((x) => [a, x])), e = [0, (n - w(0, 0)) % n];
   assert(all.every((g) => `${add(g, e)}` === `${g}` && `${add(e, g)}` === `${g}` && all.some((h) => `${add(g, h)}` === `${e}`)));
 }
+
+// two digits from 0 to 2: 27 tables fit, nine for each s, and s decides whether 01 needs three or nine steps
+{ const count = [0, 0, 0]; let fit = 0;
+  for (let t = 0; t < 3 ** 9; t++) { const w = Array.from({ length: 9 }, (_, i) => Math.floor(t / 3 ** i) % 3); if (X.misfits(w).length) continue; fit++; const s = (w[0] + w[4] + w[7]) % 3; count[s]++; assert.equal(X.walk(w).length, s ? 9 : 3); }
+  assert.equal(fit, 27); assert.deepEqual(count, [9, 9, 9]); const u = X.carries.usual;
+  for (let i = 0; i < 9; i++) for (const k of [1, 2]) assert(X.misfits(u.map((v, j) => (j === i ? (v + k) % 3 : v))).length > 0);
+  for (let t = 0; t < 27; t++) { const f = (a) => Math.floor(t / 3 ** (a % 3)) % 3; assert.equal(X.misfits(u.map((v, i) => { const a = Math.floor(i / 3), b = i % 3; return (v + f(a) + f(b) + 3 - f(a + b)) % 3; })).length, 0); } }
+for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) for (let k = 1; k < 10; k++) { const w = (x, y) => (c(x, y) + (x === a && y === b ? k : 0)) % 10, d = [1, 2].find((v) => v !== b); assert.notEqual((w(a, b) + w((a + b) % 10, d)) % 10, (w(b, d) + w(a, (b + d) % 10)) % 10); }
 
 // the problems
 { let prod = 1; for (let k = 2; k <= 11; k++) prod *= k; assert.equal(prod - 1, 39916799); const j = (a, b) => a * b + a + b; let v = 1; for (let k = 2; k <= 10; k++) v = j(v, k); assert.equal(v, prod - 1); }

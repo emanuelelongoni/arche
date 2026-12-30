@@ -118,7 +118,7 @@ From the amounts $y_1, \ldots, y_n$ one can come to $x_1, \ldots, x_n$ by sharin
 One half we have shown. [The other half](A:lin.inequalities.majorisation) is due to Hardy, Littlewood and Pólya. The staircase knows everything about what can still be done.
 
 There is another way to write this down. After some moves each glass holds a certain share of the water from each other one. Put these shares into a table $D$, with a row for each glass now and a column for each glass of the beginning. For the first half move between glasses $1$ and $2$ of three it is
-$$D = \begin{pmatrix}\frac12 & \frac12 & 0\\ \frac12 & \frac12 & 0\\ 0 & 0 & 1\end{pmatrix} .$$
+$$D = \begin{pmatrix}\frac12 & \frac12 & 0\\[6pt] \frac12 & \frac12 & 0\\[6pt] 0 & 0 & 1\end{pmatrix} .$$
 Then the new amounts are $x = Dy$. The next move has its own table, and it stands on the left of the old one. So a long evening of sharing is a product of such tables.
 
 :::try table
@@ -176,7 +176,7 @@ Do it here with halves, and then try to come even further with thirds.
 How far does this go with more parts? Let both litres have $N$ parts. The cold parts come one after the other, and each of them passes all hot parts, always in the same order. Let $t_{ij}$ be the common temperature after the cold part $i$ has met the hot part $j$, measured now with $1$ for $100$ degrees and $0$ for $0$ degrees. The hot part $j$ comes from its meeting with the cold part $i - 1$, and the cold part $i$ comes from the hot part $j - 1$. So
 $$\begin{aligned}t_{ij} &= \tfrac12\bigl(t_{i-1,j} + t_{i,j-1}\bigr),\\ t_{0j} &= 1, \quad t_{i0} = 0 .\end{aligned}$$
 For the halves this gives
-$$\begin{array}{c|cc} & j = 1 & j = 2\\\hline i = 1 & \frac12 & \frac34\\ i = 2 & \frac14 & \frac12\end{array}$$
+$$\begin{array}{c|cc} & j = 1 & j = 2\\\hline i = 1 & \frac12 & \frac34\\[6pt] i = 2 & \frac14 & \frac12\end{array}$$
 The first cold half has $50$ and then $75$ degrees, the second one $25$ and then $50$. The last line holds what the hot halves have at the end.
 
 One can fill the table line by line. But there is something better: *read it backwards.* Where does the warmth of this meeting come from? With equal parts from the one before in this direction and from the one before in that. Toss a coin to decide, go there, and ask again.
@@ -193,14 +193,14 @@ Let $w_{ij}$ be this chance. It is $1$ for $i = 0$ and $0$ for $j = 0$. After on
 At the end the hot part $j$ has met all $N$ cold ones, and its temperature is $t_{Nj}$. Toss $N + j - 1$ times in any case. If there are $N$ heads or more, then there are less than $j$ tails, so $i$ was used up first. If not, there are at least $j$ tails, and $j$ was first. *So the temperature is the chance of at least $N$ heads in $N + j - 1$ tosses.*
 :::
 
-So $t_{Nj}$ is small for the first hot parts and exactly $\frac12$ for the last one. The mean of all of them is what counts. One can find it without adding anything up.
+So $t_{Nj}$ is small for the first hot parts and exactly $\frac12$ for the last one. The mean of all of them is what counts. A game finds it.
 
 :::try coins
 Two people play. Heads gives a point to Anna and tails gives one to Bruno. Whoever has $N$ points first wins, and gets from the other one as many coins as the other one is behind. Show that the mean temperature of the hot litre is $\frac1{2N}$ times the average number of coins that change hands.
 +++ A hint
 If Anna wins and Bruno has $L$ points, she gets $N - L$ coins. For how many $j$ is $L \le j - 1$?
 +++ Ours
-The hot part $j$ is hot in the end if there are less than $j$ tails before the $N$-th head. This means that Anna wins and that Bruno has $L \le j - 1$ points then. Among the numbers $j = 1, \ldots, N$ there are $N - L$ with this property. So in each game Anna's coins are as many as the parts $j$ for which the walk ends at hot. On average this says: the sum of all $t_{Nj}$ is the average number of coins that Anna wins. Bruno wins as many on average. So the average number of coins is twice the sum of the $t_{Nj}$, and the mean temperature is this number divided by $2N$.
+Use the same tosses for all $j$. The walk that begins at $(N, j)$ ends at hot if there are less than $j$ tails before the $N$-th head. This means that Anna wins and that Bruno has $L \le j - 1$ points then. Among the numbers $j = 1, \ldots, N$ there are $N - L$ with this property. So in each game Anna's coins are as many as the parts $j$ for which the walk ends at hot. On average this says: the sum of all $t_{Nj}$ is the average number of coins that Anna wins. Bruno wins as many on average. So the average number of coins is twice the sum of the $t_{Nj}$, and the mean temperature is this number divided by $2N$.
 :::
 
 :::try play_on
@@ -342,7 +342,7 @@ $\left(\sum|d_i|\right)^2 \le n\sum d_i^2$.
 With $d_i = x_i - \frac1n$ the inequality in the hint says $(2W)^2 \le nS$. At the beginning $S < 1$, and after $k$ meetings the average of $S$ is less than $\left(1 - \frac1{n-1}\right)^k \le e^{-k/n}$. So the average of $W^2$ is at most $\frac14n\,e^{-k/n}$. For $k = n\ln n + cn$ this is $\frac14e^{-c}$. *So a little more than $n\ln n$ meetings are enough, for a thousand people about $6900$ and some thousands more.*
 :::
 
-$S$, $W$ and the staircase fall for the same reason. $S$ is the sum of the values of a convex function at the amounts, and so is $W$. [No such sum can grow by sharing](A:lin.inequalities.majorisation).
+$S$, $W$ and the staircase belong together. $S$ is the sum of the values of a convex function at the amounts, and so is $W$. [If the staircase sinks, no such sum can grow](A:lin.inequalities.majorisation).
 
 But is $n\ln n$ the truth? Look at it from the other side, from a single drop. Colour one coin of the rich person, chosen by chance, and follow it. When its owner meets somebody, the owner's wealth is shared, and the coin stays or goes, each with the chance $\frac12$.
 
@@ -415,7 +415,7 @@ Anna's number is a mean of the numbers of those whom she asked last. Choose one 
 *Second reason:* Bruno asks only himself, and so does Clara. Then both keep their numbers for ever, and they never agree if these are different. Again two walkers who begin there never meet.
 :::
 
-There are no other reasons. If two walkers from any two people *can* be at one person at the same time, [the walk forgets where it began](A:prob.mixing.forgets). Then all rows of $P^t$ tend to the same row $\pi$. So all people end with the same number. The other direction is short. If all agree from every beginning, then after many evenings the rows of $P^t$ are nearly equal. Their sum is $1$, so there is a column in which all entries are positive. This is a person at whom walkers from all beginnings can be at the same time.
+Both reasons are the same one: there are two walkers who can never be at one person at the same time. There is no other reason. If two walkers from any two people *can* be at one person at the same time, [the walk forgets where it began](A:prob.mixing.forgets). Then all rows of $P^t$ tend to the same row $\pi$. So all people end with the same number. The other direction is short. If all agree from every beginning, then after many evenings the rows of $P^t$ are nearly equal. Their sum is $1$, so there is a column in which all entries are positive. This is a person at whom walkers from all beginnings can be at the same time.
 
 :::law Agreement
 All agree in the end, from every beginning, if and only if from any two people two walkers along the arrows can be at one person at the same time. Then the number on which they agree is $\pi_1x_1 + \cdots + \pi_nx_n$, where $\pi$ is the only row of weights with the sum $1$ and $\pi P = \pi$.
@@ -433,7 +433,7 @@ After an evening it is $\pi(Px) = (\pi P)x = \pi x$. In the end all have the sam
 For glasses the columns have the sum $1$ as well. So all $\pi_i = \frac1n$, and the quantity is the mean. *It is the water that is not lost.* Whoever only asks also keeps something, but each person's number counts with its own weight.
 :::
 
-So $\pi_i$ is the voice of the person $i$. It is [the share of time that a walker along the arrows spends with this person](R:dev.prob.chains.share.knight-in-the-corner) if everybody can be reached from everybody and the walk is very long. Written out, $\pi P = \pi$ says: your voice is the sum of the voices of all who ask you, each times the weight that they give you, and you are among them if you count your own number. *So it is not enough that many people ask you. It matters whose voices they have.*
+So $\pi_i$ is the voice of the person $i$. It is [the share of time that a walker along the arrows spends with this person](R:dev.prob.chains.share.knight-in-the-corner) if everybody can be reached from everybody and the walk is very long. Written out, $\pi P = \pi$ says: your voice is the sum of the voices of all who ask you, each times the weight that they give you, and you are among them if you count your own number. *So it is not enough that many people ask you. It matters how loud the voices of these people are.*
 
 :::try voices
 (a) Dora asks only herself. From each of the others one can get to her along the arrows. Who decides? (b) Now asking is mutual: if $i$ asks $j$, then $j$ asks $i$, and each person also counts themselves. All who are asked by one person have equal weights, and the network is connected. Show that the voice of a person is proportional to the number of people whom they ask, themselves among them.
@@ -585,7 +585,7 @@ Sharing never makes anything more unequal: no step of the staircase ever rises, 
 
 It can make all *exactly* equal, whatever the beginning, only if the number of glasses is a power of two. Then a good order does it, and if any two can meet, chance finds such an order one day, too. With another number all become *nearly* equal. How fast this goes depends on the network and on what one calls equal. A narrow place makes it slow.
 
-If one asks without giving, all become equal exactly if two walkers who go back along the arrows can meet. Then they agree on a mean in which each voice has its own weight, and this weight is kept from the first evening on.
+If one asks without giving, all become equal exactly if two walkers who go back along the arrows can meet. Then they agree on a mean in which each voice has its own weight, and this mean is the same from the first day on.
 
 And if everybody only shares with those who are near to them, groups can remain that never hear of each other again. *It is not enough to be willing to share. For sharing there must be a way from each to each, and it must stay open.*
 :::

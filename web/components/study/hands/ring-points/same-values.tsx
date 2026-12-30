@@ -15,6 +15,7 @@ export default function SameValues() {
   const at = primesIn(n);
   const same = alike(x, n);
   const more = same.length > 1;
+  const root = at.reduce((a, p) => a * p, 1);
   return (
     <>
       <p>
@@ -28,15 +29,19 @@ export default function SameValues() {
           </button>
         ))}
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>
         <p>
           {at.length > 1 ? `There are ${at.length} points, one for each prime number that divides ${n}: the ideals (${at.join("), (")}) of all multiples. For a map to a field sends ${n} = 0 to 0, and so it sends one of the prime factors to 0.` : `There is one point, the ideal (${at[0]}) of all multiples of ${at[0]}.`} The value of {x} is {and(at.map((p) => `${mod(x, p)} at (${p})`))}.
         </p>
         <p className="big">{more ? `${same.length} elements have ${at.length > 1 ? "these values" : "this value"}.` : `Only ${x} has ${at.length > 1 ? "these values" : "this value"}.`}</p>
         <p>
+          Two elements have the same value at (p) exactly when p divides their difference.{" "}
+          {at.length > 1
+            ? `If ${at.length > 2 ? "all" : "both"} of these different prime numbers divide the difference, so does their product. So all values agree exactly when the difference is a multiple of ${at.join(" · ")} = ${root}.`
+            : `So here the values agree exactly when the difference is a multiple of ${root}.`}{" "}
           {more
-            ? `Two elements have the same value at (p) if p divides their difference. So here the difference must be a multiple of ${n / same.length}. In ℤ/${n} not all of these are 0.`
-            : `Two elements have the same value at (p) if p divides their difference. No prime number divides ${n} twice, so here the difference must be a multiple of ${n}, and an element is known from its values.`}
+            ? `ℤ/${n} has ${same.length} such multiples, and not all of them are 0.`
+            : `The only such multiple in ℤ/${n} is 0, and so an element is known from its values.`}
         </p>
       </div>
     </>

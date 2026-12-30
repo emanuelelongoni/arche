@@ -1,0 +1,177 @@
+owner: dev.grp.free.tietze.over-the-pass
+piles:
+- name: moves
+  title: Letters in and out
+  show: 2
+  place: after Tietze's theorem
+  note: '*A definition brings nothing new.* A relation that follows takes nothing away.'
+  items:
+  - id: dev.grp.free.tietze.over-the-pass/strike
+    marks:
+      purpose: strike
+      capability: apply
+      about:
+      - grp.free.tietze-moves-preserve-the-group
+      needs: []
+      world: presentations
+      load: 1
+      belief: A letter can be struck out with all relations in which it occurs.
+    form: choice
+    many: true
+    question: In $\langle a, b, c \mid c = ab^2, \; a^3, \; cb = ba \rangle$ the letter $c$ is to be left out. What remains?
+    options:
+    - $\langle a, b \mid a^3, \; ab^3 = ba \rangle$
+    - $\langle a, b \mid a^3 \rangle$
+    - $\langle a, b \mid a^3, \; ab^2 = ba \rangle$
+    - $\langle a, b \mid a^3, \; ab^2, \; ab^3 = ba \rangle$
+    notes:
+    - ''
+    - What happens to $cb = ba$?
+    - The word for $c$ is followed by another $b$.
+    - The definition of $c$ goes with $c$.
+    answer:
+    - 0
+    explanation: Put $ab^2$ for $c$ in the relation $cb = ba$. This gives $ab^3 = ba$. Then strike out $c$ together with $c
+      = ab^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.tietze.over-the-pass/allowed
+    marks:
+      purpose: allowed
+      capability: recognise
+      about:
+      - grp.free.tietze-moves-preserve-the-group
+      needs: []
+      world: presentations
+      load: 1
+      belief: Every new relation or letter changes the group.
+    form: choice
+    many: true
+    question: Which steps do not change the group $\langle a, b \mid a^2, \; b^2 \rangle$ up to isomorphism?
+    options:
+    - add the relation $(aba)^2$
+    - add the relation $(ab)^2$
+    - add a letter $c$ with the relation $c = ab$
+    - add a letter $c$ without a relation
+    notes:
+    - ''
+    - Is it true in the group? Think of two reflections of a line.
+    - ''
+    - The letter is then free.
+    answer:
+    - 0
+    - 2
+    explanation: The relation $(aba)^2 = ab\,a^2\,ba = ab\,ba = a\,b^2\,a = a^2 = e$ follows from the two. But $(ab)^2$ does
+      not follow, since for two reflections of a line at different points $ab$ is a shift. A letter without a definition is
+      a new free generator.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.tietze.over-the-pass/reduced
+    marks:
+      purpose: reduced
+      capability: reconstruct
+      about:
+      - grp.free.tietze
+      needs: []
+      world: presentations
+      load: 2
+      belief: A list that cannot be shortened is the shortest one for its group.
+    form: fault
+    question: Somebody claims that $\langle a, b \mid aba^{-1} = b^2, \; bab^{-1} = a^2 \rangle$ is not trivial. Which is
+      the first line that is wrong?
+    lines:
+    - In neither relation does a letter occur only once.
+    - So no letter can be expressed at once by the other.
+    - If a group is trivial, one gets to the empty list by only leaving out letters and relations.
+    - So the group is not trivial.
+    answer: 2
+    explanation: Tietze's theorem allows the adding of relations and letters as well, and here it is needed. From the two
+      relations follows $ba = e$, which is not in the list. After it has been added, one can strike out.
+    lean:
+      status: open
+      scope: To be written.
+- name: apart
+  title: The same or different?
+  show: 3
+  place: after the odd powers
+  note: '*To prove that two groups are the same, show a way.* To prove that they are different, show something that every
+    isomorphism keeps.'
+  items:
+  - id: dev.grp.free.tietze.over-the-pass/nine
+    marks:
+      purpose: nine
+      capability: apply
+      about:
+      - grp.obey.odd-powers
+      needs: []
+      world: dihedral groups
+      load: 2
+      belief: Different exponents give different numbers for every finite group.
+    form: numbers
+    question: How many homomorphisms from $\langle a, b \mid a^2 = b^9 \rangle$ onto the group $D_3$ with six elements are
+      there?
+    rows:
+    - number
+    answer:
+    - '6'
+    explanation: The element $a^2 = b^9$ commutes with everything, so it goes to $e$. So $a$ goes to an element with the square
+      $e$ and $b$ to one whose ninth power is $e$, that is, a rotation. For the image to be all of $D_3$, $a$ must go to a
+      reflection and $b$ to a rotation of the order $3$. That gives $3 \cdot 2 = 6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.tietze.over-the-pass/same-numbers
+    marks:
+      purpose: same-numbers
+      capability: explain
+      about:
+      - grp.obey.odd-powers
+      - grp.free.invariants-from-presentations
+      needs: []
+      world: odd powers
+      load: 2
+      belief: If two groups agree in the shadow and in one count, they are isomorphic.
+    form: yesno
+    question: The groups $\langle a, b \mid a^2 = b^3 \rangle$ and $\langle a, b \mid a^2 = b^9 \rangle$ have the same number
+      of homomorphisms onto $D_3$, and the same shadow. Are they isomorphic?
+    answer: false
+    explanation: By the theorem on odd powers the second has a homomorphism onto the dihedral group with $18$ elements, since
+      $9$ divides $9$. The first has none, since $9$ does not divide $3$. Equal numbers for one finite group prove nothing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.tietze.over-the-pass/which-proof
+    marks:
+      purpose: which-proof
+      capability: recognise
+      about:
+      - grp.free.invariants-from-presentations
+      - grp.free.tietze
+      needs: []
+      world: presentations
+      load: 1
+      belief: A presentation with more letters describes a larger group.
+    form: choice
+    many: true
+    question: Which of these findings prove that two groups given by finite lists are not isomorphic?
+    options:
+    - The numbers of homomorphisms onto $S_4$ are different.
+    - The numbers of letters are different.
+    - One shadow is finite and the other is infinite.
+    - A long search has found no chain of Tietze moves.
+    notes:
+    - ''
+    - May one add a letter?
+    - ''
+    - Does the theorem say how long the chain is?
+    answer:
+    - 0
+    - 2
+    explanation: The number of homomorphisms onto a group and the shadow are kept by every isomorphism. The number of letters
+      depends only on the list. And a search without a result says nothing, since no bound for the length of the chain is
+      known beforehand.
+    lean:
+      status: open
+      scope: To be written.

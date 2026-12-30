@@ -103,7 +103,7 @@ Let $\sigma$ be the reflection in a circle or line $M$, and $N$ another circle o
 +++ A hint
 Two points are images of each other in $N$ if all circles and lines through both cross $N$ at right angles. What does $\sigma$ do with this sentence?
 +++ Ours
-Let $y$ be a point off $N$ and $\tau(y)$ its image. All circles and lines through $y$ and $\tau(y)$ cross $N$ at right angles. (For a line $N$ this is clear: a circle crosses $N$ at right angles exactly if its centre is on $N$, and then it goes through $\tau(y)$ if it goes through $y$.) $\sigma$ carries circles and lines to circles and lines and keeps angles. So all circles and lines through $\sigma(y)$ and $\sigma\tau(y)$ cross $\sigma(N)$ at right angles, and these two points are images of each other in $\sigma(N)$. (Two different circles through $\sigma(y)$ that cross $\sigma(N)$ at right angles have only one more point in common, and this is the image.) With $x = \sigma(y)$ this says that the reflection of $x$ in $\sigma(N)$ is $\sigma\tau\sigma(x)$. Points of $N$ stay under $\tau$, and so points of $\sigma(N)$ stay under $\sigma\tau\sigma$.
+Let $y$ be a point off $N$ and $\tau(y)$ its image. All circles and lines through $y$ and $\tau(y)$ cross $N$ at right angles. (For a line $N$ this is clear: a circle through $y$ and $\tau(y)$ has its centre on $N$, since $N$ is the perpendicular bisector of the two points, and a line through both is perpendicular to $N$. Conversely, a circle that crosses $N$ at right angles has its centre on $N$, and with $y$ it contains $\tau(y)$.) $\sigma$ carries circles and lines to circles and lines and keeps angles. So all circles and lines through $\sigma(y)$ and $\sigma\tau(y)$ cross $\sigma(N)$ at right angles, and these two points are images of each other in $\sigma(N)$. (Two different circles through $\sigma(y)$ that cross $\sigma(N)$ at right angles have only one more point in common, and this is the image.) With $x = \sigma(y)$ this says that the reflection of $x$ in $\sigma(N)$ is $\sigma\tau\sigma(x)$. Points of $N$ stay under $\tau$, and so points of $\sigma(N)$ stay under $\sigma\tau\sigma$.
 :::
 
 So the rule for flat mirrors still holds. It gives more than an analogy. *Reflect the whole scene, mirrors, raisin and all images, in any circle: it becomes a scene of the same kind.* The images of the new raisin between the new mirrors are the old images, moved. So one may look for the circle that makes two round mirrors easy.
@@ -233,7 +233,7 @@ Compute $s_0, s_1, s_2$ and $x_2$. Where is the last charge?
 $s_0 = 1$, $s_1 = \sqrt2$, $s_2 = \sqrt2 \cdot \sqrt2 - 1 = 1$, and $x_2 = \frac{s_1}{s_2} = \sqrt2$. So the third charge has the size $1$, and it sits at the distance $\sqrt2$ from $A$, in $B$. It is the charge with which the other chain begins! So the images close up. Three charges are enough: $1$ in $A$, $1$ in $B$, and $-\frac1{\sqrt2}$ in the middle between them, which belongs to both chains. On the ball $A$ the first gives $1$, and the two others cancel each other. In all it is $2 - \frac1{\sqrt2} \approx 1.293$.
 :::
 
-If the room outside the balls has the angle $180^\circ$ divided by a whole number where they cross, the chain ends, as it does here. Thomson saw this at once and named [the kaleidoscope](https://mathshistory.st-andrews.ac.uk/Extras/Boole_Thomson_correspondence/) in the same letter. If the balls touch or stand apart, the chain never ends. At other angles a charge can land outside the balls, and then the method says nothing. In the recurrence $s_{k+1} = Ds_k - s_{k-1}$ all three fates stand side by side: for $D < 2$ it swings, for $D = 2$ it grows by equal steps, for $D > 2$ it grows like powers.
+If the room outside the balls has the angle $180^\circ$ divided by a whole number where they cross, the chain ends, as it does here. Thomson says this in the same letter, even for three balls, and compares it with [the kaleidoscope](https://mathshistory.st-andrews.ac.uk/Extras/Boole_Thomson_correspondence/). If the balls touch or stand apart, the chain never ends. At other angles a charge can land outside the balls, and then the method says nothing. In the recurrence $s_{k+1} = Ds_k - s_{k-1}$ all three fates stand side by side: for $D < 2$ it swings, for $D = 2$ it grows by equal steps, for $D > 2$ it grows like powers.
 
 :::found
 An image has a place and a price. Between two balls the prices follow one simple rule, and their sum is the charge that the balls really carry. When the balls touch, it is $\ln2$.
@@ -395,7 +395,7 @@ For $\pi - 3$ the corner before the run of $292$ is the one at which one took th
 
 And the other way round: the number that is hardest to reach by fractions should have no long runs at all. Its address is $RLRLRL\dots$, all digits are $1$, and it is $\frac{\sqrt5 - 1}2 = 0.618\dots$, the smaller number of the golden ratio. Its corners are $\frac12, \frac23, \frac35, \frac58, \dots$, with Fibonacci numbers above and below. [Hurwitz's theorem](A:nt.continued-fractions.hurwitz) makes this precise. So the most famous irrational number is the one whose light ray never circles round a corner.
 
-A number that is not between $0$ and $1$ is first brought there by reflections in the two lines. So each real number has an address.
+A number that is not between $0$ and $1$ is first brought there by reflections in the two lines. So each real number has an address. (The whole numbers come to $0$ or $1$, and their address has no letters.)
 
 :::answer 2
 Three touching mirrors fill a half plane, and on its edge stand all real numbers, each with its address. **What does one see between round mirrors?**
@@ -526,7 +526,7 @@ There is a second limit. Three circles that touch from outside have a circle tha
 :::piece coins
 :::
 
-What lies inside no coin is the crowd of these four mirrors. Its dimension is $1.3056867\dots$, more than a line and less than a surface. In 2024 Polina Vytnova and Caroline Wormell [computed it to 128 decimals](https://arxiv.org/abs/2406.04922), with a proof for all of them. No formula for this number is known.
+Take away from the large coin the insides of all the others. What is left is the crowd of these four mirrors. Its dimension is $1.3056867\dots$, more than a line and less than a surface. In 2024 Polina Vytnova and Caroline Wormell [computed it to 128 decimals](https://arxiv.org/abs/2406.04922), with a proof for all of them. No formula for this number is known.
 
 :::try count_coins
 In the picture that begins with the curvatures $-1, 2, 2, 3$ (one over the radius) there are $3328$ coins with a curvature of at most $1000$ inside the large one, and $67\,166$ with at most $10\,000$. Compare the growth with the dimension.

@@ -144,7 +144,7 @@ export function discs(d, n) {
 }
 export const sayDust = (d, n) => {
   const l = discs(d, n), big = 2 * Math.max(...l.map((x) => x.r)), sum = l.reduce((s, x) => s + 2 * x.r, 0);
-  return `${d === 2 ? "The mirrors touch." : `The distance of the centres is ${say(d, 2)}.`} There are ${l.length} discs with ${many(n, "letter")}. The largest has the diameter ${big < 1e-6 ? "less than a millionth" : say(big, big < 1e-3 ? 6 : 4)}. All their diameters together make ${sum < 1e-3 ? "less than a thousandth" : say(sum, 3)}.`;
+  return `${d === 2 ? "The mirrors touch." : `The distance of the centres is ${say(d, 2)}.`} There are ${l.length} discs with ${many(n, "letter")}. The largest has ${big < 1e-6 ? "a diameter of less than a millionth" : "the diameter " + say(big, big < 1e-3 ? 6 : 4)}. All their diameters together make ${sum < 1e-3 ? "less than a thousandth" : say(sum, 3)}.`;
 };
 
 // Two raisins and a die.

@@ -21,7 +21,7 @@ Where does this number come from? Begin with the product of two groups with two 
 
 ## The first step decides
 
-A way to take a group apart is [a composition series](/read/dev.grp.series.jordan-holder.two-routes-down). For the group with one element there is nothing to do, and this is one way. Every other group $G$ needs a first step, to a normal subgroup $M \ne G$ that is as large as possible: no normal subgroup of $G$ lies strictly between $M$ and $G$. After that one has to take $M$ apart, and this can be done in any of the ways for $M$. So one only has to add.
+A way to take a group apart is [a composition series](/read/dev.grp.series.jordan-holder.two-routes-down). For the group with one element there is nothing to do, and this is one way. In every other finite group $G$ a composition series begins with a first step, to a normal subgroup $M \ne G$ that is as large as possible: no normal subgroup of $G$ lies strictly between $M$ and $G$. After that one has to take $M$ apart, and this can be done in any of the ways for $M$. So one only has to add.
 
 :::atom grp.series.counting-composition-series | Add over the first steps
 Let $c(G)$ be the number of composition series of a finite group $G$. Then $c(\lbrace e \rbrace) = 1$, and for every other $G$
@@ -137,7 +137,7 @@ For $n = 0$ there is one series. Let $n \ge 1$. All subgroups are normal. The ma
 
 ## What to take with you
 
-- To count the complete routes of a group with more than one element, add over the first steps. The rest is the same question for a smaller group.
+- To count the complete routes of a finite group with more than one element, add over the first steps. The rest is the same question for groups with fewer elements. The group with one element has one route.
 - A subgroup of index $p$ in $C_p^n$ is given by a linear equation $a_1x_1 + \dots + a_nx_n = 0$ in which not all $a_i$ are $0$. Two equations give the same one if they differ by a factor other than $0$.
 - If a group has a composition series, its pieces are a list without order. Which orders occur is a property of the group.
 - A finite group has only one way exactly if all its subnormal subgroups lie in one line: of any two, one contains the other.

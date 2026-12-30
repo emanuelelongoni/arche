@@ -51,7 +51,7 @@ The intersections $G_i \cap H_j$. The products $(G_{i+1} \cap H_j)(G_i \cap H_{j
 - *Intersections.* If $A$ carries $U$ into $U$ and $W$ into $W$, it carries $U \cap W$ into both. So the intersection is allowed.
 - *Products.* $A(uw) = A(u)A(w)$, because $A$ is a homomorphism. So the product of two allowed subgroups is allowed, if it is a subgroup.
 - *Images.* If $N$ is normal and allowed, $A$ also acts on the quotient $G/N$, by $gN \mapsto A(g)N$. The image of an allowed subgroup is allowed there.
-- *The isomorphisms* in the proof carry a coset to a coset of the same element. So they respect $A$.
+- *The isomorphisms* in the proof come from one map: it goes from $G_i \cap H_j$ to $B_j/B_{j+1}$ and carries $d$ first to $dG_{i+1}$ and then to the coset of that. Both steps respect $A$. So the isomorphism that one gets by dividing by the kernel respects $A$, and so does its inverse. For the columns it is the same.
 
 That is all. So the theorem holds in the new game, at no cost, and it says even a little more.
 

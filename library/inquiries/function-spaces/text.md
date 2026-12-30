@@ -37,9 +37,7 @@ Let the paper be $1$ wide. What can the area be at most if the greatest gap is $
 
 So "nearly the same" is not one thing. One has to say what the copy is for.
 
-We shall not only copy lines, but *movements*. Something moves, a hand, a boat, a planet, and at each time $t$ from $0$ to $1$ it is at some place $w(t)$, which changes without jumps. The line from left to right is such a movement too: the time goes from left to right, and the height is the place. The first judge compares two movements $v$ and $w$ by their *greatest gap*
-$$D(v, w) = \text{the greatest distance of } v(t) \text{ and } w(t) \text{ for } 0 \le t \le 1 .$$
-Both places are taken *at the same time*.
+We shall not only copy lines, but *movements*. Something moves, a hand, a boat, a planet, and at each time $t$ from $0$ to $1$ it is at some place $w(t)$, which changes without jumps. The line from left to right is such a movement too: the time goes from left to right, and the height is the place. The first judge compares two movements $v$ and $w$ by their *greatest gap* $D(v, w)$. This is the greatest of all the distances of $v(t)$ and $w(t)$ for $0 \le t \le 1$. Both places are taken *at the same time*.
 
 :::try triangle
 Three people move. The first and the second are never farther apart than $D(u, v)$, the second and the third never farther than $D(v, w)$. What does this say about the first and the third? Is it possible that $D(u, w) = 0$ although the movements are different?

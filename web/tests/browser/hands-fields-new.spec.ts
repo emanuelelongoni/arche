@@ -18,7 +18,7 @@ test("exchanging two numbers leads to another island", async ({ page }) => {
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("2 islands of 3. All roots cost 3.");
   for (const n of [1, 2]) await plate.getByRole("button", { name: `The root with the number ${n}` }).press("Enter");
-  await expect(plate).toContainText("Now you are on another island");
+  await expect(plate).toContainText("On your island it is false that x₂ = x₁² − 2.");
 });
 
 test("a real sum does not always give a real factor", async ({ page }) => {

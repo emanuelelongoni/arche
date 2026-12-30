@@ -181,3 +181,28 @@ One review may cost at most what `python3 tools/astra.py api --pr <number> --dry
 The credits pay for direct calls of the API and [not for Codex with an API key](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). So the workflow calls the model itself; do not replace it by the Codex action.
 
 A free first pass, also off: `@codex review` in a comment. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran, so record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7. So no findings does not mean that the text is right. Ask while the pull request is open, and merge after the answer.
+
+## Resume, check a lane or pause new work
+
+Run `python3 tools/astra_work.py board --status` from the worker’s own controller before resuming.
+Check the listed local claims, revision IDs and last public action against the linked discussion.
+Resume a live claim first. If an action already posted, reconcile it before retrying.
+
+The owner can post the exact line `/arche pause` or `/arche resume` on the active board.
+The latest owner command by comment ID across all boards wins. Keep commands in place.
+A pause stops new assignments in updated controllers. Finish or checkpoint existing work.
+Mappers and independent auditors check status before each batch and stop when paused.
+Older or disconnected workers must be stopped separately.
+
+For an empty reading queue, fetch the current branches, then run
+`python3 tools/astra_work.py board --explain reading:dev.a` with the actual unit ID.
+Add `--lane courses` or `--lane desk-276` for a dedicated reader. This examines local revisions
+and current claims without taking work. Counts refer to review components. An answer can take
+priority over new reading. Check the named holder and turn before opening a second session.
+
+For Sol use one clean checkout per worker. Run `python3 tools/sol_work.py next atoms`,
+substituting `claims` or `proofs` for the assigned lane. Work one first-round piece per invocation.
+Use the same helper for `save NAME -m MESSAGE` and `finish NAME --report FILE`. Record the claim,
+branch and SHA, checks, public link and next action before stopping. Resume from that checkpoint
+in a new session. Astra owns follow-ups. A live first-round worker holds the lane, while an
+Astra follow-up reserves only its units. Existing pinned helpers remain separate until upgraded.

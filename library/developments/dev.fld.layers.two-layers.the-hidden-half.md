@@ -25,12 +25,12 @@ $$X^4+sX^2+t .$$
 The field $K(a)$ has the degree $4$ and only two embeddings. Again half of the degree is hidden. So again there should be a new square root of an element of the small field.
 
 :::write guess line
-Which element of $K(a)$ is a new square root of an element of $K$? Try $a$, $a^2$, $a^3$ and some sums. Write down what you find, or what you suspect.
+Is there an element of $K(a)$ that is a new square root of an element of $K$? Which one? Try $a$, $a^2$, $a^3$ and some sums. Write down what you find, or what you suspect.
 :::
 
 ## What can be seen
 
-Let us first collect what the embeddings do see. Let $L$ be a finite extension of a field $K$ of characteristic $p$. The elements of $L$ that are *separable* over $K$, so those whose minimal polynomial has only simple roots, form [a field][^field] $S$. This field is seen completely: a separable extension has as many embeddings as its degree.
+Let us first collect what the embeddings do see. Let $L$ be a finite extension of a field $K$ of characteristic $p$. The elements of $L$ that are *separable* over $K$, so those whose minimal polynomial has only simple roots, form [a field][^field] $S$, the *separable closure* of $K$ in $L$. This field is seen completely: a separable extension has as many embeddings as its degree.
 
 [^field]: If $a$ and $b$ are separable, then so is every element of $K(a,b)$. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
@@ -78,7 +78,7 @@ For part (c) one climbs from $S$ to $L$ by steps of the degree $p$. If $M$ is a 
 
 So the hidden part lies *on top*, above $S$. Can one also put it *at the bottom*?
 
-Let $P$ be the set of all $x\in L$ for which some power $x^{p^k}$ lies already in the small field $K$. These are the elements that every embedding leaves in its place. They form a field too. It is natural to expect that $P$ takes the hidden part, and that above $P$ everything is separable. [The tower would only be turned over][^towers].
+Let $P$ be the set of all $x\in L$ for which some power $x^{p^k}$ lies already in the small field $K$. These are the elements that every embedding leaves in its place. They are called *purely inseparable* over $K$. They form a field too. It is natural to expect that $P$ takes the hidden part, and that above $P$ everything is separable. [The tower would only be turned over][^towers].
 
 [^towers]: ![towers]
   On the left the visible layer below and the hidden one on top. This always exists. On the right the attempt to exchange the layers.
@@ -123,7 +123,7 @@ $$(a+a')^2=a^2+a'^2=s,\qquad(aa')^2=a^2a'^2=t ,$$
 
 because $a^2$ and $a'^2$ are the two roots of $Y^2+sY+t$. So the larger field suddenly *does* contain the missing square roots.
 
-The reason is that it is [normal][^normal]: with one root of an irreducible polynomial it contains all the others.
+The reason is that it is [normal][^normal]: with one root of an irreducible polynomial over $K$ it contains all the others. (An extension that is normal and separable is called *Galois*. The degree $[S:K]$ is called the *separable degree* of $L$ over $K$.)
 
 [^normal]: [When does a field have only one place in every larger one?](/read/dev.fld.embeddings.normal.all-or-none)
 
@@ -151,7 +151,7 @@ Prove the first half of (c): why is an element of $S\cap P$ in $K$?
 Let $x\in S\cap P$. Its minimal polynomial has only simple roots, as $x\in S$. And it has only one root, as $x\in P$. So it has the degree $1$, and $x\in K$.
 :::
 
-So whether one can turn the tower over depends on whether the field contains enough roots.
+So one can always turn the tower over if the field contains with one root of any irreducible polynomial over $K$ all its roots. That is enough, but it is not necessary: the field of $X^6-t$ modulo $2$ from the beginning contains only one of the three roots, as there is no cube root of $1$ other than $1$ in it, and still its tower can be turned over.
 
 ::drills turn
 

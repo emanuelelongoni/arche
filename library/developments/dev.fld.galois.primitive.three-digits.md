@@ -89,7 +89,7 @@ In characteristic $0$ this holds for *every* finite extension. However many root
 ## Which combination?
 
 :::pause no
-"Then I simply take the sum of the generators." Try it with two cube roots of $2$: $\alpha=\sqrt[3]2$ and $\beta=\omega\sqrt[3]2$, where $\omega^2+\omega+1=0$.
+"Then I simply take the sum of the generators." Try it with two cube roots of $2$: $\alpha=\sqrt[3]2$ and $\beta=\omega\sqrt[3]2$, where $\omega^2+\omega+1=0$. Is the sum enough?
 +++
 $\alpha+\beta=(1+\omega)\sqrt[3]2=-\omega^2\sqrt[3]2$. This is, up to the sign, the third cube root of $2$. It has the degree $3$, while $\mathbb{Q}(\alpha,\beta)$ has the degree $6$. The sum has forgotten something. The difference works.
 :::

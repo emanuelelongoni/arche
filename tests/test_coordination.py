@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import astra  # noqa: E402
 import astra_work as w  # noqa: E402
 import coordination as c  # noqa: E402
-from test_astra_work import certificate, continue_board, desk, git, github  # noqa: E402, F401
+from test_astra_work import certificate, continue_board, controller, desk, git, github  # noqa: E402, F401
 
 SCHEMAS = c.schemas()
 NAME = "ReadDevA1"
@@ -396,8 +396,14 @@ def test_a_deleted_claim_is_a_conflict_and_not_free_work(world):
     got = world.ask("get", name=NAME)
     assert got["error"]["code"] == "claim_deleted" and "do" not in got
     assert types(world.ask("changes", cursor=cursor, work=NAME)) == ["comment_deleted"]
-    w.main(["next", "review"])  # the controller gives it out again, and that ends the conflict
+    with pytest.raises(SystemExit, match="receipt"):
+        w.main(["next", "review"])  # this checkout has an unresolved deletion
+    controller(world.root, 1)
+    w.main(["next", "review"])  # a distinct checkout takes the available piece
+    controller(world.root, 0)
     assert not agrees(world)[0]["conflicts"]
+    with pytest.raises(SystemExit, match="receipt"):
+        w.held(NAME)  # the new comment cannot replace the old local receipt
 
 
 def test_the_loser_of_a_race_leaves_no_conflict(world):

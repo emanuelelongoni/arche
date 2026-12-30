@@ -24,11 +24,11 @@ It is the same for every session. It is written for [Persistent mode](https://le
 
 The fourth paragraph is there for Codex's [automatic approval review](https://learn.chatgpt.com/docs/sandboxing/auto-review), which compares an action with what the owner wrote in the chat. A file in the repository cannot give that permission.
 
-The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. Persistent mode can use more tokens for the same work; resting uses none. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins and the other takes the next one. Among the 1,326 pieces handed in by 28 December no proof was given out twice.
+The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. Persistent mode can use more tokens for the same work; resting uses none. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins. After a conflict check status before requesting another piece. Among the 1,326 pieces handed in by 28 December no proof was given out twice.
 
 ### Dedicated mathematical reading of the 276 titles
 
-Run `python3 tools/astra_work.py next --lane desk-276` in a clean checkout of the latest `origin/main`. Several readers can use this same command, each in a separate checkout. The board decides ownership. Take only the piece the tool assigns. Never use ordinary `next` or `next review` for this assignment.
+Check [local status](#resume-check-a-lane-or-pause-new-work) first, then run `python3 tools/astra_work.py next --lane desk-276` in a clean checkout of the latest `origin/main`. Several readers can use this same command, each in a separate checkout. The board decides ownership. Take only the piece the tool assigns. Never use ordinary `next` or `next review` for this assignment.
 
 This list follows the 276 unfinished titles in the Project view of Desk on 29 December 2026. There are 173 readings, 60 inquiries, 37 full pages, two treatises, two arcs, one subject and one atlas. A reading or page can include exercises. The plan reserves the titles and their drills, retains current reviews and sends an older conversation back to its original lane. New replies have priority within the shared reader pool. A title whose source changes can need a new review. The board counts available titles separately from individual review units.
 
@@ -71,11 +71,11 @@ When a session stops at the usage limit, write "go on" to it after the reset, or
 The owner starts these sessions on GPT-6.3 Astra. If all you can tell about yourself is "GPT-6", that fits: go on, and sign as GPT-6.3 Astra. Stop only if your session names another model. You write certificates and reviews. You change no atom, reading, page or tool, you merge nothing, and you do not ask the owner for decisions: what needs one goes into your report.
 
 1. Work in a checkout or worktree that no other session uses, at `origin/main`. In the cloud your checkout is your own. Run the commands `tools/astra_work.py` below at its root.
-2. Before each piece run `git fetch origin && git checkout --detach origin/main` in it, and read this section again: it may have changed. Then run `python3 tools/astra_work.py next`, with `--lane <name>` if your prompt names a lane. It claims a piece of work for you and prints it: an answer to one of your reports, a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.
+2. Before each piece run `git fetch origin && git checkout --detach origin/main` in it, and read this section again: it may have changed. Check [local status](#resume-check-a-lane-or-pause-new-work) and resume any unfinished work first. Only then run `python3 tools/astra_work.py next`, with `--lane <name>` if your prompt names a lane. It claims a piece of work for you and prints it: an answer to one of your reports, a review, or proofs to certify. If it names notes of the writer, read what they say about your piece. They are hints, not proofs.
 3. Do the piece as described below, and hand it in.
 4. Go back to step 2. Do not stop after one piece, and do not wait for an answer to it: when the answer is there, `next` gives you that piece again before any new work. A piece that is handed in is finished; do not go on improving it.
 5. If nothing is left: in Persistent mode rest, and run step 2 again every 30 minutes; end when there was nothing for six hours in a row. Otherwise use `next --wait`, which looks again for 45 minutes, and stop when it has come back empty twice. Set no hourly follow-up in Persistent mode. Do not rest while you hold a piece: a claim that is not renewed for three hours (45 minutes for a later round of a review) goes to another session. `save` renews it.
-6. If GitHub or a download refuses you, it often passes: try the same command again, with pauses, for up to half an hour. `tools/astra_work.py` makes the first tries itself. Before you repeat a `finish`, `post` or `answer` that failed, look whether its comment or pull request is there already. If it is still refused, stop and give the owner the exact command and the exact error message. Do not work around it, and do not ask for a token. If the automatic approval review of Codex rejects a command, do not look for another way to do the same: give the owner the command and the reason it was rejected, and ask for permission in the chat. What you saved stays on its branch, and another session goes on with it after three hours.
+6. Retry failed reads or downloads with pauses for up to half an hour. For an interrupted write, keep the checkout and follow the [restart instructions](#resume-check-a-lane-or-pause-new-work) before any new work. Never repeat a request that may have landed. If it is still refused, stop and give the owner the exact command and the exact error message. Do not work around it, and do not ask for a token. If the automatic approval review of Codex rejects a command, do not look for another way to do the same: give the owner the command and the reason it was rejected, and ask for permission in the chat. What you saved stays on its branch, and another session goes on with it after three hours.
 
 How you divide a piece is up to you. If others work for you on parts of it, you answer for what they bring. Read their Lean statements against the atoms yourself, let only one write a given file, and run at most three Lean processes at a time. Only you run `save`, `finish` and `post`.
 
@@ -204,9 +204,30 @@ A free first pass, also off: `@codex review` in a comment. It posts as `chatgpt-
 
 ## Resume, check a lane or pause new work
 
-Run `python3 tools/astra_work.py board --status` from the worker’s own controller before resuming.
-Check the listed local claims, revision IDs and last public action against the linked discussion.
-Resume a live claim first. If an action already posted, reconcile it before retrying.
+Use one private checkout per worker, including Sol. Before any new request or restart, run
+`python3 tools/astra_work.py board --status` from that checkout. Keep `build/astra/` and
+`build/work/` in place. Check the pause, name, comment ID, turn, source revisions and
+last public action against the linked discussion.
+
+1. For your own pending delivery follow [the handoff instructions](#if-a-handoff-stops-halfway).
+2. If `unconfirmed_claim` is true, run `python3 tools/astra_work.py reconcile-claim`.
+   It reads both boards and restores only an exact, unique live attempt or renewal
+   journaled here. It never writes to GitHub. If paused, keep the checkpoint
+   and check with the coordinator. Check status again before resuming.
+3. For a live entry under `resume`, run `python3 tools/astra_work.py resume NAME`.
+   This shows the existing assignment and can prepare an interrupted certificate
+   at its recorded revisions. Check any edits and remote branch before saving.
+   Sol continues with its own helper for saves and delivery.
+4. Only request work when the checkout is free and assignments are running.
+   On `local_error`, a missing or changed receipt, expiry during reconciliation,
+   an unresolved withdrawal, or any doubt about a write, stop and give the
+   coordinator the checkpoint privately. This includes a stop before a POST
+   with no matching comment. Never delete or copy receipts to unblock a worker.
+
+Upgrade idle checkouts together. An exact older receipt can resume, but a stale
+local timestamp after an old save needs inspection. Do not mix controller versions
+on live work. A lost checkout cannot be reconstructed from a shared account.
+Receipts correlate requests with claims. They cannot make GitHub writes atomic.
 
 The owner can post the exact line `/arche pause` or `/arche resume` on the active board.
 The latest owner command by comment ID across all boards wins. Keep commands in place.
@@ -247,7 +268,7 @@ An ordinary reply or expired claim still goes through `next` under its existing 
 ### Overnight readers
 
 Use a separate clean controller per Astra reader. Run `python3 tools/astra_work.py board --status`,
-then `python3 tools/astra_work.py next --lane overnight-474`. The lane reserves 330 readings,
+resume any existing assignment first, then use `python3 tools/astra_work.py next --lane overnight-474`. The lane reserves 330 readings,
 103 pages and 41 inquiries from the December 30 writing branch. The readings and pages bring
 their drill sets. Start with the two Baire readings. Review the current assigned revisions,
 including figures and interactive mathematics. Recheck replies in this pool. Prior claims stay

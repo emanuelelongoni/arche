@@ -79,7 +79,7 @@ def github(monkeypatch):
         if parts[:2] == ["issues", "comments"]:
             for some in said.values():
                 for c in list(some):
-                    if c["id"] == int(parts[2]):
+                    if c.get("id") == int(parts[2]):
                         if body is None and method is None:
                             return c.copy()
                         some.remove(c) if method == "DELETE" else c.update(body)
@@ -94,6 +94,16 @@ def github(monkeypatch):
         return some[-1]
     monkeypatch.setattr(astra, "gh", gh)
     return said
+
+
+def controller(desk, number):
+    """Simulate a different worker with its own local state, same bare remote and mock board."""
+    root = desk.parent / f"worker-{number}" if number else desk
+    if not root.exists():
+        git(desk, "clone", "-q", "-b", "main", str(desk.parent / "remote.git"), str(root))
+    astra.ROOT = root
+    astra.blobs = []
+    astra.blob.cache_clear()
 
 
 def older(github, hours):
@@ -117,10 +127,13 @@ def test_a_piece_is_one_lesson_and_nobody_gets_it_twice(desk, github, capsys):
     assert "C1One" not in said and "COne1: certify" in said
     assert "grp.b.p\ngrp.a.p" in said  # another atom needs grp.b
     assert "lane.md" in said and "other.md" not in said
+    controller(desk, 1)
     w.main(["next", "certify"])
     assert "CTwo1: certify" in capsys.readouterr().out
+    controller(desk, 2)
     w.main(["next", "certify"])
     assert "CThree1: certify\n" in capsys.readouterr().out  # its statement is certain already
+    controller(desk, 3)
     w.main(["next", "certify"])
     assert "Nothing is left" in capsys.readouterr().out
 
@@ -144,10 +157,11 @@ def continue_board(monkeypatch):
 def test_board_continuation_keeps_the_old_claims_and_checks_them_for_conflicts(desk, github, monkeypatch):
     for _ in range(100):
         astra.gh(f"issues/{w.BOARD}/comments", {"body": "coordination note"})
-    claim = {"name": "First", "kind": "certify", "units": ["atom:grp.a.p"], "sol_lane": "proofs",
+    claim = {"name": "First", "kind": "certify", "units": ["atom:grp.a.p"], "sol_lane": "proofs", "start": "main",
              "state": "working", "at": w.now().isoformat()}
     assert w.take(claim.copy())
     old = continue_board(monkeypatch)
+    controller(desk, 1)
     assert not w.take({**claim, "name": "Duplicate"})
     assert not w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"]})
     assert w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"], "sol_lane": "atoms"})
@@ -191,14 +205,14 @@ def test_a_piece_left_behind_goes_on_from_its_branch(desk, github, capsys):
     w.main(["next", "certify"])
     certificate(desk, "COne1", ["grp.a.p"])
     w.main(["save", "COne1"])
-    old = w.desk("COne1").read_text()
+    controller(desk, 1)
     older(github, w.STALE + 1)
     capsys.readouterr()
     w.main(["next"])
     said = capsys.readouterr().out
     assert "COne1: certify" in said and "the work of an earlier session" in said
-    assert (desk / "build/work" / w.FOLDER / "COne1/One.lean").exists()
-    w.desk("COne1").write_text(old)  # the first session wakes up
+    assert (w.work() / w.FOLDER / "COne1/One.lean").exists()
+    controller(desk, 0)  # the first session wakes up
     with pytest.raises(SystemExit, match="no longer yours"):
         w.main(["save", "COne1"])
 
@@ -232,6 +246,7 @@ def test_what_is_left_needs_a_reason_and_is_not_given_out_again(desk, github, tm
     w.main(["next", "certify"])
     assert "CTwo1" in capsys.readouterr().out
     w.main(["back", "COne1"])
+    controller(desk, 1)
     w.main(["next", "certify"])
     assert "COne2: certify" in capsys.readouterr().out
     assert not (w.work() / w.FOLDER / "COne1").exists()
@@ -253,8 +268,10 @@ def test_a_certificate_comes_back_with_the_corrected_text(desk, github, tmp_path
     w.main(["answer", "COne1", "--sha", "HEAD", "--report", str(report)])
     real = astra.gh
     branch = w.branch_of("COne1")
-    pr = dict(state="open", head=dict(ref=branch, sha=git(desk, "rev-parse", f"origin/{branch}")),
-              base=dict(ref=w.board()[0]["start"]))
+    repo = dict(full_name=astra.REPO)
+    pr = dict(number=77, state="open", draft=False,
+              head=dict(ref=branch, repo=repo, sha=git(desk, "rev-parse", f"origin/{branch}")),
+              base=dict(ref=w.board()[0]["start"], repo=repo))
     monkeypatch.setattr(astra, "gh", lambda path, *a, **kw: pr if path == "pulls/77" else real(path, *a, **kw))
     capsys.readouterr()
     w.main(["next", "certify"])
@@ -266,6 +283,7 @@ def test_a_certificate_comes_back_with_the_corrected_text(desk, github, tmp_path
 
 def test_a_review_is_recorded_and_kinds_take_turns(desk, github, tmp_path, capsys):
     w.main(["next"])
+    controller(desk, 1)
     w.main(["next"])
     said = capsys.readouterr().out
     assert "COne1: certify" in said and "ReadDevA1: review" in said and "drills:dev.a" in said
@@ -367,6 +385,7 @@ def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     git(desk, "push", "-q", "origin", "HEAD:main")
     w.main(["next"])
     assert "page:grp.z" in capsys.readouterr().out
+    controller(desk, 1)
     w.main(["next"])
     assert "page:grp.z" not in capsys.readouterr().out
 
@@ -386,6 +405,7 @@ def test_what_the_plan_puts_first_comes_before_what_a_session_left_behind(desk, 
     capsys.readouterr()
     w.main(["next"])
     assert "page:grp.z" in capsys.readouterr().out
+    controller(desk, 1)
     w.main(["next"])
     assert "COne1: certify" in capsys.readouterr().out
 
@@ -414,6 +434,8 @@ def test_closed_certificate_releases_only_review_work(desk, github, kind, name, 
     astra.gh(f"issues/{w.BOARD}/comments", {"body": w.written(piece, "settled")})
     claim = {"name": name, "kind": kind, "units": ["atom:grp.a", "atom:grp.a.p"],
              "state": "working", "at": w.now().isoformat()}
+    if kind == "review":
+        claim.update(shas=dict.fromkeys(claim["units"], "1" * 40), place=astra.LEDGER)
     assert w.take(claim) is accepted
     expected = ["COne1", name] if accepted else ["COne1"]
     assert [c["name"] for c in w.board()] == expected
@@ -594,12 +616,15 @@ def test_a_change_that_leaves_the_mathematics_alone_is_not_read_again(desk, gith
     assert "reading:dev.false" in gets()  # the only one in the pull request whose mathematics is new
     w.main(["board"])
     assert "#7: 1 texts to read, 1 with the mathematics of a text not read yet, 1 pieces not settled" in capsys.readouterr().out
+    controller(desk, 1)
     said = gets()
     assert "reading:dev.new" in said and git(desk, "rev-parse", "claude/raise") in said  # never read: after the others, as it stands now
+    controller(desk, 2)
     assert "Nothing is left" in gets()
     report = desk / "build/report.md"
     report.write_text(f"## {astra.NAME} review\nNothing to correct.\n")
-    for name in ("ReadDevNew1", "ReadDevFalse1"):
+    for number, name in [(1, "ReadDevNew1"), (0, "ReadDevFalse1")]:
+        controller(desk, number)
         w.main(["post", name, "--report", str(report), "--settled"])
     w.main(["board"])
     assert "#7: nothing left" in capsys.readouterr().out
@@ -753,6 +778,7 @@ def test_a_lane_belongs_to_the_session_that_names_it(desk, github, tmp_path, cap
         return [u for u in ("reading:dev.a", "drills:dev.a", "reading:dev.b", "reading:dev.c") if f"{u}\n" in said]
 
     assert next_units("review") == ["reading:dev.c"]
+    controller(desk, 1)
     assert next_units("review") == []  # what is left is kept for the lane, also the drills and what the plan puts first
     assert next_units("--lane", "study") == ["reading:dev.b"]
     name = next(c["name"] for c in w.board() if c["units"] == ["reading:dev.b"])
@@ -765,6 +791,7 @@ def test_a_lane_belongs_to_the_session_that_names_it(desk, github, tmp_path, cap
     assert next_units("--lane", "study") == ["reading:dev.b"]
     w.main(["post", name, "--report", str(report), "--settled"])
     assert next_units("--lane", "study") == ["reading:dev.a", "drills:dev.a"]
+    controller(desk, 2)
     assert next_units("--lane", "study") == []
     with pytest.raises(SystemExit, match="no lane other"):
         w.main(["next", "--lane", "other"])
@@ -1164,7 +1191,7 @@ def test_stale_answer_cannot_overwrite_another_turn(desk, github, tmp_path, monk
 
 
 def test_sol_lane_race_after_preflight(desk, github, monkeypatch):
-    earlier = dict(name="First1", units=["atom:a"], sol_lane="proofs", kind="certify",
+    earlier = dict(name="First1", units=["atom:a"], sol_lane="proofs", kind="certify", start="main",
                    state="working", at=w.now().isoformat())
     real = astra.gh
 

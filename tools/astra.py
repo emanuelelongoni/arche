@@ -251,8 +251,9 @@ def gh(path, body=None, method=None):
 
     def passing(result):
         code = re.search(r"\(HTTP (\d+)\)", result.stderr)
-        if method == "PATCH" and path.startswith("issues/comments/"):
-            return False  # a lost acknowledgement could overwrite a later turn on replay
+        if (method in ("PATCH", "DELETE") and path.startswith("issues/comments/")) or (
+                creates and "<!-- astra-claim " in body.get("body", "")):
+            return False  # never replay a claim write, including a withdrawal
         if creates:  # again only if nothing was created: a second comment or pull request would do harm
             return code[1] in ("401", "403", "429") if code else "error connecting" in result.stderr
         return not code or code[1] not in ("400", "404", "410", "422")

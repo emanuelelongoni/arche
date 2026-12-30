@@ -25,10 +25,16 @@ references:
 - grp.zoo.s4
 annotations:
   technique_note:
-  - None from the registry. Each symmetry is written as a permutation of the corners, and counting finishes
-    both parts.
+  - None from the registry. Each symmetry is written as a permutation of the corners, and counting finishes both
+    parts.
   related_uses:
-  - Part (a) is the isomorphism of [[grp.zoo.s3]] with the dihedral group of order $6$. The subgroup of
-    (b) is one of three subgroups of order $8$ in $S_4$, one for each way of pairing four points as the
-    diagonals of a square ([[grp.zoo.s4]]). Writing a group of symmetries as permutations of a finite
-    set is the idea of [[grp.permutations.cayley]].
+  - Part (a) is the isomorphism of [[grp.zoo.s3]] with the dihedral group of order $6$. The subgroup of (b) is one
+    of three subgroups of order $8$ in $S_4$, one for each way of pairing four points as the diagonals of a square
+    ([[grp.zoo.s4]]). Writing a group of symmetries as permutations of a finite set is the idea of [[grp.permutations.cayley]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles16
+  scope: Symmetries are the isometries of the complex plane taking the corners (cube roots of unity, then the fourth
+    roots) to corners. Each element of S_3 comes from exactly one isometry, with the six named maps; the square's
+    permutations are exactly the eight listed, each from one isometry, forming a subgroup of order 8 and index 3
+    not containing the swap of the first two corners.

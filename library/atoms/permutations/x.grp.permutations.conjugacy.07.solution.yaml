@@ -25,8 +25,15 @@ references:
 - grp.permutations.three-cycles-conjugate-in-an
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by counting the points that a $3$-cycle leaves unmoved in
-    a set of four.
+  - None from the registry. The flaw is found by counting the points that a $3$-cycle leaves unmoved in a set of
+    four.
   related_uses:
   - The repaired argument, which needs an odd permutation commuting with $x$, is [[grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element]];
     for $n \ge 5$ it gives [[grp.permutations.three-cycles-conjugate-in-an]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B36.lean
+  declaration: Arche.Lessons.Sol.L3.B36.solution07
+  scope: 'Proved: a 3-cycle of S_4 fixes exactly one point, the claim is false, steps 1, 4 and 5, the witness (the
+    three odd conjugators, the centraliser of (1 2 3) with all its elements even), and in S_5 that a 3-cycle fixes
+    two points and all 3-cycles are conjugate in A_5 (checked by computation, not by running the argument). The
+    parity facts used in steps 2 and 6 are those the exercise takes as known and are not restated.'

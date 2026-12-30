@@ -17,8 +17,8 @@ source:
 solves: x.grp.actions.cauchy.01
 techniques:
 - atom: tech.count-fixed-points-mod-p
-  citation: '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed
-    points and the fact that every other orbit has size $p$.'
+  citation: '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed points and
+    the fact that every other orbit has size $p$.'
 references:
 - grp.actions.cauchy.proof-rotate-tuples-with-product-e
 - grp.actions.fixed-point-congruence
@@ -27,9 +27,15 @@ references:
 - x.grp.actions.fixed-point-congruence.06
 annotations:
   technique_note:
-  - '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed points
-    and the fact that every other orbit has size $p$.'
+  - '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed points and the fact
+    that every other orbit has size $p$.'
   related_uses:
-  - '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]; the same count of necklaces by rotation
-    proves $a^p \equiv a \pmod p$ in [[x.grp.actions.fixed-point-congruence.06]]; [[grp.actions.orbit-counting]]
-    counts the orbits of any finite group exactly.'
+  - '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]; the same count of necklaces by rotation proves $a^p
+    \equiv a \pmod p$ in [[x.grp.actions.fixed-point-congruence.06]]; [[grp.actions.orbit-counting]] counts the
+    orbits of any finite group exactly.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B02.lean
+  declaration: Arche.Lessons.Sol.L3.B02.cauchy01
+  scope: Proves the three numbers for both cases (8, 2, 5 and 81, 3, 29). The quaternion group is Mathlib's QuaternionGroup
+    2, C_9 is Multiplicative (ZMod 9), and the rotating group of order p is Multiplicative (Fin p). Orbits are counted
+    by Burnside's lemma, and the sample orbit and the closing congruence remark are left out.

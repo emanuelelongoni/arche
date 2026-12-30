@@ -25,9 +25,15 @@ references:
 - grp.homs.simple-abelian
 annotations:
   technique_note:
-  - 'None from the registry. The definition of a simple group is applied to three normal subgroups in
-    turn: the centre, $\langle x^2 \rangle$ and $\langle x^a \rangle$.'
+  - 'None from the registry. The definition of a simple group is applied to three normal subgroups in turn: the
+    centre, $\langle x^2 \rangle$ and $\langle x^a \rangle$.'
   related_uses:
-  - This is [[grp.homs.simple-abelian]] reached from a weaker hypothesis. Read the other way, it says
-    that a simple group whose order is not a prime has trivial centre; for $A_5$ that is checked directly
-    in the element-counting proof and again in Exercise 9. The subgroups of a cyclic group are listed in [[grp.foundations.subgroups-of-cyclic]].
+  - This is [[grp.homs.simple-abelian]] reached from a weaker hypothesis. Read the other way, it says that a simple
+    group whose order is not a prime has trivial centre; for $A_5$ that is checked directly in the element-counting
+    proof and again in Exercise 9. The subgroups of a cyclic group are listed in [[grp.foundations.subgroups-of-cyclic]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B27.lean
+  declaration: Arche.Lessons.Sol.L3.B27.sol08
+  scope: In every simple group with a non-identity central element, the group is finite and its order is prime.
+    It is proved through Mathlib's theorem on commutative simple groups, so the intermediate steps about the powers
+    of one element are not restated.

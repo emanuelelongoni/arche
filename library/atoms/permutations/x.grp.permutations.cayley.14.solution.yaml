@@ -21,8 +21,14 @@ references:
 - grp.permutations.klein-four-in-s4
 annotations:
   technique_note:
-  - None from the registry. The transition sets are computed from the definition, and the theorem on coherent
-    tables shortens the check for Table 1.
+  - None from the registry. The transition sets are computed from the definition, and the theorem on coherent tables
+    shortens the check for Table 1.
   related_uses:
-  - '[[grp.permutations.eg-cayley-tables-of-arrangements]]; Exercise 15; [[grp.free.rows-closed-test]],
-    which decides whether a table is a group table by a related closure test on the rows themselves.'
+  - '[[grp.permutations.eg-cayley-tables-of-arrangements]]; Exercise 15; [[grp.free.rows-closed-test]], which decides
+    whether a table is a group table by a related closure test on the rows themselves.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.twoTables
+  scope: Symbols a, b, c, d and columns are 0 to 3. Table 1 is coherent with every transition set the four-element
+    set V, closed under products with every square trivial. Table 2 is not coherent, its first two transition sets
+    are as listed, the first is not closed under products, and the individual row changes named are checked.

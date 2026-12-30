@@ -28,6 +28,13 @@ annotations:
   technique_note:
   - '[[tech.average-over-the-group]].'
   related_uses:
-  - Summing over a group to make something invariant is also how [[grp.extensions.maschke]] builds an
-    invariant complement. The three polynomials $x_1 x_2 + x_3 x_4$, $x_1 x_3 + x_2 x_4$, $x_1 x_4 + x_2
-    x_3$ are permuted by $S_4$, which is the action of Exercise 9 written with polynomials.
+  - Summing over a group to make something invariant is also how [[grp.extensions.maschke]] builds an invariant
+    complement. The three polynomials $x_1 x_2 + x_3 x_4$, $x_1 x_3 + x_2 x_4$, $x_1 x_4 + x_2 x_3$ are permuted
+    by $S_4$, which is the action of Exercise 9 written with polynomials.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B01.lean
+  declaration: Arche.Lessons.Sol.L3.B01.sol06
+  scope: 'Proved for f = x1x3 + x2x4: it is fixed by the 4-cycle and by (13), moved by (12), its fixing permutations
+    are exactly the subgroup they generate, of order 8, and every valid rational polynomial has that same fixing
+    group. Left out: the averaging construction used to find f, the remark that x1 fails, and the identification
+    of the subgroup with the symmetries of a square.'

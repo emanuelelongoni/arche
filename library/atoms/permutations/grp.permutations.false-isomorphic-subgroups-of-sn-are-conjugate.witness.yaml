@@ -19,17 +19,14 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - x.grp.permutations.cayley.19
 title: A transposition and a double transposition
-gist: Two subgroups of order two in $S_4$ whose generators have different cycle types are isomorphic and
-  not conjugate.
+gist: Two subgroups of order two in $S_4$ whose generators have different cycle types are isomorphic and not conjugate.
 parts:
 - id: object
   title: The two subgroups
-  reason: Order two is the smallest order at which two elements of a symmetric group can have different
-    cycle types.
+  reason: Order two is the smallest order at which two elements of a symmetric group can have different cycle types.
 - id: failure
   title: Where the argument fails
-  reason: The isomorphism is between the subgroups as abstract groups and does not see the points they
-    permute.
+  reason: The isomorphism is between the subgroups as abstract groups and does not see the points they permute.
 requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
@@ -37,5 +34,11 @@ requires:
 relations:
 - relation: same-idea-as
   target: x.grp.permutations.cayley.19
-  reason: The problem asks which of three copies of $S_3$ inside $S_6$ are conjugate, and cycle type separates
-    two of them as it separates the two subgroups here.
+  reason: The problem asks which of three copies of $S_3$ inside $S_6$ are conjugate, and cycle type separates two
+    of them as it separates the two subgroups here.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B22.lean
+  declaration: Arche.Lessons.Sol.L3.B22.isomorphic_not_conjugate
+  scope: Proves that the two subgroups of S4 have order two, are isomorphic to the cyclic group of order two and
+    are not conjugate, that conjugation preserves cycle type, and that the claim is false. Left out is the closing
+    remark on other embeddings and the three copies of S3 inside S6.

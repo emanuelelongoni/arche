@@ -15,16 +15,21 @@ source:
 solves: x.grp.permutations.alternating-group.07
 techniques:
 - atom: tech.reduce-to-the-identity-by-generators
-  citation: '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix
-    one more point and falls into the smaller group.'
+  citation: '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix one more
+    point and falls into the smaller group.'
 references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.generators-of-sn
 - tech.reduce-to-the-identity-by-generators
 annotations:
   technique_note:
-  - '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix one more
-    point and falls into the smaller group.'
+  - '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix one more point
+    and falls into the smaller group.'
   related_uses:
-  - '[[grp.permutations.generators-of-sn]], the sorting proof; Exercise 8 runs the same step with fewer
-    generators.'
+  - '[[grp.permutations.generators-of-sn]], the sorting proof; Exercise 8 runs the same step with fewer generators.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B29.lean
+  declaration: Arche.Lessons.Sol.L3.B29.stepByFixingAPoint
+  scope: The induction step for every n at least 3 and the facts stated by lines D, B, G, F and C, and that with
+    the transposition of line H the product fixes the last point but is odd. The remarks on why the order of lines
+    is forced and that line E starts a different proof are left out.

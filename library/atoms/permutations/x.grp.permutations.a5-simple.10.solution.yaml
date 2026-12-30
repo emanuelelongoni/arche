@@ -21,11 +21,9 @@ source:
 solves: x.grp.permutations.a5-simple.10
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce
-    the new generators.'
+  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce the new generators.'
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce
-    the new generators.'
+  citation: '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce the new generators.'
 references:
 - grp.cosets.lagrange
 - grp.permutations.generators-of-sn
@@ -34,9 +32,14 @@ references:
 - tech.reach-a-known-generating-set
 annotations:
   technique_note:
-  - '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce the new
-    generators.'
+  - '[[tech.reach-a-known-generating-set]], with [[tech.conjugate-by-relabelling]] to produce the new generators.'
   related_uses:
   - The same move shows that $(1\,2)$ and $(1\,2\,\dots\,n)$ generate $S_n$ ([[grp.permutations.generators-of-sn]]).
-    Two $3$-cycles that share one point always generate the alternating group on their five points; chains
-    of such $3$-cycles generate larger alternating groups.
+    Two $3$-cycles that share one point always generate the alternating group on their five points; chains of such
+    $3$-cycles generate larger alternating groups.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B27.lean
+  declaration: Arche.Lessons.Sol.L3.B27.sol10
+  scope: The two 3-cycles generate A5, of order 60, with the two conjugates, the product and its order 5 and the
+    order 3. The second route is not reproduced, in particular its remark that excluding order 15 needs a further
+    argument.

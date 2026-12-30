@@ -28,9 +28,14 @@ references:
 - grp.zoo.circle
 annotations:
   technique_note:
-  - None from the registry. The orbits are found by an invariant (the length) and an explicit matrix for
-    each point.
+  - None from the registry. The orbits are found by an invariant (the length) and an explicit matrix for each point.
   related_uses:
-  - The same pattern, an invariant that separates orbits and an explicit element joining any two points
-    with equal invariant, finds the conjugacy classes of $S_n$ by cycle type ([[grp.permutations.conjugacy-is-cycle-type]]).
+  - The same pattern, an invariant that separates orbits and an explicit element joining any two points with equal
+    invariant, finds the conjugacy classes of $S_n$ by cycle type ([[grp.permutations.conjugacy-is-cycle-type]]).
     The rotations alone, the matrices above with $\rho = 1$, act regularly on each circle; compare [[grp.zoo.circle]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B16.lean
+  declaration: Arche.Lessons.Sol.L3.B16.sol_trans03
+  scope: The orbits are the origin and the circles, the vectors (rho, 0) with rho at least 0 are representatives,
+    the only fixed point is 0, the action is not transitive, and the stabiliser of e1 has exactly the two named
+    elements.

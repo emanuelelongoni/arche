@@ -45,5 +45,14 @@ annotations:
   - '[[tech.act-on-cosets]] and [[tech.list-the-possible-kernels]] in (b) and (c); [[tech.compare-sizes-to-force-equality]]
     in (a).'
   related_uses:
-  - The automorphism found in (b) is a conjugation when $n \ne 6$ ([[grp.permutations.aut-of-sn]]); for $n = 6$ and the subgroup of (d) it is the automorphism of [[grp.linear.s6-outer-automorphism-from-pgl2-f5]], which is not inner. Exercise
-    12 classifies the subgroups of index less than $n$; this exercise looks at index exactly $n$.
+  - The automorphism found in (b) is a conjugation when $n \ne 6$ ([[grp.permutations.aut-of-sn]]); for $n = 6$
+    and the subgroup of (d) it is the automorphism of [[grp.linear.s6-outer-automorphism-from-pgl2-f5]], which is
+    not inner. Exercise 12 classifies the subgroups of index less than $n$; this exercise looks at index exactly
+    $n$.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.subgroupsOfIndexDegree
+  scope: Parts (a) to (c), the affirmative answer for every n at least 3 other than 6, and for n = 6 the group of
+    the 120 Moebius maps over the field of five elements, transitive, of index 6, not a point stabiliser, giving
+    an automorphism that is not a conjugation. The index and order of this group are proved through a 1-factorisation
+    of six points instead of a computer listing, and the closing suggestions are left out.

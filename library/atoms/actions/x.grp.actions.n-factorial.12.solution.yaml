@@ -17,12 +17,12 @@ source:
 solves: x.grp.actions.n-factorial.12
 techniques:
 - atom: tech.compare-the-order-with-n-factorial
-  citation: '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the
-    kernel of the action of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]:
+  citation: '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the kernel of
+    the action of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]:
     $n!/2$ is larger than $m!/2$.'
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the
-    kernel of the action of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]:
+  citation: '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the kernel of
+    the action of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]:
     $n!/2$ is larger than $m!/2$.'
 references:
 - grp.actions.eg-s4-on-cosets-of-d4
@@ -35,11 +35,17 @@ references:
 - tech.list-the-possible-kernels
 annotations:
   technique_note:
-  - '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the kernel
-    of the action of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]:
-    $n!/2$ is larger than $m!/2$.'
+  - '[[tech.list-the-possible-kernels]], through [[grp.actions.simple-group-embeds-in-an]]: the kernel of the action
+    of the simple group $A_n$ on the cosets is trivial. [[tech.compare-the-order-with-n-factorial]]: $n!/2$ is larger
+    than $m!/2$.'
   related_uses:
   - 'Part (c) can also be read off from the list of normal subgroups of $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]):
-    the core of $H$ is $\lbrace e \rbrace$, $A_n$ or $S_n$, and $n! > m!$ rules out $\lbrace e \rbrace$.
-    The same comparison shows that a simple group of order $60$ has no subgroup of index less than $5$,
-    the first step of [[grp.sylow.simple-of-order-60]]. Exercise 14 uses part (a).'
+    the core of $H$ is $\lbrace e \rbrace$, $A_n$ or $S_n$, and $n! > m!$ rules out $\lbrace e \rbrace$. The same
+    comparison shows that a simple group of order $60$ has no subgroup of index less than $5$, the first step of
+    [[grp.sylow.simple-of-order-60]]. Exercise 14 uses part (a).'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.noSmallIndexSubgroups
+  scope: Parts (a), (b) and (c) for all n at least 5, and for part (d) a normal subgroup of index 3 in A4 and a
+    subgroup of index 3 in S4 other than A4. Part (b) is proved by comparing n!/2 with m! rather than through the
+    even permutations.

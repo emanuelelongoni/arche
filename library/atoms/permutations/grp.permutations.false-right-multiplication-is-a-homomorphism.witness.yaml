@@ -17,8 +17,8 @@ source:
 refutes: grp.permutations.false-right-multiplication-is-a-homomorphism
 references: []
 title: Two transpositions in $S_3$
-gist: Right multiplication sends a product of two transpositions that do not commute to the composite
-  in the other order.
+gist: Right multiplication sends a product of two transpositions that do not commute to the composite in the other
+  order.
 parts:
 - id: object
   title: The witness
@@ -33,3 +33,9 @@ requires:
 - atom: grp.permutations.regular-representation
   capability: read
   reason: The repair named at the end is the right regular representation.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B24.lean
+  declaration: Arche.Lessons.Sol.L3.B24.rightMultiplication
+  scope: For every group right multiplication reverses products and is injective; in S_3 the two transpositions
+    give a failure; for commutative groups the map preserves products; every finite group of order below 6 is commutative
+    while S_3 has order 6 and is not; and both stated repairs are homomorphisms. Groups are taken in Type.

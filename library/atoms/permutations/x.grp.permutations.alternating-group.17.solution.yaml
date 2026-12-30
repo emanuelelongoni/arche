@@ -21,11 +21,11 @@ source:
 solves: x.grp.permutations.alternating-group.17
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the
-    cycle. [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the cycle.
+    [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the
-    cycle. [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the cycle.
+    [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.smaller-generating-sets-of-an
@@ -34,8 +34,14 @@ references:
 - tech.reach-a-known-generating-set
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the cycle.
-    [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+  - '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the cycle. [[tech.reach-a-known-generating-set]]:
+    the conjugates build a generating set proved earlier.'
   related_uses:
   - '[[grp.permutations.transposition-and-n-cycle]] for the analogous pair generating $S_n$; [[grp.permutations.smaller-generating-sets-of-an]],
     whose parts 1 and 2 are the targets here.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B30.lean
+  declaration: Arche.Lessons.Sol.L3.B30.ex17
+  scope: 'Proved for every n at least 3 (points 0 to n-1): both pairs generate A_n, the second generator of (b)
+    is the stated cycle fixing the first point, and for even n at least 4 the pair of (a) generates S_n. The induction
+    is organised as one growth lemma for both parts instead of the prose''s two arguments.'

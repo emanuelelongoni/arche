@@ -17,13 +17,13 @@ source:
 solves: x.grp.actions.class-equation.10
 techniques:
 - atom: tech.orbit-sizes-divide-the-order
-  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer
-    turns on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
-    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns on
+    what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors of $|G|$ and
+    uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
 - atom: tech.use-the-smallest-prime-divisor
-  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer
-    turns on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
-    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns on
+    what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors of $|G|$ and
+    uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
 references:
 - grp.actions.false-normal-of-prime-order-is-central
 - grp.actions.false-orbit-size-divides-set
@@ -34,10 +34,17 @@ references:
 - tech.use-the-smallest-prime-divisor
 annotations:
   technique_note:
-  - '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns
-    on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
-    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+  - '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns on what the
+    orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors of $|G|$ and uses that
+    each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
   related_uses:
   - The same slip, dividing by the size of the set instead of the order of the group, is [[grp.actions.false-orbit-size-divides-set]].
-    The witness is the one of [[grp.actions.false-normal-of-prime-order-is-central]], where the same failure
-    is located in both proofs of the true theorem.
+    The witness is the one of [[grp.actions.false-normal-of-prime-order-is-central]], where the same failure is
+    located in both proofs of the true theorem.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B05.lean
+  declaration: Arche.Lessons.Sol.L3.B05.find_flaw
+  scope: The witness (the symmetric group on three points with its alternating subgroup of order 3) with all its
+    stated properties; steps (1), (2), (3) and (5) for every finite group and normal subgroup of prime order; the
+    fact that class sizes divide the group order; and the repair when p is the smallest prime divisor of the group
+    order. That step (4) is the wrong one is shown by the witness.

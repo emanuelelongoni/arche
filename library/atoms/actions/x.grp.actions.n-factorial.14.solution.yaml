@@ -23,11 +23,11 @@ source:
 solves: x.grp.actions.n-factorial.14
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets
-    of a proper subgroup is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
+  citation: '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets of a proper
+    subgroup is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets
-    of a proper subgroup is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
+  citation: '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets of a proper
+    subgroup is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
 references:
 - grp.actions.cauchy
 - grp.actions.false-smallest-prime-index-exists
@@ -41,9 +41,15 @@ references:
 - tech.list-the-possible-kernels
 annotations:
   technique_note:
-  - '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets of a
-    proper subgroup is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
+  - '[[tech.list-the-possible-kernels]]: the kernel of the action of a simple group on the cosets of a proper subgroup
+    is trivial, and so is the kernel of the action followed by the sign. [[tech.act-on-cosets]].'
   related_uses:
-  - The same search, with $n = 5$ and the order $60$ given, shows that a simple group of order $60$ with
-    a subgroup of index $5$ is isomorphic to $A_5$, one step of [[grp.sylow.simple-of-order-60]]. Lists
-    of this kind for larger $n$ are behind [[grp.classification.simple-up-to-200]].
+  - The same search, with $n = 5$ and the order $60$ given, shows that a simple group of order $60$ with a subgroup
+    of index $5$ is isomorphic to $A_5$, one step of [[grp.sylow.simple-of-order-60]]. Lists of this kind for larger
+    $n$ are behind [[grp.classification.simple-up-to-200]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.simpleWithSmallIndex
+  scope: For every group, it is simple with a subgroup of index 2, 3 or 5 exactly when it is isomorphic to C2, to
+    C3, or to C5 or A5, and no simple group has a subgroup of index 4. The closing remark on a subgroup of order
+    10 and index 6 in A5 is left out.

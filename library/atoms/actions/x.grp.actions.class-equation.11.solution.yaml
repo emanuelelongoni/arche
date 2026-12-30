@@ -16,16 +16,13 @@ solves: x.grp.actions.class-equation.11
 techniques:
 - atom: tech.act-by-conjugation-on-elements
   citation: '[[tech.act-by-conjugation-on-elements]], [[tech.interpret-the-fixed-points]], [[tech.orbit-sizes-divide-the-order]].
-    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central
-    elements.'
+    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central elements.'
 - atom: tech.interpret-the-fixed-points
   citation: '[[tech.act-by-conjugation-on-elements]], [[tech.interpret-the-fixed-points]], [[tech.orbit-sizes-divide-the-order]].
-    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central
-    elements.'
+    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central elements.'
 - atom: tech.orbit-sizes-divide-the-order
   citation: '[[tech.act-by-conjugation-on-elements]], [[tech.interpret-the-fixed-points]], [[tech.orbit-sizes-divide-the-order]].
-    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central
-    elements.'
+    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central elements.'
 references:
 - grp.actions.fixed-point-congruence
 - grp.pgroups.centre-nontrivial
@@ -36,9 +33,16 @@ references:
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.interpret-the-fixed-points]], [[tech.orbit-sizes-divide-the-order]].
-    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central
-    elements.'
+    Line C sets up the conjugation action of $G$ on $N$, and line F reads its fixed points as central elements.'
   related_uses:
-  - This is [[grp.pgroups.normal-meets-centre]]; with $N = G$ it is [[grp.pgroups.centre-nontrivial]].
-    The same count, with fixed points read as central elements, is the fixed-point congruence of [[grp.actions.fixed-point-congruence]]
+  - This is [[grp.pgroups.normal-meets-centre]]; with $N = G$ it is [[grp.pgroups.centre-nontrivial]]. The same
+    count, with fixed points read as central elements, is the fixed-point congruence of [[grp.actions.fixed-point-congruence]]
     applied to $G$ acting on $N$.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B05.lean
+  declaration: Arche.Lessons.Sol.L3.B05.order_lines
+  scope: The mathematical content of lines C, F, H, B, A and E for every group of order a prime power and every
+    non-trivial normal subgroup, with the conclusion that the subgroup contains a central element other than the
+    identity, and that the size of each class in the subgroup with more than one element divides the order of the
+    subgroup; line D is refuted by the dihedral group of order 8 and line G by a general argument and the alternating
+    subgroup of the symmetric group on three points. The ordering of the lines as text is not formalised.

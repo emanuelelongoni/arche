@@ -17,14 +17,14 @@ source:
 solves: x.grp.actions.n-factorial.05
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
-    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple
+    group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
 - atom: tech.compare-the-order-with-n-factorial
-  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
-    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple
+    group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup
-    of a simple group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple
+    group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
 references:
 - grp.actions.n-factorial
 - grp.actions.simple-group-embeds-in-an
@@ -34,10 +34,15 @@ references:
 - tech.list-the-possible-kernels
 annotations:
   technique_note:
-  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple
-    group, so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
+  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple group,
+    so it is trivial); [[tech.compare-the-order-with-n-factorial]].'
   related_uses:
-  - 'The same three steps prove [[grp.actions.simple-group-embeds-in-an]], which sharpens "divides $p!$"
-    to "divides $p!/2$" when $|G| > 2$. Read backwards, the exercise limits where to look for subgroups:
-    a simple group of order $168 = 2^3 \cdot 3 \cdot 7$ has no subgroup of index $2$ or $3$, and this
-    kind of restriction is used throughout [[grp.sylow.no-simple-below-60]].'
+  - 'The same three steps prove [[grp.actions.simple-group-embeds-in-an]], which sharpens "divides $p!$" to "divides
+    $p!/2$" when $|G| > 2$. Read backwards, the exercise limits where to look for subgroups: a simple group of order
+    $168 = 2^3 \cdot 3 \cdot 7$ has no subgroup of index $2$ or $3$, and this kind of restriction is used throughout
+    [[grp.sylow.no-simple-below-60]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.primeIndexInSimple
+  scope: For every finite simple group with a subgroup of prime index p, p squared does not divide the order, p
+    divides it, and no larger prime does. The closing remarks on cyclic groups of order p and on A5 are left out.

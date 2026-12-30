@@ -15,8 +15,7 @@ source:
 solves: x.grp.actions.colourings.12
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the
-    group.'
+  citation: '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the group.'
 references:
 - grp.actions.colouring-count
 - grp.actions.eg-six-bead-inventory
@@ -30,6 +29,11 @@ annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the group.'
   related_uses:
-  - Exercise 2(b), the same restriction for a dihedral group; [[grp.actions.polya-enumeration]], which
-    collects all these numbers into one polynomial; the count of colourings fixed by a rotation is the
-    core of [[grp.actions.necklace-count.proof-cycles-of-a-rotation]].
+  - Exercise 2(b), the same restriction for a dihedral group; [[grp.actions.polya-enumeration]], which collects
+    all these numbers into one polynomial; the count of colourings fixed by a rotation is the core of [[grp.actions.necklace-count.proof-cycles-of-a-rotation]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B09.lean
+  declaration: Arche.Lessons.Sol.L3.B09.colourings12
+  scope: For all n ≥ 1 and m ≤ n, the number of rotation orbits of 2-colourings of n beads with m black beads is
+    (1/n) times the sum over d dividing gcd(n,m) of φ(d) C(n/d, m/d), and it is 4 for n = 6, m = 3. Fixed colourings
+    are counted by writing them as repetitions of a shorter colouring rather than through the cycles of the rotation.

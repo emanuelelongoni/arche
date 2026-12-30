@@ -379,7 +379,7 @@ A pattern is known if one knows the squares of colour $0$. Show that they form a
 The squares of colour $0$ are the kernel of $f$. Two squares have the same colour exactly if their difference lies in $N$, so $N$ determines the pattern. If $N$ is given, colour each square with its class in $\mathbb Z^2/N$.
 :::
 
-So we have to count subgroups $N$. How can one describe such an $N$ by a few numbers?
+So we have to count the subgroups $N$ with $n$ classes. How can one describe such an $N$ by a few numbers?
 
 :::piece rows
 :::
@@ -387,7 +387,7 @@ So we have to count subgroups $N$. How can one describe such an $N$ by a few num
 *Change the three numbers.* The coloured squares are all sums of multiples of $(d, 0)$ and $(t, h)$. The rectangle has $d$ columns and $h$ rows. If one moves it by the elements of $N$, does it cover each square exactly once?
 
 :::try divisors
-Show that every $N$ looks like this, for exactly one choice of $d, h \ge 1$ and $0 \le t < d$, and that the number of subgroups $N$ with $n$ classes is the sum of the divisors of $n$.
+Show that every subgroup $N$ with finitely many classes looks like this, for exactly one choice of $d, h \ge 1$ and $0 \le t < d$, and that the number of subgroups $N$ with $n$ classes is the sum of the divisors of $n$.
 +++ A hint
 Which squares in the row of the middle lie in $N$? Let $(d, 0)$ be the first one to the right of the middle. Then look for the first row above it that contains something of $N$.
 +++ Another hint
@@ -400,7 +400,7 @@ In each class there is exactly one square of the rectangle, so one $(x, y)$ with
 
 Now two counts stand side by side. *If one adds $\frac Es$ over all commutative groups with $n$ elements, one of each shape, one gets the sum of the divisors of $n$.* On one side there are groups and their symmetries. On the other side nobody has thought of a symmetry. Four colours give $6 + 1 = 1 + 2 + 4$.
 
-In two chapters we shall count in the same two ways once more, for all groups together. So keep in mind how the subgroups were counted. Each one has exactly one table of the form
+This works for more than two directions and for all groups together, as we shall see. So keep in mind how the subgroups were counted. Each one has exactly one table of the form
 $$\begin{matrix} d & 0 \\ t & h \end{matrix} \qquad\text{with } 0 \le t < d .$$
 Its rows generate $N$, and above the diagonal there is a $0$. Let us call it the *triangular table* of $N$.
 
@@ -418,13 +418,13 @@ The numbers in the rules are chosen among $0, 1, \dots, p^k - 1$, all equally li
 In other words: take the group $(\mathbb Z/p^k)^n$ of all rows, choose $n$ rows by chance, and divide by the subgroup that they generate. We think of $k$ as large. (Below $p^k$ is $2^{12} = 4096$ or $3^8 = 6561$.)
 
 :::try onetable
-Let $p = 2$. Which group is left if the rules are $3x_1 + 7x_2 = 0$ and $6x_1 + 2x_2 = 0$?
+Let $p = 2$ and $k \ge 2$. Which group is left if the rules are $3x_1 + 7x_2 = 0$ and $6x_1 + 2x_2 = 0$?
 +++ A hint
 Modulo $2^k$ one can divide by $3$. So the first rule says what $x_1$ is.
 +++ Ours
 The first rule says $x_1 = -\frac73x_2$. So $x_2$ alone generates the group. Put this into the second rule: $-14x_2 + 2x_2 = -12x_2 = 0$. One can divide by $-3$, and what is left is $4x_2 = 0$. So the group is $\mathbb Z/4$.
 
-This always works. If one of the numbers is odd, one can remove an element with it. If all are even, one takes the number that is divisible by $2$ least often. In the end each element has a rule for itself.
+This always works. If one of the numbers is odd, one can remove an element with it. If all are even, one takes a number that is divisible by $2$ least often. Modulo $2^k$ all the others are multiples of it. So one can clear its row and its column, after which one element has a rule for itself, and go on with the rest.
 :::
 
 :::piece rules
@@ -443,10 +443,10 @@ With one rule there is nothing special yet. Now *move the slider to the right en
 :::try ratios
 Let $p = 2$ and $n = 6$. Divide the share of the trivial group by the shares of $\mathbb Z/2$, of $\mathbb Z/4$ and of $\mathbb Z/2 \times \mathbb Z/2$. Which whole numbers are these nearly? Where have you met them?
 +++ Ours
-Nearly $1$, $2$ and $6$. *These are the numbers of symmetries* of the three groups, as we have counted them for the tables. The trivial group has one symmetry too. For $\mathbb Z/8$ one gets $4$.
+Nearly $1$, $2$ and $6$. *These are the numbers of symmetries* of the three groups, as we have counted them for the tables. The trivial group has one symmetry too. For $\mathbb Z/8$ one gets $4$. For $\mathbb Z/2 \times \mathbb Z/2$ it is usually a little more than $6$, for this group is still rare. With more elements and rules one comes closer to $6$.
 :::
 
-So the shares are in proportion to the weights. But who has given names here? And who has looked for symmetries? Nobody. Let us see how they come in, first for two rules and $p = 2$, where one can follow everything.
+So the shares seem to be nearly in proportion to the weights. But who has given names here? And who has looked for symmetries? Nobody. Let us see how they come in, first for two rules and $p = 2$, where one can follow everything.
 
 :::try tworules
 Let $p = 2$, $n = 2$ and $k \ge 2$. How likely is it that the two rules leave (a) only $0$, (b) $\mathbb Z/2$, (c) $\mathbb Z/2 \times \mathbb Z/2$?
@@ -464,7 +464,7 @@ Let $p = 2$, $n = 2$ and $k \ge 2$. How likely is it that the two rules leave (a
 
 Compare with what the piece shows for two elements and rules: $37.5\,\%$, $28.1\,\%$ and $2.3\,\%$. And see how the numbers were made. There are always two questions. *How many $N$ leave the group $A$? And how likely is it that the rules generate exactly this $N$?* The second answer had the same factor $\frac38$ each time. The first question is a question about patterns.
 
-And here is the answer to the riddle, before the proof. To look for an $N$ that leaves $A$ is to look for a map from all rows *onto* $A$, and to take what goes to $0$. If one applies a symmetry of $A$ afterwards, one gets another map, but the same $N$. *So each $N$ is described $s$ times, and we divide by $s$.* All the rest only has to be the same for all groups.
+And here is the answer to the riddle, before the proof. To look for an $N$ that leaves $A$ is to look for a map from all rows *onto* $A$, and to take what goes to $0$. If one applies a symmetry of $A$ afterwards, one gets another map, but the same $N$. *So each $N$ is described $s$ times, and we divide by $s$.* All the rest only has to come out nearly the same for all groups.
 
 For this rest we need three small facts. The first one says when random rows of remainders modulo $p$ generate everything.
 

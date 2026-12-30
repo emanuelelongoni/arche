@@ -206,15 +206,15 @@ export const pieces = {
       svg.replaceChildren();
       for (let i = 0; i < w * h; i++) {
         const x = (i % w) - 4, y = 6 - Math.floor(i / w), row = Math.floor(y / up), inside = (((x - row * t) % d) + d) % d === 0 && y % up === 0;
-        S("rect", { x: (i % w) * size, y: Math.floor(i / w) * size, width: size - 1, height: size - 1, class: inside ? "ink0" : Math.floor((x - row * t) / d) % 2 ? "plain" : "plain2" }, svg);
+        S("rect", { x: (i % w) * size, y: Math.floor(i / w) * size, width: size - 1, height: size - 1, class: inside ? "ink0" : (Math.floor((x - row * t) / d) + row) % 2 ? "plain" : "plain2" }, svg);
       }
       S("rect", { x: 4 * size, y: (7 - up) * size, width: d * size - 1, height: up * size - 1, class: "middle" }, svg);
       const mark = (x, y, name) => text(svg, [(x + 4) * size + 24, (6 - y) * size + 32], "ink__name ink__name--light ink__name--small", name);
       mark(0, 0, "0,0"), mark(d, 0, "d,0"), mark(t, up, "t,h");
-      says.textContent = `(d, 0) = (${d}, 0) and (t, h) = (${t}, ${up}). The rectangle has ${times(d * up, "square")}, so there are ${times(d * up, "class", "classes")}.`;
+      says.textContent = `(d, 0) = (${d}, 0) and (t, h) = (${t}, ${up}). The rectangle has ${times(d * up, "square")}.`;
     };
     const ask = () => pick.replaceChildren(slider("$d$", 1, 5, 1, d, (v) => ((d = v), t >= d && (t = d - 1), ask2(), draw())), slider("$h$", 1, 4, 1, up, (v) => ((up = v), draw())), third);
-    const third = el("<div></div>"), ask2 = () => third.replaceChildren(d > 1 ? slider("$t$", 0, d - 1, 1, t, (v) => ((t = v), draw())) : el('<p class="which">For d = 1 only t = 0 is possible.</p>'));
+    const third = el("<div></div>"), ask2 = () => third.replaceChildren(d > 1 ? slider("$t$", 0, d - 1, 1, t, (v) => ((t = v), draw())) : el('<p class="which which--slider">For d = 1 only t = 0 is possible.</p>'));
     box.append(side(says, pick));
     ask(), ask2(), draw();
   },
@@ -234,7 +234,7 @@ export const pieces = {
       const list = Object.entries(count).sort((x, y) => y[1] - x[1]);
       given.forEach((r, i) => r.forEach((v, j) => text(svg, [320 + (j - (n - 1) / 2) * 92, 150 + (i - (n - 1) / 2) * 42], "entry", v)));
       bars(svg, list.slice(0, 6), 310, 640, (k) => `${((100 * k) / all).toFixed(1)} %`);
-      says.textContent = `${n === 1 ? "one element and one rule" : `${n} elements and ${n} rules`}. This group is ${name === "only 0" ? "trivial, only 0 is left" : name}. ${times(all, "group has", "groups have")} come${list.length > 6 ? ", and the six most frequent are shown" : ""}.`;
+      says.textContent = `${n === 1 ? "One element and one rule" : `${n} elements and ${n} rules`}. This group is ${name === "only 0" ? "trivial, only 0 is left" : name}. ${times(all, "group has", "groups have")} come${list.length > 6 ? ", and the six most frequent are shown" : ""}.`;
     };
     const many = (k) => () => {
       let name;
@@ -265,7 +265,7 @@ export const pieces = {
       bar(0, left), bar(325, right);
       text(svg, [0, 368], "col", `together ${cut(all)}`), text(svg, [325, 368], "col", k ? `together ${cut(got)}` : "");
       text(svg, [0, 402], "col col--soft", "1/symmetries"), text(svg, [325, 402], "col col--soft", "1/elements");
-      says.textContent = k ? `${times(k, "group stands", "groups stand")} on the right.${k > 6 ? " The last six are shown." : ""} They reach ${(Math.floor((1000 * got) / all) / 10).toFixed(1)} % of the left side.${k === top() ? " All further ones are too small to be seen here." : ""}` : "The right side is still empty. The smallest groups come first.";
+      says.textContent = k ? `${times(k, "group stands", "groups stand")} on the right.${k > 6 ? " The last six are shown." : ""} They reach ${(Math.floor((1000 * got) / all) / 10).toFixed(1)} % of the left side.${k === top() ? " This is the end here, but there are infinitely many more." : ""}` : "The right side is still empty. The smallest groups come first.";
     };
     const top = () => (m === 1 ? 40 : 100), more = (j) => () => ((k = Math.min(top(), k + j)), draw());
     box.append(side(says, buttons([["The next group", more(1)], ["Twenty more", more(20)], ["Begin again", () => ((k = 0), draw())]]), choice([[2, "$p = 2$"], [3, "$p = 3$"]], p, (v) => ((p = v), (k = 0), draw())), choice([[1, "$m = 1$"], [2, "$m = 2$"], [3, "$m = 3$"]], m, (v) => ((m = v), (k = 0), draw()))));

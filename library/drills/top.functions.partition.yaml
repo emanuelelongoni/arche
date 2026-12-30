@@ -1,0 +1,170 @@
+owner: top.functions.partition
+piles:
+- name: are-they-weights
+  title: Are these weights?
+  show: 2
+  note: '*Three questions.* Is the sum $1$ everywhere? Does each function end before the border of its set? Are only finitely
+    many at work near each point?'
+  items:
+  - id: top.functions.partition/check-weights
+    marks:
+      purpose: check-partition
+      capability: recognise
+      about:
+      - top.functions.partition
+      needs: []
+      world: real line
+      load: 1
+      belief: It is enough that the functions are zero outside their sets.
+    form: choice
+    many: true
+    question: The line is covered by $U$, all $x < 2$, and $V$, all $x > 0$. Let $\sigma = 1 - \rho$. For which $\rho$ are
+      $\rho, \sigma$ a partition of unity for $U$ and $V$?
+    options:
+    - $\rho = 1$ for $x \le 0$, $0$ for $x \ge 2$, and $1 - \frac x2$ between
+    - $\rho = 1$ for $x \le \frac12$, $0$ for $x \ge 1$, and $2 - 2x$ between
+    - $\rho = 1$ for $x \le 1$ and $0$ for $x > 1$
+    - $\rho = \frac1{1 + e^x}$
+    notes:
+    - Where does it end, and where is the border?
+    - ''
+    - Is it continuous?
+    - Where is it $0$?
+    answer:
+    - 1
+    explanation: In the first case the set where $\rho \ne 0$ is $x < 2$, and its closure contains $2$. In the second the
+      closures are $x \le 1$ and $x \ge \frac12$. In the last $\rho$ is nowhere $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.partition/shares-at-a-point
+    marks:
+      purpose: make-partition
+      capability: apply
+      about:
+      - top.functions.partition
+      needs: []
+      world: one point
+      load: 1
+      belief: The weights are proportional to the depths.
+    form: numbers
+    question: At a point $x$ the depths in four open sets are $a = 1, \frac34, \frac12, \frac14$. The weights are made from
+      $\max(0, a_i - \frac12 \max a)$. Compute them.
+    rows:
+    - the first weight
+    - the second weight
+    - the third weight
+    - the fourth weight
+    answer:
+    - 2/3
+    - 1/3
+    - '0'
+    - '0'
+    explanation: Half of the greatest is $\frac12$. What is left is $\frac12, \frac14, 0, 0$, with the sum $\frac34$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.partition/infinitely-many-hats
+    marks:
+      purpose: check-partition
+      capability: apply
+      about:
+      - top.functions.partition
+      needs: []
+      world: half line
+      load: 2
+      belief: Infinitely many functions cannot be a partition of unity.
+    form: yesno
+    question: On the space of all $x > 0$ take the hats with peaks at $1, \frac12, \frac13, \dots$, each going down in straight
+      lines to $0$ at the neighbouring peaks, and let the first one stay $1$ for $x \ge 1$. Is every point near only finitely
+      many hats?
+    answer: true
+    explanation: Around $x > 0$ there is an interval that ends before $\frac x2$, only finitely many peaks are greater than
+      $\frac x2$, and at most one more hat, with its peak at or below $\frac x2$, reaches into the interval. If $0$ belonged
+      to the space, the answer would be no.
+    lean:
+      status: open
+      scope: To be written.
+- name: what-to-average
+  title: What can be averaged?
+  show: 2
+  note: '*Take two allowed values at one point, and all values between them.* If these are always allowed too, local solutions
+    give one on the whole space. If not, look closer.'
+  items:
+  - id: top.functions.partition/averaging-tasks
+    marks:
+      purpose: average-solutions
+      capability: recognise
+      about:
+      - top.functions.partition
+      - top.functions.convex-choice
+      needs: []
+      world: tasks
+      load: 2
+      belief: If a task is solvable near each point, it is solvable.
+    form: choice
+    many: true
+    question: On a space with a distance there is near each point a continuous solution of the task. For which tasks is there
+      always one on the whole space?
+    options:
+    - a continuous function that is $1$ on the closed set $A$ and $0$ on the closed set $B$
+    - a continuous function with $f(x)^2 = 1$ and $f(p) \ne f(q)$ for two given points $p$ and $q$
+    - a continuous function with $f(x) > n$ at all points at a distance greater than $n$ from $p$, for each $n$
+    - a continuous map to the circle that is given on a closed set
+    notes:
+    - ''
+    - What about a connected space?
+    - ''
+    - Think of the disc and its border.
+    answer:
+    - 0
+    - 2
+    explanation: In the first and third task the allowed values at each point form convex sets. The second has no solution
+      on a connected space, though near each point there is one. In the fourth the allowed values are points of a circle,
+      and the identity of the border circle does not extend to the disc.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.partition/sum-of-terms
+    marks:
+      purpose: average-solutions
+      capability: reconstruct
+      about:
+      - top.functions.partition
+      needs: []
+      world: functions
+      load: 1
+      belief: Averages inherit every property.
+    form: fault
+    question: Let $\rho_i$ be a partition of unity for the $U_i$, with a continuous real $s_i$ on each $U_i$. Which is the
+      first line that does not follow?
+    lines:
+    - Let $t_i = \rho_i s_i$ on $U_i$ and $t_i = 0$ outside. Then $t_i$ is continuous on $X$.
+    - Near each point only finitely many $t_i$ are not $0$. So $s = \sum t_i$ is continuous.
+    - At each $x$ the value $s(x)$ lies between the least and the greatest of those $s_i(x)$ with $\rho_i(x) > 0$.
+    - So if each $s_i$ is one to one on $U_i$, then $s$ is one to one.
+    answer: 3
+    explanation: An average of functions that are one to one need not be so. For $s_1(x) = x$ and $s_2(x) = -x$ with equal
+      weights the average is $0$. One needs a property that only says that the value at each point lies in a given convex set.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.partition/integral-of-parts
+    marks:
+      purpose: cut-up
+      capability: apply
+      about:
+      - top.functions.partition
+      needs: []
+      world: interval
+      load: 1
+      belief: The integral depends on the weights.
+    form: yesno
+    question: $\rho_1, \dots, \rho_n$ are weights with the sum $1$ on the interval from $0$ to $1$, and $f$ is continuous.
+      Is $\int f = \int \rho_1 f + \dots + \int \rho_n f$?
+    answer: true
+    explanation: At each point $f = \rho_1 f + \dots + \rho_n f$, and the integral of a finite sum is the sum of the integrals.
+      So the right side does not depend on the weights.
+    lean:
+      status: open
+      scope: To be written.

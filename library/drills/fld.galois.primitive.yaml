@@ -1,0 +1,163 @@
+owner: fld.galois.primitive
+piles:
+- name: choose
+  title: A good choice
+  show: 2
+  place: after the pause on the table
+  note: '*Count the images of the candidate.* It is good exactly if there are as many as the degree of the extension.'
+  items:
+  - id: fld.galois.primitive/good-ones
+    marks:
+      purpose: test-primitive
+      capability: apply
+      about:
+      - fld.galois.primitive
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Any element outside the smaller given fields generates.
+    form: choice
+    many: true
+    question: Which of these numbers generate $\mathbb{Q}(\sqrt[4]3)$?
+    options:
+    - $\sqrt[4]3+\sqrt3$
+    - $1+\sqrt3$
+    - $\sqrt[4]{27}$
+    - $(1+\sqrt[4]3)^2-2\sqrt[4]3$
+    notes:
+    - ''
+    - ''
+    - $\sqrt[4]{27}=(\sqrt[4]3)^3$.
+    - Multiply it out.
+    answer:
+    - 0
+    - 2
+    explanation: Let $a=\sqrt[4]3$, with the images $i^ka$. For $a+a^2$ the images are $a+a^2$, $-a+a^2$, $ia-a^2$ and $-ia-a^2$. The first two are real
+      and different. The last two are not real, and they are different too. For $a^3$ they are $i^{3k}a^3$. The second and the fourth number lie in $\mathbb{Q}(\sqrt3)$.
+    lean:
+      status: open
+  - id: fld.galois.primitive/bad-c
+    marks:
+      purpose: find-bad-coefficient
+      capability: apply
+      about:
+      - fld.galois.primitive
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: Only the coefficient zero is bad.
+    form: numbers
+    question: Let $\alpha=\sqrt2+\sqrt3$ and $\beta=\sqrt3$. There is exactly one rational number $c$ for which $\alpha+c\beta$ does not generate $\mathbb{Q}(\sqrt2,\sqrt3)$.
+      Which one?
+    rows:
+    - $c$
+    answer:
+    - -1
+    explanation: $\alpha+c\beta=\sqrt2+(1+c)\sqrt3$. This generates the field exactly if $1+c\neq0$. It is tempting to answer $c=0$, because then $\beta$
+      disappears. But $\alpha$ alone already generates the field. The bad number is the one that removes $\sqrt3$.
+    lean:
+      status: open
+  - id: fld.galois.primitive/finite-sum
+    marks:
+      purpose: finite-field-generator
+      capability: apply
+      about:
+      - fld.galois.primitive
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Over a finite field the theorem fails.
+    form: choice
+    question: The field $\mathbb{F}_{64}$ contains $\mathbb{F}_4$ and $\mathbb{F}_8$. Let $\alpha$ generate $\mathbb{F}_4$ and $\beta$ generate $\mathbb{F}_8$
+      over $\mathbb{F}_2$. What is true of $\alpha+\beta$?
+    options:
+    - It generates $\mathbb{F}_{64}$.
+    - It lies in $\mathbb{F}_4$ or $\mathbb{F}_8$.
+    - It depends on $\alpha$ and $\beta$.
+    notes:
+    - ''
+    - Then both would lie in the same small field.
+    - Count the images.
+    answer: 0
+    explanation: 'Its images are $\alpha^{2^k}+\beta^{2^k}$. If two agree, a difference of images of $\alpha$ equals one of images of $\beta$. It lies in
+      $\mathbb{F}_4\cap\mathbb{F}_8=\mathbb{F}_2$. It cannot be $1$ for both: for $\alpha$ it can, but $\beta''=\beta+1$ is impossible, since $\beta$ has
+      degree $3$ and the step $x\mapsto x+1$ has order $2$. So both differences are $0$, and there are $2\cdot3=6$ images.'
+    lean:
+      status: open
+- name: use
+  title: Use it
+  show: 2
+  place: after the pause on powers
+  note: '*One generator turns a question about a field into a question about one polynomial.* Whether the extension is separable has to be asked first.'
+  items:
+  - id: fld.galois.primitive/count-embeddings
+    marks:
+      purpose: embeddings-by-one-root
+      capability: apply
+      about:
+      - fld.galois.primitive
+      needs: []
+      world: number fields
+      load: 1
+      belief: The number of embeddings depends on the generator.
+    form: numbers
+    question: A number field $L$ has the degree $6$. The polynomial of one generator has exactly two real roots. How many embeddings of $L$ into $\mathbb{C}$
+      are there, and how many of them have only real values?
+    rows:
+    - all
+    - real
+    answer:
+    - 6
+    - 2
+    explanation: The embeddings of $\mathbb{Q}(\gamma)$ correspond to the roots of the minimal polynomial. The values are real exactly if $\gamma$ is sent
+      to a real root. So the number of real roots is the same for every generator.
+    lean:
+      status: open
+  - id: fld.galois.primitive/wrong-argument
+    marks:
+      purpose: needs-finite
+      capability: explain
+      about:
+      - fld.galois.primitive
+      needs: []
+      world: algebraic numbers
+      load: 2
+      belief: An infinite algebraic extension also has a primitive element.
+    form: fault
+    question: Let $L$ be the field of all algebraic numbers. Which line contains the mistake?
+    lines:
+    - Each element of $L$ is separable over $\mathbb{Q}$.
+    - For any finitely many elements of $L$ there is one $\gamma$ that generates the same field.
+    - So $L=\mathbb{Q}(\gamma)$ for some $\gamma\in L$.
+    answer: 2
+    explanation: Then $L$ would have a finite degree. But $\sqrt[n]2\in L$ has degree $n$ for every $n$. The $\gamma$ in the second line depends on the
+      finitely many elements.
+    lean:
+      status: open
+  - id: fld.galois.primitive/factor-to-field
+    marks:
+      purpose: field-from-coefficients
+      capability: apply
+      about:
+      - fld.layers.finitely-many
+      needs: []
+      world: factorisations
+      load: 3
+      belief: A factor of the minimal polynomial over a field between has the old degree.
+    form: choice
+    question: The element $\gamma=\sqrt2+\sqrt3$ has a minimal polynomial over $M$, where $\mathbb{Q}\subseteq M\subseteq\mathbb{Q}(\gamma)$. It is $X^2-5-2\sqrt6$.
+      What is $M$?
+    options:
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(\sqrt3)$
+    - $\mathbb{Q}(\sqrt6)$
+    - $\mathbb{Q}(\gamma)$
+    notes:
+    - There it is $X^2-2\sqrt2X-1$.
+    - There it is $X^2-2\sqrt3X+1$.
+    - ''
+    - There it has degree $1$.
+    answer: 2
+    explanation: '$M$ is generated by the coefficients: $\mathbb{Q}(5+2\sqrt6)=\mathbb{Q}(\sqrt6)$.'
+    lean:
+      status: open

@@ -1,0 +1,20 @@
+id: ring.over.false-cover
+kind: refuted-claim
+cluster: ring-over
+status: draft
+title: Is a ring integral if no point is missed?
+gist: One might think that a larger ring is integral as soon as each point of the small ring has a point above it.
+body: Let $K$ be an algebraically closed field, $A=K[x]$, and let $B\supseteq A$ be a commutative ring that is generated
+  over $K$ by finitely many elements. If above every maximal ideal of $A$ there is exactly one maximal ideal of
+  $B$, then $B$ is integral over $A$.
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.over.point-above
+  capability: read
+  reason: Know the statement in the other direction.
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: Know that maximal ideals are points.

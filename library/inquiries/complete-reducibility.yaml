@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: rules-without-names
+  title: A rule that knows no names
+  question: |-
+    Take a net of places in which many look alike: the corners of a cube, the fields of a small round board, the atoms of a molecule. A linear rule gives each place a new number from all old ones, and it respects the symmetries of the net.
+
+    1. Describe the group, and find the number of free numbers of the rule in two ways: by orbits on pairs, and by pieces.
+    2. Find the pieces. For each one give a basis or a clear description of its lists.
+    3. Choose a rule of your own, for example the average over the neighbours, and calculate by which number it multiplies each piece. Check with the trace of the matrix.
+    4. Take away one symmetry by changing the net a little. Which pieces fall apart, and which numbers of your rule separate?
+  good:
+    - "The two ways of counting are done independently, and they agree."
+    - "For each piece there is a reason why it cannot be split further."
+    - "The numbers in 3. are tested by a second calculation, with the trace or by a computer."
+    - "In 4. the prediction from the smaller group is made before the new numbers are calculated."
+  note: "For the cube, look at the lists that depend only on the distance from one corner. A list is even or odd under the point reflection, and this already cuts the space into two halves of the same dimension."
+  why: The three towns had two pieces, and one could guess them. Here you have to find the pieces yourself.
+- id: how-crooked-may-it-be
+  title: How crooked may a choice be?
+  question: |-
+    The average of a crooked projection is a projection that the group keeps. So far nobody has asked how far one has to go.
+
+    1. Work in a real space with a scalar product that a finite group keeps. Let $\pi_0$ be any projection onto a kept subspace, and $\pi$ its average. Compare the sizes of $\pi_0$ and $\pi$. Choose yourself how to measure the size of a map.
+    2. Is the average nearer to the projection at right angles than $\pi_0$ was? Test this with numbers, and then prove it or refute it.
+    3. When is the average the projection at right angles itself, whatever one begins with?
+    4. For a large group one cannot add all terms. Take $k$ elements by chance and average over them. How large must $k$ be, so that the result almost commutes with the group?
+  good:
+    - "The measure of the size does not change if one moves a map by the group, and this is shown."
+    - "In 2. there is a proof for all groups, or an example with numbers."
+    - "The answer to 3. speaks about the pieces of the subspace and of its complement."
+    - "In 4. an experiment and an estimate are kept apart, and it is said what almost means."
+  note: "For 1. the greatest length of $\\pi_0v$ for vectors $v$ of the length one is a good measure. For 3. think of the maps from the complement to the subspace that commute with the group."
+  why: A proof by averaging gives existence. Here you turn it into a method and ask what it costs.
+- id: average-where-you-may-not
+  title: Averaging where one may not
+  question: |-
+    The whole numbers have a mean, but nobody can write it down. In practice one takes the average over a long stretch and is content.
+
+    1. Find three sequences $f(n)$, where $n$ runs through *all* whole numbers, also the negative ones, with values between $0$ and $1$: one whose long averages settle down quickly, one for which they do so very slowly, and one for which they never do. Prove what you say.
+    2. Call a sequence calm, if the averages over *all* stretches of the length $N$, wherever they begin, also at negative numbers, come near to one number as $N$ grows. Which of your sequences are calm? Is there one whose averages from $0$ on settle down, but which is not calm?
+    3. Show that every mean on the whole numbers gives a calm sequence the same value.
+    4. Take the plane with pairs of whole numbers in place of the line. Which shapes may take the place of the long stretches, and which may not?
+  good:
+    - "Each statement in 1. has a proof, and the slow example has an estimate from below."
+    - "In 2. the example is given by a rule, and not only by a drawing."
+    - "The proof in 3. uses only the three properties of a mean and that it is positive."
+    - "In 4. the reason is the size of the border compared with the size of the shape."
+  note: "In 2. put longer and longer blocks of ones very far from each other. In 3. the mean of a sequence is also the mean of its moved copies, and so of their average."
+  why: You have seen that a choice cannot be avoided for some sequences. Here you find out for which ones it plays no part.

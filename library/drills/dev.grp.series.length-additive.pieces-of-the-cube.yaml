@@ -1,0 +1,157 @@
+owner: dev.grp.series.length-additive.pieces-of-the-cube
+piles:
+- name: cut-by-n
+  title: Divide the pieces
+  show: 2
+  place: after the theorem on two parts
+  note: '*Add.* The pieces of $N$ and those of $G/N$ are all.'
+  items:
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/quotient-pieces
+    marks:
+      purpose: subtract-pieces
+      capability: apply
+      about:
+      - grp.series.length-additive
+      needs: []
+      world: order 72
+      load: 2
+      belief: The number of pieces of the quotient is the quotient of the numbers of pieces.
+    form: numbers
+    question: A group $G$ has eight composition factors, and a normal subgroup $N$ has three of them.
+    rows:
+    - How many has $G/N$?
+    - How many has $G \times G$?
+    answer:
+    - 5
+    - 16
+    explanation: The numbers of pieces add up, $8 = 3 + 5$. In $G \times G$ the first factor is a normal subgroup isomorphic to $G$ and the quotient is again $G$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/image-of-g
+    marks:
+      purpose: homomorphic-image
+      capability: apply
+      about:
+      - grp.series.length-additive
+      needs: []
+      world: S7
+      load: 3
+      belief: The image of a homomorphism can contain new pieces.
+    form: yesno
+    question: A homomorphism from $S_7$ to a group with $5040$ elements is given, and it is not injective. Can its image have more than two elements?
+    answer: false
+    explanation: The pieces of $S_7$ are $C_2$ and $A_7$. The kernel is a normal subgroup other than $\lbrace e \rbrace$, so it is $A_7$ or $S_7$.
+    lean:
+      status: open
+      scope: To be written.
+- name: familiar
+  title: Name the pieces
+  show: 2
+  place: after the bench with the pieces
+  note: '*Find a normal subgroup you know.* For a commutative group count the prime factors.'
+  items:
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/dihedral-pieces
+    marks:
+      purpose: pieces-of-dihedral
+      capability: apply
+      about:
+      - grp.series.abelian-composition-series
+      needs: []
+      world: D30
+      load: 2
+      belief: A group that is not commutative has a piece that is not commutative.
+    form: numbers
+    question: The group $D_{30}$ of the regular polygon with $30$ corners has $60$ elements. How many composition factors has it
+    rows:
+    - in all?
+    - with two elements?
+    - with more than five elements?
+    answer:
+    - 4
+    - 2
+    - 0
+    explanation: 'The turns form a cyclic normal subgroup with $30 = 2 \cdot 3 \cdot 5$ elements, and the quotient has two elements. So the pieces have $2, 2, 3, 5$ elements. The cyclic group with $60$ elements has the same list. The list does not tell the two groups apart.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/same-order-pieces
+    marks:
+      purpose: pieces-vs-order
+      capability: select
+      about:
+      - grp.series.composition-factors-of-symmetric-groups
+      needs: []
+      world: order 120
+      load: 2
+      belief: Groups with the same number of elements have the same number of pieces.
+    form: choice
+    question: Which of these groups with $120$ elements has the fewest composition factors?
+    options:
+    - the cyclic group
+    - $S_5$
+    - $D_{60}$
+    - $S_4 \times C_5$
+    answer: 1
+    notes:
+    - 'It has five: $2, 2, 2, 3, 5$.'
+    - ''
+    - It has five.
+    - It has five.
+    explanation: '$S_5$ has the two factors $C_2$ and $A_5$. In the other three all factors have a prime number of elements, and $120 = 2^3 \cdot 3 \cdot 5$ makes five of them. So few factors do not mean few elements. A single simple piece can be large.'
+    lean:
+      status: open
+      scope: To be written.
+- name: numbers
+  title: Routes and factors
+  show: 2
+  place: after the pause on numbers
+  note: '*A factorisation is a route.* The steps of the route are the factors.'
+  items:
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/what-was-used
+    marks:
+      purpose: not-circular
+      capability: explain
+      about:
+      - grp.series.arithmetic-from-jordan-holder
+      needs: []
+      world: cyclic groups
+      load: 3
+      belief: The proof uses that a divisor of $n$ is a product of some of its prime factors.
+    form: choice
+    question: What does the proof use about the cyclic group with $n$ elements?
+    options:
+    - For each divisor $d$ of $n$ there is exactly one subgroup with $d$ elements.
+    - Every subgroup has a number of elements that is a product of some of the primes $q_j$.
+    - The group is a product of groups of prime power order.
+    answer: 0
+    notes:
+    - ''
+    - This would use what is to be proved. It is not needed.
+    - This is not used.
+    explanation: One needs only the subgroups that belong to the numbers $n, n/q_1, n/(q_1q_2), \dots$, and that each lies in the one before.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.length-additive.pieces-of-the-cube/routes-of-pieces
+    marks:
+      purpose: count-with-multiplicity
+      capability: apply
+      about:
+      - grp.series.arithmetic-from-jordan-holder
+      needs: []
+      world: C360
+      load: 1
+      belief: Each prime is counted only once.
+    form: numbers
+    question: How many composition factors has the cyclic group with $360$ elements
+    rows:
+    - in all?
+    - with two elements?
+    answer:
+    - 6
+    - 3
+    explanation: '$360 = 2^3 \cdot 3^2 \cdot 5$, and every piece of a finite cyclic group has a prime number of elements. So there are $3 + 2 + 1$ pieces. The group $A_6$ has $360$ elements, too, and only one piece.'
+    lean:
+      status: open
+      scope: To be written.

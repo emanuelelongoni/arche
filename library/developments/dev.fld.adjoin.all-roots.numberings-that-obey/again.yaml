@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A calculation that ought to be right
+  ask: One root of a polynomial of degree $n$ costs $n$, the next one $n-1$, and so on. Where does this go wrong, if one adjoins roots to a field?
+  say: 'A root costs the degree of its *irreducible* polynomial. Even if $f$ is irreducible, what is left after division by $X-x_1$ may fall apart over the field of $x_1$. So $n!$ is only an upper bound.'
+- part: Roots, and nothing else
+  ask: In which ring is the calculation $n(n-1)\cdots1$ right for every monic polynomial, and why?
+  say: 'In the ring with the letters $x_1,\dots,x_n$ and only those equations that say $f=(X-x_1)\cdots(X-x_n)$. A root of any monic polynomial of degree $k$ can be adjoined to any commutative ring, and $1,x,\dots,x^{k-1}$ is a basis. Nothing need be irreducible.'
+- part: Back to a field
+  ask: How does one get a splitting field of a polynomial over a field from the ring of all its roots, and why are any two isomorphic?
+  say: 'Divide by a maximal ideal, that is, accept as many further equations as possible. Two such fields lie together in a third one. There the polynomial has only one list of roots, up to the order, so both generate the same subfield.'
+- part: Islands of numberings
+  ask: A polynomial has $n$ different roots. Which numberings lie on one island, and what has this to do with the degree of the splitting field?
+  say: 'Those in which the roots satisfy the same equations over the small field. Two of them differ by exactly one automorphism of the splitting field $L$, so an island has as many members as $L$ has automorphisms, and this is the degree of $L$. There are $\frac{n!}{[L:K]}$ islands.'

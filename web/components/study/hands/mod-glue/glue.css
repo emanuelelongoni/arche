@@ -1,0 +1,106 @@
+.mg {
+  display: block;
+  width: 100%;
+  margin: 10px auto;
+  overflow: visible;
+}
+.mg .g {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+}
+.mg .l {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.mg .o {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+.mg .n {
+  fill: var(--ink-5);
+}
+.mg .a {
+  fill: var(--canopy);
+}
+.mg .b {
+  fill: var(--other);
+}
+.mg .r {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.mg .w {
+  fill: var(--moss-soft);
+}
+.mg text {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.mg text.k {
+  fill: var(--other);
+}
+.mg-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+.mg-eq {
+  font-size: 1.2em;
+}
+.mg-clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 170px));
+  gap: 16px;
+  margin-bottom: 14px;
+  justify-content: center;
+  text-align: center;
+}
+.mg-mats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: center;
+  margin: 12px 0;
+}
+.mg-mats > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mg-mat {
+  display: grid;
+  grid-template-columns: repeat(2, 2.5em);
+  gap: 4px 0;
+  padding: 3px 5px;
+  text-align: center;
+  border: solid var(--ink-5);
+  border-width: 0 1.5px;
+  border-radius: 9px;
+}
+.mg-layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  max-width: 300px;
+  margin: 12px 0;
+}
+.mg-layers > span {
+  padding: 7px 10px;
+  text-align: center;
+  background: var(--moss-soft);
+  border-radius: 7px;
+}
+.mg-layers > i {
+  height: 14px;
+  margin: 0 auto;
+  border-left: 5px solid var(--canopy);
+}
+.mg-layers > i[data-loose] {
+  border-left: 2px dotted var(--ink-5);
+}

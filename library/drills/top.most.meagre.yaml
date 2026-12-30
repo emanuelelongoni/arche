@@ -1,0 +1,161 @@
+owner: top.most.meagre
+piles:
+- name: sort
+  title: Close it, then look for a ball
+  show: 1
+  place: after the table of sets in the line
+  note: '*Two questions.* Does the closure contain a ball? If it does, can the set still be cut into countably many parts for which it does not?'
+  items:
+  - id: top.most.meagre/closure-of-each
+    marks:
+      purpose: nowhere-dense-or-not
+      capability: recognise
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 1
+      belief: A set without intervals is nowhere dense.
+    form: choice
+    question: Which of these sets of real numbers are nowhere dense?
+    many: true
+    options:
+    - $1, \frac12, \frac13, \frac14, \dots$
+    - the fractions between $0$ and $1$
+    - the whole numbers
+    - the numbers that are not whole
+    notes:
+    - ''
+    - What is its closure?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'The closure of the first is the same set and the number $0$. The third is closed, and between two whole numbers there is room. The second
+      is not nowhere dense: its closure is the interval from $0$ to $1$. Neither is the last, which contains intervals.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.meagre/meagre-in-itself
+    marks:
+      purpose: which-space
+      capability: explain
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 2
+      belief: Meagre is a property of the set alone.
+    form: yesno
+    question: The set of whole numbers is meagre in the line. Is it also meagre as a space of its own, with the usual distance?
+    answer: false
+    explanation: In the space of whole numbers the ball of radius $\frac12$ around $5$ contains only $5$. So each point is an open set, and only the empty
+      set is nowhere dense. The word *meagre* always speaks of a set in a space, and it can change with the space.
+    lean:
+      status: open
+      scope: To be written.
+- name: reasons
+  title: Give each reason a number
+  show: 1
+  place: after the move with the reasons
+  note: '*Why does a point fail?* Sort the points that fail, one part for each reason. The reasons must fit on a list, and each part must be nowhere dense.'
+  items:
+  - id: top.most.meagre/which-lists
+    marks:
+      purpose: sorting-by-reasons
+      capability: recognise
+      about:
+      - top.most.meagre
+      needs: []
+      world: plane
+      load: 1
+      belief: Any sorting into thin parts will do.
+    form: choice
+    question: You want to show that most points of the plane have a property. Into which families of parts may you cut the points that fail, if each part
+      is nowhere dense?
+    many: true
+    options:
+    - one part for each rational number
+    - one part for each pair of whole numbers
+    - one part for each real number
+    - one part for each finite word of zeros and ones
+    notes:
+    - ''
+    - ''
+    - Do they fit on a list?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Rational numbers, pairs of them and finite words can be put on a list. The real numbers cannot. And it would prove too much: with a part
+      for each real number $x$, say the vertical line at $x$, one would get the whole plane.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.meagre/no-rational-distance
+    marks:
+      purpose: sorting-by-reasons
+      capability: explain
+      about:
+      - top.most.meagre
+      needs: []
+      world: plane
+      load: 2
+      belief: Two conditions at once are too much to ask.
+    form: yesno
+    question: Is it true for most points of the plane that their distance from the point $(0, 0)$ is irrational, and also their distance from $(1, 0)$?
+    answer: true
+    explanation: If a point fails, it lies on a circle with a rational radius around one of the two points, or it is one of the two points. These are countably
+      many circles and two points, all closed and without a disc.
+    lean:
+      status: open
+      scope: To be written.
+- name: words
+  title: Change one word
+  show: 1
+  place: after the table of changed words
+  note: '*Try the rational numbers.* They are thin in one sense and everywhere in another, and most mistakes about these words show there.'
+  items:
+  - id: top.most.meagre/complement-dense
+    marks:
+      purpose: words-of-the-definition
+      capability: explain
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 1
+      belief: A dense complement leaves room.
+    form: yesno
+    question: A set $A$ in the line has a dense complement. Must $A$ be nowhere dense?
+    answer: false
+    explanation: The rational numbers have a dense complement, and their closure is the whole line. It is true if $A$ is closed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.meagre/open-dense-complement
+    marks:
+      purpose: words-of-the-definition
+      capability: explain
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 2
+      belief: What works at each step works at the end.
+    form: fault
+    question: Someone “proves” that a union of countably many nowhere dense sets $A_1, A_2, \dots$ in the line is nowhere dense. Which is the first line
+      that is wrong?
+    lines:
+    - Let $B$ be a ball. It contains a smaller ball $B_1$ without points of $A_1$.
+    - In the same way $B_1$ contains a ball $B_2$ without points of $A_2$, and so on.
+    - So there is a ball that lies in all of $B_1, B_2, \dots$
+    - It contains no point of the union.
+    answer: 2
+    explanation: The balls get smaller and smaller, and their common part is perhaps a single point. After finitely many steps there is a ball, and after
+      infinitely many there need not be one. The rational numbers are an example.
+    lean:
+      status: open
+      scope: To be written.

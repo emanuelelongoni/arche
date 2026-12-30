@@ -1,0 +1,151 @@
+owner: dev.grp.solvable.complements.locked-up
+piles:
+- name: meet
+  title: Intersect and conclude
+  show: 2
+  place: before "Sylow subgroups that get along"
+  note: '*Indices without a common factor multiply.* The order is what is left.'
+  items:
+  - id: dev.grp.solvable.complements.locked-up/order-of-meet
+    marks:
+      purpose: order-of-an-intersection
+      capability: apply
+      about:
+      - grp.solvable.hall-subgroups-from-p-complements
+      needs: []
+      world: a group with 360 elements
+      load: 2
+      belief: The orders multiply, not the indices.
+    form: numbers
+    question: $G$ has $360 = 8 \cdot 9 \cdot 5$ elements and complements $H_2$, $H_3$, $H_5$. How many elements have the intersections?
+    rows:
+    - $H_2 \cap H_3$
+    - $H_2 \cap H_5$
+    - $H_3 \cap H_5$
+    - $H_2 \cap H_3 \cap H_5$
+    answer:
+    - 5
+    - 9
+    - 8
+    - 1
+    explanation: $H_2 \cap H_3$ has the index $8 \cdot 9$, so $5$ elements. In the same way $H_2 \cap H_5$ has $9$ and $H_3
+      \cap H_5$ has $8$. All three meet only in $e$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.complements.locked-up/which-prove
+    marks:
+      purpose: what-proves-that-it-is-solvable
+      capability: state
+      about:
+      - grp.solvable.hall-converse
+      needs: []
+      world: finite groups with three primes
+      load: 2
+      belief: One or two complements are good evidence.
+    form: choice
+    many: true
+    question: $|G| = 2^a \cdot 3^b \cdot 5^c$ with $a, b, c \ge 1$. From which facts does it follow that $G$ is solvable?
+    options:
+    - There are subgroups of the indices $2^a$, $3^b$ and $5^c$.
+    - There is a subgroup of index $5^c$.
+    - For each set of primes there is a Hall subgroup.
+    - There are subgroups with $2^a$, $3^b$ and $5^c$ elements.
+    notes:
+    - ''
+    - Think of $A_5$.
+    - ''
+    - By Sylow these exist in every group.
+    answer:
+    - 0
+    - 2
+    explanation: All three complements are needed. $A_5$ has one of index $5$. If $G$ has subgroups for all sets of primes,
+      it has the three complements.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.complements.locked-up/must-be-everything
+    marks:
+      purpose: product-of-two-complements
+      capability: apply
+      about:
+      - grp.solvable.hall-subgroups-from-p-complements
+      needs: []
+      world: any finite group
+      load: 2
+      belief: Two subgroups with coprime indices meet only in e.
+    form: choice
+    question: The indices of $A$ and $B$ in the finite group $G$ have no common factor. What is always true?
+    options:
+    - $G = AB$
+    - $A \cap B = \{e\}$
+    - $A$ or $B$ is normal.
+    notes:
+    - ''
+    - Count for the indices $7$ and $8$ in $168$.
+    - In the simple group with $168$ elements neither is.
+    answer: 0
+    explanation: $|AB| = |A| \cdot |B| / |A \cap B| = |G|$. In the group with $168$ elements $A \cap B$ has three elements.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.complements.locked-up/complement-size
+    marks:
+      purpose: size-of-a-p-complement
+      capability: state
+      about:
+      - grp.solvable.hall-converse
+      needs: []
+      world: orders
+      load: 1
+      belief: A $p$-complement has a power of $p$ as number of elements.
+    form: numbers
+    question: How many elements has a $p$-complement in a group with so many elements?
+    rows:
+    - $72$ elements, $p = 2$
+    - $72$ elements, $p = 3$
+    - $100$ elements, $p = 5$
+    - $100$ elements, $p = 3$
+    answer:
+    - 9
+    - 8
+    - 4
+    - 100
+    explanation: One divides by the full power of $p$. If $p$ does not divide the order, nothing is taken away, and the group
+      itself is the complement.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.complements.locked-up/common-factor
+    marks:
+      purpose: index-of-an-intersection
+      capability: apply
+      about:
+      - grp.solvable.hall-subgroups-from-p-complements
+      needs: []
+      world: finite groups
+      load: 3
+      belief: The index of the intersection is always the product.
+    form: choice
+    many: true
+    question: $A$ has the index $4$ and $B$ the index $6$ in a finite group. Which numbers can be the index of $A \cap B$?
+    options:
+    - $6$
+    - $12$
+    - $18$
+    - $24$
+    notes:
+    - It must be a multiple of $4$.
+    - ''
+    - It must be a multiple of $4$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'It is a multiple of $4$ and of $6$, so of $12$, and at most $4 \cdot 6 = 24$. Both cases occur. In the cyclic
+      group with $12$ elements the two subgroups have $3$ and $2$ elements and meet in $e$, so the index is $12$. In $C_4
+      \times C_6$ take the two factors: they have the indices $6$ and $4$ and meet in $e$, so it is $24$. Only without a common
+      factor is the product certain.'
+    lean:
+      scope: To be written.
+      status: open

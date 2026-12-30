@@ -1,0 +1,26 @@
+id: lin.wedge.shortest
+kind: statement
+cluster: lin-wedge
+status: draft
+title: Every sum of products of two vectors has a shortest form
+gist: However many products of two vectors are added, half the dimension is enough, and all vectors can be taken
+  independent.
+body: 'Let $V$ be a vector space of dimension $n$ over a field and $\omega\in\Lambda^2V$.
+
+
+  (a) There are $r\ge0$ and independent vectors $v_1,\ldots,v_{2r}\in V$ with
+
+  $$\omega=v_1\wedge v_2+v_3\wedge v_4+\cdots+v_{2r-1}\wedge v_{2r}.$$
+
+
+  (b) In a basis $e_1,\ldots,e_n$ write $\omega=\sum_{i<j}p_{ij}\,e_i\wedge e_j$, and put $p_{ji}=-p_{ij}$ and $p_{ii}=0$.
+  For every form as in (a) the vectors $\sum_jp_{ij}e_j$ with $i=1,\ldots,n$ span the same subspace as $v_1,\ldots,v_{2r}$.
+  So this subspace and $r$ depend only on $\omega$, and the matrix $(p_{ij})$ has the rank $2r$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Know the basis of products.

@@ -1,0 +1,174 @@
+owner: dev.fld.draw.required.out-of-reach
+piles:
+- name: degree
+  title: Find the degree, then judge
+  show: 2
+  place: after the three old problems
+  note: '*First the equation, then the degree.* An equation of degree $3$ says nothing as long as it may have a rational root. And a degree that is a power
+    of $2$ gives no permission. It only withholds an objection.'
+  items:
+  - id: dev.fld.draw.required.out-of-reach/hidden-rational
+    marks:
+      purpose: degree-from-cubic
+      capability: apply
+      about:
+      - fld.draw.required
+      needs: []
+      world: real numbers
+      load: 2
+      belief: A root of a cubic equation cannot be drawn.
+    form: choice
+    question: The number $z=2.302\ldots$ satisfies $z^3-2z^2-2z+3=0$, and $z=\frac{1+\sqrt{13}}2$. Can it be drawn?
+    options:
+    - No, because it satisfies an equation of degree $3$.
+    - Yes.
+    - One cannot decide it with these data.
+    notes:
+    - Does the polynomial $X^3-2X^2-2X+3$ have a rational root?
+    - ''
+    - The formula for $z$ contains one square root.
+    answer: 1
+    explanation: $X^3-2X^2-2X+3=(X-1)(X^2-X-3)$. So $z$ has degree $2$. An equation is not yet the minimal polynomial.
+    lean:
+      status: open
+  - id: dev.fld.draw.required.out-of-reach/which-lengths
+    marks:
+      purpose: decide-by-degree
+      capability: apply
+      about:
+      - fld.draw.required
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Every root of a prime number is out of reach.
+    form: choice
+    many: true
+    question: Which of these numbers are certainly out of reach, because of their degree?
+    options:
+    - $\sqrt[3]5$
+    - $\sqrt[4]5$
+    - $\sqrt[6]5$
+    - $\sqrt[3]8$
+    - $\sqrt[5]3$
+    notes:
+    - ''
+    - Two square roots.
+    - ''
+    - $2^3=8$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The degrees are $3$, $4$, $6$, $1$ and $5$. The numbers $3$, $6$ and $5$ are no powers of $2$.
+    lean:
+      status: open
+  - id: dev.fld.draw.required.out-of-reach/converse
+    marks:
+      purpose: necessary-not-sufficient
+      capability: explain
+      about:
+      - fld.draw.required
+      needs: []
+      world: real numbers
+      load: 1
+      belief: A power of two as the degree means that the number can be drawn.
+    form: choice
+    question: A real number has degree $4$ over $\mathbb{Q}$. What does the theorem of this section say about it?
+    options:
+    - It can be drawn.
+    - It cannot be drawn.
+    - Nothing.
+    notes:
+    - The theorem begins with "if it can be drawn".
+    - $4$ is a power of $2$.
+    - ''
+    answer: 2
+    explanation: The theorem goes in one direction only. Whether such a number can be drawn has to be found out in another way.
+    lean:
+      status: open
+- name: angles
+  title: Angles and their thirds
+  show: 2
+  place: after the protractor
+  note: '*An angle and its third satisfy a cubic equation.* Sometimes the equation falls apart, and then the third can be drawn. The question is never whether
+    an angle is "nice".'
+  items:
+  - id: dev.fld.draw.required.out-of-reach/thirds
+    marks:
+      purpose: trisect-special
+      capability: apply
+      about:
+      - geo.constructions.false-trisect
+      needs: []
+      world: angles
+      load: 2
+      belief: No angle can be divided into three equal parts.
+    form: choice
+    many: true
+    question: Which of these angles, all of which can be drawn, can also be divided into three equal parts?
+    options:
+    - $90°$
+    - $120°$
+    - $27°$
+    - $36°$
+    - $180°$
+    notes:
+    - ''
+    - A third would be $40°$, and $3$ does not divide $40$.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: The thirds are $30°$, $40°$, $9°$, $12°$ and $60°$. The angles of whole degrees that can be drawn are the multiples of $3°$.
+    lean:
+      status: open
+  - id: dev.fld.draw.required.out-of-reach/good-drawing
+    marks:
+      purpose: approximation-is-no-proof
+      capability: explain
+      about:
+      - fld.draw.required
+      needs: []
+      world: angles
+      load: 1
+      belief: A very exact drawing is evidence against the theorem.
+    form: fault
+    question: Somebody writes to you about a drawing for $20°$. Suppose that everything they report about the drawing is true. Which sentence is a wrong
+      conclusion?
+    lines:
+    - My drawing uses only ruler and compass, and each stroke is allowed.
+    - 'I have calculated the angle: it differs from $20°$ by less than $10^{-9}$ degrees.'
+    - No pencil is so exact.
+    - So the theorem that $20°$ cannot be drawn is refuted.
+    answer: 3
+    explanation: The first three sentences may all be true. Halving angles often enough gives such drawings. The theorem speaks about the exact angle.
+    lean:
+      status: open
+  - id: dev.fld.draw.required.out-of-reach/seventh
+    marks:
+      purpose: coprime-trisection
+      capability: apply
+      about:
+      - geo.constructions.false-trisect
+      needs: []
+      world: angles
+      load: 3
+      belief: A third of an angle that cannot be drawn cannot be drawn from it either.
+    form: numbers
+    question: An angle $\alpha=\frac{360°}{11}$ is given on paper. Its third is $\frac\alpha3=x\cdot120°+y\cdot\alpha$ with whole numbers. Find the pair
+      with $0\le x\le2$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 2
+    - -7
+    explanation: 'Divide by $\frac{120°}{11}$: $1=11x+3y$. For $x=2$ one gets $y=-7$. The values $x=0$ and $x=1$ do not work, since $3$ divides neither
+      $1$ nor $-10$.'
+    lean:
+      status: open

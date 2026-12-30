@@ -1,0 +1,19 @@
+id: ring.zeros.multiplicative
+kind: statement
+cluster: ring-zeros
+status: draft
+title: Multiplicative polynomials are powers of the determinant
+gist: A polynomial in the entries of a matrix that respects products knows only the determinant.
+body: Let $K$ be an algebraically closed field, $n\ge1$, and let $f$ be a polynomial in the $n^2$ entries of a matrix
+  with $f(AB)=f(A)f(B)$ for all $A,B\in K^{n\times n}$. Then $f=0$, or $f=\det^k$ for an integer $k\ge0$.
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: geo.vanish.strong
+  capability: read
+  reason: Know which polynomials vanish on the zeros of an ideal.
+- atom: ring.zeros.det-irreducible
+  capability: read
+  reason: Know that the determinant has no factors.

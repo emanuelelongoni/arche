@@ -1,0 +1,54 @@
+id: lin.positive.primitive.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Clocks with $h$ hours
+gist: Every place has its hour, and an arrow leads from each hour to the next.
+body: |-
+  *The idea*
+
+  Start a clock with $h$ hours at one place. Each place is reached only at one fixed hour. This turns $A$ into a multiple of itself. In the other direction, an eigenvector for an eigenvalue on the circle has coordinates that turn by the same angle along each arrow.
+
+  *The argument*
+
+  *Step 1.* For every $\zeta$ with $\zeta^h=1$ the number $\rho\zeta$ is an eigenvalue of $A$. Fix a place $p$. Two paths from $p$ to $i$ of the lengths $k$ and $l$ can both be continued by one path of some length $m$ from $i$ to $p$. So $k+m$ and $l+m$ are divisible by $h$, and $k-l$ is divisible by $h$. So $c(i)$, the length of any path from $p$ to $i$, is well defined modulo $h$, and $c(i)=c(j)+1$ for each arrow from $j$ to $i$. Let $D$ be the diagonal matrix with the entries $\zeta^{c(i)}$. The entry of $DAD^{-1}$ in row $i$ and column $j$ is $\zeta^{c(i)-c(j)}a_{ij}=\zeta a_{ij}$. So $DAD^{-1}=\zeta A$, and this means $AD^{-1}=\zeta D^{-1}A$. So $A(D^{-1}v)=\zeta D^{-1}Av=\rho\zeta\,D^{-1}v$, and $D^{-1}v\ne0$.
+
+  *Step 2.* Every eigenvalue $\lambda$ with $|\lambda|=\rho$ has the form $\rho\zeta$ with $\zeta^h=1$. Let $Az=\lambda z$ with $z\ne0$. Then $\rho|z|\le A|z|$ in every coordinate. Multiplied by the positive row $u$ of [[lin.positive.frobenius]], both sides give $\rho u|z|$. So $\rho|z|=A|z|$, and $|z|$ is a multiple of $v$. So no $z_j$ is $0$. For each $i$ we now have $\bigl|\sum_ja_{ij}z_j\bigr|=\sum_ja_{ij}|z_j|$. So all $z_j$ with $a_{ij}>0$ have the same direction, that is, the same $\frac{z_j}{|z_j|}$, and it is the direction of $\lambda z_i$. With $\zeta=\frac\lambda\rho$ this says $\frac{z_j}{|z_j|}=\zeta\frac{z_i}{|z_i|}$ for each arrow from $j$ to $i$. Along a round trip of length $k$ we get $\zeta^k=1$. As $h$ is a sum of multiples of such lengths, with positive or negative factors, $\zeta^h=1$.
+
+  *Step 3.* If $h=1$, all entries of $A^k$ are positive from some $k$ on. Let $T_i$ be the set of the lengths of round trips from $i$ to $i$. It contains with two numbers also their sum. A common divisor $d$ of $T_i$ divides the length $k$ of each round trip from another place $j$: for paths of the lengths $a$ and $b$ from $i$ to $j$ and back, $a+b$ and $a+k+b$ are in $T_i$. So $d$ divides $h=1$. By step 2 of [[prob.chains.aperiodic.proof]] $T_i$ contains all large integers. Go from $j$ to $i$ on some path, and then take a round trip of any large length. So the entry of $A^k$ in row $i$ and column $j$ is positive for all large $k$. There are only finitely many pairs.
+
+  *Step 4.* Parts (a) and (b) hold. Part (a) is the first two steps. By (a) the third condition of (b) is $h=1$. If $h=1$, the third step says that $A$ is primitive. If $A^k$ has only positive entries, so has $A^{k+1}=A\,A^k$, because each row of $A$ has a positive entry. So there are round trips of the lengths $k$ and $k+1$, and $h=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.primitive
+requires:
+- atom: lin.positive.frobenius
+  capability: apply
+  reason: Use the positive row and the positive column.
+- atom: prob.chains.aperiodic
+  capability: apply
+  reason: Know that sums of numbers without a common divisor give all large numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\zeta$ with $\zeta^h=1$ the number $\rho\zeta$ is an eigenvalue of $A$.
+  title: The hours
+- id: s2
+  output: Every eigenvalue $\lambda$ with $|\lambda|=\rho$ has the form $\rho\zeta$ with $\zeta^h=1$.
+  title: No others
+- id: s3
+  output: If $h=1$, all entries of $A^k$ are positive from some $k$ on.
+  title: Positive powers
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: The circle
+  after:
+  - s1
+  - s2
+  - s3

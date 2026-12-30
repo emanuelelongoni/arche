@@ -1,0 +1,162 @@
+owner: dev.top.coverings.deck.no-rule-for-the-roots
+piles:
+- name: find-symmetries
+  title: Find the symmetries
+  show: 2
+  place: after the section on how to find all symmetries
+  note: '*Write down what each loop does with the sheets.* Then look for the shuffles that can be exchanged with all of them.
+    One value determines the rest.'
+  items:
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/count-symmetries
+    marks:
+      purpose: deck-group
+      capability: apply
+      about:
+      - top.coverings.deck
+      needs: []
+      world: two rings
+      load: 2
+      belief: There are as many symmetries as sheets.
+    form: numbers
+    question: $a$ and $b$ are the loops of two touching rings. $(1\,2\,3)$ leads from $1$ to $2$, to $3$ and back to $1$.
+      The space above is each time in one piece. How many symmetries has the covering?
+    rows:
+    - $a = (1\,2\,3)$, $b$ moves nothing
+    - $a = (1\,2\,3)$, $b = (1\,2)$
+    - $a = (1\,2\,3\,4)$, $b = (1\,3)(2\,4)$
+    - $a = (1\,2)(3\,4)$, $b = (2\,3)$
+    answer:
+    - '3'
+    - '1'
+    - '4'
+    - '2'
+    explanation: In the third case $b$ is $a$ done twice, so all powers of $a$ can be exchanged with both. In the last case
+      the sheets stand in a row $1, 2, 3, 4$, and only turning the row round, $(1\,4)(2\,3)$, is left beside the identity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/fixed-point
+    marks:
+      purpose: deck-group
+      capability: recognise
+      about:
+      - top.coverings.deck
+      - top.coverings.unique-lift
+      needs: []
+      world: coverings
+      load: 1
+      belief: A symmetry may turn the space around a fixed point.
+    form: yesno
+    question: The space above is in one piece, and a symmetry leaves one point in its place. Must it be the identity?
+    answer: true
+    explanation: The symmetry and the identity are both lifts of the covering map, and they agree at one point. So they are
+      equal.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/pieces-apart
+    marks:
+      purpose: deck-group
+      capability: recognise
+      about:
+      - top.coverings.deck
+      needs: []
+      world: circle
+      load: 1
+      belief: One value determines a symmetry for every covering.
+    form: yesno
+    question: 'Someone wants to use this for a covering in two pieces: a circle twice around a circle, and beside it one more
+      copy of the circle. Is a symmetry that leaves one point in its place still the identity?'
+    answer: false
+    explanation: Turn the first circle by half a turn and leave the second as it is. Points of the second circle do not move.
+      The argument needs a space above in one piece.
+    lean:
+      status: open
+      scope: To be written.
+- name: normal-or-not
+  title: Normal or not?
+  show: 2
+  place: after the section on a quick way
+  note: '*Does each loop that brings one sheet back bring all sheets back?* That is the test. Two sheets, or loops that commute,
+    save the work.'
+  items:
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/which-normal
+    marks:
+      purpose: normal-covering
+      capability: recognise
+      about:
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 1
+      belief: A covering in one piece with finitely many sheets is normal.
+    form: choice
+    many: true
+    question: The spaces above are in one piece, and those below are path connected and locally path connected. Which coverings
+      are certainly normal?
+    options:
+    - a covering with two sheets
+    - a covering of a torus
+    - a covering with three sheets
+    - a covering by a simply connected space
+    - a covering of two touching rings with finitely many sheets
+    notes:
+    - ''
+    - ''
+    - Think of the cubic.
+    - ''
+    - May $a$ and $b$ shuffle as they like?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Index two, commuting loops, and the subgroup with one element: these are normal. The roots of the cubic
+      give three sheets that are not alike.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/loops-give-symmetries
+    marks:
+      purpose: normal-covering
+      capability: reconstruct
+      about:
+      - top.coverings.deck
+      - top.sheets.false-alike
+      needs: []
+      world: coverings
+      load: 2
+      belief: A loop is a symmetry of the sheets.
+    form: fault
+    question: Someone shows that all sheets are alike if the space above is in one piece. Which is the first line that does
+      not follow?
+    lines:
+    - For two points $e$ and $e'$ over $x$ a path leads from $e$ to $e'$.
+    - Its shadow $g$ is a loop at $x$, and the lift of $g$ from $e$ ends at $e'$.
+    - Moving every point over $x$ along the lift of $g$ gives a shuffle of these points.
+    - This shuffle can be exchanged with the shuffles of all other loops.
+    - So it comes from a symmetry with $e \mapsto e'$.
+    answer: 3
+    explanation: The shuffles of $g$ and $h$ can be exchanged only if $gh$ and $hg$ do the same. For loops that do not commute
+      this may fail.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.deck.no-rule-for-the-roots/normal-count
+    marks:
+      purpose: normal-covering
+      capability: apply
+      about:
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 1
+      belief: Some symmetry besides the identity makes a covering normal.
+    form: yesno
+    question: A covering in one piece has $6$ sheets and exactly $3$ symmetries, below is a space that is path connected and
+      locally path connected. Is it normal?
+    answer: false
+    explanation: Symmetries that agree at one point are equal. So one point over $x$ can be carried to exactly three points,
+      and not to all six. Normal means as many symmetries as sheets, if there are finitely many.
+    lean:
+      status: open
+      scope: To be written.

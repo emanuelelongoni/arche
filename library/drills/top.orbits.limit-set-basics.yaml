@@ -1,0 +1,142 @@
+owner: top.orbits.limit-set-basics
+piles:
+- name: find-the-end
+  title: What is the limit set?
+  show: 2
+  place: after the table of limit sets
+  note: '*Late times only.* To which places does the orbit come back again and again, or come nearer and nearer?'
+  items:
+  - id: top.orbits.limit-set-basics/limit-sets
+    marks:
+      purpose: limit-set-of-an-orbit
+      capability: recognise
+      about:
+      - top.orbits.limit-set
+      needs: []
+      world: maps
+      load: 1
+      belief: If the points jump to and fro, there are two limits.
+    form: choice
+    question: In which cases does the limit set of the start $x = \frac13$ consist of exactly two points?
+    many: true
+    options:
+    - $x \mapsto \frac x2 + 1$ on the line
+    - $x \mapsto 1 - x$ on the line
+    - $x \mapsto 2x$ on the circle of the length $1$
+    - $x \mapsto -\frac x2$ on the line
+    notes:
+    - Which point stays where it is?
+    - ''
+    - ''
+    - How large are the jumps later?
+    answer:
+    - 1
+    - 2
+    explanation: 'Halving and adding leads to a fixed point: $\frac x2 + 1$ keeps $2$, and all orbits tend to it. $1 - x$ goes to and fro between $\frac13$
+      and $\frac23$. Doubling on the circle does the same. $-\frac x2$ jumps from side to side, but it tends to $0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.limit-set-basics/unbounded
+    marks:
+      purpose: limit-set-without-compactness
+      capability: explain
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: line
+      load: 2
+      belief: If an orbit is not bounded, it runs away for ever.
+    form: yesno
+    question: On the line an orbit is not bounded. Can its limit set still contain a point?
+    answer: true
+    explanation: 'It may run far away and come back, each time farther and each time nearer to some place. For the bounded orbits of the line the limit
+      set is not empty; for the others both can happen. For example, the orbit of $\frac12$ may climb to $1\frac12$ and $2\frac12$, fall to $\frac13$, climb
+      to $1\frac13$, $2\frac13$, $3\frac13$, fall to $\frac14$, and so on. Then $0$ is in the limit set. A continuous step of the line can do this: draw
+      the points $(y, T(y))$ for all $y$ of the orbit, and the points $(j, j + 1)$ for $j = 0, 1, 2, \dots$, which are their limits. Join neighbours by
+      straight pieces, and go on at a constant height to the left of $0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: use-the-set
+  title: Which sets are possible?
+  show: 2
+  place: after the example with the greatest point
+  note: '*Closed, and mapped onto itself.* Strike out what does not have both properties.'
+  items:
+  - id: top.orbits.limit-set-basics/possible-sets
+    marks:
+      purpose: closed-and-invariant
+      capability: recognise
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: interval
+      load: 2
+      belief: Each closed set is the limit set of something.
+    form: choice
+    question: Which of these sets can be the limit set of a point of the interval $[0, 1]$ under $x \mapsto 1 - x^2$?
+    many: true
+    options:
+    - $\lbrace 0, 1 \rbrace$
+    - $\lbrace 0 \rbrace$
+    - $\lbrace \frac12, 1 \rbrace$
+    - all $x$ with $0 < x < 1$
+    notes:
+    - ''
+    - Where does the step lead from $0$?
+    - Where does the step lead from $\frac12$?
+    - Is this set closed?
+    answer:
+    - 0
+    explanation: The step carries $0$ to $1$ and $1$ to $0$, so $\lbrace 0, 1 \rbrace$ is mapped onto itself, and it is the limit set of $0.5$. But $0$
+      alone is sent to $1$. The point $\frac12$ goes to $\frac34$. And the numbers between $0$ and $1$, without the ends, are not a closed set.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.limit-set-basics/limit-is-fixed
+    marks:
+      purpose: limit-in-the-rule
+      capability: apply
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: line
+      load: 1
+      belief: One has to follow the orbit to know its limit.
+    form: numbers
+    question: An orbit under $T(x) = \frac{x^2 + 6}5$ converges, and all its points are less than $2.9$. To which number?
+    rows:
+    - the limit
+    answer:
+    - 2
+    explanation: 'The limit is fixed: $x^2 - 5x + 6 = 0$, so it is $2$ or $3$. A limit of numbers less than $2.9$ is at most $2.9$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.limit-set-basics/greatest-point
+    marks:
+      purpose: a-greatest-point-exists
+      capability: explain
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: interval
+      load: 2
+      belief: A bounded set has a greatest member.
+    form: choice
+    question: Why does one look for the greatest point in $\omega(x)$ and not in the orbit, for an orbit in $[0, 1]$?
+    options:
+    - The orbit is infinite and $\omega(x)$ is finite.
+    - $\omega(x)$ is closed and not empty, but the orbit need not have a greatest point.
+    - The points of $\omega(x)$ are fixed.
+    notes:
+    - $\omega(x)$ may be infinite.
+    - ''
+    - Only the set is mapped onto itself.
+    answer: 1
+    explanation: 'A closed set that is not empty and lies in $[0, 1]$ has a greatest point. The orbit need not be closed: the numbers $1 - \frac1n$ have
+      no greatest one.'
+    lean:
+      status: open
+      scope: To be written.

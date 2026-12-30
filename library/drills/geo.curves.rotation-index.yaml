@@ -1,0 +1,86 @@
+owner: geo.curves.rotation-index
+piles:
+- name: corners
+  title: Corners
+  show: 2
+  note: '*Left counts positive and right negative.* The sum is one full turn.'
+  items:
+  - id: geo.curves.rotation-index/corners-count
+    marks: {purpose: use-the-sum, capability: apply, about: [geo.curves.rotation-index], needs: [], world: a house with right angles, load: 1}
+    form: numbers
+    question: A building has only right angles, $13$ corners at which one turns to the left, and all others to the right. How many turns to the right are
+      there? How large is the sum of the angles inside the building, divided by $\pi$?
+    rows:
+    - turns to the right
+    - the sum over $\pi$
+    answer:
+    - 9
+    - 20
+    explanation: The turns add up to $360^\circ$, so there are four more to the left than to the right. Together there are $22$ corners, and the angles
+      inside add up to $(22 - 2)\pi$. One need not know the shape. It is tempting to look for more information, because such a building can look very different,
+      but this number is always the same.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.rotation-index/corners-inward
+    marks: {purpose: read-an-inner-angle, capability: recognise, about: [geo.curves.rotation-index], needs: [], world: a corner that points inwards, load: 1}
+    form: choice
+    question: At one corner the angle inside a polygon is $270^\circ$. By how much does one turn there, with the inside on the left?
+    options:
+    - By $90^\circ$ to the right
+    - By $90^\circ$ to the left
+    - By $270^\circ$ to the left
+    - By $180^\circ$
+    notes:
+    - ''
+    - There the inside would have an angle of $90^\circ$.
+    - One never turns by more than $180^\circ$ at a corner.
+    - This would be a way straight back.
+    answer: 0
+    explanation: The outer angle is $180^\circ - 270^\circ = -90^\circ$, and the sign says "to the right". Such corners point into the building. If one
+      forgets the sign, the sum of the outer angles becomes too large. For polygons without inward corners the sizes alone would do, and this is why the
+      sign is often forgotten.
+    lean:
+      status: open
+      scope: To be written.
+- name: strip
+  title: A path around a city
+  show: 2
+  note: '*Length times width, and one circle.*'
+  items:
+  - id: geo.curves.rotation-index/strip-square
+    marks: {purpose: use-the-formula, capability: apply, about: [geo.roads.lanes], needs: [], world: a path around a pond, load: 1}
+    form: numbers
+    question: A pond with a smooth border that has no crossings is $100$ metres around. A path of the width $3$ metres is laid all around it, no bend is too sharp, and the path nowhere meets itself. How large is the path, if one leaves out the part with $\pi$? By which multiple of $\pi$ is it larger?
+    rows:
+    - without $\pi$
+    - the multiple of $\pi$
+    answer:
+    - 300
+    - 9
+    explanation: 'The path has the area $Ld + \pi d^2 = 300 + 9\pi$ square metres. The area of the pond does not matter, and its shape does not either.
+      If one takes only the length times the width, one forgets that the outer border is longer. The mean of the two borders times the width is right: $\frac{100
+      + (100 + 6\pi)}2 \cdot 3$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.rotation-index/strip-inside
+    marks: {purpose: use-the-formula, capability: reconstruct, about: [geo.roads.lanes], needs: [], world: a path on the inner side, load: 2}
+    form: choice
+    question: The path is laid on the inner side of the border, again of width $d$, no bend is too sharp, and the path nowhere meets itself. Which area is left inside?
+    options:
+    - $A - Ld + \pi d^2$
+    - $A - Ld - \pi d^2$
+    - $A - Ld$
+    - $A - \pi d^2$
+    notes:
+    - ''
+    - The inner border is shorter than $L$, so the path takes less than $Ld$.
+    - This would be right if the inner border had the length $L$.
+    - The path is about as large as its length times its width.
+    answer: 0
+    explanation: 'Put $-d$ for $d$ in the formula. The linear term changes its sign, and the square does not. One can test it with a circle of radius $r$:
+      $\pi(r - d)^2 = \pi r^2 - 2\pi rd + \pi d^2$. A test with the simplest case finds most wrong signs, and it takes only a line.'
+    lean:
+      status: open
+      scope: To be written.

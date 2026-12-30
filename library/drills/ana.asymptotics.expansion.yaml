@@ -1,0 +1,111 @@
+owner: ana.asymptotics.expansion
+piles:
+- name: terms
+  title: One term after the other
+  show: 2
+  place: after the root of tan x = x
+  note: '*Leading term, subtract, multiply, limit.*'
+  items:
+  - id: ana.asymptotics.expansion/root
+    marks:
+      purpose: expand-a-root
+      capability: apply
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 2
+      belief: The root of a sum is the sum of the roots.
+    form: numbers
+    question: $\sqrt{\lambda^2 + 6\lambda} \sim \lambda + a + \frac b\lambda + \cdots$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 3
+    - -9/2
+    explanation: $\sqrt{(\lambda + 3)^2 - 9} = (\lambda + 3)\sqrt{1 - \frac9{(\lambda + 3)^2}} \approx \lambda + 3 - \frac9{2(\lambda + 3)}$, and $\frac1{\lambda
+      + 3} = \frac1\lambda + O\bigl(\frac1{\lambda^2}\bigr)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.expansion/error-size
+    marks:
+      purpose: size-of-the-error
+      capability: apply
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 1
+      belief: The error is as large as the last term taken.
+    form: choice
+    question: In the table, for the row with $n$, about how large is the error of $q - \frac1q$ for large $n$?
+    options:
+    - about $\frac1q$
+    - about $\frac1{q^2}$
+    - about $\frac2{3q^3}$
+    notes:
+    - That is the last term *taken*.
+    - Which powers occur in this expansion?
+    - ''
+    answer: 2
+    explanation: It is the first term left out, $\frac2{3q^3}$, up to smaller terms. For $n = 10$ this is $0.0000186$.
+    lean:
+      status: open
+      scope: To be written.
+- name: meaning
+  title: What does the sign promise?
+  show: 2
+  place: after "What it does not say"
+  note: '*First $N$, then $\lambda$.*'
+  items:
+  - id: ana.asymptotics.expansion/statements
+    marks:
+      purpose: read-the-definition
+      capability: recognise
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 2
+      belief: The series converges to F for large lambda.
+    form: choice
+    question: Let $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-k}$. What follows?
+    many: true
+    options:
+    - The series converges for large $\lambda$.
+    - $\lambda\,(F(\lambda) - c_0) \to c_1$
+    - No other function has this expansion.
+    - $F(\lambda) \to c_0$
+    notes:
+    - Think of $c_k = k!$.
+    - ''
+    - Add something tiny.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The first terms are good for large $\lambda$, and one function has one list. The series may diverge for every $\lambda$, and another function,
+      such as $F + e^{-\lambda}$, can have the same list.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.asymptotics.expansion/order
+    marks:
+      purpose: order-of-choices
+      capability: explain
+      about:
+      - ana.asymptotics.expansion
+      needs: []
+      world: real
+      load: 2
+      belief: The number C belongs to the function alone.
+    form: yesno
+    question: Does every function that has an expansion have one number $C$ that serves for all $N$ at once?
+    answer: false
+    explanation: For $F(\lambda) = \int_0^\infty\frac{e^{-\lambda t}}{1 + t}\,dt$ the error after $N$ terms, multiplied by $\lambda^{N + 1}$, tends to $N!$
+      in size. So $C$ must be at least $N!$ for this $N$.
+    lean:
+      status: open
+      scope: To be written.

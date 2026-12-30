@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: what-few-points-decide
     question: What do few points decide?
+    exists: dev.geo.helly.few.crumbs-and-coin
     role: spine
     answer: >-
       If any three of at least three, but finitely many, convex sets in the plane have a common point, all have one. In a space of dimension $n$ one has to test $n+1$ at a time, if there are at least so many. In the same way every average of points in the plane is an average of at most three of them. Both follow from one relation between $n+2$ points.
@@ -36,6 +37,7 @@ readings:
 
   - id: where-does-smallest-coin-lie
     question: Where does the smallest coin lie, and how large is it?
+    exists: dev.geo.helly.smallest.five-seventy-eight
     role: spine
     answer: >-
       Around every compact set that is not empty there is exactly one smallest ball. A ball that contains the set is the smallest exactly if its centre is an average of points of the set on its boundary. So at most $n+1$ points hold it. If no two points are farther apart than $d$, its radius is at most $d\sqrt{\frac n{2n+2}}$.
@@ -60,6 +62,7 @@ readings:
 
   - id: what-shows-no-common-point
     question: How can one show that there is no common point?
+    exists: dev.geo.helly.walls.nearly-one-point
     role: spine
     answer: >-
       With a few walls. If finitely many compact convex sets in a space of dimension $n$ have no common point, one can choose at most $n+1$ of them, and for each an affine function that is not negative on its set, such that the functions have the sum $-1$ everywhere. Whoever gets the functions tests each on its own set and adds them, and needs no picture.
@@ -84,6 +87,7 @@ readings:
 
   - id: when-can-wall-put-between
     question: Which points of a convex set do the walls find?
+    exists: dev.geo.helly.corners.rubber-band
     role: spine
     answer: >-
       The corners, the points that are not in the middle between two others of the set. A compact convex set in a space of finite dimension is the hull of its corners. A wall that touches the set and does not contain it touches it in a flatter part, a wall inside this part touches a still flatter one, and at the end one stands at a corner. So a continuous convex function on the set is largest at a corner.
@@ -105,13 +109,14 @@ readings:
       geo.convex.cone-closed: It is needed for systems of inequalities.
     leads:
       polytopes/what-face: What if a set has only finitely many corners?
-      positive-matrices/when-chain-settle: The matrices of numbers that are not negative, with the sum 1 in every row and column, form a compact convex set. Its corners are the permutations.
+      positive-matrices/how-links-rank: The matrices of numbers that are not negative, with the sum 1 in every row and column, form a compact convex set. Its corners are the permutations.
       banach/what-convex-compact-sets-look: In spaces of infinite dimension averages of corners need not be enough, and one may need limits of them.
     note: >-
       The wrong turn is that a corner is a point that some wall touches alone. For the hull of the unit discs around $(-1,0)$ and $(1,0)$ the point $(1,1)$ is a corner, and the only wall there contains the whole segment from $(-1,1)$ to $(1,1)$. But inside this segment the point is an end. So the repair is a wall inside the wall, and this is the induction of the proof. The proof that teaches most is Step 1 of geo.convex.extreme.proof. Say first in a few lines what the nearest point of a closed convex set does, since the last page uses it too. Of geo.convex.separation part (a) is known then, and only the limit in part (b) is new. The picture is the band with the line of height 1, and beside it a cube that is touched in a face, an edge and a corner. A closed half-plane is not bounded and an open disc is not closed, and neither has a corner. In space the corners need not form a closed set. In the induction work in the smallest flat that contains $C$. Otherwise a wall may contain a flat disc in space entirely, and nothing is gained. Close with geo.helly.farthest. A point of the set that is farthest from some place is a corner with a wall of its own. So the point $(1,1)$ of the band is farthest from no place at all, which the reader can also see by trying.
 
   - id: is-there-middle
     question: Has a cloud a middle?
+    exists: dev.geo.helly.middle.endless-vote
     role: spine
     answer: >-
       On a line the median has at least half of the points on each side, itself included. In the plane half is too much to ask, but there is always a place such that every closed half-plane that contains it contains at least a third of the points. In a space of dimension $d$ the number is $\frac1{d+1}$, and no larger number works for all clouds.
@@ -137,6 +142,7 @@ readings:
 
   - id: can-crumbs-be-shared
     question: Can a cloud be divided into groups around one point?
+    exists: dev.geo.helly.groups.seven-crumbs
     role: tangent
     answer: >-
       Yes. Any $(r-1)(d+1)+1$ points of a space of dimension $d$ can be divided into $r$ groups whose hulls have a common point. For $r=2$ this is Radon's theorem. The proof gives each point $r$ places in a larger space, one for each group, and lets a nearest choice decide.

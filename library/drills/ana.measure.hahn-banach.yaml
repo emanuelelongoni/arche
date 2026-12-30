@@ -1,0 +1,149 @@
+owner: ana.measure.hahn-banach
+piles:
+- name: bounds
+  title: Which bound?
+  show: 2
+  place: after the table
+  note: '*The bound must be sublinear, and the known part must stay below it.*'
+  items:
+  - id: ana.measure.hahn-banach/sublinear-which
+    marks:
+      purpose: recognise-sublinear
+      capability: recognise
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 2
+      belief: Every function that measures size is allowed.
+    form: choice
+    question: Which of these are allowed as $p$ on the bounded sequences?
+    many: true
+    options:
+    - $\sup x$
+    - $\limsup x$
+    - $\inf x$
+    - $0$
+    - $(\sup|x|)^2$
+    notes:
+    - ''
+    - ''
+    - Try $x = (1, 0, 0, \dots)$ and $y = (0, 1, 1, \dots)$.
+    - ''
+    - What happens with $2x$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The smallest entry satisfies $\inf(x + y) \ge \inf x + \inf y$, which is the wrong direction. The square $(\sup|x|)^2$ gets the factor
+      $t^2$. The zero function satisfies both rules, and only $F = 0$ stays below it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.hahn-banach/limsup-value
+    marks:
+      purpose: interval-from-limsup
+      capability: apply
+      about:
+      - ana.measure.hahn-banach
+      - ana.duality.freedom
+      needs: []
+      world: real
+      load: 2
+      belief: The largest entry is the bound.
+    form: numbers
+    question: Let $F$ be linear on the bounded sequences with $F \le \limsup$. Between which numbers does $F(x)$ lie for $x = (5, 1, -3, 1, -3, 1, -3, \dots)$?
+    rows:
+    - at least
+    - at most
+    answer:
+    - -3
+    - 1
+    explanation: The largest limit of a subsequence is $1$, so $F(x) \le 1$. And $F(-x) \le \limsup(-x) = 3$, so $F(x) \ge -3$. The entry $5$ occurs once
+      and does not count.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.hahn-banach/positive
+    marks:
+      purpose: bound-gives-sign
+      capability: explain
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: A bound from above says nothing about a sign.
+    form: choice
+    question: Why does $F \le \sup$ imply that $F(h) \ge 0$ for every $h \ge 0$?
+    options:
+    - because $\sup h \ge 0$
+    - because $\sup(-h) \le 0$
+    - because $F$ is continuous
+    notes:
+    - This bounds $F(h)$ from above.
+    - ''
+    - A continuous $F$ may well be negative at such an $h$.
+    answer: 1
+    explanation: $F(-h) \le \sup(-h) \le 0$, and $F(-h) = -F(h)$. The bound is used at $-h$.
+    lean:
+      status: open
+      scope: To be written.
+- name: limits
+  title: What it promises
+  show: 2
+  place: after "What it does not say"
+  note: '*It promises one extension, with values in the numbers.*'
+  items:
+  - id: ana.measure.hahn-banach/plane-many
+    marks:
+      purpose: count-extensions
+      capability: apply
+      about:
+      - ana.measure.hahn-banach
+      - ana.duality.freedom
+      needs: []
+      world: real
+      load: 2
+      belief: There is only one extension with the same bound.
+    form: numbers
+    question: In the plane let $p(a, b) = |a| + |b|$. On the line $b = 0$ let $f(a, 0) = a$. Between which numbers may $F(0, 1)$ lie?
+    rows:
+    - at least
+    - at most
+    answer:
+    - -1
+    - 1
+    explanation: Every $F(a, b) = a + cb$ with $|c| \le 1$ satisfies $F \le |a| + |b|$. For $|c| > 1$ the vector $(0, \pm1)$ breaks the bound. The point
+      $(1, 0)$ is a corner of the ball.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.measure.hahn-banach/promises
+    marks:
+      purpose: what-is-promised
+      capability: recognise
+      about:
+      - ana.measure.hahn-banach
+      needs: []
+      world: real
+      load: 1
+      belief: The theorem gives the best extension.
+    form: choice
+    question: Let $U$ be a subspace of a real normed space $X$, and $f$ a linear function on $U$ with $|f(u)| \le \|u\|$. What does the theorem promise?
+    many: true
+    options:
+    - a linear extension to $X$ with the same bound
+    - exactly one such extension
+    - a projection of $X$ onto $U$ of norm $1$
+    notes:
+    - ''
+    - What do you know about corners?
+    - A projection is a map to $U$ and not to the numbers.
+    answer:
+    - 0
+    explanation: It gives an extension $F$ with $|F(x)| \le \|x\|$. It gives no formula, it does not say that there is only one, and it says nothing about
+      maps to other spaces than the numbers.
+    lean:
+      status: open
+      scope: To be written.

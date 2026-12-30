@@ -1,0 +1,119 @@
+owner: dev.geo.triangle.sides.rods-with-a-hinge
+piles:
+- name: heron
+  title: From sides to an area
+  show: 3
+  note: '*Half the perimeter first.* Then three differences. And sometimes a triangle is quicker without any formula.'
+  items:
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/seven-eight-nine
+    marks: {purpose: compute-an-area, capability: apply, about: [geo.plane.heron], needs: [], world: a triangle, load: 1}
+    form: numbers
+    question: A triangle has the sides $9$, $10$ and $17$. Find its area and the altitude on the side $9$.
+    rows:
+    - The area is
+    - The altitude is
+    answer:
+    - 36
+    - 8
+    explanation: $s = 18$, and $18 \cdot 9 \cdot 8 \cdot 1 = 1296 = 36^2$. The altitude is $\frac{2 \cdot 36}9 = 8$. It stands outside the triangle, because
+      $9^2 + 10^2 < 17^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/other-opening
+    marks: {purpose: use-the-lost-sign, capability: apply, about: [geo.plane.heron, x.geo.shapes.twins], needs: [], world: two rods, load: 2, belief: A
+        larger third side means a larger area.}
+    form: numbers
+    question: Two rods with the lengths $7$ and $9$ are joined by a hinge. If the free ends have the distance $8$, the rods enclose a certain area. At which
+      other distance $t$ do they enclose the same area?
+    rows:
+    - $t$
+    answer:
+    - 14
+    explanation: The numbers $49 + 81 - 64 = 66$ and $130 - t^2$ must be opposite. So $t^2 = 196$ and $t = 14$. In both cases $16F^2 = 4 \cdot 49 \cdot
+      81 - 66^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/scaling-heron
+    marks: {purpose: check-a-formula, capability: explain, about: [geo.plane.heron], needs: [], world: a formula, load: 1}
+    form: choice
+    question: Somebody remembers Heron's formula as $F = s(s - a)(s - b)(s - c)$. How can one see without any example that this cannot be right?
+    options:
+    - If all sides are doubled, the right side gets the factor $16$, but an area gets the factor $4$.
+    - The right side is not symmetric in the three sides.
+    - The right side can be negative for a triangle.
+    - The right side does not contain $\pi$.
+    notes:
+    - ''
+    - Exchange two of the letters.
+    - Each factor is positive in a triangle.
+    - Neither does the area of a square.
+    answer: 0
+    explanation: 'The product of four lengths grows with the fourth power. So it must be the square of the area. The wrong formula is symmetric and positive
+      for each triangle, so these tests do not find the mistake. It is right for areas of $1$ only. Test every formula for a length, an area or a volume
+      in this way: it costs a moment.'
+    lean:
+      status: open
+      scope: To be written.
+- name: which-numbers
+  title: Is there such a triangle?
+  show: 2
+  note: '*A sign is enough.* But first make sure that the three numbers themselves are positive.'
+  items:
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/which-triples
+    marks: {purpose: decide-existence, capability: recognise, about: [geo.shapes.from-sides], needs: [], world: three numbers, load: 1}
+    form: choice
+    many: true
+    question: For which triples is there a triangle in the plane with these sides, with corners that are not on one line?
+    options:
+    - $2, 3, 4$
+    - $2, 3, 5$
+    - $1, 10, 10$
+    - $3, 4, 8$
+    notes:
+    - ''
+    - What is $2 + 3$?
+    - ''
+    - Are two of the rods long enough to meet?
+    answer:
+    - 0
+    - 2
+    explanation: The largest number must be smaller than the sum of the two others. For $2, 3, 5$ it is equal, and the points are on one line. One is tempted
+      to test only one sum. For $1, 10, 10$ the short side looks suspicious, but a long thin triangle is a triangle. For $3, 4, 8$ the two short sides do
+      not reach each other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/only-the-product
+    marks: {purpose: decide-existence, capability: explain, about: [geo.shapes.from-sides], needs: [], world: a product of three factors, load: 2, belief: A
+        positive product of three numbers means that all three are positive.}
+    form: choice
+    question: Let $a, b, c > 0$ and $(-a + b + c)(a - b + c)(a + b - c) > 0$. Why are all three factors positive?
+    options:
+    - If not, two of them would be negative, and so would be their sum, which is $2a$, $2b$ or $2c$.
+    - A product of three numbers is positive only if all are positive.
+    - The sum of all three is $a + b + c > 0$.
+    - Because $a, b, c$ are the sides of a triangle.
+    notes:
+    - ''
+    - $(-1)(-1)(1) = 1$.
+    - Three numbers with a positive sum may include two negative ones.
+    - This is what one wants to find out.
+    answer: 0
+    explanation: The number of negative factors is even. Two negative ones are impossible, because the sum of two of the factors is twice a side. For three
+      arbitrary numbers the product can be positive with two negative factors, as in $(-1)(-2) \cdot 3$. It is the shape of these factors that excludes
+      it. So one needs one condition in place of three.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sides.rods-with-a-hinge/squares-of-sides
+    marks: {purpose: work-with-squares, capability: apply, about: [geo.shapes.from-sides], needs: [], world: roots of whole numbers, load: 2}
+    form: yesno
+    question: Is there a triangle with the sides $\sqrt2$, $\sqrt3$ and $\sqrt{10}$?
+    answer: false
+    explanation: With the squares $x = 2$, $y = 3$, $z = 10$ one gets $(x + y + z)^2 - 2(x^2 + y^2 + z^2) = 225 - 226 = -1 < 0$. Indeed $\sqrt2 + \sqrt3
+      \approx 3.146$ and $\sqrt{10} \approx 3.162$.
+    lean:
+      status: open
+      scope: To be written.

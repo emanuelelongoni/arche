@@ -35,7 +35,7 @@ The area is $|v|\,|w|\sin\alpha$, and $|v||w|\cos\alpha=v\cdot w$. So its square
 :::
 
 So for this parallelogram the squares of the shadows add up to the square of the area, as in the theorem of Pythagoras for lengths. Is it always so? One has to compare
-$$|v|^2|w|^2-(v\cdot w)^2\quad\text{with}\quad\sum_{i<j}(v_iw_j-v_jw_i)^2 .$$
+$$\begin{aligned}&|v|^2|w|^2-(v\cdot w)^2\\&\text{with}\quad\sum_{i<j}(v_iw_j-v_jw_i)^2 .\end{aligned}$$
 
 :::write pythagoras proof | Pythagoras for areas
 Let $v,w\in\mathbb R^n$. Show that the two sides are equal. Is there a way without multiplying everything out?

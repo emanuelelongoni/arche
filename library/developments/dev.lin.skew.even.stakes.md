@@ -28,6 +28,10 @@ The equations are $5x_2=3x_3$, $5x_1=2x_3$ and $3x_1=2x_2$. A solution is $(2,3,
 With the stakes $r$ for rock against scissors, $s$ for scissors against paper and $p$ for paper against rock the solution is $(s,p,r)$. *Each move has the weight of the stake that is played for without it.*
 :::
 
+This is what you guessed at the beginning:
+
+:::recall guess
+
 With positive stakes this is a mixture, and it always exists. So three equations with three unknowns have a solution that is not $0$, for *all* stakes. The determinant of the table is always $0$. Why?
 
 ## Turn the table over

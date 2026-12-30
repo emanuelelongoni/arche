@@ -1056,7 +1056,7 @@ In an alternating form no vector sees itself, so none can be split off alone. Bu
 
 *What belongs here.* A reading belongs if it is about alternating forms on vector spaces, their normal form, or the maps that keep them. Products of vectors as such belong with grassmann, symmetric forms with quadratic, matchings with matching-c, and flows in phase space with phase-space.
 
-1. **Why do alternating forms come in pairs?** 4 atoms.
+1. **Why do alternating forms come in pairs?** **Exists:** `dev.lin.skew.even.stakes`. 4 atoms.
    - *Answer:* Because $b(v,v)=0$, a vector $e$ cannot be split off alone. If $b(e,f)=1$ for some $f$, the plane of $e$ and $f$ can be split off. What is left has two dimensions less. In the end only vectors remain that see nothing. So every alternating matrix has an even rank, and an odd one has the determinant $0$. A subspace in which nobody sees anybody has at most half the dimension of a space without such a rest.
    - *Opening:* Rock beats scissors, scissors beat paper, paper beats rock, and the loser pays the winner. Change the three stakes as you like. There is always a way to mix the three moves such that no reply of the opponent wins or loses on average. With four moves this need not be so. What is it about the number three?
    - *Afterwards the reader can* bring an alternating matrix into its normal form
@@ -1068,7 +1068,7 @@ In an alternating form no vector sees itself, so none can be split off alone. Bu
    - *Leads to* [Why is the determinant of a skew matrix a square?](#symplectic): For even size the terms of the determinant do not cancel. What do they add up to?
    - *Leads to* [What do groups have more than modules?](algebra.md#extensions-modules): The commutators in a central extension form an alternating map. If a finite group $G$ has a centre $Z$ of prime order and $G/Z$ is commutative, then the index of $Z$ is a square.
    - *For the writer:* The mixture has the weights of the opposite stakes, and with stakes of the usual signs they are all positive. For other signs the numbers may be negative, and then it is no mixture of moves. Say this. The wrong turn is to look for a vector with $b(v,v)\ne0$, as for symmetric forms. The first proof for odd size divides by two. Over the field with two elements one needs the second one, or letters.
-2. **Why is the determinant of a skew matrix a square?** 3 atoms.
+2. **Why is the determinant of a skew matrix a square?** **Exists:** `dev.lin.skew.square.six-numbers`. 3 atoms.
    - *Answer:* Because the matrix is a sum of planes, and the highest power of this sum is a multiple of the volume. The factor is the Pfaffian, a sum over all ways to pair off the indices. Under a change of the basis it is multiplied by the determinant of the change, and the matrix is multiplied by this determinant twice. So the determinant of the matrix is the square of the Pfaffian. For four rows it is the expression that decides whether a sum of planes is a plane. For odd size the Pfaffians that one gets by leaving out one index solve the homogeneous system.
    - *Opening:* Write six whole numbers above the diagonal of a table with four rows, and below the diagonal the same numbers with the opposite sign. The determinant is a sum of products of four numbers. Calculate it. It is a square, every time.
    - *Afterwards the reader can* calculate a Pfaffian by pairings and by expansion
@@ -1080,7 +1080,7 @@ In an alternating form no vector sees itself, so none can be split off alone. Bu
    - *Leads to* [Can one learn that everybody can be paired without finding a single pair?](combinatorics.md#matching-c): Pairings are perfect matchings. With letters for the lines of a graph the determinant tells whether there is one.
    - *Leads to* [Can a ball be pressed into a thin tube?](#symplectic): A map that keeps the form keeps its highest power, so it keeps the volume with its sign.
    - *For the writer:* That the determinant of a matrix of whole numbers is a square of a rational number follows at once from the normal form. That the root is a polynomial in the entries is more, and here letters help. Say both. The proof that lays two pairings over each other belongs with matchings. Do not divide by $n!$ over a field where it is zero. Close with x.lin.skew.tournament.
-3. **Can a ball be pressed into a thin tube?** *(bridge)* 4 atoms.
+3. **Can a ball be pressed into a thin tube?** *(bridge)* **Exists:** `dev.lin.skew.keep.thin-tube`. 4 atoms.
    - *Answer:* It depends on what must stay the same. If only the volume counts, yes. A symplectic matrix keeps the sum of the areas of the shadows on the planes of the pairs. It keeps the volume too, because the volume is made from this form. But it can press a ball into a tube only if the two thin directions are not partners. On the plane of a pair the shadow of the ball never gets smaller. And with $\lambda$ also $\frac1\lambda$ is an eigenvalue.
    - *Opening:* Clay can be rolled into a thread as thin as you like, and the volume stays the same. In mechanics the state of a body consists of places and momenta. Motion keeps the volume there too. Take a ball of states, that is, of uncertainty. Can one move it so that the place and the momentum in one direction both become almost certain?
    - *Afterwards the reader can* test whether a matrix is symplectic
@@ -1180,7 +1180,7 @@ Multiply the vectors of a basis, with a product that is $0$ if a factor occurs t
 
 *What belongs here.* A reading belongs if it calculates with products of vectors, or writes subspaces by such products. The volume of $n$ vectors in dimension $n$ belongs with determinant, products without a sign belong with tensors, and forms that pair off the vectors belong with symplectic. Derivatives of alternating forms belong to analysis.
 
-1. **What does a product of two vectors remember?** 4 atoms.
+1. **What does a product of two vectors remember?** **Exists:** `dev.lin.wedge.two.three-shadows`. 4 atoms.
    - *Answer:* Exactly their plane and the area in it, with a sign. Two pairs of independent vectors have the same product if and only if slides lead from one to the other. In coordinates the product is the list of the areas of the shadows on all coordinate planes, and over the real numbers the squares of these areas add up to the square of the area. In three dimensions there are three coordinate planes and three axes, and only for this reason can one write the product as a vector.
    - *Opening:* Hold a sheet of paper in a room, and let light fall on it straight from above, then straight from the front, then straight from the side. The three shadows have the areas $2$, $3$ and $6$. How large is the sheet? Its shape was not mentioned, and it does not matter. And how many shadows would one need in a space with four directions?
    - *Afterwards the reader can* calculate a product of two vectors and read off the area and the plane
@@ -1193,7 +1193,7 @@ Multiply the vectors of a basis, with a product that is $0$ if a factor occurs t
    - *Leads to* [What does a matrix do to areas?](#grassmann): The coordinates of a product are minors. What does a matrix do to all of them at once?
    - *Leads to* [How is the shadow of a vector computed?](#nearest): The number $|v|^2|w|^2-(v\cdot w)^2$ is not negative because it is the square of an area. This is the inequality of Cauchy and Schwarz with its error term.
    - *For the writer:* A flat piece may have any shape, since the shadow on a plane multiplies all areas in the plane of the sheet by the same factor. The first wrong turn is to write the product as a vector at once. It works in three dimensions and hides that a plane, not a direction, is meant. It breaks for a stretching, where the arrow $v\times w$ does not follow its plane. The proof that teaches most is that $x\wedge v\wedge w=0$ finds the plane again. Build the space of products from coordinates, and prove the universal property for two factors in full, for $k$ factors by the same words. Close with x.lin.wedge.faces.
-2. **What does a matrix do to areas?** 2 atoms.
+2. **What does a matrix do to areas?** **Exists:** `dev.lin.wedge.maps.nine-minors`. 2 atoms.
    - *Answer:* It acts linearly on the products of $k$ vectors, by a matrix whose entries are its minors with $k$ rows. One map after the other gives the product of these matrices. On the products of $n$ vectors nothing is left but a number, the determinant. The trace on the products of $k$ vectors is, up to a sign, a coefficient of the characteristic polynomial, and the eigenvalues there are the products of $k$ eigenvalues.
    - *Opening:* A matrix with three rows has nine minors with two rows. Write them into a new matrix of the same size. Do this for two matrices $A$ and $B$, and multiply. One gets the matrix of the minors of $AB$. Why should that be so?
    - *Afterwards the reader can* write down the matrix on products and use it for a composition
@@ -1205,9 +1205,9 @@ Multiply the vectors of a basis, with a product that is $0$ if a factor occurs t
    - *Leads to* [When is a sum of planes again a plane?](#grassmann): Products span the space of products. Do they fill it?
    - *Leads to* [Which axes does a map prefer?](#svd): The largest factor for areas is the product of the two largest singular values.
    - *For the writer:* The picture shows a plane and its image, and that the area of every figure in this plane is multiplied by the same number. This number depends on the plane, in contrast to the determinant. The proof to dwell on is the one for $\det(1+tf)$, since each vector of the basis either stays or moves. It explains why sums of minors on the diagonal occur. Warn that the minors that are not on the diagonal do not enter the trace. Close with x.lin.wedge.compound.
-3. **When is a sum of planes again a plane?** 4 atoms.
+3. **When is a sum of planes again a plane?** **Exists:** `dev.lin.wedge.sums.two-ropes`. 4 atoms.
    - *Answer:* In three dimensions always. In four dimensions $e_1\wedge e_2+e_3\wedge e_4$ is no product. One equation between the six coordinates decides, and two rows of the table of coordinates already give the plane. Every element is a sum of products of independent vectors, so half the dimension is always enough. The planes in $K^4$, which are the lines in space, are the points of a quadric.
-   - *Opening:* Over the field with two elements the space of the products of two vectors from $K^4$ has $63$ elements that are not zero. Every plane gives one of them. Are there $63$ planes?
+   - *Opening:* Two ropes pull at a boat, at different points and in different directions. A force together with its moment is a product of two vectors in $\mathbb R^4$. Is there always one rope that has the same effect as two? That is the question whether a sum of two products is a product.
    - *Afterwards the reader can* test six numbers and find the plane that belongs to them
    - *Afterwards the reader can* shorten a sum of products
    - *Afterwards the reader can* say when two lines in space meet
@@ -1215,8 +1215,8 @@ Multiply the vectors of a basis, with a product that is $0$ if a factor occurs t
    - *Needs* [How much must two subspaces share?](#dimension): How two planes in four dimensions can lie.
    - *Leads to* [Why do alternating forms come in pairs?](#symplectic): To take one plane away at a time also brings every alternating form into its shortest shape.
    - *Leads to* [How many lines meet four lines?](#grassmann): Lines are points on a quadric, and to meet a line is a linear condition.
-   - *For the writer:* Lead with the count. There are 35 planes and 63 elements. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
-4. **How many lines meet four lines?** *(bridge)* 2 atoms.
+   - *For the writer:* Then count over the field with two elements. There are 35 planes and 63 elements that are not zero. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
+4. **How many lines meet four lines?** *(bridge)* **Exists:** `dev.lin.wedge.four.edges-of-a-cube`. 2 atoms.
    - *Answer:* As many as a certain $2$ by $2$ matrix has lines that it keeps. If any two of the four lines are skew, two of them can be taken as the two axes of $K^2\oplus K^2$, the third one as the graph of the identity and the fourth one as the graph of a matrix $M$. The lines that meet all four belong to the eigenvectors of $M$. So there are two, one, none, or infinitely many over an infinite field. Over the complex numbers there is always one.
    - *Opening:* Take three edges of a cube of which no two meet and no two are parallel, and prolong them. How many lines meet all three? Now add a diagonal of the cube that meets none of them. How many lines meet all four?
    - *Afterwards the reader can* find the lines that meet three or four given lines

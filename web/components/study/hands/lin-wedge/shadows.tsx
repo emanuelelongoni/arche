@@ -7,7 +7,7 @@ import "./wedge.css";
 
 /** A parallelogram in a corner of a room, and its shadows on the floor and the two walls. */
 export default function Shadows() {
-  const [v, setV] = useState<V3>([2, 1, 0]);
+  const [v, setV] = useState<V3>([1, 2, 0]);
   const [w, setW] = useState<V3>([0, 1, 2]);
   const p = wedge(v, w);
   const sum = p.reduce((s, q) => s + q * q, 0);
@@ -33,7 +33,7 @@ export default function Shadows() {
         <svg viewBox="-112 -92 224 196" className="lw" style={{ maxWidth: 400 }} role="img" aria-label={`A parallelogram with shadows of area ${p.map(Math.abs).join(", ")}`}>
           <path className="g" d={edge([back, back, back], [f, back, back])} />
           <path className="g" d={edge([back, back, back], [back, f, back])} />
-          <path className="g" d={edge([back, back, back], [back, back, f])} />
+          <path className="g" d={edge([back, back, back], [back, back, 2.2])} />
           <path className="shade" d={draw(([x, y]) => [x, y, back])} />
           <path className="shade" d={draw(([x, , z]) => [x, back, z])} />
           <path className="shade" d={draw(([, y, z]) => [back, y, z])} />

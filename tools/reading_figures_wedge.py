@@ -32,7 +32,7 @@ folder("wedge.two.three-shadows")
 v, w = (1, 2, 0), (0, 2, 3)
 p = [v[i] * w[j] - v[j] * w[i] for i, j in ((0, 1), (0, 2), (1, 2))]
 assert p == [2, 3, 6]
-with Fig("room", 236) as f:
+with Fig("room", 250) as f:
     P = iso(24, 74, 158)
     c = [(0, 0, 0), v, tuple(a + b for a, b in zip(v, w)), w]
     at = lambda x, y, z: (x + 1.6, y + 1, z + 1.4)
@@ -60,15 +60,15 @@ with Fig("arrow", 176) as f:
 
 # ---------------------------------------------------------------- planes and their images
 folder("wedge.maps.nine-minors")
-with Fig("planes", 214) as f:
-    P = iso(19, 92, 116)
+with Fig("planes", 150) as f:
     A = lambda x, y, z: (3 * x, 2 * y, z)
-    for a, b in (((0, 0, 0), (4, 0, 0)), ((0, 0, 0), (0, 5, 0)), ((0, 0, 0), (0, 0, 3.4))):
-        f.line(*P(*a), *P(*b), "h")
-    for sq in ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [(0, 0, 0), (1, 0, 0), (1, 1, 1), (0, 1, 1)]):
+    for k, sq in enumerate(([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [(0, 0, 0), (1, 0, 0), (1, 1, 1), (0, 1, 1)])):
+        P = iso(20, 68 + 126 * k, 60)
+        for b in ((3.4, 0, 0), (0, 3, 0), (0, 0, 2.4)):
+            f.line(*P(0, 0, 0), *P(*b), "h")
         f.path(way([P(*A(*q)) for q in sq], True), "l", SHEET)
-    for sq in ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [(0, 0, 0), (1, 0, 0), (1, 1, 1), (0, 1, 1)]):
         f.path(way([P(*q) for q in sq], True), "l", ' style="fill:var(--ink-5);fill-opacity:.45;stroke-width:1.2"')
+        f.text(68 + 126 * k, 144, "times 6" if k == 0 else "times 4.7", size=15)
 
 # ---------------------------------------------------------------- 35 of 64
 folder("wedge.sums.two-ropes")
@@ -108,17 +108,17 @@ def long(P, p, q, m):
 
 EDGES = (((0, 0, 1), (1, 0, 1)), ((1, 0, 0), (1, 1, 0)), ((0, 1, 0), (0, 1, 1)))
 with Fig("edges", 236) as f:
-    P = view(104, 128, 118)
+    P = view(74, 128, 100)
     for c in CORNERS:
         for b in range(3):
             if not c[b]:
                 d = list(c); d[b] = 1
                 f.line(*P(*c), *P(*d), "h")
     for i, e in enumerate(EDGES):
-        f.path(way(long(P, *e, 1.0)), "l")
-    a = -.55
+        f.path(way(long(P, *e, 1.4)), "l")
+    a = 2
     pts = three(a)
-    f.path(way(long(P, pts[0], pts[1], 1.65)), "l", ' style="stroke:var(--other)"')
+    f.path(way(long(P, pts[0], pts[1], 1.65)), "l", ' style="stroke:var(--redpen)"')
     for q in pts:
         f.dot(*P(*q), "b", 5)
 with Fig("surface", 240) as f:
@@ -161,6 +161,33 @@ with Fig("shadows", 150) as f:
     for i, (name, rx, ry) in enumerate((("_q_₁ and _p_₁", eps, 1 / eps), ("_q_₁ and _q_₂", eps, eps))):
         cx = 64 + 128 * i
         f.line(cx - 54, 64, cx + 54, 64, "h"); f.line(cx, 8, cx, 120, "h")
-        f.raw(f'<circle cx="{cx}" cy="64" r="24" style="fill:none;stroke:var(--other);stroke-width:1.6;stroke-dasharray:4 3"/>')
+        f.raw(f'<circle cx="{cx}" cy="64" r="24" style="fill:none;stroke:var(--redpen);stroke-width:1.6;stroke-dasharray:4 3"/>')
         f.raw(f'<ellipse class="l" cx="{cx}" cy="64" rx="{24 * rx}" ry="{24 * ry}"{SHEET}/>')
         f.text(cx, 142, name, size=15)
+
+# ---------------------------------------------------------------- figures of the two full pages
+df.HERE = READINGS.parent / "drills/figures"
+df.HERE.mkdir(parents=True, exist_ok=True)
+with Fig("cut", 190) as f:
+    P = iso(38, 124, 118)
+    v, w = (1.2, -.3, .8), (.3, 1.2, 1.6)
+    u = tuple(.75 * (b - 2 * a) for a, b in zip(v, w))
+    assert abs(u[2]) < 1e-9
+    f.path(way([P(*q) for q in ((-1.7, -1.7), (1.7, -1.7), (1.7, 1.7), (-1.7, 1.7))], True), "h", SOFT)
+    t = tuple(a + b for a, b in zip(v, w))
+    f.path(way([P(0, 0, 0), P(*v), P(*t), P(*w)], True), "l", SHEET)
+    f.line(*P(*(-1.1 * c for c in u)), *P(*(1.1 * c for c in u)), "h")
+    f.arrow(*P(0, 0, 0), *P(*u), 0, "l", cut=(0, 0))
+    for q, n in ((v, "_v_"), (w, "_w_")):
+        f.arrow(*P(0, 0, 0), *P(*q), 0, "l", cut=(0, 0))
+        x, y = P(*q)
+        f.text(x + (-10 if n == "_v_" else 11), y - 2, n, size=15)
+with Fig("ladder", 104) as f:
+    for k, ps in enumerate((((0, 1), (2, 3), (4, 5)), ((0, 1), (2, 4), (3, 5)), ((0, 2), (1, 3), (4, 5)))):
+        at = lambda i: (18 + 84 * k + 26 * (i // 2), 28 + 32 * (i % 2))
+        for a, b in ((0, 1), (2, 3), (4, 5), (0, 2), (2, 4), (1, 3), (3, 5)):
+            f.line(*at(a), *at(b), "h")
+        for a, b in ps:
+            f.line(*at(a), *at(b), "l")
+        for i in range(6):
+            f.dot(*at(i), "a", 4); f.text(at(i)[0], 14 if i % 2 == 0 else 84, str(i + 1), size=13)

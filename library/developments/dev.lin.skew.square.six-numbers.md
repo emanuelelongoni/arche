@@ -166,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The determinant of an alternating matrix with $2n$ rows is the square of the Pfaffian. The Pfaffian is a sum over all ways to split the indices into pairs, and the sign is given by the crossings of the arcs.
 - The Pfaffian is the volume of the highest power of $\omega=\sum a_{ij}\,e_i\wedge e_j$, divided by $n!$.
-- Under a change of the basis the Pfaffian is multiplied by $\det B$, and the determinant by its square. So it is enough to compare them for one matrix.
+- Under a change of the basis the Pfaffian is multiplied by $\det B$, and the determinant by its square. So it is enough to compare them for one matrix. [Whoever keeps the form keeps the volume](/read/dev.lin.skew.keep.thin-tube).
 - For odd size the Pfaffians of the smaller matrices are a solution of $Ax=0$.
 :::
 

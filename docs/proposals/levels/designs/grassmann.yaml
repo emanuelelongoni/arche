@@ -8,6 +8,7 @@ readings:
   - id: what-product-vectors-remember
     question: What does a product of two vectors remember?
     role: spine
+    exists: dev.lin.wedge.two.three-shadows
     answer: >-
       Exactly their plane and the area in it, with a sign. Two pairs of independent vectors have the same product if and only if slides lead from one to the other. In coordinates the product is the list of the areas of the shadows on all coordinate planes, and over the real numbers the squares of these areas add up to the square of the area. In three dimensions there are three coordinate planes and three axes, and only for this reason can one write the product as a vector.
     opening: >-
@@ -34,6 +35,7 @@ readings:
   - id: what-map-do-to-products
     question: What does a matrix do to areas?
     role: spine
+    exists: dev.lin.wedge.maps.nine-minors
     answer: >-
       It acts linearly on the products of $k$ vectors, by a matrix whose entries are its minors with $k$ rows. One map after the other gives the product of these matrices. On the products of $n$ vectors nothing is left but a number, the determinant. The trace on the products of $k$ vectors is, up to a sign, a coefficient of the characteristic polynomial, and the eigenvalues there are the products of $k$ eigenvalues.
     opening: >-
@@ -58,10 +60,11 @@ readings:
   - id: when-sum-planes-plane
     question: When is a sum of planes again a plane?
     role: spine
+    exists: dev.lin.wedge.sums.two-ropes
     answer: >-
       In three dimensions always. In four dimensions $e_1\wedge e_2+e_3\wedge e_4$ is no product. One equation between the six coordinates decides, and two rows of the table of coordinates already give the plane. Every element is a sum of products of independent vectors, so half the dimension is always enough. The planes in $K^4$, which are the lines in space, are the points of a quadric.
     opening: >-
-      Over the field with two elements the space of the products of two vectors from $K^4$ has $63$ elements that are not zero. Every plane gives one of them. Are there $63$ planes?
+      Two ropes pull at a boat, at different points and in different directions. A force together with its moment is a product of two vectors in $\mathbb R^4$. Is there always one rope that has the same effect as two? That is the question whether a sum of two products is a product.
     able:
       - test six numbers and find the plane that belongs to them
       - shorten a sum of products
@@ -80,11 +83,12 @@ readings:
       symplectic/why-there-only-even-dimensions: To take one plane away at a time also brings every alternating form into its shortest shape.
       grassmann/how-many-lines-meet-four: Lines are points on a quadric, and to meet a line is a linear condition.
     note: >-
-      Lead with the count. There are 35 planes and 63 elements. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
+      Then count over the field with two elements. There are 35 planes and 63 elements that are not zero. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
 
   - id: how-many-lines-meet-four
     question: How many lines meet four lines?
     role: bridge
+    exists: dev.lin.wedge.four.edges-of-a-cube
     answer: >-
       As many as a certain $2$ by $2$ matrix has lines that it keeps. If any two of the four lines are skew, two of them can be taken as the two axes of $K^2\oplus K^2$, the third one as the graph of the identity and the fourth one as the graph of a matrix $M$. The lines that meet all four belong to the eigenvectors of $M$. So there are two, one, none, or infinitely many over an infinite field. Over the complex numbers there is always one.
     opening: >-

@@ -8,6 +8,7 @@ readings:
   - id: why-there-only-even-dimensions
     question: Why do alternating forms come in pairs?
     role: spine
+    exists: dev.lin.skew.even.stakes
     answer: >-
       Because $b(v,v)=0$, a vector $e$ cannot be split off alone. If $b(e,f)=1$ for some $f$, the plane of $e$ and $f$ can be split off. What is left has two dimensions less. In the end only vectors remain that see nothing. So every alternating matrix has an even rank, and an odd one has the determinant $0$. A subspace in which nobody sees anybody has at most half the dimension of a space without such a rest.
     opening: >-
@@ -33,6 +34,7 @@ readings:
   - id: why-skew-determinant-square
     question: Why is the determinant of a skew matrix a square?
     role: spine
+    exists: dev.lin.skew.square.six-numbers
     answer: >-
       Because the matrix is a sum of planes, and the highest power of this sum is a multiple of the volume. The factor is the Pfaffian, a sum over all ways to pair off the indices. Under a change of the basis it is multiplied by the determinant of the change, and the matrix is multiplied by this determinant twice. So the determinant of the matrix is the square of the Pfaffian. For four rows it is the expression that decides whether a sum of planes is a plane. For odd size the Pfaffians that one gets by leaving out one index solve the homogeneous system.
     opening: >-
@@ -57,6 +59,7 @@ readings:
   - id: what-symplectic-matrices-preserve
     question: Can a ball be pressed into a thin tube?
     role: bridge
+    exists: dev.lin.skew.keep.thin-tube
     answer: >-
       It depends on what must stay the same. If only the volume counts, yes. A symplectic matrix keeps the sum of the areas of the shadows on the planes of the pairs. It keeps the volume too, because the volume is made from this form. But it can press a ball into a tube only if the two thin directions are not partners. On the plane of a pair the shadow of the ball never gets smaller. And with $\lambda$ also $\frac1\lambda$ is an eigenvalue.
     opening: >-

@@ -109,6 +109,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaSphereBallAndSquare2.Slices
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples
@@ -409,6 +410,11 @@ import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Tables
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday2.Travel
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday3.Blowup
 import Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday4.Powers
+import Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe1.Circle
+import Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe1.Turns
+import Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.GreatCircles
+import Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.Polynomials
+import Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe2.Rules
 import Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack1.Clock
 import Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack1.Commute
 import Arche.Lessons.Astra.ClaimsDevAnaTransformInversionFourTimesBack1.Corner

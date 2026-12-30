@@ -23,7 +23,7 @@ Six coefficients on the left, six numbers on the right. Can one find the coeffic
 
 ## Two elements
 
-Begin with the smallest group, with the elements $1$ and $t$, $t^2 = 1$. The sums are $a + bt$.
+Begin with the smallest group that has more than one element. Its elements are $1$ and $t$, and $t^2 = 1$. The sums are $a + bt$.
 
 :::pause
 Calculate $\frac{1 + t}2 \cdot \frac{1 + t}2$, $\frac{1 - t}2 \cdot \frac{1 - t}2$ and $\frac{1 + t}2 \cdot \frac{1 - t}2$. What does this say about the ring?
@@ -33,11 +33,11 @@ $$a + bt = (a + b)\,e + (a - b)\,f .$$
 So one may calculate with the pairs $(a + b, \, a - b)$, each entry by itself. The ring is $\mathbb C \times \mathbb C$.
 :::
 
-The two numbers $a + b$ and $a - b$ are what $a + bt$ does on two spaces of dimension one: $t$ is $1$ on the first one and $-1$ on the second. And one had to divide by $2$, the order of the group. Modulo $2$ one has $(1 + t)^2 = 0$, and nothing can be cut.
+The two numbers $a + b$ and $a - b$ are what $a + bt$ does on two spaces of dimension one: $t$ is $1$ on the first one and $-1$ on the second. And one had to divide by $2$, the order of the group. Modulo $2$ there are only the four sums $0, 1, t, 1 + t$, and their squares are $0, 1, 1, 0$. So only $0$ and $1$ are idempotent, and nothing can be cut.
 
 ## What a sum does
 
-The sums $\sum_g a_g\,g$ with complex $a_g$ form the *group algebra* $\mathbb C[G]$. If $G$ acts on a space $V$ by $\rho$, then a sum acts, too, by the matrix $\sum_g a_g\,\rho(g)$. And a product of sums acts by the product of the matrices.
+From now on let $G$ be a finite group, and let all its representations be complex and of finite dimension. (Only the last problem has an infinite group.) The sums $\sum_g a_g\,g$ with complex $a_g$ form the *group algebra* $\mathbb C[G]$. If $G$ acts on a space $V$ by $\rho$, then a sum acts, too, by the matrix $\sum_g a_g\,\rho(g)$. And a product of sums acts by the product of the matrices.
 
 The permutations of three things have three irreducible representations that we know. We call them their *pieces*. On the first one every $g$ is $1$. On the second one $g$ is its sign, $1$ or $-1$. The third one is the plane of [the lists with the sum zero](/read/dev.grp.averaging.commute.two-numbers). So each sum gives two numbers and a matrix with four entries:
 
@@ -46,12 +46,12 @@ $$\sum_g a_g\,g \ \longmapsto \ \Big(\sum_g a_g, \ \ \sum_g \operatorname{sgn}(g
 Six numbers go in, and six come out. *But does anything get lost?*
 
 :::pause
-Let a sum $x$ in $\mathbb C[G]$ act as zero on every piece that the group $G$ can have. Show that $x = 0$. On which space would you let it act?
+Let a sum $x$ in $\mathbb C[G]$ act as zero on every piece that the finite group $G$ can have. Show that $x = 0$. On which space would you let it act?
 +++
 On the group algebra itself, by multiplication from the left. This space is a sum of pieces, for we may divide by $|G|$. So $x$ acts as zero on it. But $x$ times $1$ is $x$. So $x = 0$.
 :::
 
-So all pieces together see every sum. The group acting on itself is the test to which nothing can hide. It remains to count.
+So all pieces together see every sum. The group algebra, on which the group acts by multiplication from the left, is the test from which nothing can hide. It remains to count.
 
 ## How often does each piece occur?
 
@@ -99,32 +99,34 @@ Where do the conjugacy classes come from? Compare what commutes with everything,
 :::pause
 Which matrices in $M_d(\mathbb C)$ commute with all others? And when does a sum $\sum_g a_g\,g$ commute with all elements $h$ of the group?
 +++
-Only the numbers times the identity do. So in the product of $r$ rings of matrices, what commutes with everything has the dimension $r$.
+Only the numbers times the identity do. For let $E_{ij}$ be the matrix with a single $1$ in the row $i$ and the column $j$. A matrix that commutes with all $E_{ii}$ is diagonal. If it also commutes with $E_{ij}$, its diagonal entries at $i$ and at $j$ are equal. So in the product of $r$ rings of matrices, what commutes with everything has the dimension $r$.
 
 $h\left(\sum a_g\,g\right)h^{-1} = \sum a_g\,hgh^{-1}$. This is the same sum exactly if $g$ and $hgh^{-1}$ always have the same coefficient. So the coefficients are constant on each class, and there is one free number for each class.
 :::
 
 So $r$ is the number of classes. The permutations of three things have three classes: the identity, the three exchanges and the two turns. *So we have not forgotten a piece.*
 
-This makes a hard count easy. Take three cards and let two of them change places, again and again, each time any two. In how many ways are the cards in order after $k$ exchanges? Let $x$ be the sum of the three exchanges. The answer is the coefficient of $1$ in $x^k$.
+This makes a hard count easy. Take three different cards that lie in order, and let two of them change places, again and again, each time any two. How many sequences of $k$ exchanges bring them back into this order? Let $x$ be the sum of the three exchanges. The answer is the coefficient of $1$ in $x^k$.
 
 :::pause
 The sum $x$ commutes with everything, so it is a number on each piece: $3$, $-3$ and $0$ on the pieces of the dimensions $1$, $1$ and $2$. (On the plane each exchange has the trace $1 - 1 = 0$, so the number there is $0$.) Multiplication by $\sum_g a_g\,g$ on the whole algebra has the trace $6a_1$. Why? Now compute the trace of $x^k$ in a second way.
 +++
 Multiplication by $g \ne 1$ moves every element of the group, so its trace is $0$, and for $g = 1$ it is $6$.
 
-The algebra contains each piece as often as its dimension. So the trace of $x^k$ is $1 \cdot 3^k + 1 \cdot (-3)^k + 4 \cdot 0^k$. For $k \ge 1$ there are $\frac{3^k + (-3)^k}6$ ways: none for odd $k$, $3$ for $k = 2$ and $27$ for $k = 4$. *Orders of cards are no numbers, and still powers of numbers count them.*
+The algebra contains each piece as often as its dimension. So the trace of $x^k$ is $1 \cdot 3^k + 1 \cdot (-3)^k + 4 \cdot 0^k$. For $k \ge 1$ there are $\frac{3^k + (-3)^k}6$ sequences: none for odd $k$, $3$ for $k = 2$ and $27$ for $k = 4$. *Orders of cards are no numbers, and still powers of numbers count them.*
 :::
 
 With the sum of the squares and the number of classes one can often find all dimensions without knowing a single piece. The dimension one occurs at least once, since every group has the piece on which each $g$ is $1$.
 
 :::pause
-A group with eight elements that is not abelian has five classes. Which dimensions do its pieces have?
+A group with eight elements that is not abelian has five classes. Why? Which dimensions do its pieces have?
 +++
-Five squares with the sum $8$. A square is at most $4$, for $9$ is too large. With $k$ times $4$ and $5 - k$ times $1$ one gets $4k + 5 - k = 8$, so $k = 1$. The dimensions are $1, 1, 1, 1, 2$.
+*Five classes.* As $8$ is a power of a prime, [the centre has more than one element](/read/dev.grp.actions.class-equation.conjugating-itself). Let $g$ be not in the centre. The elements that commute with $g$ form a subgroup. It contains the centre and $g$, and it is not the whole group. So the orders of the centre and of this subgroup can only be $2$ and $4$. So two elements have a class of their own, and the other six lie in classes with $\frac84 = 2$ elements. Together there are $2 + 3 = 5$ classes.
+
+*The dimensions.* Five squares have the sum $8$. A square is at most $4$, for $9$ is too large. With $k$ times $4$ and $5 - k$ times $1$ one gets $4k + 5 - k = 8$, so $k = 1$. The dimensions are $1, 1, 1, 1, 2$.
 :::
 
-[The turns of a tetrahedron][^squares] are twelve, in four classes. So $12 = 1 + 1 + 1 + 9$. For the permutations of four things there are five classes and $24$ elements. You find the five dimensions in the drills.
+[The turns of a regular tetrahedron](/atom/grp.zoo.a4-tetrahedron) are twelve, in four classes with $1$, $3$, $4$ and $4$ elements. So [$12 = 1 + 1 + 1 + 9$][^squares]. For the permutations of four things there are five classes and $24$ elements. You find the five dimensions in the drills.
 
 [^squares]: ![squares]
   Twelve as $1 + 1 + 1 + 9$. There is no other way to write twelve as a sum of four squares other than zero.
@@ -133,11 +135,11 @@ Five squares with the sum $8$. A square is at most $4$, for $9$ is too large. Wi
 
 Can one find the group again from its algebra?
 
-The abelian groups with eight elements all have the algebra $\mathbb C \times \dots \times \mathbb C$ with eight factors, for [their pieces are lines](/atom/grp.extensions.irreducibles-of-abelian-groups). There are three such groups. And there are two groups with eight elements that are not abelian, the symmetries of a square and the group of the quaternions. By the calculation above both have the algebra
+The abelian groups with eight elements all have the algebra $\mathbb C \times \dots \times \mathbb C$ with eight factors, for [their pieces are lines](/atom/grp.extensions.irreducibles-of-abelian-groups). [Up to isomorphism](/atom/grp.classification.order-8) there are three such groups. And there are two groups with eight elements that are not abelian, the symmetries of a square and the group of the quaternions. By the calculation above both have the algebra
 
 $$\mathbb C \times \mathbb C \times \mathbb C \times \mathbb C \times M_2(\mathbb C) .$$
 
-*So the algebra knows the numbers $d_i$ and nothing else.* What it does not know is which elements of the ring were the group. With real coefficients one sees a little more: the two groups of the last example then have different algebras. We only state this.
+*So the complex algebra knows the numbers $d_i$ and nothing else.* It is built from them. And they can be found from it: look at the idempotents $e \ne 0$ that commute with everything and are not a sum of two others of this kind. In the product of matrix rings these are the identities of the single factors, and $e\,\mathbb C[G]$ has the dimension $d_i^2$. What the algebra does not know is which elements of the ring were the group. With real coefficients one sees a little more: the two groups of the last example then have different algebras. We only state this.
 
 ::drills idempotents
 
@@ -146,13 +148,13 @@ Let $G$ be a finite group with the irreducible complex representations $V_1, \do
 +++ hint
 How often does $V_i$ occur in $\mathbb C[G]$? Count the maps $\mathbb C[G] \to V_i$ that commute with the group.
 +++
-Let $G$ act on $\mathbb C[G]$ by multiplication from the left, and write this space as a direct sum of irreducible subspaces. Let $m_i$ of them be isomorphic to $V_i$. (There are only finitely many subspaces, as the dimension is $|G|$.)
+Let $G$ act on $\mathbb C[G]$ by multiplication from the left, and write this space as a direct sum of irreducible subspaces. Let $m_i$ of them be isomorphic to $V_i$. (This sum has at most $|G|$ parts, because each has at least the dimension one.)
 
 Consider the space of all linear maps $T : \mathbb C[G] \to V_i$ that commute with $G$.
 
 *It has the dimension $d_i$.* $T(g) = T(g \cdot 1) = \rho(g)T(1)$, so $T$ is known from $T(1)$. Each $v \in V_i$ occurs as $T(1)$: put $T\left(\sum a_g\,g\right) = \sum a_g\,\rho(g)v$. Then $T(hg) = \rho(h)\rho(g)v = \rho(h)T(g)$.
 
-*It has the dimension $m_i$.* $T$ is given by its restrictions to the irreducible subspaces, and these may be chosen freely among the maps that commute with $G$. By Schur's lemma a restriction is zero, if the subspace is not isomorphic to $V_i$. Otherwise it is a number times a fixed isomorphism.
+*It has the dimension $m_i$.* $T$ is given by its restrictions to the parts of this direct sum, and these may be chosen freely among the maps that commute with $G$. By Schur's lemma a restriction is zero, if the subspace is not isomorphic to $V_i$. Otherwise it is a number times a fixed isomorphism.
 
 So $m_i = d_i$. Each $V_i$ occurs, and each irreducible subspace is isomorphic to one of the $V_i$. So $|G| = \dim \mathbb C[G] = \sum m_i d_i = \sum d_i^2$.
 :::
@@ -166,9 +168,9 @@ One can find the coefficients again, because a sum that acts as zero on all piec
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Let a group act on itself. Every piece occurs there, as often as its dimension. So the squares of the dimensions have the sum $|G|$.
+- Let a finite group act on its complex group algebra by multiplication from the left. Every kind of piece occurs there, as often as its dimension. So the squares of the dimensions have the sum $|G|$.
 - To count, look at maps that commute with the group. One way asks where $1$ goes, and the other one uses Schur's lemma.
-- A sum that acts as zero on all pieces is zero. So the algebra is a product of rings of matrices, one for each kind of piece.
+- For a finite group a sum that acts as zero on all pieces is zero. So the algebra is a product of rings of matrices, one for each kind of piece.
 - What commutes with everything counts the kinds of pieces on one side and the conjugacy classes on the other.
 :::
 
@@ -184,7 +186,7 @@ $$e_\chi = \frac1{|G|}\sum_{g \in G} \chi(g)^{-1}\,g \ \in \mathbb C[G] .$$
 
 (a) Show that $h\,e_\chi = \chi(h)\,e_\chi$ for $h \in G$, and that $e_\chi^2 = e_\chi$.
 
-(b) Let $\psi$ be another such homomorphism. Show that $e_\psi\,e_\chi = 0$, and conclude that $\sum_g \psi(g)^{-1}\chi(g) = 0$.
+(b) Let $\psi \ne \chi$ be a second homomorphism of this kind. Show that $e_\psi\,e_\chi = 0$, and conclude that $\sum_g \psi(g)^{-1}\chi(g) = 0$.
 
 (c) Let $G$ be abelian. Show that each $x \in \mathbb C[G]$ is the sum of all $\hat x(\chi)\,e_\chi$, where $\hat x(\chi) = \sum_g a_g\,\chi(g)$ for $x = \sum_g a_g\,g$.
 +++ hint

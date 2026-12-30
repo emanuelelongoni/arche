@@ -22,7 +22,9 @@ piles:
     - 2
     - 3
     - 3
-    explanation: $24 = 1 + 1 + 4 + 9 + 9$ is the only way to write $24$ as a sum of five squares other than zero.
+    explanation: We need five squares other than zero with the sum $24$. Begin with five ones. To replace a one by $4$, $9$ or $16$ adds $3$, $8$ or $15$, and
+      $19$ is missing. With $15$ there would remain $4$, which is not a sum of threes and eights. Without it, $19 - 8b$ must be a multiple of $3$ and not
+      negative, so $b = 2$, and one $3$ remains. So $24 = 1 + 1 + 4 + 9 + 9$ is the only way.
     lean:
       status: open
       scope: To be written.
@@ -36,7 +38,8 @@ piles:
     answer:
     - 12
     - 6
-    explanation: $4 \cdot 1 + 2 \cdot 4 = 12$, and there is one factor for each class.
+    explanation: The dimension is $4 \cdot 1 + 2 \cdot 4 = 12$. In each of the six factors what commutes with everything has the dimension one. So together it
+      has the dimension six, and this is the number of classes. (A single class does not belong to a single factor.)
     lean:
       status: open
       scope: To be written.
@@ -74,8 +77,8 @@ piles:
     - The group with two elements has two of them.
     - What about the permutations of three things?
     answer: 0
-    explanation: The two rules are necessary, but they are not sufficient. $15$ is the product of two primes $3$ and $5$, and $3$ does not divide $5 - 1$,
-      so the group is cyclic.
+    explanation: The rule on the sum of the squares is not enough. $15$ is the product of the two primes $3$ and $5$, and $3$ does not divide $5 - 1$, so
+      [the group is cyclic](/atom/grp.sylow.order-pq-structure). So it has $15$ classes, and by the second rule there must be $15$ dimensions and not four.
     lean:
       status: open
       scope: To be written.

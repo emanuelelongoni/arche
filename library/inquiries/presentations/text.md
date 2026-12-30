@@ -174,7 +174,7 @@ There is a floor for it. It is laid with triangles and hexagons. At each corner 
 :::piece floors
 :::
 
-*Walk round a shape, and the same letters lead you across the second floor.* On an upright edge you stand still there.
+*Walk round a shape, and the same letters lead you across the second floor.* On an upright edge you stand still there. After one round the next step takes both walkers back to their beginning.
 
 :::try close
 Show that every bar leads back to its beginning on the second floor. How is it with a single cell?
@@ -223,13 +223,13 @@ Take the rim as $(b^{-1}a)^{3k}\, b^{3k}\, a^{-3k}$. Each of the three parts lea
 If the tray were covered with bars, its gold number would be a sum of zeros. So a tray with $3k$ rows, $k \ge 1$, cannot be filled. For nine rows no numbers and no colours could have shown this, for one can cover each of its cells once with sixteen bars laid and one taken away.
 :::
 
-Eight rows are still missing. For $N = 3k + 2$ the rim is $(b^{-1}a)^{3k+2}\,b^{3k+2}\,a^{-3k-2}$. Leave out the $3k$ steps in each part that lead round and back. The gold number falls by $k$, as before, and what remains is the rim of the tray with two rows, which has only three cells. Walk it on the second floor: it leads once round a gold triangle, to the left. So the gold number of the tray is $k + 1$.
+Eight rows are still missing. For $N = 3k + 2$ the rim is $(b^{-1}a)^{3k+2}\,b^{3k+2}\,a^{-3k-2}$. Leave out what leads round and back: $3k$ of the pairs $b^{-1}a$ in the first part, $3k$ letters $b$ in the second, and $3k$ letters $a^{-1}$ in the third. The gold number falls by $k$, as before, and what remains is the rim of the tray with two rows, which has only three cells. Walk it on the second floor: it leads once round a gold triangle, to the left. So the gold number of the tray is $k + 1$.
 
 :::law No tray of threes
 A tray with $N$ rows, $N \ge 1$, can never be filled with bars of three.
 :::
 
-John Conway and Jeffrey Lagarias [proved this in 1990](https://www.nokia.com/bell-labs/publications-and-media/publications/tiling-with-polyominoes-and-combinatorial-group-theory/), with this second floor. They also showed that for $8, 9, 17, 18, \dots$ rows no argument with colours or numbers can do it.
+John Conway and Jeffrey Lagarias [proved this in 1990](https://doi.org/10.1016/0097-3165%2890%2990057-4), with this second floor. They also showed that for $8, 9, 17, 18, \dots$ rows no argument with colours or numbers can do it.
 
 ## Up and down
 
@@ -251,12 +251,12 @@ If a tray is filled with bars and clovers, its gold number is the number of upri
 Whenever a tray with $3k$ or $3k - 1$ rows, $k \ge 1$, is filled with bars and clovers, there are exactly $k$ more clovers upright than on their heads.
 :::
 
-This is something that the rim knows. It does not know how the tiles lie, for one can fill a tray in many ways. But it knows this difference, before the first tile is laid.
+This is something that the rim knows. In general it does not say how the tiles lie: the tray with five rows can be filled with bars and clovers in $30$ ways. But it knows this difference, before the first tile is laid.
 
 :::piece clovers
 :::
 
-*Fill the tray with as few clovers as you can.* Choose what you lay, and press a cell. A bar gets its middle there. An upright clover gets its upper cell there, and one on its head its lower cell.
+*Fill the tray with as few clovers as you can.* Choose what you lay, and press a cell. A bar gets its middle there. An upright clover gets its upper cell there, and one on its head its lower cell. For some trays a button shows a filling with clovers alone.
 
 :::try twelve
 Now only clovers are allowed. Show that the tray with $N$ rows can be filled at most if $N$ leaves the remainder $0$, $2$, $9$ or $11$ on division by $12$.
@@ -272,7 +272,21 @@ For $N = 3k$ this is $\frac{k(3k+1)}2 - k = \frac{k(3k-1)}2$. It is even exactly
 For $N = 3k - 1$ we get $\frac{(3k-1)k}2 - k = \frac{3k(k-1)}2$. It is even exactly if $4$ divides $k$ or $k - 1$. So $N$ leaves the remainder $11$ or $2$.
 :::
 
-In these cases it works, and the same paper shows it. The piece above can be filled with clovers alone for $N = 2, 9, 11, 12$. Two clovers, one upright and one on its head, fill two rows of three, or three rows of two. With such blocks one fills a slanting strip that is $12$ cells wide and has $2$, $9$, $11$ or $12$ rows. Such strips lead from the tray with $N$ rows to the one with $N + 12$.
+That is only half of the answer: so far nothing says that a filling exists. But in all these cases there is one, as the same paper states.
+
+:::try strips
+Show that for every $N \ge 1$ that leaves the remainder $0$, $2$, $9$ or $11$ on division by $12$ the tray can be filled with clovers alone. For $N = 2, 9, 11, 12$ you may use the piece above.
++++ A hint
+Two clovers, one upright and one on its head, fill two rows of three cells. They also fill three rows of two.
++++ Another hint
+Cut the tray with $N + 12$ rows below its twelfth row. Which part of the rest is a tray with $N$ rows?
++++ Ours
+For $N = 2$ the tray is one upright clover. For $N = 9, 11, 12$ the button above shows a filling, with $9$ clovers upright and $6$ on their heads, with $13$ and $9$, and with $15$ and $11$.
+
+Now suppose that the tray with $N$ rows can be filled. The first twelve rows of the tray with $N + 12$ rows are a tray with twelve rows. Below it stand $N$ rows with $13, 14, \dots, N + 12$ cells. Take the first twelve cells of each. The others form a tray with $N$ rows. What was taken is a slanting block with $N$ rows of twelve cells.
+
+This block can be filled for each $N \ge 2$, for $N = 2x + 3y$ with whole numbers $x, y \ge 0$. Two rows of twelve are four times two rows of three, and three rows of twelve are six times three rows of two. So all three parts can be filled, and one gets from $N$ to $N + 12$.
+:::
 
 :::answer 1
 **What does a rim know of what it encloses?** Look at your first answer. What do you know now that no count of cells can tell? What have you seen that the rim cannot tell?
@@ -285,7 +299,7 @@ Turn everything round. Until now there was a tray, and we looked for something t
 $$ab = ba .$$
 Bring everything to one side, $a\,b\,a^{-1}b^{-1}$. A *rule* is a word that shall have no effect. Which other words then have no effect either, whatever the letters may stand for, as long as they obey the rules?
 
-Two things are certainly allowed. *One may put in or strike out a letter next to its reverse*, like $a\,a^{-1}$ or $a^{-1}a$. And *one may put in a rule*, at any place, also backwards and read from any of its letters on. If these steps lead from the empty word to a word $w$, we say that $w$ *follows* from the list. The least number of rules that one must put in on the way is the *cost* of $w$. One may also go from $w$ to the empty word, at the same cost. For a rule that has been put in can be taken out by putting in its reverse beside it and striking out.
+Two things are certainly allowed. *One may put in or strike out a letter next to its reverse*, like $a\,a^{-1}$ or $a^{-1}a$. And *one may put in a rule*, at any place, read from any of its letters on, and also backwards. To read a word *backwards* always means two things here: the letters come in the opposite order, and each is replaced by its reverse. So $a\,b\,c^{-1}$ read backwards is $c\,b^{-1}a^{-1}$, and this is just what undoes it. If these steps lead from the empty word to a word $w$, we say that $w$ *follows* from the list. The least number of rules that one must put in on the way is the *cost* of $w$. One may also go from $w$ to the empty word, at the same cost. For a rule that has been put in can be taken out by putting it in once more beside it, backwards, and striking out.
 
 Nothing else follows. For take the words as things to do, and count two of them as the same if such steps lead from one to the other. Then the letters obey the rules, and only those words have no effect that follow from the list. This is [the largest world](R:dev.grp.free.von-dyck.two-short-rules) in which the rules hold, and its name is the *group* with these letters and rules. A list may also be endless, and [some groups cannot do without](R:dev.grp.obey.lamps.million-rules) such a list.
 
@@ -300,7 +314,7 @@ Exchange neighbours. Each time that one replaces $ab$ by $ba$ one has put in one
 :::piece swap
 :::
 
-*Press between two letters to exchange them.* What stands next to its reverse disappears by itself. The picture shows the walk of the word, and each exchange lays a square. Get rid of the whole word with as few squares as you can.
+*Press between two letters to exchange them.* What stands next to its reverse disappears by itself. Each exchange lays a square, and the squares are counted. The picture shows the walk of the word. A square is shaded if the walk now goes round it another number of times than the first walk did. So if you exchange two letters and exchange them back, two squares have been laid and nothing is shaded. Get rid of the whole word with as few squares as you can.
 
 So a rule can be drawn as a *tile*. Draw a polygon whose edges carry letters and arrows so that one reads the rule round it. Lay such tiles together so that edges only meet if they carry the same letter and the same arrow. Bend and stretch the tiles as you like. A tile may also be turned over. Then its rule is read backwards. Single edges may stick out like threads. If the drawing is in one piece and has no holes, one can walk round it on the outside, go along a thread there and back, and read a word. We call such a drawing a *floor* for this word.
 
@@ -338,7 +352,7 @@ The empty word has a floor that consists of one corner. Suppose that a floor for
 So with each step we get a floor for the next word, and the number of tiles grows only when a rule is put in.
 :::
 
-A tray filled with bars is a floor for the rim of the tray, with the three words of the bars as rules. So the rim must follow from these three rules. But the reverse need not hold. A floor may be bent, and tiles may be turned over. On the tray they may not.
+Take a tray filled with bars. The upright edges on the rims of the bars carry no letter, and no two of them touch. So one can shrink each of them to a point. Then the tray is a floor for the word of its rim, with the three words of the bars as rules. So the rim must follow from these three rules. But the reverse need not hold. A floor may be bent, and tiles may be turned over. On the tray they may not.
 
 :::try fold
 On a board of squares there are lying strips of two and of three squares. Show that the word $a\,b\,a^{-1}b^{-1}$ of a single square follows from the rules of the two strips, though no strip has room in a single square. What does it cost?
@@ -394,11 +408,11 @@ Let $a$ add $1$ and let $t$ halve. Then the piece of the rim between the two end
 +++ Ours
 All edges $t$ of a street point to the same side of it. So the walk round the rim goes along one end with the arrow and along the other against it. A street joins a $t$ with a $t^{-1}$.
 
-Let $s$ be the piece of the rim between the two ends. Together with one side of the street it forms a closed walk that encloses a part of the floor, so $s$ has the same effect as a word in $a$ and $a^{-1}$ alone. So $s$ adds a whole number. In particular $s$ contains as many $t$ as $t^{-1}$, since otherwise it would stretch or shrink distances.
+Let $s$ be the piece of the rim between the two ends. Together with one side of the street it forms a closed walk in the floor. Such a walk has no effect. If it comes to some corner twice, it is made of shorter closed walks. If it goes along one edge and back, this is clear. And if it comes to no corner twice, what lies inside it is a floor for its word, so its word follows from the rule. So $s$ has the same effect as a word in $a$ and $a^{-1}$ alone. (If the street is a thread, $s$ itself is the closed walk.) So $s$ adds a whole number. In particular $s$ contains as many $t$ as $t^{-1}$, since otherwise it would stretch or shrink distances.
 
-Take the $j$th $t$ of the first block. With as many $t$ as $t^{-1}$ in between, its partner is the $j$th from the end in the second or in the fourth block. In the second case the piece between them is $t^{n-j}a\,t^{-(n-j)}$, which adds $2^{n-j}$. In the other case it is
+Take the $j$th $t$ of the first block. With as many $t$ as $t^{-1}$ in between, its partner is the $j$th from the end in the second block or in the fourth. If it lies in the second block, the piece between them is $t^{n-j}a\,t^{-(n-j)}$, which adds $2^{n-j}$. If it lies in the fourth block, the piece is
 $$s = t^{n-j}a\,t^{-n}\;a\;t^na^{-1}\,t^{-(n-j)} .$$
-Try it on a number $x$: the result is $x + 2^{-j}$. This is not a whole number more, for $j \ge 1$. So this case is impossible.
+Try it on a number $x$: the result is $x + 2^{-j}$. This is not a whole number more, for $j \ge 1$. So the partner does not lie in the fourth block, but in the second.
 :::
 
 :::try exact
@@ -431,7 +445,7 @@ It belongs to the surface of a pretzel with two holes. Cut this surface open alo
 :::piece shorten
 :::
 
-*Press a letter.* If at least five letters of the rule, read forwards or backwards in the ring, stand in a row from there on, they are replaced by the reverse of the remaining ones, and the word becomes shorter. Which of the words can be made to disappear?
+*Press a letter.* If at least five letters of the rule, read forwards or backwards in the ring, stand in a row from there on, they are replaced by the remaining ones, read backwards, and the word becomes shorter. Letters that then stand next to their reverses are struck out. Which of the words can be made to disappear?
 
 Each replacement makes the word shorter, so one is soon at the end. But one could be stuck: no long piece of the rule stands anywhere, and the word is not empty. Does it then perhaps follow all the same, in a cleverer way?
 
@@ -508,17 +522,17 @@ If there are several parts, at least two of them hang on the rest by one corner 
 So in $w$ stands the whole rim of a disc, read from some corner $o$ on. If the disc is a single tile, these are eight letters of the rule in a row. If it has more tiles, two of them have six edges in a row on the rim. The corners between these edges belong to one tile alone, so $o$ can lie between the edges of at most one of the two runs. The other run stands in $w$ without a break.
 :::
 
-So whoever is stuck may say: this word does not follow. Max Dehn found [this procedure for such surfaces](https://en.wikipedia.org/wiki/Word_problem_for_groups) and published it in 1912.
+So strike out letters next to their reverses, and shorten the word with the rule, as long as either is possible. If the word disappears, it follows. If one is stuck before that, it does not follow. Max Dehn found [this procedure for such surfaces](https://en.wikipedia.org/wiki/Word_problem_for_groups) and published it in 1912.
 
 :::try price
 Show that a word with $L$ letters that follows from the rule of eight costs at most $\frac L4$.
 +++ A hint
 What becomes of six letters of the rule that stand in a row, and how much shorter is the word then?
 +++ Ours
-Strike out letters next to their reverses, as long as there are any. This costs nothing. If the word is not empty, it contains six letters of the rule in a row. Replace them by the reverse of the other two. For this one puts in one rule, and the word becomes shorter by at least $4$. So this can happen at most $\frac L4$ times.
+Strike out letters next to their reverses, as long as there are any. This costs nothing. If the word is not empty, it contains six letters of the rule in a row. Replace them by the other two, read backwards. For this one puts in one rule, and the word becomes shorter by at least $4$. So this can happen at most $\frac L4$ times.
 :::
 
-What a contrast. With $ab = ba$ the cost can grow like the square of the length, with $t\,a\,t^{-1} = a^2$ like a power of $2$, and here it cannot grow faster than the length itself. A floor of octagons is never far from its rim. The groups for which the cost grows no faster than the length are called *hyperbolic*, and for each of them [such a list of replacements](A:grp.hyperbolic.dehn) exists.
+What a contrast. With $ab = ba$ the cost can grow like the square of the length, with $t\,a\,t^{-1} = a^2$ like a power of $2$, and here it cannot grow faster than the length itself. A floor of octagons is never far from its rim. Take a group that is given by finitely many letters and finitely many rules, and suppose that there is a number $C$ such that each word with $L$ letters that follows costs at most $C \cdot L$. The groups for which this is so are exactly the *hyperbolic* ones. Usually they are defined by [distances in the group](A:grp.hyperbolic.space). That each of them has [such a list of replacements](A:grp.hyperbolic.dehn), and so a cost of this kind, is proved there. That the cost in turn forces the distances is a theorem of Mikhail Gromov, which we only report. Finitely many rules are essential: whoever takes *all* words that shall have no effect as rules pays at most $1$ for each of them, in any group.
 
 :::answer 2
 **What does a rim know of what it encloses?** You have seen floors that grow like the rim, like its square, and like a power of $2$. What does the rim always know, and what does it know only for some lists? Write down what you would say now.
@@ -546,28 +560,30 @@ For $N = 1$ the only cell is the middle one, and nothing has to be laid. For $N 
 Now let $N = 4$. Number the rows $0, 1, 2, 3$. The sum of these numbers over all cells is $0 + 2 + 6 + 12 = 20$. Every bar covers a sum divisible by $3$. So the number of the row with the free cell leaves the remainder $2$, and the free cell lies in the third row. By symmetry it also lies in the third row counted from each of the other two tips. The only cell of which this is true is the middle one.
 :::
 
-The rim of the tray with four rows does not lead back on the second floor. Without the hole this would be a proof that nothing can be done. With the hole it only says that *something* is inside. Every hole has a rim of its own, and its word can carry away what is left over. So whoever only walks round the outside can never exclude that there is a hole.
+The rim of the tray with four rows does not lead back on the second floor. Without the hole this would be a proof that nothing can be done. With the hole it only says that *something* is inside. Every hole has a rim of its own, and its word can carry away what is left over. So a word that does not lead back forbids only a covering without holes. Whether there is room for a hole, and whether one is there, has to be seen inside.
 
 ## No bound
 
-The second kind of silence is deeper. Suppose that somebody gives you a list of rules and a word, and you want to know whether the word follows. You can try all floors: first those with one tile, then those with two, and so on. If the word follows, you will find it out one day. If it does not, you search for ever. When may you stop?
+The second kind of silence is deeper. Suppose that somebody gives you finitely many letters, a finite list of rules and a word, and you want to know whether the word follows. You can try all floors for the word: first those without tiles, then those with one tile, then those with two, and so on. For each number of tiles there are only finitely many, as we shall see. If the word follows, you will find it out one day. If it does not, you search for ever. When may you stop? (With an endless list not even this search is always possible, for it may be that no program can write down the rules.)
 
 :::try bound
-A finite list of rules is given. Show that the following two are the same. *First,* there is a program that decides for every word whether it follows. *Second,* there is a program that calculates for each $L$ a number $B(L)$ such that every word with at most $L$ letters that follows costs at most $B(L)$.
+Finitely many letters and a finite list of rules are given. Show that the following two are the same. *First,* there is a program that decides for every word whether it follows. *Second,* there is a program that calculates for each $L$ a number $B(L)$ such that every word with at most $L$ letters that follows costs at most $B(L)$.
 +++ A hint
 There are only finitely many words with at most $L$ letters.
 +++ Another hint
 For the other direction: a word that costs at most $B$ has a floor with at most $B$ tiles. How many edges can this floor have?
 +++ Ours
-*From the first to the second.* For a given $L$ go through all words with at most $L$ letters. Ask the program which of them follow. For each of these search for a floor, by the number of tiles, until one is found. This comes to an end, because the floor exists. Let $B(L)$ be the largest number of tiles that was needed.
+*Floors can be tried one after another.* Let $w$ have $L$ letters, and let no rule have more than $q$ letters. Each edge of a floor for $w$ belongs to a tile or occurs on the walk round the floor. So a floor with at most $m$ tiles has at most $qm + L$ edges. It does not matter how the edges are bent. All that counts is which corners each edge joins, its letter and its arrow, in which order the edges follow one another round each corner, and where on the outside the walk begins. With at most $qm + L$ edges there are only finitely many such descriptions, and a single corner without an edge is one of them. For each a program can check whether it is a floor for $w$. Is it in one piece? Can it be drawn on paper? From the order round the corners one can read off the walks round all fields, the outside among them, and a drawing in one piece fits on paper exactly if corners minus edges plus fields is $2$. Then one reads the words of these walks: that of the outside must be $w$, and each other one a rule, perhaps read backwards.
 
-*From the second to the first.* Let a word $w$ with $L$ letters be given. Calculate $B(L)$. If $w$ follows, it has a floor with at most $B(L)$ tiles. Its edges belong to tiles or occur on the walk round it. So if no rule has more than $q$ letters, there are at most $q\,B(L) + L$ edges. There are only finitely many ways to draw such a floor. Try them all.
+*From the first to the second.* For a given $L$ go through all words with at most $L$ letters. As there are finitely many letters, there are only finitely many. Ask the program which of them follow. For each of these try the floors with $0, 1, 2, \dots$ tiles until one is found. This comes to an end, because a floor exists. Let $B(L)$ be the largest number of tiles that was needed.
+
+*From the second to the first.* Let a word $w$ with $L$ letters be given. Calculate $B(L)$. If $w$ follows, it has a floor with at most $B(L)$ tiles. There are only finitely many of these. Try them all. If none is a floor for $w$, then $w$ does not follow.
 :::
 
 So a rim would have to say how large its floor can be. In 1955 Pyotr Novikov showed that there is [a finite list of rules](A:grp.undecidable.novikov-boone) for which no program decides which words follow, and William Boone found another proof in 1958. For such a list no function that a program can calculate is a bound for the cost of the words that follow. Whatever program somebody writes to say how many tiles are enough for $L$ letters, for some $L$ it says too little.
 
 :::try witness
-There is a second way to search. While one person tries all floors, another one tries all shuffles of $1, 2, 3, \dots$ cards that obey the rules, and looks whether the word has an effect. When do the two together come to an end with every word?
+Again there are finitely many letters and finitely many rules. There is a second way to search. While one person tries all floors, another one takes $1, 2, 3, \dots$ cards, tries all ways to give each letter a shuffle of them so that the rules are obeyed, and looks whether the word has an effect. When do the two together come to an end with every word?
 +++ A hint
 What does each of them find, and when does neither find anything?
 +++ Ours
@@ -576,7 +592,9 @@ If the word follows, the first one finds a floor, and the second one never finds
 For Novikov's list there must therefore be a word that does not follow and has no effect in any shuffles of finitely many cards that obey the rules.
 :::
 
-A floor or a pair of shuffles: this was the choice for the tray too. Each of the two is a proof that everybody can check. For some lists there are words with neither a floor nor shuffles of finitely many cards that betray them. There are even [four rules](R:dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle) for which *no* word at all has an effect in finite shuffles, although the group is infinite.
+A floor, or things that obey the rules and betray the word: this was the choice for the tray too. For a finite list a floor is a proof that everybody can check, and so are shuffles of finitely many cards. If a word does not follow, there is always something that betrays it, namely the largest world in which the rules hold. But it may be endless, like the second floor. That one has a pattern, so we could see that the rules hold and where the walk ends. In general there need not be such a pattern. Whatever one agrees to accept as a proof that a word does *not* follow, if a program can check such proofs and never accepts a false one, then for Novikov's list some word that does not follow has no such proof. For otherwise one could search for a floor and for such a proof side by side, and one of the two would always be found.
+
+So for some lists there are words with neither a floor nor shuffles of finitely many cards that betray them. There are even [four rules](R:dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle) for which *no* word at all has an effect in finite shuffles, although the group is infinite.
 
 # Your turn
 @ What would you walk round?
@@ -632,7 +650,7 @@ For the second question take a very small covering of a surface that is not a ba
 +++ Ours
 The five sides together are a disc. One can press the box flat so that the bottom lies in the middle and the four walls round it, and nothing overlaps. It is a patch without holes, and its rim is the rim of the sixth side. By the first law it has no effect.
 
-In the same way for every covering of a ball with tiles whose rims come to no corner twice: all tiles but one form a disc. For other surfaces it is false. Take a sheet with four edges, and glue the right edge to the left one and the upper one to the lower one. The result is the surface of a ring, covered with a single tile. All tiles but one have no effect, for there are no others. But the word of this tile is $a\,b\,a^{-1}b^{-1}$, and $a$ and $b$ may be any two shuffles.
+In the same way for every covering of a ball with tiles whose rims come to no corner twice: all tiles but one form a disc. For other surfaces it is false. Take a sheet of three times three squares, and glue its right side to the left one and its upper side to the lower one. The result is the surface of a ring with nine tiles, and the rim of each comes to four different corners. Let $a$ stand on the three edges that lead to the right through the last column, in all three heights, and $b$ on the three edges that lead upwards through the last row. All other edges change nothing. The square in the last column and the last row has the word $a\,b\,a^{-1}b^{-1}$. The two others in the last column have $a\,a^{-1}$, the two others in the last row $b\,b^{-1}$, and the remaining four say nothing. So all tiles but one have no effect. But if $a$ exchanges the first two of three cards and $b$ the last two, the last tile has one.
 :::
 
 ## New, and still open
@@ -659,11 +677,11 @@ Then the largest cost of a word grows like a tower $2^{2^{2^{\cdots}}}$ whose he
 :::
 
 :::ours
-If the patch has no holes, the rim knows the sum of everything that one can collect while walking and that cancels when one goes along an edge there and back. The number of cells is of this kind, but there is more. Whatever the letters may stand for, if no tile has an effect, the rim has none. On the second floor even the number of rounds adds up, and so the rim of a tray knows how many more clovers stand upright than on their heads, although it does not know where a single one of them lies.
+Write a number at each edge, and count it with the opposite sign if one goes along the edge the other way. If the patch has no holes and all tiles are walked round in the same sense as the patch, the sum along the rim is the sum of the sums round the tiles. The number of cells can be found in this way, but there is more. Letters that stand for shuffles cannot simply be added, for their order matters. But if no tile has an effect, the rim has none. On the second floor, if every tile leads back, even the number of rounds adds up. So the rim of a tray knows how many more clovers stand upright than on their heads, although in general it does not say where they lie.
 
 What it can say in this way is exactly whether there is a floor of rules inside it, with tiles that may be bent and turned over. This is not the same as whether the tray can be filled. If the rim says no, it is impossible. If it says yes, one still has to look inside.
 
 It does not say how large the floor is. For some lists one sees at the rim a tile that one can take away, and then the next one, until nothing is left. For others a rim of $84$ letters encloses two million tiles. And there are finite lists for which no program can calculate a bound. Then no program can tell for every rim when to stop looking.
 
-To say no one needs a witness, two shuffles or a second floor. To say yes one needs a floor. Each of them can be laid on the table and checked. The art is to know which of the two to look for.
+To say yes one needs a floor, and for a finite list a floor can be laid on the table and checked. To say no one needs something that obeys the rules and betrays the word, such as two shuffles or a second floor. It always exists, but it may be endless. And for some finite lists every kind of proof that a program can check leaves out some words to which the answer is no. For the others the art is to know which of the two to look for.
 :::

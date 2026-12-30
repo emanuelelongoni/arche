@@ -162,7 +162,7 @@ export const drawn = (i) => {
   if (i === 0) return [run((x) => [x, x * x], a, b)];
   if (i === 1) return [run((x) => [x, x * (x - 1) * (x - 2) * (x - 3) * (x - 4)], -0.3, 4.3)];
   if (i === 3) return [run((t) => [Math.cos(t), Math.sin(t)], 0, 2 * Math.PI)];
-  // y² - xy - x² = s has for each x the two y with (y - x/2)² = 5x²/4 + s
+  // y² - xy - x² = s means (y - x/2)² = 5x²/4 + s: two real y where the right side is positive, one where it is 0, none where it is negative
   const y = (x, s, e) => [x, x / 2 + e * Math.sqrt(Math.max(0, 1.25 * x * x + s))], w = Math.sqrt(0.8);
   return [run((x) => y(x, 1, 1), a, b), run((x) => y(x, 1, -1), a, b), [...run((x) => y(x, -1, 1), b, w).slice(0, -1), ...run((x) => y(x, -1, -1), w, b)], [...run((x) => y(x, -1, 1), a, -w).slice(0, -1), ...run((x) => y(x, -1, -1), -w, a)]];
 };

@@ -10,7 +10,12 @@ let count = 0;
 for (const id of ids) {
   const answer = await page.goto(`${site}/read/${id}`, { waitUntil: "networkidle" });
   if (!answer?.ok()) throw new Error(`${id}: ${answer?.status()}`);
-  // A closed fold has no width, so open them all first.
+  // What is closed has no width. So answer each question of yes or no, and then open every fold.
+  await page.waitForFunction(() => !document.querySelector("[data-waits]"));
+  for (const pause of await page.locator("[data-study]:has(> [aria-live])").all()) {
+    const button = pause.locator("button").first();
+    if (await button.count()) await button.dispatchEvent("click");
+  }
   const wide = await page.evaluate(() => {
     for (const fold of document.querySelectorAll("details")) fold.open = true;
     return [...document.querySelectorAll(".katex-display")].flatMap((formula) => {

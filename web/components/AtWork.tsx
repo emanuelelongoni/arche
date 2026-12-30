@@ -71,7 +71,7 @@ export function Moves({ moves }: { moves: Move[] }) {
   );
   return (
     <section className="links moves" aria-labelledby="moves">
-      <h2 id="moves">How such theorems are proved</h2>
+      <h2 id="moves">Techniques that prove these theorems</h2>
       {rows(moves.slice(0, MOVES))}
       {moves.length > MOVES && (
         <details className="more">

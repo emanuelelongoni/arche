@@ -1,0 +1,28 @@
+.rad-eq {
+  font-size: 1.12em;
+}
+.rad-table {
+  width: 100%;
+  max-width: 460px;
+  margin: 12px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.rad-table :is(td, th) {
+  padding: 7px 4px;
+  font-weight: 400;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+.rad-table th[scope="row"] {
+  text-align: left;
+  white-space: nowrap;
+}
+.rad-table__sum :is(td, th) {
+  font-weight: 600;
+  border-bottom: 0;
+}
+.rad-table__sum [data-on] {
+  background: var(--moss-soft);
+  border-radius: 8px;
+}

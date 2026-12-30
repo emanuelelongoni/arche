@@ -31,12 +31,12 @@ Where does a candle at $t$ go in the first mirror, and where in the second? Wher
 The first mirror gives $-t$. The second gives $2a - t$, because the mirror lies in the middle between a point and its image. Both together give $2a + t$.
 :::
 
-So the two reflections together are a turn by $2a$, *twice the angle between the mirrors*. The turns and reflections that come about form [a dihedral group](/read/dev.grp.zoo.dn-two-involutions.two-mirrors), if there are finitely many. For $a = 72^\circ$ this is $144^\circ$, and after five such turns the candle is back:
+So the two reflections together are a turn by $2a$, *twice the angle between the mirrors*. For $a = 72^\circ$ this is $144^\circ$, and after five such turns the candle is back:
 $$17^\circ,\ 161^\circ,\ 305^\circ,\ 89^\circ,\ 233^\circ,\ 17^\circ .$$
-One reflection of these five gives five more. If the candle stands at $17^\circ$, there are ten.
+One reflection of these five gives five more. If the candle stands at $17^\circ$, there are ten. The five turns and five reflections form [a dihedral group](/read/dev.grp.zoo.dn-two-involutions.two-mirrors).
 
 :::recall guess
-With $72^\circ$ there are ten candles, or only five if the candle stands at $36^\circ$, exactly in the middle. Five angles of $72^\circ$ do fill the whole turn, but the second mirror image of the candle does not stand where the first one is. Only in the middle do they fall together.
+With $72^\circ$ there are ten candles, or only five if the candle stands at $36^\circ$, exactly in the middle. Five angles of $72^\circ$ do fill the whole turn. But go round from one angle to the next, and reflect the candle each time. After five steps you are in the first angle again, and there the image stands at $72^\circ - 17^\circ = 55^\circ$, and not at $17^\circ$. A second round is needed. Only in the middle, at $36^\circ$, do the two places fall together.
 :::
 
 :::pause
@@ -107,7 +107,7 @@ Could two different elements carry $C$ to the same room? Then one of them, follo
 
 Let the walls of $C$ be numbered, and let $s_1, s_2, \ldots$ be the reflections in them. A product such as $s_1s_3s_2$ describes [a walk][^walk]
 $$C, \quad s_1C, \quad s_1s_3C, \quad s_1s_3s_2C .$$
-We read the word from the left, although as maps the last letter acts first. The reason is that then neighbours in this list share a wall. The rooms $C$, $s_2C$, $s_3s_2C$ would in general not be neighbours. Indeed $C$ and $s_2C$ share the wall $2$ of $C$, and $s_1s_3$ carries both of them to $s_1s_3C$ and $s_1s_3s_2C$. *In each step exactly one mirror is crossed.*
+We read the word from the left, although as maps the last letter acts first. The reason is that then neighbours in this list share a wall. In the list $C$, $s_2C$, $s_3s_2C$ the last two rooms would in general not be neighbours. Indeed $C$ and $s_2C$ share the wall $2$ of $C$, and $s_1s_3$ carries both of them to $s_1s_3C$ and $s_1s_3s_2C$. *In each step exactly one mirror is crossed.*
 
 [^walk]: ![walk]
   The walk of $s_1s_2s_1$ for two mirrors at $60^\circ$. The number at each step says which wall of the *first* room has been carried there. The last mirror is the wall $2$ of $C$ itself, but the walk crosses it as an image of the wall $1$.

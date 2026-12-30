@@ -17,12 +17,6 @@ We also want that the three mirrors bound a room, a triangle that no further mir
 Is there a group with three elements $a$, $b$, $c$, each different from $e$ with the square $e$, so that $ab$, $bc$ and $ac$ have exactly the orders $3$, $7$ and $2$? And could one find it without the triangle?
 :::
 
-:::pause no
-The product of two mirrors at the angle $\frac{360^\circ}7$ also has the order $7$. There is a triangle on the sphere with the angles $90^\circ$, $60^\circ$ and $\frac{360^\circ}7$. Is this triangle a room?
-+++
-No. Around the corner with the angle $\frac{360^\circ}7$ the two mirrors make seven mirrors, and one of them cuts the triangle in the middle of this angle. The orders are right all the same, so for this one table a trick helps. But it needs a triangle that happens to exist, and it says nothing about the mirrors that cut it.
-:::
-
 Try some orders. The three walls of one room are given, and the picture shows the images of this room.
 
 ::live grp-mirrors/orders
@@ -103,6 +97,12 @@ Yes. For any number of letters and any table of orders the group given by these 
 :::
 
 For $2, 3, 7$ three matrices with three rows are enough. There is no need to look for a place where the mirrors stand.
+
+:::pause no
+The product of two mirrors at the angle $\frac{360^\circ}7$ also has the order $7$. There is a triangle on the sphere with the angles $90^\circ$, $60^\circ$ and $\frac{360^\circ}7$. Is this triangle a room?
++++
+No. Around the corner with the angle $\frac{360^\circ}7$ the two mirrors make seven mirrors, and one of them cuts the triangle in the middle of this angle. The orders are right all the same, so for this table a trick helps. But it needs a triangle that happens to exist, and it says nothing about the mirrors that cut it.
+:::
 
 ::drills prescribe
 

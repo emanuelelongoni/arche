@@ -25,7 +25,7 @@ Look at the length of the steps. They are not equally long. And yet the number o
 
 Let the inner curve be a circle with the *same centre* as the outer one. Then all steps are equal, and each step is a turn by the same angle. If one point is home after $n$ steps, $n$ times the angle is a multiple of $360^\circ$, and then all points are home.
 
-So it would be enough to turn every picture into this one. *Can one move the plane so that both ellipses become circles with one centre?* The movement must carry straight lines to straight lines. An affine map, that is a linear map followed by a shift, can make one of the two ellipses a circle. But the other one then stays an ellipse in general.
+So it would be enough to turn every picture into this one. *Can one move the plane so that both ellipses become circles with one centre?* The movement must carry straight lines to straight lines. An affine map, that is a linear map followed by a shift, can make one of the two ellipses a circle. But the other one then stays an ellipse in general. (For [a ring of beads between two circles](/read/dev.geo.circles.beads.four-in-a-ring) there is a movement that gives both circles one centre. It is an inversion. It does not keep straight lines, but beads do not need them.)
 
 So with affine maps the picture cannot be changed enough. *But nobody forces us to measure the circle with the usual ruler.* What we need is only this: a way of measuring arcs such that each step has the same length. In this measure the step is a turn.
 

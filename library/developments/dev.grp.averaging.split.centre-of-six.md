@@ -22,7 +22,7 @@ Is there another way to split these four lists? And who decides?
 ::live grp-averaging/own-centre
 
 :::write guess line | Write your guess
-A group moves the vectors of a space and keeps a subspace. When is there a second subspace that it keeps, too, so that both together give the whole space? What could go wrong modulo $2$?
+A group moves the vectors of a space and keeps a subspace. When is there a second subspace that it keeps, too, so that each vector is a sum of one vector of each, in only one way? What could go wrong modulo $2$?
 :::
 
 ## A splitting is a point
@@ -107,7 +107,7 @@ Let $G$ be a finite group and $F$ a field in which $|G|$ is not zero. Then every
 The dimension goes down with each splitting, so this comes to an end. Let us call these subspaces the *pieces*.
 
 :::pause
-The lists of three numbers are the constant ones and those with the sum zero. Is $S$ a piece, or does it contain a kept line? Use usual numbers, and look first at the exchange of the first two places.
+Every list of three numbers is the sum of a constant one and one with the sum zero. Is $S$ a piece, or does it contain a kept line? Use usual numbers, and look first at the exchange of the first two places.
 +++
 A kept line is spanned by a list that each exchange multiplies by a number. The exchange of the first two places does this in $S$ only with the multiples of $(1, 1, -2)$, which it leaves alone, and of $(1, -1, 0)$, whose sign it changes. Now exchange the last two places. One gets $(1, -2, 1)$ and $(1, 0, -1)$. These are not on the old lines. So [there is no kept line](/atom/grp.extensions.eg-standard-representation-of-s3), and $S$ is a piece.
 :::
@@ -148,12 +148,12 @@ Average the square of the *length*: calculate the sum of $|v|^2$, $|Mv|^2$ and $
 $M^2(x, y) = (y - x, -x)$. The sum is $(x^2 + y^2) + (y^2 + (x - y)^2) + ((x - y)^2 + x^2) = 4\,(x^2 - xy + y^2)$. If one puts $Mv$ in place of $v$, the three terms change their places, for $M^3v = v$.
 :::
 
-So $M$ turns [this ellipse][^ellipse] in itself. For the new scalar product it is a circle, and $M$ is a turn by $120^\circ$. The same can be done with any finite group of real matrices. Take a basis of vectors of length one at right angles to each other, for the new scalar product. In this basis the matrices of the group are orthogonal.
+So $M$ turns [this ellipse][^ellipse] in itself. The number $x^2 - xy + y^2$ is the square of the length for a new scalar product, the average of the usual one over the three maps $1, M, M^2$, up to a factor. For it the ellipse is a circle, and $M$ is a turn by $120^\circ$. The same can be done with any finite group of real matrices. Take a basis of vectors of length one at right angles to each other, for the new scalar product. In this basis the matrices of the group are orthogonal.
 
 [^ellipse]: ![ellipse]
   The ellipse $x^2 - xy + y^2 = 1$. The map $M$ carries the three marked points around.
 
-*Two averages, two gains.* The first proof needs only that one may divide, so it holds over many fields. The second needs numbers with signs, since a sum of squares must not become zero. But it shows more: [every finite group of real matrices](/atom/grp.extensions.maschke.proof-average-an-inner-product) consists of orthogonal ones, if one chooses the basis well.
+*Two averages, two gains.* The first proof needs only that one may divide, so it holds over many fields. The second needs real or complex numbers, since a sum of the squares $|z|^2$ is zero only if all terms are. But it shows more: [every finite group of real matrices](/atom/grp.extensions.maschke.proof-average-an-inner-product) consists of orthogonal ones, if one chooses the basis well.
 
 ## Not the only one
 

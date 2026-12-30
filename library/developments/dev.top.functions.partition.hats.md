@@ -48,7 +48,7 @@ So we want to average local choices, with weights that change from place to plac
 
 ## A hat for each set
 
-Take the line and the three open sets $x < 1$, $0 < x < 3$ and $x > 2$. How deep does a point lie in an open set? A good measure is its distance from the outside, but not more than $1$. This gives three [continuous functions][^depth] $a_1, a_2, a_3$, each positive exactly on its set. At each point at least one of them is positive. So divide by their sum, and the weights are found?
+Take the line and the three open sets $x < 1$, $0 < x < 3$ and $x > 2$. How deep does a point lie in an open set? A good measure is its distance from the outside, but not more than $1$. This gives three [continuous functions][^depth] $a_1, a_2, a_3$, each positive exactly on its set. The graph of such a function sits like a hat on its set. At each point at least one of them is positive. So divide by their sum, and the weights are found?
 
 [^depth]: If a set is the whole space, let its function be $1$ everywhere.
 
@@ -96,7 +96,7 @@ Each term is continuous on all of $X$: [inside $U_p$ this is clear, and around a
 
 [^glue]: Here we need that the weight ends before the border. With the first attempt the term could jump there.
 
-In the corridor the allowed heights at $z$ are the numbers strictly between $g(z)$ and $h(z)$. They form an interval, and an interval is convex. *So one can always walk all the way round*, however irregular the steps are.
+In the corridor the allowed heights at $z$ are the numbers strictly between $g(z)$ and $h(z)$. They form an interval, and an interval is convex. *So one can always walk all the way round*, however irregular the steps are, if only near each point some constant height fits.
 
 :::pause
 Why is it important that near each *point* only finitely many weights are at work, and not only at each point? Take the interval from $0$ to $1$ with the weight $1 - x$, and $x$ times a row of hats with peaks at $1, \frac12, \frac13, \dots$ that add up to $1$ for $x > 0$. On the hat at $\frac1n$ let the choice be $n$.

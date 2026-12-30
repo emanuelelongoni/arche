@@ -34,6 +34,8 @@ Let a space with a distance be covered by a family of open sets. We say that the
 A space is *compact* if every family of open sets that covers it has finitely many members that already cover it.
 :::
 
+That $[0, 1]$ has this property is [the theorem of Heine and Borel](/atom/ana.line.heine-borel). Here is the idea. Go from $0$ to the right as long as finitely many sets are enough, and let $s$ be the least upper bound of the numbers that one reaches. Some set of the family contains $s$ and a small interval around it. So with this one set more one gets to $s$, and beyond it if $s < 1$. But beyond it is impossible, since $s$ was an upper bound. So $s = 1$, and $1$ itself is reached.
+
 So keep finitely many sets. In the opening two are enough, the set $[0, \frac1{10})$ of the number $0$ and the set of the number $1$, which contains everything but $0$. In them $0$ has the margin $\frac1{10}$ and $1$ has the margin $1$. The smaller of these two numbers is $\frac1{10}$. Is this a margin for all?
 
 :::pause no
@@ -96,9 +98,9 @@ A family of subsets that contains the empty set, all subsets of its members, and
 [^ideal]: The name comes from algebra. The subsets of a set form a ring, with the symmetric difference as sum and the intersection as product. The ideals of this ring are exactly these families.
 
 :::pause
-Which of the three rules says that the family contains nothing but sets that are in some sense small? And may the whole space be a member?
+One often thinks of the members of an ideal as the small sets. Does one of the three rules say that they are small? And may the whole space be a member?
 +++
-The second. If a set is a member, so is everything inside it. The whole space may be a member, and then all subsets are. The induction says that this must happen if the space is compact and every point has an open member around it.
+None of them does. The second comes nearest: if a set is a member, so is everything inside it. But the whole space may be a member, and then all subsets are. The induction says that this must happen if the space is compact and every point has an open member around it.
 :::
 
 Does this induction hold in other spaces too? Suppose that a space has it, and let a family of open sets cover the space. Call a subset good if *finitely many sets of the family cover it*. The empty set is good, for it needs none. Subsets of good sets are good. If finitely many sets cover $A$ and finitely many cover $B$, together they cover $A \cup B$. And each point lies in a set of the family, which is covered by one, namely itself. So the whole space is good. That is, finitely many sets of the family cover it, and the space is compact.
@@ -130,13 +132,15 @@ When can one take the same $\delta$ for all $x$? This is a question on margins. 
 Let $f$ be a continuous map from a compact metric space $X$ to a metric space $Y$. Then for every $\varepsilon > 0$ there is a $\delta > 0$ such that $d(f(x), f(x')) < \varepsilon$ for *all* $x, x' \in X$ with $d(x, x') < \delta$.
 :::
 
-One says that $f$ is *uniformly* continuous. This small gain is used all the time. For instance, one wants to find the area under the curve of a continuous function on $[0, 1]$ by thin strips. If $f$ varies by less than $\varepsilon$ in *every* strip of width less than $\delta$, then [the error is less than $\varepsilon$](/read/dev.ana.integral.fundamental-one.broken-milometer), whatever the function looks like.
+This is the theorem of Heine and Cantor. One says that $f$ is *uniformly* continuous. This small gain is used all the time. For instance, one wants to find the area under the curve of a continuous function on $[0, 1]$ by thin strips. If $f$ varies by less than $\varepsilon$ in *every* strip of width less than $\delta$, then [the error is less than $\varepsilon$](/read/dev.ana.integral.fundamental-one.broken-milometer), whatever the function looks like.
 
 :::pause
 The function $\sqrt x$ on $[0, 1]$ has at $0$ a vertical tangent. It gets steeper and steeper there. Is it uniformly continuous?
 +++
 Yes, for it is continuous, and $[0, 1]$ is compact. How steep it is does not matter. Here one can even name a $\delta$, namely $\varepsilon^2$. If $x' \ge x$, then $(\sqrt{x'} - \sqrt x)^2 \le (\sqrt{x'} - \sqrt x)(\sqrt{x'} + \sqrt x) = x' - x$.
 :::
+
+Sometimes the theorem helps although the space is not compact. Let $f$ be continuous on the numbers with $0 < x \le 1$, and let it have a limit at $0$. Give $f$ this limit as its value at $0$. Now it is continuous on $[0, 1]$, so it is uniformly continuous, and it remains so if one takes the $0$ away again.
 
 ::drills uniform
 

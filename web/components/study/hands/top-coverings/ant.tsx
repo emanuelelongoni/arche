@@ -22,7 +22,7 @@ const line = (from: number, to: number, y: (t: number) => number) => `M${Array.f
 /** An ant on a winding wire, and its shadow. */
 export default function Ant() {
   const [i, setI] = useState(0);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(10);
   const svg = useRef<SVGSVGElement>(null);
   const move = (v: number) => setAt(clamp(Math.round(v), -PART, 2 * PART));
   const { from, to } = WIRES[i];

@@ -60,7 +60,7 @@ Now let $G$ be any topological group in one piece, and let $N$ be a normal subgr
 
 [^discrete]: One says that $N$ is *discrete*. With the topology of a part every subset of $N$ is then open.
 
-Fix $n$ in $N$, and let $g$ run through $G$. The element $g n g^{-1}$ depends continuously on $g$, and it stays in $N$. The image of a connected space is [connected][^image]. But in $N$ only single points are connected. So $g n g^{-1}$ is always the same element. For $g = 1$ it is $n$. Hence $g n g^{-1} = n$ for all $g$, that is, $gn = ng$.
+Fix $n$ in $N$, and let $g$ run through $G$. The element $g n g^{-1}$ depends continuously on $g$, and it stays in $N$. The image of a connected space is [connected][^image]. But in $N$ only single points are connected: [its pieces](/read/dev.top.connected.components.people-who-never-meet) are its points. So $g n g^{-1}$ is always the same element. For $g = 1$ it is $n$. Hence $g n g^{-1} = n$ for all $g$, that is, $gn = ng$.
 
 [^image]: [Can a space be painted so that nobody lives at a border?](/read/dev.top.connected.intervals.nobody-at-a-border) A space is connected if it has a point and is not the union of two disjoint nonempty open parts.
 

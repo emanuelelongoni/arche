@@ -99,6 +99,7 @@ test("what was written before signing in is offered, moved, and then only in the
 });
 
 test("signing out leaves nothing behind, and another reader sees nothing of it", async ({ browser }) => {
+  test.slow(); // Three sign-ins, two sign-outs and both readers' desks.
   const page = await device(browser);
   await signIn(page, "first");
   await board(page);
@@ -187,7 +188,8 @@ test("answers to exercises are the same on every device, and leave with their re
   await full(mac).toHaveCount(0);
   await signIn(mac, "drills");
   await mac.goto(READING);
-  await full(mac).toHaveCount(2);
+  // We left the account page immediately. Allow the same sync window as on the desk.
+  await full(mac).toHaveCount(2, { timeout: 15_000 });
   // Deleting everything reaches the other device, and nothing there brings it back.
   await pad.goto("/account");
   await pad.getByRole("button", { name: "Delete everything I have written" }).click();

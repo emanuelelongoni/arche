@@ -74,8 +74,8 @@ test("on a sharp screen an inquiry answers where it stands, and leads to its rea
   await still(page);
   const at = await crown(page, (c) => c.anchors().find((a) => a.key === "fibres")!);
   await page.mouse.click(at.x, at.y);
-  // Either the leaf under the pointer opened, or the inquiry was chosen.
-  await expect(page).toHaveURL(/in=fibres|\/read\//);
+  // Either a reading opens or the map updates its URL once it settles, as in still().
+  await expect(page).toHaveURL(/in=fibres|\/read\//, { timeout: 15_000 });
   await context.close();
 });
 

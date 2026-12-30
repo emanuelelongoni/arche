@@ -21,7 +21,7 @@ def test_incremental_matches_full_after_edit_delete_and_rollover(monkeypatch):
 
     monkeypatch.setattr(snap, "comments", comments)
     monkeypatch.setattr(snap.astra, "gh", lambda route: {"comments": len(state[int(route.split("/")[1])])})
-    monkeypatch.setattr(snap.astra, "LEDGER", 3)
+    monkeypatch.setattr(snap.astra, "LEDGERS", (3,))
     monkeypatch.setattr(snap, "BOARDS", (1,))
     first = snap.collect({}, now)
     state[1][11] = "edited"

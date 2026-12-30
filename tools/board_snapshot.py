@@ -48,7 +48,7 @@ def refresh(number, old, now, full=False):
 
 
 def collect(old, now, full=False):
-    return {str(n): refresh(n, old.get(str(n)), now, full) for n in (*BOARDS, astra.LEDGER)}
+    return {str(n): refresh(n, old.get(str(n)), now, full) for n in (*BOARDS, *astra.LEDGERS)}
 
 
 def main():

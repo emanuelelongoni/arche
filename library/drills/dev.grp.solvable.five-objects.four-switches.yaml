@@ -1,0 +1,161 @@
+owner: dev.grp.solvable.five-objects.four-switches
+piles:
+- name: lists
+  title: Read a plan
+  show: 2
+  place: before "Where the order does not matter"
+  note: '*Off means $e$.* Strike out the steps of the switches that are off, and multiply the rest.'
+  items:
+  - id: dev.grp.solvable.five-objects.four-switches/length
+    marks:
+      purpose: count-the-steps
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five letters
+      load: 2
+      belief: Each new switch doubles the length.
+    form: numbers
+    question: How many steps has the list that one gets by joining halves?
+    rows:
+    - two switches
+    - eight switches
+    - five switches
+    answer:
+    - 4
+    - 64
+    - 64
+    explanation: $2^k$ switches need $4^k$ steps. For five or six switches one takes the plan for eight.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.five-objects.four-switches/which-off
+    marks:
+      purpose: what-is-left-of-a-list
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five letters
+      load: 2
+      belief: If a switch is off, all steps of its half still act.
+    form: choice
+    question: The list is $P, Q, P^{-1}, Q^{-1}$, with $P$ for the switches $1, 2$ and $Q$ for $3, 4$. Only switch $3$ is
+      off. Why are the books back?
+    options:
+    - $Q$ and $Q^{-1}$ do nothing, and $P^{-1}$ undoes $P$.
+    - All four parts do nothing.
+    - $P$ and $P^{-1}$ do nothing, and $Q^{-1}$ undoes $Q$.
+    notes:
+    - ''
+    - The switches $1$ and $2$ are on, so $P$ moves the books.
+    - Switch $3$ belongs to $Q$.
+    answer: 0
+    explanation: $Q$ and $Q^{-1}$ give $e$, because one of their switches is off. $P$ gives $\alpha$ and $P^{-1}$ gives $\alpha^{-1}$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.five-objects.four-switches/can-be-joined
+    marks:
+      purpose: which-values-can-be-joined
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five books
+      load: 2
+      belief: Two different values can always be joined.
+    form: choice
+    many: true
+    question: $P$ and $Q$ are plans for two switches each. If both switches are on, they have the value given here, otherwise
+      $e$. For which values does $P, Q, P^{-1}, Q^{-1}$ tell that all four switches are on?
+    options:
+    - $(1\,2\,3)$ and $(1\,4\,5)$
+    - $(1\,2\,3)$ and $(1\,3\,2)$
+    - $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$
+    - $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$
+    notes:
+    - ''
+    - These are inverse to each other.
+    - ''
+    - These two commute, although they move the same books.
+    answer:
+    - 0
+    - 2
+    explanation: 'The result is the commutator of the two values, and it must not be $e$. So the values must not commute.
+      A cycle commutes with its inverse. The three rearrangements that exchange four given books in two pairs commute with
+      each other as well. But $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ do not: one product is a cycle of $3, 4, 5$, and the other
+      product is its inverse.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.five-objects.four-switches/one-more-step
+    marks:
+      purpose: turn-an-answer-round
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five books
+      load: 3
+      belief: One more step cannot change what a plan finds out.
+    form: choice
+    question: A plan has the value $\sigma \ne e$ if all switches are on, and $e$ otherwise. After it one carries out $\sigma^{-1}$
+      in any case. When are the books back in their place now?
+    options:
+    - exactly if all switches are on
+    - exactly if some switch is off
+    - never
+    notes:
+    - ''
+    - Then the plan gives $e$, and $\sigma^{-1}$ is left.
+    - If all are on, the two cancel.
+    answer: 0
+    explanation: If all switches are on, $\sigma$ and $\sigma^{-1}$ cancel. Otherwise the plan does nothing, and $\sigma^{-1}$
+      is left. So "moved" now means that some switch is off. This is how "not" is made, and with it "or".
+    lean:
+      scope: To be written.
+      status: open
+- name: shifts
+  title: If everything commutes
+  show: 1
+  place: before "How much can one do in this way?"
+  note: '*Four results, one equation.* Put "back" and "moved" into it.'
+  items:
+  - id: dev.grp.solvable.five-objects.four-switches/commuting-questions
+    marks:
+      purpose: what-commuting-steps-can-tell
+      capability: explain
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: books in a circle
+      load: 3
+      belief: With steps that commute one cannot find out anything about two switches.
+    form: choice
+    many: true
+    question: The books stand in a circle, and one may only turn the whole circle, in a room whose switch is on. The number
+      of books and the plan may be chosen. For which sentences about two switches is there a plan after which the books have
+      moved exactly if the sentence is true?
+    options:
+    - Exactly one is on.
+    - At least one is on.
+    - Both are on.
+    - The first is on.
+    notes:
+    - ''
+    - ''
+    - $u = v = 0$ forces $u + v = 0$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If the first switch alone turns the circle by $u$ places and the second alone by $v$, both together turn
+      it by $u + v$. With two books and $u = v = 1$ one sees whether exactly one is on. With three books and $u = v = 1$ one
+      sees whether at least one is on, since $2$ is not a full turn. With $u = 1$, $v = 0$ one sees the first. For "both"
+      one would need $u = v = 0$, and then $u + v = 0$ too.
+    lean:
+      scope: To be written.
+      status: open

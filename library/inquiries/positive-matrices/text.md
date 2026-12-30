@@ -33,7 +33,7 @@ $a(1) = 2$ and $a(2) = 3$. An allowed row with $n$ signs ends with $0$, and befo
 
 One in sixty: is this much or little? With thirty signs it would be one in five hundred. Such a share says more about the length than about the rule. So let us ask in another way. How many signs that are really free would give the same number of rows? We have $2^{14} = 16\,384$, and this is a little less than $17\,711$. *Twenty signs under the rule carry about as much as fourteen free ones.*
 
-This is a unit that can be used. If there are $N$ possibilities, we say that they carry $\log_2 N$ *bits*, and one free sign carries one bit. For our rule each sign carries on average $\frac1n\log_2a(n)$ bits. The numbers of Fibonacci grow like the powers of $\varphi = \frac{1 + \sqrt5}2 \approx 1.618$, because $\varphi^2 = \varphi + 1$. So in long rows a sign carries $\log_2\varphi \approx 0.694$ bits. *In long rows each further sign multiplies the number of rows by about $1.618$, neither by $2$ nor by $1$.*
+This is a unit that can be used. If there are $N$ possibilities, we say that they carry $\log_2 N$ *bits*, and one free sign carries one bit. For our rule each sign carries on average $\frac1n\log_2a(n)$ bits. Let $\varphi = \frac{1 + \sqrt5}2 \approx 1.618$. This number and $-\frac1\varphi$ are the two solutions of $x^2 = x + 1$, so the powers of both follow the rule of Fibonacci, and the first two values give $a(n) = \frac1{\sqrt5}\bigl(\varphi^{n + 2} - (-\frac1\varphi)^{n + 2}\bigr)$. The second power tends to $0$. So $\frac{a(n + 1)}{a(n)}$ tends to $\varphi$, and in long rows a sign carries $\log_2\varphi \approx 0.694$ bits. *In long rows each further sign multiplies the number of rows by about $1.618$, neither by $2$ nor by $1$.*
 
 :::try twins
 Another rule: *no three equal signs in a row.* So $001101$ is allowed and $0111$ is not. How much does a sign carry now?
@@ -54,12 +54,12 @@ Cut an allowed row into two pieces. What is known of them?
 +++ Another hint
 Divide $n$ by $m$ and look at the remainder.
 +++ Ours
-If a row is allowed, so are its first $m$ signs and its last $n$ signs. Both pieces together determine the row. So there are at most $a(m)a(n)$ rows. (Not every pair of pieces will do, because a forbidden block may arise at the seam.)
+If a row is allowed, so are its first $m$ signs and its last $n$ signs. Both pieces together determine the row. So there are at most $a(m)a(n)$ rows. (Two allowed pieces may fail to fit together, because a forbidden block can arise at the seam.)
 
 Now let $n = qm + r$ with $0 \le r < m$. Then $a(n) \le a(m)^q\,2^r \le 1.7^{qm}\,2^m \le 1.7^n\,2^m$. The $n$-th root is at most $1.7 \cdot 2^{m/n}$, and this tends to $1.7$.
 :::
 
-The same proof with any number in place of $1.7$ shows [what Fekete found for all such sequences](A:ana.series.fekete): $\sqrt[n]{a(n)}$ has a limit, and the limit is the least of all these roots.
+The same proof with any number in place of $1.7$ shows [what Fekete found for all such sequences](A:ana.series.fekete): if there are rows of every length, $\sqrt[n]{a(n)}$ has a limit, and the limit is the greatest number that lies above none of these roots. It need not be one of them: for our first rule each root is larger than $\varphi$.
 
 :::law Every rule has a number
 If a rule leaves rows of every length, then $\sqrt[n]{a(n)}$ tends to a number $\lambda \ge 1$, and $a(n) \ge \lambda^n$ for every $n$.
@@ -105,12 +105,12 @@ All blocks with "$10$" are forbidden, so from three signs on the rows are $0\ldo
 
 The reason can be seen in the arrows. Suppose that one can leave a place and come back to it for the first time on two different ways, with $k$ and with $l$ arrows. Then $l$ rounds of the first kind and $k$ rounds of the second kind are both $kl$ arrows long, and they are different. So in $mkl$ steps one has at least $2^m$ possibilities, and $\rho \ge 2^{1/(kl)} > 1$.
 
-If there is no such place, each round trip lives alone. Whoever leaves it never returns. So a walk is known if one knows where it begins, when it leaves its round trips, and by which arrows. For $n$ steps these are at most about $n^s$ possibilities, up to a fixed factor, where $s$ is the number of places. So the growth is not larger than $1$. It is $1$ if there is a round trip at all. Without any the rows come to an end.
+Now suppose that there is no such place. Put two places into one group if one can come from each to the other. A walk that leaves a group never returns to it. Inside a group each place has only one arrow that stays in the group, because two of them could be completed to two different ways back. So a walk is known if one knows where it begins, which arrows it takes from one group to the next, and at which steps. With $s$ places it changes its group at most $s - 1$ times. So for $n$ steps there are at most $C(n + 1)^s$ possibilities with a fixed $C$, and the growth is not larger than $1$. It is $1$ if there is a round trip at all. Without any the rows come to an end.
 :::
 
-*So freedom needs a crossroads to which one can return.* (If the places are not all connected, each group of connected places has its own eigenvalue, and the largest one is the growth: a walk changes its group only a few times.)
+*So freedom needs a crossroads to which one can return.* (If the places are not all connected, each group of connected places has its own eigenvalue, and if there is a round trip at all, the largest one, $r$, is the growth. For a walk changes its group at most $s - 1$ times, and in $k$ steps inside one group there are at most $C r^k$ ways. So there are at most $C'(n + 1)^s r^n$ walks, and whoever stays in the best group has nearly as many.)
 
-Let all places be connected again. This gives another way to find the number, without a table. Look only at the ways that lead from a place back to itself for the first time. In our rule these are, seen from the place "last sign $0$", the way $0$ with one sign and the way $10$ with two signs. Every row that ends with $0$ is laid from these two bricks.
+Let all places be connected again. This gives another way to find the number, without a table. Look only at the ways that lead from a place back to itself for the first time. In our rule these are, seen from the place "last sign $0$", the way $0$ with one sign and the way $10$ with two signs. Every row that ends with $0$ is laid from these two bricks. (The place must be chosen well. From "last sign $1$" there are infinitely many first ways back: $01$, $001$, $0001$ and so on.)
 
 :::try bricks
 There are bricks of the lengths $l_1, l_2, \ldots, l_k$ (some lengths may be equal). Let $b(n)$ be the number of rows of bricks that have together the length $n$, with $b(0) = 1$. Let $x \ge 1$ be the number with $x^{-l_1} + \cdots + x^{-l_k} = 1$. Show that $b(n) \le x^n$. And show that there is also a bound from below, $b(n) \ge c\,x^n$ with a fixed $c > 0$ for all large $n$, if $b(n)$ is positive from some $n$ on.
@@ -129,12 +129,12 @@ If the rows of a rule are laid from bricks of the lengths $l_1, \ldots, l_k$ in 
 $$\lambda^{-l_1} + \lambda^{-l_2} + \cdots + \lambda^{-l_k} = 1 .$$
 :::
 
-(If the lengths have no common divisor, [all large numbers are sums of them](A:prob.chains.aperiodic.proof), so $b(n)$ is positive from some $n$ on.) For $0$ and $10$ we get $\frac1\lambda + \frac1{\lambda^2} = 1$, and this is $\varphi$ once more.
+(If the lengths have no common divisor, [all large numbers are sums of them](A:prob.chains.aperiodic.proof), so $b(n)$ is positive from some $n$ on. If the pieces at the ends have at most $B$ signs, then $b(n) \le a(n) \le C\,(b(n) + b(n - 1) + \cdots + b(n - 2B))$ with a fixed $C$. So $a(n)$ grows like $b(n)$, and this is $x^n$ up to bounded factors.) For $0$ and $10$ we get $\frac1\lambda + \frac1{\lambda^2} = 1$, and this is $\varphi$ once more.
 
 Claude Shannon wrote down this equation in [1948](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), for the telegraph. There a dot takes $2$ units of time, a dash $4$, the space between letters $3$ and the space between words $6$, and no two spaces may follow each other. So the bricks are a dot, a dash, and each of the two spaces together with the dot or the dash after it. Their lengths are $2$, $4$, $5$, $7$, $8$ and $10$. The equation gives $0.539$ bits for each unit of time. *This is what a telegraph can carry, and no skill of the operator will change it.*
 
 :::found
-A rule with a finite memory is a table without negative entries. Its largest eigenvalue is the growth, and if the places are connected, one finds it also from the round trips at a single place.
+A rule with a finite memory is a table without negative entries. If the places are connected, its largest eigenvalue is the growth. And if the rows are laid from finitely many bricks, one equation gives the same number without a table.
 :::
 
 # Room on a disc
@@ -147,10 +147,10 @@ How much would be possible? Which bricks does this rule have, and what is the eq
 +++ A hint
 A brick is a $1$ with the zeros after it.
 +++ Ours
-The bricks are $100$, $1000$ and so on up to a $1$ with ten zeros. They have the lengths $3, 4, \ldots, 11$. The equation $\lambda^{-3} + \cdots + \lambda^{-11} = 1$ has the solution $\lambda \approx 1.456$, and $\log_2\lambda \approx 0.542$. So nearly seven eighths of what is possible is used.
+The bricks are $100$, $1000$ and so on up to a $1$ with ten zeros. They have the lengths $3, 4, \ldots, 11$. The equation $\lambda^{-3} + \cdots + \lambda^{-11} = 1$ has the solution $\lambda \approx 1.456$, and $\log_2\lambda \approx 0.542$. The rule says nothing about the zeros before the first $1$ and after the last one, so here the ends can be long. But this changes nothing: cut off these zeros and the last $1$. What remains is laid from bricks, and there are at most $(n + 1)^2$ possibilities for the lengths of the two ends. So $a(n) \le (n + 1)^2\lambda^n + 1$, and the growth is $\lambda$. So nearly seven eighths of what is possible is used.
 :::
 
-But *is* it possible? That there are enough rows does not yet mean that one can write any message into them and read it again. Let us try it with our first rule. Its freedom is $0.694$, and this is more than $\frac23$. So two free bits should fit into three signs. *Translate any row of bits into a row without neighbouring ones, three signs for each two bits, such that it can be read back.*
+But *is* it possible? That there are enough rows does not yet mean that one can write any message into them and read it again. Let us try it with our first rule. Its freedom is $0.694$, and this is more than $\frac23$. So two free bits should fit into three signs. *Translate any row of an even number of bits into a row without neighbouring ones, three signs for each two bits and perhaps a few more at the very end, such that it can be read back.*
 
 The first idea is a dictionary. There are four pairs of bits, so we need four words with three signs which may follow each other in any order.
 
@@ -166,7 +166,7 @@ If a word begins with $1$ and a word ends with $1$, they must not be neighbours.
 With $3k$ signs there are $a(3k - 1)$ words of each kind. This number grows like $\varphi^{3k}$ up to a factor, and $\varphi^3 \approx 4.236$ is larger than $4$. So at last it is larger than $4^k$. One has to wait: $3 < 4$, $13 < 16$, $55 < 64$, $233 < 256$, $987 < 1024$. For $k = 6$ we have $4181 > 4096$. *A dictionary with $4096$ words of $18$ signs does it.*
 :::
 
-This works for every rule and every speed below its freedom, if one can join the words by a few signs. But who wants to look up $4096$ words? There is a better way, and it begins with a table of whole numbers.
+This works for every rule and every speed below its freedom, if there is a fixed number $B$ such that allowed words, as many as one likes, can always be joined by $B$ signs between each two. Then the $a(n)$ words of the length $n$ carry $\log_2a(n)$ bits, rounded down, on $n + B$ signs, and for large $n$ this comes as near to the freedom as one likes. But who wants to look up $4096$ words? There is a better way, and it begins with a table of whole numbers.
 
 A step now consists of three signs. The places are again "last sign $0$" and "last sign $1$". From the first place five words are possible: $000$, $010$, $100$ lead back to it, $001$ and $101$ lead to the second place. From the second place only three words are possible: $000$ and $010$ lead to the first place, $001$ to itself. *So at the first place there is one way too many, and at the second one is missing.* We need four at each place. Can the rich place help the poor one? In the long run one can go on from the first place in about $\varphi \approx 1.6$ times as many ways as from the second. In small whole numbers this is about $2$ to $1$.
 
@@ -184,7 +184,7 @@ The first place has $000$, $010$ and $100$, each to $P$ or to $Q$, and $001$ and
 Now compare: the second place has exactly the same ways as $P$. So we may put them together. *Two places are enough.*
 :::
 
-Here is the whole machine. It stands at $P$ or at $Q$, reads two bits, writes three signs and goes on. At the very end it writes one more word, $000$ at $P$ and $100$ at $Q$, to show where it has stopped.
+Here is the whole machine. It stands at $P$ or at $Q$, reads two bits, writes three signs and goes on. At the very end it writes one more word, $000$ at $P$ and $100$ at $Q$, to show where it has stopped. (If the number of bits is odd, add a $0$, and tell the reader the true number.)
 $$\begin{array}{c|cc}
 \text{bits} & \text{at } P & \text{at } Q\\ \hline
 00 & 000 \to P & 100 \to P\\
@@ -223,7 +223,7 @@ You have counted rows, found an eigenvalue and written bits on a disc. **How muc
 :::
 
 :::found
-The freedom is not only a number for the count of rows. It says exactly how much one can write. A machine with two places comes near, with $0.667$ of $0.694$ bits. Where does the small rest go?
+The freedom is not only a number for the count of rows. It says how much one can write in long rows: every speed below it, and none above. A machine with two places comes near, with $0.667$ of $0.694$ bits. Where does the small rest go?
 :::
 
 # An unfair coin
@@ -234,10 +234,10 @@ Now nobody dictates anything. A writer goes along the row and decides by chance.
 :::try unequal
 The writer begins after a $0$ and writes three signs. How likely is each of the five allowed rows?
 +++ Ours
-$000$ and $001$ need three tosses, so they have the chance $\frac18$ each. For $010$ the last sign is forced, so its chance is $\frac14$. For $100$ and $101$ the second sign is forced, and they have $\frac14$ each. *The fair coin prefers rows with many ones.* There it is asked less often.
+$000$ and $001$ need three tosses, so they have the chance $\frac18$ each. For $010$ the last sign is forced, so its chance is $\frac14$. For $100$ and $101$ the second sign is forced, and they have $\frac14$ each. *Each $1$ before the last place saves a toss and doubles the chance of the row.* A $1$ at the last place saves nothing.
 :::
 
-So this writer does not treat all rows alike. To compare writers we need a measure for the freedom of chance. If something has the chance $p$, let its *surprise* be $\log_2\frac1p$ bits. A fair coin gives one bit, and something certain gives none. If two things happen one after the other, the chances are multiplied and the surprises are added. The mean surprise of a choice is
+So this writer does not treat all rows alike. To compare writers we need a measure for the freedom of chance. If something has the chance $p$, let its *surprise* be $\log_2\frac1p$ bits. A fair coin gives one bit, and something certain gives none. If two things happen one after the other, one multiplies the chance of the first by the chance that the second has once the first has happened. So the surprises are added. The mean surprise of a choice is
 $$H = \sum_xp(x)\log_2\frac1{p(x)} .$$
 
 :::try ceiling
@@ -250,17 +250,17 @@ $\ln y \le y - 1$, with equality only for $y = 1$.
 We may leave out the $x$ with $p(x) = 0$. By the hint $\ln\frac1{Np(x)} \le \frac1{Np(x)} - 1$. Multiply by $p(x)$ and add: $\sum_xp(x)\ln\frac1{Np(x)} \le \sum_x\bigl(\frac1N - p(x)\bigr)$, where only the $x$ with $p(x) > 0$ are counted. These are at most $N$, so this is at most $1 - 1 = 0$. Equality needs $Np(x) = 1$ for all these $x$, and that there are $N$ of them.
 :::
 
-*So the freedom of the rule is a ceiling for every writer.* A row of $n$ signs is one choice among $a(n)$ possibilities. So the mean surprise of a whole row is at most $\log_2a(n)$, however the writer decides, and with however much memory. In long rows the mean surprise for each sign cannot stay above $\log_2\lambda$.
+*So the freedom of the rule is a ceiling for every writer.* A row of $n$ signs is one choice among $a(n)$ possibilities. So the mean surprise of a whole row is at most $\log_2a(n)$, however the writer decides, and with however much memory. Divide by $n$. The bound $\frac1n\log_2a(n)$ tends to $\log_2\lambda$, so in the long run nobody has a larger mean surprise for each sign. (In a short row it can be larger: after a $0$ the first toss of a fair coin alone gives a whole bit.)
 
-Does the writer with the fair coin reach it? In a long row let $s$ be the share of the ones. A $1$ is written if the sign before is a $0$ and the coin falls on heads. So $s = \frac12(1 - s)$, and $s = \frac13$. In two thirds of all places the coin is tossed, and each time it gives one bit. That is $0.667$ for each sign, and the ceiling is $0.694$.
+Does the writer with the fair coin reach it? In a long row let $s$ be the mean share of the ones. A $1$ is written if the sign before is a $0$ and the coin falls on heads. So $s = \frac12(1 - s)$, up to a difference that vanishes in long rows because it comes only from the ends, and $s = \frac13$. On average in two thirds of all places the coin is tossed, and each time it gives one bit. That is $0.667$ for each sign, and the ceiling is $0.694$.
 
 :::piece coin
 :::
 
 :::try best_coin
-Let the coin give $1$ with the chance $p$. Show that the mean surprise for each sign is
+Let the coin give $1$ with the chance $p$. Show that in the long run the mean surprise for each sign is
 $$h(p) = \frac{p\log_2\frac1p + (1 - p)\log_2\frac1{1 - p}}{1 + p} .$$
-For which $p$ is it largest?
+(A term $0\log_2\frac10$ counts as $0$.) For which $p$ is it largest?
 +++ A hint
 The share of the places where the coin is tossed is $1 - s$, and now $s = p(1 - s)$.
 +++ Another hint
@@ -287,7 +287,7 @@ For two places we found the coin by trying. For any table we need a principle. H
 Let $a_{ij}$ be $1$ if $j$ may follow $i$, and $0$ otherwise, with $Av = \rho v$ and $uA = \rho u$, both positive. One can come from every place to every other one.
 
 :::try fair_walk
-Let $p_{ij} = \dfrac{a_{ij}v_j}{\rho\,v_i}$. Show that these are chances, that is, that $\sum_jp_{ij} = 1$ for each $i$. The walk stands at $i$. How likely is it that it now takes one given way with $n$ steps, which ends at $j$? In the long run, which share $q_i$ of its time does the walk spend at the place $i$?
+Let $p_{ij} = \dfrac{a_{ij}v_j}{\rho\,v_i}$. Show that these are chances, that is, that $\sum_jp_{ij} = 1$ for each $i$. The walk stands at $i$. How likely is it that it now takes one given way with $n$ steps, which ends at $j$? In the long run, which share $q_i$ of its time does the walk spend on average at the place $i$?
 +++ A hint
 In the product along a walk nearly everything cancels.
 +++ Another hint
@@ -295,7 +295,7 @@ The shares must satisfy $\sum_iq_ip_{ij} = q_j$. Try a product of two numbers th
 +++ Ours
 $\sum_ja_{ij}v_j = \rho v_i$, so the sum is $1$. Along a walk each $v$ in the middle occurs once above and once below. What remains is $\frac{v_j}{v_i\rho^n}$. *All walks with the same length and the same ends are equally likely.*
 
-Take $q_i = u_iv_i$, and choose the factor of $u$ such that the sum is $1$. Then $\sum_iq_ip_{ij} = \sum_iu_i\frac{a_{ij}v_j}\rho = u_jv_j$. As one can come from every place to every other one, the table of the $p_{ij}$ has [only one such row up to a factor](A:lin.positive.frobenius), and it gives the shares.
+Take $q_i = u_iv_i$, and choose the factor of $u$ such that the sum is $1$. Then $\sum_iq_ip_{ij} = \sum_iu_i\frac{a_{ij}v_j}\rho = u_jv_j$. As one can come from every place to every other one, the table of the $p_{ij}$ has [only one such row up to a factor](A:lin.positive.frobenius). And [wherever the walk begins, the mean share of its time at $i$ tends to $q_i$](A:prob.chains.share).
 :::
 
 *The share of a place is its past times its future.* Under the same condition as before, the number $u_i$ counts, up to a factor, how many long ways lead to $i$, and $v_i$ how many lead on from there.
@@ -320,7 +320,7 @@ $$\sum_jq_{ij}\ln\frac{p_{ij}}{q_{ij}} \le \sum_j(p_{ij} - q_{ij}) \le 0 .$$
 So the mean surprise of $q$ is at most $\log_2\rho$. If it is equal, then $q_{ij} = p_{ij}$ for all $i$ with $q_i > 0$ and all $j$. As $p_{ij} > 0$ along every arrow, from such an $i$ one gets with positive shares to every place that can be reached. These are all places.
 :::
 
-A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same, and the best chances are the same, too. *So among all writers who look back at a fixed number of signs there is only one freest.*
+A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same. The best chances are the same, too: give each block that ends at the place $i$ the number $v_i$. The blocks that may follow it have together the sum $\sum_ja_{ij}v_j = \rho v_i$, so this is the kept column of the larger table. And one can still come from every block to every other one: go to the place where the new block begins, and then along it. *So among all writers who look back at a fixed number of signs, and who keep the same chances and shares all along the row, there is only one freest.*
 
 Already Shannon's paper of 1948 has these chances (its Theorem 8). Now take the $17\,711$ rows with twenty signs once more, and draw one of them, *each with the same chance*. Nobody writes it from the left to the right. It is there at once.
 
@@ -331,7 +331,7 @@ How many allowed rows have a $1$ at the end? What may stand beside it?
 +++ Another hint
 If the tenth sign is a $1$, then $0$ stands on both sides. What is left on the right and on the left?
 +++ Ours
-If the last sign is $1$, the one before it is $0$, and the $18$ signs before that are free. So the chance is $\frac{a(18)}{a(20)} = \frac{6765}{17711} \approx 0.382$. This is the unfair coin $\frac1{\varphi^2}$.
+If the last sign is $1$, the one before it is $0$, and the $18$ signs before that are any allowed row. So the chance is $\frac{a(18)}{a(20)} = \frac{6765}{17711} \approx 0.382$. This is very nearly the unfair coin: for rows of $n$ signs the chance $\frac{a(n - 2)}{a(n)}$ tends to $\frac1{\varphi^2}$.
 
 If the tenth sign is $1$, the signs $9$ and $11$ are $0$. There remain $8$ signs on the left and $9$ on the right. The chance is $\frac{a(8)\,a(9)}{a(20)} = \frac{55 \cdot 89}{17711} \approx 0.276$. *In the middle a one is much rarer than at the end.* At the end it disturbs one neighbour, in the middle two. And $0.276$ is, up to a tiny error, the share $u_iv_i$, for the place "last sign $1$": $\frac1{1 + \varphi^2}$.
 :::
@@ -344,7 +344,7 @@ Counting, writing, being surprised: three ways to the same number, and one write
 :::
 
 :::found
-The freest writer decides by one kept vector, the future of each place. How often they are at a place is told by both, the past times the future. If a rule has finitely many places and all are connected, there is only one such writer.
+The freest writer decides by one kept vector, the future of each place. How often they are at a place is told by both, the past times the future. If a rule has finitely many places and all are connected, there is only one such writer among those who look back at a fixed number of signs and keep their chances and shares.
 :::
 
 # Prices
@@ -355,16 +355,16 @@ $$M = \begin{pmatrix}1 & 1\\ 1 & t\end{pmatrix}, \qquad \rho(t) = \frac{1 + t + 
 The sum of the weights of all rows with $n$ signs grows like $\rho(t)^n$. So the growth goes from $\varphi$ to $2$ as the price falls.
 
 :::try same_proof
-Let $M$ be any table with weights $m_{ij} \ge 0$, and a way of positive weights from every place to every other one. A writer goes from $i$ to $j$ with the chance $q_{ij}$, only where $m_{ij} > 0$. Show that
+Let $M$ be any table with weights $m_{ij} \ge 0$, and a way of positive weights from every place to every other one. A writer goes from $i$ to $j$ with the chance $q_{ij}$, only where $m_{ij} > 0$, and is at the place $i$ with the share $q_i$, where again $\sum_iq_iq_{ij} = q_j$. Take both means over the steps, where the step from $i$ to $j$ has the share $q_iq_{ij}$ and steps with the share $0$ are left out. Show that
 $$(\text{mean surprise}) + (\text{mean of }\log_2m_{ij}) \le \log_2\rho(M) .$$
 For which writer does equality hold?
 +++ A hint
 Take $p_{ij} = \frac{m_{ij}v_j}{\rho v_i}$ and go through the old proof.
 +++ Ours
-Now $\log_2\frac1{p_{ij}} = \log_2\rho + \log_2v_i - \log_2v_j - \log_2m_{ij}$. The mean for the writer $q$ is $\log_2\rho$ minus the mean of $\log_2m_{ij}$, because the terms with $v$ cancel as before. The surprise of $q$ about itself is at most this, with equality only for $q = p$. *Nothing in the proof used that the weights are $0$ or $1$.*
+Now $\log_2\frac1{p_{ij}} = \log_2\rho + \log_2v_i - \log_2v_j - \log_2m_{ij}$. The mean for the writer $q$ is $\log_2\rho$ minus the mean of $\log_2m_{ij}$, because the terms with $v$ cancel as before: a step begins at $i$ with the same share with which it ends there. The surprise of $q$ about itself is at most this, with equality only for $q = p$. *Nothing in the proof used that the weights are $0$ or $1$.*
 :::
 
-Since $\log_2m_{ij}$ is negative for a weight less than $1$, we can call $-\log_2m_{ij}$ the *price* of a step, in bits. Then the law says: **surprise minus price is at most $\log_2\rho$.** Whoever wants to be free and pays for it finds the best way between both by the kept vectors. The higher the price of a pair, the rarer it is in the best writer's rows, but it is never quite absent.
+Since $\log_2m_{ij}$ is negative for a weight less than $1$, we can call $-\log_2m_{ij}$ the *price* of a step, in bits. Then the law says: **surprise minus price is at most $\log_2\rho$.** Whoever wants to be free and pays for it finds the best way between both by the kept vectors. In our table with $t > 0$ the best writer's rows have fewer pairs of ones if the price of a pair is raised, but the pairs are never quite absent. Only the prohibition, $t = 0$, removes them.
 
 :::piece price
 :::
@@ -372,31 +372,39 @@ Since $\log_2m_{ij}$ is negative for a weight less than $1$, we can call $-\log_
 What is it good for? With prices one can count rows that no list of blocks describes.
 
 :::try tenth
-In a row without a rule on average a quarter of the places have two ones side by side. How many rows are there in which *at most a tenth* of all places have a pair of ones? Show for every $t$ with $0 < t \le 1$ that their number grows at most like $\bigl(\rho(t)\,t^{-1/10}\bigr)^n$. Which $t$ is best?
+In a row of $n$ signs without a rule on average a quarter of the $n - 1$ neighbouring pairs are pairs of ones. How many rows are there with *at most $\frac n{10}$ pairs of ones*? Show for every $t$ with $0 < t \le 1$ that their number grows at most like $\bigl(\rho(t)\,t^{-1/10}\bigr)^n$. Which $t$ is best?
 +++ A hint
 Each of these rows has at least the weight $t^{n/10}$.
 +++ Another hint
-Use the piece to find the $t$ for which the writer has the pair at a tenth of the places.
+Use the piece to find the $t$ for which a tenth of the best writer's steps are pairs.
 +++ Ours
 Let there be $N$ such rows. Their weights together are at least $N\,t^{n/10}$, and all weights together are at most $C\rho(t)^n$ with a fixed $C$. So $N \le C\bigl(\rho(t)\,t^{-1/10}\bigr)^n$.
 
-The best bound is the least one. The derivative of $\log_2\rho(t) - \frac1{10}\log_2t$ is $0$ exactly if $t\,\frac{\rho'(t)}{\rho(t)} = \frac1{10}$. The left side is the share of the pairs in the rows of the best writer for $t$. For if one takes the derivative of $uMv = \rho\,uv$ with $uv = 1$, only the change of $M$ remains, so $\rho' = u_1v_1$, where the index $1$ means "last sign $1$". And the writer has the share $u_1v_1$ of ones, after each of which comes a second one with the chance $\frac t\rho$. The piece shows a tenth at $t \approx 0.475$. This gives the growth $1.908$, so $0.932$ bits for each sign remain. *And no smaller growth is possible.* Take a $t$ that is a little smaller. The best writer for it has pairs at less than a tenth of the places, so nearly all of their long rows are among our $N$ rows. The few others have together a small chance $\delta$, and to the surprise of the whole row they add at most $\delta n + 1$ bits. So by the task on the ceiling $\log_2N$ is at least the surprise of the row, up to a small part of $n$. By the law this surprise is $n\bigl(\log_2\rho(t) - \alpha\log_2t\bigr)$ with the share $\alpha$ of the pairs. Now let $t$ go back to $0.475$.
+The best bound is the least one. The derivative of $\log_2\rho(t) - \frac1{10}\log_2t$ has the sign of $\alpha(t) - \frac1{10}$ with $\alpha(t) = t\,\frac{\rho'(t)}{\rho(t)}$. This is the share of the pairs among the steps of the best writer for $t$. For if one takes the derivative of $uMv = \rho\,uv$ with $uv = 1$, only the change of $M$ remains, so $\rho' = u_1v_1$, where the index $1$ means "last sign $1$". And the writer has the share $u_1v_1$ of ones, after each of which comes a second one with the chance $\frac t\rho$. Here $u$ and $v$ are $(1, \rho - 1)$ up to factors, so
+$$\alpha(t) = \frac t\rho \cdot \frac{(\rho - 1)^2}{1 + (\rho - 1)^2} .$$
+From the formula for $\rho$ one sees $0 < \rho' < 1$ and $\rho > t$. So $\rho$ grows with $t$, and $\frac t\rho$ does, too, because $\rho - t\rho' > 0$. So $\alpha$ grows from $\alpha(0) = 0$ to $\alpha(1) = \frac14$, and it is $\frac1{10}$ for exactly one $t_*$. Before $t_*$ the bound falls, after it the bound grows. One calculates $t_* \approx 0.4749$. This gives the growth $1.908$, so $0.932$ bits for each sign remain.
+
+*And no smaller growth is possible.* Take a $t > 0$ that is a little smaller than $t_*$, so $\alpha = \alpha(t) < \frac1{10}$. Let the best writer for it write $n$ signs and begin with the right shares. The mean number of pairs is $(n - 1)\alpha$. After a pair the mean number of pairs in the next $k$ steps differs from $k\alpha$ by [at most a fixed number](A:prob.chains.share). So the mean of the square of the number of pairs is larger than $(n - 1)^2\alpha^2$ by at most a multiple of $n$. So the chance $\delta$ that there are more than $\frac n{10}$ pairs tends to $0$ (this is Chebyshev's inequality).
+
+One bit says whether this happens. If not, the row is one of our $N$ rows, otherwise it is one of at most $2^n$. So by the task on the ceiling the mean surprise of the whole row is at most $1 + \log_2N + \delta n$. By the law it is at least $(n - 1)\bigl(\log_2\rho(t) - \alpha\log_2t\bigr)$, from the $n - 1$ steps. Divide by $n$ and let $n$ grow. The growth of $N$ is at least $\rho(t)\,t^{-\alpha(t)}$. Now let $t$ tend to $t_*$.
 :::
 
 So a price is a handle: one turns it until the mean is what one wants. In physics $t$ is $e^{-E/T}$, with the energy $E$ of a pair and the temperature $T$, and the best writer is what nature does. A row of small magnets, of which each one feels only its neighbours, is such a writer.
 
 :::try no_jump
-Show that such a row never changes suddenly. If the weights $m_{ij}$ of the arrows are changed smoothly and stay positive, then $\rho$, $u$ and $v$ change smoothly, and so do all chances and shares.
+Show that such a row never changes suddenly. If the weights $m_{ij}$ of the arrows are changed smoothly and stay positive, then $\rho$ changes smoothly, also $u$ and $v$ if each is chosen with the sum $1$, and so do all chances and shares. (Where there is no arrow, the weight stays $0$.)
 +++ A hint
-$\rho$ is a root of the characteristic polynomial. What could spoil the smooth change of a root?
+$\rho$ is a root of the characteristic polynomial. What could spoil the smooth change of a root? And how many linear equations does one need for $v$?
 +++ Ours
-A root moves smoothly with the coefficients as long as it is a simple one (this is the theorem on implicit functions, since the derivative of the polynomial at a simple root is not $0$). It is still the largest one after a small change: its kept vector has changed only a little, so it is still positive, and [only $\rho$ has a positive vector](A:lin.positive.frobenius). And $\rho$ is simple for every table of this kind. The kept vectors with the sum $1$ are the solution of linear equations with exactly one solution, so by Cramer's rule they change smoothly, too.
+A root moves smoothly with the coefficients as long as it is a simple one (this is the theorem on implicit functions, since the derivative of the polynomial at a simple root is not $0$). And $\rho$ is simple for every table of this kind. So near a given table there is a smooth root $r$, which is $\rho$ at this table. We do not know yet that it stays the largest one.
+
+Let there be $s$ places. At the given table the column $v$ is the only solution of $(M - \rho)v = 0$ up to a factor. So $s - 1$ of these equations are independent and imply the last one. Take them together with "the sum is $1$". These are $s$ equations with exactly one solution, so their determinant is not $0$. After a small change of the table, with $r$ in place of $\rho$, it is still not $0$, and by Cramer's rule the solution changes smoothly. The $s - 1$ equations are still independent, and since $r$ is a root, the last one still follows from them. So the solution is a column kept by the changed table. It has changed only a little, so it is still positive, and [only $\rho$ has a positive vector](A:lin.positive.frobenius). So $r$ is the $\rho$ of the changed table. For $u$ exchange rows and columns.
 :::
 
-*A row of finite memory never freezes.* If it gets colder, it becomes more and more orderly, but there is no temperature at which something happens. ([The calculation for magnets](A:prob.ising.one-dimension) shows the same with a formula.) And if one makes all prices $h$ times as high, with $h$ very large, only the round trip counts that is cheapest for each step. [This is the pace of a timetable](R:dev.lin.positive.pace.four-minutes).
+*A row with finitely many places never freezes, if the arrows connect all places, stay the same and have positive weights.* If it gets colder, it can become more and more orderly, but there is no temperature above zero at which it jumps. ([The calculation for magnets](A:prob.ising.one-dimension) shows the same with a formula.) And if all prices $c_{ij}$ are made $h$ times as high, so that the weights are $2^{-hc_{ij}}$, then $-\frac1h\log_2\rho$ tends for growing $h$ to the least mean price for each step of a round trip. Several round trips may share it. [This is the pace of a timetable](R:dev.lin.positive.pace.four-minutes), only with the cheapest round in place of the slowest.
 
 :::found
-A prohibition is an infinite price. The same table, the same number and the same proof serve for both, and as long as the places stay connected, nothing ever jumps.
+A prohibition is an infinite price. The same table, the same number and the same proof serve for both, and as long as the prices are finite and the same arrows connect all places, nothing ever jumps.
 :::
 
 # Brackets
@@ -447,13 +455,15 @@ What happens to an allowed row if one reads it in a mirror?
 +++ Ours
 Each decision has the surprise $\log_2 3$, and the coin only adds something. So the mean surprise of a row of $n$ signs is at least $n\log_2 3$, and it is at most $\log_2a(n) \le n\log_2 3 + \log_2(n + 1)$. Divide by $n$.
 
-Two thirds of the signs are opening brackets in the long run. So more and more brackets stay open: in the long run every second opening bracket is never closed. The second writer does the same from the right to the left, with the closing brackets. A mirror makes an allowed row into an allowed one. This writer has the same surprise, but two thirds of their signs are *closing* brackets. *Both are as free as the rule permits, and one glance at a long text shows who wrote it.*
+The decisions do not depend on each other, and each one opens a bracket with the chance $\frac23$. Let $S_n$ be the number of opening brackets among the first $n$ signs minus the number of closing ones. Its mean change in one step is $\frac23 - \frac13 = \frac13$, so [with the chance $1$](A:prob.averages.bounded) $\frac{S_n}n$ tends to $\frac13$. Then from some sign on $S_n$ stays above every bound. Among the first $n$ signs there are about $\frac23n$ opening brackets, and later the difference never falls much below $\frac13n$. So about $\frac13n$ of them are never closed: *in the long run every second one.* The second writer does the same from the right to the left, with the closing brackets. A mirror makes an allowed row into an allowed one. This writer has the same surprise, but two thirds of their signs are *closing* brackets. *Both are as free as the rule permits. And if one guesses the writer of a long text by the more frequent kind of sign, the chance to be right tends to $1$.*
 :::
 
 :::piece brackets
 :::
 
-Wolfgang Krieger showed in 1974 that there are exactly these two, if one counts only those that are not a mixture of others. (That he did is [reported here](https://arxiv.org/abs/2310.18855).) For a rule with finitely many connected places there is only one. We have proved this for writers who look back at a fixed number of signs, and [it is true for all](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), as William Parry showed in 1964. So the proof must break down here. It needs a number $v_i$ for the future of each place, and one kept vector for infinitely many places is not certain at all. Here there are two ways to be free: to begin much and to finish little, or the other way round.
+Are there more? One must say which writers count. Whoever changes only the first sign has another way to write and is as free in the long run. So count only those whose rows look the same from every sign on: each block has the same chance at every place. Our two are of this kind, if we imagine that the text has been going on for ever. Then for the first writer infinitely many brackets are open before the row, and we do not know their kinds: each is round or square with the chance $\frac12$, independently of the others. A closing bracket shows one of these kinds, an opening one adds a kind that is again a fair choice, and so nothing changes from sign to sign. What we see is just the row with the fair coin.
+
+Wolfgang Krieger showed in 1974 that among these writers there are exactly two that are as free as possible and not a mixture of others. (That he did is [reported here](https://arxiv.org/abs/2310.18855).) For a rule with a finite list of blocks and connected places there is only one. We have proved this for writers who look back at a fixed number of signs, and [it is true for all whose rows look the same from every sign on](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), as William Parry showed in 1964. So the proof must break down here. It needs a number $v_i$ for the future of each place, and one kept vector for infinitely many places is not certain at all. Here there are two ways to be free: to begin much and to finish little, or the other way round.
 
 :::found
 With an endless memory the number is still there, but it no longer has a single face.
@@ -466,7 +476,9 @@ Take a sheet of squared paper. In each square write $0$ or $1$, and no two ones 
 
 Now one cannot go along a row and forget. But one can take *whole rows as signs*. If the sheet is $m$ squares wide, a place is an allowed row with $m$ signs, and one row may follow another if there is nowhere a $1$ below a $1$. Let $T_m$ be this table. It has $a(m)$ rows. Let $\rho_m$ be its growth and $a(m, n)$ the number of allowed sheets with $m$ columns and $n$ rows.
 
-As with rows, a sheet can be cut, and $\sqrt[mn]{a(m, n)}$ tends to a number $\kappa$ when both sides grow. For each $m$ we have $\kappa \le \sqrt[m]{\rho_m}$. But this bound is lazy. For $m = 12$ the table has $377$ rows, and it only gives $\kappa \le 1.512$. At the edge a one has fewer neighbours, and the edge is long.
+As with rows, a sheet can be cut. Cover it with pieces of $p$ times $q$ squares as far as they go. At most $pn + qm$ squares remain at two edges, with at most two possibilities each. So
+$$\sqrt[mn]{a(m, n)} \le \sqrt[pq]{a(p, q)} \cdot 2^{p/m + q/n} .$$
+Let $\kappa$ be the infimum of all the numbers $\sqrt[pq]{a(p, q)}$. Then $\sqrt[mn]{a(m, n)}$ tends to $\kappa$ when both sides grow. If only $n$ grows, the left side tends to $\sqrt[m]{\rho_m}$. So $\kappa \le \sqrt[m]{\rho_m} \le \sqrt[pq]{a(p, q)} \cdot 2^{p/m}$, and $\sqrt[m]{\rho_m}$ tends to $\kappa$, too, when $m$ grows. But as a bound for $\kappa$ it is lazy. For $m = 12$ the table has $377$ rows, and it only gives $\kappa \le 1.512$. At the edge a one has fewer neighbours, and the edge is long.
 
 :::try below
 A sheet can be turned: $a(m, n) = a(n, m)$. And the table $T_m$ is symmetric. For such a table and every column $y \ne 0$ we have $\rho_m \ge \dfrac{y^{\mathsf T}T_my}{y^{\mathsf T}y}$. Choose $y = T_m^q\,\mathbf 1$ and show that
@@ -478,7 +490,7 @@ Take the $m$-th root and let $m$ grow. To what does $\sqrt[m]{a(m, n)}$ tend for
 +++ Ours
 We have $y^{\mathsf T}y = \mathbf 1^{\mathsf T}T_m^{2q}\,\mathbf 1 = a(m, 2q + 1)$ and $y^{\mathsf T}T_my = a(m, 2q + 2)$. So $\rho_m \ge \frac{a(m, 2q + 2)}{a(m, 2q + 1)}$.
 
-Take the $m$-th root on both sides. The left one tends to $\kappa$. On the right turn the sheets: $a(m, n) = a(n, m)$ is the number of sheets that are $n$ wide and have $m$ rows, so its $m$-th root tends to $\rho_n$. This gives the claim.
+Take the $m$-th root on both sides and let $m$ grow. The left one tends to $\kappa$, as we have seen. On the right turn the sheets: $a(m, n) = a(n, m)$ is the number of sheets that are $n$ wide and have $m$ rows, so its $m$-th root tends to $\rho_n$. This gives the claim.
 :::
 
 :::try above
@@ -490,7 +502,7 @@ The trace is the sum of the powers of all eigenvalues. What sign do they have he
 +++ Ours
 A closed walk with $2q$ steps is a sheet of the width $m$ whose last row may be followed by the first one. Their number is the trace of $T_m^{2q}$, and this is $\sum\lambda^{2q}$ over all eigenvalues of $T_m$. These are real, as $T_m$ is symmetric, and *an even power is not negative*. So $\rho_m^{2q} \le \operatorname{tr}T_m^{2q}$.
 
-The same tubes can be read along their length: $2q$ squares around, $m$ squares long. So their number has an $m$-th root that tends to $\sigma_{2q}$. The $m$-th root of the left side tends to $\kappa^{2q}$.
+The same tubes can be read along their length: $2q$ squares around, $m$ squares long. So their number has an $m$-th root that tends to $\sigma_{2q}$. The $m$-th root of the left side tends to $\kappa^{2q}$, because $\sqrt[m]{\rho_m}$ tends to $\kappa$.
 :::
 
 :::piece sheet
@@ -500,7 +512,7 @@ Look at how fast it goes. A tube of the circumference $6$ and strips with the wi
 
 And here the ground gives way in two places.
 
-*The first one: a sheet can freeze.* Give each one the weight $z$ and look for the freest way to fill the plane. If $z$ is large, ones bring a high reward, and there want to be many of them. The best they can do is a chessboard, and there are two of them, with the ones on the black squares or on the white ones. In a row this would have no consequence, since a single gap leads from one pattern to the other. In a sheet a whole border has to be paid for. [For magnets this is a short calculation by Rudolf Peierls](A:prob.ising.peierls). It is proved that for $z < 2.538$ there is only one way to be as free as possible, and [for $z > 5.3506$ there are at least two](https://arxiv.org/abs/1611.01115). Then the squares at a far edge decide on which colour most of the ones stand here. By calculations the change happens near $3.796$.
+*The first one: a sheet can freeze.* Give each one the weight $z > 0$ and fill the whole plane by chance, such that everywhere the same local rule holds: whatever stands in all other squares, a square with four empty neighbours gets a $1$ with the chance $\frac z{1 + z}$, and every other square gets $0$. If $z$ is large, there want to be many ones. They stand most densely on a chessboard, and there are two of these, with the ones on the black squares or on the white ones. In a row this would have no consequence, since a single gap leads from one pattern to the other. In a sheet a whole border has to be paid for. [For magnets this is a short calculation by Rudolf Peierls](A:prob.ising.peierls). It is proved that for $z < 2.538$ only one law of chance for the whole plane obeys the local rule, and [for $z > 5.3506$ there is more than one](https://arxiv.org/abs/1611.01115). Then the squares at a far edge decide on which colour most of the ones stand here. By calculations the change happens near $3.796$.
 
 *The second one: there is no method that decides.* For a row it is easy to see whether a rule leaves anything at all.
 
@@ -510,7 +522,7 @@ A rule for rows has $s$ places. Show that it allows rows of every length as soon
 A walk with $s$ steps visits $s + 1$ places, so it visits one of them twice. Between the two visits it has gone round. This round trip can be repeated for ever.
 :::
 
-For sheets one can give a rule in the same way, by a finite list of small pieces that must not occur. But Robert Berger proved [in 1966](https://en.wikipedia.org/wiki/Wang_tile): there is no method that tells for every such list whether one can fill the whole plane. There are lists with which one can fill the plane, but never in a pattern that repeats itself, so there is nothing like the round trip to look for. And [Michael Hochman and Tom Meyerovitch](https://arxiv.org/abs/math/0703206) found which numbers occur as the freedom of a sheet: exactly those numbers from $0$ on that a machine can approach from above. For some of them no machine can ever say how close it is.
+For sheets one can give a rule in the same way, by a finite list of small pieces that must not occur. But Robert Berger proved [in 1966](https://en.wikipedia.org/wiki/Wang_tile): there is no method that tells for every such list whether one can fill the whole plane. There are lists with which one can fill the plane, but never in a pattern that repeats itself, so there is nothing like the round trip to look for. And [Michael Hochman and Tom Meyerovitch](https://arxiv.org/abs/math/0703206) found which numbers occur as the freedom of a sheet, if one may choose any finite number of signs and any such list that leaves something: exactly those numbers from $0$ on that a machine can approach from above. For some of them no machine can ever say how close it is.
 
 :::found
 A row has one neighbour on each side, and so the past can be put into one vector. A sheet has a border that grows with it. The number stays, but formula, uniqueness and certainty can all be lost.
@@ -535,7 +547,7 @@ Which bricks are there?
 +++ Ours
 Suppose that there is such a list, with blocks of at most $m$ signs. Take an odd group of more than $m$ ones between two zeros. Every piece with at most $m$ signs of it also occurs in a row with a longer even group. So no block of the list stands in it, although the row is forbidden.
 
-Still the rows between zeros are laid from the bricks $0$ and $11$, with the lengths $1$ and $2$. So the growth is again $\varphi$. *The list is infinite, but one has to remember only one thing: whether the number of ones is even or odd.* For the brackets no finite memory is enough. What counts is not the length of the list but the number of places. ([When finitely many places are enough](A:top.symbolic.sofic) can be read from the different ways to go on.)
+Still the rows are laid from the bricks $0$ and $11$, with the lengths $1$ and $2$. Only before the first zero and after the last one there can be a single $1$ more, because there the number of ones is free. So the growth is again $\varphi$. *The list is infinite, but there is little to remember: whether there was a zero already, and if so, whether the number of ones since the last zero is even or odd.* Only if it is even, a zero may follow. For the brackets no finite memory is enough. What counts is not the length of the list but the number of places. ([When finitely many places are enough](A:top.symbolic.sofic) can be read from the different ways to go on.)
 :::
 
 :::try dearest
@@ -547,37 +559,37 @@ For $000$ take as bricks a $1$ with the zeros after it. For $001$: what can foll
 +++ Ours
 Without $000$ the bricks are $1$, $10$ and $100$, so $\frac1\lambda + \frac1{\lambda^2} + \frac1{\lambda^3} = 1$ and $\lambda \approx 1.839$. Without $001$ only zeros can follow after two zeros. Before that the row is laid from $1$ and $01$. These bricks alone give the growth $\varphi$. The zeros at the end may have any length, but that changes nothing: there are at most $b(n) + b(n - 1) + \cdots + b(0) \le \varphi^n + \varphi^{n - 1} + \cdots + 1$ rows, and this is less than a fixed multiple of $\varphi^n$. So $\lambda = \varphi \approx 1.618$. For $010$ take the table with the four places $00$, $01$, $10$ and $11$. Its eigenvalues satisfy $x(x^3 - 2x^2 + x - 1) = 0$, and the largest one is $\lambda \approx 1.755$.
 
-*So $000$ costs the least and $001$ the most.* All blocks are equally frequent, but $000$ comes in clumps: in $00000$ it stands three times. If it is as frequent as the others and comes in clumps, one expects more rows without it. The block $001$ can never overlap with itself, so it is spread evenly and is hard to avoid.
+*So $000$ costs the least and $001$ the most.* All blocks are equally frequent, but $000$ can overlap with itself: in $00000$ it stands three times. The block $001$ cannot begin again one or two places later. So one may expect that $000$ comes more often in clumps, and that more rows are left without any. This only makes the difference plausible. What proves it are the numbers above.
 :::
 
 :::try for_nothing
 Can one forbid a block that does occur in allowed rows, and lose no freedom?
 +++ A hint
-[If one can come from every place to every other one, a smaller entry in the table makes $\rho$ smaller.](A:lin.positive.monotone) What if one cannot?
+[If one can come from every place to every other one, a smaller entry in the table makes $\rho$ smaller.](A:lin.positive.monotone) (Also the smaller table must be connected in this way.) What if one cannot?
 +++ Ours
 Yes, if the places are not all connected. Take the signs $0$, $1$ and $2$. After $2$ only $2$ may follow, and otherwise everything is allowed. So the rows are any row of $0$ and $1$ and then twos. The growth is $2$. (There are $2^n + 2^{n - 1} + \cdots + 1$ rows.) If we forbid $22$, a $2$ can only stand at the end. There are $2^n + 2^{n - 1}$ rows, and the growth is still $2$.
 
-If all places are connected, it is impossible. For a list of blocks we may take as places all allowed blocks of a fixed length that is large enough. Then the new prohibition removes at least one arrow, and by the law in the hint the growth falls. *Where one can return, every prohibition costs something.*
+If all places are connected and the list of blocks is finite, it is impossible. Take as places all allowed blocks of a fixed length that is large enough for the list and for the new block. They are still connected. Let $A$ be their table. The new prohibition removes at least one arrow, and the table $B$ that is left may no longer be connected. So look at $C = \frac12(A + B)$ in between. It has the same arrows as $A$, but at least one has a smaller weight. By the law in the hint $\rho(C) < \rho(A)$. And no entry of $B$ is larger than the one of $C$, so $B$ leaves at most the growth $\rho(C)$. *Where one can always return, every further prohibition costs something.*
 :::
 
 ## Still open
 
 **Is there a formula for $\kappa$?** Nobody has found one for the sheet without neighbouring ones. One can calculate the number to dozens of digits, and [a paper of 2025](https://arxiv.org/abs/2507.04007) improves on them once more. But whether it is, for example, a root of a polynomial with whole coefficients, as Baxter's number is, we do not know.
 
-**At which reward does the sheet freeze?** Between $2.538$ and $5.3506$ nothing was proved in the paper of 2018 that we have quoted. That there is only one such value, below which there is one way and above which there are two, is what everybody expects.
+**At which reward does the sheet freeze?** Between $2.538$ and $5.3506$ nothing was proved in the paper of 2018 that we have quoted. It is expected that there is a single value, below which only one law of chance obeys the local rule and above which there are several.
 
 :::answer 3
 You have a row, a disc, an unfair coin, a price, two kinds of brackets and a sheet. **How much freedom does a rule leave?**
 :::
 
 :::ours
-A rule leaves one number. The rows that it allows grow like the powers of $\lambda$, and $\log_2\lambda$ says how many free signs one of its signs is worth. This number is exact in every sense that we have tried. As many bits as it promises can be written, up to as little as one likes, and none beyond. No writer can surprise us more, and there is one who surprises us as much. If prohibitions are softened to prices, the same number becomes the best that one can get if one weighs surprise against cost.
+A rule that allows rows of every length leaves one number. The $n$-th root of the number of rows tends to $\lambda$, and $\log_2\lambda$ says how many free signs one of its signs is worth in the long run. We have met this number in three ways. Whoever numbers the allowed rows of a large length and sends one of them comes as near to it as one likes, and nobody can send more. In the long run no writer can surprise us more. And whoever draws one of the allowed rows of a length, each with the same chance, surprises us with at least $\log_2\lambda$ bits for each sign. If prohibitions are softened to prices, the same number becomes the best that one can get if one weighs surprise against cost.
 
-If the memory is finite, all of this stands in one table without negative entries: the number is its largest eigenvalue. If one can also come from everywhere to everywhere, there is exactly one freest writer. They decide by the ways that lead on, and where they are how often is the ways that lead here times the ways that lead on. And all of this changes smoothly with the prices.
+If the memory is finite, all of this stands in one table without negative entries: the number is its largest eigenvalue. If one can also come from everywhere to everywhere, there is exactly one freest writer whose rows look the same from every sign on. They decide by the ways that lead on, and where they are how often is the ways that lead here times the ways that lead on. And all of this changes smoothly with the prices, as long as they are finite and the arrows stay.
 
-If the memory has no end, the number remains, since a row can still be cut. But the rest may go. Brackets have two freest writers. A sheet can have two as well, if its ones are rewarded enough, its number has no formula that anybody knows, and no method decides for every rule for sheets whether it leaves anything at all.
+If the memory has no end, the number remains, since a row can still be cut. But the rest may go. Brackets have two freest writers of this kind that are not mixtures. For a sheet with rewards one local rule can allow more than one law of chance. For the sheet without neighbouring ones the number has no formula that anybody knows, and no method decides for every rule for sheets whether it leaves anything at all.
 :::
 
 :::found
-Whoever is free thinks of the choices that come after this one. For this a fair coin is not enough. One needs a number for the future of each place, and a table without negative entries has it.
+Whoever is free thinks of the choices that come after this one. For this a fair coin is not enough. One needs a number for the future of each place, and a table without negative entries has a positive one for each, if one can come from every place to every other one.
 :::

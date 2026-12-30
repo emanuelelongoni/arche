@@ -83,7 +83,7 @@ export const pieces = {
     let rule = "apart", i = 1;
     S("line", { x1: -250, y1: 90, x2: 250, y2: 90, class: "pm-axis" }, svg);
     const bars = Array.from({ length: n }, (_, k) => { const r = S("rect", { x: -248 + 25 * k, width: 21, rx: 2 }, svg); text(svg, -237.5 + 25 * k, 108, String(k + 1), "pm-small"); return r; });
-    const show = () => { X.ones(X.RULES[rule], n).forEach((p, k) => { bars[k].setAttribute("y", 90 - 380 * p); bars[k].setAttribute("height", 380 * p); bars[k].setAttribute("class", k === i - 1 ? "pm-bar pm-bar--on" : "pm-bar"); }); say(says, X.sayMiddle(X.RULES[rule], n, i)); };
+    const show = () => { X.ones(X.RULES[rule], n).forEach((p, k) => { bars[k].setAttribute("y", 90 - 210 * p); bars[k].setAttribute("height", 210 * p); bars[k].setAttribute("class", k === i - 1 ? "pm-bar pm-bar--on" : "pm-bar"); }); say(says, X.sayMiddle(X.RULES[rule], n, i)); };
     box.append(says, choice([["apart", "no $11$"], ["late", "no $001$"], ["both", "no $000$, no $111$"]], rule, (v) => ((rule = v), show())), slider("Place", 1, n, 1, i, (v) => ((i = v), show())));
     show();
   },
@@ -103,7 +103,7 @@ export const pieces = {
   },
 
   brackets(box) {
-    const svg = picture(box, "-270 -150 540 300", "How many brackets are open, along the row"), says = line(), n = 72;
+    const svg = picture(box, "-270 -150 540 300", "Opening brackets minus closing brackets, along the row, beginning with 0"), says = line(), n = 72;
     let mirror = false, seed = 7;
     const g = S("g", {}, svg);
     const show = () => {

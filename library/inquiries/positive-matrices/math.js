@@ -118,10 +118,11 @@ export function brackets(n, seed, mirror) {
   return mirror ? row.reverse().map((x) => MATE[x]) : row;
 }
 export function fits(row) { const open = []; for (const x of row) if ("([".includes(x)) open.push(x); else if (open.length && MATE[open.pop()] !== x) return false; return true; }
+/** Opening brackets minus closing ones, for each beginning of the row. It can be negative. */
 export const heights = (row) => row.reduce((h, x) => [...h, h.at(-1) + ("([".includes(x) ? 1 : -1)], [0]);
 export function sayBrackets(row, mirror) {
   const o = row.filter((x) => "([".includes(x)).length;
-  return `${mirror ? "The writer from the right" : "The writer from the left"}: of ${row.length} brackets ${o} are opening and ${row.length - o} are closing. The line goes up with each opening bracket and down with each closing one.`;
+  return `${mirror ? "The writer from the right" : "The writer from the left"}: of ${row.length} brackets ${o} are opening and ${row.length - o} are closing. The line shows opening brackets minus closing ones, so it can also fall below its beginning.`;
 }
 
 // Sheets without neighbouring ones.
@@ -138,8 +139,29 @@ export function strip(m, ring = false) {
   return r - 1;
 }
 export const between = (k) => [strip(2 * k) / strip(2 * k - 1), strip(2 * k, true) ** (1 / (2 * k))];
-/** Rounded outwards, so that both numbers stay bounds. */
+/** The same growth between two fractions of whole numbers, [[p, q], [p, q]]: for a positive column v the growth lies between the least and the greatest (Tv)_i / v_i. */
+function enclosed(m, ring = false) {
+  const s = states(m, ring), next = s.map((x) => s.flatMap((y, j) => (x & y ? [] : [j]))), step = (v) => next.map((l) => l.reduce((a, j) => a + v[j], 0n));
+  let v = s.map(() => 1n);
+  for (let k = 0; k < 34; k++) v = step(v);
+  const w = step(v);
+  let lo = 0, hi = 0;
+  w.forEach((x, i) => { if (x * v[lo] < w[lo] * v[i]) lo = i; if (x * v[hi] > w[hi] * v[i]) hi = i; });
+  return [[w[lo], v[lo]], [w[hi], v[hi]]];
+}
+const kept = new Map();
+/** Two whole numbers of millionths with kappa between them, calculated without rounding except outwards. */
+export function millionths(k) {
+  if (kept.has(k)) return kept.get(k);
+  const M = 10n ** 6n, [[p, q]] = enclosed(2 * k), [, [r, t]] = enclosed(2 * k - 1), [, [x, y]] = enclosed(2 * k, true), e = BigInt(2 * k);
+  const down = (p * t * M) / (q * r), fits = (c) => c ** e * y >= x * M ** e;
+  let up = BigInt(Math.round(between(k)[1] * 1e6));
+  while (!fits(up)) up++;
+  while (fits(up - 1n)) up--;
+  kept.set(k, [down, up]);
+  return [down, up];
+}
 export function saySheet(k) {
-  const [a, b] = between(k), d = 6, down = Math.floor(a * 10 ** d) / 10 ** d, up = Math.ceil(b * 10 ** d) / 10 ** d;
-  return `Strips of the widths ${2 * k - 1} and ${2 * k} give the bound $${down.toFixed(d)}$ from below. A tube with the circumference ${2 * k} gives $${up.toFixed(d)}$ from above. The number $\\kappa$ lies between them.`;
+  const [down, up] = millionths(k).map((c) => (Number(c) / 1e6).toFixed(6));
+  return `Strips of the widths ${2 * k - 1} and ${2 * k} give the bound $${down}$ from below. A tube with the circumference ${2 * k} gives $${up}$ from above. The number $\\kappa$ lies between them.`;
 }

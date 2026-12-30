@@ -1,0 +1,49 @@
+# Notes on "The closed box"
+
+Written by Opus 5.6 in the night from 29 to 30 December 2026.
+
+The question of the design is "How does one find the group of an equation without its roots?" The page asks what lies behind it: how one gets to know a group that nobody can see. The question of the design is answered from "Numbers without names" on.
+
+## Sources
+
+Opened on 30 December 2026.
+
+| Sentence | Source |
+|---|---|
+| Galois describes the group by a table with one row for each root of the irreducible equation for $V$; the same average proves that what the group keeps is rational | [Mémoire sur les conditions de résolubilité](https://fr.wikisource.org/wiki/%C5%92uvres_math%C3%A9matiques/7), Lemmas II and III, Proposition I |
+| The memoir was refused in 1831 and printed in 1846 | [Galois theory](https://en.wikipedia.org/wiki/Galois_theory) |
+| Frobenius: each pattern as often as in the group; Chebotarev 1922 | [Chebotarev density theorem](https://en.wikipedia.org/wiki/Chebotarev_density_theorem) |
+| Dummit's polynomial of degree 6 for all quintics, and that it goes back to Cayley's | Abstract of [Solving solvable quintics](https://www.ams.org/journals/mcom/1991-57-195/S0025-5718-1991-1079014-X), and [Resolvent](https://en.wikipedia.org/wiki/Resolvent_(Galois_theory)) for Cayley. The factored form for $x^5 + ax + b$ was found here by calculation and is tested in `check.mjs`; it is not claimed to be new |
+| $M_{23}$: Mathieu 1861 and 1873, five groups, the order | [Mathieu group](https://en.wikipedia.org/wiki/Mathieu_group) |
+| The equation of degree 23; how the group was proved: even, $M_{23}$ or $A_{23}$, sets of five and four, $p = 411000011$, $N = 411207463$, the bounds | [arXiv 2608.08538](https://arxiv.org/abs/2608.08538), version of the authors' page, Sections 1.4, 3.6 and Appendix A, read. Look again before release |
+| Van der Waerden 1936, Bhargava's proof | [arXiv 2111.06507](https://arxiv.org/abs/2111.06507), abstract; "to appear in Annals of Math" |
+| The inverse question is open; Shafarevich; the sporadic groups | [Inverse Galois problem](https://en.wikipedia.org/wiki/Inverse_Galois_problem) |
+
+The definition of the group by equations between the roots, and the table, are Galois's in substance. The formula for the roots with $F'$ is an interpolation formula of the kind Lagrange used. The proof that a prime shows an element, by following the single number $V$, was put together here; nothing about it is claimed to be new. It leaves out finitely many primes more than the atom does, and the text says so.
+
+## On trust
+
+Nothing in the main line. Reported without proof: Chebotarev and Frobenius on frequencies, the theorem on formulas for prime degree (linked), $M_{23}$ and the bound of Weil, van der Waerden and Bhargava, the open question.
+
+## Theorems
+
+These atoms say something near to a claim of the text. Whether a certificate exists was not looked at for each.
+
+| Claim | Atom |
+|---|---|
+| Symmetric polynomials | `fld.equation.symmetric` |
+| A good choice of the $c_i$; the table | `fld.equation.galois-table` |
+| Pictures of an expression, and when a rational value is enough | `fld.equation.resolvent` |
+| A prime shows an element | `fld.equation.prime-shows-element` |
+| The discriminant and even permutations | `fld.inverse-galois.discriminant` |
+| Prime degree and radicals | `fld.inverse-galois.prime-degree` |
+| The average of kept things | `grp.actions.orbit-counting` |
+| Every group over some field | `fld.inverse-galois.symmetric`, part (b) |
+
+## Neighbours
+
+The six readings of the inquiry answer: which values are known, one root from another, one expression as a question, the quartic by its cubic, a prime by letters in front of the roots, the table for cube roots. The page proves the theorem on symmetric polynomials, the table and the theorem on primes in other ways. What it adds: a group of which something is missing is missing at least half; drawings and the twelve that no drawing with arrows shows; the three divisions as pairs of lines through four points; the six double stars and all groups for five places; two polynomials that no prime tells apart; how the group $M_{23}$ was recognised in 2026. It leaves the fields in between to "Look-alikes", which uses $x^5 - x - 1$ and $x^4 + 8x - 12$. The old inquiry "What does the smallest field with all roots reveal?" lets the reader count roots modulo primes as an experiment at the end; here the statement is explained and the button is proved.
+
+## Checked, and not
+
+`check.mjs` tests the pieces and the numbers in the text: all $30$ groups of shuffles of four places, all $4096$ drawings, the pairs of lines, the irreducible factors of $F$ for the three equations of the piece by trying all parts, the patterns of primes against the groups, the equation of the six stars for seven pairs $(a, b)$ with complex roots, the map of $12100$ equations against the primes below $500$. All chapters were opened in Chromium at 1280 and 390 pixels, and every piece was used and brought to its goal at both widths. Not checked: the mathematics by an independent reviewer from outside, and no Lean.

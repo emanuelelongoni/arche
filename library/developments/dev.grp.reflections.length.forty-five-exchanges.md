@@ -53,6 +53,8 @@ Two mirrors form an angle of $60^\circ$, at $0^\circ$ and at $60^\circ$, and $C$
 First the mirror at $0^\circ$, into the room from $-60^\circ$ to $0^\circ$. The next mirror is the image of the one at $60^\circ$ under $s_1$, so it stands at $-60^\circ$. This is the same line as the one at $120^\circ$. The last one is the image of the mirror at $0^\circ$ under $s_1s_2$, a turn by $-120^\circ$. It is the line at $60^\circ$.
 :::
 
+An element with an even length is a product of an even number of reflections, so it has the determinant $1$. For volumes this is [the sign](/read/dev.grp.permutations.sign.twenty-five-exchanges).
+
 Follow some walks yourself. The picture shows the rooms on a sphere that is drawn on flat paper, so rooms of the same size can look different. The three kinds of walls have three looks, and the numbers show the walls of the room in which you stand.
 
 ::live grp-mirrors/walk
@@ -190,3 +192,5 @@ For (a) apply $w^{-1}$ to everything. For (b) add the numbers of mirrors on the 
 :::
 
 ::problem x.grp.reflections.alternating-sum
+
+::problem x.grp.reflections.stabiliser

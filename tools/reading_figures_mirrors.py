@@ -39,6 +39,7 @@ if reading("dev.grp.reflections.simple-roots.ten-candles"):
         for t in (0, 60, 120):
             mirror(f, t, 88)
         walk(f, [at(t, 52) for t in (30, -30, -90, -150)])
+        f.text(at(60, 80)[0] + 11, at(60, 80)[1] + 4, "2", size=13)
         for t, n in ((0, "1"), (-60, "2"), (-120, "1")):
             f.text(at(t, 72)[0] + (0 if t else 6), at(t, 72)[1] + (-6 if t == 0 else 4), n, size=13)
         f.text(at(30, 74)[0], at(30, 74)[1] + 4, "_C_")
@@ -57,10 +58,10 @@ if reading("dev.grp.reflections.length.forty-five-exchanges"):
 if reading("dev.grp.reflections.matsumoto.two-lists"):
     from itertools import permutations
     S = list(permutations(range(4)))
-    # Three axes of the space in which the coordinates add up to 0, turned a little so that no two corners fall together.
+    # Three axes of the space in which the coordinates add up to 0, turned so that the whole walk lies on the side of the reader.
     AX = [(1, -1, 0, 0), (1, 1, -2, 0), (1, 1, 1, -3)]
     AX = [[c / math.sqrt(sum(v * v for v in a)) for c in a] for a in AX]
-    A, B = math.radians(24), math.radians(-28)
+    A, B = math.radians(300), math.radians(26)
 
     def turn(q):
         x, y, z = (sum(a * b for a, b in zip(ax, q)) for ax in AX)
@@ -93,7 +94,9 @@ if reading("dev.grp.reflections.matsumoto.two-lists"):
         here = (3, 2, 1, 0)
         f.dot(*seat(here), "a", 5)
         for k in (1, 2, 1, 3, 2, 1):
-            f.arrow(*seat(here), *seat(step(here, k)), 0, "x")
+            p, q = seat(here), seat(step(here, k))
+            f.arrow(*p, *q, 0, "x")
+            f.text((p[0] + q[0]) / 2 + 8, (p[1] + q[1]) / 2 - 3, str(k), size=12)
             here = step(here, k)
         f.dot(*seat(here), "b", 5)
     with Fig("around", 200) as f:

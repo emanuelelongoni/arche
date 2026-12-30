@@ -59,3 +59,16 @@ test("two strands that cross twice are pulled apart", async ({ page }) => {
   await plate.getByRole("button", { name: "Pull apart" }).click();
   await expect(plate).toContainText("4 crossings");
 });
+
+test("one beginning comes back, the other does not", async ({ page }) => {
+  await open(page, "/read/dev.grp.root-systems.rank-two.whole-number-game");
+  const plate = page.locator(".plate").first();
+  const p = plate.getByLabel("p", { exact: true });
+  await p.focus();
+  await page.keyboard.press("ArrowLeft");
+  for (let k = 0; k < 4; k++) await plate.getByRole("button", { name: /^Replace/ }).click();
+  await expect(plate).toContainText("From (1, 0) the game is back after 4 steps");
+  await plate.getByRole("button", { name: "(0, 1)" }).click();
+  await plate.getByRole("button", { name: /^Replace/ }).click();
+  await expect(plate).not.toContainText("the game is back");
+});

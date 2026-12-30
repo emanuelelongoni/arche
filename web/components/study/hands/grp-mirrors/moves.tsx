@@ -34,15 +34,15 @@ export default function Moves() {
       <div className="choose" role="group" aria-label="The moves that are possible now">
         {list.map((v) => (
           <button key={v.at} type="button" onClick={() => set([...road, done(word, v)])}>
-            <span className="moved">{word.slice(0, v.at)}<b>{word.slice(v.at, v.at + v.n)}</b>{word.slice(v.at + v.n)}</span> {v.to ? <>gives <b>{v.to}</b></> : "goes away"}
+            <span className="moved">{word.slice(0, v.at)}<b>{word.slice(v.at, v.at + v.n)}</b>{word.slice(v.at + v.n)}</span> {v.to ? <>to {word.slice(0, v.at)}<b>{v.to}</b>{word.slice(v.at + v.n)}</> : "goes away"}
           </button>
         ))}
       </div>
       <div className="choose">
-        <button type="button" disabled={road.length < 2} onClick={() => set(road.slice(0, -1))}>Undo</button>
+        <button type="button" disabled={road.length < 2} onClick={() => set(road.slice(0, -1))}>Take the last move back</button>
         <button type="button" disabled={road.length < 2} onClick={() => set([from])}>Begin again</button>
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "4em" } as React.CSSProperties}>
         <p>{road.length - 1} {road.length === 2 ? "move" : "moves"} so far. {n === 3 ? <>Here 1 and 2 have order 3, 2 and 3 have order <b>4</b>, and 1 and 3 have order 2.</> : <>1 and 2 have order 3, 2 and 3 have order 3, and 1 and 3 have order 2.</>}</p>
         {there ? (
           to ? <p>You have turned the first list into the second.</p> : <p>{word.length} letters are left. No word with this value is shorter.</p>

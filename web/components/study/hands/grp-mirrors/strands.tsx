@@ -43,7 +43,7 @@ export default function Strands() {
           </div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
             <p>{word.length} {word.length === 1 ? "crossing" : "crossings"}. {wrong(end)} {wrong(end) === 1 ? "pair stands" : "pairs stand"} in the wrong order below.</p>
-            {two ? <p>The strands {a + 1} and {b + 1} cross twice. If you pull them apart, both crossings disappear, and below nothing changes.</p> : <p>No two strands cross twice. With fewer crossings one cannot get this order.</p>}
+            {two ? <p>The strands {a + 1} and {b + 1} cross more than once. If you pull them apart, the two marked crossings disappear, and below nothing changes.</p> : <p>No two strands cross more than once. With fewer crossings one cannot get this order.</p>}
           </div>
         </div>
       </div>

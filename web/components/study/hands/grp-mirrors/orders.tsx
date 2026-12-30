@@ -40,7 +40,7 @@ export default function Orders() {
             <p>The angles add up to {Number.isInteger(deg) ? `${deg}°` : `about ${deg.toFixed(1)}°`}.</p>
             {s > 0 ? <p>This is more than 180°. The triangle lies on a sphere, which is drawn flat here, and <b>{total(p, q, r)}</b> rooms fill the sphere. The group is finite.</p>
               : s === 0 ? <p>This is 180°. The triangle lies in the plane, and the rooms never end. The group is infinite.</p>
-              : <p>This is less than 180°. The triangle lies in the hyperbolic plane, which is drawn as a disc here. All rooms of the same shade have the same size there. They never end, and the group is infinite.</p>}
+              : <p>This is less than 180°. The triangle lies in the hyperbolic plane, which is drawn as a disc here. All rooms have the same size there. They never end, and the group is infinite.</p>}
           </div>
         </div>
       </div>

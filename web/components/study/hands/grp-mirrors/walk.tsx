@@ -72,7 +72,7 @@ export default function Walk() {
           </div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
             <p>{word.length} {word.length === 1 ? "letter" : "letters"}. {least} {least === 1 ? "mirror separates" : "mirrors separate"} you from the shaded room.</p>
-            {pair ? <p>The marked mirror is crossed twice, by the two marked letters. Fold the part between over it.</p> : <p>No mirror is crossed twice. No shorter walk ends here.</p>}
+            {pair ? <p>The marked mirror is crossed more than once. Two of the letters that cross it are marked. Fold the part between over it.</p> : <p>No mirror is crossed more than once. No shorter walk ends here.</p>}
             {last && <p>{last}</p>}
             <p>{left ? `${left} ${left === 1 ? "mirror lies" : "mirrors lie"} between you and the ring.` : "You have reached the ring."}</p>
           </div>

@@ -81,7 +81,7 @@ Do first $w_0$ and then $x \mapsto -x$. This gives the map $x \mapsto -w_0x$. It
 :::write criterion proof | When is $x \mapsto -x$ a product of mirrors?
 Suppose that only the centre lies on all mirrors. Show that $x \mapsto -x$ belongs to $W$ exactly if $x \mapsto -w_0x$ carries each wall of $C$ to itself.
 +++ hint
-If $x \mapsto -x$ is in $W$, which element is it? For the other direction look at the arrows of length one on the walls. They [span the space](/atom/grp.reflections.simple-roots).
+If $x \mapsto -x$ is in $W$, which element is it? For the other direction look at the arrows of length one on the walls. By the hypothesis they span the space. Why?
 +++
 Let $x \mapsto -x$ be in $W$. It carries $C$ to $-C$, so it is $w_0$. Then $-w_0x = x$ for all $x$, and each wall stays.
 
@@ -148,8 +148,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - One element $w_0$ carries a room to the opposite one. It crosses every mirror once, it is the only longest element, and it is its own inverse.
 - It need not be $x \mapsto -x$. The two maps differ by a permutation of the walls that keeps their angles.
-- $x \mapsto -x$ is a product of the mirrors exactly if this permutation is trivial. So it is for the cube, and not for the tetrahedron.
-- The product of all walls, each once, has an order $h$, and there are $\frac{rh}2$ mirrors, if the walls do not fall into two orthogonal parts.
+- If only the centre lies on all mirrors, $x \mapsto -x$ is a product of the mirrors exactly if this permutation is trivial. So it is for the cube, and not for the tetrahedron.
+- For a root system whose rooms have $r$ walls the product of all walls, each once, has an order $h$. There are $\frac{rh}2$ mirrors, if the walls do not fall into two orthogonal parts.
 :::
 
 :::write from-memory proof | The longest element, from memory

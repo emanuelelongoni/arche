@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Choose two whole numbers $p, q \ge 0$. Begin with the pair $(x,y) = (1,0)$ and do two steps by turns, as often as you like:
+Choose two whole numbers $p, q \ge 0$. Begin with a pair $(x,y)$, first with $(1,0)$ and later also with $(0,1)$, and do two steps by turns, as often as you like:
 
 - replace $y$ by $px - y$,
 - replace $x$ by $qy - x$.
@@ -17,7 +17,7 @@ Choose two whole numbers $p, q \ge 0$. Begin with the pair $(x,y) = (1,0)$ and d
 With $p = q = 1$ one gets $(1,0)$, $(1,1)$, $(0,1)$, $(0,-1)$, $(-1,-1)$, $(-1,0)$ and then $(1,0)$ again.
 
 :::write guess line | When does the game return?
-For which $p$ and $q$ does it return, so that from then on everything repeats? Write down a guess after some trials.
+For which $p$ and $q$ does it return from both beginnings, so that from then on everything repeats? Write down a guess after some trials.
 :::
 
 ::live grp-mirrors/game
@@ -33,10 +33,10 @@ Check the first row. Then find the determinant and the trace of $M$.
 The new $y$ is $px - y$, and the new $x$ is $q(px-y) - x = (pq-1)x - qy$. The determinant is $-(pq-1) + pq = 1$, and the trace is $pq - 2$.
 :::
 
-By the theorem of [Cayley and Hamilton](/atom/lin.charpoly.cayley-hamilton) $M^2 = (pq-2)M - I$. So only the product $pq$ matters. The game repeats after $2k$ steps if $M^k = I$.
+By the theorem of [Cayley and Hamilton](/atom/lin.charpoly.cayley-hamilton) $M^2 = (pq-2)M - I$. So if neither number is $0$, only the product $pq$ matters. From both beginnings the game repeats after $2k$ steps exactly if $M^k = I$, for a matrix that fixes $(1,0)$ and $(0,1)$ is the identity.
 
 :::write returns proof | One, two, three
-Show that the game repeats after $4$, $6$, $8$, $12$ steps if $p = q = 0$, $pq = 1$, $pq = 2$, $pq = 3$.
+Show that the game repeats from both beginnings after $4$, $6$, $8$, $12$ steps, and not earlier, if $p = q = 0$, $pq = 1$, $pq = 2$, $pq = 3$.
 +++ hint
 For $pq = 1$ one has $M^2 = -M - I$. Multiply by $M$.
 +++
@@ -52,7 +52,7 @@ In each case no smaller power is $I$. For $pq = 1$ neither $M$ nor $M^2 = M^{-1}
 :::
 
 :::write never proof | Never
-Show that the game never repeats if $pq \ge 4$, and also if exactly one of $p$, $q$ is $0$.
+Show that for $pq \ge 4$ the game never returns to $(1,0)$ after an even number of steps. Show also that it fails to return from at least one of the two beginnings if exactly one of $p$, $q$ is $0$.
 +++ hint
 For $pq \ge 4$ look only at the first number $x_k$ after $k$ double steps. It satisfies $x_{k+1} = (pq-2)x_k - x_{k-1}$.
 +++
@@ -60,11 +60,11 @@ Let $pq \ge 4$, and let $x_k$ be the first number of $M^k(1,0)$. Then $x_0 = 1$,
 $$x_{k+1} \ge 2x_k - x_{k-1} = x_k + (x_k - x_{k-1}) > x_k .$$
 So $x_k$ is never $1$ again, and no power of $M$ is $I$.
 
-If exactly one of $p$, $q$ is $0$, then the trace is $-2$, and $M = -I + N$, where $N \ne 0$ has only one entry beside the diagonal, $p$ or $-q$, and $N^2 = 0$. So $M^k = \pm(I - kN)$, and for $k \ge 1$ this is not $I$.
+If exactly one of $p$, $q$ is $0$, then the trace is $-2$, and $M = -I + N$, where $N \ne 0$ has only one entry beside the diagonal, $p$ or $-q$, and $N^2 = 0$. So $M^k = \pm(I - kN)$, and for $k \ge 1$ this is not $I$. So at least one beginning does not come back. For $p = 0$ the pair $(1,0)$ does come back, after $4$ steps, because $M(1,0) = (-1,0)$. But $(0,1)$ never does. *That one vector returns says little about the matrix.*
 :::
 
 :::recall guess
-The game repeats exactly if $p = q = 0$ or $pq$ is $1$, $2$ or $3$. *Four numbers and no more*, although nothing in the rules seems to forbid $pq = 5$.
+The game returns from both beginnings exactly if $p = q = 0$ or $pq$ is $1$, $2$ or $3$. *Four numbers and no more*, although nothing in the rules seems to forbid $pq = 5$.
 :::
 
 ::drills play
@@ -80,7 +80,7 @@ Calculate $s_\beta(x\alpha + y\beta)$ and $s_\alpha(x\alpha + y\beta)$ in the co
 $s_\beta(x\alpha + y\beta) = x\alpha + (px - y)\beta$ and $s_\alpha(x\alpha+y\beta) = (qy - x)\alpha + y\beta$. *These are the two steps of the game.*
 :::
 
-If $p$ and $q$ are whole numbers, the images of $\alpha$ and $\beta$ have whole coordinates, and we have the game. If the reflections generate a finite group, the game returns. What do $p$ and $q$ mean for the mirrors?
+If $p$ and $q$ are whole numbers, the images of $\alpha$ and $\beta$ have whole coordinates, and we have the game. If the reflections generate a finite group, some power of $M$ is $I$, and the game returns. What do $p$ and $q$ mean for the mirrors?
 
 :::write angle proof | From numbers to an angle
 Let $\theta$ be the angle between $\alpha$ and $\beta$. Show that $pq = 4\cos^2\theta$, and that $\frac{|\beta|^2}{|\alpha|^2} = \frac qp$ if $p, q \neq 0$.
@@ -132,9 +132,8 @@ Let $p = 1$ and $q = 3$. Find all arrows that the game leaves behind, from both 
 +++ hint
 From $(0,1)$ begin with the step that changes $x$.
 +++
-From $(1,0)$ one gets $(1,1)$, $(2,1)$, $(2,1)$, $(1,1)$, $(1,0)$, $(-1,0)$ and so on. These are $\pm(1,0)$, $\pm(1,1)$, $\pm(2,1)$. From $(0,1)$, with the other step first, one gets $(3,1)$, $(3,2)$, $(3,2)$, $(3,1)$, $(0,1)$, $(0,-1)$ and so on. These are $\pm(0,1)$, $\pm(3,1)$, $\pm(3,2)$. So there are twelve arrows,
-$$\pm\alpha,\ \pm\beta,\ \pm(\alpha+\beta),\ \pm(2\alpha+\beta),\ \pm(3\alpha+\beta),\ \pm(3\alpha+2\beta) .$$
-Reflections keep lengths. So the first six are as long as $\alpha$ and the other six as long as $\beta$, and $|\beta|^2 = 3|\alpha|^2$.
+From $(1,0)$ one gets $(1,1)$, $(2,1)$, $(2,1)$, $(1,1)$, $(1,0)$, $(-1,0)$ and so on. These are $\pm(1,0)$, $\pm(1,1)$, $\pm(2,1)$. From $(0,1)$, with the other step first, one gets $(3,1)$, $(3,2)$, $(3,2)$, $(3,1)$, $(0,1)$, $(0,-1)$ and so on. These are $\pm(0,1)$, $\pm(3,1)$, $\pm(3,2)$. So there are twelve arrows.
+Reflections keep lengths. So the short ones $\pm\alpha$, $\pm(\alpha+\beta)$, $\pm(2\alpha+\beta)$ are as long as $\alpha$, and the long ones $\pm\beta$, $\pm(3\alpha+\beta)$, $\pm(3\alpha+2\beta)$ as long as $\beta$, and $|\beta|^2 = 3|\alpha|^2$.
 :::
 
 The table of angles gives [four figures][^four].
@@ -151,7 +150,7 @@ Show that a root system in the plane is one of the four. You may use that a fini
 +++ hint
 Which angle do the two arrows on the walls of a room form?
 +++
-Let $\Phi$ be a root system in the plane and $W$ the group of its reflections. It permutes the finite set $\Phi$, which spans the plane, so it is finite. Its mirrors are the lines orthogonal to the roots. As $\Phi$ spans the plane, there are at least two of them, and a room has two walls. Let $\alpha$ and $\beta$ be the roots on these walls that point into the room, with $|\alpha| \le |\beta|$. Their angle is at least $90^\circ$. So $p, q \ge 0$, these numbers are whole, and by the table $(p,q)$ is $(0,0)$, $(1,1)$, $(1,2)$ or $(1,3)$. Every root is carried by the reflections in the two walls to $\pm\alpha$ or $\pm\beta$, so $\Phi$ is exactly what the game leaves behind, and $(p,q)$ determines it up to isomorphism. The four cases have $4$, $6$, $8$ and $12$ roots, so they are different.
+Let $\Phi$ be a root system in the plane and $W$ the group of its reflections. It permutes the finite set $\Phi$, which spans the plane, so it is finite. The lines orthogonal to the roots are mirrors, and there are no others. For $W$ is generated by the reflections in these lines and permutes them and the pieces between them, and [the walk that is folded](/read/dev.grp.reflections.simple-roots.ten-candles) shows that only $e$ keeps a piece. A reflection in another line would fix a point of a piece, so it would keep this piece. As $\Phi$ spans the plane, there are at least two of them, and a room has two walls. Let $\alpha$ and $\beta$ be the roots on these walls that point into the room, with $|\alpha| \le |\beta|$. Their angle is at least $90^\circ$. So $p, q \ge 0$, these numbers are whole, and by the table $(p,q)$ is $(0,0)$, $(1,1)$, $(1,2)$ or $(1,3)$. Every root is carried by the reflections in the two walls to $\pm\alpha$ or $\pm\beta$, so $\Phi$ is exactly what the game leaves behind, and $(p,q)$ determines it up to isomorphism. The four cases have $4$, $6$, $8$ and $12$ roots, so they are different.
 :::
 
 ::drills figures

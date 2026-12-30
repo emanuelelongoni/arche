@@ -11,10 +11,16 @@ mathematics-changed: yes
 
 We look for three reflections. The products of two of them shall have the orders $2$, $3$ and $7$.
 
-If the three mirrors bound a triangle, its angles would have to be $\frac{180^\circ}2$, $\frac{180^\circ}3$ and $\frac{180^\circ}7$. In the plane the angles of a triangle add up to $180^\circ$, and on a sphere to more. Here the sum is less than $176^\circ$.
+We also want that the three mirrors bound a room, a triangle that no further mirror cuts. Then its angles have to be $\frac{180^\circ}2$, $\frac{180^\circ}3$ and $\frac{180^\circ}7$. In the plane the angles of a triangle add up to $180^\circ$, and on a sphere to more. Here the sum is less than $176^\circ$.
 
 :::write guess line | Is there such a group?
-Is there a group with three elements $a$, $b$, $c$, each different from $e$ with the square $e$, so that $ab$, $bc$ and $ac$ have exactly the orders $3$, $7$ and $2$?
+Is there a group with three elements $a$, $b$, $c$, each different from $e$ with the square $e$, so that $ab$, $bc$ and $ac$ have exactly the orders $3$, $7$ and $2$? And could one find it without the triangle?
+:::
+
+:::pause no
+The product of two mirrors at the angle $\frac{360^\circ}7$ also has the order $7$. There is a triangle on the sphere with the angles $90^\circ$, $60^\circ$ and $\frac{360^\circ}7$. Is this triangle a room?
++++
+No. Around the corner with the angle $\frac{360^\circ}7$ the two mirrors make seven mirrors, and one of them cuts the triangle in the middle of this angle. The orders are right all the same, so for this one table a trick helps. But it needs a triangle that happens to exist, and it says nothing about the mirrors that cut it.
 :::
 
 Try some orders. The three walls of one room are given, and the picture shows the images of this room.
@@ -93,7 +99,7 @@ Let $v$ be any vector. The two numbers $B(v,\alpha_s)$ and $B(v,\alpha_t)$ are a
 If $m(s,t) = \infty$, the order is infinite already on $P$. So the maps $\sigma_s$ obey all relations of $W$, and $s \mapsto \sigma_s$ gives a homomorphism from $W$ to a group of matrices. *There the orders are the full ones, so they are the full ones in $W$ too.* Whatever table one writes down, nothing collapses.
 
 :::recall guess
-Yes. For any number of letters and any table of orders there is such a group, and it consists of matrices with one row for each letter.
+Yes. For any number of letters and any table of orders the group given by these relations alone has exactly these orders, and there are matrices for the letters, with one row for each letter.
 :::
 
 For $2, 3, 7$ three matrices with three rows are enough. There is no need to look for a place where the mirrors stand.
@@ -162,7 +168,7 @@ For the orders $3,3,3$ calculate $B(\delta,\alpha_i)$ for $\delta = \alpha_1 + \
 Each is $1 - \frac12 - \frac12 = 0$. So $\delta$ is orthogonal to everything, also to itself.
 :::
 
-If the three arrows were arrows in ordinary space, $\delta$ would have the length $0$. So they would be linearly dependent, and no room has [dependent walls](/read/dev.grp.reflections.simple-roots.ten-candles). *The form shows whether there is a place for the mirrors in ordinary space.* For $2, 3, 7$ there is even a vector $v$ with $B(v,v) < 0$. This is the sign of [the hyperbolic plane](/atom/geo.hyperbolic.half-plane), in which the triangle of the tool lies. If the group is to keep a pattern of whole numbers as well, [much less is possible](/read/dev.grp.root-systems.rank-two.whole-number-game).
+If the three arrows were arrows in ordinary space, $\delta$ would have the length $0$. So they would be linearly dependent, and no room between mirrors *through one point* has [dependent walls](/read/dev.grp.reflections.simple-roots.ten-candles). *The form shows whether the mirrors can be the walls of one room in ordinary space, all through one point.* For $2, 3, 7$ there is even a vector $v$ with $B(v,v) < 0$. This is the sign of [the hyperbolic plane](/atom/geo.hyperbolic.half-plane), in which the triangle of the tool lies. If the group is to keep a pattern of whole numbers as well, [much less is possible](/read/dev.grp.root-systems.rank-two.whole-number-game).
 
 And what has become of the rooms? They exist for every table. One finds them among the linear functions on $V$: [the first room consists of the functions that are positive on all $\alpha_s$][^cone].
 

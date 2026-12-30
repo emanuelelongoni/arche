@@ -31,12 +31,12 @@ Where does a candle at $t$ go in the first mirror, and where in the second? Wher
 The first mirror gives $-t$. The second gives $2a - t$, because the mirror lies in the middle between a point and its image. Both together give $2a + t$.
 :::
 
-So the two reflections together are a turn by $2a$, *twice the angle between the mirrors*. For $a = 72^\circ$ this is $144^\circ$, and after five such turns the candle is back:
+So the two reflections together are a turn by $2a$, *twice the angle between the mirrors*. The turns and reflections that come about form [a dihedral group](/read/dev.grp.zoo.dn-two-involutions.two-mirrors), if there are finitely many. For $a = 72^\circ$ this is $144^\circ$, and after five such turns the candle is back:
 $$17^\circ,\ 161^\circ,\ 305^\circ,\ 89^\circ,\ 233^\circ,\ 17^\circ .$$
 One reflection of these five gives five more. If the candle stands at $17^\circ$, there are ten.
 
 :::recall guess
-With $72^\circ$ there are ten candles, or only five if the candle stands at $36^\circ$, exactly in the middle. The number five was not foolish, but it belongs to this one place.
+With $72^\circ$ there are ten candles, or only five if the candle stands at $36^\circ$, exactly in the middle. Five angles of $72^\circ$ do fill the whole turn, but the second mirror image of the candle does not stand where the first one is. Only in the middle do they fall together.
 :::
 
 :::pause
@@ -91,7 +91,7 @@ Equality would need $q$ on the straight way from $p$ to $y'$. But $p$ and $y'$ l
 [^nearer]: ![nearer]
   A reflection in a wall between $y$ and $p$ brings $y$ nearer to $p$.
 
-This is a way to walk: reflect in any wall that stands between you and $C$. Since there are only finitely many images, and each step brings you nearer, you arrive.
+This is a way to walk home. Fix a point $p$ in $C$. *If a wall of $C$ stands between you and $p$, your image in this wall is nearer to $p$ than you are.* There are only finitely many images, so after some steps no wall of $C$ stands between you and $p$, and you are in $C$.
 
 :::pause
 Let $H$ be any mirror. Show that its reflection belongs to $W_C$.
@@ -107,10 +107,10 @@ Could two different elements carry $C$ to the same room? Then one of them, follo
 
 Let the walls of $C$ be numbered, and let $s_1, s_2, \ldots$ be the reflections in them. A product such as $s_1s_3s_2$ describes [a walk][^walk]
 $$C, \quad s_1C, \quad s_1s_3C, \quad s_1s_3s_2C .$$
-Neighbours in this list share a wall. Indeed $C$ and $s_2C$ share the wall $2$ of $C$, and $s_1s_3$ carries both of them. *In each step exactly one mirror is crossed.*
+We read the word from the left, although as maps the last letter acts first. The reason is that then neighbours in this list share a wall. The rooms $C$, $s_2C$, $s_3s_2C$ would in general not be neighbours. Indeed $C$ and $s_2C$ share the wall $2$ of $C$, and $s_1s_3$ carries both of them to $s_1s_3C$ and $s_1s_3s_2C$. *In each step exactly one mirror is crossed.*
 
 [^walk]: ![walk]
-  The walk of $s_1s_2s_1$ for two mirrors at $60^\circ$. The number at each step says which wall of the *first* room has been carried there.
+  The walk of $s_1s_2s_1$ for two mirrors at $60^\circ$. The number at each step says which wall of the *first* room has been carried there. The last mirror is the wall $2$ of $C$ itself, but the walk crosses it as an image of the wall $1$.
 
 :::write only-one proof | Nobody turns the room round
 Let $w$ in $W$ carry $C$ to itself. Show that $w = e$.
@@ -128,7 +128,7 @@ So $w = r_2\cdots r_{j-1}\,r_{j+1}\cdots r_k$ has only $k-2$ factors. This is im
 
 So for any two rooms there is exactly one element of the group that carries the first to the second. *There are as many rooms as elements*, and the reflections in the walls of one room generate the group.
 
-The books say this with arrows instead of rooms. Put on each mirror an arrow of length one that is orthogonal to it and points to the side of $C$. These are the *positive roots*, and the arrows on the walls of $C$ are the *simple roots*.
+The books say this with arrows instead of rooms. Put on each mirror an arrow of length one that is orthogonal to it and points to the side of $C$. These are the *positive roots*. Their opposites are the *negative roots*, and the arrows on the walls of $C$ are the *simple roots*.
 
 :::atom grp.reflections.simple-roots | Walls and arrows
 (a) The angle between two different simple roots is at least $90^\circ$, and the simple roots are linearly independent. Every positive root is a combination of simple roots with coefficients that are at least $0$.
@@ -138,9 +138,9 @@ The books say this with arrows instead of rooms. Put on each mirror an arrow of 
 (c) The reflections in the walls of $C$ generate $W$, and they carry the simple roots to all roots.
 :::
 
-Part (b) is the sentence that a step crosses exactly one mirror. By part (a) a room in ordinary space has [at most three walls][^weyl].
+We have proved (c). Part (b) is the sentence that a step crosses exactly one mirror. For the reflection $s$ carries a positive arrow to a negative one exactly if its mirror lies between $C$ and $sC$, and there lies only the wall of $s$. The first half of (a) will follow from the angles of the walls, the second is one of the problems, and the rest stands with the theorem. By (a) a room in ordinary space has [at most three walls][^weyl].
 
-[^weyl]: If the arrows can be chosen with whole numbers, $W$ is called a *Weyl group*, and [the theorem on rooms and elements](/atom/grp.root-systems.weyl-group) is often stated for these groups only. The proof above does not need whole numbers.
+[^weyl]: If one can choose the lengths of the arrows so that each reflection changes each arrow by a whole multiple of its own arrow, $W$ is called a *Weyl group*, and [the theorem on rooms and elements](/atom/grp.root-systems.weyl-group) is often stated for these groups only. The proof above does not need whole numbers.
 
 ::drills which-element
 
@@ -150,7 +150,7 @@ The angle between two walls of a room cannot be arbitrary. Let two walls meet at
 
 *Two walls of a room that meet form the angle $\frac{180^\circ}m$ with a whole number $m \ge 2$, and $m$ is the order of the product of the two reflections.* These orders [describe the whole group](/read/dev.grp.reflections.matsumoto.two-lists).
 
-*The shelf.* Let the group of all permutations of three things act on space by permuting the coordinates of $(x,y,z)$. The exchange of $x$ and $y$ is the reflection in the plane $x = y$. The mirrors are $x = y$, $y = z$ and $x = z$. A point lies on none of them if its three numbers are different, and its room says in which order they stand. There are $3! = 6$ rooms.
+*Three things in a row.* Let the group of all permutations of three things act on space by permuting the coordinates of $(x,y,z)$. The exchange of $x$ and $y$ is the reflection in the plane $x = y$. The mirrors are $x = y$, $y = z$ and $x = z$. A point lies on none of them if its three numbers are different, and its room says in which order they stand. There are $3! = 6$ rooms.
 
 The room $x > y > z$ has only two walls, $x = y$ and $y = z$. The mirror $x = z$ touches it only along the line $x = y = z$. *So the walls are the exchanges of neighbours*, and we have proved again that they generate all permutations.
 
@@ -170,7 +170,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two reflections make a turn by twice the angle between the mirrors. Products of reflections can give new mirrors, which nobody has put there.
 - All mirrors together cut space into rooms. A point off all mirrors has as many images as the group has elements.
 - To come home, reflect in a wall that stands between you and the first room. Each step brings you nearer.
-- A walk that returns crosses its first mirror twice. Fold it, and two letters are gone. So only $e$ keeps a room.
+- A walk that returns crosses its first mirror at least twice. Fold it, and two letters are gone. So only $e$ keeps a room.
 - Walls that meet form an angle $\frac{180^\circ}m$.
 :::
 
@@ -217,5 +217,3 @@ with $I$ and $J$ without common element and all $a_i, b_j > 0$. At least one of 
 $$(v,v) = \sum_{i,j} a_ib_j(\alpha_i,\alpha_j) \le 0 ,$$
 so $v = 0$. But for a point $p$ in $C$ we have $(p,\alpha_i) > 0$ for all $i$, so $(p,v) = \sum a_i(p,\alpha_i) > 0$. This is a contradiction.
 :::
-
-::problem x.grp.reflections.stabiliser

@@ -103,7 +103,7 @@ That the mirrors are equal means $v\,r_iv^{-1} = (vr_iu)\,r_j\,(vr_iu)^{-1}$. Ca
 
 ## The conditions
 
-The letters must be reflections in the walls of *one room*. Somebody might allow all reflections of the group as letters. Then words become shorter, and their length is another number.
+The letters must be reflections in the walls of *one room*. Somebody might allow all reflections of the group as letters. Then words can become shorter, and their length is in general another number.
 
 :::pause no
 For three volumes on a shelf allow also the exchange of the two outer ones as a letter. Is the least number of letters still the number of wrong pairs?

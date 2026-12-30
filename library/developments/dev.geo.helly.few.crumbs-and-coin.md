@@ -188,6 +188,8 @@ is an average of the $x_i$ with $i \in I$ and also of the $x_j$ with $j \in J$. 
 For the ball one tests four crumbs at a time, one more than the dimension. This was your guess for the ball of glass:
 :::
 
+What if the sets have no common point? Then a few of them already show it, and [one can write the proof down in a few inequalities](/read/dev.geo.helly.walls.nearly-one-point). And one may turn the question round: [can a cloud of points be divided into groups](/read/dev.geo.helly.groups.seven-crumbs) such that some point is in the hull of each?
+
 ## What to take with you
 
 :::pause

@@ -76,7 +76,7 @@ for (const p in X.plans) for (let g = 0; g < 200; g++) {
   words(X.planWords(p, d.slice(0, 14))), words(X.planWords(p, d.slice(0, int(3))));
 }
 
-// arrows: after my turn there is no chain, one ring more of the length n, and arrows never clash
+// arrows: after my turn there is no chain, at least one ring more of each length 1, …, n, and arrows never clash
 for (let g = 0; g < 200; g++) {
   let to = new Map();
   for (let n = 1; n < 5; n++) {
@@ -84,12 +84,12 @@ for (let g = 0; g < 200; g++) {
       const a = 1 + int(60), b = 1 + int(60);
       if (!to.has(a) && ![...to.values()].includes(b)) to.set(a, b);
     }
-    const old = new Map(to);
+    const old = new Map(to), count = (t) => X.walks(t).rings.reduce((c, r) => ((c[r.length] = (c[r.length] ?? 0) + 1), c), {}), before = count(old);
     to = X.myArrows(to, n, 400);
     for (const [a, b] of old) assert.equal(to.get(a), b);
     assert.equal(new Set(to.values()).size, to.size);
     const { rings, chains } = X.walks(to);
-    assert(!chains.length && rings.some((r) => r.length === n) && range(n).every((i) => to.has(i + 1)));
+    assert(!chains.length && range(n).every((l) => (count(to)[l + 1] ?? 0) > (before[l + 1] ?? 0)) && range(n).every((i) => to.has(i + 1)));
     assert.equal(rings.flat().length, to.size), words(X.arrowWords(to));
   }
 }
@@ -148,6 +148,18 @@ console.log(`   partners: ${none} of 60 games met a partner above the bound`);
   a.forEach((x, i) => assert(Math.abs(x[1] - b[i][1]) <= 0.02 * x[1] + 1, `${a} ${b}`));
   console.log(`   the powers for three curves: ${a.map((x) => x.join(" to ")).join(", ")}`);
 }
+// curves that jump between the heights 1 and -1: whatever is accepted holds at both ends too
+{
+  const { at, wt } = X.points(2400), out = [];
+  let s = at.map(() => 0), m = 0;
+  for (const h of [1, -1, 1, -1]) {
+    const f = at.map(X.curve(Array(5).fill(h))), r = X.follow(at, wt, s, f, m, X.EPS, X.MOST);
+    if (!r) { out.push("not found"); break; }
+    assert(at[0] === 0 && at.at(-1) === 1 && Math.abs(r.sum.at(-1) - h) <= X.EPS && r.sum[0] === 0);
+    out.push(r.m), (s = r.sum), (m = r.m);
+  }
+  console.log(`   the last powers for curves that jump: ${out.join(", ")}`);
+}
 words(X.seriesWords([], true)), words(X.seriesWords([]));
 
 // the stick: one gap fewer than pieces, no gap closes, no piece touches another
@@ -157,6 +169,6 @@ words(X.seriesWords([], true)), words(X.seriesWords([]));
     l = X.lay(l, int(l.length - 1), rnd() < 0.5 ? 0.6 : 0.96);
     assert(X.gaps(l).length === l.length - 1 && X.gaps(l).every(([a, b]) => b > a)), words(X.cutWords(l));
   }
-  words(X.cutWords(l, true)), words(X.cutWords(l, false, true));
+  words(X.cutWords(l, true)), words(X.cutWords(l, false, "narrow")), words(X.cutWords(l, false, "full"));
   for (let i = 0, k = X.firstPieces; i < 40; i++) (k = X.lay(k, 0, 0.96)), assert(X.gaps(k).every(([a, b]) => b > a));
 }

@@ -93,7 +93,7 @@ Take the word $w = aba^{-1}b^{-1}$, and use it like a single letter: $w\,c\,w^{-
 Put $w_1 = x_1$ and $w_{n+1} = w_n\,x_{n+1}\,w_n^{-1}\,x_{n+1}^{-1}$. The word $w_n$ is reduced and has $3 \cdot 2^{n-1} - 2$ letters. If any one of its $n$ letters is struck out everywhere, the empty word is left.
 :::
 
-So a picture can be hung on $n$ nails so that it falls as soon as any one of them is pulled out. And it really hangs before. For $w_n$ is reduced and not empty, so it is not $e$, and the plane without the nails can be pulled together to a net with one knot and $n$ rings. [The loops of such a net obey no relation](/read/dev.top.coverings.graph-free.spider-on-a-cube).
+So a picture can be hung on $n$ nails so that it falls as soon as any one of them is pulled out. And it really hangs before. For $w_n$ is reduced and not empty, so it is not $e$, and the plane without the nails can be pulled together to a net with one knot and $n$ rings. [The loops once around each ring obey no relation](/read/dev.top.coverings.graph-free.spider-on-a-cube).
 
 ::drills strike
 

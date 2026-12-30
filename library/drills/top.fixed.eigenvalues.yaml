@@ -1,0 +1,120 @@
+owner: top.fixed.eigenvalues
+piles:
+- name: triangle
+  title: Trace and determinant for steps
+  show: 2
+  place: after the population with a memory
+  note: '*Three inequalities.* $\Delta < 1$, $T < 1 + \Delta$ and $-T < 1 + \Delta$.'
+  items:
+  - id: top.fixed.eigenvalues/memory
+    marks:
+      purpose: apply-the-triangle
+      capability: apply
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: plane
+      load: 2
+      belief: A small determinant is enough.
+    form: choice
+    question: For which of these pairs $(T, \Delta)$ do the eigenvalues promise that the fixed point attracts?
+    many: true
+    options:
+    - $(1, \frac12)$
+    - $(\frac32, \frac14)$
+    - $(0, -2)$
+    - $(-1, \frac14)$
+    notes:
+    - ''
+    - Is $|T| < 1 + \Delta$?
+    - How large is $1 + \Delta$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: '$(1, \frac12)$: $1 < 1.5$ and $\frac12 < 1$. $(\frac32, \frac14)$: $1.5 > 1.25$, one eigenvalue is about $1.31$. $(0, -2)$: $1 + \Delta$
+      is negative, the eigenvalues are $\pm\sqrt2$. $(-1, \frac14)$: $1 < 1.25$, the eigenvalue is $-\frac12$ twice.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.eigenvalues/rate
+    marks:
+      purpose: size-of-complex-eigenvalues
+      capability: apply
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: plane
+      load: 1
+      belief: The factor is the determinant.
+    form: numbers
+    question: At a fixed point of a map of the plane the trace is $1$ and the determinant $\frac{16}{25}$. By which factor is a small deviation multiplied
+      per step in the long run, about?
+    rows:
+    - factor
+    answer:
+    - 4/5
+    explanation: $T^2 = 1 < 4 \cdot \frac{16}{25}$, so the eigenvalues are conjugate, and their absolute value is $\sqrt{\frac{16}{25}} = \frac45$.
+    lean:
+      status: open
+      scope: To be written.
+- name: limits
+  title: How far does it reach?
+  show: 2
+  place: after the limits of the theorem
+  note: '*Three words to look for:* near, constant, some.'
+  items:
+  - id: top.fixed.eigenvalues/flaw-first-year
+    marks:
+      purpose: growth-before-decay
+      capability: explain
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: space
+      load: 1
+      belief: Eigenvalues less than one forbid growth.
+    form: choice
+    question: In a model all eigenvalues have an absolute value of at most $0.8$. After a small disturbance the deviation is five times as large in the
+      next year. Somebody says that the model must be wrong. What do you say?
+    options:
+    - Right, each year at least a fifth must disappear.
+    - Right, unless the disturbance was large.
+    - Not necessarily, it can grow at first and die out later.
+    notes:
+    - The theorem has a constant in front.
+    - It can happen for arbitrarily small ones.
+    - ''
+    answer: 2
+    explanation: The theorem allows a factor $C$ at the beginning. If the matrix is far from having perpendicular eigenvectors, a deviation can grow at
+      first and still die out in the end like $0.8^k$, or nearly so.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.fixed.eigenvalues/one-outside
+    marks:
+      purpose: what-one-eigenvalue-does
+      capability: recognise
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: space
+      load: 2
+      belief: Everything near leaves now.
+    form: choice
+    question: A map of $\mathbb R^3$ has at $p$ the eigenvalues $\frac12$, $\frac12i$, $-\frac12i$ and is changed so that the first one becomes $\frac{11}{10}$.
+      What is certain after the change?
+    options:
+    - Every near point except $p$ has to leave.
+    - Some orbits from starts as near as you like go away.
+    - All near points still come in, only more slowly.
+    notes:
+    - Two eigenvalues still lie inside.
+    - ''
+    - One eigenvalue is larger than $1$.
+    answer: 1
+    explanation: One eigenvalue outside is enough for instability. But two directions still pull, and if the map is continuously differentiable near $p$,
+      there are points that come in, and they form a surface. The theorem promises that all near points leave only if all three lie outside.
+    lean:
+      status: open
+      scope: To be written.

@@ -30,18 +30,19 @@ assert.deepEqual(X.lists.map((b) => { const t = X.twice(b); return t && t[0].map
 for (let n = 1; n < 8; n++) assert.equal(reads(["a", "ab", "bb"], "a" + "b".repeat(n)), 1);
 assert.deepEqual([X.bricksSay(["a"], []), X.bricksSay(["a", "ab"], ["aab"]), X.bricksSay(["aba"], ["ab"])], ["Now lay another brick below.", "Both rows are aab. It can be read in two ways.", "a sticks out above."]);
 // machines
-for (const k of ["half", "apart"]) { const { l, m, exact } = X.kinds[k]; assert(l + m <= 1); const s = new Set(); for (let n = 0; n <= 10; n++) for (const w of X.words(n)) s.add(key(X.machine(w, ...exact))); assert.equal(s.size, 2 ** 11 - 1); }
+for (const k of ["half", "thirds"]) { const { l, m, exact } = X.kinds[k]; assert.equal(l + m <= 1, k === "half"); const s = new Set(); for (let n = 0; n <= 10; n++) for (const w of X.words(n)) s.add(key(X.machine(w, ...exact))); assert.equal(s.size, 2 ** 11 - 1); }
 assert(X.sameMap("TDD", "DTT", X.kinds.gold));
 { const seen = X.words(2); assert(!seen.some((u) => seen.some((v) => u !== v && X.sameMap(u, v, X.kinds.gold)))); }
 const late = X.late.map((w) => key(X.machine(w, ...X.kinds.late.exact)));
 assert.deepEqual(late, Array(2).fill("32768,6591796875,242996824,146484375")), assert.deepEqual(X.late.map((w) => w.length), [27, 27]);
 assert.equal(2 ** 26, 67108864);
-{ // no two of the histories with at most 20 steps agree. (Up to 26 steps: a program in C++, see notes.md.)
+{ // no two of the histories with equally many steps, up to 16, agree. (Up to 26 steps: a program in C++, see notes.md.)
   const P = 2n ** 61n - 1n, inv = (a) => { let r = 1n, e = P - 2n; for (; e; e >>= 1n, a = (a * a) % P) if (e & 1n) r = (r * a) % P; return r; }, l = (2n * inv(3n)) % P, m = (3n * inv(5n)) % P;
   let c = [[0n, 0]];
   for (let n = 1; n <= 16; n++) { c = c.flatMap(([v, t]) => [[(v * l) % P, t], [(v * m + 1n) % P, t + 1]]); assert.equal(new Set(c.map(([v, t]) => v * 32n + BigInt(t))).size, 2 ** n); }
 }
 // steps back
+assert.deepEqual(X.run("bAAbbAAb", [0, 1]), [4, 1]), assert(id(X.matrix("AAAAbAAbbAAb", 1))), assert.equal(X.reduced("AAAAbAAbbAAb").length, 12);
 assert.deepEqual(X.run("bAAbbAAb", [1, 0]), [1, 0]), assert.equal("bAAbbAAb", [..."bAAbbAAb"].reverse().join(""));
 { let p = [1, 0]; const l = [p]; for (const s of "bAAbbAAb") l.push((p = X.step(s, p))); assert.equal(l.join(" "), "1,0 1,1 0,1 -1,1 -1,0 -1,-1 0,-1 1,-1 1,0"); }
 for (let x = -25; x <= 25; x++) for (let y = -25; y <= 25; y++) if (x || y) {
@@ -74,19 +75,30 @@ assert.notDeepEqual(X.run(ab(X.fool), [1, 0], 2), [1, 0]);
 }
 { const D = (x) => x / 2, T = (x) => x / 2 + 1, D1 = (x) => 2 * x, T1 = (x) => 2 * (x - 1); for (const x of [0, 1, 5.5]) assert.equal(T(D1(T(D1(T1(D(x)))))), x); }
 assert.equal([5, 4, 6, 3, 2, 1].reduce((a, b) => (a * b) / X.gcd(a, b)), 60);
-// remainders
-near(1e6 * Math.log10((1 + Math.sqrt(5)) / 2), 208988, 1);
-for (let n = 0; n < 60; n++) assert(n < 2 || F[n] <= 2 ** (n - 2) || n === 2);
-for (let t = 0; t < 300; t++) {
-  const n = 1 + Math.floor(Math.random() * 40), r = () => Array.from({ length: n - Math.floor((Math.random() * n) / 3) }, () => "ab"[+(Math.random() < 0.5)]).join(""), u = r(), v = r();
-  if (u === v) continue;
-  const [p, q] = [X.big(u), X.big(v)], g = [0, 1].map((i) => p[i] - q[i]);
-  assert(g[0] !== 0n || g[1] !== 0n);
-  assert(g.every((e) => (e < 0n ? -e : e) < 2n ** BigInt(n)));
-  assert(X.primes.filter((k) => `${X.remainders(u, k)}` === `${X.remainders(v, k)}`).length < n);
-}
-for (const p of [2, 3, 5, 7, 11, 13]) { const s = new Map(), n = 2 * p.toString(2).length; let hit = false; for (const w of X.words(n, "ab")) { const k = `${X.remainders(w, p)}`; if (s.has(k)) hit = true; s.set(k, w); } assert(hit); }
-assert.equal(X.primes.length, 25), assert.equal(`${22801763489}`.length, 11);
+// small worlds
+const odd = Array.from({ length: 200 }, (_, i) => i).filter((p) => p > 2 && X.isPrime(p));
+assert.equal(odd.filter((p) => p < 100).length, 24);
+for (const p of X.worlds) for (const w of ["aaa", "abAB", "aaabaBBBAB", "a".repeat(15)]) assert.equal(X.fooled(w, p), X.places(p).every((q) => `${X.carry(w, q, p)}` === `${q}`));
+assert(X.fooled("aaa", 3) && X.fooled("a".repeat(15), 3) && X.fooled("a".repeat(15), 5));
+/** The length of a shortest word that fools all the given worlds. */
+const least = (ps) => {
+  let row = [[ps.flatMap(() => [1, 0, 0, 1]), ""]];
+  const seen = new Set();
+  for (let n = 1; ; n++) {
+    const next = [];
+    for (const [q, last] of row) for (const s of "aAbB") {
+      if (last && X.opposite(last, s)) continue;
+      const t = ps.flatMap((p, i) => [0, 2].flatMap((k) => X.carry(s, q.slice(4 * i + k, 4 * i + k + 2), p)));
+      if (t.every((v, i) => v === [1, 0, 0, 1][i % 4])) return n;
+      if (!seen.has(s + t)) (seen.add(s + t), next.push([t, s]));
+    }
+    row = next;
+  }
+};
+assert.deepEqual([[3], [5], [7], [3, 5]].map(least), [3, 5, 6, 10]) // and 16 for 3, 5 and 7 together, once: see notes.md;
+assert(X.fooled("aaabaBBBAB", 3) && X.fooled("aaabaBBBAB", 5) && !X.fooled("aaabaBBBAB", 7)), assert.equal(X.reduced("aaabaBBBAB").length, 10);
+for (let n = 1; n <= 7; n++) for (const w of free(n)) { assert(Math.max(...X.matrix(w, 2).map(Math.abs)) <= 3 ** n); if (n < 7) assert(odd.filter((p) => X.fooled(w, p)).length <= n); }
+assert.deepEqual([X.smallSays("aaa", 3), X.smallSays("aaa", 5), X.fooledSay("aaa")], ["All 9 places come back. The word fools the world with 3.", "5 of 25 places come back. The world with 5 notices this word.", "Of the worlds with 3, 5, 7 and 11 it fools: 3."]);
 // rounds
 for (const m of [0.3, 1, 1.7, 2.4]) { let p = [0.7, -1.1]; for (let i = 0; i < 5; i++) { const q = X.round(p, m); near(X.kept(p, m), X.kept(q, m), 1e-6); near(X.kept(p, m), (1 - m / 2) * (p[0] ** 2 + p[1] ** 2) + (m / 2) * (p[0] + p[1]) ** 2, 1e-6); p = q; } }
 for (let k = 3; k <= 30; k++) for (let j = 1; j < k; j++) if (2 * j !== k) assert(id(X.matrix("Ba".repeat(k), X.closing(k, j)), 1e-6));

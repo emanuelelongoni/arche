@@ -23,6 +23,14 @@
   place: 'Try halves, try interval'
   claim: 'Let $0 < \lambda, \mu < 1$ and $\lambda + \mu \le 1$. Then different words in $D(x) = \lambda x$ and $T(x) = \mu x + 1$ are different maps.'
   lean: {status: open, scope: To be written.}
+- id: thirds
+  place: 'Try thirds'
+  claim: 'Different words in $D(x) = \frac23x$ and $T(x) = \frac23x + 1$ are different maps.'
+  lean: {status: open, scope: To be written.}
+- id: slopes
+  place: 'Try slopes'
+  claim: 'If two words in $D(x) = \frac23x$ and $T(x) = \frac35x + 1$ are equal as maps, then $D$ occurs equally often in both, and so does $T$.'
+  lean: {status: open, scope: To be written.}
 - id: golden
   place: 'Try golden'
   claim: 'For $g = (\sqrt5 - 1)/2$ and $\lambda = \mu = g$ the maps $TDD$ and $DTT$ are equal.'
@@ -33,7 +41,7 @@
   lean: {status: open, scope: To be written.}
 - id: around
   place: 'Try around'
-  claim: 'For the step length $1$ the reduced word $bAAbbAAb$ carries $(1,0)$ to $(1,0)$.'
+  claim: 'For the step length $1$ the reduced word $bAAbbAAb$ carries $(1,0)$ to $(1,0)$ and $(0,1)$ to $(4,1)$, and $A^4bAAbbAAb$ is the identity.'
   lean: {status: open, scope: To be written.}
 - id: home
   place: 'Try visible'
@@ -59,13 +67,21 @@
   place: 'Try commonword'
   claim: 'The least $n \ge 1$ with $\sigma^n = 1$ for all permutations $\sigma$ of five things is $60$.'
   lean: {status: open, scope: To be written.}
-- id: small-world
-  place: 'Try finite'
-  claim: 'Let $p$ be a prime with $k$ binary digits. Two different words of length $2k$ in $a$ and $b$ carry $(1,1)$ to pairs that are congruent modulo $p$. If $p > F_{n+2}$, no two different words with at most $n$ letters do so.'
+- id: both
+  place: 'Try both'
+  claim: 'For each finite set of odd primes $p$ there is a non-empty reduced word in the steps $a, b$ of length $2$ and their inverses that is the identity modulo every $p$ of the set. A shortest one for $3$ and $5$ has $10$ letters. No non-empty reduced word is the identity modulo every odd prime.'
   lean: {status: open, scope: To be written.}
-- id: few-primes
-  place: 'The law "Few primes are deceived"'
-  claim: 'Let two different words in $a$ and $b$ have at most $n$ letters each. The number of primes $p$ for which they carry $(1,1)$ to pairs that are congruent modulo $p$ is less than $n$.'
+- id: few-worlds
+  place: 'The law "Few worlds are deceived", try longword'
+  claim: 'A reduced word with $n \ge 1$ letters in the steps $a, b$ of length $2$ and their inverses is the identity modulo $p$ for at most $n$ odd primes $p$.'
+  lean: {status: open, scope: To be written.}
+- id: nobody
+  place: 'Try nobody'
+  claim: 'The word of the law "Everybody is fooled" is not the identity for the steps $a, b$ of length $2$, and no non-empty reduced word is.'
+  lean: {status: open, scope: To be written.}
+- id: inside
+  place: 'Try inside, told and linked'
+  claim: 'Two elements of a free group satisfy a relation, other than cancelling, if and only if they are powers of one element.'
   lean: {status: open, scope: To be written.}
 - id: ellipse
   place: 'Try ellipse'
@@ -93,7 +109,7 @@
   lean: {status: open, scope: To be written.}
 - id: triples
   place: 'Try triples'
-  claim: 'Different words in the three maps that replace one entry of a triple by the sum of all three carry $(1,1,1)$ to different triples.'
+  claim: 'Different words in the three maps that replace one entry of a triple by the sum of all three carry $(1,1,1)$ to different triples. If instead a step adds one entry to another one, two different words of length $2$ are the same map.'
   lean: {status: open, scope: To be written.}
 - id: doubling
   place: 'Try doubling'
@@ -101,7 +117,7 @@
   lean: {status: open, scope: To be written.}
 - id: mirrors
   place: 'Try mirrors'
-  claim: 'For all isometries $x, y$ of the plane the word in the law "Everybody is fooled" with $x^2$ and $y^2$ in place of $x$ and $y$ is the identity.'
+  claim: 'For all isometries $x, y$ of the plane the word in the law "Everybody is fooled" with $x^2$ and $y^2$ in place of $x$ and $y$ is the identity. This word is reduced and not empty.'
   lean: {status: open, scope: To be written.}
 - id: decide
   place: 'Try decide'

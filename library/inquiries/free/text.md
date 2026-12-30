@@ -72,7 +72,7 @@ Write the pair $(x,y)$ as the fraction $\frac xy$. Each positive fraction can be
 $$\tfrac11, \quad \tfrac21, \tfrac12, \quad \tfrac31, \tfrac23, \tfrac32, \tfrac13, \quad \dots$$
 :::
 
-This list is named after Neil Calkin and Herbert Wilf, who described it in $2000$.
+This list is named after Neil Calkin and Herbert Wilf, who described it in $2000$, with the two numbers exchanged.
 
 :::answer 0
 A pair of numbers knew its whole past. **When does the end know the whole way?** What was it that made this possible here?
@@ -120,7 +120,7 @@ The rest of the game depends only on the letters that stick out, not on what lie
 Begin with all remnants that can appear after the first two bricks, which are different. For each of them, try each brick for the reader who is behind, and write down the new remnants. As soon as nothing new appears, the list is complete. A text with two readings exists exactly if the empty remnant is in the list.
 :::
 
-This method was published by August Sardinas and George Patterson in $1953$. It needs no luck and no idea. Remember it. We shall look for something like it again, and in vain.
+This method was published by August Sardinas and George Patterson in $1953$. It needs no luck and no idea.
 
 ## Only two bricks
 
@@ -189,7 +189,7 @@ $D$ carries the numbers $0 \le x < 2$ onto $0 \le x < 1$, and $T$ carries them o
 One of the two histories could be used up first. Then the rest of the other one would be a map that changes nothing. But each step brings any two numbers closer together, to half of their distance.
 :::
 
-So again the end shows the last step, by the place where things lie. Write $0$ for $D$ and $1$ for $T$. Then the way is written in the number itself, with binary digits.
+So again the end shows the last step, by the place where things lie. Write $0$ for $D$ and $1$ for $T$. Then the way is written in the number itself, with binary digits, if one knows how many steps there were.
 
 ## Machines that overlap
 
@@ -217,7 +217,23 @@ Calculate the maps of $TDD$ and of other histories with three steps. Remember th
 $TDD$ carries $x$ first to $g^2x$ and then to $g^3x + 1$. $DTT$ carries $x$ to $gx + 1$, then to $g^2x + g + 1$, then to $g^3x + g^2 + g$. As $g^2 + g = 1$, this is the same.
 :::
 
-So these machines forget after three steps. Now take others.
+So these machines forget after three steps. But an overlap alone is no proof.
+
+:::try thirds
+Let $\lambda = \mu = \frac23$. The two pictures overlap widely. Show that these machines remember everything all the same.
++++ A hint
+Why must two histories with the same map have the same number of steps? What does a history with $n$ steps make of $0$?
++++ Another hint
+Subtract the results of the two histories, multiply by a power of $3$, and look at the remainder on division by $3$.
++++ Ours
+A history with $n$ steps multiplies all distances by $\left(\frac23\right)^n$. So if two histories have the same map, they have the same number of steps.
+
+A letter $T$ adds $1$, and if there are $k$ letters to its left, this $1$ is multiplied by $\left(\frac23\right)^k$ later. So the map adds the sum of these numbers for all letters $T$. For two histories with the same map we subtract the two sums. We get
+$$\delta_0 + \delta_1 \cdot \tfrac23 + \delta_2 \cdot \left(\tfrac23\right)^2 + \dots = 0 .$$
+Here $\delta_k$ is $0$ if the two histories have the same letter in this place, and otherwise $1$ or $-1$. Suppose that the histories are different, and let $K$ be the last place with $\delta_K \ne 0$. Multiply by $3^K$. All terms before the last one are now multiples of $3$, and the last one is $2^K$ or $-2^K$. So $2^K$ is a multiple of $3$, and that is false.
+:::
+
+Here no picture shows the last step. It is a remainder that proves it. Now take other machines.
 
 :::piece machines
 :::
@@ -240,14 +256,14 @@ $$\begin{gathered} DTTTTTTTTTTDDT \\ DDTDDDDDDDDDD \\ \text{and} \\ TTDDDDDDTTDD
 
 Both multiply by $\frac{32768}{6591796875}$ and add $\frac{242996824}{146484375}$. They are the same map. So these machines forget after all, and up to the twenty-sixth step one could not notice it. (This example is in a paper by [Julien Cassaigne and François Nicolas](https://arxiv.org/abs/0808.3112). They took it from work by Paweł Gawrychowski, Jacek Gutan and Andrzej Kisielewicz.)
 
-For bricks we had a method that always comes to an end, since only finitely many things could stick out. Here there is no such list. Cassaigne and Nicolas reduce the question for a whole kind of tables of numbers to these two machines, and they count it among the open ones: *given two fractions $\lambda$ and $\mu$, do the machines forget?* If one finds two histories, the answer is yes. If one finds none after a million years, one knows nothing.
+For bricks we had a method that always comes to an end, since only finitely many things could stick out. Here no such list is known. Cassaigne and Nicolas reduce the question for a whole kind of tables of numbers to these two machines, and they count it among the open ones: *given two fractions $\lambda$ and $\mu$, do the machines forget?* If one finds two histories, the answer is yes. If one finds none after a million years, one knows nothing.
 
 :::answer 1
 **When does the end know the whole way?** What proves that it does? What proves that it does not? And what proves nothing?
 :::
 
 :::found
-If the pictures of the steps do not meet, the end shows the last step, and so everything. If they meet, this proves nothing. Then two histories may still never agree, or agree only after twenty-seven steps.
+Let the machines carry a part of the line into itself. If the two pictures of this part do not meet, the end shows the last step. As the steps can be undone, and no history except the empty one changes nothing, it shows everything. If the pictures meet, this proves nothing. Two histories may still never agree, as with $\frac23$ and $\frac23$, or agree only after twenty-seven steps.
 :::
 
 # Steps back
@@ -273,7 +289,9 @@ From $(1,0)$ a step $b$ leads to $(1,1)$. How do you come to $(0,1)$ and to $(-1
 The pairs $(1,0)$, $(1,1)$, $(0,1)$, $(-1,1)$, $(-1,0)$, $(-1,-1)$, $(0,-1)$, $(1,-1)$, $(1,0)$ belong to the steps $b, A, A, b, b, A, A, b$. From right to left and from left to right this is the same: $bAAbbAAb$. No letter stands beside its opposite.
 :::
 
-So with steps back, the pair $(1,0)$ may be a beginning, or the end of a walk around zero. The larger number no longer betrays the last step. For example, $(-1,2)$ becomes $(1,2)$ by the step $a$, but the second number is still the larger one.
+Does this walk bring *every* pair back? No: it carries $(0,1)$ to $(4,1)$. But do $A$ four times more, and that is repaired, while $(1,0)$ stays where it is. So $AAAAbAAbbAAb$ is a history with twelve steps that brings everything back. With steps of one, the end does not know the way.
+
+The pair $(1,0)$ may be a beginning, or the end of a walk around zero. The larger number no longer betrays the last step. For example, $(-1,2)$ becomes $(1,2)$ by the step $a$, but the second number is still the larger one.
 
 What went wrong is easy to see. If $x$ and $y$ have different signs, adding the one to the other makes a number *smaller*. Can one prevent this?
 
@@ -283,7 +301,7 @@ Make the steps longer. Let $m$ be a number, and let
 
 $$\begin{aligned} a:&\ (x,y) \mapsto (x + my,\ y), \\ A:&\ (x,y) \mapsto (x - my,\ y), \\ b:&\ (x,y) \mapsto (x,\ y + mx), \\ B:&\ (x,y) \mapsto (x,\ y - mx) . \end{aligned}$$
 
-Look at $m = 2$ first. Then a step may still pass over zero, but it always lands farther away on the other side.
+Look at $m = 2$ first. Now let the number that changes be the smaller one, if one does not look at the signs. Then the step makes it the larger one, even if it passes over zero.
 
 :::piece home
 :::
@@ -319,7 +337,7 @@ Now let a pair satisfy the rule. Go home. The rule stays true on the way, and at
 
 Now to the question. The point $(1,0)$ alone does not know everything, since the steps $a$ and $A$ do not move it. So we ask again for the whole map: is it possible that two different histories do the same with *all* pairs?
 
-If they did, one could do the one and then take back the other. After cutting out the detours, there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history that brings everything back?*
+If they did, cut away the steps at the left end that both have in common. Something is left, since the histories are different. Now do the one and take back the other. Where the two meet there is no detour, or, if one of them is used up, only one of them is left. So there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history that brings everything back?*
 
 :::law Long steps
 Let $m \ge 2$. No history with at least one step brings every pair back to its place. So the map of a history knows the whole way.
@@ -360,10 +378,10 @@ $(1,1)$ becomes $(-1,1)$ by $A$, then $(-1,-1)$ by $b$, then $(1,-1)$ by $A$, an
 :::try inside
 Let $u$ and $v$ be two histories with steps of two, for example $u = ab$ and $v = aBa$. Use them as bricks, and allow taking back $u$ and $v$, too. When can they forget? Compare with the law on two bricks, and guess.
 +++ Ours
-As before: exactly if both are repetitions of one history $w$, where now also repetitions of its opposite are allowed. If $u = w^i$ and $v = w^j$, of course they forget, since $uv = vu$. That nothing else can happen is again a theorem. In our example $uv = abaBa$ and $vu = aBaab$ are different histories, so $u$ and $v$ remember everything.
+As before: exactly if both are repetitions of one history $w$, where now also repetitions of its opposite are allowed, and detours are cut out. If $u = w^i$ and $v = w^j$, of course they forget, since $uv = vu$. That nothing else can happen is again a theorem. In our example $uv = abaBa$ and $vu = aBaab$ are different histories, so $u$ and $v$ remember everything.
 :::
 
-:::read R:dev.grp.letters.one-relation.same-twelve | When do two words satisfy a relation?
+:::read R:dev.grp.letters.one-relation.same-twelve | Which equations can two words satisfy?
 There this theorem is proved: in a free group two elements with any relation are powers of one element.
 :::
 
@@ -383,18 +401,14 @@ Fourteen motions, and none beside its opposite.
 
 It always comes back! Whatever $x$ and $y$ are. The word was fixed before you chose, and it does not know your angles. How can this be?
 
-:::try turns
-Do $x$, $y$, $X$, $Y$ in some order, each once. How is the sheet turned at the end?
-+++ Ours
-Not at all. When several motions are done one after the other, the angles add up. $x$ and $X$ have opposite angles, and so have $y$ and $Y$. So the sum is $0$. A motion that does not turn the sheet is a shift.
-:::
+Look at what happens if one does $x$, $y$, $X$, $Y$ in some order, each once. When motions are done one after the other, their angles add up. $x$ and $X$ have opposite angles, and so have $y$ and $Y$. So in the end the sheet is not turned at all. It is only shifted.
 
 :::try shifts
 Let $c = xyXY$ and $d = yXYx$. What does one get from $c\,d\,C\,D$, where $C$ and $D$ are the motions back?
 +++ A hint
 What is special about two shifts?
 +++ Ours
-By the task before, $c$ and $d$ are shifts. Two shifts can be done in any order with the same result: $cd = dc$. So $cdCD$ brings everything back.
+In $c$ and in $d$ each of the four motions occurs once, so both are shifts. Two shifts can be done in any order with the same result: $cd = dc$. So $cdCD$ brings everything back.
 
 Now write it out. We have $C = yxYX$ and $D = XyxY$. So
 $$cdCD = xyXY \cdot yXYx \cdot yxYX \cdot XyxY .$$
@@ -439,101 +453,95 @@ The steps of two between pairs of numbers are not fooled by any word. This is wh
 
 So it depends on the world. In the plane, with turns and shifts, two motions *never* remember, however cleverly one chooses them. For the reason one does not have to know the motions. In the world of the pairs there are steps that remember everything.
 
-There is also a cheap way to be fooled. If a world has only finitely many places, then every step that can be taken back comes round. With five places, for example, each such step comes back to the beginning after $1$, $2$, $3$, $4$, $5$ or $6$ repetitions. So the word $x^{60}$ fools all of them.
-
-:::try commonword
-Why $6$, and why $60$?
-+++ Ours
-A step that can be taken back rearranges the five places. It moves them in rings, and the lengths of the rings add up to $5$. The step comes back after a number of repetitions that is a multiple of all these lengths. The possible lengths are $5$; $4$ and $1$; $3$ and $2$; and so on, with the least common multiples $5$, $4$, $6$, $3$, $2$ and $1$. The least common multiple of all these is $60$.
-:::
-
 :::answer 2
 **When does the end know the whole way**, if steps can be taken back? What are the enemies of memory that you have met?
 :::
 
-# Thirty-three digits
-@ How soon does a small world forget?
+# Small worlds
+@ How much does a small world see?
 
-In a finite world everything is forgotten at last. But perhaps not *at once*. And this can be used.
+The steps of two between pairs of numbers are never fooled. But they need room: the numbers in the pairs grow without end. What if there is only a little room? Let us take a world with finitely many places. A step carries each place to some place and can be taken back, so it only rearranges the places.
 
-Two people, far away from each other, each have a text of a million letters $a$ and $b$. They have only a bad telephone. They want to know whether the two texts are the same. Must one of them read out the whole text?
+Such a world forgets. There are infinitely many histories, and only finitely many ways to rearrange the places. And one can say which words fool it.
 
-Both can regard their text as a history and let the pair $(1,1)$ go this way, with steps of one, only forward. If the texts are different, so are the pairs. That is certain, by the law "One past". But it does not help: the numbers in the pair may have more than $200\,000$ digits.
-
-:::try digits
-Why? Use what you know about the largest number after $n$ steps. The numbers $F_n$ grow by a factor of about $1.618$ in each step.
-+++ Ours
-If $a$ and $b$ stand by turns, the larger number is $F_{n+2}$ with $n = 1\,000\,000$. The logarithm of $1.618\dots$ with base $10$ is $0.20898\dots$ So this number has about $209\,000$ digits.
-:::
-
-So make the world small. Choose a prime number $p$, and after each step keep only the remainders on division by $p$. Then the numbers never get larger than $p$, and one can calculate with a million steps in no time.
-
-:::piece letter
-:::
-
-*Change a letter in the second text. Which prime numbers notice it?*
-
-:::try finite
-(a) Show that for each $p$ there are two different texts with the same remainders, and that they need not be much longer than twice the number of binary digits of $p$. (b) Show that for texts with at most $n$ letters the remainders forget nothing if $p > F_{n+2}$.
+:::try commonword
+Show that in a world with five places the word $x^{60}$, that is $60$ times the same step, brings everything back, whatever $x$ is.
 +++ A hint
-For (a), how many pairs of remainders are there, and how many texts with $n$ letters?
+A step moves the places in rings. How long can the rings be?
 +++ Ours
-(a) There are $p^2$ pairs of remainders. There are $2^n$ texts with $n$ letters. If $2^n > p^2$, two of them have the same pair. If $p$ has $k$ binary digits, then $p < 2^k$, and $n = 2k$ is enough.
-
-(b) All numbers in the pairs are at most $F_{n+2}$, so they are smaller than $p$. They are their own remainders. And without remainders nothing is forgotten.
+Follow a place. As the step can be taken back, the way of the place closes to a ring and comes back to the place itself. The lengths of all rings add up to $5$, so each is $1$, $2$, $3$, $4$ or $5$. All these numbers divide $60$. So after $60$ steps each place is back.
 :::
 
-So each single prime number can be deceived. But *how many* prime numbers can be deceived by the same two texts?
+In the same way each finite world is fooled by some word. *Now ask the other way round.* Take one word. Is there a small world that notices it?
 
-:::law Few primes are deceived
-Let two different texts have at most $n$ letters each. Then fewer than $n$ prime numbers give the same pair of remainders for both.
+There is a simple way to make small worlds from the large one. Choose a prime number $p$, for example $5$, and keep only the remainders of the two numbers on division by $p$. Then there are $p^2$ places, and the four steps of two work as before. For two pairs with the same remainders have the same remainders after each step.
+
+:::piece small
 :::
 
-:::try fewprimes
+*Write a word and choose a prime number. Which places come back?* The word $aaa$ fools the world with $3$. Find a word that fools the worlds with $3$ and $5$ at the same time.
+
+:::try both
+(a) Find a word that fools both worlds, with $3$ and with $5$. (b) And one for all odd prime numbers up to $100$. (c) Does one word fool all the worlds, for every odd prime number?
++++ A hint
+For (c), think of the large world.
++++ Ours
+(a) $a^{15}$ does it: it adds $30y$ to $x$, and this is a multiple of $3$ and of $5$. There are shorter ones. The shortest have ten letters, for example $aaabaBBBAB$. (That there is none with nine letters was found by a computer.)
+
+(b) Take $a$ as often as the product of all these prime numbers says.
+
+(c) No, except for the empty word. In the large world the word moves one of the pairs $(1,0)$ and $(0,1)$ by the law on long steps. So one of the numbers changes, by some amount $e \ne 0$. If $p$ does not divide $e$, the remainder changes as well. Only finitely many prime numbers divide $e$.
+:::
+
+So each small world is deceived by some words. But no word deceives all of them. And one can say more: a short word deceives only few.
+
+:::law Few worlds are deceived
+Take a word in $a, A, b, B$ in which no letter stands beside its opposite, with $n \ge 1$ letters. There are at most $n$ odd prime numbers $p$ for which it brings all pairs of remainders back.
+:::
+
+:::try fewworlds
 Prove it.
 +++ A hint
-If the remainders of $x$ and $x'$ are the same, what does $p$ divide?
+How large can the numbers get if one begins with $(1,0)$ or $(0,1)$ and takes $n$ steps?
 +++ Another hint
-How many different prime numbers can divide a number that is smaller than $2^n$?
+If $p$ is deceived, it divides a certain number that is not $0$. How many different odd prime numbers can divide a number that is at most $3^n + 1$?
 +++ Ours
-Let $(x,y)$ and $(x',y')$ be the pairs of the two texts, without remainders. They are different, so $x \ne x'$ or $y \ne y'$. Say $x \ne x'$. If $p$ gives the same remainders, $p$ divides $x - x'$, and this is not $0$.
+Let both numbers in a pair have at most the size $M$, without signs. After a step of two they have at most the size $M + 2M = 3M$. So $(1,0)$ and $(0,1)$ become pairs with numbers of size at most $3^n$.
 
-How large is $|x - x'|$? Both numbers lie between $1$ and $F_{n+2}$, and $F_{n+2} \le 2^n$, since in each step the largest number at most doubles. So $|x - x'| < 2^n$.
+By the law on long steps one of the two pairs does not come back. So one of its numbers has changed by some $e \ne 0$. At the beginning this number was $0$ or $1$, so $e$ has at most the size $3^n + 1$.
 
-If $k$ different prime numbers divide this number, their product divides it, too. Each of them is at least $2$, so the product is at least $2^k$. So $2^k < 2^n$, and $k < n$.
+If $p$ is deceived, $p$ divides $e$. Suppose that this happens for $n + 1$ different odd prime numbers. Then their product divides $e$. Each of them is at least $3$, so the product is at least $3^{n+1} = 3 \cdot 3^n$. This is larger than $3^n + 1$. So it cannot happen.
 :::
 
-Now the two people can do it. They take the first $1\,000\,000\,000$ prime numbers. The largest of them is $22\,801\,763\,489$. One of the two chooses one of these numbers by chance, calculates the two remainders of the own text, and reads out the prime number and the two remainders. Each has at most $11$ digits. *That is $33$ digits instead of a million letters.* The other one calculates and compares.
+So a word with a million letters is noticed by all but at most a million of these worlds. To find out whether it brings all pairs back, one need not calculate with the huge numbers. Choose one of the first thousand million odd prime numbers by chance and work with remainders. A word that is not empty after cutting out the detours escapes with a chance of at most one in a thousand.
 
-:::try million
-What do they know if the remainders are different? What do they know if they are the same? And why must the prime number be chosen *after* both texts are fixed?
+:::try longword
+A word fools the worlds with $3, 5, 7, 11, \dots$, for all odd prime numbers up to some number. How many letters must it have at least?
 +++ Ours
-If the remainders are different, the texts are different, for certain.
-
-If the texts are different, fewer than $1\,000\,000$ of the $1\,000\,000\,000$ prime numbers fail to notice it. So the chance to choose one of these is less than one in a thousand, whatever the two texts are. If they want to be more certain, they do it twice, with a new choice by chance. Then two different texts pass with a chance of less than one in a million.
-
-Somebody who knows the prime number in advance could look for two different texts with the same remainders. We have seen that such texts exist and need not be long. Then the comparison would always fail for them.
+At least as many as there are such prime numbers. For if it has $n$ letters, it deceives at most $n$ of them. For all $24$ odd prime numbers up to $100$ it needs at least $24$ letters. (This is only a bound from below. For $3$, $5$ and $7$ it says $3$, while the shortest word has $16$ letters.)
 :::
 
-The idea to compare long texts by remainders, with a prime number chosen by chance, was used by Richard Karp and Michael Rabin in $1987$ to find a word in a long text. They regarded the text itself as a number.
+*No small world remembers everything. All together they forget nothing.* The large world is not needed for this, only its shadows.
 
-So a world that forgets *something* can be good enough, if one asks by chance and more than once. Each small world is deceived by some texts. But no two texts deceive many small worlds.
+:::read R:dev.grp.free.hopfian.no-pair-lost | When can two words replace the two letters?
+There a finite world is built for each word by hand, with one place more than the word has letters. And it is used to prove something about the free group itself.
+:::
 
-:::read R:dev.grp.free.hopfian.no-pair-lost | Can a finite group tell every word from the empty one?
-There finite groups, taken together, see everything that happens in a free group.
+:::found
+A single world with finitely many places never knows the whole way. But each word that is not empty is noticed by some small world. For this one carries the large world over to remainders, and all steps go along.
 :::
 
 # The twin
 @ How small may a step be?
 
-Let us go back to the pairs, with steps back and with a step length $m$. For $m = 1$ the end forgets. For $m \ge 2$ it remembers. What happens for $m$ between $0$ and $2$?
+We have put remainders in the place of numbers, and the steps went along. In the same way one may put another *step length* in the place of $2$. For $m = 1$ a word with twelve letters brings everything back. For $m \ge 2$ no word does. What happens for $m$ between $0$ and $2$?
 
 Go in rounds: first $a$, then $B$. In words: $x$ grows by $my$, then $y$ falls by $m$ times the *new* $x$.
 
 :::piece rounds
 :::
 
-*Change the step, and look at the points.* Can you find a step for which the way closes after five rounds?
+*Change the step, and look at the points.* Can you find a step for which the way almost closes after five rounds?
 
 :::try ellipse
 Show that a round does not change the number $x^2 + y^2 + mxy$. What does this say about the points if $0 < m < 2$?
@@ -546,7 +554,7 @@ We have $x' - my = x$ and $y - mx' = y'$. So one can write the number in the mid
 $$\begin{aligned} x'^2 + y^2 - mx'y &= x'x + y^2 \\ &= x^2 + y^2 + mxy, \\ x'^2 + y^2 - mx'y &= x'^2 + y\,y' \\ &= x'^2 + y'^2 + mx'y' . \end{aligned}$$
 Now
 $$x^2 + y^2 + mxy = \left(1 - \tfrac m2\right)(x^2 + y^2) + \tfrac m2\,(x + y)^2 .$$
-For $0 < m < 2$ both factors are positive. As the number stays the same, $x^2 + y^2$ cannot get large. So the points stay on a closed curve around zero, an ellipse. For $m = 2$ the first factor is $0$, and the ellipse opens. That is why $2$ is the limit.
+For $0 < m < 2$ both factors are positive. As the number stays the same, $x^2 + y^2$ cannot get large. So the points stay on a closed curve around zero, an ellipse. For $m = 2$ the first factor is $0$, and this reason breaks down. From $2$ on the points may run away.
 :::
 
 So with a step smaller than $2$ the pair walks around zero for ever. Sometimes it comes back exactly.
@@ -569,7 +577,7 @@ $$x_{n+1} + x_{n-1} = (2 - m^2)\,x_n .$$
 Put $\theta = \frac{2j\pi}{k}$. As $m = 2\sin\frac\theta2$, we have $2 - m^2 = 2\cos\theta$. The numbers $\cos n\theta$ and $\sin n\theta$ satisfy the same rule. As $\theta$ is no multiple of $\pi$, $\sin\theta \ne 0$. So one can choose $\alpha$ and $\beta$ such that $\alpha\cos n\theta + \beta\sin n\theta$ is $x_0$ for $n = 0$ and $x_1$ for $n = 1$. By the rule it is then $x_n$ for all $n$. But these numbers repeat after $k$ rounds, since $k\theta$ is a multiple of $2\pi$. And if $x_k = x_0$ and $x_{k+1} = x_1$, then also $y_k = y_0$, since $my_k = x_{k+1} - x_k$ and $m \ne 0$.
 :::
 
-For $k = 6$ and $j = 1$ this is $m = 1$, our old walk around zero. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. So everywhere there are steps that forget.
+For $k = 6$ and $j = 1$ this is $m = 1$: here everything is back after six rounds, and that is another word with twelve letters. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. So everywhere there are steps that forget.
 
 :::try half
 Let $m = \frac12$. This is none of the numbers in the law. Find nevertheless a history that brings every pair back.
@@ -621,7 +629,7 @@ The twin of $k\sqrt2 - l$ is $-k\sqrt2 - l$, and for $k, l \ge 1$ it is less tha
 Let a short piece of the line between $0$ and $2$ be given, and a number $t$ in it that is no whole number. There are infinitely many $k$ for which $k\sqrt2$ without its whole part is as near to $t$ without its whole part as we like. For such a $k$, subtract from $k\sqrt2$ the right whole number $l$, so that the difference is near to $t$. If $k$ is large, $l$ is positive. (That the parts after the point come near to every number is proved [here](A:nt.approx.kronecker).)
 :::
 
-So between $0$ and $2$ the two kinds lie as close together as fractions and other numbers. Nobody can see on the picture to which kind a step belongs.
+So between $0$ and $2$ the two kinds lie as close together as fractions and other numbers. If a way does not close in the picture, this does not tell to which kind the step belongs.
 
 :::try unknown
 The number $\pi$ satisfies no equation $P(\pi) = 0$ in which $P$ is a polynomial with whole coefficients that are not all $0$. (Ferdinand von Lindemann proved this in $1882$.) What happens with the step $m = \frac{\pi}{4}$?
@@ -629,10 +637,10 @@ The number $\pi$ satisfies no equation $P(\pi) = 0$ in which $P$ is a polynomial
 It remembers everything. If a history brought all pairs back with this step, four polynomials with whole coefficients would be $0$ for $\frac\pi4$. A polynomial in $\frac\pi4$ becomes one in $\pi$ with whole coefficients if one multiplies by a power of $4$. So all coefficients of the four polynomials would be $0$. But then they would be $0$ for *every* $m$, also for $m = 2$, and this contradicts the law on long steps.
 :::
 
-So a number that obeys no equation is the best step of all: whatever is true for it is true for every step.
+So a number that obeys no equation is the best step of all. If a word brings everything back for this step, it does so for every step.
 
 :::found
-The end may know the whole way without showing it. It is enough that a twin shows it. And what is true for an unknown step cannot fail for all steps.
+The end may know the whole way without showing it. It is enough that a twin shows it. A step that satisfies no equation always remembers, because a word that brings everything back with it would do so with the step $2$.
 :::
 
 # Four more
@@ -688,7 +696,7 @@ For the third one the twin is short as well, and this proves nothing. We calcula
 
 ## Still open
 
-**Fractions.** Among the step lengths one kind of number is missing: the fractions between $0$ and $2$. A fraction is its own twin. For no fraction in this part of the line does anybody know that it remembers. Roger Lyndon and Joseph Ullman asked whether all of them forget. For $m = \frac sr$ with $s$ from $1$ to $5$ this is a consequence of a theorem by [Sang-hyun Kim and Thomas Koberda](https://arxiv.org/abs/1901.06375) from $2019$. In a [paper that was last changed in July 2026](https://arxiv.org/abs/2512.20524) Wonyong Jang and Dongryung Yi call it a long-standing open problem.
+**Fractions.** For the step lengths that are fractions between $0$ and $2$ the twin does not help, since a fraction is its own twin. Some of them forget, as $\frac12$ does. For no fraction in this part of the line does anybody know that it remembers. Roger Lyndon and Joseph Ullman asked whether all of them forget. For $m = \frac sr$ with $s$ from $1$ to $5$ this is a consequence of a theorem by [Sang-hyun Kim and Thomas Koberda](https://arxiv.org/abs/1901.06375) from $2019$. In a [paper that was last changed in July 2026](https://arxiv.org/abs/2512.20524) Wonyong Jang and Dongryung Yi call it a long-standing open problem.
 
 **Two machines.** Whether $x \mapsto \lambda x$ and $x \mapsto \mu x + 1$ forget, for two given fractions: no method is known that always gives an answer. For steps with *three* numbers, where each new number is a sum of multiples of the old ones with whole factors, it is even known that there is no such method. David Klarner, Jean-Camille Birget and Wade Satterfield published this in $1991$. A gap in their proof was closed [thirty years later](https://arxiv.org/abs/2112.02408), but by then Julien Cassaigne, Tero Harju and Juhani Karhumäki had already proved more in another way. For steps with two numbers it is an open question.
 
@@ -699,9 +707,9 @@ For the third one the twin is short as well, and this proves nothing. We calcula
 :::ours
 The end knows the way if and only if the steps obey no rule of their own: no two histories have the same effect. (If steps can be taken back, a step and its opposite cancel. That does not count, and it is the only rule.) Such steps are called *free*.
 
-To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the line, the jump out of one part of the plane into another. If the last step always shows, everything shows. If you see no such place, the steps may have a twin where it can be seen.
+To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the line, the jump out of one part of the plane into another. If the last step always shows, if it can be undone, and if one sees when to stop, everything shows. If you see no such place, a remainder may help, or the steps may have a twin where the last step can be seen.
 
 To *disprove* it, one word is enough. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. It may be hidden until the twenty-seventh step.
 
-Between the two there is no method that always works. Two bricks are the happy exception: they remember everything, or they are repetitions of one word.
+Is there a method that always decides it? For bricks there is one, and for two bricks one line is enough: they remember everything, or they are repetitions of one word. For the two machines nobody knows a method. For steps with three numbers there is none.
 :::

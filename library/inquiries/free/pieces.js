@@ -1,5 +1,5 @@
 // The things the reader works with. Each gets an empty <figure> and fills it.
-import { el, S, picture, line, buttons, choice, slider, press, grip, focused } from "../draw.js";
+import { el, S, picture, line, buttons, choice, slider, grip } from "../draw.js";
 import * as X from "./math.js";
 
 const side = (...nodes) => {
@@ -10,11 +10,6 @@ const side = (...nodes) => {
 const text = (parent, [x, y], cls, words) => (S("text", { x, y, class: cls }, parent).textContent = words);
 const seg = (parent, [a, b], [c, d], cls) => S("line", { x1: a, y1: b, x2: c, y2: d, class: cls }, parent);
 const dot = (parent, [x, y], r, cls) => S("circle", { cx: x, cy: y, r, class: cls }, parent);
-const keep = (svg, draw) => {
-  const f = svg.contains(focused(svg)) && focused(svg).dataset.at;
-  draw();
-  if (f) svg.querySelector(`[data-at="${f}"]`)?.focus({ preventScroll: true });
-};
 const log = () => el('<p class="log" aria-live="polite"></p>');
 const which = (words) => el(`<p class="which">${words}</p>`);
 const pt = ([x, y]) => `(${x}, ${y})`.replaceAll("-", "−");
@@ -95,7 +90,7 @@ export const pieces = {
     };
     const write = (t) => () => { if (w[on].length < 27) (w[on] += t), draw(); else says.textContent = "There is room for 27 steps."; };
     const pick = choice([[0, "Write history 1"], [1, "Write history 2"]], on, (v) => (on = v));
-    box.append(side(says, l, choice([["half", "$\\lambda = \\mu = \\frac12$"], ["apart", "$\\lambda = \\frac13,\\ \\mu = \\frac12$"], ["gold", "$\\lambda = \\mu = 0.618\\dots$"], ["late", "$\\lambda = \\frac23,\\ \\mu = \\frac35$"]], kind, (v) => ((kind = v), draw())), pick, buttons([["D", write("D")], ["T", write("T")], ["Take a letter back", () => ((w[on] = w[on].slice(0, -1)), draw())], ["Empty both", () => ((w = ["", ""]), draw())], ["Two long ones", () => ((w = [...X.late]), draw())]])));
+    box.append(side(says, l, choice([["half", "$\\lambda = \\mu = \\frac12$"], ["gold", "$\\lambda = \\mu = 0.618\\dots$"], ["thirds", "$\\lambda = \\mu = \\frac23$"], ["late", "$\\lambda = \\frac23,\\ \\mu = \\frac35$"]], kind, (v) => ((kind = v), draw())), pick, buttons([["D", write("D")], ["T", write("T")], ["Take a letter back", () => ((w[on] = w[on].slice(0, -1)), draw())], ["Empty both", () => ((w = ["", ""]), draw())], ["Two long ones", () => ((w = [...X.late]), draw())]])));
     draw();
   },
 
@@ -144,28 +139,25 @@ export const pieces = {
     draw();
   },
 
-  letter(box) {
-    const svg = picture(box, "0 0 640 330", "Two texts with sixty letters, and the prime numbers below 100"), says = line(), l = log();
-    let s, t;
-    const start = () => (s = t = Array.from({ length: 60 }, () => (Math.random() < 0.5 ? "a" : "b")).join(""));
+  small(box) {
+    const svg = picture(box, "0 0 640 420", "The places of a small world"), says = line(), l = log();
+    let p = 5, word = "aaa", at0 = [1, 0], note = "";
+    const u = () => 380 / p, at = ([x, y]) => [320 + (x - (p - 1) / 2) * u(), 210 - (y - (p - 1) / 2) * u()];
+    const under = S("g", {}, svg);
+    const pull = grip(svg, { label: () => `The place ${pt(at0)}`, cls: "hold", get step() { return u(); }, at: () => at(at0), to: ([a, b]) => { at0 = [a - 320, 210 - b].map((v) => Math.max(0, Math.min(p - 1, Math.round(v / u() + (p - 1) / 2)))); draw(); } });
     const draw = () => {
-      svg.replaceChildren();
-      [s, t].forEach((w, r) => {
-        text(svg, [20, 24 + r * 112], "small small--left", r ? "second text" : "first text");
-        [...w].forEach((c, i) => {
-          const x = 20 + (i % 20) * 30, y = 32 + r * 112 + Math.floor(i / 20) * 26, g = S("g", r ? { "data-at": i } : {}, svg), off = s[i] !== t[i];
-          S("rect", { x, y, width: 28, height: 24, rx: 4, class: `cell ${r ? "cell--on" : ""} ${off ? "cell--off" : ""}` }, g), text(g, [x + 14, y + 18], "letter letter--small", c);
-          if (r) press(g, `Letter ${i + 1} is ${c}`, () => ((t = t.slice(0, i) + (c === "a" ? "b" : "a") + t.slice(i + 1)), keep(svg, draw)));
-        });
-      });
-      const no = X.deceived(s, t);
-      X.primes.forEach((p, i) => { const x = 20 + (i % 13) * 46, y = 252 + Math.floor(i / 13) * 38, d = s !== t && !no.includes(p); S("rect", { x, y, width: 42, height: 32, rx: 6, class: d ? "prime prime--sees" : "prime" }, svg), text(svg, [x + 21, y + 23], d ? "small small--on" : "small", p); });
-      says.textContent = X.letterSays(s, t);
-      const p = 97, f = (w) => pt(X.remainders(w, p));
-      l.textContent = `For example, the remainders for ${p} are ${f(s)} and ${f(t)}.`;
+      under.replaceChildren();
+      for (const q of X.places(p)) { const home = `${X.carry(word, q, p)}` === `${q}`; dot(under, at(q), Math.min(16, u() * 0.28), home ? "place place--home" : "place"); }
+      const to = X.carry(word, at0, p);
+      if (`${to}` !== `${at0}`) seg(under, at(at0), at(to), "way"), dot(under, at(to), 7, "here");
+      pull.draw();
+      says.textContent = note || X.smallSays(word, p);
+      l.textContent = `The word: ${word || "empty"}. It carries ${pt(at0)} to ${pt(to)}. ${X.fooledSay(word)}`;
+      note = "";
     };
-    box.append(side(says, l, buttons([["Make the texts the same", () => ((t = s), draw())], ["New texts", () => (start(), draw())]]), which("Press a letter of the second text to change it. The dark prime numbers notice the difference.")));
-    start(), draw();
+    const write = (s) => () => { if (word && X.opposite(word.at(-1), s)) note = `${word.at(-1)} and ${s} beside each other would be a detour.`; else if (word.length === 24) note = "There is room for 24 letters."; else word += s; draw(); };
+    box.append(side(says, l, choice(X.worlds.map((v) => [v, `The world with ${v}`]), p, (v) => ((p = v), (at0 = [1, 0]), draw())), buttons([..."aAbB"].map((s) => [s, write(s)])), buttons([["Take a letter back", () => ((word = word.slice(0, -1)), draw())], ["Empty word", () => ((word = ""), draw())]]), which("The full places come back. Pull the ring to see where a place goes.")));
+    draw();
   },
 
   rounds(box) {

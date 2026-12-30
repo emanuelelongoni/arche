@@ -79,7 +79,7 @@ export const home = ([x, y]) => {
   return { way, word: w, end: [x, y] };
 };
 export const homeSays = (p) => {
-  const [x, y] = home(p).end, d = gcd(...p), n = home(p).word.length, way = n ? `${n} ${n === 1 ? "step" : "steps"} back lead to (${x}, ${y})` : `(${x}, ${y}) is a home itself`;
+  const [x, y] = home(p).end, d = gcd(...p), n = home(p).word.length, way = n ? `${n} ${n === 1 ? "step back leads" : "steps back lead"} to (${x}, ${y})` : `(${x}, ${y}) is a home itself`;
   return `${way}.${x && y ? " This home belongs to a ring of four points." : d > 1 ? " Both numbers were multiples of " + d + ", and this has not changed." : ""}`;
 };
 
@@ -100,10 +100,21 @@ export const trail = (word, x, y) => {
 };
 export const reduced = (w) => { const o = []; for (const s of w) { const l = o.at(-1); if (l && l !== s && l.toLowerCase() === s.toLowerCase()) o.pop(); else o.push(s); } return o.join(""); };
 
-// ---- A letter compared by remainders
-export const remainders = (text, p) => { let x = 1, y = 1; for (const s of [...text].reverse()) s === "a" ? (x = (x + y) % p) : (y = (x + y) % p); return [x, y]; };
+// ---- Small worlds: remainders on division by p, with steps of two
 export const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-export const big = (text) => { let x = 1n, y = 1n; for (const s of [...text].reverse()) s === "a" ? (x += y) : (y += x); return [x, y]; };
+const rest = (n, p) => ((n % p) + p) % p;
+/** Where the place goes in the world of p. The letter on the right acts first. */
+export const carry = (word, place, p) => [...word].reverse().reduce((q, s) => step(s, q, 2).map((v) => rest(v, p)), place.map((v) => rest(v, p)));
+export const places = (p) => Array.from({ length: p * p }, (_, i) => [i % p, Math.floor(i / p)]);
+export const fooled = (word, p) => [[1, 0], [0, 1]].every((q) => `${carry(word, q, p)}` === `${q}`);
+export const opposite = (s, t) => s !== t && s.toLowerCase() === t.toLowerCase();
+export const worlds = [3, 5, 7, 11];
+export const smallSays = (word, p) => {
+  if (!word) return "The empty word leaves every place where it is.";
+  const n = places(p).filter((q) => `${carry(word, q, p)}` === `${q}`).length;
+  return n === p * p ? `All ${n} places come back. The word fools the world with ${p}.` : `${n} of ${p * p} places ${n === 1 ? "comes" : "come"} back. The world with ${p} notices this word.`;
+};
+export const fooledSay = (word) => { const l = word ? worlds.filter((p) => fooled(word, p)) : []; return word ? (l.length ? `Of the worlds with 3, 5, 7 and 11 it fools: ${l.join(", ")}.` : "It fools none of the worlds with 3, 5, 7 and 11.") : ""; };
 
 // ---- Rounds: x grows by m y, then y falls by m x
 export const round = ([x, y], m) => { const u = x + m * y; return [u, y - m * u]; };
@@ -124,7 +135,7 @@ export const roundsSays = (m) => {
   if (m >= 2) return "The points run away and do not come back.";
   const n = nearest(m);
   if (!n) return "The points stay on an ellipse. In the first 40 rounds none comes back to the beginning.";
-  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far.toFixed(4)} away.`;
+  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001" : n.far.toFixed(4)} away.`;
 };
 // ---- what the other pieces say
 export const lists = [["a", "aaba", "baab"], ["ab", "abb"], ["aba", "bab", "abab"], ["a", "ab", "bb"]];
@@ -138,7 +149,7 @@ const gold = (Math.sqrt(5) - 1) / 2;
 /** The pairs of machines: exact fractions where there are some, and the numbers. */
 export const kinds = {
   half: { l: 1 / 2, m: 1 / 2, exact: [[1n, 2n], [1n, 2n]] },
-  apart: { l: 1 / 3, m: 1 / 2, exact: [[1n, 3n], [1n, 2n]] },
+  thirds: { l: 2 / 3, m: 2 / 3, exact: [[2n, 3n], [2n, 3n]] },
   gold: { l: gold, m: gold },
   late: { l: 2 / 3, m: 3 / 5, exact: [[2n, 3n], [3n, 5n]] },
 };
@@ -150,10 +161,3 @@ export const sameMap = (u, v, k) => {
 };
 export const machinesSay = (u, v, k) => (u === v ? (u ? "Both histories are the same so far." : "Write two different histories.") : sameMap(u, v, k) ? "Two different histories, and the same map!" : "The two maps are different.");
 export const trackSays = (n) => (n === 0 ? "The sheet lies at the beginning." : n === fool.length ? "All fourteen motions are done. The sheet is back." : `${n} of 14 motions are done.`);
-export const primes = Array.from({ length: 98 }, (_, i) => i + 2).filter(isPrime);
-export const deceived = (s, t) => primes.filter((p) => `${remainders(s, p)}` === `${remainders(t, p)}`);
-export const letterSays = (s, t) => {
-  if (s === t) return "The two texts are the same, so all remainders are the same.";
-  const d = deceived(s, t), k = [...s].filter((c, i) => c !== t[i]).length, one = `The texts differ in ${k} ${k === 1 ? "place" : "places"}. `;
-  return one + (d.length ? `Of the ${primes.length} prime numbers below 100, ${d.length === 1 ? "this one does" : "these do"} not notice it: ${d.join(", ")}.` : `All ${primes.length} prime numbers below 100 notice it.`);
-};

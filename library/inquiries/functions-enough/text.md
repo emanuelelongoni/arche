@@ -39,9 +39,11 @@ $$z = 0.a_1b_1a_2b_2a_3b_3\dots$$
 This row does not end in nines only, for then both rows would do so. So the digits of $z$ are known if $z$ is known, and one reads off $x$ and $y$.
 
 It jumps. Let $y = 0$. At $x = 0.5$ the display shows $0.5$. If $x$ is a little smaller, say $x = 0.4999$, it shows $0.40909090$. So between $0.41$ and $0.5$ nothing is ever shown on this line.
+
+In general the jumps are exactly at the places where at least one of the two numbers is positive and has only finitely many decimals. If one comes to such a number from below, its last digit that is not $0$ becomes smaller by one, and after it only nines follow. In the mixed row every second digit belongs to the other number, so these nines make up for only one eleventh of the loss. In all other cases, also from above, as many first digits as one likes stay the same if one is near enough.
 :::
 
-So with jumps one number tells everything, and counting places leads nowhere. *It is the demand not to jump that makes numbers scarce.* From now on every reading depends continuously on the place.
+So with jumps one number tells everything about the field, and counting places leads nowhere. *It is the demand not to jump that makes numbers scarce.* From now on every reading depends continuously on the place.
 
 The other way round it is different. A single moving point can pass through every place of a square field with its rim, from a first moment to a last one and without jumping, so that one number, the time, reaches all places. But then it comes to some places more than once.
 
@@ -88,12 +90,12 @@ It should not notice whether you are at one place or at another one, now and for
 Yes, for example $f(\theta) = \cos 2\theta$. It shows the same at opposite places. If two runners are at opposite places now, they are so at each later time. So all their readings agree for ever, and the device cannot tell which of the two one is.
 :::
 
-So a device may be poor. But if it is blind to a symmetry of the motion, no patience helps. If it is not, some more readings can often do what one reading cannot. This is more than a trick with a circle. Floris Takens [showed in 1981](https://arxiv.org/abs/1710.00128) that something similar holds for very general motions. If $m$ numbers describe the state of a system near each of its states, then in general $2m + 1$ readings of a single device, taken one after the other, tell the state. Why this number, and not $m$?
+So a device may be poor. But if it is blind to a symmetry of the motion, no patience helps. If it is not, some more readings can often do what one reading cannot. This is more than a trick with a circle. Floris Takens [showed in 1981](https://arxiv.org/abs/1710.00128) that something similar holds for very general motions. Let the states of a system form a compact smooth space without a border, in which $m$ numbers describe the states near each single one. One step of the motion is a map of this space to itself that can be undone. Let this map, its inverse and the reading be twice continuously differentiable. Then for *generic* pairs of a map and a reading, that is, for all but exceptional ones, $2m + 1$ readings of the single device, taken one after the other, tell the state. (A motion that stands still is such an exception.) Why this number, and not $m$?
 
 # Bridges
 @ How many numbers does a network need?
 
-A *network* consists of finitely many towns and of roads between them. A road leads from one town to another one, and roads meet only in towns. You are somewhere, in a town or on the way. When is one number enough?
+A *network* consists of finitely many towns and finitely many roads. A road is like a stretch from $0$ to $1$ whose two ends are two different towns, and roads meet only in towns. You are somewhere, in a town or on the way. When is one number enough?
 
 :::try fork
 Three roads leave one town. Show that one number is not enough to tell all places on them apart. Which connected networks can do with one number?
@@ -112,9 +114,9 @@ Two numbers are a point on a sheet of paper. So two numbers are enough exactly i
 :::piece photo
 :::
 
-*Five towns in space, each joined to each other by a straight bridge.* No two bridges touch. Now take a photograph. Turn the network and look for a photograph on which no two bridges cross.
+*Five towns in space, each joined to each other by a straight bridge.* Bridges meet only in a common town. Now take a photograph. Turn the network and look for a photograph on which all its places are still apart.
 
-You will not find one, and it does not help to bend the bridges on the paper either. [This network cannot be drawn without crossings](A:comb.graphs.k5), and neither can the one with three houses and three wells. Two numbers are not enough for them. And how many are?
+You will not find one, and it does not help to bend the bridges on the paper either. Usually some two bridges cross, and from a few special sides towns or bridges lie on top of each other. *This network cannot be drawn without crossings*, and neither can the one with three houses and three wells. A drawing without crossings gives [an order of the roads around each town](A:comb.minors.planar) with a certain count of towns, roads and faces, and [for these two networks no order has this count](A:comb.graphs.k5). (The first of these two steps is a theorem on curves in the plane, which we take on trust.) Two numbers are not enough for them. And how many are?
 
 If several roads join the same two towns, first put a new town in the middle of each of them. Then any two towns are joined by one road at most, and nothing else has changed.
 
@@ -134,7 +136,7 @@ Suppose that two bridges without a common town had a common point. Two straight 
 For every network, however large and tangled, three numbers are enough: there are three continuous readings that tell all its places apart.
 :::
 
-A photograph throws one number away, and for a tangled network two of the bridges cross on it. In space there is so much room that two thin things usually miss each other. If one asks the same question for surfaces, two of them can cross in four dimensions, and in five they usually miss each other. *This is where $2m + 1$ comes from.* Two things that need $m$ numbers near each of their places have room to miss each other in $2m + 1$ dimensions. A [theorem of Menger and Nöbeling](A:top.dimension.embedding) says this for all compact spaces with a distance that have the dimension $m$. (The dimension of a space is a whole number that one can define without any readings. It is $1$ for a network with at least one road and $2$ for a surface.)
+A photograph throws one number away. For networks like the two above some places then always fall together, usually because two bridges cross. In space there is so much room that two thin things usually miss each other. If one asks the same question for surfaces, two of them can cross in four dimensions, and in five they usually miss each other. *This is where $2m + 1$ comes from.* Two things of the dimension $m$ have room to miss each other in $2m + 1$ dimensions. A [theorem of Menger and Nöbeling](A:top.dimension.embedding) says that $2m + 1$ readings are enough for every compact space with a distance that has the finite dimension $m \ge 0$. (Here the dimension is the [covering dimension](A:top.dimension.covering), which one defines with open sets and without any readings. It is $1$ for a network with at least one road and $2$ for a surface. It need not be the number of readings that one needs near each place. Where three roads meet, one needs two, although the dimension is $1$.)
 
 For many spaces fewer numbers are enough. The surface of a ball needs three, although near each place two are enough, away from the poles for example latitude and longitude.
 
@@ -186,7 +188,7 @@ Among the distances of the kite there are two pairs of equal ones. Look for anot
 For three points the bag is enough. A triangle has only three sides, and whichever names one gives to them, one gets the same triangle, perhaps turned over.
 :::
 
-So one has to look closely whether the readings tell everything. If they do, one gets much more than one has asked for, at least on a *compact* space. This is a space in which each sequence of points has a part that tends to a point of the space. The closed track is compact, and so is the square with its rim.
+So one has to look closely whether the readings tell everything. If they do, one gets much more than one has asked for, at least on a *compact* space. This means that whenever open sets cover the space, finitely many of them already do. For a space with a distance it is the same to say that each sequence of points has a part that tends to a point of the space. The closed track is compact, and so is the square with its rim.
 
 :::law Enough is enough for everything
 Let $X$ be a compact space with a distance, and let the continuous functions $f_1, \dots, f_n$ tell all points of $X$ apart. Then every continuous real function $F$ on $X$ can be calculated from them: there is a function $G$ with
@@ -199,14 +201,14 @@ Prove it. Why is there such a function $G$, and why is it continuous?
 +++ A hint
 If $G$ were not continuous, there would be points $x_1, x_2, \dots$ whose readings tend to those of a point $x$, while $F(x_k)$ stays away from $F(x)$.
 +++ Another hint
-In a compact space one can select a part of the sequence that has a limit.
+In a compact space with a distance one can select a part of the sequence that has a limit.
 +++ Ours
 *There is a $G$.* If a row of readings occurs, it belongs to exactly one $x$. Let $G$ give it the value $F(x)$.
 
 *It is continuous.* Suppose not. Then there are a point $x$, a number $\varepsilon > 0$ and points $x_1, x_2, \dots$ such that $f_i(x_k)$ tends to $f_i(x)$ for each $i$, but $|F(x_k) - F(x)| \ge \varepsilon$ for all $k$. As $X$ is compact, a part of the sequence tends to some point $y$. Along this part $f_i(x_k)$ tends to $f_i(y)$ as well. So $f_i(y) = f_i(x)$ for each $i$, and $y = x$, for the readings tell all points apart. But then $F(x_k)$ tends to $F(x)$ along this part, a contradiction.
 :::
 
-Two bags are near each other if their numbers can be paired so that partners are near. With this distance the bags form a compact space. So for the bag with two numbers the law says: *whatever one can measure on a bag without jumps is a continuous function of the sum and the product.* The larger of the two numbers, for example, is $\frac12\left(s + \sqrt{s^2 - 4p}\right)$.
+Write a bag in order, $u \le v$. The distance of two bags is the larger of the two numbers $|u - u'|$ and $|v - v'|$. (If one pairs the numbers crosswise, the larger difference is at least as large.) So the bags form the triangle $0 \le u \le v \le 1$ with its rim, and this is a compact space. So for the bag with two numbers the law says: *whatever one can measure on a bag without jumps is a continuous function of the sum and the product.* The larger of the two numbers, for example, is $\frac12\left(s + \sqrt{s^2 - 4p}\right)$.
 
 The law also answers the question about the point that moves through the whole field, from a first moment to a last one. The stretch of all these moments is compact. Suppose that the point came to each place only once. Then its place, that is two numbers, would tell all moments apart. So by the law the time would be a continuous function of the place, and it would be a single reading that tells all places of the field apart. But in the field there is a round track, and there one reading is not enough.
 
@@ -236,7 +238,7 @@ Up to now there was one place and we asked for many readings. Now there is one r
 :::piece cones
 :::
 
-*Pull the stations.* From each of them the possible temperatures spread out. What remains between the two bold lines is possible, as far as the stations can say.
+*Pull the stations.* From each of them the possible temperatures spread out. The two bold lines are the highest and the lowest temperature that is possible at each place, as far as the stations can say. Where they leave the picture, they go on outside.
 
 :::try between
 At the kilometre $0$ it is $10$ degrees, and at the kilometre $10$ it is $4$ degrees. What can you say about the kilometre $3$? And what if at the kilometre $10$ it were $0$ degrees?
@@ -295,10 +297,10 @@ Let $w(x)$ be $1$ up to the kilometre $4.5$, fall evenly to $0$ at the kilometre
 $$f(x) = w(x)\,f_1(x) + \big(1 - w(x)\big)\,f_2(x) .$$
 Where $f_1$ is not known, it has the weight $0$, and this begins already some way before the end of the map. The same is true for $f_2$. So $f$ does not jump. The true value $T$ satisfies $f - T = w(f_1 - T) + (1 - w)(f_2 - T)$, and this is a mean of two errors. So it is less than one degree.
 
-*With directions it fails.* The mean of $350^\circ$ and $10^\circ$ is $180^\circ$, the opposite direction. Between two temperatures the mean lies between them. Between two directions there are two ways round, and the mean of the numbers may choose the wrong one. (Here one can help oneself: the two reports are close together, so take the middle of the shorter way.)
+*With directions it fails.* The mean of $350^\circ$ and $10^\circ$ is $180^\circ$, the opposite direction. Between two temperatures the mean lies between them. Between two directions there are two ways round, and the mean of the numbers may choose the wrong one. (Here one can help oneself. Both reports differ from the true direction by less than $20^\circ$, so they lie on an arc of $40^\circ$ around it. Go from the first report along the shorter way to the second one, but only the part $1 - w(x)$ of this way. One stays on the arc, and nothing jumps, for at the ends of the overlap only one of the reports counts.)
 :::
 
-The method also works for infinitely many offices, in any space with a distance, if near each place only finitely many of them have a word to say. The condition is always the same: *between two allowed values every value must be allowed*, and for points of the plane the same must hold for all points on the straight way between two of them.
+The method also works for infinitely many offices, in any space with a distance. Each of them reports without jumps on an open region, and the regions cover the space. Then there are continuous weights with the sum $1$, one for each office, such that each weight becomes $0$ already some way before the border of its region, and near each place only finitely many of them are not $0$. The condition on the values at a single place is always the same: *between two allowed values every value must be allowed*, and for points of the plane the same must hold for all points on the straight way between two of them.
 
 :::read R:dev.top.functions.partition.hats | When do local choices give one choice for the whole space?
 Weights for any number of overlapping regions, and a choice on the circle that cannot be made.
@@ -306,9 +308,9 @@ Weights for any number of overlapping regions, and a choice on the circle that c
 
 ## More than a number at each place
 
-The wind has two numbers in each place, so it is a point of the plane. If one continues each of the two separately, each changes by at most $L$ in each kilometre, and together they change by at most $\sqrt2\,L$. Mojżesz Kirszbraun [showed in 1934](https://en.wikipedia.org/wiki/Kirszbraun_theorem) that between a plane and a plane one can do without the factor $\sqrt2$, and the same is true in all dimensions.
+The wind has two numbers in each place, so it is a point of the plane. Suppose that between any two stations the point in the plane moves by at most $L$ for each kilometre of their distance. If one continues each of the two numbers separately, each changes by at most $L$ in each kilometre, and so the point moves by at most $\sqrt2\,L$. Mojżesz Kirszbraun [showed in 1934](https://en.wikipedia.org/wiki/Kirszbraun_theorem) that there is also a continuation for which the point moves by at most $L$. The same is true for a space with any finite number of coordinates in the place of each of the two planes.
 
-And if nothing is known about how fast the readings change? Then one can still continue every continuous function from a closed set to the whole space. There is a proof of quite another kind. If $|f|$ stays below a bound, one makes a rough guess that is wrong by at most two thirds of the bound, and corrects it again and again.
+And if nothing is known about how fast the readings change? Then one can still continue every continuous *real* function from a closed set to the whole space, if the space has a distance, or more generally if it is normal. For a point of the plane one continues each coordinate. There is a proof of quite another kind. If $|f|$ stays below a bound, one makes a rough guess that is wrong by at most two thirds of the bound, and corrects it again and again.
 
 :::read R:dev.top.compact.tietze.two-thirds | When does a function extend?
 Two thirds, four ninths, eight twenty-sevenths: how the corrections add up.
@@ -361,7 +363,7 @@ So the question is how many such terms one needs. How many are enough for all fu
 
 In his list of problems of the year 1900 David Hilbert asked such a question, as number thirteen. The solutions of the equation $x^7 + ax^3 + bx^2 + cx + 1 = 0$ depend on three numbers. Can one calculate them with functions of only two numbers? He [believed that one cannot](https://en.wikipedia.org/wiki/Hilbert%27s_thirteenth_problem), even if arbitrary continuous functions of two numbers are allowed.
 
-He was wrong, as far as continuous functions are concerned. In 1957 [Vladimir Arnold, nineteen years old and a student of Andrey Kolmogorov](https://en.wikipedia.org/wiki/Vladimir_Arnold), showed that functions of two numbers are enough. In the same year Kolmogorov showed more. *One does not even need functions of two numbers, except for addition.*
+As far as continuous functions are concerned, he was wrong. In 1957 [Vladimir Arnold, nineteen years old and a student of Andrey Kolmogorov](https://en.wikipedia.org/wiki/Vladimir_Arnold), showed that every continuous function of three numbers, each from a closed stretch, can be put together from continuous functions of two numbers. This also holds for a solution of the equation, wherever it depends continuously on $a$, $b$ and $c$. (Not for all $a, b, c$ together is there a real solution that does so. Take $a = 0$ and $b = 8$. Every real solution is some $-r$ with $r > 0$ and $c = 8r + \frac1r - r^6$. For $c = 0$ this needs $r > 1$, and for $c = 20$ it needs $r < \frac12$. If $c$ grows from $0$ to $20$ and $r$ does not jump, $r$ passes $1$ at $c = 8$, and only later $\frac12$. But $r = \frac12$ belongs to $c = \frac{383}{64} < 8$.) In the same year Kolmogorov showed more. *Besides functions of one number, addition is enough.*
 
 :::law Five sums
 There are five continuous functions $\varphi_1, \dots, \varphi_5$ on the numbers from $0$ to $1$, chosen once and for all, with the following property. For *every* continuous function $f$ on the square $0 \le x, y \le 1$ there are five continuous functions $g_1, \dots, g_5$ of one number such that
@@ -386,7 +388,7 @@ Take five sheets of glass, as large as the square. On each of them draw a patter
 
 *Move the point.* In the large square the darker cells are dark on more sheets. On how many of the five sheets does it lie in a dark square?
 
-This is how the patterns are made. Cut the stretch from $0$ to $1$ into $5n$ equal cells and number them. For the sheet $q$ take out all the cells whose number leaves the same remainder as $q$ on division by $5$. These are the streets, and we take them without their ends. What is left are *blocks*, at most four cells long, with their ends. If the first or the last cell is a street, the point $0$ or $1$ is left over, and it is a block by itself. A dark square of the sheet $q$ is a block for $x$ times a block for $y$.
+This is how the patterns are made. Cut the stretch from $0$ to $1$ into $5n$ equal cells and number them. For the sheet $q$ take out all the cells whose number leaves the same remainder as $q$ on division by $5$. These are the streets, and we take them without their ends. What is left are *blocks*, at most four cells long, with their ends. If the first or the last cell is a street, the point $0$ or $1$ is left over, and it is a block by itself. A dark square of the sheet $q$ is a block for $x$ times a block for $y$. (At the rim such a square may be only a line or a point.)
 
 :::try three
 Show that each point of the square lies in a dark square on at least three of the five sheets.
@@ -462,12 +464,12 @@ Each of the numbers can spoil one sheet. How many sheets are then sure, and what
 +++ Ours
 With four sheets, made with the remainders on division by $4$, only two are sure. Each of them has to say half of $f$. Then the two others can add errors of $\frac M2$ each, together $M$, and nothing has been gained. Two against two decides nothing.
 
-For $n$ numbers take $2n + 1$ sheets. Each number lies in a street on at most one sheet, so at least $n + 1$ sheets are sure. Let each sheet say the part $\frac1{n + 1}$ of $f$. Then $n + 1$ sure ones give $f$ nearly exactly, and the other $n$ add an error of at most $\frac n{n + 1}M$. This is less than $M$, so something is gained at each step. *The number $n + 1$ is the smallest majority of $2n + 1$.* (To keep the dark boxes apart, one needs $n$ factors in the place of $1$ and $\sqrt2$, such that no sum of them with fractions in front is $0$, unless all these fractions are $0$.)
+For $n$ numbers take $2n + 1$ sheets. Each number lies in a street on at most one sheet, so at least $n + 1$ sheets are sure. Let each sheet say the part $\frac1{n + 1}$ of $f$, and let the pattern be so fine that $f$ changes by less than $\frac M{2(n + 1)}$ on each dark box. Then $n + 1$ sure ones give $f$ with an error less than this number, and the other $n$ add an error of at most $\frac n{n + 1}M$. Together this is at most $\left(1 - \frac1{2(n + 1)}\right)M$. The factor is less than $1$ and the same at each step, so the errors tend to $0$. *The number $n + 1$ is the smallest majority of $2n + 1$.* (To keep the dark boxes apart, one needs $n$ factors in the place of $1$ and $\sqrt2$, such that no sum of them with fractions in front is $0$, unless all these fractions are $0$. One finds them one after the other: the sums of those that one has, with fractions in front, can be counted, so there is a number that is not among them.)
 :::
 
 So $2n + 1$ has appeared twice, once because two things need room to miss each other, and once because the good sheets have to outvote the bad ones.
 
-And the calculator with the key $+$ can calculate *every* continuous function on the square. In the sense of continuous functions there are no true functions of two numbers, except for one, and children learn it first.
+And the calculator with the key $+$ can calculate *every* continuous function on the square. As far as continuous functions are concerned, a single function of two numbers is enough, and one can take the one that children learn first.
 
 # What the numbers hide
 @ What does it cost to say everything with few numbers?
@@ -475,7 +477,7 @@ And the calculator with the key $+$ can calculate *every* continuous function on
 ## Far apart, and the same reading
 
 :::try far
-A device shows one number at each place of a square field with sides of one kilometre, without jumps. Show that there are two places with the same reading that are at least one kilometre apart.
+A device shows one number at each place of a square field with its rim, without jumps. The sides are one kilometre long. Show that there are two places with the same reading that are at least one kilometre apart.
 +++ A hint
 There is a round track in the field.
 +++ Another hint
@@ -488,10 +490,10 @@ So one number for the field does not only fail here and there. It confuses place
 
 ## The price of digits
 
-No display is exact. Suppose that each device shows two decimals of a number between $0$ and $1$, so it can show $100$ different things.
+No display is exact. Let the places of the field again be given by two numbers from $0$ up to but not including $1$. Suppose that each device shows a number of this kind and cuts it off after two decimals. So it can show $100$ different things, from $0.00$ to $0.99$.
 
 :::try digits
-You want to know in which of $100 \times 100$ equal small squares of the field you are. At least how many devices do you need, also if they are allowed to jump? What does the trick with the mixed digits cost?
+The field is divided into $100 \times 100$ equal small squares, and the left and the lower side belong to each of them. You want to know in which one you are. At least how many devices do you need, also if they are allowed to jump? What does the trick with the mixed digits cost?
 +++ Ours
 There are $10\,000$ small squares. One device can show only $100$ different things, so it cannot tell them apart, whether it jumps or not. Two devices show $10\,000$ different pairs, and this is just enough: one for $x$ and one for $y$.
 
@@ -500,15 +502,15 @@ The mixed digits put both numbers into one display. But then it needs *four* dec
 
 There are two different prices. Precision is paid in digits, and no trick changes the bill. To do without jumps is paid in numbers, and this bill depends on the form of the space.
 
-The five sums of Kolmogorov have a hidden price too. The functions $\varphi_q$ are nearly constant on very many blocks of all sizes, and nobody can draw them. The outer functions $g_q$ have to say very different things on intervals that lie extremely close together. Already very small errors in the readings can spoil the result.
+The five sums of Kolmogorov have a hidden price too. The functions $\varphi_q$ are nearly constant on very many blocks of all sizes, and nobody can draw them. For some $f$ the outer functions $g_q$ of our proof say very different things on intervals that lie extremely close together. For each single $f$ they are continuous, so errors in the readings that are small enough do little harm. But the proof names no precision that is enough for all $f$.
 
-Is this only because the construction is clumsy? No. Anatoli Vitushkin [showed in 1964](https://encyclopediaofmath.org/wiki/Composite_function) that inner functions with a continuous derivative cannot do it. However many of them one chooses once and for all, as long as they are finitely many, some function is left out, even one that near each place is given by a power series. Already in 1954 he had shown that for smooth functions Hilbert had suspected the right thing. Call a function *smooth to the order $k$* if it can be differentiated $k$ times. Then for each $k \ge 1$ there are functions of three numbers, smooth to the order $k$, that cannot be put together from functions of two numbers that are smooth to the same order. Whether a function of several numbers is true or only looks like one depends on what is allowed on the way.
+Could one choose smooth inner functions instead? No. Anatoli Vitushkin [showed in 1964](https://encyclopediaofmath.org/wiki/Composite_function) that inner functions with a continuous derivative cannot do it. However many of them one chooses once and for all, as long as they are finitely many, some function is left out, even one that near each place is given by a power series. Already in 1954 he had shown that for smooth functions Hilbert had suspected the right thing. Call a function *smooth to the order $k$* if it can be differentiated $k$ times. Then for each $k \ge 1$ there are functions of three numbers, smooth to the order $k$, that cannot be put together from functions of two numbers that are smooth to the same order. Whether a function of several numbers is true or only looks like one depends on what is allowed on the way.
 
 ## Too many differences
 
-Sometimes no finite number of readings is enough. An endless row of zeros and ones can be told by one number. But let each of infinitely many people hold a number between $0$ and $1$, one after the other in a row, each independently of the others. Such a row needs infinitely many readings, for already for its first $n$ numbers fewer than $n$ are not enough. (For large $n$ this is a deep theorem.) A list of readings, one for each person, does it.
+Sometimes no finite number of readings is enough. We call two endless rows near each other if they nearly agree in many of their first members. An endless row $b_1, b_2, b_3, \dots$ of zeros and ones can be told by one number, namely $\frac{2b_1}3 + \frac{2b_2}9 + \frac{2b_3}{27} + \cdots$. Where two rows differ for the first time, this counts for more than all that follows. But let each of infinitely many people hold a number between $0$ and $1$, one after the other in a row, each independently of the others. Such rows need infinitely many readings. For already the rows in which all numbers after the first $n$ are $0$ cannot be told apart by fewer than $n$ readings. (This follows from [a deep theorem](A:top.dimension.invariance) on the number of coordinates.) A list of readings, one for each person, does it.
 
-If a list of readings $f_1, f_2, \dots$ with values between $0$ and $1$ tells everything about a compact space, one can make a distance out of it: add up the differences, the first with the weight $\frac12$, the second with $\frac14$, and so on. And there are compact spaces for which no list is long enough.
+If a list of readings $f_1, f_2, \dots$ with values between $0$ and $1$ tells everything about a compact space, one can make a distance out of it: add up the absolute values $|f_j(x) - f_j(y)|$ of the differences, the first with the weight $\frac12$, the second with $\frac14$, and so on. And there are compact spaces for which no list is long enough.
 
 :::read R:dev.top.functions.countable-distance.half-of-the-half | When does a topology come from a distance?
 Why a list of readings gives a distance, and a space with too many digits for any list.
@@ -526,7 +528,7 @@ Somebody hides a space and tells you only how to calculate with its functions.
 ## Four problems
 
 :::try shadows
-**Shadows.** On a table lie finitely many points, at most $n$ of them. A lamp that is very far away throws their shadows on a wall at the edge of the table. You see only at which places there is a shadow. Then the lamp is moved, and the light comes from another direction. Show that after $n + 1$ directions, no two of them the same or opposite, you know all points, if you know $n$. Are $n$ such directions always enough?
+**Shadows.** On a table lie finitely many points, at most $n$ of them, with $n \ge 1$. A lamp that is very far away throws their shadows on a wall at the edge of the table. You see only at which places there is a shadow. Then the lamp is moved, and the light comes from another direction. Show that after $n + 1$ directions, no two of them the same or opposite, you know all points, if you know $n$. Are $n$ such directions always enough?
 +++ A hint
 Suppose that two different sets have the same shadows. Take a point $p$ that is in one of them and not in the other. In each direction there is a line through $p$.
 +++ Another hint
@@ -534,7 +536,7 @@ For the second question look at the corners of a regular polygon with $2n$ corne
 +++ Ours
 Let $F$ and $G$ be two different sets of at most $n$ points with the same shadows in $n + 1$ such directions. One of them, say $F$, contains a point $p$ that is not in $G$. For each direction the ray of light through $p$ ends in a shadow. So on this line there is also a point of $G$. These are $n + 1$ different lines through $p$, and no two of them have another common point. So $G$ has at least $n + 1$ points, a contradiction.
 
-*In general $n$ directions are not enough.* Take a regular polygon with $2n$ corners, $n \ge 2$, and number the corners. Let $F$ be the corners with an even number and $G$ those with an odd one. The sides of the polygon have $n$ different directions. In the direction of the side from the corner $0$ to the corner $1$ the line through the corner $j$ also goes through the corner $1 - j$, and of these two numbers one is even and the other is odd. The same is true for the directions of the other sides. So in these $n$ directions $F$ and $G$ have the same shadows.
+*There are always $n$ directions that are not enough.* For $n = 1$ take two different points on one ray of light. Now let $n \ge 2$. Take a regular polygon with $2n$ corners, and number the corners. Let $F$ be the corners with an even number and $G$ those with an odd one. The sides of the polygon have $n$ different directions. In the direction of the side from the corner $0$ to the corner $1$ the line through the corner $j$ also goes through the corner $1 - j$, and of these two numbers one is even and the other is odd. The same is true for the directions of the other sides. So in these $n$ directions $F$ and $G$ have the same shadows.
 :::
 
 :::piece hexagon
@@ -556,7 +558,7 @@ It helps to look again. In one minute the one hand moves twelve times as far as 
 :::
 
 :::try fill
-**A table of sums.** In a table with $m$ rows and $n$ columns each row and each column has a hidden number, and in each cell stands the sum of the two. Some of the cells are covered. *Which cells must one see to know the whole table?* How few can they be?
+**A table of sums.** In a table with $m \ge 1$ rows and $n \ge 1$ columns each row and each column has a hidden number, and in each cell stands the sum of the two. Some of the cells are covered. *Which cells must one see to know the whole table?* How few can they be?
 +++ A hint
 If three corners of a rectangle are known, so is the fourth.
 +++ Another hint
@@ -587,18 +589,18 @@ Two sums are not enough. The numbers $0, 4, 5$ and the numbers $1, 2, 6$ both ha
 
 ## Still open
 
-*The torn network.* Take a network with $n$ towns, $n \ge 3$, in which only counts which towns are joined. Make $n$ cards. On each of them one town with its roads is left out, and nobody says which. Do the $n$ cards tell everything? This is the [reconstruction conjecture](https://mathworld.wolfram.com/GraphReconstructionConjecture.html) of Paul Kelly and Stanisław Ulam. Brendan McKay checked it with a computer for all networks with at most $13$ towns. A [survey of April 2026](https://arxiv.org/abs/2604.16567) presents it as a conjecture still.
+*The torn network.* Take a network with $n$ towns, $n \ge 3$, in which only counts which towns are joined. Make $n$ cards. On each of them one town with its roads is left out, a different one each time, and the names of all other towns are wiped out. So a card shows only the form of what is left. Equal cards are all kept. Do the $n$ cards tell the form of the whole network? This is the [reconstruction conjecture](https://mathworld.wolfram.com/GraphReconstructionConjecture.html) of Paul Kelly and Stanisław Ulam. Brendan McKay checked it with a computer for all networks with at most $13$ towns. A [survey of April 2026](https://arxiv.org/abs/2604.16567) presents it as a conjecture still.
 
 *Hilbert's question, taken strictly.* The solutions of the equation $x^7 + ax^3 + bx^2 + cx + 1 = 0$ are algebraic functions of $a$, $b$ and $c$. Can they be put together from *algebraic* functions of two numbers? The theorem on the five sums does not help here, for its functions are far from algebraic. This question [has not been answered](https://en.wikipedia.org/wiki/Hilbert%27s_thirteenth_problem).
 
 :::found
-- One number cannot tell all places of a closed track, and with jumps one number tells everything
+- One number without jumps cannot tell all places of a closed track. With jumps one number is enough for the track, and for a square field too
 - One poor device that is read twice can be as good as two
 - For every network three numbers are enough, and for some of them two are not
 - The sum and the product tell everything about a bag with two numbers, but a bag with six distances does not give away the shape
 - On a compact space readings that tell all places apart determine every other reading, continuously
 - Readings at a few places can be continued to all, with the same bound for their change
-- Two overlapping maps can be joined with weights, where means are allowed
+- Maps without jumps on overlapping open regions can be joined with weights, where means are allowed
 - Every continuous function on the square can be calculated with functions of one number and addition, and five is the first number of sheets with a sure majority
 - What this costs: digits, smoothness, and places far apart with the same reading
 :::
@@ -612,5 +614,5 @@ If a reading may jump, one number tells everything about a place in the field, a
 
 Readings are enough if any two different places differ in one of them. On a compact space this has a strong consequence: all other continuous readings can then be calculated from these, and small errors remain small if the first readings are exact enough. Without compactness this can fail.
 
-To calculate from several numbers one needs no functions of several numbers except for addition. This is a theorem on continuous functions, and for smooth ones it is false. So the answer to "how many" always depends on what one allows: jumps or none, smooth or only continuous, exact readings or readings with two decimals.
+To calculate from several numbers, addition is enough besides functions of one number. This is a theorem on continuous functions, and for smooth ones it is false. So the answer to "how many" always depends on what one allows: jumps or none, smooth or only continuous, exact readings or readings with two decimals.
 :::

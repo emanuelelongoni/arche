@@ -8,7 +8,7 @@ import { Sphere, Mark, beside, outline, path } from "./sphere";
 const WORLDS: { name: string; g: Group; letters: string; goals: string[]; first: string }[] = [
   { name: "Six rooms", g: UPRIGHT, letters: "12", goals: ["121", "21", ""], first: "1212" },
   { name: "The 24 rooms of the tetrahedron", g: TETRA, letters: "123", goals: ["213", "12132", "231", "1213", "121321"], first: "1232132" },
-  { name: "The 48 rooms of the cube", g: CUBE, letters: "123", goals: ["2321", "32132", "123121", "232123", "121321323"], first: "1323123" },
+  { name: "The 48 rooms of the cube", g: CUBE, letters: "123", goals: ["2321", "32132", "123121", "232123", "121321323"], first: "3231321" },
 ];
 const MOST = 24;
 /** The great circle of a mirror. */

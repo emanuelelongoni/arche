@@ -32,8 +32,8 @@ The first mirror gives $-t$. The second gives $2a - t$, because the mirror lies 
 :::
 
 So the two reflections together are a turn by $2a$, *twice the angle between the mirrors*. For $a = 72^\circ$ this is $144^\circ$, and after five such turns the candle is back:
-$$20^\circ,\ 164^\circ,\ 308^\circ,\ 92^\circ,\ 236^\circ,\ 20^\circ .$$
-One reflection of these five gives five more. If the candle stands at $20^\circ$, there are ten.
+$$17^\circ,\ 161^\circ,\ 305^\circ,\ 89^\circ,\ 233^\circ,\ 17^\circ .$$
+One reflection of these five gives five more. If the candle stands at $17^\circ$, there are ten.
 
 :::recall guess
 With $72^\circ$ there are ten candles, or only five if the candle stands at $36^\circ$, exactly in the middle. The number five was not foolish, but it belongs to this one place.

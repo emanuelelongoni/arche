@@ -11,7 +11,7 @@ const spot = (t: number, r: number) => [150 + r * Math.cos((t * Math.PI) / 180),
 /** A candle between two mirrors, and its images, round by round. */
 export default function Candles() {
   const [a, open] = useState(60);
-  const [t, move] = useState(20);
+  const [t, move] = useState(17);
   const [k, more] = useState(0);
   const [all, show] = useState(false);
   const set = (x: number) => (open(x), move(Math.min(t, x - 1)), more(0), show(false));

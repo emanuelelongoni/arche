@@ -28,11 +28,13 @@ The equations are $5x_2=3x_3$, $5x_1=2x_3$ and $3x_1=2x_2$. A solution is $(2,3,
 With the stakes $r$ for rock against scissors, $s$ for scissors against paper and $p$ for paper against rock the solution is $(s,p,r)$. *Each move has the weight of the stake that is played for without it.*
 :::
 
-This is what you guessed at the beginning:
+Compare this with your guess.
 
 :::recall guess
+There is always such a mixture if the stakes are positive, and it is not the obvious one. Many people play the move with the largest stake more often. But the weight of a move is a stake in which it does *not* take part.
+:::
 
-With positive stakes this is a mixture, and it always exists. So three equations with three unknowns have a solution that is not $0$, for *all* stakes. The determinant of the table is always $0$. Why?
+So three equations with three unknowns have a solution that is not $0$, for *all* positive stakes. This means that the determinant of the table is always $0$. Why?
 
 ## Turn the table over
 
@@ -67,7 +69,7 @@ Is there a table for four moves for which no mixture gives $0$ against every rep
 +++
 Yes. Let each move beat all moves with a larger number, with the stake $1$. Then
 $$A=\begin{pmatrix}0&1&1&1\\-1&0&1&1\\-1&-1&0&1\\-1&-1&-1&0\end{pmatrix}$$
-has the determinant $1$. So $Ax=0$ only for $x=0$. In this game nobody mixes, of course: the first move is the best one.
+has the determinant $1$. So $Ax=0$ only for $x=0$. In this game nobody mixes. The first move is the best one.
 :::
 
 ::drills tables
@@ -75,9 +77,10 @@ has the determinant $1$. So $Ax=0$ only for $x=0$. In this game nobody mixes, of
 ## Nobody sees themselves
 
 Let us look for the reason behind the odd and the even. An alternating matrix belongs to a form $b(v,w)=v^{\mathsf T}Aw$ on $V=K^n$, [as every matrix does](/atom/lin.nearest.gram). For this form
-$$b(v,v)=0\quad\text{for every }v .$$
+$$b(v,v)=0\quad\text{for every }v ,$$
+because the terms $a_{ij}v_iv_j$ and $a_{ji}v_jv_i$ cancel, and $a_{ii}=0$. A form with this property is called *alternating* too.
 
-*No vector sees itself.* From this one gets $b(w,v)=-b(v,w)$. And we also call such a form alternating.
+We say that $v$ *sees* $w$ if $b(v,w)\ne0$. If $b(v,w)=0$, we call them *perpendicular*, as for an inner product. So here *no vector sees itself.* From $b(v+w,v+w)=0$ one gets $b(w,v)=-b(v,w)$.
 
 For symmetric forms one [splits off one vector at a time](/read/dev.lin.forms.diagonal.table-of-squares). One takes a $v$ with $b(v,v)\ne0$, and then the vectors perpendicular to $v$ are a complement of its line.
 
@@ -105,7 +108,9 @@ with $b(e_i,f_i)=1$ and $b(f_i,e_i)=-1$, and $b=0$ for all other pairs of basis 
 So every alternating matrix has an even rank.
 :::
 
-[Everybody has at most one partner][^pairs]. The $g_j$ are perpendicular to everything. If there are none, $b$ is called *nondegenerate*, or *symplectic*. Then the dimension is even. [This is the case that one needs most often](/atom/lin.forms.alternating). *A game with an odd number of moves has a mixture against which nothing helps, because one vector remains without a partner.*
+Why do $r$ and $s$ depend only on $b$? The vectors that are perpendicular to everything are exactly the combinations of the $g_j$. So $s$ is the dimension of this space, and $2r$ is the rest.
+
+[Everybody has at most one partner][^pairs]. The $g_j$ are perpendicular to everything. If there are none, $b$ is called *nondegenerate*, or *symplectic*. Then the dimension is even. [This is the case that one needs most often](/atom/lin.forms.alternating). *For an odd number of moves $Ax=0$ always has a solution $x\ne0$, because at least one vector remains without a partner.* For more than three moves it need not be a mixture, since some of its entries may be negative.
 
 Compare this with symmetric forms. There one has to ask which numbers stand on the diagonal, and the answer [depends on the field](/read/dev.lin.forms.finite.circle-on-a-clock). Here nothing remains to be asked. For each field and each rank there is only one alternating form, up to a change of the basis.
 
@@ -118,7 +123,7 @@ Compare this with symmetric forms. There one has to ask which numbers stand on t
 
 Over the field with two elements an alternating matrix is something that one can draw. Take $n$ points, and join $i$ and $j$ if $a_{ij}=1$. The sign plays no role, since $-1=1$. So every graph is an alternating matrix, and every graph has an even rank.
 
-To split off a pair means: choose a line $ef$ and remove $e$ and $f$. For all other points $x,y$ the new value is
+To split off a pair means: choose a line $ef$ and remove $e$ and $f$. The other points have to be made perpendicular to $e$ and $f$. As we saw, $x$ becomes $x-b(x,f)\,e+b(x,e)\,f$. So for two other points $x,y$ the new value is
 $$\begin{aligned}b(x,y)&+b(x,e)\,b(y,f)\\ &+b(x,f)\,b(y,e) .\end{aligned}$$
 So the connection between $x$ and $y$ is switched in some cases.
 
@@ -137,7 +142,7 @@ It is switched if the two summands are different. This is so exactly if $x$ and 
 In a space with a nondegenerate alternating form some subspaces are blind: $b(u,u')=0$ for all $u,u'\in U$. Every line is blind. The span of $e_1,\dots,e_r$ is blind too, and it has half the dimension.
 
 :::pause
-Can a blind subspace be larger than half? The space $U^\perp$ of the vectors perpendicular to $U$ has the dimension $\dim V-\dim U$, because $b$ is nondegenerate.
+Can a blind subspace be larger than half? Use the space $U^\perp$ of the vectors perpendicular to $U$. It has the dimension $\dim V-\dim U$: for a basis $u_1,\dots,u_k$ of $U$ it is given by the $k$ linear equations $b(u_i,x)=0$, and they are independent because $b$ is nondegenerate.
 +++
 Blind means $U\subseteq U^\perp$. So $\dim U\le\dim V-\dim U$, and $\dim U$ is at most half of $\dim V$.
 :::
@@ -152,7 +157,7 @@ Prove the second part. Where do you use that $b$ is alternating and not symmetri
 Let $U$ be blind with $\dim U<n$. Then $\dim U^\perp>n>\dim U$, so there is an $x\in U^\perp$ outside of $U$. It is perpendicular to $U$, and $b(x,x)=0$ because $b$ is alternating. So $b$ is $0$ on $U+Kx$ too. Go on until the dimension is $n$. For a symmetric form $b(x,x)$ need not be $0$. For the usual inner product on $\mathbb R^{2n}$ only $0$ is blind.
 :::
 
-This occurs where one does not expect it. Let $E$ be a finite group whose centre $Z$ has a prime number $p$ of elements, and let $E/Z$ be commutative. The commutators of the elements of $E$ [form an alternating map on $E/Z$](/read/dev.mod.glue.among-groups.commutative-sum) with values in $Z$, and nobody except the neutral element is perpendicular to everything. So *the number of elements of $E/Z$ is a square*, and a commutative subgroup that contains $Z$ is a blind subspace. The symmetries of a square and the quaternions have $E/Z$ with four elements, and their commutative subgroups have at most four elements, not more.
+If you know a little about groups: this occurs there too. Let $E$ be a finite group whose centre $Z$ has a prime number $p$ of elements, and let $E/Z$ be commutative. Then [each commutator lies in $Z$](/read/dev.mod.glue.among-groups.commutative-sum), and $xyx^{-1}y^{-1}$ depends only on the classes of $x$ and $y$. This is an alternating form on $E/Z$, which is a vector space over the field with $p$ elements, and only the neutral class sees nobody. So *the number of elements of $E/Z$ is a square*. For the eight symmetries of a square it is $4$.
 
 ::drills blind
 

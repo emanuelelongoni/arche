@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-A matrix with three rows and three columns has nine minors with two rows: one for each choice of two rows and two columns. Write them into a new matrix of the same size, in the order $12$, $13$, $23$. For example
+A matrix with three rows and three columns has nine *minors* with two rows. These are the determinants with two rows that one can cut out of it, one for each choice of two rows and two columns. Write them into a new matrix of the same size, in the order $12$, $13$, $23$. For example
 $$\begin{aligned}A&=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}\\ \text{gives}\quad&\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix} .\end{aligned}$$
 In the corner above on the right stands the determinant of the rows $1,2$ and the columns $2,3$, which is $1\cdot1-0\cdot1$.
 
@@ -21,7 +21,7 @@ The minors of $A^2$ are the entries of the matrix above. For example the rows $1
 :::
 
 :::write guess line
-So the minors of a product come from the minors of the factors by the same multiplication of matrices. Is this always so, and why? Guess where the new matrix lives.
+So the minors of a product come from the minors of the factors by the same multiplication of matrices. Is this always so, and why? If the new matrix belongs to a linear map, what could this map act on? Guess.
 :::
 
 ::live lin-wedge/minors
@@ -94,7 +94,7 @@ $e_1\wedge(e_2+e_3)=e_1\wedge e_2+e_1\wedge e_3$ goes to $6\,e_1\wedge e_2+3\,e_
 The coordinate planes are kept by this $A$. In general, a plane with the product $\omega=v\wedge w$ is kept exactly if $\Lambda^2A\,\omega$ is a multiple of $\omega$, at least if $A$ is invertible, for [a product determines its plane](/read/dev.lin.wedge.two.three-shadows). *A kept plane is an eigenvector among the products.*
 
 :::pause no
-"If $\omega\ne0$ in $\Lambda^2K^4$ is an eigenvector of $\Lambda^2A$, then it belongs to a plane that $A$ keeps." Is this right?
+"Let $K$ be a field. If $\omega\ne0$ in $\Lambda^2K^4$ is an eigenvector of $\Lambda^2A$, then it belongs to a plane that $A$ keeps." Is this right?
 +++
 No. It must be a product. Let $A$ be the identity. Then *every* $\omega$ is an eigenvector. And in four dimensions [there are $\omega$ that are no product](/atom/lin.wedge.false-sum) of two vectors. The next page is about them.
 :::
@@ -103,10 +103,10 @@ No. It must be a product. Let $A$ be the identity. Then *every* $\omega$ is an e
 
 ## Stay or move
 
-Now look at the numbers that a matrix has without a basis. The trace is one, the determinant is another one. Between them lie the traces of the $\Lambda^kA$.
+Now look at the numbers that do not change if one changes the basis. The trace is one, the determinant is another one. Between them lie the traces of the $\Lambda^kA$.
 
 :::pause
-Calculate $\det(1+tA)$ for a matrix with two rows. Where do you see the trace and the determinant? What do you expect for three rows?
+Calculate $\det(1+tA)$ for a matrix with two rows. The first $1$ is the identity matrix. Where do you see the trace and the determinant? What do you expect for three rows?
 +++
 $(1+ta)(1+td)-t^2bc=1+t\,(a+d)+t^2\,(ad-bc)$.
 
@@ -136,9 +136,9 @@ and $\operatorname{tr}(\Lambda^kA)$ is the sum of the minors $\det A_{S,S}$ over
 If the characteristic polynomial of $A$ has the roots $\lambda_1,\dots,\lambda_n$, with multiplicities, then that of $\Lambda^kA$ has the roots $\prod_{i\in S}\lambda_i$, one for each $S$.
 :::
 
-These are, up to signs, [the coefficients of the characteristic polynomial](/atom/lin.invariant.roots): one has $\det(x-A)=\sum_k(-1)^k\operatorname{tr}(\Lambda^kA)\,x^{n-k}$. So all coefficients have a meaning now. *The coefficient with the number $k$ says what $A$ does to volumes of dimension $k$, added up over the coordinate planes of this dimension.*
+These are, up to signs, [the coefficients of the characteristic polynomial](/atom/lin.invariant.roots): one has $\det(x-A)=\sum_k(-1)^k\operatorname{tr}(\Lambda^kA)\,x^{n-k}$. So all coefficients have a meaning now. *The coefficient with the number $k$ adds up, over the coordinate planes of dimension $k$, the part of each unit volume that comes back into its own plane.* What goes over into other planes does not count.
 
-For the second part one takes a basis in which $A$ is triangular. If $Ae_j=\lambda_je_j$ plus earlier basis vectors, then $e_i\wedge e_j$ with $i<j$ goes to $\lambda_i\lambda_j\,e_i\wedge e_j$ plus products of earlier ones. So $\Lambda^2A$ is triangular too, if the pairs are ordered by $i+j$.
+Why are the roots of $\Lambda^kA$ the products? Enlarge the field, if necessary, such that it contains all $\lambda_i$. Then there is a basis in which $A$ is triangular. Look at $k=2$. If $Ae_j=\lambda_je_j$ plus earlier basis vectors, then $e_i\wedge e_j$ with $i<j$ goes to $\lambda_i\lambda_j\,e_i\wedge e_j$ plus products of earlier ones. So $\Lambda^2A$ is triangular too, if the pairs are ordered by $i+j$, and the products stand on the diagonal. For larger $k$ it is the same.
 
 :::pause
 A rotation of space through the angle $\alpha$ has the eigenvalues $1$, $e^{i\alpha}$ and $e^{-i\alpha}$. What are the eigenvalues on the products of two vectors? What does this have to do with the cross product?
@@ -157,7 +157,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - That the minors of $AB$ come from those of $A$ and $B$ only says that two maps are applied one after the other.
 - On products of $k$ vectors the rank is $\binom rk$, and the eigenvalues are the products of $k$ eigenvalues.
 - In $\det(1+tA)$ every vector of the basis stays or moves. This gives the sums of the minors on the diagonal.
-- In space each plane has its own factor for areas. Only on the products of all $n$ vectors is there one factor for everything.
+- In space the factor for areas can be different in each plane. Only on the products of all $n$ vectors is there one factor for everything.
 :::
 
 ## Problems
@@ -165,9 +165,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.lin.wedge.compound
 
 :::write inverse proof | What the inverse does
-Let $A$ be an invertible matrix with $n$ rows. Let $\sigma_k(A)$ be the sum of all minors $\det A_{S,S}$ with $k$ rows.
+Let $A$ be an invertible matrix with $n$ rows. Let $\sigma_k(A)$ be the sum of all minors $\det A_{S,S}$ with $k$ rows, for $1\le k\le n$, and $\sigma_0(A)=1$.
 
-1. Show that $\sigma_{n-k}(A)=\det A\cdot\sigma_k(A^{-1})$.
+1. Show that $\sigma_{n-k}(A)=\det A\cdot\sigma_k(A^{-1})$ for $0\le k\le n$.
 2. Let $n=3$ and $\det A=1$, and let $A$ have the same trace as $A^{-1}$. Show that $1$ is an eigenvalue of $A$.
 3. Conclude that every rotation of space, that is, every real matrix with $A^{\mathsf T}A=1$ and $\det A=1$ with three rows, has an axis.
 +++ hint

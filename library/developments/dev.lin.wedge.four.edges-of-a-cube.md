@@ -18,7 +18,7 @@ Take a cube with the corners $(x,y,z)$, where each coordinate is $0$ or $1$. [Th
 Make them endless in both directions.
 
 [^edges]: ![edges]
-  Three edges of a cube of which no two meet, and one line that meets all three.
+  Three edges of a cube, and one line that meets all three. The edges do not meet each other. Where two of them cross in the picture, one runs behind the other.
 
 :::write guess line
 How many lines meet all three? Now choose a fourth line, for example the diagonal $x=y=z$. How many lines meet all four? Guess.
@@ -31,14 +31,14 @@ Start at a point $(a,0,1)$ of $L_1$. A line through this point and through $(1,b
 :::pause
 Why is there exactly one such line, for almost every $a$? Do not calculate. Think of the plane through the point and $L_2$.
 +++
-All lines through the point $P$ that meet $L_2$ lie in the plane through $P$ and $L_2$. The line $L_3$ meets this plane in exactly one point $Q$, if it is not parallel to it. So the only line is $PQ$. If one [admits points at infinity](/treatise/planes), there is no exception at all, because $L_3$ cannot lie in this plane: then it would meet $L_2$.
+All lines through the point $P$ that meet $L_2$ lie in the plane through $P$ and $L_2$. The line $L_3$ meets this plane in exactly one point $Q$, if it is not parallel to it. So the only line is $PQ$. If one [adds the points at infinity](/read/dev.lin.wedge.sums.two-ropes), so that parallel lines and planes meet too, there is no exception at all, because $L_3$ cannot lie in this plane: then it would meet $L_2$.
 :::
 
 So the lines that meet all three are as many as the points of $L_1$. Move the point, and look at the whole family.
 
 ::live lin-wedge/cube
 
-The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line meets this surface in two points in general, or in none, or it touches it. This already looks like the answer. But we want to understand it from the inside.
+The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line meets this surface in two points in general. It can also meet it in one point or in none, or lie on it. This already looks like the answer. But we want to understand it from the inside.
 
 [^surface]: ![surface]
   The lines that meet the three edges. They fill a surface of degree two, and the three edges lie on it too.
@@ -47,7 +47,7 @@ The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line meets th
 
 ## Two axes
 
-In homogeneous coordinates space becomes $K^4$, and [lines become planes](/read/dev.lin.wedge.sums.two-ropes), that is, subspaces of dimension $2$. Two lines without a common point are two planes $L_1$ and $L_2$ with $L_1\cap L_2=0$. So
+Write each point $(x,y,z)$ as the vector $(1,x,y,z)$ in $K^4$, or as a multiple of it. Then [a line in space becomes a plane](/read/dev.lin.wedge.sums.two-ropes), a subspace of dimension $2$. For example $L_1$, with the points $(x,0,1)$, becomes the span of $(1,0,0,1)$ and $(0,1,0,0)$. We use the same letter for the line and for the subspace. Two lines without a common point are two planes $L_1$ and $L_2$ with $L_1\cap L_2=0$. So
 $$K^4=L_1\oplus L_2 .$$
 *Two skew lines are a system of coordinates.* Each vector of $K^4$ is a pair $(x,y)$ with $x\in L_1$ and $y\in L_2$.
 
@@ -103,7 +103,7 @@ So there are $0$, $1$ or $2$ of them, or $M$ is a multiple of the identity, and 
 No. Take for $M$ [a quarter turn of the plane](/atom/lin.wedge.false-two). It has no real eigenvector.
 :::
 
-Now the diagonal of the cube. One can find $M$ from the coordinates, and the first problem below does something similar. But the surface is quicker. For our three edges its equation is
+Now the diagonal of the cube. One can find $M$ from the coordinates. But the surface is quicker. A line of the family contains $(a,0,1)$ and $(0,1,\frac1{1-a})$. So its points are $x=(1-s)a$, $y=s$ and $z=1-s+\frac s{1-a}$. If one eliminates $s$ and $a$, one gets
 $$xy+yz+zx-x-y-z+1=0 .$$
 
 :::pause
@@ -126,22 +126,24 @@ Over the complex numbers there are two such lines. The number of solutions of an
 
 There is another way to the number two. It needs no good coordinates, and it uses that [lines are points](/read/dev.lin.wedge.sums.two-ropes). Each line has six numbers $p_{ij}$ with
 $$p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0 .$$
-To meet a given line is *one linear equation* for the $p_{ij}$.
+This relation says that the six numbers belong to a line at all. Conversely, six numbers that satisfy it and are not all $0$ belong to exactly one line. And two lines meet exactly if the product $p\wedge q$ is $0$. For a given line $q$ this is *one linear equation* for the $p_{ij}$.
 
 :::write four-conditions proof | Six minus four
-Let $L_1,\dots,L_4$ be any four lines over the complex numbers, so that their four linear equations are independent. Show that there are one or two lines that meet all of them, or infinitely many.
+Let $L_1,\dots,L_4$ be four lines over the complex numbers such that their four linear equations are independent. Show that there are one or two lines that meet all of them, or infinitely many.
 +++
 The four equations leave a subspace $U$ of dimension $6-4=2$ in $K^6$. Let $p,q$ be a basis of $U$. For $sp+tq$ the relation of degree two becomes $\alpha s^2+\beta st+\gamma t^2=0$. Over the complex numbers it has one or two solutions up to a common factor of $s$ and $t$, if $\alpha,\beta,\gamma$ are not all $0$. If they are all $0$, all elements of $U$ belong to lines, and there are infinitely many.
 :::
 
-If one writes $\langle p,q\rangle$ for the product of two lines, that is, for the determinant of the four vectors in $K^4$, one can say from the sixteen numbers $G_{ij}=\langle p_i,p_j\rangle$ what happens.
+One can say from the four lines what happens. Let $\ell_1,\dots,\ell_4\in\Lambda^2K^4$ be their products. For two products $p=a\wedge b$ and $q=c\wedge d$ let $\langle p,q\rangle$ be the determinant with the rows $a,b,c,d$. It is $0$ exactly if the two lines meet. Write the sixteen numbers $G_{ij}=\langle\ell_i,\ell_j\rangle$ into a symmetric matrix $G$.
 
 :::atom geo.classical-varieties.four-lines | Four general lines
-Let $K$ be the complex numbers, or any algebraically closed field of characteristic $0$. If $\det G\ne0$, then exactly two lines meet $L_1,\dots,L_4$. If $\det G=0$, then exactly one line or infinitely many lines meet them.
+Let $K$ be the field of complex numbers. If $\det G\ne0$, then exactly two lines meet $L_1,\dots,L_4$. If $\det G=0$, then exactly one line or infinitely many lines meet them.
 :::
 
+The reason, in short: if $\det G\ne0$, the four products $\ell_i$ span a subspace on which $\langle\cdot,\cdot\rangle$ is nondegenerate. Then it is also nondegenerate on the space $U$ of everything perpendicular to them. So $\alpha s^2+\beta st+\gamma t^2$ has two different zeros. The link has the whole proof.
+
 :::pause
-Let the four lines be $(v,0)$, $(0,v)$, $(v,v)$ and $(v,Mv)$, with the obvious bases. Then $G_{12}=G_{13}=G_{23}=G_{24}=1$, $G_{14}=\det M$ and $G_{34}=\det(M-1)$. The determinant of $G$ is $(a-b-c)^2-4bc$ with $a=G_{12}G_{34}$, $b=G_{13}G_{24}$, $c=G_{14}G_{23}$. What do you get?
+Let the four lines be $(v,0)$, $(0,v)$, $(v,v)$ and $(v,Mv)$, with the obvious bases. Then $G_{12}=G_{13}=G_{23}=G_{24}=1$, $G_{14}=\det M$ and $G_{34}=\det(M-1)$. If one multiplies it out, the determinant of $G$ is $(a-b-c)^2-4bc$ with $a=G_{12}G_{34}$, $b=G_{13}G_{24}$, $c=G_{14}G_{23}$. What do you get?
 +++
 $\det(M-1)=\det M-\operatorname{tr}M+1$. So $a-b-c=-\operatorname{tr}M$, and
 $$\det G=(\operatorname{tr}M)^2-4\det M .$$
@@ -183,5 +185,5 @@ Lines that meet neither $L_1$ nor $L_2$ are invertible matrices. For the last pa
 
 3. The multiples of the identity, so $q-1$. $L_3$ is one of them. Together with $L_1$ and $L_2$ these are $q+1$ lines. So the surface carries two families of $q+1$ lines, and each line of one family meets each line of the other one.
 
-4. These are the invertible matrices without an eigenvector in $K^2$. For $q=2$ the group has $6$ elements: the identity, three of order two, and two of order three. An element of order two has the only eigenvalue $1$, and it keeps exactly one line. An element of order three permutes the three lines, so it keeps none. So there are $2$ lines that meet none of the three.
+4. These are the invertible matrices without an eigenvector in $K^2$. For $q=2$ there are $6$ invertible matrices, and $K^2$ has three lines through $0$, one for each vector that is not $0$. A matrix permutes these three vectors, and each of the $6$ permutations belongs to exactly one matrix. No line is kept exactly if the three vectors are moved in a circle. There are two such permutations. So there are $2$ lines that meet none of the three.
 :::

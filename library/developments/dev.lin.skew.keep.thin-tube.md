@@ -31,7 +31,7 @@ Multiply $q_1$ and $p_1$ by $\varepsilon$, and $q_2$ and $p_2$ by $\frac1\vareps
 
 So the volume alone allows it. But motions in mechanics keep more than the volume. For every pair of vectors $x=(q,p)$ and $y=(q',p')$ they keep
 $$\begin{aligned}\omega(x,y)={}&(q_1p_1'-p_1q_1')\\ &+(q_2p_2'-p_2q_2')+\cdots .\end{aligned}$$
-We do not derive this here, and take it as the rule of the game. Each bracket is [the area of a shadow](/read/dev.lin.wedge.two.three-shadows): the parallelogram of $x$ and $y$ is projected to the plane of a place and *its own* momentum. The form $\omega$ adds these areas. It is alternating, and $q_k$ and $p_k$ [are partners](/read/dev.lin.skew.even.stakes).
+We do not derive this here, and take it as the rule of the game. Each bracket is [the area of a shadow](/read/dev.lin.wedge.two.three-shadows): the parallelogram of $x$ and $y$ is projected to the plane of a place and *its own* momentum. The form $\omega$ adds these areas with their signs. It is alternating, and $q_k$ and $p_k$ [are partners](/read/dev.lin.skew.even.stakes).
 
 A real matrix $A$ with $2n$ rows is called *symplectic* if $\omega(Ax,Ay)=\omega(x,y)$ for all $x,y$. With $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ in blocks of $n$ rows this says $A^{\mathsf T}JA=J$.
 
@@ -58,11 +58,11 @@ $(\det A)^2=1$, so $\det A=1$ or $\det A=-1$. The sign remains open.
 :::
 
 :::write volume proof | The sign
-Write $\omega$ as an element of the second exterior power of the space of linear functions, $\omega=q_1\wedge p_1+q_2\wedge p_2+\cdots$. Show that $\det A=1$.
+The coordinates $q_k$ and $p_k$ are linear functions, so they are vectors in the space of all linear functions. For two of them let $f\wedge g$ stand for the form $f(x)g(y)-g(x)f(y)$. Then $\omega=q_1\wedge p_1+q_2\wedge p_2+\cdots$, an element of the second exterior power of this space. Show that $\det A=1$.
 +++ hint
 [Take the highest power.](/read/dev.lin.skew.square.six-numbers)
 +++
-The product of $n$ factors $\omega$ is $n!\;q_1\wedge p_1\wedge\dots\wedge q_n\wedge p_n$. This is a multiple of the volume, and it is not $0$. If $A$ keeps $\omega$, it keeps each power of it. On products of $2n$ factors $A$ acts as the multiplication by $\det A$. So $\det A=1$.
+The product of $n$ factors $\omega$ is $n!\;q_1\wedge p_1\wedge\dots\wedge q_n\wedge p_n$. This is a multiple of the volume, and it is not $0$. If $A$ keeps $\omega$, it keeps each power of it. Here $A$ acts on a linear function $f$ by $f(x)\mapsto f(Ax)$. This is the transposed matrix, and on products of $2n$ factors it is the multiplication by $\det A$. So $\det A=1$.
 
 One can also use Pfaffians: $J=A^{\mathsf T}JA$ gives $\operatorname{Pf}J=\det A\cdot\operatorname{Pf}J$, and $\operatorname{Pf}J\ne0$.
 :::
@@ -142,7 +142,7 @@ Let $A$ be a real symplectic matrix. As a root of the characteristic polynomial,
 So if the powers $A,A^2,A^3,\dots$ stay bounded, all eigenvalues have the absolute value $1$.
 :::
 
-The last sentence has a meaning for planets and for beams of particles. A motion that is repeated again and again, for example one turn in a ring, is stable only if nothing grows. *And nothing can shrink without something else growing.* So a stable ring of this kind never makes the beam thinner by itself.
+The last sentence has a meaning for planets and for beams of particles. A motion that is repeated again and again, for example one turn in a ring, is stable only if nothing grows. *And nothing can shrink on and on without something else growing.* In a stable ring the beam may become thinner for some turns, but it becomes wide again.
 
 :::write quadruple proof | Four at a time
 Let $A$ be a real symplectic matrix with four rows, and let $\lambda$ be an eigenvalue that is neither real nor of the absolute value $1$. Find all eigenvalues. Show that the characteristic polynomial of any symplectic matrix with four rows has the form $x^4-sx^3+tx^2-sx+1$.
@@ -156,7 +156,7 @@ In general the roots $\lambda_1,\dots,\lambda_4$ with multiplicities are the sam
 
 ## How far it reaches
 
-We have only spoken about linear maps. In 1985 Mikhail Gromov proved that the theorem on the tube [holds for all maps](/atom/geo.mechanics.squeezing) that keep $\omega$ near every point, however much they bend. This is much harder. It was one of the beginnings of a new field, symplectic topology.
+We have only spoken about linear maps. In 1985 Mikhail Gromov proved that the theorem on the tube [holds for all smooth maps](/atom/geo.mechanics.squeezing) of the ball that keep $\omega$ near every point and send different points to different points, however much they bend. This is much harder. It was one of the beginnings of a new field, symplectic topology.
 
 In quantum mechanics there is a famous sentence that sounds the same: place and momentum in one direction cannot both be known exactly. This is another theorem with another proof, about waves and not about points. But the partners are the same, and it says nothing against two *places*.
 
@@ -165,10 +165,10 @@ In quantum mechanics there is a famous sentence that sounds the same: place and 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A symplectic matrix keeps the sum of the areas of the shadows on the planes of a place and its own momentum.
+- A symplectic matrix keeps the sum of the areas, with signs, of the shadows on the planes of a place and its own momentum.
 - The highest power of this form is the volume. So symplectic matrices have the determinant $1$, and the converse is false for $n\ge2$.
 - A ball keeps in the plane of a pair at least the area of its shadow. So it does not fit into a thinner tube around the others, if the two thin directions are partners.
-- With $\lambda$ also $\frac1\lambda$ is an eigenvalue. If something shrinks, something else grows.
+- With $\lambda$ also $\frac1\lambda$ is an eigenvalue. If one direction shrinks again and again, another one grows.
 :::
 
 ## Problems
@@ -180,7 +180,7 @@ A ray of light near the axis of a telescope is described by its distance $q$ fro
 
 1. Show that every arrangement of free ways and thin lenses is a matrix with the determinant $1$.
 2. A telescope turns parallel rays into parallel rays. What does this say about the matrix? Show that if the slopes of all these rays become larger by the factor $m$, then the beam becomes thinner by the factor $m$.
-3. Can one build an instrument from such parts that makes a beam thinner without making the slopes larger?
+3. A beam consists of all rays with $|q|\le a$ and $|p|\le b$. Can one build an instrument from such parts after which all its rays satisfy $|q|\le a'$ and $|p|\le b$, with some $a'<a$?
 +++ hint
 In the second part $p'$ may not depend on $q$.
 +++
@@ -188,5 +188,7 @@ In the second part $p'$ may not depend on $q$.
 
 2. Let $p'=cq+gp$ and $q'=aq+bp$. Rays that come in with the same slope $p$ and different $q$ must leave with the same slope. So $c=0$, and then $ag=1$. The slopes are multiplied by $g=m$, and the distance between two parallel rays by $a=\frac1m$.
 
-3. No. The clouds of states $(q,p)$ keep their area. For a telescope we have just seen it. *Whoever makes a picture larger has to accept a thinner beam.* This is why the light that leaves binoculars is thinner than the light that enters.
+3. No. The beam fills a rectangle with the area $4ab$ in the plane of $q$ and $p$. A matrix with the determinant $1$ keeps this area, and it would have to fit into a rectangle with the area $4a'b$. A beam of rays that run towards each other does get thinner on its way. But these rays fill only a slanted part of such a rectangle.
+
+*A telescope that makes angles larger has to accept a thinner beam.* This is why the light that leaves binoculars is thinner than the light that enters.
 :::

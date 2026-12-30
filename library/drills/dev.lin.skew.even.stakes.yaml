@@ -101,18 +101,18 @@ piles:
       load: 2
       belief: The rank can be any number.
     form: numbers
-    question: What is the rank of the alternating form?
+    question: What is the rank of the alternating form? Values $b(e_i,e_j)$ with $i<j$ that are not mentioned are $0$.
     rows:
-    - $b(e_1,e_2)=b(e_3,e_4)=1$, others $0$, on $\mathbb R^4$
-    - $b(e_1,e_j)=1$ for $j=2,3,4$, others $0$, on $\mathbb R^4$
+    - $b(e_1,e_2)=b(e_3,e_4)=1$ on $\mathbb R^4$
+    - $b(e_1,e_j)=1$ for $j=2,3,4$ on $\mathbb R^4$
     - $b(e_1,e_2)=b(e_2,e_3)=1$, $b(e_1,e_3)=0$, on $\mathbb R^3$
     answer:
     - 4
     - 2
     - 2
-    explanation: In the first one $e_1$ and $e_2$ are partners, and $e_3$ and $e_4$ are partners. In the second one $e_1$
-      with $e_2+e_3+e_4$ is the only pair. In the third one take $e_1$ and $e_2$ as partners. Then $e_3+e_1$ is perpendicular
-      to both, and to everything.
+    explanation: In the first one $e_1$ and $e_2$ are partners, and $e_3$ and $e_4$ are partners. In the second one split
+      off $e_1$ and $e_2$. Then $e_3-e_2$ and $e_4-e_2$ are perpendicular to everything. In the third one split off $e_1$
+      and $e_2$. Then $e_3+e_1$ is perpendicular to everything.
     lean:
       scope: To be written.
       status: open
@@ -249,8 +249,9 @@ piles:
     - 3
     - 4
     - 3
-    explanation: For a nondegenerate form it is half the dimension. If the rank is $2r$ and $s$ vectors see nothing, it is
-      $r+s$, for these $s$ vectors can be added to every blind subspace.
+    explanation: 'For a nondegenerate form it is half the dimension. If the rank is $2r$ and $s$ vectors see nothing, it is
+      $r+s$: these $s$ vectors are perpendicular to everything, so they can be added to every blind subspace. And in the rest,
+      of dimension $2r$, half is the limit.'
     lean:
       scope: To be written.
       status: open

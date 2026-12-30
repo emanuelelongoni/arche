@@ -123,9 +123,14 @@ For which matrix do you know both sides?
 Let $D$ consist of $n$ blocks $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. Only the pairing $12\,|\,34\,|\dots$ gives a term that is not $0$, so $\operatorname{Pf}D=1$. And $\det D=1$. As $A$ is invertible, there is an invertible $B$ with $A=BDB^{\mathsf T}$. So $\operatorname{Pf}A=\det B$, and $\det A=(\det B)^2$.
 :::
 
-For a table of letters $a_{ij}$ this holds too, over the field of fractions of the polynomials in these letters, for their determinant is not $0$: it is $1$ if one puts in $D$. So the equation is one between polynomials, and one may put in any numbers, also such that $A$ is not invertible.
+And if $A$ is not invertible? Then take a table of letters $a_{ij}$ instead of numbers.
 
-*The root of the determinant is the volume of the highest power.* The determinant does not know the sign of the root, and the Pfaffian does. For $B$ take the exchange of two rows together with the exchange of the same columns. The determinant stays the same, and the Pfaffian changes its sign.
+1. Fractions of polynomials in these letters form a field, and the table has its entries in it.
+2. The table of letters is invertible. For its determinant is a polynomial that is not $0$: it takes the value $1$ if one puts in $D$.
+3. So $(\operatorname{Pf}A)^2=\det A$ holds for the letters. This is an equation between two polynomials.
+4. In such an equation one may put in any numbers, also those of a matrix that is not invertible.
+
+*The root of the determinant is the volume of the highest power, divided by $n!$.* The determinant does not know the sign of the root, and the Pfaffian does. For $B$ take the exchange of two rows together with the exchange of the same columns. The determinant stays the same, and the Pfaffian changes its sign.
 
 ::drills volume
 
@@ -167,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The determinant of an alternating matrix with $2n$ rows is the square of the Pfaffian. The Pfaffian is a sum over all ways to split the indices into pairs, and the sign is given by the crossings of the arcs.
 - The Pfaffian is the volume of the highest power of $\omega=\sum a_{ij}\,e_i\wedge e_j$, divided by $n!$.
 - Under a change of the basis the Pfaffian is multiplied by $\det B$, and the determinant by its square. So it is enough to compare them for one matrix. [Whoever keeps the form keeps the volume](/read/dev.lin.skew.keep.thin-tube).
-- For odd size the Pfaffians of the smaller matrices are a solution of $Ax=0$.
+- For odd size the Pfaffians of the smaller matrices, with alternating signs, are a solution of $Ax=0$.
 :::
 
 ## Problems

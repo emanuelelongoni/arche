@@ -47,7 +47,7 @@ neighbours:
     items:
       - atom: lin.skew.odd-kernel
         name: Odd size
-        says: 'There the determinant is $0$. The Pfaffians of the smaller tables solve $Ax=0$.'
+        says: 'There the determinant is $0$. The Pfaffians of the smaller tables, with alternating signs, solve $Ax=0$.'
       - atom: geo.mechanics.symplectic-determinant
         name: Matrices that keep the form
         says: They have the determinant $1$, and the Pfaffian is the shortest reason.
@@ -126,7 +126,7 @@ So the determinant is the special case in which the points are split into two si
 
 A table with $1$ for each line of a graph gives the number of perfect matchings only if no signs disturb. Can one repair the signs?
 
-Take [a ladder][^ladder] with $n$ rungs. Its perfect matchings are the ways to cover a strip of $2$ by $n$ squares with dominoes. Call the upper points $1,3,5,\ldots$ and the lower ones $2,4,6,\ldots$, from left to right. A domino on a rung joins $2k-1$ and $2k$. Dominoes that lie flat join $2k-1$ with $2k+1$, or $2k$ with $2k+2$.
+Take [a ladder][^ladder] with $n$ rungs. [We counted its matchings with a determinant before](/read/dev.lin.det.permanent.all-signs-plus), after painting the points black and white. Here no colours are needed. Its perfect matchings are the ways to cover a strip of $2$ by $n$ squares with dominoes. Call the upper points $1,3,5,\ldots$ and the lower ones $2,4,6,\ldots$, from left to right. A domino on a rung joins $2k-1$ and $2k$. Dominoes that lie flat join $2k-1$ with $2k+1$, or $2k$ with $2k+2$.
 
 [^ladder]: ![ladder]
   The ladder with three rungs has three perfect matchings.

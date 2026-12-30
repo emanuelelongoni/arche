@@ -63,12 +63,13 @@ folder("wedge.maps.nine-minors")
 with Fig("planes", 150) as f:
     A = lambda x, y, z: (3 * x, 2 * y, z)
     for k, sq in enumerate(([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [(0, 0, 0), (1, 0, 0), (1, 1, 1), (0, 1, 1)])):
-        P = iso(20, 68 + 126 * k, 60)
+        ox = 14 + 128 * k
+        P = lambda x, y, z, ox=ox: (ox + 21 * x + 14 * y, 96 + 3 * x - 11 * y - 24 * z)
         for b in ((3.4, 0, 0), (0, 3, 0), (0, 0, 2.4)):
             f.line(*P(0, 0, 0), *P(*b), "h")
         f.path(way([P(*A(*q)) for q in sq], True), "l", SHEET)
         f.path(way([P(*q) for q in sq], True), "l", ' style="fill:var(--ink-5);fill-opacity:.45;stroke-width:1.2"')
-        f.text(68 + 126 * k, 144, "times 6" if k == 0 else "times 4.7", size=15)
+        f.text(60 + 128 * k, 144, "times 6" if k == 0 else "times 4.7", size=15)
 
 # ---------------------------------------------------------------- 35 of 64
 folder("wedge.sums.two-ropes")
@@ -108,28 +109,40 @@ def long(P, p, q, m):
 
 EDGES = (((0, 0, 1), (1, 0, 1)), ((1, 0, 0), (1, 1, 0)), ((0, 1, 0), (0, 1, 1)))
 with Fig("edges", 236) as f:
-    P = view(74, 128, 100)
+    P = view(62, 118, 128)
     for c in CORNERS:
         for b in range(3):
             if not c[b]:
                 d = list(c); d[b] = 1
                 f.line(*P(*c), *P(*d), "h")
     for i, e in enumerate(EDGES):
-        f.path(way(long(P, *e, 1.4)), "l")
-    a = 2
+        f.path(way(long(P, *e, 1.7)), "l")
+    a = -1
     pts = three(a)
     f.path(way(long(P, pts[0], pts[1], 1.65)), "l", ' style="stroke:var(--redpen)"')
     for q in pts:
         f.dot(*P(*q), "b", 5)
+
+
+def clip(ps, w=254, h=238):
+    """The part of a segment inside the picture."""
+    (x, y), (u, v) = ps
+    lo, hi = 0, 1
+    for d, a, b in ((u - x, 2 - x, w - x), (v - y, 2 - y, h - y)):
+        if d:
+            lo, hi = max(lo, min(a / d, b / d)), min(hi, max(a / d, b / d))
+    return [(x + t * (u - x), y + t * (v - y)) for t in (lo, hi)]
+
+
 with Fig("surface", 240) as f:
     P = view(62, 128, 120)
     for k in range(22):
         u = math.tan(math.pi * (k + .5) / 22)
         a = .5 + .87 * u
         pts = three(a)
-        f.path(way(long(P, pts[0], pts[1], 2.3)), "h")
+        f.path(way(clip(long(P, pts[0], pts[1], 2.3))), "h")
     for e in EDGES:
-        f.path(way(long(P, *e, 2.3)), "l")
+        f.path(way(clip(long(P, *e, 2.3))), "l")
 
 # ---------------------------------------------------------------- pairs and the rest
 folder("skew.even.stakes")

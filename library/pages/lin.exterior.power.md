@@ -42,7 +42,7 @@ neighbours:
       - atom: lin.wedge.false-sum
         name: The set of all products
         says: 'It is in general not closed under addition. $\Lambda^kV$ consists of the *sums* of products.'
-      - atom: lin.exterior.false-skew-symmetric
+      - atom: lin.volume.false-exchange
         name: Maps that change the sign when two arguments are exchanged
         says: 'Alternating maps do that. Over a field with $1+1=0$ there are more maps of this kind, and those need not come from $\Lambda^kV$.'
   next:

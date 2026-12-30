@@ -55,7 +55,7 @@ export default function Graph() {
           <p>Pairs split off: {gone.length ? gone.map((g) => g.map((x) => x + 1).join(" and ")).join(", ") : "none yet"}.</p>
           <p className="big">{left ? "Some points still see each other." : `Rank ${2 * gone.length}`}</p>
           <p>{!left && "Try other pairs, or another graph. Does the number of pairs change?"}</p>
-          <p><button type="button" className="btn" onClick={() => again(FIRST)}>First graph</button> <button type="button" className="btn" onClick={() => again(A.map((r) => r.map(() => 0)))}>No lines</button></p>
+          <p><button type="button" className="btn" onClick={() => again(FIRST)}>Begin again</button> <button type="button" className="btn" onClick={() => again(A.map((r) => r.map(() => 0)))}>No lines</button></p>
         </div>
       </div>
     </>

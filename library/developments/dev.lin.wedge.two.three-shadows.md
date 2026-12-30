@@ -12,7 +12,7 @@ mathematics-changed: yes
 Hold a flat sheet of paper in a room. Light falls on it straight from above, and it has a shadow on the floor. Then light comes straight from the front, and there is a shadow on the back wall. Then it comes straight from the side. [The three shadows][^room] have the areas $2$, $3$ and $6$.
 
 [^room]: ![room]
-  A sheet in a corner of a room, and its shadows on the floor and on two walls.
+  A sheet in a corner of a room. Its shadows are $p_{12}=2$ on the floor, $p_{13}=3$ on the left wall and $p_{23}=6$ on the right wall.
 
 :::write guess line
 How large is the sheet? Nobody has told you its shape. And how many shadows would one need in a space with four directions? Guess.
@@ -53,7 +53,9 @@ The sheet has the area $\sqrt{4+9+36}=7$. In four dimensions there are six pairs
 
 ::live lin-wedge/shadows
 
-The left side has a second meaning. For $n$ numbers each it says that $(v\cdot w)^2$ is never larger than $|v|^2|w|^2$. This is the inequality of Cauchy and Schwarz. Here we see what is missing for equality: *the square of an area.*
+The equation
+$$\begin{aligned}&|v|^2|w|^2-(v\cdot w)^2\\&=\sum_{i<j}(v_iw_j-v_jw_i)^2\end{aligned}$$
+has a second meaning. A sum of squares is not negative. So $(v\cdot w)^2$ is never larger than $|v|^2|w|^2$. This is the inequality of Cauchy and Schwarz. Here we see what is missing for equality: *the square of an area.*
 
 ::drills shadows
 
@@ -100,6 +102,8 @@ Let $V$ be a vector space of dimension $n$ and let $k\ge0$. There are a space $\
 If $e_1,\dots,e_n$ is a basis of $V$, then the products $e_{s_1}\wedge\dots\wedge e_{s_k}$ with $s_1<\dots<s_k$ form a basis of $\Lambda^kV$. So $\dim\Lambda^kV=\binom nk$.
 :::
 
+Most elements of $\Lambda^kV$ are *sums* of products. Whether such a sum is again one product is [a question of its own](/read/dev.lin.wedge.sums.two-ropes). For $k=0$ the space is $K$ itself, with the empty product $1$.
+
 The coordinates of $v_1\wedge\dots\wedge v_k$ are the determinants that one gets if one writes the vectors as rows and chooses $k$ columns. This space is called the *$k$-th exterior power* of $V$.
 
 ::drills multiply
@@ -123,6 +127,8 @@ Let $v$ and $w$ be independent, and let $x$ be any vector. When is $x\wedge v\we
 +++
 If $x=av+bw$, the product is $0$, because in each term a vector occurs twice. If $x$ does not lie in the plane, then $x,v,w$ are independent and can be extended to a basis. Then $x\wedge v\wedge w$ is an element of a basis of $\Lambda^3V$, so it is not $0$.
 :::
+
+Does this use only $v\wedge w$, or $v$ and $w$ themselves? For a fixed $x$ the map $(v,w)\mapsto x\wedge v\wedge w$ is linear in each argument and $0$ for $v=w$. So it comes from a linear map on $\Lambda^2V$, and we may write $x\wedge\omega$ for each $\omega\in\Lambda^2V$.
 
 So the plane consists of the vectors $x$ whose product with $v\wedge w$ is $0$. *The product remembers the plane.* The same argument works for $k$ vectors.
 
@@ -148,7 +154,7 @@ Let $v_1,\dots,v_k$ be independent, and let $w_1,\dots,w_k$ be any vectors. The 
 :::pause
 Why do slides suffice? And how do slides lead from $v,w$ to $w,-v$?
 +++
-[Every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square), and a shear of the coefficients is a slide of the vectors.
+[Every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square). A shear is a matrix that adds a multiple of one row to another one. For the coefficients this is a slide of the vectors.
 
 $(v,w)\to(v+w,w)\to(v+w,-v)\to(w,-v)$.
 :::
@@ -178,7 +184,7 @@ No. $v\times w=(0,-1,1)$, and $A$ sends it to $(0,-1,2)$. But $Av\times Aw=(1,0,
 [^arrow]: ![arrow]
   Seen from the side, along $v$. The plane is a line in this picture. If the height is doubled, the plane becomes steeper, and so does the old arrow. But the new arrow would have to become flatter.
 
-The plane goes along with $A$, of course: $v\wedge w$ becomes $Av\wedge Aw$. The arrow stands perpendicular to the plane, and $A$ does not respect angles. If $A$ is a rotation, it does, and then the arrow goes along too.
+The plane goes along with an invertible $A$: $v\wedge w$ becomes $Av\wedge Aw$. The arrow stands perpendicular to the plane, and $A$ does not respect angles. If $A$ is a rotation, it does, and then the arrow goes along too.
 
 :::pause
 For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vector?
@@ -186,7 +192,7 @@ For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vect
 $\binom n2=\frac{n(n-1)}2=n$ holds only for $n=3$. In the plane one number is enough, and in four dimensions one needs six.
 :::
 
-In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product of two vectors exists in every dimension. The arrow is an accident of ours.*
+In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product of two vectors exists in every dimension. That it can be written as an arrow is an accident of dimension three.*
 
 ::drills arrow
 
@@ -199,7 +205,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The squares of the shadows add up to the square of the area. This holds in every dimension.
 - The product is $0$ exactly if the vectors are dependent. Otherwise it knows their plane, the area and the sense of turning, and nothing more.
 - Two pairs have the same product exactly if slides lead from one to the other.
-- Only in three dimensions can one write the product as a vector, and one must not send this vector through a linear map.
+- Only in three dimensions can one write the product as a vector, and this vector goes along with rotations, but not with every linear map.
 :::
 
 ## Problems

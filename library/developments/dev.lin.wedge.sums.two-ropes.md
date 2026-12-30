@@ -129,10 +129,10 @@ Never. $\alpha\wedge\beta$ is a product of four vectors, two from each plane. It
 
 ## Lines as points
 
-We have found a sentence on geometry on the way. Points of space are lines through $0$ in $K^4$, [if one adds the points at infinity](/treatise/planes). In the same way the lines in space are the planes in $K^4$.
+We have found a sentence on geometry on the way. Write a point $(x,y,z)$ as the vector $(1,x,y,z)$, or as any multiple of it. So each point of space is a line through $0$ in $K^4$. The lines whose vectors begin with $0$ are left over. They are the *points at infinity*, one for each direction, [as for the plane](/read/dev.geo.infinity.height.two-rails). A line in space together with its point at infinity is then a plane in $K^4$.
 
 - To each line in space belong six numbers, not all $0$, up to a common factor. They satisfy one equation of degree two.
-- Conversely all six numbers that satisfy it come from exactly one line.
+- Conversely six numbers that satisfy it and are not all $0$ come from exactly one line, perhaps one that lies at infinity.
 - Two lines with the products $\alpha$ and $\beta$ have a common point, perhaps at infinity, exactly if $\alpha\wedge\beta=0$. For a fixed $\alpha$ this is a *linear* equation for $\beta$.
 
 So a line in space is a point in a space of five dimensions, on a surface of degree two with four dimensions. [One can calculate with lines as with points.](/read/dev.lin.wedge.four.edges-of-a-cube)
@@ -165,9 +165,9 @@ The rows of the table of coordinates span the same subspace as $v_1,\dots,v_{2r}
 :::pause
 How many ropes are enough for the boat?
 +++
-In $\mathbb R^4$ one has $r\le2$. So any system of forces in space is a sum of two products. If both are forces, two ropes are enough. If one of them is a couple, write the system in another way:
+In $\mathbb R^4$ one has $r\le2$. So any system of forces in space is a sum of at most two products. If both are forces, two ropes are enough. If one of them is a couple, write the system in another way:
 $$\begin{aligned}&(1,a)\wedge(0,F)+(0,c)\wedge(0,G)\\ &\;=(1,a)\wedge(0,F-G)\\ &\quad\;+(1,a+c)\wedge(0,G) .\end{aligned}$$
-Multiply out to check it. These are two forces, $F-G$ at the point $a$ and $G$ at the point $a+c$. They are not $0$, because the four vectors are independent. And both products cannot be couples, for then the total force would be $0$, and the sum would lie in $\Lambda^2$ of a space of dimension $3$, where everything is one product. *So two ropes are always enough.*
+Multiply out to check it. These are two forces, $F-G$ at the point $a$ and $G$ at the point $a+c$. A single couple is the case $F=0$. And both products cannot be couples, for then the total force would be $0$, and the sum would lie in $\Lambda^2$ of a space of dimension $3$, where everything is one product. *So two ropes are always enough.*
 :::
 
 ::drills shortest
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In $\Lambda^{n-1}V$ every element is a product. In $\Lambda^2K^4$ this is false: $e_1\wedge e_2+e_3\wedge e_4$ is none.
 - One equation decides for four dimensions, $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$. It says that two rows of the table are already the plane.
 - Every element is a sum of products of independent vectors, one for each pair of dimensions that it needs.
-- Lines in space are the points of a surface of degree two. Two lines meet exactly if their product is $0$.
+- Lines in space are the points of a surface of degree two. Two lines meet, perhaps at infinity, exactly if their product is $0$.
 - A system of forces is one force exactly if the total force is not $0$ and is perpendicular to the total moment.
 :::
 

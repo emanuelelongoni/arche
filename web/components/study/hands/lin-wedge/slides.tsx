@@ -40,7 +40,7 @@ export default function Slides() {
             {MOVES.map(([name, which, s]) => <button key={name} type="button" onClick={() => go(which, s)}>{name}</button>)}
           </div>
           <p className="big">{done ? `There, after ${n} slides.` : "Lead it to the grey square."}</p>
-          <p>The first name in a button is the vector that changes. <button type="button" className="btn" onClick={() => start(i)}>Begin again</button></p>
+          <p>The green side is <i>v</i>, the orange one is <i>w</i>. The first name in a button is the vector that changes. <button type="button" className="btn" onClick={() => start(i)}>Begin again</button></p>
         </div>
       </div>
     </>

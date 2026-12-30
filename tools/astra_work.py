@@ -3,6 +3,8 @@
 
     python3 tools/astra_work.py next [certify|review] [--wait]  take the next piece of work, and say what it is
     python3 tools/astra_work.py next --lane LANE [--wait]      the same for a session that reads only one list of the plan
+    python3 tools/astra_work.py next certify --replies-only   only a returned certificate
+    python3 tools/astra_work.py next --lane LANE --replies-only   only a return to this reading lane
     python3 tools/astra_work.py reconcile-claim                check an interrupted acquisition or renewal without posting
     python3 tools/astra_work.py resume NAME                    show a live local assignment and prepare it if needed
     python3 tools/astra_work.py renew NAME                     renew a live review in this checkout
@@ -620,6 +622,64 @@ def review_tree(claim, unit):
     return tree
 
 
+def discussion_kind(claim):
+    """Use the recorded answer link, including for discussions on an earlier issue."""
+    repo = re.escape(astra.REPO)
+    match = re.fullmatch(rf"https://github\.com/{repo}/(pull|issues)/{claim['place']}#issuecomment-[1-9][0-9]*",
+                         claim["said"])
+    if not match:
+        sys.exit("astra: answer link does not match the recorded discussion.")
+    return match[1]
+
+
+def open_pull(number):
+    """Check the identity of a return without changing its discussion or revision."""
+    pr = astra.gh(f"pulls/{number}")
+    if (not isinstance(pr, dict) or pr.get("number") != number or pr.get("state") != "open"
+            or pr.get("draft") is not False or any(
+                ((pr.get(side) or {}).get("repo") or {}).get("full_name") != astra.REPO
+                or not pr[side].get("ref") for side in ("head", "base"))):
+        sys.exit(f"astra: cannot verify open, non-draft PR #{number} in this repository.")
+    return pr
+
+
+def review_sources(claim, todo):
+    """Validate all the requested objects before taking a return. A newer PR tip is not a return pin."""
+    if not assignment(claim):
+        sys.exit("astra: incomplete returned review. Check its units, discussion and commit pins.")
+    if discussion_kind(claim) == "pull":
+        head = open_pull(claim["place"])["head"]
+        fetched = astra.git("rev-parse", "--verify", "--quiet", f"origin/{head['ref']}", fails=True).strip()
+        if not fetched or fetched != head.get("sha"):
+            sys.exit("astra: review PR changed during selection. Refresh before claiming.")
+    by_sha, trees = {}, {}
+
+    def pinned(sha):
+        if sha not in by_sha:
+            tree = astra.Tree(sha)
+            if tree.sha != sha:
+                sys.exit("astra: a return pin must identify the exact commit.")
+            by_sha[sha] = tree
+        return by_sha[sha]
+
+    for unit in claim["units"]:
+        if not astra.UNIT.fullmatch(unit):
+            sys.exit("astra: invalid review unit in return.")
+        tree = pinned(claim["shas"][unit])
+        if "assignment_sha" in claim:
+            try:
+                tree = with_assignment(tree, unit, pinned(claim["assignment_sha"]))
+            except ValueError as error:
+                sys.exit(f"astra: {error}")
+        elif claim.get("lane") == DESK_LANE and unit in todo.get("inquiry_sources", {}):
+            sys.exit("astra: missing assignment pin for a two-source return.")
+        elif not tree.has(unit):
+            tree.missing(unit)
+        tree.parts(unit)
+        trees[unit] = tree
+    return trees
+
+
 def desk_pairs(library, sources, done, busy):
     """Pick only complete inquiries. A merged source is now on the working branch."""
     pulls = {n: tree for n, _, tree, _ in library.pulls}
@@ -713,14 +773,8 @@ def paired_sources(todo, lane):
         return todo.get("inquiry_sources", {}) if lane == DESK_LANE else {}
 
 
-def choose(kind, claims, library, todo, records, lane=None):
-    """The next piece: answers, then the texts that the plan names first, what a session left behind, what was asked for
-    by hand, and new work.
-
-    New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
-    answers to its reports. An unattended single-reader lane can pass answers on after STALE hours.
-    Each shared lane recovers its own unanswered work.
-    """
+def pool(kind, claims, todo, lane):
+    """The terminal claims for this reader, in board order."""
     lanes = todo.get("lanes", {})
 
     def ours(claim):
@@ -730,16 +784,32 @@ def choose(kind, claims, library, todo, records, lane=None):
             return lane == theirs
         return theirs == lane or (lane is None and age(claim) >= STALE)
 
-    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
-    for c in mine:
+    followed_ids = {c["after"] for c in claims if "after" in c}
+    return [c for c in claims if kind in (None, c["kind"]) and c["comment"] not in followed_ids and ours(c)]
+
+
+def reply(kind, claims, todo, lane=None):
+    """Only the answer step of choose. Never allocate new work or revive an expired claim."""
+    for c in pool(kind, claims, todo, lane):
         if c["state"] == "done" and c.get("turn") == ASTRA:
+            if "pending" in c:
+                sys.exit("astra: a returned assignment has a pending handoff. Check board --status.")
             return again(c, round=c.get("round", 1) + 1)
+    return None
+
+
+def choose(kind, claims, library, todo, records, lane=None):
+    """Answers, priority texts, unfinished work, explicit requests and finally new work."""
+    answer = reply(kind, claims, todo, lane)
+    if answer:
+        return answer
+    lanes = todo.get("lanes", {})
     kept = {u for units in lanes.values() for u in with_drills(units)}
     if not lane:
         urgent = to_review(library, claims, records, todo.get("first", []), kept) if kind != "certify" else None
         if urgent:
             return urgent
-    for c in mine:
+    for c in pool(kind, claims, todo, lane):
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
     if lane:
@@ -810,12 +880,12 @@ def certificate_pins(claim, heads=None, *, legacy=False):
     proposal = astra.git("rev-parse", "--verify", "--quiet", f"origin/{branch}", fails=True).strip()
     if proposal != heads.get(branch, "") or (proposal and "after" not in claim and not legacy):
         sys.exit("astra: certificate branch changed during selection.")
+    if claim.get("round", 1) > 1 and (discussion_kind(claim) == "issues") != (claim["place"] in BOARDS):
+        sys.exit("astra: certificate answer and discussion disagree.")
     if claim.get("place") and claim["place"] not in BOARDS:
-        pr = astra.gh(f"pulls/{claim['place']}")
-        if (pr.get("number") != claim["place"] or pr.get("state") != "open" or pr.get("draft") is not False
-                or not proposal or pr["head"]["ref"] != branch or pr["head"]["sha"] != proposal
-                or pr["base"]["ref"] != start
-                or any((pr[side].get("repo") or {}).get("full_name") != astra.REPO for side in ("head", "base"))):
+        pr = open_pull(claim["place"])
+        if (not proposal or pr["head"]["ref"] != branch or pr["head"].get("sha") != proposal
+                or pr["base"]["ref"] != start):
             sys.exit("astra: cannot resume this certificate PR. Check its state and branches.")
     return dict(source=source, proposal=proposal)
 
@@ -1079,11 +1149,16 @@ def notes(claim, library):
     """Files with the writers' hints that name a unit of this piece or its pull request."""
     words = {about(u) for u in claim["units"]}
     if library is None:
-        heads = ((p["number"], p["head"]["ref"], p["head"]["sha"]) for p in waiting(plan()["skip"]))
+        # Match Library's fetched revisions even when PR metadata has moved since fetch.
+        refs = dict(line.split("\t") for line in astra.git(
+            "for-each-ref", "--format=%(refname:strip=3)%09%(objectname)", "refs/remotes/origin").splitlines())
+        heads = ((p["number"], p["head"]["ref"], refs.get(p["head"]["ref"])) for p in waiting(plan()["skip"]))
     else:
         heads = ((n, branch, tree.sha) for n, branch, tree, _ in library.pulls)
-    words |= {str(n) for n, branch, sha in heads
-              if branch == claim.get("start") or sha in claim.get("shas", {}).values()}
+    pins = set(claim.get("shas", {}).values())
+    if "assignment_sha" in claim:
+        pins.add(claim["assignment_sha"])
+    words |= {str(n) for n, branch, sha in heads if branch == claim.get("start") or sha in pins}
     out = []
     for path in astra.git("ls-tree", "-r", "--name-only", "origin/main", "--", NOTES).splitlines():
         text = astra.git("show", f"origin/main:{path}") if path.endswith(".md") else ""
@@ -1112,7 +1187,9 @@ def note_same(library, read, _, same):
 
 
 @receipts.locked()
-def next_piece(kind, wait, lane=None, *, selector=None):
+def next_piece(kind, wait, lane=None, *, selector=None, replies_only=False):
+    if replies_only and (selector or wait or not (lane and kind in (None, "review") or not lane and kind == "certify")):
+        sys.exit("astra: --replies-only needs a review lane or certify, without --wait")
     if os.environ.get("ARCHE_GITHUB_STALE"):
         sys.exit("astra: unset ARCHE_GITHUB_STALE before taking work")
     receipts.guard()
@@ -1121,7 +1198,7 @@ def next_piece(kind, wait, lane=None, *, selector=None):
     if lane and lane not in todo.get("lanes", {}):
         sys.exit(f"astra: the plan has no lane {lane}; it has {', '.join(todo.get('lanes', {})) or 'none'}")
     kind = "review" if lane else kind  # a lane is a list of texts to read
-    refused = may_push() if kind != "review" else ""
+    refused = may_push() if kind != "review" and not replies_only else ""
     if refused:  # certificates could not be handed in, reviews can
         print(f"GitHub does not let this session push, so it gets reviews only. Tell the owner, with these words:\n{refused}\n")
         if kind == "certify":
@@ -1129,15 +1206,20 @@ def next_piece(kind, wait, lane=None, *, selector=None):
         kind = "review"
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
+    library = None
+    if not replies_only:
+        library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []),
+                          todo.get("pulls_first", []), todo.get("certified_here", []),
+                          todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
         if getattr(claims, "paused", False):
             sys.exit("New assignments paused by the owner. Finish or checkpoint existing work.")
         ensure_free(claims)
-        if selector:
+        if replies_only:
+            claim = reply(kind, claims, todo, lane)
+        elif selector:
             claim = selector(library, claims)
         else:
             records = astra.ledger()
@@ -1153,17 +1235,28 @@ def next_piece(kind, wait, lane=None, *, selector=None):
         time.sleep(300)
         claim, selected = pick()
     if not claim:
+        if replies_only:
+            print("No returned assignments for this lane. No new work requested.")
+            return 0
         open_ones = [c["name"] for c in selected if c.get("turn") == OPUS]
         print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
         return 0
-    pins = certificate_identity(claim, library, selected) if claim["kind"] == "certify" else None
     claim.update(state="working", at=now().isoformat(timespec="seconds"))
+    pins = trees = None
+    if claim["kind"] == "certify":
+        if not assignment(claim):
+            sys.exit("astra: incomplete certificate assignment. Check the board.")
+        if replies_only and (refused := may_push()):
+            sys.exit(f"astra: cannot push a returned certificate. {refused}")
+        pins = certificate_identity(claim, library, selected)
+    elif "after" in claim:
+        trees = review_sources(claim, todo)
     if not take(claim, selected=selected, pins=pins):
         sys.exit("astra: assignment conflict. Check board --status before asking again.")
-    return describe(claim, library)
+    return describe(claim, library, trees=trees, replies_only=replies_only)
 
 
-def describe(claim, library):
+def describe(claim, library, *, trees=None, replies_only=False):
     print(f"{claim['name']}: {claim['kind']}\n")
     if "rejected" in claim:
         old = claim["rejected"]
@@ -1171,11 +1264,13 @@ def describe(claim, library):
               f"Source #{old['source']} at {old['source_sha']}. Use only the new folder and branch.")
     if claim.get("round", 1) > 1:
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
-              f"Read the whole discussion there: gh api --paginate 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
+              f"Read all rounds: python3 tools/coordination.py read discussion:{claim['name']} --all --paced\n"
+              "Require complete=true. See the paginated fallback in docs/agents/astra-reviews.md.\n")
     if claim["kind"] == "review":
-        last = {r["unit"]: r["sha"] for r in astra.records()[0]}
+        # A reply starts with its linked discussion. Skip the optional ledger-wide diff hint.
+        last = {} if replies_only else {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
-            tree = review_tree(claim, unit)
+            tree = trees[unit] if trees else review_tree(claim, unit)
             paths = tree.parts(unit)
             if claim.get("assignment_sha"):
                 assignment = f"library/inquiries/{unit.partition(':')[2]}.yaml"
@@ -1608,6 +1703,7 @@ def main(argv=None):
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     p.add_argument("--lane", help="only the texts that the plan keeps under this name")
+    p.add_argument("--replies-only", action="store_true", help="only a returned assignment for a review lane or certify")
     p = sub.add_parser("reclaim", help="Astra only: reclaim a rejected file certificate on a fresh branch")
     p.add_argument("comment", type=int, help="last returned board comment ID")
     p.add_argument("--source", type=int, required=True, help="open source PR")
@@ -1644,7 +1740,7 @@ def main(argv=None):
     if args.command == "reclaim":
         return next_piece("certify", False, selector=lambda lib, claims: returned_file(lib, claims, args))
     if args.command == "next":
-        return next_piece(args.kind, args.wait, args.lane)
+        return next_piece(args.kind, args.wait, args.lane, replies_only=args.replies_only)
     if args.command == "board":
         if args.lane and not args.explain:
             top.error("--lane requires --explain")

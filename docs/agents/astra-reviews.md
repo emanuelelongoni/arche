@@ -276,6 +276,35 @@ with their original pool. Use `board --explain reading:dev.top.most.baire.keep-s
 to distinguish an unavailable title from a finished review. The board counts available titles,
 not approvals. Do not start a second claim in the same checkout.
 
+## Only answers waiting for Astra
+
+After the [restart checks](#resume-check-a-lane-or-pause-new-work), use **one** of
+these commands for a single return in the assigned pool.
+
+```sh
+python3 tools/astra_work.py next certify --replies-only
+python3 tools/astra_work.py next review --lane courses --replies-only
+python3 tools/astra_work.py next review --lane desk-276 --replies-only
+python3 tools/astra_work.py next review --lane overnight-474 --replies-only
+```
+
+The same oldest eligible answer comes first, with its original discussion,
+review commits and separate assignment pin where applicable. Read the exact
+commits even if the PR has advanced. Stop on missing sources or uncertain PR
+identity. The controller checks certificate branch tips before preparation.
+
+This skips new work, expired takeovers, the first-pass library scan, automatic
+same-mathematics records and the optional ledger-wide “read before” hint.
+Writer notes still apply. Do not combine with `--wait`. An empty reply queue
+says nothing about remaining first reads or mathematical approval.
+
+Read [the whole discussion](coordination.md) with
+`python3 tools/coordination.py read discussion:NAME --all --paced`.
+Require `complete=true` at the end. If the adapter is unavailable, fetch
+`gh api --paginate 'repos/emanuelelongoni/arche/issues/NUMBER/comments?per_page=100'`,
+the PR description and every discussion linked in earlier rounds. Verify the
+pages, sources and turn before starting.
+
 ## If a handoff stops halfway
 
 After a timeout on `post`, `finish` or `answer`, run

@@ -75,6 +75,8 @@ def github(monkeypatch):
             branch = path.split(":", 1)[1].split("&")[0]
             return [p for p in said.get("pulls", []) if p["head"]["ref"] == branch]
         if parts[0] == "pulls":
+            if len(parts) == 2:
+                return next((p for p in said.get("pulls", []) if p["number"] == int(parts[1])), None)
             return said.get("pulls", [])
         if parts[:2] == ["issues", "comments"]:
             for some in said.values():
@@ -89,8 +91,9 @@ def github(monkeypatch):
             page = int(path.rsplit("=", 1)[1])
             return some[(page - 1) * 100:page * 100]
         count[0] += 1
+        kind = "issues" if int(parts[1]) in (*w.BOARDS, astra.LEDGER) else "pull"
         some.append({"id": count[0], "body": body["body"], "author_association": "OWNER", "user": {"login": "o"},
-                     "html_url": f"https://x/{count[0]}"})
+                     "html_url": f"https://github.com/{astra.REPO}/{kind}/{parts[1]}#issuecomment-{count[0]}"})
         return some[-1]
     monkeypatch.setattr(astra, "gh", gh)
     return said
@@ -908,6 +911,10 @@ def test_desk_split_inquiry_records_both_sources_and_rechecks_after_answer(desk,
         git(desk, "push", "-q", "origin", "HEAD")
     git(desk, "checkout", "-q", "main")
     github["pulls"] = [pull(20, "claude/assignment"), pull(30, "claude/chapter")]
+    for pr in github["pulls"]:
+        pr.update(state="open")
+        pr["head"]["sha"] = git(desk, "rev-parse", pr["head"]["ref"])
+        pr["base"]["repo"] = {"full_name": astra.REPO}
     capsys.readouterr()
     w.main(["next", "--lane", "desk-276"])
     out = capsys.readouterr().out

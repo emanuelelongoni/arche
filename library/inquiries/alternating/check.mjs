@@ -102,6 +102,8 @@ for (let a = 5; a <= 180; a += 5) for (let b = 5; b <= 180; b += 5) for (let c =
   near(list[1].angle, w > 180 ? 360 - w : w, 1e-5);
   const words = X.sayBall(list);
   if (a <= 60 && !words.startsWith("Now")) for (let k = 0; k < 5; k++) assert(list[k + 1].angle < list[k].angle && list[k + 1].angle > 0, `${a} ${b} ${c}`);
+  const from = list.findIndex((r) => r.nothing); // where a step is called nothing, the turn before it says so too: the formula gives 0, and nothing stays nothing
+  if (from > 0) assert(list.slice(from).every((r) => r.nothing && r.angle === 0)), near(X.angle(X.fourTurns(X.turn([0, 0, 1], a), X.turn(list[from - 1].axis, list[from - 1].angle))), 0, 1e-4);
   if (words.startsWith("Now")) assert(c === 0 || (c === 90 && (a === 180 || b === 180)) || a === 180 || b === 180, `${a} ${b} ${c}`);
 }
 assert(X.shrink(61, 1, 90, 1)[1].angle > 1);
@@ -138,6 +140,7 @@ assert.equal(X.after([2, 3, 0, 1], X.pairs(4)).join(), "3,2,1,0");
 for (const [m, n] of [[2, 2], [2, 3], [3, 3], [3, 4]]) {
   const N = m * n, at = (i, j) => ((i + m) % m) * n + ((j + n) % n), R = (i) => X.ring(N, Array.from({ length: n }, (_, j) => at(i, j))), C = (j) => X.ring(N, Array.from({ length: m }, (_, i) => at(i, j)));
   assert.deepEqual(X.moved(left(R(0), C(1))).sort((a, b) => a - b), [at(0, 1), at(0, 0), at(-1, 1)].sort((a, b) => a - b));
+  assert.equal(left(R(0), C(1)).join(), X.ring(N, [at(0, 1), at(-1, 1), at(0, 0)]).join()); // the crossing goes to its upper neighbour, that one to the left neighbour
   const g = [...Array(m).keys()].map(R).concat([...Array(n).keys()].map(C));
   assert.equal(X.count(g), X.factorial(N) / (m % 2 && n % 2 ? 2n : 1n));
 }
@@ -158,4 +161,5 @@ for (const p of [5, 7, 11]) {
   const f = (r, t) => X.still(p).map((i) => (r * i + t) % p);
   for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let t = 0; t < p; t++) { const w = left(f(r, t), f(q, 1)), d = (w[0] + p) % p; assert(w.every((j, i) => j === (i + d) % p)); }
 }
+assert.equal(X.sayUses(2n ** 55n).split(" ")[0], "36028797018963968"); assert(X.sayBall(X.shrink(5, 5, 0.001, 5)).includes("less than 0.1°"));
 console.log("alternating: all numbers agree");

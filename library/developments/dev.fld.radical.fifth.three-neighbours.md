@@ -68,7 +68,7 @@ An exchange is a small thing. We need a second symmetry that moves everything.
 
 ## A cycle of length five
 
-If the polynomial is irreducible over $\mathbb Q$, that is, not a product of two polynomials of smaller degree, then [the group carries each root to each other one](/read/dev.fld.symmetry.relations.which-permutations).
+If the polynomial is irreducible over $\mathbb Q$, that is, not a product of two polynomials of smaller degree with rational coefficients, then [the group carries each root to each other one](/read/dev.fld.symmetry.relations.which-permutations).
 
 :::write irreducible proof | It is irreducible
 Show that $x^5-5x+1$ is irreducible over $\mathbb Q$.
@@ -126,7 +126,7 @@ and take the real fifth roots of the four numbers
 
 $$\begin{aligned}&-1+\tfrac2{\sqrt5}+\tfrac35r,&&-1+\tfrac2{\sqrt5}-\tfrac35r,\\ &-1-\tfrac2{\sqrt5}+\tfrac35r',&&-1-\tfrac2{\sqrt5}-\tfrac35r' .\end{aligned}$$
 
-Their sum is the real root. The four fifth roots do not fall from the sky. They are $\frac15$ of the sums $\alpha_0+\zeta^k\alpha_1+\zeta^{2k}\alpha_2+\zeta^{3k}\alpha_3+\zeta^{4k}\alpha_4$ for $k=1,2,3,4$, with a fifth root of unity $\zeta$, [Lagrange's sums](/read/dev.fld.radical.cubic.six-and-two) for five roots in a suitable order. For most equations of degree five the fifth powers of these sums have $24$ values. Here there are so few symmetries that square roots reach them.
+Their sum is the real root. The four fifth roots do not fall from the sky. They are $\frac15$ of the sums $\alpha_0+\zeta^k\alpha_1+\zeta^{2k}\alpha_2+\zeta^{3k}\alpha_3+\zeta^{4k}\alpha_4$ for $k=1,2,3,4$, with a fifth root of unity $\zeta$, [Lagrange's sums](/read/dev.fld.radical.cubic.six-and-two) for five roots in a suitable order. If one permutes the roots in all ways, the fifth powers of these sums take $24$ values. For most equations of degree five the symmetries carry one of them to all the others. Here they carry it to only four, the four numbers above, and square roots reach these.
 
 :::pause
 Check it with a calculator. The four numbers under the fifth roots are about $0.064821$, $-0.275967$, $-0.004727$ and $-3.784127$.

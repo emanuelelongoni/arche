@@ -193,7 +193,7 @@ So $-w\,D=-w\,(3125w^4+256u^5)$. If $w\ne0$, divide by $-w$. Both sides of the c
 For $u=-5$ and $w=12$ we get $D=-800000+64800000=64000000=8000^2$. So the product of the differences is $\pm8000$, a rational number, and every symmetry leaves it alone. So all symmetries are even. As $f$ is irreducible and solvable by radicals, the group has $5$, $10$ or $20$ elements. The one with $20$ contains odd permutations, and $5$ is excluded by conjugation. So it has $10$ elements, those of a regular pentagon.
 :::
 
-*So three facts give the group*: there is a formula, only one root is real, and one number is a square. No computer has to list the symmetries.
+*So for this irreducible equation three facts give the group*: there is a formula, only one root is real, and one number is a square. No computer has to list the symmetries.
 
 ::drills groups
 
@@ -232,7 +232,7 @@ All three are irreducible by Eisenstein's criterion with the prime $2$.
 
 (b) The slope is never negative, so there is one real root. The sketch does not decide. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula.
 
-(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Between one and all lies two. This is no contradiction, since $6$ is not a prime.
+(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Between one and all lies two, and the sketch decides nothing. This is no contradiction, since $6$ is not a prime.
 :::
 
 :::write memory proof | The wheel from memory

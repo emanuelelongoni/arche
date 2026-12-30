@@ -29,13 +29,14 @@ export default function Turns() {
   const ring = (z: C[], k: number) => `M${z.map((w) => px(w, k).join(" ")).join("L")}Z`;
   return (
     <>
-      <p>Drag the large point, a complex number x. The arrows of the text lead from it to 1/(1 − x), to 1 − 1/x, and back.</p>
+      <p>Drag the large point, a complex number x. It is number 1. Number 2 is 1/(1 − x), number 3 is 1 − 1/x, and then one is back at number 1.</p>
       <div className="duo duo--even">
         <svg ref={svg} viewBox="0 0 220 220" className="art" style={{ maxWidth: 300 }} role="group" aria-label="The three numbers">
           <path d="M4 110H216M110 4V216" className="btw__axis" />
           <svg x={0} y={0} width={220} height={220} viewBox="0 0 220 220" className="btw__clip">
             <path d={ring(three, 40)} className="btw__dash" />
             {three.slice(1).map((z, i) => <circle key={i} cx={px(z, 40)[0]} cy={px(z, 40)[1]} r={6} className="btw__open" />)}
+            {three.map((z, i) => <text key={`n${i}`} x={px(z, 40)[0] + 13} y={px(z, 40)[1] - 9} className="btw__no">{i + 1}</text>)}
           </svg>
           <Grip svg={svg} x={u} y={v} now={Math.round(x[0] * 10) / 10} min={-2.5} max={2.5} says={say(x)} kind="a" label="The number x" move={(a, b) => set([(a - 110) / 40, (110 - b) / 40])} nudge={(d, up) => set(up ? [x[0], x[1] + d / 10] : [x[0] + d / 10, x[1]])} />
         </svg>
@@ -43,11 +44,12 @@ export default function Turns() {
           <path d="M4 110H216M110 4V216" className="btw__axis" />
           <path d={ring(c, far ? 85 / far : 1)} className="btw__dash" />
           {c.map((z, i) => <circle key={i} cx={px(z, far ? 85 / far : 1)[0]} cy={px(z, far ? 85 / far : 1)[1]} r={i ? 6 : 9} className={i ? "btw__open" : "btw__root"} />)}
+          {c.map((z, i) => <text key={`n${i}`} x={px(z, far ? 98 / far : 1)[0] + (z[0] < 0 ? -6 : 6)} y={px(z, far ? 98 / far : 1)[1] + 5} className="btw__no">{i + 1}</text>)}
         </svg>
       </div>
       <div aria-live="polite">
         <p className="big">{three.map(say).join(", ")}</p>
-        <p>On the left the three numbers. On the right c = (x + ω)/(x + ω²) for each of them, drawn so that the triangle always has the same size. There the map is a turn by a third of a circle, always in the same direction.</p>
+        <p>On the left the three numbers. On the right c = (x + ω)/(x + ω²) for each of them, drawn so that the triangle always has the same size. There the map is a turn by a third of a circle, always with the clock. Near ½ − 0.87i the three numbers come together: the map leaves this number where it is.</p>
       </div>
     </>
   );

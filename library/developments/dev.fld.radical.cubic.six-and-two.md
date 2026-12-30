@@ -118,7 +118,7 @@ $$(\omega U)^3+V^3+3\,\omega UV(\omega U+V)=18+3\omega(\omega U+V),$$
 since $UV=\frac{9-5}4=1$. For a root of the equation it should be $18+3(\omega U+V)$. As $\omega\ne1$ and $\omega U+V\ne0$, this is not so.
 :::
 
-*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So exactly three of the nine pairs have the right product, and their sums are the three roots. (Another pair can give a root only by accident, namely $0$ if $q=0$.) If $p=0$, then $U$ or $V$ is $0$, and there are only three sums. The formula with its two cube root signs does not say this. One has to know it.
+*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So exactly three of the nine pairs have the right product, and their sums are the three roots. (Another pair can give a root only by accident, namely $0$ if $q=0$.) If $p=0$ and $q\ne0$, exactly one of $U$ and $V$ is $0$, and there are only three sums, the three roots. The formula with its two cube root signs does not say this. One has to know it.
 
 With this rule one can even begin at the end. Put $x=U+V$. Then
 

@@ -133,7 +133,7 @@ export const pieces = {
       const r = X.roots(e.f), c = X.grouped(e.f, n, w), u = 165 / Math.max(...r.map((p) => Math.hypot(...p)));
       svg.replaceChildren();
       seg(svg, [[-196, 0], [196, 0]], "values__axis"), seg(svg, [[0, -196], [0, 196]], "values__axis");
-      if (X.sizes(c).length < c.length) r.forEach((p, i) => r.forEach((q, j) => j < i && c[i] === c[j] && arc(svg, [u * p[0], -u * p[1]], [u * q[0], -u * q[1]])));
+      if (X.sizes(c).length < c.length) r.forEach((p, i) => r.forEach((q, j) => j < i && c[i] === c[j] && (r.every((z) => Math.abs(z[1]) < 1e-6) ? arc(svg, [u * p[0], -u * p[1]], [u * q[0], -u * q[1]]) : seg(svg, [[u * p[0], -u * p[1]], [u * q[0], -u * q[1]]], "spread__line"))));
       r.forEach(([x, y], i) => dot(svg, [u * x, -u * y], 14, `class--${c[i]}`));
       say(h, `$h = x^${n}${w ? ` ${w < 0 ? "-" : "+"} ${Math.abs(w) === 1 ? "" : Math.abs(w)}x` : ""}$`);
       say(says, X.saysRoots(c));

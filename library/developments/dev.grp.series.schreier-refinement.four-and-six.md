@@ -46,7 +46,7 @@ A subnormal series is a *refinement* of another one if it arises from it by inse
 :::
 
 :::note
-*A trick with the numbers.* If any groups may be inserted, there is a shorter way in $\mathbb Z$. Both insert the multiples of the product $4 \cdot 6 = 24$: $\mathbb Z > 4\mathbb Z > 24\mathbb Z > 0$ has the pieces $4, 6, \mathbb Z$, and $\mathbb Z > 6\mathbb Z > 24\mathbb Z > 0$ has $6, 4, \mathbb Z$. Because $24$ is the product, $4\mathbb Z/24\mathbb Z$ has $6$ elements and $6\mathbb Z/24\mathbb Z$ has $4$, so each gets the piece of the other. With $12$, which is a multiple of both too, the pieces would be $4, 3$ and $6, 2$. Intersections and products work in every group.
+*A trick with the numbers.* If any groups may be inserted, there is a shorter way in $\mathbb Z$. Both insert the multiples of the product $4 \cdot 6 = 24$: $\mathbb Z > 4\mathbb Z > 24\mathbb Z > 0$ has the pieces $4, 6, \mathbb Z$, and $\mathbb Z > 6\mathbb Z > 24\mathbb Z > 0$ has $6, 4, \mathbb Z$. Because $24$ is the product, $4\mathbb Z/24\mathbb Z$ has $6$ elements and $6\mathbb Z/24\mathbb Z$ has $4$, so each gets the piece of the other. With $12$, which is a multiple of both too, the pieces would be $4, 3, \mathbb Z$ and $6, 2, \mathbb Z$. Intersections and products work in every group.
 :::
 
 ::live grp-pieces/refine
@@ -61,7 +61,7 @@ $$Q_{ij} = (H_i \cap K_j) \,/\, (H_{i+1} \cap K_j)(H_i \cap K_{j+1}) .$$
 [^grid]: ![grid]
   The table for $4$ and $6$. Read along the rows it gives the first list, $2, 2, 3, \mathbb Z$. Read along the columns it gives the second, $2, 3, 2, \mathbb Z$.
 
-When the pieces were simple, each row had only one filled place. Now a row can have several. We claim that they are the pieces into which the first person has cut the step from $H_i$ to $H_{i+1}$:
+When the pieces were simple, each row had only one filled place. Now a row can have several. We claim that each place in the row is one of the pieces into which the first person has cut the step from $H_i$ to $H_{i+1}$. The empty places are the pieces with one element, which come from repeated groups:
 $$H_{i+1}(H_i \cap K_j) \,/\, H_{i+1}(H_i \cap K_{j+1}) \cong Q_{ij} .$$
 
 If this is true, we are done. For $Q_{ij}$ does not prefer one of the two routes. The two groups $H_{i+1} \cap K_j$ and $H_i \cap K_{j+1}$ are normal in $H_i \cap K_j$, so their product is the same in both orders. So the second person gets the same groups, column by column.
@@ -85,12 +85,12 @@ $$\frac{A_0(A \cap B)}{A_0(A \cap B_0)} \;\cong\; \frac{A \cap B}{(A_0 \cap B)(A
 Any two subnormal series of a group, each with at least one step, have refinements that are equivalent.
 :::
 
-If the routes are already complete, no new group can be inserted, and the refinements only repeat groups. Each repetition gives a piece with one element. The two refinements have equally many of these, because their pieces agree and the others all have more elements. Strike them out, and the original pieces agree. So [the theorem on complete routes](/atom/grp.series.jordan-holder) is a special case.
+Let two routes through a group be already complete. For the group with one element both have no step, and there is nothing to show. In every other group both have at least one step. No new group can be inserted, and the refinements only repeat groups. Each repetition gives a piece with one element. The two refinements have equally many of these, because their pieces agree and the others all have more elements. Strike them out, and the original pieces agree. So [the theorem on complete routes](/atom/grp.series.jordan-holder) is a special case.
 
 :::pause
 Do the refinements also pass through the same *groups*?
 +++
-No. The first passes through $4\mathbb Z$ and the second through $6\mathbb Z$, and they still do so in the end. What always agrees is the list of the pieces. The groups agree only sometimes: the routes $\mathbb Z > 4\mathbb Z > 0$ and $\mathbb Z > 2\mathbb Z > 0$ both become $\mathbb Z > 2\mathbb Z > 4\mathbb Z > 0$, if one strikes out repetitions.
+No. The first passes through $4\mathbb Z$ and the second through $6\mathbb Z$, and they still do so in the end. What always agrees is the list of the pieces, if one does not look at their order. The groups agree only sometimes: the routes $\mathbb Z > 4\mathbb Z > 0$ and $\mathbb Z > 2\mathbb Z > 0$ both become $\mathbb Z > 2\mathbb Z > 4\mathbb Z > 0$, if one strikes out repetitions.
 :::
 
 :::atom grp.series.false-two-series-have-a-common-refinement | One route that refines both?
@@ -103,7 +103,7 @@ No. The group $V = \lbrace e, a, b, c \rbrace$ of the rectangle has the routes $
 
 ## A number that nobody can change
 
-What is this good for, if there are no last pieces? Look at the routes through $\mathbb Z$ that we have seen. In the two at the beginning the finite pieces were $4$ or $6$, and in their refinements $2, 2, 3$ up to order. But the piece $\mathbb Z$ came exactly once each time, and so it did in all the others.
+What is this good for, if there are no last pieces? Look at the routes through $\mathbb Z$ that we have seen. In the two at the beginning the finite pieces were $4$ or $6$, and in their refinements from the table $2, 2, 3$ up to order. But the piece $\mathbb Z$ came exactly once each time, and so it did in all the others.
 
 *Refining cannot change this.* Let $H/N$ be an infinite cyclic piece, and let groups be inserted, $H = U_0 \ge U_1 \ge \dots \ge U_r = N$. The new pieces are $U_j/U_{j+1} \cong (U_j/N)/(U_{j+1}/N)$, because [one may divide by $N$ first](/atom/grp.homs.third-isomorphism). So we can count inside $H/N$, which is a copy of $\mathbb Z$. There we have a chain $\mathbb Z = A_0 \ge A_1 \ge \dots \ge A_r = 0$. Let $A_j$ be the last group that is not $0$. It is $a\mathbb Z$ with $a \ne 0$, so $A_j/0$ is infinite cyclic. All steps before go from one such group to another, because [every subgroup of $\mathbb Z$ except $0$ has this form](/read/dev.grp.foundations.subgroups-of-z.least-element). And a step from $a\mathbb Z$ to $ab\mathbb Z$ with $b \ge 1$ has only $b$ cosets. So *an infinite cyclic piece, however it is cut, leaves exactly one infinite piece*. And a finite cyclic piece leaves none.
 
@@ -145,7 +145,7 @@ Exchange the letters $A$ and $B$. The middle quotient becomes $(A \cap B)/(A \ca
 
 - If two things cannot be compared, refine both, and let each use the steps of the other.
 - To insert a group between $H_{i+1}$ and $H_i$, first intersect with $H_i$, then multiply by $H_{i+1}$.
-- If a number depends only on the list of the pieces, and no refinement changes it, then it belongs to the group and not to the route. (Only the group with one element must be looked at by itself.)
+- If a number depends only on which pieces there are and how often each occurs, not on their order, and if no refinement changes it, then it belongs to the group and not to the route. (Only the group with one element must be looked at by itself.)
 - That a number is the same does not show that the groups are.
 
 ## Problems

@@ -4,8 +4,12 @@ import { open } from "./plates";
 test("two polynomials break each other into equally many pieces", async ({ page }) => {
   await open(page, "/read/dev.fld.adjoin.reciprocity.three-and-three");
   const plate = page.locator(".plate").first();
+  const choose = (which: string, n: number) => plate.getByRole("group", { name: `The polynomial for the ${which}` }).getByRole("button").nth(n).click();
+  await expect(plate).toContainText("2 numbers, so 2 pieces on both sides.");
+  await choose("rows", 8);
+  await choose("columns", 2);
   await expect(plate).toContainText("3 numbers, so 3 pieces on both sides.");
-  await plate.getByRole("group", { name: "The polynomial for the columns" }).getByRole("button").first().click();
+  await choose("columns", 0);
   await expect(plate).toContainText("The common divisor 2 of the degrees would have allowed help.");
 });
 
@@ -86,6 +90,7 @@ test("ruler and compass: the circle answers to the keyboard, and doubling joins 
 
 test("separable: one polynomial in several characteristics, and generators that are packed", async ({ page }) => {
   await open(page, "/read/dev.fld.layers.equal-multiplicity.six-three-two");
+  await page.getByRole("group", { name: "The polynomial" }).getByRole("button").first().click();
   await expect(page.getByText("Three different roots, each twice.")).toBeVisible();
   await page.getByRole("button", { name: "modulo 3" }).click();
   await expect(page.getByText("Two different roots, each three times.")).toBeVisible();

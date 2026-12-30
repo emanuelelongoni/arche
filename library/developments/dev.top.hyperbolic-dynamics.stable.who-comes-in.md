@@ -65,7 +65,7 @@ With $x = 1$ exactly one point comes in, and it lies a little below the axis, ne
 
 ## Look for the whole orbit
 
-For the general case there will be no formula. Let $F$ have a [hyperbolic matrix](/read/dev.top.hyperbolic-dynamics.hartman.four-is-two-squared) $A$ at the fixed point $0$. From now on $x$ is a point of $\mathbb R^n$. *Hyperbolic* means that no eigenvalue has the absolute value $0$ or $1$. Then the space splits: $E^s$ holds the directions that $A$ shrinks, $E^u$ those that $A$ enlarges, and each point is a sum $x = x^s + x^u$ of its two parts. (The letters $s$ and $u$ stand for *stable* and *unstable*. They are not powers.) We give the first part, $x^s = \xi$, and look for the second one such that the orbit comes in.
+For the general case there will be no formula. Let $F$ have a [hyperbolic matrix](/read/dev.top.hyperbolic-dynamics.hartman.four-is-two-squared) $A$ at the fixed point $0$. From now on $x$ is a point of $\mathbb R^n$. *Hyperbolic* means that no eigenvalue has the absolute value $0$ or $1$. Then the space splits: $E^s$ holds the vectors that $A$ carries to $0$ when it is repeated, $E^u$ those that $A^{-1}$ carries to $0$, and each point is a sum $x = x^s + x^u$ of its two parts. (The letters $s$ and $u$ stand for *stable* and *unstable*. They are not powers.) We give the first part, $x^s = \xi$, and look for the second one such that the orbit comes in.
 
 The difficulty is that the right $x^u$ is visible only at the end of all time. A small mistake shows itself much later. So we should not look for a point and then calculate its future. *We look for the whole orbit at once*, with its future as the unknown. This is an idea of Oskar Perron, today called the *Lyapunov-Perron method*.
 
@@ -87,7 +87,7 @@ The first part is computed from the past, beginning with $\xi$. The second part 
   The arrows show from which value a value is mainly computed. Below the shrinking part, from left to right. Above the growing part, from right to left. Through the small $\varphi$ each row also needs a little of the other. So one starts with a guess for the whole sequence and improves it again and again.
 
 :::write perron proof | One orbit for each beginning
-Let the norm [fit the matrix](/read/dev.top.fixed.eigenvalues.beyond-a-million) with a factor $\lambda < 1$: we have $|x| = \max(|x^s|, |x^u|)$, $|Ax^s| \le \lambda\,|x^s|$ and $|A^{-1}x^u| \le \lambda\,|x^u|$. Let $|\varphi(x) - \varphi(z)| \le \varepsilon\,|x - z|$ for *all* $x$ and $z$, let $\varphi(0) = 0$, and let $\mu = \lambda + \varepsilon < 1$. Show that for each $\xi$ there is exactly one bounded sequence $(x_k)$ with $x_{k+1} = Ax_k + \varphi(x_k)$ for all $k$ and $x_0^s = \xi$. Show also that $|x_k| \le |\xi|$ for all $k$.
+Let the norm [fit the matrix](/atom/top.hyperbolic-dynamics.splitting) with a factor $\lambda < 1$: we have $|x| = \max(|x^s|, |x^u|)$, $|Ax^s| \le \lambda\,|x^s|$ and $|A^{-1}x^u| \le \lambda\,|x^u|$. Let $|\varphi(x) - \varphi(z)| \le \varepsilon\,|x - z|$ for *all* $x$ and $z$, let $\varphi(0) = 0$, and let $\mu = \lambda + \varepsilon < 1$. Show that for each $\xi$ there is exactly one bounded sequence $(x_k)$ with $x_{k+1} = Ax_k + \varphi(x_k)$ for all $k$ and $x_0^s = \xi$. Show also that $|x_k| \le |\xi|$ for all $k$.
 +++ hint
 The two equations send a bounded sequence to a new one. How far apart are the images of two sequences? The space of bounded sequences is complete.
 +++
@@ -147,7 +147,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write series proof | The place as a sum over the future
-Let $F(x, y) = \bigl(\frac x2,\ 2y + q(x)\bigr)$ with a bounded continuous function $q$ on the line, $q(0) = 0$. Show that for each $x$ exactly one $y$ belongs to a bounded orbit, and write it as a series. Test the formula on $q(x) = x^2$. This is not bounded, but along an orbit $x$ only gets smaller, so the same calculation holds.
+Let $F(x, y) = \bigl(\frac x2,\ 2y + q(x)\bigr)$ with a bounded continuous function $q$ on the line, $q(0) = 0$. Show that for each $x$ exactly one $y$ belongs to a bounded orbit, and write it as a series. Test the formula on $q(x) = x^2$. This is not bounded, but along an orbit $x$ only comes nearer to $0$, so the same calculation holds.
 +++ hint
 Solve $y_{k+1} = 2y_k + q(x_k)$ for $y_k$ and insert it into itself.
 +++

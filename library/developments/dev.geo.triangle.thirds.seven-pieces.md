@@ -116,7 +116,7 @@ So the three points are the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$, and th
 
 $$p + \omega q + \omega^2r = 0 .$$
 
-This is the [equation of the equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round): it holds exactly if $p, q, r$ are the corners of an equilateral triangle in one of the two directions, or all three are the same point. *Here one sees where the third of a full turn comes from:* it is the product of the three turns.
+This is the [equation of the equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round): it holds exactly if $p, q, r$ are the corners of an equilateral triangle that follow each other against the clock, or all three are the same point. *Here one sees where the third of a full turn comes from:* it is the product of the three turns.
 
 :::pause
 You want to see the calculation?

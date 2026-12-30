@@ -153,7 +153,7 @@ Suppose that $(q, 0)$ had a compact neighbourhood. Its points on the axis form a
 The sentence holds because the part $P$ above the axis is open and dense. If $D_n$ is open and dense in the whole set, then its part in $P$ is open and dense in $P$. For $P$ the sentence is true, since it is an open part of the plane, which our method makes complete. So the common points are already dense in $P$, and near every point of the axis there are points of $P$.
 :::
 
-What exactly is it, then, that the sentence describes? There is a good answer for every space, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn. None may be empty, and each lies in the one before or is equal to it. The second player wants no common point of all these sets to lie in a given set $A$. This player can force it exactly if $A$ is [meagre](/atom/top.most.meagre). So the sentence holds in a space exactly if there is no open set $A$, except the empty one, for which the second player can force it.
+What exactly is it, then, that the sentence describes? There is a good answer for every space, and it is [a game](/atom/logic.games.banach-mazur). Two players choose open sets in turn. None may be empty, and each lies in the one before or is equal to it. The second player wants no common point of all these sets to lie in a given set $A$. This player can force it exactly if $A$ is [meagre](/atom/top.most.meagre), that is, a union of countably many sets whose closures contain no open set except the empty one. So the sentence holds in a space exactly if there is no open set $A$, except the empty one, for which the second player can force it.
 
 ::drills without
 
@@ -161,7 +161,7 @@ What exactly is it, then, that the sentence describes? There is a good answer fo
 This was your guess about the holes. Compare:
 :::
 
-One new distance pushes away all holes of the irrational numbers at once, since these holes can be put on a list. For the rational numbers no distance does it, however it is made.
+One new distance pushes away all holes of the irrational numbers at once, since these holes can be put on a list. For the rational numbers no distance with the usual convergent sequences does it, however it is made.
 
 :::write whole-proof proof | The irrational numbers, with nothing in front of you
 Give a distance on the irrational numbers for which they are complete, and which has the usual convergent sequences. Prove both.

@@ -19,7 +19,7 @@ export const home = (points, goal, near = 14) => points.map((p, i) => far(p, goa
 export function threeWords(points, goal, free) {
   const n = home(points, goal).filter(Boolean).length;
   const there = n === 3 ? "All three points are in their places." : n === 2 ? "Two points are in their places. The third is not." : n === 1 ? "One point is in its place." : "No point is in its place yet.";
-  return free ? there : `${there} Farther than this you cannot pull, or the three would be on one line.`;
+  return free ? there : `${there} The drawing stops here, a little before the three would be on one line.`;
 }
 
 // ---- four points and their sixteen rows
@@ -31,7 +31,7 @@ export const row = (p, least = 0) => triples.map((t) => {
 export const rows = Array.from({ length: 16 }, (_, k) => [8, 4, 2, 1].map((b) => (k & b ? "−" : "+")).join(""));
 export const rowWords = (now, lit) => {
   const count = lit === 1 ? "1 of the 16 rows is lit." : `${lit} of the 16 rows are lit.`;
-  return now.includes("0") ? `Three of the points are on one line. ${count}` : count;
+  return now.includes("0") ? `Three of the points are on one line, or nearly. ${count}` : count;
 };
 
 // ---- four sticks. A is at (0, 0) and B at (a, 0).
@@ -69,7 +69,12 @@ export const open = (ring, a) => {
 };
 /** Where a shape of the circuit stands among the four copies: [diagonal, side of B, side of D]. */
 export const standing = (s, a) => [Math.hypot(...s.C), area([0, 0], s.C, [a, 0]) > 0 ? 1 : -1, area([0, 0], s.C, s.D) > 0 ? 1 : -1];
-export const doorWords = ([, b, d], name) => `B is ${b > 0 ? "on the left" : "on the right"} and D ${d > 0 ? "on the left" : "on the right"} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat: here is its door.` : ""}`;
+/** `name` is the corner whose door is near, and `flat` says that its triangle is flat. */
+export const doorWords = ([, b, d], name, flat = false) => {
+  const side = (s) => (s > 0 ? "on the left" : "on the right");
+  if (flat) return `${name} lies on the line through A and C: here is its door. ${name === "B" ? "D" : "B"} is ${side(name === "B" ? d : b)} of the way from A to C.`;
+  return `B is ${side(b)} and D ${side(d)} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat: here is its door.` : ""}`;
+};
 export const mirror = ({ C, D }) => ({ C: [C[0], -C[1]], D: [D[0], -D[1]] });
 export const apart = (s, t) => Math.max(far(s.C, t.C), far(s.D, t.D));
 /** From place i of a closed list on, as long as `cost` becomes smaller. */
@@ -143,7 +148,7 @@ export const roads = [smooth(first, 40), smooth(first.map((p, i) => [p[0] + shif
 export const rope = 20, load = 11;
 export const last = roads[0].length - 1;
 export const gap = (i, j) => far(roads[0][i], roads[1][j]);
-/** Bring one wagon towards the place `to`, step by step, until the loads would touch. */
+/** Bring one wagon towards the place `to`, step by step, as long as the loads do not overlap. */
 export function drive(place, who, to) {
   const p = [...place], step = Math.sign(to - p[who]);
   while (p[who] !== to) {
@@ -161,7 +166,7 @@ export const behind = roads.map((road) => {
 export const at = (who, share) => behind[who].findIndex((x) => x >= share - 1e-12);
 /** The way of the friends: side by side, never more than the rope apart. */
 export const friends = Array.from({ length: last + 1 }, (_, i) => [i, i]);
-export const wagonWords = ([i, j], free) => (i === last && j === 0 ? "Both wagons have arrived." : `The middles are ${Math.round(gap(i, j))} metres apart.${free ? "" : " Now the loads touch, and this wagon must stop."}`);
+export const wagonWords = ([i, j], free) => (i === last && j === 0 ? "Both wagons have arrived." : `The middles are ${Math.round(gap(i, j))} metres apart.${free ? "" : " One step more, and the loads would overlap. So this wagon must stop."}`);
 
 // ---- the moth
 export const moth = (turns) => {
@@ -180,10 +185,19 @@ export const thirteen = (s, t, u) => [
   [s * t, t, 1 - s * u], [s + t - u - s * t + s * u, t - u + s * u, 1 - u + s * u], [s + t - s * t - s * s * u, t, 1 - s * u], [s * (t - u + s * u), t - u + s * u, 1 - u + s * u],
 ];
 export const det = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+/** The units of the weights at the three corners in the drawing, and the total weight of a point. */
+export const unit = [0.96, 1.27, 1];
+export const total = (w) => w[0] * unit[0] + w[1] * unit[1] + w[2] * unit[2];
+/** The points that are not in the plane, since their total is 0. */
+export const lost = (p) => p.flatMap((w, i) => (Math.abs(total(w)) < 1e-9 ? [i] : []));
 export const all = [];
 for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) for (let k = j + 1; k < 13; k++) all.push([i, j, k]);
 const sign = (x) => (Math.abs(x) < 1e-12 ? 0 : Math.sign(x));
-export const table = (p) => all.map(([i, j, k]) => sign(det(p[i], p[j], p[k])));
+/** The table of the drawing: a point with a negative total has its three weights with the wrong signs. */
+export const table = (p) => {
+  const turn = p.map((w) => Math.sign(total(w)));
+  return all.map(([i, j, k]) => sign(det(p[i], p[j], p[k])) * turn[i] * turn[j] * turn[k]);
+};
 export const one = [1 / 4, 7 / 12, 1 / 3], two = [7 / 12, 5 / 12, 1 / 3];
 const first13 = table(thirteen(...one));
 export const changed = (p) => table(p).flatMap((x, i) => (x === first13[i] ? [] : [all[i]]));

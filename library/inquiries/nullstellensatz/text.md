@@ -267,7 +267,7 @@ So everything depends on one step. Suppose that a list is closed for *every* num
 
 Write $x$ for the unknown in question. For each $a$ there is a reason. We only need to look at the factor of $x - a$ in it. Call this factor $h_a$. So
 $$1 = (\text{a sum of multiples of the } f_j) + (x - a)\,h_a .$$
-We write $u \sim v$ if $u - v$ is a sum of multiples of the $f_j$. With such $\sim$ one may add and multiply on both sides as with $=$. So $(x - a)\,h_a \sim 1$ for every complex number $a$. In a sense we can divide by $x - a$, for every $a$. This is too good. A polynomial in $x$ has factors $x - a$, and if it is $\sim 0$ we could divide them away one after the other, until $1 \sim 0$ is left. So we need only one polynomial in $x$ that is $\sim 0$. To find it, we combine finitely many of the $h_a$.
+We write $u \sim v$ if $u - v$ is a sum of multiples of the $f_j$. With such $\sim$ one may add and multiply on both sides as with $=$. So $(x - a)\,h_a \sim 1$ for every complex number $a$. In a sense we can divide by $x - a$, for every $a$. This is too good. It would be enough to find one polynomial in $x$ alone that is $\sim 0$ and is not the polynomial $0$. We shall see why. To find it, we combine finitely many of the $h_a$.
 
 :::try many
 There are more complex numbers than one can write into a list $a_1, a_2, a_3, \dots$, even if the list has no end. Use this. Show that there are finitely many different numbers $a_1, \dots, a_r$ and numbers $\lambda_1, \dots, \lambda_r$, not all $0$, with $\lambda_1h_{a_1} + \dots + \lambda_rh_{a_r} = 0$.
@@ -392,7 +392,7 @@ The first person has six possible partners. So $6v_1 = 1$, and $v_1 = \frac16$. 
 If three pairs are given, one person is alone. There is nobody left, and the empty sum $0$ would have to be $\frac1{48}$. There the rumour ends.
 :::
 
-Nothing in the world has these chances, for there is no way to pair seven people. But whoever asks only about three pairs at a time will never notice. The rumour gives a number to every product of unknowns: to $x_{12}$ the number $\frac16$, to $x_{12}x_{34}$ the number $\frac1{24}$. Let us make this exact.
+Nothing in the world has these chances, for there is no way to pair seven people. But whoever asks only about three pairs at a time will never notice. The rumour gives numbers to products of unknowns: to $x_{12}$ the number $\frac16$, to $x_{12}x_{34}$ the number $\frac1{24}$. Let us make this exact.
 
 **A ghost of degree $d$** for equations $f_1 = \dots = f_m = 0$ gives a number $L(p)$ to each polynomial $p$ of degree at most $d$. It respects sums and multiples by numbers, $L(1) = 1$, and $L(gf_j) = 0$ for each $j$ and each $g$ for which $gf_j$ has at most the degree $d$.
 
@@ -504,7 +504,7 @@ What does the table with three rows have that this one does not have? Draw a poi
 
 It is an old puzzle. Three houses shall each be joined to the wells for water, gas and light, and no two pipes may cross. [In the plane this is impossible](A:comb.graphs.k5). With two houses it is easy, for any number of wells.
 
-Alex Arkhipov found in 2012 that [this makes the whole difference](https://arxiv.org/abs/1209.3819). Let each sign occur in exactly two wishes, let the drawing hang together, and let an odd number of wishes demand $-1$, so that signs are impossible. Then actions can fulfil the wishes [exactly if the drawing cannot be made in the plane without crossings](https://arxiv.org/abs/2205.04645). A rough idea: two letters may change places if they meet at a point of the drawing. In a plane drawing the lines round each point have an order, and one can multiply the wishes in such a way that only neighbours have to change places. Every crossing would need a change that no wish allows.
+Alex Arkhipov found in 2012 that [this makes the whole difference](https://arxiv.org/abs/1209.3819). Let each sign occur in exactly two wishes, let the drawing hang together, and let an odd number of wishes demand $-1$, so that signs are impossible. Then actions can fulfil the wishes [exactly if the drawing cannot be made in the plane without crossings](https://arxiv.org/abs/2205.04645). A rough idea: letters of one wish may change places. So one can write them in the order in which the lines leave the point. If the drawing has no crossings, one can then put one wish into another along the lines, and at the end equal letters always stand side by side and cancel. Where lines have to cross, something like $xyxy$ can remain, and no wish says that this is nothing.
 
 The nine actions are not only a trick with cards. Two players sit in two rooms and cannot talk to each other. A judge names a row to Ada and a column to Ben. Ada writes three signs into her row with the product $1$. Ben writes three signs into his column with the product that is demanded there. They win if they have the same sign in the box where row and column meet.
 
@@ -691,7 +691,7 @@ Use the two searches again.
 Suppose that each list that can be fulfilled had such a text. Every list that cannot be fulfilled has a reason, by the last task, and a program can check a calculation. So the program with the two searches would always stop, and it would decide which lists can be fulfilled. We supposed that there is no such program.
 :::
 
-Whole numbers and actions are mirror images. For whole numbers a solution can always be shown, but no kind of reason explains every "nothing to find". For actions "nothing to find" can always be explained, but no kind of proof shows every solution.
+Whole numbers and actions are mirror images. For whole numbers a solution can always be shown, but no kind of reason that a program can check explains every "nothing to find". For actions "nothing to find" can always be explained, but no kind of proof that a program can check shows every solution.
 
 :::answer 3
 Signs, finite puzzles, complex numbers, real numbers, actions, whole numbers. **If there is no solution, is there always a reason?**
@@ -703,7 +703,7 @@ It depends on where one looks for solutions, and a reason must use the rules of 
 - If one may only add, a sum of multiples of the equations says $0 = 1$. Always a solution or a reason.
 - For finite puzzles and for complex numbers the multiples are formed with polynomials. Always a solution or a reason.
 - Among real numbers one needs squares, and with them there is again always a solution or a reason.
-- For actions there is always a reason if there is no solution. But no kind of proof shows every solution.
+- For actions there is always a reason if there is no solution. But no kind of proof that a program can check shows every solution.
 - Among whole numbers no kind of reason that a program can check is enough.
 
 A reason that was found in one world need not hold in another one. The table with nine signs is impossible and can be laid with four cards. And where there is no reason up to a given degree, there is a ghost, which passes every test up to this degree.

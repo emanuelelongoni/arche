@@ -31,7 +31,7 @@ The sentence that a complex solution of equations with fractions can be replaced
 
 No entry was found for the laws "Signs", "Adding up", "Finite puzzles", "Reason or ghost" and "No reasons for whole numbers". They are proved on the page.
 
-Told without proof, and no argument leans on them: Arkhipov's theorem and the theorems of Slofstra. The rough idea under Arkhipov's theorem is only an idea. The task "mirror" supposes that there is no program; Slofstra proved it.
+Told without proof: Arkhipov's theorem and the theorems of Slofstra. No task leans on them. The mirror paragraph and one line of the final answer rest on Slofstra's first theorem, which is cited. The rough idea under Arkhipov's theorem is only an idea. The task "mirror" supposes that there is no program; Slofstra proved it.
 
 ## What was checked
 

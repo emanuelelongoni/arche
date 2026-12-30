@@ -218,9 +218,22 @@ export const WORDS = { one: "abbABcdCDBcddCDabABD", two: "abABabAB", three: "abA
 export function sayShort(w, i, was) {
   if (!w) return `The word is gone, with ${some(was, "rule")}. It follows.`;
   const longest = Math.max(...[...w].map((_, k) => run(w, k).n)), n = i === undefined ? 0 : run(w, i).n;
-  const stuck = longest < 5 ? ` No piece of five stands anywhere in it. So the word does not follow.` : "";
+  const stuck = longest < 5 ? ` No piece of five stands anywhere in it.` : "";
   return `${i === undefined ? "" : `From this letter on only ${some(n, "letter")} of the rule ${n === 1 ? "stands" : "stand"} in a row. `}${some(w.length, "letter")}, ${some(was, "rule")} used.${stuck}`;
 }
 
 // ---------- Streets ----------
 export const sayStreets = (n) => `The rim has ${4 * n + 4} letters. The floor has ${2 * (2 ** n - 1)} tiles in ${2 * n} streets. The longest street has ${2 ** (n - 1)}.`;
+
+// ---------- Eight tiles round a corner, and two mirror images ----------
+// The ends of the letters round an inner corner: 0 is the beginning of a letter, 1 its end.
+export const SPOKES = ["b1", "a0", "d0", "c1", "d1", "c0", "b0", "a1"];
+const out = (e) => (e[1] === "0" ? e[0] : e[0].toUpperCase());
+/** The word round the petal between the spokes j and j + 1, to the left, from the inner corner on. */
+export function petal(j) {
+  const k = RULE.indexOf(out(SPOKES[j]));
+  return RULE.slice(k) + RULE.slice(0, k);
+}
+export const arrives = (j) => inverse(out(SPOKES[(j + 1) % 8]));
+/** Two octagons with the common edge a: both read to the left, from this edge on. */
+export const MIRROR = [RULE, inverse(RULE.slice(1)) + "A"].map((w, i) => (i ? w.at(-1) + w.slice(0, -1) : w));

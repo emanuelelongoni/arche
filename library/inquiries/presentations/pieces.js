@@ -63,7 +63,56 @@ function layTray(box, { mode, sizes, first, tools }) {
   draw();
 }
 
-const SHAPES = { right: [X.BARS[1], "bar, rising right"], left: [X.BARS[2], "bar, rising left"], lying: [X.BARS[0], "bar, lying"], one: [[[0, 0]], "single cell"], two: [X.tray(2), "tray, 2 rows"], three: [X.tray(3), "tray, 3 rows"] };
+const SHAPES = { right: [X.BARS[1], "bar, rising right"], left: [X.BARS[2], "bar, rising left"], lying: [X.BARS[0], "bar, lying"], one: [[[0, 0]], "single cell"], two: [X.tray(2), "tray, 2 rows"], three: [X.tray(3), "tray, 3 rows"], five: [X.tray(5), "tray, 5 rows"] };
+
+/** An arrowhead in the middle of an edge. */
+const arrow = (parent, [x, y], [dx, dy], r) => {
+  const n = Math.hypot(dx, dy) / r, [u, v] = [dx / n, dy / n];
+  return poly(parent, [[x + u, y + v], [x - 0.6 * u - 0.8 * v, y - 0.6 * v + 0.8 * u], [x - 0.6 * u + 0.8 * v, y - 0.6 * v - 0.8 * u]], "once__arrow");
+};
+
+/** The rim of a patch, and the same word on the floor with triangles and hexagons. */
+function layFloors(box, names, gold) {
+    const one = picture(box, "0 0 260 230", "A patch of cells and a walker on its rim"), two = picture(box, "0 0 260 230", "A floor of triangles and hexagons, and the same walk on it"), says = line(), word = el('<p class="once__word"></p>');
+    let shape = names[0], t = 0;
+    const draw = () => {
+      one.replaceChildren();
+      two.replaceChildren();
+      const cells = SHAPES[shape][0], rim = X.rim(cells), xs = rim.map((p) => p[0]), ys = rim.map((p) => p[1]), r = shape === "five" ? 21 : 32;
+      const mid = (l) => (Math.min(...l) + Math.max(...l)) / 2, P = hexAt(r, 130 - (mid(xs) * r * Math.sqrt(3)) / 2, 115 - (mid(ys) * r) / 2);
+      for (const c of cells) poly(one, X.corners(c).map(P), "once__cell once__cell--free");
+      if (t) poly(one, rim.slice(0, t + 1).map(P), "once__walked", false);
+      const me = P(rim[t]);
+      S("circle", { cx: f1(me[0]), cy: f1(me[1]), r: 7, class: "once__me" }, one);
+
+      const letters = rim.slice(1).map((q, k) => X.letter(rim[k], q)), path = letters.reduce((l, c) => [...l, c ? X.step(l.at(-1), c) : l.at(-1)], [[1, 0]]);
+      const f = path.map(X.flat), k = shape === "five" ? 34 : 40, m = [mid(f.map((p) => p[0])), mid(f.map((p) => p[1]))], Q = (p) => { const [x, y] = X.flat(p); return [130 + k * (x - m[0]), 115 + k * (y - m[1])]; };
+      const net = S("g", {}, two);
+      for (const d of X.fields(5)) {
+        const at = d.at.map(Q);
+        if (at.some(([x, y]) => x > -60 && x < 320 && y > -60 && y < 290)) poly(net, at, `once__floor once__floor--${d.kind}`);
+      }
+      for (const d of X.fields(5)) if (d.kind !== "six") {
+        const at = d.at.map(Q), c = [0, 1].map((i) => at.reduce((s, p) => s + p[i], 0) / 3);
+        if (c[0] < -20 || c[0] > 280 || c[1] < -20 || c[1] > 250) continue;
+        const l = X.walk(d.kind.repeat(3), d.at[0]).map(Q);
+        for (let i = 0; i < 3; i += 1) arrow(net, [(l[i][0] + l[i + 1][0]) / 2, (l[i][1] + l[i + 1][1]) / 2], [l[i + 1][0] - l[i][0], l[i + 1][1] - l[i][1]], 4.5);
+        const n = gold && d.kind === "b" && t === letters.length ? X.round(path, X.middle(d.at)) : 0;
+        text(two, [c[0], c[1] + (n ? 7 : 4)], n ? "once__count" : "once__end", n ? String(n).replace("-", "−") : d.kind);
+      }
+      if (t) poly(two, path.slice(0, t + 1).map(Q), "once__walked", false);
+      const start = Q(path[0]), you = Q(path[t]);
+      S("circle", { cx: f1(start[0]), cy: f1(start[1]), r: 9, class: "once__spot" }, two);
+      S("circle", { cx: f1(you[0]), cy: f1(you[1]), r: 7, class: "once__me" }, two);
+      word.innerHTML = letters.slice(0, t).filter(Boolean).map(show).join(" ") || "&nbsp;";
+      says.textContent = t === 0 ? "Both walkers stand at their beginning." : t < letters.length ? (letters[t - 1] ? `A step ${spoken(letters[t - 1])}.` : "An upright edge: no letter.") : X.key(path[0]) === X.key(path.at(-1)) ? `Once round. The walker on the second floor is back too.${gold ? ` The gold number is ${X.counts(path).b}.` : ""}` : "Once round. The walker on the second floor is not back.";
+      return letters.length;
+    };
+    const shapes = choice(names.map((k) => [k, SHAPES[k][1]]), shape, (k) => { shape = k; t = 0; draw(); });
+    const go = (to) => () => { const n = draw(); t = to(n); draw(); };
+    box.append(side(shapes, says, word, keys(button("One step", go((n) => (t === n ? 1 : t + 1))), button("Once round", go((n) => n)), button("Begin again", go(() => 0)))));
+    draw();
+  }
 
 export const pieces = {
   tray(box) { layTray(box, { mode: "bars", sizes: [5, 6, 8, 9], first: 8, tools: ["bar"] }); },
@@ -116,38 +165,37 @@ export const pieces = {
     draw();
   },
 
-  /** The rim of a patch, and the same word on the floor with triangles and hexagons. */
-  floors(box) {
-    const one = picture(box, "0 0 260 230", "A patch of cells and a walker on its rim"), two = picture(box, "0 0 260 230", "A floor of triangles and hexagons, and the same walk on it"), says = line(), word = el('<p class="once__word"></p>');
-    let shape = "right", t = 0;
-    const draw = () => {
-      one.replaceChildren();
-      two.replaceChildren();
-      const cells = SHAPES[shape][0], rim = X.rim(cells), xs = rim.map((p) => p[0]), ys = rim.map((p) => p[1]), r = 32;
-      const mid = (l) => (Math.min(...l) + Math.max(...l)) / 2, P = hexAt(r, 130 - (mid(xs) * r * Math.sqrt(3)) / 2, 115 - (mid(ys) * r) / 2);
-      for (const c of cells) poly(one, X.corners(c).map(P), "once__cell once__cell--free");
-      if (t) poly(one, rim.slice(0, t + 1).map(P), "once__walked", false);
-      const me = P(rim[t]);
-      S("circle", { cx: f1(me[0]), cy: f1(me[1]), r: 7, class: "once__me" }, one);
+  floors(box) { layFloors(box, ["right", "left", "lying", "one"], false); },
+  gold(box) { layFloors(box, ["two", "three", "five"], true); },
 
-      const letters = rim.slice(1).map((q, k) => X.letter(rim[k], q)), path = letters.reduce((l, c) => [...l, c ? X.step(l.at(-1), c) : l.at(-1)], [[1, 0]]);
-      const f = path.map(X.flat), k = 40, m = [mid(f.map((p) => p[0])), mid(f.map((p) => p[1]))], Q = (p) => { const [x, y] = X.flat(p); return [130 + k * (x - m[0]), 115 + k * (y - m[1])]; };
-      const net = S("g", {}, two);
-      for (const d of X.fields(5)) {
-        const at = d.at.map(Q);
-        if (at.some(([x, y]) => x > -60 && x < 320 && y > -60 && y < 290)) poly(net, at, `once__floor once__floor--${d.kind}`);
-      }
-      if (t) poly(two, path.slice(0, t + 1).map(Q), "once__walked", false);
-      const start = Q(path[0]), you = Q(path[t]);
-      S("circle", { cx: f1(start[0]), cy: f1(start[1]), r: 9, class: "once__spot" }, two);
-      S("circle", { cx: f1(you[0]), cy: f1(you[1]), r: 7, class: "once__me" }, two);
-      word.innerHTML = letters.slice(0, t).filter(Boolean).map(show).join(" ") || "&nbsp;";
-      says.textContent = t === 0 ? "Both walkers stand at their beginning." : t < letters.length ? (letters[t - 1] ? `A step ${spoken(letters[t - 1])}.` : "An upright edge: no letter.") : X.key(path[0]) === X.key(path.at(-1)) ? "Once round. The walker on the second floor is back too." : "Once round. The walker on the second floor is not back.";
-      return letters.length;
+  /** Tiles of the rule of eight. */
+  octagons(box) {
+    const svg = picture(box, "-165 -165 330 330", "Tiles with eight edges that meet at a corner, or two of them side by side"), says = line(), word = el('<p class="once__word"></p>');
+    let kind = "eight", on = -1;
+    const ring = (x, y, turn) => Array.from({ length: 8 }, (_, k) => { const u = turn + (k * Math.PI) / 4; return [x + 78 * Math.cos(u), y - 78 * Math.sin(u)]; });
+    const petal = (j) => {
+      const at = (r, u) => [r * Math.cos(u), -r * Math.sin(u)], q = Math.PI / 4;
+      return [[0, 0], ...Array.from({ length: 7 }, (_, k) => at(98 + 32 * Math.sqrt(Math.sin((Math.PI * k) / 6) + 1e-9), (j + k / 6) * q))];
     };
-    const shapes = choice(Object.entries(SHAPES).map(([k, [, name]]) => [k, name]), shape, (k) => { shape = k; t = 0; draw(); });
-    const go = (to) => () => { const n = draw(); t = to(n); draw(); };
-    box.append(side(shapes, says, word, keys(button("One step", go((n) => (t === n ? 1 : t + 1))), button("Once round", go((n) => n)), button("Begin again", go(() => 0)))));
+    const draw = () => {
+      svg.replaceChildren();
+      // corners of each tile to the left round it, beginning where its word begins
+      const w = 78 * Math.cos(Math.PI / 8), tiles = kind === "eight" ? Array.from({ length: 8 }, (_, j) => petal(j)) : [ring(-w, 0, -Math.PI / 8), ring(w, 0, (7 * Math.PI) / 8)], words = kind === "eight" ? tiles.map((_, j) => X.petal(j)) : X.MIRROR;
+      tiles.forEach((t, j) => {
+        const node = poly(svg, t, `once__petal${j === on ? " once__petal--on" : ""}`);
+        node.dataset.name = String(j);
+        press(node, `Tile ${j + 1}`, () => { on = j; keep(svg, draw); });
+      });
+      if (on >= 0) tiles[on].forEach((p, k) => {
+        const q = tiles[on][(k + 1) % 8], c = words[on][k], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], mid = tiles[on].reduce((s, x) => [s[0] + x[0] / 8, s[1] + x[1] / 8], [0, 0]), s = c === c.toLowerCase() ? 1 : -1;
+        arrow(svg, m, [s * (q[0] - p[0]), s * (q[1] - p[1])], 7);
+        const d = Math.hypot(m[0] - mid[0], m[1] - mid[1]), f = (d - (kind === "two" ? 17 : k === 0 || k === 7 ? 13 : -15)) / d;
+        text(svg, [mid[0] + (m[0] - mid[0]) * f, mid[1] + (m[1] - mid[1]) * f + 5], "once__end", c.toLowerCase());
+      });
+      word.innerHTML = on < 0 ? "&nbsp;" : [...words[on]].map(show).join(" ");
+      says.textContent = on < 0 ? (kind === "eight" ? "Eight tiles round one corner." : "Two tiles with a common edge.") : kind === "eight" ? "Read to the left from the corner in the middle. Two edges lie inside, and six lie on the rim." : on === 0 ? "Read to the left from the common edge: the rule." : "Read to the left from the common edge: the rule backwards.";
+    };
+    box.append(side(choice([["eight", "eight round a corner"], ["two", "two mirror images"]], kind, (v) => { kind = v; on = -1; draw(); }), says, word));
     draw();
   },
 

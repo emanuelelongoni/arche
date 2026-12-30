@@ -15,7 +15,7 @@ There are $36$ cells, so twelve bars should do.
 :::piece tray
 :::
 
-*Press a cell to lay a bar with its middle there.* Press again to turn it, and once more to take it away. Try the other trays too.
+*Press a cell to lay a bar with its middle there.* Press the same cell again to turn it, and after the last direction it is taken away. Any other cell of a bar takes it away at once. Try the other trays too.
 
 :::answer 0
 Whoever lays the bars looks at the inside. One could also walk once round the tray, along its rim, and never look in. **What does a rim know of what it encloses?** Does it know how many cells there are? Does it know whether they can be filled? Write down a first answer.
@@ -32,7 +32,7 @@ Since $2$ and $3$ have no common factor, $3$ divides $\frac{N(N+1)}{2}$ exactly 
 A finer argument is known from chessboards. One paints the cells so that every bar covers the same number of cells of each colour, and then counts the colours.
 
 :::try paint
-Paint the cells with three colours so that every bar, wherever it lies, covers one cell of each colour. Does this show for any of the trays that are left that it cannot be filled?
+Let the honeycomb go on without end. Paint its cells with three colours so that every bar, wherever it lies, covers one cell of each colour. How many ways are there? Cut a tray out of the painted honeycomb. Does the painting show for any of the trays that are left that it cannot be filled?
 +++ A hint
 Number the rows $0, 1, 2, \dots$ from the top, and the cells of each row $0, 1, 2, \dots$ from the left. A step along a bar leads from the cell $(i, j)$ to $(i, j+1)$, to $(i+1, j)$ or to $(i+1, j+1)$.
 +++ Another hint
@@ -40,7 +40,9 @@ Take the remainder of $i + j$ on division by $3$ as the colour.
 +++ Ours
 Give the cell $(i, j)$ the remainder of $i + j$ on division by $3$ as its colour. Along a bar the sum $i + j$ grows with each step by $1$, by $1$ or by $2$. In each case three neighbours in the line get three different colours.
 
-If the tray can be filled, each colour occurs equally often. Does it? Three cells that follow one another in a row have the three colours. So in row $i$, which has $i + 1$ cells, one only has to look at the last one or two. In the row $i = 3m$ one cell is left over, $j = 3m$, with the colour $0$. In the row $i = 3m + 1$ two are left over, $j = 3m$ and $j = 3m + 1$, with the colours $1$ and $2$. In the row $i = 3m + 2$ none is left over. So the colours are balanced after $3m + 2$ rows and after $3m + 3$ rows, and these are just the trays that are left. The colours show nothing.
+Except for the names of the colours there is no other way. Three cells that touch one another have three different colours, for any two of them lie side by side in some bar. And if two neighbours are painted, the next cell in their line must have the third colour. So everything follows from the three cells.
+
+If the tray can be filled, each colour occurs equally often. Does it? Three cells that follow one another in a row have the three colours. So in row $i$, which has $i + 1$ cells, one only has to look at the last one or two. In the row $i = 3m$ one cell is left over, $j = 3m$, with the colour $0$. In the row $i = 3m + 1$ two are left over, $j = 3m$ and $j = 3m + 1$, with the colours $1$ and $2$. In the row $i = 3m + 2$ none is left over. So the colours are balanced after $3m + 2$ rows and after $3m + 3$ rows, and these are just the trays that are left. This painting shows nothing.
 :::
 
 Instead of colours one can write numbers into the cells. Any numbers will do for which every bar covers a sum that is divisible by $3$. If the sum over the whole tray is not divisible by $3$, the tray cannot be filled.
@@ -106,7 +108,7 @@ If one begins one edge earlier, this is $(b^{-1}a)^N\, b^N\, a^{-N}$. Each side 
 Words can be put to work. Let $a$ and $b$ stand for two things that one can do and also undo, for example two shuffles of a few cards. Then every word is a list of things to do, read from the left. Some lists have no effect at all: after $a\,a^{-1}$ everything is as before.
 
 :::law What goes round
-A patch without holes is covered exactly by tiles without holes. Let each letter stand for something that can be done and undone, so that the word of every tile has no effect. Then the word of the patch has no effect either.
+A patch without holes is covered exactly by tiles without holes, whose rims come to no corner twice. Let each letter stand for something that can be done and undone, so that the word of every tile has no effect. Then the word of the patch has no effect either.
 :::
 
 It does not matter at which corner one begins to read a word. If $uv$ has no effect, then $v$ undoes $u$, and so $vu$ has no effect either.
@@ -165,7 +167,7 @@ There are [quite different proofs](A:comb.games.integer-side) of this, with an i
 # A second floor
 @ Which walk betrays the bars?
 
-For the tray we need two shuffles $a$ and $b$ so that $a^3$ and $b^3$ have no effect. Then the leaning bars have none. The lying bar has none either if also $(ab^{-1})^3$ has none. Is there anything that obeys these three rules and is not too small to notice the tray?
+For the tray it would be enough to find two shuffles $a$ and $b$ so that $a^3$ and $b^3$ have no effect. Then the leaning bars have none. The lying bar has none either if also $(ab^{-1})^3$ has none. Is there anything that obeys these three rules and is not too small to notice the tray?
 
 There is a floor for it. It is laid with triangles and hexagons. At each corner one grey triangle, one gold one and two hexagons meet. The step $a$ leads along an edge of the grey triangle, turning right round it. The step $b$ leads along an edge of the gold triangle, turning left round it. So from each corner exactly one step $a$ and exactly one step $b$ lead away, and one of each arrives.
 
@@ -189,7 +191,7 @@ So the bars leave no trace. And the tray? If $3$ divides $N$, then $(b^{-1}a)^N\
 But the walk that comes back has gone somewhere. *How often did it go round a gold triangle?* Count each gold triangle as often as the walk goes round it to the left, count a round to the right as $-1$, and add over all gold triangles. Call the result the *gold number* of the walk.
 
 :::law What adds up
-A patch without holes is covered exactly by tiles without holes, and the word of each tile leads back to its beginning on the second floor. Then the word of the patch does too, and its gold number is the sum of the gold numbers of the tiles.
+A patch without holes is covered exactly by tiles without holes, whose rims come to no corner twice, and the word of each tile leads back to its beginning on the second floor. Then the word of the patch does too, and its gold number is the sum of the gold numbers of the tiles.
 :::
 
 It does not matter at which corner of the second floor a walk begins. The floor can be shifted and turned by a third of a full turn so that any corner comes to lie on any other, and the grey, the gold and the arrows on the grey and the gold again. It does not matter either at which corner of the rim one begins to read, for a closed walk goes round the same places wherever it begins.
@@ -202,6 +204,11 @@ What does the way $P$ contribute, if one goes there and back?
 The first law says that the word of the patch leads back, and so does every closed walk along the rims of the tiles. For a walk round a single tile, to the left, the gold number is that of the tile. Now let a walk $W_1W_2$ be cut by the way $P$ into $W_1P$ and $P^{-1}W_2$. On the second floor $P$ and $P^{-1}$ lead along the same edges, there and back. So $W_1P\,P^{-1}W_2$ goes round every triangle just as often as $W_1W_2$ does. So the gold number of the whole walk is the sum of those of the two parts. If the law holds for patches with fewer tiles, it therefore holds for this one.
 :::
 
+:::piece gold
+:::
+
+*The same two floors.* After each full round every gold triangle tells how often the walk has gone round it.
+
 :::try gold
 Find the gold numbers of the three bars. Then find that of the tray with $N$ rows for $N = 3k$. What follows?
 +++ A hint
@@ -213,7 +220,7 @@ Take the rim as $(b^{-1}a)^{3k}\, b^{3k}\, a^{-3k}$. Each of the three parts lea
 
 *The tray.* The part $(b^{-1}a)^{3k}$ goes $k$ times round a hexagon, $a^{-3k}$ goes $k$ times round a grey triangle, and $b^{3k}$ goes $k$ times to the left round a gold triangle. So the tray has the gold number $k$.
 
-If the tray were covered with bars, its gold number would be a sum of zeros. So a tray with $3k$ rows, $k \ge 1$, cannot be filled. For nine rows no numbers and no colours could have shown this.
+If the tray were covered with bars, its gold number would be a sum of zeros. So a tray with $3k$ rows, $k \ge 1$, cannot be filled. For nine rows no numbers and no colours could have shown this, for one can cover each of its cells once with sixteen bars laid and one taken away.
 :::
 
 Eight rows are still missing. For $N = 3k + 2$ the rim is $(b^{-1}a)^{3k+2}\,b^{3k+2}\,a^{-3k-2}$. Leave out the $3k$ steps in each part that lead round and back. The gold number falls by $k$, as before, and what remains is the rim of the tray with two rows, which has only three cells. Walk it on the second floor: it leads once round a gold triangle, to the left. So the gold number of the tray is $k + 1$.
@@ -222,7 +229,7 @@ Eight rows are still missing. For $N = 3k + 2$ the rim is $(b^{-1}a)^{3k+2}\,b^{
 A tray with $N$ rows, $N \ge 1$, can never be filled with bars of three.
 :::
 
-John Conway and Jeffrey Lagarias [proved this in 1990](https://www.nokia.com/bell-labs/publications-and-media/publications/tiling-with-polyominoes-and-combinatorial-group-theory/), with this second floor. They also showed that no painting can do it.
+John Conway and Jeffrey Lagarias [proved this in 1990](https://www.nokia.com/bell-labs/publications-and-media/publications/tiling-with-polyominoes-and-combinatorial-group-theory/), with this second floor. They also showed that for $8, 9, 17, 18, \dots$ rows no argument with colours or numbers can do it.
 
 ## Up and down
 
@@ -278,16 +285,16 @@ Turn everything round. Until now there was a tray, and we looked for something t
 $$ab = ba .$$
 Bring everything to one side, $a\,b\,a^{-1}b^{-1}$. A *rule* is a word that shall have no effect. Which other words then have no effect either, whatever the letters may stand for, as long as they obey the rules?
 
-Two things are certainly allowed. *One may put in or strike out a letter next to its reverse*, like $a\,a^{-1}$ or $a^{-1}a$. And *one may put in a rule*, at any place, also backwards and read from any of its letters on. If these steps lead from the empty word to a word $w$, we say that $w$ *follows* from the list. The least number of rules that one must put in on the way is the *cost* of $w$.
+Two things are certainly allowed. *One may put in or strike out a letter next to its reverse*, like $a\,a^{-1}$ or $a^{-1}a$. And *one may put in a rule*, at any place, also backwards and read from any of its letters on. If these steps lead from the empty word to a word $w$, we say that $w$ *follows* from the list. The least number of rules that one must put in on the way is the *cost* of $w$. One may also go from $w$ to the empty word, at the same cost. For a rule that has been put in can be taken out by putting in its reverse beside it and striking out.
 
-Nothing else follows. For take the words as things to do, and count two of them as the same if such steps lead from one to the other. Then the letters obey the rules, and only those words have no effect that follow from the list. This is [the largest world](R:dev.grp.free.von-dyck.two-short-rules) in which the rules hold, and its name is the *group* with these letters and rules.
+Nothing else follows. For take the words as things to do, and count two of them as the same if such steps lead from one to the other. Then the letters obey the rules, and only those words have no effect that follow from the list. This is [the largest world](R:dev.grp.free.von-dyck.two-short-rules) in which the rules hold, and its name is the *group* with these letters and rules. A list may also be endless, and [some groups cannot do without](R:dev.grp.obey.lamps.million-rules) such a list.
 
 :::try sixes
 Show that $a^3b^2a^{-3}b^{-2}$ follows from $ab = ba$. What does it cost at most?
 +++ A hint
 Lay it out. What does a rule look like on the board of squares?
 +++ Ours
-Read $b^{-2}a^{3}b^{2}a^{-3}$ or simply exchange neighbours. Each time that one replaces $ab$ by $ba$ one has put in one rule, for $ab = (a\,b\,a^{-1}b^{-1})\,b\,a$. To carry both $b$ to the left past three $a$ takes $6$ exchanges, and then $b^2a^3a^{-3}b^{-2}$ can be struck out. So the cost is at most $6$. On the board of squares this is the rim of three times two squares, and each exchange lays one of them.
+Exchange neighbours. Each time that one replaces $ab$ by $ba$ one has put in one rule, for $ab = (a\,b\,a^{-1}b^{-1})\,b\,a$. To carry both $b$ to the left past three $a$ takes $6$ exchanges, and then $b^2a^3a^{-3}b^{-2}$ can be struck out. So the cost is at most $6$. On the board of squares this is the rim of three times two squares, and each exchange lays one of them.
 :::
 
 :::piece swap
@@ -376,7 +383,7 @@ One rule turns $t\,a\,t^{-1}$ into $a^2$. Then $t\,a^2t^{-1} = t\,a\,t^{-1}\,t\,
 
 *Choose $n$.* The floor has a lower half and an upper half that is shifted by one unit. All tiles are equal: one edge $a$ on one side, two on the other, and an edge $t$ at each end. They are drawn smaller and smaller only because there is no room for them on flat paper.
 
-Is there no better way? Here one can really see it. Each tile has exactly two edges with the letter $t$. Enter a tile through one of them and leave it through the other. On the far side of this edge there is the next tile, or the outside. So the tiles of any floor for this rule form *streets*. A street begins at a $t$ on the rim and ends at a $t$ on the rim, and two streets never cross. If a thread carries the letter $t$, it is a street with no tile.
+Is there no better way? Here one can really see it. Each tile has exactly two edges with the letter $t$. Enter a tile through one of them and leave it through the other. On the far side of this edge there is the next tile, or the outside. So the tiles of any floor for this rule form *streets*. A street that begins at a $t$ on the rim ends at another $t$ on the rim, and two streets never cross. Other streets may close into rings inside, and we do not need them. If a thread carries the letter $t$, it is a street with no tile.
 
 :::try pairs
 There are $4n$ letters $t$ and $t^{-1}$ on the rim of a floor for $w_n$. Which of them are joined by streets? Show that in the first half, $t^n a\,t^{-n}$, the streets join the $j$th $t$ with the $j$th $t^{-1}$ counted from the end.
@@ -449,11 +456,16 @@ and then again $a_{\text{end}}$.
 
 Go round a corner inside the floor, from edge to edge. With each tile one takes a step in this ring. If one never turns back, one must take at least eight steps to return.
 
-Suppose that one turns back. Then two tiles meet along an edge, and at this edge both have the same corner. So they are mirror images of one another: read from this edge on, one says the rule and the other says it backwards. Take both out. The hole has a rim $u\,u^{-1}$ that can be sewn up letter by letter. If a part of the floor is cut off in this way, throw it away. We get a floor for the same word with two tiles fewer, and this is impossible.
+Suppose that one turns back. Then one has crossed an edge between two tiles, and the corner before the edge joins the same two ends as the corner behind it. In the rule each such corner occurs only once. So the two tiles are different ones, and they are mirror images of one another: read from this edge on, one says the rule and the other says it backwards. Take both out. The hole has a rim $u\,u^{-1}$ that can be sewn up letter by letter. If a part of the floor is cut off in this way, throw it away. We get a floor for the same word with two tiles fewer, and this is impossible.
 :::
 
+:::piece octagons
+:::
+
+*Press a tile to read round it.* In the first picture eight tiles meet at one corner. They are drawn as petals, for eight real octagons have no room there on flat paper. The second picture shows two tiles that are mirror images.
+
 :::try count
-The floor has $F \ge 2$ tiles and its rim has $L$ edges. For a corner $v$ on the rim let $c(v)$ be the number of tiles that meet there. Show that the sum of the numbers $4 - c(v)$ over all corners of the rim is at least $16F + 8$.
+The floor has $F \ge 2$ tiles and its rim has $L$ edges. For a corner $v$ on the rim let $c(v)$ be the number of corners of tiles that meet there. Show that the sum of the numbers $4 - c(v)$ over all corners of the rim is at least $16F + 8$.
 +++ A hint
 For a disc, corners minus edges plus tiles is $1$. Count the corners of the tiles, and count the edges, in two ways.
 +++ Ours
@@ -462,9 +474,11 @@ $$V = 1 + 3F - \tfrac L2 .$$
 The tiles have $8F$ corners together. At each inner corner of the floor at least eight of them meet. So
 $$8F \ge 8V + \sum c(v) = 8 + 24F - 4L + \sum c(v),$$
 and therefore $\sum \bigl(4 - c(v)\bigr) = 4L - \sum c(v) \ge 16F + 8$.
+
+For the eight petals $F = 8$ and $L = 48$. At $40$ corners of the rim one tile lies, and at $8$ there are two. So the sum is $40 \cdot 3 + 8 \cdot 2 = 136$, and this is exactly $16 \cdot 8 + 8$.
 :::
 
-Now distribute this sum among the tiles. A corner of the rim that belongs to a single tile gives it $3$. A corner at which $c \ge 2$ tiles meet gives each of them $\frac{4 - c}{c}$, and this is at most $1$.
+Now distribute this sum among the tiles. If at a corner of the rim only one corner of a tile lies, this tile gets $3$. If $c \ge 2$ corners of tiles meet there, each of them brings its tile $\frac{4 - c}{c}$, and this is at most $1$.
 
 :::try six
 Show that for $F \ge 2$ at least two tiles have six edges in a row on the rim.
@@ -487,7 +501,7 @@ A floor may consist of several discs and threads that hang together at single co
 +++ Another hint
 The word begins somewhere on the rim. This beginning may lie in the middle of a run of six. Why are two such tiles a help?
 +++ Ours
-A floor with as few tiles as possible consists of discs, whose rims come to no corner twice, and of threads. They hang together at single corners, like the branches of a tree. Mark also the corner at which $w$ begins to be read.
+A floor with as few tiles as possible consists of discs, whose rims come to no corner twice, and of threads. They hang together at single corners, like the branches of a tree. Each disc is itself a floor with as few tiles as possible for its own rim, since otherwise one could exchange it for a smaller one. So what we have shown about discs holds for it. Mark also the corner at which $w$ begins to be read.
 
 If there are several parts, at least two of them hang on the rest by one corner only. The marked corner lies in at most one of these two, if one does not count the corners at which they hang. Take the other part. If it is a thread, a letter stands next to its reverse in $w$. This was excluded. So it is a disc, and $w$ contains its rim as one piece, read from the corner at which it hangs. If there is only one part, it is a disc too, since a single thread would again bring a letter next to its reverse. It is read from the marked corner on.
 
@@ -498,6 +512,8 @@ So whoever is stuck may say: this word does not follow. Max Dehn found [this pro
 
 :::try price
 Show that a word with $L$ letters that follows from the rule of eight costs at most $\frac L4$.
++++ A hint
+What becomes of six letters of the rule that stand in a row, and how much shorter is the word then?
 +++ Ours
 Strike out letters next to their reverses, as long as there are any. This costs nothing. If the word is not empty, it contains six letters of the rule in a row. Replace them by the reverse of the other two. For this one puts in one rule, and the word becomes shorter by at least $4$. So this can happen at most $\frac L4$ times.
 :::
@@ -548,7 +564,7 @@ For the other direction: a word that costs at most $B$ has a floor with at most 
 *From the second to the first.* Let a word $w$ with $L$ letters be given. Calculate $B(L)$. If $w$ follows, it has a floor with at most $B(L)$ tiles. Its edges belong to tiles or occur on the walk round it. So if no rule has more than $q$ letters, there are at most $q\,B(L) + L$ edges. There are only finitely many ways to draw such a floor. Try them all.
 :::
 
-So a rim would have to say how large its floor can be. In 1955 Pyotr Novikov showed that there is [a finite list of rules](A:grp.undecidable.novikov-boone) for which no program decides which words follow, and William Boone found another proof in 1958. For such a list the largest cost of a word with $L$ letters grows faster than *every* function that a program can calculate. If a calculable bound existed, one would only have to try all floors up to this size.
+So a rim would have to say how large its floor can be. In 1955 Pyotr Novikov showed that there is [a finite list of rules](A:grp.undecidable.novikov-boone) for which no program decides which words follow, and William Boone found another proof in 1958. For such a list no function that a program can calculate is a bound for the cost of the words that follow. Whatever program somebody writes to say how many tiles are enough for $L$ letters, for some $L$ it says too little.
 
 :::try witness
 There is a second way to search. While one person tries all floors, another one tries all shuffles of $1, 2, 3, \dots$ cards that obey the rules, and looks whether the word has an effect. When do the two together come to an end with every word?
@@ -616,7 +632,7 @@ For the second question take a very small covering of a surface that is not a ba
 +++ Ours
 The five sides together are a disc. One can press the box flat so that the bottom lies in the middle and the four walls round it, and nothing overlaps. It is a patch without holes, and its rim is the rim of the sixth side. By the first law it has no effect.
 
-In the same way for every covering of a ball with tiles without holes: all tiles but one form a disc. For other surfaces it is false. Take a sheet with four edges, and glue the right edge to the left one and the upper one to the lower one. The result is the surface of a ring, covered with a single tile. All tiles but one have no effect, for there are no others. But the word of this tile is $a\,b\,a^{-1}b^{-1}$, and $a$ and $b$ may be any two shuffles.
+In the same way for every covering of a ball with tiles whose rims come to no corner twice: all tiles but one form a disc. For other surfaces it is false. Take a sheet with four edges, and glue the right edge to the left one and the upper one to the lower one. The result is the surface of a ring, covered with a single tile. All tiles but one have no effect, for there are no others. But the word of this tile is $a\,b\,a^{-1}b^{-1}$, and $a$ and $b$ may be any two shuffles.
 :::
 
 ## New, and still open
@@ -643,11 +659,11 @@ Then the largest cost of a word grows like a tower $2^{2^{2^{\cdots}}}$ whose he
 :::
 
 :::ours
-If the patch has no holes, the rim knows everything that adds up from tile to tile. This is more than the number of cells. Whatever the letters may stand for, if no tile has an effect, the rim has none. On the second floor even the number of rounds adds up, and so the rim of a tray knows how many more clovers stand upright than on their heads, although it does not know where a single one of them lies.
+If the patch has no holes, the rim knows the sum of everything that one can collect while walking and that cancels when one goes along an edge there and back. The number of cells is of this kind, but there is more. Whatever the letters may stand for, if no tile has an effect, the rim has none. On the second floor even the number of rounds adds up, and so the rim of a tray knows how many more clovers stand upright than on their heads, although it does not know where a single one of them lies.
 
 What it can say in this way is exactly whether there is a floor of rules inside it, with tiles that may be bent and turned over. This is not the same as whether the tray can be filled. If the rim says no, it is impossible. If it says yes, one still has to look inside.
 
-It does not say how large the floor is. For some lists one sees at the rim the next tile that must be there, and takes it away, until nothing is left. For others a rim of $84$ letters encloses two million tiles. And there are finite lists for which no program can calculate a bound. Then there are words for which nobody can tell from the rim when to stop looking.
+It does not say how large the floor is. For some lists one sees at the rim a tile that one can take away, and then the next one, until nothing is left. For others a rim of $84$ letters encloses two million tiles. And there are finite lists for which no program can calculate a bound. Then no program can tell for every rim when to stop looking.
 
 To say no one needs a witness, two shuffles or a second floor. To say yes one needs a floor. Each of them can be laid on the table and checked. The art is to know which of the two to look for.
 :::

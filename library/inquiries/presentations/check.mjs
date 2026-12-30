@@ -112,6 +112,10 @@ for (let n = 0; n < 4000; n += 1) {
   w = X.reduce(w);
   if (w) { assert(longest(w) >= 6, w); let used = 0; const L = w.length; while (w) { const i = range(w.length).find((k) => X.run(w, k).n >= 6); w = X.shorten(w, i); used += 1; } assert(used <= L / 4); }
 }
+range(8).forEach((j) => { assert(turned.slice(0, 8).includes(X.petal(j))); assert.equal(X.petal(j).at(-1), X.arrives(j)); });
+assert.equal(new Set(range(8).map(X.petal)).size, 8);
+assert.equal(X.MIRROR[0], X.RULE); assert(X.MIRROR[1][0] === "A" && turned.slice(8).includes(X.MIRROR[1]));
+assert.equal(X.reduce(X.MIRROR[0].slice(1) + X.MIRROR[1].slice(1)), ""); assert.equal(40 * 3 + 8 * 2, 16 * 8 + 8);
 { // the words of the piece: any order of presses ends well for the first, and the two others are stuck
   const end = (w) => { const s = range(w.length).filter((i) => X.run(w, i).n >= 5); return s.length ? new Set(s.flatMap((i) => [...end(X.shorten(w, i))])) : new Set([w]); };
   assert.deepEqual([...end(X.WORDS.one)], [""]);

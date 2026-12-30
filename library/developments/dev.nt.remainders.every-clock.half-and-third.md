@@ -165,8 +165,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "For every $m$ there is an $x$" is not "there is an $x$ for every $m$". The solutions for different moduli may have nothing to do with each other.
 - Remainders do not see signs, and they do not see denominators that have an inverse.
-- To solve something modulo $m$, treat the primes in $m$ separately and paste the results.
-- For a linear equation one modulus is enough, the greatest common divisor of the coefficients. For a system one asks all moduli.
+- To solve something modulo $m$, write $m$ as a product of powers of different primes. Solve it modulo each of these powers, not only modulo the primes, and paste the results with the Chinese remainder theorem.
+- For one linear equation whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system one asks all moduli.
 :::
 
 ## Problems
@@ -184,7 +184,7 @@ Let $f = (x^2 - 2)(x^2 - 3)(x^2 - 6)$.
 +++ hint
 (b) By (a) it is not a prime. Try powers of $2$.
 +++
-(a) None of $2, 3, 6$ is the square of a fraction. For $p = 2$ the number $0$ is a root, and for $p = 3$ too. Let $p \ge 5$, and suppose that neither $2$ nor $3$ is a square modulo $p$. Then $2^{(p-1)/2} = -1$ and $3^{(p-1)/2} = -1$, so $6^{(p-1)/2} = (-1)(-1) = 1$, and $6$ is a square. So one of the three factors has a root.
+(a) A root among the fractions would make one of the factors $0$. So let $\left(\frac uv\right)^2 = n$ with a reduced fraction and $n$ one of $2, 3, 6$. Then $u^2 = nv^2$, so every prime that divides $v$ divides $u$ too. There is no such prime, so $v = \pm1$ and $n = u^2$. But none of $2, 3, 6$ is the square of an integer. Now the primes. For $p = 2$ the number $0$ is a root, and for $p = 3$ too. Let $p \ge 5$, and suppose that neither $2$ nor $3$ is a square modulo $p$. Then $2^{(p-1)/2} = -1$ and $3^{(p-1)/2} = -1$, so $6^{(p-1)/2} = (-1)(-1) = 1$, and $6$ is a square. So one of the three factors has a root.
 
 (b) Take $8$. If $x$ is odd, then $x^2 \equiv 1$ and $f(x) \equiv (-1)(-2)(-5) = -10 \equiv 6$. If $x$ is even, then $x^2$ is $0$ or $4$ modulo $8$, and $f(x)$ is $(-2)(-3)(-6) = -36 \equiv 4$ or $2 \cdot 1 \cdot (-2) = -4 \equiv 4$. So $f(x)$ is never $0$ modulo $8$.
 :::
@@ -198,7 +198,7 @@ $$ax + by = r, \qquad cx + dy = s .$$
 
 (b) Why does this not contradict the example with $x + y = 0$ and $x + y = c$?
 +++ hint
-Let $(x, y)$ solve it modulo $D$. Then $ax + by = r + Du$ and $cx + dy = s + Dv$ with integers $u, v$. Look for the solution of $ax' + by' = Du$, $cx' + dy' = Dv$ by Cramer's rule.
+Let $(x, y)$ solve it modulo $|D|$. The multiples of $|D|$ are the multiples of $D$. So $ax + by = r + Du$ and $cx + dy = s + Dv$ with integers $u, v$. Look for the solution of $ax' + by' = Du$, $cx' + dy' = Dv$ by Cramer's rule.
 +++
 (a) Let $ax + by = r + Du$ and $cx + dy = s + Dv$. Put $x' = du - bv$ and $y' = av - cu$. Then
 

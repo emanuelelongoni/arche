@@ -43,7 +43,7 @@ There is a second way, without an endless chain. Let $x$ be what is made altoget
 $$x = Ax + d, \qquad\text{so}\qquad (I - A)\,x = d .$$
 
 For our numbers $I - A = \begin{pmatrix}0.9 & -0.2\\ -0.6 & 0.8\end{pmatrix}$ has the determinant $0.6$, and
-$$(I - A)^{-1} = \frac1{0.6}\begin{pmatrix}0.8 & 0.2\\ 0.6 & 0.9\end{pmatrix} = \begin{pmatrix}\frac43 & \frac13\\ 1 & \frac32\end{pmatrix} .$$
+$$(I - A)^{-1} = \frac1{0.6}\begin{pmatrix}0.8 & 0.2\\ 0.6 & 0.9\end{pmatrix} = \begin{pmatrix}\frac43 & \frac13\\[6pt] 1 & \frac32\end{pmatrix} .$$
 
 So the answer to the first question is the first column: *$\frac43$ tonnes of steel and $1$ tonne of coal must be made, so that one tonne of steel is left.*
 
@@ -61,7 +61,7 @@ This way of describing an economy is due to Wassily Leontief, who set up such ta
 
 ## One plan is enough
 
-It may go wrong. If one tonne of coal needed one tonne of steel, the rounds would become larger and larger. How can one tell whether an economy can meet a demand, and not only this one, but *every* demand?
+It may go wrong. If one tonne of coal needed one and a half tonnes of steel, the rounds would become larger and larger. How can one tell whether an economy can meet a demand, and not only this one, but *every* demand?
 
 Suppose that the planners show one single plan $x$ in which *something is left of every good*: $Ax < x$ in every coordinate. In our economy [$x = (1, 1)$ is such a plan][^plans], because $Ax = (0.3, 0.8)$.
 
@@ -93,19 +93,19 @@ If $A$ is irreducible, the last condition says that the Perron number is less th
 
 ::drills plan
 
-## Tonnes and hundredweights
+## Tonnes and sacks
 
-Now to the guess. In our table the column of steel has the sum $0.7$, and the column of coal $0.4$. Let us count the coal in units of $100$ kilograms. The economy is the same, but the table is now this one:
+Now to the guess. In our table the column of steel has the sum $0.7$, and the column of coal $0.4$. Let us count the coal in sacks of $100$ kilograms. The economy is the same, but the table is now this one:
 
-| | for $1$ t of steel | for $100$ kg of coal |
+| | for $1$ t of steel | for $1$ sack of coal |
 |---|---|---|
 | steel | $0.1$ t | $0.02$ t |
-| coal | $6$ | $0.2$ |
+| coal | $6$ sacks | $0.2$ sacks |
 
 :::pause
 Now the column of steel has the sum $6.1$. Has the economy become impossible?
 +++
-Of course not. The sum adds tonnes of steel to hundredweights of coal, and *it says nothing*. The entries depend on the units.
+Of course not. The sum adds tonnes of steel to sacks of coal, and *it says nothing*. The entries depend on the units.
 :::
 
 If the good $i$ is measured in new units, the matrix $A$ becomes $DAD^{-1}$ with a diagonal matrix $D$. [Its eigenvalues are the same.](/read/dev.lin.invariant.field.quarter-turn) So the growth number has a meaning, and a sum of a column has none.
@@ -130,7 +130,7 @@ This is the same equation as before, for rows. So $p = w(I - A)^{-1} = w + wA + 
 :::pause
 Let a tonne of steel and a tonne of coal each need one hour, $w = (1, 1)$. Find the prices. Then calculate the work for the demand of one tonne of steel in another way.
 +++
-$p = (1, 1)\begin{pmatrix}\frac43 & \frac13\\ 1 & \frac32\end{pmatrix} = \left(\frac73, \frac{11}6\right)$. So a tonne of steel costs $\frac73$ hours. On the other hand, for one tonne of steel one makes $\frac43$ t of steel and $1$ t of coal, with one hour for each, and this is again $\frac73$ hours.
+$p = (1, 1)\begin{pmatrix}\frac43 & \frac13\\[6pt] 1 & \frac32\end{pmatrix} = \left(\frac73, \frac{11}6\right)$. So a tonne of steel costs $\frac73$ hours. On the other hand, for one tonne of steel one makes $\frac43$ t of steel and $1$ t of coal, with one hour for each, and this is again $\frac73$ hours.
 :::
 
 This is no accident: $pd = w(I - A)^{-1}d = wx$. *What the buyer pays for the demand is the work of the whole plan.* One can sum up along the chain backwards, from good to good, or multiply prices by the demand.
@@ -148,7 +148,7 @@ Finally $As = Ad + A^2d + \cdots = s - d$.
 :::
 
 :::recall guess
-The sentence is wrong. A sum of a column depends on the units, and one can make it as large as one likes by choosing them. But a grain of truth is in it. An economy can meet every demand exactly if there are *some* units, for example the prices of the goods, in which every sum of a column is less than one. This was your guess:
+The sentence is wrong. A sum of a column depends on the units. If a good uses up any other good, one can make its sum as large as one likes. But a grain of truth is in it. An economy can meet every demand exactly if there are *some* units, for example the prices of the goods, in which every sum of a column is less than one. This was your guess:
 :::
 
 ## What to take with you
@@ -162,7 +162,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - What is a quantity for the column is a price for the row.
 :::
 
-The same series is met by [readers who leave a page again and again](/read/dev.lin.positive.links.thousand-pages): there $A$ is the chance to go on.
+The same series is met by [readers who leave a page again and again](/read/dev.lin.positive.links.thousand-pages): there the links, together with the chance to go on, take the place of $A$.
 
 ## Problems
 

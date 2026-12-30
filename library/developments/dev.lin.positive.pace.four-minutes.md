@@ -37,7 +37,7 @@ $(0, 0)$, $(5, 3)$, $(8, 8)$, $(13, 11)$, $(16, 16)$. At A the trains leave afte
 Can one do it evenly? Let A begin one minute after B, with the times $(1, 0)$. Then the next departures are $(5, 4)$, $(9, 8)$, and so on. *Every four minutes, at both stations.*
 
 :::figure days
-Time runs to the right. Above: both stations begin at the time 0. Below: A begins one minute later. The full lines are trains for which a station has to wait.
+Time runs to the right. Above: both stations begin at the time 0. Below: A begins one minute later. The lines are the trains between the stations, and each station has to wait for them. The circle lines are left out, because they never come later.
 :::
 
 ::live lin-positive/own-timetable
@@ -122,7 +122,7 @@ Our stations show how the beginning can stay alive. All four trips exist, so not
 :::pause
 Why? What do the trains between the stations have in common with [the beetles](/read/dev.lin.positive.zeros.three-year-beetles)?
 +++
-Only the slowest round trip sets the pace, and it has two trips. So its trains have a clock with two hours. The circle lines could mix the hours, but their trains always come early and have no influence. *Only the slowest rounds count, for the pace and also for the clock.*
+Only the slowest round trip sets the pace, and it has two trips. So its trains have a clock with two hours. The circle lines could mix the hours, but their trains always come early and have no influence. *Here only the slowest round counts, for the pace and also for the clock.*
 :::
 
 And the last line answers the second question of the beginning. To make a circle line faster is of no use. Make one of the two trips between A and B faster. If the trip from B to A takes $3$ minutes in place of $5$, their mean is $3$. Now the round at B is as slow as they are, and any more money on this line would be wasted.
@@ -132,7 +132,7 @@ And the last line answers the second question of the beginning. To make a circle
 ## A bridge
 
 There is a reason why the two worlds are so alike. For large numbers $h$ the greatest of several terms $e^{ha}, e^{hb}, \ldots$ is much greater than all the others. So the sum behaves like its greatest term:
-$$\max(a, b) \;\le\; \tfrac1h\ln\left(e^{ha} + e^{hb}\right) \;\le\; \max(a, b) + \tfrac{\ln2}h .$$
+$$0 \;\le\; \tfrac1h\ln\left(e^{ha} + e^{hb}\right) - \max(a, b) \;\le\; \tfrac{\ln2}h .$$
 And products become sums in the exponent. So take the ordinary matrix with the entries $e^{hb_{ij}}$ and its ordinary Perron number $\rho_h$.
 
 :::atom lin.positive.log-limit | From sums of products to the greatest sum

@@ -30,7 +30,7 @@ export default function OwnEconomy() {
       </svg>
       <div aria-live="polite">
         <p>Round 0 is the demand, round 1 is what is needed for it, round 2 is what is needed for round 1, and so on. Steel is green, coal is brown.</p>
-        <p>In the long run the rounds change on average by the factor {dec(rho, 3)}. {x ? `Altogether ${dec(x[0], 2)} t of steel and ${dec(x[1], 2)} t of coal must be made.` : "This is not less than 1. So not every demand can be met."}</p>
+        <p>In the long run each round is on average at most about {dec(rho, 3)} times the one before. {x ? `Altogether ${dec(x[0], 2)} t of steel and ${dec(x[1], 2)} t of coal must be made.` : "This is not less than 1. So not every demand can be met."}</p>
       </div>
     </>
   );

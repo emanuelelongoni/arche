@@ -24,7 +24,7 @@ export default function OwnBeginnings() {
   );
   return (
     <>
-      <p>Pull the four entries of the matrix, from 1 to 9, and the two beginnings.</p>
+      <p>The new upper number is {m[0][0]} times the upper one plus {m[0][1]} times the lower one, and the new lower number is {m[1][0]} times the upper one plus {m[1][1]} times the lower one. Pull these four numbers, from 1 to 9, and the two beginnings.</p>
       <div className="table-of" style={{ "--n": 2 } as React.CSSProperties}>
         {m.flatMap((r, i) => r.map((a, j) => (
           <Scrub key={`${i}${j}`} value={a} min={1} max={9} label={`row ${i + 1}, column ${j + 1}`} on={(v) => set(m.map((q, k) => (k === i ? q.map((b, l) => (l === j ? v : b)) : q)))} />

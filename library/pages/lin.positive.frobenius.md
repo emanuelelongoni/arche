@@ -54,7 +54,7 @@ neighbours:
 
 ## What holds for which matrix?
 
-There are four conditions, each weaker than the one before. Each step costs something.
+There are four conditions, each weaker than the one before. In this table the first step costs nothing. The other two do.
 
 | | all entries positive | some power positive | irreducible | no negative entry |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ Let $A$ be irreducible with the period $h$. Sort the places by their hour: $C_0,
 :::claim classes | Each hour lives for itself
 The matrix $A^h$ keeps each class apart. On each of them it is primitive, with the Perron number $\rho^h$. If $u$ and $v$ are the kept row and column of $A$, then the part $\sum_{i \in C_l}u_iv_i$ is the same for all $h$ classes.
 +++
-Each path with $h$ arrows leads back into the same class. Let $i$ and $j$ be in one class. The lengths of the round trips from $j$ to $j$ have the greatest common divisor $h$, so [all large multiples of $h$ are such lengths](/atom/lin.positive.primitive.proof). A path from $j$ to $i$ has a length that is a multiple of $h$. So for all large $k$ there is a path from $j$ to $i$ with $hk$ arrows. As there are finitely many pairs, some power of $A^h$ has only positive entries on the class.
+Each path with $h$ arrows leads back into the same class. Let $i$ and $j$ be in one class. The lengths of the round trips from $j$ to $j$ have the greatest common divisor $h$, so all large multiples of $h$ are such lengths: divide them by $h$, and use [the second step here](/atom/prob.chains.aperiodic.proof). A path from $j$ to $i$ has a length that is a multiple of $h$. So for all large $k$ there is a path from $j$ to $i$ with $hk$ arrows. As there are finitely many pairs, some power of $A^h$ has only positive entries on the class.
 
 The part of $v$ on the class is positive, and $A^hv = \rho^hv$. So the Perron number there is $\rho^h$.
 

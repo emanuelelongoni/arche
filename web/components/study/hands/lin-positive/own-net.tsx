@@ -9,13 +9,14 @@ import "./positive.css";
 
 const N = 5, L = "ABCDE";
 const from = (links: string): Pattern => Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => links.split(" ").includes(L[i] + L[j])));
-const START: [string, Pattern][] = [["a small net", from("AB AC BC CA DA DC ED")], ["two groups", from("AB BA CD DE EC")], ["a trap", from("AB BC CA AD DE ED")], ["a round", from("AB BC CD DE EA")]];
+const START: [string, Pattern][] = [["a small net", from("AB AC BC CA DA DC ED")], ["two groups", from("AB BA BC CA DE ED")], ["a trap", from("AB BC CA AD DE ED")], ["a round", from("AB BC CD DE EA")]];
 /** Five pages, links, and how the readers spread over them. */
 export default function OwnNet() {
   const [a, set] = useState(START[0][1]);
   const [c, stay] = useState(85);
   const [k, wait] = useState(0);
-  let r = [1, 0, 0, 0, 0], end = r.map(() => 1 / N);
+  const [s, begin] = useState(0);
+  let r = [0, 1, 2, 3, 4].map((i) => (i === s ? 1 : 0) as number), end = r.map(() => 1 / N);
   for (let i = 0; i < k; i++) r = read(a, c / 100, r);
   for (let i = 0; i < 3000; i++) end = read(a, c / 100, end);
   const off = r.reduce((s, v, i) => s + Math.abs(v - end[i]), 0);
@@ -45,7 +46,8 @@ export default function OwnNet() {
           </svg>
         </div>
       </div>
-      <Dial id="net-k" label={`Steps: ${k}. All readers begin at A.`} value={k} min={0} max={40} on={wait} says={`${k} steps`} />
+      <Choose names={[...L]} at={s} on={begin} label="All readers begin at" />
+      <Dial id="net-k" label={`Steps: ${k}. All readers begin at ${L[s]}.`} value={k} min={0} max={40} on={wait} says={`${k} steps`} />
       <Dial id="net-c" label={`${c} percent of the readers follow a link, the others open any page.`} value={c} min={0} max={100} step={5} on={stay} says={`${c} percent`} />
       <p aria-live="polite">{c < 100 ? `The brown marks show the ranking. The shares differ from it by ${dec(off, 4)} in all, and ${c} percent can promise at most ${dec(2 * (c / 100) ** k, 4)}.` : "Now nobody leaves the links, and nothing is promised. Watch whether the shares settle."}</p>
     </>

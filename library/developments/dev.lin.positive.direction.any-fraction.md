@@ -47,9 +47,9 @@ $$\frac{17 + 2 \cdot 3}{1 + 2} = \frac13 \cdot 17 + \frac23 \cdot 3 .$$
 
 This is no accident. For all positive $x$ and $y$ and every matrix with positive entries,
 
-$$\frac{(Ax)_i}{(Ay)_i} = \sum_j w_{ij}\,\frac{x_j}{y_j} \qquad\text{with}\quad w_{ij} = \frac{a_{ij}y_j}{(Ay)_i} .$$
+$$\frac{(Ax)_i}{(Ay)_i} = \sum_j w_{ij}\,\frac{x_j}{y_j} .$$
 
-The weights $w_{ij}$ are positive, and for each $i$ their sum is $1$. So every new ratio [lies between the least and the greatest of the old ones][^mix], and it is equal to one of these two only if all old ratios are equal.
+The weights $w_{ij} = \frac{a_{ij}y_j}{(Ay)_i}$ are positive, and for each $i$ their sum is $1$. So every new ratio [lies between the least and the greatest of the old ones][^mix], and it is equal to one of these two only if all old ratios are equal.
 
 [^mix]: ![mix]
   The least and the greatest ratio, step after step, for the matrix of the opening. Each new interval lies inside the old one.
@@ -58,15 +58,15 @@ The weights $w_{ij}$ are positive, and for each $i$ their sum is $1$. So every n
 
 ## How fast?
 
-Let $m$ be the least and $M$ the greatest of the old ratios. "Strictly between" is not yet enough. The gap could shrink by less and less in each step, and stop at a positive number. We need a factor that is the same in every step.
+Let $m$ be the least and $M$ the greatest of the old ratios. "Strictly between" is not yet enough. The gap could shrink by less and less in each step, and stop at a positive number. We need a factor that is the same in every step. For a column $z$ let $\sigma(z)$ be the sum of its entries.
 
 :::pause
 Let $\alpha$ be the least and $\beta$ the greatest entry of $A$. The column $u = x - my$ has no negative entry. Bound $\frac{(Au)_i}{(Ay)_i}$ from below by something that does not depend on $i$.
 +++
-Let $\sigma$ stand for the sum of the entries of a column. Then $(Au)_i \ge \alpha\,\sigma(u)$ and $(Ay)_i \le \beta\,\sigma(y)$. So each new ratio is at least $m + \frac\alpha\beta \cdot \frac{\sigma(u)}{\sigma(y)}$.
+We have $(Au)_i \ge \alpha\,\sigma(u)$ and $(Ay)_i \le \beta\,\sigma(y)$. So each new ratio is at least $m + \frac\alpha\beta \cdot \frac{\sigma(u)}{\sigma(y)}$.
 :::
 
-In the same way $w = My - x$ has no negative entry, and each new ratio is at most $M - \frac\alpha\beta \cdot \frac{\sigma(w)}{\sigma(y)}$. Now $u + w = (M - m)\,y$, so $\sigma(u) + \sigma(w) = (M - m)\,\sigma(y)$. Both ends of the interval move inwards, and together by at least $\frac\alpha\beta(M - m)$:
+So the lower end of the interval moves up by at least $\frac\alpha\beta \cdot \frac{\sigma(u)}{\sigma(y)}$. In the same way $w = My - x$ has no negative entry, and each new ratio is at most $M - \frac\alpha\beta \cdot \frac{\sigma(w)}{\sigma(y)}$. Now $u + w = (M - m)\,y$, so $\sigma(u) + \sigma(w) = (M - m)\,\sigma(y)$. Both ends of the interval move inwards, and together by at least $\frac\alpha\beta(M - m)$:
 
 $$\text{new gap} \;\le\; \Bigl(1 - \frac\alpha\beta\Bigr) \cdot \text{old gap} .$$
 
@@ -121,6 +121,8 @@ All $z_j$ lie in the disc with the radius $|z_i|$, and so does each average of t
 Let $A$ have only positive entries, and let $Av = \rho v$ with $\rho > 0$ and $v$ positive. Every other complex eigenvalue $\lambda$ of $A$ satisfies $|\lambda| < \rho$. The number $\rho$ is a simple root of the characteristic polynomial, and all its eigenvectors are multiples of $v$.
 :::
 
+The text above gives the bound and the eigenvectors. That the root is simple is a little more, and [the proof](/atom/lin.positive.perron-dominant.proof) shows it.
+
 For the matrix of the opening the other eigenvalue is $1 - \sqrt2 \approx -0.414$. Its quotient with $\rho$ is about $-0.17$. This is the factor from the table, and the sign says that the ratios change sides in each step.
 
 There are [two more proofs of Perron's theorem](/atom/lin.positive.perron.comparison). One of them looks for the column with the best least ratio. The other one starts with the largest eigenvalue. Neither shows as directly how the start is forgotten.
@@ -137,7 +139,8 @@ $$\frac{(Ax)_i}{(Ay)_i} = m + \frac{(Au)_i}{(Ay)_i} \ge m + \frac{\alpha\,\sigma
 and
 $$\frac{(Ax)_i}{(Ay)_i} = M - \frac{(Aw)_i}{(Ay)_i} \le M - \frac{\alpha\,\sigma(w)}{\beta\,\sigma(y)} .$$
 Any two ratios differ by at most the difference of the two bounds. This is
-$$M - m - \frac\alpha\beta \cdot \frac{\sigma(u) + \sigma(w)}{\sigma(y)} = \Bigl(1 - \frac\alpha\beta\Bigr)(M - m) .$$
+$$M - m - \frac\alpha\beta \cdot \frac{\sigma(u) + \sigma(w)}{\sigma(y)} .$$
+As $\sigma(u) + \sigma(w) = (M - m)\,\sigma(y)$, it is $\bigl(1 - \frac\alpha\beta\bigr)(M - m)$.
 :::
 
 :::recall guess

@@ -71,7 +71,7 @@ The difference from before is a small one: $|\lambda| \le \rho$ in place of $|\l
 
 ## The clock
 
-What do the beetles have that hinders them from forgetting? All round trips have a length that is a multiple of $3$. So one can hang up a clock with three hours. Whoever is of age $1$ at hour $0$ is of age $2$ at hour $1$. The beetles that were young in the first year and those that were young in the second year *never meet at the same age in the same year*.
+What do the beetles have that hinders them from forgetting? All round trips have a length that is a multiple of $3$. So one can hang up a clock with three hours. Whoever is of age $1$ at hour $0$ is of age $2$ at hour $1$. Take the beetles that are young in the first year and those that are young in the second year. Their descendants *are never of the same age in the same year*.
 
 In general let $h$ be the greatest common divisor of the lengths of all round trips. It is called the *period* of $A$.
 
@@ -81,13 +81,13 @@ Suppose that beetles already have a few young ones in their second year, so that
 There are round trips of the lengths $2$ and $3$. The period is $1$. The possible lengths are the numbers $2a + 3b$, and these are all numbers from $2$ on.
 :::
 
-This is always so. [All multiples of the greatest common divisor can be written as $2a + 3b$ and so on, if negative numbers are allowed](/read/dev.nt.division.linear-equation.reached-from-two). Without negative numbers one misses some small ones, but [from some number on all multiples are reached](/atom/prob.chains.aperiodic.proof). So if $h = 1$, one can come from every place to every place in exactly $k$ steps for all large $k$. *Then $A$ is primitive, some power $A^k$ has only positive entries, and this power forgets every beginning.*
+In general, too, all large lengths occur that the clock allows. [All multiples of the greatest common divisor can be written as $2a + 3b$ and so on, if negative numbers are allowed](/read/dev.nt.division.linear-equation.reached-from-two). Without negative numbers one misses some small ones, but [from some number on all multiples are reached](/atom/prob.chains.aperiodic.proof). So if $h = 1$, one can come from every place to every place in exactly $k$ steps for all large $k$. *Then $A$ is primitive, some power $A^k$ has only positive entries, and this power forgets every beginning.*
 
 :::atom lin.positive.primitive | When the beginning is forgotten
 Let $A$ be irreducible with the Perron number $\rho$ and the period $h$. The eigenvalues with $|\lambda| = \rho$ are exactly the $h$ numbers $\rho\zeta$ with $\zeta^h = 1$. In particular $A$ is primitive exactly if $h = 1$, and exactly if every other eigenvalue satisfies $|\lambda| < \rho$.
 :::
 
-Here is the reason for the eigenvalues. Let $c(i)$ be the hour at which the place $i$ is reached from a fixed place. Each arrow leads one hour further. Now turn the coordinate $v_i$ of the positive eigenvector by the angle that belongs to its hour, and take $z_i = \zeta^{-c(i)}v_i$.
+Here is the reason for the eigenvalues. Let $c(i)$ be the hour at which the place $i$ is reached from a fixed place. It does not depend on the path: two paths to $i$ can be continued by the same way back, and both round trips are multiples of $h$. Each arrow leads one hour further. Now turn the coordinate $v_i$ of the positive eigenvector by the angle that belongs to its hour, and take $z_i = \zeta^{-c(i)}v_i$.
 
 :::pause
 Calculate $(Az)_i$. Which hour have all places $j$ from which an arrow leads to $i$?
@@ -95,7 +95,7 @@ Calculate $(Az)_i$. Which hour have all places $j$ from which an arrow leads to 
 They all have the hour $c(i) - 1$. So $(Az)_i = \sum_j a_{ij}\zeta^{-c(i) + 1}v_j = \zeta \cdot \zeta^{-c(i)}\,(Av)_i = \rho\zeta\,z_i$. *So $\rho\zeta$ is an eigenvalue.*
 :::
 
-For the other direction one reads this backwards. If $|\lambda| = \rho$, no weight may be lost in the averages, so all numbers that enter at one place must have the same direction. So along each arrow the direction turns by the same angle. After a round trip it must be back, and this gives $\zeta^h = 1$.
+For the other direction one reads this backwards. Let $Az = \lambda z$ with $|\lambda| = \rho$. Then $\rho|z| \le A|z|$, and multiplied by the kept positive row $u$ both sides are equal. So $\rho|z| = A|z|$. This means that in no sum $\sum_j a_{ij}z_j$ anything cancels: all numbers that enter at one place have the same direction. So along each arrow the direction turns by the same angle. After a round trip it must be back, and this gives $\zeta^h = 1$.
 
 :::figure powers
 The powers 1 to 7. A dark field is a positive entry. Above: the beetles of the opening. Below: beetles that also have young ones in their second year. From the fifth power on there is no zero.
@@ -146,7 +146,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If nothing can cancel, it is enough to ask whether there is a path.
 - "Every place can be reached" does not say "all at the same time". A common divisor of all round trips is a clock that never stops.
 - If a matrix is inconvenient, look for a better one that commutes with it.
-- Eigenvalues with the same absolute value are the trace of something that goes round.
+- If an irreducible matrix without negative entries has several eigenvalues of the *greatest* absolute value, there is a clock.
 :::
 
 A net of web pages has neither property: there are pages without a way back, and there are rounds. [One small change repairs both](/read/dev.lin.positive.links.thousand-pages).

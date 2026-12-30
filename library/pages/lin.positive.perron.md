@@ -61,7 +61,7 @@ neighbours:
 
 :::note
 ![one-step-exactly]
-*How much a step shrinks.* To the right the logarithm of the ratio before the step, upwards after it. The curve is nowhere steeper than $0.172$.
+*How much a step shrinks.* To the right the logarithm of the ratio before the step, upwards after it. The curve is nowhere steeper than $0.172$. (Heights are drawn four times too large.)
 :::
 
 The proof in the reading says that in each step the gap between the least and the greatest ratio shrinks by the factor $1 - \frac\alpha\beta$, with the least and the greatest entry of the matrix. For $\begin{pmatrix}1 & 2\\ 1 & 1\end{pmatrix}$ this is $\frac12$. But in the experiment the factor was about $0.17$. What is the truth?
@@ -84,7 +84,7 @@ For the matrix of the fractions $ad = 1$ and $bc = 2$, so $q = \frac{\sqrt2 - 1}
 
 If $ad = bc$, the factor is $0$: the matrix has rank one, and it forgets everything in a single step.
 
-Garrett Birkhoff found in 1957 that this holds with any number of rows. One calculates $q$ for all choices of two rows and two columns, and the greatest of these numbers is the best factor for the logarithm of $\frac Mm$.
+The distance $\ln\frac Mm$ of two directions is called *Hilbert's metric*. Garrett Birkhoff showed in 1957 ("Extensions of Jentzsch's theorem") that something like the claim holds with any number of rows. We only quote it. One calculates $q$ for all choices of two rows and two columns, and the greatest of these numbers is the best factor for this distance.
 
 ::drills exact
 

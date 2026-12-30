@@ -12,7 +12,7 @@ const show = (v: number) => dec(v, Number.isInteger(v) ? 0 : 2);
 export default function OwnGuess() {
   const [m, set] = useState(START);
   const [x, guess] = useState<number[]>([1, 1, 1]);
-  const r = ratios(m, x), rho = perron(m), top = 28, at = (v: number) => (20 + (v / top) * 380).toFixed(1);
+  const r = ratios(m, x), rho = perron(m), top = 28 * Math.ceil(Math.max(...r) / 28 - 1e-9), at = (v: number) => (20 + (v / top) * 380).toFixed(1);
   const [lo, hi] = [Math.min(...r), Math.max(...r)];
   const step = () => { const s = shares(times(m, x)); const big = Math.max(...s); guess(s.map((v) => Math.round((v / big) * 1000) / 100)); };
   return (
@@ -28,9 +28,9 @@ export default function OwnGuess() {
       <svg viewBox="0 0 420 96" className="art" role="img" aria-label={`The ratios ${r.map((v) => dec(v, 2)).join(", ")} on a line from 0 to ${top}`}>
         <rect className="pos-soft" x={at(lo)} y={28} width={Math.max(0, Number(at(hi)) - Number(at(lo))).toFixed(1)} height={24} />
         <path className="pos-axis" d="M20 40H400" />
-        {[0, 7, 14, 21, 28].map((v) => <g key={v}><path className="pos-axis" d={`M${at(v)} 36V44`} /><text className="pos-text pos-text--wide" x={at(v)} y={76}>{v}</text></g>)}
+        {[0, 1, 2, 3, 4].map((q) => (q * top) / 4).map((v) => <g key={v}><path className="pos-axis" d={`M${at(v)} 36V44`} /><text className="pos-text pos-text--wide" x={at(v)} y={76}>{v}</text></g>)}
         <path className="pos-b" d={`M${at(rho)} 18V62`} />
-        {r.map((v, i) => <circle key={i} className="pos-fill-a" cx={at(Math.min(v, top))} cy={40} r={6} />)}
+        {r.map((v, i) => <circle key={i} className="pos-fill-a" cx={at(v)} cy={40} r={6} />)}
       </svg>
       <div aria-live="polite">
         <p>After one step the three coordinates are multiplied by {r.map((v) => dec(v, 2)).join(", ")}. So the growth lies between {dec(lo, 2)} and {dec(hi, 2)}. The brown line is at {dec(rho, 4)}.</p>

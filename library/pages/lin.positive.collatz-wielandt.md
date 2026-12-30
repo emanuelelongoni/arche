@@ -31,10 +31,9 @@ neighbours:
         says: 'The guess with equal coordinates gives the least and the greatest sum of a row as bounds.'
   elsewhere:
     items:
-      - atom: comb.spectra.rayleigh
-        name: A quotient of two forms
+      - name: A quotient of two forms
         how: for symmetric matrices
-        says: 'There every vector gives a lower bound for the largest eigenvalue, also one with negative coordinates.'
+        says: 'For a symmetric matrix each $x \ne 0$ gives a lower bound $\frac{x^{\mathsf T}Ax}{x^{\mathsf T}x}$ for the largest eigenvalue, also with negative coordinates.'
       - atom: lin.positive.productive
         name: One plan for all demands
         how: the bound with q less than one

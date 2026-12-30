@@ -147,7 +147,7 @@ piles:
 - name: gain
   title: What a group can gain
   show: 2
-  note: '*Without links from outside a group gets at most its share.*'
+  note: '*If no other page sends readers, a group gets at most its share.*'
   items:
   - id: dev.lin.positive.links.thousand-pages/gain-bound
     marks:
@@ -159,8 +159,8 @@ piles:
       world: a farm of pages
       load: 1
     form: numbers
-    question: A net has $10\,000$ pages. A group of $200$ pages gets no link from outside. How much weight can the whole group have at most? How much has
-      it if all its links lead out of the group, and $c = 0.8$?
+    question: A net has $10\,000$ pages. Every page outside of a group of $200$ pages has links, but none of them leads into the group. How much weight
+      can the whole group have at most? How much has it if all its links lead out of the group, and $c = 0.8$?
     rows:
     - at most
     - all links lead out
@@ -180,7 +180,7 @@ piles:
       world: trusted pages
       load: 2
     form: choice
-    question: Bored readers now open only one of ten trusted pages. Nobody links to a certain page. What is its weight?
+    question: Bored readers now open only one of ten trusted pages. Every page has links, but none leads to a certain page. What is its weight?
     options:
     - $0$, if it is not one of the ten
     - $\frac{1 - c}n$, as for every page
@@ -210,5 +210,5 @@ piles:
     answer: true
     explanation: 'Now all its readers who follow a link go to the first page, and more of them come back. Before, half of them went to the group and were
       lost for the page. So a page can influence its own weight by its links, although a link gives weight only to others. How much it can win is bounded:
-      without links from outside, a group never gets more than its share.'
+      a group into which no other page sends readers never gets more than its share.'
     lean: *id001

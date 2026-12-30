@@ -53,14 +53,14 @@ Whoever has read [how many zeros growth can bear](/read/dev.lin.positive.zeros.t
 ::live lin-positive/own-net
 
 :::pause
-Try "two groups", "a trap" and "a round", with $100$ percent of the readers following links. What goes wrong in each case?
+Try "two groups", "a trap" and "a round", with $100$ percent of the readers following links. Change the page where they begin, too. What goes wrong in each case?
 +++
-- *Two groups* without a link between them: each one keeps the readers that it has. There are many stationary distributions, and the limit depends on the start.
-- *A trap*: some pages link only to each other. Whoever comes there never comes back. In the end the trap has all readers, however unimportant its pages are.
+- *Two groups* without a link between them: each one keeps the readers that it has. There are many stationary distributions, and where the readers end depends on where they begin. If they begin at D, they do not even settle.
+- *A trap*: some pages link only to each other. Whoever comes there never comes back. If one can fall into it from every page, in the end the trap has all readers, however unimportant its pages are.
 - *A round*: the readers go round and round and are never spread.
 :::
 
-So this is false: "For every finite net the readers settle down in the end." [The smallest example](/atom/lin.positive.false-convergence.counterexample) has two pages that link to each other.
+So this is false: "For every finite net the readers settle down in the end." [The smallest example](/atom/lin.positive.false-convergence.witness) has two pages that link to each other.
 
 There is one more small trouble. Some pages have no links at all. We agree that a reader on such a page opens any page of the whole net, each with the same chance.
 
@@ -121,12 +121,12 @@ This also shows what $c$ does. If $c$ is small, journeys are short, and all page
 
 ## What do the thousand pages gain?
 
-Now to the shop. Let $S$ be its page together with the thousand new ones. They may link to each other as they like. Suppose that *no page from outside links to them*.
+Now to the shop. Let $S$ be its page together with the thousand new ones. They may link to each other as they like. Suppose that *none of the links of other pages leads to them*, and that every other page has at least one link. (Otherwise some readers would come from pages without links, because there they open any page.)
 
 :::pause
 Let $r(S)$ be the weight of all of $S$. Where do the readers in $S$ come from? Find a bound.
 +++
-A part $c$ of the readers follows links. Those who are in $S$ after following a link were in $S$ before, so they are at most $c\,r(S)$. The others open any page, and the part $\frac{|S|}n$ of them opens one of $S$. So $r(S) \le c\,r(S) + (1 - c)\frac{|S|}n$, and
+A part $c$ of the readers follows links. Whoever is in $S$ after following a link was in $S$ before, so they are at most $c\,r(S)$. The others open any page, and the part $\frac{|S|}n$ of them opens one of $S$. So $r(S) \le c\,r(S) + (1 - c)\frac{|S|}n$, and
 $$r(S) \le \frac{|S|}n .$$
 :::
 
@@ -136,7 +136,7 @@ A shop with its new pages. Weight comes in only through readers who are bored. T
 
 *However cunningly the pages link to each other, together they get at most the share that they have among all pages.* Links inside a group only move the weight about. So one can collect it on one page, but one cannot make any.
 
-Is this enough? The thousand pages do help the shop a little, because each of them gets some readers by chance. In a net of a billion pages this is a millionth. To take this away as well, change the readers who are bored: let them not open any page, but only *pages that one trusts*. The theorem holds with any distribution $\nu$ in place of $\left(\frac1n, \ldots\right)$, and the bound becomes $r(S) \le \nu(S)$. If none of the thousand pages is trusted, they get nothing.
+Is this enough? The thousand pages do help the shop a little, because each of them gets some readers by chance. In a net of a billion pages this is a millionth. To take this away as well, change the readers who are bored: let them not open any page, but only *pages that one trusts*. The theorem holds with any distribution $\nu$ in place of $\left(\frac1n, \ldots\right)$, and in the same way as before one gets $r(S) \le \nu(S)$. If none of the thousand pages is trusted, they get nothing.
 
 ::drills gain
 
@@ -146,14 +146,16 @@ Let $P$ be a stochastic matrix, $\nu$ a distribution, $0 \le c < 1$ and $F(r) = 
 What is $\sum_j\bigl|\sum_i z_ip_{ij}\bigr|$ at most?
 +++
 Let $z = r - s$. The part $(1 - c)\nu$ cancels, so $F(r) - F(s) = c\,zP$. And
-$$\|zP\| = \sum_j\Bigl|\sum_i z_ip_{ij}\Bigr| \le \sum_j\sum_i|z_i|\,p_{ij} = \sum_i|z_i|\sum_jp_{ij} = \|z\| ,$$
+$$\|zP\| = \sum_j\Bigl|\sum_i z_ip_{ij}\Bigr| \le \sum_j\sum_i|z_i|\,p_{ij} .$$
+Sum over $j$ first. This gives
+$$\sum_i|z_i|\sum_jp_{ij} = \sum_i|z_i| = \|z\| ,$$
 because each row of $P$ has the sum $1$. This is the first claim.
 
 If $F(r) = r$ and $F(s) = s$, then $\|r - s\| = \|F(r) - F(s)\| \le c\|r - s\|$. As $c < 1$, this is only possible for $\|r - s\| = 0$.
 :::
 
 :::recall guess
-The circle leads somewhere. "Important is what important pages point to" is an equation $r = rP$, and one solves it by beginning with any guess and repeating. With readers who sometimes leave, there is one solution, and the error falls by the factor $c$ in each step. The thousand pages together gain at most their share among all pages, and nothing at all if readers begin only on pages that one trusts. This was your guess:
+The circle leads somewhere. "Important is what important pages point to" is an equation $r = rP$, and one solves it by beginning with any guess and repeating. With readers who sometimes leave, there is one solution, and the error falls by the factor $c$ in each step. If no other page sends readers to them, the thousand pages together get at most their share among all pages, and nothing at all if readers begin only on pages that one trusts. This was your guess:
 :::
 
 ## What to take with you
@@ -184,7 +186,7 @@ So $\|r' - r\| \le c\|r' - r\| + 2c\,r_q$, and the claim follows. *A page can ch
 :::
 
 :::write shop proof | The best farm
-In a net of $n$ pages no page links to the shop $T$ or to its $m$ new pages. Each new page links only to $T$, and $T$ links to all new pages, and to nothing else. Let $t$ be the weight of $T$, and let readers who are bored open any page.
+In a net of $n$ pages every page has a link, but no other page links to the shop $T$ or to its $m$ new pages. Each new page links only to $T$, and $T$ links to all new pages, and to nothing else. Let $t$ be the weight of $T$, and let readers who are bored open any page.
 
 (a) Show that $t = \dfrac{1 + cm}{(1 + c)\,n}$.
 

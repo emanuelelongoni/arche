@@ -13,15 +13,15 @@
     - "The two bounds are proved by a positive vector with whole coordinates, and not only read off from a program."
     - "The answer to 3. is compared with a second calculation, in which one entry is really changed."
     - "In 4. it is said which conclusions become doubtful, and not only that the model is simple."
-  note: "The derivative of $\\rho$ with respect to $a_{ij}$ is $\\frac{u_iv_j}{uv}$, with the kept row $u$ and the kept column $v$. Derive it, if you use it: multiply $A'v' = \\rho'v'$ by the row $u$. The entry with the greatest number is often not the one that matters most."
+  note: "The derivative of $\\rho$ with respect to $a_{ij}$ is $\\frac{u_iv_j}{uv}$, with the kept row $u$ and the kept column $v$. Derive it, if you use it: multiply $A'v' = \\rho'v'$ by the row $u$. The entry with the greatest number is often not the one that matters most. If a last stage has no more young ones, no arrow leads back from it, and the matrix is not irreducible. Then leave this stage out for the bounds and add it again at the end."
   why: Whoever protects a species has little money and must decide where it helps. The kept row answers this question, and one sees it only after having asked it with real numbers.
 - id: a-ranking-that-can-be-attacked
   title: A ranking that can be attacked
   question: |-
     Take a small net of real links: the pages of one topic in an encyclopedia, the citations between some papers, or the games of a tournament. Ten to thirty places are enough.
 
-    1. Write down the matrix and the rule with a small share $1 - d$ for jumps. Say what you do with places without links. Compute the ranking for $d = 0.85$.
-    2. Which places change their rank for $d = 0.5$ and for $d = 0.99$? Explain one of the changes with the arrows.
+    1. Write down the matrix and the rule with a small share $1 - c$ for jumps, with the chance $c$ of following a link. Say what you do with places without links. Compute the ranking for $c = 0.85$.
+    2. Which places change their rank for $c = 0.5$ and for $c = 0.99$? Explain one of the changes with the arrows.
     3. Now you own one of the last places and may invent five new places with links of your choice. How high can you raise your place? Prove an upper bound for its share, or say why you believe that there is none below $1$.
     4. Suggest a change of the rule against this attack, and say what it costs honest places.
   good:
@@ -29,7 +29,7 @@
     - "It is said how many steps were made and which bound for the error this gives."
     - "The attack is compared with the ranking before, with the same number of places in both calculations or with a remark about the difference."
     - "In 4. an example is given in which the new rule treats a good place worse."
-  note: "The error is multiplied by at most $d$ in each step, so for $d = 0.99$ one needs many more steps than for $d = 0.5$. In 3. first consider the links between your own six places, and then what comes from outside."
+  note: "The error is multiplied by at most $c$ in each step, so for $c = 0.99$ one needs many more steps than for $c = 0.5$. In 3. first consider the links between your own six places, and then what comes from outside."
   why: A theorem says that the ranking exists and is unique. It does not say that it is fair. Both must be known before one uses it.
 - id: a-timetable-with-reserve
   title: A timetable with reserve

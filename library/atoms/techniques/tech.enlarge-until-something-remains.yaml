@@ -1,0 +1,112 @@
+id: tech.enlarge-until-something-remains
+kind: technique
+cluster: techniques
+status: draft
+title: Enlarge until something remains
+gist: Look at the place where it happens through a glass whose power grows with the large number. If the power is right,
+  a limit appears in which one can compute.
+body: |-
+  *What one sees*
+
+  A picture becomes thinner and thinner, or a chance smaller and smaller, and in the limit nothing seems to be left. The powers $(1-t^2)^n$ on $[-1,1]$ tend to $0$ at every place except $t=0$. The limit is $0$ almost everywhere, and it does not tell how large the integral is for $n=1000$. But look near $0$ through a magnifying glass that enlarges $\sqrt n$ times. There one sees nearly the same curve for every large $n$, namely $e^{-u^2}$.
+
+  *The move*
+
+  (a) Find the place where it happens.
+
+  (b) Put a new unit there: $t=c+\frac u{s}$, where $s$ grows with the large number.
+
+  (c) Choose $s$ so that something remains. If $s$ grows too slowly, one still sees only a point. If it grows too fast, one sees only a flat piece.
+
+  (d) Pass to the limit in the new coordinate $u$, and compute there.
+
+  (e) Show that nothing was lost outside the view, and go back to the old unit.
+
+  The hard step is (c). Ask which term is the first that is not $0$ at the place, and by which factor it must be enlarged to get the size $1$. In the example $n\ln(1-t^2)$ is about $-nt^2$, and this has the size $1$ where $t$ has the size $\frac1{\sqrt n}$. Step (e) needs a reason too, mostly one bound that serves for all large $n$.
+
+  *The same move in different places*
+
+  | | The place | The enlargement | What comes to rest |
+  |---|---|---|---|
+  | [[ana.asymptotics.laplace.proof|An integral with a large exponent]] | the highest point $c$ of the exponent | $\sqrt\lambda$ | a bell curve |
+  | [[ana.asymptotics.edge.proof|The highest point at an end, with a slope]] | the end $a$ | $\lambda$ | $e^{-\kappa u}$ |
+  | [[prob.limits.clt.proof-by-characteristic-functions|A sum of many independent numbers]] | $0$, for the characteristic function | $\sqrt n$ | $e^{-t^2/2}$ |
+  | [[ana.fourier-pointwise.gibbs.proof|Waves that add up to a jump]] | the jump | $2N+1$ | the integral of $\frac{\sin u}u$ |
+  | [[ana.complex-dynamics.koenigs.proof|Repeating a step near a point that attracts]] | the point $0$ | $\lambda^{-n}$ after $n$ steps, if $\lvert\lambda\rvert<1$ | a coordinate in which the step is multiplication by $\lambda$ |
+
+  In the first four rows the glass is laid on a picture that changes with a large number. In the last row one enlarges what the step has made small. The factor differs, and it always comes from the first term that is not $0$.
+
+  *Where it fails*
+
+  *The wrong factor.* Enlarge $(1-t^2)^n$ by $n$ instead of $\sqrt n$. Then $\bigl(1-\frac{u^2}{n^2}\bigr)^n\to1$ for every $u$. The limit has no finite integral, and nothing can be computed from it.
+
+  *Something is left outside the view.* Let $f_n(t)=e^{-n^2t^2}+\frac1ne^{-(t-5)^2}$. Enlarged by $n$ at $0$, it tends to $e^{-u^2}$. But $n\int f_n$ tends to $2\sqrt\pi$ and not to $\sqrt\pi$. The low hill at $5$ has the same area as the needle at $0$.
+
+  *Nothing comes to rest.* For the function $t\bigl(2+\sin(\ln t)\bigr)$ near $0$ the enlargement $s\,f\bigl(\frac us\bigr)=u\bigl(2+\sin(\ln u-\ln s)\bigr)$ has no limit for $s\to\infty$. It looks the same again and again, but turned further each time.
+
+  *Not the same*
+
+  Ask what is fixed. If one stays at one scale and only leaves out small terms, see [[tech.linearise]]. If a single thing is brought to size one, and no large number is there, see [[tech.scale-to-size-one]]. If new coordinates make a calculation exact, see [[tech.choose-coordinates-that-fit]]. The argument for what lies outside the view is mostly [[tech.split-into-few-and-small]].
+
+  *Try it*
+
+  - [[ana.asymptotics.large-powers]]: a coefficient is an average over a circle. At which point of the circle is the integrand largest, and how wide is the part that counts?
+  - [[ana.asymptotics.involutions]]: here the highest point itself moves away as $n$ grows. Does the hill become narrower?
+  - [[top.fixed.slow]]: a point that comes in more and more slowly. By which power of the time must its distance be enlarged so that it comes to rest?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.asymptotics.edge.proof
+- ana.asymptotics.involutions
+- ana.asymptotics.laplace.proof
+- ana.asymptotics.large-powers
+- ana.complex-dynamics.koenigs.proof
+- ana.fourier-pointwise.gibbs.proof
+- prob.limits.clt.proof-by-characteristic-functions
+- tech.choose-coordinates-that-fit
+- tech.linearise
+- tech.scale-to-size-one
+- tech.split-into-few-and-small
+- top.fixed.slow
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.enlarge-until-something-remains
+  name: Enlarge until something remains
+  cue: In the limit everything shrinks to one point or to nothing, and one still wants to know how large it was.
+  move: Look at the place where it happens through a glass whose power grows with the large number. If the power is right,
+    a limit appears in which one can compute.
+  near:
+  - tech.linearise
+  - tech.scale-to-size-one
+  - tech.choose-coordinates-that-fit
+  - tech.split-into-few-and-small
+relations:
+- relation: confusable-with
+  target: tech.linearise
+  reason: There one stays at one place with one small step and leaves out what is of higher order. Here the unit itself
+    changes with a large number, and the picture in the new unit has a limit.
+- relation: confusable-with
+  target: tech.scale-to-size-one
+  reason: There one thing is divided by its own size, once. Here there is a whole family, and the factor must grow at the
+    right rate.
+- relation: confusable-with
+  target: tech.choose-coordinates-that-fit
+  reason: There the new description makes the calculation exact. Here it is exact only in the limit.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There a sum is cut into a part that is finite and a part that is small. Here such a cut only shows that nothing
+    outside the view was lost.

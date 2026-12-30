@@ -288,7 +288,7 @@ if reading(D + "knots.two-full-turns"):
         arm = lambda h, s: (m(h) + s * w(h) * math.cos(ph(h)), h, s * w(h) * math.sin(ph(h)))
         at = frame(130, 212, 48)
         P = lambda q: complex(q[0], q[1] + 0.22 * q[2])
-        level = (0.9, 2, 3.1)
+        level = (0.72, 2, 3.28)
         for h in level:
             f.path("M%.1f %.1fL%.1f %.1fL%.1f %.1fL%.1f %.1fZ" % (*at(complex(-1.7, h - .3)), *at(complex(1.2, h - .3)), *at(complex(1.8, h + .3)), *at(complex(-1.1, h + .3))), "wash")
         hs = [4 * k / 28 for k in range(29)]
@@ -298,7 +298,7 @@ if reading(D + "knots.two-full-turns"):
             for h in fine:
                 p = P(arm(h, s))
                 hid = 0.3 < h < 3.7 and any(abs(p - P(arm(g, -s))) < 0.11 and arm(g, -s)[2] < arm(h, s)[2] - .2 for g in fine)
-                if hid and run:
+                if hid and len(run) > 12:
                     poly(f, at, run, "l", col, False)
                 run = [] if hid else run + [p]
             poly(f, at, run, "l", col, False)

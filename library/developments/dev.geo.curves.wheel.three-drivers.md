@@ -151,7 +151,7 @@ With $s = \sqrt2\,t$ the direction is $T = \frac1{\sqrt2}(-\sin t, \cos t, 1)$. 
 
 So the fly needs a second record. Let $\kappa$ be never $0$. Let $N$ be the unit vector in the direction of $T'$, and let $B$ be the unit vector perpendicular to $T$ and $N$ for which $T, N, B$ lie like the three axes. Then $B$ is perpendicular to the plane of the bend, and its change says how this plane turns:
 $$T' = \kappa N, \quad B' = -\tau N .$$
-The number $\tau$ is called the *torsion*. For the circle $B$ is constant, so $\tau = 0$. For the screw line $N = (-\cos t, -\sin t, 0)$ and $B = \frac1{\sqrt2}(\sin t, -\cos t, 1)$. The derivative of $B$ by $s$ is $\frac12(\cos t, \sin t, 0) = -\frac12N$, so $\tau = \frac12$. Together the two records are enough again.
+The number $\tau$ is called the *torsion*. (Why is $B'$ a multiple of $N$? As $B$ has the length $1$, $B'$ is perpendicular to $B$. And from $\langle B, T\rangle = 0$ one gets $\langle B', T\rangle = -\langle B, \kappa N\rangle = 0$. So only the direction $N$ is left. We suppose that $N$ has a derivative.) For the circle $B$ is constant, so $\tau = 0$. For the screw line $N = (-\cos t, -\sin t, 0)$ and $B = \frac1{\sqrt2}(\sin t, -\cos t, 1)$. The derivative of $B$ by $s$ is $\frac12(\cos t, \sin t, 0) = -\frac12N$, so $\tau = \frac12$. Together the two records are enough again.
 
 :::atom geo.curves.frenet | Two records in space
 Curvature $\kappa > 0$ and torsion $\tau$ determine a curve in space, if the start and the first three directions are given: the direction $T$, the direction $N$ of the bend, and $T \times N$. For all such functions there is a curve, if $\kappa$ has a continuous derivative and $\tau$ is continuous.

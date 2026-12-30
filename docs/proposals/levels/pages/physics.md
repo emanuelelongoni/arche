@@ -1053,7 +1053,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 ### How is a weak signal found in noise?
 
 1. **What does it help to know the pitch?** 1 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](linear.md#nearest) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
    - *Missing, statement:* In noise that is equally strong at all pitches, among all linear filters the one that is matched to the signal has the greatest ratio of signal to noise. The library does not state it.
 2. **How often must one look?** 2 atoms.
    - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [May one integrate in either order?](analysis.md#limit-integral)

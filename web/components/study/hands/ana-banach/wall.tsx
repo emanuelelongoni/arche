@@ -45,7 +45,7 @@ export default function Wall() {
             <>
               <p className="big">This good list gives −1.</p>
               <p>
-                It has {found.k === 5 ? "a 1 at the seventh place, the first one outside the picture" : `the last entry 1, at place ${found.k + 2}`}. At place {found.k + 1} stands {show(found.entry)}, and there the first weight is that is not 0.
+                It has {found.k === 5 ? "a 1 at the seventh place, the first one outside the picture" : `the last entry 1, at place ${found.k + 2}`}. At place {found.k + 1} stands {show(found.entry)}. This is the place of the first weight that is not 0.
               </p>
               <p>
                 {show(found.entry)} · {f[found.k] < 0 ? `(${show(f[found.k])})` : show(f[found.k])} + 1 · {found.next < 0 ? `(${show(found.next)})` : show(found.next)} {Number(found.entry.toFixed(3)) === found.entry ? "=" : "≈"} −1. Choose other weights. What do you have to do so that no such list is found?

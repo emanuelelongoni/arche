@@ -127,6 +127,40 @@ def main():
         f.path(f"M{c - r} 138H{c + r}", "h", ' style="stroke-width:3;stroke:var(--other)"')
         f.dot(c - r, 138, "b", 4), f.dot(c + r, 138, "b", 4), f.dot(*arc[14], "b", 4)
 
+    # For the full pages.
+    reading("dev.ana.measure.hahn-banach.price-of-a-pear")
+    with Fig("turning", 130) as f:
+        shape(f, [(20, 34), (84, 34), (84, 98), (20, 98)])
+        poly(f, [(20, 34), (84, 34), (84, 98), (20, 98), (20, 34)], "l")
+        for t in (.2, .5, .8):
+            # t a + (1 - t) b = 1 in the coordinates of the square, whose corner (1, 1) lies at (84, 34).
+            u, v = 1 - t, -t
+            k = 27 / math.hypot(u, v)
+            f.line(84 - k * u, 34 + k * v, 84 + k * u, 34 - k * v, "h")
+        f.dot(84, 34, "b", 4)
+        ring(f, 186, 70, 36, "l")
+        x, y = 186 + 36 * math.cos(.7), 70 - 36 * math.sin(.7)
+        f.line(x - 34 * math.sin(.7), y - 34 * math.cos(.7), x + 34 * math.sin(.7), y + 34 * math.cos(.7), "h")
+        f.dot(x, y, "b", 4)
+
+    reading("dev.ana.duality.alaoglu.one-question-at-a-time")
+    with Fig("flat", 110) as f:
+        f.line(8, 98, 250, 98, "h")
+        for n in (1, 2, 4, 8):
+            f.path(f"M12 98V{98 - 84 / n:.1f}H{12 + 28 * n}V98", "h", BLUE if n == 8 else ' style="stroke-width:1.4;stroke:var(--moss)"')
+
+    reading("dev.ana.measure.open-mapping.half-and-half-again")
+    with Fig("image", 130) as f:
+        ring(f, 48, 65, 32, "l")
+        f.arrow(88, 65, 122, 65)
+        # The image of the unit disc under a map that stretches by 1.9 and 0.8, seen at an angle.
+        a = .45
+        pts = [(186 + 32 * (1.9 * math.cos(t) * math.cos(a) - .8 * math.sin(t) * math.sin(a)), 65 - 32 * (1.9 * math.cos(t) * math.sin(a) + .8 * math.sin(t) * math.cos(a))) for t in (2 * math.pi * k / 90 for k in range(91))]
+        shape(f, pts)
+        poly(f, pts, "m")
+        ring(f, 186, 65, 32 * .8)
+        f.dot(186, 65, "b", 3)
+
 
 if __name__ == "__main__":
     main()

@@ -912,7 +912,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Needs* [How is the shadow of a vector computed?](#nearest): A subspace without a nearest point.
    - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): If $k$ is square integrable on the unit square, $(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$ is a compact operator on $L^2([0,1])$. If also $k(t,s)=\overline{k(s,t)}$, the spectral theorem for compact operators writes $T$ with perpendicular eigenfunctions.
    - *Leads to* [What does the spectral theorem say for all of them?](analysis.md#spectral-ana): Multiplication by $t$ on $L^2([0,1])$ is self-adjoint and has no eigenvector. Every self-adjoint operator on a complex Hilbert space is of this kind: a unitary map turns it into multiplication by the real variable $t$ on a sum of spaces $L^2(\mu_i)$.
-   - Joins: [What is the nearest point of a subspace?](#nearest) · [Which operators on a Hilbert space have enough eigenvectors?](analysis.md#compact-operators) · [What goes wrong in infinitely many dimensions?](analysis.md#banach)
+   - Joins: [What is the nearest point of a subspace?](#nearest) · [Which operators on a Hilbert space have enough eigenvectors?](analysis.md#compact-operators) · [What goes wrong in infinitely many dimensions, and what holds?](analysis.md#banach)
    - *For the writer:* An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence of vectors that come nearer and nearer replaces the finite formula for the nearest point, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.
 
 <a id="svd"></a>
@@ -1168,7 +1168,7 @@ Linear algebra over an ordered field.
    - *Needs, traced:* [What certifies that there is none?](#inequalities) · [What does a determinant do to volume?](analysis.md#measure)
 3. **How often is a best value certified by a wall?** *(bridge)* 7 atoms.
    - *Needs, traced:* [What certifies that there is none?](#inequalities)
-   - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)
+   - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions, and what holds?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)
 
 <a id="positive-matrices"></a>
 

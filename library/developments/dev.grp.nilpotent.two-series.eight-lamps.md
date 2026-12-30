@@ -34,7 +34,7 @@ With six lamps $2^k$ places never lead back to the start, since $6$ does not div
 [^two]: ![rows]
   One lamp among eight, and the eight ticks after it. In the rows $1$, $2$ and $4$ exactly two lamps are on.
 
-In the same way $2^k$ ticks compare lamps that are $2^k$ places apart. Among eight lamps the lamp eight places further is the lamp itself, so after eight ticks everything is dark. With six lamps $2^k$ places never lead back to the start, and a single lit lamp never dies out. This used nothing about the number six, except that it does not divide any power of $2$. So everything goes dark, from every pattern, exactly if the number of lamps is a [power of $2$][^one].
+In the same way $2^k$ ticks compare lamps that are $2^k$ places apart. Among eight lamps the lamp eight places further is the lamp itself, so after eight ticks everything is dark. With six lamps $2^k$ places never lead back to the start. So after $2^k$ ticks a single lit lamp has become two lit lamps, however large $k$ is, and it never dies out. This used nothing about the number six, except that it does not divide any power of $2$. So everything goes dark, from every pattern, exactly if the number of lamps is a [power of $2$][^one].
 
 [^one]: One lamp alone counts too, since $1 = 2^0$. Its right neighbour is the lamp itself, so it goes out at the first tick.
 
@@ -58,11 +58,11 @@ One lit lamp is such a pattern. If it were dark after $m < 8$ ticks, so would be
 
 ## The tick is a commutator
 
-Why does this stand in a text on groups? Let $t$ be the turn of the circle by one place, and let a pattern $f$ be the action "switch the lamps of $f$". Patterns and turns together form [a group][^wreath]. In it $tft^{-1}$ is the pattern $f$, turned by one place. A pattern is its own inverse. The *commutator* of two elements $a$ and $b$ is $[a, b] = aba^{-1}b^{-1}$. It is $e$ exactly if $ab = ba$. Here it is
+Why does this stand in a text on groups? Let $t$ be the turn of the circle by one place, and let a pattern $f$ be the action "switch the lamps of $f$". Patterns and turns together form [a group][^wreath]. In it $tft^{-1}$ is the pattern $f$, turned by one place. A pattern is its own inverse. The *commutator* of two elements $a$ and $b$ is $[a, b] = aba^{-1}b^{-1}$. It is $e$ exactly if $ab = ba$. So here
 
-$$[f, t] = f\,t\,f^{-1}t^{-1} = f \cdot tft^{-1}$$
+$$[f, t] = f\,t\,f^{-1}t^{-1} = f \cdot tft^{-1} ,$$
 
-is the pattern of the lamps at which $f$ and the turned $f$ differ. *This is the tick.* (If $t$ turns the other way, each lamp is compared with its left neighbour.) The clock forms $[f, t]$, then $[[f, t], t]$, then $[[[f, t], t], t]$, and so on.
+and this is the pattern of the lamps at which $f$ and the turned $f$ differ. *This is the tick.* (If $t$ turns the other way, each lamp is compared with its left neighbour.) The clock forms $[f, t]$, then $[[f, t], t]$, then $[[[f, t], t], t]$, and so on.
 
 [^wreath]: It is [a semidirect product](/read/dev.grp.products.semidirect.conjugation-twist) of the group of patterns with the group of turns. With $n$ lamps it has $2^n \cdot n$ elements.
 

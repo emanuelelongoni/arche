@@ -56,7 +56,7 @@ For the square $\Phi(G) = \{e, r^2\}$. It is normal because conjugation, like ev
 
 [^places]: An automorphism takes a maximal subgroup to a maximal subgroup. So the common part of all of them goes to itself.
 
-You may have met it as [the hidden floor in Huppert's theorem](/read/dev.grp.solvable.huppert.hidden-floor). Giovanni Frattini found in $1885$ what the elements of $\Phi(G)$ have in common.
+You may have met it in [Huppert's theorem](/read/dev.grp.solvable.huppert.hidden-floor): the hidden floor there lies in $\Phi(G)$. Giovanni Frattini found in $1885$ what the elements of $\Phi(G)$ have in common.
 
 :::atom grp.nilpotent.frattini-subgroup | What may be left out
 An element $x$ lies in $\Phi(G)$ exactly if it may be left out of every generating set: whenever a set $X$ together with $x$ generates $G$, then $X$ alone generates $G$.

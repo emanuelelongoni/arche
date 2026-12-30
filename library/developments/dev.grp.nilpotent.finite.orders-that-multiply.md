@@ -110,7 +110,7 @@ $N(M)$ is larger than $M$, so it is $G$. So $M$ is normal.
 
 ## The circle closes
 
-For a finite group each of these properties now leads to the next one. Part of this circle you may know from [the groups that are the product of their Sylow subgroups](/read/dev.grp.sylow.all-normal.product-of-its-sylows). New are the normalisers and the orders.
+For a finite group each of these properties now leads to the next one. Part of this circle you may know from [the groups that are the product of their Sylow subgroups](/read/dev.grp.sylow.all-normal.product-of-its-sylows). New here are the count with the orders, and the proof that normalisers grow, which climbs through the $Z_i$.
 
 :::atom grp.nilpotent.finite-characterisation | Six ways to say it
 For a finite group $G$ the following are equivalent.
@@ -187,7 +187,7 @@ If $h \in P$ and $g \in G$, then $ghg^{-1}$ has the same order as $h$, a power o
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If orders without a common prime factor always multiply, then $|G|$ products of Sylow elements are all different, and they fill the group. So the finite group is nilpotent. One pair whose orders multiply proves nothing, not even that the two commute. One pair with coprime orders that do not multiply shows that the group is not nilpotent.
+- If orders without a common prime factor always multiply, then $|G|$ products of Sylow elements are all different, and they fill the group. So the finite group is nilpotent. One pair whose orders multiply proves nothing, not even that the two commute. One pair whose orders have no common prime factor and do not multiply shows that the group is not nilpotent.
 - A finite group is nilpotent exactly if it is the direct product of its Sylow subgroups. It is the same that normalisers grow, or that all maximal subgroups are normal.
 - In a nilpotent group an element of $N(H)$ outside $H$ is found in the first $Z_{i+1}$ that is not inside $H$.
 - A finite nilpotent group has a normal subgroup for each divisor of $|G|$, and no other finite group has this.

@@ -76,7 +76,7 @@ $gxg^{-1} = hxh^{-1}$ for all $x \in F$ says that $h^{-1}g$ commutes with each $
 
 ::live grp-nilpotent/movers
 
-So
+Let $C$ be the subgroup of all elements of $G$ that commute with every element of $F$. Each way of moving belongs to $|C|$ elements. So
 
 $$|G| = |C| \cdot (\text{number of ways in which } G \text{ moves } F) .$$
 

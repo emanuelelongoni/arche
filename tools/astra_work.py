@@ -9,6 +9,7 @@
     python3 tools/astra_work.py post NAME --report FILE        hand in a review
     python3 tools/astra_work.py answer NAME --report FILE      the writer's answer to either (Opus 5.6)
     python3 tools/astra_work.py board                          who has what, and what is still to do
+    python3 tools/astra_work.py recover NAME                   resume a pending handoff after interruption
     python3 tools/astra_work.py back NAME                      put a piece back: its result was not accepted, or it was dropped
 
 Nothing keeps a list of the work by hand. To certify are the atoms without a `lean:` block, and the drills and claims of
@@ -28,6 +29,8 @@ it is Astra's turn, `next` gives the piece out again, under the same name, befor
 import argparse
 import copy
 import datetime
+import hashlib
+import itertools
 import json
 import os
 import platform
@@ -603,7 +606,7 @@ def held(name):
     claims = board()
     if followed(claim, claims) or not any(c["comment"] == claim["comment"] and c["state"] == "working" for c in claims):
         sys.exit(f"astra: {name} is no longer yours: another session went on with it, or it is finished. Take other work.")
-    return claim
+    return next(c for c in claims if c["comment"] == claim["comment"])
 
 
 def save(claim, message):
@@ -655,6 +658,8 @@ def note_same(library, read, _, same):
 
 
 def next_piece(kind, wait, lane=None, *, selector=None):
+    if os.environ.get("ARCHE_GITHUB_STALE"):
+        sys.exit("astra: unset ARCHE_GITHUB_STALE before taking work")
     refresh()
     todo = plan()
     if lane and lane not in todo.get("lanes", {}):
@@ -707,7 +712,7 @@ def next_piece(kind, wait, lane=None, *, selector=None):
     print(f"{claim['name']}: {claim['kind']}\n")
     if claim.get("round", 1) > 1:
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
-              f"Read the whole discussion there: gh api 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
+              f"Read the whole discussion there: gh api --paginate 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
     if claim["kind"] == "review":
         last = {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
@@ -780,19 +785,118 @@ def writers(claim):
     return None
 
 
-def say(claim, turn, text):
-    """Put a comment where this piece is discussed, begun by the line that says whose turn it is."""
-    claim.update(state="done", turn=turn, at=now().isoformat(timespec="seconds"))  # it waits from now on
-    if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
-        claim["place"] = writers(claim) or astra.LEDGER  # nobody reads a pull request that is closed
-    if claim.get("place") in BOARDS:  # an answer to a report on a full issue
-        claim["place"] = BOARD
-    place = claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
-    head = f"**{claim['name']}, round {claim.get('round', 1)}. " + (
+PENDING = "handoff pending"
+
+
+def current(expected):
+    """Check the actual issue comment immediately before a side effect."""
+    c = astra.gh(f"issues/comments/{expected['comment']}")
+    match = CLAIM.search(c["body"]) if astra.ours(c) else None
+    if not match or json.loads(match[1]) != {k: v for k, v in expected.items() if k not in ("comment", "url")}:
+        sys.exit("astra: claim changed during handoff. Check board --status before retrying.")
+    return c["body"][:match.start()].rstrip()
+
+
+def heading(claim, turn):
+    return f"**{claim['name']}, round {claim.get('round', 1)}. " + (
         "Settled.**" if turn == CLOSED else f"Next: {turn}.**")
-    claim["said"] = astra.comment(place, f"{head}\n\n{astra.quiet(text)}\n")
-    update(claim, f"{head} {claim['said']}")
-    print(f"handed in: {claim['said']}")
+
+
+def start_handoff(before, claim, turn, text, *, marks=(), certificate=None):
+    """The existing claim holds the complete recoverable intent until the last PATCH."""
+    if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
+        claim["place"] = writers(claim) or astra.LEDGER
+    if claim.get("place") in BOARDS:
+        claim["place"] = BOARD
+    claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
+    body = astra.quiet(text).replace("<!--", "&lt;!--").replace("\r\n", "\n").strip()
+    phase = "answer" if before["state"] == "done" else "report"
+    pending = dict(turn=turn, phase=phase, marks=list(marks), certificate=certificate,
+                   digest=hashlib.sha256(body.encode()).hexdigest())
+    claim.update(state="done", turn=PENDING, pending=pending, at=now().isoformat(timespec="seconds"))
+    visible = f"**{claim['name']}**: {PENDING}. Resume with `recover {claim['name']}`.\n\n{body}"
+    if len(written(claim, visible)) > 65000:
+        sys.exit("astra: shorten the report to fit its recovery record")
+    if phase == "report" and not holds(before, [before]):
+        sys.exit("astra: claim expired before handoff")
+    current(before)
+    update(claim, visible)
+    deliver(claim, retry=False)
+
+
+def deliver(claim, *, retry):
+    """Recover from the durable claim, including when a POST succeeded but its reply was lost."""
+    op = claim["pending"]
+    raw = current(claim).partition("\n\n")[2].strip()
+    if hashlib.sha256(raw.encode()).hexdigest() != op["digest"]:
+        sys.exit("astra: pending report changed. Reconcile the original claim before proceeding.")
+    key = f"{claim['comment']}-{op['phase']}"
+    final = dict(claim, turn=op["turn"])
+    del final["pending"]
+    head = heading(final, final["turn"])
+
+    def once(issue, step, text, *marks):
+        marker = f"<!-- arche-op {key}-{step} -->"
+        if retry:
+            matches = [c for c in astra.comments(issue) if astra.ours(c) and marker in c["body"]]
+            expected = "\n".join([text.replace("<!--", "&lt;!--"), *marks, marker])
+            if any(c["body"].replace("\r\n", "\n").strip() != expected.strip() for c in matches):
+                sys.exit(f"astra: conflicting {step} for {key}. Reconcile before continuing.")
+            if matches:
+                if len(matches) > 1:
+                    print(f"Duplicate {step} for {key}. Using the earliest copy.")
+                return min(matches, key=lambda c: c["id"])["html_url"]
+        current(claim)
+        return astra.comment(issue, text, *marks, marker)
+
+    cert = op["certificate"]
+    if cert and cert["open"]:
+        branch = branch_of(claim["name"])
+        marker = f"<!-- arche-op {key}-pull -->"
+        body = raw + "\n\n" + marker
+        existing = []
+        if retry:
+            # Include closed PRs. Never open a replacement after an ambiguous acknowledgement.
+            path = f"pulls?state=all&head={astra.REPO.split('/')[0]}:{branch}&per_page=100"
+            for page in itertools.count(1):
+                pulls = astra.gh(f"{path}&page={page}")
+                existing.extend(p for p in pulls if p["head"]["ref"] == branch)
+                if len(pulls) < 100:
+                    break
+        if existing:
+            if len(existing) != 1 or (existing[0].get("body") or "").replace("\r\n", "\n") != body or (
+                    existing[0]["base"]["ref"] != claim["start"] or existing[0]["head"]["sha"] != cert["sha"]):
+                sys.exit("astra: reconcile the existing certificate pull request before retrying")
+            pull = existing[0]
+        else:
+            current(claim)
+            if retry and astra.git("ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [cert["sha"]]:
+                sys.exit("astra: certificate branch moved before recovery")
+            pull = astra.gh("pulls", {"title": cert["title"], "base": claim["start"], "head": branch, "body": body})
+        final["place"] = pull["number"]
+        raw = f"{cert['count']} certificates wait for their check. The report is at the top."
+
+    final["said"] = once(final["place"], "discussion", f"{head}\n\n{raw}\n")
+    if op["marks"]:
+        once(astra.LEDGER, "ledger", f"{claim['name']}, round {claim.get('round', 1)}: read, {final['said']}",
+             *op["marks"])
+    if cert and cert["home"]:
+        where = f"#{final['place']}" if cert["count"] else final["said"]
+        once(cert["home"], "notice", f"**{claim['name']}: for the writer of this pull request.** "
+             f"{cert['count']} certificates of {cert['author']} wait to be accepted, {len(claim['left'])} left out: "
+             f"{where}. What to do: \"How a finished batch is accepted\" in docs/agents/astra-reviews.md on main.\n")
+    current(claim)
+    update(final, f"{head} {final['said']}")
+    current(final)
+    print(f"handed in: {final['said']}")
+
+
+def recover(name):
+    claims = board()
+    pending = [c for c in claims if c["name"] == name and c.get("pending") and not followed(c, claims)]
+    if len(pending) != 1:
+        sys.exit(f"astra: expected one pending handoff for {name}. Check board --status and the discussion.")
+    deliver(pending[0], retry=True)
 
 
 def answer(name, path, close, sha, assignment_sha=None):
@@ -801,6 +905,7 @@ def answer(name, path, close, sha, assignment_sha=None):
     claim = next((c for c in claims if c["name"] == name and c["state"] == "done" and not followed(c, claims)), None)
     if not claim or claim.get("turn", OPUS) != OPUS:
         sys.exit(f"astra: {name} does not wait for an answer")
+    before = json.loads(json.dumps(claim))
     text = report(path, f"## {OPUS} answer")
     if assignment_sha:
         if not claim.get("assignment_sha"):
@@ -826,10 +931,11 @@ def answer(name, path, close, sha, assignment_sha=None):
                 sys.exit("astra: the corrected revision needs every unit of the shared review")
             claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
             claim["units"] = list(claim["shas"])
-    say(claim, CLOSED if close else ASTRA, text)
+    start_handoff(before, claim, CLOSED if close else ASTRA, text)
 
 
 def finish(claim, path, settled):
+    before = claim.copy()
     text = report(path, f"## {astra.NAME} certificates")
     listed = work() / FOLDER / claim["name"] / "certificates.txt"
     rows = listed.read_text(encoding="utf-8").splitlines() if listed.exists() else []
@@ -846,20 +952,11 @@ def finish(claim, path, settled):
         save(claim, f"{len(have)} certificates")
     claim["left"] = left
     text += f"\n\n{len(have)} certificates, {len(left)} left."
-    if have and ("place" not in claim or claim["place"] in BOARDS):
-        pull = astra.gh("pulls", {"title": f"{claim['name']}: {len(have)} certificates ({astra.NAME})", "base": claim["start"],
-                                  "head": branch_of(claim["name"]), "body": astra.quiet(text)})
-        claim["place"] = pull["number"]
-        text = f"{len(have)} certificates wait for their check. The report is at the top."
-    say(claim, CLOSED if settled else OPUS, text)
-    # the certificates have a pull request of their own, or the report stands on the board: tell the writer, whose session
-    # hears only of its own pull request
-    home = writers(claim)
-    if home:
-        where = f"#{claim['place']}" if have else claim["said"]
-        astra.comment(home, f"**{claim['name']}: for the writer of this pull request.** {len(have)} certificates of "
-                      f"{astra.NAME} wait to be accepted, {len(left)} left out: {where}. What to do: \"How a finished batch "
-                      "is accepted\" in docs/agents/astra-reviews.md on main.\n")
+    opening = bool(have) and ("place" not in claim or claim["place"] in BOARDS)
+    cert = dict(home=writers(claim), author=astra.NAME, count=len(have), open=opening,
+                sha=run("git", "rev-parse", "HEAD").strip() if opening else None,
+                title=f"{claim['name']}: {len(have)} certificates ({astra.NAME})")
+    start_handoff(before, claim, CLOSED if settled else OPUS, text, certificate=cert)
 
 
 def post(claim, path, settled):
@@ -869,10 +966,7 @@ def post(claim, path, settled):
         text += f"\n\nChapter at `{claim['shas'][unit]}` and assignment at `{claim['assignment_sha']}`."
     extra = {"assignment_sha": claim["assignment_sha"]} if claim.get("assignment_sha") else {}
     marks = [astra.record(u, review_tree(claim, u), by=astra.NAME, way="codex", **extra) for u in claim["units"]]
-    # the record first: whoever sees the claim settled must find it
-    where = f"see #{claim['place']}" if claim["place"] != astra.LEDGER else "the report follows"
-    astra.comment(astra.LEDGER, f"{claim['name']}, round {claim.get('round', 1)}: read, {where}\n", *marks)
-    say(claim, CLOSED if settled else OPUS, text)
+    start_handoff(claim.copy(), claim, CLOSED if settled else OPUS, text, marks=marks)
 
 
 def local_claims(claims):
@@ -886,6 +980,8 @@ def local_claims(claims):
 def status(claims):
     return {"board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, 2500 - claims.comment_count),
             "paused": claims.paused,
+            "pending": [dict(name=c["name"], url=c["url"], phase=c["pending"]["phase"])
+                        for c in claims if c.get("pending")],
             "resume": [{k: c[k] for k in ("name", "round", "url", "said", "start", "shas", "assignment_sha") if k in c}
                        for c in local_claims(claims)]}
 
@@ -1014,7 +1110,7 @@ def main(argv=None):
     group.add_argument("--status", action="store_true", help="show current board, pause state and capacity")
     p.add_argument("--lane")
     group.add_argument("--acceptance", action="store_true", help="compare settled open certificate PRs with source attachments")
-    for name in ("save", "finish", "post", "answer", "back", "renew"):
+    for name in ("save", "finish", "post", "answer", "back", "renew", "recover"):
         p = sub.add_parser(name)
         p.add_argument("name")
         if name == "save":
@@ -1028,6 +1124,8 @@ def main(argv=None):
             p.add_argument("--sha", help="the pushed commit with the corrected text")
             p.add_argument("--assignment-sha", help="the separate corrected assignment of a two-source inquiry")
     args = top.parse_args(argv)
+    if args.command != "board" and os.environ.get("ARCHE_GITHUB_STALE"):
+        top.error("unset ARCHE_GITHUB_STALE before changing shared state")
     os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
     if args.command == "next":
         return next_piece(args.kind, args.wait, args.lane)
@@ -1042,9 +1140,16 @@ def main(argv=None):
             return astra_acceptance.show(board(), list(pulls_open()), astra_acceptance.remote_heads())
         show_board(args.explain, args.lane)
         return 0
+    if args.command == "recover":
+        recover(args.name)
+        return 0
     if args.command == "back":
-        for claim in board():
+        claims = board()
+        if any(c["name"] == args.name and c.get("pending") for c in claims):
+            sys.exit("astra: recover pending handoff first")
+        for claim in claims:
             if claim["name"] == args.name and claim["state"] != "back":
+                current(claim)
                 claim["state"] = "back"
                 update(claim, f"**{claim['name']}**: put back.")
         return 0
@@ -1058,6 +1163,7 @@ def main(argv=None):
     if args.command == "renew":
         if claim["kind"] != "review" or not holds(claim, [claim]):
             sys.exit("astra: only a live review can be renewed")
+        current(claim)
         claim["at"] = now().isoformat(timespec="seconds")
         update(claim)
         desk(args.name).write_text(json.dumps(claim))
@@ -1065,7 +1171,9 @@ def main(argv=None):
     if (claim["kind"] == "review") != (args.command == "post"):
         sys.exit(f"astra: {args.name} is a {claim['kind']} piece; see `--help`")
     if args.command == "save":
+        before = claim.copy()
         save(claim, args.message)
+        current(before)
         update(claim)
     elif args.command == "finish":
         finish(claim, args.report, args.settled)

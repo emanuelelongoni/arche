@@ -8,6 +8,8 @@ The readings `dev.lin.wedge.*` say what a product of vectors is, when a sum of t
 
 Beside other pages: the atoms `geo.rigidity.*` treat points joined by rods, count them in the plane and show that the count fails in space. Here whole blocks stand on rods, and the page links to them only at its end. The long page `extensions-modules` has screws as motions that carry a column to itself. Here a screw is a velocity.
 
+The law on the screw is the last problem of `dev.lin.wedge.sums.two-ropes`, there for a system of forces, and the page says so. The argument for at most two lines is close to the one in `dev.lin.wedge.four.edges-of-a-cube`; here it is about two motions and not about four lines.
+
 ## Sources
 
 Opened on 30 December 2026, except where it says otherwise.
@@ -37,4 +39,6 @@ What is said about history, Tay's theorem and the open problem is told with its 
 
 ## Checked, and not
 
-`check.mjs` tests by calculation: the equation of a rod against velocities, the law on turns and rods and the axis of a screw for random lines, all choices of six and of nine edges of the cube, the two blocks of chapters 3 and 4, the four rods for $41$ values of $c$, the legs of the table, the determinant of the platform against the four planes for random triangles, the quarter turn for two sizes, rods that are all alike, the middle of two positions, and the play of the two plates. The general theorems are proved in the text and not tested.
+`check.mjs` tests by calculation: the equation of a rod against velocities, the law on turns and rods and the axis of a screw for random lines, all choices of six and of nine edges of the cube, the two blocks of chapters 3 and 4, the four rods for $41$ values of $c$, the legs of the table, that the twelve choices with only a screw are six axes with two senses each, two rods through a point and two in a plane with it, the determinant of the platform against the four planes for random triangles, the quarter turn for two sizes, that opposite numbering is loose in every position, the screw that is left at $90$ degrees, rods that are all alike, the middle of two positions, and the play of the two plates. The general theorems are proved in the text and not tested.
+
+An Opus 5.6 subagent that had not written the page rederived every law, task, answer and claim. It found $11$ serious points, none in the main theorems. Among them were a missing condition on the numbering of the platform, a turn that could be $0$, two sentences that forgot parallel lines, a wrong comparison with a staircase, and two pieces that did not show what the text says. A second subagent read the page as a student, from pictures, and named $52$ places. Both lists were worked in. Three pieces were added: the blocks of chapters $3$ and $4$, and a block that moves along its screw.

@@ -70,6 +70,22 @@ for (const _ of range(9)) {
   const [x, y, z] = vec(), v = velocity(S, [x, y, z]);
   [-y, x - z, y - 1].forEach((q, i) => zero(v[i] - q));
 }
+// the twelve blocks that only screw: six axes, and two senses on each
+const twelve = six.map((s) => solve(s.map((i) => edges[i].row)).left).filter((l) => l.length === 1 && kind(l[0]) === "screw").map((l) => l[0]);
+const names = new Set(twelve.map((m) => {
+  const c = X.axis(m), w = m.slice(0, 3), d = add([0.5, 0.5, 0.5], c, -1), k = w.find((x) => Math.abs(x) > 1e-9);
+  zero(size(cross(d, w)));
+  zero(Math.abs(X.pitch(m)) - 0.5);
+  assert.equal(w.filter((x) => Math.abs(x) > 1e-9).length, 2);
+  return `${times(1 / k, w).map((x) => Math.round(x))} ${X.pitch(m) > 0}`;
+}));
+assert.equal(names.size, 12);
+// the block that goes on with its screw begins with the velocity of the motion
+for (const _ of range(9)) {
+  const x = vec(), e = 1e-4, v = times(1 / (2 * e), add(X.along(x, (e * 180) / Math.PI), X.along(x, (-e * 180) / Math.PI), -1));
+  zero(size(add(v, times(Math.SQRT1_2, velocity(S, x)), -1)));
+  zero(size(add(X.along(x, 0), x, -1)));
+}
 // the three planes
 assert.equal(solve([...from(0, [[0, 0], [1, 0]]), ...from(1, [[0, 0], [0, 1]]), ...from(2, [[0, 0], [1, 0]])]).rank, 6);
 
@@ -95,6 +111,13 @@ for (const _ of range(9)) {
   zero(dot(m.slice(0, 3), m.slice(3)) - (p * p + q * q) / 2);
 }
 
+// two rods through a point, two in a plane with it: all motions that are left are turns
+{
+  const { rank, left } = solve([row([0, 0, 0], [0, 0, 1]), row([0, 0, 0], [1, 2, 1]), row([1, 0, 0], [0, 1, 0]), row([0, 1, 0], [1, 0, 0])]);
+  assert.equal(rank, 4);
+  for (const [p, q] of [[1, 0], [0, 1], [2, -3]]) assert.equal(kind(add(times(p, left[0]), left[1], q)), "turn");
+}
+
 // four parallel legs: the forces 1, -1, 1, -1 have no effect
 const legs = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => row([x, y, 0], [0, 0, 1]));
 assert(range(6).every((i) => legs[0][i] - legs[1][i] + legs[2][i] - legs[3][i] === 0));
@@ -103,7 +126,7 @@ assert.equal(solve(legs).rank, 3);
 // the platform: the determinant and the four planes vanish together, for any triangles
 for (const _ of range(60)) {
   const p = { A: range(3).map(vec), B: range(3).map(vec) }, q = X.loose(p), e = X.criterion(X.table(p));
-  assert(Math.abs(Math.abs(q) - Math.abs(e)) < 1e-6 * (1 + Math.abs(e)) || Math.abs(q / e) > 0);
+  zero(q + e, 1e-6 * (1 + Math.abs(e)));
   zero(det(X.table(p)) - e, 1e-6 * (1 + Math.abs(e)));
   // move B_3 on a straight line until the platform is loose: both change sign at the same place
   const at = (s) => ({ A: p.A, B: [p.B[0], p.B[1], add(p.B[2], [1, 2, -1], s)] }), G = (s) => X.criterion(X.table(at(s))), F = (s) => X.loose(at(s));
@@ -118,6 +141,18 @@ for (const _ of range(60)) {
   }
 }
 for (const d of range(72)) for (const [r, h] of [[0.7, 1], [1.6, 0.4]]) assert.equal(Math.abs(X.loose(X.platform(5 * d, r, h))) < 1e-9, 5 * d === 90 || 5 * d === 270);
+// numbered in opposite senses, the platform is loose in every position
+for (const d of range(24)) {
+  const { A, B } = X.platform(15 * d + 7);
+  zero(X.loose({ A, B: [B[0], B[2], B[1]] }));
+}
+// at 90 degrees one motion is left, a real screw about the upright line
+{
+  const l = solve(X.rodsOf(X.platform(90)).map(([a, b]) => row(b, add(a, b, -1)))).left;
+  assert.equal(l.length, 1);
+  assert.equal(kind(l[0]), "screw");
+  zero(size(cross(l[0].slice(0, 3), [0, 0, 1])) + size(X.axis(l[0])));
+}
 const lengths = (d) => X.rodsOf(X.platform(d)).map(([a, b]) => size(add(a, b, -1)).toFixed(6));
 assert.equal(new Set(lengths(0)).size, 1);
 for (const d of [5, 60, 90, 120]) assert.equal(new Set(lengths(d)).size, 2);

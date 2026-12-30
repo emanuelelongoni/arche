@@ -74,7 +74,7 @@ export function snap(pin, end, others, near = 7) {
   const l = Math.hypot(...dir), u = times((dot(dir, add(end, pin, -1)) < 0 ? -1 : 1) / l, dir), goal = add(pin, times(far, u));
   return Math.hypot(...add(goal, end, -1)) < near ? goal : end;
 }
-export const plateWords = (s) => (s.centre || s.shift ? "The plate can begin to move. The arrows show how. Look at the three lines." : "The plate is held.");
+export const plateWords = (s, far) => (s.centre || s.shift ? `The plate can begin to move. The arrows show how. ${s.shift ? "The three lines are parallel." : far ? "The three lines meet far outside the picture." : "Look at the three lines."}` : "The plate is held.");
 
 // ---------------------------------------------------------------- the block
 /** The twelve edges of the cube: direction k and the two other coordinates. */
@@ -101,6 +101,14 @@ export function blockWords({ rods, rank }) {
   return `${r} ${n === 1 ? "One motion is" : `${n} independent motions are`} left.${rods > rank ? ` ${rods - rank === 1 ? "One rod says" : `${rods - rank} rods say`} nothing new.` : ""}`;
 }
 
+/** Where the block with the six rods of chapter 4 carries x if it goes on with its screw, turned by `deg`. */
+export function along(x, deg) {
+  const w = [Math.SQRT1_2, 0, Math.SQRT1_2], c = [0, 0.5, 0], a = (deg * Math.PI) / 180, p = add(x, c, -1), u = times(dot(w, p), w), v = add(p, u, -1);
+  // a full motion with the length sqrt 2 of omega slides by h omega, so by -1/2 for each unit of the angle
+  return add(add(add(c, u), add(times(Math.cos(a), v), cross(w, v), Math.sin(a))), w, -a / 2);
+}
+export const screwWords = (deg) => (deg ? `Turned by $${deg}$ degrees about the axis, and at the same time moved along it by $${(Math.abs(deg) * Math.PI / 360).toFixed(2)}$ edges.` : "The block at the beginning, with its axis and its six rods.");
+
 // ---------------------------------------------------------------- the still point
 /** Sideways velocity of x if everything turns about c with speed 1. */
 export const about = (c, x) => [-(x[1] - c[1]), x[0] - c[0]];
@@ -111,7 +119,7 @@ export const still = (any) => {
   return c;
 };
 export const stillWords = (c, l) => {
-  if (!l.length) return "Nothing pressed yet. The point stands still sideways where no arrow appears.";
+  if (!l.length) return "Nothing pressed yet. Look for the point where no arrow appears.";
   const x = l[l.length - 1], v = about(c, x), n = `${l.length} press${l.length === 1 ? "" : "es"}`;
   return !v[0] && !v[1] ? `Found with ${n}. Here the block does not move sideways.` : `After ${n}: this point moves with the sideways velocity $(${v.join(", ")})$.`;
 };

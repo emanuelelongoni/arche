@@ -25,7 +25,7 @@ What does your formula say for $n = 6$, and what for $n = 7$? And what do you ex
 
 The numbers are $\frac{12n}{6 - n}$. For $n = 6$ one would have to divide by zero. For $n = 7$ the result is $-84$.
 
-Is there no such group for $n = 7$, because no group has $-84$ elements? There is one, for [every list of rules has a group](/read/dev.grp.free.von-dyck.two-short-rules). It could only be very small. The rules might force $a = b = e$. Or the number of elements is infinite, though $a$, $b$ and $ab$ all return to $e$ after a few steps.
+Is there no such group for $n = 7$, because no group has $-84$ elements? There is one, for [every list of rules has a group](/read/dev.grp.free.von-dyck.two-short-rules). Perhaps it is very small, and the rules force $a = b = e$. Or the number of elements is infinite, though $a$, $b$ and $ab$ all return to $e$ after a few steps.
 
 :::pause no
 If $a$, $b$ and $ab$ all have finite order, must then every product of these letters have finite order?
@@ -58,9 +58,9 @@ So all three rules hold, and $c$ is a shift, whose powers never return. *For $n 
 
 For $n = 7$ the plane fails. The angles $\frac12 + \frac13$ of a full turn add up to $\frac56$, and never to a multiple of $\frac17$. We need a model that works for every $n$.
 
-*Try matrices with two rows and the determinant $1$.* Such a matrix is known well enough by its [trace](/read/dev.lin.det.maps.same-factor), the sum of the two numbers on the diagonal. If the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$, the trace is $2\cos\theta$. For $\theta = \frac\pi n$ the $n$th power has the eigenvalues $-1$ and $-1$, and it is $-1$, the negative of the unit matrix, for the two eigenvalues are different. That is nearly what we want. *So let us not distinguish a matrix from its negative.* This is allowed. The pairs $\pm M$ can be multiplied, because $(\pm M)(\pm N) = \pm MN$, and they form a group.
+*Try matrices with two rows and the determinant $1$.* What we need to know of such a matrix can be read from its [trace](/read/dev.lin.det.maps.same-factor), the sum of the two numbers on the diagonal. If the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$, the trace is $2\cos\theta$. For $\theta = \frac\pi n$ the $n$th power has the eigenvalues $-1$ and $-1$. The two eigenvalues $e^{\pm i\theta}$ are different, so the matrix is similar to a diagonal one, and its $n$th power is the negative of the unit matrix. We write $1$ for the unit matrix and $-1$ for its negative. That is nearly what we want. *So let us not distinguish a matrix from its negative.* This is allowed. The pairs $\pm M$ can be multiplied, because $(\pm M)(\pm N) = \pm MN$, and they form a group.
 
-We want the traces $0$, $1$ and $\pm2\cos\frac\pi n$ for $a$, $b$ and $ab$. Take
+The orders $2$, $3$ and $n$ of $a$, $b$ and $ab$ belong to the traces $2\cos\frac\pi2 = 0$, $2\cos\frac\pi3 = 1$ and $2\cos\frac\pi n$. For the last one the sign does not matter. Take
 
 $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & w \\ -w^{-1} & 1 \end{pmatrix}, \qquad w = -e^{i\pi/n} .$$
 
@@ -84,7 +84,7 @@ This is one real number for each $n$:
 | --- | --- | --- | --- | --- | --- | --- |
 | trace of $C$ | $-1$ | $0$ | $1$ | $1.618\dots$ | $2$ | $2.246\dots$ |
 
-*And at $2$ something changes.* If the trace of $C$ is greater than $2$, the eigenvalues are two positive numbers $\lambda$ and $\frac1\lambda$ with $\lambda + \frac1\lambda > 2$. So one of them, say $\lambda$, is greater than $1$. Its powers grow without end, and no power of $C$ is $\pm1$. If the trace is exactly $2$, both eigenvalues are $1$. As $AB \ne \pm BA$, the matrix $C$ is not $\pm1$. So $C = 1 + N$ with $N \ne 0$ and $N^2 = 0$. Then $C^k = 1 + kN$, and this does not return either.
+*And at $2$ something changes.* If the trace of $C$ is greater than $2$, the eigenvalues are two positive numbers $\lambda$ and $\frac1\lambda$ with $\lambda + \frac1\lambda > 2$. So one of them, say $\lambda$, is greater than $1$. Its powers grow without end, and no power of $C$ is $\pm1$. If the trace is exactly $2$, both eigenvalues are $1$. The matrix $AB$ has $0$ in the lower left corner. There $BA$ has the entry $1$. So $AB \ne \pm BA$, and $C$ is not $\pm1$. So $C = 1 + N$ with $N \ne 0$ and $N^2 = 0$. Then $C^k = 1 + kN$, and this does not return either.
 
 :::recall guess
 From $n = 6$ on the group is infinite. The formula breaks at the same place at which the trace of the commutator reaches $2$.
@@ -93,14 +93,14 @@ From $n = 6$ on the group is infinite. The formula breaks at the same place at w
 :::pause
 Why does the table not prove that the groups for $n = 2, 3, 4, 5$ are finite?
 +++
-A trace less than $2$ says only that this matrix does not grow. The matrices are a model, an image of the group. That an image is small does not say that the group is small. That these four groups are finite was shown by the closed tables of cosets.
+These traces lie between $-2$ and $2$, and this says only that the powers of the matrix do not grow. The matrices are a model, an image of the group. That an image is small does not say that the group is small. That these four groups are finite was shown by the closed tables of cosets.
 :::
 
 ::drills seven
 
 ## Any three orders
 
-Now take any whole numbers $l, m, n \ge 2$ and the group
+Now take any whole numbers $l, m, n \ge 2$ and the *triangle group*
 
 $$T(l, m, n) = \langle a, b \mid a^l, \; b^m, \; (ab)^n \rangle .$$
 
@@ -114,7 +114,7 @@ $$\frac1l + \frac1m + \frac1n > 1 .$$
 If the sum is at most $1$, the commutator $aba^{-1}b^{-1}$ has infinite order.
 :::
 
-The proof is the same as before. One takes matrices with the traces $2\cos\frac\pi l$ and $2\cos\frac\pi m$, and calculates the trace of the commutator. With $\alpha = \frac\pi l$, $\beta = \frac\pi m$, $\gamma = \frac\pi n$ and $\sigma = \frac12(\alpha + \beta + \gamma)$ it is
+The proof is the same as before. One takes matrices with the traces $2\cos\frac\pi l$ and $2\cos\frac\pi m$, and with $-2\cos\frac\pi n$ for the product, and calculates the trace of the commutator. The $k$th power of $A$ is $\pm1$ only if $l$ divides $k$, and the same holds for $B$ and $AB$. So the orders are exactly $l$, $m$ and $n$. With $\alpha = \frac\pi l$, $\beta = \frac\pi m$, $\gamma = \frac\pi n$ and $\sigma = \frac12(\alpha + \beta + \gamma)$ it is
 
 $$2 + 16 \, \cos\sigma \, \cos(\sigma - \alpha) \, \cos(\sigma - \beta) \, \cos(\sigma - \gamma) .$$
 
@@ -140,7 +140,7 @@ The first ones are [the dihedral groups](/read/dev.grp.obey.hamilton.lost-minus-
 
 ## Where is the triangle?
 
-The angles $\alpha$, $\beta$, $\gamma$ have the sum $\pi$ exactly if [they are the angles of a triangle in the plane][^triangles]. If the sum is greater, there is such a triangle on a sphere, and if it is less, there is one in the hyperbolic plane. We have not drawn any triangle. *The formula for the trace has found it by itself.* That the triangles can be used for a second proof, in which they tile their surface, [is a story of its own](/atom/geo.tilings.triangle).
+The angles $\alpha$, $\beta$, $\gamma$ have the sum $\pi$ exactly if [they are the angles of a triangle in the plane][^triangles]. If the sum is greater, there is such a triangle on a sphere, and if it is less, there is one in the hyperbolic plane. We have not drawn any triangle. *The formula for the trace has found it by itself.* That the triangles can be used for a second proof, in which they tile their surface, [is a story of its own](/atom/geo.tilings.poincare).
 
 [^triangles]: ![triangles]
   The values of the trace for the orders $2, 3, n$. To the left of $2$ the triangles lie on a sphere, at $2$ in the plane, to the right of it in the hyperbolic plane.
@@ -154,7 +154,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If $a$, $b$ and $ab$ have finite order, the group need not be finite. For the largest group $\frac1l + \frac1m + \frac1n > 1$ decides.
 - To see that a group is infinite, look for an element of infinite order, and for a model in which one sees it. The commutator is a good candidate.
-- Matrices with the determinant $1$, up to sign, are a flexible model. The order of an element is written in its trace.
+- Matrices with the determinant $1$, up to sign, are a flexible model. If the trace is $2\cos\frac\pi n$ with $n \ge 2$, the order up to sign is $n$.
 - A matrix with the determinant $1$ and a trace greater than $2$ never returns. With the trace $2$ it returns only if it is the unit matrix.
 - The number that decides is the sum of the angles of a triangle, divided by $\pi$.
 :::

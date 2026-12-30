@@ -50,7 +50,7 @@ Two lamps never disturb each other, because each has its own two states. *So let
 - at the house $0$ it exchanges the things on the places $1$ and $2$,
 - at the house $m$ it exchanges the things on the places $2$ and $3$.
 
-More precisely, $\tau$ and $\alpha$ are permutations of all places. The permutation $\tau$ sends the place $x$ of the house $i$ to the place $x$ of the house $i + 1$. The permutation $\alpha$ acts [at two houses][^false], and leaves all others as they are.
+More precisely, $\tau$ and $\alpha$ are permutations of all places. For them the right factor of a product acts first. The permutation $\tau$ sends the place $x$ of the house $i$ to the place $x$ of the house $i + 1$. The permutation $\alpha$ acts [at two houses][^false], and leaves all others as they are.
 
 [^false]: ![false]
   At the top $\alpha$, below it $\tau^k\alpha\tau^{-k}$. The two exchanges of the second one have moved by $k$ houses. Only for $k = m$ do two different exchanges come together at one house.
@@ -83,7 +83,9 @@ The next rule does not follow. In the false street with $m = 1\,000\,001$ all ru
 
 ## Would other letters do better?
 
-Let $G$ be the group of the street, or any $G_S$ with an infinite $S$. With the letters $a$ and $t$, and with these relators, no finite part of the list is enough. *But there are other lists.* Perhaps somebody finds three clever elements that generate the same group, with only five rules among them.
+Do the rules $a^2 = e$ and all $R_k$ describe the street completely? Put $a_i = t^iat^{-i}$. By the rules any two $a_i$ commute, and each has the square $e$. As $ta_i = a_{i+1}t$, every word becomes a product of different $a_i$, followed by a power $t^n$. In the street this switches exactly the lamps $i$ and ends at the house $n$. So different forms do different things, and no rule is missing. This group is called the *lamplighter group*.
+
+Let $G$ be this group, or any $G_S$ with an infinite $S$. With the letters $a$ and $t$, and with these relators, no finite part of the list is enough. *But there are other lists.* Perhaps somebody finds three clever elements that generate the same group, with only five rules among them.
 
 :::atom grp.free.finitely-presented-on-any-generators | A finite list anywhere is a finite list everywhere
 Let $G = \langle X \mid R \rangle$ with a finite set $X$ of letters and any set $R$ of relators. If $G$ has some presentation $\langle Y \mid S \rangle$ with finitely many letters and finitely many relators, then finitely many relators in $R$ are enough: all others follow from them.
@@ -108,7 +110,7 @@ Now let $S$ be infinite. If $G_S$ were finitely presented, then $a^2$ and finite
 
 ## More groups than lists
 
-In the false street every rule may be allowed or forbidden for itself. So for every set $S$ of distances there is a group $G_S$. There are as many such sets as there are ways to answer infinitely many questions with yes or no, and these cannot be numbered. For if $S_1, S_2, S_3, \dots$ were a list of all of them, the set of all $m$ that are not in $S_m$ would be missing. But perhaps many of these groups are isomorphic?
+So every rule may be demanded or left out for itself. For every set $S$ of distances there is a group $G_S$. There are as many such sets as there are ways to answer infinitely many questions with yes or no, and these cannot be numbered. For if $S_1, S_2, S_3, \dots$ were a list of all of them, the set of all $m$ that are not in $S_m$ would be missing. But perhaps many of these groups are isomorphic?
 
 :::pause
 Let $G$ be a group with countably many elements. Why are there only countably many sets $S$ for which $G_S$ is isomorphic to $G$? Use that $a$ and $t$ go to two elements of $G$.
@@ -130,7 +132,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To show that a relation does not follow from others, look for a model in which only this one is broken.
 - An infinite list may be cut to a finite one or not. That it is infinite proves nothing.
 - Whether a group with finitely many generators has a finite list does not depend on the generators. If there is one, finitely many of any given relators are enough.
-- The group of the lamps in the street has two generators and no finite list. It is usually called the *lamplighter group*.
+- The group of the lamps in the street has two generators and no finite list.
 - There are uncountably many groups with two generators, but only countably many finite lists.
 :::
 

@@ -51,7 +51,7 @@ So $a$ and $b$ generate the group as well. Now everything can be written in the 
 
 $$\begin{aligned} xyx &= b^{-1}a \cdot a^{-1}b^2 \cdot b^{-1}a = a, \\ yxy &= a^{-1}b^2 \cdot b^{-1}a \cdot a^{-1}b^2 = a^{-1}b^3 . \end{aligned}$$
 
-So it says $a = a^{-1}b^3$, and this is $a^2 = b^3$. *The first two lists describe the same group.*
+So it says $a = a^{-1}b^3$, and this is $a^2 = b^3$. The two definitions $a = xyx$ and $b = xy$ become $a = a$ and $b = b$, and say nothing any more. *The first two lists describe the same group.*
 
 :::atom grp.free.trefoil-presentation-isomorphism | Two lists for one group
 The groups $\langle x, y \mid xyx = yxy \rangle$ and $\langle a, b \mid a^2 = b^3 \rangle$ are isomorphic, with $a = xyx$, $b = xy$ and $x = b^{-1}a$, $y = a^{-1}b^2$.
@@ -82,7 +82,7 @@ Do these four moves always suffice? Perhaps two lists for the same group could b
 Two presentations, each with finitely many letters and finitely many relators, describe isomorphic groups if and only if one can be changed into the other by finitely many Tietze moves.
 :::
 
-*The way leads [over a pass][^pass].* Let $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ be the two lists, with different letters, and let an isomorphism between the groups be given. By it we may regard both as the same group $G$. Every letter $y$ in $Y$ is then an element of $G$, so it is equal to some word $w_y$ in the letters $X$. Likewise every $x$ is equal to a word $v_x$ in the letters $Y$. Now put everything together:
+*The way leads [over a pass][^pass].* Let $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ be the two lists, and let an isomorphism between the groups be given. If the lists have letters in common, rename them first, which is done with moves too. By the isomorphism we may regard both as the same group $G$. Every letter $y$ in $Y$ is then an element of $G$, so it is equal to some word $w_y$ in the letters $X$. Likewise every $x$ is equal to a word $v_x$ in the letters $Y$. Now put everything together:
 
 $$\langle X, Y \mid R, \; S, \; y = w_y, \; x = v_x \rangle .$$
 
@@ -115,7 +115,7 @@ Write the relations as $ab = b^2a$ and $ba = a^2b$. In the first one use the sec
 We have $ab = b \cdot ba = b \cdot a^2b = ba \cdot ab$. Cancel $ab$ on the right. Then $e = ba$. So $b = a^{-1}$, and the two letters commute. The first relation now says $b = b^2$, so $b = e$, and $a = e$.
 :::
 
-So this is a presentation of *the trivial group*, for which the empty list would do. But to see it, one had to put in words that first made everything longer. *There is no safe way of only simplifying.* It is even worse. It has been proved that no procedure can decide for every two finite lists whether they describe isomorphic groups. This is [a relative of the question whether a word is equal to $e$](/atom/grp.free.word-problem).
+So this is a presentation of *the trivial group*, for which the empty list would do. But to see it, one had to put in words that first made everything longer. *There is no safe way of only simplifying.* It is even worse. It has been proved that no procedure can decide for every two finite lists whether they describe isomorphic groups. This is [a theorem of Sergei Adian and Michael Rabin](/atom/grp.undecidable.adian-rabin). The question itself is called the *isomorphism problem*.
 
 ## How to show that two groups are different
 
@@ -130,7 +130,7 @@ Take for $H$ the group $D_3$ of the six symmetries of an equilateral triangle.
 :::pause
 Find a homomorphism from $\langle a, b \mid a^2 = b^3 \rangle$ onto $D_3$. How many are there? And how many from $\langle x, y \mid xyx = yxy \rangle$?
 +++
-For $a$ take a reflection and for $b$ a rotation by a third. Then $a^2 = e = b^3$. There are three reflections and two such rotations, so this gives six homomorphisms onto $D_3$. For $x$ and $y$ take two different reflections. Then $xyx$ and $yxy$ are both the third reflection. That gives $3 \cdot 2 = 6$ again. In both cases there are no others, and this agrees, as it must. For the first list you find the reason in a moment.
+For $a$ take a reflection and for $b$ a rotation by a third. Then $a^2 = e = b^3$. There are three reflections and two such rotations, so this gives six homomorphisms onto $D_3$. For $x$ and $y$ take two different reflections. Then $xyx$ and $yxy$ are both the third reflection. That gives $3 \cdot 2 = 6$ again. The numbers agree, as they must. There are no others. In $xyx = yxy$ write $x = (xy)^{-1}y(xy)$. So $x$ and $y$ are conjugate, and both are reflections or both are rotations. Two rotations do not generate $D_3$. For $a^2 = b^3$ you find the reason in a moment.
 :::
 
 And $\langle a, b \mid a^2 = b^5 \rangle$? Let $f$ be a homomorphism onto $D_3$. The element $z = a^2 = b^5$ is a power of $a$ and a power of $b$, so it commutes with everything. Then $f(z)$ commutes with all elements of $D_3$. *But in $D_3$ only $e$ does this.* So $f(a)^2 = e$ and $f(b)^5 = e$. In $D_3$ the orders are $1$, $2$ and $3$, so $f(b) = e$. But then the image is generated by $f(a)$ alone and has at most two elements. So there is no homomorphism onto $D_3$ at all, and [the third group is different][^counts].

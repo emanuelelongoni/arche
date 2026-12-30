@@ -38,7 +38,7 @@ neighbours:
     - atom: grp.free.false-closed-coset-table-gives-the-index
       name: A table that satisfies all rules
       says: The conditions (a) and (b) alone show only that there are at least as many cosets as rows. A table with a single
-        row always satisfies them. Condition (c) says that no two cosets have been put into one row without a reason.
+        row always satisfies them. Condition (c) says that no two different cosets have been put into one row.
     - name: A table that has not closed
       says: It proves nothing. The number of cosets may be infinite, or one has not gone on long enough.
   next:
@@ -75,7 +75,7 @@ The rows form a chain with $n$ rows. The letter $a$ leaves the row $1$ where it 
 
 | condition | what it gives | what goes wrong without it |
 | --- | --- | --- |
-| (a) the rules hold in the table | at least as many cosets as rows | a table with too many rows |
+| (a) the rules hold in the table | together with (b): at least as many cosets as rows | a table with too many rows |
 | (b) each row is reached from $o$ | each row stands for a coset | rows that have nothing to do with $G$ |
 | (c) each entry is a true equation of cosets | at most as many cosets as rows | a table with too few rows |
 

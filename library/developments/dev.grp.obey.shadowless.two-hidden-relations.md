@@ -47,7 +47,7 @@ No. The [trace of the commutator](/read/dev.grp.obey.three-orders.one-number) sh
 
 ## The shadow
 
-The same calculation can tell more. Let $G$ be a group with a presentation, and add the relations that all letters commute. The result is a group $A$ in which one can calculate, and [every homomorphism from $G$ to a commutative group passes through $A$][^through]. Let us call $A$ the *shadow* of $G$. The usual name is *abelianisation*, and it is written $G/G'$ or $G^{\mathrm{ab}}$, since it arises from $G$ by [dividing by all commutators](/read/dev.grp.solvable.commutators.order-of-factors).
+The same calculation can tell more. Let $G$ be a group with a presentation, and add the relations that all letters commute. The result is a group $A$ in which one can calculate, and [every homomorphism from $G$ to a commutative group passes through $A$][^through]. Let us call $A$ the *shadow* of $G$. If it has only one element, we say that $G$ has no shadow. The usual name is *abelianisation*, and it is written $G/G'$ or $G^{\mathrm{ab}}$, since it arises from $G$ by [dividing by all commutators](/read/dev.grp.solvable.commutators.order-of-factors).
 
 [^through]: Let $f : G \to H$ be a homomorphism and $H$ commutative. The images of the letters obey the relations of $G$, and they commute. So they obey all relations of $A$. By von Dyck's theorem there is exactly one homomorphism $A \to H$ with these images.
 
@@ -114,9 +114,9 @@ We need a model in which $a^3 = b^5 = (ab)^2$ is not $e$. In [an earlier search]
 Yes. There are matrices $A$, $B$ with the determinant $1$ and the traces $2\cos\frac\pi3$, $2\cos\frac\pi5$ such that $AB$ has the trace $2\cos\frac\pi2 = 0$. A matrix with the determinant $1$ and the trace $2\cos\frac\pi n$ has the $n$th power $-1$. So $A^3 = B^5 = (AB)^2 = -1$. The three words are equal, and they are not the unit matrix. So $z \ne e$.
 :::
 
-As $z = a^3 = b^5$ is a power of $a$ and a power of $b$, it commutes with both and so with all elements. If one adds the relation $z = e$, one gets the group with the orders $3, 5, 2$, which has [exactly $60$ elements](/read/dev.grp.obey.three-orders.one-number). So $G$ is larger than $60$. How large it is, a [table of cosets](/read/dev.grp.presentations.table.twelve-rows) tells. A machine finds $120$ elements, so $z$ has the order two.
+As $z = a^3 = b^5$ is a power of $a$ and a power of $b$, it commutes with both and so with all elements. If one adds the relation $z = e$, one gets the group with the orders $3, 5, 2$, which has [exactly $60$ elements](/read/dev.grp.obey.three-orders.one-number). So $G$ is larger than $60$. How large it is, a [table of cosets](/read/dev.grp.presentations.table.twelve-rows) tells. A machine finds $120$ elements, so $z$ has the order two. The group is called the *binary icosahedral group*. A group without a shadow is also called *perfect*.
 
-This group is famous. Henri Poincaré constructed a space without a boundary, of dimension three, that looks like the sphere if one counts only with the shadow of its group of loops. But this group of loops is our $G$. So the shadow alone cannot recognise the sphere.
+This group is famous. Henri Poincaré constructed a space without a boundary, of dimension three, that looks like the sphere if one counts only with the shadow of its group of loops. But this group of loops is our $G$. The space is called the *Poincaré homology sphere*. So the shadow alone cannot recognise the sphere.
 
 ::drills hidden
 

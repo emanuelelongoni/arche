@@ -31,7 +31,7 @@ Now every product can be put in order. The second rule says $ba = a^2b$, so each
 
 $$e, \; a, \; a^2, \; b, \; ab, \; a^2b .$$
 
-There are at most six elements. And six do occur. In the group $S_3$ of all permutations of three points take $a = (1\,2\,3)$ and $b = (1\,2)$. Then $bab^{-1} = (2\,1\,3) = (1\,3\,2) = a^2$, and all six products are different.
+There are at most six elements. And six do occur. In the group $S_3$ of all permutations of three points take $a = (1\,2\,3)$ and $b = (1\,2)$. To conjugate a cycle by $b$, replace each entry $x$ by $b(x)$. So $bab^{-1} = (2\,1\,3) = (1\,3\,2) = a^2$, and all six products are different.
 
 :::pause
 In which groups with fewer than six elements do two generating elements obey the rules too?
@@ -50,7 +50,7 @@ At most six, though the rules do not mention the order of $a$. Not every list of
 
 ## Building the largest group
 
-We want a group in which the rules hold, *and nothing holds that need not hold*. Begin with [a group in which nothing holds](/read/dev.grp.free.universal-property.two-commands), the free group $F$ on the letters $a$ and $b$. Its elements are words. To be written as a word, a rule $u = v$ becomes $uv^{-1} = e$. The words that shall become $e$ are called *relators*. Here they are
+We want a group in which the rules hold, *and nothing holds that need not hold*. Begin with [a group in which nothing holds but what holds in every group](/read/dev.grp.free.universal-property.two-commands), the free group $F$ on the letters $a$ and $b$. Its elements are words. To be written as a word, a rule $u = v$ becomes $uv^{-1} = e$. The words that shall become $e$ are called *relators*. Here they are
 
 $$r = b^2, \qquad s = b\,a\,b^{-1}a^{-2} .$$
 
@@ -62,7 +62,7 @@ Is it enough to take for $N$ all products of $r$, $s$, $r^{-1}$ and $s^{-1}$, th
 No, it is not normal. If $r$ becomes $e$, then $a\,r\,a^{-1}$ becomes $aea^{-1} = e$ as well. But $ab^2a^{-1}$ is not a product of $r$, $s$ and their inverses. [In the free group](/read/dev.grp.free.reduced-words.dead-ends) one can only divide by a subgroup that contains with each word all words $wrw^{-1}$ too.
 :::
 
-So we need all products of [conjugates][^conjugate] $w\,r\,w^{-1}$, $w\,s\,w^{-1}$ and their inverses, with any words $w$. These products form a subgroup. It is normal, since conjugating a product conjugates each factor. And every normal subgroup that contains $r$ and $s$ contains all of them. *So it is the smallest one.*
+So we need all products of [conjugates][^conjugate] $w\,r\,w^{-1}$, $w\,s\,w^{-1}$ and their inverses, with any words $w$. These products, together with the empty product $e$, form a subgroup. It is normal, since conjugating a product conjugates each factor. And every normal subgroup that contains $r$ and $s$ contains all of them. *So it is the smallest one.*
 
 [^conjugate]: The element $wrw^{-1}$ is called a *conjugate* of $r$. The smallest normal subgroup that contains some elements is called their *normal closure*.
 

@@ -79,7 +79,7 @@ The first two relators are $1$ for all signs. The third is $(uv)^n$. For even $n
 | $G$ is infinite | images that generate an infinite group, or finite ones as large as you like |
 | $G$ is isomorphic to $H$ | images that generate $H$, and a proof that $G$ has no more elements than $H$, if $H$ is finite |
 
-In the last line the second half cannot be left out. With the theorem alone one never sees that $G$ is small.
+In the last line the second half cannot be left out. A homomorphism out of $G$ alone never shows that $G$ is small.
 
 ::drills vd-page-use
 

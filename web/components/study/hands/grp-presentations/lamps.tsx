@@ -40,7 +40,7 @@ export default function Lamps() {
   return (
     <>
       <p>
-        In this street <i>a</i> exchanges two things at the house 0 and two others at the house <Scrub value={m} min={1} max={6} label="The second house at which a works" on={setM} />. Test the rule <i>R</i><sub>k</sub> for <i>k</i> = <Scrub value={k} min={1} max={6} label="The distance k of the rule" on={setK} />.
+        In this street <i>a</i> exchanges the things on the places 1 and 2 at the house 0, and those on the places 2 and 3 at the house <Scrub value={m} min={1} max={6} label="The second house at which a works" on={setM} />. Test the rule <i>R</i><sub>k</sub> for <i>k</i> = <Scrub value={k} min={1} max={6} label="The distance k of the rule" on={setK} />.
       </p>
       <svg viewBox="0 0 640 232" className="art rules" role="img" aria-label={`Above, a works at the houses 0 and ${m}. Below, a carried on by ${k} works at the houses ${k} and ${m + k}.`}>
         <Street y={26} k={0} m={m} hit={hit} />

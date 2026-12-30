@@ -40,7 +40,7 @@ export default function Orders() {
           <circle key={s} className="dot dot--pale" cx={X(s)} cy={74} r="4" />
         ))}
         <circle className="dot dot--b" cx={X(t)} cy={74} r="8" />
-        {t > 6 && <text x={X(t) + 12} y={62} textAnchor="middle">→</text>}
+        {t > 6 && <text x={X(t) + 14} y={56} textAnchor="end">{dec(t, 1)} →</text>}
         <text x={330} y={124} textAnchor="middle">the trace of aba⁻¹b⁻¹</text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>

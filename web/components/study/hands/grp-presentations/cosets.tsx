@@ -9,9 +9,47 @@ const ORDERS = [3, 4, 5, 6];
 const MOST = 36;
 const rules = (n: number) => ["aa", "bbb", "ab".repeat(n)];
 
+/** The rows as points on a circle. A line is a, an arrow is b. Rows that a letter leaves where they are carry a small ring. */
+function Net({ list }: { list: [number, Record<string, number>][] }) {
+  const at = new Map(list.map(([row], i): [number, [number, number]] => [row, [Math.sin((2 * Math.PI * i) / list.length), -Math.cos((2 * Math.PI * i) / list.length)]]));
+  const P = ([x, y]: [number, number], r = 104) => [320 + 1.5 * r * x, 132 + r * y];
+  return (
+    <svg viewBox="0 0 640 268" className="art rules" role="img" aria-label={`The table as a net with ${list.length} points`}>
+      {list.map(([row, to]) => {
+        const p = at.get(row)!;
+        const [x, y] = P(p);
+        const [u, v] = P(p, 116);
+        const a = to.a !== undefined && P(at.get(to.a)!);
+        const b = to.b !== undefined && P(at.get(to.b)!);
+        const d = b ? Math.hypot(b[0] - x, b[1] - y) : 0;
+        const bow = b && d ? [(x + b[0]) / 2 + (b[1] - y) * 0.26, (y + b[1]) / 2 - (b[0] - x) * 0.26] : [0, 0];
+        const t = b && d ? Math.hypot(b[0] - bow[0], b[1] - bow[1]) : 1;
+        const [dx, dy] = b && d ? [(b[0] - bow[0]) / t, (b[1] - bow[1]) / t] : [0, 0];
+        return (
+          <g key={row}>
+            {a && to.a > row && <path className="way" d={`M${x} ${y}L${a[0]} ${a[1]}`} />}
+            {to.a === row && <circle className="way" cx={u} cy={v} r="12" />}
+            {b && d > 0 && <path className="way way--b" strokeWidth="2" d={`M${x} ${y}Q${bow[0]} ${bow[1]} ${b[0] - 9 * dx} ${b[1] - 9 * dy}M${b[0] - 19 * dx - 5 * dy} ${b[1] - 19 * dy + 5 * dx}L${b[0] - 9 * dx} ${b[1] - 9 * dy}L${b[0] - 19 * dx + 5 * dy} ${b[1] - 19 * dy - 5 * dx}`} />}
+            {to.b === row && <circle className="way way--b" cx={u} cy={v} r="16" />}
+          </g>
+        );
+      })}
+      {list.map(([row]) => {
+        const [x, y] = P(at.get(row)!);
+        return (
+          <g key={row}>
+            <circle className="dot dot--open" cx={x} cy={y} r="12" />
+            <text x={x} y={y + 5} textAnchor="middle" style={{ fontSize: 14 }}>{row}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** The reader invents rows in the gaps of a table of cosets, and the rules fill in the rest. */
 export default function Cosets() {
-  const [which, setWhich] = useState(0);
+  const [which, setWhich] = useState(2);
   const [steps, setSteps] = useState<Step[]>([]);
   const n = ORDERS[which];
   const { table, rows, merged } = count(rules(n), ["ab"], steps);
@@ -43,6 +81,14 @@ export default function Cosets() {
         }}
         label="The third rule"
       />
+      <div className="choose">
+        <button type="button" disabled={!open || full} onClick={() => open && invent(open)}>
+          Fill the first gap
+        </button>
+        <button type="button" disabled={!steps.length} onClick={() => setSteps([])}>
+          Begin again
+        </button>
+      </div>
       <div className="rowsets">
         {parts.map((part, i) => (
           <table key={i} className="rows">
@@ -72,14 +118,14 @@ export default function Cosets() {
           </table>
         ))}
       </div>
-      <div className="choose">
-        <button type="button" disabled={!open || full} onClick={() => open && invent(open)}>
-          Fill the first gap
-        </button>
-        <button type="button" disabled={!steps.length} onClick={() => setSteps([])}>
-          Begin again
-        </button>
-      </div>
+      {list.length <= 14 && (
+        <>
+      <Net list={list} />
+      <p>
+        The same as a net: a green line for <i>a</i>, a coloured arrow for <i>b</i>.
+      </p>
+        </>
+      )}
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         {!open ? (
           <>

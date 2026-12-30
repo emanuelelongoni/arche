@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose } from "../kit";
-import { all, cycles, generated, same, still, value, type Perm } from "./groups";
+import { cycles, generated, same, still, value, type Perm } from "./groups";
 import "./presentations.css";
 
 const LISTS = [
@@ -10,7 +10,6 @@ const LISTS = [
   { name: "a² = e,  b³ = e,  (ab)³ = e", rules: [["aa", "", "a²", "e"], ["bbb", "", "b³", "e"], ["ababab", "", "(ab)³", "e"]], sizes: [1, 3, 12] },
 ];
 const X = (i: number) => 40 + 60 * i;
-const TOTAL = LISTS.map((l) => all(4).flatMap((a) => all(4).map((b) => l.rules.every(([v, w]) => same(value(v, { a, b }), w ? value(w, { a, b }) : still(4))))).filter(Boolean).length);
 
 function Strands({ name, p, on, kind }: { name: string; p: Perm; on: (q: Perm) => void; kind: string }) {
   const [held, setHeld] = useState<number | null>(null);
@@ -84,7 +83,7 @@ export default function Solutions() {
         <p className="big">{good ? `So there is a homomorphism. Its image has ${n} element${n > 1 ? "s" : ""}.` : "So no homomorphism sends the letters to these two."}</p>
         <p>
           {found[list].length === sizes.length
-            ? `You have found images with ${sizes.slice(0, -1).join(", ")} and ${sizes[sizes.length - 1]} elements. Other sizes do not occur in this group. Altogether ${TOTAL[list]} of the 576 pairs obey the rules.`
+            ? `You have found images with ${sizes.slice(0, -1).join(", ")} and ${sizes[sizes.length - 1]} elements. Other sizes do not occur in this group.`
             : found[list].length
               ? `Sizes found so far: ${found[list].join(", ")}. There are others.`
               : "Which sizes can the image have?"}

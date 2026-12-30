@@ -26,7 +26,7 @@ export default function Jaws() {
   return (
     <>
       <p>
-        Write a word. The four equal expressions <i>i</i>² = <i>j</i>² = <i>k</i>² = <i>ijk</i> are enough to bring it into the form <i>i</i> to a power, followed by <i>j</i> or not. Then choose a group in which the line holds.
+        Write a word. The four equal expressions <i>i</i>² = <i>j</i>² = <i>k</i>² = <i>ijk</i> are enough to bring it into the form <i>i</i> to a power, followed by <i>j</i> or not. Then choose a group in which the line holds. The table shows the words that you have met, a dot stands for one that is missing.
       </p>
       <div className="choose">
         {(["i", "j", "k"] as const).map((c) => (
@@ -76,8 +76,8 @@ export default function Jaws() {
         </p>
         <p>
           {low === 8
-            ? "The two numbers meet. So the largest group in which the line holds has exactly eight elements."
-            : `The jaws are still open. The model gives the same value to words that the calculation cannot make equal. Either the calculation has missed something, or this model is too small.`}
+            ? "The two numbers meet. So the largest group that three such elements generate has exactly eight elements."
+            : `The jaws are still open. The model gives the same value to words that the calculation has not made equal. Either the calculation has missed something, or this model is too small.`}
           {seen.length < 8 && ` You have met ${seen.length} of the eight words.`}
         </p>
       </div>

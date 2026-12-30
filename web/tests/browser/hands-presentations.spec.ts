@@ -35,7 +35,6 @@ test("the table closes after twelve rows, and for (ab)⁶ it does not close", as
   await open(page, read("presentations.table.twelve-rows"));
   const plate = page.locator(".plate").first();
   const fill = plate.getByRole("button", { name: "Fill the first gap" });
-  await plate.getByRole("button", { name: "(ab)5" }).click();
   for (let i = 0; i < 40 && (await fill.isEnabled()); i++) await fill.click();
   await expect(plate).toContainText("There are 12 rows.");
   await expect(plate).toContainText("12 · 5 = 60");
@@ -86,7 +85,9 @@ test("in the false street only one rule is broken", async ({ page }) => {
 test("round the circle the primes fall until 2", async ({ page }) => {
   await open(page, read("free.higman-relations-no-finite-quotients.four-in-a-circle"));
   const plate = page.locator(".plate").first();
-  await press(plate, "47");
+  await press(plate, "43");
+  await expect(plate).toContainText("The prime divisors of 14 are 2 and 7, all smaller than 43.");
+  await press(plate, "Begin again", "47");
   await expect(plate).toContainText("after 23 steps");
   await press(plate, "23", "11", "5");
   await expect(plate).toContainText("The only prime divisor of 4 is 2.");

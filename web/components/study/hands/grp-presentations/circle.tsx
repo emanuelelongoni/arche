@@ -9,7 +9,7 @@ const NAMES = ["a", "d", "c", "b"];
 const SPOT = [[230, 60], [90, 60], [90, 190], [230, 190]];
 const divisors = (n: number) => Array.from({ length: n }, (_, i) => i + 1).filter((d) => n % d === 0 && d > 1 && leastPrime(d) === d);
 
-/** The reader chooses the smallest prime for b, and walks back round the circle while the primes fall. */
+/** The reader chooses a prime for b, and walks back round the circle while the primes fall. */
 export default function Circle() {
   const [chain, setChain] = useState<number[]>([]);
   const p = chain[chain.length - 1];
@@ -24,11 +24,11 @@ export default function Circle() {
       <p>
         {chain.length ? (
           <>
-            Go on, against the arrows, to the smallest prime divisor for <i>{before}</i>.
+            {p > 2 ? <>Go on, against the arrows, to a prime divisor of the order of <i>{before}</i>.</> : "You have gone against the arrows."}
           </>
         ) : (
           <>
-            Suppose that <i>b</i> is not <i>e</i>. Choose the smallest prime divisor of its order.
+            Suppose that <i>b</i> is not <i>e</i>. Choose a prime divisor of its order.
           </>
         )}
       </p>
@@ -75,7 +75,7 @@ export default function Circle() {
           <p>An odd number is needed, for the order of <i>b</i> divides a number 2<sup>k</sup> − 1.</p>
         ) : p > 2 ? (
           <p>
-            Modulo {p} the powers of 2 come back to 1 after {r} steps. So the order of <i>{before}</i> is divisible by {r}. {divisors(r).length > 1 ? `Its smallest prime divisor is ${divisors(r)[0]} or smaller. Choose any of the prime divisors of ${r}, and see how far you get.` : `The only prime divisor of ${r} is ${divisors(r)[0]}.`} It is smaller than {p}.
+            Modulo {p} the powers of 2 come back to 1 after {r} steps. So the order of <i>{before}</i> is divisible by {r}. {divisors(r).length > 1 ? `The prime divisors of ${r} are ${divisors(r).slice(0, -1).join(", ")} and ${divisors(r)[divisors(r).length - 1]}, all smaller than ${p}. Choose any of them.` : `The only prime divisor of ${r} is ${divisors(r)[0]}, and it is smaller than ${p}.`}
           </p>
         ) : (
           <>

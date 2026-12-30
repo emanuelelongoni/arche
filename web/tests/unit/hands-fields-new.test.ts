@@ -6,7 +6,7 @@ import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
-import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, carried, fieldOf, images as moved, j, move as shift, no, order, plus, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, bunches, carried, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
 import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
@@ -342,4 +342,17 @@ test("an equation of the reader's own: its group, its powers and its table", () 
   assert.equal(discriminant({ p: 0, q: 8, r: 12 }), 576 ** 2);
   const P = sums({ p: 2, q: -3, r: 5 }, 13);
   for (const p of [2, 3, 5, 7, 11, 13]) assert.equal(Math.abs(P[p] % p), 0);
+});
+
+test("the images of a number: as many as its degree, and marks that overlap are counted together", () => {
+  const terms = [[1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [0, 1]];
+  for (let m = 0; m < 128; m++) {
+    const z: Num = [[0, 0], [0, 0], [0, 0], [0, 0]];
+    terms.forEach(([a, b], k) => { if ((m >> k) & 1) z[a][b] = 1; });
+    const all = imagesOf(z), fix = SYMMETRIES.filter((s) => same(shift(s, z), z)).length;
+    assert.equal(all.length * fix, 8);
+    const places = all.map(point), groups = bunches(places, 0.3);
+    assert.equal(groups.flat().length, all.length);
+    groups.forEach((g, i) => groups.slice(i + 1).forEach((h) => g.forEach((a) => h.forEach((b) => assert(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.3)))));
+  }
 });

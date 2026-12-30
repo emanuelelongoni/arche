@@ -20,10 +20,12 @@
   ask: Give a continuous function that is $-1$ at $-1$ and $1$ at $1$ and never $0$. Which condition of the theorem is missing?
   say: The function $\tfrac1x$ on the numbers from $-1$ to $1$ except $0$. Its domain is not an interval.
 - part: Techniques
-  ask: Something is true at the left end of an interval, and you look for the place where it stops being true. Which point
-    do you study?
-  say: The least upper bound of the points where it is true. If neither the property nor its opposite can hold there with
-    some room to spare, one knows what happens at that point.
+  ask: Let $f$ be continuous on the interval from $a$ to $b$, with $f(a) \le c \le f(b)$. Which point do you study to find
+    the last solution of $f(x) = c$, and why is the value there $c$?
+  say: The least upper bound $s$ of the points with $f(x) \le c$. If $f(s)$ were greater than $c$, the values would be greater
+    on a whole stretch around $s$, and a smaller number would be an upper bound. If $f(s)$ were smaller than $c$, then $s$
+    would not be $b$, and there would be such points to the right of $s$. For another property, the least upper bound of
+    the points that have it may have it or not.
 - part: Its neighbours
   ask: Does a function that takes every value between any two of its values, on every interval, have to be continuous?
   say: No. The function $\sin\frac1x$, with the value $0$ at $0$, has this property and is not continuous at $0$.

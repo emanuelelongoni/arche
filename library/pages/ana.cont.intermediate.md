@@ -10,7 +10,7 @@ needs: 'What it means that a real function is [continuous](/atom/ana.cont.contin
 techniques:
   - name: Make a difference
     atom: tech.look-at-the-difference
-    says: 'To show that two quantities are equal somewhere, subtract them. Then look for a place where the difference is at most $0$, and for one where it is at least $0$.'
+    says: 'To show that two functions, both continuous on the same interval, are equal somewhere, subtract them. Then look for a point of the interval where the difference is at most $0$, and for one where it is at least $0$.'
   - name: Halve and keep the change of sign
     says: 'Let $f$ be continuous on an interval, with $f(x) - c$ at most $0$ at one end and at least $0$ at the other. Look at the middle. One of the halves has this property too. Ten steps make the interval about a thousand times shorter.'
   - name: Ask for the last point
@@ -47,7 +47,7 @@ neighbours:
         says: 'False. The function with $f(0) = 0$ and $f(x) = \sin\frac1x$ for other $x$ takes on every value between any two of its values, on every interval, and it jumps about near $0$.'
       - atom: ana.cont.extreme
         name: A continuous function on a closed bounded interval has a largest value
-        says: 'This is another promise. It says that there is a highest point, and not that all heights below it occur. The two together say: the values fill exactly one closed interval.'
+        says: 'Let the interval contain a point. This is another promise. It says that there is a highest point, and not that all heights below it occur. The two together say: the values fill exactly one closed interval.'
   next:
     items:
       - atom: ana.cont.injective-monotone
@@ -109,7 +109,7 @@ In all three let $f(a) \le c \le f(b)$. If it is the other way round, replace $f
 *What each of them knows.* One knows where to look next. One knows which solution it has found. One knows neither, and does not even need numbers in the domain.
 :::
 
-All three rest on the same two things. One is that $f$ is continuous. The other is that the line has no gaps. It comes in three forms: closed bounded intervals that lie inside each other have a common point, a bounded set that is not empty has a least upper bound, an interval is connected. If we allowed only fractions as points of the interval, all three forms would be false, and the theorem as well.
+All three rest on the same two things. One is that $f$ is continuous. The other is that the line has no gaps. It comes in three forms. Closed bounded intervals that lie inside each other, none of them empty, have a common point. A bounded set that is not empty has a least upper bound. An interval is connected. If we allowed only fractions as points of the interval, all three forms would be false, and the theorem as well.
 
 *Halving* is a method. It asks only whether $f(m) \le c$, and you must be able to answer this for each middle. After ten steps you know a solution to within a thousandth of the length of the interval. That is a bound for the error. It need not tell you the digits: if the solution is $\frac1{2000}$, every interval that you reach from the numbers between $0$ and $1$ still contains smaller and larger numbers, and you never learn whether to round up or down. But if there are several solutions, it depends on the places of the middles which of them you reach.
 

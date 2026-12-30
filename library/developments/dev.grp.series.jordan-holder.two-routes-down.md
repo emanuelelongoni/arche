@@ -77,7 +77,7 @@ Let the two routes meet. We write the first one as $G = G_0 > G_1 > \dots$ and t
 | $\langle r^3 \rangle$ | $2$ | $1$ | $1$ | $1$ |
 | $\lbrace e \rbrace$ | $1$ | $1$ | $1$ | $1$ |
 
-Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Both are normal in $D$. So [their product is a normal subgroup](/read/dev.grp.cosets.product-formula.permute), and we can ask: *what remains of $D$ if both smaller groups count as nothing?* Then their products count as nothing too. So what remains is the quotient
+Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Call them $X$ and $Y$. Both are normal in $D$. So [they permute, $XY = YX$, and their product is a subgroup](/read/dev.grp.cosets.product-formula.permute). It is normal in $D$, because $d(XY)d^{-1} = (dXd^{-1})(dYd^{-1}) = XY$ for each $d$ in $D$. So we can ask: *what remains of $D$ if both smaller groups count as nothing?* Then their products count as nothing too. So what remains is the quotient
 $$Q_{ij} = (G_i \cap H_j) \,/\, (G_{i+1} \cap H_j)(G_i \cap H_{j+1}) .$$
 
 :::pause

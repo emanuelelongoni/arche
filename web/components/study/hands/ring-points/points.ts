@@ -45,6 +45,9 @@ export function bare(c: number[], w: number) {
 }
 export const tent = (c: number, w: number, t: number) => Math.max(0, 1 - Math.abs(t - c) / w);
 
+/** A path through these places of a drawing. Six decimals, so that a small positive value is not drawn as a zero. */
+export const through = (places: [number, number][]) => "M" + places.map(([x, y]) => `${x.toFixed(6)} ${y.toFixed(6)}`).join("L");
+
 /** Four figures in the plane, each given by an irreducible polynomial. */
 export const FIGURES: { name: string; f: (x: number, y: number) => number }[] = [
   { name: "Y", f: (_, y) => y },

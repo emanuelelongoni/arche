@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { divisors, gcd, mod, upTo } from "../../components/study/hands/ring-quotient/integers.ts";
-import { alike, atPrime, bare, complexValue, dividesNear, doesWork, insist, order, PLACES, tent } from "../../components/study/hands/ring-points/points.ts";
+import { alike, atPrime, bare, complexValue, dividesNear, doesWork, insist, order, PLACES, tent, through } from "../../components/study/hands/ring-points/points.ts";
 import { caught, corrected, equation, fits, inWords, largest, primesIn, repair, series, step } from "../../components/study/hands/ring-spec/spectrum.ts";
 
 const ns = upTo(61).slice(2);
@@ -111,4 +111,15 @@ test("fractions in ℤ/n are glued, and the hasty recipe is right where nothing 
         assert.equal(r.c1 * r.g1 + r.c2 * r.g2, 1);
         if (!r.m) assert.equal(r.hasty, r.s);
       }
+});
+
+test("a small positive value is not drawn on the axis", () => {
+  const heights = (d: string) => d.slice(1).split("L").map((s) => Number(s.split(" ")[1]));
+  // The square of a map that rises from 0 to 1/20 over the first half.
+  const square = heights(through(upTo(101).map((k) => [60 + 2.4 * k, 340 - 300 * (k / 2000) ** 2])));
+  assert.deepEqual(square.flatMap((y, k) => (y === 340 ? [k] : [])), [0]);
+  // Tents with tops at 12, 13, 13 and half width 12: only 0 is a common zero.
+  const sum = (t: number) => [12, 13, 13].reduce((s, c) => s + tent(c, 12, t) ** 2, 0) / (409 / 144);
+  const tents = heights(through(upTo(201).map((k) => [40 + 2.4 * k, 290 - 170 * sum(k / 10)])));
+  assert.deepEqual(tents.flatMap((y, k) => (y === 290 ? [k] : [])), [0]);
 });

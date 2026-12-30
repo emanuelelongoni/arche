@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Choose, Grip, Scrub } from "../kit";
 import { clamp, dec } from "../numbers";
 import { upTo } from "../ring-quotient/integers";
+import { through } from "./points";
 import "./points.css";
 
 const G: { name: React.ReactNode; f: (s: number) => number; zero: (s: number) => boolean }[] = [
@@ -50,7 +51,7 @@ export default function PullBack() {
             1
           </text>
           <path d={`M${px(x)} ${py(1)}V${Y0}`} className="guide" />
-          <path d={"M" + ticks.map((t) => `${px(t).toFixed(2)} ${py(f(go(t))).toFixed(2)}`).join("L")} className="tents__sum" />
+          <path d={through(ticks.map((t) => [px(t), py(f(go(t)))]))} className="tents__sum" />
           <path d={`M${u.map((w, i) => `${px(10 * i)} ${py(w / 20)}`).join("L")}`} className="hop hop-b" />
           <circle cx={px(x)} cy={py(v)} r={7} className="found" />
           {u.map((w, i) => (

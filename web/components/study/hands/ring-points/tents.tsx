@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
 import { upTo } from "../ring-quotient/integers";
-import { bare, tent } from "./points";
+import { bare, tent, through } from "./points";
 import "./points.css";
 
 const GIVEN: { name: string; c: number[]; w: number }[] = [
@@ -16,7 +16,7 @@ const GIVEN: { name: string; c: number[]; w: number }[] = [
 const [U, X0, Y0] = [24, 40, 290];
 const px = (t: number) => X0 + t * U;
 const py = (v: number) => Y0 - v * 170;
-const line = (f: (t: number) => number) => "M" + upTo(201).map((k) => `${px(k / 10).toFixed(2)} ${py(f(k / 10)).toFixed(2)}`).join("L");
+const line = (f: (t: number) => number) => through(upTo(201).map((k) => [px(k / 10), py(f(k / 10))]));
 
 /** Three tents that can be pulled along the interval: a common zero, or a sum of squares that has an inverse. */
 export default function Tents() {

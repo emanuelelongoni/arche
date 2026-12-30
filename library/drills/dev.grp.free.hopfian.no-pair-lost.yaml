@@ -4,7 +4,7 @@ piles:
   title: Lost pairs
   show: 2
   place: after the tool
-  note: '*Calculate back.* If the old pair can be found from the new one, none is lost.'
+  note: '*Calculate back.* If in a finite group the old pair can be found from the new one, none is lost.'
   items:
   - id: dev.grp.free.hopfian.no-pair-lost/one-lost
     marks:
@@ -62,9 +62,9 @@ piles:
     answer: 0
     notes:
     - $a^2b \cdot (ab)^{-1} = a$, and then $b = a^{-1} \cdot ab$.
-    - Modulo $2$ the first vanishes, so $a$ cannot be reached.
+    - Send $a$ to $1$ and $b$ to $0$ in $\mathbb Z/2$. Both words go to $0$, and so does everything that they generate. But $a$ does not.
     - Both have even length, and so has everything that they generate.
-    explanation: To prove that a pair generates, write the letters with it. To prove that it does not, find something that both words have and a letter has not.
+    explanation: To prove that a pair generates, write the letters with it. To prove that it does not, find a subgroup that contains both words but not both letters. For this look for a property that both words have, that products and inverses keep, and that one of the letters does not have.
     lean:
       status: open
       scope: To be written.
@@ -181,7 +181,7 @@ piles:
     form: yesno
     question: In the free group on $x_1, x_2, x_3, \dots$ take the elements $x_1^2, x_1^3, x_2, x_3, \dots$, infinitely many as the letters are. They generate the group. Are they a free basis?
     answer: false
-    explanation: $(x_1^2)^3 = (x_1^3)^2$ is a relation. The theorem needs finitely many letters. The count of homomorphisms to a finite group fails, because there are infinitely many of them.
+    explanation: $(x_1^2)^3 = (x_1^3)^2$ is a relation. The theorem needs finitely many letters. The count of homomorphisms to a finite group fails. If the finite group has an element $h \ne e$, there are infinitely many, since one can send any one letter to $h$ and all others to $e$.
     lean:
       status: open
       scope: To be written.

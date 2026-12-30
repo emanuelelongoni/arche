@@ -18,7 +18,8 @@ open Arche.Lessons.RealLine
 
 /-! ### The step -/
 
-/-- The step for the square `a`. For `a > 1` and `r > 0` it leads towards the border. For `a = 2` it is `r' = (2r + 2) / (r + 2)`. -/
+/-- The step for the square `a`. For `a > 1` and `r > 0` it goes up if `r² < a`, goes down if `r² > a`, and
+leaves `r` where it is if `r² = a`. For `a = 2` it is `r' = (2r + 2) / (r + 2)`. -/
 def step {K : Type*} [Field K] (a r : K) : K := (a * r + a) / (r + a)
 
 section step

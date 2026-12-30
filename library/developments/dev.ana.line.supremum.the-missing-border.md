@@ -67,7 +67,7 @@ There is the shape of the A4 sheet, for $297$ by $210$ is three times $99$ by $7
 
 ## Two crowds and nobody between them
 
-Growing carries a sheet over the border, if it does not stand on it, and so does halving. What if we first grow a sheet and then halve it? (The ratio of a grown sheet lies between $1$ and $2$. So halving turns it into $2$ divided by it.) From the ratio $r$ we get
+Growing carries a sheet over the border, if it does not stand on it. The grown sheet has a ratio between $1$ and $2$. So halving it carries it back over the border. What do we get if we first grow a sheet and then halve it? (Halving turns the ratio of the grown sheet into $2$ divided by it.) From the ratio $r$ we get
 
 $$r' = \frac{2r + 2}{r + 2} .$$
 
@@ -86,7 +86,7 @@ Put all positive fractions into two crowds. In the *lower* crowd are those whose
 Who is the last of the lower crowd? Nobody, for if $r$ is in it, $r'$ is in it too and is larger. Who is the first of the upper crowd? Nobody, for the same reason. And if we begin with $1$ and with $2$ and go on with the step, the squares come as close to $2$ as we like, from below and from above. So the two crowds come [as close to each other as we like][^crowds].
 
 [^crowds]: ![crowds]
-  The line from $1$ to $2$, with the lower crowd dark and the upper crowd green. An arc leads from a sheet to its half. Below, the middle is enlarged. The grey line marks the place where the two crowds meet, and no fraction stands there. After $n$ steps from $1$ and from $2$ we have $l \ge 1$ below and $u > 1$ above, and $l^2$ is at most $\frac1{2^n}$ away from $2$ and $u^2$ at most $\frac2{2^n}$. So $u - l = \frac{u^2 - l^2}{u + l} < \frac3{2^{n + 1}}$. This is less than a given positive fraction $\frac ab$ if we take $n = 3b$, because $2^n > n$.
+  The line from $1$ to $2$, with the lower crowd dark and the upper crowd green. An arc leads from a sheet to its half. Below, the middle is enlarged. The grey line marks the place where the two crowds meet, and no fraction stands there. After $n$ steps from $1$ and from $2$ we have $l \ge 1$ below and $u > 1$ above, and $l^2$ is at most $\frac1{2^n}$ away from $2$ and $u^2$ at most $\frac2{2^n}$. So $u - l = \frac{u^2 - l^2}{u + l} < \frac3{2^{n + 1}}$. Let a positive fraction $\frac ab$ be given, with positive whole numbers $a$ and $b$. The distance is less than $\frac ab$ if we take $n = 3b$, because $2^n > n$.
 
 So the gap has no width. And still something is missing: every positive fraction is on one of the two sides, and none stands where they meet. How does one say this without speaking of a number that we do not have?
 
@@ -98,7 +98,7 @@ Let $S$ be a set of numbers. A number $b$ is an *upper bound* of $S$ if $x \le b
 
 So $s = \sup S$ makes two promises. Nothing in $S$ is above $s$. And whoever goes below $s$, even a little, has something of $S$ above them. The number $s$ may belong to $S$ or not.
 
-:::atom ana.line.false-rational-supremum | Has every set of fractions with an upper bound a least one?
+:::atom ana.line.false-rational-supremum | If a set of fractions is not empty and has an upper bound, has it a least one?
 Let $S$ be a set of fractions that is not empty and has a fraction as an upper bound. Then among all fractions that are upper bounds of $S$ there is a least one.
 :::
 
@@ -147,7 +147,7 @@ For every real number $a \ge 0$ there is exactly one real number $s \ge 0$ with 
 
 **Nobody is infinitely far away.** Is there a number that is larger than $1, 2, 3$ and all other natural numbers? It sounds like a foolish question. But [the usual rules][^infinite] do not exclude it. Together with the demand they do. If the natural numbers had an upper bound, they would have a least one, $s$. Then $s - 1$ is not an upper bound. So some natural number $n$ is larger than $s - 1$. But then $n + 1$ is larger than $s$, and it is a natural number too.
 
-[^infinite]: There are ordered fields with elements that are larger than every natural number. For example, take all quotients of polynomials in $t$ with fractions as coefficients, and call $f$ smaller than $g$ if $f(t) < g(t)$ for all large enough $t$. For large $t$ the sign of a quotient that is not $0$ no longer changes, so one can always compare. Here $t$ itself is larger than every natural number. By what we prove here, the natural numbers have an upper bound in such a field, but no least one.
+[^infinite]: There are ordered fields with elements that are larger than every natural number. For example, take all quotients of polynomials in $t$ with fractions as coefficients (the polynomial below is not $0$, and equal quotients count as one). Call $f$ smaller than $g$ if $f(t) < g(t)$ for all large enough $t$. Can one always compare? For large $t$ the highest power in a polynomial outweighs all the lower ones together, so the polynomial has the sign of its first coefficient. If $f$ and $g$ are different, $g - f$ is a quotient of two polynomials that are not $0$. So for large $t$ its sign no longer changes. And sums and products of quotients that are positive for large $t$ are positive for large $t$. Here $t$ itself is larger than every natural number. By what we prove here, the natural numbers have an upper bound in such a field, but no least one.
 
 :::atom ana.line.archimedean | No number is above all natural numbers
 For every real number $x$ there is a natural number $n > x$. For every real number $\varepsilon > 0$ there is a natural number $n \ge 1$ with $\frac1n < \varepsilon$.
@@ -155,12 +155,12 @@ For every real number $x$ there is a natural number $n > x$. For every real numb
 
 (For the second sentence take $x = \frac1\varepsilon$ in the first.)
 
-**There are fractions everywhere.** Let $x < y$. Take [a ruler][^ruler] with marks at all multiples of $\frac1n$, to the right and to the left of $0$, where $\frac1n < y - x$. We have just seen that there is such an $n$. For the same reason there are marks on both sides of $x$, and so there is a first mark after $x$. It is at most $\frac1n$ away from $x$, so it cannot have jumped over $y$. So there is a fraction between $x$ and $y$. Now push the ruler sideways by $\sqrt2$. No mark is a fraction now, for otherwise $\sqrt2$ would be a difference of two fractions. And again one of the marks lies between $x$ and $y$, for the old ruler has one between $x - \sqrt2$ and $y - \sqrt2$.
+**There are fractions everywhere.** Let $x < y$. Take [a ruler][^ruler] with marks at all multiples of $\frac1n$, to the right and to the left of $0$, where $\frac1n < y - x$. We have just seen that there is such an $n$. For the same reason there are marks on both sides of $x$. Between two marks there are only finitely many others, and so there is a first mark after $x$. It is at most $\frac1n$ away from $x$, so it cannot have jumped over $y$. So there is a fraction between $x$ and $y$. Now push the ruler sideways by $\sqrt2$. No mark is a fraction now, for otherwise $\sqrt2$ would be a difference of two fractions. And again one of the marks lies between $x$ and $y$, for the old ruler has one between $x - \sqrt2$ and $y - \sqrt2$.
 
 [^ruler]: ![ruler]
   Neighbouring marks are closer to each other than $x$ and $y$. So one of them, the ring, falls between.
 
-:::atom ana.line.dense | Between any two numbers
+:::atom ana.line.dense | Between any two different numbers
 Let $x < y$ be real numbers. Between them there is a fraction, and there is also a number that is not a fraction.
 :::
 
@@ -189,7 +189,7 @@ Let $x_1 \le x_2 \le x_3 \le \cdots$ be real numbers with an upper bound. Then t
 :::pause
 Show that the exact numbers $\sqrt2$, $\sqrt{2 + \sqrt2}$ and so on rise and stay below $2$.
 +++
-The first number, $\sqrt2$, lies between $0$ and $2$. If $0 \le x < 2$, then $\sqrt{2 + x} < \sqrt4 = 2$. And $\sqrt{2 + x} > x$, because $2 + x - x^2 = (2 - x)(1 + x) > 0$. So [there is a limit](/atom/ana.line.eg-nested-root) $s$ between $\sqrt2$ and $2$. The squares then tend to $s^2$, because $y^2 - s^2 = (y - s)(y + s)$ and $y + s < 4$. So the equation $s^2 = 2 + s$ holds. It gives $2$ or $-1$, and $-1$ is impossible.
+The first number, $\sqrt2$, lies between $0$ and $2$. If $0 \le x < 2$, then $\sqrt{2 + x} < \sqrt4 = 2$. And $\sqrt{2 + x} > x$, because $2 + x - x^2 = (2 - x)(1 + x) > 0$. So [there is a limit](/atom/ana.line.eg-nested-root) $s$, with $\sqrt2 \le s \le 2$. The numbers from the second one on have the same limit. Their squares tend to $s^2$, because $y^2 - s^2 = (y - s)(y + s)$ and $0 < y + s < 4$. So the equation $s^2 = 2 + s$ holds. It gives $2$ or $-1$, and $-1$ is impossible.
 :::
 
 **Intervals inside each other hold on to something.** If $r$ is in the lower crowd and at least $1$, then $\frac2r$ is in the upper crowd, and the border lies between them. Take the interval from $1$ to $2$, the interval from $\frac43$ to $\frac32$, the interval from $\frac75$ to $\frac{10}7$ and so on, [always with the next $r'$][^nest]. The squares of the ends come as close to $2$ as we like, from both sides. So a number that is in all of them has the square $2$, and no fraction has. So a trap with fractions as its ends can close without catching a single fraction. Can it close without catching a real number?

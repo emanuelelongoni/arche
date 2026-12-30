@@ -345,6 +345,9 @@ const face = (g, n, cx, cy, R, px, marks = () => true) => {
   return at;
 };
 
+/** "= 1.25" if v is this number, "≈ 1.25" if it is rounded. */
+const rounded = (v, digits) => `${Math.abs(v - Number(v.toFixed(digits))) < 1e-9 ? "=" : "≈"} ${v.toFixed(digits)}`;
+
 // ── The first question, in five places ───────────────────────────────────────────────────────
 const places = (pen) => {
   const { g, o, b, px } = pen;
@@ -369,11 +372,12 @@ const places = (pen) => {
     o.over = (q) => Math.abs(q[1] - y0) < 40 || dist(q, [X(o.x), Y(o.x * o.x + 1)]) < 34;
     o.grip = (q) => {
       if (!o.over(q)) return null;
-      const go = (z) => (o.x = clamp((z[0] - cx) / u, -1.79, 1.79));
+      // Two decimals, so that the number shown is the place of the point.
+      const go = (z) => (o.x = Math.round(clamp((z[0] - cx) / u, -1.79, 1.79) * 100) / 100);
       go(q);
       return go;
     };
-    told = minus(`x = ${o.x.toFixed(2)},  x² + 1 = ${(o.x * o.x + 1).toFixed(2)}`);
+    told = minus(`x ${rounded(o.x, 2)},  x² + 1 ${rounded(o.x * o.x + 1, 2)}`);
     say(pen, "Pull the point", X(o.x) + (o.x > 0 ? -1 : 1) * px * 4.4, y0 - px * 0.9);
   } else if (o.place === "plane") {
     const u = Math.min(b.w / 4.6, (b.h - px * 7) / 3.9);
@@ -406,7 +410,7 @@ const places = (pen) => {
       };
     };
     const zero = Math.hypot(...w) < 0.005;
-    told = zero ? "z² + 1 = 0" : `The distance of z² + 1 from 0 is ${Math.hypot(...w).toFixed(2)}`;
+    told = zero ? "z² + 1 = 0" : `The distance of z² + 1 from 0 is about ${Math.hypot(...w).toFixed(2)}`;
     n = 2;
     say(pen, "Pull z", cx, b.y + px * 0.4);
   } else {
@@ -437,6 +441,36 @@ const places = (pen) => {
 };
 
 // ── 1572 ─────────────────────────────────────────────────────────────────────────────────────
+/**
+ * The equation x³ = 15x + c with c = 10√5 cos 3t, and its solutions. If c is almost a whole number, or almost one of the
+ * two ends, t is moved to where it is exactly this. So the equation, the solutions and the drawing belong to one t.
+ */
+export const cubic = (angle) => {
+  const end = 10 * Math.sqrt(5);
+  const c = end * Math.cos(3 * angle);
+  const whole = Math.round(c);
+  const last = end - Math.abs(c) < 0.005;
+  const exact = last || Math.abs(c - whole) < 0.005;
+  let t = angle;
+  if (exact) {
+    const a = Math.acos(last ? Math.sign(c) : whole / end);
+    // Of all angles with this c the nearest one.
+    t = [a, -a].map((s) => (s + Math.round((3 * angle - s) / TAU) * TAU) / 3).sort((p, q) => Math.abs(p - angle) - Math.abs(q - angle))[0];
+  }
+  const sign = c < 0 ? "−" : "+";
+  if (last) return { t, equation: `x³ = 15x ${sign} 10√5`, solutions: c > 0 ? "x = 2√5,  and twice x = −√5" : "x = −2√5,  and twice x = √5" };
+  const roots = [0, 1, 2].map((k) => 2 * Math.sqrt(5) * Math.cos(t + (k * TAU) / 3)).sort((p, q) => q - p);
+  const isWhole = (v) => Math.abs(v - Math.round(v)) < 1e-9;
+  const said = [
+    ...roots.filter(isWhole).map((v) => `x = ${Math.round(v) || 0}`),
+    ...(roots.every(isWhole) ? [] : [`x ≈ ${roots.filter((v) => !isWhole(v)).map((v) => v.toFixed(3)).join(",  ")}`]),
+  ];
+  return {
+    t,
+    equation: exact ? `x³ = 15x ${whole < 0 ? "−" : "+"} ${Math.abs(whole)}` : `x³ = 15x + c,  c ≈ ${c.toFixed(3)}`,
+    solutions: said.join(",  ").replace(/-/g, "−"),
+  };
+};
 const shadows = (pen) => {
   const { g, o, b, px } = pen;
   const r = Math.sqrt(5);
@@ -447,8 +481,9 @@ const shadows = (pen) => {
   for (let k = -4; k <= 4; k++) line(g, [[cx + k * u, cy - 4], [cx + k * u, cy + 4]], INK, 1.5);
   ringed(g, cx, cy, r * u, SOFT, 1.5);
   const found = [];
+  const now = cubic(o.angle);
   for (const k of [2, 1, 0]) {
-    const t = o.angle + (k * TAU) / 3;
+    const t = now.t + (k * TAU) / 3;
     const [x, y] = [r * Math.cos(t), r * Math.sin(t)];
     found.push(2 * x);
     faded(g, k ? 0.62 : 1, () => {
@@ -468,12 +503,9 @@ const shadows = (pen) => {
   dot(g, ...at(0, 1), px * 0.4, GOLD);
   dot(g, ...at(0, -1), px * 0.4, GOLD);
   label(g, "√−1", at(0, 1)[0] + px * 0.7, at(0, 1)[1] - px * 0.4, px * 0.95, GOLD, 600, "left");
-  const c = 10 * r * Math.cos(3 * o.angle);
-  const shown = Math.abs(c - Math.round(c)) < 0.005 ? String(Math.round(c)) : c.toFixed(2);
   const y = cy + 2.7 * u + px * 1.8;
-  label(g, minus(`x³ = 15x ${c < -0.004 ? "−" : "+"} ${shown.replace("-", "")}`), cx, y, px * 1.7, INK, 600);
-  const tidy = (v) => (Math.abs(v - Math.round(v)) < 0.0005 ? String(Math.round(v) || 0) : v.toFixed(3));
-  label(g, minus(`x = ${[...found].sort((p, q) => q - p).map(tidy).join(",  ")}`), cx, y + px * 1.8, px * 1.05, INK, 400, "center", b.w);
+  label(g, minus(now.equation), cx, y, px * 1.7, INK, 600, "center", b.w);
+  label(g, now.solutions, cx, y + px * 1.8, px * 1.05, INK, 400, "center", b.w);
   o.over = (q) => Math.abs(dist(q, [cx, cy]) - r * u) < 34;
   o.grip = (q) => {
     if (!o.over(q)) return null;
@@ -1072,7 +1104,7 @@ const splitting = (pen) => {
   }
   const y = b.y + b.h - px * 2.2;
   const n = 2 ** o.level;
-  rich(g, n === 1 ? "x^{256} + 1 = 0 on the clock with 3329 hours" : `${n} factors of degree ${256 / n}`, b.x + b.w / 2, y, px * 1.35, INK, 600, "center", b.w);
+  rich(g, n === 1 ? "One polynomial of degree 256" : `${n} factors of degree ${256 / n}`, b.x + b.w / 2, y, px * 1.35, INK, 600, "center", b.w);
   label(g, o.level < 7 ? "1729² + 1 = 898 · 3329" : "x² − c, and none of these c has a root", b.x + b.w / 2, y + px * 1.6, px, GOLD, 400, "center", b.w);
   o.over = (q) => q[0] > b.x && q[0] < b.x + b.w && q[1] > b.y && q[1] < b.y + rows * s;
   o.grip = (q) => {

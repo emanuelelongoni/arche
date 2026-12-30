@@ -459,7 +459,7 @@ On paper one cannot paint coins with two colours so that each line has both. In 
 # Bent lines
 @ Did the lines have to be straight?
 
-Go back to the proofs with fields and colours and read them like a suspicious lawyer. Where was it used?
+Go back to the proofs with fields and colours and read them like a suspicious lawyer. Where did they use that the lines are straight?
 
 :::try lawyer
 Make a list of all facts about lines on a sheet that the proofs of the inequality of Melchior and of the theorem of Motzkin and Rabin use on the second sheet. Do not take more than is needed.
@@ -486,7 +486,7 @@ One could think that bent lines are only straight lines, badly drawn, and that e
 
 ## Light in water
 
-Is there a plane with bent lines in which every two points still have one line? In 1902 the astronomer Forest Ray Moulton described a plane with bent lines. Take the sheet with its two axes. Vertical lines stay as they are, and so do lines that run level or uphill, from left to right. A line that runs downhill is broken where it crosses the vertical axis. On the right of it, it is twice as steep as on the left.
+Is there a plane with bent lines in which every two points still have one line? In 1902 the astronomer Forest Ray Moulton described one. Take the sheet with its two axes. Vertical lines stay as they are, and so do lines that run level or uphill, from left to right. A line that runs downhill is broken where it crosses the vertical axis. On the right of it, it is twice as steep as on the left.
 
 :::try moulton
 Show that through each two points there goes exactly one line of this kind.
@@ -525,7 +525,7 @@ This picture cannot be pulled straight. Every single line of it can, and every p
 
 So the paper knows two different things. It knows *shores*: what a line separates and what lies between. This is common to straight and bent lines. And it knows *numbers*, with $cd = dc$ and with squares that are not negative. This one sees only with straight lines. The seventh row of seven coins is forbidden twice, once by each. The ninth row of Pappus comes only from the numbers.
 
-Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Zeye Han proved in 2017 that some coin lies on at least $\frac n3 + 1$ of them, and in October 2026 Matthew Kroeker and Ben Lund proved the like in every dimension, also over the complex numbers. It is conjectured that one can nearly reach $\frac n2$. (A weaker form of this is called Dirac's conjecture.) On the second sheet this says that one of $n$ lines has nearly $\frac n2$ crossings on it. For bent lines, which are called *pseudolines* in the literature, this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
+Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Zeye Han proved in 2017 that some coin lies on at least $\frac n3 + 1$ of them, and in October 2026 Matthew Kroeker and Ben Lund proved the like in every dimension, also over the complex numbers. It is conjectured that one can nearly reach $\frac n2$. (This is called the *strong Dirac conjecture*.) On the second sheet this says that one of $n$ lines has nearly $\frac n2$ crossings on it. For bent lines, which are called *pseudolines* in the literature, this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
 
 :::answer 2
 The paper knows that a line has two shores. From this alone it follows that some lines contain exactly two coins, and that two colours are not enough. Bent lines have shores too. That lines are straight is something else, and this is said by numbers. **Does all this still matter when there are very many coins?**
@@ -711,7 +711,7 @@ The theorem of Pappus holds in the small plane, too, with the same calculation a
 
 $$\begin{array}{l|ccc}&\text{small}&\text{bent}&\text{paper}\\\hline n\text{ points, }n\text{ lines}&\text{yes}&\text{yes}&\text{yes}\\\text{Melchior}&\text{no}&\text{yes}&\text{yes}\\\text{one colour}&\text{no}&\text{yes}&\text{yes}\\\text{Beck}&\text{no}&\text{yes}&\text{yes}\\\text{Pappus}&\text{yes}&\text{no}&\text{yes}\end{array}$$
 
-A *no* says that the theorem fails in some of these planes. *One colour* is the theorem on two colours. The $2p - 1$ points are not in the table, because on paper nobody can ask for them.
+A *no* says that the theorem fails in some of these planes. *One colour* is the theorem on two colours. The first row says that there are at least as many lines as points. The $2p - 1$ points are not in the table, because on paper no finite number of points hits every line.
 
 :::answer 3
 There are three sources. The rule that two points have one line gives a little, everywhere. Shores give the missing rows, the colours and the many lines, also when the lines are bent. Numbers give Pappus and the $2p - 1$ points, also when there are no shores. **Are there more sources than these three?**
@@ -729,7 +729,7 @@ In the plane of remainders modulo $p$ one needs exactly $2p - 1$ points to hit e
 For each of them, first ask what is used: the rule, the shores or the numbers.
 
 :::try fourtriangles
-Let $n \ge 3$ lines be given on paper, each two of which cross, and let no three go through one point. As before, an endless piece and the one opposite to it count as one field. Show that at least four fields have exactly three corners. For which $n$ can you find a drawing with exactly four?
+Let $n \ge 3$ lines be given on paper, each two of which cross, and let no three go through one point. As before, an endless piece and the one opposite to it count as one field. Show that at least four fields have exactly three corners. Show that for $n = 3$ and $n = 4$ there are exactly four.
 +++ A hint
 Now $t_2 = \frac{n(n-1)}2$ and all other $t_k$ are $0$. How many corners are there, and how many fields?
 +++ Another hint
@@ -788,7 +788,7 @@ Is the space around the paper a fourth source, then? No. The fact is the theorem
 
 Is it true for all $n$ except $7$ and $13$ that $n$ coins, not all on one line, have at least $\frac n2$ lines with exactly two of them? Green and Tao have proved it for all large $n$.
 
-Does some coin always lie on nearly $\frac n2$ of the lines? The best that has been proved is $\frac n3 + 1$.
+Does some coin always lie on nearly $\frac n2$ of the lines? In December 2026 the best bound that we know of is $\frac n3 + 1$, by Zeye Han.
 
 The rule alone still has its own secrets. A finite plane with $q$ points on each line is known for every power $q$ of a prime number, and for no other $q$. Nobody knows whether there is one with $q = 12$.
 

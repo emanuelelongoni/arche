@@ -33,7 +33,7 @@ $$a + bt = (a + b)\,e + (a - b)\,f .$$
 So one may calculate with the pairs $(a + b, \, a - b)$, each entry by itself. The ring is $\mathbb C \times \mathbb C$.
 :::
 
-The two numbers $a + b$ and $a - b$ are what $a + bt$ does on the two pieces: $t$ is $1$ on the first one and $-1$ on the second. And one had to divide by $2$, the order of the group. Modulo $2$ one has $(1 + t)^2 = 0$, and nothing can be cut.
+The two numbers $a + b$ and $a - b$ are what $a + bt$ does on two spaces of dimension one: $t$ is $1$ on the first one and $-1$ on the second. And one had to divide by $2$, the order of the group. Modulo $2$ one has $(1 + t)^2 = 0$, and nothing can be cut.
 
 ## What a sum does
 
@@ -88,7 +88,7 @@ $$\mathbb C[G] \cong M_{d_1}(\mathbb C) \times \dots \times M_{d_r}(\mathbb C) .
 So $|G| = d_1^2 + \dots + d_r^2$. The number $r$ of the kinds is the number of conjugacy classes of $G$.
 :::
 
-There is [another proof](/atom/grp.chars.group-algebra.proof), and it is worth knowing. A map from the group to itself that commutes with all multiplications from the left is a multiplication from the right. The same holds with sums. So the ring can be found again from the maps that commute with it, and these are known from Schur's lemma.
+This is *Wedderburn's theorem* for the group algebra. There is [another proof](/atom/grp.chars.group-algebra.proof), and it is worth knowing. A map from the group to itself that commutes with all multiplications from the left is a multiplication from the right. The same holds with sums. So the ring can be found again from the maps that commute with it, and these are known from Schur's lemma.
 
 ::drills blocks
 

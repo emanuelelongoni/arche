@@ -44,7 +44,7 @@ By which quotient do $P'$ and $P$ move? For a very small turn the chord turns ab
 A point at the distance $\varrho$ from $M$ moves by $\varrho \cdot \varepsilon$ across the chord, if the chord turns by the small angle $\varepsilon$. To stay on the circle the end has to move along the circle, and this makes the way longer by a factor that depends only on the angle between the chord and the circle. This angle is the same at both ends. So the two ways have the quotient $|P'M| : |PM|$.
 :::
 
-So a density, that is a positive function $g$ by which the length of each small arc is multiplied, on the circle does what we want if
+Let a *density* be a positive function $g$ on the circle by which the length of each small arc is multiplied. It does what we want if
 
 $$g(P) \cdot |PM| = g(P') \cdot |P'M|$$
 
@@ -115,7 +115,7 @@ Four steps: begin at the top $P = (0, R)$. Let the chain go to $Q$ and then to $
 After two steps forwards and after two steps backwards one is at the same point, so $P_2$ is its own mirror image. It is not the top, so it is the bottom $(0, -R)$. Then $Q$ sees the top and the bottom, the ends of a diameter, under a right angle (Thales). So the two tangents through $Q$ are perpendicular, and [the points from which this is so](/read/dev.geo.conics.box.always-twenty) have the distance $\sqrt{a^2 + b^2}$ from the centre. Read backwards, the argument gives the converse.
 :::
 
-A path of four bounces on the table lies in a rectangle of tangents, and [the corners of all these boxes are on one circle](/read/dev.geo.conics.box.always-twenty). It is also the circle in which four steps close. The two are the same picture: four tangents that form a rectangle.
+A closed path with four different bounces lies in a rectangle of tangents, and [the corners of all these boxes are on one circle](/read/dev.geo.conics.box.always-twenty). It is also the circle in which four steps close. The two are the same picture: four tangents that form a rectangle.
 
 ## Back to the ball
 
@@ -131,7 +131,7 @@ Let the corners $P_0, \dots, P_{n-1}$ of the closed path move together, and let 
 The derivative of the whole length is the sum of the terms $\langle P_i', u_{i-1} - u_i\rangle$. The ball is reflected at $P_i$. So $u_i$ is the mirror image of $u_{i-1}$ in the tangent, and $u_{i-1} - u_i$ is perpendicular to the tangent. But $P_i'$ has the direction of the tangent. So each term is zero. The length is constant.
 :::
 
-*The table was the first case: on it [every closed path of four bounces has the length $20$](/read/dev.geo.conics.box.always-twenty).* There we found it with a rectangle, and it seemed to belong to the number four. Now one sees that only the law of the mirror was needed.
+*The table was the first case: on it [every closed path with four different bounces has the length $20$](/read/dev.geo.conics.box.always-twenty).* There we found it with a rectangle, and it seemed to belong to the number four. Now one sees that only the law of the mirror was needed.
 
 ::drills chains
 

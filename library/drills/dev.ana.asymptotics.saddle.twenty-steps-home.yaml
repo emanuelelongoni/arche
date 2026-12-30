@@ -1,0 +1,192 @@
+owner: dev.ana.asymptotics.saddle.twenty-steps-home
+piles:
+- name: saddle
+  title: Find the pass
+  show: 2
+  place: after the theorem
+  note: '*$f'' = 0$, and lower everywhere else on the path.*'
+  items:
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/where-saddles
+    marks:
+      purpose: find-saddles
+      capability: apply
+      about:
+      - ana.asymptotics.saddle
+      needs: []
+      world: complex plane
+      load: 1
+      belief: Saddles are zeros of the function.
+    form: choice
+    question: At which points has $f(z) = z + \frac1z$ a saddle?
+    many: true
+    options:
+    - $1$
+    - $i$
+    - $-1$
+    - $0$
+    notes:
+    - ''
+    - There $f(z) = 0$. But $f'(i) = 2$.
+    - ''
+    - There $f$ is not defined.
+    answer:
+    - 0
+    - 2
+    explanation: $f'(z) = 1 - \frac1{z^2}$ is $0$ for $z = \pm1$, and there $f''(z) = \frac2{z^3} = \pm2 \ne 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/direction
+    marks:
+      purpose: direction-down
+      capability: apply
+      about:
+      - ana.asymptotics.saddle
+      needs: []
+      world: complex plane
+      load: 1
+      belief: One may cross a saddle in any direction.
+    form: choice
+    question: At a saddle $f''(z_0) = 2$. In which direction may the path cross it?
+    options:
+    - along the real axis, $w = 1$
+    - upwards, $w = i$
+    - at $45$ degrees, $w = 1 + i$
+    notes:
+    - Then $\operatorname{Re}f$ has its *smallest* value at $z_0$.
+    - ''
+    - $2(1 + i)^2 = 4i$ has the real part $0$. That is just not enough.
+    answer: 1
+    explanation: We need $\operatorname{Re}(2w^2) < 0$. For $w = i$ this is $-2$. For $w = 1$ one walks from a valley between two mountains up both ways.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/same-result
+    marks:
+      purpose: path-independence
+      capability: explain
+      about:
+      - ana.asymptotics.saddle
+      needs: []
+      world: complex plane
+      load: 3
+      belief: Each path has its own integral.
+    form: yesno
+    question: Two paths with the same ends in a convex open set, on which $f$ and $g$ are holomorphic, satisfy the conditions of the theorem at two *different*
+      saddles $z_0$ and $z_1$. Must $\operatorname{Re}f(z_0) = \operatorname{Re}f(z_1)$ hold, if $g(z_0)$ and $g(z_1)$ are not $0$?
+    answer: true
+    explanation: The integral is the same number. By the first path its size is about $\frac C{\sqrt\lambda}e^{\lambda\operatorname{Re}f(z_0)}$, and by
+      the second $\frac{C'}{\sqrt\lambda}e^{\lambda\operatorname{Re}f(z_1)}$, with $C, C' > 0$. For all large $\lambda$ this is only possible if the exponents
+      agree.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/flaw-summit
+    marks:
+      purpose: no-summits
+      capability: explain
+      about:
+      - ana.asymptotics.saddle
+      needs: []
+      world: complex plane
+      load: 1
+      belief: The best path goes over the highest point.
+    form: choice
+    question: '"I look for the point $z$ where $|e^{f(z)}|$ is largest in the plane, and lead the path through it." What is wrong?'
+    options:
+    - One must take the smallest value.
+    - The path may not be moved.
+    - There is no such point.
+    notes:
+    - There $e^{f}$ would have to be small. It has no smallest size either.
+    - It may, for holomorphic functions.
+    - ''
+    answer: 2
+    explanation: The absolute value of a holomorphic function that is not constant has no local maximum in an open set. One looks for a point that is highest
+      *on the path*, and moves the path until this height is as small as possible.
+    lean:
+      status: open
+      scope: To be written.
+- name: power
+  title: Coefficients of large powers
+  show: 2
+  place: after the theorem on large powers
+  note: '*Solve $r\varphi''(r) = \varphi(r)$.* Then everything is a number.'
+  items:
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/central
+    marks:
+      purpose: apply-large-powers
+      capability: apply
+      about:
+      - ana.asymptotics.large-powers
+      needs: []
+      world: integers
+      load: 1
+      belief: The base is the sum of the coefficients in every case.
+    form: numbers
+    question: The coefficient of $z^n$ in $(1 + z)^{2n} = (1 + 2z + z^2)^n$ is $\binom{2n}n$. Find $r$, the base $\frac{\varphi(r)}r$ and $\sigma^2$.
+    rows:
+    - $r$
+    - base
+    - $\sigma^2$
+    answer:
+    - 1
+    - 4
+    - 1/2
+    explanation: $2r + 2r^2 = 1 + 2r + r^2$ gives $r = 1$. Then $\varphi(1) = 4$ and $\sigma^2 = \frac24$. So $\binom{2n}n \sim \frac{4^n}{\sqrt{\pi n}}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/gcd
+    marks:
+      purpose: why-the-divisor
+      capability: explain
+      about:
+      - ana.asymptotics.large-powers
+      needs: []
+      world: integers
+      load: 2
+      belief: The condition on the divisor is only for convenience.
+    form: choice
+    question: For $\varphi(z) = 1 + z^2$ the theorem does not apply. What happens to the coefficient of $z^n$ in $(1 + z^2)^n$?
+    options:
+    - It follows the formula with a smaller base.
+    - It is $0$ for odd $n$.
+    - It is $0$ for even $n$.
+    notes:
+    - For $n = 3$ compute it.
+    - ''
+    - For $n = 2$ it is $2$.
+    answer: 1
+    explanation: Only even powers of $z$ occur. On the circle there are two highest points, $1$ and $-1$. For odd $n$ their contributions cancel exactly,
+      and for even $n$ they add up.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.saddle.twenty-steps-home/radius-two
+    marks:
+      purpose: true-but-useless
+      capability: explain
+      about:
+      - ana.asymptotics.saddle
+      - ana.asymptotics.large-powers
+      needs: []
+      world: complex plane
+      load: 2
+      belief: An exact formula is always good for calculating.
+    form: choice
+    question: Somebody computes $q_{20}$ numerically as an average over the circle with $r = 3$ and gets nonsense, although the formula is exact. Why?
+    options:
+    - Large numbers of all directions have to cancel.
+    - The formula holds only for $r = 1$.
+    - The circle meets a zero of the function.
+    notes:
+    - ''
+    - It holds for every $r > 0$.
+    - That would do no harm.
+    answer: 0
+    explanation: The terms go up to $\bigl(\frac{13}3\bigr)^{20}$, more than $1500$ times $3^{20}$, and they must cancel down to $0.108 \cdot 3^{20}$. With
+      few digits, or few points on the circle, nothing right is left. On the circle $r = 1$ there is hardly any cancelling.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,155 @@
+owner: dev.ana.asymptotics.involutions.who-is-watching
+piles:
+- name: top
+  title: Go with the top
+  show: 2
+  place: after the hill that keeps its width
+  note: '*First the place, then the second derivative there.* Both may depend on $n$.'
+  items:
+  - id: dev.ana.asymptotics.involutions.who-is-watching/find-top
+    marks:
+      purpose: find-moving-top
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The width of the hill always shrinks.
+    form: numbers
+    question: For which $x > 0$ is $x^ne^{-x^2}$ largest if $n = 50$? What is the second derivative of $n\ln x - x^2$ there?
+    rows:
+    - the place
+    - the second derivative
+    answer:
+    - 5
+    - -4
+    explanation: $\frac nx = 2x$ gives $x^2 = \frac n2 = 25$. And $-\frac n{x^2} - 2 = -2 - 2 = -4$, for every $n$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/width-kind
+    marks:
+      purpose: narrower-or-wider
+      capability: recognise
+      about:
+      - ana.asymptotics.involutions
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: A larger exponent makes every hill narrower.
+    form: choice
+    question: At the top of the exponent $h_n$ the second derivative is $-\frac1n$. How does the width of the hill behave?
+    options:
+    - It shrinks like $\frac1{\sqrt n}$.
+    - It stays the same.
+    - It grows like $\sqrt n$.
+    notes:
+    - This is the case $-n$.
+    - This is the case of a fixed number, as with the dancers.
+    - ''
+    answer: 2
+    explanation: The hill is about $e^{-u^2/(2n)}$, and this is a bell with a width proportional to $\sqrt n$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/four-guests
+    marks:
+      purpose: count-small-case
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: finite
+      load: 2
+      belief: Four people form pairs in six ways.
+    form: numbers
+    question: Six guests, and exactly two of them watch. How many pictures are there? How many are there with four watching?
+    rows:
+    - two watch
+    - four watch
+    answer:
+    - 45
+    - 15
+    explanation: 'Choose the watchers: $\binom62 = 15$, and pair the other four in $3$ ways, which gives $45$. With four watching there are $\binom62 =
+      15$ pairs. Together with $15$ (nobody watches) and $1$ (all watch) this is $76$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: exact
+  title: How exact is exact enough?
+  show: 2
+  place: after the table
+  note: '*An error in the exponent becomes a factor.* It must tend to $0$.'
+  items:
+  - id: dev.ana.asymptotics.involutions.who-is-watching/factor-left
+    marks:
+      purpose: error-in-the-exponent
+      capability: explain
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 2
+      belief: Equivalent exponents give equivalent values.
+    form: choice
+    question: Somebody replaces an exponent $E_n$ by $E_n'$, and $\frac{E_n'}{E_n} \to 1$. Does it follow that $\frac{e^{E_n'}}{e^{E_n}} \to 1$?
+    options:
+    - Yes, always.
+    - No. The difference must tend to $0$.
+    - Yes, if $E_n \to \infty$.
+    notes:
+    - Try $n$ and $n + 1$.
+    - ''
+    - Try $n$ and $n + 1$.
+    answer: 1
+    explanation: The quotient is $e^{E_n' - E_n}$. So the *difference* must tend to $0$. For $E_n = n$ and $E_n' = n + \sqrt n$ the quotient of the exponents
+      tends to $1$, and the quotient of the values tends to infinity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/miss
+    marks:
+      purpose: cost-of-a-missed-place
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 1
+      belief: A small mistake in the place gives a mistake of the same size in the exponent.
+    form: numbers
+    question: Near its top $r$ an exponent looks like $h(r) - 2(x - r)^2$. You miss the place by $\frac1{10}$. By how much is your exponent too small?
+    answer: 1/50
+    explanation: By $2 \cdot \frac1{100} = \frac1{50}$. The value is then wrong by about two per cent.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/flaw-relative
+    marks:
+      purpose: which-error-counts
+      capability: explain
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 3
+      belief: Small in proportion means harmless.
+    form: choice
+    question: '"$r = \sqrt n - \frac12 + \cdots$, and for large $n$ the $\frac12$ is nothing compared with $\sqrt n$. So I leave it out." When is this harmless?'
+    options:
+    - always
+    - never
+    - if the hill becomes wider and wider
+    notes:
+    - With the dancers it gives the wrong factor $e^{-1/4}$.
+    - Think of $n! = \int x^ne^{-x}\,dx$, where the width is $\sqrt n$.
+    - ''
+    answer: 2
+    explanation: What counts is the distance to the top, measured in widths of the hill. The dancers' hill has a fixed width, so $\frac12$ matters. If the
+      width grows like $\sqrt n$, a fixed distance becomes harmless.
+    lean:
+      status: open
+      scope: To be written.

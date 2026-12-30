@@ -1,0 +1,45 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: each letter is the reflection in a wall of $C$
+- id: B
+  says: the word is as short as possible
+lines:
+- says: Step $i$ leads from one room to a neighbour and crosses only the mirror of step $i$.
+  uses:
+  - A
+- says: Each mirror that separates $C$ from $wC$ is crossed at least once. So every word for $w$ has at least as many letters as there are such mirrors.
+  uses:
+  - 1
+- says: If the steps $i<j$ have the same mirror, then $r_i$ and $r_j$ can be left out without changing the value.
+  uses: []
+- says: So the steps of our word have different mirrors.
+  uses:
+  - 3
+  - B
+- says: A mirror that is crossed exactly once separates $C$ from $wC$. So the word has as many letters as there are mirrors between $C$ and $wC$.
+  uses:
+  - 1
+  - 4
+- says: Hence $\ell(w)$ is the number of mirrors between $C$ and $wC$.
+  uses:
+  - 2
+  - 5
+without:
+  A:
+    instead: each letter is some reflection in $W$
+    stands:
+    - 3
+    - 4
+    why: Line 1 falls. A reflection far from $C$ leads to a room behind several mirrors at once.
+    still: Line 3 is a calculation with elements whose square is $e$, and line 4 follows from it for a word that is shortest among all words in these letters.
+    example: For three volumes let the exchange of the two outer ones be a letter. One letter leads from $1,2,3$ to $3,2,1$, but three mirrors lie between these rooms.
+  B:
+    instead: the word is any word for $w$
+    stands:
+    - 1
+    - 2
+    - 3
+    why: Line 4 falls. A mirror may be crossed twice.
+    still: The first two lines speak of every word, and line 3 is a calculation.
+    example: The word $ss$ for one wall $s$ crosses the same mirror twice. It has two letters, and between $C$ and $C$ there is no mirror.

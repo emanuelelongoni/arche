@@ -158,7 +158,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If each point has a number, collect the points for which the number $m$ is good enough. Then ask whether these sets are closed.
 - *For all* keeps sets closed, *for some* does not. So write the condition with *for all*.
 - From a bound at each point one gets one bound on some ball, not everywhere.
-- Then ask what makes a ball grow: the multiples of an interval, the moves of a linear space.
+- Then ask what makes a ball grow: the multiples of an interval, the moves of a linear space. The same idea shows that [an equation that can always be solved can be solved at a bounded price](/read/dev.ana.measure.open-mapping.half-and-half-again).
 :::
 
 ## Problems

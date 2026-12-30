@@ -1,0 +1,42 @@
+id: lin.positive.productive.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: One plan bounds all powers
+gist: If a plan leaves something of everything, each round needs only a fixed share of the round before.
+body: |-
+  *The idea*
+
+  If $Ax$ is smaller than $x$ in every coordinate, then $Ax\le\theta x$ for some $\theta<1$. This is repeated in each step.
+
+  *The argument*
+
+  *Step 1.* (1) implies (3). We have $x_i>(Ax)_i\ge0$, so all $x_i$ are positive. Let $\theta$ be the greatest of the finitely many numbers $\frac{(Ax)_i}{x_i}$. Then $0\le\theta<1$ and $Ax\le\theta x$ in every coordinate. As $A$ has no negative entry, $A^kx\le\theta^kx$. So $A^kx\to0$. The entry of $A^k$ in row $i$ and column $j$ is at most $\frac{(A^kx)_i}{x_j}$, and it tends to $0$.
+
+  *Step 2.* (3) and (4) are equivalent, and they imply (2) and the last claims. The equivalence is [[lin.positive.powers-vanish]]. By (4) the number $1$ is not an eigenvalue, so $I-A$ is invertible. From $(I-A)(I+A+\cdots+A^k)=I-A^{k+1}$ we get $I+A+\cdots+A^k=(I-A)^{-1}(I-A^{k+1})$, and this tends to $(I-A)^{-1}$. A limit of matrices without negative entries has none. So $x=(I-A)^{-1}d$ is the only solution, and it has no negative entry.
+
+  *Step 3.* (2) implies (1). Take for $d$ the column of ones. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.productive
+requires:
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: Pass between powers and eigenvalues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (3).
+  title: From a plan to the powers
+- id: s2
+  output: (3) and (4) are equivalent, and they imply (2) and the last claims.
+  title: The series
+- id: s3
+  output: (2) implies (1).
+  title: Back

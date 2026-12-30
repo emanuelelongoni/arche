@@ -1,4 +1,4 @@
-// Tests by numbers of what the text and the pieces of "Taking turns" say.
+// Tests by numbers of what the text and the pieces of "Fair turns" say.
 import assert from "node:assert/strict";
 import * as X from "./math.js";
 const { range, times, words } = X, eq = assert.deepEqual, sum = (l) => l.reduce((a, b) => a + b, 0), C = X.binom;

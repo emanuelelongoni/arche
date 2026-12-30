@@ -1487,6 +1487,7 @@ A ring through its simple modules.
 1. **What does Schur's lemma say of a ring?** 4 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 2. **Which matrices generate everything?** 6 atoms.
+   - *Needs, traced:* [What does Schur's lemma say of a ring?](#semisimple)
 3. **When does a group algebra fall apart?** 2 atoms.
    - *Needs, traced:* [What is an antipode?](algebra.md#hopf-algebras) · [What do integrals average?](algebra.md#hopf-algebras) · [What does Schur's lemma say of a ring?](#semisimple)
 

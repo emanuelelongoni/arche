@@ -12,6 +12,9 @@ for (let k = 0; k < 3000; k++) {
   at.forEach((t) => close(X.between(h, t), level, 1e-6));
 }
 
+assert.deepEqual(X.stretches([35, 60, 82, 82, 70, 30, 14, 20], 82), [2]);
+assert.deepEqual(X.stretches([5, 60, 82, 55, 70, 30, 14, 5], 5), [7]);
+
 // two readings one after the other give the sine
 for (let k = 0; k < 500; k++) {
   const t = 7 * rnd(), a = 0.1 + 2.9 * rnd(), [u, v] = X.delayed(t, a);
@@ -49,9 +52,12 @@ for (let k = 0; k < 500; k++) {
 
 // three of the five sheets, everywhere, also on the edges of the cells
 for (let i = 0; i <= 150; i++) for (let j = 0; j <= 150; j++) assert([0, 1, 2, 3, 4].filter((q) => X.dark(i / 150, j / 150, q)).length >= 3);
-for (const q of range(5)) for (const [a, b] of X.blocks(q)) for (const x of [a + 1e-6, (a + b) / 2, b - 1e-6]) assert(!X.inStreet(x, q));
+for (const q of range(5)) for (const [a, b] of X.blocks(q)) for (const x of a < b ? [a, a + 1e-6, (a + b) / 2, b - 1e-6, b] : [a]) assert(!X.inStreet(x, q));
+assert.deepEqual([0, 1, 2, 3, 4].map((q) => X.blocks(q).filter(([a, b]) => a === b)), [[[0, 0]], [], [], [], [[1, 1]]]);
+assert.equal(X.darkSheets((245 - 195) / 250, 1 - (206 - 6) / 250), 5);
 
-// the five functions: two steps of the construction, and one rough guess with five sixths
+// the five functions: two refinements for illustration, tested at sampled points, and one vote with five sixths.
+// They do not keep to the reserve of the proof: the second change is larger than the reserve of the first step.
 {
   const phi = range(5).map(() => () => 0), steps = [3, 300];
   let size = 1;

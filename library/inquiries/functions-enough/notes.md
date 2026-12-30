@@ -8,7 +8,7 @@ Opened on 30 December 2026. The works of Hilbert, Arnold, Kolmogorov, Vitushkin,
 
 | Sentence | Source |
 |---|---|
-| Takens 1981, $2m + 1$ readings "in general" | the introduction of [arXiv 1710.00128](https://arxiv.org/abs/1710.00128) |
+| Takens 1981, $2m + 1$ readings for generic pairs of a motion and a reading | the introduction of [arXiv 1710.00128](https://arxiv.org/abs/1710.00128) |
 | Hilbert's thirteenth problem, its history, the algebraic question open | [Hilbert's thirteenth problem](https://en.wikipedia.org/wiki/Hilbert%27s_thirteenth_problem) |
 | Arnold, nineteen years old, 1957 | [Vladimir Arnold](https://en.wikipedia.org/wiki/Vladimir_Arnold) |
 | Kolmogorov 1957, $2n + 1$ sums; Vitushkin 1954 and 1964 | [Composite function](https://encyclopediaofmath.org/wiki/Composite_function), Encyclopedia of Mathematics |
@@ -30,7 +30,7 @@ These atoms say something near to a claim of the text. Their certificates were n
 
 | Claim | Atom |
 |---|---|
-| Networks that cannot be drawn | `comb.graphs.k5` |
+| Networks that cannot be drawn | `comb.graphs.k5` for the count, `comb.minors.planar`, Remarks, for the step from a drawing to the count (quoted there, not proved) |
 | $2m + 1$ numbers | `top.dimension.embedding` |
 | Enough is enough for everything | `top.functions.compact-coordinates` |
 | Every continuous function on a closed set extends | `top.compact.tietze` |
@@ -43,7 +43,7 @@ For the others no atom was found by a search through names and words.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from all sides, the two shapes, the stations, three of five sheets, two steps of the construction of the five functions with one vote for the function $xy$, the table of sums, the hexagon, the clock. None of this proves the general statements.
+`check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from all sides, the two shapes, the stations, three of five sheets, two refinements in the manner of the five functions with one vote for the function $xy$ (at sampled points, and without keeping to the reserve that the proof prescribes), the table of sums, the hexagon, the clock. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
 

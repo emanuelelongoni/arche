@@ -19,7 +19,7 @@ Now write down which permutations of the five points carry the pentagon to itsel
 There are ten again. And they are *the same ten*.
 
 :::write guess line
-But a fifth of a turn takes one step along the pentagon, and along the star it takes more than one. So the two figures are treated differently. Who notices this: somebody who has only the list of ten permutations, or only somebody who sees the drawing?
+But a fifth of a turn takes one step along the pentagon, and along the star it takes more than one. So the two figures are treated differently. Somebody has only the list of the ten permutations and does not see the drawing. Can they tell which pairs of corners are the sides of the pentagon?
 :::
 
 ## Two figures, one list
@@ -103,11 +103,11 @@ For [eight points][^eight] the remainders with an inverse are $1, 3, 5, 7$. So t
 :::note
 *Three, four and six.* When is $\varphi(n) = 2$? The remainders $1$ and $n - 1$ always have an inverse, and for $n = 3, 4, 6$ there are no others. The same three numbers occur if one asks for which $n \ge 3$ the turn by the $n$-th part of a full turn can [carry a lattice in the plane to itself](/atom/grp.linear.crystallographic-restriction).
 
-They also occur if one asks for which $n \ge 3$ the cosine of this angle is rational. Let $c = 2\cos\frac{2\pi}n$ and $c_k = 2\cos\frac{2\pi k}n$. Then $c_0 = 2$, $c_1 = c$ and $c_{k+1} = c\,c_k - c_{k-1}$. So $c_n$ is a polynomial in $c$ with integer coefficients that begins with $c^n$, and $c_n = 2$. A rational solution of such an equation is an integer. As $n \ge 3$, we have $-1 \le c < 2$. So $c$ is $-1$, $0$ or $1$, and $n$ is $3$, $4$ or $6$.
+They also occur if one asks for which $n \ge 3$ the cosine of this angle is rational. Let $c = 2\cos\frac{2\pi}n$ and $c_k = 2\cos\frac{2\pi k}n$. Then $c_0 = 2$, $c_1 = c$ and $c_{k+1} = c\,c_k - c_{k-1}$. So $c_n$ is a polynomial in $c$ with integer coefficients that begins with $c^n$, and $c_n = 2$. A rational solution of such an equation is an integer. For let $c = \frac pq$ in lowest terms with $q > 0$, and multiply the equation by $q^n$. Then every term except $p^n$ is divisible by $q$, so $q$ divides $p^n$ as well. As $p$ and $q$ have no common prime factor, $q = 1$. As $n \ge 3$, we have $-1 \le c < 2$. So $c$ is $-1$, $0$ or $1$, and $n$ is $3$, $4$ or $6$.
 :::
 
 :::recall guess
-Nobody who has only the list can notice. "One step along the pentagon" uses the word step, and the list does not contain it.
+No. The list does show that there are two families of pairs, and that each permutation of order five goes one step along the one and two steps along the other. But for some of them the one is the pentagon, and for the others it is the star. Doubling exchanges the two families and keeps the list. So the list cannot say which family is the pentagon.
 :::
 
 ::drills count-stars
@@ -126,7 +126,7 @@ How many automorphisms leave the two kinds as they are?
 These are the ones that carry stabilisers of corners to stabilisers of corners, so they come from renamings. Opposite corners have the same stabiliser, so each comes from two renamings. That gives $\frac12 n\varphi(n)$.
 :::
 
-And how many exchange them? There is one, conjugation by the turn by *half a step*, as [for the square](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides). Following an automorphism of the one sort with this one gives one of the other sort, and back again. So there are equally many of both sorts.
+And how many exchange them? One of these is $T$, conjugation by the turn by *half a step*, as [for the square](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides). If $\alpha$ leaves the two kinds as they are, then $T \circ \alpha$ exchanges them. If $\beta$ exchanges them, then $T^{-1} \circ \beta$ leaves them as they are. These two steps undo each other. So there are equally many of both sorts, and $\frac12 n\varphi(n)$ automorphisms exchange the two kinds.
 
 So for every $n \ge 3$, odd or even, the group $D_n$ has $n\varphi(n)$ automorphisms. For the triangle these are $3 \cdot 2 = 6$, for the square $4 \cdot 2 = 8$, for the pentagon $5 \cdot 4 = 20$.
 
@@ -159,7 +159,7 @@ Conversely let $\pi D\pi^{-1} = D$, and let $\rho(x) = x + 1$. Then $\pi\rho\pi^
 ## What to take with you
 
 - A group of permutations sorts the pairs of points into families. It need not say which family has the lines. For five corners a renaming that keeps the group exchanges the two families.
-- To find all renamings that keep a group, ask where one element of a special order can go.
+- To find all renamings that keep the group of a regular polygon, it is enough to ask where the turn by one step can go. Its order says that it becomes a turn that generates all turns. If one also knows where the corner $0$ goes, following this turn gives every new name.
 - To show that something cannot be told, find a change that keeps all the data and alters the thing itself.
 - Among the numbers $n \ge 3$, only for $3$, $4$ and $6$ do no remainders except $1$ and $-1$ have an inverse.
 

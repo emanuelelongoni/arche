@@ -27,8 +27,8 @@ export default function Film() {
   const top = f(t, t);
   return (
     <>
-      <p>Run the film back towards the time 0, and watch your pixel.</p>
-      <Choose names={["the spot keeps its light", "the spot fades"]} at={fades} on={choose} label="The film" />
+      <p>Run the clip back towards the time 0, and watch your pixel.</p>
+      <Choose names={["the spot keeps its light", "the spot fades (all times √x)"]} at={fades} on={choose} label="The clip" />
       <svg ref={svg} viewBox="0 0 640 370" className="art maps" role="group" aria-label="A strip of pixels and the graph of its brightness">
         {Array.from({ length: N }, (_, k) => {
           const from = k / N;
@@ -55,7 +55,7 @@ export default function Film() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">At the time {dec(t, 3)} your pixel {dec(at)} has the brightness {dec(f(t, at))}.</p>
-        <p>The brightest pixel is {dec(t, 3)}, with the brightness {dec(top)}.</p>
+        <p>The spot is at the pixel {dec(t, 3)}. There the brightness is {dec(top)}.</p>
       </div>
     </>
   );

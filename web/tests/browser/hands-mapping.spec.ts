@@ -24,7 +24,7 @@ test("a wish for the whole line stops the turning line", async ({ page }) => {
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("Around each of them there are others.");
   await plate.getByRole("button", { name: "all places of the line" }).click();
-  await expect(plate).toContainText("One time stands alone");
+  await expect(plate).toContainText("only the time 0 grants it");
 });
 
 test("a neighbourhood that is known first cannot avoid the tents", async ({ page }) => {
@@ -48,7 +48,7 @@ test("a list with neighbours that differ by one, and a margin that shrinks", asy
   const margin = page.locator(".plate").nth(1);
   await margin.getByRole("slider", { name: "The place" }).focus();
   for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowRight");
-  await expect(margin).toContainText("At the place 1.00");
+  await expect(margin).toContainText("to 1.00 are a common margin");
 });
 
 test("the attempts jump, and the polygons arrive", async ({ page }) => {

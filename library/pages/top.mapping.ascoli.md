@@ -69,14 +69,14 @@ neighbours:
       says: A law of change that is only continuous has a solution for a short time.
     - atom: top.mapping.isometry-group
       name: The symmetries of a compact metric space
-      says: They have the best common margin there is, so they form a compact group.
+      says: They have a common margin for nothing, so they form a compact group.
 ---
 
 ## A first use
 
 Cooks compare the ways in which an oven warms up. Each way is a function: at the time $x$ between $0$ and $1$ it has the temperature $f(x)$. All ovens stay between $0$ and $300$ degrees. After a thousand ovens, will there be two whose curves never differ by more than $20$ degrees? And will an endless list of ovens contain curves that come closer and closer to one curve?
 
-The bounds do not answer this. An oven could switch from $0$ to $300$ and back as often as it likes, faster and faster. But if no oven can change by more than, say, $1000$ degrees per unit of time, the answer to the second question is yes. *The bound for the speed serves for all ovens at once*, and this is what the theorem asks.
+The bounds do not answer this. An oven could switch from $0$ to $300$ and back as often as it likes, faster and faster. But if no oven can change by more than, say, $1000$ degrees per unit of time, the answer to the second question is yes. For the first one a thousand ovens need not be enough, but some larger number is, and it can be named beforehand. *The bound for the speed serves for all ovens at once*, and this is what the theorem asks.
 
 :::pause
 Which of the two conditions is violated by the ovens that switch faster and faster?
@@ -101,7 +101,7 @@ In the last line the closure contains functions that are no such integrals, for 
 
 ## The proof on the bench
 
-Here is the proof for a sequence $f_1, f_2, \dots$ of maps from a compact *metric* space $K$ to $Y$. Take away a condition and see which line falls first.
+Here is the proof for a sequence $f_1, f_2, \dots$ of maps from a nonempty compact space $K$ to a metric space $Y$. Take away a condition and see which line falls first.
 
 ::bench top.mapping.ascoli
 

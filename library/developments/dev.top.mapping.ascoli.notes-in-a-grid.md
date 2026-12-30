@@ -36,12 +36,12 @@ Let $f_1, f_2, \dots$ be continuous functions from $[0, 1]$ to $[0, 1]$. At a si
 
 [^diagonal]: From its $i$th member on, it is a part of the $i$th subsequence. Hence it converges at the $i$th place.
 
-So choose all numbers $\frac m{2^i}$ between $0$ and $1$. They come as near to each $x$ as one likes. Are we done?
+So choose all numbers $\frac m{2^i}$ between $0$ and $1$. They come as near to each $x$ as one likes.
 
 :::pause no
-Try it with $\sin(2^j \pi x)$ for $j = 0, 1, 2, \dots$ At which of the numbers $\frac m{2^i}$ does this sequence converge, without any choice? What happens at $\frac13$?
+Are we done? Try it with $\sin(2^j \pi x)$ for $j = 0, 1, 2, \dots$ At which of the numbers $\frac m{2^i}$ does this sequence converge, without any choice? And at $\frac13$?
 +++
-It converges at all of them. For $j \ge i$ the number $2^j \cdot \frac m{2^i}$ is whole, so the value is $0$. But at $\frac13$ the values from $j = 1$ on are alternately about $0.866$ and $-0.866$. *The step from the chosen places to their neighbours fails.* Each single function is continuous, but the later a function comes, the shorter is the way on which it hardly moves.
+No, we are not done. The sequence converges at all numbers $\frac m{2^i}$. For $j \ge i$ the number $2^j \cdot \frac m{2^i}$ is whole, so the value is $0$. But at $\frac13$ the values from $j = 1$ on are alternately about $0.866$ and $-0.866$. *The step from the chosen places to their neighbours fails.* Each single function is continuous, but the later a function comes, the shorter is the way on which it hardly moves.
 :::
 
 So the diagonal is right, and one hypothesis is missing. It is the one that the outer terms need.
@@ -54,7 +54,7 @@ $$d(f(y), f(x)) < \varepsilon \quad \text{for all } y \in U \text{ and all } f \
 
 The set $U$ may depend on $x$ and on $\varepsilon$, but not on $f$. If there is a common margin at each place for each error, the set $F$ is called *equicontinuous*.
 
-[Elsewhere](/read/dev.top.finite.induction.one-margin-for-all) one margin served for all *places* and one map. Here it is one place, and the margin serves for all *maps*.
+If a map is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all), one margin serves for this map and all *places*. Here it is one place, and the margin serves for all *maps*.
 
 ::live top-mapping/margin
 
@@ -64,7 +64,7 @@ Suppose that all functions of $F$ are differentiable on $[0, 1]$, with derivativ
 By the mean value theorem $|f(y) - f(x)| \le 7 |y - x|$, so all $y$ with $|y - x| < \frac\varepsilon7$ will do. It is not necessary. The functions $\sqrt{x + \frac1k}$ have derivatives as large as one likes near $0$, and still $|f(y) - f(x)| \le \sqrt{|y - x|}$ for all of them.
 :::
 
-Now let $K$ be a compact *metric* space, and let the functions have a common margin at each place. Then for each $\varepsilon$ [there is even one $\delta$ that serves for all places](/read/dev.top.finite.induction.one-margin-for-all): if $d(x, y) < \delta$, then $|f(x) - f(y)| < \varepsilon$ for all $f$ in $F$. Take finitely many places such that each $x$ is closer than $\delta$ to one of them. Do this for $\varepsilon = 1, \frac12, \frac13, \dots$ and write all these places in one list. If the values at each place are bounded, the diagonal gives a subsequence $g_1, g_2, \dots$ that converges at each place of the list. Let $\varepsilon$ be one of these errors. At the finitely many places that belong to it we have $|g_k(p) - g_m(p)| < \varepsilon$ for all large $k$ and $m$. For any $x$ take such a $p$ near it. *Here are the three terms again:*
+Now let $K$ be a compact *metric* space, let the values lie in $\mathbb R^n$, and let the functions have a common margin at each place. Then for each $\varepsilon$ there is even one $\delta$ that serves for all places. The proof is [the one for a single function](/read/dev.top.finite.induction.one-margin-for-all), with the common margins in the place of its own ones. So if the places $x$ and $y$ have a distance less than $\delta$, then $|f(x) - f(y)| < \varepsilon$ for all $f$ in $F$. Take finitely many places such that each $x$ is closer than $\delta$ to one of them. Do this for $\varepsilon = 1, \frac12, \frac13, \dots$ and write all these places in one list. If the values at each place are bounded, the diagonal gives a subsequence $g_1, g_2, \dots$ that converges at each place of the list. Let $\varepsilon$ be one of these errors. At the finitely many places that belong to it we have $|g_k(p) - g_m(p)| < \varepsilon$ for all large $k$ and $m$. For any $x$ take such a $p$ near it. *Here are the three terms again:*
 
 $$\begin{aligned} |g_k(x) - g_m(x)| &\le |g_k(x) - g_k(p)| + |g_k(p) - g_m(p)| \\ &\quad + |g_m(p) - g_m(x)| < 3 \varepsilon. \end{aligned}$$
 
@@ -82,9 +82,9 @@ That the functions are continuous and stay between $0$ and $1$ is not enough, as
 
 ## Is it necessary?
 
-A common margin is a strong demand. Perhaps functions also crowd together for other reasons? For uniform convergence there are none.
+A common margin is a strong demand. Perhaps there are sets without it in which *each* sequence has a uniformly convergent subsequence? There are none.
 
-Let $\Phi$ be a *compact* set of maps in $C(K, Y)$, with the greatest distance, and let $x$ be a place. We look for a neighbourhood of $x$ that serves for all $f \in \Phi$. On an earlier occasion we looked for a neighbourhood of a time that serves for all places. *It is the same argument with the roles exchanged.* The maps are now the parameters, and there is a compact set of them. The value $f(y)$ is [continuous in $y$ and $f$ together](/read/dev.top.mapping.compact-films.bright-ridge). So the set of all pairs $(y, f)$ with $d(f(y), f(x)) < \varepsilon$ is open, and it contains $\lbrace x \rbrace \times \Phi$. By [the tube lemma](/read/dev.top.tube.projection.light-from-above) it contains $U \times \Phi$ for an open set $U$ around $x$. That is a common margin.
+As the distance of two maps in $C(K, Y)$ take the greatest distance $d(f(x), g(x))$ of their values. Let $\Phi$ be a *compact* set of such maps, and let $x$ be a place. We look for a neighbourhood of $x$ that serves for all $f \in \Phi$. If a [picture changes continuously](/read/dev.top.mapping.compact-films.bright-ridge), each time has a neighbourhood that serves for all places. *Here is the same argument with the roles exchanged.* The maps are now the parameters, and there is a compact set of them. The value $f(y)$ is continuous in $y$ and $f$ together. So the set of all pairs $(y, f)$ with $d(f(y), f(x)) < \varepsilon$ is open, and it contains $\lbrace x \rbrace \times \Phi$. By [the tube lemma](/read/dev.top.tube.projection.light-from-above) it contains $U \times \Phi$ for an open set $U$ around $x$. That is a common margin.
 
 :::pause
 What does compactness of $\Phi$ say about the values $f(x)$ at one place $x$?
@@ -101,13 +101,13 @@ Let $K$ be a nonempty compact space and $Y$ a metric space, let $C(K, Y)$ have t
 Then each sequence in $F$ has a subsequence that converges uniformly to a continuous map.
 :::
 
-## Without a list of places
+## Without choosing one after the other
 
-In this theorem $K$ need not have a distance. Then perhaps no list of places comes near to every place, and the diagonal cannot begin. There is a proof that chooses nothing one after the other.
+In this theorem $K$ need not have a distance. The diagonal still works. For each of the errors $1, \frac12, \frac13, \dots$ finitely many common margins cover $K$, and we write their places in one list. But there is also a proof that chooses nothing one after the other.
 
 For each place $x$ let $C_x$ be a compact set in $Y$ that contains all values $f(x)$ with $f \in F$. Regard a map as the collection of all its values. Then $F$ lies in the product of all the sets $C_x$, and [this product is compact](/read/dev.top.compact.tychonoff.shoes-and-socks). Let $G$ be the closure of $F$ *in the product*. It is compact, but for a poor topology, in which one sees finitely many places at a time.
 
-*The common margin makes this topology a good one.* The condition $d(g(y), g(x)) \le \varepsilon$ speaks about two places only. So it passes from $F$ to its closure $G$, and the maps in $G$ have common margins too, with $\le$ in the place of $<$. In particular they are continuous. And to know a map of $G$ nearly everywhere it is enough to know it nearly at finitely many places. Those are the places $x_1, \dots, x_m$ whose margins cover $K$, and the reason is once more the three terms. So on $G$ the poor topology and the one of the greatest distance are the same. Hence $G$ is compact for the greatest distance, and it contains the closure of $F$.
+*The common margin makes this topology a good one.* The condition $d(g(y), g(x)) \le \varepsilon$ speaks about two places only. So it passes from $F$ to its closure $G$, and the maps in $G$ have common margins too, with $\le$ in the place of $<$. In particular they are continuous. Now let $x_1, \dots, x_m$ be places whose margins for the error $\varepsilon$ cover $K$. If two maps of $G$ differ by less than $\varepsilon$ at these $m$ places, they differ by less than $3 \varepsilon$ everywhere. *The reason is once more the three terms.* So maps of $G$ that are near each other at suitable finitely many places are near for the greatest distance. The converse is clear. So on $G$ the poor topology and the one of the greatest distance are the same. Hence $G$ is compact for the greatest distance, and it contains the closure of $F$.
 
 ::proofs two-proofs
 
@@ -134,7 +134,7 @@ And what is a convergent subsequence good for? With it one can prove that someth
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Functions with a common margin are nearly determined by their values at finitely many places. The reason is an estimate with three terms.
+- On a compact space, functions with a common margin are nearly determined by their values at finitely many places. The reason is an estimate with three terms.
 - The diagonal gives a subsequence that converges at a whole list of places. The common margin carries this to all other places.
 - On a compact space, a set of maps has a compact closure for the greatest distance exactly if at each place there are common margins and the values stay in a compact set.
 - That the common margin is necessary follows from the tube lemma, with the maps as parameters.
@@ -179,7 +179,7 @@ $$(Tg)(x) = \int_0^1 k(x, s) \, g(s) \, ds.$$
 
 (c) Show the same as in (a) for $\int_0^x g_i(s) \, ds$ in the place of $Tg_i$.
 +++ hint
-The common margin has to come from $k$, for nothing is known about the $g_i$.
+The common margin has to come from $k$, for of the $g_i$ we know only that $|g_i| \le 1$.
 +++
 (a) The function $k$ is continuous on a compact square, so $|k| \le M$ for some $M$, and $k$ is uniformly continuous. Let $\varepsilon > 0$. There is $\delta > 0$ with $|k(x, s) - k(y, s)| \le \varepsilon$ for all $s$ if $|x - y| < \delta$. Then
 $$|(Tg_i)(x) - (Tg_i)(y)| \le \int_0^1 |k(x, s) - k(y, s)| \, |g_i(s)| \, ds \le \varepsilon.$$

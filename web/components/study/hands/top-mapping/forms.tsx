@@ -8,6 +8,8 @@ import "./mapping.css";
 
 const [L, W, BASE, H, MOST] = [60, 520, 270, 230, 0.3];
 const x = (u: number) => L + W * u;
+/** Three decimals, rounded down, so that the form stays true. */
+const down = (t: number) => dec(Math.floor(t * 1000) / 1000, 3);
 const y = (t: number) => BASE - (H * Math.min(t, MOST)) / MOST;
 
 /** Each pixel may write down for how long it and which neighbours are darker than ½. The reader collects forms until they cover the strip. */
@@ -32,7 +34,7 @@ export default function Forms() {
   return (
     <>
       <p>Choose a pixel and read its form: which neighbours, and how long, are darker than ½.</p>
-      <Choose names={["the spot keeps its light", "the spot fades"]} at={fades} on={(i) => (setFades(i), setRead([]))} label="The film" />
+      <Choose names={["the spot keeps its light", "the spot fades (all times √x)"]} at={fades} on={(i) => (setFades(i), setRead([]))} label="The clip" />
       <svg ref={svg} viewBox="0 0 640 310" className="art maps" role="group" aria-label="Places to the right, times upwards, with the bright region and the forms">
         <defs>
           <clipPath id="maps-forms">
@@ -64,10 +66,10 @@ export default function Forms() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.4em" } as React.CSSProperties}>
         <p>
           {answer
-            ? `The pixel ${dec(at / 100)} answers: the pixels ${answer.v ? `after ${dec(answer.v, 3)}` : "from 0"} ${answer.w < 1 ? `and before ${dec(answer.w)}` : "up to 1"} are darker than ½ ${answer.until >= 1 ? "at all times" : `before the time ${dec(answer.until, 3)}`}.`
+            ? `The pixel ${dec(at / 100)} answers: the pixels ${answer.v ? `after ${dec(answer.v, 3)}` : "from 0"} ${answer.w < 1 ? `and before ${dec(answer.w)}` : "up to 1"} are darker than ½ ${answer.until >= 1 ? "at all times" : `before the time ${down(answer.until)}`}.`
             : "The pixel 0 has no answer. However few neighbours it names, the spot passes through them just after the time 0."}
         </p>
-        <p className="big">{done ? `${forms.length} forms are enough. Before the time ${dec(least, 3)} the whole strip is darker than ½.` : `Forms read: ${read.length}. They do not yet cover the strip.`}</p>
+        <p className="big">{done ? `${forms.length} forms are enough. Before the time ${down(least)} the whole strip is darker than ½.` : `Forms read: ${read.length}. ${fades ? "They do not yet cover the strip." : "They cannot cover the strip, for the pixel 0 has no form."}`}</p>
       </div>
     </>
   );

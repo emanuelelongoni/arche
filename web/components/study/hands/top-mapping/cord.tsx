@@ -54,7 +54,7 @@ export default function Cord() {
         <path className="frame" d={`M${L} ${BASE - H}V${BASE}M${L} ${y(0)}H${L + W}M${L} ${y(TURN)}H${L + W}M${L} ${y(2 * TURN)}H${L + W}`} />
         <path className="line" style={{ stroke: "var(--canopy)" }} d={graph(A)} />
         <path className="line" style={{ stroke: "var(--other)" }} d={graph(B)} />
-        {s > 0 && <path className="line dash" d={graph(slid)} />}
+        {s > 0 && <path className="line dash" d={graph(s === 20 ? B : slid)} />}
         <path className="thin dash" d={`M${L + W * t} ${BASE - H}V${BASE}`} />
         <text x={L - 16} y={y(0) + 5}>0</text>
         <text x={L - 16} y={y(TURN) + 5}>1</text>
@@ -67,7 +67,7 @@ export default function Cord() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
         <p className="big">The cord now has the length {dec(long)}.</p>
-        <p>{opposite ? (s ? "At some time the friends are opposite, and there the slid walk jumps from one side to the other." : "At some time during this walk the friends are at opposite points.") : s ? "The slid walk is unbroken, and it comes back to its start." : "During the whole walk the friends are never opposite."}</p>
+        <p>{opposite ? (s === 20 ? "The first friend has slid the whole arc. This is the second walk, and it is unbroken. But on the way to it the slid walks jump." : s ? "At some time the friends are opposite, and there the slid walk jumps from one side to the other." : "At some time during this walk the friends are at opposite points.") : s ? "The slid walk is unbroken, and it comes back to its start." : "During the whole walk the friends are never opposite."}</p>
       </div>
     </>
   );

@@ -39,6 +39,35 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   return places.every((x) => c < f(x) && f(x) < d);
 }
 
+/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
+export function granted(i: number, wish: Wish) {
+  const { a, b, c, d, line } = wish;
+  // Between two neighbours in this list the answer cannot change: at its times a height is met at an end of the places, or the spot enters or leaves them.
+  const cuts = [-1, 0, 1];
+  if (!line)
+    for (const p of [a, b])
+      for (const v of [c, d]) {
+        if (i === 0 && p) cuts.push(v / p);
+        if (i === 1 && Math.abs(v) <= 1) for (let n = -3; n <= 3; n++) cuts.push((Math.asin(v) + 2 * Math.PI * n - p) / 3, (Math.PI - Math.asin(v) + 2 * Math.PI * n - p) / 3);
+        if (i === 2 && p) {
+          cuts.push(p, -p);
+          if (v && Math.abs(v) <= 1) cuts.push((p * (1 + Math.sqrt(1 - v * v))) / v, (p * (1 - Math.sqrt(1 - v * v))) / v);
+        }
+      }
+  const at = [...new Set(cuts.map((t) => Math.round(t * 1e9) / 1e9))].filter((t) => t >= -1 && t <= 1).sort((p, q) => p - q);
+  const runs: [number, number][] = [];
+  let [before, after] = [false, false];
+  for (let k = 1; k < at.length; k++) {
+    if (!grants(i, (at[k - 1] + at[k]) / 2, wish)) continue;
+    if (at[k] === 0) before = true;
+    if (at[k - 1] === 0) after = true;
+    const last = runs[runs.length - 1];
+    if (last && last[1] === at[k - 1] && grants(i, at[k - 1], wish)) last[1] = at[k];
+    else runs.push([at[k - 1], at[k]]);
+  }
+  return { runs, zero: grants(i, 0, wish), before, after };
+}
+
 /** What a list of whole parts of 10 f allows at the place x, from … to, for functions that are nowhere steeper than 1. */
 export function strip(list: number[], x: number): [number, number] {
   let [lo, hi] = [0, 1];
@@ -64,19 +93,19 @@ export const FAMILIES: { name: string; f: (k: number, x: number) => number; most
   { name: "sin(2ʲ π x)", f: (k, x) => Math.sin(2 ** (k - 1) * Math.PI * x), most: 9 },
   { name: "√(x + 1/k)", f: (k, x) => Math.sqrt(x + 1 / k), most: 60 },
 ];
-/** The greatest margin at x for the error e that serves for the first n functions of a family, on a grid of 4000 steps. */
+/** A margin at x for the error e that serves for the first n functions of a family: the greatest one, rounded down to four decimals. */
 export function margin(i: number, n: number, x: number, e: number) {
   const { f } = FAMILIES[i];
-  const N = 4000;
+  const N = 10000;
   let best = 1;
   for (let k = 1; k <= n; k++) {
     const here = f(k, x);
+    const bad = (d: number) => (x + d <= 1 && Math.abs(f(k, x + d) - here) >= e) || (x - d >= 0 && Math.abs(f(k, x - d) - here) >= e);
     for (let s = 1; s <= best * N; s++) {
-      const d = s / N;
-      if ((x + d <= 1 && Math.abs(f(k, x + d) - here) >= e) || (x - d >= 0 && Math.abs(f(k, x - d) - here) >= e)) {
-        best = d;
-        break;
-      }
+      if (!bad(s / N)) continue;
+      // The first bad step: all steps before it serve.
+      best = (s - 1) / N;
+      break;
     }
   }
   return best;

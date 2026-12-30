@@ -42,7 +42,7 @@ export default function Margin() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "5.4em" } as React.CSSProperties}>
         <p className="big">
-          At the place {dec(p)} a margin of {d >= 1 ? "any length" : dec(d, 3)} serves for the first {count} functions.
+          {d >= 1 ? `At the place ${dec(p)} the whole interval is a common margin` : d > 0 ? `The places closer than ${dec(d, 4)} to ${dec(p)} are a common margin` : `At the place ${dec(p)} the margin is shorter than 0.0001`} for the first {count} functions.
         </p>
         <p>Does it settle when you take in more functions, or does it shrink towards 0?</p>
       </div>

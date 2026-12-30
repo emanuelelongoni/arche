@@ -130,7 +130,7 @@ Let $X$ be a topological space, and let $Y$ be a metric space.
 (c) If $X$ is compact and not empty, the topology is that of the greatest distance.
 :::
 
-*One wish contains an error.* If $f(K) \subseteq U$, the compact set $f(K)$ has a positive distance $\varepsilon$ from everything outside of $U$. So a map that differs from $f$ by less than $\varepsilon$ on $K$ grants the wish too. For finitely many wishes take the union of the sets $K$ and the smallest $\varepsilon$.
+*One wish contains an error.* If $f(K) \subseteq U$, the compact set $f(K)$ has a positive distance $\varepsilon$ from everything outside of $U$. So a map that differs from $f$ by less than $\varepsilon$ on $K$ grants the wish too. If nothing lies outside of $U$, or if $K$ is empty, every $\varepsilon$ will do. For finitely many wishes take the union of the sets $K$ and the smallest $\varepsilon$.
 
 :::pause
 Conversely, an error contains finitely many wishes. Let $K$ and $\varepsilon$ be given. How do you find wishes that $f$ grants, and that force $g$ to stay within the error $\varepsilon$ on all of $K$?

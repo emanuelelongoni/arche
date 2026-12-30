@@ -50,7 +50,7 @@ $$D(f, g) = \max_{x \in X} d(f(x), g(x)).$$
 
 "All points of $X$ are nearly back after $n$ repetitions" is now a sentence about two points of this space. It says that $D(f^n, \mathrm{id})$ is small, where $\mathrm{id}$ is the map that moves nothing.
 
-How large is the set of all symmetries? Look for [a common margin](/read/dev.top.mapping.ascoli.notes-in-a-grid). If $d(x, y) < \varepsilon$, then $d(f(x), f(y)) < \varepsilon$ for *every* symmetry $f$. A better common margin one cannot wish for. The values lie in the compact space $X$. So the closure of the set of symmetries is compact. And the set is closed, for the condition $d(f(x), f(y)) = d(x, y)$ is kept in a limit.
+How large is the set of all symmetries? Look for [a common margin](/read/dev.top.mapping.ascoli.notes-in-a-grid). If $d(x, y) < \varepsilon$, then $d(f(x), f(y)) < \varepsilon$ for *every* symmetry $f$. So for the error $\varepsilon$ the ball of radius $\varepsilon$ is a common margin for all symmetries. The values lie in the compact space $X$. So the closure of the set of symmetries is compact. And the set is closed, for the condition $d(f(x), f(y)) = d(x, y)$ is kept in a limit.
 
 :::atom top.mapping.isometry-group | The symmetries of a compact metric space
 Let $X$ be a nonempty compact metric space, and let $\operatorname{Iso}(X)$ be the set of all maps of $X$ to itself that keep all distances, with the distance $D$.
@@ -94,7 +94,7 @@ Take $n \ge 2$ with $D(f^n, \mathrm{id}) < \varepsilon$. If (b) gives only $n = 
 
 *On a space that is not compact* symmetries can run away. The shift $x \mapsto x + 1$ of the line keeps all distances, and no point ever comes back.
 
-*On a compact space a map that does not keep distances* can run away as well. Let $h(x) = x^2$ on $[0, 1]$. It is a homeomorphism, but its repetitions drag every point except $1$ to $0$. The powers $h^n$ have no common margin at $1$. One might suspect that only the distance was chosen badly, and that $h$ keeps some other distance that gives the same open sets. One of the problems decides this.
+*On a compact space a map that does not keep distances* can run away as well. Let $h(x) = x^2$ on $[0, 1]$. It is a homeomorphism, but its repetitions drag every point except $1$ towards $0$. The powers $h^n$ have no common margin at $1$. One might suspect that only the distance was chosen badly, and that $h$ keeps some other distance that gives the same open sets. One of the problems decides this.
 
 ::drills who-runs-away
 
@@ -104,7 +104,7 @@ Take $n \ge 2$ with $D(f^n, \mathrm{id}) < \varepsilon$. If (b) gives only $n = 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To say that all points come back at once, regard the map as one point of a space of maps.
-- Maps that keep distances have the best common margin there is. So the symmetries of a compact metric space form a compact group.
+- Maps that keep distances have a common margin for nothing: for the error $\varepsilon$ take all points closer than $\varepsilon$. So the symmetries of a compact metric space form a compact group.
 - Finitely many small sets cover this group. Two of the first powers lie in the same set, and because distances are kept one can take the common part back.
 - The number of repetitions that suffices is the same for all symmetries.
 :::

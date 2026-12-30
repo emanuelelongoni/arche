@@ -55,7 +55,7 @@ The tents have to come near the function $0$, and those over $\sqrt2$ do no harm
 :::
 
 :::pause
-For each single number $a$, and also for each single tent, a smaller $U$ would help. Why does this not save the topology?
+For each single number $a$ a smaller $U$ would help, as soon as the tents over $a$ are narrow enough. Why does this not save the topology?
 +++
 Because $U$ must serve for all functions in $\mathcal W$ at once, and $\mathcal W$ is a neighbourhood of $0$. All sequences of tents finally enter $\mathcal W$, also those over the missing numbers in $U$. A smaller $U$ avoids the tents over this one $a$, but it contains other missing numbers.
 :::

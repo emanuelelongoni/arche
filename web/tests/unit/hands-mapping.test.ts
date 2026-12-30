@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { apart, back, cord, covers, fading, FILMS, form, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
+import { apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
@@ -26,6 +26,33 @@ test("the turning line grants a wish for an open set of times over a compact set
   // The flash is no film: a neighbourhood of 0 grants the wish at the time 0 only.
   assert.deepEqual([-0.01, 0, 0.01].map((t) => grants(2, t, { a: -1, b: 1, c: -0.5, d: 0.5, line: false })), [false, true, false]);
   assert.equal(FILMS.length, 3);
+});
+
+test("the times that grant a wish are found exactly", () => {
+  const wish = (a: number, b: number, c: number, d: number, line = false) => ({ a, b, c, d, line });
+  // sin(0.1) is a little less than 0.1, so a very short time grants this wish.
+  const short = granted(1, wish(-0.1, 0.1, -0.1, 0.1));
+  assert.ok(short.runs.length === 1 && short.before && short.after && short.runs[0][1] - short.runs[0][0] < 2e-4);
+  const wave = granted(1, wish(-0.1, 0.1, -0.2, 0.2)).runs;
+  near(wave[0][0], (0.1 - Math.asin(0.2)) / 3, 1e-6);
+  const steep = granted(0, wish(-4, -3.5, 1.2, 1.4)).runs;
+  near(steep[0][0], -0.35, 1e-6);
+  near(steep[0][1], -1.2 / 3.5, 1e-6);
+  assert.deepEqual(granted(0, wish(0, 0, -1, 1, true)), { runs: [], zero: true, before: false, after: false });
+  assert.deepEqual(granted(2, wish(0, 1, -1.5, 0.5)), { runs: [[-1, 0]], zero: true, before: true, after: false });
+  // Against a fine list of times, for many boxes: a time in a run grants the wish, and one outside does not.
+  for (let k = 0; k < 600; k++) {
+    const a = ((k * 7) % 61) / 10 - 3;
+    const w = wish(a, a + ((k * 5) % 23) / 10, ((k * 3) % 29) / 10 - 2, ((k * 3) % 29) / 10 - 2 + 0.2 + ((k * 11) % 17) / 10);
+    for (const i of [0, 1, 2]) {
+      const { runs } = granted(i, w);
+      for (let j = -500; j <= 500; j++) {
+        const t = j / 500 + 0.000123;
+        if (t > 1 || runs.some(([p, q]) => Math.abs(p - t) < 1e-6 || Math.abs(q - t) < 1e-6)) continue;
+        assert.equal(runs.some(([p, q]) => p < t && t < q), grants(i, t, w), JSON.stringify([i, t, w]));
+      }
+    }
+  }
 });
 
 test("two functions with the same list differ by less than a fifth", () => {

@@ -83,7 +83,7 @@ Let $f$ and $g$ have a common table. How far apart are $f(x)$ and $g(x)$ at most
 Let $p$ be a point of $E_m$ closer than $\frac1m$ to $x$, and let $q$ be the value for $p$ in the table. Go from $f(x)$ to $f(p)$, to $q$, to $g(p)$, and to $g(x)$. Each of the four steps is at most $\frac13$. So $|f(x) - g(x)| \le \frac43 < 2$. *The two maps are never opposite, and they are of the same kind.*
 :::
 
-How many tables are there? For each $m$ the set $E_m$ is finite, and there are countably many fractions, so there are [countably many](/read/dev.top.connected.countable-holes.more-routes-than-holes) lists of values. And there are countably many numbers $m$. Give each kind a table of one of its maps. Different kinds get different tables.
+How many tables are there? For each $m$ the set $E_m$ is finite, and there are countably many fractions, so there are countably many lists of values. For a list of finitely many fractions is a point with fractional coordinates, and [there are countably many of these](/read/dev.top.connected.countable-holes.more-routes-than-holes). And there are countably many numbers $m$. Give each kind a table of one of its maps. Different kinds get different tables.
 
 :::atom top.mapping.countably-many-kinds | The kinds can be put in a list
 Let $K$ be a compact metric space and $n \ge 0$. The continuous maps from $K$ to $S^n$ fall into at most countably many homotopy classes.
@@ -97,7 +97,7 @@ In [the grid with ten columns](/read/dev.top.mapping.ascoli.notes-in-a-grid) all
 
 ## What was special about the sphere?
 
-Only two things. Points that are close to each other are joined by a short path that depends continuously on them. And countably many points come close to all points. The second is true in every compact metric space. Is the first necessary?
+Only two things. Points that are close to each other are joined by a short path that depends continuously on them. And countably many points come close to all points. The second is true in every compact metric space. Can one simply leave out the first?
 
 :::atom top.mapping.false-kinds | Is it true?
 "Let $K$ and $Y$ be compact metric spaces. The continuous maps from $K$ to $Y$ fall into at most countably many homotopy classes."

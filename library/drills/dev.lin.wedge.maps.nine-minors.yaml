@@ -1,0 +1,234 @@
+owner: dev.lin.wedge.maps.nine-minors
+piles:
+- name: act
+  title: Act on products
+  show: 2
+  place: before "Each plane has its own factor"
+  note: '*Send each factor, and multiply out.*'
+  items:
+  - id: dev.lin.wedge.maps.nine-minors/entry-of-the-power
+    marks:
+      purpose: entries-are-minors
+      capability: apply
+      about:
+      - lin.wedge.maps
+      needs: []
+      world: space
+      load: 2
+      belief: The entries are products of entries.
+    form: numbers
+    question: Let $Ae_1=e_1+2e_2$, $Ae_2=3e_2+e_3$ and $Ae_3=e_1+e_3$. What is this coefficient?
+    rows:
+    - of $e_1\wedge e_2$ in $Ae_1\wedge Ae_2$
+    - of $e_2\wedge e_3$ in $Ae_1\wedge Ae_2$
+    - of $e_1\wedge e_2$ in $Ae_2\wedge Ae_3$
+    - of $e_1\wedge e_3$ in $Ae_2\wedge Ae_3$
+    answer:
+    - 3
+    - 2
+    - -3
+    - -1
+    explanation: $Ae_1\wedge Ae_2=3\,e_1\wedge e_2+e_1\wedge e_3+2\,e_2\wedge e_3$, and $Ae_2\wedge Ae_3=-3\,e_1\wedge e_2-e_1\wedge
+      e_3+3\,e_2\wedge e_3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.maps.nine-minors/rank-of-the-power
+    marks:
+      purpose: rank-on-products
+      capability: apply
+      about:
+      - lin.wedge.maps
+      needs: []
+      world: any field
+      load: 2
+      belief: The rank stays the same.
+    form: numbers
+    question: A matrix has the given rank. What is the rank of the matrix of its minors with $k$ rows?
+    rows:
+    - rank $3$, $k=2$
+    - rank $4$, $k=2$
+    - rank $2$, $k=2$
+    - rank $1$, $k=2$
+    answer:
+    - 3
+    - 6
+    - 1
+    - 0
+    explanation: 'It is $\binom rk$: $\binom32$, $\binom42$, $\binom22$, $\binom12$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.maps.nine-minors/is-it-linear-in-a
+    marks:
+      purpose: rules-of-the-power
+      capability: state
+      about:
+      - lin.wedge.maps
+      needs: []
+      world: any real space
+      load: 2
+      belief: Taking minors is linear.
+    form: choice
+    many: true
+    question: Which rules hold for all square matrices $A,B$ with $n\ge2$ rows and every number $c$?
+    options:
+    - $\Lambda^2(AB)=\Lambda^2A\cdot\Lambda^2B$
+    - $\Lambda^2(cA)=c^2\Lambda^2A$
+    - $\Lambda^2(A+B)=\Lambda^2A+\Lambda^2B$
+    - $\Lambda^2(A^{-1})=(\Lambda^2A)^{-1}$, if $A$ is invertible
+    notes:
+    - ''
+    - ''
+    - Try $A=B=1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$\Lambda^2(cA)$ sends $v\wedge w$ to $cAv\wedge cAw$. The third rule fails for $A=B=1$: on the left stands
+      $4$, on the right $2$. For an invertible $A$ the last one follows from the first.'
+    lean:
+      scope: To be written.
+      status: open
+- name: planes
+  title: A factor for each plane
+  show: 1
+  place: before "Stay or move"
+  note: '*Send the product, and compare the lengths.*'
+  items:
+  - id: dev.lin.wedge.maps.nine-minors/factor-of-a-plane
+    marks:
+      purpose: area-factor
+      capability: apply
+      about:
+      - lin.wedge.maps
+      needs: []
+      world: space
+      load: 2
+      belief: Areas are multiplied by the determinant in every plane.
+    form: numbers
+    question: $A$ stretches the axes by $5$, $2$ and $1$. By which factor are areas in this plane multiplied?
+    rows:
+    - first and second axis
+    - first and third axis
+    - second and third axis
+    answer:
+    - 10
+    - 5
+    - 2
+    explanation: $e_1\wedge e_2$ gets the factor $10$, $e_1\wedge e_3$ the factor $5$, $e_2\wedge e_3$ the factor $2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.maps.nine-minors/largest-factor
+    marks:
+      purpose: bounds-for-factors
+      capability: apply
+      about:
+      - lin.wedge.maps
+      - lin.wedge.areas
+      needs: []
+      world: space
+      load: 3
+      belief: The largest factor for areas is the determinant.
+    form: choice
+    question: $A$ stretches the axes of space by $4$, $3$ and $\frac12$. How large can the factor for the area in a plane
+      be?
+    options:
+    - at most $6$, the determinant
+    - at most $12$
+    - at most $16$
+    notes:
+    - The first two axes give more.
+    - ''
+    - $4\cdot4$ would need two directions with the factor $4$.
+    answer: 1
+    explanation: For $\omega=\sum p_{ij}\,e_i\wedge e_j$ the coordinates are multiplied by $12$, $2$ and $\frac32$. So the
+      length grows at most by $12$, and this happens in the plane of the first two axes.
+    lean:
+      scope: To be written.
+      status: open
+- name: characteristic
+  title: Between trace and determinant
+  show: 2
+  place: before "What to take with you"
+  note: '*Rows and columns from the same set.*'
+  items:
+  - id: dev.lin.wedge.maps.nine-minors/middle-coefficient
+    marks:
+      purpose: second-coefficient
+      capability: apply
+      about:
+      - lin.wedge.characteristic
+      needs: []
+      world: space
+      load: 2
+      belief: All minors are added.
+    form: numbers
+    question: What is the sum of the three minors $\det A_{S,S}$ with two rows?
+    rows:
+    - $\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$
+    - $\begin{pmatrix}2&1&1\\1&1&1\\1&1&3\end{pmatrix}$
+    - $\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$
+    answer:
+    - 3
+    - 8
+    - 0
+    explanation: For the first matrix $(1-0)+(1-0)+(1-0)=3$. For the second one $(2-1)+(6-1)+(3-1)=8$. For the third one $0-0$,
+      $0-0$, $0-0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.maps.nine-minors/eigenvalues-on-planes
+    marks:
+      purpose: eigenvalues-on-products
+      capability: apply
+      about:
+      - lin.wedge.characteristic
+      needs: []
+      world: space
+      load: 2
+      belief: The eigenvalues are squared.
+    form: choice
+    question: $A$ has the eigenvalues $1$, $2$ and $5$. Which are the eigenvalues of $\Lambda^2A$?
+    options:
+    - $1,4,25$
+    - $2,5,10$
+    - $3,6,7$
+    notes:
+    - A product $v\wedge v$ is $0$, so no eigenvalue is used twice.
+    - ''
+    - Eigenvalues are multiplied here, not added.
+    answer: 1
+    explanation: They are the products of two different ones.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.maps.nine-minors/power-trace
+    marks:
+      purpose: trace-on-products
+      capability: apply
+      about:
+      - lin.wedge.characteristic
+      needs: []
+      world: any field
+      load: 3
+      belief: The trace on the products is the square of the trace.
+    form: numbers
+    question: What is the trace on the products of two vectors? The eigenvalues are given, with multiplicities.
+    rows:
+    - $1,1,1,1$
+    - $1,-1$
+    - $2,3,3$
+    - $0,0,7$
+    answer:
+    - 6
+    - -1
+    - 21
+    - 0
+    explanation: Add all products of two. $1\cdot1$ for each of the $\binom42$ pairs. $1\cdot(-1)$. $2\cdot3+2\cdot3+3\cdot3$.
+      $0$.
+    lean:
+      scope: To be written.
+      status: open

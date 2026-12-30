@@ -35,7 +35,7 @@ export default function Shear() {
       <p><button type="button" className="btn" aria-expanded={show} onClick={() => setShow(!show)}>What does no shear change?</button></p>
       {show && (
         <p aria-live="polite">
-          {stays.length ? <>With the corner written as <i>a</i>, <i>b</i> above and <i>c</i>, <i>d</i> below: {stays.map((s) => `${s.name} = ${signed(trace(times(s.Z, now)))}`).join(" and ")}. Move <i>Y</i>, and look at them again.</> : <>No number of this kind. <i>A</i> and <i>B</i> have no common eigenvalue, and the only <i>Z</i> with <i>ZA</i> = <i>BZ</i> is 0.</>}
+          {stays.length ? <>With the corner written as <i>a</i>, <i>b</i> above and <i>c</i>, <i>d</i> below: {stays.map((s) => `${s.name} = ${signed(trace(times(s.Z, now)))}`).join(" and ")}. Move <i>Y</i>, and look at them again.</> : <>No sum of its entries with fixed factors, except 0. <i>A</i> and <i>B</i> have no common eigenvalue, and the only <i>Z</i> with <i>ZA</i> = <i>BZ</i> is 0.</>}
         </p>
       )}
     </>

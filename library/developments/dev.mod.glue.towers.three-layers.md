@@ -63,7 +63,7 @@ So when is there a tower? First suppose that $q\hat u=u$. Then take care: $q\hat
 +++
 If $q\hat u=u$, then $\hat u$ is a lift of $u$. Conversely each lift of $u$ gives a tower.
 
-Now let $q\hat u$ and $u$ only be equivalent. Then they differ by a map that comes from all of $P$, so $q\hat u-u=v|_K$ with $v:P\to B$. As $P$ has a basis, $v$ has a lift $\hat v:P\to X$. Replace $\hat u$ by $\hat u-\hat v|_K$. This gives an equivalent extension by $X$, and now $q$ sends it exactly to $u$. *So there is a tower exactly if $u:K\to B$ can be lifted to $X$.*
+Now let $q\hat u$ and $u$ only give equivalent extensions. Then they differ by a map that comes from all of $P$, so $q\hat u-u=v|_K$ with $v:P\to B$. As $P$ has a basis, $v$ has a lift $\hat v:P\to X$. Replace $\hat u$ by $\hat u-\hat v|_K$. This gives an equivalent extension by $X$, and now $q$ sends it exactly to $u$. *So there is a tower exactly if $u:K\to B$ can be lifted to $X$.*
 :::
 
 This is a surprise. The question on three layers has become a question on one map, and [we know what stops a map from being lifted](/read/dev.mod.glue.six.spiral-staircase). It is an extension, this time one of $K$ by $A$. It consists of the pairs of an element of $X$ and a relation $k$ that lie over the same element of $B$.
@@ -125,7 +125,7 @@ Calculate $\operatorname{Ext}^n(\mathbb Z/2,A)$ over $\mathbb Z/4$ for $n\ge1$, 
 +++
 There are two linear maps $\mathbb Z/4\to\mathbb Z/2$, namely $0$ and the reduction. Composed with the doubling each becomes $0$. So both are allowed, and only $0$ comes from the place before. Each of the groups has two elements.
 
-A linear map $\mathbb Z/4\to\mathbb Z/4$ is a multiplication by some $a$, and composed with the doubling it is the multiplication by $2a$. This is $0$ for $a=0$ and $a=2$. And exactly these two come from the place before. So all these groups are $0$. *Under the rule $\mathbb Z/2$ never sticks on top of $\mathbb Z/4$. This is once more why the building of the opening is missing.*
+A linear map $\mathbb Z/4\to\mathbb Z/4$ is a multiplication by some $a$, and composed with the doubling it is the multiplication by $2a$. This is $0$ for $a=0$ and $a=2$. And exactly these two come from the place before. So all these groups are $0$. *Under the rule $\mathbb Z/2$ never sticks on top of $\mathbb Z/4$. This is once more why there is no such building under the rule.*
 :::
 
 :::pause no

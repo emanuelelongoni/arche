@@ -76,7 +76,7 @@ $e+s(e)$ is a point that $s$ leaves alone.
 
 2. There are two. If $n$ is even, one can choose $e$ with $e+s(e)=0$. Then $e$ lies at the height of $0$, exactly to the side, and $L$ consists of rectangles. The extension splits. If $n$ is odd, choose $e$ with $e+s(e)=a$. Then $e$ stands at half the height of $a$. This is the grid with the points in the middle.
 
-Does each $n$ occur? The relation $s\cdot1+1$ has a relation itself: $s-1$ kills it, since $s^2=1$. So $na$ must be killed by $s-1$ too. It is, because $sa=a$. So each $n$ gives a linear map on the relations, and by the theorem it belongs to exactly one class. *There is no third kind.*
+Does each $n$ occur? The relation $s\cdot1+1$ has a relation itself: $s-1$ kills it, since $s^2=1$. Nothing else does, apart from the multiples of $s-1$, for $(x+ys)(s+1)=(x+y)(s+1)$ is $0$ only for $y=-x$. So $na$ must be killed by $s-1$ too. It is, because $sa=a$. So each $n$ gives a linear map on the relations, and by the theorem it belongs to exactly one class. *There is no third kind.*
 :::
 
 So the second kind is not finer. In it no step to the side is horizontal. This cannot be repaired by a better choice, because $n$ is odd for every choice.

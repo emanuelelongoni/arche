@@ -37,7 +37,7 @@ export default function Rules() {
           <p>{on.length ? `On the way: ${on.map(([n, k]) => term(n, k)).join(", ")}. ${g} times each of them is 0.` : "No other point lies on the way. Only 0 becomes 0 if one multiplies it."}</p>
           <p className="big">{groupName(g)}</p>
           <p>
-            With another name: {m} · (<i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} />) = {signed(a + m * c)}. This is the same way.
+            With another name: {m} · (<i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} />) = {signed(a + m * c)}. The group is the same. Only another element has got the name.
           </p>
         </div>
       </div>

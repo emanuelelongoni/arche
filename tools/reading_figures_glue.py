@@ -71,11 +71,14 @@ with Fig("stairs", 232) as f:
             for start in ((0,) if a == 1 else (0, 2)):
                 pts = [at(j * a / 4, (start + j) % 4) for j in range(8 // a + 1)]
                 f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "l" if start == 0 else "h")
+        else:
+            for k in range(4):
+                f.line(*at(0, k), *at(2, k), "h" if k else "l")
         for k in range(4):
             for n in range(3):
                 h = a * k % 4 / 4 + n
                 if h <= 2:
-                    second = (a == 2 and k in (2, 3)) or a == 0 and k
+                    second = (a == 2 and round(2 * h - k) % 4) or a == 0 and k
                     f.dot(*at(h, k), "b" if second else "a", 4)
         f.text(cx, 220, name, size=15)
 

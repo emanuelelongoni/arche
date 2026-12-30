@@ -131,7 +131,7 @@ Now let $R$ be any ring, and let $C$ be a module that is to stand on top of a mo
 $$u:K\to A .$$
 
 [^rows]: ![rows]
-  Above: the relations $K$, the free module $P$, and $C$. Below: an extension. The map $w$ chooses lifts, and $u$ tells what has become of the relations. For our rule $u$ sends $6$ to $a$.
+  Above: the relations $K$, the module $P$ with its basis, and $C$. Below: an extension. The map $w$ chooses lifts, and $u$ tells what has become of the relations. For our rule $u$ sends $6$ to $a$.
 
 :::pause
 What happens to $u$ if one chooses other lifts?
@@ -186,7 +186,7 @@ Let $A$ be a finite abelian group. Show that there are as many ways to put $\mat
 The ways are the elements of $A/mA$. A homomorphism sends $1$ to an element $a$ with $ma=0$. So compare the image and the kernel of the map $a\mapsto ma$ from $A$ to itself. Each element of the image comes from as many elements as the kernel has. So $|A|=|mA|\cdot|\{a:ma=0\}|$, and $|A/mA|=|A|:|mA|$ is the size of the kernel.
 :::
 
-*For a map from a finite group to itself, what it kills is as large as what it misses.* The general case is the same.
+*For a homomorphism from a finite abelian group to itself, the kernel is as large as the group modulo the image.* The general case is the same.
 
 :::atom mod.glue.as-many | As many extensions as maps
 Let $C$ and $A$ be finite abelian groups. Then there are as many extensions of $C$ by $A$, up to equivalence, as homomorphisms $C\to A$.
@@ -196,7 +196,7 @@ For let $C$ have $n$ generators. Then $P=\mathbb Z^n$, and $K$ [has a basis with
 
 [^rank]: Every subgroup of $\mathbb Z^n$ [has a basis with at most $n$ elements](/atom/mod.pid.submodule-free). If $C$ has $c$ elements, $K$ contains $c\,\mathbb Z^n$, and this has $n$ independent elements. So the number is $n$.
 
-But $A$ must be finite. For $\mathbb Z/6$ on top of $\mathbb Z$ there are six ways, and the only homomorphism $\mathbb Z/6\to\mathbb Z$ is $0$. (There is a twin of this theorem in linear algebra, where one counts dimensions in place of elements. [There the rule is the corner of a block matrix](/read/dev.mod.glue.corner.find-the-shear).)
+But one cannot leave out that $A$ is finite. For $\mathbb Z/6$ on top of $\mathbb Z$ there are six ways, and the only homomorphism $\mathbb Z/6\to\mathbb Z$ is $0$. (There is a twin of this theorem in linear algebra, where one counts dimensions in place of elements. [There the rule is the corner of a block matrix](/read/dev.mod.glue.corner.find-the-shear).)
 
 ::drills count
 

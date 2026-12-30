@@ -181,6 +181,8 @@ Let $\pi_0$ be a linear map with $\pi_0(V) \subseteq W$ and $\pi_0(w) = w$ for $
 If one may divide by the number of elements of the group, there always is one: the centre of all the moved complements. Modulo $2$ a group with an even number of elements has no such centre in general. This was your guess:
 :::
 
+The mean over a finite group is a sum. [Over which infinite groups can one still average?](/read/dev.grp.averaging.mean.no-order-to-divide-by) And if one adds up the elements of the group themselves, [one gets a ring that splits into blocks over the complex numbers](/read/dev.grp.averaging.ring.one-one-four).
+
 ## What to take with you
 
 :::pause

@@ -156,6 +156,8 @@ Suppose that each line contains more than $d$ joints. On each line $f$ is a poly
 Fourteen planes have only $91$ lines, and these already make $364$ joints. For $L$ lines there are never more than a fixed multiple of $L^{3/2}$. This was your guess for a hundred lines:
 :::
 
+In the plane one asks for less, that some line contains [exactly two of the points](/read/dev.geo.incidence.two.cut-out-piece), and there a smallest distance is enough to see it.
+
 ## What to take with you
 
 :::pause

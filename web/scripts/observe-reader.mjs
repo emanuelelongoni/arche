@@ -11,16 +11,24 @@ if (baseline && !off) throw Error("Compare a pre-change build with --off --basel
 if (actions && off) throw Error("The action check needs the local observer");
 const base = "http://localhost:" + port;
 const routes = way ? { way: "/way" } : { home: "/", next: "/next", reading: "/read/dev.grp.cosets.lagrange.equal-cosets" };
+// Check the same fresh, anonymous surfaces even when there is no observer. A shell alone
+// (for instance a planner build missing its generated catalogue) invalidates the comparison.
+const targets = {
+  home: [".stage__say h1", ".stage__read"],
+  next: [".desk.next p, .desk.next h2", ".desk.next :is(select,button):enabled"],
+  reading: [".page--reading :is(.prose, .atom__body, .pause__ask)", ".case--shut button"],
+  way: [".way-root #main .hero h1", ".way-root #main a.ask"],
+};
+
 // A separate synthetic run. Watch the page from document commit, before the application can
 // observe server-rendered text. Exercise the reported control. Keep polling out of the CPU trial.
 async function exercise(page, route) {
-  const times = await page.evaluate(async (at) => {
-    const selectors = { home: ".stage__say h1", next: ".desk.next p, .desk.next h2", reading: ".page--reading :is(.prose, .atom__body, .pause__ask)", way: ".way-root #main .hero h1" };
+  const times = await page.evaluate(async ({ at, selector }) => {
     const seen = {};
     while (performance.now() < 65_000) {
       const now = Math.round(performance.now());
       const root = at === "way" ? Array.from(document.body?.children ?? []).find((el) => el.shadowRoot?.querySelector(".way-root"))?.shadowRoot : document;
-      const text = root?.querySelector(selectors[at]);
+      const text = root?.querySelector(selector);
       if (text?.getClientRects().length && text.checkVisibility({ visibilityProperty: true, opacityProperty: true })) seen.textMs ??= now;
       const cells = window.__archeDiagnostics?.snapshot().cells;
       if (cells) seen.observerMs ??= now;
@@ -31,7 +39,7 @@ async function exercise(page, route) {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
     throw Error("Readiness timeout");
-  }, route);
+  }, { at: route, selector: targets[route][0] });
   if (route === "home") {
     await page.locator(".stage__read").first().click();
     await page.waitForFunction(() => location.pathname !== "/" || !!document.querySelector(".told"));
@@ -83,18 +91,23 @@ try {
       }
       await page.waitForTimeout(way ? 20_000 : 4000);
       const after = await cpu();
+      const [text, control] = targets[route].map((selector) => page.locator(selector).first());
+      if (!await text.isVisible() || !await control.isVisible() || !await control.isEnabled()) throw Error("Incomplete " + route + " surface");
       // One real keyboard interaction after the CPU interval. Fast interactions may have no INP sample.
       await page.keyboard.press("Tab");
       await page.waitForTimeout(800);
-      const lab = await page.evaluate(() => {
-        const js = performance.getEntriesByType("resource").filter((r) => new URL(r.name).pathname.endsWith(".js"));
+      const lab = await page.evaluate((planner) => {
+        const resources = performance.getEntriesByType("resource");
+        const js = resources.filter((r) => new URL(r.name).pathname.endsWith(".js"));
         return {
+          ...(planner && { catalogueBytes: resources.find((r) => new URL(r.name).pathname === "/way-data.json")?.decodedBodySize }),
           jsBytes: js.reduce((n, r) => n + r.encodedBodySize, 0),
           decodedBytes: js.reduce((n, r) => n + r.decodedBodySize, 0),
           fcpMs: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0),
           diagnostics: window.__archeDiagnostics?.finish(),
         };
-      });
+      }, way);
+      if (way && !lab.catalogueBytes) throw Error("Missing planner catalogue");
       if (off === !!lab.diagnostics || external || (!baseline && telemetry)) throw Error("Unexpected diagnostic state or request");
       if (!off) for (const op of ["readable", "controls"]) {
         if (!lab.diagnostics.cells.some((c) => c.route === route && c.operation === op && c.outcome === "ok")) throw Error("Missing " + op + " for " + route);

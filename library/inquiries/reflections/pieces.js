@@ -76,7 +76,7 @@ export const pieces = {
     const p = { left: [[0, 0], ...cup(top0, lo), [0, 230]], right: [[640, 0], ...cup(hi, top1).reverse(), [640, 230]], top: [...cup(top0, lo), ...cup(hi, top1)], under: cup(lo, hi), below: [[0, 230], ...cup(lo, hi), [640, 230], [640, 440], [0, 440]] };
     const parks = {
       straight: { home: last(list, (r) => mid(r.p)[0] - mid(r.p)[1]).sign, start: last(list, (r) => mid(r.p)[1] - mid(r.p)[0]).sign, shape: Object.fromEntries(list.map((r) => [r.sign, r.p])), sign: (s) => s, near: (a, b) => X.differ(a, b) === 1 },
-      bent: { home: "right", start: "left", shape: p, spot: { left: [46, 96], right: [594, 96], top: [320, 110], under: [320, 296], below: [320, 410] }, sign: (s) => X.bent.signs[s], near: (a, b) => X.bent.doors[a].includes(b) },
+      bent: { home: "right", start: "left", shape: p, spot: { left: [54, 180], right: [586, 180], top: [320, 110], under: [320, 296], below: [320, 410] }, sign: (s) => X.bent.signs[s], near: (a, b) => X.bent.doors[a].includes(b) },
     };
     let k = "straight", me, count, change;
     const draw = keep(box, svg, () => {

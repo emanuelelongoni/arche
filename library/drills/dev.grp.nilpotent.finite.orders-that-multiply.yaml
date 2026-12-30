@@ -1,0 +1,183 @@
+owner: dev.grp.nilpotent.finite.orders-that-multiply
+piles:
+- name: count
+  title: Orders and products
+  show: 2
+  place: before "Subgroups that grow"
+  note: '*Different choices, different products:* this is the whole count.'
+  items:
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/which-groups-multiply
+    marks:
+      purpose: do-orders-multiply
+      capability: recognise
+      about:
+      - grp.quiet.orders-multiply
+      needs: []
+      world: small groups
+      load: 2
+      belief: Orders multiply whenever they have no common factor.
+    form: choice
+    many: true
+    question: In which groups is the order of $xy$ always the product of the orders of $x$ and $y$, if these have no common prime factor?
+    options:
+    - $C_3 \times D_4$, where $D_4$ has $8$ elements
+    - $A_4$
+    - the integers modulo $60$
+    - $C_5 \times S_3$
+    notes:
+    - ''
+    - Take $x = (1\,2)(3\,4)$ and $y = (1\,2\,3)$. The product is a cycle of three letters.
+    - ''
+    - Take elements with the entry $e$ in $C_5$. Then you are in $S_3$.
+    answer:
+    - 0
+    - 2
+    explanation: By the theorem these are the nilpotent groups. A subgroup of a nilpotent group is nilpotent, so one copy of $S_3$ inside is enough to say
+      no. In $A_4$ the product of elements of the orders $2$ and $3$ has the order $3$, and not $6$. When you test such a rule, look for a copy of $S_3$
+      or $A_4$ first.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/from-one-pair
+    marks:
+      purpose: one-pair-or-all-pairs
+      capability: explain
+      about:
+      - grp.quiet.orders-multiply
+      needs: []
+      world: finite groups
+      load: 2
+      belief: If the order of a product is the product of the orders, the elements commute.
+    form: choice
+    question: In a finite group $x$ has the order $4$, $y$ the order $9$ and $xy$ the order $36$. What follows?
+    options:
+    - Nothing about whether $x$ and $y$ commute.
+    - $xy = yx$
+    - The group is nilpotent.
+    - $yx$ has another order.
+    notes:
+    - ''
+    - Two elements of coprime orders in $C_3 \times S_3$ show that this need not be.
+    - One pair cannot show this.
+    - $yx = y(xy)y^{-1}$ always has the same order as $xy$.
+    answer: 0
+    explanation: 'One pair whose orders multiply says nothing about commuting. The theorem uses the property for all pairs, and it needs a count of all
+      products. The other direction is true for one pair: if $x$ and $y$ commute and have coprime orders, the orders multiply.'
+    lean:
+      status: open
+- name: circle
+  title: Around the circle
+  show: 2
+  place: before "A normal subgroup of every size"
+  note: '*Choose the property* that is easiest to check.'
+  items:
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/one-witness
+    marks:
+      purpose: show-not-nilpotent
+      capability: select
+      about:
+      - grp.nilpotent.finite-characterisation
+      needs: []
+      world: finite groups
+      load: 2
+      belief: To refute nilpotency one has to compute the lower central series.
+    form: choice
+    many: true
+    question: Which single observation shows that a finite group is *not* nilpotent?
+    options:
+    - a subgroup $H \ne G$ with $N(H) = H$
+    - a maximal subgroup that is not normal
+    - two elements of the orders $2$ and $3$ that do not commute
+    - a subgroup that is not normal
+    notes:
+    - ''
+    - ''
+    - ''
+    - In the group of the square a reflection generates a subgroup that is not normal, and this group has $8$ elements.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'Each of the first three breaks one of the equivalent properties. A subgroup that is not normal is no witness: in a nilpotent group it
+      only has to be smaller than its normaliser.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/climb-by-normalisers
+    marks:
+      purpose: climb-by-normalisers
+      capability: apply
+      about:
+      - grp.nilpotent.normaliser-condition
+      needs: []
+      world: dihedral group with 16 elements
+      load: 3
+      belief: The normaliser of a subgroup is the subgroup or the whole group.
+    form: numbers
+    question: Let $G$ be the group of the $16$ symmetries of a regular polygon with $8$ corners and $H = \{e, s\}$ with a reflection $s$. Take the normaliser
+      of $H$, then the normaliser of this subgroup, and so on. How many elements do these subgroups have?
+    rows:
+    - $N(H)$
+    - the normaliser of $N(H)$
+    - the next one
+    answer:
+    - 4
+    - 8
+    - 16
+    explanation: A turn $r^k$ respects $H$ exactly if $r^ksr^{-k} = r^{2k}s$ is $s$, so for $k = 0$ and $k = 4$. So $N(H) = \{e, r^4, s, r^4s\}$. Now $r^{2k}s$
+      has to be $s$ or $r^4s$, so $r^2$ comes in, and at the last step $r$. Each time the number of elements doubles. It cannot stop below $G$, since $16$
+      is a power of a prime.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/which-line
+    marks:
+      purpose: one-direction-only
+      capability: explain
+      about:
+      - grp.nilpotent.finite-characterisation
+      needs: []
+      world: finite groups
+      load: 3
+      belief: Normal Sylow subgroups are always commutative.
+    form: fault
+    question: 'Somebody proves: a finite group in which all Sylow subgroups are normal is commutative. Which is the first line that does not follow?'
+    lines:
+    - Sylow subgroups for different primes have only $e$ in common.
+    - If two normal subgroups have only $e$ in common, their elements commute with each other.
+    - So $G$ is the direct product of its Sylow subgroups.
+    - Each Sylow subgroup is commutative, because its number of elements is a power of a prime.
+    - So $G$ is commutative.
+    answer: 3
+    explanation: 'Groups with $p$ or $p^2$ elements are commutative, but with $p^3$ elements this is no longer so. The group of the square has $8$ elements.
+      What is true: each Sylow subgroup is nilpotent, and so is $G$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.finite.orders-that-multiply/sizes-of-normal
+    marks:
+      purpose: normal-subgroups-of-each-size
+      capability: apply
+      about:
+      - grp.nilpotent.converse-of-lagrange
+      needs: []
+      world: small groups
+      load: 2
+      belief: A subgroup exists for each divisor.
+    form: choice
+    many: true
+    question: Which groups have a *normal* subgroup with $4$ elements?
+    options:
+    - $C_3 \times D_4$, where $D_4$ has $8$ elements
+    - $A_4$
+    - the group of the $12$ symmetries of a regular hexagon
+    - the group of the $16$ symmetries of a regular polygon with $8$ corners
+    notes:
+    - ''
+    - ''
+    - Its subgroups with four elements contain two reflections, and a turn moves them.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first and the last are nilpotent, so they have a normal subgroup for each divisor. $A_4$ is not nilpotent, but it happens to have this
+      one. It has none with $2$, $3$ or $6$ elements. One divisor alone does not decide.
+    lean:
+      status: open

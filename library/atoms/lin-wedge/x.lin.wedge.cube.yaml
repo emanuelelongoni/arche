@@ -2,17 +2,19 @@ id: x.lin.wedge.cube
 kind: problem
 cluster: lin-wedge
 status: draft
-title: Three edges and a diagonal of a cube
-gist: Three edges of a cube that pairwise miss each other are met by many lines.
+title: Three edges of a cube and a line through a corner
+gist: The surface of all lines that meet three edges tells how a fourth line is met.
 body: 'In the cube with the corners $(x,y,z)$, $x,y,z\in\{0,1\}$, let $L_1$ be the line $y=0,z=1$, let $L_2$ be
-  the line $z=0,x=1$, and let $L_3$ be the line $x=0,y=1$. Each contains an edge.
+  the line $z=0,x=1$, and let $L_3$ be the line $x=0,y=1$. Each contains an edge. We work over the real numbers
+  and admit points at infinity.
 
 
-  (a) Show that for $a\ne0,1$ exactly one line meets $L_1$ in the point $(a,0,1)$ and also meets $L_2$ and $L_3$.
-  Where does it meet them?
+  (a) Show that every point $(x,y,z)$ on a line that meets $L_1$, $L_2$ and $L_3$ satisfies $xy+yz+zx-x-y-z+1=0$.
 
 
-  (b) Which of these lines meet the diagonal $x=y=z$? Answer for the real and for the complex numbers.'
+  (b) Let $c\ne0$, and let $L_4$ be the line of the points $(t,t,ct)$. How many lines meet all four lines? You may
+  use that through each point of the surface in (a) that lies on none of $L_1,L_2,L_3$ there is exactly one line
+  that meets all three. For $c=-1$ find the points in which $L_4$ is met.'
 source:
   path: docs/proposals/levels/designs/grassmann.yaml
   original: true

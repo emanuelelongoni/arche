@@ -20,7 +20,7 @@ open Set
 /-- What a book with the left end `x` covers. -/
 def book (x : ℝ) : Set ℝ := Icc x (x + 1)
 
-/-- The centre of a book with the left end `x`. -/
+/-- The middle of a book with the left end `x`. The claim assumes that its centre of gravity lies there. -/
 noncomputable def centre (x : ℝ) : ℝ := x + 1 / 2
 
 /-- The left ends of the three books: first the one on the table, then the two that lie on it. -/

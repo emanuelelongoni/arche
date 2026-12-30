@@ -186,7 +186,7 @@
 - id: m11
   place: The margin note on books side by side
   claim: >
-    Three books of length 1 and equal weight: one covers [-1/2, 1/2] on a table whose edge is at 0, and two lie on it side
+    Three books of length 1 and equal weight, each with its centre of gravity in the middle: one covers [-1/2, 1/2] on a table whose edge is at 0, and two lie on it side
     by side, covering [-1, 0] and [0, 1]. The centre of each of the two lies at an end of the first book, the common centre
     of all three lies at the edge of the table, and one book begins exactly at the edge and reaches 1.
   lean:
@@ -194,8 +194,8 @@
     declaration: Arche.Developments.OverTheEdge.Claim11.certificate
     scope: 'All parts of the claim, for books given as intervals of length 1 and the table''s edge at 0: what the three
       cover, the centres of the two upper books at the ends of the first, the common centre at the edge, and one book from the
-      edge to 1, with no place to the left of the edge. Also that the two upper books share only one end. That such a pile stands is physics
-      and is left to the prose, as is that no pile of two books reaches 1.'
+      edge to 1, with no place to the left of the edge. Also that the two upper books share only one end. The centre of a book is the middle of its interval, and that its centre of gravity lies there is an assumption about the books.
+      That such a pile stands is physics and is left to the prose, as is that no pile of two books reaches 1.'
     status: certified
     axioms:
     - propext
@@ -206,7 +206,7 @@
   place: >-
     The best pile of four books (web/components/study/hands/ana-series/pile.tsx)
   claim: >-
-    Four books of length 1 and equal weight lie one on another, book 1 on top and book 4 on the table. Book i
+    Four books of length 1 and equal weight, each with its centre of gravity in the middle, lie one on another, book 1 on top and book 4 on the table. Book i
     sticks out by d_i >= 0 over what lies below it. Suppose that for k = 1, 2, 3, 4 the common centre of the upper
     k books does not lie beyond the edge of what lies below them, that is, d_1 + 2 d_2 + ... + k d_k <= k/2. Then
     d_1 + d_2 + d_3 + d_4 <= 25/24, with equality only for d_i = 1/(2i). In this pile no d_i can be made larger,
@@ -215,7 +215,7 @@
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaSeriesBlocksOverTheEdge1/Books.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaSeriesBlocksOverTheEdge1.Books.certificate
-    scope: "Given the four centre inequalities and nonnegative offsets, proves the exact maximum, feasibility and uniqueness of the specified pile and failure after any single increase. Index zero is book one."
+    scope: "Given the four centre inequalities and nonnegative offsets, proves the exact maximum, feasibility and uniqueness of the specified pile and failure after any single increase. Index zero is book one. That these inequalities say where the common centres of gravity lie, for books with the centre of gravity in the middle, is left to the prose."
 - id: m13
   place: >-
     Blocks of the powers (web/components/study/hands/ana-series/blocks.tsx)

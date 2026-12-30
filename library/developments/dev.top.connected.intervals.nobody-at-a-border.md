@@ -139,7 +139,7 @@ If the map goes to the real numbers, the image is a connected part of the line, 
 
 > Let $f$ be a continuous real function on a connected space. If $f$ takes the values $a < b$, then it takes every value between them.
 
-If the space is an interval, this is the old theorem that [a continuous function skips no value][^ivt]. The interval was needed only because it is in one piece.
+If the space is an interval, this is the *intermediate value theorem*, the old theorem that [a continuous function skips no value][^ivt]. The interval was needed only because it is in one piece.
 
 [^ivt]: [Why is no value skipped?](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran)
 
@@ -166,9 +166,11 @@ A painting can be carried back along a map, but not forward. If two points with 
 *One place below, two above.* Below the graph of $|x|$ lie the points, beside it their images.
 :::
 
-Look at your own set once more, now with this map.
+Look at your own set once more, now together with its image under $x \mapsto |x - 4|$. This map folds the line at $4$.
 
 ::live top-connected/own-set show=image
+
+On $[0, 1]$ one knows more. A continuous real function there also [has a greatest and a least value](/read/dev.ana.cont.extreme.fastest-kilometre). So its image is in one piece, and it has a greatest and a least number.
 
 ::drills maps
 

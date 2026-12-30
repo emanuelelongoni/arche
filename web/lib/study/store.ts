@@ -222,8 +222,8 @@ async function found(db: IDBDatabase, name: string, kept: boolean): Promise<IDBD
         }
       }
       await done;
-      count("recovery", "ok");
       if (localStorage.getItem(key) === text) localStorage.removeItem(key);
+      count("recovery", "ok");
     }
   } catch {
     count("recovery", "failed");

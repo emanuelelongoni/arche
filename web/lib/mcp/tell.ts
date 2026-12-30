@@ -27,22 +27,26 @@ const READINGS = ["reading", "reading to come"];
 const ALL = new Set([...READINGS, ...Object.keys(KIND).filter((k) => k !== "solution")]);
 
 export async function find(asked: string, kind: string | undefined, most: number): Promise<string> {
+  const { hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) });
+  // Resolving the hits can itself load the library. Keep this separate from search.
   const end = begin("lookup");
-  let hits;
   try {
-    ({ hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) }));
-    end?.(hits.length ? "ok" : "empty");
+    if (!hits.length) {
+      end?.("empty");
+      return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
+    }
+    const text = hits
+      .map(({ doc: { id } }) => {
+        const d = developments().get(id) ?? gathered().get(id);
+        return d ? `- Reading: ${plain(d.title)} (${id}) ${addressOf(id)}` : `${line(id)} ${addressOf(id)}`;
+      })
+      .join("\n");
+    end?.("ok");
+    return text;
   } catch (e) {
     end?.(failure(e));
     throw e;
   }
-  if (!hits.length) return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
-  return hits
-    .map(({ doc: { id } }) => {
-      const d = developments().get(id) ?? gathered().get(id);
-      return d ? `- Reading: ${plain(d.title)} (${id}) ${addressOf(id)}` : `${line(id)} ${addressOf(id)}`;
-    })
-    .join("\n");
 }
 
 const leanOf = (a: Atom) =>

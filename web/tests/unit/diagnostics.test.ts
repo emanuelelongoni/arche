@@ -1,6 +1,8 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { aggregate } from "../../lib/diagnostics/aggregate.ts";
+import { aggregate, operations, type Operation, type Route } from "../../lib/diagnostics/aggregate.ts";
+import { attach, begin, count, failure } from "../../lib/diagnostics/probe.ts";
+import { observeServer } from "../../lib/diagnostics/server.ts";
 
 test("local results contain only closed dimensions and counts, even at the untyped boundary", () => {
   const local = aggregate("test");
@@ -8,7 +10,7 @@ test("local results contain only closed dimensions and counts, even at the untyp
   const point = { route: "reading", operation: "save", outcome: "ok", ms: 73, size: 23, device: "small", network: "slow" } as const;
   local.add({ ...point, ...{ secret } });
   local.add(point);
-  for (const field of ["route", "operation", "outcome", "device", "network"]) {
+  for (const field of ["route", "operation", "outcome", "device", "network", "phase"]) {
     local.add({ ...point, [field]: secret });
     local.add({ ...point, [field]: { toString() { throw Error(secret); } } });
   }
@@ -36,8 +38,6 @@ test("a full aggregate stays bounded, counts overflow and keeps existing cells u
   assert.equal(local.snapshot().cells[0].n, 2);
 });
 
-import { attach, begin, count, failure } from "../../lib/diagnostics/probe.ts";
-
 test("disabled probes do no timing and diagnostic failures do not propagate", () => {
   assert.equal(begin("save"), undefined);
   const stop = attach(() => { throw Error("CANARY"); });
@@ -56,7 +56,7 @@ test("disabled probes do no timing and diagnostic failures do not propagate", ()
 
 test("each started task can close once and cannot spill into a later session", async () => {
   const calls: string[] = [];
-  const stop = attach((_, outcome) => { calls.push(outcome); });
+  const stop = attach(({ outcome }) => { calls.push(outcome); });
   const first = begin("save")!;
   const late = begin("progress")!;
   first("ok");
@@ -67,4 +67,35 @@ test("each started task can close once and cannot spill into a later session", a
   count("progress", "failed");
   close();
   assert.deepEqual(calls, ["start", "start", "ok"]);
+});
+
+test("untyped operations cannot extend process tracking or pollute a later valid sample", () => {
+  const local = observeServer();
+  try {
+    for (let i = 0; i < 10_000; i++) begin(("CANARY-" + i) as Operation)?.("ok");
+    assert.deepEqual(local.snapshot(), { cells: [], dropped: 0 });
+    begin("find")?.("ok");
+    begin("find")?.("failed");
+    assert.deepEqual(local.snapshot().cells.map((c) => c.phase), ["first", "first", "reused", "reused"]);
+    const first = new Set(operations);
+    const stop = attach(() => {}, { first });
+    try {
+      begin("CANARY-secret" as Operation)?.("failed");
+      assert.deepEqual([...first], [...operations]);
+      begin("read")?.("ok");
+      assert.equal(first.size, operations.length - 1);
+    } finally { stop(); }
+  } finally { local.stop(); }
+});
+
+test("a task still belongs to the view where it began after a soft navigation", () => {
+  let at: Route = "reading";
+  const routes: (Route | undefined)[] = [];
+  const stop = attach(({ route }) => { routes.push(route); }, { route: () => at });
+  try {
+    const end = begin("save")!;
+    at = "next";
+    end("ok");
+    assert.deepEqual(routes, ["reading", "reading"]);
+  } finally { stop(); }
 });

@@ -4,6 +4,7 @@
 // About it: docs/proposals/connector/README.md.
 import { McpServer, type ServerContext, type ServerExtension } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import type { Tool } from "../diagnostics/aggregate";
 import { begin, failure } from "../diagnostics/probe";
 import { KIND } from "../repo";
 import { connections, find, key, open } from "./tell";
@@ -23,13 +24,15 @@ const READ = { readOnlyHint: true, openWorldHint: false };
 
 // Time the complete callback, including construction of the answer. Names come from the
 // registration below. Neither protocol arguments nor the result go to the observer.
-type Tool = "find" | "read" | "connections" | "answer_key" | "my_study" | "keep_note";
 async function respond(tool: Tool, ctx: ServerContext, run: () => string | null | Promise<string>) {
   const end = begin(tool);
   try {
     const text = await run();
     const result = text === null ? fail(NOT_THERE) : say(text);
-    end?.(ctx.mcpReq.signal.aborted ? "cancelled" : text === null ? "failed" : "ok");
+    if (end) {
+      try { end(ctx.mcpReq?.signal?.aborted ? "cancelled" : text === null ? "failed" : "ok"); }
+      catch { end("unknown"); }
+    }
     return result;
   } catch (e) {
     end?.(failure(e));

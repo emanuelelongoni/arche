@@ -1,23 +1,7 @@
 import { onCLS, onINP, onLCP } from "next/dist/compiled/web-vitals";
-import { aggregate, type Outcome, type Point, type Route, type Snapshot } from "./aggregate";
-import { attach, count } from "./probe";
-
-declare global {
-  interface Window {
-    __archeDiagnostics?: { snapshot(): Snapshot; finish(): Snapshot };
-  }
-}
-
-function route(): Route {
-  const path = location.pathname;
-  return path === "/" ? "home" : path === "/way" ? "way" : path === "/next" ? "next" : /^\/read\/[^/]+$/.test(path) ? "reading" : "other";
-}
-
-function network(): Point["network"] {
-  if (!navigator.onLine) return "offline";
-  const type = (navigator as { connection?: { effectiveType?: string } }).connection?.effectiveType;
-  return type === "4g" ? "fast" : type === "3g" || type === "2g" || type === "slow-2g" ? "slow" : "unknown";
-}
+import type { Outcome, Route } from "./aggregate";
+import type { View } from "./client";
+import { count } from "./probe";
 
 const safe = (f: () => void) => () => { try { f(); } catch {} };
 
@@ -32,8 +16,10 @@ function vitals() {
     safe(() => {
       if (!PerformanceObserver.supportedEntryTypes.includes(type)) return;
       if (name === "INP" && !("interactionId" in PerformanceEventTiming.prototype)) return;
-      observe(({ value }) => { if (Number.isFinite(value) && value >= 0) last.set(name, value); }, { reportAllChanges: true });
       last.delete(name);
+      try {
+        observe(({ value }) => { if (Number.isFinite(value) && value >= 0) last.set(name, value); }, { reportAllChanges: true });
+      } catch { last.set(name, "unsupported"); }
     })();
   }
   return () => {
@@ -69,92 +55,63 @@ function targets(at: Route) {
 const visible = (el: Element | null | undefined) =>
   el && !el.closest("[hidden],[inert]") && el.getClientRects().length && (!el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
 
-export function watch(early: { javascript: number; rejection: number; hydrated: boolean }) {
-  const local = aggregate(process.env.NODE_ENV === "production" ? "built" : "dev");
-  const initial = route();
-  const device = innerWidth < 768 ? "small" : "large";
-  let at = initial;
-  let closed = false, failed = false, boundary = false;
-  const stop = attach((operation, outcome, ms, size) => {
-    if (outcome === "failed" && ["javascript", "rejection", "boundary"].includes(operation)) failed = true;
-    const documentWide = ["session", "LCP", "INP", "CLS"].includes(operation);
-    local.add({ route: documentWide ? initial : at, operation, outcome, ms, size, device, network: network() });
-  });
-  const events = new AbortController();
-  const listen = (name: string, f: () => void) => addEventListener(name, safe(f), { signal: events.signal });
-  count("session", "start");
-  for (let i = 0; i < early.javascript; i++) count("javascript", "failed");
-  for (let i = 0; i < early.rejection; i++) count("rejection", "failed");
-  listen("error", () => count("javascript", "failed"));
-  listen("unhandledrejection", () => count("rejection", "failed"));
-  listen("offline", () => count("connection", "offline"));
-  listen("online", () => count("connection", "recovered"));
+export function watch(view: View) {
   safe(() => {
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    if (!navigator.onLine) count("navigation", nav?.workerStart ? "fallback" : "offline");
+    // Offline plus a worker start is only a hint. Only the test harness sees the x-kept header.
+    if (!navigator.onLine) count("navigation", nav?.workerStart ? "likely-fallback" : "offline");
+    else if (nav?.workerStart) count("navigation", "unknown");
   })();
 
   // Next's built-in global error boundary replaces the document. Preserve its behaviour.
+  let errors: MutationObserver | undefined;
+  let boundary = false;
   const check = safe(() => {
     if (!boundary && document.documentElement.id === "__next_error__") {
       boundary = true;
       count("boundary", "failed");
     }
   });
-  const errors = new MutationObserver(check);
-  errors.observe(document.documentElement, { attributes: true, attributeFilter: ["id"] });
-  errors.observe(document, { childList: true });
-  check();
+  const disconnect = safe(() => errors?.disconnect());
+  try {
+    errors = new MutationObserver(check);
+    errors.observe(document.documentElement, { attributes: true, attributeFilter: ["id"] });
+    errors.observe(document, { childList: true });
+    check();
+  } catch {
+    disconnect();
+    count("boundary", "unsupported");
+  }
   const report = vitals();
-  let hydrated = early.hydrated, readable = false, controls = false;
-  let since = 0, timer = 0, ended = false;
-  const finishRoute = (why: Outcome) => {
-    clearTimeout(timer);
-    if (at === "other" || ended) return;
+  let readable = false, controls = false, ended = false, frame = 0, timer = 0;
+  const end = (why: Outcome) => {
+    if (ended || view.at === "other") return;
     ended = true;
+    if (frame) cancelAnimationFrame(frame);
+    clearTimeout(timer);
     if (!readable) count("readable", why);
     if (!controls) count("controls", why);
   };
   const sample = safe(() => {
-    if (closed || ended || at === "other") return;
-    const elapsed = performance.now() - since;
-    if (elapsed >= 60_000) return finishRoute("timeout");
-    const [text, control] = targets(at);
+    if (ended || view.at === "other") return;
+    const elapsed = performance.now() - view.since;
+    if (elapsed >= 60_000) return end("timeout");
+    const [text, control] = targets(view.at);
     if (!readable && visible(text)) {
       readable = true;
       count("readable", "ok", elapsed);
     }
-    if (!controls && hydrated && visible(control)) {
+    if (!controls && view.hydrated && visible(control)) {
       controls = true;
       count("controls", "ok", elapsed);
     }
     if (!readable || !controls) timer = window.setTimeout(sample, 100);
   });
-  requestAnimationFrame(sample);
-  const finish = () => {
-    if (!closed) {
-      closed = true;
-      finishRoute("unknown");
-      report();
-      count("session", failed ? "failed" : controls ? "ok" : "unknown");
-      errors.disconnect();
-      events.abort();
-      stop();
-    }
-    return local.snapshot();
+  const start = () => {
+    readable = controls = ended = false;
+    try { frame = requestAnimationFrame(() => { if (!ended) timer = window.setTimeout(sample, 0); }); }
+    catch { end("unsupported"); }
   };
-  window.__archeDiagnostics = { snapshot: local.snapshot, finish };
-  listen("pagehide", finish);
-
-  return () => {
-    if (closed) return;
-    if (hydrated) {
-      finishRoute("cancelled");
-      at = route();
-      since = performance.now();
-      readable = controls = ended = false;
-      requestAnimationFrame(sample);
-    }
-    hydrated = true;
-  };
+  start();
+  return { start, end, finish: () => { disconnect(); report(); } };
 }

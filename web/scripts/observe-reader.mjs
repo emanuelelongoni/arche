@@ -2,11 +2,12 @@
 import { chromium } from "@playwright/test";
 import { parseArgs } from "node:util";
 
-const { values: { port, runs, off, way } } = parseArgs({ options: {
+const { values: { port, runs, off, way, baseline } } = parseArgs({ options: {
   port: { type: "string", default: "3189" }, runs: { type: "string", default: "3" },
-  off: { type: "boolean" }, way: { type: "boolean" },
+  off: { type: "boolean", default: false }, way: { type: "boolean", default: false }, baseline: { type: "boolean", default: false },
 } });
 if (!/^\d{1,5}$/.test(port) || !/^[1-9]\d?$/.test(runs)) throw Error("Use a local port and 1–99 visits");
+if (baseline && !off) throw Error("Compare a pre-change build with --off --baseline");
 const base = "http://localhost:" + port;
 const routes = way ? { way: "/way" } : { home: "/", next: "/next", reading: "/read/dev.grp.cosets.lagrange.equal-cosets" };
 const browser = await chromium.launch();
@@ -15,10 +16,11 @@ try {
     for (let i = 0; i < Number(runs); i++) {
       const context = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
       let external = 0, telemetry = 0;
+      await context.routeWebSocket("**/*", (socket) => { external++; return socket.close(); });
       await context.route("**/*", (request) => {
         const url = new URL(request.request().url());
         if (url.origin !== base) external++;
-        else if (url.pathname.startsWith("/_vercel/")) telemetry++;
+        else if (url.pathname.startsWith("/_vercel/") || request.request().method() !== "GET") telemetry++;
         else return request.continue();
         return request.abort();
       });
@@ -35,6 +37,9 @@ try {
       if (!response.ok()) throw Error("Page unavailable: " + route);
       await page.waitForTimeout(way ? 20_000 : 4000);
       const after = await cpu();
+      // One real keyboard interaction after the CPU interval. Fast interactions may have no INP sample.
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(800);
       const lab = await page.evaluate(() => {
         const js = performance.getEntriesByType("resource").filter((r) => new URL(r.name).pathname.endsWith(".js"));
         return {
@@ -44,7 +49,10 @@ try {
           diagnostics: window.__archeDiagnostics?.finish(),
         };
       });
-      if (off === !!lab.diagnostics || external || (!off && telemetry)) throw Error("Unexpected diagnostic state or request");
+      if (off === !!lab.diagnostics || external || (!baseline && telemetry)) throw Error("Unexpected diagnostic state or request");
+      if (!off) for (const op of ["readable", "controls"]) {
+        if (!lab.diagnostics.cells.some((c) => c.route === route && c.operation === op && c.outcome === "ok")) throw Error("Missing " + op + " for " + route);
+      }
       console.log(JSON.stringify({ route, mode: off ? "off" : "local", external, telemetry,
         cpuMs: Math.round((after.TaskDuration - before.TaskDuration) * 1000),
         scriptMs: Math.round((after.ScriptDuration - before.ScriptDuration) * 1000), ...lab }));

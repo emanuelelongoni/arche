@@ -2,6 +2,7 @@
 import "./hooks.mjs";
 import { strict as assert } from "node:assert";
 import { InMemoryTransport, Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { Socket } from "node:net";
 import { parseArgs } from "node:util";
 
 const { values: { off, packed, built } } = parseArgs({ options: {
@@ -13,7 +14,7 @@ if (built) process.env.NODE_ENV = "production";
 if (packed) process.env.ARCHE_ROOT = new URL("../.pack", import.meta.url).pathname;
 else delete process.env.ARCHE_ROOT;
 let external = 0;
-globalThis.fetch = () => { external++; throw Error("No outbound requests"); };
+globalThis.fetch = Socket.prototype.connect = () => { external++; throw Error("No outbound requests"); };
 const local = off ? null : (await import("../lib/diagnostics/server.ts")).observeServer();
 const start = performance.now();
 const client = new Client({ name: "local", version: "0" });

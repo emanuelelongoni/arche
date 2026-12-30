@@ -49,19 +49,19 @@ function asksForReader(body: string): boolean {
   }
 }
 
-async function answer(request: Request): Promise<Response> {
+function answer(request: Request): Promise<Response> {
   const end = begin("request");
-  if (!end) return handle(request);
-  try {
-    // The response can still be streaming. The tool has its own completion measurement.
-    const response = await handle(request);
-    const status = response.status;
-    end(request.signal.aborted ? "cancelled" : status === 408 || status === 504 ? "timeout" : response.ok ? "ok" : status < 500 ? "refused" : "failed");
-    return response;
-  } catch (e) {
-    end(failure(e));
-    throw e;
-  }
+  const pending = handle(request);
+  // Return the original promise and leave the stream alone. The tool times its own completion.
+  if (end) void pending.then((response) => {
+    try {
+      const status = response.status;
+      if (request.signal.aborted) end("cancelled");
+      else if (status === 408 || status === 504) end("timeout");
+      else end(response.ok ? "ok" : status < 500 ? "refused" : "failed");
+    } catch { end("unknown"); }
+  }, (e) => end(failure(e)));
+  return pending;
 }
 
 async function handle(request: Request): Promise<Response> {

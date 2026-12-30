@@ -1,3 +1,4 @@
+import { gunzipSync, gzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { drawn, look, signIn, write } from "./account";
 import type { Operation, Outcome, Snapshot } from "../../lib/diagnostics/aggregate";
@@ -192,12 +193,28 @@ test.describe("a cached reading", () => {
     const response = await page.reload();
     expect(response?.fromServiceWorker()).toBe(true);
     expect(response?.headers()["x-kept"]).toBeTruthy();
-    await waitFor(page, "navigation", "fallback");
+    await waitFor(page, "navigation", "likely-fallback");
     await waitFor(page, "controls", "ok");
     await write(page, 400);
     await waitFor(page, "save", "ok");
     await context.setOffline(false);
     await waitFor(page, "connection", "recovered");
+
+    // With the browser still online, make the worker use its eight second fallback.
+    // The test can see the response header. Page code must leave the source unknown.
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    await context.route("**" + reading, async (route) => {
+      if (route.request().serviceWorker()) await pending;
+      await route.continue();
+    });
+    try {
+      const delayed = await page.reload({ timeout: 15_000 });
+      expect(delayed?.fromServiceWorker()).toBe(true);
+      expect(delayed?.headers()["x-kept"]).toBeTruthy();
+      await waitFor(page, "navigation", "unknown");
+      expect(seen(await snapshot(page), "navigation", "likely-fallback")).toBe(0);
+    } finally { release(); }
   });
 });
 
@@ -225,4 +242,141 @@ test("divergent edits are observed at the merge, without changing either device'
     await look(other);
     await expect(drawn(other)).toHaveCount(2);
   } finally { await second.close(); }
+});
+
+for (const active of [false, true]) {
+  test(`an incomplete reply still settles accepted edits with diagnostics ${active ? "on" : "off"}`, async ({ page }) => {
+    if (active) await enable(page);
+    await signIn(page, "canary-malformed-" + active);
+    await page.goto(reading);
+    await expect(drawn(page)).toHaveCount(0);
+    let stripped = false;
+    const subsequent: number[] = [];
+    await page.route("**/api/papers", async (route) => {
+      if (stripped) {
+        subsequent.push(JSON.parse(gunzipSync(route.request().postDataBuffer()!).toString()).send.length);
+        return route.continue();
+      }
+      const response = await route.fetch();
+      const reply = JSON.parse(gunzipSync(await response.body()).toString());
+      if (!reply.taken.length) return route.fulfill({ response });
+      delete reply.bad;
+      await route.fulfill({ response, body: gzipSync(JSON.stringify(reply)) });
+      stripped = true;
+    });
+    await write(page, 400);
+    await expect.poll(() => stripped, { timeout: 10_000 }).toBe(true);
+    // The existing sync code settles before it reads bad. The next poll sends no duplicate.
+    await page.evaluate(() => navigator.locks.request("arche-sync", () => {}));
+    await look(page);
+    await expect.poll(() => subsequent[0]).toBe(0);
+    if (active) await waitFor(page, "sync", "recovered");
+    await page.reload();
+    await expect(drawn(page)).toHaveCount(1);
+  });
+}
+
+test("initial placement failure is counted even when the optional observers load late", async ({ page }) => {
+  await enable(page);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  let delayed = false;
+  await page.route("**/_next/static/chunks/*.js", async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes(".way-root #main")) {
+      delayed = true;
+      await gate;
+    }
+    await route.fulfill({ response });
+  });
+  await page.route("**/next/data", (route) => route.fulfill({ status: 503 }));
+  try {
+    await page.goto("/next", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+    await expect.poll(() => delayed).toBe(true);
+  } finally { release(); }
+  await waitFor(page, "placement", "failed");
+  expect(seen(await snapshot(page), "placement", "start")).toBe(1);
+});
+
+test("a real interaction gives one INP sample, an idle exit stays unknown", async ({ page }) => {
+  await enable(page);
+  await page.goto("/");
+  await waitFor(page, "controls", "ok");
+  const idle = await page.evaluate(() => window.__archeDiagnostics!.finish());
+  expect(seen(idle, "INP", "unknown")).toBe(1);
+  await page.reload();
+  await waitFor(page, "controls", "ok");
+  await page.evaluate(() => {
+    // Deliberately slow, only in this test, so Event Timing delivers a qualifying entry.
+    addEventListener("click", () => {
+      const until = performance.now() + 120;
+      while (performance.now() < until) { /* simulate work */ }
+    }, { once: true });
+  });
+  await page.locator(".stage__say h1").click();
+  await page.waitForTimeout(800);
+  const data = await page.evaluate(() => window.__archeDiagnostics!.finish());
+  for (const op of ["LCP", "INP", "CLS"] as const) {
+    expect(seen(data, op, "ok"), op).toBe(1);
+    const metric = data.cells.find((c) => c.operation === op)!;
+    expect(op === "CLS" ? metric.size : metric.duration).not.toBe("unknown");
+  }
+  await page.evaluate(() => dispatchEvent(new ErrorEvent("error")));
+  expect(await page.evaluate(() => window.__archeDiagnostics!.finish())).toEqual(data);
+});
+
+test("a rejected observer loses one signal, leaving study and the kill switch usable", async ({ page }) => {
+  await enable(page);
+  await page.addInitScript(() => {
+    const observe = MutationObserver.prototype.observe;
+    MutationObserver.prototype.observe = function (target, options) {
+      if (target === document.documentElement && options?.attributeFilter?.includes("id")) throw Error("CANARY-boundary");
+      observe.call(this, target, options);
+    };
+  });
+  await page.goto("/next");
+  await waitFor(page, "boundary", "unsupported");
+  await waitFor(page, "controls", "ok");
+  await page.getByRole("button", { name: "Begin", exact: true }).click();
+  await expect(page.getByText(/^Question 1, of/)).toBeVisible();
+  expect(JSON.stringify(await snapshot(page))).not.toContain("CANARY");
+});
+
+test("ending before readiness is an unknown exit, never an error-free session", async ({ page }) => {
+  await enable(page);
+  await page.route("**/next/data", (route) => route.abort());
+  await page.goto("/next");
+  await waitFor(page, "placement", "failed");
+  const data = await page.evaluate(() => window.__archeDiagnostics!.finish());
+  expect(seen(data, "session", "unknown")).toBe(1);
+  expect(seen(data, "controls", "unknown")).toBe(1);
+  expect(seen(data, "session", "ok")).toBe(0);
+});
+
+test("recovery failures, successful recovery and disabling on reload", async ({ page }) => {
+  await page.goto(reading);
+  const key = "arche-study:left:CANARY-id";
+  await page.evaluate((k) => {
+    sessionStorage.setItem("arche:diagnostics", "local");
+    localStorage.setItem(k, "CANARY-invalid");
+  }, key);
+  await page.reload();
+  await waitFor(page, "recovery", "failed");
+  expect(JSON.stringify(await snapshot(page))).not.toContain("CANARY");
+  await page.evaluate((k) => {
+    const paper = { v: 1, id: "CANARY-id", title: "CANARY-content", strokes: [], things: [], made: 1, changed: 1 };
+    localStorage.setItem(k, JSON.stringify({ paper, on: [] }));
+  }, key);
+  await page.reload();
+  await waitFor(page, "recovery", "ok");
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  expect(JSON.stringify(await snapshot(page))).not.toContain("CANARY");
+  await page.evaluate(() => {
+    sessionStorage.removeItem("arche:diagnostics");
+    window.__archeDiagnostics!.finish();
+  });
+  await page.reload();
+  await expect(page.locator(".case button").first()).toBeVisible();
+  expect(await snapshot(page)).toBeUndefined();
 });

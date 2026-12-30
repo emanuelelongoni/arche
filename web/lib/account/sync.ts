@@ -76,10 +76,17 @@ async function round(): Promise<State> {
       ack?.(problem(e));
       throw e;
     }
-    ack?.(reply.taken.length ? "ok" : reply.bad.length ? "refused" : "unknown", reply.taken.length);
-    if (reply.bad.length) count("settle", "refused", undefined, reply.bad.length);
+    if (ack) {
+      try {
+        const accepted = reply.taken.length;
+        ack(accepted ? "ok" : reply.bad.length ? "refused" : "unknown", accepted);
+      } catch { ack("unknown"); }
+    }
     await settle(send, reply);
-    reply.bad.forEach((id) => refused.add(id));
+    reply.bad.forEach((id) => {
+      refused.add(id);
+      count("settle", "refused");
+    });
     if (!send.length && !reply.more) return refused.size ? "bad" : (await owes()) ? "ahead" : "same";
   }
 }

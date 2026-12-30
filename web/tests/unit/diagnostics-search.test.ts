@@ -37,7 +37,8 @@ test("failed find, fallback and reuse are separate and do not disclose the query
     const data = local.snapshot();
     assert.ok(!JSON.stringify(data).includes("CANARY"));
     const seen = (op: string, outcome: string) => data.cells.filter((x) => x.operation === op && x.outcome === outcome).reduce((n, c) => n + c.n, 0);
-    for (const op of ["index", "search", "lookup", "find"]) assert.equal(seen(op, "failed"), 1, op);
+    for (const op of ["index", "search", "find"]) assert.equal(seen(op, "failed"), 1, op);
+    assert.equal(seen("lookup", "start"), 3, "a broken index fails before resolving any hits");
     assert.equal(seen("index", "packed"), 1);
     assert.equal(seen("model", "fallback"), 1);
     assert.equal(seen("search", "fallback"), 2);

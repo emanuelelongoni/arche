@@ -3,14 +3,16 @@ const routes = ["home", "way", "next", "reading", "other", "mcp", "search"] as c
 const builds = ["dev", "built", "test"] as const;
 const devices = ["small", "large", "unknown"] as const;
 const networks = ["slow", "fast", "offline", "unknown"] as const;
-const operations = [
+const tools = ["find", "read", "connections", "answer_key", "my_study", "keep_note"] as const;
+export type Tool = typeof tools[number];
+export const operations = Object.freeze([
   "session", "readable", "controls", "LCP", "INP", "CLS", "javascript", "rejection", "boundary", "connection", "navigation",
   "save", "progress", "load", "placement", "pending", "age", "sync", "ack", "settle", "recovery",
-  "request", "find", "read", "connections", "answer_key", "my_study", "keep_note", "lookup", "index", "model", "search",
-] as const;
+  "request", ...tools, "lookup", "index", "model", "search",
+] as const);
 const outcomes = [
   "start", "ok", "failed", "cancelled", "timeout", "unknown", "unsupported", "offline", "fallback", "retry", "recovered",
-  "conflict", "refused", "empty", "packed", "rebuilt", "skipped",
+  "likely-fallback", "conflict", "refused", "empty", "packed", "rebuilt", "skipped",
 ] as const;
 const phases = ["first", "reused", "none"] as const;
 

@@ -71,7 +71,7 @@ export const pieces = {
     };
     const ask = () => pick.replaceChildren(...[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => { const b = buttons([[`${n}`, () => ((full = !on.includes(n) && on.length === 6), full || (on = on.includes(n) ? on.filter((v) => v !== n) : [...on, n].sort((a, c) => a - c)), (t = 0), ask(), draw(), pick.querySelector(`[data-n="${n}"]`).focus())]]).firstChild; b.dataset.n = n; b.setAttribute("aria-pressed", on.includes(n)); return b; }));
     pick.className = "buttons";
-    box.append(side(says, l, buttons([["One tick", () => (t++, draw())], ["Back to the beginning", () => ((t = 0), draw())]]), el('<p class="which">Wheels with so many teeth</p>'), pick, el('<p class="which">Hours of the clock</p>'), choice([[12, "12"], [30, "30"], [60, "60"]], m, (v) => ((m = +v), (t = 0), draw()))));
+    box.append(side(says, l, buttons([["One tick", () => ((full = false), t++, draw())], ["Back to the beginning", () => ((full = false), (t = 0), draw())]]), el('<p class="which">Wheels with so many teeth</p>'), pick, el('<p class="which">Hours of the clock</p>'), choice([[12, "12"], [30, "30"], [60, "60"]], m, (v) => ((m = +v), (full = false), (t = 0), draw()))));
     ask(), draw();
   },
 

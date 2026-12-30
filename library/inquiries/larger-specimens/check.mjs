@@ -68,5 +68,6 @@ assert.deepEqual([far(0), far(1)], [10, 13]);
   for (const [name, H] of Object.entries(keepers)) { const has = new Set(H.map(key)), stays = (g) => R.filter((x) => has.has(key(mul(inv(x), mul(g, x))))).length / H.length; table[name] = [1, 2, 3, 4, 7].map((n) => { const v = new Set(of(n).map(stays)); assert.equal(v.size, 1); return [...v][0]; }); }
   assert.deepEqual(table, { A: [7, 3, 1, 1, 0], B: [14, 2, 2, 0, 0], C: [42, 2, 0, 2, 0], D: [56, 0, 2, 0, 0] });
   assert.deepEqual(table.D.map((v, i) => v + 2 * table.A[i]), table.C.map((v, i) => v + 2 * table.B[i]));
+  { const [a, b, c] = [..."abc"].map((s) => id.map((i) => X.step(0, s, i))); assert.equal(order(mul(c, mul(b, a))), 7); }
   assert.equal(keepers.A.length, 24); assert(X.committees.every((c) => keepers.A.some((g) => !c.every((i) => c.includes(g[i - 1] + 1))))); }
 console.log("larger-specimens: all numbers agree");

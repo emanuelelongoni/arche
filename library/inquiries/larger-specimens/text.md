@@ -195,10 +195,10 @@ Two finite pictures of a finite group show the same exactly if every *subgroup* 
 
 The example of the brick is a little cheap, because its pictures fall into pieces. *And if both pictures are in one piece?* Then each is given by a keeper. For a commutative group nothing can happen: all things of a piece have the same keeper, because $aHa^{-1} = H$. So an element leaves all alone or none, and the fingerprint tells the keeper.
 
-So we need a group that is not commutative, and one must look for quite a while. The smallest examples have seven things in each picture. (We take this on trust.) Here is one.
+So we need a group that is not commutative, and one must look for quite a while. Here is an example with seven things in each picture.
 
 :::answer 2
-For a single rearrangement and its powers the fingerprint decides. For larger groups it need not. It tells the number of pieces, but not what they are. If one counts for all subgroups, one knows everything.
+For a single rearrangement and its powers the fingerprint decides. For other groups it need not. It tells the number of pieces, but not what they are. If one counts for all subgroups, one knows everything.
 :::
 
 # Seven secrets
@@ -225,7 +225,7 @@ $$x_1 = \frac12\left(A - \frac{s_1 + \dots + s_7}3\right) .$$
 (b) The formula shows that there is at most one solution. The matrix of these seven equations with seven unknowns therefore has an inverse, and so there is always a solution.
 :::
 
-Now comes the group. A *renaming* is a rearrangement of the seven people under which every committee becomes a committee. [There are $168$ of them](A:grp.linear.fano-plane), and some renaming carries any two different people to any two different people. (Both facts we take on trust.) They move the seven people, and they also move the seven committees. So we have two pictures with seven things each.
+Now comes the group. A *renaming* is a rearrangement of the seven people under which every committee becomes a committee. [There are $168$ of them](A:grp.linear.fano-plane). A renaming is known if one knows where it sends $1$, $2$ and $4$. For then the third members of the committees $123$, $145$ and $246$ are known, and the last person too. There are $7 \cdot 6 \cdot 4 = 168$ choices, since $4$ must not go into the committee of the two others. So each choice occurs. In particular one can send $1$ and $2$ to any two different people, and so any two different people to any two different people. The renamings move the seven people, and they also move the seven committees. So we have two pictures with seven things each.
 
 :::try different
 Show that the two pictures do not show the same.
@@ -286,7 +286,7 @@ Take a triangle of paper with a right angle and two equal legs. Its three sides 
 
 *Put a stone on a triangle and press a letter.* The stone goes through this side into the next triangle. If there is none, because the side lies on the rim, it stays. Press several letters one after the other, for all seven stones at once. How many stones are at their beginning again, on the left and on the right?
 
-On the left the triangles are the seven people. On the right they are the seven committees, with these numbers:
+Give the triangles on the left the numbers of the people, and those on the right the numbers of the committees:
 $$\begin{array}{ccccccc} 1&2&3&4&5&6&7 \\ 246&145&347&123&257&167&356 \end{array}$$
 
 :::try letters
@@ -390,7 +390,7 @@ Carolyn Gordon, David Webb and Scott Wolpert found the first such pair in the pl
 @ What do the tones betray after all?
 
 :::try rectangle
-A drum has the shape of a rectangle with the sides $A \ge B$. Then the heights $\sin\frac{m\pi x}A \sin\frac{n\pi y}B$ are pure tones, and there are no others except sums of those with the same $\lambda$. (We take this on trust.) So the tones are
+A drum has the shape of a rectangle with the sides $A \ge B$. Then the heights $\sin\frac{m\pi x}A \sin\frac{n\pi y}B$ are pure tones, and there are no others except sums of multiples of those with the same $\lambda$. (This is a theorem on Fourier series.) So the tones are
 $$\lambda = \pi^2\left(\frac{m^2}{A^2} + \frac{n^2}{B^2}\right) \qquad (m, n = 1, 2, 3, \dots) .$$
 Show that one can hear $A$ and $B$, if one knows that the drum is a rectangle. Two tones are enough.
 +++ A hint
@@ -412,7 +412,7 @@ Which rules do the heights $u_i$ fulfil now, without any change of signs?
 +++ Another hint
 You may use that for the same fingerprint there is a matrix $T$ with an inverse and with $TP = QT$. It can be chosen with real numbers.
 +++ Ours
-If $s$ carries $i$ to $j$, then on the side $s$ one has $u_i = u_j$, and the slopes outwards are opposite, $\text{slope of } u_i = -\text{slope of } u_j$. For $i = j$ the second rule says that the slope is $0$, and that is just the free rim. So the rules hold for all sides, without signs. In matrices they are $u = Pu$ for the heights and the same with a minus for the slopes. With $TP = QT$ the functions $Tu$ fulfil the rules of the other surface, and $T^{-1}$ leads back.
+If $s$ carries $i$ to $j$, then on the side $s$ one has $u_i = u_j$, and the slopes outwards are opposite, $\text{slope of } u_i = -\text{slope of } u_j$. For $i = j$ the second rule says that the slope is $0$, and that is just the free rim. So the rules hold for all sides, without signs. In matrices they are $u = Pu$ for the heights and the same with a minus for the slopes. With $TP = QT$ the functions $Tu$ fulfil the rules of the other surface, and $T^{-1}$ leads back. (Again we pass over the corners.)
 :::
 
 For a rim that is held fast we needed a colouring in black and white, so that neighbours always differ. Is that only a trick, and could one do without it?
@@ -426,9 +426,9 @@ In $D$ the renamings $a$, $b$ and $c$ leave nothing alone. What does that mean f
 +++ Ours
 The fingerprints are the same: $56 + 14 = 70 = 42 + 28$, then $0 + 6 = 2 + 4$, then $2 + 2 = 0 + 4$, then $0 + 2 = 2 + 0$, and $0 = 0$.
 
-Each of $a$, $b$, $c$ is not $1$, but its square is. In $D$ such an element leaves nothing alone, so no side of a triangle lies on a rim. This surface has no rim at all. The height that is $1$ everywhere on it is a pure tone with $\lambda = 0$, since nothing holds it fast. In $C$ and in $B$ each of $a$, $b$, $c$ leaves two things alone, so each piece has a rim. There a height with $\lambda = 0$ must be $0$: a skin without any force lies flat between its fixed edges. So $0$ is a tone of the first surface and not of the second.
+Each of $a$, $b$, $c$ is not $1$, but its square is. In $D$ such an element leaves nothing alone, so no side of a triangle lies on a rim, and the piece $D$ has no rim at all. Take the height $1$ on $D$ and $0$ on the two copies of $A$. This is a pure tone of the first surface with $\lambda = 0$. In $C$ and in $B$ each of $a$, $b$, $c$ leaves two things alone, so each piece has a rim. There a height with $\lambda = 0$ must be $0$. To see this, multiply the equation by $u$ and add up over the surface. As $u = 0$ on the rim, the sum of the squares of the slopes is $\lambda$ times the sum of $u^2$. For $\lambda = 0$ all slopes are $0$, so $u$ is constant on each piece, and it is $0$ because of the rim. So $0$ is a tone of the first surface and not of the second.
 
-So $D$ cannot be coloured. The trick was not only a trick.
+And $D$ itself cannot be coloured. The word $abc$ brings no person back to the beginning, so by the table it has the order $7$. So the $21$ letters of $abcabc\dots$ bring each stone back. But in $D$ each letter leads to a neighbour. The colour would change $21$ times, and that is an odd number. The trick was not only a trick.
 :::
 
 For a rim held fast the argument needs a mixing *and* a colouring of both drums. If one of them is missing, it says nothing. What else is known?
@@ -477,7 +477,7 @@ Let $q$ be a whole number, $q \ge 2$. In a *plane of order $q$* there are $n = q
 +++ A hint
 Find the secrets of the points from the sums on the lines.
 +++ Ours
-Let each point have a number, and let $S$ be the sum of all. Add the sums of the $q + 1$ lines through the point $x$. The number of $x$ is counted $q + 1$ times and each other number once. So the result is $q$ times the number of $x$, plus $S$. And all sums together are $(q+1)S$. So one can find the number of $x$, since $q \neq 0$. So the table $T$ that makes the sums on the lines out of the numbers has an inverse. It is square, because there are as many lines as points. A renaming carries the points of a line to the points of a line, so $TP = QT$. The law on mixing says the rest.
+Let each point have a number, and let $S$ be the sum of all. Add the sums of the $q + 1$ lines through the point $x$. The number of $x$ is counted $q + 1$ times and each other number once. So the result is $q$ times the number of $x$, plus $S$. And all sums together are $(q+1)S$. So one can find the number of $x$, since $q \neq 0$. So the matrix $T$ that makes the sums on the lines out of the numbers has an inverse. It is square, because there are as many lines as points. A renaming carries the points of a line to the points of a line, so $TP = QT$. The law on mixing says the rest.
 :::
 
 :::try forget

@@ -14,6 +14,9 @@ const name = (n: number, r: number, s: number) => {
   return /[KQ]/.test(is) && n === 8 ? "A group with sixteen elements." : `This is ${is}.`;
 };
 
+const OUTSIDE = 28;
+const POWERS = 182;
+
 /** The group that a and b generate if b conjugates a to a power of a and b² is a power of a: the powers of a, the other coset, and where its squares lie. */
 export default function Outside() {
   const [{ n, r, s }, set] = useState({ n: 6, r: 5, s: 3 });
@@ -22,10 +25,8 @@ export default function Outside() {
   // (aⁱb)² = aⁱ · a^{ri} · b²
   const squares = upTo(n).map((i) => modulo(i + r * i + s, n));
   const c = good ? counted(turned(n, 2, r, s)) : null;
-  const at = (i: number, x: number) => {
-    const t = (2 * Math.PI * i) / n - Math.PI / 2;
-    return [round(x + 72 * Math.cos(t)), round(105 + 72 * Math.sin(t))];
-  };
+  // Two rows, so that a straight line from the upper to the lower one meets no element but its own two.
+  const at = (i: number, y: number) => [round(200 + 48 * (i - (n - 1) / 2)), y];
   const power = (i: number, b = false) => (
     <>
       {i ? "a" : b ? "" : "e"}
@@ -45,16 +46,16 @@ export default function Outside() {
         a has order <Scrub value={n} min={3} max={8} px={26} label="The order of a" on={(v) => set({ n: v, r: v - 1, s: v % 2 ? 0 : v / 2 })} />, b lies outside its powers, and a and b generate the group. Let bab<Up>−1</Up> = <Scrub value={units.indexOf(r)} min={0} max={units.length - 1} px={30} label="What b makes of a" show={(i) => <A k={units[i]} />} on={(i) => set({ n, r: units[i], s })} /> and b<Up>2</Up> = <Scrub value={s} min={0} max={n - 1} px={26} label="The square of b" show={(i) => <A k={i} />} on={(v) => set({ n, r, s: v })} />.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 400 210" className="art art--square rings" role="img" aria-label={good ? "Lines from each element outside to its square" : "The names of the elements, without lines, since there is no such group"}>
+        <svg viewBox="0 0 400 210" className="art art--square rings" role="img" aria-label={good ? "Above the elements outside, below the powers of a, and a line from each element outside to its square" : "Above the elements outside, below the powers of a, without lines, since there is no such group"}>
           {good && squares.map((q, i) => {
-            const [[x, y], [u, v]] = [at(i, 305), at(q, 95)];
-            return <path key={i} className="squareway" d={`M${x} ${y}Q${round((x + u) / 2)} ${round((y + v) / 2 - 14)} ${u} ${v}`} />;
+            const [[x, y], [u, v]] = [at(i, OUTSIDE), at(q, POWERS)];
+            return <path key={i} className="squareway" d={`M${x} ${y}L${u} ${v}`} />;
           })}
-          {[95, 305].map((x) => upTo(n).map((i) => (
-            <g key={`${x} ${i}`} transform={`translate(${at(i, x).join(" ")})`}>
-              <circle r={17} className={`spot ${good && x === 95 && hit.includes(i) ? "is-minus" : ""}`} />
+          {[OUTSIDE, POWERS].map((row) => upTo(n).map((i) => (
+            <g key={`${row} ${i}`} transform={`translate(${at(i, row).join(" ")})`}>
+              <circle r={17} className={`spot ${good && row === POWERS && hit.includes(i) ? "is-minus" : ""}`} />
               <text y={5} className="small">
-                {power(i, x > 200)}
+                {power(i, row === OUTSIDE)}
               </text>
             </g>
           )))}

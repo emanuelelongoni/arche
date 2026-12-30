@@ -126,14 +126,14 @@ export const pieces = {
     const left = picture(row.children[0], "-300 -300 600 600", "The point z and its path"), right = picture(row.children[1], "-300 -300 600 600", "The square of z and its path");
     row.children[0].append(el("<p>The point $z$</p>".replace(/\$(.)\$/, (_, x) => inline(`$${x}$`))));
     row.children[1].append(el(`<p>Its square ${inline("$w = z^2$")}</p>`));
-    const at = plane(88), near = plane(46, -40), wide = plane(30, -40);
+    const at = plane(88), near = plane(46, -40), wide = plane(30, -40), far = plane(17, -40);
     let k = 1, B = [0.4, 1.1], u = 0;
     const A = [1.9, 0], gl = S("g", {}, left), gr = S("g", {}, right);
     const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), show()) });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
-      const to = k > 0 ? near : wide;
+      const to = k > 0 ? near : k ? far : wide;
       const [from, end] = k > 0 ? [0, TAU] : k < 0 ? [-1.6, 1.6] : [-3.5, 3.5], turn = k > 0 ? Math.PI : end;
       const pts = X.range(241).map((i) => X.place(k, A, B, from + ((end - from) * i) / 240));
       draw(gl, pts.map(at), "trace");

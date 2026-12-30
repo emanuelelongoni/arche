@@ -88,7 +88,7 @@ export default function Shadow() {
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
-        <p className="big">{found.length ? `a = ${dec(a)} is good: x = ${found.map(show).join(" or ")}.` : `a = ${dec(a)} is not good.`}</p>
+        <p className="big">{found.length ? `a = ${dec(a)} is good: x ${found.every((x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9) ? "=" : "≈"} ${found.map(show).join(" or ")}.` : `a = ${dec(a)} is not good.`}</p>
         <p>{open ? "The shadow is not closed. While a tends to 0, the solutions run away." : bounded ? "The shadow is closed. The solutions cannot leave the strip." : "Here the shadow is closed, although nothing keeps the solutions in a strip."}</p>
       </div>
     </>

@@ -4,7 +4,7 @@ piles:
   title: Heights and slopes
   show: 2
   place: after "It is the wrong promise"
-  note: '*How high is the wave, and how steep is it?* These are two numbers, and each can be small without the other. On an interval the change of a function between two points has at most the size of a bound for its slope times the distance.'
+  note: '*How high is the wave, and how steep is it?* These are two numbers, and each can be small without the other. If a function is continuous from one point to another, both included, and the size of its slope between them is at most $M$, it changes by at most $M$ times the distance.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/which-waves
     marks: {purpose: separate-height-and-slope, capability: recognise, about: [ana.exchange.eg-corner, ana.second-proofs.false-termwise],
@@ -39,7 +39,7 @@ piles:
     marks: {purpose: bound-the-heights-by-the-slopes, capability: apply, about: [ana.exchange.derivative], needs: [], world: numbers,
       load: 2, belief: About the values one learns nothing from the slopes.}
     form: numbers
-    question: Two functions on the numbers from $0$ to $10$ have at every point slopes that differ by at most $2$. At $4$
+    question: Two functions on the numbers from $0$ to $10$ have at every point slopes that differ by at most $2$ (at the ends from one side). At $4$
       their values differ by at most $3$. How large can the difference of the values be at most at $0$? And, asked for itself,
       at $10$?
     rows:
@@ -70,7 +70,7 @@ piles:
       load: 3, belief: 'If the slopes converge, the functions converge.'}
     form: choice
     many: true
-    question: The functions $f_1, f_2, \dots$ have a slope at every point of $0 \le x \le 1$, and the slopes $f_n'$ converge
+    question: The functions $f_1, f_2, \dots$ have a slope at every point of $0 \le x \le 1$ (at the ends from one side), and the slopes $f_n'$ converge
       uniformly to $g$. What follows from this alone?
     options:
     - $f_n(x)$ converges for every $x$.
@@ -102,7 +102,7 @@ piles:
     marks: {purpose: enough-is-not-needed, capability: explain, about: [ana.exchange.derivative], needs: [], world: numbers,
       load: 2, belief: 'If a condition of a theorem fails, its conclusion fails.'}
     form: yesno
-    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$ at every point. Their slopes converge to $g$ at every point, too, but the slopes do *not* converge uniformly. Can $f' = g$ be true all the same?
+    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$ at every point. Their slopes (at $0$ from the right) converge to $g$ at every point, too, but the slopes do *not* converge uniformly. Can $f' = g$ be true all the same?
     answer: true
     explanation: Take $f_n(x) = \frac{x^{n + 1}}{n + 1}$. They go to $0$, and the slopes $x^n$ go to $0$ at every point,
       but not uniformly, for near $1$ they are still close to $1$. And the slope of the limit $0$ is $0$. That the slopes
@@ -170,7 +170,7 @@ piles:
   title: A parameter in the integral
   show: 2
   place: after "The last problem shows it"
-  note: '*Where does the parameter stand?* If it stands in the function, keep $x$ fixed, take the slope in $t$ and add up.
+  note: '*Where does the parameter stand?* If it stands only in the function, and the function and its slope in $t$ are continuous in $t$ and $x$ together, keep $x$ fixed, take the slope in $t$ and integrate it.
     If it stands at the upper end, ask how much area is added there. If it stands in both, look at each place by itself first, as in the second question.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/slope-in-t

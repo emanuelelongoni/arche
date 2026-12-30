@@ -39,8 +39,10 @@ class Fig:
     def line(self, x, y, u, v, k="l"):
         self.path(f"M{n1(x)} {n1(y)}L{n1(u)} {n1(v)}", k)
 
-    def box(self, x, y, w, h, k="wash", r=16):
-        self.raw(f'<rect class="{k}" x="{n1(x)}" y="{n1(y)}" width="{n1(w)}" height="{n1(h)}" rx="{r}"/>')
+    def box(self, x, y, w, h, k="wash", r=16, digits=1):
+        """More digits where an edge must meet another one exactly."""
+        n = n1 if digits == 1 else lambda v: f"{round(v, digits):g}"
+        self.raw(f'<rect class="{k}" x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{r}"/>')
 
     def text(self, x, y, s, at="middle", size=None):
         """Between underscores: italic mathematics."""

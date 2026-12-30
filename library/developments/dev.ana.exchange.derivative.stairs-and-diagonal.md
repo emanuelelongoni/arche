@@ -27,7 +27,7 @@ We know what it means that functions $f_n$ converge [*uniformly*][^uniform] to $
 
 [^uniform]: For every $\varepsilon > 0$ one $N$ serves for all points: $|f_n(x) - f(x)| < \varepsilon$ for all $n \ge N$ and all $x$. We also say: the $f_n$ settle *at one pace*. [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
 
-What passes to the limit then? Areas do. If two functions have an area from $a$ to $b$ and differ nowhere by more than $r$, these areas differ by at most $r\,(b - a)$. So for continuous $f_n$ that converge uniformly to $f$ from $a$ to $b$, both ends included, the limit $f$ is continuous too, and
+What passes to the limit then? Areas do. Let $a \le b$. If two functions have an area from $a$ to $b$ and differ nowhere by more than $r$, these areas differ by at most $r\,(b - a)$. So for continuous $f_n$ that converge uniformly to $f$ from $a$ to $b$, both ends included, the limit $f$ is continuous too, and
 
 $$\int_a^b f_n(x)\,dx \to \int_a^b f(x)\,dx .$$
 
@@ -80,7 +80,7 @@ Let $f_1, f_2, \dots$ be functions on a bounded interval that have a slope at ev
 Then the $f_n$ converge uniformly to a function $f$, and $f' = g$.
 :::
 
-Nothing is said about the $f_n'$ being continuous. The interval must have more than one point, of course. At an end that belongs to it the slope is taken from one side. And $|\ |$ is the norm if the values are vectors. (If the values are numbers and the slopes are continuous, there is [a short way with areas][^short].)
+Nothing is said about the $f_n'$ being continuous. The interval must have more than one point, of course. At an end that belongs to it the slope is taken from one side. And $|\ |$ is the norm if the values are vectors. (If the values are real numbers and the slopes are continuous, there is [a short way with areas][^short].)
 
 [^short]: Then $f_n(x) = f_n(x_0) + \int_{x_0}^x f_n'$. Let $A$ be the limit of the $f_n(x_0)$, and put $f(x) = A + \int_{x_0}^x g$. If $|f_n' - g| \le r$ everywhere, and the interval has the length $\ell$, then $f_n(x)$ and $f(x)$ differ by at most $|f_n(x_0) - A| + r\,\ell$. So $f_n \to f$ uniformly. As a uniform limit of continuous functions $g$ is continuous, so the slope of this area is the height $g(x)$.
 
@@ -128,7 +128,7 @@ All numbers from $\sqrt2$ to $2$, and no others. A way over a corner is never sh
 
 A series is a limit of finite sums, and a finite sum may be differentiated term by term. So it is enough to have a promise that the slopes of the finite sums converge uniformly, and that the finite sums themselves converge at one point. For the slopes [one series of numbers][^major] gives it.
 
-[^major]: If $|u_k(x)| \le M_k$ for all $x$, and $\sum M_k$ has a value, then $\sum u_k$ converges uniformly. (Here too the $u_k(x)$ are numbers, or vectors in a complete normed space.) [May one add infinitely many numbers in any order?](/read/dev.ana.exchange.double-sum.coins-and-debts)
+[^major]: If $|u_k(x)| \le M_k$ for all $x$, and $\sum M_k$ has a value, then $\sum u_k$ converges uniformly. Here too the $u_k(x)$ are numbers, or [vectors in a complete normed space](/atom/ana.exchange.majorant). [May one add infinitely many numbers in any order?](/read/dev.ana.exchange.double-sum.coins-and-debts)
 
 :::atom ana.exchange.termwise-derivative | The slope of a series
 Let $f_1, f_2, \dots$ be functions on a bounded interval that have a slope at every point, with numbers or vectors in a complete normed space as values. Suppose that there are numbers $M_k$ with $|f_k'(x)| \le M_k$ for all $x$, and that $\sum M_k$ has a value. Suppose also that $\sum f_k(x_0)$ converges for one $x_0$. Then $\sum f_k$ converges uniformly, and
@@ -160,7 +160,7 @@ An integral is a limit of sums, too. So let us ask the same question for an inte
 
 $$F(t) = \int_a^b f(t, x)\,dx .$$
 
-If $t$ changes, every height $f(t, x)$ changes, with the slope $\partial_tf(t, x)$. (This is the slope in $t$, while $x$ is kept.) Does the area change with the sum of all these slopes?
+If $t$ changes, the height $f(t, x)$ at each place $x$ may change, with the slope $\partial_tf(t, x)$. (This is the slope in $t$, while $x$ is kept. It can be $0$.) Does the area change with the sum of all these slopes?
 
 :::atom ana.exchange.parameter | The slope of an integral with a parameter
 Let $t$ run through an interval with more than one point, and $x$ from $a$ to $b$, both ends included, with $a < b$. Let the real function $f(t, x)$ be continuous, have for every $x$ a slope $\partial_tf(t, x)$ in $t$, and let $\partial_tf$ be continuous, too, as a function of both variables. Then
@@ -171,7 +171,7 @@ $$F'(t) = \int_a^b\partial_tf(t, x)\,dx .$$
 :::pause
 Again it is enough that the quotients come close at one pace, now for all $x$ at once. Turn the quotient $\frac{f(t + h, x) - f(t, x)}h$ into a slope. Where does the continuity of $\partial_tf$ enter?
 +++
-By the mean value theorem the quotient is $\partial_tf(s, x)$ for some $s$ between $t$ and $t + h$. This $s$ may depend on $x$ and $h$, but it is never farther from $t$ than $|h|$. Now we need that $\partial_tf(s, x)$ and $\partial_tf(t, x)$ are close, with *one* bound for all $x$. Choose one closed bounded piece of the interval that contains $t$ and all its near neighbours in the interval. For all small $h$ the numbers $t + h$ and $s$ lie in it. With $x$ from $a$ to $b$ it makes a closed bounded rectangle, and there a continuous function [does it][^rect]. So for every $\varepsilon > 0$ there is one $\delta > 0$ such that for $0 < |h| < \delta$ all the quotients, for all $x$, are within $\varepsilon$ of $\partial_tf(t, x)$. The quotient of $F$ is the area under the quotients. So it is within $\varepsilon\,(b - a)$ of $\int_a^b\partial_tf(t, x)\,dx$.
+By the mean value theorem the quotient is $\partial_tf(s, x)$ for some $s$ between $t$ and $t + h$. This $s$ may depend on $x$ and $h$, but it is never farther from $t$ than $|h|$. Now we need that $\partial_tf(s, x)$ and $\partial_tf(t, x)$ are close, with *one* bound for all $x$. Choose one closed bounded piece of the interval that contains $t$ and all its near neighbours in the interval. For all small $h$ the numbers $t + h$ and $s$ lie in it. With $x$ from $a$ to $b$ it makes a closed bounded rectangle, and there a continuous function [does it][^rect]. So for every $\varepsilon > 0$ there is one $\delta > 0$ such that for $0 < |h| < \delta$, with $t + h$ in the interval, all the quotients, for all $x$, are within $\varepsilon$ of $\partial_tf(t, x)$. The quotient of $F$ is the area under the quotients. So it is within $\varepsilon\,(b - a)$ of $\int_a^b\partial_tf(t, x)\,dx$.
 :::
 
 [^rect]: For every $\varepsilon > 0$ there is one $\delta > 0$ for all points: values at points closer than $\delta$ differ by less than $\varepsilon$. [Compact metric spaces](/atom/ana.contract.compact)
@@ -187,11 +187,11 @@ The theorem on integrals is also a tool. An integral that one cannot find may ha
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If continuous functions converge uniformly, areas on a bounded interval pass to the limit. Slopes need not, not even if the limit has a slope everywhere.
-- It is enough that the *slopes* converge uniformly on a bounded interval and the functions at one point. Then the functions converge uniformly, and the limit has the limit of the slopes as its slope.
+- If continuous functions converge uniformly from $a$ to $b$, both ends included, their areas pass to the limit. Slopes need not, not even if the limit has a slope everywhere.
+- For numbers, or vectors in a complete normed space, as values it is enough that the *slopes* converge uniformly on a bounded interval and the functions at one point. Then the functions converge uniformly, and the limit has the limit of the slopes as its slope.
 - The reason: a bound for the size of the slopes is a bound for the size of all difference quotients, however small the step is.
-- Let a series converge at one point of a bounded interval, and let numbers with a finite sum bound the sizes of the slopes of its terms on the whole interval, one number for each term. Then it may be differentiated term by term on this interval.
-- $\int_a^b f(t, x)\,dx$ may be differentiated in $t$ under the integral if $f$ and its slope in $t$ are continuous in both variables.
+- Let a series of such functions converge at one point of a bounded interval, and let numbers with a finite sum bound the sizes of the slopes of its terms on the whole interval, one number for each term. Then it may be differentiated term by term on this interval.
+- $\int_a^b f(t, x)\,dx$, with fixed ends $a < b$, may be differentiated in $t$ under the integral if the real function $f$ and its slope in $t$ are continuous in both variables.
 :::
 
 ## Problems

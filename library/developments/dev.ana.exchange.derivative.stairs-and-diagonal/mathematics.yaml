@@ -36,8 +36,8 @@
 - id: m3
   place: '''Areas are easy'', the small wave'
   claim: >
-    g_n(x) = x/(1 + n^2 x^2): |g_n| <= 1/(2n) on the line, g_n'(0) = 1 for all n, and g_n'(x) goes to 0 for every x != 0.
-    So the statement in the block is false (terms f_n = g_n - g_(n-1), g_0 = 0).
+    Let g_0 = 0 and g_n(x) = x/(1 + n^2 x^2) for n >= 1. For n >= 1: |g_n| <= 1/(2n) on the line, g_n'(0) = 1, and g_n'(x) goes to 0 for every x != 0 if n grows.
+    So the statement in the block is false (terms f_n = g_n - g_(n-1) for n >= 1).
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim3.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim3.certificate
@@ -53,7 +53,7 @@
 - id: m4
   place: Exercise 'All steps at once'
   claim: >
-    For f_n with a slope at every point of a bounded interval, values in a complete normed space, f_n' uniformly convergent
+    For f_n with a slope at every point of a bounded interval with more than one point (slopes are taken within the interval, so from one side at an end that belongs to it), values in a complete normed space, f_n' uniformly convergent
     to g, f_n(x_0) convergent: |q_m - q_n| <= sup |f_m' - f_n'| for all x != c, for all m, n where this sup is finite, and so for all large m, n; f_n converges uniformly to some f, and f
     has at every point c of the interval the slope g(c). Follow the page: difference quotients, then the exchange of two
     limits.
@@ -91,9 +91,9 @@
 - id: m6
   place: '''Under the integral'''
   claim: >-
-    Let the real function f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J x [a, b]. For t in J and eps > 0
-    there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J, the difference quotient in t differs from the slope by at most eps;
-    so F'(t) is the integral of the slope. The quotient itself is the value of the slope at some s strictly between t and t + h (s depends on x), so s is
+    Let the real function f(t, x) be continuous on J x [a, b], J an interval with more than one point and a < b, with a slope in t (taken within J) that is continuous on J x [a, b]. For t in J and eps > 0
+    there is delta > 0 such that for all x in [a, b] and all h != 0 with |h| < delta, t + h in J, the difference quotient in t differs from the slope by at most eps;
+    so F'(t) is the integral of the slope. The quotient itself is the value of the slope at some s strictly between t and t + h (s may depend on x and h), so s is
     closer to t than |h|.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim6.lean

@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: The slopes come close at one pace
-gist: On a closed rectangle the derivative is uniformly continuous, so one bound for the step makes the difference quotients close to it for all x.
+gist: On a closed bounded rectangle the continuous partial derivative is uniformly continuous, so one bound for the step makes the difference quotients close to it for all x.
 body: |-
   *The idea*
 
@@ -46,7 +46,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For every $\varepsilon>0$ there is $\delta>0$ such that $\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$.
+  output: For every $\varepsilon>0$ there is $\delta>0$ such that $\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$ for all $x\in[a,b]$ and all $h\ne0$ with $|h|<\delta$ and $t+h\in J$.
   title: One bound for the step for all points
 - id: s2
   output: The function $F$ has the stated derivative at $t$.

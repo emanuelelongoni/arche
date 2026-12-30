@@ -934,9 +934,9 @@ with Fig("pile", 150) as f:
     unit, edge, top, thick = 104, 132, 24, 17
     end = [sum(1 / (2 * j) for j in range(k, 5)) for k in range(1, 5)]
     for k, e in enumerate(end):
-        f.box(edge + unit * (e - 1), top + thick * k, unit, thick, "wash" if k == 0 else "l", r=2)
+        f.box(edge + unit * (e - 1), top + thick * k, unit, thick, "wash" if k == 0 else "l", r=2, digits=3)
         if k == 0:
-            f.box(edge + unit * (e - 1), top, unit, thick, "l", r=2)
+            f.box(edge + unit * (e - 1), top, unit, thick, "l", r=2, digits=3)
     y = top + 4 * thick
     f.path(f"M4 {y}H{edge}V{y + 46}", "l")
     f.line(edge, top - 14, edge, y, "h")
@@ -945,9 +945,9 @@ with Fig("pile", 150) as f:
 with Fig("blocks", 150) as f:
     wide, high, x0, y0 = 15, 118, 8, 138
     for k in range(4):
-        f.box(x0 + wide * 2 ** k, y0 - high / 2 ** (k + 1), wide * 2 ** k, high / 2 ** (k + 1), "wash", r=0)
+        f.box(x0 + wide * 2 ** k, y0 - high / 2 ** (k + 1), wide * 2 ** k, high / 2 ** (k + 1), "wash", r=0, digits=3)
     for n in range(1, 17):
-        f.box(x0 + wide * (n - 1), y0 - high / n, wide, high / n, "l", r=0)
+        f.box(x0 + wide * (n - 1), y0 - high / n, wide, high / n, "l", r=0, digits=3)
 
 
 # ---------------------------------------------------------------- May the terms of an infinite sum be moved?
@@ -1392,6 +1392,10 @@ with Fig("corner", 200) as f:
         curve(f, lambda x: x / math.sqrt(x * x + 1 / n ** 2), X, Z, -1.7, 1.7, "l")
     f.path(f"M{n1(X(-1.7))} {n1(Y(1.7))}L{n1(X(0))} {n1(Y(0))}L{n1(X(1.7))} {n1(Y(1.7))}", "x")
     f.line(X(-1.7), Z(-1), X(0), Z(-1), "x"); f.line(X(0), Z(1), X(1.7), Z(1), "x")
+    # At 0 the limit of the slopes is 0, and not -1 or 1.
+    for y in (-1, 1):
+        f.raw(f'<circle class="c" style="stroke:var(--miss)" cx="{n1(X(0))}" cy="{n1(Z(y))}" r="2.6"/>')
+    f.raw(f'<circle style="fill:var(--miss)" cx="{n1(X(0))}" cy="{n1(Z(0))}" r="2.6"/>')
     f.text(X(1.7) + 4, Z(1) + 4, "1", "start", 12); f.text(X(-1.7) - 4, Z(-1) + 4, "−1", "end", 12)
 
 

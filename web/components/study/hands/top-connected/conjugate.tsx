@@ -50,7 +50,7 @@ export default function Conjugate() {
   const u = unit(TILTS[tilt].up, -80);
   const w = about(u, g);
   const still = n % 360 === 0;
-  // The half turn about a line does not know a direction, and any other rotation does.
+  // Of the rotations that do something, only a half turn stays the same when its axis is reversed.
   const line = same(u, w);
   const back = line && u[0] * w[0] + u[1] * w[1] + u[2] * w[2] < 0;
   const equal = still || (line && (!back || n === 180));
@@ -74,9 +74,9 @@ export default function Conjugate() {
           <p className="big">{still ? "n does nothing, and so does gng⁻¹." : equal ? "Here gng⁻¹ = n." : "gng⁻¹ is another rotation."}</p>
           <p>
             {still
-              ? "This is the only rotation that no g can move."
+              ? "Among all rotations of space it is the only one that no rotation can move."
               : tilt === 2
-                ? "This g has the same axis as n. It has to be another g that moves n: choose a slanted axis."
+                ? "Every g that you can choose here turns about the axis of n, so n stays. A quarter turn about a level line would move it. To see an n that moves, choose the slanted axis and let g turn through 90°."
                 : equal
                   ? g % 360 === 0
                     ? "This g does nothing. Turn it a little, and the axis begins to move."

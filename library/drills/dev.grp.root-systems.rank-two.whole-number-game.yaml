@@ -1,0 +1,100 @@
+owner: dev.grp.root-systems.rank-two.whole-number-game
+piles:
+- name: play
+  title: The game
+  show: 2
+  place: after the guess is taken up again
+  note: '*If neither number is $0$, only the product counts.*'
+  items:
+  - id: dev.grp.root-systems.rank-two.whole-number-game/steps
+    marks:
+      purpose: steps-until-return
+      capability: apply
+      about:
+      - grp.root-systems.angles
+      needs: []
+      world: the game of two steps
+      load: 2
+      belief: The sum of the two numbers decides.
+    form: numbers
+    question: After how many steps does everything repeat, from both beginnings, for $(p,q) = (2,1)$, and for $(3,1)$?
+    rows:
+    - $(2,1)$
+    - $(3,1)$
+    answer:
+    - 8
+    - 12
+    explanation: The products are $2$ and $3$. The order of $p$ and $q$ does not matter for the number of steps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.root-systems.rank-two.whole-number-game/zero
+    marks:
+      purpose: one-number-zero
+      capability: explain
+      about:
+      - grp.root-systems.angles
+      needs: []
+      world: one number zero
+      load: 2
+      belief: If one number is zero, the mirrors are at right angles.
+    form: yesno
+    question: Can two reflections in the plane belong to a game with $p = 0$ and $q = 5$?
+    answer: false
+    explanation: If $p = 0$, then $(\alpha,\beta) = 0$, so $q = 0$ too. The game with $0$ and $5$ exists as a game with numbers, but it has no mirrors, and from $(0,1)$ it never comes back.
+    lean:
+      status: open
+      scope: To be written.
+- name: figures
+  title: Four figures
+  show: 2
+  place: after the proof that there are no others
+  note: '*Angles and lengths go together.*'
+  items:
+  - id: dev.grp.root-systems.rank-two.whole-number-game/lengths
+    marks:
+      purpose: long-and-short
+      capability: recognise
+      about:
+      - grp.root-systems.angles
+      needs: []
+      world: lengths of two roots
+      load: 2
+      belief: The lengths of roots are arbitrary.
+    form: choice
+    question: Two roots form an angle of $45^\circ$. What do you know about their lengths?
+    options:
+    - One is $\sqrt2$ times as long as the other.
+    - One is twice as long as the other.
+    - Nothing.
+    answer: 0
+    notes:
+    - The product of the two whole numbers is $2$, so their quotient is $2$ or $\frac12$, and this is the quotient of the squares.
+    - The square of the length is twice as large.
+    - Only at right angles the lengths are free.
+    explanation: $4\cos^245^\circ = 2 = 1\cdot2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.root-systems.rank-two.whole-number-game/missing
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.root-systems.rank-two
+      needs: []
+      world: five mirrors
+      load: 2
+      belief: Every finite group of mirrors has a root system.
+    form: fault
+    question: Somebody constructs a root system from the five mirrors of a regular pentagon. Which line is the first that is wrong?
+    options:
+    - Take the ten vectors of length one that are orthogonal to the five mirrors.
+    - The set is finite and spans the plane, and all its reflections keep it.
+    - Among the multiples of a vector only the vector itself and its opposite belong to it.
+    - So it is a root system.
+    answer: 3
+    explanation: The numbers $\frac{2(\alpha,\beta)}{(\beta,\beta)}$ must be whole. For the angle $72^\circ$ one gets $2\cos72^\circ$, which is not whole.
+    lean:
+      status: open
+      scope: To be written.

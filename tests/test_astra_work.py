@@ -77,6 +77,8 @@ def github(monkeypatch):
             for some in said.values():
                 for c in list(some):
                     if c["id"] == int(parts[2]):
+                        if body is None and method is None:
+                            return c.copy()
                         some.remove(c) if method == "DELETE" else c.update(body)
             return None
         some = said.setdefault(int(parts[1]), [])
@@ -1020,3 +1022,132 @@ def test_overnight_reservation_and_reply_recovery(desk, github):
     assert w.choose("review", [reply], lib, plan, records, lane)["after"] == 2
     assert w.choose("review", [dict(reply, lane=None)], lib, plan, records, lane) is None
     assert w.paired_sources({"inquiry_sources": {"inquiry:other": [1, 2]}}, lane) == {}
+
+
+@pytest.mark.parametrize("step", ["pending", "before discussion", "discussion", "ledger", "final", "answer"])
+def test_interrupted_handoff(desk, github, tmp_path, monkeypatch, step):
+    name = "ReadDevA1"
+    w.main(["next", "review"])
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} review of dev.a\nCheck @someone.\n")
+    action = ["post", name, "--report", str(report)]
+    if step == "answer":
+        w.main(action)
+        report.write_text("## Opus 5.6 answer\nFixed.")
+        action[0] = "answer"
+    real = astra.gh
+
+    def interrupt(path, body=None, method=None):
+        text = (body or {}).get("body", "")
+        if step == "before discussion" and "-discussion -->" in text:
+            raise RuntimeError("interrupted")
+        result = real(path, body, method)
+        if (method == "PATCH" and step == ("pending" if w.PENDING in text else "final")
+                or f"-{step} -->" in text or step == "answer" and "-answer-discussion -->" in text):
+            raise RuntimeError("interrupted")
+        return result
+
+    monkeypatch.setattr(astra, "gh", interrupt)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        w.main(action)
+    monkeypatch.setattr(astra, "gh", real)
+    report.unlink()
+    w.desk(name).unlink()
+    if step in ("pending", "before discussion", "discussion"):
+        assert not astra.records()[0]
+    if step != "final":
+        assert w.status(w.board())["pending"][0]["name"] == name
+        with pytest.raises(SystemExit, match="recover"):
+            w.main(["back", name])
+        for i in range(102):
+            astra.comment(astra.LEDGER, str(i))
+        w.main(["recover", name])
+    assert not w.status(w.board())["pending"]
+    with pytest.raises(SystemExit, match="expected one"):
+        w.main(["recover", name])
+    posts = "\n".join(c["body"] for c in github[astra.LEDGER])
+    assert posts.count("-report-discussion -->") == posts.count("-report-ledger -->") == 1
+    assert posts.count("-answer-discussion -->") == int(step == "answer")
+    assert w.board()[0]["turn"] == (w.ASTRA if step == "answer" else w.OPUS)
+
+
+def test_lost_certificate_pr_response(desk, github, tmp_path, monkeypatch):
+    w.main(["next", "certify"])
+    certificate(desk, "COne1", ["grp.a.p", "grp.b.p"])
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} certificates: COne1\n")
+    real = astra.gh
+    pulls = []
+
+    def interrupted(path, body=None, method=None):
+        if path == "pulls" and body:
+            pulls.append(dict(number=77, body=body["body"], base=dict(ref=body["base"]),
+                              head=dict(ref=body["head"], sha=run("git", "rev-parse", "HEAD").strip())))
+            raise RuntimeError("lost response")
+        if path.startswith("pulls?state=all"):
+            return pulls
+        return real(path, body, method)
+
+    monkeypatch.setattr(astra, "gh", interrupted)
+    with pytest.raises(RuntimeError, match="lost response"):
+        w.main(["finish", "COne1", "--report", str(report)])
+    w.main(["recover", "COne1"])
+    assert w.board()[0]["place"] == 77 and len(pulls) == 1
+
+
+def test_no_blind_patch_retry(monkeypatch):
+    calls = []
+
+    def fail(*args, **kwargs):
+        calls.append(args)
+        return subprocess.CompletedProcess(args, 1, "", "lost response (HTTP 502)")
+
+    monkeypatch.setattr(subprocess, "run", fail)
+    with pytest.raises(RuntimeError, match="502"):
+        astra.gh("issues/comments/1", {"body": "change"}, "PATCH")
+    assert len(calls) == 1
+
+
+def test_recovery_refuses_edited_report(desk, github, tmp_path, monkeypatch):
+    w.main(["next", "review"])
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} review of dev.a\nCheck sign.")
+    real = astra.gh
+
+    def stop(path, body=None, method=None):
+        if "-ledger -->" in (body or {}).get("body", ""):
+            raise RuntimeError("no ledger")
+        return real(path, body, method)
+
+    monkeypatch.setattr(astra, "gh", stop)
+    with pytest.raises(RuntimeError, match="no ledger"):
+        w.main(["post", "ReadDevA1", "--report", str(report)])
+    github[astra.LEDGER][-1]["body"] = github[astra.LEDGER][-1]["body"].replace("Check sign.", "Fine.")
+    with pytest.raises(SystemExit, match="conflicting discussion"):
+        w.main(["recover", "ReadDevA1"])
+    assert not astra.records()[0]
+    assert w.board()[0]["turn"] == w.PENDING
+
+
+def test_stale_answer_cannot_overwrite_another_turn(desk, github, tmp_path, monkeypatch):
+    w.main(["next", "review"])
+    path = tmp_path / "report.md"
+    path.write_text(f"## {astra.NAME} review of dev.a\nCheck sign.")
+    w.main(["post", "ReadDevA1", "--report", str(path)])
+    path.write_text("## Opus 5.6 answer\nFirst.")
+    action = ["answer", "ReadDevA1", "--report", str(path)]
+    real = w.report
+
+    def overlap(*args):
+        text = real(*args)
+        monkeypatch.setattr(w, "report", real)
+        w.main(action)
+        return text + " Second."
+
+    monkeypatch.setattr(w, "report", overlap)
+    with pytest.raises(SystemExit, match="claim changed"):
+        w.main(action)
+    assert w.board()[0]["turn"] == w.ASTRA
+    assert sum("-answer-discussion -->" in c["body"] for c in github[astra.LEDGER]) == 1

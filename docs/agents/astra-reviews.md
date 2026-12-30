@@ -237,3 +237,21 @@ including figures and interactive mathematics. Recheck replies in this pool. Pri
 with their original pool. Use `board --explain reading:dev.top.most.baire.keep-some-room --lane overnight-474`
 to distinguish an unavailable title from a finished review. The board counts available titles,
 not approvals. Do not start a second claim in the same checkout.
+
+## If a handoff stops halfway
+
+After a timeout on `post`, `finish` or `answer`, run
+`python3 tools/astra_work.py board --status` with fresh GitHub access.
+Keep the local report until you have checked the result.
+
+- If the name is in `pending`, stop the original attempt and appoint **one** worker with permission to edit the claim. In any up-to-date checkout run
+  `python3 tools/astra_work.py recover NAME`. Check status and the linked discussion again.
+  Never run two recoveries together. GitHub has no atomic check and write across comments.
+- Otherwise inspect the latest claim. If it already links to the delivered answer or report, stop. If it is still your original live turn and no handoff began, retry the original command with the same report. If ownership, round or evidence differs, reconcile with the coordinator first.
+- A conflict, edited report, moved certificate branch or unexpected PR needs inspection. Leave the claim held. Do not edit away markers, use `back`, or start another round.
+
+The claim temporarily stores the public report and delivery details before publication.
+A claim with `state=done` and `turn=handoff pending` still reserves the work. Neither side should answer it.
+Recovery checks all pages for the same claim comment ID, phase and step. It reuses matching posts, and can recreate missing ones, so investigate intentional deletions before recovery.
+The discussion precedes its review records on #1242. The final turn changes after delivery.
+Older handoffs without a pending record require manual reconciliation.

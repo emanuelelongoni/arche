@@ -1487,6 +1487,7 @@ import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Tower
 import Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion
 import Arche.Lessons.Astra.SylowSylowSubgroups1.Transpositions
 import Arche.Lessons.Astra.SylowSylowSubgroups2.Exercises
+import Arche.Lessons.Astra.SylowSylowSubgroups3.Roots
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bott
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bundle
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Characteristic

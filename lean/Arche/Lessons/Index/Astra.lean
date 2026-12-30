@@ -432,6 +432,10 @@ import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Reconstruction
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Bound
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Examples
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Doors
+import Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Levels
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Actions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Complements
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Coordinates
@@ -1017,6 +1021,9 @@ import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.OneTwenty
 import Arche.Lessons.Astra.ClassificationSimpleGroupsUpTo1.Sieve
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Cyclic
 import Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Invariants
+import Arche.Lessons.Astra.CombCorridorsHardQuestions1.Insert
+import Arche.Lessons.Astra.CombCorridorsHardQuestions3.Cycles
+import Arche.Lessons.Astra.CombCorridorsHardQuestions4.Walk
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Auto
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.Back
 import Arche.Lessons.Astra.ExtensionsAllSylowCyclic1.InOut
@@ -1204,6 +1211,8 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.LogicComplexityHardQuestions1.Writer
+import Arche.Lessons.Astra.LogicComplexityHardQuestions2.SquareAgain
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
@@ -1338,6 +1347,9 @@ import Arche.Lessons.Astra.ProbLine3.Groups
 import Arche.Lessons.Astra.ProbLine3.Instruments
 import Arche.Lessons.Astra.ProbLine3.Weighings
 import Arche.Lessons.Astra.ProbLine4.Line
+import Arche.Lessons.Astra.ProbSharingHardQuestions1.Gain
+import Arche.Lessons.Astra.ProbSharingHardQuestions1.LongShares
+import Arche.Lessons.Astra.ProbSharingHardQuestions1.Staircase
 import Arche.Lessons.Astra.ProductsCrt1.Pair
 import Arche.Lessons.Astra.ProductsCrt1.Product
 import Arche.Lessons.Astra.ProductsCrt1.Split

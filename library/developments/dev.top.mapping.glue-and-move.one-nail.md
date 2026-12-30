@@ -89,11 +89,11 @@ $$f(n + u, \, t) = (1 - 2|u|) \cdot \frac{|u|}{|u| + \bigl| t - \frac{\sqrt2}n \
 
 and let $f(x, t) = 0$ for all $x \le \frac12$. The denominator is never $0$, for $t$ is a fraction. Halfway between two whole numbers both formulas give $0$. So $f$ is continuous for all real $x$ and all fractions $t$. At all whole numbers it is $0$ at all moments. So the nail always has the temperature $0$, and $f$ gives a function $F$ on $S \times \mathbb Q$.
 
-This is the order of choice [that defeated every topology on the functions on the fractions](/read/dev.top.mapping.locally-compact.tents-over-holes), with $\frac{\sqrt2}n$ as the missing number. Very close to the missing moment, at a place $n + u$ with a small $u$, the last factor is close to $1$, and so is the whole temperature. Name a neighbourhood of the nail and the moment $0$.
+But very close to the missing moment, at a place $n + u$ with a small $u$, the last factor is close to $1$, and so is the whole temperature. Name a neighbourhood of the nail and the moment $0$.
 
 ::live top-mapping/nail
 
-You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a whole number $n$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, with $0 < u < \frac14$, and at last a fraction $t$ with $|t| < r$, so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
+You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a whole number $n \ge 1$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, with $0 < u < \frac14$, and at last a fraction $t$ with $|t| < r$, so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. In the same order we saw that [there is no right topology on the functions on the fractions](/read/dev.top.mapping.locally-compact.tents-over-holes). The neighbourhood is named first, and then a missing number inside it is chosen, here $\frac{\sqrt2}n$. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
 
 :::atom top.mapping.false-glue-and-move | May one always glue first?
 Let $q : X \to S$ be a quotient map and $T$ a topological space. Then $(x, t) \mapsto (q(x), t)$ is a quotient map from $X \times T$ to $S \times T$. *This is false*, for example for the string on the nail and the fractions as moments.

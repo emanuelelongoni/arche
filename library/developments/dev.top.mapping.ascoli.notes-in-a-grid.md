@@ -66,7 +66,7 @@ By the mean value theorem $|f(y) - f(x)| \le 7 |y - x|$, so all $y$ with $|y - x
 
 Now let $K$ be a compact *metric* space, and let the functions have a common margin at each place. Then for each $\varepsilon$ [there is even one $\delta$ that serves for all places](/read/dev.top.finite.induction.one-margin-for-all): if $d(x, y) < \delta$, then $|f(x) - f(y)| < \varepsilon$ for all $f$ in $F$. Take finitely many places such that each $x$ is closer than $\delta$ to one of them. Do this for $\varepsilon = 1, \frac12, \frac13, \dots$ and write all these places in one list. If the values at each place are bounded, the diagonal gives a subsequence $g_1, g_2, \dots$ that converges at each place of the list. Let $\varepsilon$ be one of these errors. At the finitely many places that belong to it we have $|g_k(p) - g_m(p)| < \varepsilon$ for all large $k$ and $m$. For any $x$ take such a $p$ near it. *Here are the three terms again:*
 
-$$|g_k(x) - g_m(x)| \le |g_k(x) - g_k(p)| + |g_k(p) - g_m(p)| + |g_m(p) - g_m(x)| < 3 \varepsilon.$$
+$$\begin{aligned} |g_k(x) - g_m(x)| &\le |g_k(x) - g_k(p)| + |g_k(p) - g_m(p)| \\ &\quad + |g_m(p) - g_m(x)| < 3 \varepsilon. \end{aligned}$$
 
 So the $g_k$ come close to each other uniformly, and [they have a continuous limit](/read/dev.ana.contract.picard.one-future).
 

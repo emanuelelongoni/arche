@@ -133,7 +133,7 @@ What do two maps with the same table have in common?
 *Never opposite.* Let $|f(x) - g(x)| < 2$ for all $x$. If $(1 - t) f(x) + t g(x) = 0$ for some $t$ in $[0, 1]$, the lengths give $1 - t = t$, so $f(x) = -g(x)$ and $|f(x) - g(x)| = 2$. So this vector is never $0$, and divided by its length it is a homotopy from $f$ to $g$.
 
 *Tables.* For each $m \ge 1$ let $E_m$ be a finite subset of $K$ such that each point of $K$ is closer than $\frac1m$ to a point of $E_m$. For a continuous $f$ there are $m$ with $|f(x) - f(y)| \le \frac13$ whenever $d(x, y) < \frac1m$, and for each $p \in E_m$ a point $q(p)$ with rational coordinates and $|f(p) - q(p)| \le \frac13$. If $g$ has the same $m$ and the same $q$, take for any $x$ a $p \in E_m$ closer than $\frac1m$. Then
-$$|f(x) - g(x)| \le |f(x) - f(p)| + |f(p) - q(p)| + |q(p) - g(p)| + |g(p) - g(x)| \le \tfrac43 < 2,$$
+$$\begin{aligned} |f(x) - g(x)| &\le |f(x) - f(p)| + |f(p) - q(p)| \\ &\quad + |q(p) - g(p)| + |g(p) - g(x)| \le \tfrac43 < 2, \end{aligned}$$
 so $f$ and $g$ are homotopic.
 
 *Counting.* For each $m$ there are countably many functions $q$ from the finite set $E_m$ to the pairs of fractions. So there are countably many tables. Choose a map in each class and a table of it. Two classes never get the same table.

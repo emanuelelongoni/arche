@@ -149,7 +149,7 @@ Let $E$ be a real normed vector space, $E \ne 0$, and let $E'$ be the vector spa
 In (a) go from $(x, \varphi)$ to $(x_0, \varphi_0)$ in two steps.
 +++
 (a) For $x, x_0 \in E$ and $\varphi, \varphi_0 \in E'$
-$$|\varphi(x) - \varphi_0(x_0)| \le |(\varphi - \varphi_0)(x)| + |\varphi_0(x - x_0)| \le \lVert \varphi - \varphi_0 \rVert \, \lVert x \rVert + \lVert \varphi_0 \rVert \, \lVert x - x_0 \rVert.$$
+$$\begin{aligned} |\varphi(x) - \varphi_0(x_0)| &\le |(\varphi - \varphi_0)(x)| + |\varphi_0(x - x_0)| \\ &\le \lVert \varphi - \varphi_0 \rVert \, \lVert x \rVert + \lVert \varphi_0 \rVert \, \lVert x - x_0 \rVert. \end{aligned}$$
 For $x \to x_0$ and $\varphi \to \varphi_0$ the right side tends to $0$.
 
 (b) At the parameters $n \ne \infty$ there is nothing to show, since $\varphi_n$ is continuous. Let $x \in E$ and $\varepsilon > 0$. Since $\sum x_n^2$ is finite, there is $N$ with $|x_n| < \frac\varepsilon2$ for $n \ge N$. If $\lVert y - x \rVert < \frac\varepsilon2$ and $n \ge N$, then $|\varphi_n(y)| \le |x_n| + |y_n - x_n| < \varepsilon$. So this is a film. But $\lVert \varphi_n \rVert = 1$ for each $n$, since the $n$th unit vector has the value $1$. So the $\varphi_n$ do not tend to $0$ in the norm.

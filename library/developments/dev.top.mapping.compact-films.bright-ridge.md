@@ -133,7 +133,7 @@ Let $K$ be a nonempty compact space, $Y$ a metric space, and $f$ a continuous ma
 What does the point $x$ write in its form? Use $\frac\varepsilon2$.
 +++
 Let $x \in K$. As $f$ is continuous at $(x, z_0)$, there are open sets $V_x$ around $x$ and $W_x$ around $z_0$ such that $d(f(x', z), f(x, z_0)) < \frac\varepsilon2$ for all $x' \in V_x$ and $z \in W_x$. For these $x'$ and $z$ we may also put $z_0$ in the place of $z$. So
-$$d(f(x', z), f(x', z_0)) \le d(f(x', z), f(x, z_0)) + d(f(x, z_0), f(x', z_0)) < \varepsilon.$$
+$$\begin{aligned} d(f(x', z), f(x', z_0)) &\le d(f(x', z), f(x, z_0)) \\ &\quad + d(f(x, z_0), f(x', z_0)) < \varepsilon. \end{aligned}$$
 The sets $V_x$ cover $K$. Finitely many of them cover $K$, say those for $x_1, \dots, x_m$. Let $W$ be the intersection of $W_{x_1}, \dots, W_{x_m}$. It is open and contains $z_0$. Each $x' \in K$ lies in some $V_{x_i}$, and for $z \in W$ we have $z \in W_{x_i}$. So the inequality holds for all $x' \in K$ and $z \in W$.
 :::
 
@@ -170,6 +170,6 @@ Keep the pictures at finitely many times, and go in straight lines from each to 
 By the theorem $t \mapsto g_t$ is a continuous map from $[0, 1]$ to $C([0, 1], \mathbb R)$ with the distance $D$. The interval is compact, so the map is uniformly continuous. Choose $m$ such that $D(g_t, g_s) \le \varepsilon$ whenever $|t - s| \le \frac1m$. Let $t_i = \frac im$ for $i = 0, \dots, m$, and let $a_i = g_{t_i}$.
 
 Let $b_i$ be the function that is $1$ at $t_i$, is $0$ at all times whose distance from $t_i$ is at least $\frac1m$, and is linear between. At each time $t$ the numbers $b_i(t)$ are not negative and have the sum $1$, and only those with $|t - t_i| < \frac1m$ are not $0$. Hence
-$$\left| g_t(x) - \sum_i b_i(t) \, a_i(x) \right| = \left| \sum_i b_i(t) \, \bigl( g_t(x) - g_{t_i}(x) \bigr) \right| \le \sum_i b_i(t) \, \varepsilon = \varepsilon.$$
+$$\begin{aligned} \Bigl| g_t(x) - \sum_i b_i(t) \, a_i(x) \Bigr| &= \Bigl| \sum_i b_i(t) \, \bigl( g_t(x) - g_{t_i}(x) \bigr) \Bigr| \\ &\le \sum_i b_i(t) \, \varepsilon = \varepsilon. \end{aligned}$$
 These are $m + 1$ products. The proof has used only a few still pictures, and it lets each fade into the next.
 :::

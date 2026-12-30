@@ -47,7 +47,7 @@ export default function OwnPair() {
         </div>
       </div>
       <Dial id="ch-pair-t" label={`After ${t} ${t === 1 ? "step" : "steps"}.`} value={t} min={0} max={30} on={wait} says={`${t} steps`} />
-      <p aria-live="polite">The bars show how likely each walker is to be at each place. The distance of the two distributions is {dec(distance(u, v), 4)}. {meet === 40 ? "These two can never be at one place at the same time." : meet ? `They can be at one place at the same time after ${meet} ${meet === 1 ? "step" : "steps"} at the earliest.` : "They begin at the same place."}</p>
+      <p aria-live="polite">The bars show how likely each walker is to be at each place. The largest difference that a set of places can have between the two chances is {dec(distance(u, v), 4)}. {meet === 40 ? "These two can never be at one place at the same time." : meet ? `They can be at one place at the same time after ${meet} ${meet === 1 ? "step" : "steps"} at the earliest.` : "They begin at the same place."}</p>
     </>
   );
 }

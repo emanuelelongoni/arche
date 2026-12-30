@@ -57,6 +57,10 @@ It sends each start to some room. From there the old instructions lead to $y$, w
 
 If the new instruction stands at the end, this is different. Then the walkers are together, but they go on walking together for ever.
 
+Matrices show the same. An instruction is a square with a single $1$ in each row, namely
+$$A = \begin{pmatrix}1 & 0\\ 1 & 0\end{pmatrix} \quad\text{and}\quad B = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} ,$$
+and the matrix of the chain is their average, $P = \frac12(A + B)$. The instruction that is obeyed first stands on the left. If $C$ has equal rows, then $AC = C$ and $BC = C$. But $CA$ and $CB$ have equal rows that can be different from those of $C$. *A factor on the left cannot change it any more, and a factor on the right can.*
+
 :::pause
 Calculate it for the two rooms. The tosses are thrown until the first heads comes, at the toss number $K$. Where does one end?
 +++

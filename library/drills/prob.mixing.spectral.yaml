@@ -117,7 +117,7 @@ piles:
     answer: false
     explanation: 'By the claim $\frac{(P^{20})_{xx}}{\pi_x} - 1$ is at least $4d^2$, and so it is not negative. The eigenvalues show the same, because all
       summands $\lambda_j^{20}f_j(x)^2$ are at least $0$. For an odd number of steps it is different: a walk that never rests is not back after one step.
-      So the way back in an even number of steps is always a little preferred.'
+      So after an even number of steps the start is never less likely than in the long run.'
     lean:
       status: open
       scope: To be written.
@@ -131,9 +131,9 @@ piles:
       world: many slow memories
       load: 1
     form: choice
-    question: Two walks on equally many places are in balance and all places look alike. Both have the same $\lambda < 1$. In the first one only one eigenvalue
-      has this absolute value and all others are $0$. In the second one all $\lambda_j$ with $j \ge 2$ have it. For which one is the bound with all eigenvalues
-      better?
+    question: Two walks on the same number $n \ge 3$ of places are in balance, and all places look alike. Both have the same $\lambda$ with $0 < \lambda
+      < 1$. In the first one only one eigenvalue has this absolute value and all others are $0$. In the second one all $\lambda_j$ with $j \ge 2$ have it.
+      For which one is the bound with all eigenvalues better?
     options:
     - For the first one
     - For the second one
@@ -143,11 +143,11 @@ piles:
     - ''
     - There the sum has as many summands as there are places, all but one.
     - Only the bound with $\lambda$ alone is the same for both.
-    - For two places the two walks are the same. For more places the first sum is always smaller.
+    - For every $n \ge 3$ the first sum is smaller.
     answer: 0
-    explanation: With $n \ge 3$ places the first sum is $\lambda^{2t}$ and the second one is $(n - 1)\lambda^{2t}$. The bound with $\lambda$ alone always
-      takes the second one, as if all memories were slow. This is why it promises so little for the switches, where only a hundred out of $2^{100}$ memories
-      are the slowest. In the end both fade at the same rate, but the second walk begins to fade visibly much later.
+    explanation: The first sum is $\lambda^{2t}$ and the second one is $(n - 1)\lambda^{2t}$. The bound with $\lambda$ alone always takes the second one,
+      as if all memories were slow. This is why it promises so little for the switches, where only a hundred out of $2^{100}$ memories are the slowest.
+      In the end both fade at the same rate, but the second walk begins to fade visibly much later.
     lean:
       status: open
       scope: To be written.

@@ -93,8 +93,8 @@ piles:
     - 2/3
     - 2
     explanation: The average numbers of visits during a round trip from $a$ are proportional to the shares, and for $a$ itself the number is $1$. So for
-      $b$ it is $\frac{1/3}{1/2} = \frac23$. For round trips from $c$ it is $\frac{1/3}{1/6} = 2$. Of course one is not at a place $\frac23$ times. In many
-      round trips one does not see $b$ at all, and in others several times.
+      $b$ it is $\frac{1/3}{1/2} = \frac23$. For round trips from $c$ it is $\frac{1/3}{1/6} = 2$. Of course one is not at a place $\frac23$ times. In some
+      round trips one does not see $b$ at all, and in others one sees it once or more often.
     lean:
       status: open
       scope: To be written.
@@ -110,13 +110,13 @@ piles:
     - Because both have the sum $1$.
     notes:
     - ''
-    - Many round trips from $a$ do not touch $b$.
+    - A round trip from $a$ need not touch $b$.
     - This is false in general. Think of a square at the end of a road and its neighbour.
     - Many different distributions have the sum $1$.
     answer: 0
     explanation: A single construction gives the formula only for the state from which one counts. The step from one state to all states is uniqueness,
       and for this one needs that a function that is the average of its values one step later is constant. If one cannot get everywhere, there can be several
-      stationary distributions, and then the round trips from different states do find different ones.
+      stationary distributions, and then the round trips from different states can find different ones.
     lean:
       status: open
       scope: To be written.
@@ -129,11 +129,11 @@ piles:
     marks: {purpose: tell-apart, capability: recognise, about: [prob.chains.share], needs: [], world: two states, load: 1}
     form: yesno
     question: A walker changes between two rooms in every step. Is it true that the average share of the time in the first room tends to $\frac12$, although
-      the chance to be there after $t$ steps tends to nothing?
+      the chance to be there after $t$ steps has no limit?
     answer: true
     explanation: After $t$ steps the chance is $1$ or $0$, in turn. So it has no limit. The average of $1, 0, 1, 0, \ldots$ over the first $n$ times is
       $\frac12$ or a little more, and it tends to $\frac12$. The theorem on the shares needs only that one can get from everywhere to everywhere. For the
-      chances themselves one needs in addition that even and odd are forgotten.
+      chances themselves one needs in addition that the start is forgotten.
     lean:
       status: open
       scope: To be written.

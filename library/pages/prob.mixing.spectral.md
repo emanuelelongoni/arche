@@ -55,7 +55,7 @@ A symmetric matrix of chances has its eigenvalues between $-1$ and $1$. The same
 | Eigenvalue | The memory | An example |
 |---|---|---|
 | $1$, a second time | it never fades | two cities without a street between them |
-| near to $1$ | on which side of a narrow door one began | the king on a chessboard, $0.93$ |
+| near to $1$ | on which side one began | two cities with a single street between them |
 | $0$ | it is gone after one step | a card that is drawn anew each time |
 | near to $-1$ | nearly "even or odd" | a ring with $101$ places |
 | $-1$ | "even or odd", for ever | the knight on a chessboard |

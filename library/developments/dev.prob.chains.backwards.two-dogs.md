@@ -161,7 +161,7 @@ For (b) push the weight $\pi$ through the product, as in the text.
 +++
 (a) The numbers are not negative, and $\sum_y\hat p_{xy} = \frac1{\pi_x}\sum_y\pi_yp_{yx} = \frac{\pi_x}{\pi_x} = 1$. And $\sum_x\pi_x\hat p_{xy} = \sum_x\pi_yp_{yx} = \pi_y$.
 
-(b) The course $x_k, \ldots, x_1, x_0$ of the reversed film has the chance $\pi_{x_0}p_{x_0x_1}\cdots p_{x_{k-1}x_k}$. As $\pi_xp_{xy} = \pi_y\hat p_{yx}$, this is $\pi_{x_k}\hat p_{x_kx_{k-1}}\cdots\hat p_{x_1x_0}$, step by step as in the text. For the walker on three places $\pi$ is the same everywhere, so $\hat p_{xy} = p_{yx}$. The reversed walker goes backward with the chance $\frac34$. *Every film run backwards follows a rule. Only for chains in balance it is the same rule.*
+(b) The course $x_k, \ldots, x_1, x_0$ of the reversed film has the chance $\pi_{x_0}p_{x_0x_1}\cdots p_{x_{k-1}x_k}$. As $\pi_xp_{xy} = \pi_y\hat p_{yx}$, this is $\pi_{x_k}\hat p_{x_kx_{k-1}}\cdots\hat p_{x_1x_0}$, step by step as in the text. For the walker on three places $\pi$ is the same everywhere, so $\hat p_{xy} = p_{yx}$. The reversed walker goes backward with the chance $\frac34$. *Every film that begins with $\pi$ also follows a rule when it is run backwards. Only for chains in balance it is the same rule.*
 :::
 
 :::write cut proof | Nothing gets lost at a border

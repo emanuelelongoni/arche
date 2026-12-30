@@ -11,7 +11,7 @@ assumes: [dev.prob.chains.forget.six-starts]
 
 Here is a very simple way to shuffle. Take the top card of the deck and put it back at any place, each place with the same chance. Do this again and again.
 
-The orders of $52$ cards are the states of a chain, and this chain forgets its start. So in the end every order is equally likely. But when is the end?
+The orders of $52$ cards are the states of a chain. Its matrix $P$ has $52!$ rows, and nobody can write it down. But this chain forgets its start: the rows of $P^t$ become more and more equal, and in the end every order is equally likely. But when is the end?
 
 *Is the deck shuffled after $52$ of these moves, one for each card?*
 
@@ -44,7 +44,7 @@ It is also the least chance with which two walkers can be at different places, i
 :::pause
 There are more than $10^{67}$ orders. Which event $A$ is the worst?
 +++
-Take all $x$ with $\mu_x > \nu_x$ and no others. Each of them makes the difference larger, and every other one would make it smaller. *Draw the two distributions as heaps on one board. The distance is what one of them has outside of the other.* The two parts outside are equally large, because both heaps have the size $1$. This is where the factor $\frac12$ comes from.
+Take all $x$ with $\mu_x > \nu_x$ and no others. Each of them makes the difference larger, and none of the others would make it larger. *Draw the two distributions as heaps on one board. The distance is what one of them has outside of the other.* The two parts outside are equally large, because both heaps have the size $1$. This is where the factor $\frac12$ comes from.
 :::
 
 :::figure heaps
@@ -139,7 +139,7 @@ Show first that the cards below the marked one are always in a perfectly random 
 :::
 
 :::recall guess
-Fifty-two moves are not enough, and this is shown by one single card. On average the perfect moment comes after $236$ moves, and after $445$ no event is wrong by more than $1$ percent. The exact calculation shows that $281$ are enough for this. If you guessed "one move for each card", then think of the collector: with $52$ purchases nobody has $52$ different pictures. This was your guess:
+Fifty-two moves are not enough, and this is shown by one single card. On average the perfect moment comes after $236$ moves, and after $445$ no event is wrong by more than $1$ percent. The exact calculation shows that $281$ are enough for this. If you guessed "one move for each card", then think of the collector: with $52$ purchases hardly anybody has $52$ different pictures. This was your guess:
 :::
 
 We were lucky to find a moment at which everything is perfect. What if there is none in sight? Then one can ask [what the chain forgets last](/read/dev.prob.chains.slowest.last-memory). And why was it allowed to stop at a moment that depends on chance? This is not always so, as [two rooms and one coin](/read/dev.prob.chains.past.two-rooms) show.

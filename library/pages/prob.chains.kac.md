@@ -13,7 +13,7 @@ techniques:
   - name: Shift the time by one
     says: 'Look at the same walk one step later. What stays the same in the middle cancels, and only the two ends count.'
   - name: Show that a function is an average of its values
-    says: 'If the value at each place is the average of the values one step later, the function is constant. For at a place where it is largest all the next values must be as large.'
+    says: 'Let it be possible to get from everywhere to everywhere. If the value at each place is the average of the values one step later, the function is constant. For at a place where it is largest all the next values must be as large.'
 neighbours:
   same:
     items:
@@ -43,7 +43,7 @@ neighbours:
     items:
       - atom: prob.processes.false-inspection
         name: Who comes at any time
-        says: 'Whoever comes to a bus stop at a time chosen by chance does not wait half of the average distance between two buses.'
+        says: 'Whoever comes to a bus stop at a time chosen by chance may wait much longer than half of the average distance between two buses. It is only half if all distances are equal.'
 ---
 
 ## Average times of return

@@ -50,9 +50,10 @@ piles:
     question: A row of three cells is coloured from left to right with $3$ colours. Each time one of the colours that the left neighbour does not have is
       chosen, each with the same chance. Does every right colouring get the same chance?
     answer: true
-    explanation: The first cell has $3$ choices and each further one has exactly $2$, whatever happened before. So each of the $12$ colourings has the chance
-      $\frac13 \cdot \frac12 \cdot \frac12$. The method was unfair when the middle cell came last, because then there were sometimes $2$ choices and sometimes
-      $1$. So it depends on whether the *number* of choices is always the same. On a grid it is not, in any order.
+    explanation: 'The first cell has $3$ choices and each further one has exactly $2$, whatever happened before. So each of the $12$ colourings has the
+      chance $\frac13 \cdot \frac12 \cdot \frac12$. The method was unfair when the middle cell came last, because then there were sometimes $2$ choices
+      and sometimes $1$. So it depends on whether the *number* of choices is always the same. On our grid with $9$ colours it is not, in any order: two
+      neighbours of a cell that are coloured before it can have equal or different colours.'
     lean:
       status: open
       scope: To be written.
@@ -131,8 +132,8 @@ piles:
   - id: dev.prob.chains.sample.hundred-cells/ring
     marks: {purpose: use-the-theorem, capability: apply, about: [prob.mixing.colourings], needs: [], world: a ring of cells, load: 1}
     form: numbers
-    question: For a ring with $20$ cells and $6$ colours, how many steps does the theorem ask for, if the distance shall be at most $e^{-3}$ times $1$?
-      Take $\log 20 \approx 3$.
+    question: For a ring with $20$ cells and $6$ colours, how many steps does the theorem ask for, if the distance shall be at most $e^{-3}$? Take $\log
+      20 \approx 3$.
     rows:
     - steps
     answer:

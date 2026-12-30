@@ -43,14 +43,14 @@ The chance that two walkers are still apart after $j$ such moves is $\left(\frac
 :::
 
 :::pause
-Why $98$ dice? The places of two walkers have at most the sum $11$ at the beginning, and each move makes the sum larger by at most $6$. How many moves are there surely room for?
+Why $98$ dice? The places of two walkers have at most the sum $11$ at the beginning, and each move makes the sum larger by at most $6$. How many moves of the one who is behind are there surely room for, as long as the two are apart?
 +++
 After $31$ moves the sum is at most $11 + 186 = 197$. If the two are together then, their place is at most $98$. The chance to be still apart is $\left(\frac56\right)^{31} < 0.0036$. Now compare one walker with each of the other five. The chance that at least one of these five meetings fails is at most five times as large, and this is less than $0.018$.
 :::
 
 The estimate is generous. A computer finds that for a hundred dice all six agree in more than $99.9$ percent of all rows, and that already $52$ dice give more than $98$ percent.
 
-So the end knows nothing of the choice, although no die was thrown after the choice. *What makes one forget is not that something new happens. Two pasts have led to the same present, and only the present decides how one goes on.*
+So the end knows almost nothing of the choice, although no die was thrown after the choice. *What makes one forget is not that something new happens. Two pasts have led to the same present, and only the present decides how one goes on.*
 
 Magicians use this. Somebody counts secretly through a deck of cards in this way, and the magician names their last card, because the magician has counted secretly, too. The trick is known as *Kruskal's count*, after Martin Kruskal.
 
@@ -66,12 +66,13 @@ Let $S$ be a finite set of places, also called *states*. For each state $x$ let 
 
 Write the chances as a square $P$, with a row for each state. Its rows have the sum $1$. If one wants the chances after two steps, one adds up over the place in the middle: $\sum_z p_{xz}p_{zy}$. This is the entry of $P^2$. In the same way [the chances after $t$ steps are the entries of $P^t$](/atom/prob.chains.steps).
 
-Here is a chain with two rooms. From the first room one stays or changes, each with the chance $\frac12$. From the second room one always changes.
+Here is a chain with two rooms. From the first room one stays or changes, each with the chance $\frac12$. From the second room one always changes. As a square this is
+$$P = \begin{pmatrix}\frac12 & \frac12\\ 1 & 0\end{pmatrix} .$$
 
 :::pause
 Find the chance to be in the first room after $0$, $1$, $2$ and $3$ steps, once for a beginning in the first room and once for one in the second. How does the difference go on?
 +++
-From the first room: $1, \frac12, \frac34, \frac58$. From the second: $0, 1, \frac12, \frac34$. The differences are $1, -\frac12, \frac14, -\frac18$. In each step the difference is multiplied by $-\frac12$. *So after ten steps the start changes the chance by less than one thousandth.*
+From the first room: $1, \frac12, \frac34, \frac58$. From the second: $0, 1, \frac12, \frac34$. The differences are $1, -\frac12, \frac14, -\frac18$. In each step the difference is multiplied by $-\frac12$. *So after ten steps the start changes the chance by less than one thousandth.* The first column of $P^t$ holds these two chances. So the two rows of $P^t$ become more and more equal.
 :::
 
 We say that a chain *forgets its start* if for every place $z$ and any two starts $x$ and $y$ the difference between the chances to be at $z$ after $t$ steps tends to $0$.
@@ -121,7 +122,7 @@ The same holds with any set of places instead of $z$.
 By assumption two paths of the same length lead from $x$ and from $y$ to one place. As long as the walkers are apart they move independently. So there is a positive chance that each of them follows exactly its path, unless they meet even earlier. There are only finitely many pairs of starts. So some number $n$ of steps and some chance $\varepsilon > 0$ are good for all pairs: *in each block of $n$ steps they meet with a chance of at least $\varepsilon$, wherever they are.* The chance that this fails in $j$ blocks one after the other is at most $(1 - \varepsilon)^j$.
 
 :::atom prob.mixing.forgets | When a walk forgets where it began
-A chain on finitely many states forgets its start exactly if from any two starts two walkers can be at one place at the same time. Then there are $c > 0$ and $\theta < 1$ such that the chance of any event at the time $t$ depends on the start by at most $c\,\theta^t$.
+A chain on finitely many states forgets its start exactly if from any two starts two walkers can be at one place at the same time. Then there are $c > 0$ and $\theta < 1$ such that the chance of any event at the time $t$ depends on the start by at most $c\,\theta^t$. (An event is any set of places where the walker can be.)
 :::
 
 :::pause
@@ -152,7 +153,9 @@ Now let two walkers use *the same* coin. After tails they move independently as 
 
 ## What is left?
 
-In the example with the two rooms the chances tend to $\frac23$ for the first room and $\frac13$ for the second, from both starts. It is always like this: a chain that forgets has exactly one distribution that does not change in the next step, and the chances tend to it.
+In the example with the two rooms the chances tend to $\frac23$ for the first room and $\frac13$ for the second, from both starts. Such a row of chances with the sum $1$ is called a *distribution*. It is always like this: if a chain forgets, [the chances tend to one distribution](/atom/prob.mixing.forgets), and this is the only one that does not change in the next step.
+
+Why do they settle at all, and do not only become equal? The chances after $s + t$ steps are an average of the rows of $P^t$, with the chances after $s$ steps as weights. If the rows of $P^t$ are nearly equal, every later row is nearly the same as they are.
 
 What does this distribution say about the walk? [Where the walker is in the long run](/read/dev.prob.chains.share.knight-in-the-corner) is the next question, and it has an answer for the knight, too.
 

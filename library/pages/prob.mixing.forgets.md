@@ -26,7 +26,7 @@ neighbours:
     items:
       - atom: prob.mixing.spectral
         name: How long it takes
-        says: 'If the chain is in balance, the second eigenvalue gives the time from both sides.'
+        says: 'If the chain is in balance, the greatest absolute value of the other eigenvalues gives the time from both sides.'
       - atom: prob.mixing.path-coupling
         name: Neighbours are enough
         says: 'If two neighbouring states come closer on average, all pairs do, and one gets a time that can be used.'
@@ -86,7 +86,7 @@ Suppose that the same pair occurs at two times $s < t$. Then cut out the steps b
 So the pairs at the times before the end are all different. There are only $\frac{n(n - 1)}2$ pairs, so there are at most as many steps.
 :::
 
-For three places this means at most three steps, and the walk in the margin needs all three of them. *So the arrows alone decide, and one can stop after a time that is known before.* The sizes of the chances play no role.
+For three places this means at most three steps, and the walk in the margin needs all three of them. (For four places the claim says six. If one tries all drawings, five are always enough.) *So the arrows alone decide, and one can stop after a time that is known before.* The sizes of the chances play no role.
 
 ::drills pairs
 

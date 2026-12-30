@@ -37,9 +37,9 @@ In the [chain with two rooms](/read/dev.prob.chains.forget.six-starts) one goes 
 From the first room it is $\frac12 \cdot 1 + \frac12 \cdot (-2) = -\frac12$. From the second it is $1$. So $Pf = -\frac12f$. *The function keeps its shape and is multiplied by $-\frac12$.*
 :::
 
-If $Pf = \lambda f$, we call $f$ an *eigenfunction* with the eigenvalue $\lambda$. Then the average after $t$ steps is $\lambda^tf(x)$.
+If $Pf = \lambda f$ and $f$ is not $0$ everywhere, we call $f$ an *eigenfunction* with the eigenvalue $\lambda$. Then the average after $t$ steps is $\lambda^tf(x)$.
 
-This is one line, and it says a great deal. If the start were forgotten, this average could not depend on $x$. But it is $\lambda^tf(x)$. *So as long as $\lambda^t$ is not small, $f$ still knows where the walk began.*
+This is one line, and it says a great deal. If the start were forgotten, this average could not depend on $x$. But it is $\lambda^tf(x)$. *So if $f$ is not constant, then as long as $\lambda^t$ is not small, $f$ still knows where the walk began.*
 
 :::pause
 Let $\lambda \ne 1$, let $\pi$ be stationary, and let $d$ be the distance between the chances after $t$ steps from $x$ and $\pi$. Let $|f|$ be largest at $x$, with the value $M > 0$. The average of $f$ for $\pi$ is $0$. (Why?) How large must $d$ be at least?
@@ -174,7 +174,7 @@ What happens to the average of $f_A$ if a switch in $A$ is set by a coin?
 +++
 With the chance $1 - \frac{|A|}n$ a switch outside of $A$ is chosen, and $f_A$ does not change. If a switch in $A$ is chosen, the coin makes the number even or odd with the same chance, and the average is $0$. So the average one step later is $\left(1 - \frac{|A|}n\right)f_A$.
 
-There are $2^n$ sets $A$, as many as states, so these are all eigenfunctions. (They are orthogonal, because for $A \ne B$ the product $f_Af_B$ belongs to the set of the switches that are in exactly one of the two, and its average is $0$.) The largest number below $1$ is $1 - \frac1n$, for the sets with one element. *Forgotten last is the position of a single switch, and there are $n$ memories that fade equally slowly.*
+There are $2^n$ sets $A$, as many as states, and so they form a basis. (They are orthogonal, because for $A \ne B$ the product $f_Af_B$ belongs to the set of the switches that are in exactly one of the two, and its average is $0$.) The largest number below $1$ is $1 - \frac1n$, for the sets with one element. *Forgotten last is the position of a single switch, and there are $n$ memories that fade equally slowly.*
 :::
 
 :::write door proof | A narrow door

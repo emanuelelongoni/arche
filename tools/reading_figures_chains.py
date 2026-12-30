@@ -150,9 +150,9 @@ if reading(D + "shuffle.lowest-card"):
             step = max(1, round(N / 90))
             d = distance(n, int(1.95 * N))
             pts = [(k / N, d[k]) for k in range(0, len(d), step)]
-            f.path("M" + "L".join(f"{n1(X(s))} {n1(Y(v))}" for s, v in pts), "l", f' style="stroke:var(--{c});stroke-width:2.2"')
+            f.path("M" + "L".join(f"{n1(X(s))} {n1(Y(v))}" for s, v in pts), "l", f' style="stroke:var(--{c});stroke-width:2.2{";stroke-dasharray:2 5;stroke-linecap:round" if n == 13 else ""}"')
         for i, (n, c) in enumerate((("13 cards", "ink-4"), ("52 cards", "other"), ("1000 cards", "moss"))):
-            f.path(f"M430 {40 + 24 * i}h26", "l", f' style="stroke:var(--{c});stroke-width:2.2"')
+            f.path(f"M430 {40 + 24 * i}h26", "l", f' style="stroke:var(--{c});stroke-width:2.2{";stroke-dasharray:2 5;stroke-linecap:round" if i == 0 else ""}"')
             f.text(466, 45 + 24 * i, n, "start", 13)
 
 if reading(D + "slowest.last-memory"):

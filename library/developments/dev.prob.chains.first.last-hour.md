@@ -121,7 +121,7 @@ The way back has become shorter, from $3$ to $2$. The way there and back took $4
 Let every street be a wire with the resistance $1$. The average time from $a$ to $b$ and back is $2e$ times the electric resistance between $a$ and $b$, where $e$ is the number of streets.
 :::
 
-We do not prove it here. A new wire never makes a resistance larger. *So what cannot grow is the time for the way there and back, divided by the number of streets.* With such times one can also ask [how long a walker needs to forget where they began](/read/dev.prob.chains.slowest.last-memory).
+We do not prove it here. A new wire never makes a resistance larger. *So what cannot grow is the time for the way there and back, divided by the number of streets.* Another question is [how long a walker needs to forget where they began](/read/dev.prob.chains.slowest.last-memory).
 
 ::live prob-chains/own-streets
 
@@ -188,5 +188,5 @@ Try $f(k) = c\,(r^k - 1)$ with a suitable number $r$.
 +++
 We need $f(k) = \frac13f(k + 1) + \frac23f(k - 1)$. For $f(k) = r^k$ this is $r = \frac13r^2 + \frac23$, or $r^2 - 3r + 2 = 0$. The solutions are $r = 1$ and $r = 2$. So every function $c\,(2^k - 1)$ satisfies the equations and is $0$ at $0$. With $f(N) = 1$ we get
 $$f(k) = \frac{2^k - 1}{2^N - 1} .$$
-As there is only one solution, this is the chance. *From the square just before the end it is only a little less than $\frac12$, but from the middle of a long street it is tiny.*
+As there is only one solution, this is the chance. *On a long street it is only a little less than $\frac12$ from the square just before the end, but from the middle it is tiny.*
 :::

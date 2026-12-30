@@ -146,24 +146,17 @@ piles:
       status: open
       scope: To be written.
   - id: dev.prob.chains.first.last-hour/coin
-    marks: {purpose: compare-patterns, capability: explain, about: [x.prob.chains.patterns], needs: [], world: throws of a coin, load: 2}
-    form: choice
-    question: A fair coin is thrown until "heads, tails" appears for the first time. This takes $4$ throws on average, and "heads, heads" takes $6$. What
-      is the reason for the difference?
-    options:
-    - After heads, a wrong throw sends one back to the beginning in one case and not in the other.
-    - '"Heads, tails" is more frequent among all pairs of throws.'
-    - Two equal throws one after the other are less likely than two different ones.
-    - It is a rounding error of the averages.
-    notes:
-    - ''
-    - Both have the chance $\frac14$ at any two given throws.
-    - Two given equal throws are as likely as two given different throws.
-    - The numbers $4$ and $6$ are exact.
-    answer: 0
-    explanation: 'If one waits for "heads, tails" and has heads, then another heads does no harm: one still has heads. If one waits for "heads, heads" and
-      gets tails, everything begins again. In the long run both patterns are equally frequent. But "heads, heads" comes in groups, as in three heads in
-      a row, and so the pauses between the groups are longer.'
+    marks: {purpose: compare-patterns, capability: apply, about: [x.prob.chains.patterns], needs: [], world: throws of a coin, load: 2}
+    form: numbers
+    question: A fair coin is thrown again and again. One player waits for "heads, heads", the other one for "tails, heads", each time directly one after
+      the other. Whoever sees their pattern first wins. What is the chance that "heads, heads" wins?
+    rows:
+    - chance
+    answer:
+    - 1/4
+    explanation: 'If a tails comes at any time before the end, then "heads, heads" has lost: before two heads can come, the first heads after this tails
+      has already finished "tails, heads". So "heads, heads" wins only if the first two throws are heads, and this has the chance $\frac14$. At any two
+      given throws both patterns have the same chance. But which of them comes first is another question.'
     lean:
       status: open
       scope: To be written.

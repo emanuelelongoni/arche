@@ -19,7 +19,9 @@ with Fig("pairs-of-three", 150) as f:
     assert go((1, 2)) == {(2, 3)} and go((2, 3)) == {(1, 3), (2, 3)} and go((1, 3)) == {(1, 2), "met"}
     at = {(1, 2): (40, 34), (2, 3): (128, 34), (1, 3): (128, 118), "met": (220, 118)}
     for p, (x, y) in at.items():
-        f.dot(x, y, "a" if p == "met" else "wash", 19)
+        f.dot(x, y, "wash", 19)
+        if p == "met":
+            f.path(f"M{x - 19} {y}a19 19 0 1 0 38 0a19 19 0 1 0 -38 0", "l", MOSS)
         f.text(x, y + 5, "=" if p == "met" else f"{p[0]}{p[1]}", size=15)
     f.arrow(40, 34, 128, 34, cut=(22, 22))
     f.arrow(128, 34, 128, 118, cut=(22, 22))
@@ -34,7 +36,9 @@ with Fig("a-goal-by-chance", 134) as f:
     xs = (34, 130, 226)
     f.line(34, 82, 226, 82, "l")
     for x, n, s in zip(xs, "acb", ("¼", "½", "¼")):
-        f.dot(x, 82, "a" if n == "a" else "wash", 14)
+        f.dot(x, 82, "wash", 14)
+        if n == "a":
+            f.path(f"M{x - 14} 82a14 14 0 1 0 28 0a14 14 0 1 0 -28 0", "l", MOSS)
         f.text(x, 87, f"_{n}_", size=15)
         f.text(x, 124, s, size=16)
     f.path("M40 64Q80 40 122 64", "l", WARM)

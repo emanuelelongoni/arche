@@ -95,7 +95,7 @@ Let $f$ be a function on the states whose value at each $x$ is the average of th
 Look at a state where $f$ is largest. The value there is an average of values that are not larger. So all of these are equally large. The same holds for the next states, and so on. As every state can be reached, *$f$ is the same everywhere*.
 :::
 
-So the equation $(P - I)f = 0$ has only a line of solutions. A square matrix [has the same rank as its transpose](/read/dev.lin.rank.factor.from-what-you-know), so the equation $\mu(P - I) = 0$ for rows also has only a line of solutions. On this line lies only one row with the sum $1$. This is what was missing.
+So the equation $(P - I)f = 0$ has only a line of solutions. A square matrix [has the same rank as its transpose](/read/dev.lin.rank.rows.thousand-rows), so the equation $\mu(P - I) = 0$ for rows also has only a line of solutions. On this line lies only one row with the sum $1$. This is what was missing.
 
 If one cannot get from everywhere to everywhere, [there can be many stationary distributions](/atom/prob.chains.false-unique). On a chain in which nobody ever moves every distribution is stationary.
 

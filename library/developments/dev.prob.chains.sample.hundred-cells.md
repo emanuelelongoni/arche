@@ -35,7 +35,7 @@ So here is a third idea. *Begin with any colouring and change it a little, again
 
 ## First the goal, then the chain
 
-What we want is given: a distribution $\pi$ on a finite set $S$. What we look for is a chain that has $\pi$ as its stationary distribution. [The balance between every two states](/read/dev.prob.chains.backwards.two-dogs) shows how to build it, because it is a condition on pairs only.
+What we want is given: a distribution $\pi$ on a finite set $S$. What we look for is a chain for which $\pi$ is stationary, so that one step does not change it: $\pi P = \pi$. [The balance between every two states](/read/dev.prob.chains.backwards.two-dogs) shows how to build it, because it is a condition on pairs only.
 
 Suppose that we have some rule that proposes a next state, and that it proposes $y$ from $x$ as often as $x$ from $y$. We want to correct it such that $\pi_xp_{xy} = \pi_yp_{yx}$.
 
@@ -63,6 +63,8 @@ If one can go from one right colouring to another by a change in a single cell, 
 
 ## Two walkers who come closer
 
+The two grids of the experiment obey the same instructions, and after a while they are equal. But why, and when?
+
 How long must one walk? Now this is the whole question. We cannot calculate an eigenvalue for a matrix with more than $7^{100}$ rows. But we can [let two walkers run and wait until they meet](/read/dev.prob.chains.forget.six-starts).
 
 Each walker carries a whole colouring. Both may obey the same instructions. Let us begin with the smallest difference: *the two grids differ in one single cell $v$.*
@@ -75,7 +77,7 @@ If $u = v$ and $c$ is not a colour of a neighbour of $v$, both get $c$ there, an
 A new difference can only arise at a neighbour $u$ of $v$, if $c$ is one of the two colours that $v$ has in the two grids. Then one walker refuses and the other one perhaps does not. These are at most $4 \cdot 2 = 8$ instructions.
 :::
 
-There are $900$ instructions. So after one step the average number of differences is at most $1 - \frac5{900} + \frac8{900}$. This is more than $1$. *It does not work.*
+There are $900$ instructions. So after one step the average number of differences is at most $1 - \frac5{900} + \frac8{900}$. This is more than $1$. *The experiment works, but this proof does not.*
 
 But nobody forces us to give both walkers the same instruction. Each of them alone must follow the rule, and [this is the only condition](/read/dev.prob.chains.forget.six-starts).
 
@@ -109,10 +111,10 @@ At most as many as between the grids side by side, all added up. So at most $k\l
 There is a small trap. The grids in between may be wrong colourings, with equal colours side by side. So we define the chain for *all* colourings, right or wrong, with the same rule.
 
 :::atom prob.mixing.path-coupling | It is enough to look at neighbours
-Let the states of a chain be the points of a connected graph, and let $D$ be its greatest distance. Suppose that for each two neighbours $x, y$ two walkers can make their next step in such a way that their distance is at most $r$ on average. Then after $t$ steps the distance from a stationary distribution is at most $r^tD$, for every start.
+Join certain pairs of states of a chain by lines, such that one can get from every state to every other one along the lines. Such a pair is called a pair of neighbours. The way between two states is the least number of lines from one to the other, and $D$ is the longest way. Suppose that for each two neighbours $x, y$ two walkers can make their next step in such a way that the way between them is at most $r$ on average. Then after $t$ steps [the distance](/read/dev.prob.chains.shuffle.lowest-card) of the distribution from a stationary one is at most $r^tD$, for every start.
 :::
 
-For our grid $D = 100$ and $r = 1 - \frac1{900}$. After $t$ steps two walkers have on average at most $100\,r^t$ differences.
+For our grid the neighbours are the colourings that differ in one cell. So $D = 100$ and $r = 1 - \frac1{900}$. After $t$ steps two walkers have on average at most $100\,r^t$ differences.
 
 :::pause
 Why does this bound the chance that they are still different? For which $t$ is it less than one percent?
@@ -120,10 +122,14 @@ Why does this bound the chance that they are still different? For which $t$ is i
 If they are different, there is at least one difference. So the chance is at most the average number, $100\,r^t$. And $100\left(1 - \frac1{900}\right)^{8290} < \frac1{100}$. *After $8290$ steps the result differs from a fair draw by at most one percent, whatever event one asks for.*
 :::
 
+The *distance* of two distributions is the largest difference between the two chances of an event. So here it is at most one percent.
+
 The set has more than $7^{100}$ elements, and a few thousand steps are enough. We have not counted the set, and we did not need to.
 
+The same proof holds for any cells, whichever of them are neighbours. One then speaks of a *graph*: its points are the cells, and its lines join neighbours. By $\log$ we mean the natural logarithm.
+
 :::atom prob.mixing.colourings | Random colourings
-Let a graph have $n \ge 1$ points, each with at most $\Delta$ neighbours, and let there be $q > 2\Delta$ colours. After $t \ge \frac q{q - 2\Delta}\,n\log\frac n\varepsilon$ steps the distance from the uniform distribution on the right colourings is at most $\varepsilon$, whatever colouring one begins with.
+Let a graph have $n \ge 1$ points, each with at most $\Delta$ neighbours, let there be $q > 2\Delta$ colours, and let $\varepsilon > 0$. In each step choose a point and a colour by chance, and give the point this colour unless a neighbour has it. After $t \ge \frac q{q - 2\Delta}\,n\log\frac n\varepsilon$ steps the distance from the uniform distribution on the right colourings is at most $\varepsilon$, whatever colouring one begins with.
 :::
 
 ::drills pairs

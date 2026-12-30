@@ -15,14 +15,16 @@ piles:
       world: four places
       load: 1
     form: numbers
-    question: Two walkers on four places have not been able to meet at any time up to $m$. For which least $m$ does this prove that they never can?
+    question: Two walkers on four places have not been able to meet at any time up to $m$. For which least $m$ does the claim on this page tell you that
+      they never can?
     rows:
     - m
     answer:
     - 6
     explanation: With four places there are $\frac{4 \cdot 3}2 = 6$ pairs of different places. A meeting that is possible at all is possible after at most
       $6$ steps. So whoever has looked at the times up to $6$ may stop. One might say $12$, because each walker has a name. But if the two exchange their
-      places, the rest of the two ways can be exchanged, too, and nothing is lost.
+      places, the rest of the two ways can be exchanged, too, and nothing is lost. (The claim is not sharp here. A computer that tries all drawings of arrows
+      finds that $5$ steps are enough for four places.)
     lean:
       status: open
       scope: To be written.

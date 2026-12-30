@@ -1,0 +1,118 @@
+owner: dev.grp.free.conjugacy-in-free-groups.round-a-ring
+piles:
+- name: rings
+  title: The same ring?
+  show: 2
+  place: after the theorem
+  note: '*Cancel round the ring, then compare from every beginning.*'
+  items:
+  - id: dev.grp.free.conjugacy-in-free-groups.round-a-ring/same-class
+    marks:
+      purpose: find-the-conjugate
+      capability: apply
+      about:
+      - grp.free.conjugacy-in-free-groups
+      needs: []
+      world: comparing rings
+      load: 2
+      belief: Equal sums mean conjugate.
+    form: choice
+    question: Which word is conjugate to $a\,b\,a\,b^2$?
+    options:
+    - $b\,a\,b\,a\,b$
+    - $a^2b^3$
+    - $b^{-1}a\,b\,a\,b^{-2}$
+    answer: 0
+    notes:
+    - Begin with the last letter of $ababb$. Then one reads $babab$.
+    - The sums agree. But on this ring two letters $a$ stand side by side, and on the ring of $ababb$ they do not.
+    - The sums of the exponents of $b$ are $-2$ and $3$. Conjugate words have the same sums.
+    explanation: First the sums, for a quick no. Then the rings.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.conjugacy-in-free-groups.round-a-ring/length
+    marks:
+      purpose: shortest-in-the-class
+      capability: apply
+      about:
+      - grp.free.cyclic-reduction-properties
+      needs: []
+      world: striking out round the ring
+      load: 2
+      belief: The reduced word is the shortest one in its class.
+    form: numbers
+    question: How many letters does the shortest conjugate of $a\,b^{-1}a^2b\,a^{-1}b\,a\,b\,a^{-1}$ have?
+    rows:
+    - Letters
+    answer:
+    - 6
+    explanation: Strike out $a$ and $a^{-1}$ at the ends. This leaves $b^{-1}a^2b\,a^{-1}b\,a\,b$, with $8$ letters. The first is $b^{-1}$ and the last $b$. This leaves $a^2b\,a^{-1}b\,a$ with $6$ letters. It begins and ends with $a$, so nothing more can be struck out.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.conjugacy-in-free-groups.round-a-ring/no-conjugator
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.free.conjugacy-in-free-groups
+      needs: []
+      world: proof with a long conjugator
+      load: 3
+      belief: The shortest words of a class are unique.
+    form: fault
+    question: Somebody wants to show that $a^2b$ and $aba$ are not conjugate. Which line is the first that is wrong?
+    options:
+    - Both words are reduced, and in both the first letter is not the inverse of the last one.
+    - So nothing can be struck out round the ring.
+    - Conjugate words without anything to strike out are equal as words.
+    - $a^2b$ and $aba$ are different words, so they are not conjugate.
+    answer: 2
+    explanation: They need only lie on the same ring. Here they do, for $aba = a^{-1}(a^2b)\,a$.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-rings
+  title: Counting classes
+  show: 2
+  place: after the rings of three letters
+  note: '*How often does each ring occur among the words?*'
+  items:
+  - id: dev.grp.free.conjugacy-in-free-groups.round-a-ring/four
+    marks:
+      purpose: rings-of-four
+      capability: apply
+      about:
+      - grp.free.conjugacy-in-free-groups
+      needs: []
+      world: rings of four letters
+      load: 3
+      belief: The number of words divided by four.
+    form: numbers
+    question: There are $84$ words of four letters in $a, a^{-1}, b, b^{-1}$ in which no letter stands beside its inverse, also round the ring. How many rings are these?
+    rows:
+    - Rings
+    answer:
+    - 26
+    explanation: Four words have equal letters, and each is alone on its ring. Eight words look the same after a turn by two places but not by one, as $abab$. They give $4$ rings. The other $72$ lie on rings in fours, which gives $18$. Together $4 + 4 + 18 = 26$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.conjugacy-in-free-groups.round-a-ring/infinite
+    marks:
+      purpose: how-many-classes
+      capability: recognise
+      about:
+      - grp.free.conjugacy-in-free-groups
+      needs: []
+      world: the classes of powers
+      load: 1
+      belief: Conjugation makes infinitely many words equal, so few classes are left.
+    form: yesno
+    question: Has $F(a,b)$ infinitely many conjugacy classes?
+    answer: true
+    explanation: The rings of $a, a^2, a^3, \dots$ have different lengths. One sees it also from the sums of the exponents.
+    lean:
+      status: open
+      scope: To be written.

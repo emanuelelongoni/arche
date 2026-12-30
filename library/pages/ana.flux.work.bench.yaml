@@ -1,0 +1,46 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'any two points of $U$ are joined by a way in $U$'
+- id: B
+  says: '$U$ is open'
+- id: C
+  says: '$F$ is continuous'
+- id: D
+  says: 'the work is $0$ on every closed way'
+lines:
+- says: 'Two ways in $U$ from $p$ to $x$ have the same work: go there on the one and back on the other.'
+  uses: [D]
+- says: 'Fix $p$. The work on any way from $p$ to $x$ defines a function $f(x)$ on $U$.'
+  uses: [1, A]
+- says: 'Go to $x$, and then a small step $h$ along the $i$th axis: $f(x + he_i) - f(x) = \int_0^hF_i(x + se_i)\,ds$.'
+  uses: [2, B]
+- says: 'Divide by $h$. The average of $F_i$ over the short segment tends to $F_i(x)$.'
+  uses: [3, C]
+- says: 'So the partial derivatives of $f$ are the components of $F$, and they are continuous: $F = \operatorname{grad}f$.'
+  uses: [4, C]
+without:
+  A:
+    instead: '$U$ may consist of several pieces'
+    stands: [1]
+    why: 'Line 2 falls. From $p$ one does not reach the other pieces.'
+    still: 'One can choose a point in each piece and still find a function $f$. But it is no longer determined up to one constant.'
+    example: 'Let $U$ be two discs without a common point, and $F = 0$. The function that is $0$ on the one and $1$ on the other has the gradient $0$, and so has the function $0$.'
+  B:
+    instead: '$U$ is any set in which two points are joined by a way'
+    stands: [1, 2]
+    why: 'Line 3 falls. The small step may lead out of $U$.'
+    still: The first two lines use only ways inside of $U$.
+    example: 'Let $U$ be the $x$ axis in the plane and $F = (0, 1)$. The work is $0$ on every way in $U$. There is a function, $f = 0$, but no partial derivative for $y$.'
+  C:
+    instead: '$F$ has jumps, but the integrals exist'
+    stands: [1, 2, 3]
+    why: Line 4 falls. The average over a short segment need not tend to the value at its end.
+    still: Lines 1 to 3 only add up.
+    example: 'On the line let $F(x) = 1$ for $x \ge 0$ and $F(x) = -1$ for $x < 0$. Then $f(x) = |x|$, which has no derivative at $0$.'
+  D:
+    instead: 'the work is $0$ on some closed ways'
+    stands: []
+    why: The first line falls. The work can depend on the way.
+    still: All other lines rest on the first.
+    example: 'The field $(-y, x)$ has the work $2\pi$ on the unit circle. It is no gradient, since $1 \ne -1$ in the test with the derivatives.'

@@ -1,0 +1,42 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that over every ideal of a Noetherian ring there are finitely many prime ideals with a product inside it, drawn as two stems. The left one takes a
+  largest exception and cuts once. The right one cuts until only prime ideals are left and shows that the tree is finite. Both stand on the fact that no climb
+  of ideals goes on for ever.
+caption: 'The cut is the same in both. The left proof makes one, the right proof makes them all.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: 'finitely many prime ideals<br>over $I$ with product in $I$'
+    wide: [50, 56, 50, 96]
+    narrow: [50, 56, 80, 96]
+    tone: goal
+  one:
+    text: '**The largest exception**<br>one cut,<br>two known lists'
+    wide: [22, 216, 38, 116]
+    narrow: [24, 216, 45, 134]
+  tree:
+    text: '**The tree of cuts**<br>multiply from the ends<br>down to the root'
+    wide: [77, 216, 38, 116]
+    narrow: [76, 216, 45, 134]
+  largest:
+    text: 'if one ideal is bad,<br>there is a largest bad one'
+    wide: [22, 390, 38, 92]
+    narrow: [24, 420, 45, 110]
+  finite:
+    text: 'every branch ends,<br>so the tree is finite'
+    wide: [77, 390, 38, 92]
+    narrow: [76, 420, 45, 110]
+  ground:
+    text: 'no climb of ideals<br>goes on for ever'
+    wide: [50, 584, 56, 90]
+    narrow: [50, 664, 88, 92]
+    tone: ground
+struts:
+  - [one, goal, 14, -20]
+  - [tree, goal, 14, 20]
+  - [largest, one, 14, 0]
+  - [finite, tree, 14, 0]
+  - [ground, largest, 14, -60]
+  - [ground, finite, 14, 60]

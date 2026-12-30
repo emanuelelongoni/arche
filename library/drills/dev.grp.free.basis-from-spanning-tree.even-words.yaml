@@ -1,0 +1,142 @@
+owner: dev.grp.free.basis-from-spanning-tree.even-words
+piles:
+- name: plan
+  title: Walk on the plan
+  show: 2
+  place: after the theorem
+  note: '*Walk from left to right.* Write down a generator only for arrows outside the tree.'
+  items:
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/rewrite
+    marks:
+      purpose: write-in-the-basis
+      capability: apply
+      about:
+      - grp.free.eg-even-length-subgroup
+      needs: []
+      world: words of even length
+      load: 2
+      belief: One has to guess the product.
+    form: choice
+    question: The words of even length have the free basis $u = a^2$, $v = ba^{-1}$, $w = ab$, as in the drawing. Which product is $b^2$?
+    options:
+    - $vw$
+    - $wv$
+    - $v^2u$
+    answer: 0
+    notes:
+    - '$ba^{-1} \cdot ab = b^2$. On the plan: $b$ from even to odd gives $v$, $b$ from odd to even gives $w$.'
+    - $ab \cdot ba^{-1} = ab^2a^{-1}$. The letters are the right ones, but the walk begins with $v$.
+    - $ba^{-1}ba^{-1}a^2 = ba^{-1}ba$. Here $a$ does not vanish.
+    explanation: Each $b$ on the walk is an arrow outside the tree, one from even to odd and one from odd to even.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/count
+    marks:
+      purpose: count-arrows
+      capability: apply
+      about:
+      - grp.free.basis-from-spanning-tree
+      needs: []
+      world: plan with five points
+      load: 2
+      belief: The number depends on the tree.
+    form: numbers
+    question: A subgroup of the free group on two letters has a plan with five points. How many arrows are there, and how many lie outside a spanning tree?
+    rows:
+    - Arrows
+    - Outside the tree
+    answer:
+    - 10
+    - 6
+    explanation: From each of the five points two arrows go out. A tree that reaches five points has four arrows, one for each point except the first. Six are left, whichever tree one takes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/five-elements
+    marks:
+      purpose: finite-subgroup-of-a-free-group
+      capability: explain
+      about:
+      - grp.free.nielsen-schreier
+      needs: []
+      world: subgroups of a free group
+      load: 2
+      belief: A small subgroup could hide in a large group.
+    form: yesno
+    question: Can a subgroup of a free group have exactly five elements?
+    answer: false
+    explanation: Every subgroup is free. A free group on no letters has one element, and with at least one letter $x$ the powers of $x$ are already infinitely many.
+    lean:
+      status: open
+      scope: To be written.
+- name: trees
+  title: Choose a tree
+  show: 2
+  place: after the false claim
+  note: '*Two trees, two bases.* The subgroup is the same.'
+  items:
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/tree-or-not
+    marks:
+      purpose: recognise-a-spanning-tree
+      capability: recognise
+      about:
+      - grp.free.spanning-tree
+      needs: []
+      world: plan with three points
+      load: 2
+      belief: Any set of enough arrows is a tree.
+    form: choice
+    question: In the plan with three points $a$ exchanges $2$ and $3$, $b$ exchanges $1$ and $2$, $a$ keeps $1$, and $b$ keeps $3$. Which two arrows form a spanning tree?
+    options:
+    - $b$ from $2$ to $1$ and $a$ from $2$ to $3$
+    - $b$ from $1$ to $2$ and $b$ from $2$ to $1$
+    - $a$ from $1$ to $1$ and $b$ from $1$ to $2$
+    answer: 0
+    notes:
+    - All three points are joined, and in only one way. Arrows may be walked backwards.
+    - These two join $1$ and $2$ twice, and $3$ is not reached.
+    - A loop never belongs to a tree, and $3$ is not reached.
+    explanation: A tree needs one arrow for each point except the first, and it must reach every point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/conjugate
+    marks:
+      purpose: change-the-start
+      capability: explain
+      about:
+      - grp.free.coset-graph
+      needs: []
+      world: change of the first point
+      load: 3
+      belief: The words that lead from another point back to it are the same words.
+    form: yesno
+    question: In the same plan let $K$ consist of the words that lead from $2$ to $2$. Is $K = b^{-1}Hb$, where $H$ consists of the words that lead from $1$ to $1$?
+    answer: true
+    explanation: The word $b$ leads from $1$ to $2$. If $h$ leads from $1$ to $1$, then $b^{-1}hb$ leads from $2$ to $1$, to $1$, and to $2$. Conversely, if $k$ is in $K$, then $bkb^{-1}$ is in $H$. So another first point gives a conjugate subgroup.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.basis-from-spanning-tree.even-words/proof-basis
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.free.basis-from-spanning-tree
+      needs: []
+      world: proof with chosen words
+      load: 3
+      belief: The proof never uses the tree.
+    form: fault
+    question: For each coset $p$ of $H$ somebody chooses any word $t_p$ that leads to it. They want to show that the elements $g = t_p x t_q^{-1}$ other than $e$ obey no relation. Which line is the first that is wrong?
+    options:
+    - Each $g$ is a word that leads from $H$ to $H$.
+    - Each $g$ contains the letter $x$ of its arrow.
+    - In a product in which no $g$ stands beside its inverse, this letter is never cancelled.
+    - So the product is a word that is not empty.
+    answer: 2
+    explanation: Without a tree the letter in the middle can cancel at once. For one letter $a$, $H = \langle a^2 \rangle$ and $t_q = a^3$ the element $a \cdot a^{-3}$ is $a^{-2}$, and its first letter is gone. In line 2 the word is meant as written, so it is still right.
+    lean:
+      status: open
+      scope: To be written.

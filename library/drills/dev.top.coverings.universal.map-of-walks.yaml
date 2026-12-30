@@ -1,0 +1,173 @@
+owner: dev.top.coverings.universal.map-of-walks
+piles:
+- name: map-of-walks
+  title: On the map
+  show: 2
+  place: after the section on why no loop is left
+  note: '*A place on the map is a walk, up to deformation.* To compare two walks, go out along the one and back along the
+    other, and ask if this loop can be pulled to a point.'
+  items:
+  - id: dev.top.coverings.universal.map-of-walks/same-place
+    marks:
+      purpose: walk-classes
+      capability: apply
+      about:
+      - top.coverings.universal
+      needs: []
+      world: two rings
+      load: 1
+      belief: Two walks with the same counts lead to the same place of the map.
+    form: choice
+    many: true
+    question: On two ring roads that touch, $a$ and $b$ are one round on each. A bar means backwards. Which walks lead to
+      the same place of the map as $ab$?
+    options:
+    - $a \, b \, b \, \overline b$
+    - $b \, a$
+    - $b \, \overline b \, a \, b$
+    - $a \, b \, a$
+    - a walk that stands still for a while and then does $ab$
+    notes:
+    - ''
+    - Counting is not enough.
+    - ''
+    - Where does the last round lead?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A step followed at once by the same step back can be left out. The pause changes only the timetable. $ba$
+      has the same counts, but another class.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/screens-count
+    marks:
+      purpose: walk-classes
+      capability: apply
+      about:
+      - top.coverings.universal
+      - top.coverings.examples
+      needs: []
+      world: torus
+      load: 1
+      belief: One must also know the order of the exits.
+    form: numbers
+    question: In the game, a walk begins and ends at the same place. It leaves the screen $5$ times on the right, $3$ times
+      on the left, once at the top and never at the bottom. The map is laid out with unit squares.
+    rows:
+    - How far to the right of its beginning does it end on the map?
+    - How far above its beginning?
+    - The walk is repeated $4$ times in all. How far to the right does it end now?
+    answer:
+    - '2'
+    - '1'
+    - '8'
+    explanation: On the torus the group of loops is $\mathbb Z \times \mathbb Z$, so counting with signs is enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/simply-connected-base
+    marks:
+      purpose: walk-classes
+      capability: recognise
+      about:
+      - top.coverings.universal
+      needs: []
+      world: simply connected space
+      load: 1
+      belief: The unfolded space is always larger.
+    form: yesno
+    question: $X$ is already simply connected and locally path connected. Is the map of its walks a new space?
+    answer: false
+    explanation: Any two walks from $x_0$ with the same end are homotopic. So over each place there is exactly one class.
+      The covering has one sheet, and it is a homeomorphism.
+    lean:
+      status: open
+      scope: To be written.
+- name: small-loops
+  title: Can small loops be pulled together?
+  show: 2
+  place: after the section on rings that shrink
+  note: '*Small loops, large space.* The loop has to be near the place, but the deformation may use the whole space. One bad
+    place is enough to spoil the map.'
+  items:
+  - id: dev.top.coverings.universal.map-of-walks/has-universal
+    marks:
+      purpose: small-loops
+      capability: recognise
+      about:
+      - top.coverings.universal
+      - top.sheets.false-universal
+      needs: []
+      world: plane
+      load: 2
+      belief: Every path connected part of the plane has a universal covering.
+    form: choice
+    many: true
+    question: Which spaces have a simply connected covering?
+    options:
+    - the surface of a ball
+    - the plane without two points
+    - infinitely many rings that touch at $0$, with radii that tend to $0$, in the plane
+    - a net of finitely many wires in one piece
+    - the plane without the points $0$ and $\frac1n$, $n = 1, 2, 3, \dots$, together with the point $0$ again
+    notes:
+    - ''
+    - ''
+    - Which neighbourhoods has $0$?
+    - ''
+    - Look near $0$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the last space every disc around $0$ contains missing points. A small loop around one of them turns around
+      it, so it cannot be pulled to a point in the space.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/tent-over-rings
+    marks:
+      purpose: small-loops
+      capability: recognise
+      about:
+      - top.coverings.universal
+      needs: []
+      world: cone
+      load: 1
+      belief: Small loops must be contractible near their place.
+    form: yesno
+    question: All points of the shrinking rings are joined with one new point above the plane by segments. Has this tent a
+      simply connected covering?
+    answer: true
+    explanation: The tent is itself simply connected, for everything can be moved up to the tip. So it covers itself. That
+      small loops near the ground cannot be pulled together near the ground does not matter.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/union-of-rings
+    marks:
+      purpose: small-loops
+      capability: reconstruct
+      about:
+      - top.sheets.false-universal
+      needs: []
+      world: shrinking rings
+      load: 1
+      belief: Small loops can always be pulled together.
+    form: fault
+    question: Someone shows that one round on the ring $C_3$ can be pulled to a point in the union $H$ of all shrinking rings.
+      Which is the first line that does not follow?
+    lines:
+    - The rings $C_n$ shrink to the point $0$.
+    - So for each neighbourhood of $0$ the loop around $C_n$ lies in it, if $n$ is large.
+    - So a round on $C_n$ with large $n$ is nearly standing still, and it is homotopic to standing still.
+    - A round on $C_3$ can be moved to one on $C_n$, so it can be pulled to a point too.
+    answer: 2
+    explanation: Near is not homotopic. Pressing the other rings to $0$ one sees that no single round on any ring can be pulled
+      to a point, however small the ring is. The last line does not follow either.
+    lean:
+      status: open
+      scope: To be written.

@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if a map is a point in it, and if one asks which maps are near this point, where a sequence of maps goes, or which maps are joined by a path. What a limit of functions inherits, and that polynomials come close to every continuous function on an interval, is asked in *What survives when functions converge, and what is lost?* The laws that function spaces share with powers of sets belong to *When can functions themselves be an object?* How to tell the kinds of loops apart is asked in *What do the loops in a space know about it?*
 readings:
   - id: what-mean-for-family-maps
+    exists: dev.top.mapping.compact-films.bright-ridge
     question: What does it mean for a family of maps to vary continuously?
     role: spine
     answer: >-
@@ -37,6 +38,7 @@ readings:
       Say first what the reader knows. Apart from the origin itself the function is constant on each line through the origin, and along the diagonal it does not tend to $0$. The new thing is that one variable is now a time, and that a map is asked to move. The word film needs a sentence too. On the page about laws of change a film was a moving state, and its picture was one state. Here the picture at a time is a whole map. The wrong turn is to ask each pixel only for a time from which on it is dark itself, and to take the least of these times. The pixel $x$ has a brightness less than $\frac12$ only for $t<(2-\sqrt3)x$, about $0.27x$, or for $t>(2+\sqrt3)x$. The times near $0$ that serve for all pixels do not exist. The compactness of the screen seems not to help. So ask each pixel for more, for a time that also serves for its neighbours. In the film the pixel $0$ has no answer to this. If every pixel has one, finitely many of the forms are enough, for each given brightness. This is the tube lemma, and it answers the opening. It does not say in advance which pixels to choose. So the proof that teaches most is Step 2 of the theorem. The reader can find it from the last problem of the page about limits of solvable problems, which says that a greatest value depends continuously on a parameter. Say with top.family.test that continuity at each pixel is also continuity for a topology on the maps, the one of the product, so that the question is which topology is the right one. For the space of parameters $1,2,3,\dots$ with one new point the theorem speaks about uniform convergence of a sequence. The finished page about the exchange of limits has this case as a problem, for functions on $[0,1]$. New are the arbitrary compact space and the arbitrary parameters. Picture, a square with places to the right and times upwards, the bright ridge that runs into the corner, and beside it a film with a tube around its lower edge. The problem x.top.mapping.films closes the page.
 
   - id: which-topology-do-maps-deserve
+    exists: dev.top.mapping.wishes.turning-line
     question: Is there one right topology on a set of maps?
     role: spine
     answer: >-
@@ -72,6 +74,7 @@ readings:
       The wrong turn is that more open sets are safer. Call every set of maps open. Then the turning line is no longer continuous, since the set that contains only the function $0$ would be open, and it is reached at one time only. With few open sets families count as continuous that are no films, and with many some films no longer do. Draw four of the topologies in a row, each place alone, uniform on compact sets, uniform everywhere, and all sets open, and say that the row shows only these. Then let the reader try to find two right topologies. If the time is the only parameter allowed, this can happen. Take the maps from one point to the rational numbers. All films over $[0,1]$ are constant, and the usual topology and the one with all sets open both have only constant paths. This is why every space of parameters is allowed. Now ask which space of parameters knows most. It is the set of maps itself, and its film is evaluation. The reader has seen a space tested on itself for the product, so part (b) of the first theorem can be left to the reader, with a hint. Spend the page on the wishes, and find them instead of giving them. Ask of a film for which times the picture sends a compact set $K$ into an open set $U$. By the tube lemma, used for the film over $K$ only, these times form an open set. So by the first theorem the set of all maps with $f(K)\subseteq U$ is open in every topology that lets only films pass. After that only the last question is left, whether these sets suffice. Here one needs inside each open set around a point a compact neighbourhood of it. That is top.family.shrink, and no earlier page has it. Prove it in three lines. Add one new point, so that the space becomes compact and Hausdorff. The complement of the open set is then compact, and it is separated from the point by disjoint open sets. The closure of the open set around the point is as wanted. The third theorem translates the wishes into distances. State it in the text, use it for the turning line, on $[-r,r]$ the difference between $tx$ and $0$ is at most $|t|r$, and put its proof in a fold. The older books call the two conditions splitting and conjoining. For the last line of what the reader can do, give one example in the text. The shift of a function on the line depends continuously on the function and the amount together, because $f(x+s)$ is continuous in $x$, $s$ and $f$. The problem x.top.mapping.line closes the page. In its last part one proves that composition is continuous without mentioning a compact set.
 
   - id: which-spaces-refuse
+    exists: dev.top.mapping.locally-compact.tents-over-holes
     question: Must there be a right topology on a set of maps?
     role: spine
     answer: >-
@@ -96,7 +99,32 @@ readings:
     note: >-
       Short. Begin with the case of the rational numbers, in five lines. The tents over $\sqrt2$ do no harm yet, for $\sqrt2$ is far from $0$. One would simply choose a smaller neighbourhood of $0$. The wrong turn is that this always helps, and that the last page has only chosen its open sets badly, because it used compact ones, which contain no interval of rational numbers. So take any topology that does it. Then somebody has to name a neighbourhood $U$ of $0$ among the rational numbers, and a neighbourhood $W$ of the function $0$, with $|f(x)|<1$ for all $x\in U$ and $f\in W$. The set $U$ contains all rational numbers of some interval around $0$. Only now choose an irrational number in this interval and put the tents there. They are a film, so in the end they lie in $W$, and they have values above $1$ in $U$. For each single narrow tent a smaller $U$ would help, but $U$ comes first. Then ask what was used, and find that it is a sequence near the point of which no subsequence converges. This gives the general theorem. In the general proof the points $x_n$ move, and the tents stand over them. For the opening they all stand over one missing point, and the reader should compare the two. The reader has met tents that run to a missing end of an interval. New is the order of the choices. The last space of parameters is $1,2,3,\dots$ with one new point $\infty$, and its neighbourhoods of $\infty$ contain almost all $n$. Picture, the rational line with a hole, the interval around $0$ drawn first, and the tents that get narrower over the hole. The problem x.top.mapping.linear closes the page.
 
+  - id: may-one-glue-first
+    exists: dev.top.mapping.glue-and-move.one-nail
+    question: May one glue first and move afterwards?
+    role: spine
+    answer: >-
+      If time is a locally compact Hausdorff space, yes. A film on the old space in which glued points always have the same value is a film on the glued space, because glued points have the same history and the histories depend continuously on the point. If only fractions are moments, it can fail. For locally compact Hausdorff spaces of places and parameters the two ways to freeze a variable give homeomorphic spaces of maps.
+    opening: >-
+      Hang an endless string on one nail, so that all whole numbers of it touch the nail. Its temperature is continuous in place and time together, and at each moment the nail has one temperature. Is the temperature on the loops continuous in place and time together? Each loop allows a span of time around a given moment, and infinitely many spans may shrink to nothing.
+    able:
+      - pass a deformation from a space to a glued space
+      - decide for which times this is allowed
+      - compare two spaces of maps by their continuous families
+    needs:
+      function-spaces/which-topology-do-maps-deserve: The right topology on a set of maps, which lets exactly the films pass.
+      function-spaces/which-spaces-refuse: On functions on the fractions no topology is right.
+      gluing-spaces/how-points-are-glued: Quotient spaces, and maps out of them.
+      compact/when-limit-solvable: The tube lemma, for the direct proof.
+    atoms: [top.mapping.glue-and-move, top.mapping.exponential-homeomorphism]
+    shows:
+      proofs: [top.mapping.glue-and-move.proof, top.mapping.exponential-homeomorphism.proof]
+      refutes: [top.mapping.false-glue-and-move]
+    note: >-
+      Added on 30 December 2026 by Opus 5.6, after the readings of the inquiry were written, since no page proved the exponential law as a homeomorphism or said what it is good for. The wrong turn is to look for one span of time by hand. Turn the film round instead, and use the right topology twice, once in each direction.
+
   - id: when-must-sequence-functions-have
+    exists: dev.top.mapping.ascoli.notes-in-a-grid
     question: When must a sequence of functions have a convergent subsequence?
     role: spine
     answer: >-
@@ -125,6 +153,7 @@ readings:
       Let the reader find the reason for $\frac15$. A place is at most $\frac1{20}$ away from a noted one. The wrong turn is to choose a subsequence that converges at one of the numbers $\frac m{2^i}$, a thinner one that converges at the next, and so on, and to take the diagonal. It converges at all these numbers, and they are dense, so everything seems done. Try it with $\sin(2^j\pi x)$. At such a number all but finitely many values are $0$, and nothing has to be chosen. At $x=\frac13$ the values from $j=1$ on are alternately about $0.866$ and $-0.866$. The step from the dense set to its neighbours fails, and what is missing is one margin for all functions. So the diagonal is right and needs one more hypothesis, and this is the older theorem with its proof. The word margin was used before for one radius that serves for all points of a compact space. Here it is a neighbourhood of one point that serves for all functions, and the page says so. The new theorem says that the hypothesis is also necessary. That the space is compact is needed too. On the whole line the tents of height $1$ over the numbers $1,2,3,\dots$ satisfy both conditions, and no subsequence converges uniformly. The proof that teaches most is Step 1. It is the tube lemma of the first page with the roles exchanged. There one neighbourhood of a time served for all places, and here one neighbourhood of a place serves for all functions. The other direction uses the product of compact spaces, and its point is that with a common margin finitely many values nearly fix a function, as the notes of the opening do. If the page gets long, prove this direction in the text only for sequences on a compact metric space, by the diagonal. Picture, a grid with ten columns and a path of notes that goes up one, stays, or goes down one, with a strip around it, and beside it three sines. The problem x.top.mapping.sines closes the page.
 
   - id: what-limits-of-attempts-solve
+    exists: dev.top.mapping.attempts.two-buckets
     question: What are attempts worth if they do not settle?
     role: spine
     answer: >-
@@ -151,6 +180,7 @@ readings:
       The answer to the first question is that neither half is wrong. Both $t^2$ and $0$ are solutions from the start $0$, and the reader knows this bucket from the page about laws of change, with a fan of its films. New are that there are no others, and that attempts can jump between the edges of the fan. Then say what an attempt is. Put it into the integral equation and measure what is missing. The error is measured there and not by the speed, because polygons have corners. The wrong turn is to compare each attempt with the next one, as in the theorem on contractions. This needs a factor, and here there is none, because the speed changes too fast near $0$. That the whole sequence converges is false, so it cannot be proved. Give up the sequence and keep a subsequence. The common margin comes for nothing from the bound $M$ of the speed, but it is $M|t-s|+2\varepsilon_k$, so it serves only from some $k$ on, and the finitely many others are treated one by one. Make a pause there. The part that teaches most is (c). If there is only one place to go, all must go there, and this is proved without an estimate of the distance. With a bound $|F(t,x)-F(t,y)|\le L|x-y|$ the reader could have found such an estimate. So show right after it a law without such a bound that has only one solution, the emptying bucket with the speed $-2\sqrt x$. Two solutions never get further apart, because the higher one falls faster. The page about laws of change says this in a note, with the proof. New is what follows for attempts. The theorem of Peano was stated without proof on the page about laws of change, and it gets its proof here, for a short time. The attempts are motions that react with a delay of $\frac1k$, and their errors are at most $\frac Mk$. Steps 2 and 3 of that proof are the theorem of the page, so only the delay is new. Take from part (d) the picture. For the bucket the heights that can be reached at the time $1$ fill $[0,1]$. The counterexample in infinite dimension is infinitely many buckets with the speed $\sqrt x$, half of the one before, the $n$th with an extra inflow $\frac1n$. After the time $t$ each stands at $\frac{t^2}4$ or higher, so the list of heights has left the space. Ask which step breaks. The law is uniformly continuous and bounded on balls, and only the compact ball is missing. Picture, the fan of the solutions $0$ and $(t-c)^2$, with the attempts that jump between its two edges. The problem x.top.mapping.polygons closes the page. It proves Peano's theorem a second time, and its part (c) is the emptying bucket.
 
   - id: can-symmetries-run-away
+    exists: dev.top.mapping.isometry-group.forty-four-turns
     question: Can the symmetries of a compact space run away?
     role: tangent
     answer: >-
@@ -174,6 +204,7 @@ readings:
       The wrong turn is that each point comes back near its place at some time, so one only has to wait for all of them. There are infinitely many points, and each has its own times. The return has to be proved for the symmetry as one point of a space of maps. The proof that teaches most is Step 4, a pigeonhole. Cover the group by $N$ small sets. Among the first $N+1$ powers two lie in the same set, and because the symmetry keeps distances one can take the common part of the two powers away. The number $N$ is found before the symmetry is chosen. It is the count of the opening, with small sets of maps in the place of the arcs. That finitely many small sets suffice is what the compactness of the group gives. For the endless lists do it by hand too. A symmetry permutes the beginnings of each length, and there are finitely many permutations. For contrast, the shifts of the line keep distances and run away. The map $x\mapsto x^2$ of $[0,1]$ is a homeomorphism that drags everything but one point to $0$. The problem x.top.mapping.hidden-distance asks which groups keep some distance that gives the same topology, and it closes the page. Picture, a circle with the marks after $1,2,\dots,44$ turns, the last one beside the start.
 
   - id: how-many-kinds-of-maps
+    exists: dev.top.mapping.never-opposite.cord-over-a-pond
     question: How many maps are there, if a map may be deformed?
     role: spine
     answer: >-

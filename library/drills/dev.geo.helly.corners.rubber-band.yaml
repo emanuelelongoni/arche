@@ -1,0 +1,182 @@
+owner: dev.geo.helly.corners.rubber-band
+piles:
+- name: corners
+  title: Corner or not?
+  show: 3
+  note: '*Try the middle.* To show that a point is no corner, find two points of the set with this point halfway. To show that it is one, find a wall.'
+  items:
+  - id: dev.geo.helly.corners.rubber-band/find-the-corners
+    marks: {purpose: recognise-corners, capability: recognise, about: [geo.convex.extreme], needs: [], world: sets in the plane, load: 1, belief: A corner
+        is where the edge has a kink.}
+    form: choice
+    many: true
+    question: Which points are corners (extreme points) of the half disc $x^2 + y^2 \le 1$, $y \ge 0$?
+    options:
+    - $(1, 0)$
+    - $(0, 1)$
+    - $(0, 0)$
+    - $\left(\frac35, \frac45\right)$
+    - $\left(\frac12, 0\right)$
+    notes:
+    - ''
+    - The edge is round here. Is the point in the middle of two others?
+    - It is the middle of $(-1, 0)$ and $(1, 0)$.
+    - All points of the circle are alike in this.
+    - It is between $(0, 0)$ and $(1, 0)$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: All points of the half circle are corners, and also its two ends. There need not be a kink. The other points of the straight side lie between
+      two points of it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/corners-of-a-shadow
+    marks: {purpose: recognise-corners, capability: apply, about: [geo.convex.extreme], needs: [], world: solids in space, load: 2}
+    form: numbers
+    question: How many extreme points has each of these sets?
+    rows:
+    - the hull of the ten points $(k, k^2)$ with $k = 1, \dots, 10$
+    - the hull of the ten points $(k, 2k)$ with $k = 1, \dots, 10$
+    - a cube with its inside
+    answer:
+    - 10
+    - 2
+    - 8
+    explanation: The points $(k, k^2)$ lie on a parabola, and each of them has a tangent with all the others above it. The points $(k, 2k)$ lie on one line,
+      so the hull is a segment with two ends.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/product-of-corners
+    marks: {purpose: average-of-the-greatest, capability: explain, about: [geo.convex.extreme.proof], needs: [], world: any dimension, load: 2, belief: A
+        corner of a set is a corner of every set that contains it.}
+    form: choice
+    many: true
+    question: $C$ and $D$ are compact convex sets in the plane, and $e$ is a point of both. Which statements are always true?
+    options:
+    - If $C \subseteq D$ and $e$ is a corner of $D$, then $e$ is a corner of $C$.
+    - If $C \subseteq D$ and $e$ is a corner of $C$, then $e$ is a corner of $D$.
+    - If $e$ is a corner of $C$, then $e$ is a corner of $C \cap D$.
+    - If a wall touches $C$ only in $e$, then $e$ is a corner of $C$.
+    notes:
+    - ''
+    - Put a small square into a large disc.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If $e$ is not a middle in a larger set, it is not one in a smaller set either. This gives the first and the third. For the last: if $e$
+      is the middle of $x$ and $y$, then $u \cdot e$ is the mean of $u \cdot x$ and $u \cdot y$, and both are at most $u \cdot e$. So both points lie in
+      the wall, and they are equal to $e$. The second is false: the corner of a small square inside a disc is an inner point of the disc.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/fault-with-the-wall
+    marks: {purpose: go-down-in-dimension, capability: explain, about: [geo.convex.extreme.proof], needs: [], world: any dimension, load: 2}
+    form: fault
+    question: Someone proves that every corner $e$ of a compact convex set $C$ in the plane, which has inner points, is found by one wall. Which is the
+      first line that does not follow?
+    lines:
+    - The corner $e$ is not an inner point of $C$.
+    - So there is a direction $u \ne 0$ with $u \cdot y \le u \cdot e$ for all $y \in C$.
+    - The part $F$ of $C$ with $u \cdot y = u \cdot e$ is a segment or a point, and $e$ is a corner of it.
+    - Since $e$ is a corner, $F$ consists of $e$ alone.
+    answer: 3
+    explanation: $e$ can be an end of a segment $F$. This happens at $(1, 1)$ for the rubber band around two coins, where no other direction $u$ is possible.
+    lean:
+      status: open
+      scope: To be written.
+- name: walls
+  title: The greatest value
+  show: 3
+  note: '*Convex means: go to the corners.* For the greatest value this is enough. For the smallest it is not.'
+  items:
+  - id: dev.geo.helly.corners.rubber-band/greatest-on-triangle
+    marks: {purpose: test-the-corners, capability: apply, about: [geo.helly.max-at-corner], needs: [], world: a triangle, load: 1}
+    form: numbers
+    question: Let $f(x, y) = x^2 + 3y^2 - 2x$ on the triangle with the corners $(0, 0)$, $(4, 0)$, $(0, 2)$, with its inside.
+    rows:
+    - the greatest value
+    - the first coordinate of the place where it is taken
+    answer:
+    - 12
+    - 0
+    explanation: $f$ is convex, as a sum of squares and an affine function. At the corners it is $0$, $16 - 8 = 8$ and $12$. So the greatest value is $12$,
+      at $(0, 2)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/which-functions
+    marks: {purpose: test-the-corners, capability: recognise, about: [geo.helly.max-at-corner], needs: [], world: a square, load: 2, belief: The greatest
+        and the smallest value of a convex function are both at corners.}
+    form: choice
+    many: true
+    question: Let $C$ be the square $-1 \le x, y \le 1$. Which of these values are certain to be taken at one of the four corners (perhaps elsewhere, too)?
+    options:
+    - the greatest value of $|x| + |y|$
+    - the smallest value of $x^2 + y^2$
+    - the greatest value of $x - 5y$
+    - the smallest value of $x - 5y$
+    - the greatest value of $xy$
+    notes:
+    - ''
+    - It is $0$, in the middle.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: $|x| + |y|$ and $x - 5y$ are convex, and $-(x - 5y)$ is, too. The function $xy$ is not convex, but it is affine in $x$ and affine in $y$,
+      and its greatest value $1$ is taken at $(1, 1)$. The smallest value of a convex function is often taken inside.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/farthest-from-where
+    marks: {purpose: find-by-the-farthest, capability: apply, about: [geo.helly.farthest], needs: [], world: a square, load: 2}
+    form: choice
+    question: $C$ is the square with the corners $(0, 0)$, $(1, 0)$, $(1, 1)$, $(0, 1)$, with its inside. For which places $z$ is $(1, 1)$ a point of $C$
+      that is farthest from $z$?
+    options:
+    - $z = (x, y)$ with $x \le \frac12$ and $y \le \frac12$
+    - only $z = (0, 0)$
+    - $z = (x, y)$ with $x + y \le 1$
+    - all $z$ outside the square
+    notes:
+    - ''
+    - Try $(0.1, 0)$.
+    - Try $(0.9, 0)$. Which corner is farthest?
+    - Try $(2, 2)$.
+    answer: 0
+    explanation: The farthest point is a corner. $(1, 1)$ is at least as far as $(0, 1)$ exactly if $x \le \frac12$, and at least as far as $(1, 0)$ exactly
+      if $y \le \frac12$. Then it is also at least as far as $(0, 0)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.corners.rubber-band/does-it-prove-a-corner
+    marks: {purpose: find-by-the-farthest, capability: explain, about: [geo.helly.false-corner-alone], needs: [], world: any convex set, load: 2, belief: Every
+        corner is the farthest point from some place.}
+    form: choice
+    question: $e$ is a corner of a compact convex set $C$ in the plane, and you cannot find a place from which $e$ is the farthest point. What may you conclude?
+    options:
+    - 'Nothing: there are corners of this kind.'
+    - You have not looked far enough away.
+    - $C$ is not compact.
+    - $e$ is not a corner after all.
+    notes:
+    - ''
+    - For the rubber band no distance is enough.
+    - It is compact by assumption.
+    - Corners are defined by middles, not by distances.
+    answer: 0
+    explanation: A farthest point is always a corner with a wall of its own. The point $(1, 1)$ of the band around two coins is a corner without such a
+      wall, so it is farthest from no place. But the farthest points come as near to it as one likes.
+    lean:
+      status: open
+      scope: To be written.

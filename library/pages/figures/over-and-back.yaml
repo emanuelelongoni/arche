@@ -1,0 +1,35 @@
+# How the two halves of the correspondence hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  The correspondence stands on two halves. For subgroups, over and back is the identity by the theorem of Artin, which stands on a shortest solution of linear equations. For fields, over and back is the identity because the large field is Galois over every field in between, which stands on the description by a polynomial with simple roots.
+caption: 'The two halves have different reasons. The left one needs only that the group is finite. The right one needs that no root is missing and that all roots are simple.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 504}
+rooms:
+  goal:
+    text: 'Subgroups and fields<br>in between are one list'
+    wide: [50, 62, 46, 90]
+    narrow: [50, 62, 84, 96]
+    tone: goal
+  groups:
+    text: '**From a group**<br>who fixes all that $H$<br>fixes lies in $H$'
+    wide: [25, 244, 42, 120]
+    narrow: [24, 276, 46, 156]
+  fields:
+    text: '**From a field**<br>the group of $M$ fixes<br>nothing outside $M$'
+    wide: [76, 244, 42, 120]
+    narrow: [76, 276, 46, 156]
+  shortest:
+    text: 'A shortest solution of<br>a fixed system is fixed'
+    wide: [25, 468, 42, 100]
+    narrow: [24, 582, 46, 126]
+    tone: ground
+  roots:
+    text: 'The same polynomial<br>gives all roots over $M$'
+    wide: [76, 468, 42, 100]
+    narrow: [76, 582, 46, 126]
+    tone: ground
+struts:
+  - [groups, goal, 14, -20]
+  - [fields, goal, 14, 20]
+  - [shortest, groups, 14, 0]
+  - [roots, fields, 14, 0]

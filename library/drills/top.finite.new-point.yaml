@@ -1,0 +1,169 @@
+owner: top.finite.new-point
+piles:
+- name: near-infinity
+  title: Near infinity
+  show: 2
+  note: '*What is left outside is compact.* To decide whether a set is a neighbourhood of the new point, look at its complement.
+    Is it contained in a compact part of the space?'
+  items:
+  - id: top.finite.new-point/neighbourhoods
+    marks:
+      purpose: recognise-neighbourhoods
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: plane
+      load: 1
+      belief: One may go to infinity in one direction only.
+    form: choice
+    many: true
+    question: Add one point $\infty$ to the plane. Which sets, together with $\infty$, contain an open set around $\infty$?
+    options:
+    - all points at a distance of more than $100$ from the origin
+    - all points $(x, y)$ with $x > 100$
+    - all points with $|x| + |y| > 1$
+    - all points $(x, y)$ with $xy \ne 0$
+    - all points except ten
+    notes:
+    - ''
+    - Is the complement contained in a disc?
+    - ''
+    - Do the axes lie in a compact set?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The complement has to lie in a compact set, so it has to be bounded. A half plane leaves out points in all
+      the other directions. The two axes are not bounded.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.finite.new-point/compact-again
+    marks:
+      purpose: find-compactification
+      capability: apply
+      about:
+      - top.finite.new-point
+      needs: []
+      world: plane
+      load: 1
+      belief: The new point always lies far outside.
+    form: yesno
+    question: Let $X$ be the closed disc without its centre, and add one point $\infty$ as above. Is the result homeomorphic
+      to the closed disc?
+    answer: true
+    explanation: The closed disc is a compact Hausdorff space, and without its centre it is $X$. So it is the space with the
+      new point. The missing point has been put back.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.finite.new-point/which-hausdorff
+    marks:
+      purpose: recognise-locally-compact
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 2
+      belief: Every part of a locally compact space is locally compact.
+    form: choice
+    many: true
+    question: For which parts $X$ of the line is the line's own topology on $X$ locally compact?
+    options:
+    - all numbers except $0$
+    - the irrational numbers
+    - all numbers $x$ with $0 \le x < 1$
+    - the numbers $0, 1, \frac12, \frac13, \dots$
+    - all numbers whose decimal expansion ends
+    notes:
+    - ''
+    - Can an open interval of irrational numbers lie in a compact set of them?
+    - ''
+    - ''
+    - These are some of the fractions.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Open parts and closed parts of the line are locally compact, and so is $[0, 1)$. In the second and the last
+      set every interval has points missing that would be limits.
+    lean:
+      status: open
+      scope: To be written.
+- name: treat-as-point
+  title: A point like the others
+  show: 2
+  note: '*Carry infinity to zero.* Replace $x$ by $\frac1w$ and look at $w = 0$. If the function has a limit there, this is
+    its value at $\infty$.'
+  items:
+  - id: top.finite.new-point/value-at-infinity
+    marks:
+      purpose: value-at-infinity
+      capability: apply
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 1
+      belief: A fraction of two growing functions has no value at infinity.
+    form: numbers
+    question: The function is continued to the line with its new point. Which value has it at $\infty$?
+    rows:
+    - $\frac{3x^2 + 1}{x^2 + 5}$
+    - $\frac{x + 1}{x^2 + 1}$
+    - $x \sin \frac1x$, with the value $0$ at $x = 0$
+    answer:
+    - '3'
+    - '0'
+    - '1'
+    explanation: Put $x = \frac1w$. One gets $\frac{3 + w^2}{1 + 5w^2}$, then $\frac{w + w^2}{1 + w^2}$, and $\frac{\sin w}w$.
+      For $w \to 0$ the limits are $3$, $0$ and $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.finite.new-point/two-ends
+    marks:
+      purpose: value-at-infinity
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 1
+      belief: The new point has two sides, like the two ends.
+    form: yesno
+    question: A continuous function on the line has a limit for $x \to \infty$ and another, different one for $x \to -\infty$.
+      Can it be continued to the line with *one* new point?
+    answer: false
+    explanation: Every open set around $\infty$ contains large positive and large negative numbers. So the value there would
+      have to be equal to both limits. With two new points, one for each end, it would be possible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.finite.new-point/bounded-closed-image
+    marks:
+      purpose: extend-map
+      capability: reconstruct
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 2
+      belief: Every continuous map can be continued by infinity.
+    form: fault
+    question: Someone proves that a continuous $f$ from the line to the line sends closed sets to closed sets. Which is the
+      first line that does not follow?
+    lines:
+    - Let $C$ be closed in the line. Then $C \cup \lbrace \infty \rbrace$ is compact.
+    - Continue $f$ by $f(\infty) = \infty$. The new map is continuous.
+    - So the image of $C \cup \lbrace \infty \rbrace$ is compact, hence closed.
+    - So $f(C)$ is closed in the line.
+    answer: 1
+    explanation: The new map is continuous only if $|f(x)|$ tends to infinity when $|x|$ does. For $f(x) = \frac1{1 + x^2}$
+      this is false, and the image of the whole line is $(0, 1]$, which is not closed.
+    lean:
+      status: open
+      scope: To be written.

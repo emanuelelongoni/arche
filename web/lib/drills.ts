@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import { isBrief, keyOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
+import { isBrief, keyOf, writtenOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
 import { escapeHtml, inline, md } from "./render";
 import { ROOT, listDir, type LeanRecord } from "./repo";
 import { signOf, type Signs } from "./study/signs";
@@ -113,6 +113,7 @@ function view(d: RawDrill): DrillView {
     rows: d.rows?.map((r) => ({ label: inline(r) })),
     make: d.make,
     answer: keyOf(d.answer),
+    ...(d.form === "numbers" && { written: writtenOf(d.answer) }),
     signs: signs().get(d.id),
   };
 }

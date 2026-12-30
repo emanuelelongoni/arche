@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-333 atoms that the proposed readings need and the library does not hold: 318 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+331 atoms that the proposed readings need and the library does not hold: 316 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -25,7 +25,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-330 atoms.
+328 atoms.
 
 ### Groups
 
@@ -120,8 +120,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |
-| statement | For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle | Which way leads through the pass? | The method of steepest descent joins the two methods before it. |
-| statement | A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error | What does a fast wave do in a medium that changes slowly? | The WKB method away from turning points. |
 | statement | For the linear problem with a small positive coefficient before the second derivative and a coefficient of the first derivative that is bounded below by a positive number, the solution is close to the reduced solution outside a thin layer at one end, and the layer has the width of the small coefficient | Where does the solution hurry? | The simplest boundary layer that can be proved in full. |
 | statement | Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices | What do prices prove about the cheapest plan? | The infinite form of the duality of linear programs. |
 | statement | On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws | How far apart are two heaps? | It gives the space of probability measures a geometry. |

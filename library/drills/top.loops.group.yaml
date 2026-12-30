@@ -1,0 +1,175 @@
+owner: top.loops.group
+piles:
+- name: which-group
+  title: Which group?
+  show: 2
+  note: '*Shrink, project, or cut into factors.* First ask if the space can be pulled to a circle or to a point. Only then
+    look at loops.'
+  items:
+  - id: top.loops.group/group-z
+    marks:
+      purpose: find-group
+      capability: recognise
+      about:
+      - top.loops.group
+      - top.turns.take-out
+      needs: []
+      world: spaces
+      load: 2
+      belief: One hole always gives the group of whole numbers.
+    form: choice
+    many: true
+    question: Which spaces have a fundamental group that is isomorphic to $\mathbb Z$?
+    options:
+    - a full torus, the disc times a circle
+    - the torus
+    - space without a line
+    - space without a point
+    - the complex numbers $z$ with $1 < |z| < 2$
+    notes:
+    - ''
+    - How many circles does it have as factors?
+    - ''
+    - Pull it to a sphere.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The disc can be pulled to a point, so the full torus can be pulled to a circle. Space without a line can
+      be pulled to a circle around the line, and so can the ring to one of its circles.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.group/simply-connected-convex
+    marks:
+      purpose: find-group
+      capability: apply
+      about:
+      - top.loops.group
+      - top.loops.base-point
+      needs: []
+      world: plane
+      load: 2
+      belief: Only convex sets are simply connected.
+    form: yesno
+    question: A subset of the plane contains a point $c$ and with each point $x$ the segment from $c$ to $x$. Is it simply
+      connected?
+    answer: true
+    explanation: Each point can be joined with $c$, and the averages $(1 - t) \alpha(s) + t c$ stay in the set. They move
+      the base point if it is not $c$. But the group at $c$ has one element, and so has the group at every other point, since
+      the points are joined by paths.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.group/not-in-one-piece
+    marks:
+      purpose: find-group
+      capability: recognise
+      about:
+      - top.loops.group
+      needs: []
+      world: plane
+      load: 1
+      belief: Simply connected means only that loops can be pulled to a point.
+    form: yesno
+    question: The space consists of two disjoint closed discs in the plane. At each point the group of loops has only one
+      element. Is the space simply connected?
+    answer: false
+    explanation: The definition also asks that any two points are joined by a path.
+    lean:
+      status: open
+      scope: To be written.
+- name: through-a-map
+  title: Through a map
+  show: 2
+  note: '*A map cannot create what is not there.* If a loop is neutral, so is its image. The converse may fail. Use this in
+    both directions.'
+  items:
+  - id: top.loops.group/maps-and-groups
+    marks:
+      purpose: maps-and-group
+      capability: recognise
+      about:
+      - top.loops.group
+      - top.loops.false-injective
+      needs: []
+      world: maps
+      load: 2
+      belief: The homomorphism has the properties of the map.
+    form: choice
+    many: true
+    question: $f$ is a continuous map from $X$ to $Y$ with $f(b) = c$. What is always true?
+    options:
+    - $f_*$ sends the neutral element to the neutral element.
+    - If $f$ is a homeomorphism, $f_*$ is an isomorphism.
+    - If $f$ is surjective, $f_*$ is surjective.
+    - If $f$ is injective, $f_*$ is injective.
+    - If there is a continuous $g$ from $Y$ to $X$ with $g(f(x)) = x$ for all $x$, then $f_*$ is injective.
+    notes:
+    - ''
+    - ''
+    - Wrap a line around a circle.
+    - Look at the rim of a disc.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The line has a group with one element, and it covers the circle. In the last case $g_* \circ f_*$ is the
+      identity, so $f_*$ is injective.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.group/torus-map
+    marks:
+      purpose: maps-and-group
+      capability: apply
+      about:
+      - top.loops.group
+      - top.loops.product
+      needs: []
+      world: torus
+      load: 1
+      belief: A map to a circle kills all but one loop.
+    form: numbers
+    question: 'The torus $S^1 \times S^1$ has the group $\mathbb Z \times \mathbb Z$: count the turns in both coordinates.
+      Let $f(z, w) = z^2 \, \overline w$, a map from the torus to the circle.'
+    rows:
+    - To which whole number does $f_*$ send $(1, 0)$?
+    - To which one does it send $(0, 1)$?
+    - And $(3, 5)$?
+    answer:
+    - '2'
+    - '-1'
+    - '1'
+    explanation: The number of turns of a product is the sum. So $f_*(m, n) = 2m - n$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.group/retract
+    marks:
+      purpose: maps-and-group
+      capability: reconstruct
+      about:
+      - top.loops.group
+      - top.loops.product
+      needs: []
+      world: torus
+      load: 1
+      belief: A smaller group cannot be the image of a larger one.
+    form: fault
+    question: Someone proves that the circle is not a retract of the torus, where the circle is the set of all $(z, 1)$. Which
+      is the first line that does not follow?
+    lines:
+    - Let $i$ be the inclusion of the circle, and suppose that $r$ is a continuous map from the torus to the circle with $r
+      \circ i$ the identity.
+    - Then $r_* \circ i_*$ is the identity of $\mathbb Z$.
+    - So $i_*$ is injective and $r_*$ is surjective.
+    - There is no surjective homomorphism from $\mathbb Z \times \mathbb Z$ to $\mathbb Z$. This is a contradiction.
+    answer: 3
+    explanation: There are many, for example $(m, n) \mapsto m$. And the circle is a retract of the torus, by $(z, w) \mapsto
+      (z, 1)$.
+    lean:
+      status: open
+      scope: To be written.

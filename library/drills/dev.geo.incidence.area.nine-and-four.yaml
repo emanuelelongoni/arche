@@ -1,0 +1,167 @@
+owner: dev.geo.incidence.area.nine-and-four
+piles:
+- name: divide
+  title: How many triangles?
+  show: 2
+  note: '*Count points, not triangles.* How many points are there, and how many of them lie at the edge?'
+  items:
+  - id: dev.geo.incidence.area.nine-and-four/seven-in-a-triangle
+    marks: {purpose: count-by-angles, capability: apply, about: [geo.incidence.triangles], needs: [], world: points in a triangle, load: 1}
+    form: numbers
+    question: A large triangle has seven points inside. It is cut into triangles with these ten points as corners, and no triangle contains another one
+      of them.
+    rows:
+    - How many triangles are there?
+    - How many segments, the three sides included?
+    answer:
+    - 15
+    - 24
+    explanation: $2 \cdot 10 - 3 - 2 = 15$ and $3 \cdot 10 - 3 - 3 = 24$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/point-on-a-side
+    marks: {purpose: count-by-angles, capability: apply, about: [geo.incidence.triangles], needs: [], world: points of a square, load: 2, belief: A point
+        on a side counts like a corner of the hull or like an inner point.}
+    form: choice
+    question: The four corners of a square and one more point are given. How does the number of triangles depend on where the fifth point lies?
+    options:
+    - It is $4$ if the point lies inside, and $3$ if it lies on a side.
+    - It is always $4$.
+    - It is always $3$.
+    - It is $4$ if the point lies in the middle, and otherwise $3$.
+    notes:
+    - ''
+    - Draw a point on a side.
+    - Draw a point inside.
+    - Does the place inside matter?
+    answer: 0
+    explanation: $2n - h - 2$ is $10 - 4 - 2 = 4$ or $10 - 5 - 2 = 3$. On a side the point brings a half turn, and inside a full one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/is-it-possible
+    marks: {purpose: count-by-angles, capability: recognise, about: [geo.incidence.triangles], needs: [], world: any points, load: 2, belief: More points
+        at the edge mean more triangles.}
+    form: choice
+    question: Ten points, not all on one line, are cut into triangles as in the theorem. Which is the largest number of triangles that can occur, for all
+      positions of the points?
+    options:
+    - $15$
+    - $8$
+    - $17$
+    - $24$
+    notes:
+    - ''
+    - This is the smallest number, with all ten points at the edge.
+    - How many points must lie at the edge at least?
+    - This is a number of segments.
+    answer: 0
+    explanation: $2 \cdot 10 - h - 2 = 18 - h$, and $h \ge 3$. With $h = 3$ there are $15$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/why-no-shape
+    marks: {purpose: add-in-two-ways, capability: explain, about: [geo.incidence.triangles.proof], needs: [], world: cutting into triangles, load: 2}
+    form: choice
+    question: What makes the angles a good thing to add up here, and not for example the lengths of the sides?
+    options:
+    - 'Both sums are known: each triangle has $180^\circ$, and each inner point has $360^\circ$, whatever the cuts are.'
+    - Angles are never negative.
+    - The lengths are not whole numbers.
+    - The angles of a triangle are different from each other.
+    notes:
+    - ''
+    - Lengths are not negative either.
+    - The angles need not be whole either.
+    - They need not be, and it does not matter.
+    answer: 0
+    explanation: For a count in two ways both sums must be independent of what one does not know. The sum of the lengths depends on the cuts.
+    lean:
+      status: open
+      scope: To be written.
+- name: pick
+  title: Area by counting
+  show: 2
+  note: '*Points on a side:* a step $(a, b)$ from corner to corner passes through $\gcd(a, b) - 1$ further lattice points.'
+  items:
+  - id: dev.geo.incidence.area.nine-and-four/right-triangle
+    marks: {purpose: area-by-counting, capability: apply, about: [geo.incidence.lattice-triangles], needs: [], world: a lattice triangle, load: 2}
+    form: numbers
+    question: The triangle has the corners $(0, 0)$, $(6, 0)$ and $(0, 4)$. Its area is $12$.
+    rows:
+    - How many lattice points lie on its boundary?
+    - How many lie inside?
+    answer:
+    - 12
+    - 7
+    explanation: The sides with the steps $(6, 0)$, $(-6, 4)$ and $(0, -4)$ have $6 + 2 + 4 = 12$ lattice points. From $12 = I + 6 - 1$ one gets $I = 7$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/which-triangles-empty
+    marks: {purpose: empty-means-half, capability: recognise, about: [geo.incidence.lattice-triangles], needs: [], world: triangles with a corner at zero,
+      load: 2, belief: A long thin triangle must contain lattice points.}
+    form: choice
+    many: true
+    question: Which triangles with the corner $(0, 0)$ and these two others contain no lattice point apart from their corners?
+    options:
+    - $(100, 1)$ and $(99, 1)$
+    - $(2, 1)$ and $(1, 2)$
+    - $(5, 3)$ and $(3, 2)$
+    - $(2, 0)$ and $(0, 1)$
+    notes:
+    - ''
+    - What is the determinant?
+    - ''
+    - Which point lies in the middle of the first side?
+    answer:
+    - 0
+    - 2
+    explanation: The determinants are $100 - 99 = 1$, $4 - 1 = 3$, $10 - 9 = 1$ and $2$. An empty triangle has the determinant $\pm1$. Conversely, a triangle
+      with area $\frac12$ is empty by the formula, since $I + \frac B2 - 1 = \frac12$ and $B \ge 3$ give $B = 3$ and $I = 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/double-size
+    marks: {purpose: area-by-counting, capability: apply, about: [geo.incidence.lattice-triangles], needs: [], world: a polygon and its double, load: 3}
+    form: choice
+    question: A convex lattice polygon has $I = 5$ and $B = 6$. All coordinates are doubled. How many lattice points lie inside the new polygon?
+    options:
+    - $23$
+    - $10$
+    - $20$
+    - $28$
+    notes:
+    - ''
+    - The points between the old ones are new.
+    - The area becomes four times as large. Is it so with $I$?
+    - The area is $28$. How many points are on the boundary now?
+    answer: 0
+    explanation: The area was $5 + 3 - 1 = 7$ and is now $28$. On the boundary there are now twice as many lattice points, $12$. So $I = 28 - 6 + 1 = 23$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.area.nine-and-four/wrong-in-space
+    marks: {purpose: find-the-step, capability: explain, about: [geo.lattice-polytopes.false-pick], needs: [], world: tetrahedra in space, load: 3, belief: What
+        holds for empty triangles holds for empty tetrahedra.}
+    form: choice
+    question: Someone wants to show that every empty tetrahedron, with four lattice points as corners and no others in it, has the volume $\frac16$. Which
+      step of the proof for triangles does not carry over?
+    options:
+    - that the box spanned by the three edges at a corner contains no lattice points but its corners
+    - that three edges with this property reach every lattice point with whole steps
+    - that a matrix with whole entries and an inverse with whole entries has the determinant $\pm1$
+    - that the tetrahedron has a sixth of the volume of the box
+    notes:
+    - ''
+    - The argument with the integer parts works in every dimension.
+    - This works in every dimension.
+    - This is right.
+    answer: 0
+    explanation: Two empty triangles fill a parallelogram, and the second is a copy of the first. The box in space consists of the tetrahedron,
+      its reflected copy at the opposite corner, and a piece between them with two thirds of the volume. This piece is not made of copies,
+      and it can contain lattice points.
+    lean:
+      status: open
+      scope: To be written.

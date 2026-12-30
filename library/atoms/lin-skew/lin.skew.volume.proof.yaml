@@ -1,0 +1,47 @@
+id: lin.skew.volume.proof
+kind: proof
+cluster: lin-skew
+status: draft
+title: Every pairing occurs in every order
+gist: Multiplying out gives each pairing as often as its pairs can be ordered.
+body: '*The argument*
+
+
+  *Step 1.* The formula for the power holds. Multiply out. A term is given by a sequence of $n$ pairs $i<j$, and
+  it is $0$ if an index occurs twice. So the sequences that remain are the pairings of $1,\ldots,2n$, each with
+  its pairs in some order. By [[lin.wedge.algebra]] elements of $\Lambda^2$ can be exchanged without a sign, so
+  all $n!$ orders of a pairing give the same term. For the pairs $i_1<j_1,\ldots,i_n<j_n$ this term is $a_{i_1j_1}\cdots
+  a_{i_nj_n}\,e_{i_1}\wedge e_{j_1}\wedge\cdots\wedge e_{i_n}\wedge e_{j_n}$. Sorting the vectors gives the sign
+  of the pairing.
+
+
+  *Step 2.* The rule for $BAB^{\mathsf T}$ holds. Both sides are polynomials with whole coefficients in the entries.
+  So let the entries be letters, over a field that contains $\mathbb Q$ and the letters. Let $f$ be the linear map
+  with $f(e_i)=\sum_kb_{ki}e_k$, that is, with the matrix $B$. Then $\Lambda^2f(\omega_A)=\sum_{i<j}a_{ij}\,f(e_i)\wedge
+  f(e_j)$ has the coordinate $\sum_{i<j}a_{ij}(b_{ki}b_{lj}-b_{li}b_{kj})=(BAB^{\mathsf T})_{kl}$ at $\{k<l\}$.
+  So $\Lambda^2f(\omega_A)=\omega_{BAB^{\mathsf T}}$. Take the $n$-th power on both sides. By [[lin.wedge.maps]](d)
+  the left side is multiplied by $\det B$. Compare, and divide by $n!$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+proves: lin.skew.volume
+requires:
+- atom: lin.wedge.algebra
+  capability: apply
+  reason: Exchange elements of the second exterior power.
+- atom: lin.wedge.maps
+  capability: apply
+  reason: Know what a map does to the top product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for the power holds.
+  title: Multiply out
+- id: s2
+  output: The rule for $BAB^{\mathsf T}$ holds.
+  title: A change of the basis
+  after:
+  - s1

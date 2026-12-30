@@ -1,0 +1,37 @@
+id: lin.wedge.eg-cross
+kind: example
+cluster: lin-wedge
+status: draft
+title: The cross product
+gist: In three dimensions the coordinates of a product of two vectors can be read as a vector.
+body: 'In $\mathbb R^3$ let $v=(v_1,v_2,v_3)$ and $w=(w_1,w_2,w_3)$. The product $v\wedge w$ has the coordinates
+  $p_{12}$, $p_{13}$, $p_{23}$ with $p_{ij}=v_iw_j-v_jw_i$. The vector
+
+  $$v\times w=(p_{23},\,-p_{13},\,p_{12})$$
+
+  is called the *cross product*. For every $u\in\mathbb R^3$ the determinant with the columns $u,v,w$ is $u\cdot(v\times
+  w)$. So $v\times w$ is perpendicular to $v$ and to $w$, and by [[lin.wedge.areas]] its length is the area of the
+  parallelogram.
+
+
+  For an invertible matrix $A$ one gets
+
+  $$Av\times Aw=\det A\cdot(A^{\mathsf T})^{-1}(v\times w),$$
+
+  because $Au\cdot(Av\times Aw)=\det A\cdot u\cdot(v\times w)$ for all $u$. So the cross product moves like a vector
+  under rotations, but not under all matrices.
+
+
+  A product of two vectors in $\mathbb R^n$ has $\binom n2$ coordinates. For $n\ge1$ this number is $n$ only if
+  $n=3$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.areas
+  capability: apply
+  reason: Read the length as an area.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Take the determinant of a matrix out.

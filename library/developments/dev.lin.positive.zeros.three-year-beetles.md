@@ -144,7 +144,7 @@ It would be enough if some beetles had young ones a year earlier, however few. T
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If nothing can cancel, it is enough to ask whether there is a path.
-- "Every place can be reached" does not say "all at the same time". A common divisor of all round trips is a clock that never stops.
+- "Every place can be reached" does not say ["all at the same time"](/read/dev.prob.chains.forget.six-starts). A common divisor of all round trips is a clock that never stops.
 - If a matrix is inconvenient, look for a better one that commutes with it.
 - If an irreducible matrix without negative entries has several eigenvalues of the *greatest* absolute value, there is a clock.
 :::

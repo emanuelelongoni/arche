@@ -91,3 +91,29 @@ if reading("dev.grp.letters.one-relation.same-twelve"):
                 side = -1 if i % 2 else 1
                 f.raw(f'<ellipse class="{"a" if k == "x" else "b"}" cx="{34 + 44 * i}" cy="{y + side * 11}" rx="11" ry="4.6"/>')
             f.text(248, y + 5, f"_{n}_")
+
+if reading("dev.grp.free.conjugacy-in-free-groups.round-a-ring"):
+    with Fig("ring", 190) as f:
+        X, Y, R = 128, 98, 58
+        f.raw(f'<circle class="l" cx="{X}" cy="{Y}" r="{R}"/>')
+        for i, c in enumerate("aabb"):
+            t = math.pi / 2 * i
+            x, y = X + R * math.sin(t), Y - R * math.cos(t)
+            f.dot(x, y, "a" if c == "a" else "b", 7)
+            f.text(X + (R + 20) * math.sin(t), Y - (R + 20) * math.cos(t) + 5, f"_{c}_")
+
+if reading("dev.grp.free.ping-pong.four-jumps"):
+    with Fig("cones", 220) as f:
+        X, Y = 128, 110
+        f.path(f"M{X} {Y}L{X - 104} {Y - 104}L{X - 104} {Y + 104}ZM{X} {Y}L{X + 104} {Y - 104}L{X + 104} {Y + 104}Z", "wash")
+        seat = []
+        for x, y in ((1, 0), (1, -2), (-3, -2), (-3, -8), (-19, -8)):
+            r = math.hypot(x, y); d = (24 + 18 * math.log2(r)) / r
+            seat.append((X + x * d, Y - y * d))
+        for p, q in zip(seat, seat[1:]):
+            f.arrow(*p, *q, 0, "x")
+        for i, p in enumerate(seat):
+            f.dot(*p, "a" if i in (0, 4) else "b")
+        f.text(X + 88, Y - 40, "_A_"); f.text(X - 88, Y - 40, "_A_"); f.text(X, Y - 84, "_B_"); f.text(X + 4, Y + 100, "_B_")
+        f.text(seat[0][0] + 26, seat[0][1] - 8, "(1, 0)", size=12)
+        f.text(seat[4][0] + 6, seat[4][1] - 12, "(−19, −8)", size=12)

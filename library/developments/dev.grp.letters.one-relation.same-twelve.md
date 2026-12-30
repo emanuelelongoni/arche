@@ -178,7 +178,7 @@ For (b), write $x = p\,c\,p^{-1}$ with a word $c$ whose first letter is not the 
 +++
 (a) $x = b\,a\,b^{-1}$ is a solution. If $x$ is any solution, then $x^3 = (bab^{-1})^3$. So $x = t^i$ and $bab^{-1} = t^j$ with $3i = 3j$, and $x = bab^{-1}$. It is the only one.
 
-(b) Every word $x \neq e$ has this form: if its first letter is the inverse of its last one, take both off, and go on. Then $x^2 = p\,c\,c\,p^{-1}$ is reduced as written. If $p$ is not empty, the first letter of $x^2$ is the inverse of its last one. This is not so for $aabb$. If $p$ is empty, $cc = aabb$, so $c = aa$ and $c = bb$. Both are impossible.
+(b) Every word $x \neq e$ has this form: if its first letter is the inverse of its last one, take both off, and go on. (More on this in [When are two words the same up to conjugation?](/read/dev.grp.free.conjugacy-in-free-groups.round-a-ring)) Then $x^2 = p\,c\,c\,p^{-1}$ is reduced as written. If $p$ is not empty, the first letter of $x^2$ is the inverse of its last one. This is not so for $aabb$. If $p$ is empty, $cc = aabb$, so $c = aa$ and $c = bb$. Both are impossible.
 
 (c) $u^n = v^n$ with $n \ne 0$ implies $u = v$: from $u = t^i$ and $v = t^j$ follows $t^{n(i-j)} = e$, so $i = j$ or $t = e$. So $x = y$ and $y = z$.
 :::

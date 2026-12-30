@@ -111,6 +111,8 @@ The best case is that there are none.
 Elements of a group are a *free basis* of the subgroup that they generate, if no reduced word in them, except the empty one, is the identity. Then this subgroup is a free group with these elements as letters.
 :::
 
+How can one know this, if there are infinitely many words to test? For two certain matrices it is enough to [watch one point](/read/dev.grp.free.ping-pong.four-jumps).
+
 :::pause
 Let $f \colon G \to F(a,b)$ be a surjective homomorphism from any group onto the free one. Why does $G$ contain a copy of $F(a,b)$?
 +++

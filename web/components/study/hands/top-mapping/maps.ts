@@ -136,16 +136,9 @@ export function polygon(k: number) {
   return out;
 }
 export const runsOut = (t: number) => Math.max(1 - t, 0) ** 2;
-/** The greatest distance of the polygon from the solution, on a fine grid. */
+/** The greatest distance of the polygon from the solution. The solution is convex and the polygon is never above it, so on each step the distance is greatest at an end. */
 export function apart(k: number) {
-  const p = polygon(k);
-  let most = 0;
-  for (let j = 0; j <= 2000; j++) {
-    const u = (j / 2000) * k;
-    const i = Math.min(k - 1, Math.floor(u));
-    most = Math.max(most, Math.abs(p[i] + (p[i + 1] - p[i]) * (u - i) - runsOut((2 * j) / 2000)));
-  }
-  return most;
+  return Math.max(...polygon(k).map((v, j) => Math.abs(v - runsOut((2 * j) / k))));
 }
 
 /** How far n turns by a tenths of a degree are from the start, in tenths of a degree. */

@@ -116,6 +116,16 @@ test("the polygons come to the bucket that runs out", () => {
   assert.deepEqual(polygon(2).slice(0, 2), [1, -1]);
   assert.ok(apart(10) > apart(40) && apart(60) < 0.05);
   near(runsOut(0.5), 0.25);
+  near(apart(6), 2 / (3 * Math.sqrt(3)) - 2 / 9);
+  for (let k = 1; k <= 60; k++) {
+    const p = polygon(k);
+    for (let j = 0; j <= 600; j++) {
+      const u = (j / 600) * k;
+      const i = Math.min(k - 1, Math.floor(u));
+      const gap = runsOut(j / 300) - (p[i] + (p[i + 1] - p[i]) * (u - i));
+      assert.ok(gap > -1e-12 && gap <= apart(k) + 1e-12);
+    }
+  }
 });
 
 test("the disc returns in time", () => {

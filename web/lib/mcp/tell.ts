@@ -1,4 +1,5 @@
 // The library in plain text, for an assistant and not for a page: Markdown with LaTeX, and names with their ids.
+import { begin, failure } from "../diagnostics/probe";
 import { developments, shownIn } from "../developments";
 import { gathered } from "../inquiries";
 import { exercise } from "../review/exercise";
@@ -26,7 +27,15 @@ const READINGS = ["reading", "reading to come"];
 const ALL = new Set([...READINGS, ...Object.keys(KIND).filter((k) => k !== "solution")]);
 
 export async function find(asked: string, kind: string | undefined, most: number): Promise<string> {
-  const { hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) });
+  const end = begin("lookup");
+  let hits;
+  try {
+    ({ hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) }));
+    end?.(hits.length ? "ok" : "empty");
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
   if (!hits.length) return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
   return hits
     .map(({ doc: { id } }) => {

@@ -6,6 +6,7 @@ import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import path from "node:path";
 import { door, PRIVATE, whose } from "../../lib/account/assistants";
 import { studyOf } from "../../lib/account/study";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { archeServer, type Desk } from "../../lib/mcp/server";
 
 export const maxDuration = 30;
@@ -49,6 +50,21 @@ function asksForReader(body: string): boolean {
 }
 
 async function answer(request: Request): Promise<Response> {
+  const end = begin("request");
+  if (!end) return handle(request);
+  try {
+    // The response can still be streaming. The tool has its own completion measurement.
+    const response = await handle(request);
+    const status = response.status;
+    end(request.signal.aborted ? "cancelled" : status === 408 || status === 504 ? "timeout" : response.ok ? "ok" : status < 500 ? "refused" : "failed");
+    return response;
+  } catch (e) {
+    end(failure(e));
+    throw e;
+  }
+}
+
+async function handle(request: Request): Promise<Response> {
   if (tooMany(request)) return new Response("Too many requests. Try again in a minute.", { status: 429, headers: { "retry-after": "60" } });
   const at = door();
   if (!at || request.method !== "POST" || Number(request.headers.get("content-length")) > LONGEST) return handler.fetch(request);

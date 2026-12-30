@@ -272,7 +272,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* decide solvability by comparing the rank of the matrix with that of the matrix and right side together
    - *Afterwards the reader can* show that the rank of the matrix alone does not decide it
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
-   - *Leads to* [What do points say about polynomials?](rings.md#nullstellensatz): For polynomial equations over an algebraically closed field the answer is the same. Finitely many of them have no common solution only if a combination says $0 = 1$, but now the factors are polynomials.
+   - *Leads to* [What do the zeros remember of an equation?](rings.md#nullstellensatz): For polynomial equations over an algebraically closed field the answer is the same. Finitely many of them have no common solution only if a combination says $0 = 1$, but now the factors are polynomials.
 3. **Why does every road lead to the same reduced matrix?** **Exists:** `dev.lin.pivot.unique.same-form`. 5 atoms.
    - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
    - *Opening:* Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?

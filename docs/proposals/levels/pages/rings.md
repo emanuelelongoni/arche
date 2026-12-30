@@ -106,7 +106,7 @@ A polynomial is an expression in an element of which nothing is known except tha
    - *Needs* [What can one element generate?](#ring-actions): The quotient of a ring by an ideal.
    - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): There the number of roots decides the structure of the units modulo a prime.
    - *Leads to* [How does one check a factorisation in many variables without multiplying out?](#polynomials): Several variables, and points that suffice.
-   - *Leads to* [What do points say about polynomials?](#nullstellensatz): The same question for all ideals, over a field in which every nonconstant polynomial has a root.
+   - *Leads to* [What do the zeros remember of an equation?](#nullstellensatz): The same question for all ideals, over a field in which every nonconstant polynomial has a root.
    - *Leads to* [Can there be finite quaternions?](fields.md#finite-fields): That a polynomial has at most as many roots as its degree needs a commutative product. In the quaternions $X^2 + 1$ has infinitely many roots. But a finite ring with $1 \ne 0$ in which every element except $0$ has an inverse is always commutative.
    - *For the writer:* The proof that a nonzero element divides $1$ is one line, and the reader should find it: write $p(a)=p(0)+a\cdot(\ldots)$. The product of all $X-a$ over a finite field is the picture, for $q=5$ as five points on a circle and the value $0$ at each. Do not draw a real curve, since the real product of $X-0,\dots,X-4$ agrees with $X^5-X$ only modulo $5$. In ring.interpolation.lagrange the points are called nodes, and uniqueness is part (c) of ring.free.roots. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count subsets, so it leads to combinatorics.
 3. **What can take the place of the exponents?** **Exists:** `dev.ring.free.monoid.instead-of-exponents`. 2 atoms.
@@ -141,7 +141,7 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
    - *Needs* [What can be put in place of X?](#polynomial-choices): Evaluation as a homomorphism.
    - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): Values of polynomials, and linear factors.
    - *Leads to* [What can one still do when only remainders are kept?](numbers.md#division): The value of an integer at a prime is its remainder. There one calculates with the remainders alone and solves equations in them.
-   - *Leads to* [Why are maximal ideals points?](#nullstellensatz): For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
+   - *Leads to* [Can a field be made from finitely many numbers?](#nullstellensatz): For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): The prime elements are the generators of those nonzero prime ideals that have a single generator.
    - *Leads to* [Which primes stay prime?](#gaussian): The ring of all $a+bi$ with integers $a$ and $b$, and its maps to fields in which a given prime number is $0$.
    - *For the writer:* The fraction field is met here as the field to which a domain belongs, and it is constructed two readings later in greater generality, so show its two statements and their use only, and say that $\frac ab=\frac cd$ means $ad=bc$. Say in one line that every ideal of $\mathbb Z$ consists of the multiples of one number, so that the picture shows all prime ideals. The picture is the line of primes with the graph of $60$ above it, zero over $2$, $3$ and $5$, with one more point for the ideal $\{0\}$ whose field is $\mathbb Q$. The problem x.ring.points.real-polynomials closes the page. Its picture is the complex plane folded along the real axis.
@@ -600,7 +600,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): Coefficients can be reduced modulo a prime element.
    - *Helped by* [When does a greatest common divisor exist?](#unique-factorisation): The content is a greatest common divisor.
    - *Leads to* [Why does unique factorisation survive one more variable?](#polynomials): With Gauss's lemma one can see all primes among the polynomials.
-   - *Leads to* [What is an integral element?](#integral): Which numbers are roots of integer polynomials with leading coefficient $1$?
+   - *Leads to* [When does a shadow cover the whole line?](#integral): Which numbers are roots of integer polynomials with leading coefficient $1$?
    - *Leads to* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): Gauss's lemma fails with $w = i\sqrt5$, because $2$ and $1+w$ have no common divisor but units, although they behave as if they had one. There the ideal $(2, 1+w)$ takes its place. With ideals in place of numbers the contents multiply again.
    - *For the writer:* The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and in a general domain an irreducible factor of $N$ may divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens, with the numbers that break unique factorisation there. A prime element cannot do this, and over the integers every irreducible number is prime. The proof takes a prime number $p$ and looks at the coefficients modulo $p$. They form a ring without zero divisors, so a product is $0$ only if a factor is. Define the words content and primitive on this page.
 3. **Why does unique factorisation survive one more variable?** **Exists:** `dev.ring.content.inheritance.two-kinds`. 5 atoms.
@@ -917,7 +917,7 @@ They make a space in which one point can touch another. A prime ideal touches a 
    - *Needs* [Which primes stay prime?](#gaussian): The Gaussian integers modulo $2$, $3$ and $5$.
    - *Helped by* [When are two spaces the same?](topology.md#without-distance): A continuous bijection need not be a homeomorphism.
    - *Leads to* [What does the space of the polynomials with whole coefficients look like?](#spectrum): What do the points over all prime numbers look like together?
-   - *Leads to* [Which primes lie over a given one?](#integral): Is there always a point over a given one, and how many can there be?
+   - *Leads to* [What do invariants know about a point?](#integral): Is there always a point over a given one, and how many can there be?
    - *Leads to* [What is an affine scheme?](geometry.md#schemes): A space of primes together with its fractions. Then a map of rings and a map of such spaces in the other direction are the same thing, if the map of spaces respects at which points a function is zero.
    - *For the writer:* The wrong turn is to put the two pieces together. The map from $\mathbb Z$ to $\mathbb Z/12\times\mathbb Z[\frac1{12}]$ gives a bijection of the points, and it is continuous. But the space of a product is in two pieces, and that of $\mathbb Z$ is in one. What was lost is that $2$ and $3$ touch $\{0\}$. A smaller wrong turn is to push ideals forward. The multiples of $5$ in $\mathbb Z[i]$ are not a prime ideal. That inverse images of prime ideals are prime is x.ring.spec.preimage, which the reader does in a line. Say in a line what a homeomorphism is. Do the fibre for $\mathbb Z\to\mathbb Z[i]$ at once. Over $2$ the ring has a nilpotent element, over $3$ it is a field with nine elements, over $5$ it falls into two pieces. So the last pages are used together here. The general proof only says that a prime over $P$ must contain $P$ and miss the rest, and these are the two constructions of the opening. The picture is a curve over the line of primes, with a fold over $2$, one thick point over $3$ and two points over $5$. The point $\{0\}$ of the rational numbers has an image that every point touches. Close with x.ring.spec.points-over, where the reader also meets a smaller bijection that tears a space apart.
 6. **What does $ab=0$ say about the shape?** *(tangent)* 4 atoms.
@@ -967,7 +967,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Helped by* [What may stand in a denominator?](#ideal-points): The same rule for the equality of fractions, now with elements of a module as numerators.
    - *Leads to* [When do generators at one point generate?](#local): One generator near every point was not enough here, since infinitely many denominators were needed. What if the module is finitely generated?
    - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): For modules a map that is onto near every point is onto. For sheaves this fails for the functions on the whole space.
-   - *Leads to* [What is an integral element?](#integral): Whether a domain contains all its integral fractions can be decided near each maximal ideal.
+   - *Leads to* [When does a shadow cover the whole line?](#integral): Whether a domain contains all its integral fractions can be decided near each maximal ideal.
    - *For the writer:* The wrong turn is that $M$ and $N$ are isomorphic if $M_P\cong N_P$ for all $P$. Let the reader try to prove it like the known theorem on zero elements, by collecting the denominators that do the work. But no map from $M$ to $N$ is given that induces all these isomorphisms. The group of the opening is the counterexample, and for a given map the proof runs. It also has to be said that the word or is not checked in this way. In $\mathbb Z/6$ the statement that $2$ is zero or $3$ is zero holds near both points and is false. Say in a line what exact means, namely that the image of one map is the kernel of the next. The proof that teaches most is that of ring.comm.fractions-exact, three lines in which a factor that spoils an equation is moved into the denominator. An earlier page proved part (a) of ring.comm.local-zero for elements of the ring. The same proof works for an element of a module, and with the exactness of fractions parts (b) and (c) follow. In ring.near.intersection prove (a), with the fact that every proper ideal lies in a maximal ideal, and leave (b) to the reader who knows integral elements. The refuted claim comes near the end, as a second property that fails. In the ring of all sequences of zeros and ones each local ring has two elements, and yet an ideal needs infinitely many generators. The last page of the inquiry uses it again. The picture is the line of primes with a short copy of the integers near $p$ over each $p$, each with its own generator $\frac1p$. No single element meets all of them. Close with x.ring.near.true-or-false.
 2. **When do generators at one point generate?** **Exists:** `dev.ring.near.fewest.hundred-columns`. 5 atoms.
    - *Answer:* When the module is finitely generated and the ring has only one maximal ideal $\mathfrak m$. Then elements generate the module as soon as their classes span the vector space $M/\mathfrak mM$. So the least number of generators is a dimension. If the module is not finitely generated, this vector space can be $0$ although the module is not.
@@ -1114,7 +1114,7 @@ That every ideal has a finite list of generators, that every climb of ideals sto
    - *Needs* [What does $ab=0$ say about the shape?](#spectrum): A prime ideal that contains a product contains a factor, and minimal prime ideals stand for pieces.
    - *Leads to* [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey): If one cuts instead, every branch of the cutting ends. That the whole cutting ends then follows from König's lemma, since each cut makes two parts.
    - *Leads to* [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian): Prime ideals also appear as largest ideals of elements that kill something.
-   - *Leads to* [What do points say about polynomials?](#nullstellensatz): Which prime ideals can be seen by points?
+   - *Leads to* [What do the zeros remember of an equation?](#nullstellensatz): Which prime ideals can be seen by points?
    - *For the writer:* The wrong turn is to cut. If $ab$ lies in $I$, then the zeros of $I$ are those of $I+(a)$ and those of $I+(b)$ together. Cut these again, and go on. Each branch climbs, so each branch ends, and therefore the cutting ends. The last step needs a reason, since a tree in which every branch ends can be infinite if a vertex may have infinitely many children. Here each cut makes two parts, and König's lemma helps. But the reader now sees the shorter way. Do not cut, and take an ideal, as large as possible, for which the claim fails. It is neither the whole ring nor prime, so it can be cut once, and both parts satisfy the claim. This proof teaches most. Compare it with the page on nilpotent elements. There part (c) came from Zorn's lemma for every ring, and here from the climb alone. Be careful with the word piece. A piece in the sense of the opening may look separated, as the two branches of $xy=1$ over the real numbers. And the zeros of a prime ideal need not be one piece. In $\mathbb R[x,y]$ the polynomial $x^2(x-1)^2+y^2$ generates a prime ideal that has just two zeros. To get pieces in that sense, take for $I$ the ideal of all polynomials that are zero on the whole set. Then the zeros of each minimal prime ideal over $I$ are one piece, and this answers the opening. Over the real numbers the ideal of $x^2+y^2$ in $\mathbb R[x,y]$ is prime and has one zero, so a prime ideal may show less than one expects, and pieces may even be empty. The functions that are holomorphic on the whole plane form a ring where the sine has infinitely many minimal prime ideals, and this answers the opening from the other side. The picture is the plane with the line, and beside it the tree of cuts. Cutting at $xy$ gives $(x)$ and $(y,xz)$, and cutting this one gives $(x,y)$ and $(y,z)$. Of the three leaves the one for $(x,y)$ is superfluous, because its line lies in the plane. Close with x.ring.climb.pieces.
 6. **If each element of an ideal kills something, is there one thing that all of them kill?** **Exists:** `dev.ring.noether.killers.one-partner`. 2 atoms.
    - *Answer:* For an ideal of a commutative Noetherian ring yes, and for its action on a finitely generated module other than $0$ as well. Among the elements that kill something other than $0$ one looks for the largest ideals that kill a common element. They are prime, only finitely many prime ideals arise from elements in this way, and an ideal that is covered by finitely many prime ideals lies in one of them. Without the chain condition the answer can be no.
@@ -1162,31 +1162,103 @@ That every ideal has a finite list of generators, that every climb of ideals sto
 
 ### What happens to the primes when the ring is enlarged?
 
-1. **What is an integral element?** 3 atoms.
-   - *Needs, traced:* [What can a calculation modulo $2$ say about real numbers?](#local)
-2. **Which primes lie over a given one?** 4 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [Does a subspace still have a basis?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
+If every new element satisfies a monic equation, then above every prime ideal of the small ring there is at least one of the large ring, and none runs away. If the large ring is generated by $n$ elements as a module, there are at most $n$ maximal ideals above each one. For the invariants of a finite group the prime ideals above a given one form exactly one orbit. In the ring of a curve there can be fractions that are integral and still do not belong to it. They tell where the curve has a tip or crosses itself.
+
+*What belongs here.* A reading belongs if it is about elements that satisfy a monic equation over a commutative ring, or about the points above a point. Integers inside number fields belong with whole, the counting of free elements with nullstellensatz, and lengths of chains of prime ideals with dimension-ring.
+
+1. **When does a shadow cover the whole line?** **Exists:** `dev.ring.over.projection.missing-point`. 3 atoms.
+   - *Answer:* If the equation of the curve can be written with the first coefficient $1$ in the direction of the light. Then no root can run to infinity over a bounded part of the line. In general an element is integral if it satisfies a monic equation, and if the larger ring is a finitely generated module, then no maximal ideal is missed. A plane curve of degree $n$ has at most $n$ bad directions of light. That above each point there is one point is not enough.
+   - *Opening:* Light falls on the hyperbola $xy=1$ straight from above. The shadow covers the whole line except for one point. Turn the lamp a little. How many points are missing now, if complex points count too?
+   - *Afterwards the reader can* see from an equation where a point of a curve runs away
+   - *Afterwards the reader can* decide whether an element is integral, and make an equation monic by a turn
+   - *Afterwards the reader can* explain why no point is missing under an integral extension
+   - *Needs* [Which numbers deserve to be called whole?](numbers.md#whole-numbers): Monic equations over the integers, and why sums and products of integral elements are integral.
+   - *Needs* [Can a space be found again in its ring of functions?](#ideal-points): A maximal ideal is the algebraic form of a point.
+   - *Leads to* [Which fractions belong to a curve?](#integral): Fractions can be integral too. Do they then belong to the ring?
+   - *Leads to* [How many free coordinates has a set of solutions?](#nullstellensatz): To turn the lamp works in every dimension, and for many equations one after the other.
+   - *For the writer:* Let the reader see the root run away before the word integral is said. The point that teaches most is $x(xy-1)=y(xy-1)=0$, with one point above every point and still no monic equation. For many coordinates the theorem says something that is not clear, since each coordinate has finitely many values and the equations between them could all fail. They do not, unless an equation for $x$ alone follows. Close with x.ring.over.directions.
+2. **Which fractions belong to a curve?** **Exists:** `dev.ring.over.closed.slope-at-the-tip`. 3 atoms.
+   - *Answer:* Those that are polynomials in the coordinates, and there can be integral fractions that are not. On $y^2=x^3$ the slope $\frac yx$ has a sensible value at every point, but it is no polynomial in $x$ and $y$. On a curve with a double point the slope has two values there, and the ring consists of the polynomials in one parameter with equal values at two places. For the curve with $x=s^a$, $y=s^b$ exactly $\frac{(a-1)(b-1)}2$ powers of $s$ are missing.
+   - *Opening:* Two numbers satisfy $y^2=x^3$. At the tip $(0,0)$ the fraction $\frac yx$ says $\frac00$. Is there a value that one should give to it? And is there a polynomial in $x$ and $y$ with the same values?
+   - *Afterwards the reader can* find integral fractions on a curve and the ring that they form
+   - *Afterwards the reader can* describe the ring of a curve with a double point by a condition on values
+   - *Afterwards the reader can* count the missing powers for two coprime exponents
+   - *Needs* [When does a shadow cover the whole line?](#integral): Integral elements and monic equations.
+   - *Needs* [Which numbers can be reached from two?](numbers.md#division): Which amounts can be paid with two coins.
+   - *Leads to* [What does one equation do?](#dimension-ring): How can one see at a point of a curve that it is a tip?
+   - *For the writer:* The two pictures belong together. A double point glues two points of a line, a tip glues two points that are infinitely near. The number of conditions that are needed is what geometers attach to a singular point. The coins connect it with a question on whole numbers that the reader knows. Do not claim that a bounded fraction is integral as if it were proved here. Close with x.ring.over.node.
+3. **What do invariants know about a point?** *(bridge)* **Exists:** `dev.ring.over.orbits.same-numbers`. 5 atoms.
+   - *Answer:* Its orbit, and nothing more, if the group is finite. Every element is a root of the product of all $X-gb$, so the whole ring is integral over the invariants. Two points with the same invariants lie in one orbit, and over an algebraically closed field all values occur that satisfy the equations between the invariants. The same holds for prime ideals in every commutative ring with a finite group, so in $\mathbb Z[i]$ the prime ideals above a prime number form one orbit under conjugation.
+   - *Opening:* Somebody thinks of a pair of complex numbers and tells you $x^2$, $xy$ and $y^2$. Can you find the pair, up to the sign of both? And does every triple of numbers come from a pair?
+   - *Afterwards the reader can* find a point from its invariants, up to the group
+   - *Afterwards the reader can* make invariants by products over a finite group
+   - *Afterwards the reader can* find the prime ideals above a given one with a group
+   - *Needs* [When does a shadow cover the whole line?](#integral): No point is missing under an integral extension.
+   - *Needs* [What can one know about the roots of an equation without finding them?](fields.md#group-of-equation): Polynomials in the roots that do not change under a permutation.
+   - *Leads to* [What does one equation do?](#dimension-ring): Chains of prime ideals can be lifted step by step. So the length of the longest chain stays the same.
+   - *For the writer:* Do the case of two signs by hand first. The three numbers satisfy one equation, and it is enough. Then the product over the group gives both halves, the monic equation and the invariant that tells two orbits apart. Say why a sum over the group will not do. Over the real numbers one half fails and for infinite groups the other one. Close with x.ring.over.signs.
 
 <a id="nullstellensatz"></a>
 
 ### When does a system of polynomial equations have a solution?
 
-1. **What do points say about polynomials?** 6 atoms.
-2. **Why are maximal ideals points?** 5 atoms.
-   - *Needs, traced:* [What is an integral element?](#integral)
-3. **How do equations and points mirror each other?** 3 atoms.
-   - *Needs, traced:* [What do points say about polynomials?](#nullstellensatz) · [Why are maximal ideals points?](#nullstellensatz)
+Over an algebraically closed field exactly if $1$ is not a combination of the equations. So there is always either a solution or a reason that anybody can check. The proof makes a solution in a larger field and shows that this field is not larger, because finitely many elements have one common denominator. From this it follows that a polynomial which is zero at all solutions has a power that is a combination of the equations, so ideals and sets of solutions are two languages for the same thing, up to powers.
+
+*What belongs here.* A reading belongs if it asks what polynomial equations and their solutions know about each other. Monic equations as such belong with integral, finite sets of equations with noetherian, the length of chains of prime ideals with dimension-ring, and the calculation with leading terms with groebner.
+
+1. **How does one prove that equations have no solution?** **Exists:** `dev.ring.zeros.reason.eight-and-nine`. 2 atoms.
+   - *Answer:* By a combination of the equations that gives $1=0$. Over an algebraically closed field there is always one if there is no solution. Over the real numbers there may be neither. If no combination gives $1$, one makes a solution out of the unknowns themselves, modulo a maximal ideal. A reason can be much longer than the equations: for $x^d=0$, $xy^{d-1}=1$ one needs the degree $d(d-1)$.
+   - *Opening:* Is there a number, in any field, with $x^2=2$ and $x^3=3$? No, for then $x^6$ would be $8$ and $9$, and $0=1$. Is there always such a calculation if there is no solution?
+   - *Afterwards the reader can* find and check a combination of equations that gives $1$
+   - *Afterwards the reader can* make a solution in a larger field if there is no reason
+   - *Afterwards the reader can* write the colourings of a graph as solutions of equations
+   - *Needs* [Can infinitely many equations say more than finitely many?](#noetherian): Every ideal of polynomials that is not the whole ring lies in a maximal one.
+   - *Needs* [Is there a field where nothing is missing?](fields.md#adjoin): Every field lies in an algebraically closed one.
+   - *Leads to* [Can a field be made from finitely many numbers?](#nullstellensatz): The solution lies in a larger field at first. Why is this field not larger?
+   - *Leads to* [What do the zeros remember of an equation?](#nullstellensatz): If there are solutions, what else follows from the equations?
+   - *For the writer:* The word reason stands for the certificate. It is a calculation that holds in all fields at once. Prove the case of one unknown with Euclid's algorithm, and say why it breaks for two. The example with the degree $d(d-1)$ is proved by going along the second curve. Quote Kollár's bound without a proof. Close with x.ring.zeros.four-vertices.
+2. **Can a field be made from finitely many numbers?** **Exists:** `dev.ring.zeros.denominators.one-denominator`. 5 atoms.
+   - *Answer:* Not without dividing, unless it has finite dimension over a smaller field. Finitely many fractions have one common denominator, and finitely many algebraic elements are integral over the ring with one denominator. A field cannot be integral over a ring that is no field. So a field that is generated over $K$ by finitely many elements as a ring has finite dimension, and over an algebraically closed field every maximal ideal of polynomials is a point. The same argument over the integers carries solutions from the complex numbers into finite fields.
+   - *Opening:* Choose finitely many fractions, and then add, subtract and multiply them as often as you like. Can one get all fractions in this way? From $\frac12$ and $\frac13$ one never gets $\frac15$. Is there a cleverer choice?
+   - *Afterwards the reader can* find what cannot be generated without dividing
+   - *Afterwards the reader can* prove that a maximal ideal of polynomials over an algebraically closed field is a point
+   - *Afterwards the reader can* decide in which characteristics an integer system can fail to have a solution
+   - *Needs* [How does one prove that equations have no solution?](#nullstellensatz): Reasons, and a solution modulo a maximal ideal.
+   - *Needs* [When does a shadow cover the whole line?](#integral): Integral elements, and that no point is missing.
+   - *Leads to* [How many free coordinates has a set of solutions?](#nullstellensatz): If the solutions are infinitely many, how many coordinates can one choose?
+   - *For the writer:* The infinity of the prime numbers is the heart of the proof, and it should be felt before any field is mentioned. The second proof counts, and it works only for large fields. The theorem of Ax and Grothendieck shows what reasons are good for, since a reason is a finite calculation and can be carried into a finite field. Close with x.ring.zeros.almost-all.
+3. **How many free coordinates has a set of solutions?** **Exists:** `dev.ring.zeros.turn.free-coordinates`. 4 atoms.
+   - *Answer:* As many as its dimension $d$ says. After a turn one equation becomes monic in one unknown, and one goes on with one unknown less. In the end everything is integral over $d$ free elements. Every choice of their values occurs over an algebraically closed field, and only finitely often. Over a finite field all directions can be bad, and then one uses curves instead of lines. It follows that an infinite set of complex solutions is unbounded.
+   - *Opening:* Three complex numbers satisfy $xy+yz+zx=1$. If one chooses $x$ and $y$, then sometimes there is no $z$. Can one measure two other numbers such that every pair occurs, and each only finitely often?
+   - *Afterwards the reader can* make an equation monic by a turn or by a substitution with a power
+   - *Afterwards the reader can* find free elements and count them
+   - *Afterwards the reader can* show that a complex curve does not fit into a ball
+   - *Needs* [When does a shadow cover the whole line?](#integral): Bad directions of light, and that no point is missing.
+   - *Needs* [Can a field be made from finitely many numbers?](#nullstellensatz): A maximal ideal is a point.
+   - *Leads to* [What does one equation do?](#dimension-ring): The number of free coordinates is the length of a chain of prime ideals. How does it change with one more equation?
+   - *For the writer:* The trick for finite fields is a number written with digits, and one should see it on two terms that would cancel. The last section shows what the lemma is good for. The real circle is the warning. Close with x.ring.zeros.sphere.
+4. **What do the zeros remember of an equation?** **Exists:** `dev.ring.zeros.remember.forgotten-powers`. 9 atoms.
+   - *Answer:* Everything except powers, over an algebraically closed field. If $f$ is zero at all solutions, then some power of $f$ is a combination of the equations. One proves it by adding $Tf=1$ with a new unknown, for then there is no solution and so there is a reason. Over a field with $q$ elements one adds the equations $X^q=X$, and then no power is needed. As an application the only polynomials in the entries of a matrix that respect products are the powers of the determinant.
+   - *Opening:* The equation $A^2=0$ for a $2$ by $2$ matrix consists of four equations. Every solution has the trace $0$. Can one get this by calculating with the four equations?
+   - *Afterwards the reader can* find which power of a polynomial lies in an ideal
+   - *Afterwards the reader can* translate between ideals and sets of solutions
+   - *Afterwards the reader can* use the zeros of a polynomial to find its factors
+   - *Needs* [How does one prove that equations have no solution?](#nullstellensatz): If there is no solution, there is a reason.
+   - *Needs* [Can a field be made from finitely many numbers?](#nullstellensatz): A point is a maximal ideal.
+   - *Needs* [Can a function be zero at every point and not be zero?](#spectrum): The radical of an ideal.
+   - *Leads to* [What does one equation do?](#dimension-ring): A solution set falls into pieces, and each piece has a dimension.
+   - *For the writer:* The trace of a matrix with $A^2=0$ is a good first example, because the degree alone shows that it is no combination. Its cube is one. The ideal $(y,x^2)$ of a line that touches a parabola shows that what the points forget can be what one wants to know. Close with x.ring.zeros.square-zero.
 
 <a id="dimension-ring"></a>
 
 ### How many equations does it take to cut a space down to a point?
 
 1. **What does one equation do?** 5 atoms.
-   - *Needs, traced:* [Which primes lie over a given one?](#integral) · [What may be checked near each point?](#local) · [Why are maximal ideals points?](#nullstellensatz)
+   - *Needs, traced:* [What do invariants know about a point?](#integral) · [What may be checked near each point?](#local) · [Can a field be made from finitely many numbers?](#nullstellensatz)
 2. **What does the growth of a graded ring measure?** 2 atoms.
    - *Needs, traced:* [How does one count what overlaps?](combinatorics.md#counting-means) · [What does one equation do?](#dimension-ring) · [What is division by several polynomials?](#groebner) · [Can a part need more generators than the whole?](#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian) · [Can infinitely many equations say more than finitely many?](#noetherian)
 3. **How can algebra tell that a point is smooth?** 4 atoms.
-   - *Needs, traced:* [What does Kähler's differential measure?](#dimension-ring) · [What does one equation do?](#dimension-ring) · [When do generators at one point generate?](#local) · [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian) · [Why are maximal ideals points?](#nullstellensatz) · [When is one element enough to generate an extension?](fields.md#separable)
+   - *Needs, traced:* [What does Kähler's differential measure?](#dimension-ring) · [What does one equation do?](#dimension-ring) · [When do generators at one point generate?](#local) · [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian) · [Can a field be made from finitely many numbers?](#nullstellensatz) · [When is one element enough to generate an extension?](fields.md#separable)
 4. **What does Kähler's differential measure?** 7 atoms.
    - *Needs, traced:* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When is one element enough to generate an extension?](fields.md#separable)
 
@@ -1225,11 +1297,11 @@ Where elements fail to factor, ideals succeed.
 ### When is every ideal a product of primes?
 
 1. **Which rings have this property?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local)
+   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local)
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [Which primes lie over a given one?](#integral) · [Does a subspace still have a basis?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What do invariants know about a point?](#integral) · [Does a subspace still have a basis?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
 
 <a id="valuations"></a>
 

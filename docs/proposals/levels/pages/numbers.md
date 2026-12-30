@@ -89,7 +89,7 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Helped by* [Why does the sum of two roots satisfy an equation too?](fields.md#seen-from-below): The same matrices show that sums of algebraic numbers are algebraic and that sums of whole numbers are whole.
    - *Leads to* [What do ordinary integers know about a larger number?](#whole-numbers): The coefficients of the equation are ordinary integers that know a good deal about the number.
    - *Leads to* [How does one know that no whole number is missing?](#whole-numbers): A generator can miss whole numbers. How many?
-   - *Leads to* [What is an integral element?](rings.md#integral): An element $x$ of a commutative ring is integral over a subring $A$ if a polynomial over $A$ with leading coefficient $1$ vanishes at it. The test is again a finite list containing $1$ that $x$ sends into its own combinations over $A$.
+   - *Leads to* [When does a shadow cover the whole line?](rings.md#integral): An element $x$ of a commutative ring is integral over a subring $A$ if a polynomial over $A$ with leading coefficient $1$ vanishes at it. The test is again a finite list containing $1$ that $x$ sends into its own combinations over $A$.
    - *Leads to* [Why is the square root of two not a fraction?](#irrational): A whole number that is rational is an integer. For the root of an integer this is a proof of irrationality, and there it stands beside others.
    - *For the writer:* The page begins with the powers in nt.whole.eg-halves and gives the definition afterwards; the part of that example that rests on the two theorems comes after them. Whole number, algebraic integer and integral element are one notion, and the page says so once. An eigenvalue is recalled as a root of the characteristic polynomial. What the witness says about the index is a look ahead. The picture has two rows of points: in the plane with coordinates $x,y$ for $x+y\alpha$ the powers of $\varphi$ lie on the grid of integer points, and those of $\frac{1+\sqrt3}2$ leave every refinement of it. The quadratic fields are the first complete list, but the statement nt.ideals.integers names a number $\omega$ with the discriminant in it. On this page give the simple basis: $1,\sqrt d$ or, for $d\equiv1$ modulo 4, $1,\frac{1+\sqrt d}2$. Do not use the letters $N$ and $D$ yet. The proof of the powers uses that a subgroup of a grid $\mathbb Z^n$ has finitely many generators; state this as a fact with its link. That in some fields no generator reaches all whole numbers (nt.frobenius.false-monogenic) is worth a sentence with its link. Problem: x.nt.whole.angles.
 2. **What do ordinary integers know about a larger number?** **Exists:** `dev.nt.whole.norm.what-ordinary-integers-know`. 4 atoms.
@@ -1226,7 +1226,7 @@ Ideals, units and the way primes behave.
 ### How do primes behave in larger rings of numbers?
 
 1. **What are the integers of a field?** 4 atoms.
-   - *Needs, traced:* [Which properties of a ring let ideals factor where numbers do not?](#ideals) · [What is an integral element?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points)
+   - *Needs, traced:* [Which properties of a ring let ideals factor where numbers do not?](#ideals) · [When does a shadow cover the whole line?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points)
 2. **What becomes of a prime number?** 4 atoms.
    - *Needs, traced:* [What are the integers of a field?](#ideals)
 3. **How many classes of ideals are there?** 5 atoms.
@@ -1254,7 +1254,7 @@ Ideals, units and the way primes behave.
 1. **What is the Frobenius element of a prime?** 4 atoms.
    - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [Which primes stay prime?](rings.md#gaussian) · [Which fields are made of roots of unity?](fields.md#kummer) · [Why is there no zero at one?](#progressions)
 2. **How is a field known from its primes?** 3 atoms.
-   - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [How many classes of ideals are there?](#ideals) · [Which primes lie over a given one?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points) · [How does one know that no whole number is missing?](#whole-numbers) · [What does a prime split into if there is no number to divide it?](#whole-numbers) · [How many ideals have a given norm?](#zeta-fields)
+   - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [How many classes of ideals are there?](#ideals) · [What do invariants know about a point?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points) · [How does one know that no whole number is missing?](#whole-numbers) · [What does a prime split into if there is no number to divide it?](#whole-numbers) · [How many ideals have a given norm?](#zeta-fields)
 3. **How often does each symmetry occur as a Frobenius element?** 0 atoms.
    - *Missing, proof:* Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones. nt.frobenius.density states it without proof; the cyclotomic case is proved.
 4. **What does the group of an equation know about its factors modulo a prime?** *(bridge)* 5 atoms.
@@ -1267,7 +1267,7 @@ Ideals, units and the way primes behave.
 ### What does the zeta function of a field count?
 
 1. **How many ideals have a given norm?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [Which primes lie over a given one?](rings.md#integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [What do invariants know about a point?](rings.md#integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
 2. **What does it give for quadratic and cyclotomic fields?** 6 atoms.
    - *Needs, traced:* [What are the integers of a cyclotomic field?](#cyclotomic) · [How do primes split in a larger ring?](rings.md#dedekind) · [What is a character for?](#progressions) · [How many ideals have a given norm?](#zeta-fields)
 
@@ -1288,7 +1288,7 @@ Ideals, units and the way primes behave.
 1. **What does it take for a series of $p$-adic numbers to converge?** 5 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](#approximations)
 2. **Where are the zeros?** 3 atoms.
-   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Can countably many thin sets fill the plane?](topology.md#baire) · [Which primes lie over a given one?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
+   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Can countably many thin sets fill the plane?](topology.md#baire) · [What do invariants know about a point?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
 3. **What do Bernoulli numbers know?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Why are the units modulo a prime cyclic?](groups.md#cyclic)
 

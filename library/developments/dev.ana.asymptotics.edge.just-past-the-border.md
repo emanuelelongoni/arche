@@ -96,7 +96,10 @@ $$f(t) = 1 - \frac{t^2}2 + \frac{t^4}8 - \cdots$$
 :::pause terms
 The integral of $t^k e^{-\lambda t}$ from $0$ to $\infty$ is $\frac{k!}{\lambda^{k + 1}}$. Integrate the series of $f$ term by term. What do you get for $Q(x)$?
 +++
-$$Q(x) \approx e^{-x^2/2}\Bigl(\frac1x - \frac12\cdot\frac2{x^3} + \frac18\cdot\frac{24}{x^5} - \cdots\Bigr) = e^{-x^2/2}\Bigl(\frac1x - \frac1{x^3} + \frac3{x^5} - \cdots\Bigr) .$$
+$$\begin{aligned}
+Q(x) &\approx e^{-x^2/2}\Bigl(\frac1x - \frac12\cdot\frac2{x^3} + \frac18\cdot\frac{24}{x^5} - \cdots\Bigr) \\
+&= e^{-x^2/2}\Bigl(\frac1x - \frac1{x^3} + \frac3{x^5} - \cdots\Bigr) .
+\end{aligned}$$
 :::
 
 This is what we wanted. But may one do this? Usually the expansion of $f$ is good only near $0$, and we have integrated its terms to infinity. The answer is a theorem, and its proof is a small surprise. We need a word first.

@@ -94,7 +94,7 @@ Fix $\delta > 0$ such that $[c - \delta, c + \delta]$ lies in $[a, b]$. Show tha
 How near can $\varphi(t)$ come to $\varphi(c)$ for these $t$?
 +++
 The points of $[a, b]$ with $|t - c| \ge \delta$ form a closed and bounded set, and there the continuous function $\varphi$ has a largest value. It is smaller than $\varphi(c)$, say equal to $\varphi(c) - \eta$ with $\eta > 0$. So this part is at most
-$$\sqrt\lambda\,e^{-\lambda\varphi(c)}\cdot(b - a)\max|g|\cdot e^{\lambda(\varphi(c) - \eta)} = \sqrt\lambda\,e^{-\lambda\eta}(b - a)\max|g| ,$$
+$$\sqrt\lambda\,e^{-\lambda\varphi(c)}\,(b - a)\max|g|\,e^{\lambda(\varphi(c) - \eta)} = \sqrt\lambda\,e^{-\lambda\eta}(b - a)\max|g| ,$$
 and this tends to $0$. On an unbounded interval $\varphi(t)$ could come as near to $\varphi(c)$ as it likes, far away, without reaching it.
 :::
 

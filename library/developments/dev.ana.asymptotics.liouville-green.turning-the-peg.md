@@ -50,7 +50,10 @@ Put this into the equation. Sort the terms by powers of $\lambda$. Which conditi
 +++ hint
 $S'^2 = q$. The terms with $\lambda$ are those with a sine.
 +++
-$$u'' + \lambda^2qu = \lambda^2a\,(q - S'^2)\cos(\lambda S) - \lambda\,(2a'S' + aS'')\sin(\lambda S) + a''\cos(\lambda S) .$$
+$$\begin{aligned}
+u'' + \lambda^2qu = {}&\lambda^2a\,(q - S'^2)\cos(\lambda S) \\
+&{} - \lambda\,(2a'S' + aS'')\sin(\lambda S) + a''\cos(\lambda S) .
+\end{aligned}$$
 The first term is $0$ by the choice of $S$. The second is $0$ if $2a'S' + aS'' = 0$. Multiplied by $a$ this says $(a^2S')' = 0$. So $a^2\sqrt q$ is constant, and $a$ is a constant times $q^{-1/4}$.
 :::
 
@@ -83,7 +86,7 @@ $J' = 2v'(v'' + \lambda^2v) = -2r\,v\,v'$, and so $|J'| \le \frac{|r|}\lambda \c
 Let $q : [0, 1] \to (0, \infty)$ be twice continuously differentiable, and let $S(t) = \int_0^t\sqrt{q(\tau)}\,d\tau$. There are constants $C$ and $\Lambda$, which depend only on $q$, such that for every $\lambda \ge \Lambda$ and every real solution $u$ of $u'' + \lambda^2q(t)\,u = 0$ on $[0, 1]$ the following holds.
 
 (a) There are $B \ge 0$ and $\theta$ with
-$$\Bigl|u(t) - B\,q(t)^{-1/4}\cos\bigl(\lambda S(t) + \theta\bigr)\Bigr| \le \frac{CB}\lambda \qquad\text{for all } t \in [0, 1] .$$
+$$\Bigl|u(t) - B\,q(t)^{-1/4}\cos\bigl(\lambda S(t) + \theta\bigr)\Bigr| \le \frac{CB}\lambda \quad\text{for } 0 \le t \le 1 .$$
 
 (b) If $u$ is not the function $0$, the energy $E(t) = \frac12u'(t)^2 + \frac12\lambda^2q(t)u(t)^2$ satisfies
 $$\Bigl|\frac{E(t)}{\sqrt{q(t)}}\Big/\frac{E(0)}{\sqrt{q(0)}} - 1\Bigr| \le \frac C\lambda \qquad\text{for all } t \in [0, 1] .$$

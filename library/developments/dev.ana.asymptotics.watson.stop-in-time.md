@@ -16,7 +16,7 @@ the sum of all factorials with changing signs? The partial sums are $1, 0, 2, -4
 
 Leave that aside for a moment, and give each term a power of ten:
 $$\frac1{10} - \frac1{10^2} + \frac{2}{10^3} - \frac6{10^4} + \frac{24}{10^5} - \cdots$$
-The partial sums are $0.1,\ 0.09,\ 0.092,\ 0.0914,\ 0.09164,\ 0.09152,\ \dots$ This looks much better.
+The partial sums are $0.1,\ 0.09,$ $0.092,\ 0.0914,\ 0.09164,\ 0.09152,\ \dots$ This looks much better.
 
 :::write guess line
 How many terms would you add to get the best value? What will happen after a hundred terms?

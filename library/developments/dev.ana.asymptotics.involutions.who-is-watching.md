@@ -149,7 +149,10 @@ Show that $\bigl|\int_{-\infty}^{-1}(1 + x)^ne^{-x^2/2}\,dx\bigr| \le e^{-2r}\,\
 Put $x = -1 - w$ with $w > 0$, and compare $(1 + w)^2$ with $(w - 1)^2$. Then use $h(r + u) \le h(r) - \frac{u^2}2$.
 +++
 With $x = -1 - w$ the size is at most $\int_0^\infty w^ne^{-(1 + w)^2/2}\,dw$. As $(1 + w)^2 = (w - 1)^2 + 4w$, this is $\int_0^\infty w^ne^{-(w - 1)^2/2}e^{-2w}\,dw$. With $w = 1 + x$ it becomes $\int_{-1}^\infty e^{h(x)}e^{-2(1 + x)}\,dx$. Now $x = r + u$ and $h(r + u) \le h(r) - \frac{u^2}2$ give at most
-$$e^{h(r)}e^{-2(1 + r)}\int_{-\infty}^\infty e^{-u^2/2 - 2u}\,du = e^{h(r)}e^{-2(1 + r)}e^2\sqrt{2\pi} = e^{-2r}\sqrt{2\pi}\,e^{h(r)} .$$
+$$\begin{aligned}
+&e^{h(r)}e^{-2(1 + r)}\int_{-\infty}^\infty e^{-u^2/2 - 2u}\,du \\
+&\qquad= e^{h(r)}e^{-2(1 + r)}e^2\sqrt{2\pi} = e^{-2r}\sqrt{2\pi}\,e^{h(r)} .
+\end{aligned}$$
 Here $-\frac{u^2}2 - 2u = -\frac{(u + 2)^2}2 + 2$ was used.
 :::
 

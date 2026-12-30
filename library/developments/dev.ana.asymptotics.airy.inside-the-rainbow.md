@@ -54,7 +54,10 @@ The phase becomes $X^{3/2}\bigl(\frac{s^3}3 - s\bigr)$. At $s = \pm1$ the bracke
 With $\lambda = X^{3/2}$ the two points give together
 $$\sqrt{\frac\pi\lambda}\,\Bigl(e^{-\frac23i\lambda + i\pi/4} + e^{\frac23i\lambda - i\pi/4}\Bigr) = 2\sqrt{\frac\pi\lambda}\cos\Bigl(\tfrac23\lambda - \tfrac\pi4\Bigr) .$$
 From $dt = \sqrt X\,ds$ and the factor $\frac1{2\pi}$ we get
-$$\frac{\sqrt X}{2\pi}\cdot2\sqrt\pi\,X^{-3/4}\cos\Bigl(\tfrac23X^{3/2} - \tfrac\pi4\Bigr) = \frac1{\sqrt\pi\,X^{1/4}}\cos\Bigl(\tfrac23X^{3/2} - \tfrac\pi4\Bigr) .$$
+$$\begin{aligned}
+&\frac{\sqrt X}{2\pi}\cdot2\sqrt\pi\,X^{-3/4}\cos\Bigl(\tfrac23X^{3/2} - \tfrac\pi4\Bigr) \\
+&\qquad= \frac1{\sqrt\pi\,X^{1/4}}\cos\Bigl(\tfrac23X^{3/2} - \tfrac\pi4\Bigr) .
+\end{aligned}$$
 :::
 
 Where the two waves have opposite directions, they cancel each other, and it is dark, *in the middle of the light*. This is why there are narrow bows inside the bright one: for each colour a row of stripes.
@@ -116,7 +119,10 @@ Differentiate under the integral sign twice, and compute $\operatorname{Ai}''(x)
 $(z^2 - x)\,e^{z^3/3 - xz}$ is a derivative with respect to $z$.
 +++
 Each derivative with respect to $x$ brings down a factor $-z$. So
-$$\operatorname{Ai}''(x) - x\operatorname{Ai}(x) = \frac1{2\pi i}\int(z^2 - x)\,e^{z^3/3 - xz}\,dz = \frac1{2\pi i}\int\frac d{dz}\,e^{z^3/3 - xz}\,dz = 0 ,$$
+$$\begin{aligned}
+\operatorname{Ai}''(x) - x\operatorname{Ai}(x) &= \frac1{2\pi i}\int(z^2 - x)\,e^{z^3/3 - xz}\,dz \\
+&= \frac1{2\pi i}\int\frac d{dz}\,e^{z^3/3 - xz}\,dz = 0 ,
+\end{aligned}$$
 because $e^{z^3/3 - xz}$ tends to $0$ at both ends of the line: its size there is $e^{c^3/3 - cy^2}$, up to a bounded factor.
 :::
 

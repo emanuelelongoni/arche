@@ -63,7 +63,7 @@ test("who turns by the compass escapes", async ({ page }) => {
   await press(page, rate, "ArrowRight", 5);
   await expect(plate).toContainText("Now 4.19 from the start");
   await plate.getByRole("button", { name: "only ever faster" }).click();
-  await expect(plate).toContainText("and never further than 1.7");
+  await expect(plate).toContainText("and never further than 1.55");
 });
 
 test("on the right circle hardly anything cancels", async ({ page }) => {

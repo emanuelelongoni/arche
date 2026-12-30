@@ -1,0 +1,115 @@
+owner: top.mapping.glue-and-move
+piles:
+- name: glue-page-which
+  title: Is gluing first allowed?
+  show: 2
+  note: '*Look at time only.* If it is a Hausdorff space in which each moment has a compact neighbourhood, there is nothing
+    more to ask.'
+  items:
+  - id: top.mapping.glue-and-move/glue-which-need
+    marks:
+      purpose: needs-nothing
+      capability: recognise
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: cone
+      load: 1
+      belief: The glued space has to be locally compact.
+    form: choice
+    question: '$q : X \to S$ is a quotient map and $T = [0, 1]$. What else must hold so that $(x, t) \mapsto (q(x), t)$ is
+      a quotient map?'
+    options:
+    - nothing
+    - Each point of $S$ has a compact neighbourhood.
+    - $q$ sends open sets to open sets.
+    - Only finitely many points are glued to each point.
+    notes:
+    - ''
+    - The cone over the whole numbers has a tip without one.
+    - This helps if $T$ is a bad space.
+    - In a cone infinitely many are glued to the tip.
+    answer: 0
+    explanation: The theorem asks something of $T$ only. The interval is compact, so it holds for each quotient map $q$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.glue-and-move/glue-irrational-time
+    marks:
+      purpose: open-map
+      capability: apply
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: circle
+      load: 2
+      belief: If time is not locally compact, gluing first is never allowed.
+    form: yesno
+    question: Let $q$ wind the line around the circle, so that exactly the points at a whole distance are glued, and let $T$
+      be the space of all irrational numbers. Is $(x, t) \mapsto (q(x), t)$ a quotient map?
+    answer: true
+    explanation: The map $q$ sends open sets to open sets, and so does the product with the identity. A continuous surjective
+      map that does this is a quotient map. No irrational number has a compact neighbourhood in $T$, but here this does no
+      harm.
+    lean:
+      status: open
+      scope: To be written.
+- name: glue-page-proof
+  title: The two proofs
+  show: 2
+  note: '*Follow the compact set.* Each of the two proofs uses it in one line.'
+  items:
+  - id: top.mapping.glue-and-move/glue-image-open
+    marks:
+      purpose: image-open
+      capability: reconstruct
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: cone
+      load: 2
+      belief: A quotient map sends open sets to open sets.
+    form: fault
+    question: Somebody shortens the second proof. $V$ is a set in $S \times T$, the set $O$ behind it is open, $(s, t)$ is
+      in $V$, and $s = q(x)$. Which is the first line that does not follow?
+    lines:
+    - There are open sets $A$ around $x$ and $B$ around $t$ with $A \times B \subseteq O$.
+    - Then $q(A) \times B \subseteq V$.
+    - $q(A) \times B$ is an open set around $(s, t)$.
+    - So $V$ is open.
+    answer: 2
+    explanation: The set $q(A)$ need not be open. For the cone over a circle let $A$ be the points $(x, s)$ with $s < \frac12$
+      and $x$ in a small open arc. The image contains the tip, but from no other direction the points near the tip. If $q$
+      sends open sets to open sets, the short proof is right, and then nothing is asked of $T$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.glue-and-move/glue-where-compact
+    marks:
+      purpose: where-compact
+      capability: explain
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: any space
+      load: 2
+      belief: An intersection of open sets is open.
+    form: choice
+    question: Where does the second proof use that $K$ is compact?
+    options:
+    - to see that $\lbrace x \rbrace \times K \subseteq O$
+    - to see that the points $x'$ with $\lbrace x' \rbrace \times K \subseteq O$ form an open set
+    - to see that $U \times K \subseteq V$
+    - to see that a set in $S$ is open if the points behind it form an open set
+    notes:
+    - This is how $K$ was chosen.
+    - ''
+    - This is the definition of $U$.
+    - This is the definition of the quotient topology.
+    answer: 1
+    explanation: For each single moment of $K$ the points $x'$ that are good for it form an open set. The intersection of
+      infinitely many open sets need not be open. For a compact $K$ the tube lemma gives an open set around $x'$ that serves
+      for all moments of $K$.
+    lean:
+      status: open
+      scope: To be written.

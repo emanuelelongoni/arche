@@ -1,0 +1,122 @@
+.ac-law {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+}
+.ac-law input {
+  box-sizing: border-box;
+  flex: 1 1 14em;
+  max-width: 26em;
+  min-height: 44px;
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 12px;
+}
+.ac-table {
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+}
+.ac-table :is(td, th) {
+  padding: 5px 16px 5px 0;
+  font-weight: 400;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.ac-laws {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 6px;
+  max-width: 580px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.ac-laws > li {
+  margin: 0;
+  padding: 5px 8px;
+  text-align: center;
+  color: var(--ink-3);
+  background: none;
+  border: 1.5px dashed var(--other);
+  border-radius: 10px;
+}
+.ac-laws > [data-on] {
+  color: var(--ink);
+  background: var(--moss-soft);
+  border: 1.5px solid var(--canopy);
+}
+.ac-grid {
+  display: grid;
+  grid-template-columns: 1.6em repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+  max-width: calc(var(--n) * 52px + 2em);
+  text-align: center;
+}
+.ac-grid > span {
+  align-self: center;
+}
+.ac-grid > button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 2px solid var(--rule-strong);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.ac-grid > [data-in] {
+  background: var(--moss-soft);
+  border-color: var(--canopy);
+}
+.ac-grid > [aria-pressed="true"] {
+  background: var(--canopy);
+}
+.ac-grid > [data-miss] {
+  border: 2.5px dashed var(--other);
+}
+.ac-cube {
+  width: 100%;
+  max-width: 330px;
+}
+.ac-cube line {
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+.ac-cube circle {
+  fill: var(--air-2);
+  stroke: var(--rule-strong);
+  stroke-width: 2;
+}
+.ac-cube g {
+  cursor: pointer;
+}
+.ac-cube [data-on] circle {
+  fill: var(--moss-soft);
+  stroke: var(--canopy);
+}
+.ac-cube [data-ghost] circle {
+  stroke: var(--other);
+  stroke-dasharray: 5 4;
+}
+.ac-cube text {
+  fill: var(--ink);
+  font-size: 15px;
+  text-anchor: middle;
+}
+.ac-next {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--moss-soft);
+  border: 2px solid var(--canopy);
+  border-radius: 12px;
+  cursor: pointer;
+}

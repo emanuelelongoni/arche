@@ -1,0 +1,65 @@
+# The mathematics stated here in its own prose that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For each real x, lim over n of (cos(m! pi x))^(2n) is 1 if m! x is an integer and 0 otherwise. For m -> infinity this tends to 1 if x is rational
+    and to 0 if x is irrational.
+  lean:
+    status: open
+    scope: To be written.
+- id: m2
+  place: '"Too many large jumps"'
+  claim: There are no continuous functions f_n on R with f_n(x) -> 1 for rational x and f_n(x) -> 0 for irrational x. Proof by nested closed intervals on
+    which some f_n is > 2/3 or < 1/3 in turn.
+  lean:
+    status: open
+    scope: To be written.
+- id: m3
+  place: '"How long must one wait?"'
+  claim: 'For x in [0, 1] and N >= 1: |x^m - x^n| <= 1/10 for all m, n >= N iff x^N <= 1/10 or x = 1. For N = 10 the largest such x < 1 lies between 0.79
+    and 0.80, for N = 100 between 0.97 and 0.98.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: The tool "waiting"
+  claim: 'For the tent f_n of height 1 with top 1/n and feet 0 and 2/n on [0, 1] (n >= 1), and for x^n / n: the smallest N with |f_m(x) - f_n(x)| <= e for
+    all m, n >= N exists at each x in [0, 1] and each e > 0. For the tents and e < 1 it has no bound near 0, for x^n / n it is bounded on [0, 1].'
+  lean:
+    status: open
+    scope: To be written.
+- id: m5
+  place: The pause among the fractions
+  claim: 'Every function f: Q -> R is the pointwise limit of continuous functions Q -> R: let f_k be the piecewise linear function through (r_i, f(r_i)),
+    i <= k, constant outside, for a list r_1, r_2, ... of Q.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m6
+  place: '"Derivatives": the example'
+  claim: g(x) = x^2 sin(1/x), g(0) = 0, is differentiable on R with g'(0) = 0 and g'(x) = 2x sin(1/x) - cos(1/x) for x != 0. In each neighbourhood of 0
+    the derivative takes the values 1 and -1.
+  lean:
+    status: open
+    scope: To be written.
+- id: m7
+  place: '"Can one read the theorem backwards?"'
+  claim: 'Let C be the Cantor set and e: [0, 1] -> R the function with value 1 at the end points of the removed open intervals and 0 elsewhere. e is continuous
+    at each point outside C, and C is closed and nowhere dense in [0, 1]. The restriction of e to C is continuous at no point of C. So e is not a pointwise
+    limit of continuous functions on [0, 1].'
+  lean:
+    status: open
+    scope: To be written.
+- id: m8
+  place: The problem "Continuous in each variable alone"
+  claim: 'If f: R^2 -> R is continuous in each variable separately, then f is a pointwise limit of continuous functions on R^2, and so it is continuous
+    at most points of R^2. The function xy/(x^2 + y^2), with 0 at the origin, is continuous in each variable and not continuous at the origin.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: The problem "Where a limit is positive"
+  claim: 'If continuous f_n: R -> R converge pointwise to f, then {f > 0} is the union over k, N >= 1 of the closed sets {x : f_n(x) >= 1/k for all n >=
+    N}. The set R \ Q is not a countable union of closed subsets of R.'
+  lean:
+    status: open
+    scope: To be written.

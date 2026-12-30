@@ -1,0 +1,169 @@
+owner: top.most.baire
+piles:
+- name: what-is-left
+  title: What is left?
+  show: 2
+  place: after the table of spaces
+  note: '*Closed, without a ball, on a list.* Ask these three things of the sets that are taken away, and ask whether the space is complete.'
+  items:
+  - id: top.most.baire/circles-in-the-plane
+    marks:
+      purpose: covering-by-thin-sets
+      capability: recognise
+      about:
+      - top.most.baire
+      needs: []
+      world: plane
+      load: 2
+      belief: Thin sets never cover.
+    form: choice
+    question: Which of these families cannot cover the plane?
+    many: true
+    options:
+    - countably many circles
+    - all circles around the point $0$, and this point
+    - the graphs of countably many continuous functions $\mathbb R \to \mathbb R$
+    - two sets that contain no disc
+    notes:
+    - ''
+    - Is there a list of all radii?
+    - ''
+    - Must they be closed?
+    answer:
+    - 0
+    - 2
+    explanation: A circle is closed and contains no disc, and countably many such sets do not cover the plane, by Baire’s theorem. The same holds for the
+      graphs of continuous functions. The circles around $0$ with all radii, and the point $0$, are too many for a list, and they cover everything. The
+      set of points with a rational first coordinate contains no disc, but it is not closed, and with its complement it covers the plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.baire/three-halvings
+    marks:
+      purpose: radii-in-each-other
+      capability: apply
+      about:
+      - top.most.baire
+      needs: []
+      world: plane
+      load: 1
+      belief: Nothing is known of the point before the end.
+    form: numbers
+    question: You choose closed discs $B_1, B_2, B_3, \dots$, each inside the one before, with the radii $\frac12, \frac14, \frac18, \dots$ How far can
+      the point that lies in all of them be from the centre of $B_4$ at most? And from which $n$ on is it surely nearer than $\frac1{100}$ to the centre
+      of $B_n$?
+    rows:
+    - at most
+    - from $n = $ … on
+    answer:
+    - 1/16
+    - 7
+    explanation: The point lies in $B_4$, so its distance from the centre is at most $\frac1{2^4}$. And $\frac1{128} < \frac1{100} < \frac1{64}$. So after
+      finitely many steps one knows where the point is, as exactly as one likes.
+    lean:
+      status: open
+      scope: To be written.
+- name: name-the-sets
+  title: Which sets?
+  show: 1
+  place: after the example with one bound
+  note: '*Name the good points.* Let $F_n$ be the points for which $n$ is good enough. They must be closed, and together they must be everything.'
+  items:
+  - id: top.most.baire/zero-somewhere
+    marks:
+      purpose: from-each-point-to-a-ball
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 2
+      belief: What holds on a ball holds everywhere.
+    form: fault
+    question: 'Let $f_1, f_2, \dots$ be continuous functions on the line, and suppose that for each $x$ some $f_n(x)$ is $0$. Someone shows: *some $f_n$
+      is $0$ on a whole interval, and even on the whole line.* Which is the first line that is wrong?'
+    lines:
+    - Let $F_n$ be the set of all $x$ with $f_n(x) = 0$. It is closed, since $f_n$ is continuous.
+    - The sets $F_1, F_2, \dots$ cover the line.
+    - So some $F_n$ contains an interval of positive length.
+    - The line is made of intervals, so this $F_n$ is the whole line.
+    answer: 3
+    explanation: The theorem gives an interval and nothing more. Take $f_1(x) = \max(0, x)$ and $f_2(x) = \max(0, -x)$, and all others like $f_1$. At each
+      $x$ one of them is $0$, and none is $0$ everywhere.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.baire/which-sets-closed
+    marks:
+      purpose: from-each-point-to-a-ball
+      capability: recognise
+      about:
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 2
+      belief: Every condition on continuous functions gives a closed set.
+    form: choice
+    question: Let $f$ be a continuous function on the line. You want to use part (b). Which of these sets are closed for every such $f$ and every $n$?
+    many: true
+    options:
+    - all $x$ with $|f(x)| \le n$
+    - all $x$ with $|f(kx)| \le n$ for every whole number $k$
+    - all $x$ with $f(x) < n$
+    - all $x$ with $f(x) \ge 1 + \frac1k$ for some whole number $k \ge 1$
+    notes:
+    - ''
+    - ''
+    - Take $f(x) = x$.
+    - Is a union of infinitely many closed sets closed?
+    answer:
+    - 0
+    - 1
+    explanation: 'A set that is described by $\le$ between continuous functions is closed, and so is any intersection of such sets. The third is described
+      by $<$. For $f(x) = x$ it is the set of all $x < n$. In the last the number $k$ may be chosen for each $x$: it is a union of closed sets, and for
+      $f(x) = 1 + x^2$ it is the line without $0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: words
+  title: Which word is missing?
+  show: 1
+  place: after the list of what the theorem does not say
+  note: '*Test each word.* Open, dense, on a list, complete: the rational numbers are the first thing to try.'
+  items:
+  - id: top.most.baire/rational-space
+    marks:
+      purpose: each-word-of-the-theorem
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 1
+      belief: Being closed and bounded is enough for Baire’s theorem.
+    form: yesno
+    question: Let $X$ be the set of rational numbers from $0$ to $1$. Are there open dense sets $G_1, G_2, \dots$ in $X$ without a common point?
+    answer: true
+    explanation: Let $q_1, q_2, \dots$ be all points of $X$, and $G_n$ all of them but $q_n$. In the space $X$ this is open and dense. The proof goes well
+      up to the point where the centres should converge. They converge to an irrational number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.most.baire/most-in-common
+    marks:
+      purpose: each-word-of-the-theorem
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 2
+      belief: Two different senses of large can miss each other.
+    form: yesno
+    question: Let $A$ and $B$ be sets in the line whose complements are meagre. Must they have a common point?
+    answer: true
+    explanation: A point that lies in no common part is missing from $A$ or from $B$. So these points form a union of two meagre sets, which is meagre.
+      The line is not meagre, so something is left. In the same way countably many such sets have common points.
+    lean:
+      status: open
+      scope: To be written.

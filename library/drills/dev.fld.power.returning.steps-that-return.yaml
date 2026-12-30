@@ -1,0 +1,200 @@
+owner: dev.fld.power.returning.steps-that-return
+piles:
+- name: contain
+  title: Can it lie there?
+  show: 1
+  place: after the two reasons why four does not lie in eight
+  note: '*Compare exponents, not sizes.* A field with $p^d$ elements can lie in one with $p^n$ elements only if $d$ divides $n$. That one number divides the other,
+    or is smaller, is not enough.'
+  items:
+  - id: dev.fld.power.returning.steps-that-return/which-can-lie
+    marks:
+      purpose: which-subfields
+      capability: apply
+      about: &id002
+      - fld.finite.divisors
+      needs: []
+      world: finite fields
+      load: 1
+      belief: A smaller power of the same prime always fits in.
+    form: choice
+    many: true
+    question: Which of these numbers are the numbers of elements of a subfield of a field with $3^{12}$ elements?
+    options:
+    - $3$
+    - $27$
+    - $3^5$
+    - $3^6$
+    - $3^8$
+    - $3^{12}$
+    notes:
+    - ''
+    - ''
+    - Does $5$ divide $12$?
+    - ''
+    - $8$ is less than $12$, but does it divide it?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    - 5
+    explanation: The exponent must divide $12$. The divisors are $1,2,3,4,6,12$. So $3$, $3^3$, $3^6$ and $3^{12}$ occur, and $3^5$ and $3^8$ do not.
+    lean:
+      status: open
+- name: count
+  title: Steps that return
+  show: 2
+  place: after the two proofs of the formula
+  note: '*Write the exponent as a power of $q$.* Then the equation speaks of steps, and only the greatest common divisor matters. If the exponent is no power of $q$,
+    count in the cyclic group instead.'
+  items:
+  - id: dev.fld.power.returning.steps-that-return/solutions-in-ten
+    marks:
+      purpose: count-returning
+      capability: apply
+      about: &id001
+      - fld.power.returning
+      needs: []
+      world: finite fields
+      load: 2
+      belief: An equation has as many solutions as its degree.
+    form: numbers
+    question: Let $K$ be a field with $2^{10}$ elements. How many solutions in $K$ have these equations?
+    rows:
+    - $x^{16}=x$
+    - $x^{32}=x$
+    - $x^{128}=x$
+    answer:
+    - 4
+    - 32
+    - 2
+    explanation: $16=2^4$, $32=2^5$ and $128=2^7$. The greatest common divisors with $10$ are $2$, $5$ and $1$. So there are $2^2$, $2^5$ and $2$ solutions.
+    lean:
+      status: open
+  - id: dev.fld.power.returning.steps-that-return/common-divisor
+    marks:
+      purpose: divisor-of-powers
+      capability: apply
+      about: *id001
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: The two numbers must be factored first.
+    form: numbers
+    question: Find the greatest common divisor of $3^{20}-1$ and $3^{12}-1$.
+    rows:
+    - greatest common divisor
+    answer:
+    - 80
+    explanation: 'It is $3^{\gcd(20,12)}-1=3^4-1=80$. Nobody has to factor numbers with ten digits. It is tempting to factor both numbers. But the exponents behave
+      as in the algorithm of Euclid: $3^{20}-1$ and $3^{12}-1$ have the same common divisors as $3^{12}-1$ and $3^8-1$, and so on.'
+    lean:
+      status: open
+  - id: dev.fld.power.returning.steps-that-return/wrong-form
+    marks:
+      purpose: steps-or-group
+      capability: select
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 3
+      belief: Every equation x^k = x speaks of steps.
+    form: choice
+    question: How many solutions has $x^{10}=x$ in a field with $64$ elements?
+    options:
+    - $2$
+    - $4$
+    - $8$
+    - $10$
+    notes:
+    - In the group with $63$ elements, how many solutions has $x^9=1$?
+    - $10$ is no power of $2$, so counting steps does not work.
+    - The solutions need not form a field.
+    - ''
+    answer: 3
+    explanation: $10$ is no power of $2$. For $x\ne0$ the equation says $x^9=1$. The group is cyclic with $63$ elements, so there are $\gcd(9,63)=9$ solutions, and
+      $0$ is the tenth. Here the equation has as many solutions as its degree allows, but they form no field, since $10$ is not a power of $2$.
+    lean:
+      status: open
+- name: lattice
+  title: The fields inside
+  show: 1
+  place: after the pictures of the subfields
+  note: '*Draw the divisors first.* The subfields stand to one another as the divisors of $n$ do. Greatest common divisors give intersections. Least common multiples
+    give the smallest common field above.'
+  items:
+  - id: dev.fld.power.returning.steps-that-return/in-no-smaller
+    marks:
+      purpose: count-outside
+      capability: apply
+      about: *id002
+      needs: []
+      world: finite fields
+      load: 3
+      belief: The subfields have nothing in common.
+    form: numbers
+    question: Let $K$ be a field with $2^{10}=1024$ elements. How many of its elements lie in no subfield except $K$ itself?
+    rows:
+    - number of elements
+    answer:
+    - 990
+    explanation: The larger proper subfields have $2^5=32$ and $2^2=4$ elements, and they share the $2$ elements of the smallest one. Together they have $32+4-2=34$
+      elements. So $1024-34=990$ remain.
+    lean:
+      status: open
+- name: symmetry
+  title: Powers of one map
+  show: 2
+  place: after the symmetries
+  note: '*Ask what stays in its place.* A symmetry over $F$ is a power of $x\mapsto x^q$. What $\varphi^m$ leaves in its place is the field for the greatest common
+    divisor of $m$ and $n$.'
+  items:
+  - id: dev.fld.power.returning.steps-that-return/order-of-a-power
+    marks:
+      purpose: fixed-field-of-a-power
+      capability: apply
+      about:
+      - fld.frobenius.finite
+      - fld.power.returning
+      needs: []
+      world: finite fields
+      load: 2
+      belief: The power m fixes the field with q^m elements.
+    form: numbers
+    question: Let $K$ have $2^{12}$ elements and let $\varphi(x)=x^2$. After how many repetitions does $\varphi^8$ become the identity, and how many elements does
+      $\varphi^8$ leave in their place?
+    rows:
+    - least $k\ge1$ with $(\varphi^8)^k=\mathrm{id}$
+    - elements in their place
+    answer:
+    - 3
+    - 16
+    explanation: $\varphi$ has order $12$. The least $k$ for which $12$ divides $8k$ is $3$. The element $x$ stays where it is if $x^{2^8}=x$, and $\gcd(8,12)=4$,
+      so there are $2^4=16$ such elements.
+    lean:
+      status: open
+  - id: dev.fld.power.returning.steps-that-return/is-it-a-symmetry
+    marks:
+      purpose: what-is-a-symmetry
+      capability: explain
+      about:
+      - fld.frobenius.finite
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every bijective power map is a symmetry.
+    form: choice
+    question: In a field with $8$ elements the map $x\mapsto x^3$ is bijective, because $3$ and $7$ have no common divisor. Is it a symmetry of the field?
+    options:
+    - Yes, since it respects products and is bijective.
+    - No. It does not respect sums.
+    - No. It moves the element $1$.
+    notes:
+    - Take $a$ with $a^3=a+1$, and compare $(a+1)^3$ with $a^3+1$.
+    - ''
+    - $1^3=1$.
+    answer: 1
+    explanation: With $a^3=a+1$ we have $a^3+1^3=a$, but $(a+1)^3=a^9=a^2$. The symmetries are $x\mapsto x$, $x\mapsto x^2$ and $x\mapsto x^4$, and there are no others.
+    lean:
+      status: open

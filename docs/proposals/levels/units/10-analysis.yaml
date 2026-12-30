@@ -356,13 +356,6 @@ treatises:
               - ana.asymptotics.van-der-corput
               - ana.asymptotics.airy
               - ana.asymptotics.watson
-          - id: how-large-coefficients-large-power
-            question: How large are the coefficients of a large power?
-            role: tangent
-            atoms:
-              - ana.asymptotics.large-powers
-              - ana.asymptotics.involutions
-              - comb.partitions.growth
           - id: can-transform-be-restricted
             question: Can a Fourier transform be restricted to a sphere?
             role: spine
@@ -375,43 +368,6 @@ treatises:
     about: Linear algebra with limits.
     inquiries:
       - id: banach
-        question: What goes wrong in infinitely many dimensions?
-        readings:
-          - id: what-no-longer-compact
-            question: What is no longer compact?
-            role: spine
-            atoms:
-              - top.compact.riesz-ball
-              - ana.hilbert.weak
-              - ana.duality.alaoglu
-              - ana.duality.schur
-          - id: what-completeness-force-on-family
-            question: What does completeness force on a family of operators?
-            role: spine
-            atoms:
-              - ana.measure.closed-graph
-              - ana.measure.open-mapping
-              - ana.fourier.uniform-boundedness
-          - id: there-enough-continuous-linear-measurements
-            question: Are there enough continuous linear measurements?
-            role: spine
-            atoms:
-              - ana.measure.hahn-banach
-              - ana.measure.riesz
-              - ana.measure.projection
-              - ana.duality.extension
-              - ana.duality.separation
-              - ana.duality.sequence-spaces
-              - ana.duality.reflexive
-              - ana.duality.banach-limit
-          - id: what-convex-compact-sets-look
-            question: What do convex compact sets look like?
-            role: spine
-            atoms:
-              - ana.duality.krein-milman
-              - ana.duality.markov-kakutani
-              - ana.duality.mazur
-              - ana.duality.schauder
       - id: compact-operators
         question: Which operators on a Hilbert space have enough eigenvectors?
         readings:
@@ -792,42 +748,6 @@ treatises:
                   of the source with the answer to a unit impulse
                 why: It joins the transform to the variation of constants.
       - id: large-parameter
-        question: What is left of an integral when a number in it grows?
-        readings:
-          - id: which-place-wins
-            question: Which place wins?
-            role: spine
-            atoms:
-              - ana.asymptotics.laplace
-              - ana.asymptotics.watson
-          - id: what-cancels
-            question: What is left when almost everything cancels?
-            role: spine
-            atoms:
-              - ana.asymptotics.stationary-phase
-              - ana.asymptotics.van-der-corput
-              - ana.asymptotics.airy
-          - id: through-the-pass
-            question: Which way leads through the pass?
-            role: spine
-            atoms:
-              - ana.asymptotics.large-powers
-            missing:
-              - kind: statement
-                what: For an integral of an analytic function along a path that can be moved through a simple saddle, so that
-                  the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given
-                  by the saddle
-                why: The method of steepest descent joins the two methods before it.
-          - id: fast-wave-slow-medium
-            question: What does a fast wave do in a medium that changes slowly?
-            role: spine
-            atoms:
-              - ana.asymptotics.airy
-            missing:
-              - kind: statement
-                what: A linear equation of second order with a large parameter and a positive smooth coefficient on a closed
-                  interval has two solutions given by the Liouville–Green formula, with a bounded relative error
-                why: The WKB method away from turning points.
       - id: thin-layers
         question: What if the small term cannot be left out?
         readings:

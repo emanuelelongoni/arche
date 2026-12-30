@@ -1,0 +1,31 @@
+# The proof of Schur's lemma (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  The proof of Schur's lemma, drawn as a plant. Zero or an isomorphism stands on the kernel and the image, which are kept. Only a number stands on
+  this and on an eigenvalue.
+caption: 'The second half uses the first one, and one thing more: an eigenvalue.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Only a number**<br>$T = \lambda\,\mathrm{id}$'
+    wide: [62, 56, 40, 84]
+    narrow: [58, 54, 72, 84]
+    tone: goal
+  half:
+    text: '**Zero or an isomorphism**<br>between irreducible spaces'
+    wide: [30, 232, 44, 92]
+    narrow: [30, 240, 54, 120]
+  kept:
+    text: '**Kernel and image**<br>are kept'
+    wide: [27, 484, 38, 112]
+    narrow: [26, 612, 46, 140]
+    tone: ground
+  value:
+    text: '**An eigenvalue**<br>finite dimension,<br>complex numbers'
+    wide: [77, 484, 38, 112]
+    narrow: [76, 612, 46, 140]
+    tone: ground
+struts:
+  - [half, goal, 14, -10]
+  - [kept, half, 14, 0]
+  - [value, goal, 13, 14]

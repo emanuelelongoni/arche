@@ -1,0 +1,109 @@
+owner: fld.power.orbit-polynomial
+piles:
+- name: find
+  title: Follow the exponents
+  show: 2
+  place: after the minimal polynomial of the third power
+  note: '*Multiply the exponent by $q$ until it returns.* The number of steps is the degree. Two elements have the same minimal polynomial exactly if their
+    exponents lie in one ring.'
+  items:
+  - id: fld.power.orbit-polynomial/degree-in-nine
+    marks:
+      purpose: degree-by-exponents
+      capability: apply
+      about: &id001
+      - fld.power.orbit-polynomial
+      needs: []
+      world: finite fields
+      load: 2
+      belief: The step is always squaring.
+    form: numbers
+    question: Let $a$ generate the $26$ nonzero elements of a field with $27$ elements. Find the degrees over $\mathbb{F}_3$ of $a^2$ and of $a^{13}$.
+    rows:
+    - $a^2$
+    - $a^{13}$
+    answer:
+    - 3
+    - 1
+    explanation: One step multiplies the exponent by $3$ modulo $26$. From $2$ one gets $6$, $18$ and then $54=2$. From $13$ one gets $39=13$ at once. Indeed
+      $a^{13}=-1$.
+    lean:
+      status: open
+  - id: fld.power.orbit-polynomial/read-coefficient
+    marks:
+      purpose: coefficients-stay-small
+      capability: explain
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: The coefficients may be any elements of the large field.
+    form: choice
+    question: In a field with $16$ elements $x$ is back after two squarings, and $x$ is neither $0$ nor $1$. What is $x+x^2$?
+    options:
+    - $0$
+    - $1$
+    - $x^3$, and one cannot say more
+    - It depends on $x$.
+    notes:
+    - Then $x=x^2$.
+    - ''
+    - What is $x^3$ for an element with $x^4=x$?
+    - How many such $x$ are there, and which polynomial do they have?
+    answer: 1
+    explanation: $x+x^2$ is a coefficient of $(X-x)(X-x^2)$, so it is $0$ or $1$. It is not $0$, because $x\ne x^2$. So it is $1$. The polynomial is $X^2+X+1$.
+    lean:
+      status: open
+- name: use
+  title: Factor with whole numbers
+  show: 2
+  place: after the sums and products over the ring
+  note: '*Forget the field and take the remainders modulo $r$.* Multiply by $q$ and collect the rings. Each ring is an irreducible factor of $X^r-1$. The
+    prime $p$ must not divide $r$.'
+  items:
+  - id: fld.power.orbit-polynomial/nine-over-two
+    marks:
+      purpose: factor-by-rings
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: X^r - 1 has a factor of each degree.
+    form: numbers
+    question: Into how many irreducible factors does $X^9-1$ fall over $\mathbb{F}_2$, and what is the largest degree among them?
+    rows:
+    - number of factors
+    - largest degree
+    answer:
+    - 3
+    - 6
+    explanation: 'Multiplying by $2$ modulo $9$ gives $\{0\}$, $\{3,6\}$ and $\{1,2,4,8,7,5\}$. The factors are $X-1$, $X^2+X+1$ and $X^6+X^3+1$. It is
+      tempting to expect one factor for each divisor of $9$, as over $\mathbb{Q}$. Here the number is $3$ too, but only because the powers of $2$ reach
+      every number that is prime to $9$. Over $\mathbb{F}_7$ this fails: the powers of $7$ modulo $9$ are only $1$, $7$ and $4$, and $X^9-1$ has more factors.'
+    lean:
+      status: open
+  - id: fld.power.orbit-polynomial/same-order-same-degree
+    marks:
+      purpose: degree-from-order
+      capability: explain
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Elements of the same order have the same minimal polynomial.
+    form: choice
+    question: Two elements $x$ and $y$ of a finite field have the same order $7$. What follows over $\mathbb{F}_2$?
+    options:
+    - They have the same minimal polynomial.
+    - They have the same degree, but perhaps different minimal polynomials.
+    - Nothing.
+    notes:
+    - In the field with $8$ elements there are six elements of order $7$.
+    - ''
+    - The degree can be found from the order.
+    answer: 1
+    explanation: The degree is the least $d$ for which $7$ divides $2^d-1$, so $3$. The six elements of order $7$ belong to two polynomials of degree $3$,
+      $X^3+X+1$ and $X^3+X^2+1$.
+    lean:
+      status: open

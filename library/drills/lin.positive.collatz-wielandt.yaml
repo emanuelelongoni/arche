@@ -1,0 +1,148 @@
+owner: lin.positive.collatz-wielandt
+piles:
+- name: graphs
+  title: Numbers on the points
+  show: 2
+  note: '*Compare each number with the sum of its neighbours.*'
+  items:
+  - id: lin.positive.collatz-wielandt/graphs-star
+    marks:
+      purpose: find-the-numbers
+      capability: apply
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: a star with nine rays
+      load: 1
+    form: numbers
+    question: A star has a point in the middle and nine others around it. Write $1$ at the nine ends and $m$ in the middle, such that all ratios are equal.
+      What is $m$, and what is the growth $\rho$?
+    rows:
+    - m
+    - ρ
+    answer:
+    - 3
+    - 3
+    explanation: At an end the ratio is $\frac m1$, and in the middle it is $\frac9m$. They are equal if $m^2 = 9$, so $m = 3$, and the common ratio is
+      $3$. The mean of the numbers of neighbours would be $\frac{18}{10}$, and the greatest one is $9$. The growth lies between them, and for a star with
+      $n$ rays it is $\sqrt n$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.collatz-wielandt/graphs-path
+    marks:
+      purpose: use-the-part
+      capability: explain
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: a path with a hundred points
+      load: 1
+    form: choice
+    question: What is true for the growth $\rho$ of a path with $100$ points?
+    options:
+    - It is less than $2$
+    - It is exactly $2$, because nearly all points have two neighbours
+    - It is greater than $2$
+    - It is less than $1$, because the path ends
+    notes:
+    - ''
+    - With $1$ on all points the two ends have the ratio $1$, and the others $2$. So the ratios are not all equal, and $\rho$ is smaller than the greatest
+      one.
+    - No point has more than two neighbours, so $2$ is an upper bound.
+    - With $1$ on all points all ratios are at least $1$. So $\rho$ cannot be less than $1$.
+    answer: 0
+    explanation: Write $1$ on all points. The ratios are $1$ at both ends and $2$ elsewhere. So $\rho$ lies between them, and as they are not all equal,
+      it is neither $1$ nor $2$. A path is also a proper part of a ring, which has the growth $2$. The exact value is $2\cos\frac\pi{101}$, very near to
+      $2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.collatz-wielandt/graphs-tail
+    marks:
+      purpose: use-the-part
+      capability: apply
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: a ring with one more point
+      load: 1
+    form: yesno
+    question: A ring of seven points gets one more point, joined to one point of the ring. Is the growth now greater than $2$?
+    answer: true
+    explanation: 'The ring is a proper part of the new graph and has the growth $2$. So the new graph has a greater one. The new point has only one neighbour,
+      and one could think that it lowers the mean. The mean number of neighbours is indeed still $2$: there are eight points and eight lines. But the point
+      where the ring gets its tail has three neighbours, and the growth counts more than the mean.'
+    lean:
+      status: open
+      scope: To be written.
+- name: mixed
+  title: Mixing two matrices
+  show: 2
+  note: '*Equal exchange or unequal exchange?*'
+  items:
+  - id: lin.positive.collatz-wielandt/mixed-two
+    marks:
+      purpose: compare-two-growths
+      capability: apply
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: two partners
+      load: 1
+    form: numbers
+    question: What is the growth of $\begin{pmatrix}1 & 8\\ 2 & 1\end{pmatrix}$, and what is it if both $8$ and $2$ are replaced by their geometric mean?
+    rows:
+    - before
+    - after
+    answer:
+    - 5
+    - 5
+    explanation: The eigenvalues are $1 \pm \sqrt{16}$, so the growth is $5$. The geometric mean of $8$ and $2$ is $4$, and $\begin{pmatrix}1 & 4\\ 4 &
+      1\end{pmatrix}$ has the growth $1 + 4 = 5$ as well. With two rows only the product of the two entries matters. So a difference can only show from
+      three rows on.
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.collatz-wielandt/mixed-ring
+    marks:
+      purpose: compare-two-growths
+      capability: apply
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: three partners in a ring
+      load: 1
+    form: numbers
+    question: Three partners sit in a ring. In each step everyone gets $4$ times the stock of the left neighbour and once that of the right neighbour. What
+      is the growth? And what is it with the geometric mean of $4$ and $1$ in both directions?
+    rows:
+    - before
+    - after
+    answer:
+    - 5
+    - 4
+    explanation: With equal stocks everybody has the ratio $4 + 1 = 5$, so the growth is $5$. The geometric mean is $2$, and then the ratio is $2 + 2 =
+      4$. Here the growth really falls. The unequal exchange has a round trip with the product $4 \cdot 4 \cdot 4 = 64$, and with the means every round
+      trip through all three has only $8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: lin.positive.collatz-wielandt/mixed-arithmetic
+    marks:
+      purpose: test-another-mean
+      capability: explain
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: the arithmetic mean
+      load: 1
+    form: yesno
+    question: Now replace $a_{ij}$ and $a_{ji}$ both by their arithmetic mean $\frac{a_{ij} + a_{ji}}2$. Can the growth become smaller?
+    answer: false
+    explanation: Let $v$ be the kept column of $A$, and let $S$ be the new matrix. Then $v^{\mathsf T}Sv = v^{\mathsf T}Av = \rho(A)\,v^{\mathsf T}v$. For
+      the symmetric matrix $S$ every such quotient is at most the largest eigenvalue, so $\rho(S) \ge \rho(A)$. With the geometric mean it is the other
+      way round. So the growth lies between those of the two symmetric matrices.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,24 @@
+id: lin.wedge.algebra
+kind: statement
+cluster: lin-wedge
+status: draft
+title: Products of products
+gist: Alternating products can themselves be multiplied, and only the parity of the numbers of factors decides about
+  the order.
+body: 'Let $V$ be a vector space of finite dimension over a field $K$, and let $k,l\ge0$. There is exactly one bilinear
+  map $\Lambda^kV\times\Lambda^lV\to\Lambda^{k+l}V$, written $(\omega,\eta)\mapsto\omega\wedge\eta$, with
+
+  $$(v_1\wedge\cdots\wedge v_k)\wedge(w_1\wedge\cdots\wedge w_l)=v_1\wedge\cdots\wedge v_k\wedge w_1\wedge\cdots\wedge
+  w_l$$
+
+  for all vectors in $V$. This multiplication is associative, and
+
+  $$\eta\wedge\omega=(-1)^{kl}\,\omega\wedge\eta\qquad\text{for }\omega\in\Lambda^kV,\ \eta\in\Lambda^lV.$$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Know the space of products and its universal property.

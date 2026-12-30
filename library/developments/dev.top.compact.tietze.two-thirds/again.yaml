@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two ways to fail
+  ask: Which two examples show that a continuous function need not extend?
+  say: The function $\sin \frac1x$ for $0 < x \le 1$, because the set is not closed. And the map from the two ends of an interval
+    to two separate points, because of the values.
+- part: A rough guess
+  ask: What does one round do?
+  say: It separates the points where the value is in the upper third from those where it is in the lower third. The separating
+    function has the values $\frac c3$ and $-\frac c3$ there. The error is at most $\frac{2c}3$ everywhere on the closed set.
+- part: Correct the error, again and again
+  ask: Why is the sum of all corrections continuous, and why does it have the right values?
+  say: The $n$-th correction is at most $\frac13 (\frac23)^{n - 1}$ on the whole space, so the series converges uniformly.
+    On the closed set the error after $n$ rounds is at most $(\frac23)^n$.
+- part: Values without a bound
+  ask: Which trap is there if one presses the line into an interval?
+  say: The extension may reach the ends of the interval outside the given set. Multiply it by a function that is $0$ at these
+    points and $1$ on the given set.
+- part: Compact, said with functions
+  ask: How does one get an unbounded continuous function on a metric space that is not compact?
+  say: Take a sequence of different points without a convergent subsequence. They form a closed set on which every function
+    is continuous. Prescribe the value $n$ at the $n$-th point and extend.

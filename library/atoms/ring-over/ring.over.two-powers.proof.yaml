@@ -1,0 +1,44 @@
+id: ring.over.two-powers.proof
+kind: proof
+cluster: ring-over
+status: draft
+title: Paying with two coins
+gist: A power belongs to the ring exactly if its exponent can be paid with the coins a and b.
+body: '*Step 1.* The field of fractions of $A$ is $K(t)$. Choose integers $u,v$ with $ua+vb=1$. Then $t=(t^a)^u(t^b)^v$.
+
+
+  *Step 2.* Part (a) holds. The element $t$ is a root of $X^a-t^a$, so $K[t]$ is integral over $A$ by [[ring.comm.integral-closure]].
+  If $h\in K(t)$ is integral over $A$, it is integral over $K[t]$. This ring has unique factorisation, so $h\in
+  K[t]$ by [[ring.comm.ufd-closed]].
+
+
+  *Step 3.* Part (b) holds. The products $(t^a)^x(t^b)^y$ with $x,y\ge0$ span $A$. So $A$ is spanned by the $t^n$
+  for which $n=ax+by$ is payable with the coins $a$ and $b$. The other powers form a basis of $K[t]/A$. Use [[nt.division.coins]].
+  $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+proves: ring.over.two-powers
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Pass from t to all polynomials in t.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Show that nothing else is integral.
+- atom: nt.division.coins
+  capability: apply
+  reason: Count the exponents that cannot be paid.
+steps:
+- id: s1
+  output: The field of fractions of $A$ is $K(t)$.
+  title: t is a fraction
+- id: s2
+  output: Part (a) holds.
+  title: The integral elements
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The missing powers

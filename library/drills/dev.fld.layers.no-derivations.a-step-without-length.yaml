@@ -4,7 +4,7 @@ piles:
   title: Move by a small amount
   show: 2
   place: after the jumps
-  note: '*Insert $a+u\varepsilon$ and look at what stands at $\varepsilon$.* The answer is always $f''(a)u$. So the derivative decides whether an element can move.'
+  note: '*Insert $a+u\varepsilon$ and look at what stands at $\varepsilon$.* For a polynomial $f$ the answer is $f''(a)u$. If $f$ is the minimal polynomial of $a$ over $K$, then $a$ can move by $u\varepsilon$ in $K(a)$ exactly if $f''(a)u=0$.'
   items:
   - id: dev.fld.layers.no-derivations.a-step-without-length/square-moves
     marks:
@@ -73,7 +73,7 @@ piles:
       load: 2
       belief: A derivation sends the inverse to the inverse of the image.
     form: choice
-    question: Let $D$ be a derivation of a field and $a\neq0$. What is $D(a^{-1})$?
+    question: Let $D$ be a derivation of a field and $a\neq0$. Which formula for $D(a^{-1})$ holds always, in every characteristic?
     options:
     - $D(a)^{-1}$
     - $-D(a)$
@@ -83,7 +83,7 @@ piles:
     - $D(a)$ may be $0$.
     - Apply $D$ to $a\cdot a^{-1}=1$.
     - ''
-    - Check the sign.
+    - In characteristic $2$ this is the same as the right answer. But it fails for $a=x$ and the usual derivative on $\mathbb{F}_3(x)$.
     answer: 2
     explanation: $0=D(1)=D(a\cdot a^{-1})=D(a)a^{-1}+aD(a^{-1})$. This holds in every characteristic.
     lean:
@@ -132,7 +132,7 @@ piles:
       load: 1
       belief: There are as many directions as the degree.
     form: numbers
-    question: Let $L$ have the degree $125$ over $M$, and let all fifth powers of elements of $L$ lie in $M$. What is the dimension over $L$ of the space of derivations
+    question: Let $L$ have characteristic $5$ and the degree $125$ over $M$, and let all fifth powers of elements of $L$ lie in $M$. What is the dimension over $L$ of the space of derivations
       of $L$ over $M$? And what is its dimension over $M$?
     rows:
     - over $L$
@@ -178,7 +178,7 @@ piles:
   title: Test with derivations
   show: 2
   place: after the theorem
-  note: '*Separable, no derivation, and $KL^p=L$ say the same for finite extensions.* The third condition is often the quickest to check.'
+  note: '*For a finite extension $L$ of $K$ in characteristic $p$ three things say the same: it is separable, every derivation of $L$ over $K$ is $0$, and $KL^p=L$.* The third condition is often the quickest to check.'
   items:
   - id: dev.fld.layers.no-derivations.a-step-without-length/generated-by-powers
     marks:
@@ -189,7 +189,7 @@ piles:
       needs: []
       world: finite extensions
       load: 2
-      belief: An extension whose generator is a p-th power is separable.
+      belief: If K(a) is separable over K, then a must be a p-th power in K(a).
     form: choice
     question: Let $K=\mathbb{F}_2(t)$ and $L=K(a)$ with $a^3=t$. Is $L$ separable over $K$, and how does one see it with squares?
     options:
@@ -227,8 +227,8 @@ piles:
     - 27
     - 3
     - 1
-    explanation: $KL^3=K(a^3)$ has the degree $9$ over $K$. The derivations see only the top step. For three cube roots of independent variables one would have the
-      same degree $27$ and dimension $3$.
+    explanation: By Eisenstein with $t$ the polynomials $X^{27}-t$ and $X^9-t$ are irreducible over $K$. So $L$ has the degree $27$, and $KL^3=K(a^3)$ has the degree $9$. The derivations see only the top step. If one adjoins cube roots of $r,s,t$ to $\mathbb{F}_3(r,s,t)$, one has the
+      same degree $27$, but the dimension $3$.
     lean:
       status: open
   - id: dev.fld.layers.no-derivations.a-step-without-length/fault-derivation
@@ -250,7 +250,7 @@ piles:
     - So $b\in KL^p$.
     - So $b$ is separable over $K$.
     answer: 3
-    explanation: Take $a^{p^2}=t$ and $b=a^p$. All derivations send $b$ to $0$, but its minimal polynomial is $X^p-t$. Only if $KL^p$ is *all* of $L$ does separability
-      follow.
+    explanation: Take $K=\mathbb{F}_p(t)$ and $L=K(a)$ with $a^{p^2}=t$, and $b=a^p$. All derivations of $L$ over $K$ send $b$ to $0$, but its minimal polynomial is $X^p-t$, which is irreducible by Eisenstein. The equation $KL^p=L$ would say
+      that all of $L$ is separable. For a single element $b\in KL^p$ nothing follows.
     lean:
       status: open

@@ -68,7 +68,7 @@ The first equation gives $a = 2b$. Then $3a = 6b$, and this has to be $4b$. So $
 Let $G$ be given by letters $x_1, \dots, x_k$ and relators. Homomorphisms from $G$ to a commutative group $H$, written additively, are the solutions of a system of equations in $H$. Each relator gives one equation, whose coefficients are the sums of its exponents.
 :::
 
-For two letters and two relators the shadow has as many elements as the parallelogram has units of area, if this area is not $0$. If it is $0$, the shadow is infinite. The same holds for $n$ letters and $n$ relators with the determinant.
+For two letters and two relators the shadow has as many elements as the parallelogram has units of area, if this area is not $0$. If it is $0$, the shadow is infinite. The same holds for $n$ letters and $n$ relators with the absolute value of the determinant.
 
 ::live grp-presentations/shadow
 

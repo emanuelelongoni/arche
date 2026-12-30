@@ -38,6 +38,8 @@ A fresh Opus 5.6 session that wrote none of this read the page as a beginner and
 
 GPT-6.3 Astra reviewed the page on 30 December 2026 (ReadPresentations1, round 1, 17 points). All were corrected; the answer on issue 1242 says how. Astra also found, by a search of its own, that only the middle cell can stay free for 4, 7, 10 and 13 rows.
 
+A fresh Opus 5.6 reader read the corrections once more and found two false sentences and eight small points in them, all worked in. These last changes nobody else has read.
+
 ## Judgment calls
 
 - Words are read from the left, as in the readings on presentations.

@@ -39,7 +39,7 @@ function layTray(box, { mode, sizes, first, tools }) {
   let n = first, tiles = [], what = tools[0], did = "";
   const show = mode === "clovers" ? button("Show one with clovers alone", () => { tiles = X.clovers(n); did = ""; draw(); }) : null;
   const draw = () => {
-    if (show) show.hidden = ![0, 2, 9, 11].includes(n % 12);
+    if (show) { show.disabled = ![0, 2, 9, 11].includes(n % 12); show.style.visibility = show.disabled ? "hidden" : ""; }
     svg.replaceChildren();
     const r = 330 / (1.5 * n + 0.6), R = Math.min(r, 30), P = hexAt(R, 0, 140 - R * 0.75 * (n - 1));
     const cells = S("g", {}, svg), laid = S("g", { class: "once__laid" }, svg), on = new Map(tiles.flatMap((t) => t.cells.map((c) => [X.key(c), t])));
@@ -204,7 +204,7 @@ export const pieces = {
 
   /** Exchange neighbours until the word is gone. */
   swap(box) {
-    const svg = picture(box, "0 0 280 240", "The walk of the word on a board of squares. Shaded are the squares that it goes round another number of times than the first walk did"), says = line(), row = el('<div class="once__letters"></div>');
+    const svg = picture(box, "0 0 280 240", "The walk of the word on a board of squares. Shaded are the squares that it goes round a different number of times from the first walk"), says = line(), row = el('<div class="once__letters"></div>');
     let k = 0, w = X.SWAPS[0], cost = 0;
     const draw = () => {
       svg.replaceChildren();

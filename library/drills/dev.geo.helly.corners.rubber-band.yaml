@@ -3,7 +3,7 @@ piles:
 - name: corners
   title: Corner or not?
   show: 3
-  note: '*Try the middle.* To show that a point is no corner, find two points of the set with this point halfway. To show that it is one, find a wall.'
+  note: '*Try the middle.* To show that a point is no corner, find two different points of the set with this point halfway. To show that it is one, find a wall that touches only there, or a wall in which it is a corner of the part that is touched.'
   items:
   - id: dev.geo.helly.corners.rubber-band/find-the-corners
     marks: {purpose: recognise-corners, capability: recognise, about: [geo.convex.extreme], needs: [], world: sets in the plane, load: 1, belief: A corner
@@ -45,7 +45,8 @@ piles:
     - 2
     - 8
     explanation: The points $(k, k^2)$ lie on a parabola, and each of them has a tangent with all the others above it. The points $(k, 2k)$ lie on one line,
-      so the hull is a segment with two ends.
+      so the hull is a segment with two ends. At a corner of a cube every coordinate is as large or as small as possible, so it is
+      no middle of two other points. At any other point some coordinate can still go both ways, so it is one.
     lean:
       status: open
       scope: To be written.

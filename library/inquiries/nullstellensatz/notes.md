@@ -7,11 +7,12 @@
 | Hilbert published the theorem on zeros in 1893 | as in the reading `dev.ring.zeros.reason.eight-and-nine`; *Über die vollen Invariantensysteme*, Math. Annalen 42 | search |
 | The degree for a chain of implications is nearly the best possible | S. Buss, T. Pitassi, *Good degree bounds on Nullstellensatz refutations of the induction principle*, J. Comput. System Sci. 57 (1998) 162-171 | abstract, through a search |
 | A drawing that cannot be made in the plane decides whether actions help; players with entangled particles win every time | A. Arkhipov, arXiv:1209.3819 | abstract page |
+| The same theorem, stated as on the page | arXiv:2205.04645 | abstract, by a reader |
 | Mermin used such a table in 1990 | N. D. Mermin, Phys. Rev. Lett. 65 (1990) 3373; the table as such through the entry "Peres-Mermin square" of MathWorld, which also names Peres 1990 | search |
 | No program decides whether wishes can be fulfilled by actions | W. Slofstra, arXiv:1606.03140, J. Amer. Math. Soc. 33 (2020) | abstract page |
 | The same in finite dimension | W. Slofstra, arXiv:1703.08618 | abstract page |
 | Hilbert's tenth problem, 1900 and 1970 | entry `logic.diagonal.mrdp` | yes |
-| Fractions, October 2026, 27 unknowns | Z.-W. Sun, arXiv:2610.20691, version of 7 December 2026 | abstract page. **Look again before this goes online.** |
+| Fractions | The main claim is a preprint of October 2026 published by OpenAI, *Hilbert's tenth problem over the rational numbers*, not opened. The page says "a preprint" and does not name the author, because a page says nothing about AI; the owner may decide otherwise. $27$ unknowns: Z.-W. Sun, arXiv:2610.20691, version 5 of 7 December 2026 | abstract page. **Look again before this goes online.** |
 
 In Slofstra's papers the wishes are called binary linear system games, and actions on any set correspond to an element $J\ne1$ of the solution group.
 
@@ -26,9 +27,11 @@ In Slofstra's papers the wishes are called binary linear system games, and actio
 | Three houses and three wells, five points joined | `comb.graphs.k5` |
 | A polynomial that is nowhere negative and no sum of squares | `x.logic.real.motzkin` |
 
+The sentence that a complex solution of equations with fractions can be replaced by one among algebraic numbers: `ring.zeros.finite-fields.proof`, step 3.
+
 No entry was found for the laws "Signs", "Adding up", "Finite puzzles", "Reason or ghost" and "No reasons for whole numbers". They are proved on the page.
 
-Told without proof, and no argument leans on it except in the last sentence of the star: Arkhipov's theorem. The theorems of Slofstra are used in the task "mirror" and in the text round it.
+Told without proof, and no argument leans on them: Arkhipov's theorem and the theorems of Slofstra. The rough idea under Arkhipov's theorem is only an idea. The task "mirror" supposes that there is no program; Slofstra proved it.
 
 ## What was checked
 

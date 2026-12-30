@@ -32,7 +32,7 @@ for (const t of trees([])) {
   for (const x of [{ a: 0.3, b: -2, c: 1.7 }, { a: 5, b: 0.5, c: 0.5 }]) near(e.reduce((s, p) => s + X.value(p, x), 0), 1);
   assert(e.every((p) => X.violated(p) >= 0));
 }
-for (const p of "abc") assert.equal(Math.min(...sizes[p]), 6);
+for (const p of "abc") assert.deepEqual([...sizes[p]], [6]);
 console.log("ends of the trees:", Object.entries(sizes).map(([k, v]) => k + " " + [...v].sort()).join("; "));
 
 // the basic polynomials have the sum 1
@@ -51,6 +51,8 @@ assert.equal(X.degree(cut(0, 16)), 6);
 assert.equal(X.degree(range(15).map((i) => i + 1)), 17);
 assert.equal(X.degree(cut(0, 1024), 1024), 12);
 assert.equal(X.degree([8]), null);
+const best = (n, m = {}) => (n < 2 ? 2 : (m[n] ??= 1 + Math.min(...range(n - 1).map((i) => Math.max(best(i + 1, m), best(n - 1 - i, m))))));
+assert.equal(best(16), 6);
 
 // the ghost of seven people, and of five: every condition, for products of three pairs in all
 for (const n of [5, 7]) {
@@ -110,6 +112,17 @@ same(mul(T, [[1], [0], [0], [1]]).map((l) => l), [[1], [0], [0], [1]].map(([x]) 
 const u = lin([1, a], [-r, b], [-r, b2]), w = lin([1, a2], [-r, b], [r, b2]);
 same(lin([r, mul(u, u)], [r, mul(w, w)]), lin([2 * Math.SQRT2, one], [-1, T]));
 assert.equal(Math.max(...signs(4).map(([x, y, z, t]) => x * z + x * t + y * z - y * t)), 2);
+
+// the star with eight cards at the corners of a cube
+{
+  const at = range(8), bit = (p, i) => (p >> i) & 1, x = (i) => (s) => at.map((p) => s[p ^ (1 << i)]), z = (i) => (s) => at.map((p) => (bit(p, i) ? [s[p][0], -s[p][1]] : s[p]));
+  const all = (...l) => (s) => l.reduce((t, f) => f(t), s), [x1, x2, x3] = range(3).map(x), [z1, z2, z3] = range(3).map(z), home = at.map((p) => [p, 1]), J = at.map((p) => [p, -1]);
+  const l = [[x1, x2, x3, all(x1, x2, x3)], [x1, z2, z3, all(x1, z2, z3)], [z1, x2, z3, all(z1, x2, z3)], [z1, z2, x3, all(z1, z2, x3)]], fifth = l.map((q) => q[3]);
+  const orders = (q) => (q.length ? q.flatMap((f, i) => orders(q.filter((_, j) => j !== i)).map((o) => [f, ...o])) : [[]]);
+  for (const [q, want] of [...l.map((q) => [q, home]), [fifth, J]]) for (const o of orders(q)) assert.equal(txt(all(...o)(home)), txt(want));
+  for (const f of l.flat()) assert.equal(txt(f(f(home))), txt(home));
+}
+for (const [x, y] of [[0.3, 5], [-2, 1.5]]) near((x * (x + y - 1) - (x * y - 1) - (x + 1) * (x - 2)) / 3, 1);
 
 // whole numbers
 for (const m of range(400).map((i) => i + 1)) assert(range(m).some((x) => ((2 * x + 1) * (3 * x + 1)) % m === 0));

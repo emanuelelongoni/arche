@@ -98,7 +98,7 @@ export const pieces = {
       const all = X.ends(tree), left = open();
       [...row.children].slice(0, 3).forEach((b, i) => (b.disabled = !left.length || at.some(([p]) => p === "abc"[i])));
       const last = all.filter((p) => X.violated(p) >= 0).length;
-      say(says, left.length ? (last ? `${last === 1 ? "One branch has" : `${last} branches have`} ended. The number tells which condition is violated.` : "Nothing is known yet. Whom do you ask about?") : `All ${all.length} branches have ended. Nobody can fulfil the six conditions.`);
+      say(says, left.length ? (last ? `${last === 1 ? "One branch has" : `${last} branches have`} ended. The number tells which condition is violated.` : tree ? "No branch has ended yet. Whom do you ask about next?" : "Nothing is known yet. Whom do you ask about?") : `All ${all.length} branches have ended. Nobody can fulfil the six conditions.`);
       sum.innerHTML = `Together the ends give ${all.map((p, i) => `<span class="whole-term">${inline(`$${i ? "+" : "1 ="}\\;${X.term(p)}$`)}</span>`).join(" ")}`;
     };
     box.append(row, says, sum);
@@ -130,7 +130,7 @@ export const pieces = {
       g.classList.toggle("open", n === 0);
       g.draw();
       const z = ([u, v]) => `${num(u, 2)} ${v < 0 ? "-" : "+"} ${num(Math.abs(v), 2)}\\,i`.replace(/−/g, "-");
-      say(says, n === 0 ? `Here $a^2 - a + 1$ becomes $0$, and the piece finds no reason. For this $a$ the list is open.` : `$a = ${z(a)}$. A sum of multiples of the three polynomials is the number $a^2 - a + 1 \\approx ${z(c)}$. The disc shows its size. One divides by it, and there is a reason. The factors in it contain $\\frac1{a^2-a+1}$, which has about the size $${num(1 / n, 1)}$.`);
+      say(says, n === 0 ? `Very near to your point lies $a = \\frac{1 ${a[1] > 0 ? "+" : "-"} i\\sqrt3}2$. Exactly there $a^2 - a + 1 = 0$, and there is no reason.` : `$a = ${z(a)}$. A sum of multiples of the three polynomials is the number $a^2 - a + 1 \\approx ${z(c)}$. The smaller the disc, the nearer it is to $0$. One divides by it, and there is a reason. The factors in it contain $\\frac1{a^2-a+1}$, which has about the size $${num(1 / n, 1)}$.`);
     };
     box.append(says);
     draw();
@@ -162,7 +162,7 @@ export const pieces = {
       }
       spots.forEach((g, i) => g.classList.toggle("cut", cuts.includes(i)));
       const longest = Math.max(...parts.map(([a, b]) => b - a));
-      say(says, d ? `All parts have one step. The degree is $${d}$.${d === 6 ? " It cannot be smaller in this way." : ""}` : `${cuts.length ? `The longest part has ${longest} steps, and one step has been cut out at most ${most === 1 ? "once" : `${most} times`}.` : "The row is one part with 16 steps."} A part lies lower, the more often it was cut.`);
+      say(says, d ? `All parts have one step. The degree is $${d}$.${d === 6 ? " It cannot be smaller in this way." : ""}` : `${cuts.length ? `The longest part has ${longest} steps. The lowest bars come from ${most === 1 ? "one cut" : `${most} cuts, one inside the other`}.` : "The bar is the whole row with its 16 steps. Press a domino, and the bar breaks in two."} ${cuts.length ? `The degree will be at least $${2 + most}$.` : ""}`);
     };
     box.append(row, says);
     draw();
@@ -173,9 +173,9 @@ export const pieces = {
     const svg = picture(box, "0 0 420 400", "Seven people in a circle"), says = line(), v = X.OFFER.map((l) => l.at(-1)), controls = el('<div class="controls"></div>');
     let s = 0;
     const at = (i) => [210 + 150 * Math.sin((i * 2 * Math.PI) / 7), 200 - 150 * Math.cos((i * 2 * Math.PI) / 7)];
-    const names = ["one given pair", "two given pairs together", "three given pairs together"];
+    const names = ["was one named pair there", "were two named pairs there together", "were three named pairs there together"];
     controls.append(el("<p>How many pairs are given?</p>"), choice([[0, "none"], [1, "one"], [2, "two"], [3, "three"]], 0, (x) => ((s = x), draw())));
-    names.forEach((n, i) => controls.append(el(`<p>The chance for ${n}</p>`), choice(X.OFFER[i].map((d) => [d, `$\\frac1{${d}}$`]), v[i], (d) => ((v[i] = d), draw()))));
+    names.forEach((n, i) => controls.append(el(`<p>How often ${n}?</p>`), choice(X.OFFER[i].map((d) => [d, `$\\frac1{${d}}$`]), v[i], (d) => ((v[i] = d), draw()))));
     const draw = () => {
       svg.replaceChildren();
       const lines = (a, b, cls) => S("line", { x1: at(a)[0], y1: at(a)[1], x2: at(b)[0], y2: at(b)[1], class: cls }, svg);
@@ -252,6 +252,7 @@ export const pieces = {
     // what a line wants stands beyond its first end
     const marks = X.STAR.map(([, want], k) => {
       const [[a, b], [c, d]] = ends[k], l = Math.hypot(c - a, d - b), [x, y] = [a - ((c - a) / l) * 44, b - ((d - b) / l) * 44], g = group(svg, { class: "wish" });
+      S("line", { x1: a, y1: b, x2: x, y2: y, class: "ray tail" }, g);
       S("circle", { cx: x, cy: y, r: 17 }, g);
       write(g, x, y + 8, sign(want), "want");
       return g;

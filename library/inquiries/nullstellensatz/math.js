@@ -62,7 +62,7 @@ const move = (to, flip) => (s) => range(4).map((p) => [s[to[p]][0], s[to[p]][1] 
 const then_ = (f, g) => (s) => g(f(s));
 const rows = move([2, 3, 0, 1], []), columns = move([1, 0, 3, 2], []), right = move([0, 1, 2, 3], [1, 3]), bottom = move([0, 1, 2, 3], [2, 3]);
 export const ACTIONS = [rows, columns, then_(rows, columns), right, bottom, then_(right, bottom), then_(rows, right), then_(columns, bottom), then_(then_(rows, right), then_(columns, bottom))];
-export const NAMES = ["exchange rows", "exchange columns", "both", "turn right side", "turn bottom row", "both", "exchange rows, turn right side", "exchange columns, turn bottom row", "both"];
+export const NAMES = ["exchange rows", "exchange columns", "the two to the left", "turn right side", "turn bottom row", "the two to the left", "exchange rows, turn right side", "exchange columns, turn bottom row", "the two to the left"];
 export const seen = (s) => {
   const home = s.every(([c], p) => c === p), up = s.filter((c) => c[1] === 1).length;
   if (home && up === 4) return "Every card is as it was at the beginning.";

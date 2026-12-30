@@ -21,7 +21,7 @@ Write into each circle one over its radius. (For the large circle take $-1$, bec
 
 ## Two places
 
-We use the *curvature*, one over the radius. A [line has the curvature $0$](/read/dev.geo.circles.vectors.circle-and-line). If a circle contains the others, we stand on its other side, and we give it a minus sign. So the large circle has the curvature $-1$.
+We use the [*curvature*](/read/dev.geo.curves.wheel.three-drivers), one over the radius. A [line has the curvature $0$](/read/dev.geo.circles.vectors.circle-and-line). If a circle contains the others, we stand on its other side, and we give it a minus sign. So the large circle has the curvature $-1$.
 
 Take three circles that touch each other in three different points. How large is a fourth one that touches all three? With the Pythagorean theorem one gets a quadratic equation, and in each step a square root. That the roots always disappear then looks like luck.
 

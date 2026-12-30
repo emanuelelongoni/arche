@@ -1,0 +1,67 @@
+id: ring.over.orbits.proof
+kind: proof
+cluster: ring-over
+status: draft
+title: The product over the group
+gist: The product of all images of an element is invariant, and this gives the equation and the orbit.
+body: '*The idea*
+
+
+  For $b\in B$ the polynomial $\prod_{g\in G}(X-gb)$ does not change if $G$ acts on its coefficients.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. The coefficients of $\prod_g(X-gb)$ lie in $A$, it is monic, and $b$ is a root.
+
+
+  *Step 2.* Part (b) holds. If $Q''=gQ$, then $Q''\cap A=g(Q\cap A)=Q\cap A$. Conversely let $Q\cap A=Q''\cap A$
+  and $x\in Q''$. The product $\prod_ggx$ lies in $Q''\cap A$, so in $Q$. So $gx\in Q$ for some $g$, that is $x\in
+  g^{-1}Q$. So $Q''$ lies in the union of the finitely many prime ideals $gQ$. By [[ring.comm.avoidance]] $Q''\subseteq
+  gQ$ for some $g$. Both have the same intersection with $A$, so $Q''=gQ$ by part (c) of [[ring.comm.going-up]].
+
+
+  *Step 3.* Part (c) holds. Let $B=K[X_1,\ldots,X_n]$, and let $\mathfrak m$ be the kernel of $\chi$. It is a maximal
+  ideal of $A$. By part (d) of [[ring.comm.going-up]] there is a prime ideal $Q$ of $B$ with $Q\cap A=\mathfrak
+  m$. By part (b) there it is maximal. By [[ring.comm.weak-nullstellensatz]] it consists of the polynomials that
+  vanish at a point $v$. For $F\in A$ the polynomial $F-\chi(F)$ lies in $\mathfrak m\subseteq Q$, so $F(v)=\chi(F)$.
+  Points of one orbit have the same invariants, and points of different orbits have not, by [[ring.invariants.separate]].
+  $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+proves: ring.over.orbits
+requires:
+- atom: ring.comm.going-up
+  capability: apply
+  reason: Find prime ideals above and compare them.
+- atom: ring.comm.avoidance
+  capability: apply
+  reason: Pass from a union of primes to one of them.
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Read a maximal ideal as a point.
+- atom: ring.invariants.separate
+  capability: apply
+  reason: Tell orbits apart.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A monic equation
+- id: s2
+  output: Part (b) holds.
+  title: One orbit
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Every list of values
+  after:
+  - s1

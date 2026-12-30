@@ -1,0 +1,16 @@
+id: ring.zeros.false-real
+kind: refuted-claim
+cluster: ring-zeros
+status: draft
+title: Do equations without a solution always contradict each other?
+gist: One might think that a system without a solution in the given field can be combined to 1 = 0.
+body: Let $K$ be a field, and let $f_1,\ldots,f_m\in K[X_1,\ldots,X_n]$ have no common zero in $K^n$. Then there
+  are polynomials $g_i\in K[X_1,\ldots,X_n]$ with $f_1g_1+\cdots+f_mg_m=1$.
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: Know the statement over algebraically closed fields.

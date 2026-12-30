@@ -1,0 +1,104 @@
+owner: grp.zoo.dn
+piles:
+- name: calculate
+  title: Move $s$ past the turns
+  show: 2
+  place: after the rule for calculating
+  note: '*One rule.* $s\,r^k = r^{-k}s$ and $s^2 = e$.'
+  items:
+  - id: grp.zoo.dn/product-in-d7
+    marks:
+      purpose: multiply-dihedral
+      capability: apply
+      about:
+      - grp.zoo.dn
+      needs: []
+      world: D7
+      load: 1
+      belief: Powers of $r$ on both sides of $s$ add up.
+    form: choice
+    question: In $D_7$, what is $r^3s\,r^5$?
+    options:
+    - $r^8s = rs$
+    - $r^{-2}s = r^5s$
+    - $r^8 = r$
+    - $r^2s$
+    answer: 1
+    notes:
+    - The turn has been moved past $s$ without changing its direction.
+    - ''
+    - There is one $s$ in the product, so it is a reflection.
+    - ''
+    explanation: $s\,r^5 = r^{-5}s$, so the product is $r^{3-5}s = r^{-2}s$, and $r^{-2} = r^5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.zoo.dn/orders-in-d10
+    marks:
+      purpose: count-orders-dihedral
+      capability: apply
+      about:
+      - grp.zoo.dn
+      needs: []
+      world: D10
+      load: 2
+      belief: Only the reflections have the order two.
+    form: numbers
+    question: How many elements of $D_{10}$ have the order
+    rows:
+    - two?
+    - five?
+    - ten?
+    answer:
+    - 11
+    - 4
+    - 4
+    explanation: The ten reflections and the half turn $r^5$ have the order two. The turns by $2, 4, 6, 8$ steps have the order five, those by $1, 3, 7, 9$ steps the order ten.
+    lean:
+      status: open
+      scope: To be written.
+- name: recognise
+  title: Which polygon?
+  show: 2
+  place: after the reasons for the reflections
+  note: '*Two elements of order two.* The order of their product tells which polygon.'
+  items:
+  - id: grp.zoo.dn/two-exchanges
+    marks:
+      purpose: recognise-by-two-involutions
+      capability: apply
+      about:
+      - grp.zoo.dn
+      needs: []
+      world: S5
+      load: 3
+      belief: Two exchanges always generate all permutations of the points that they move.
+    form: numbers
+    question: Let $x = (1\,2)(3\,4)$ and $y = (2\,3)(4\,5)$, two permutations of five points.
+    rows:
+    - What is the order of $xy$?
+    - How many elements has the group that they generate?
+    answer:
+    - 5
+    - 10
+    explanation: '$xy$, with $y$ done first, is a circle of length five: $1 \to 2 \to 4 \to 5 \to 3 \to 1$. So $x$ and $y$ generate a copy of $D_5$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.zoo.dn/three-dimensional
+    marks:
+      purpose: motions-in-space
+      capability: apply
+      about:
+      - grp.zoo.dn
+      needs: []
+      world: space
+      load: 2
+      belief: In space a turn over is no reflection, so the group of the lid is another one.
+    form: yesno
+    question: A flat lid in the form of a regular hexagon is moved in space, only by turns of space. Is the group of its motions isomorphic to $D_6$?
+    answer: true
+    explanation: A half turn about an axis in the plane of the lid does with the lid the same as the reflection in this axis. So one gets the same twelve motions of the hexagon.
+    lean:
+      status: open
+      scope: To be written.

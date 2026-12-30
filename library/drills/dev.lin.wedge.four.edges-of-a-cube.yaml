@@ -1,0 +1,259 @@
+owner: dev.lin.wedge.four.edges-of-a-cube
+piles:
+- name: family
+  title: One line through each point
+  show: 1
+  place: before "Two axes"
+  note: '*A plane through the point and one line, and then the other line.*'
+  items:
+  - id: dev.lin.wedge.four.edges-of-a-cube/follow-the-line
+    marks:
+      purpose: transversal-through-a-point
+      capability: apply
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: a cube
+      load: 2
+      belief: The line hits all edges at the same height.
+    form: numbers
+    question: A line meets $L_1$ in $(a,0,1)$. It meets $L_2$ in $(1,\frac{a-1}a,0)$ and $L_3$ in $(0,1,\frac1{1-a})$. What
+      is this number?
+    rows:
+    - twice the second coordinate on $L_2$, for $a=2$
+    - the third coordinate on $L_3$, for $a=2$
+    - the second coordinate on $L_2$, for $a=-1$
+    - the third coordinate on $L_3$, for $a=\frac12$
+    answer:
+    - 1
+    - -1
+    - 2
+    - 2
+    explanation: '$\frac{2-1}2=\frac12$. $\frac1{1-2}=-1$. $\frac{-1-1}{-1}=2$. For $a=\frac12$: $\frac1{1-\frac12}=2$. The
+      three numbers $2,\frac12,-1$ come back in turn.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.four.edges-of-a-cube/if-they-meet
+    marks:
+      purpose: skew-is-needed
+      capability: explain
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: lines in space
+      load: 3
+      belief: Skew lines are needed only for the calculation.
+    form: choice
+    question: Now let $L_1$ and $L_2$ meet in a point $Q$, and let $L_3$ be a line that does not lie in their plane and does
+      not contain $Q$. Which lines meet all three?
+    options:
+    - exactly one through each point of $L_1$
+    - the lines through $Q$ that meet $L_3$, and the lines in the plane of $L_1$ and $L_2$ through the point where $L_3$ meets
+      it
+    - only the line through $Q$ and the point where $L_3$ meets the plane
+    notes:
+    - Through $Q$ there are many.
+    - ''
+    - This is one of them.
+    answer: 1
+    explanation: A line that meets $L_1$ and $L_2$ in different points lies in their plane, and there it must run through
+      the point of $L_3$. All other lines run through $Q$, and they must meet $L_3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: axes
+  title: Lines as graphs
+  show: 2
+  place: before "The fourth line is a matrix"
+  note: '*Which vectors $(x,y)$ lie on it?*'
+  items:
+  - id: dev.lin.wedge.four.edges-of-a-cube/is-it-a-graph
+    marks:
+      purpose: graphs-and-axes
+      capability: recognise
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: four dimensions
+      load: 2
+      belief: Every plane is a graph.
+    form: choice
+    many: true
+    question: Which planes in $K^2\oplus K^2$ are the graph $\{(v,Mv)\}$ of an invertible $M$?
+    options:
+    - $\{(v,v)\}$
+    - $\{(v,-3v)\}$
+    - the span of $(e_1,0)$ and $(0,e_1)$
+    - $\{(v,0)\}$
+    notes:
+    - ''
+    - ''
+    - It meets both axes.
+    - This is an axis.
+    answer:
+    - 0
+    - 1
+    explanation: A plane is such a graph exactly if it meets both axes only in $0$. The third one contains $(e_1,0)$. The
+      fourth one is the graph of $0$, which is not invertible.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.four.edges-of-a-cube/on-the-surface
+    marks:
+      purpose: equation-of-the-surface
+      capability: apply
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: four dimensions
+      load: 2
+      belief: The surface consists of the three lines.
+    form: choice
+    many: true
+    question: Which points $(x,y)$ lie on a line that meets the three lines $(v,0)$, $(0,v)$ and $(v,v)$?
+    options:
+    - $x=(1,2)$, $y=(3,6)$
+    - $x=(1,2)$, $y=(2,1)$
+    - $x=(1,2)$, $y=(0,0)$
+    notes:
+    - ''
+    - $1\cdot1-2\cdot2\ne0$.
+    - It lies on the first line.
+    answer:
+    - 0
+    - 2
+    explanation: $x$ and $y$ must be dependent.
+    lean:
+      scope: To be written.
+      status: open
+- name: matrix
+  title: Count with a matrix
+  show: 2
+  place: before "Four conditions"
+  note: '*Eigenvectors, not eigenvalues, are counted.*'
+  items:
+  - id: dev.lin.wedge.four.edges-of-a-cube/how-many-transversals
+    marks:
+      purpose: count-by-eigenvectors
+      capability: apply
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: real space
+      load: 2
+      belief: One eigenvalue means one line.
+    form: numbers
+    question: The fourth line is the graph of $M$ over the real numbers. How many real lines meet all four? Write $-1$ for
+      infinitely many.
+    rows:
+    - $\begin{pmatrix}1&1\\0&2\end{pmatrix}$
+    - $\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+    - $\begin{pmatrix}3&0\\0&3\end{pmatrix}$
+    - $\begin{pmatrix}1&-1\\1&0\end{pmatrix}$
+    answer:
+    - 2
+    - 1
+    - -1
+    - 0
+    explanation: The first matrix has the eigenvalues $1$ and $2$. The second one has only $1$, with one line of eigenvectors.
+      The third one is $3$ times the identity. The last one has $x^2-x+1$, with the discriminant $-3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.four.edges-of-a-cube/three-are-too-many
+    marks:
+      purpose: more-than-two
+      capability: explain
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: lines in space
+      load: 2
+      belief: The number of common lines can be any number.
+    form: yesno
+    question: Three different lines meet four given lines, of which no two meet. Do infinitely many lines meet the four, if
+      the field is infinite?
+    answer: true
+    explanation: A matrix with two rows that keeps three lines is a multiple of the identity.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.four.edges-of-a-cube/fault-complex
+    marks:
+      purpose: real-and-complex
+      capability: explain
+      about:
+      - lin.wedge.four-lines
+      needs: []
+      world: real space
+      load: 3
+      belief: What holds over the complex numbers holds for real lines.
+    form: fault
+    question: Four real lines are given, no two of which meet. Which is the first line that is wrong?
+    lines:
+    - The lines belong to a real matrix $M$ with two rows.
+    - The characteristic polynomial of $M$ has degree two.
+    - So $M$ has a real eigenvector.
+    - So at least one real line meets all four.
+    answer: 2
+    explanation: The roots may be complex. Then the common lines are complex too.
+    lean:
+      scope: To be written.
+      status: open
+- name: conditions
+  title: Six minus four
+  show: 1
+  place: before "What to take with you"
+  note: '*Count linear conditions first, then the degree.*'
+  items:
+  - id: dev.lin.wedge.four.edges-of-a-cube/fewer-lines
+    marks:
+      purpose: count-conditions
+      capability: apply
+      about:
+      - geo.classical-varieties.four-lines
+      needs: []
+      world: lines in space
+      load: 3
+      belief: Each condition halves the number of lines.
+    form: choice
+    question: A line in space has to meet a number of given lines in general position over the complex numbers. For which
+      number are there finitely many solutions, but at least one?
+    options:
+    - three
+    - four
+    - five
+    notes:
+    - There remains a family with one parameter.
+    - ''
+    - The two lines that meet four of them miss a general fifth one.
+    answer: 1
+    explanation: Lines depend on four parameters, and each condition takes one away. For five general lines there is no solution.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.four.edges-of-a-cube/discriminant
+    marks:
+      purpose: two-ways-agree
+      capability: apply
+      about:
+      - geo.classical-varieties.four-lines
+      needs: []
+      world: real space
+      load: 2
+      belief: The sign of the determinant of $M$ decides.
+    form: numbers
+    question: What is $(\operatorname{tr}M)^2-4\det M$, the determinant of the pairings?
+    rows:
+    - $M=\begin{pmatrix}1&1\\0&2\end{pmatrix}$
+    - $M=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    - $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+    answer:
+    - 1
+    - -4
+    - 0
+    explanation: $9-8=1$, $0-4=-4$, $4-4=0$.
+    lean:
+      scope: To be written.
+      status: open

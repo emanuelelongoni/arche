@@ -227,6 +227,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If there are more things than places, two share a place, and their difference is worth looking at.
 :::
 
+[How does one find the two squares for a large prime?](/read/dev.nt.squares.descent.times-one-hundred-and-thirty)
+
 ## Problems
 
 ::problem x.nt.whole.two-squares

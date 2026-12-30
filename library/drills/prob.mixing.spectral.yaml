@@ -1,0 +1,153 @@
+owner: prob.mixing.spectral
+piles:
+- name: which
+  title: Which memory?
+  show: 2
+  note: '*Look at both ends, near 1 and near −1.*'
+  items:
+  - id: prob.mixing.spectral/which-two
+    marks:
+      purpose: read-the-list
+      capability: apply
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: a list of eigenvalues
+      load: 1
+    form: numbers
+    question: A walk in balance has the eigenvalues $1$, $0.6$, $0.2$ and $-0.9$. What is the relaxation time $\frac1{1 - \lambda}$?
+    rows:
+    - relaxation time
+    answer:
+    - 10
+    explanation: The greatest absolute value apart from $1$ is $0.9$, so the time is $\frac1{0.1} = 10$. Whoever takes the second largest number $0.6$ gets
+      $2.5$, which is much too short. The memory of $-0.9$ is nearly "even or odd". It changes its sign in each step, but its size fades slowly.
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.spectral/which-rest
+    marks:
+      purpose: change-the-walk
+      capability: apply
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: a coin before each step
+      load: 1
+    form: numbers
+    question: The same walk with the eigenvalues $1$, $0.6$, $0.2$ and $-0.9$ now first tosses a coin in each step and rests for heads. What are the new
+      greatest $\lambda$ apart from $1$, and the new relaxation time?
+    rows:
+    - λ
+    - relaxation time
+    answer:
+    - '0.8'
+    - 5
+    explanation: 'The new matrix is $\frac12(I + P)$, and each eigenvalue becomes $\frac{1 + \lambda}2$. So there are $1$, $0.8$, $0.6$ and $0.05$. The
+      greatest one below $1$ is $0.8$, and the time is $5$. It is strange but true: whoever rests half of the time forgets sooner here, because the memory
+      of "even or odd" is destroyed by the resting.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.spectral/which-flip
+    marks:
+      purpose: find-the-matrix
+      capability: recognise
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: minus one
+      load: 1
+    form: choice
+    question: An irreducible walk has the eigenvalue $-1$. What cannot happen?
+    options:
+    - That somebody stays at a place for one step
+    - That there is only one stationary distribution
+    - That the walk comes back to its start
+    - That the averages over a long time settle
+    notes:
+    - ''
+    - There is always exactly one if one can get from everywhere to everywhere.
+    - It comes back again and again, after an even number of steps.
+    - They do. The memory with $-1$ cancels in the averages.
+    answer: 0
+    explanation: With the eigenvalue $-1$ the places fall into two classes, and each step leads from one to the other. Whoever stays at a place would stay
+      in its class. So all $p_{xx}$ are $0$. The other three things are true for every irreducible walk on finitely many places, with or without this eigenvalue.
+    lean:
+      status: open
+      scope: To be written.
+- name: bounds
+  title: The chance to be back
+  show: 2
+  note: '*Two times t steps, seen from the start.*'
+  items:
+  - id: prob.mixing.spectral/bounds-back
+    marks:
+      purpose: use-the-claim
+      capability: apply
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: a chance to be back
+      load: 1
+    form: numbers
+    question: A walk is in balance, and $\pi_x = \frac1{50}$. After $20$ steps the chance to be back at $x$ is $0.0208$. After $10$ steps from $x$ the distance
+      from equilibrium is at most $d$. Which $d$ does the claim give?
+    rows:
+    - d
+    answer:
+    - '0.1'
+    explanation: 'The quotient is $0.0208 \cdot 50 = 1.04$. So $4d^2 \le 0.04$ and $d \le 0.1$. Note the times: the chance to be back after $20$ steps bounds
+      the distance after $10$ steps, not after $20$. The number $0.0208$ looks very near to $0.02$. But the square root makes an excess of four percent
+      into a distance of ten percent.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.spectral/bounds-less
+    marks:
+      purpose: find-the-reason
+      capability: explain
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: even numbers of steps
+      load: 1
+    form: yesno
+    question: A walk is in balance, and all $\pi_x$ are positive. Can the chance to be back after $20$ steps be smaller than $\pi_x$?
+    answer: false
+    explanation: 'By the claim $\frac{(P^{20})_{xx}}{\pi_x} - 1$ is at least $4d^2$, and so it is not negative. The eigenvalues show the same, because all
+      summands $\lambda_j^{20}f_j(x)^2$ are at least $0$. For an odd number of steps it is different: a walk that never rests is not back after one step.
+      So after an even number of steps the start is never less likely than in the long run.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: prob.mixing.spectral/bounds-many
+    marks:
+      purpose: see-the-weak-point
+      capability: explain
+      about:
+      - prob.mixing.spectral
+      needs: []
+      world: many slow memories
+      load: 1
+    form: choice
+    question: Two walks on the same number $n \ge 3$ of places are in balance, and all places look alike. Both have the same $\lambda$ with $0 < \lambda
+      < 1$. In the first one only one eigenvalue has this absolute value and all others are $0$. In the second one all $\lambda_j$ with $j \ge 2$ have it.
+      For which one is the bound with all eigenvalues better?
+    options:
+    - For the first one
+    - For the second one
+    - It is the same
+    - This cannot be known without the number of places
+    notes:
+    - ''
+    - There the sum has as many summands as there are places, all but one.
+    - Only the bound with $\lambda$ alone is the same for both.
+    - For every $n \ge 3$ the first sum is smaller.
+    answer: 0
+    explanation: The first sum is $\lambda^{2t}$ and the second one is $(n - 1)\lambda^{2t}$. The bound with $\lambda$ alone always takes the second one,
+      as if all memories were slow. This is why it promises so little for the switches, where only a hundred out of $2^{100}$ memories are the slowest.
+      In the end both fade at the same rate, but the second walk begins to fade visibly much later.
+    lean:
+      status: open
+      scope: To be written.

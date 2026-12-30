@@ -1,0 +1,167 @@
+owner: dev.ring.noether.primary.thick-point
+piles:
+- name: primary
+  title: Is it a block?
+  show: 2
+  place: before "What cannot be split"
+  note: '*Calculate modulo the ideal.* Then every element that kills something other than $0$ must have a power that is $0$.'
+  items:
+  - id: dev.ring.noether.primary.thick-point/which-are-primary
+    marks:
+      purpose: is-it-primary
+      capability: recognise
+      about:
+      - ring.primary.decomposition
+      needs: []
+      world: several
+      load: 2
+      belief: Primary ideals are the powers of prime ideals.
+    form: choice
+    many: true
+    question: Which of these ideals are primary?
+    options:
+    - $(9, X)$ in $\mathbb{Z}[X]$
+    - $(12)$ in $\mathbb{Z}$
+    - $(x^2, y)$ in $\mathbb{Q}[x, y]$
+    - $(xy)$ in $\mathbb{Q}[x, y]$
+    notes:
+    - ''
+    - Take the product $4 \cdot 3$.
+    - ''
+    - No power of $x$ and no power of $y$ is a multiple of $xy$.
+    answer:
+    - 0
+    - 2
+    explanation: Modulo $(9, X)$ one calculates modulo $9$. Modulo $(x^2, y)$ each element is $\alpha + \beta x$ with $x^2
+      = 0$, and it has an inverse if $\alpha \ne 0$, and otherwise the square $0$. $12 = 4 \cdot 3$, and no power of $4$ or
+      of $3$ is a multiple of $12$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.primary.thick-point/radical-of-a-block
+    marks:
+      purpose: radical-of-a-primary-ideal
+      capability: apply
+      about:
+      - ring.primary.decomposition
+      needs: []
+      world: integer polynomials
+      load: 2
+      belief: The radical of a primary ideal is its square root.
+    form: choice
+    question: Which ideal of $\mathbb{Z}[X]$ consists of the elements that have a power in $(8, X^3)$?
+    options:
+    - $(2, X)$
+    - $(8, X)$
+    - $(2, X^3)$
+    - $(X)$
+    notes:
+    - ''
+    - What about $2$?
+    - What about $X$?
+    - What about $2$?
+    answer: 0
+    explanation: $2^3$ and $X^3$ lie in $(8, X^3)$. So $2$ and $X$ belong to the radical, and $(2, X)$ is maximal, since modulo
+      it one calculates modulo $2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: components
+  title: What must everybody find?
+  show: 2
+  place: before "A power that is not a block"
+  note: '*Look which prime ideal contains which.* A component is certain if its prime ideal contains no other one of them.'
+  items:
+  - id: dev.ring.noether.primary.thick-point/certain-components
+    marks:
+      purpose: which-components-are-determined
+      capability: apply
+      about:
+      - ring.primary.decomposition
+      - ring.primary.eg-two-decompositions
+      needs: []
+      world: polynomials
+      load: 3
+      belief: All components are determined if none is superfluous.
+    form: choice
+    many: true
+    question: In $\mathbb{Q}[x, y]$ a minimal decomposition has components with the radicals $(x)$, $(y)$ and $(x, y)$. Which
+      components does everybody find?
+    options:
+    - the one with the radical $(x)$
+    - the one with the radical $(y)$
+    - the one with the radical $(x, y)$
+    notes:
+    - ''
+    - ''
+    - This prime ideal contains the other two.
+    answer:
+    - 0
+    - 1
+    explanation: $(x, y)$ contains $(x)$ and $(y)$, so its component is not determined in general. The prime ideals $(x)$
+      and $(y)$ contain no other one of the three.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.primary.thick-point/lies-in-the-ideal
+    marks:
+      purpose: membership-by-components
+      capability: apply
+      about:
+      - ring.primary.eg-two-decompositions
+      needs: []
+      world: polynomials
+      load: 2
+      belief: What is $0$ on the line lies in the ideal.
+    form: choice
+    many: true
+    question: Which polynomials lie in $(x^2, xy) = (x) \cap (x^2, y)$?
+    options:
+    - $3xy + x^2y^2$
+    - $x + x^2$
+    - $y$
+    - $x^3 - xy^4$
+    notes:
+    - ''
+    - It has the term $x$.
+    - It is not $0$ on the line $x = 0$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: They must be multiples of $x$ without a term $cx$. $x + x^2$ has such a term, and $y$ is no multiple of $x$.
+    lean:
+      scope: To be written.
+      status: open
+- name: cone
+  title: On the cone
+  show: 1
+  place: before "What to take with you"
+  note: '*Where does the failure sit?* Look for the point at which the factor that should have a power in the ideal is $0$.'
+  items:
+  - id: dev.ring.noether.primary.thick-point/why-the-tip
+    marks:
+      purpose: power-not-primary
+      capability: explain
+      about:
+      - ring.climb.false-prime-power
+      needs: []
+      world: polynomials
+      load: 3
+      belief: The square is not primary because the line has infinitely many points.
+    form: choice
+    question: On the cone $xy = z^2$ let $P = (x, z)$. The product $xy$ lies in $P^2$. Which two facts show that $P^2$ is
+      not primary?
+    options:
+    - $x$ does not lie in $P^2$, and no power of $y$ does.
+    - $x$ lies in $P$, and $y$ does not.
+    - $z^2$ lies in $P^2$, and $z$ does not.
+    notes:
+    - ''
+    - This is true, and it does not concern $P^2$.
+    - This would be so for a primary ideal too. A power of $z$ lies in $P^2$.
+    answer: 0
+    explanation: A primary ideal that contains $xy$ and not $x$ would contain a power of $y$.
+    lean:
+      scope: To be written.
+      status: open

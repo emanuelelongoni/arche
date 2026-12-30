@@ -1,0 +1,17 @@
+- part: The first factor
+  ask: Where does one factor $p$ in the numerator of $1 + \frac12 + \cdots + \frac1{p-1}$ come from?
+  say: For an odd prime $p$ the terms go into pairs, and $\frac1k + \frac1{p-k} = \frac p{k(p-k)}$. The denominators are not
+    divisible by $p$, so the factor stays.
+- part: Fractions modulo $p$
+  ask: And the second factor, for $p \ge 5$?
+  say: What remains after the first factor is $-\sum \frac1{k^2}$ modulo $p$. The inverses of all classes other than $0$ are
+    these classes again, so this is minus the sum of all squares. It is $0$ modulo $p$, because $p - 1$ does not divide $2$.
+- part: Cubes in the denominators
+  ask: For odd $k$, when is there a second factor $p$ in the numerator of $\sum j^{-k}$?
+  say: If the exponent $k$ brings it, or if the sum of the inverse $(k+1)$-th powers is $0$ modulo $p$. The second happens
+    exactly if $p - 1$ does not divide $k + 1$. For $p = 5$ and $k = 3$ neither happens.
+- part: One polynomial at two points
+  ask: How does one polynomial give $\binom{2p-1}{p-1} \equiv 1 \pmod{p^3}$ for $p \ge 5$?
+  say: Take $f = (X - 1) \cdots (X - (p-1))$. It has the value $(p-1)!$ at $0$ and at $p$. As $p$ divides the coefficient
+    of $X^2$, this forces $p^2$ into the coefficient of $X$. Then the value at $-p$, which is $\binom{2p-1}{p-1}(p-1)!$, agrees
+    with the value at $0$ modulo $p^3$.

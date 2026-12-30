@@ -21,7 +21,7 @@ An entry of `items` is one of four things:
 |---|---|---|
 | `yesno` | says yes, no or not sure; the answer opens at once | `true` or `false` |
 | `choice` | picks one, or with `many: true` all that apply; `notes` say what is wrong with an option | a place, counted from 0, or a list of places |
-| `numbers` | fills in whole numbers | a list |
+| `numbers` | fills in numbers, best whole ones; else as a fraction `"3/8"` or a decimal number. The page takes 3/8, 0.375, 0,375 and 1 1/2, and every key rounded to three or more digits after the point; a key with two to four digits after the point counts as rounded itself | a list |
 | `fault` | finds the first line that does not follow | a place |
 | `make` | builds an example that a small program tests, so there are many right answers | none |
 | `tool` | picks the fact that opens a problem, from the list `tools` | a place |

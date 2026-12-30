@@ -1,0 +1,45 @@
+id: lin.positive.growth.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Split off the positive direction
+gist: On the vectors to which the positive row gives the value zero, the matrix grows more slowly.
+body: |-
+  *The idea*
+
+  Write $x$ as a multiple of $v$ and a rest to which $u$ gives the value $0$. The first part is multiplied by $\rho$ in each step, and the rest falls behind.
+
+  *The argument*
+
+  *Step 1.* If $ux=0$, then $\rho^{-k}A^kx\to0$. Let $H$ be the space of complex columns $x$ with $ux=0$. As $uA=\rho u$, the matrix $A$ maps $H$ to itself. An eigenvalue $\lambda$ of $A$ on $H$ is not $\rho$: its eigenvector would be a multiple of $v$ by [[lin.positive.frobenius]], but $uv=1$. So $|\lambda|<\rho$ by [[lin.positive.primitive]]. So all eigenvalues of $\rho^{-1}A$ on $H$ are smaller than $1$ in absolute value, and by [[lin.positive.powers-vanish]] its powers tend to $0$ on $H$.
+
+  *Step 2.* For every column $x$ we have $\rho^{-k}A^kx\to(ux)v$. Let $y=x-(ux)v$. Then $uy=ux-(ux)(uv)=0$. So $\rho^{-k}A^kx=(ux)v+\rho^{-k}A^ky\to(ux)v$. For the columns of the unit matrix this gives the limit of the matrices. If $x\ge0$ is not $0$, then $ux>0$, and one can divide by the sums of the coordinates. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.growth
+requires:
+- atom: lin.positive.frobenius
+  capability: apply
+  reason: Use the positive row and column.
+- atom: lin.positive.primitive
+  capability: apply
+  reason: Know that no other eigenvalue lies on the circle.
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: Let the rest tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $ux=0$, then $\rho^{-k}A^kx\to0$.
+  title: The rest
+- id: s2
+  output: For every column $x$ we have $\rho^{-k}A^kx\to(ux)v$.
+  title: All vectors
+  after:
+  - s1

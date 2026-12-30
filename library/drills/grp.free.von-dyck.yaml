@@ -1,0 +1,73 @@
+owner: grp.free.von-dyck
+piles:
+- name: vd-page-use
+  title: Choose and check
+  show: 2
+  note: '*Images for the letters, a check for each relator.* This is all.'
+  items:
+  - id: grp.free.von-dyck/vd-count-c6
+    marks:
+      purpose: count-c6
+      capability: apply
+      about:
+      - grp.free.von-dyck
+      needs: []
+      world: cyclic groups
+      load: 1
+      belief: The relation that two letters commute restricts the images in a commutative group.
+    form: numbers
+    question: How many homomorphisms are there from $\langle a, b \mid a^2, \; b^3, \; aba^{-1}b^{-1} \rangle$ to the group
+      $C_6$ with six elements?
+    rows:
+    - number
+    answer:
+    - '6'
+    explanation: In a commutative group the third relator is $e$ for every choice. For $a$ there are two elements with $a^2
+      = e$, and for $b$ three with $b^3 = e$. So there are $2 \cdot 3 = 6$ homomorphisms.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.free.von-dyck/vd-inverse
+    marks:
+      purpose: rules-hold
+      capability: explain
+      about:
+      - grp.free.von-dyck
+      - grp.free.false-relations-hold-implies-isomorphism
+      needs: []
+      world: dihedral groups
+      load: 1
+      belief: If the relations hold in H and the elements generate H, then H is the group with this presentation.
+    form: yesno
+    question: In $H$ there are elements $u, v$ with $u^4 = e$, $v^2 = e$ and $vuv = u^{-1}$, and they generate $H$. Must $H$
+      be the group of the eight symmetries of the square?
+    answer: false
+    explanation: It is an image of this group. It may be smaller. For example $u$ and $v$ could both be the element of order
+      two in $C_2$. If one knows in addition that $H$ has eight elements, the answer is yes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.free.von-dyck/vd-list-check
+    marks:
+      purpose: list-check
+      capability: reconstruct
+      about:
+      - grp.free.von-dyck
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Relations hold automatically if the images commute.
+    form: fault
+    question: Somebody wants a homomorphism $f$ from $S_3 = \langle a, b \mid a^3, \; b^2, \; bab^{-1} = a^2 \rangle$ to the
+      multiplicative group of the complex numbers other than $0$. Which is the first line that is wrong?
+    lines:
+    - Put $f(b) = -1$. Then $f(b)^2 = 1$.
+    - Put $f(a) = \omega$ with $\omega = e^{2\pi i/3}$. Then $f(a)^3 = 1$.
+    - The numbers $\omega$ and $-1$ commute, so the third relation holds.
+    - So $f$ is a homomorphism, and its image has six elements.
+    answer: 2
+    explanation: As the numbers commute, $f(b)f(a)f(b)^{-1} = \omega$, and this would have to be $\omega^2$. So the third
+      relation fails. It demands $\omega = \omega^2$, that is, $f(a) = 1$.
+    lean:
+      status: open
+      scope: To be written.

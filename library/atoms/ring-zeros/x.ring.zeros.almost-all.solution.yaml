@@ -1,0 +1,56 @@
+id: x.ring.zeros.almost-all.solution
+kind: solution
+cluster: ring-zeros
+status: draft
+title: One integer decides
+gist: A combination that gives an integer shows which primes are left.
+body: '*The answer*
+
+
+  (a) Yes, and all $p$ except $2$ and $3$. (b) No, and no $p$. (c) No, and only $p=2$. (d) Yes, and all $p$.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. In a field of characteristic $2$ or $3$ the left side is $0$. In all others $6$ has
+  an inverse.
+
+
+  *Step 2.* Part (b) holds. $x^6=8$ and $x^6=9$, so $1=0$. This holds in every field.
+
+
+  *Step 3.* Part (c) holds. $x$ and $y$ are roots of $T^2-T+1$, so $x^3+1=(x+1)(x^2-x+1)=0$ and $x^3=-1$. With $x^3=1$
+  we get $2=0$. In the field with four elements take an element $x\ne0,1$. Then $x^3=1$ and $x^2+x+1=0$. Put $y=x^2=1+x$.
+  So $x+y=1$ and $xy=1$.
+
+
+  *Step 4.* Part (d) holds. $y=\frac1x$ gives $x^4=-1$. This has a solution in the complex numbers, and in some
+  finite field of every characteristic. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+solves: x.ring.zeros.almost-all
+requires:
+- atom: ring.zeros.finite-fields
+  capability: read
+  reason: Compare with the theorem.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two primes are missing
+- id: s2
+  output: Part (b) holds. $x^6=8$ and $x^6=9$, so $1=0$.
+  title: A contradiction everywhere
+- id: s3
+  output: Part (c) holds. $x$ and $y$ are roots of $T^2-T+1$, so $x^3+1=(x+1)(x^2-x+1)=0$ and $x^3=-1$.
+  title: One prime is left
+- id: s4
+  output: Part (d) holds. $y=\frac1x$ gives $x^4=-1$.
+  title: All primes

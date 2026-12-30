@@ -1,0 +1,22 @@
+id: ana.duality.distance
+kind: statement
+cluster: ana-duality
+status: draft
+title: Distance as a largest measurement
+gist: The distance of a vector from a subspace is the largest value that an honest measurement shows if it does not see
+  the subspace.
+body: |-
+  Let $X$ be a real normed space, $U$ a subspace, $x\in X$ and $d=\inf_{u\in U}\|x-u\|$.
+
+  (a) We have
+  $$d=\max\{f(x):f\in X^*,\ \|f\|\le1,\ f=0\text{ on }U\}.$$
+
+  (b) The vector $x$ lies in the closure of $U$ if and only if $f(x)=0$ for all $f\in X^*$ with $f=0$ on $U$. In particular $U$ is dense in $X$ if and only if $0$ is the only $f\in X^*$ with $f=0$ on $U$.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+requires:
+- atom: ana.operators.dual-norm
+  capability: read
+  reason: Know the dual space and its norm.

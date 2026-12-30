@@ -1,0 +1,46 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$X$ is complete'
+- id: B
+  says: '$X$ has a countable dense subset'
+- id: C
+  says: 'one can get from everywhere to everywhere'
+- id: D
+  says: '$T$ is continuous'
+lines:
+- says: 'There is a list of balls $B_1, B_2, \dots$ such that every open set that is not empty contains one of them.'
+  uses: [B]
+- says: 'Let $G_k$ be the set of all points whose orbit visits $B_k$. It is open.'
+  uses: [1, D]
+- says: 'Every open set that is not empty contains a point of $G_k$.'
+  uses: [1, C]
+- says: 'By Baire’s theorem every ball contains a point $x$ that belongs to all $G_k$.'
+  uses: [2, 3, A]
+- says: 'The orbit of $x$ visits every $B_k$, and so every open set that is not empty. It is dense.'
+  uses: [1, 4]
+without:
+  A:
+    instead: '$X$ may have holes'
+    stands: [1, 2, 3]
+    why: 'Line 4 falls. The points that fulfil more and more wishes may close in on a hole.'
+    still: 'The first three lines treat one wish at a time.'
+    example: 'Double the fractions on the circle. Every arc contains fractions that get to any other arc. But each orbit is finite.'
+  B:
+    instead: '$X$ may be too large for a list'
+    stands: []
+    why: 'Line 1 falls. No list of balls is enough.'
+    still: 'For any list of balls one still finds a point that visits all of them. But it does not visit everything.'
+    example: 'Let $X$ consist of all sequences of real numbers. Let two sequences that first differ at the place $n$ have the distance $\frac1n$. The step leaves out the first member. One can get from everywhere to everywhere, since one may go on after any beginning as one likes. But an orbit has countably many points, and there are more possible first members than this.'
+  C:
+    instead: 'nothing is known of how the regions are connected'
+    stands: [1, 2]
+    why: 'Line 3 falls. Perhaps no point of $U$ ever gets to $B_k$.'
+    still: 'That $G_k$ is open follows from continuity alone.'
+    example: 'Let every point of the line stay where it is.'
+  D:
+    instead: '$T$ may jump'
+    stands: [1, 3]
+    why: 'Line 2 falls. A start that visits $B_k$ may have neighbours that do not.'
+    still: 'Line 3 is only the condition on regions, used for the ball $B_k$.'
+    example: 'On the circle let $T(x) = 2x$ if $x$ is a fraction, and $T(x) = x$ otherwise. The fractions alone get from every arc to every other. But every orbit is finite.'

@@ -1,0 +1,25 @@
+id: ana.asymptotics.edge
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: The top at the edge
+gist: If the exponent is largest at an end of the interval, the integral is of the size $\frac1\lambda$ when there
+  is a slope there, and half of the usual value when there is none.
+body: |-
+  Let $\varphi,g:[a,b]\to\mathbb R$ be continuous with $\varphi(t)<\varphi(a)$ for all $t\in(a,b]$.
+
+  (a) If $\varphi$ is continuously differentiable near $a$ and $\varphi'(a)<0$, then
+  $$\lambda\,e^{-\lambda\varphi(a)}\int_a^bg(t)e^{\lambda\varphi(t)}\,dt\to\frac{g(a)}{|\varphi'(a)|}\qquad(\lambda\to\infty).$$
+
+  (b) If $\varphi$ is twice continuously differentiable near $a$, with $\varphi'(a)=0$ and $\varphi''(a)<0$, then
+  $$\sqrt\lambda\,e^{-\lambda\varphi(a)}\int_a^bg(t)e^{\lambda\varphi(t)}\,dt\to\frac{g(a)}2\sqrt{\frac{2\pi}{|\varphi''(a)|}}\qquad(\lambda\to\infty).$$
+
+  Derivatives at $a$ are derivatives from the right.
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.laplace
+  capability: read
+  reason: Know the case in which the largest value stands inside the interval.

@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
+
+const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
+
+test("each form tells the truth, and the pixel 0 has none if the spot keeps its light", () => {
+  for (const fades of [false, true])
+    for (let p = 0; p <= 20; p++) {
+      const f = form(fades, p / 20);
+      if (!f) {
+        assert.ok(!fades && p === 0);
+        continue;
+      }
+      for (let i = 1; i <= 60; i++) for (let j = 0; j < 60; j++) assert.ok((fades ? fading : ridge)((f.until * j) / 60, f.v + ((f.w - f.v) * (i - (f.w < 1 ? 0.5 : 0))) / 60) < 0.5);
+    }
+  assert.ok(covers([form(true, 0)!, form(true, 0.4)!]));
+  assert.ok(!covers([form(true, 0)!, form(true, 0.6)!]));
+  assert.ok(!covers([form(false, 0.01)!]));
+});
+
+test("the turning line grants a wish for an open set of times over a compact set, and for one time over the line", () => {
+  const wish = { a: 1, b: 3, c: -1, d: 1.2, line: false };
+  assert.deepEqual([-0.34, -0.33, 0.39, 0.41].map((t) => grants(0, t, wish)), [false, true, true, false]);
+  assert.deepEqual([-0.01, 0, 0.01].map((t) => grants(0, t, { ...wish, line: true })), [false, true, false]);
+  // The flash is no film: a neighbourhood of 0 grants the wish at the time 0 only.
+  assert.deepEqual([-0.01, 0, 0.01].map((t) => grants(2, t, { a: -1, b: 1, c: -0.5, d: 0.5, line: false })), [false, true, false]);
+  assert.equal(FILMS.length, 3);
+});
+
+test("the times that grant a wish are found exactly", () => {
+  const wish = (a: number, b: number, c: number, d: number, line = false) => ({ a, b, c, d, line });
+  // sin(0.1) is a little less than 0.1, so a very short time grants this wish.
+  const short = granted(1, wish(-0.1, 0.1, -0.1, 0.1));
+  assert.ok(short.runs.length === 1 && short.before && short.after && short.runs[0][1] - short.runs[0][0] < 2e-4);
+  const wave = granted(1, wish(-0.1, 0.1, -0.2, 0.2)).runs;
+  near(wave[0][0], (0.1 - Math.asin(0.2)) / 3, 1e-6);
+  const steep = granted(0, wish(-4, -3.5, 1.2, 1.4)).runs;
+  near(steep[0][0], -0.35, 1e-6);
+  near(steep[0][1], -1.2 / 3.5, 1e-6);
+  assert.deepEqual(granted(0, wish(0, 0, -1, 1, true)), { runs: [], zero: true, before: false, after: false });
+  assert.deepEqual(granted(2, wish(0, 1, -1.5, 0.5)), { runs: [[-1, 0]], zero: true, before: true, after: false });
+  // Against a fine list of times, for many boxes: a time in a run grants the wish, and one outside does not.
+  for (let k = 0; k < 600; k++) {
+    const a = ((k * 7) % 61) / 10 - 3;
+    const w = wish(a, a + ((k * 5) % 23) / 10, ((k * 3) % 29) / 10 - 2, ((k * 3) % 29) / 10 - 2 + 0.2 + ((k * 11) % 17) / 10);
+    for (const i of [0, 1, 2]) {
+      const { runs } = granted(i, w);
+      for (let j = -500; j <= 500; j++) {
+        const t = j / 500 + 0.000123;
+        if (t > 1 || runs.some(([p, q]) => Math.abs(p - t) < 1e-6 || Math.abs(q - t) < 1e-6)) continue;
+        assert.equal(runs.some(([p, q]) => p < t && t < q), grants(i, t, w), JSON.stringify([i, t, w]));
+      }
+    }
+  }
+});
+
+test("two functions with the same list differ by less than a fifth", () => {
+  let list = Array.from({ length: 11 }, () => 5);
+  for (let k = 0; k < 400; k++) {
+    list = note(list, (7 * k) % 11, (k * k) % 11);
+    for (let i = 0; i < 10; i++) assert.ok(Math.abs(list[i] - list[i + 1]) <= 1);
+    for (let j = 0; j <= 100; j++) {
+      const [lo, hi] = strip(list, j / 100);
+      assert.ok(hi - lo <= 0.2 + 1e-9 && hi > lo);
+    }
+  }
+});
+
+test("margins settle or shrink", () => {
+  near(margin(0, 60, 0.5, 0.5), margin(0, 30, 0.5, 0.5));
+  assert.ok(margin(0, 60, 1, 0.5) < 0.02);
+  assert.ok(margin(1, 60, 0.3, 0.2) >= 0.2);
+  assert.ok(margin(2, 9, 0.3, 0.5) < 0.01);
+  assert.ok(margin(3, 60, 0, 0.5) >= 0.25);
+});
+
+test("the polygons come to the bucket that runs out", () => {
+  assert.deepEqual(polygon(2).slice(0, 2), [1, -1]);
+  assert.ok(apart(10) > apart(40) && apart(60) < 0.05);
+  near(runsOut(0.5), 0.25);
+});
+
+test("the disc returns in time", () => {
+  assert.equal(back(70, 360), 360);
+  assert.equal(off(70, 103), 10);
+  assert.equal(back(573, 36), 19);
+  for (let a = 10; a <= 1800; a += 7) for (const q of [12, 36, 360]) assert.ok(back(a, q) >= 1);
+});
+
+test("two pairs of walks are as they are named", () => {
+  const most = SECOND.map(({ at }) => Math.max(...Array.from({ length: 2001 }, (_, k) => cord((2 * Math.PI * k) / 2000, at(k / 2000)))));
+  assert.ok(most[0] < 1.7);
+  near(most[1], 2, 1e-3);
+  near(most[2], 2, 1e-9);
+  near(shorter(0.1, 2 * Math.PI - 0.1), -0.2);
+});
+
+test("every neighbourhood of the nail and the moment 0 contains a warm place", () => {
+  for (let s = 5; s <= 150; s++)
+    for (const w of WIDTHS)
+      for (const c of [1, 7, 25]) {
+        const r = s / 100;
+        const a = lateLoop(r, (n) => w.at(c / 100, n));
+        assert.ok(Math.SQRT2 / a.n < r && (a.n === 1 || Math.SQRT2 / (a.n - 1) >= r));
+        assert.ok(a.u > 0 && a.u < w.at(c / 100, a.n) && a.t > 0 && a.t < r && a.value > 0.6, `${r} ${w.name} ${c}`);
+      }
+  // The spots of the picture: at their edge the temperature is one half.
+  for (const u of [0.02, 0.1, 0.2]) near(warmth(u, u * (1 - 4 * u)), 0.5);
+});

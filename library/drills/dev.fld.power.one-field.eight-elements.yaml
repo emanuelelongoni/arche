@@ -1,0 +1,239 @@
+owner: dev.fld.power.one-field.eight-elements
+piles:
+- name: equation
+  title: One equation for all
+  show: 2
+  place: after the sizes of finite fields
+  note: '*Use the exponent.* In a field with $q$ elements $x^q=x$ for all $x$, and $x^{q-1}=1$ for $x\ne0$. So large exponents can be made small. First ask which
+    number $q$ is.'
+  items:
+  - id: dev.fld.power.one-field.eight-elements/reduce-an-exponent
+    marks:
+      purpose: reduce-exponents
+      capability: apply
+      about: &id001
+      - fld.finite.quoted-power-identity
+      needs: []
+      world: finite fields
+      load: 1
+      belief: The exponent may be reduced modulo q.
+    form: choice
+    question: Let $F$ be a field with $9$ elements and $x\in F$ with $x\ne0$. Which of these is $x^{100}$?
+    options:
+    - $x$
+    - $x^4$
+    - $x^{10}$ but no smaller power
+    - $1$
+    notes:
+    - One may subtract multiples of $8$, not of $9$.
+    - ''
+    - $x^{10}=x^8x^2$. What is $x^8$?
+    - Is $100$ a multiple of $8$?
+    answer: 1
+    explanation: For $x\ne0$ we have $x^8=1$. As $100=12\cdot8+4$, $x^{100}=x^4$. This is $1$ for some $x$ and $-1$ for the others.
+    lean:
+      status: open
+  - id: dev.fld.power.one-field.eight-elements/which-sizes
+    marks:
+      purpose: possible-sizes
+      capability: explain
+      about:
+      - ring.multiple.field-size
+      - fld.power.one-field
+      needs: []
+      world: finite fields
+      load: 1
+      belief: Every number is the size of some field.
+    form: choice
+    many: true
+    question: For which of these numbers is there a field with so many elements?
+    options:
+    - $27$
+    - $36$
+    - $49$
+    - $1$
+    - $128$
+    - $1000$
+    notes:
+    - ''
+    - The number of elements is a power of one prime.
+    - ''
+    - In a field $0\ne1$.
+    - ''
+    - $1000=2^3\cdot5^3$.
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $27=3^3$, $49=7^2$ and $128=2^7$ are powers of a prime with exponent at least $1$. The numbers $36$ and $1000$ have two different prime divisors.
+      A field has at least the two elements $0$ and $1$.
+    lean:
+      status: open
+  - id: dev.fld.power.one-field.eight-elements/value-everywhere
+    marks:
+      purpose: polynomial-as-map
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: A polynomial that vanishes everywhere is zero.
+    form: choice
+    question: Which polynomial over $\mathbb{F}_3$ has the value $0$ at all three elements, but is not the polynomial $0$?
+    options:
+    - There is none.
+    - $X^3+2X$
+    - $X^2+2$
+    - $X^3+X$
+    notes:
+    - That would be so over an infinite field.
+    - ''
+    - Its value at $0$ is $2$.
+    - Put in $1$.
+    answer: 1
+    explanation: $X^3+2X=X^3-X$, and $x^3=x$ for all $x\in\mathbb{F}_3$. A polynomial and the map that it defines are two different things over a finite field.
+    lean:
+      status: open
+- name: compare
+  title: One field, several descriptions
+  show: 2
+  place: after the statement and its pause
+  note: '*Look for the other root.* Two descriptions give the same field, as soon as they have the same number of elements. An isomorphism sends a root of a polynomial
+    to a root of the same polynomial.'
+  items:
+  - id: dev.fld.power.one-field.eight-elements/sqrt-in-seven
+    marks:
+      purpose: compare-descriptions
+      capability: apply
+      about: &id002
+      - fld.power.one-field
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Different numbers without a square root need different roots.
+    form: numbers
+    question: Modulo $7$ neither $3$ nor $5$ is a square. Let $r^2=3$. Find the two numbers $k$ from $1$ to $6$ with $(kr)^2=5$, the smaller one first.
+    rows:
+    - the smaller $k$
+    - the larger $k$
+    answer:
+    - 2
+    - 5
+    explanation: $(kr)^2=3k^2$. We need $3k^2=5$ modulo $7$. Since $3\cdot4=12=5$, $k^2=4$, so $k=2$ or $k=5$. The square root of $5$ lies in the field of a square
+      root of $3$.
+    lean:
+      status: open
+  - id: dev.fld.power.one-field.eight-elements/number-of-comparisons
+    marks:
+      purpose: count-isomorphisms
+      capability: explain
+      about: *id002
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Isomorphic fields have one isomorphism.
+    form: choice
+    question: Let $E=\mathbb{F}_2(a)$ with $a^3=a+1$ and $E'=\mathbb{F}_2(b)$ with $b^3=b^2+1$. How many isomorphisms $E'\to E$ are there?
+    options:
+    - None, since the equations are different.
+    - One.
+    - Three.
+    - Six.
+    notes:
+    - Does $E$ contain an element with the equation of $b$?
+    - $a+1$ is a possible image of $b$. Square it.
+    - ''
+    - An isomorphism is known by the image of $b$. How many roots can a cubic have?
+    answer: 2
+    explanation: The image of $b$ must be a root of $X^3+X^2+1$ in $E$. One root is $a+1$. Squaring respects sums and products, so $(a+1)^2$ and $(a+1)^4$ are roots
+      too, and the three are different. Each choice gives an isomorphism.
+    lean:
+      status: open
+  - id: dev.fld.power.one-field.eight-elements/not-only-by-size
+    marks:
+      purpose: scope-of-uniqueness
+      capability: explain
+      about: *id002
+      needs: []
+      world: fields and rings
+      load: 1
+      belief: Rings with the same number of elements are isomorphic.
+    form: choice
+    many: true
+    question: Which of these rings are isomorphic to the field with $4$ elements?
+    options:
+    - $\mathbb{Z}/4$
+    - $\mathbb{F}_2[X]/(X^2+X+1)$
+    - $\mathbb{F}_2[X]/(X^2+1)$
+    - $\mathbb{F}_2\times\mathbb{F}_2$
+    - the solutions of $x^4=x$ in a field with $16$ elements
+    notes:
+    - Here $2\cdot2=0$.
+    - ''
+    - $X^2+1=(X+1)^2$ modulo $2$.
+    - Here $(1,0)(0,1)=0$.
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: $X^2+X+1$ has no root modulo $2$, so it is irreducible. In a field with $16$ elements $X^4-X$ divides $X^{16}-X$, so it has four roots there, and
+      they form a field. The three other rings have $4$ elements, but products of nonzero elements can be $0$.
+    lean:
+      status: open
+- name: calculate
+  title: Calculate with elements
+  show: 2
+  place: after the two descriptions have been compared
+  note: '*Replace the highest power.* Use the equation of the generator until all powers are small. In a field where $p\cdot1=0$ the $p$th power of a sum can be taken
+    term by term.'
+  items:
+  - id: dev.fld.power.one-field.eight-elements/inverse-in-eight
+    marks:
+      purpose: calculate-in-a-finite-field
+      capability: apply
+      about:
+      - ring.splitting.quotient
+      needs: []
+      world: finite fields
+      load: 2
+      belief: The inverse of a sum is the sum of the inverses.
+    form: choice
+    question: In $\mathbb{F}_2(a)$ with $a^3=a+1$, which element is the inverse of $a^2+1$?
+    options:
+    - $a$
+    - $a^2+a$
+    - $a+1$
+    - $a^2+1$ itself
+    notes:
+    - ''
+    - Multiply out and replace $a^3$ and $a^4$.
+    - The product is $a^3+a^2+a+1=a^2$.
+    - Its square is $a^4+1$. For this to be $1$, $a^4$ would have to be $0$.
+    answer: 0
+    explanation: $a(a^2+1)=a^3+a=a+1+a=1$. So the inverse is $a$, and therefore $a^2+1=a^6$.
+    lean:
+      status: open
+  - id: dev.fld.power.one-field.eight-elements/cube-in-nine
+    marks:
+      purpose: power-of-a-sum
+      capability: apply
+      about:
+      - ring.characteristic.additive-power
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every power of a sum can be taken term by term.
+    form: fault
+    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, someone calculates powers of $1+i$. Which is the first line that is
+      wrong?
+    lines:
+    - $(1+i)^3=1+i^3=1-i$
+    - $(1+i)^2=1+i^2$
+    - So $(1+i)^2=1-1=0$.
+    - So $1+i=0$, although $i\ne-1$.
+    answer: 1
+    explanation: 'The third power can be taken term by term, because $3\cdot1=0$. The square cannot: $(1+i)^2=1+2i+i^2=2i=-i$, and this is not $0$. The two lines
+      look alike, and this makes the second one tempting. What counts is whether the middle terms vanish, and for this the exponent must be a power of the characteristic
+      $3$.'
+    lean:
+      status: open

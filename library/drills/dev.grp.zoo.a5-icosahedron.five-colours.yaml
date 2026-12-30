@@ -1,0 +1,169 @@
+owner: dev.grp.zoo.a5-icosahedron.five-colours
+piles:
+- name: kinds
+  title: Kinds of turns
+  show: 2
+  place: after the comparison with the tetrahedron
+  note: '*Look at both ends of the axis.* Are they alike?'
+  items:
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/stabilisers
+    marks:
+      purpose: stabilisers-in-the-icosahedral-group
+      capability: apply
+      about:
+      - grp.zoo.a5-icosahedron
+      needs: []
+      world: icosahedron
+      load: 2
+      belief: The turns that keep an axis are only those about it.
+    form: numbers
+    question: How many turns keep the marked thing? For an axis the ends may be exchanged.
+    rows:
+    - A corner
+    - An axis through two corners
+    - An edge, with its ends exchanged or not
+    - An axis through the middles of two edges
+    answer:
+    - 5
+    - 10
+    - 2
+    - 4
+    explanation: There are $12$ corners, $6$ axes through corners, $30$ edges and $15$ axes through edges, and the turns carry each to each. So $60$ divided by these numbers.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/powers
+    marks:
+      purpose: powers-of-a-fifth
+      capability: recognise
+      about:
+      - grp.zoo.a5-classes
+      needs: []
+      world: icosahedron
+      load: 2
+      belief: All powers of an element of prime order are conjugate to it.
+    form: choice
+    many: true
+    question: $r$ is a turn by $72°$. Which turns are conjugate to $r$?
+    options:
+    - $r^2$
+    - $r^3$
+    - $r^4$
+    - every turn by $72°$ about another axis through two corners
+    answer:
+    - 2
+    - 3
+    notes:
+    - It turns by $144°$.
+    - By $216°$ in one direction is by $144°$ in the other.
+    - By $72°$ in the other direction.
+    - ''
+    explanation: Conjugate turns have the same angle, and turns by $72°$ are all conjugate.
+    lean:
+      status: open
+      scope: To be written.
+- name: sums
+  title: Sums
+  show: 2
+  place: after the comparison with the tetrahedron
+  note: '*First the sum, then the subgroup.* The test can only exclude.'
+  items:
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/forty
+    marks:
+      purpose: a-sum-is-not-a-subgroup
+      capability: reconstruct
+      about:
+      - grp.zoo.pair-class-sums-in-a4-and-a5
+      needs: []
+      world: classes of S5
+      load: 3
+      belief: If the sum of the classes divides the order, the union is a subgroup.
+    form: fault
+    question: Somebody shows that $S_5$ has a normal subgroup with $40$ elements. Where is the mistake?
+    options:
+    - The pairs of exchanges, like $(1\,2)(3\,4)$, form a class with $15$ elements.
+    - The cycles of five form a class with $24$ elements.
+    - $1 + 15 + 24 = 40$, and $40$ divides $120$.
+    - A union of classes whose number divides the order of the group is a normal subgroup.
+    answer: 3
+    explanation: The union of these classes is not closed. For instance $(1\,2)(3\,4)$ after $(1\,2)(4\,5)$ is a cycle of three.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/with-mirrors
+    marks:
+      purpose: normal-subgroups-with-mirrors
+      capability: apply
+      about:
+      - grp.zoo.a5-normal-subgroups
+      needs: []
+      world: icosahedron with reflections
+      load: 3
+      belief: A group with a simple subgroup of index two has no small normal subgroup.
+    form: choice
+    many: true
+    question: The icosahedron has $120$ symmetries, if one counts reflections. Which numbers are orders of normal subgroups of this group?
+    options:
+    - $2$
+    - $12$
+    - $60$
+    - $40$
+    answer:
+    - 0
+    - 2
+    notes:
+    - The identity and $x \mapsto -x$.
+    - Its turns would form a normal subgroup of the group of turns, with $6$ or $12$ elements.
+    - All turns.
+    - Its turns would form a normal subgroup of the group of turns, with $20$ or $40$ elements.
+    explanation: The turns in a normal subgroup form a normal subgroup of the group of turns, so there are $1$ or $60$. They are all or half of its elements.
+    lean:
+      status: open
+      scope: To be written.
+- name: missing
+  title: Few things
+  show: 2
+  place: after the three sorts of largest subgroups
+  note: '*Count the places.* A subgroup of index $k$ makes the group move $k$ things.'
+  items:
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/six-axes
+    marks:
+      purpose: action-on-six-axes
+      capability: select
+      about:
+      - grp.zoo.a5-normal-subgroups
+      needs: []
+      world: six axes through corners
+      load: 2
+      belief: A turn about an axis leaves the other axes alone as well.
+    form: yesno
+    question: The turns permute the six axes through corners. Can a turn other than the identity carry each of the six axes to itself?
+    answer: false
+    explanation: Such turns form a normal subgroup. It is not everything, because some turn carries one axis to another. So it is $\lbrace e \rbrace$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a5-icosahedron.five-colours/least
+    marks:
+      purpose: smallest-number-of-things
+      capability: apply
+      about:
+      - grp.zoo.a5-missing-subgroup-orders
+      needs: []
+      world: actions of A5
+      load: 2
+      belief: A group with sixty elements can be made to act on two things.
+    form: numbers
+    question: 'Some fact about the group of the icosahedron:'
+    rows:
+    - Largest order of a subgroup that is not everything
+    - Smallest number of things, more than one, that it can move so that each goes to each
+    - Turns that leave all in place, if it acts on four things
+    answer:
+    - 12
+    - 5
+    - 60
+    explanation: A subgroup has at most $12$ elements, so an orbit with more than one thing has at least $\frac{60}{12} = 5$. On four things nothing moves.
+    lean:
+      status: open
+      scope: To be written.

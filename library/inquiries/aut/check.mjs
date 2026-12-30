@@ -76,6 +76,19 @@ for (const p of [2, 3]) for (const m of [1, 2, 3]) {
   const gen = (m) => { const E = X.elements(m); let k = 0; for (const a of E) for (const b of E) for (const d of E) { const s = new Set(); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let l = 0; l < 4; l++) s.add(m.map((q, u) => (i * a[u] + j * b[u] + l * d[u]) % q).join()); k += s.size === 4; } return k; };
   assert.equal(t, gen([4]) / 2 + gen([2, 2]) / 6);
 }
+// the scales
+for (const [p, e, v] of [[2, [3], 4], [2, [2, 1], 8], [2, [1, 1, 1], 168], [3, [2], 6], [3, [1, 1], 48], [2, [], 1]]) assert.equal(X.symmetriesOf(p, e), v);
+for (const p of [2, 3]) for (const m of [1, 2, 3]) near(X.partitions(m).reduce((s, e) => s + 1 / X.symmetriesOf(p, e), 0), X.madeOf(m, 400).reduce((s, e) => s + p ** -e.reduce((a, b) => a + b, 0), 0), 1e-4);
+// the ten shapes on the scales weigh 61/24, and the bound for the infinite product
+assert.equal(new Set(X.ten.map(X.shapeOf4)).size, 10); near(X.ten.reduce((s, l) => s + 1 / X.symmetries(4, l), 0), 61 / 24); assert(!X.ten.some((l) => X.shapeOf4(l) === X.shapeOf4([[0, 1], [2, 3]])));
+for (const p of [2, 3, 5, 7]) assert(c(p) > (1 - 1 / p) * (1 - 1 / (p * (p - 1))) && (1 - 1 / p) * (1 - 1 / (p * (p - 1))) >= 1 / 4);
+// two rules, all tables modulo 2 and modulo 4
+{ const T = {}; for (let i = 0; i < 256; i++) { const [a, b, d, e] = [i & 3, (i >> 2) & 3, (i >> 4) & 3, (i >> 6) & 3]; if ((a * e - b * d) % 2) T.none = (T.none ?? 0) + 1; else if ([a, b, d, e].every((v) => v % 2 === 0)) T.even = (T.even ?? 0) + 1; } near(T.none / 256, 3 / 8); near(share(2, 2, [1], 0), 3 / 8); near(share(2, 2, [2], 1), 9 / 32); near(share(2, 2, [2, 2], 2), 3 / 128); }
+// the law at once
+assert.equal(fact(11) / (24 * 24 * 2), 34650); assert.equal(fact(8) / (16 * 24), 105);
+{ // the eight symmetries of the motions of a square
+  const mul = ([i, a], [j, b]) => [(i + (a ? 4 - j : j)) % 4, a ^ b], E = [0, 1, 2, 3].flatMap((i) => [[i, 0], [i, 1]]), pow = (x, k) => (k ? mul(pow(x, k - 1), x) : [0, 0]); let k = 0;
+  for (const r of E) for (const m of E) { const f = ([i, a]) => mul(pow(r, i), a ? m : [0, 0]); k += new Set(E.map((x) => f(x).join())).size === 8 && E.every((x) => E.every((y) => f(mul(x, y)).join() === mul(f(x), f(y)).join())); } assert.equal(k, 8); }
 // the problems
 assert.equal(1 + 20 + 15 + 180, 216); assert.equal(2280 / 120, 19); assert.equal(2280 / 3600, 19 / 30);
 { const P = []; for (let m = 8; m < 16; m++) if ([0, 1].every((x) => ((m >> 3) * x + ((m >> 2) & 1) * x + ((m >> 1) & 1) * x + (m & 1)) % 2)) P.push(m); assert.deepEqual(P, [11, 13]); }

@@ -36,6 +36,8 @@ export const pairs = (n) => Array.from({ length: n }, (_, b) => Array.from({ len
 export const tossed = (n, rnd = Math.random) => pairs(n).filter(() => rnd() < 0.5);
 /** With four points the numbers of lines at the points tell the shape. */
 export const shapeOf4 = (lines) => [0, 1, 2, 3].map((t) => lines.filter((l) => l.includes(t)).length).sort().join("");
+/** Ten of the eleven shapes. Two lines that do not meet are left out. */
+export const ten = [[], [0], [0, 1], [0, 2, 5], [0, 1, 3], [0, 1, 2], [0, 2, 5, 3], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]].map((s) => s.map((i) => pairs(4)[i]));
 
 // ---- Tables with four letters
 export const orders = (l) => (l.length ? l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])) : [[]]);
@@ -85,3 +87,21 @@ export const left = (p, given) => {
   return out.filter((e) => e).sort((a, b) => b - a);
 };
 export const nameOf = (p, e) => (e.length ? e.map((x) => `ℤ/${p ** x}`).join(" × ") : "only 0");
+
+// ---- All groups together
+/** The number of symmetries of the product of all Z/p^e, for e in the list. */
+export const symmetriesOf = (p, e) => {
+  let v = 1;
+  for (let i = 1; i <= Math.max(0, ...e); i++) v *= p ** (e.filter((x) => x >= i).length ** 2);
+  for (const i of new Set(e)) for (let j = 1; j <= e.filter((x) => x === i).length; j++) v *= 1 - p ** -j;
+  return Math.round(v);
+};
+export const partitions = (n, most = n) => (n === 0 ? [[]] : Array.from({ length: Math.min(n, most) }, (_, i) => Math.min(n, most) - i).flatMap((a) => partitions(n - a, a).map((r) => [a, ...r])));
+/** The ways to write n as a sum of m whole numbers, the largest first. */
+const pieces = (n, m, most = n) => (m === 0 ? (n === 0 ? [[]] : []) : Array.from({ length: Math.max(0, Math.min(n - m + 1, most)) }, (_, i) => Math.min(n - m + 1, most) - i).flatMap((a) => pieces(n - a, m - 1, a).map((r) => [a, ...r])));
+/** The first k groups made of m cyclic pieces, the smallest first. */
+export const madeOf = (m, k) => {
+  const out = [];
+  for (let n = m; out.length < k; n++) out.push(...pieces(n, m));
+  return out.slice(0, k);
+};

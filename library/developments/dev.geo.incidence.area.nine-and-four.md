@@ -67,7 +67,7 @@ Let $S$ be a set of $n$ points of the plane that do not all lie on one line. Let
 (c) The sides of the triangles of a division are exactly $3n - h - 3$ different segments.
 :::
 
-For (a) begin with any triangles that fill the hull, for example those from one corner. If one of them contains a further point, join this point with the three corners. Go on until no triangle contains a further point. This must end, since the new triangles contain fewer points than the old one.
+For (a) begin with the triangles that arise if one corner of the hull is joined with all the others. If one of them contains a further point of $S$, join this point with the three corners. If the point lies on a side, this gives two triangles, otherwise three. Go on until no triangle contains a further point. This must end, since the new triangles contain fewer points than the old one.
 
 :::pause
 Find (c) from (b). Each triangle has three sides. Which sides are counted twice?
@@ -119,7 +119,7 @@ The half turn $z \mapsto u + v - z$ carries lattice points to lattice points. So
 Let $z$ be a lattice point. Write $z = su + tv$ with real numbers $s$ and $t$, and subtract from both their integer parts. The rest $z' = s'u + t'v$ with $0 \le s', t' < 1$ is a lattice point in the parallelogram. So it is a corner, and because $s', t' < 1$ it is $0$. So $s$ and $t$ were whole numbers.
 :::
 
-Now a determinant finishes it. Both $(1, 0)$ and $(0, 1)$ are such combinations of $u$ and $v$. So the matrix with the columns $u$ and $v$ has an inverse with whole entries. The two determinants are whole numbers with the product $1$. So the determinant is $\pm1$. [The parallelogram has the area $1$](/read/dev.lin.det.maps.same-factor), and the triangle has half of it.
+Now a determinant finishes it. Both $(1, 0)$ and $(0, 1)$ are such combinations of $u$ and $v$. So the matrix with the columns $u$ and $v$ has an inverse with whole entries. The two determinants are whole numbers with the product $1$. So the determinant is $\pm1$. And its absolute value is the area of the parallelogram: for $u = (a, b)$ the vector $(-b, a)$ is perpendicular to $u$ and has the same length, so the height of $v$ over the side $u$ is $\frac{|(-b, a) \cdot v|}{|u|} = \frac{|\det(u, v)|}{|u|}$. So the parallelogram has the area $1$, and the triangle has half of it.
 
 :::atom geo.incidence.lattice-triangles | Pick's theorem
 Let $P$ be a convex polygon in $\mathbb{R}^2$ that does not lie on one line and whose corners are in $\mathbb{Z}^2$. Let $I$ be the number of points of $\mathbb{Z}^2$ in the interior of $P$ and $B$ the number on its boundary.
@@ -133,7 +133,7 @@ Let $P$ be a convex polygon in $\mathbb{R}^2$ that does not lie on one line and 
 
 [Georg Pick found the formula in 1899.][^pick]
 
-[^pick]: The formula holds for polygons that are not convex, too, as long as the boundary does not touch itself. One adds and subtracts triangles.
+[^pick]: The formula holds for polygons that are not convex, too, as long as the boundary does not touch itself. Such a polygon can be cut into triangles by diagonals that lie inside; this is quoted. And the formula adds up: if a diagonal has $r$ lattice points between its ends, the two parts have together $I - r$ lattice points inside and $B + 2(r + 1)$ on their boundaries, and $(I - r) + \frac{B + 2(r + 1)}2 - 2 = I + \frac B2 - 1$.
 
 ::drills pick
 
@@ -158,7 +158,9 @@ Seen from above, the tetrahedron lies over the unit square with the corners $(0,
 There is a function $f$ such that every lattice polytope $P \subseteq \mathbb{R}^3$ of dimension $3$ has the volume $f(I, B)$, where $I$ is the number of lattice points in the interior of $P$ and $B$ is the number of lattice points on its boundary.
 :::
 
-Which step breaks? In space one can also cut a solid into empty tetrahedra. But an empty tetrahedron need not be half of anything: the box built from it can contain further lattice points. And the angles at a corner of a tetrahedron have no fixed sum. *In the plane both things were true, and one hardly noticed that they were two.*
+Which step breaks? Both do. An empty tetrahedron is a sixth of the box built from its edges, but this box can contain further lattice points, so its volume is not always $1$. And the number of the empty tetrahedra is not fixed. The unit cube can be cut into [five or into six][^cube]. *In the plane both things were true, and one hardly noticed that they were two.*
+
+[^cube]: Six: for each order of the three coordinates take the points of the cube whose coordinates have this order, such as $x \ge y \ge z$. Five: take the tetrahedron with the corners $(0, 0, 0)$, $(1, 1, 0)$, $(1, 0, 1)$ and $(0, 1, 1)$. What is left are four tetrahedra, one at each of the other corners. So there is no sum of angles for each tetrahedron that is always the same: in both cuts the solid angles fill the same eight corners of the cube.
 
 :::write whole-proof proof | Pick's theorem, from memory
 Let $P$ be a convex polygon with its corners in lattice points, with $I$ lattice points inside and $B$ on the boundary. You may use that $P$ can be cut into empty lattice triangles. Prove without looking back that its area is $I + \frac B2 - 1$.
@@ -186,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a number does not depend on your choices, look for something that you can add up in two ways. Here it was the angles.
 - A formula can hide two facts in one. The number of triangles is a matter of angles, and the area of each is a matter of determinants.
 - In an empty triangle the two sides from a corner reach every lattice point, with whole steps.
-- In space both facts fail, and so does the formula.
+- In space neither the volume of an empty tetrahedron nor the number of them in a solid is fixed, and the formula fails.
 :::
 
 ## Problems
@@ -194,13 +196,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write one-triangle proof | One triangle, and a formula
 (a) Find the area of the triangle with the corners $(0, 0)$, $(5, 2)$ and $(1, 4)$ by counting lattice points. Check it with a determinant.
 
-(b) Show that a triangle with corners in lattice points never has equal sides.
+(b) Show that no triangle with its corners in lattice points has *three* equal sides.
 +++ hint
-For (b): what does the formula say about the area, and what do you know about the area of a triangle with equal sides $s$?
+For (b): what does the formula say about the area, and what do you know about the area of a triangle with three sides of the length $s$?
 +++
-(a) On the sides: from $(0, 0)$ to $(5, 2)$ there is no further point, since $5$ and $2$ have no common divisor. The same holds for $(1, 4)$, and for the third side with the step $(-4, 2)$ there is one, $(3, 3)$. So $B = 4$. Inside lie, sorted by columns: for $x = 1$ the heights with $\frac25 < y < 4$, which are $1, 2, 3$; for $x = 2$ those with $\frac45 < y < \frac72$, which are $1, 2, 3$; for $x = 3$ those with $\frac65 < y < 3$, which is $2$; for $x = 4$ those with $\frac85 < y < \frac52$, which is $2$. So $I = 8$, and the area is $8 + 2 - 1 = 9$. The determinant is $5 \cdot 4 - 2 \cdot 1 = 18$, and half of it is $9$.
+(a) On the sides: from $(0, 0)$ to $(5, 2)$ there is no further point, since the greatest common divisor of $5$ and $2$ is $1$. The same holds for $(1, 4)$, and for the third side with the step $(-4, 2)$ there is one, $(3, 3)$. So $B = 4$. Inside lie, sorted by columns: for $x = 1$ the heights with $\frac25 < y < 4$, which are $1, 2, 3$; for $x = 2$ those with $\frac45 < y < \frac72$, which are $1, 2, 3$; for $x = 3$ those with $\frac65 < y < 3$, which is $2$; for $x = 4$ those with $\frac85 < y < \frac52$, which is $2$. So $I = 8$, and the area is $8 + 2 - 1 = 9$. The determinant is $5 \cdot 4 - 2 \cdot 1 = 18$, and half of it is $9$.
 
-(b) By the formula the area is a rational number. If the sides have the length $s$, then $s^2$ is a whole number by Pythagoras, and the area is $\frac{\sqrt3}4\,s^2$. As $\sqrt3$ is irrational and $s^2 \ne 0$, this is irrational. So there is no such triangle.
+(b) By the formula the area is a rational number. If all three sides have the length $s$, then $s^2$ is a whole number by Pythagoras, and the area is $\frac{\sqrt3}4\,s^2$. As $\sqrt3$ is irrational and $s^2 \ne 0$, this is irrational. So there is no such triangle.
 :::
 
 :::write neighbours proof | Neighbouring fractions

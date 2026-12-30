@@ -35,7 +35,7 @@ Nothing in the main line. Reported without proof: the theorems of Rips, of Barth
 | The test for finite groups | `grp.nilpotent.finite-characterisation`, (a) and (g) |
 | Groups with $p^n$ elements | `grp.nilpotent.p-groups-nilpotent` |
 | A normal subgroup meets the centre | `grp.nilpotent.normal-meets-centre` |
-| At most $\frac58$ of all pairs commute; the page proves it | `grp.actions.orbit-counting` and the reading "commuting" beside it |
+| At most $\frac58$ of all pairs commute; the page proves it | `grp.actions.commuting-probability-bound` |
 | Polygons | `grp.nilpotent.dihedral-nilpotent` |
 | Puzzles with nails | `grp.letters.nails` |
 | No word three times in a row | `top.symbolic.thue-morse` |

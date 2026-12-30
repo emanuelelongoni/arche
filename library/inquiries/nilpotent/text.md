@@ -217,17 +217,17 @@ Words are not all that one can put in order. Think of a machine with keys. Each 
 In one machine the order of the keys never matters. In another it matters a little, and in a third one it matters for ever. We can measure this with turns.
 
 Take two elements $x$ and $y$ of a group $G$. Between two turns something else may happen. So let $z_1, z_2, z_3, \dots$ be further elements, and
-$$U_0 = x, \quad V_0 = y, \qquad U_{k+1} = U_k\,z_{k+1}\,V_k, \quad V_{k+1} = V_k\,z_{k+1}\,U_k .$$
+$$\begin{aligned} U_0 &= x, & V_0 &= y, \\ U_{k+1} &= U_k\,z_{k+1}\,V_k, & V_{k+1} &= V_k\,z_{k+1}\,U_k . \end{aligned}$$
 So $U_1 = x\,z_1\,y$ and $V_1 = y\,z_1\,x$. Then $U_2 = x\,z_1\,y\;z_2\;y\,z_1\,x$. Whoever began the first half does not begin the second one.
 
 :::piece keys
 :::
 
-The first picture shows the polygon at rest. The others show where the two marked corners go. A coloured polygon has been turned over.
+The first picture shows the polygon at rest. The others show where the two marked corners go. A filled polygon has been turned over.
 
 *Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which group can you do this for ever?*
 
-For example, take the square, with a reflection $s$ for $x$ and a quarter turn $r$ for $y$, and let nothing happen in between. Then $U_1 = s\,r$ and $V_1 = r\,s$. These are two different reflections. But $U_2 = s\,r\,r\,s$ and $V_2 = r\,s\,s\,r$ are both the half turn $r^2$. After two rounds the two sides are equal, and then they stay equal: if $U = V$, then also $U\,z\,V = V\,z\,U$.
+For example, take the square, with a reflection $s$ for $x$ and a quarter turn $r$ for $y$, and let nothing happen in between (press the first picture). Then $U_1 = s\,r$ and $V_1 = r\,s$. These are two different reflections. But $U_2 = s\,r\,r\,s$ and $V_2 = r\,s\,s\,r$ are both the half turn $r^2$. After two rounds the two sides are equal, and then they stay equal: if $U = V$, then also $U\,z\,V = V\,z\,U$.
 
 :::law The number of rounds
 For a group $G$ let $k$ be the smallest number such that $U_k = V_k$ for all $x, y, z_1, \dots, z_k$ in $G$, if there is one. It is called the **class** of $G$, and $G$ is called **nilpotent**. If there is no such number, $G$ is not nilpotent.
@@ -438,7 +438,7 @@ In $zV - 1$ and in $Vz - 1$ each product has at least one letter. So on the righ
 We have measured the order in two ways: in words by the length up to which they agree, and in groups by the number of rounds. The clocks connect the two.
 
 :::try bridge
-Two words $u$ and $v$ in the letters $a$ and $b$ are given. Suppose that in each nilpotent group of class at most $k$ they give the same element, whatever elements one puts for $a$ and $b$. Show that $u$ and $v$ agree up to length $k$.
+Two words $u$ and $v$ in the letters $a$ and $b$, without inverses, are given. Suppose that in each nilpotent group of class at most $k$ they give the same element, whatever elements one puts for $a$ and $b$. Show that $u$ and $v$ agree up to length $k$.
 +++ A hint
 You may choose the group. Which groups of class at most $k$ do you know in which one can read off the counts?
 +++ Ours
@@ -447,11 +447,11 @@ Take a prime $p$ and the group of the expressions modulo $p$ up to the length $k
 This holds for each prime $p$. Take one that is larger than all the counts. Then the counts themselves are equal.
 :::
 
-So whoever can only try groups of class at most $k$ sees at least as much as somebody who counts pieces with at most $k$ letters. In fact they see exactly as much: words that agree up to length $k$ give the same element in each group of class at most $k$. For $k = 2$ this follows from the double exchanges. In a group of class at most $2$ one has $ab = ba \cdot c$ with a $c$ in the centre. So a step that makes $a\,b$ to $b\,a$ in one place and $b\,a$ to $a\,b$ in another takes away a factor $c$ and brings it back. For larger $k$ it is a theorem of Wilhelm Magnus and Ernst Witt from the $1930$s.
+So whoever can only try groups of class at most $k$ sees at least as much as somebody who counts pieces with at most $k$ letters. In fact they see exactly as much: words that agree up to length $k$ give the same element in each group of class at most $k$. For $k = 2$ this follows from the double exchanges. In a group of class at most $2$ one has $ab = ba \cdot c$ with a $c$ in the centre. So a step that makes $a\,b$ to $b\,a$ in one place and $b\,a$ to $a\,b$ in another takes away a factor $c$ and brings it back. For larger $k$ it is [a theorem of Wilhelm Magnus and Ernst Witt](https://arxiv.org/abs/1805.10894).
 
 *One more letter in the pieces is one more round of turns.*
 
-So a clock with $p$ hours gives groups that know only the prime $p$. Is this an accident of our counting?
+Back to a single clock. In the groups that it gives, the order of each element is a power of $p$. Is this an accident of our counting?
 
 ## Two primes do not disturb each other
 
@@ -504,7 +504,7 @@ So at most a quarter of all $x$ commute with everything, and each other one with
 :::
 
 :::found
-Groups of class at most $k$ see the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
+Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
 :::
 
 # What stays silent
@@ -658,7 +658,7 @@ Take $x \ne e$ in $N$. If $x$ is not in the centre, there is a $g_1$ with $[x, g
 :::ours
 If one counts only what is done, the order is lost. If one counts pieces with two, three or more steps, more and more of it appears. Taking turns at taking turns hides it one step deeper each time.
 
-In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. This number is the class. It is at most $1$ exactly if everything commutes. It says how long the pieces are that such a group can see, and it says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
+In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. This number is the class. It is at most $1$ exactly if everything commutes. All groups of class at most $k$ together see exactly the pieces with at most $k$ letters. The class also says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
 
 There are groups in which each difference disappears, but no number of rounds is enough for all. In others, such as that of the triangle, some differences survive any number of rounds. There the order matters for ever, and no counting of this kind sees by how much.
 :::

@@ -45,7 +45,7 @@
   lean: { status: open, scope: To be written. }
 - id: mcshane
   place: 'The law "From a few places to all", try highest, try forced'
-  claim: 'Let $A$ be a nonempty subset of a metric space and $f : A \to \mathbb R$ with $|f(a) - f(b)| \le L\,d(a,b)$. Then $H(x) = \inf_a (f(a) + L\,d(a,x))$ extends $f$ with the same constant and is the greatest extension of this kind. If $A$ is finite and $L > 0$, all such extensions agree at $x$ exactly if there are $a, b \in A$ with $f(b) - f(a) = L(d(a,x) + d(x,b))$.'
+  claim: 'Let $L \ge 0$, let $A$ be a nonempty subset of a metric space and $f : A \to \mathbb R$ with $|f(a) - f(b)| \le L\,d(a,b)$. Then $H(x) = \inf_a (f(a) + L\,d(a,x))$ extends $f$ with the same constant and is the greatest extension of this kind. If $A$ is finite and $L > 0$, all such extensions agree at $x$ exactly if there are $a, b \in A$ with $f(b) - f(a) = L(d(a,x) + d(x,b))$.'
   lean: { status: open, scope: To be written. }
 - id: corners
   place: 'Try corners'
@@ -69,7 +69,7 @@
   lean: { status: open, scope: To be written. }
 - id: shadows
   place: 'Try shadows'
-  claim: 'Two sets of at most $n$ points in the plane that have the same projections along $n + 1$ different directions are equal. For each $n \ge 2$ there are two different sets of $n$ points with the same projections along $n$ directions.'
+  claim: 'Two sets of at most $n$ points in the plane that have the same projections onto lines along $n + 1$ pairwise non-parallel directions are equal. For each $n \ge 2$ there are two different sets of $n$ points with the same projections along $n$ pairwise non-parallel directions.'
   lean: { status: open, scope: To be written. }
 - id: clock
   place: 'Try clock'
@@ -82,4 +82,12 @@
 - id: power-sums
   place: 'Try hidden'
   claim: 'The sums of the first, second and third powers of three real numbers determine the numbers up to order. The first two sums do not.'
+  lean: { status: open, scope: To be written. }
+- id: majority
+  place: 'Try five'
+  claim: 'Let $n \ge 1$ and let the cells of a partition of $[0,1]$ be numbered. For each residue $q$ modulo $2n+1$ take out the interiors of the cells with a number congruent to $q$. Then for each point of $[0,1]^n$ there are at least $n + 1$ residues $q$ for which no coordinate lies in a part that was taken out.'
+  lean: { status: open, scope: To be written. }
+- id: once
+  place: 'Before try torn'
+  claim: 'No continuous map from $[0,1]$ onto $[0,1]^2$ is injective.'
   lean: { status: open, scope: To be written. }

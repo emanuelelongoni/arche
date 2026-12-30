@@ -11,9 +11,8 @@ Opened on 30 December 2026. The works of Hilbert, Arnold, Kolmogorov, Vitushkin,
 | Takens 1981, $2m + 1$ readings "in general" | the introduction of [arXiv 1710.00128](https://arxiv.org/abs/1710.00128) |
 | Hilbert's thirteenth problem, its history, the algebraic question open | [Hilbert's thirteenth problem](https://en.wikipedia.org/wiki/Hilbert%27s_thirteenth_problem) |
 | Arnold, nineteen years old, 1957 | [Vladimir Arnold](https://en.wikipedia.org/wiki/Vladimir_Arnold) |
-| Kolmogorov 1957, $2n + 1$ sums; Vitushkin 1954 | [Composite function](https://encyclopediaofmath.org/wiki/Composite_function), Encyclopedia of Mathematics |
+| Kolmogorov 1957, $2n + 1$ sums; Vitushkin 1954 and 1964 | [Composite function](https://encyclopediaofmath.org/wiki/Composite_function), Encyclopedia of Mathematics |
 | McShane 1934, Kirszbraun 1934 | [Kirszbraun theorem](https://en.wikipedia.org/wiki/Kirszbraun_theorem) |
-| Networks inspired by the theorem, 2024 | the abstract of [arXiv 2404.19756](https://arxiv.org/abs/2404.19756) |
 | Rényi 1952, Heppes 1956 | [arXiv 1406.0781](https://arxiv.org/abs/1406.0781), Theorem 2.1 |
 | Reconstruction conjecture, McKay | [MathWorld](https://mathworld.wolfram.com/GraphReconstructionConjecture.html) and the abstract of [arXiv 2604.16567](https://arxiv.org/abs/2604.16567) |
 
@@ -47,3 +46,7 @@ For the others no atom was found by a search through names and words.
 `check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from all sides, the two shapes, the stations, three of five sheets, two steps of the construction of the five functions with one vote for the function $xy$, the table of sums, the hexagon, the clock. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
+
+## Reviewed
+
+A session of Opus 5.6 that had not written the text read it on 30 December 2026, with its own programs, all pieces and all sources. It found eleven serious faults, among them the points at the ends of the stretch that belong to no street, and a false reason in the construction of the five functions. All were corrected, and the reason why five sheets are needed was added on its advice. It then read the corrected passages once more. It is the same model as the writer, so this does not replace a review by another one.

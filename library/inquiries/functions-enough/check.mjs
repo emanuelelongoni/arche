@@ -60,11 +60,13 @@ for (const q of range(5)) for (const [a, b] of X.blocks(q)) for (const x of [a +
     for (const q of range(5)) {
       const old = phi[q], list = [];
       let from = null;
+      if (q === 0) list.push([0, 0]); // the first cell is a street, and the point 0 is a block by itself
       for (let i = 0; i <= cells; i++) {
         const street = i === cells || i % 5 === q;
         if (street && from !== null) (list.push([from / cells, i / cells]), (from = null));
         if (!street && from === null) from = i;
       }
+      if ((cells - 1) % 5 === q) list.push([1, 1]);
       const vals = list.map(([a, b], i) => Math.round((old((a + b) / 2) + (size * 0.2 * (i + 1)) / list.length) * half) / half);
       phi[q] = (x) => {
         const i = list.findIndex(([, b]) => x <= b);

@@ -110,7 +110,7 @@ So every alternating matrix has an even rank.
 
 Why do $r$ and $s$ depend only on $b$? The vectors that are perpendicular to everything are exactly the combinations of the $g_j$. So $s$ is the dimension of this space, and $2r$ is the rest.
 
-[Everybody has at most one partner][^pairs]. The $g_j$ are perpendicular to everything. If there are none, $b$ is called *nondegenerate*, or *symplectic*. Then the dimension is even. [This is the case that one needs most often](/atom/lin.forms.alternating). *For an odd number of moves $Ax=0$ always has a solution $x\ne0$, because at least one vector remains without a partner.* For more than three moves it need not be a mixture, since some of its entries may be negative.
+[Everybody has at most one partner][^pairs]. The $g_j$ are perpendicular to everything. If there are none, $b$ is called *nondegenerate*, or *symplectic*. Then the dimension is even. [This is the case that one needs most often](/atom/lin.forms.alternating). *For an odd number of moves $Ax=0$ always has a solution $x\ne0$, because at least one vector remains without a partner.* It need not be a mixture, since some of its entries may be negative. This happens already for three moves, if the first one beats both others.
 
 Compare this with symmetric forms. There one has to ask which numbers stand on the diagonal, and the answer [depends on the field](/read/dev.lin.forms.finite.circle-on-a-clock). Here nothing remains to be asked. For each field and each rank there is only one alternating form, up to a change of the basis.
 
@@ -157,7 +157,7 @@ Prove the second part. Where do you use that $b$ is alternating and not symmetri
 Let $U$ be blind with $\dim U<n$. Then $\dim U^\perp>n>\dim U$, so there is an $x\in U^\perp$ outside of $U$. It is perpendicular to $U$, and $b(x,x)=0$ because $b$ is alternating. So $b$ is $0$ on $U+Kx$ too. Go on until the dimension is $n$. For a symmetric form $b(x,x)$ need not be $0$. For the usual inner product on $\mathbb R^{2n}$ only $0$ is blind.
 :::
 
-If you know a little about groups: this occurs there too. Let $E$ be a finite group whose centre $Z$ has a prime number $p$ of elements, and let $E/Z$ be commutative. Then [each commutator lies in $Z$](/read/dev.mod.glue.among-groups.commutative-sum), and $xyx^{-1}y^{-1}$ depends only on the classes of $x$ and $y$. This is an alternating form on $E/Z$, which is a vector space over the field with $p$ elements, and only the neutral class sees nobody. So *the number of elements of $E/Z$ is a square*. For the eight symmetries of a square it is $4$.
+If you know a little about groups: this occurs there too. Let $E$ be a finite group whose centre $Z$ has a prime number $p$ of elements, and let $E/Z$ be commutative. Then [each commutator lies in $Z$](/read/dev.mod.glue.among-groups.commutative-sum), and $xyx^{-1}y^{-1}$ depends only on the classes of $x$ and $y$. The $p$-th power of each $x$ lies in $Z$, because its commutator with $y$ is the $p$-th power of that of $x$ and $y$. So $E/Z$ is a vector space over the field with $p$ elements. The commutator is an alternating form on it, and only the neutral class sees nobody. So *the number of elements of $E/Z$ is a square*. For the eight symmetries of a square it is $4$.
 
 ::drills blind
 

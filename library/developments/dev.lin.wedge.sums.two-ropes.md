@@ -129,7 +129,7 @@ Never. $\alpha\wedge\beta$ is a product of four vectors, two from each plane. It
 
 ## Lines as points
 
-We have found a sentence on geometry on the way. Write a point $(x,y,z)$ as the vector $(1,x,y,z)$, or as any multiple of it. So each point of space is a line through $0$ in $K^4$. The lines whose vectors begin with $0$ are left over. They are the *points at infinity*, one for each direction, [as for the plane](/read/dev.geo.infinity.height.two-rails). A line in space together with its point at infinity is then a plane in $K^4$.
+We have found a sentence on geometry on the way. Write a point $(x,y,z)$ as the vector $(1,x,y,z)$, or as any multiple of it other than $0$. So each point of space is a line through $0$ in $K^4$. The lines whose vectors begin with $0$ are left over. They are the *points at infinity*, one for each direction, [as for the plane](/read/dev.geo.infinity.height.two-rails). A line in space together with its point at infinity is then a plane in $K^4$.
 
 - To each line in space belong six numbers, not all $0$, up to a common factor. They satisfy one equation of degree two.
 - Conversely six numbers that satisfy it and are not all $0$ come from exactly one line, perhaps one that lies at infinity.

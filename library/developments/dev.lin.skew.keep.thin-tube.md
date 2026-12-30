@@ -166,7 +166,7 @@ In quantum mechanics there is a famous sentence that sounds the same: place and 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A symplectic matrix keeps the sum of the areas, with signs, of the shadows on the planes of a place and its own momentum.
-- The highest power of this form is the volume. So symplectic matrices have the determinant $1$, and the converse is false for $n\ge2$.
+- The highest power of this form is a multiple of the volume, and not $0$. So symplectic matrices have the determinant $1$, and the converse is false for $n\ge2$.
 - A ball keeps in the plane of a pair at least the area of its shadow. So it does not fit into a thinner tube around the others, if the two thin directions are partners.
 - With $\lambda$ also $\frac1\lambda$ is an eigenvalue. If one direction shrinks again and again, another one grows.
 :::
@@ -180,7 +180,7 @@ A ray of light near the axis of a telescope is described by its distance $q$ fro
 
 1. Show that every arrangement of free ways and thin lenses is a matrix with the determinant $1$.
 2. A telescope turns parallel rays into parallel rays. What does this say about the matrix? Show that if the slopes of all these rays become larger by the factor $m$, then the beam becomes thinner by the factor $m$.
-3. A beam consists of all rays with $|q|\le a$ and $|p|\le b$. Can one build an instrument from such parts after which all its rays satisfy $|q|\le a'$ and $|p|\le b$, with some $a'<a$?
+3. Let $a_0>0$ and $b_0>0$. A beam consists of all rays with $|q|\le a_0$ and $|p|\le b_0$. Can one build an instrument from such parts after which all its rays satisfy $|q|\le a_1$ and $|p|\le b_0$, with some $a_1<a_0$?
 +++ hint
 In the second part $p'$ may not depend on $q$.
 +++
@@ -188,7 +188,7 @@ In the second part $p'$ may not depend on $q$.
 
 2. Let $p'=cq+gp$ and $q'=aq+bp$. Rays that come in with the same slope $p$ and different $q$ must leave with the same slope. So $c=0$, and then $ag=1$. The slopes are multiplied by $g=m$, and the distance between two parallel rays by $a=\frac1m$.
 
-3. No. The beam fills a rectangle with the area $4ab$ in the plane of $q$ and $p$. A matrix with the determinant $1$ keeps this area, and it would have to fit into a rectangle with the area $4a'b$. A beam of rays that run towards each other does get thinner on its way. But these rays fill only a slanted part of such a rectangle.
+3. No. The beam fills a rectangle with the area $4a_0b_0$ in the plane of $q$ and $p$. A matrix with the determinant $1$ keeps this area, and it would have to fit into a rectangle with the area $4a_1b_0$. A beam of rays that run towards each other does get thinner on its way. But these rays fill only a slanted part of such a rectangle.
 
 *A telescope that makes angles larger has to accept a thinner beam.* This is why the light that leaves binoculars is thinner than the light that enters.
 :::

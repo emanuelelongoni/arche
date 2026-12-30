@@ -47,7 +47,7 @@ The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line meets th
 
 ## Two axes
 
-Write each point $(x,y,z)$ as the vector $(1,x,y,z)$ in $K^4$, or as a multiple of it. Then [a line in space becomes a plane](/read/dev.lin.wedge.sums.two-ropes), a subspace of dimension $2$. For example $L_1$, with the points $(x,0,1)$, becomes the span of $(1,0,0,1)$ and $(0,1,0,0)$. We use the same letter for the line and for the subspace. Two lines without a common point are two planes $L_1$ and $L_2$ with $L_1\cap L_2=0$. So
+Write each point $(x,y,z)$ as the vector $(1,x,y,z)$ in $K^4$, or as any multiple of it other than $0$. Then [a line in space becomes a plane](/read/dev.lin.wedge.sums.two-ropes), a subspace of dimension $2$. For example $L_1$, with the points $(x,0,1)$, becomes the span of $(1,0,0,1)$ and $(0,1,0,0)$. We use the same letter for the line and for the subspace. Two lines without a common point are two planes $L_1$ and $L_2$ with $L_1\cap L_2=0$. So
 $$K^4=L_1\oplus L_2 .$$
 *Two skew lines are a system of coordinates.* Each vector of $K^4$ is a pair $(x,y)$ with $x\in L_1$ and $y\in L_2$.
 
@@ -103,8 +103,9 @@ So there are $0$, $1$ or $2$ of them, or $M$ is a multiple of the identity, and 
 No. Take for $M$ [a quarter turn of the plane](/atom/lin.wedge.false-two). It has no real eigenvector.
 :::
 
-Now the diagonal of the cube. One can find $M$ from the coordinates. But the surface is quicker. A line of the family contains $(a,0,1)$ and $(0,1,\frac1{1-a})$. So its points are $x=(1-s)a$, $y=s$ and $z=1-s+\frac s{1-a}$. If one eliminates $s$ and $a$, one gets
+Now the diagonal of the cube. One can find $M$ from the coordinates. But the surface is quicker. For $a\ne1$ a line of the family contains $(a,0,1)$ and $(0,1,\frac1{1-a})$. So its points are $x=(1-s)a$, $y=s$ and $z=1-s+\frac s{1-a}$. If one eliminates $s$ and $a$, one gets
 $$xy+yz+zx-x-y-z+1=0 .$$
+The line for $a=1$, with $x=1$ and $y=0$, lies on this surface too.
 
 :::pause
 Check that the three edges lie on this surface. Then put in the points $(t,t,t)$ of the diagonal.
@@ -134,13 +135,13 @@ Let $L_1,\dots,L_4$ be four lines over the complex numbers such that their four 
 The four equations leave a subspace $U$ of dimension $6-4=2$ in $K^6$. Let $p,q$ be a basis of $U$. For $sp+tq$ the relation of degree two becomes $\alpha s^2+\beta st+\gamma t^2=0$. Over the complex numbers it has one or two solutions up to a common factor of $s$ and $t$, if $\alpha,\beta,\gamma$ are not all $0$. If they are all $0$, all elements of $U$ belong to lines, and there are infinitely many.
 :::
 
-One can say from the four lines what happens. Let $\ell_1,\dots,\ell_4\in\Lambda^2K^4$ be their products. For two products $p=a\wedge b$ and $q=c\wedge d$ let $\langle p,q\rangle$ be the determinant with the rows $a,b,c,d$. It is $0$ exactly if the two lines meet. Write the sixteen numbers $G_{ij}=\langle\ell_i,\ell_j\rangle$ into a symmetric matrix $G$.
+One can say from the four lines what happens. Let $\omega_1,\dots,\omega_4\in\Lambda^2K^4$ be their products. For two products $p=a\wedge b$ and $q=c\wedge d$ let $\langle p,q\rangle$ be the determinant with the rows $a,b,c,d$. It is $0$ exactly if the two lines meet. In coordinates it is linear in $p$ and in $q$, so it is defined for all elements of $\Lambda^2K^4$. Write the sixteen numbers $G_{ij}=\langle\omega_i,\omega_j\rangle$ into a symmetric matrix $G$.
 
 :::atom geo.classical-varieties.four-lines | Four general lines
 Let $K$ be the field of complex numbers. If $\det G\ne0$, then exactly two lines meet $L_1,\dots,L_4$. If $\det G=0$, then exactly one line or infinitely many lines meet them.
 :::
 
-The reason, in short: if $\det G\ne0$, the four products $\ell_i$ span a subspace on which $\langle\cdot,\cdot\rangle$ is nondegenerate. Then it is also nondegenerate on the space $U$ of everything perpendicular to them. So $\alpha s^2+\beta st+\gamma t^2$ has two different zeros. The link has the whole proof.
+The reason, in short: if $\det G\ne0$, the four products $\omega_i$ are independent, and $\langle\cdot,\cdot\rangle$ is nondegenerate on the subspace that they span. It is nondegenerate on all of $\Lambda^2K^4$ too. So it is also nondegenerate on the space $U$ of everything perpendicular to the $\omega_i$, which has the dimension $2$. So $\alpha s^2+\beta st+\gamma t^2$ has two different zeros. The link has the whole proof.
 
 :::pause
 Let the four lines be $(v,0)$, $(0,v)$, $(v,v)$ and $(v,Mv)$, with the obvious bases. Then $G_{12}=G_{13}=G_{23}=G_{24}=1$, $G_{14}=\det M$ and $G_{34}=\det(M-1)$. If one multiplies it out, the determinant of $G$ is $(a-b-c)^2-4bc$ with $a=G_{12}G_{34}$, $b=G_{13}G_{24}$, $c=G_{14}G_{23}$. What do you get?

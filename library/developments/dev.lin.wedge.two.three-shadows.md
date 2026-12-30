@@ -34,7 +34,7 @@ $p_{12}=2$, $p_{13}=3$ and $p_{23}=6$. These are our shadows.
 The area is $|v|\,|w|\sin\alpha$, and $|v||w|\cos\alpha=v\cdot w$. So its square is $|v|^2|w|^2-(v\cdot w)^2=5\cdot13-4^2=49$. The area is $7$. And $2^2+3^2+6^2=49$.
 :::
 
-So for this parallelogram the squares of the shadows add up to the square of the area, as in the theorem of Pythagoras for lengths. Is it always so? One has to compare
+So for this parallelogram, [as for every one in space](/read/dev.lin.det.clever.seventy-seven-years), the squares of the shadows add up to the square of the area, as in the theorem of Pythagoras for lengths. Is it always so? One has to compare
 $$\begin{aligned}&|v|^2|w|^2-(v\cdot w)^2\\&\text{with}\quad\sum_{i<j}(v_iw_j-v_jw_i)^2 .\end{aligned}$$
 
 :::write pythagoras proof | Pythagoras for areas
@@ -102,7 +102,7 @@ Let $V$ be a vector space of dimension $n$ and let $k\ge0$. There are a space $\
 If $e_1,\dots,e_n$ is a basis of $V$, then the products $e_{s_1}\wedge\dots\wedge e_{s_k}$ with $s_1<\dots<s_k$ form a basis of $\Lambda^kV$. So $\dim\Lambda^kV=\binom nk$.
 :::
 
-Most elements of $\Lambda^kV$ are *sums* of products. Whether such a sum is again one product is [a question of its own](/read/dev.lin.wedge.sums.two-ropes). For $k=0$ the space is $K$ itself, with the empty product $1$.
+For $k\ge1$ every element of $\Lambda^kV$ is a *sum* of products. Whether such a sum is again one product is [a question of its own](/read/dev.lin.wedge.sums.two-ropes). For $k=0$ the space is $K$ itself, with the empty product $1$.
 
 The coordinates of $v_1\wedge\dots\wedge v_k$ are the determinants that one gets if one writes the vectors as rows and chooses $k$ columns. This space is called the *$k$-th exterior power* of $V$.
 

@@ -139,3 +139,36 @@ with Fig("islands", 168) as f:
     for x, y, u, v, t in ((62, 54, 44, 30, "0"), (184, 46, 46, 28, "1"), (74, 126, 42, 26, "2"), (190, 122, 40, 30, "−1")):
         f.raw(f'<ellipse class="wash" cx="{x}" cy="{y}" rx="{u}" ry="{v}"/>')
         f.dot(x - 12, y); f.text(x + 8, y + 5, t)
+
+# ---------------------------------------------------------------- May one glue first and move afterwards?
+reading("dev.top.mapping.glue-and-move.one-nail")
+
+# Loops at one nail. In the coordinates (u across, v along) a loop is u = w sin 2a, v = l sin a, for 0 <= a <= pi.
+with Fig("nail", 196) as f:
+    cx, cy = 128, 40
+    for i, turn in enumerate((-64, -32, 0, 32, 64)):
+        a0 = math.radians(turn)
+        def at(a, w=17, l=128 - 6 * abs(i - 2)):
+            u, v = w * math.sin(2 * a), l * math.sin(a)
+            return cx + u * math.cos(a0) + v * math.sin(a0), cy - u * math.sin(a0) + v * math.cos(a0)
+        curve(f, [at(math.pi * k / 80) for k in range(81)], "h")
+        end = .34 - .05 * i
+        for lo, hi in ((0, end), (math.pi - end, math.pi)):
+            curve(f, [at(lo + (hi - lo) * k / 12) for k in range(13)])
+    f.dot(cx, cy); f.text(cx, 24, "_p_")
+
+# Places to the right, moments upwards.
+with Fig("sides", 200) as f:
+    X, Yt = lambda x: 40 + 96 * x, lambda t: 168 - 136 * t
+    f.box(X(0), Yt(1), 192, 136, "wash", 0)
+    for n in (0, 1, 2): f.line(X(n), Yt(0), X(n), Yt(1)); f.text(X(n), 188, str(n))
+    f.line(X(0), Yt(.6), X(2), Yt(.6), "h"); f.line(X(.4), Yt(0), X(.4), Yt(1), "h")
+    f.text(X(.4), 188, "_x_"); f.text(24, Yt(.6) + 5, "_t_"); f.dot(X(.4), Yt(.6), "a")
+
+with Fig("spokes", 200) as f:
+    cx, cy = 128, 100
+    for k in range(1, 40):
+        a = math.pi / 2 - 2 * math.pi * (1 - 1 / k) 
+        f.line(cx, cy, cx + 88 * math.cos(a), cy - 88 * math.sin(a), "l" if k < 9 else "h")
+        if k < 9: f.dot(cx + 88 * math.cos(a), cy - 88 * math.sin(a), "a", 3)
+    f.dot(cx, cy)

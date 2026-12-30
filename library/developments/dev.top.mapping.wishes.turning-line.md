@@ -146,7 +146,7 @@ For the turning line and $K = [-r, r]$ the greatest difference between $tx$ and 
 
 Move the graph of a function $f$ on the line to the left by $s$. The result is the function $x \mapsto f(x + s)$. Does it depend continuously on $f$ and $s$ together? One could now choose compact sets and errors. *But one need not look inside the topology at all.* As the parameter take the pair $(f, s)$. The value at the place $x$ is $f(x + s)$. This is the evaluation of $f$ at $x + s$, and it is continuous in $x$, $f$ and $s$ together, since the evaluation is continuous on a locally compact space. So we have a film, and the right topology lets each film pass. This is the proof.
 
-*A map into a space of maps is continuous if it is the family of a film.* This is what a right topology is good for. The correspondence between films on $X \times Z$ and continuous maps from $Z$ to $C(X, Y)$ is called the *exponential law*, because of $y^{xz} = (y^x)^z$.
+*A map into a space of maps is continuous if it is the family of a film.* This is what a right topology is good for. The correspondence between films on $X \times Z$ and continuous maps from $Z$ to $C(X, Y)$ is called the *exponential law*, because of $y^{xz} = (y^x)^z$. With it one can [pass a film to a glued space](/read/dev.top.mapping.glue-and-move.one-nail).
 
 ## What to take with you
 

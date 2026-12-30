@@ -197,7 +197,7 @@ What has this to do with pressing numbers? Take a row of two numbers $x, y$. We 
 
 For $-1, -1$ the heights are $0, -1, -2$. All three pairs are wrong, and the point lies in the room opposite home, with all three walls in between.
 
-But one thing is different. In the park you walk through a door into the next room. In the game a press *exchanges* two heights. The point jumps, and it lands at its mirror image behind the wall $x = 0$ or $y = 0$. For this we have drawn the walls of home at an angle of $60^\circ$. If they stood at a right angle, a reflection in one wall would leave the distance from the other one as it is. At $60^\circ$ it changes by just as much as the rule wants, and we shall prove this for a triangle, where each two walls of home meet at this angle. So you do not walk through the wall. You are reflected in it.
+But one thing is different. In the park you walk through a door into the next room. In the game a press *exchanges* two heights. The point jumps, and it lands at its mirror image behind the wall $x = 0$ or $y = 0$. For this we have drawn the walls of home at an angle of $60^\circ$. If they stood at a right angle, a reflection in one wall would leave the distance from the other one as it is. At $60^\circ$ it changes by just as much as the rule wants. For a triangle with equal sides, where any two walls of home meet at this angle, the task on the three distances shows why. So you do not walk through the wall. You are reflected in it.
 
 :::piece fold
 :::

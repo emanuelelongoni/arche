@@ -63,3 +63,31 @@ if reading("dev.grp.free.hopfian.no-pair-lost"):
             f.text((x[i] + x[i + 1]) / 2, 40, f"_{letter}_")
         for i in range(5):
             f.dot(x[i], 52, "a" if i in (0, 4) else "b"); f.text(x[i], 78, str(i), size=13)
+
+if reading("dev.grp.free.schreier-index-formula.ten-by-ten"):
+    with Fig("comb", 212) as f:
+        s, X, Y = 38, 128, 106
+        for i in range(-2, 3):
+            f.path(f"M{X + i * s} {Y - 2.5 * s}L{X + i * s} {Y + 2.5 * s}", "x")
+            f.path(f"M{X - 2.5 * s} {Y + i * s}L{X + 2.5 * s} {Y + i * s}", "x" if i == 0 else "l")
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                f.dot(X + i * s, Y + j * s, "a" if i == j == 0 else "b")
+
+if reading("dev.grp.letters.one-relation.same-twelve"):
+    with Fig("bunch", 190) as f:
+        X, Y = 128, 95
+        for t, name in ((8, "a"), (52, "ab"), (94, "b"), (138, "ba^2b^{-1}")):
+            c, d = math.cos(math.radians(t)), math.sin(math.radians(t))
+            f.path(f"M{X - 84 * c:.1f} {Y + 84 * d:.1f}L{X + 84 * c:.1f} {Y - 84 * d:.1f}")
+            for k in (-3, -2, -1, 1, 2, 3):
+                f.dot(X + 24 * k * c, Y - 24 * k * d, "b")
+        f.dot(X, Y)
+        f.text(X + 100, Y - 10, "_a_"); f.text(X + 66, Y - 68, "_ab_"); f.text(X + 14, Y - 80, "_b_"); f.text(X - 78, Y - 58, "_bab_⁻¹"); f.text(X + 18, Y + 46, "_e_")
+    with Fig("feet", 128) as f:
+        for y, k, n in ((40, "x", "u"), (88, "l", "v")):
+            f.path(f"M14 {y}L242 {y}", "l")
+            for i in range(5):
+                side = -1 if i % 2 else 1
+                f.raw(f'<ellipse class="{"a" if k == "x" else "b"}" cx="{34 + 44 * i}" cy="{y + side * 11}" rx="11" ry="4.6"/>')
+            f.text(248, y + 5, f"_{n}_")

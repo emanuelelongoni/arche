@@ -31,14 +31,14 @@ Is there an irreducible polynomial of degree $6$, over any field, with exactly *
 
 ## What the derivative says, and what it does not
 
-A root $a$ of $f$ is repeated exactly if it is also a root of the derivative $f'$. If $f$ is irreducible, there is only one way for this to happen: [the derivative is $0$ as a polynomial][^derivative]. In characteristic $0$ this is impossible. In characteristic $p$ it says that every exponent in $f$ is a multiple of $p$. So $f(X)=g(X^p)$ with a smaller polynomial $g$.
+A root $a$ of $f$ is repeated exactly if it is also a root of the derivative $f'$. If $f$ is irreducible, there is only one way for this to happen: [the derivative is $0$ as a polynomial][^derivative]. In a field that contains the rational numbers (one says: of *characteristic $0$*) this is impossible. In a field in which $p$ ones add up to $0$, for a prime $p$ (of *characteristic $p$*), it says that every exponent in $f$ is a multiple of $p$. So $f(X)=g(X^p)$ with a smaller polynomial $g$.
 
 [^derivative]: $f'$ has a smaller degree than $f$. If it is not $0$, the irreducible $f$ does not divide it, and the two have no common root. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
-A polynomial all of whose roots are simple, in every larger field, is called *separable*.
+A polynomial all of whose roots are simple, in every larger field, is called *separable*. An irreducible polynomial with repeated roots is called *inseparable*.
 
 :::pause no
-"So if $f'=0$, each root of $f$ is repeated exactly $p$ times." Test this with $X^9-t$ modulo $3$.
+"So if $f'=0$, each root of $f$ is repeated exactly $p$ times." Test this with $X^9-t$ modulo $3$. Is it right?
 +++
 It is wrong. With $c^9=t$ we have $X^9-t=(X-c)^9$. So there is one root, and it is repeated *nine* times. The derivative only says *that* a root is repeated. After one has written $f(X)=g(X^3)$ with $g=Y^3-t$, one has to ask the same question about $g$ again.
 :::

@@ -28,7 +28,7 @@ What could a cubic know about four roots, and what could it *not* know? Is there
 
 Four roots can be divided into two pairs in three ways. For each way we multiply in the pairs and add:
 
-$$\beta_1=\alpha_1\alpha_2+\alpha_3\alpha_4,\qquad\beta_2=\alpha_1\alpha_3+\alpha_2\alpha_4,\qquad\beta_3=\alpha_1\alpha_4+\alpha_2\alpha_3 .$$
+$$\begin{aligned}\beta_1&=\alpha_1\alpha_2+\alpha_3\alpha_4,\\\beta_2&=\alpha_1\alpha_3+\alpha_2\alpha_4,\\\beta_3&=\alpha_1\alpha_4+\alpha_2\alpha_3 .\end{aligned}$$
 
 These three numbers are [the roots of a cubic][^before] whose coefficients one finds from the quartic. It is called the *cubic resolvent*. For $f=x^4+ax^3+bx^2+cx+d$ it is
 
@@ -104,7 +104,7 @@ No. With four elements and four images of a corner, only the identity fixes a co
 Eight or four? This the cubic does not say.
 
 :::pause no
-"The cubic of a quartic tells its group." Compare $x^4-2$ and $x^4-5x^2+5$. Their cubics are $y(y^2+8)$ and $(y+5)(y^2-20)$.
+"The cubic of a quartic tells its group." Compare $x^4-2$ and $x^4-5x^2+5$. Their cubics are $y(y^2+8)$ and $(y+5)(y^2-20)$. Is the sentence right?
 +++
 Both cubics have exactly one rational root, so $m=2$ in both cases. For $x^4-2$ the group has $8$ elements: the field contains the real number $\sqrt[4]2$ of degree $4$ and also $i$. For $x^4-5x^2+5$ it has $4$. The roots satisfy $x^2=\frac{5\pm\sqrt5}2$, so with $u=\sqrt{\frac{5+\sqrt5}2}$ and $v=\sqrt{\frac{5-\sqrt5}2}$ one has $uv=\sqrt{\frac{25-5}4}=\sqrt5=2u^2-5$. So $v=\frac{2u^2-5}u$, and one root generates all.
 :::

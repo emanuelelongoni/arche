@@ -31,7 +31,7 @@ For a finite Galois extension [every subgroup][^galois] belongs to a field in be
 [^galois]: [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields)
 
 :::pause no
-"So the subspaces over $L$ correspond to the fields in between." Look at the line $LD$ from the opening, with $D=\partial_x+x\,\partial_y$. Calculate $D(D(x))$ and $D(D(y))$. Which derivation is $D^2$?
+"So the subspaces over $L$ correspond to the fields in between." Look at the line $LD$ from the opening, with $D=\partial_x+x\,\partial_y$. Calculate $D(D(x))$ and $D(D(y))$. Which derivation is $D^2$? Is the sentence right?
 +++
 $D^2(x)=D(1)=0$ and $D^2(y)=D(x)=1$. And $D^2$ is a derivation again: $D^2(ab)=D^2(a)b+2D(a)D(b)+aD^2(b)$, and $2=0$. So $D^2=\partial_y$. What $D$ sends to $0$, also $D^2$ sends to $0$. So $\partial_y$ does, and then also $\partial_x=D-x\,\partial_y$. So $D$ alone has as few elements as *all* derivations together. The line $LD$ and the whole plane have the same field $K$.
 :::

@@ -83,7 +83,7 @@ There is an embedding of $\mathbb{Q}(a)$ into $\mathbb{C}$ with $a\mapsto a'$. I
 Let $b$ be a root of $g_i$ and $b'$ one of $g_i'$. Then the embedding extends to $\mathbb{Q}(a,b)$ with $b\mapsto b'$, [because $b'$ is a root of the carried minimal polynomial](/read/dev.fld.embeddings.splitting-unique.no-preferred-root). It keeps rational equations, and so does its inverse on the image. So $(a',b')$ has the colour of $(a,b)$. The colour of $g_i$ stands in the new row $\deg g_i'=\deg g_i$ times.
 :::
 
-Down a column everything is the same, with the roles exchanged. The colours in the column of $b$ are the factors of $f$ over $\mathbb{Q}(b)$. Now count the cells of one colour in the whole table, once by rows and once by columns.
+So each row contains every colour, and as often as every other row does. Down a column everything is the same, with the roles exchanged. The colours in the column of $b$ are the factors of $f$ over $\mathbb{Q}(b)$. Now count the cells of one colour in the whole table, once by rows and once by columns.
 
 :::atom fld.adjoin.reciprocity | Help is mutual
 Let $f$ and $g$ be monic irreducible polynomials over $\mathbb{Q}$, of degrees $m$ and $n$. Let $a$ be a root of $f$ and $b$ a root of $g$.
@@ -93,7 +93,7 @@ Then $g$ has as many irreducible factors over $\mathbb{Q}(a)$ as $f$ has over $\
 $$m\cdot\deg g_i=n\cdot\deg f_i .$$
 :::
 
-Both sides of the equation are the number of cells with the colour $i$. For $X^6+108$ and $X^3-2$ it says $6\cdot1=3\cdot2$, three times.
+This is known as Dedekind's reciprocity theorem. Both sides of the equation are the number of cells with the colour $i$. For $X^6+108$ and $X^3-2$ it says $6\cdot1=3\cdot2$, three times.
 
 ::live fld-adjoin/pairs
 

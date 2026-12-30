@@ -112,9 +112,9 @@ What is the stronger property good for? There is an old trouble with normal subg
 Look at what happens here. Conjugation by $(1\,2\,3)$ carries $V$ to itself. So *seen from $V$* it is a symmetry of $V$. But it is not a conjugation by an element of $V$. It comes from outside. That $H$ is normal in $V$ protects it only against conjugations from inside.
 
 :::pause
-What can one ask of $H$ in $V$, so that it is protected whatever group lies around $V$?
+What can one ask of $H$ in $V$, so that $H$ is normal in every group in which $V$ is normal?
 +++
-That *every* symmetry of $V$ keeps it, that is, that $H$ is characteristic in $V$. For every conjugation from outside gives a symmetry of $V$. For one particular group around $V$ less can be enough. In $V \times C_3$ every subgroup of $V$ is normal, although none with two elements is characteristic in $V$.
+That *every* symmetry of $V$ keeps it, that is, that $H$ is characteristic in $V$. For if $V$ is normal in a group, each conjugation by an element of that group carries $V$ to itself and gives a symmetry of $V$. For one particular group less can be enough. In $V \times C_3$ every subgroup of $V$ is normal, although none with two elements is characteristic in $V$.
 :::
 
 :::atom grp.homs.characteristic-in-normal | Characteristic in normal is normal
@@ -150,7 +150,7 @@ The theorem has two assumptions and one conclusion. One can shift each of them a
 :::atom grp.homs.false-normal-in-characteristic | The other way round?
 "If $H$ is normal in $K$ and $K$ is characteristic in $G$, then $H$ is normal in $G$."
 
-No. The example with $V$ in $A_4$ shows this, too, because $V$ is characteristic in $A_4$. A strong *inner* step guarantees that $H$ is normal in $G$. A strong outer step does not.
+No. The example with $V$ in $A_4$ shows this, too, because $V$ is characteristic in $A_4$. In a chain of two normal steps it is enough to make the *inner* one characteristic, and $H$ is normal in $G$. To make only the outer one characteristic is not enough.
 :::
 
 :::atom grp.homs.false-characteristic-through-normal | More for the same price?

@@ -16,7 +16,8 @@ Seen on 29 December 2026 in search results or abstracts, unless something else i
 |---|---|
 | Gordan's words, first reported 25 years later, after his death | [Paul Gordan](https://en.wikipedia.org/wiki/Paul_Gordan), which follows Colin McLarty and names Max Noether's obituary, Mathematische Annalen 75 (1914) |
 | Growth of the longest games, as fast as Ackermann's function | Figueira, Figueira, Schmitz, Schnoebelen, [Ackermannian and primitive-recursive bounds with Dickson's lemma](https://arxiv.org/abs/1007.2989) |
-| The rational quartic is cut out by two surfaces in characteristic $p$; open in characteristic $0$ | [Quasi-cyclic modules and coregular sequences](https://arxiv.org/pdf/1907.05472); that the proof is Hartshorne's, of 1979, is from memory |
+| The rational quartic is cut out by two surfaces in characteristic $p$; open in characteristic $0$ | [Quasi-cyclic modules and coregular sequences](https://arxiv.org/pdf/1907.05472); that the proof is Hartshorne's, of 1979: [Mathematica Slovaca 37 (1987)](https://dml.cz/bitstream/handle/10338.dmlcz/129469/MathSlov_37-1987-3_9.pdf). His own paper was not seen |
+| Gordan for two unknowns, Hilbert for any number | [Gordan](https://mathshistory.st-andrews.ac.uk/DSB/Gordan.pdf), Dictionary of Scientific Biography |
 | Reaching a mixture exactly: Mayr 1981; growth like Ackermann's function, 2021 | [arXiv 2105.08551](https://arxiv.org/abs/2105.08551), [arXiv 2104.12695](https://arxiv.org/pdf/2104.12695) |
 | Skolem's problem: four coordinates | [Completing the picture for the Skolem problem on order-4 sequences](https://arxiv.org/html/2409.01221) |
 | Skolem's problem: announcements of December 2026 | [MathWorld](https://mathworld.wolfram.com/SkolemProblem.html), opened: several claims, one of them with a check of its formal proof by a second person, others conditional or not checked |

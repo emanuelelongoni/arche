@@ -51,8 +51,8 @@ export default function Numerators() {
         <p>
           {k % 2 === 0
             ? count
-              ? "For an even exponent the pairs do not cancel. The theorem does not speak of it."
-              : `For an even exponent nothing cancels, and here all terms are 1 modulo ${p}.`
+              ? "For an even exponent the terms of j and p − j do not cancel. The theorem speaks only of odd exponents."
+              : `Here ${p - 1} divides ${k}, so every term is 1 modulo ${p}, and the sum is −1 modulo ${p}.`
             : exponent && sum
               ? `The second factor could come from either side: ${p} divides ${k}, and ${p - 1} does not divide ${k + 1}.`
               : exponent

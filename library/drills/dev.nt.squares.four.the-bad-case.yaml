@@ -1,0 +1,142 @@
+owner: dev.nt.squares.four.the-bad-case
+piles:
+- name: start
+  title: A beginning
+  show: 2
+  place: before "A rule for four"
+  note: '*Two lists that are too long* must have something in common.'
+  items:
+  - id: dev.nt.squares.four.the-bad-case/begin-19
+    marks:
+      purpose: find-a-multiple
+      capability: apply
+      about:
+      - nt.counting-squares.minus-one
+      needs: []
+      world: the prime 19
+      load: 2
+      belief: If -1 is not a square, there is no beginning.
+    form: numbers
+    question: Find $a, b$ between $0$ and $9$ such that $a^2 + b^2 + 1$ is a multiple of $19$. Let $a$ be as small as possible, and $b$ the smallest one
+      that fits to it.
+    rows:
+    - $a$
+    - $b$
+    - the multiple $m$ with $a^2 + b^2 + 1 = 19m$
+    answer:
+    - 1
+    - 6
+    - 2
+    explanation: With $a = 0$ one would need $b^2 \equiv -1$, and there is no such $b$, since $19 \equiv 3$ modulo $4$. With $a = 1$ one needs $b^2 \equiv
+      -2 \equiv 17$, and $36 \equiv 17$. So $1 + 36 + 1 = 38 = 2 \cdot 19$.
+    lean:
+      status: open
+  - id: dev.nt.squares.four.the-bad-case/pigeonholes
+    marks:
+      purpose: count-remainders
+      capability: explain
+      about:
+      - nt.counting-squares.minus-one
+      needs: []
+      world: any odd prime
+      load: 2
+      belief: Half of the remainders are squares, so two lists just fit.
+    form: choice
+    question: Modulo an odd prime $p$ there are $\frac{p+1}2$ squares, if one counts $0$. What does this say about sums $a^2 + b^2$?
+    options:
+    - Every remainder is a sum of two squares.
+    - Exactly half of the remainders are sums of two squares.
+    - Every remainder except $-1$ is a sum of two squares.
+    - Nothing, since two lists of this length could avoid each other.
+    notes:
+    - ''
+    - Then the lists $a^2$ and $c - b^2$ would have to avoid each other for some $c$.
+    - For $-1$ it was just shown.
+    - Together they would need $p + 1$ remainders.
+    answer: 0
+    explanation: The argument did not use anything special about $-1$. For each $c$ the lists of the $a^2$ and of the $c - b^2$ have $\frac{p+1}2$ remainders
+      each. So they have one in common, and $c \equiv a^2 + b^2$.
+    lean:
+      status: open
+- name: bad
+  title: The bad case
+  show: 2
+  place: before "Can one do with less?"
+  note: '*Do not turn away from the bad case.* Ask what it looks like.'
+  items:
+  - id: dev.nt.squares.four.the-bad-case/step-23
+    marks:
+      purpose: do-one-step-with-four
+      capability: apply
+      about:
+      - nt.squares.four-squares
+      needs: []
+      world: the prime 23
+      load: 3
+      belief: The remainders are the four numbers.
+    form: numbers
+    question: $5^2 + 4^2 + 2^2 + 1^2 = 46 = 2 \cdot 23$. Do the step with the remainders $1, 0, 0, 1$ modulo $2$, that is, $(b_1, b_2, b_3, b_4) = (1, 0,
+      0, -1)$. Give the sizes of the four numbers after dividing by $2$.
+    rows:
+    - of $z_1 = a_1b_1 - a_4b_4$
+    - of $z_2 = a_2b_1 + a_3b_4$
+    - of $z_3 = a_3b_1 - a_2b_4$
+    - of $z_4 = a_1b_4 + a_4b_1$
+    answer:
+    - 3
+    - 1
+    - 3
+    - 2
+    explanation: $z_1 = 5 + 1 = 6$, $z_2 = 4 - 2 = 2$, $z_3 = 2 + 4 = 6$ and $z_4 = -5 + 1 = -4$. Divided by $2$ they are $3, 1, 3, -2$, and $9 + 1 + 9
+      + 4 = 23$.
+    lean:
+      status: open
+  - id: dev.nt.squares.four.the-bad-case/what-bad-means
+    marks:
+      purpose: describe-the-bad-case
+      capability: explain
+      about:
+      - nt.squares.four-squares
+      needs: []
+      world: even multiples
+      load: 3
+      belief: The bad case happens for every even m.
+    form: choice
+    question: When could the new multiple $m'$ be equal to $m$?
+    options:
+    - Only if all four remainders are $\pm\frac m2$.
+    - For every even $m$.
+    - If one of the four numbers is divisible by $m$.
+    - If the four numbers are equal.
+    notes:
+    - ''
+    - For $m = 2$ and $5, 4, 2, 1$ the remainders are $1, 0, 0, 1$, and the new multiple is $1$.
+    - Then one remainder is $0$, and the sum is at most $\frac34m^2$.
+    - Then the remainders are equal, but they may be small.
+    answer: 0
+    explanation: Each square is at most $\frac{m^2}4$. The sum is $m^2$ only if all four are as large as possible. So the four numbers are odd multiples
+      of $\frac m2$, and then $m$ would divide $p$.
+    lean:
+      status: open
+  - id: dev.nt.squares.four.the-bad-case/odd-m-fault
+    marks:
+      purpose: use-that-p-is-prime
+      capability: explain
+      about:
+      - nt.squares.four-squares
+      needs: []
+      world: the number 4
+      load: 3
+      belief: The argument works without primes.
+    form: fault
+    question: Somebody transfers the argument to $p = 4$ and $m = 2$. Which is the first line that is false?
+    lines:
+    - $8 = 2 \cdot 4 = 2^2 + 2^2 + 0^2 + 0^2$, with $m = 2 < 4$.
+    - The remainders modulo $2$ are $0, 0, 0, 0$.
+    - So $2$ divides all four numbers, and $4$ divides $2p$.
+    - So $2$ divides $p$, and this is impossible for $1 < 2 < p$.
+    answer: 3
+    explanation: For $p = 4$ it is not impossible that $2$ divides $p$. It is impossible for a *prime*. Without a prime the descent can stop, and this is
+      why one does it for primes and takes care of products by the rule.
+    lean:
+      status: open

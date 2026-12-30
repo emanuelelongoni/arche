@@ -1,4 +1,4 @@
-title: Taking turns
+title: Fair turns
 question: How much does the order matter?
 design: nilpotent
 needs: groups, orders of elements, normal subgroups and quotients; polynomials; proofs by induction

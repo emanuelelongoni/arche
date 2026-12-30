@@ -51,7 +51,7 @@ export const pieces = {
         }
         says(words, held === null ? X.heapWords(way) : "Where should this card go? Press a heap, or the empty place.");
         const from = Math.max(0, way.length - 7);
-        trail.textContent = `${from ? "… → " : ""}${way.slice(from).map((p) => p.join(" ")).join(" → ")}`;
+        trail.textContent = `So far: ${from ? "… → " : ""}${way.slice(from).map((p) => p.join(" ")).join(" → ")}`;
       });
     box.append(words, buttons([["Take one card from every heap", () => ((held = null), way.push(X.move(way.at(-1))), draw())], ["Back to the beginning", () => start(way[0])], ["Another beginning", () => start(any(X.partitions(n)))]]), trail, el('<p class="quiet">How many cards?</p>'), choice([7, 8, 9, 10, 11, 12, 15].map((k) => [k, `$${k}$`]), n, (k) => ((n = k), start([k]))));
     draw();
@@ -126,39 +126,40 @@ export const pieces = {
       place();
     };
     const wheels = () => {
-      if (turned && X.levels(X.fall(now)) < X.levels(now)) return says(words, "There are holes. Let the boxes fall first.");
+      if (turned && X.levels(X.fall(now)) < X.levels(now)) return says(words, "Put the heaps in order first.");
       (now = X.turn(now)), (turned = true), (before = 0), place();
     };
     const drop = () => {
-      if (!turned) return says(words, "Turn the wheels first.");
+      if (!turned) return says(words, "Make the move first.");
       before = X.levels(now);
-      if (X.levels(X.fall(now)) === before) return says(words, "Nothing falls. You can turn the wheels again.");
+      if (X.levels(X.fall(now)) === before) return says(words, "The heaps are in order already, and nothing falls. Make the next move.");
       (now = X.fall(now)), (turned = false), place();
     };
-    box.append(words, buttons([["Turn the wheels", wheels], ["Let the boxes fall", drop], ["Another beginning", () => start(any(X.partitions(n)))]]), el('<p class="quiet">Press a box to follow it. How many cards?</p>'), choice([6, 7, 8, 9, 10].map((k) => [k, `$${k}$`]), n, (k) => ((n = k), start(any(X.partitions(k))))));
+    box.append(words, buttons([["Make the move", wheels], ["Put the heaps in order", drop], ["Another beginning", () => start(any(X.partitions(n)))]]), el('<p class="quiet">How many cards?</p>'), choice([6, 7, 8, 9, 10].map((k) => [k, `$${k}$`]), n, (k) => ((n = k), start(any(X.partitions(k))))));
     start([5, 5]);
   },
 
   dough(box) {
-    const ROWS = 11, svg = picture(box, `0 0 760 ${ROWS * 34 + 14}`, "The strip of dough, one row for each fold"), words = line(), diary = el('<p class="diary"></p>');
+    const ROWS = 11, svg = picture(box, `0 0 760 ${ROWS * 34 + 44}`, "The strip of dough, one row for each fold"), words = line(), diary = el('<p class="diary"></p>');
     let q = 9, p = 1, way;
     const start = () => ((way = [[p, q]]), draw());
     const draw = () => {
       svg.replaceChildren();
       const from = Math.max(0, way.length - ROWS);
+      for (const [x, t] of [[26, "fold"], [66, "0"], [370, "½"], [678, "1"], [722, "diary"]]) text(svg, [x, 26], "dough__num dough__num--head", t);
       way.slice(from).forEach(([a, b], k) => {
-        const y = 10 + k * 34, last = from + k === way.length - 1;
-        S("rect", { x: 50, y, width: 660, height: 24, rx: 5, class: `dough${last ? " dough--now" : ""}` }, svg);
-        S("path", { d: `M380 ${y}V${y + 24}`, class: "dough__middle" }, svg);
-        S("circle", { cx: 50 + (660 * a) / b, cy: y + 12, r: last ? 10 : 7, class: last ? "raisin raisin--now" : "raisin" }, svg);
-        text(svg, [24, y + 19], "dough__num", from + k);
-        text(svg, [738, y + 19], "dough__num", X.letter([a, b]));
+        const y = 40 + k * 34, last = from + k === way.length - 1;
+        S("rect", { x: 60, y, width: 620, height: 24, rx: 5, class: `dough${last ? " dough--now" : ""}` }, svg);
+        S("path", { d: `M370 ${y}V${y + 24}`, class: "dough__middle" }, svg);
+        S("circle", { cx: 60 + (620 * a) / b, cy: y + 12, r: last ? 10 : 7, class: last ? "raisin raisin--now" : "raisin" }, svg);
+        text(svg, [26, y + 19], "dough__num", from + k);
+        text(svg, [722, y + 19], "dough__num", X.letter([a, b]));
       });
       says(words, X.doughWords(way));
       diary.textContent = `Diary: ${way.length > 40 ? "… " : ""}${way.slice(-40).map(X.letter).join("")}`;
     };
     const slide = el("<div></div>"), again = () => slide.replaceChildren(slider(`The raisin begins at a multiple of $\\frac1{${q}}$:`, 0, q, 1, p, (v) => ((p = v), start())));
-    box.append(words, diary, buttons([["Fold", () => (way.push(X.fold(way.at(-1))), draw())], ["Begin again", start]]), slide, choice([5, 7, 8, 9, 11, 31, 100].map((k) => [k, `1/${k}`]), q, (k) => ((p = Math.round((p / q) * k)), (q = k), again(), start())));
+    box.append(words, diary, buttons([["Fold", () => (way.push(X.fold(way.at(-1))), draw())], ["Begin again", start]]), slide, choice([3, 5, 7, 8, 9, 31, 100].map((k) => [k, `1/${k}`]), q, (k) => ((p = Math.round((p / q) * k)), (q = k), again(), start())));
     again(), start();
   },
 
@@ -183,7 +184,7 @@ export const pieces = {
       says(words, X.diaryWords(word));
     };
     const add = (c) => (word.length < 12 ? ((word += c), draw()) : says(words, `Twelve letters, and the piece has the length $\\frac1{4096}$. That is enough for this picture.`));
-    box.append(row, words, buttons([["$L$", () => add("L")], ["$R$", () => add("R")], ["Take the last letter back", () => ((word = word.slice(0, -1)), draw())], ["Begin again", () => ((word = ""), draw())]]), el('<p class="quiet">Above the whole strip, below the piece that remains, enlarged. The raisin is the one that repeats the letters for ever.</p>'));
+    box.append(row, words, buttons([["$L$", () => add("L")], ["$R$", () => add("R")], ["Take the last letter back", () => ((word = word.slice(0, -1)), draw())], ["Begin again", () => ((word = ""), draw())]]), el('<p class="quiet">Above is the whole strip. Below is the piece in which the raisin can have begun, enlarged.</p>'));
     draw();
   },
 

@@ -72,9 +72,9 @@ export const heapsOf = (cards) => {
 };
 export const boardWords = (cards, turned, before) => {
   const s = levels(cards), h = heapsOf(cards);
-  if (turned && levels(fall(cards)) < s) return `The wheels have turned. The heaps are ${list(h)} now, and there are holes. The sum of the levels is still $${s}$.`;
-  if (turned) return `The wheels have turned: ${list(h)}. There is no hole, and nothing falls. The sum of the levels stays $${s}$.`;
-  if (before > s) return `Boxes have fallen: ${list(h)}. The sum of the levels was $${before}$ and is $${s}$ now.`;
+  if (turned && levels(fall(cards)) < s) return `The move is made. The heaps are ${list(h)} now, and they are not in order. The sum of the levels is still $${s}$.`;
+  if (turned) return `The move is made: ${list(h)}. The heaps are in order, and nothing falls. The sum of the levels stays $${s}$.`;
+  if (before > s) return `The heaps are in order: ${list(h)}, and boxes have fallen. The sum of the levels was $${before}$ and is $${s}$ now.`;
   return `The heaps are ${list(h)}. The sum of the levels is $${s}$.`;
 };
 

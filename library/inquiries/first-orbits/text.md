@@ -8,14 +8,14 @@ form: chapters
 # Heaps of cards
 @ Why does it always end in the same way?
 
-Take ten cards and make some heaps of them, as you like: one heap, or ten, or anything between. The order of the heaps does not matter, only how many cards are in each.
+Take ten cards and make some heaps of them, as you like: one heap, or ten, or anything between. The order of the heaps does not matter, only how many cards are in each. Let us call this list of numbers, for instance $7, 3$, a *position*.
 
 Now do this: *take one card from every heap, and make a new heap of the cards that you took.* A heap of one card disappears in this way. Then do the same again, and again.
 
 :::piece heaps
 :::
 
-*Press a heap and then another one to move a card, until you like the beginning. Then play.*
+*Press a heap and then another one, or the empty place, to move a card, until you like the beginning. Then play.*
 
 :::try observe
 Begin with ten cards in several ways. How does it end? Then take eight cards. What is different?
@@ -25,10 +25,10 @@ With ten cards one always arrives at heaps of $4$, $3$, $2$ and $1$, sometimes o
 With eight cards nothing ever comes to rest. After a few moves one goes round. Most beginnings lead into a ring of four positions, $4,3,1$ and $3,3,2$ and $3,2,2,1$ and $4,2,1,1$. From $4,2,2$ one gets to $3,3,1,1$ and back again, a ring of two.
 :::
 
-That is odd. Nobody has told the cards where to go. The rule says only what happens next, and yet all beginnings with ten cards agree about the end.
+That is odd. Nobody has told the cards where to go. The rule says only what happens next, and yet all beginnings with ten cards that one tries agree about the end.
 
 :::try rest
-Which heaps stay as they are under this move? Find all of them, for every number of cards.
+Which positions stay as they are under this move? Find all of them, for every number of cards.
 +++ A hint
 Suppose that there are $k$ heaps. Which heap is there after the move for certain? How many heaps of one card can there be?
 +++ Another hint
@@ -41,22 +41,24 @@ Let $j$ be smaller than $m$. The heaps of $j$ cards after the move are the ones 
 These heaps do stay. So the number of cards must be $1 + 2 + \dots + m$, that is $1, 3, 6, 10, 15, \dots$ With eight cards there is no rest at all.
 :::
 
+So the only position with ten cards that stays is $4, 3, 2, 1$. Such a position is called a *fixed point* of the move, and the numbers $1, 3, 6, 10, 15, \dots$ are the *triangular numbers*.
+
 The move never looks back. What comes next depends only on the heaps that lie on the table now. This has a consequence for every number of cards.
 
 :::try ring
-There are $42$ ways to divide ten cards into heaps, and $22$ ways for eight. Show that for any number of cards the heaps go round in a ring from some move on. (A ring may consist of one position, as with $4, 3, 2, 1$.)
+There are $42$ positions with ten cards, and $22$ with eight. Show that for any number of cards one goes round in a ring of positions from some move on. (A ring may consist of one position, as with $4, 3, 2, 1$.)
 +++ Ours
 The number of positions is finite. So if one goes on for ever, some position comes a second time. What follows it the second time is what followed it the first time, because the rule looks only at the position. So everything from the first time to the second is repeated for ever.
 :::
 
-This argument knows nothing about cards. *Wherever there are only finitely many situations, and each one determines the next, one walks for a while and then goes round for ever.* The way to the ring is called the *tail*. Together, tail and ring are at most as long as the number of situations.
+This argument knows nothing about cards. *Wherever there are only finitely many situations, and each one determines the next, one walks for a while and then goes round for ever.* The way to the ring is called the *tail*, and the ring is also called a *cycle*. Together, tail and ring are at most as long as the number of situations.
 
-Here are all positions at once. Each dot is a position, and the line that leaves it downwards leads to the next one.
+Here are all positions with eight cards at once. Each dot is a position, and the line that leaves it downwards leads to the next one.
 
 :::piece map
 :::
 
-*Press a dot to see its heaps and its way.*
+*Press a dot to see its heaps and its way. In a ring the way goes to the right, and from the last dot back to the first.*
 
 :::try before
 Some dots at the tips have no line that arrives. Nobody can get there by a move. How can one see from the heaps alone that they are of this kind?
@@ -74,19 +76,19 @@ If heaps of several sizes are large enough, there are several positions before. 
 A first answer, however rough. **You do the same thing again and again. How does it end?**
 :::
 
-So we know that ten cards end in a ring, and that there is a position which stays. But we do not know that *all* beginnings lead to it. In the picture one can see it, for $42$ dots. For $55$ cards there are more than four hundred thousand positions. One would like to know a reason.
+So we know that every game ends in a ring, and that $4, 3, 2, 1$ is a ring of one. That *all* beginnings with ten cards lead to it can be seen in the picture, if one chooses ten: there are $42$ dots, and one can go through them. But this is no reason. And for $55$ cards there would be more than four hundred thousand dots.
 
 # The slanted board
 @ Is there something that can only become less?
 
 Draw each card as a square box. A heap is a column of boxes, and the columns stand side by side, the largest first. Then turn the paper by an eighth of a turn, so that the corner points downwards. The boxes now lie in a trough with two slanted sides, and in the trough there are *levels*: one place at the bottom, two places above it, then three, then four.
 
-Let us do the move here. We take the lowest card of each heap: these are the boxes along one side of the trough. They make a new column, along the other side. The rest moves up by one place to make room, and down by one place, because its lowest card is missing.
+Let us do the move here. We take the lowest card of each heap: these are the boxes along one side of the trough. They make a new column, along the other side, and all the other cards have to make room for it. After this the heaps have to be put in order again, the largest first. Watch what this does to the boxes.
 
 :::piece board
 :::
 
-*First turn, then let the boxes fall. Watch one level.*
+*First make the move, then put the heaps in order. The two shades mark the levels, which are counted from the bottom. Press a card to follow it, and see on which levels it lies.*
 
 :::try level
 Let a card be the $j$-th from below in the $i$-th heap. Where does it go when the move is made, before one sorts the heaps by size? On which level was it, and on which is it now?
@@ -100,14 +102,14 @@ If $j = 1$, the card is taken. In the new heap the card from the $i$-th heap lie
 On the level $d$ there are the places $(1, d), (2, d - 1), \dots, (d, 1)$, and each card goes to the next of them, the last one to the first. *Each level turns like a wheel*, by one place at every move, the level $d$ with $d$ places.
 :::
 
-So the move is nothing but the turning of wheels! The second wheel is back after two moves, the third after three. If this were all, the game would not come to rest at all.
+So a card never leaves its level when the move is made. It goes on by one place, and from the last place back to the first. The level $d$ is a wheel with $d$ places, and the move is nothing but the turning of these wheels! The second wheel is back after two moves, the third after three. If this were all, every beginning would come back at some time, and only what rests from the start would ever rest.
 
-But the new heap can be smaller than the one beside it. Then the heaps have to be sorted. In the trough one sees what this means: there are holes, and boxes slide along their row into them.
+But the new heap can be smaller than the one beside it. Then the heaps have to be sorted, and in the trough boxes seem to fall. What falls? Let a *row* be all cards that are the $j$-th from below in their heaps, for one number $j$. In the trough the rows run slantwise, like the heaps.
 
 :::try fall
 Add up the levels of all the cards. Show that this sum stays the same if the heaps are sorted already after the wheels have turned, and that it becomes smaller if they have to be sorted.
 +++ A hint
-Look at one row: all cards which are the $j$-th in their heap. What happens to them when the heaps are put in order?
+Look at one row. How many cards does it have? What happens to it when the heaps are put in order?
 +++ Ours
 The turning does not change any level. In the row $j$ there is a card for each heap that has at least $j$ cards. If the heaps stand in order, these are the first ones, so the row has no hole. If not, some row has a hole, with a card behind it. To sort the heaps is the same as to push each row together towards the side of the trough: afterwards the column $i$ consists of the rows that have at least $i$ cards, and these columns become smaller from left to right.
 
@@ -116,7 +118,7 @@ A card that is pushed keeps its $j$, and its $i$ becomes smaller. So its level b
 
 The sum of the levels is a whole number, and it is never negative. It cannot become smaller for ever. So *from some move on no box falls any more*, and the wheels turn in peace.
 
-What can be left when nothing falls? A box may well lie above a hole for a while, if the hole is not in its row. But the wheels turn at different speeds.
+What can be left when nothing falls? A card may well lie on a higher level than an empty place, a *hole*, for a while, if the hole is not in its row. But the wheels turn at different speeds.
 
 :::try meet
 Suppose that nothing falls any more. Show that if there is a card on the level $d + 1$, then the level $d$ is full.
@@ -133,7 +135,7 @@ Then the second heap has a $d$-th card and the first one has none. The heaps are
 So below the highest level on which there is a card all levels are full.
 
 :::try end
-Now describe the end of the game for any number of cards. Why do ten cards always end at $4, 3, 2, 1$? Which rings are there for eight cards, and for how many cards is there only one ring?
+Now describe the end of the game for any number of cards. Why do ten cards always end at $4, 3, 2, 1$? Which rings are there for eight cards? And for which numbers of cards is there only one ring?
 +++ A hint
 Eight is $1 + 2 + 3$, and two more. Where can the two be?
 +++ Ours
@@ -154,7 +156,7 @@ How long does it take? For $1 + 2 + \dots + k$ cards [never more than](https://a
 
 The game has a story. Around 1980, it is told, a stranger on a train to Leningrad showed the problem to the mathematician Konstantin Oskolkov, who took it to his colleagues in Moscow. In 1981 solutions were printed in Moscow, in Bulgaria and in Sweden, and in 1983 Martin Gardner made it known all over the world under the name of *Bulgarian solitaire*.
 
-Two thoughts have done the work. *There are finitely many positions*: so there is a ring. *Something falls and cannot fall for ever*: so we know which. The second is worth more, but one has to find what falls.
+Three thoughts have done the work. *There are finitely many positions*: so there is a ring. *Something falls and cannot fall for ever*: so from some move on nothing falls. *What remains must put up with this for ever*: the wheels turn at different speeds, and so each hole comes to stand beside each card at some time. This tells us what the rings look like, and for ten cards it tells us the ring itself. For eight cards there are two rings, and to learn which of them a given beginning reaches we still have to play.
 
 :::read R:dev.top.orbits.watched-quantity.kept-and-falling | How can one know the end without following the way?
 More quantities that stay or fall, among them one that falls for ever and by less and less. Then the argument needs more care.
@@ -167,8 +169,9 @@ A baker has rolled out a strip of dough, one unit long. There is one raisin in i
 
 We are interested in the raisin, and only in how far it is from the left end. If its place is $x$, then after rolling it is at $2x$. If this is more than $1$, the fold brings it to $2 - 2x$. So the next place is
 $$T(x) = \begin{cases} 2x & \text{for } x \le \frac12, \\ 2 - 2x & \text{for } x \ge \frac12. \end{cases}$$
+This step is called the *tent map*, after the shape of its graph.
 
-And the raisin keeps a *diary*. Before each fold it writes down one letter: $L$ if it lies in the left half, and $R$ if it lies in the right one. In the exact middle it may choose.
+And the raisin keeps a *diary*. Before each fold it writes down one letter: $L$ if it lies in the left half, and $R$ if it lies in the right one. In the exact middle it may choose. (Elsewhere such a diary is called an *itinerary*.)
 
 :::piece dough
 :::
@@ -187,7 +190,7 @@ A place stays if $x = 2x$, that is $x = 0$, or if $x = 2 - 2x$, that is $x = \fr
 :::
 
 :::try fractions
-Show that a raisin that begins at a fraction ends in a ring. For which fractions is it on the ring from the beginning, without any tail?
+Show that a raisin that begins at a fraction $\frac pq$, with whole numbers $p$ and $q$, ends in a ring. For which fractions is it on the ring from the beginning, without any tail?
 +++ A hint
 All places on the way of $\frac pq$ have the same denominator, if one does not cancel.
 +++ Another hint
@@ -216,7 +219,7 @@ One letter leaves a half of the strip. The fold stretches it to the whole strip,
 So about the place after $n$ folds these $n$ letters say nothing at all.
 :::
 
-Each letter tells us something about the beginning, and nothing about the future. Now let the diary go on for ever.
+So the first $n$ letters narrow down the beginning, and say nothing about the place after $n$ folds. Now let the diary go on for ever.
 
 :::law One diary, one raisin
 For each endless row of the letters $L$ and $R$ there is exactly one place at which a raisin can keep this diary.
@@ -237,12 +240,12 @@ Let $x$ be the place that belongs to $LRRLRR\dots$ After three folds the diary i
 :::piece diary
 :::
 
-*Write a few letters. The piece of dough that remains becomes shorter with each of them. If the letters are repeated for ever, there is one raisin, and it is a fraction.*
+*Write a few letters. The piece in which the raisin can have begun becomes shorter with each of them. The dot is the one place whose diary repeats your letters for ever.*
 
 A raisin with two diaries is easy to find: $\frac12$ may write $LRLLL\dots$ or $RRLLL\dots$ Only raisins that come to the exact middle at some time have a choice, and they have it only once.
 
 :::try back
-How many raisins are back at their first place after $n$ folds? How many rings are there that consist of exactly three places?
+From how many places does a raisin come back to where it began after $n$ folds, perhaps not for the first time? How many rings are there that consist of exactly three places?
 +++ A hint
 Take one of the $2^n$ pieces. In $n$ folds it is stretched evenly over the whole strip.
 +++ Ours
@@ -251,9 +254,9 @@ On each of the $2^n$ pieces the place after $n$ folds goes evenly from $0$ to $1
 For $n = 3$ there are $8$. The two that never move, $0$ and $\frac23$, are among them. The other six are in rings of three. So there are two such rings: $\frac27, \frac47, \frac67$ and $\frac29, \frac49, \frac89$.
 :::
 
-After ten folds $1024$ raisins are back, in every piece of dough of the length $\frac1{1024}$ one of them. So near to each place there are raisins that go round for ever, in rings as long as you like.
+So after ten folds $1024$ places are back, one in each of the $1024$ pieces that belong to the rows of ten letters. The same is true for every number $n$ of folds. If $n$ is a prime number, a raisin that is back after $n$ folds rests, or it lies on a ring of exactly $n$ places, and only two raisins rest. So near to each place there are raisins that go round for ever, in rings as long as you like.
 
-With cards the ring was a necessity. Here it is one possibility among others. For a diary need not repeat itself: write $L$, then $R$ and $L$, then $RR$ and $L$, then $RRR$ and $L$, and so on. By the law there is a raisin that does this, and it never comes back to a place where it has been.
+With cards the ring was a necessity. Here it is one possibility among others. For a diary need not repeat itself: write $L$, then $R$ and $L$, then $RR$ and $L$, then $RRR$ and $L$, and so on. By the law there is a raisin that does this. It never comes back to a place where it has been, for from then on its diary would repeat itself.
 
 :::answer 1
 **You do the same thing again and again. How does it end?** You know now what must happen with finitely many situations, and what may happen with infinitely many. Compare with your first answer.
@@ -261,6 +264,16 @@ With cards the ring was a necessity. Here it is one possibility among others. Fo
 
 # One raisin for everywhere
 @ Where does a raisin go that never comes back?
+
+What can happen if nothing is ever repeated? Two things come to mind first, and we have seen neither of them in the dough.
+
+:::try three
+Look at three steps on the number line: $x$ goes to $\frac x2$, or to $x + 1$, or to $1 - x$. How does it end each time? Can a raisin in the dough behave like the first one, coming nearer and nearer to a place without ever reaching it? Can it behave like the second?
++++ Ours
+Under the first step all numbers come nearer and nearer to $0$, and none but $0$ itself is ever there. Under the second every number runs away beyond all bounds. Under the third all go to and fro between two places, and $\frac12$ rests.
+
+A raisin cannot run away, for the strip is bounded. Whether it can come to a rest little by little is not so clear. The resting places are $0$ and $\frac23$. Near them the fold doubles distances, so it pushes a raisin away from them. This speaks against it, but it is not yet a proof.
+:::
 
 A raisin that does not repeat its way still goes somewhere. We can ask which places it comes near to. With diaries this is easy to play with: two raisins whose diaries agree in the first $m$ letters are at most $\frac1{2^m}$ apart.
 
@@ -274,7 +287,7 @@ Write all finite rows one after another: $L$, $R$, $LL$, $LR$, $RL$, $RR$, $LLL$
 It even comes back near each place infinitely often. For each row is also the beginning of longer and longer rows on the list.
 :::
 
-One raisin for everywhere: and it may begin, if you like, within a millimetre of one that comes to rest, and of one that ends in a ring of three. [Most raisins are of the kind that goes everywhere](A:top.orbits.one-orbit-everywhere), in a sense that can be made exact.
+One raisin for everywhere: it may begin, if you like, within a millimetre of one that comes to rest, and of one that ends in a ring of three. Such raisins are not rare. [Near every place there is one](A:top.orbits.one-orbit-everywhere): write the first letters of the given place, and then all finite rows as before.
 
 :::read R:dev.top.orbits.one-orbit-everywhere.every-word-in-one-number | Can one orbit come near every place?
 The same question for doubling a number and forgetting what is before the point, with the reason why such orbits are the rule and not the exception.
@@ -283,7 +296,7 @@ The same question for doubling a number and forgetting what is before the point,
 Between the rings and the raisin for everywhere there should be room for much else. Let us give a name to what we are asking for. A *late place* of a raisin is a place that it comes as near as you like to, again and again, however late you begin to look. For a raisin in a ring, the late places are the places of the ring. For a raisin that tends to a limit, it would be the limit alone.
 
 :::try some
-Show that each raisin has at least one late place. Show also: if $a$ is a late place, then so is $T(a)$.
+Show that each raisin has at least one late place. Show also: if $a$ is a late place, then so is $T(a)$. (Both are true [in much greater generality](A:top.orbits.limit-set-basics).)
 +++ A hint
 Divide the strip into two halves. In one of them the raisin is infinitely often.
 +++ Ours
@@ -292,7 +305,7 @@ The raisin is infinitely often in the left half or in the right one (both with t
 If the raisin is within $e$ of $a$, then after the next fold it is within $2e$ of $T(a)$, because the fold stretches no distance by more than $2$. So if it comes near to $a$ again and again, then it also comes near to $T(a)$ again and again.
 :::
 
-Now let us order something. The places $0$ and $\frac23$ are at rest. Can a raisin wander to and fro between the two, for ever, so that these are its *only* late places? It should stay near $0$ for a long time, then for a longer time near $\frac23$, then near $0$ for a still longer time. The diary for this is easily written:
+Now let us order something. The places $0$ and $\frac23$ are at rest. Can a raisin wander to and fro between the two, for ever, so that these are its *only* late places? It should stay near $0$ for a long time, then for as long near $\frac23$, then near $0$ for a longer time, and so on. The diary for this is easily written:
 $$L\ R\ LL\ RR\ LLL\ RRR\ LLLL\ RRRR\ \dots$$
 
 :::try between
@@ -316,7 +329,7 @@ Suppose that a raisin has only finitely many late places. Show that they form a 
 +++ A hint
 From some fold on the raisin is always very near to one of the late places. Why? And if it is near to $a$ now, to which one is it near after the next fold?
 +++ Another hint
-Two different late places have a distance of at least some $c > 0$. What if the raisin is always within a quarter of $c$?
+Two different late places have a distance of more than some $c > 0$. So if two late places are closer to each other than $c$, they are the same one. How near must the raisin be to them, so that you can use this?
 +++ Ours
 Let $A$ be the set of the late places, and let $c > 0$ be smaller than the distance of any two of them. From some fold on the raisin is always within $\frac c4$ of some member of $A$. For if it were farther away from all of them infinitely often, then we could halve pieces for these moments alone, as before, and find another late place, away from $A$.
 
@@ -325,7 +338,7 @@ Now let the raisin be within $\frac c4$ of $a$. After the next fold it is within
 So from some fold on the raisin has a companion in $A$, and the companion moves by the rule $T$: from $a$ to $T(a)$, to $T(T(a))$, and so on. It moves in a finite set, so it goes round in a ring at last. But every member of $A$ is the companion again and again, since the raisin comes near to it again and again. So all of $A$ lies on the ring.
 :::
 
-Hence two resting places can never be all the late places of a raisin. We have used that the strip is closed and bounded, and that near places stay near in one step. [So the same is true for every continuous step in a world of this kind](A:top.orbits.finite-limit-set). In dough there is a surprise in addition.
+Hence two resting places can never be all the late places of a raisin. We have used that in the strip one can halve again and again until one place is left, and that near places stay near in one step. [The same is true for every continuous step in a compact space](A:top.orbits.finite-limit-set). In dough there is a surprise in addition.
 
 :::try land
 Show that a raisin with only finitely many late places does not only come near to the ring. From some fold on it lies *on* the ring. What does this say about its first place?
@@ -341,7 +354,7 @@ The places on a ring are fractions. For the diary repeats, and we have seen how 
 A raisin that begins at a fraction reaches a ring and stays on it. A raisin that begins anywhere else has infinitely many late places.
 :::
 
-There is nothing between. In dough nobody slowly comes to rest: one is at rest, or one never will be. For heaps of cards we found a quantity that falls. Here there can be none that leads to a rest little by little, since each fold makes small distances larger.
+There is nothing between. In dough nobody comes to rest little by little, as the numbers do that are halved. A raisin lands exactly on a resting place or a ring after finitely many folds, or it never settles. For each fold doubles the distance of two raisins that lie in the same half.
 
 # A forecast
 @ How far ahead can one see?
@@ -353,26 +366,16 @@ The strip is one metre long, and you have measured the place of the raisin up to
 +++ A hint
 $2^{10} = 1024$.
 +++ Ours
-Each fold doubles the length of the piece in which the raisin can be, unless the piece contains the middle and is folded onto itself. As $2^{10}$ millimetres are more than a metre, ten folds are enough. (If the piece is folded onto itself on the way, one fold more is needed. From then on it has one end at the end of the strip, and only grows.) After that the raisin may be anywhere.
+Each fold doubles the length of the piece in which the raisin can be, until the piece contains the middle. This must happen, for a piece that is longer than half the strip contains it. In this one fold the piece is laid onto itself, and need not become longer. But then it has an end at the right end of the strip, after the next fold one at the left end, and from then on it doubles until it is the whole strip. So at most one doubling is lost. As $2^{10}$ millimetres are more than a metre, and $2^9$ are not, eleven folds are always enough, and nine never are. After that the raisin may be anywhere.
 
 With atoms, $2^{33}$ is about $8.6 \cdot 10^9$, still less than $10^{10}$, and $2^{34}$ is more. So the knowledge lasts for $33$ folds instead of $9$. For $100$ folds one needs about $31$ digits after the point, since $2^{100}$ is about $1.3 \cdot 10^{30}$.
 :::
 
 To measure a thousand times better does not make the forecast a thousand times longer. It adds ten folds. *Each fold uses up one letter of what one knows*, and the letters that are used up are gone.
 
-You might say: let us calculate, then, with a machine.
+You might say: let us calculate, then, with a machine. But a calculator has to begin with a number that it can store, and this is nearly never the number that we mean. Suppose that it stores $60$ digits after the point in the binary system. It takes a neighbour in place of $\frac13$, and from then on it doubles and subtracts without rounding, for this needs no further digits. So *each of its steps is correct*, and after some time the result has nothing to do with $\frac13$ any more. It is the true story of the neighbour.
 
-:::try machine
-A calculator keeps numbers in the binary system, with at most $60$ digits after the point. So the places that it knows are the fractions $\frac{k}{2^{60}}$. What does it say about the end of *any* raisin? Where does it make a mistake?
-+++ A hint
-Double $\frac{k}{2^m}$, or take it from $1$ and double. What is the denominator now?
-+++ Ours
-From $\frac k{2^m}$ one gets to a fraction with the denominator $2^{m - 1}$. After $60$ folds the place is a whole number, $0$ or $1$, and then it is $0$ for ever. So the calculator says that every raisin ends at $0$, after at most $61$ folds.
-
-And not one of its steps is wrong! To double a number and to take it from $2$ needs no rounding in the binary system. The only mistake was made before the first fold, when for instance $\frac13$ was replaced by a neighbour. The calculation is correct from beginning to end, for another raisin.
-:::
-
-This is worth a second look. Is a calculation with small errors always the true story of somebody else? Suppose that somebody pushes the raisin a little after each fold, to the left or to the right, never by more than $e$, and never out of the dough. The way of the pushed raisin does not obey the rule. Perhaps it is a way that no honest raisin could ever go.
+Is a calculation with small errors always the true story of somebody else? Suppose that somebody pushes the raisin a little after each fold, to the left or to the right, never by more than $e$, and never out of the dough. The way of the pushed raisin does not obey the rule. Perhaps it is a way that no honest raisin could ever go.
 
 :::piece push
 :::
@@ -380,31 +383,40 @@ This is worth a second look. Is a calculation with small errors always the true 
 *Fold, and push as you like. The second row shows an honest raisin that nobody has pushed. Try to shake it off.*
 
 :::try shadow
-Show that you cannot shake it off: *for each way of a pushed raisin there is an honest one which is never farther from it than $e$.*
+The pushed raisin has made $n$ folds. Show that you have not shaken it off: *there is an honest raisin which was never farther from it than $e$.*
 +++ A hint
 Forwards the small errors grow. And backwards?
 +++ Another hint
-Suppose that the pushed raisin has made $n$ folds. Let the honest one end exactly where the pushed one is now. Of the two places from which it can have come, take the one in the same half as the pushed raisin. Go back like this to the beginning.
+Let the honest one end exactly where the pushed one is now. Of the two places from which it can have come, take the one in the same half as the pushed raisin. Go back like this to the beginning.
 +++ Ours
 Let $y_0, y_1, \dots, y_n$ be the places of the pushed raisin, so $y_{i+1}$ is at most $e$ from $T(y_i)$. Set $x_n = y_n$. If $x_{i+1}$ is known, let $x_i$ be the place in the same half as $y_i$ with $T(x_i) = x_{i+1}$. There is one, since each half is stretched over the whole strip. In one half the fold doubles distances exactly. So
 $$|x_i - y_i| = \tfrac12\,|x_{i+1} - T(y_i)| \le \tfrac12\bigl(|x_{i+1} - y_{i+1}| + e\bigr).$$
 If $|x_{i+1} - y_{i+1}|$ is at most $e$, then so is $|x_i - y_i|$. At the end it is $0$. So it is at most $e$ all the way back.
+:::
 
-And if the pushing never ends? Read off the diary of the pushed raisin, and let the honest one be the raisin with this diary. Then both are always in the same half, and the inequality holds for every $i$. Use it $k$ times, one after the other: the distance at the time $i$ is at most
+:::try endless
+And if the pushing never ends? Then there is no last place from which one could go back. Find one honest raisin for the whole endless way.
++++ A hint
+What tells you a raisin's place, if you know all its future?
++++ Another hint
+Let the pushed raisin keep a diary. Compare it with the honest raisin that has the same diary.
++++ Ours
+Read off the diary of the pushed raisin. By the law there is an honest raisin with this diary. Let $x_i$ be its places. Both are always in the same half, so the inequality of the last task holds for every $i$:
+$$|x_i - y_i| \le \tfrac12\bigl(|x_{i+1} - y_{i+1}| + e\bigr).$$ Use it $k$ times, one after the other: the distance at the time $i$ is at most
 $$\tfrac12 e + \tfrac14 e + \dots + \tfrac1{2^k}e + \tfrac1{2^k}\,|x_{i+k} - y_{i+k}|,$$
-and this is less than $e + \frac1{2^k}$. As it is true for every $k$, the distance is at most $e$.
+and this is less than $e + \frac1{2^k}$, since no distance in the strip is greater than $1$. As it is true for every $k$, the distance is at most $e$.
 :::
 
 :::law The shadow
 If a raisin is pushed by at most $e$ after each fold, for ever, there is a raisin which nobody pushes and which is never farther from it than $e$.
 :::
 
-What makes the forecast impossible makes the calculation true. Forwards each fold doubles the errors. Backwards it halves them. A thousand errors do not add up, and the honest story lies as near as a single one of them.
+What makes the forecast impossible makes the calculation true. Forwards a fold doubles an error, as long as both raisins lie in the same half. Backwards, along the same diary, it always halves it. So a thousand errors do not add up, and the honest story lies as near as a single one of them.
 
 :::try who
 So is a forecast possible after all? You calculate the way of a raisin, with an error of at most $e$ at each fold. There is an honest raisin near by. What have you learned about the raisin that you asked about?
 +++ Ours
-Hardly anything beyond the first folds. The honest raisin that belongs to your calculation begins within $e$ of the one that you asked about, but it is another one, and their ways part soon. And which one it is, one knows only at the end, because it was found from the end backwards.
+Hardly anything beyond the first folds. The honest raisin that belongs to your calculation begins within $e$ of the one that you asked about, but in general it is another one, and then their ways part soon. And which one it is, one knows only at the end, because it was found from the end backwards.
 
 What you do learn is of another kind: *that there are such ways*. If the calculation shows a raisin that stays near $0$ for twenty folds and then visits all parts of the strip, then an honest raisin does so too, up to $e$.
 :::
@@ -478,7 +490,7 @@ The other $k - 1$ letters agree if and only if this is divisible by $2^{k - 1}$,
 Among the numbers from $1$ to $2^k$ no difference of two is divisible by $2^k$. So they have $2^k$ different beginnings of diaries. There are only $2^k$ rows of $k$ letters, so each occurs exactly once.
 :::
 
-It is the dough again! There each row of $k$ letters belonged to one piece of dough among $2^k$ of the same length. Here it belongs to one number among $2^k$ in a row. So for a number taken at random the letters look like the tosses of a coin. On average every second step multiplies by about $\frac32$ and every second one by $\frac12$, together by about $\frac34$. So the numbers should fall in the long run. This is why everybody believes the conjecture.
+It is the dough again! There each row of $k$ letters belonged to one piece of dough among $2^k$ of the same length. Here it belongs to one number among $2^k$ in a row. So for a number taken at random the letters look like the tosses of a coin. On average every second step multiplies by about $\frac32$ and every second one by $\frac12$, together by about $\frac34$. So the numbers should fall in the long run. This, and the numbers that have been checked, is why most people who have studied the conjecture believe it.
 
 But it is a reason about most numbers, and it says nothing about a given one. Terence Tao [has made such a reason into a theorem](https://en.wikipedia.org/wiki/Collatz_conjecture) in 2019: for almost all numbers, in a sense that he makes exact, the way comes down below any bound that one likes, as long as the bound grows with the number, however slowly. *Almost all* is not all. A single number that climbs for ever, or a second ring, would not contradict it.
 
@@ -509,7 +521,28 @@ $\frac14, \frac32$. As long as there are two factors $2$, the first fraction rem
 
 The exponents of the primes are like heaps, and each fraction takes from some heaps and gives to others. [With six fractions one can multiply.](A:logic.machines.eg-fractions) Conway found a list of [fourteen fractions](https://en.wikipedia.org/wiki/FRACTRAN) that begins with $2$ and never stops. Now and then it comes to a power of $2$, and apart from the first number these are $2^2$, $2^3$, $2^5$, $2^7$, $2^{11}$, $2^{13}$, and so on. The exponents are the prime numbers, all of them, in their order. The list is the last one in the piece above. After $19$ steps it finds $2$, after $69$ steps $3$, after $281$ steps $5$.
 
-And there is no end to this. *Whatever a computer program can calculate, a list of fractions can calculate too.* [For each program one can write down a list and a beginning](A:logic.machines.fractions), such that the run of the list stops if and only if the program stops. So a method that finds the end of every list would find the end of every program.
+How far does this go?
+
+:::try build
+Here is a small machine with two heaps of cards.
+
+- Line 1: put a card on heap $A$, and go to line 2.
+- Line 2: if there is a card on heap $B$, take one away and go to line 1. If there is none, stop.
+
+What does it do? Write a list of fractions that does the same. Let the exponent of $2$ be the number of cards on heap $A$, and the exponent of $3$ the number on heap $B$.
++++ A hint
+The list must know in which line the machine is. Use a prime number for each line, and let the number always contain exactly one of the two.
++++ Another hint
+Take $5$ for line 1 and $7$ for line 2. Line 1 turns a factor $5$ into the factors $2$ and $7$.
++++ Ours
+The machine carries the cards of heap $B$ to heap $A$, one at a time, and adds one more. With $a$ and $b$ cards at the beginning, heap $A$ has $a + b + 1$ in the end.
+
+The list is $\frac{14}5, \frac5{21}, \frac17$, and the beginning is $5 \cdot 2^a 3^b$. The first fraction is line 1. The second is the first half of line 2: it needs a factor $7$, which says "we are in line 2", and a factor $3$, which is a card on heap $B$. If there is no factor $3$, the third fraction removes the $7$, and then no fraction will do. The list stops at $2^{a + b + 1}$.
+:::
+
+Nothing in this was special. Take any number of heaps and any number of lines, each of which puts a card on a heap or takes one away if it can. Give each heap a prime number and each line another one (or two that take turns, if a line leads back to itself). Then a line that adds becomes one fraction, and a line that takes away becomes two. [This always works.](A:logic.machines.fractions)
+
+Such machines look poor. But one can add with them, compare, multiply, and step by step build everything that a computer does. *Whatever a computer program can calculate, a list of fractions can calculate too*, and there is a fixed recipe that turns the program into the list, such that the run of the list stops if and only if the program stops. So a method that finds the end of every list would find the end of every program.
 
 :::try halt
 Suppose that there were a method that says for each program $p$ and each input whether $p$ stops with this input or runs for ever. A program is a text, so it can be its own input. Find a program for which the method is wrong.
@@ -532,7 +565,7 @@ Perhaps we only have to wait long enough. Somebody promises a formula: from the 
 +++ Ours
 With it we would have a method. Calculate $W$, take $W$ steps, and look. If the run has stopped, say yes, and if not, say no.
 
-So there are runs that stop, but later than any time that one could have calculated beforehand.
+So whatever formula somebody proposes, there is a run that stops, but later than this formula says.
 :::
 
 :::try bounded
@@ -543,7 +576,7 @@ Then there are at most $B$ situations. If the run has not stopped after $B$ step
 So there is no formula, either, for how high a run can climb before it stops.
 :::
 
-There are two ways, then, of not knowing the end. *The raisin*: the rule is simple, we know all futures that there can be, and each of them belongs to one diary. We only do not know exactly enough which raisin we have. *The list*: we know the beginning exactly, and each step is without error. But no method for all lists does better than walking, and whoever walks does not know whether the walk will end.
+There are two ways, then, of not knowing the end. *The raisin*: the rule is simple, we know all futures that there can be, and each of them belongs to one diary. We only do not know exactly enough which raisin we have. *The list*: we know the beginning exactly, and each step is without error. For some lists one sees the end at once. But no method is right about all of them. A method that never says anything false is silent about some list and some beginning, and there we can only walk, without knowing whether the walk will end.
 
 # Your turn
 @ What stops, what goes round, and what cannot be told?
@@ -608,16 +641,16 @@ From then on each move puts a new heap of $4$ at the left end, and the heap of $
 
 **The digits of one number.** Doubling a number, and forgetting what is before the point, moves its binary digits forwards by one place. For almost all numbers half of the digits are ones in the long run. Nobody can prove this [for the number $\sqrt2$](https://mathworld.wolfram.com/NormalNumber.html), although one can calculate its digits as far as one likes.
 
-**The planets.** In most of the calculated futures the planets go on as they do now. Which one is ours, nobody can say. Here the beginning is not known well enough, and it never will be.
+**The planets.** In most of the calculated futures the planets go on much as they do now, in a few they do not. The places of the planets today are not known well enough to choose among them.
 
 :::answer 3
 **You do the same thing again and again. How does it end?** Answer for the last time. Say what one can know without walking, what one can know only about most beginnings, and what nobody can know by one method.
 :::
 
 :::ours
-**Our answer.** If there are only finitely many situations, it goes round in a ring from some step on, and a rest is a ring of one. Which ring it is, one often learns from a quantity that falls. It cannot fall for ever, and one asks what is left when nothing falls any more. For the cards this gave the whole answer without playing.
+**Our answer.** If there are only finitely many situations, it goes round in a ring from some step on, and a rest is a ring of one. Which ring it is, one often learns from a quantity that falls. It cannot fall for ever, and one asks what is left when nothing falls any more. For ten cards this gave the whole answer without playing. For eight it gave the two rings, but not which of them a given beginning reaches.
 
-If there are infinitely many situations, nothing needs to come back. In the dough every diary is kept by exactly one raisin, so every future that one can write down happens to somebody: rest, rings of every length, and a way that comes near to every place. The fractions end in rings, and all others have infinitely many late places. The rule settles the future of each raisin. But each fold uses up one letter of what we know about the beginning. So we can foretell as many folds as we have letters, and beyond that only shares, as with a coin. A calculation with small errors is still the true story of a raisin near by.
+If there are infinitely many situations, nothing needs to come back. A number may run away, or come nearer and nearer to a rest without reaching it. In the dough neither can happen. But there every diary is kept by exactly one raisin, so every future that one can write down happens to somebody: rest, rings of every length, and a way that comes near to every place. The fractions end in rings, and all others have infinitely many late places. The rule settles the future of each raisin. But each fold uses up one letter of what we know about the beginning. So we can foretell as many folds as we have letters, and beyond that only shares, as with a coin. A calculation with small errors is still the true story of a raisin near by.
 
 And if we know the beginning exactly and the step exactly, there may still be no short way to the end. One can answer for this rule or for that one, if one finds a reason. But no method answers for all rules, and none calculates how long one would have to wait.
 :::
@@ -628,6 +661,6 @@ And if we know the beginning exactly and the step exactly, there may still be no
 - That each endless diary belongs to exactly one raisin, and how one finds it
 - A raisin that comes near to every place, and the proof that finitely many late places form one ring
 - Why a forecast needs one more letter for each fold, and why a wrong calculation is a true story about another raisin
-- A dough that nobody can tell from a coin
-- Lists of fractions that calculate, and why no method knows the end of all of them
+- Why the diary of a raisin that is put in at random cannot be told from the tosses of a coin
+- How one turns a machine into a list of fractions, and why no method knows the end of all of them
 :::

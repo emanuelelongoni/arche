@@ -120,7 +120,7 @@ for (let g = 0; g < 100; g++) {
 for (let g = 0; g < 3000; g++) {
   let a = rnd() * 0.999, b = a + 0.001, n = 0;
   while (b - a < 1 - 1e-9) (([a, b] = a <= 0.5 && b >= 0.5 ? [Math.min(X.T(a), X.T(b)), 1] : [X.T(a), X.T(b)].sort((x, y) => x - y)), n++);
-  assert(n <= 12), (globalThis.most = Math.max(globalThis.most ?? 0, n));
+  assert(n <= 11 && n >= 10), (globalThis.most = Math.max(globalThis.most ?? 0, n));
 }
 console.log(`   from 1/1000 to the whole strip: at most ${globalThis.most} folds`);
 // the shadow: never farther than one push
@@ -160,6 +160,7 @@ for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) {
   assert.equal(runs(X.lists.times.of, n), 5n ** BigInt(a * b));
   words(X.product(n));
 }
+for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) assert.equal(runs([[14, 5], [5, 21], [1, 7]], 5n * 2n ** BigInt(a) * 3n ** BigInt(b)), 2n ** BigInt(a + b + 1));
 for (let a = 0; a < 12; a++) assert.equal(runs([[1, 4], [3, 2]], 2n ** BigInt(a)), a % 2 ? 3n : 1n);
 {
   let n = 2n;

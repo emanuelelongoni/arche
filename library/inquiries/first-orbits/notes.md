@@ -29,20 +29,20 @@ Titles and statements of the atoms were read. Their certificates were not looked
 | The share of a letter tends to one half with probability $1$ | `prob.limits.normal-numbers`. The letter number $n + 1$ is $L$ exactly if the binary digits $n$ and $n + 1$ agree, so the share follows from the shares of the blocks of two digits |
 | The way from $27$ | `logic.machines.eg-collatz` |
 | Six fractions that multiply | `logic.machines.eg-fractions` |
-| Lists of fractions can do what programs can | `logic.machines.fractions`, for register machines |
+| Lists of fractions can do what programs can | `logic.machines.fractions`, for register machines. That the list can be calculated from the machine is in its proof. That register machines can do what programs can is told, not proved |
 | No program decides whether programs stop | `logic.diagonal.halting` |
 
 The other claims of the text are listed in `mathematics.yaml`, all without a certificate.
 
 ## Neighbours
 
-- The readings show tail and ring by the digits of a fraction, dense orbits by doubling, and the end at $0$ after fifty-five steps by a computer. Here the finite case is a card game, and the endless one is a dough with a fold. The proof that finitely many late places form one ring is given for the dough, and the raisin lands on the ring, which is not true in general.
+- The readings show tail and ring by the digits of a fraction, dense orbits by doubling, and the end at $0$ after fifty-five steps by a computer, which is only named here. Here the finite case is a card game, and the endless one is a dough with a fold. The proof that finitely many late places form one ring is given for the dough, and the raisin lands on the ring, which is not true in general.
 - `contraction` asks when repeating leads to a solution. Here nothing contracts.
 - The game of four numbers, a picture that is scrambled and comes back, and the return of nearly every point are told in other long texts and are left out.
 - `baire` has the game in which every finite row is written into one number. Here the same row is a raisin's diary.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the end of the card game for all positions with up to 16 cards, its rings, the longest tails, the positions without one before, that no card changes its level in a turn and that the sum falls exactly if the heaps are out of order; the fractions that come back, for all denominators below 80; all diaries of up to nine letters; the late places of $L\,R\,LL\,RR\dots$; that the knowledge of a thousandth is gone after at most eleven folds; the shadow; the way from $7$ and from $27$; the climb of $2^{1000} - 1$; the parities modulo $2^k$ for $k \le 10$; the three relatives up to 2000; the lists of fractions, and Conway's list for 8102 steps.
+`check.mjs` tests by numbers: the end of the card game for all positions with up to 16 cards, its rings, the longest tails, the positions without one before, that no card changes its level in a turn and that the sum falls exactly if the heaps are out of order; the fractions that come back, for all denominators below 80; all diaries of up to nine letters; the late places of $L\,R\,LL\,RR\dots$; that the knowledge of a thousandth is gone after ten or eleven folds; the shadow; the way from $7$ and from $27$; the climb of $2^{1000} - 1$; the parities modulo $2^k$ for $k \le 10$; the three relatives up to 2000; the lists of fractions, and Conway's list for 8102 steps.
 
-The proofs were read by the writer only, before the review.
+An independent reviewer (an Opus 5.6 subagent that did not write the text) read text, proofs and claims, and a second one read the first three chapters as a beginner, from pictures of the screen. The FRACTRAN page and MathWorld were opened by the writer only.

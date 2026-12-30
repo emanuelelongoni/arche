@@ -130,7 +130,10 @@ Three circles have the centres $a_1, a_2, a_3$, which do not lie on one line, an
 Fix the signs. Which terms disappear when one subtracts two of the equations? Which choices of signs belong together?
 +++
 A circle with the centre $x$ and the radius $\rho > 0$ that touches all three satisfies $|x - a_i|^2 = (\rho + \varepsilon_ir_i)^2$ for $i = 1, 2, 3$ with signs $\varepsilon_i$. Fix the signs and allow all real $\rho$. Subtract the first equation from the two others. This gives
-$$2(a_1 - a_i) \cdot x + |a_i|^2 - |a_1|^2 = 2\rho(\varepsilon_ir_i - \varepsilon_1r_1) + r_i^2 - r_1^2 \qquad (i = 2, 3) .$$
+$$\begin{gathered}
+2(a_1 - a_i) \cdot x + |a_i|^2 - |a_1|^2 \\[2pt]
+= 2\rho(\varepsilon_ir_i - \varepsilon_1r_1) + r_i^2 - r_1^2 \qquad (i = 2, 3) .
+\end{gathered}$$
 As $a_1 - a_2$ and $a_1 - a_3$ are independent, one can solve for $x$ and gets $x = \rho p + q$. The first equation becomes one of degree at most two for $\rho$, and it is not $0 = 0$. So there are at most two solutions $(x, \rho)$ with real $\rho$.
 
 If one replaces $\rho$ by $-\rho$ and all signs by their opposites, the equations stay the same. So the solutions with $\rho > 0$ for opposite choices are together at most two. There are four pairs of opposite choices, so there are at most eight circles.

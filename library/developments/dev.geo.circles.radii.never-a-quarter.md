@@ -72,7 +72,10 @@ The first entries of these vectors are the curvatures.
 :::atom geo.circles.fourth-circle | Two places, and what they have in common
 Let three circles or lines touch each other in three different points. Then exactly two other circles or lines touch all three. If $k_1, k_2, k_3$ are the curvatures of the three, for sides that do not overlap, then those of the two places satisfy
 
-$$k_+ + k_- = 2(k_1 + k_2 + k_3), \qquad k_\pm = k_1 + k_2 + k_3 \pm 2\sqrt{k_1k_2 + k_2k_3 + k_3k_1} .$$
+$$\begin{gathered}
+k_+ + k_- = 2(k_1 + k_2 + k_3), \\[2pt]
+k_\pm = k_1 + k_2 + k_3 \pm 2\sqrt{k_1k_2 + k_2k_3 + k_3k_1} .
+\end{gathered}$$
 :::
 
 :::pause
@@ -183,7 +186,10 @@ For each fraction $\frac pq$ in lowest terms with $q \ge 1$ draw the circle with
 (a) Compare the square of the distance of the centres with the square of the sum of the radii.
 +++
 (a) The square of the distance of the centres minus the square of the sum of the radii is
-$$\Bigl(\frac pq - \frac rs\Bigr)^2 + \Bigl(\frac1{2q^2} - \frac1{2s^2}\Bigr)^2 - \Bigl(\frac1{2q^2} + \frac1{2s^2}\Bigr)^2 = \frac{(ps - qr)^2 - 1}{q^2s^2} .$$
+$$\begin{gathered}
+\Bigl(\frac pq - \frac rs\Bigr)^2 + \Bigl(\frac1{2q^2} - \frac1{2s^2}\Bigr)^2 - \Bigl(\frac1{2q^2} + \frac1{2s^2}\Bigr)^2 \\[2pt]
+= \frac{(ps - qr)^2 - 1}{q^2s^2} .
+\end{gathered}$$
 As the fractions are different, $ps - qr$ is a whole number other than $0$. So this is never negative, and it is $0$ exactly for $ps - qr = \pm1$.
 
 (b) That of $\frac{p + r}{q + s}$. We have $(p + r)q - (q + s)p = rq - sp = \mp1$ and $(p + r)s - (q + s)r = ps - qr = \pm1$. So the fraction is in lowest terms, and by (a) its circle touches both. It lies between the two others. Between them there is only one circle that touches all three, since the second place is not there. In curvatures: $0 + 2q^2 + 2s^2 \pm 2\sqrt{4q^2s^2} = 2(q \pm s)^2$. *Here the sum of the two places is the equation $(q + s)^2 + (q - s)^2 = 2(q^2 + s^2)$.*

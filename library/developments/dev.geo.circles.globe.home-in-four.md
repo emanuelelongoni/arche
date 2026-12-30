@@ -57,7 +57,9 @@ A plane $\alpha x + \beta y + \gamma t = \delta$ cuts the sphere in a circle, if
 Put the formula for $P$ into the equation of the plane and multiply by $1 + |z|^2$. What do you recognise?
 +++
 $2\alpha\operatorname{Re}z + 2\beta\operatorname{Im}z + \gamma(|z|^2 - 1) = \delta(1 + |z|^2)$. This is
-$$(\gamma - \delta)|z|^2 - 2\operatorname{Re}(\bar wz) - (\gamma + \delta) = 0 \quad\text{with } w = -(\alpha + i\beta) .$$
+$$(\gamma - \delta)|z|^2 - 2\operatorname{Re}(\bar wz) - (\gamma + \delta) = 0$$
+
+with $w = -(\alpha + i\beta)$.
 *It is [the equation of circles and lines](/read/dev.geo.circles.vectors.circle-and-line)* with $k = \gamma - \delta$ and $m = -(\gamma + \delta)$. And $|w|^2 - km = \alpha^2 + \beta^2 + \gamma^2 - \delta^2$ is positive exactly if the plane cuts the sphere in more than one point.
 :::
 
@@ -141,7 +143,7 @@ The map $\frac{2z + 1}{1 - z}$ is home after six steps. Try it with $0$. Is it a
 $0 \to 1 \to \infty \to -2 \to -1 \to -\frac12 \to 0$. Its fixed points satisfy $2z + 1 = z - z^2$, so $z^2 + z + 1 = 0$. They are $\frac{-1 \pm i\sqrt3}2$, two conjugate numbers with the absolute value $1$. The point opposite to $z$ would be $-\frac1{\bar z} = -z$. But $z$ is not the negative of the other one. *So it is not a turn of this sphere, although it comes home after six steps.*
 :::
 
-[What it is, we shall see in the next reading.](/read/dev.geo.circles.home.five-steps)
+[What it is, we shall see when we ask which maps come home.](/read/dev.geo.circles.home.five-steps)
 
 :::write whole-proof proof | Why the distances stay
 Let $f(z) = \frac{az + b}{-\bar bz + \bar a}$ with $|a|^2 + |b|^2 = 1$. Prove without looking back that $f$ keeps the number $\frac{|z - w|}{\sqrt{(1 + |z|^2)(1 + |w|^2)}}$ for all $z, w$ that do not go to $\infty$. Then show that $f$ is the square of a map of the same kind.

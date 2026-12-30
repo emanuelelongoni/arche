@@ -14,7 +14,7 @@ export default function OwnTouch() {
   const [i, choose] = useState(1);
   const [t, push] = useState(0);
   const cs = coins(t);
-  const found = touching(cs, [1, 1, 1], PAIRS[i][1]);
+  const found = touching(cs, [1, 1, 1], PAIRS[i][1]).sort((x, y) => y.rho - x.rho);
   const isCoin = found.map(({ x, rho }) => cs.findIndex((c) => len(sub(c, x)) < 0.02 && Math.abs(Math.abs(rho) - 1) < 0.02));
   const lost = isCoin.some((k) => k >= 0);
   const size = Math.max(3.4, ...found.map(({ x, rho }) => Math.max(Math.abs(x[0] - 1.6), Math.abs(x[1] - 1.6)) + Math.abs(rho)));

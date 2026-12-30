@@ -16,8 +16,8 @@ const say = (k: V) => `(${num(k[0])}, ${num(k[1])}${k[2] < -5e-4 ? " − " : " +
 /** Two figures, their vectors and the product. */
 export default function OwnVectors() {
   const [kind, choose] = useState(1);
-  const [[a, b], put] = useState<P[]>([[-2, 1], [1, 0]]);
-  const [s, size] = useState(3);
+  const [[a, b], put] = useState<P[]>([[-1, 0], [2, 0]]);
+  const [s, size] = useState(5);
   const first = circle(a, s);
   const u: P = len(b) > 0.01 ? by(1 / len(b), b) : [1, 0];
   const second = kind ? line(u, dot(u, b)) : circle(b, 2);

@@ -32,8 +32,8 @@ export default function OwnGlobe() {
   const [deg, turn] = useState(0);
   const axis = AXES[i][1];
   const first = lifted(z);
-  const now = turned(first, axis, -deg * (i === 0 ? -1 : 1) * (i === 1 ? -1 : 1));
-  const way = (d: number) => turned(first, axis, -d * (i === 0 ? -1 : 1) * (i === 1 ? -1 : 1));
+  const way = (d: number) => turned(first, axis, i ? d : -d);
+  const now = way(deg);
   const w = shadow(now);
   const equator = ALL.map((d): S => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180), 0]);
   const plane = ([[-2.6, -1.5], [2.6, -1.5], [2.6, 1.9], [-2.6, 1.9]] as P[]).map(([x, y]): S => [0.92 * x - 0.39 * y, 0.39 * x + 0.92 * y, 0]);

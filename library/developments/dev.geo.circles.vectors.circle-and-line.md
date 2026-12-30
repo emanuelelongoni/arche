@@ -21,7 +21,9 @@ What do a circle and a line have in common on paper, if one writes down their eq
 
 Circles and lines have [one kind of equation](/read/dev.geo.circles.keeps.chain-of-coins):
 
-$$k|z|^2 - 2\operatorname{Re}(\bar wz) + m = 0 \qquad\text{with real } k, m \text{ and } |w|^2 - km > 0 .$$
+$$k|z|^2 - 2\operatorname{Re}(\bar wz) + m = 0$$
+
+with real $k, m$ and $|w|^2 - km > 0$.
 
 So a circle is known from $k$, $w$ and $m$. As $w$ has two coordinates, these are four real numbers. *We regard them as a vector $(k, w, m)$ in a space of dimension $4$.*
 

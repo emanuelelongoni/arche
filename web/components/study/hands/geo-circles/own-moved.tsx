@@ -33,7 +33,7 @@ function pieces(points: Z[]) {
 /** A net and a circle that can be moved, and their images under five maps. */
 export default function OwnMoved() {
   const [i, choose] = useState(0);
-  const [c, put] = useState<P>([1, 1.5]);
+  const [c, put] = useState<P>([1, 1]);
   const [s, size] = useState(1);
   const { f, good, says } = MAPS[i];
   const net = LINES.flatMap((k) => [0, 1].map((side) => STEPS.map((j): P => { const t = Math.tan(((j - 180) / 180) * 1.5) * 2; return side ? [k, t] : [t, k]; })));

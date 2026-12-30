@@ -15,7 +15,7 @@ const PAIRS: [string, V, V][] = [
   ["two that cross", circle([-1.5, 0], 3), circle([2, 0], 2)],
   ["two that are apart", circle([-3, 0], 2), circle([2.5, 0], 1.5)],
 ];
-const number = (a: V, b: V) => (radius(a) ** 2 + radius(b) ** 2 - far(centre(a), centre(b)) ** 2) / (2 * radius(a) * radius(b));
+const number = (a: V, b: V) => (radius(a) ** 2 + radius(b) ** 2 - far(centre(a), centre(b)) ** 2) / (2 * radius(a) * radius(b)) + 1e-9;
 
 /** Two circles, their images under an inversion, and the number that stays. */
 export default function OwnNumber() {

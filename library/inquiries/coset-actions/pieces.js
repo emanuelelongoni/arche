@@ -68,7 +68,7 @@ export const pieces = {
       say(says, `${note || state}`);
       say(tally, `Schedules found: $${found.size}$.`);
     };
-    box.append(says, tally, buttons([["Take the last match away", () => (list.pop(), (note = ""), draw())], ["Empty the plan", () => ((list = []), (note = ""), draw())]]));
+    box.append(says, tally, buttons([["Take the last match away", () => (list.pop(), (note = ""), draw())], ["Empty the plan", () => ((list = []), (first = null), (note = ""), draw())]]));
     draw();
   },
 

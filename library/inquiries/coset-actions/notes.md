@@ -19,7 +19,7 @@ Opened on 28 December 2026, unless marked.
 | Positions of the cube of Rubik | from memory |
 | Same group up to names: exponentially many steps | [arXiv 1904.10454](https://arxiv.org/abs/1904.10454), abstract. A search on 28 December found nothing faster for all groups |
 
-Not told, because it is news of 2026 that settles the question which stood here first: Freedman and Lee, arXiv 2607.23423, a finite graph whose symmetries reach every point, without a symmetry whose cycles all have one length.
+Not told, because it is news of 2026 that settles the question which stood here first: Freedman and Lee, arXiv 2607.23423, a finite graph whose symmetries reach every point, without a symmetry, other than the identity, whose cycles all have the same length (a fixed point counts as a cycle of length one).
 
 ## Theorems
 
@@ -27,7 +27,7 @@ Not told, because it is news of 2026 that settles the question which stood here 
 |---|---|---|
 | Fifteen days, six schedules | `grp.small-simple.synthemes` | proved in the text |
 | When two subgroups give the same action | `grp.actions.coset-actions-isomorphic-iff-conjugate` | linked |
-| The normal subgroups for five or more things | `grp.permutations.an-simple` | linked |
+| The normal subgroups for five or more things | `grp.permutations.normal-subgroups-of-sn` | linked |
 | Subgroups of index $n$ | `grp.permutations.index-n-subgroups` | linked for $n = 6$; the case $n \ne 6$ is proved in the text |
 | The two drums, and why they sound the same | `geo.drums.false-hear`, `geo.drums.transplant` | linked; the text proves the part on points and triples |
 | The method of Schreier and Sims | `grp.permutation-groups.schreier-sims`, `grp.free.schreier-lemma` | linked; the lemma is proved in the text |

@@ -120,7 +120,7 @@ So the group of the couples moves *six* places in $120$ ways, and at the same ti
 
 ## Things and lots
 
-It is time to look at what we do all the time. A group $G$ moves things of *one kind*: each can be led to each. We choose one thing $x$. The moves that leave $x$ alone form a subgroup $H$. And for each $g$ all the moves $gh$ with $h$ in $H$ lead $x$ to the same place $gx$. They form the **lot** $gH$. (The usual word is *coset*.)
+It is time to look at what we do all the time. A group $G$ moves things of *one kind*: there is at least one thing, and each can be led to each. We choose one thing $x$. The moves that leave $x$ alone form a subgroup $H$. And for each $g$ all the moves $gh$ with $h$ in $H$ lead $x$ to the same place $gx$. They form the **lot** $gH$. (The usual word is *coset*.)
 
 :::law Known by what leaves it alone
 Let a group $G$ move things of one kind, and let $H$ be the subgroup of the moves that leave the thing $x$ alone. Then $gH \mapsto gx$ is a perfect dictionary between the lots of $H$ and the things. A move $k$ takes the lot $gH$ to the lot $kgH$, and the thing $gx$ to the thing $kgx$.
@@ -383,7 +383,7 @@ If one knows only how many things each move leaves alone, one has not yet seen t
 
 ## Hearing
 
-Mark Kac asked in 1966: *Can one hear the shape of a drum?* A drum is a piece of the plane with a skin that is fixed at the border. It has certain tones. If two drums have the same tones, do they have the same shape? For a long time nobody knew. In 1992 Carolyn Gordon, David Webb and Scott Wolpert found two drums with [different shapes and the same tones](A:geo.drums.false-hear). They are the two figures of our seven tiles.
+Mark Kac asked in 1966: *Can one hear the shape of a drum?* A drum is a bounded connected piece of the plane, taken without its border, with a skin that is fixed at the border. It has a list of tones. A tone stands in the list as many times as there are independent vibrations with this tone. If two drums have the same list, which we call having the same tones, do they have the same shape? For a long time nobody knew. In 1992 Carolyn Gordon, David Webb and Scott Wolpert found two drums with [different shapes and the same tones](A:geo.drums.false-hear). They are the two figures of our seven tiles.
 
 The reason is our table of triples. A vibration of the first drum consists of seven pieces, one on each tile. For a tile of the second drum one takes the three pieces on the tiles of its triple, lays them on top of one another, and adds or subtracts them. With the right signs [the sums fit together](A:geo.drums.transplant) along the sides, and they are $0$ on the border. So from a vibration of the first drum one gets one of the second with the same tone.
 
@@ -500,7 +500,7 @@ Let $gx = x$. Each other thing is $hx$ for some $h$, and $g(hx) = hgx = hx$. So 
 +++ A hint
 How many pairs can one reach from one pair? Which numbers divide this number?
 +++ Ours
-Let $G$ have $N$ elements, let $H$ leave the thing $x$ alone, and let $K$ leave the star $y$ alone. The pairs that one reaches from $(x, y)$ are the lots of the subgroup of the elements that lie in $H$ and in $K$. Let $k$ be their number. The number of elements of this subgroup divides that of $H$, so $k$ is a multiple of the index $m$ of $H$. In the same way it is a multiple of $n$. As $m$ and $n$ have no common divisor, $k$ is a multiple of $mn$. But there are only $mn$ pairs.
+Let $G$ have $N$ elements, let $H$ leave the thing $x$ alone, and let $K$ leave the star $y$ alone. The pairs that one reaches from $(x, y)$ are the lots of the subgroup of the elements that lie in $H$ and in $K$. Let $k$ be their number. The number of elements of this subgroup divides that of $H$, so $k$ is a multiple of the index $m$ of $H$. In the same way it is a multiple of $n$. As $m$ and $n$ have no common divisor except $1$, $k$ is a multiple of $mn$. But there are only $mn$ pairs.
 :::
 
 :::try rounds
@@ -515,7 +515,7 @@ So no schedule stays. If one makes the change three times, everything is as befo
 
 ## Still open
 
-**A drum with a smooth border.** The two drums have corners. Are there two connected pieces of the plane with a *smooth* border that have different shapes and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the known pairs made of tiles help, for they have corners. And corners can be heard, at least in this sense. Take the bounded drums without holes whose border consists of finitely many smooth arcs that meet in corners, but not in cusps. Such a drum with a corner [never has the same tones](https://arxiv.org/abs/2012.06465) as one whose whole border is smooth.
+**A drum with a smooth border.** The two drums have corners. Are there two bounded connected drums with a *smooth* border that have different shapes and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the known pairs made of tiles help, for they have corners. And corners can be heard, at least in this sense. Take the bounded drums without holes whose border consists of finitely many smooth arcs that meet in corners, but not in cusps. Such a drum with a corner [never has the same tones](https://arxiv.org/abs/2012.06465) as one whose whole border is smooth.
 
 **Two groups, one picture?** Two groups are given, each by a few moves of $n$ things. Can one give the things of the first other names, so that it becomes the second? The method of Schreier and Sims tells quickly how large the two groups are. But for this question the best way that we have found described [needs a number of steps that grows exponentially with $n$](https://arxiv.org/abs/1904.10454). Whether there is a much faster one is not known.
 

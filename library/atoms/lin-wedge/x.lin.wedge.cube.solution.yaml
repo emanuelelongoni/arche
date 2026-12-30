@@ -1,0 +1,58 @@
+id: x.lin.wedge.cube.solution
+kind: solution
+cluster: lin-wedge
+status: draft
+title: Put the line into the equation
+gist: A quadratic equation for the point on the fourth line has the discriminant that decides.
+body: '*The answer*
+
+
+  (b) Two lines for $c<0$ and for $c>4$, exactly one for $c=4$, and none for $0<c<4$. For $c=-1$ the points are
+  $(t,t,-t)$ with $t=\frac{-1\pm\sqrt5}2$.
+
+
+  *The argument*
+
+
+  Let $q(x,y,z)=xy+yz+zx-x-y-z+1$.
+
+
+  *Step 1.* Part (a) holds. On $L_1$ we have $q(x,0,1)=x-x-1+1=0$. The equation does not change if the coordinates
+  are permuted, so $q$ is $0$ on $L_2$ and $L_3$ too. If a line meets the three edges in three different finite
+  points, then $q$ on this line is a polynomial of degree at most two in one variable with three zeros, so it is
+  $0$. The three points are different, since no two of $L_1,L_2,L_3$ meet. If one of the three points is at infinity,
+  the line has the direction of an edge, and the coefficient of the square is $0$, because $xy+yz+zx$ is $0$ at
+  $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. So $q$ has degree at most one on the line and two zeros, and is $0$ again.
+  Two of the points cannot be at infinity, since the edges have different directions.
+
+
+  *Step 2.* Part (b) holds. $L_4$ meets none of the three edges: on $L_1$ and $L_2$ one coordinate is $0$ and another
+  one is $1$, which is impossible for $(t,t,ct)$ with $c\ne0$, and on $L_3$ the first two coordinates are different.
+  At infinity the directions are different. So the lines that meet all four correspond to the points of $L_4$ on
+  the surface. For $(t,t,ct)$ one gets $(1+2c)t^2-(2+c)t+1=0$, with the discriminant $(2+c)^2-4(1+2c)=c(c-4)$. For
+  $c=-\frac12$ the equation is linear with one solution, and the second point is the one at infinity. So the sign
+  of $c(c-4)$ decides. For $c=-1$ the equation is $t^2+t-1=0$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+solves: x.lin.wedge.cube
+requires:
+- atom: lin.wedge.four-lines
+  capability: read
+  reason: Compare with the general answer.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The surface
+- id: s2
+  output: 'Part (b) holds. $L_4$ meets none of the three edges: on $L_1$ and $L_2$ one coordinate is $0$ and another
+    one is $1$, which is impossible for $(t,t,ct)$ with $c\ne0$, and on $L_3$ the first two coordinates are different.'
+  title: The fourth line
+  after:
+  - s1

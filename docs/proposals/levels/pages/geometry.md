@@ -1194,7 +1194,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### What is left of mechanics when all coordinates are forgotten?
 
 1. **Why has a symplectic space no local shape?** 2 atoms.
-   - *Needs, traced:* [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can a ball be pressed into a thin tube?](linear.md#symplectic)
    - *Missing, statement:* Darboux's theorem: near every point a symplectic form has the standard form in suitable coordinates. It is the contrast to curvature.
 2. **What happens to a phase space when a symmetry is divided out?** 1 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction)

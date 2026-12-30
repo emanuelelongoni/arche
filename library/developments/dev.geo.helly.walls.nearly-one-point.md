@@ -37,7 +37,7 @@ And why is the left side never less than $1.0404$? [By an identity](/read/dev.ge
 So this is where the numbers come from. The point $z$ is the centre of the smallest coin that covers $a$, $b$, $c$, and this coin has the radius $1.02$. *A common point of the three discs would be the centre of a coin with the radius $1$ that covers all three centres.* That coin is a little too small.
 
 :::pause
-Let finitely many discs with the same radius $r$ have no common point. How do you find numbers like $0.34$, $0.34$, $0.32$ for them? How many of the discs do you need?
+Let finitely many closed discs with the same radius $r$ have no common point. How do you find numbers like $0.34$, $0.34$, $0.32$ for them? How many of the discs do you need?
 +++
 Take the smallest disc around their centres. It has a radius $R > r$, since otherwise its centre would be a common point. Its centre $z$ is an average $\sum t_is_i$ of at most three centres at its edge. So
 
@@ -52,11 +52,11 @@ The closed discs with the radius $1$ around $(0, 0)$, $(1.8,\ 0)$ and $(0.9,\ 1.
 
 ## Two walls are not enough
 
-For other convex sets there are no centres. What can one do then? For *two* sets we know it. If they are compact and convex and have no common point, [there is a wall between them](/read/dev.geo.between.wall.sea-and-garden): an affine function that is negative on one and positive on the other. An *affine function* in the plane is one of the form $\alpha x + \beta y + \gamma$.
+For other convex sets, being in the set is not a matter of the distance from a centre. What can one do then? For *two* sets we know it. If they are compact and convex and have no common point, [there is a wall between them](/read/dev.geo.between.wall.sea-and-garden): an affine function that is negative on one and positive on the other. An *affine function* in the plane is one of the form $\alpha x + \beta y + \gamma$.
 
 Between two of the three discs there is no wall, for they overlap. So one takes the first two together. Let $D$ be the common part of the discs around $a$ and $b$. It is convex, and it misses the third disc. So there is a wall between $D$ and the third disc.
 
-This is right, but it does not help the person who wants to check. The wall speaks about $D$, and nobody has shown them what $D$ is. *We want a proof that can be tested on each of the three discs alone.*
+This is right, but it leaves some work for the person who wants to check. They must see that all of $D$ is behind the wall, and $D$ is given by two conditions at once. *We want a proof that can be tested on each of the three discs alone.*
 
 :::pause
 The region $D$ has its upper tip at $(0.9,\ t)$ with $t = \sqrt{0.19} \approx 0.436$. Draw the tangents of the first two circles at the tip. Look at the three functions
@@ -78,10 +78,10 @@ $$f_a + f_b + f_c = 2 - 1.62 - t = 0.38 - t < 0 .$$
 At a common point all three functions would be at least $0$, and so would their sum. *So there is none.*
 :::
 
-*Three walls, one for each disc, and none of them alone says anything.* Each has its disc on the good side. The three good sides [leave a small gap][^gap], and to see this one only has to add.
+*Three walls, one for each disc, and none of them alone is enough.* Each has its disc on the good side. The three good sides [leave a small gap][^gap], and to see this one only has to add.
 
 [^gap]: ![gap]
-  Around the place where the discs nearly meet, much enlarged. Behind each wall lies one whole disc, and the three walls enclose an empty triangle.
+  Around the place where the discs nearly meet, much enlarged. Behind each wall lies one whole disc, and no disc reaches into the triangle between the walls. The discs only touch its edge.
 
 ::live geo-helly/own-walls
 
@@ -103,7 +103,7 @@ If they hold, one can choose the functions in (ii) such that at most $n + 1$ of 
 
 That (ii) proves (i) we have just seen. The other direction promises that such a proof always exists. How can one find $k$ walls at once?
 
-For two sets $C_1$ and $C_2$ there is a trick. One does not look for a wall between them, but at all *differences* $y_1 - y_2$ with $y_1 \in C_1$ and $y_2 \in C_2$. These form one convex set $M$. A common point would give the difference $0$. So $0$ is not in $M$, and one needs a wall only between a point and a set.
+For two sets $C_1$ and $C_2$ there is a trick. One does not look for a wall between them, but at all *differences* $y_1 - y_2$ with $y_1 \in C_1$ and $y_2 \in C_2$. These form one convex set $M$. If $0$ were in $M$, there would be $y_1 \in C_1$ and $y_2 \in C_2$ with $y_1 = y_2$, a common point. So $0$ is not in $M$, and one needs a wall only between a point and a set.
 
 :::pause
 Now there are three sets. Which differences do you look at, so that they are all $0$ exactly if the three points are the same?
@@ -114,7 +114,7 @@ Two of them are enough, for example $y_1 - y_3$ and $y_2 - y_3$. Take them toget
 Try it with three intervals on a line, $C_1 = [0, 1]$, $C_2 = [2, 3]$ and $C_3 = [0, 3]$. The pairs $(y_1 - y_3,\ y_2 - y_3)$ fill [a hexagon in the plane][^hexagon], and it misses the origin. A wall between them is $z_2 - z_1 - \frac12 = 0$. On the hexagon $z_2 - z_1 = y_2 - y_1 \ge 1$. The third interval does not occur in this. *The wall has found out by itself which sets are to blame.*
 
 [^hexagon]: ![hexagon]
-  All pairs of differences for the three intervals, the origin, and a wall between them.
+  All pairs of differences for the three intervals, the origin, and a wall between them. The triples $(y_1, y_2, y_3)$ fill a box, the hull of its eight corners. So the pairs fill the hull of the eight images. Six of these are the corners of the hexagon, and the other two, $(0, 2)$ and $(-2, 0)$, lie inside.
 
 In general let $M$ be the set of all lists $(y_1 - y_k,\ \dots,\ y_{k-1} - y_k)$ with $y_i \in C_i$. It is compact and convex, and it does not contain $0$. So there is an affine function that is positive on $M$ and negative at $0$. It has the form
 
@@ -150,7 +150,7 @@ In the plane three of the functions are enough, however many sets there are. The
 The affine functions on the plane are $\alpha x + \beta y + \gamma$, so they form a space of dimension $3$. In this space the constant $-1$ is a sum of the $f_i$. By part (b) it is a sum $\sum x_if_i$ with $x_i \ge 0$ and independent $f_i$, and there are at most $3$ of these. The functions $x_if_i$ are not negative on $C_i$ either.
 
 :::pause
-Compare this with [Helly's theorem](/read/dev.geo.helly.few.crumbs-and-coin). What does it say about finitely many compact convex sets in the plane without a common point? What is new now?
+Compare this with [Helly's theorem](/read/dev.geo.helly.few.crumbs-and-coin). What does it say about finitely many compact convex sets in the plane, none of them empty, without a common point? What is new now?
 +++
 Helly's theorem says that some three of the sets, or fewer, already have no common point. We have shown this again: the sets whose functions are not $0$ have none.
 
@@ -225,5 +225,5 @@ f_3 = -x - 2y + 1 .
 
 (b) At $(3, 1)$ we have $f_1 = 2$ and $f_2 = 0$. At $(4, -2)$ we have $f_1 = 1$ and $f_3 = 1$. At $(0, 0)$ we have $f_2 = 2$ and $f_3 = 1$.
 
-(c) Now the sum is $-3 + \gamma$. For $\gamma < 3$ it is negative, and there is no common point. For $\gamma \ge 3$ take the point where $f_1 = f_2 = 0$. Adding twice $f_2 = 0$ to $f_1 = 0$ gives $3y - 1 = 0$, so $y = \frac13$ and $x = \frac73$. There $f_3 = -\frac73 - \frac23 + \gamma = \gamma - 3 \ge 0$. *The sum tells more than yes or no: it says exactly by how much the third half-plane must be moved.*
+(c) Now the sum is $-3 + \gamma$. For $\gamma < 3$ it is negative, and there is no common point. For $\gamma \ge 3$ take the point where $f_1 = f_2 = 0$. Adding twice $f_2 = 0$ to $f_1 = 0$ gives $3y - 1 = 0$, so $y = \frac13$ and $x = \frac73$. There $f_3 = -\frac73 - \frac23 + \gamma = \gamma - 3 \ge 0$. *The sum tells more than yes or no: it says that the number $1$ in $f_3$ must grow by at least $2$.*
 :::

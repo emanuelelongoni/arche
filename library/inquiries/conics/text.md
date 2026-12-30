@@ -228,7 +228,7 @@ Let $z(t)$ run round the ellipse. Show that $z'(t) = z(t + \frac\pi2)$, so that 
 $$|u|^2 + |w|^2 = a^2 + b^2 ,$$
 and the parallelogram of $u$ and $w$ has the area $ab$.
 +++ A hint
-Where is the ball at the time $t + \frac\pi2$?
+Use the formula $z = A\cos t + B\sin t$.
 +++ Another hint
 Both sides of the claim are values of constants. Look at the moment when the ball is at the end of the long axis.
 +++ Ours
@@ -364,7 +364,7 @@ A push can also have squares that are not planets. In the piece, take *A push* a
 +++ A hint
 Repeat the calculation of the pull with $z'' = z$ in place of $z'' = -z$. Which number takes the place of $|z|^2 + |z'|^2$?
 +++ Ours
-Now $z''\bar z = |z|^2$, and the calculation gives $\frac{d^2w}{ds^2} = -\mu\frac w{|w|^3}$ with
+Let the point not run on a line through $0$. Now $z''\bar z = |z|^2$, and the calculation gives $\frac{d^2w}{ds^2} = -\mu\frac w{|w|^3}$ with
 $$\mu = 2\bigl(|z'|^2 - |z|^2\bigr) .$$
 This is constant, because the derivative of the bracket is $2\langle z', z\rangle - 2\langle z, z'\rangle = 0$. So the start decides. If the first speed is greater than the first distance from $0$, the Sun pulls. If both are equal, the Sun has no strength, and $w$ runs evenly on a straight line. If the speed is smaller, the Sun *pushes*, and the point bends the other way, on the other branch.
 :::
@@ -460,7 +460,7 @@ Let $S$ be the Sun and $F$ the other focus. Then $|PF| = 2a - r_0$. So $F$ lies 
 $$|PQ| \le (2a - r_0) + (2a - |QS|) ,$$
 for the other condition, that $|PQ|$ is at least the difference $\bigl||QS| - r_0\bigr|$ of the radii, is always true. That $|QS| \le 2a$ follows: $|QS| \le |PQ| + r_0$, and together with the inequality this gives $2|QS| \le 4a$. So the points in reach are those with
 $$|QS| + |QP| \le 4a - r_0 .$$
-*The edge is an ellipse, and its foci are the Sun and the place of the thrower.* For $r_0 = 2$ and $a = 2$ the sum is $6$, so this ellipse has the half axes $3$ and $\sqrt8$. (On the ray from the Sun through $P$ the circles only touch, and there the straight throws arrive.)
+*The edge is an ellipse, and its foci are the Sun and the place of the thrower.* For $r_0 = 2$ and $a = 2$ the sum is $6$, so this ellipse has the half axes $3$ and $\sqrt8$. (On the ray from the Sun through $P$ the circles only touch. These points are reached only by the straight throws, which we have left out.)
 :::
 
 The fountain is the case in which the Sun is very far away. Then the ellipse with one focus at $S$ looks like a parabola with a focus at $P$. And the number $4a - r_0$ grows without a limit when $E$ comes near $0$. With $E = 0$ the whole plane is open. This needs $v^2 = \frac{2\mu}{r_0}$, just $\sqrt2$ times the speed of a circle through $P$.
@@ -560,7 +560,7 @@ Walk in the direction in which the board rises fastest and compare it with the c
 +++ Ours
 A point $w$ is on the orbit if the board and the cone have the same height above it. So the orbit lies exactly under the curve in which the board cuts the cone. The board rises by $|e|$ for each unit in the direction of $e$, and falls in the opposite direction.
 
-If $|e| < 1$, the board meets each line of the cone, since the cone is steeper. The cut is closed, an ellipse. If $|e| = 1$, the board is parallel to one line of the cone and never meets it there: a parabola. If $|e| > 1$, the board stays above the cone in some directions, and the curve runs away: a branch of a hyperbola. (So it must be by what we know about planets. The next task has the calculation.) If $e = 0$, the board is level and the orbit is a circle.
+If $|e| < 1$, the board meets each line of the cone, since the cone is steeper. The cut is closed, an ellipse. If $|e| = 1$, the board is parallel to one line of the cone and never meets it there: a parabola. If $|e| > 1$, the board stays above the cone in some directions, and the curve runs away: a branch of a hyperbola. (For the orbits of planets we know these three names from the energy. The next task calculates them from the board.) If $e = 0$, the board is level and the orbit is a circle.
 :::
 
 So *a focus is the place under the tip of the cone.* This is the shortest explanation why the Sun does not stand in the middle: the board is higher on one side, and there the cut goes farther out.
@@ -581,7 +581,7 @@ $$\begin{aligned}|w - f|^2 &= r^2 - 4a(r - q) + 4a^2|e|^2\\ &= r^2 - 4ar + 4a^2 
 As $r \le \frac q{1 - |e|} = a(1 + |e|) < 2a$, we get $|w - f| = 2a - r$, the string. For $|e| > 1$ put $a = \frac q{|e|^2 - 1}$ and $f = -2ae$. The same calculation gives $|w - f| = r + 2a$, a branch of a hyperbola. For $|e| = 1$ the right side is the distance of $w$ from the line $\langle e, w\rangle = -q$, so the curve is a parabola.
 :::
 
-We have looked at the shadow on the table. What about the cut itself, up in the board? The shadow falls straight down, and this is an affine map from the board to the table that can be undone. So the cut is a pressed shadow, and with the shadow it is an ellipse, a parabola or a branch of a hyperbola. [Two balls in the cone](R:dev.geo.conics.cone.same-at-both-ends) show the foci of the cut itself. If the board is not level, they are not the points above the foci of the shadow.
+We have looked at the shadow on the table. What about the cut itself, up in the board? The shadow is the cut, pressed in the direction in which the board rises. So the cut is the shadow, stretched by the factor $\sqrt{1 + |e|^2}$. Take the $x$-axis in this direction. The shadow is symmetric to it. So its equation is $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ or $y^2 = cx$, if the zero of $x$ is put in the right place. The stretching changes only the numbers $a$ and $c$. So the cut is an ellipse, a branch of a hyperbola or a parabola as well. [Two balls in the cone](R:dev.geo.conics.cone.same-at-both-ends) show the foci of the cut itself. If the board is not level, they are not the points above the foci of the shadow.
 
 ## Three looks at the sky
 
@@ -603,7 +603,7 @@ Each orbit is the shadow of a cut with a board. What can two boards have in comm
 Two different boards have either no point in common or a line. A common point of the orbits is a point at which both boards have the same height as the cone, so it lies under a point of the cone on this line. A line meets the cone in at most two points or runs along it to the tip. The last is impossible, for the boards pass above the tip: $q > 0$. So there are *at most two* crossings. Two ellipses in general can cross in four points, for example a lying one and a standing one with the same centre.
 :::
 
-This also shows why three sightings are enough. Three points of the cone, none of them the tip, lie on one line only if all three planets stand on the same ray from the Sun. Otherwise at most one board passes through them, and so there is at most one orbit. (With wrong data there may be none. For three places on one line the board might have to stand upright, or it might pass through the tip or below it.)
+This also shows why three sightings are enough. Three points of the cone, none of them the tip, lie on one line only if all three places lie on one ray from the Sun. Otherwise at most one board passes through them, and so there is at most one orbit. (With wrong data there may be none. If the three places lie on one line, the board would have to stand upright. Otherwise it might pass through the tip or below it.)
 
 ## A little more pull
 

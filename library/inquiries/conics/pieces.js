@@ -129,7 +129,7 @@ export const pieces = {
     const at = plane(88), near = plane(46, -40), wide = plane(30, -40), far = plane(17, -40);
     let k = 1, B = [0.4, 1.1], u = 0;
     const A = [1.9, 0], gl = S("g", {}, left), gr = S("g", {}, right);
-    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), show()) });
+    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), (B = [Math.min(1.2, B[0]), B[1]]), show()) });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
@@ -151,7 +151,7 @@ export const pieces = {
       kick.draw();
       say(says, X.squareWords(k, A, B));
     };
-    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, (v) => ((k = v), (B = v < 0 ? [0.6, 2.2] : [0.4, 1.1]), show())), slider("Let both points run", 0, 1, 0.005, 0, (v) => ((u = v), show())), says));
+    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, (v) => (v !== k && (v < 0 || k < 0) && (B = v < 0 ? [0.6, 2.2] : [0.4, 1.1]), (k = v), show())), slider("Let both points run", 0, 1, 0.005, 0, (v) => ((u = v), show())), says));
     show();
   },
 
@@ -178,7 +178,7 @@ export const pieces = {
     const place = el("<div></div>");
     const make = () => place.replaceChildren(slider("Direction of the throw", sun ? 10 : 6, sun ? 170 : 174, 4, deg, (v) => ((deg = v), all.includes(v) || all.push(v), show())));
     const begin = () => ((deg = 70), (all = [70]), make(), show());
-    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in all directions", () => ((all = X.range(sun ? 41 : 43).map((i) => (sun ? 10 : 6) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Show the foci", () => ((foci = !foci), show())], ["Begin again", begin]]), says));
+    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in all directions", () => ((all = X.range(sun ? 41 : 43).map((i) => (sun ? 10 : 6) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Foci on or off", () => ((foci = !foci), show())], ["Begin again", begin]]), says));
     make();
     show();
   },

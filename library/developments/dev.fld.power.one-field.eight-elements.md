@@ -41,7 +41,7 @@ The remainders modulo $8$ do not help: there $2\cdot4=0$, and in a field a produ
 
 What are the powers of $a$? Multiply by $a$ each time, and replace $a^3$ by $a+1$:
 
-$$a^3=a+1,\quad a^4=a^2+a,\quad a^5=a^2+a+1,\quad a^6=a^2+1,\quad a^7=1 .$$
+$$\begin{aligned}a^3&=a+1,&a^4&=a^2+a,\\a^5&=a^2+a+1,&a^6&=a^2+1,\\a^7&=1 .\end{aligned}$$
 
 So all seven elements other than $0$ are powers of $a$.
 
@@ -51,7 +51,7 @@ Does the second polynomial $X^3+X^2+1$ have a root in this field? Try $a+1$.
 $(a+1)^2=a^2+1$, and $(a+1)^3=(a^3)^3=a^9=a^2$. So $(a+1)^3+(a+1)^2+1=a^2+a^2+1+1=0$. Yes, $a+1$ is a root.
 :::
 
-So the friend's field fits into yours, and both have $8$ elements. They are one field again. For $8$ elements the matter is settled.
+So the friend's field fits into yours, and both have $8$ elements. They are one field again. And these two are the only polynomials of degree $3$ with leading coefficient $1$ and without a root modulo $2$. So whoever invents a root in this way gets this field, and every field with $8$ elements arises in this way. For $8$ elements the matter is settled.
 
 But it was settled by trying. For $2^{100}$ elements one would need an irreducible polynomial of degree $100$ modulo $2$. Does one exist? If there are several, do they all give the same field? Trying does not get us far here.
 
@@ -97,7 +97,7 @@ Which numbers $q$ can occur? In a finite field the sums $1,1+1,1+1+1,\dots$ must
 
 ## From the equation back to the field
 
-Now turn it round. Take a prime $p$ and a power $q=p^n$. We want a field with $q$ elements. We do not know one yet, but we know the equation that all its elements would have to satisfy. So take a field $L$ that contains the field with $p$ elements, so that $p\cdot1=0$ in $L$, and in which $X^q-X$ splits into factors of degree $1$. Collect its roots:
+Now turn it round. Take a prime $p$ and a power $q=p^n$. We want a field with $q$ elements. We do not know one yet, but we know the equation that all its elements would have to satisfy. So take a field $L$ that contains the field with $p$ elements, so that $p\cdot1=0$ in $L$, and in which $X^q-X$ splits into factors of degree $1$. There is one, since one can adjoin one root after the other. Collect its roots:
 
 $$R=\{x\in L: x^q=x\} .$$
 
@@ -108,7 +108,7 @@ One should not expect it. A set of roots is hardly ever a field. Take $x^3=x$ mo
 ::live fld-finite/powers
 
 :::pause
-Go through the exponents for the field with $25$ elements. For which of them are the solutions closed under sums? Which of these are no surprise?
+Go through the exponents for the field with $25$ elements. For which of them are the solutions closed under sums? Which of these exponents are powers of the prime, and what is the reason for the others?
 +++
 For $5$, $21$ and $25$. The numbers $5$ and $25$ are powers of $5$. The number $21$ is only a disguise of $5$. For every $x\ne0$ in this field $x^{24}=1$. So $x^{20}=1$ says the same as $x^{-4}=1$, that is, $x^4=1$. In the field with $9$ elements the same thing happens with $3$, $7$ and $9$.
 :::

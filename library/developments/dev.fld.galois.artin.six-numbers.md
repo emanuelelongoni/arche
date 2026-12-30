@@ -101,13 +101,15 @@ Let $a\in L$. The images $\sigma(a)$ with $\sigma\in G$ are at most $|G|$ elemen
 No. Over the rational functions in two variables modulo $p$ adjoin a $p$th root of each variable. Then each element has at most the degree $p$, but the extension has the degree $p^2$. [When is one element enough to generate an extension?](/read/dev.fld.galois.primitive.three-digits)
 :::
 
-In our case the step can be repaired: the polynomial $f$ has simple roots only, so all elements are separable, and then one element generates every finite part of $L$. But there is a direct way, and it explains more.
+In our case the step can be repaired: the polynomial $f$ has simple roots only (one says that the elements are *separable*), and then one element generates every finite part of $L$. But there is a direct way, and it explains more.
 
 ## The shortest solution
 
 Let $n=|G|$. Suppose that $n+1$ elements $u_1,\dots,u_{n+1}$ of $L$ were linearly independent over $K$. We write down the equations
 
-$$\sigma(u_1)x_1+\sigma(u_2)x_2+\dots+\sigma(u_{n+1})x_{n+1}=0,\qquad\text{one for each }\sigma\in G .$$
+$$\sigma(u_1)x_1+\sigma(u_2)x_2+\dots+\sigma(u_{n+1})x_{n+1}=0 ,$$
+
+one for each $\sigma\in G$.
 
 These are $n$ linear equations with $n+1$ unknowns in the field $L$. So there is a solution in $L$ that is not $0$. The equation for $\sigma=1$ says $\sum u_jx_j=0$. If the $x_j$ lay in $K$, this would contradict the independence. But they lie only in $L$.
 
@@ -139,7 +141,7 @@ How does one find fixed elements, if nobody hands one a $j$? One adds up over th
 
 $$T(a)=\sum_{\sigma\in G}\sigma(a) .$$
 
-This *orbit sum* is always fixed. In the opening we saw that it may be boring, since $T(x)=3$. Could it be that all orbit sums together are boring?
+This *orbit sum* is always fixed. If several $\sigma$ give the same number, it is added as many times. For the extension of $K$ the sum is also called the *trace* of $a$. In the opening we saw that it may be boring, since $T(x)=3$. Could it be that all orbit sums together are boring?
 
 :::pause no
 The field with four elements $\{0,1,\omega,\omega+1\}$ has the automorphism $a\mapsto a^2$. The group has two elements. Calculate $T(1)$. Are all orbit sums $0$?
@@ -147,7 +149,7 @@ The field with four elements $\{0,1,\omega,\omega+1\}$ has the automorphism $a\m
 $T(1)=1+1=0$. But $T(\omega)=\omega+\omega^2=1$. So they are not all $0$.
 :::
 
-It is never the case that all orbit sums are $0$. The reason is the same trick as before, a shortest relation:
+It is never the case that all orbit sums are $0$. The reason is the same trick as before, a shortest relation. The theorem is due to Dedekind:
 
 :::atom fld.galois.independence | Different automorphisms are independent
 Let $\sigma_1,\dots,\sigma_n$ be different automorphisms of a field $L$, and let $c_1,\dots,c_n\in L$ with $c_1\sigma_1(a)+\dots+c_n\sigma_n(a)=0$ for all $a\in L$. Then all $c_i$ are $0$.
@@ -175,7 +177,7 @@ What is the orbit sum of $x^2$ for the group of six? And that of $\frac1{x^2}$? 
 
 Why these six functions? Take four different points on a line and a photograph of the line. [The cross-ratio][^cross] $\lambda$ of the four points is the same in each photograph. But it depends on the order in which one names the points. If one names the same four points in another order, one gets one of the six values $\lambda,1-\lambda,\frac1\lambda,\frac1{1-\lambda},\frac{\lambda-1}\lambda,\frac\lambda{\lambda-1}$.
 
-[^cross]: If one carries the first three points to $\infty$, $0$ and $1$ by a projective map, the fourth one goes to $\lambda$.
+[^cross]: A projective map is $x\mapsto\frac{ax+b}{cx+d}$ with $ad-bc\ne0$. It may send a point to $\infty$, the point that is added to the line. If one carries the first three points to $\infty$, $0$ and $1$ by such a map, the fourth one goes to $\lambda$.
 
 :::pause
 You see two sets of four points, without names. When is one a photograph of the other? Which number would you calculate?

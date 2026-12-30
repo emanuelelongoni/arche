@@ -30,7 +30,7 @@ Where could the angle come from? And what do these three numbers say about the f
 
 Name the roots $\alpha_1,\dots,\alpha_4$. The three numbers are
 
-$$\beta_1=\alpha_1\alpha_2+\alpha_3\alpha_4,\qquad\beta_2=\alpha_1\alpha_3+\alpha_2\alpha_4,\qquad\beta_3=\alpha_1\alpha_4+\alpha_2\alpha_3 .$$
+$$\begin{aligned}\beta_1&=\alpha_1\alpha_2+\alpha_3\alpha_4,\\\beta_2&=\alpha_1\alpha_3+\alpha_2\alpha_4,\\\beta_3&=\alpha_1\alpha_4+\alpha_2\alpha_3 .\end{aligned}$$
 
 If one exchanges the names of the roots in any way, one gets the same three numbers, at most in another order. So [one can find an equation for them][^values]. Its coefficients are symmetric expressions in the $\alpha_i$. Here the elementary symmetric values are $s_1=0$, $s_2=0$, $s_3=-8$ and $s_4=12$.
 
@@ -120,7 +120,7 @@ Let $2\ne0$ in $K$. Then $H$ consists of the even permutations, $k=2$, the value
 ## An answer that misleads
 
 :::pause no
-"If the value of $P$ lies in $K$, then the group keeps $P$. For the value does not change under a symmetry." Test this with $x^4-2$. Its roots are $\alpha_1=c$, $\alpha_2=ic$, $\alpha_3=-c$, $\alpha_4=-ic$ with $c=\sqrt[4]2$. Take $P=x_1+x_3$.
+"If the value of $P$ lies in $K$, then the group keeps $P$. For the value does not change under a symmetry." Test this with $x^4-2$. Its roots are $\alpha_1=c$, $\alpha_2=ic$, $\alpha_3=-c$, $\alpha_4=-ic$ with $c=\sqrt[4]2$. Take $P=x_1+x_3$. Is the sentence right?
 +++
 It is wrong. The value of $x_1+x_3$ is $c-c=0$, a rational number. But the quarter turn sends $c$ to $ic$ and turns $P$ into $x_2+x_4$. The *value* did not change, but the expression did.
 :::
@@ -224,6 +224,6 @@ In (b), $2$ is a root of the cubic. So you know the sum and the product of $\alp
 (a) The three expressions have different values, as we saw. So every $\sigma\in G$ keeps $x_1x_2+x_3x_4$, that is, it carries the pair $\{1,2\}$ to itself or to $\{3,4\}$. Those that carry it to itself form a subgroup $G_0$ of index $1$ or $2$. Let $E$ be the field that $G_0$ fixes. It has the degree $1$ or $2$. The coefficients of $(x-\alpha_1)(x-\alpha_2)$ and of $(x-\alpha_3)(x-\alpha_4)$ are fixed by $G_0$, so they lie in $E$.
 
 (b) For $\beta_1=2$ the numbers $\alpha_1\alpha_2$ and $\alpha_3\alpha_4$ have the sum $2$ and the product $d=-1$. So they are $1\pm\sqrt2$. Let $\alpha_1+\alpha_2=-u$ and $\alpha_3+\alpha_4=u$. The coefficient of $x^2$ is $0=\beta_1-u^2$, so $u^2=2$. So
-$$x^4+4x-1=\bigl(x^2+\sqrt2\,x+v\bigr)\bigl(x^2-\sqrt2\,x+w\bigr),\qquad\sqrt2\,(w-v)=4 .$$
+$$\begin{gathered}x^4+4x-1=\bigl(x^2+\sqrt2\,x+v\bigr)\bigl(x^2-\sqrt2\,x+w\bigr),\\\sqrt2\,(w-v)=4 .\end{gathered}$$
 So $w-v=2\sqrt2$, that is, $v=1-\sqrt2$ and $w=1+\sqrt2$.
 :::

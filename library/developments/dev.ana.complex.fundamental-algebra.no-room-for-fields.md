@@ -30,7 +30,7 @@ A group of finite order has an order that is an odd number times a power of $2$.
 
 We put the two facts into the language of fields.
 
-*No odd degree above the real numbers.* Let $F$ be a field that contains $\mathbb{R}$ and has a finite odd degree over $\mathbb{R}$. Take $a\in F$. The degree of $a$ divides $[F:\mathbb{R}]$, so it is odd. So its minimal polynomial has odd degree, and [by its graph][^graph] a real root. An irreducible polynomial with a root has the degree $1$. So $a$ is real, and $F=\mathbb{R}$.
+*No odd degree above the real numbers.* Let $F$ be a field that contains $\mathbb{R}$ and has a finite odd degree over $\mathbb{R}$. Take $a\in F$. The degree of $a$ divides $[F:\mathbb{R}]$, so it is odd. So its minimal polynomial has odd degree, and [by its graph][^graph] a real root. An irreducible polynomial over $\mathbb{R}$ with a real root has the degree $1$. So $a$ is real, and $F=\mathbb{R}$.
 
 [^graph]: A real polynomial of odd degree changes its sign, and a continuous function that changes its sign has a zero. The proof uses what the real numbers have and the rational numbers do not in two places only: here, and below for the square roots of complex numbers.
 
@@ -45,7 +45,7 @@ Neither, at first. An odd degree over $\mathbb{C}$ is twice an odd number over $
 So we have two prohibitions, one for each of two small situations. The question is how to get from there to *all* finite extensions.
 
 :::pause no
-"Take the field $\mathbb{C}(a)$ of one root $a$, of degree $6$ or $8$ say, and go down by halves until the degree is $2$." Is this possible?
+"Take the field $\mathbb{C}(a)$ of one root $a$, of degree $8$ say, and go down by halves until the degree is $2$." Is this possible?
 +++
 One may not assume it. There are extensions of degree $4$ with no field in between, for example $\mathbb{Q}(a)$ with $a^4-2a-2=0$. [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields) An even degree does not promise a field of half the degree. The field of *one* root is the wrong field.
 :::
@@ -81,7 +81,7 @@ So $r=0$, $H=1$ and $E=\mathbb{C}$. All roots of $p$ are complex numbers.
 [The whole proof][^tower] is a tower with two dotted fields. The group demands them, and analysis forbids them.
 
 [^tower]: ![tower]
-  If the group had an odd part, there would be a field of odd degree over $\mathbb{R}$. If the rest above $\mathbb{C}$ were not trivial, there would be a field of degree $2$ over $\mathbb{C}$. Neither exists.
+  If the group had an odd part, there would be a field of odd degree greater than $1$ over $\mathbb{R}$. If the rest above $\mathbb{C}$ were not trivial, there would be a field of degree $2$ over $\mathbb{C}$. Neither exists.
 
 :::atom ana.complex.fundamental-algebra | The fundamental theorem of algebra
 Every polynomial with complex coefficients that is not constant has a complex root.
@@ -101,9 +101,9 @@ Let $K$ be a field of characteristic $0$ in which every polynomial of odd degree
 Yes. The field of a Sylow subgroup for the prime number $2$ has an odd degree over $K$. So it is $K$. So the degree $[L:K]$ is a power of $2$.
 :::
 
-If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed. The real algebraic numbers are such a field. So the algebraic numbers are algebraically closed as well.
+If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed: every polynomial over it that is not constant has a root in it. The real algebraic numbers, the real roots of polynomials with rational coefficients other than $0$, are such a field. So the algebraic numbers are algebraically closed as well.
 
-[^ordered]: For an ordered field it suffices that positive elements have square roots. The square root of $a+bi$ is found with real square roots only: its real part is $\pm\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$.
+[^ordered]: In an *ordered field* some elements are called positive, so that sums and products of positive elements are positive and of $x$ and $-x$ exactly one is positive if $x\ne0$. For such a field it suffices that positive elements have square roots. The square root of $a+bi$ is found with real square roots only: its real part is $\pm\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$.
 
 And where does the proof *break* for the rational numbers? There $X^3-2$ has an odd degree and no root. The first prohibition is missing, and with it everything.
 

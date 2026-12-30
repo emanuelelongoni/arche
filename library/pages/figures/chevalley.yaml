@@ -1,0 +1,44 @@
+# How the two proofs of Chevalley's theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement
+# above uses the one below.
+alt: >-
+  Two proofs that there is a common zero besides the origin, drawn as two stems. The left one shows that the number of common zeros is a multiple of p,
+  because the sum of all values of every polynomial of small degree is 0. The right one shows that a polynomial which is 1 only at the origin needs the full
+  degree, because two polynomials with small exponents and the same values are equal. Both stand on the fact that every element other than 0 has the power
+  q minus 1 equal to 1, and that a polynomial has no more roots than its degree.
+caption: 'The left proof adds the values of $P$. The right one compares $P$ with the polynomial that singles out the origin.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: 'there is a common zero<br>besides the origin'
+    wide: [50, 56, 46, 96]
+    narrow: [50, 56, 74, 96]
+    tone: goal
+  number:
+    text: '**Add the values**<br>$p$ divides the number<br>of common zeros'
+    wide: [22, 216, 38, 116]
+    narrow: [24, 216, 45, 134]
+  single:
+    text: '**Compare**<br>to single out one point<br>costs the degree $n(q-1)$'
+    wide: [77, 216, 40, 116]
+    narrow: [76, 216, 45, 134]
+  sums:
+    text: 'below degree $n(q-1)$<br>all values add up to $0$'
+    wide: [22, 390, 38, 92]
+    narrow: [24, 420, 45, 110]
+  reduced:
+    text: 'same values, exponents<br>below $q$: same polynomial'
+    wide: [77, 390, 40, 92]
+    narrow: [76, 420, 45, 110]
+  ground:
+    text: '$c^{q-1} = 1$ for $c \ne 0$, and no polynomial<br>has more roots than its degree'
+    wide: [50, 584, 56, 90]
+    narrow: [50, 664, 88, 92]
+    tone: ground
+struts:
+  - [number, goal, 14, -20]
+  - [single, goal, 14, 20]
+  - [sums, number, 14, 0]
+  - [reduced, single, 14, 0]
+  - [ground, sums, 14, -60]
+  - [ground, reduced, 14, 60]

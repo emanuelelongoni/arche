@@ -1,0 +1,180 @@
+owner: dev.fld.power.digits.beads-on-a-ring
+piles:
+- name: digits
+  title: Read the digits
+  show: 2
+  place: after the statement on digits
+  note: '*Write the exponent in base $q$.* Turning the word is raising to the power $q$. So the length of the shortest period is the degree of the element.'
+  items:
+  - id: dev.fld.power.digits.beads-on-a-ring/same-polynomial
+    marks:
+      purpose: same-necklace
+      capability: apply
+      about: &id001
+      - fld.power.digits
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Near exponents belong to the same polynomial.
+    form: choice
+    many: true
+    question: Let $a$ generate the nonzero elements of a field with $32$ elements. Which of these have the same minimal polynomial over $\mathbb{F}_2$ as $a^5$?
+    options:
+    - $a^{10}$
+    - $a^6$
+    - $a^{18}$
+    - $a^{9}$
+    - $a^{25}$
+    notes:
+    - ''
+    - $6=00110$. Can one turn it into $00101$?
+    - ''
+    - ''
+    - $25=11001$ has three ones.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $5=00101$. Its other positions are $01010=10$, $10100=20$, $01001=9$ and $10010=18$. The words of $6$ and of $25$ are not among them.
+    lean:
+      status: open
+  - id: dev.fld.power.digits.beads-on-a-ring/length-from-word
+    marks:
+      purpose: degree-from-a-word
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: The degree is the number of digits.
+    form: numbers
+    question: Let $a$ generate the nonzero elements of a field with $3^4=81$ elements. The exponents are written with four digits in base $3$. Find the degrees over
+      $\mathbb{F}_3$ of the elements with these words.
+    rows:
+    - $1212$
+    - $1112$
+    - $2222$
+    answer:
+    - 2
+    - 4
+    - 1
+    explanation: $1212$ is the same again after two places. $1112$ has four different positions. $2222$ is the exponent $80$, so it stands for $1$, which lies in
+      $\mathbb{F}_3$.
+    lean:
+      status: open
+- name: coordinates
+  title: Coordinates that turn
+  show: 2
+  place: after the statement on normal bases
+  note: '*One element decides.* Test whether $b,b^q,b^{q^2},\dots$ are linearly independent. If their sum is $0$, they are not. That the sum is not $0$ is sometimes
+    enough, but not always.'
+  items:
+  - id: dev.fld.power.digits.beads-on-a-ring/square-in-coordinates
+    marks:
+      purpose: calculate-in-normal-basis
+      capability: apply
+      about: &id002
+      - fld.power.normal-basis
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Squaring squares each coordinate and leaves it in its place.
+    form: choice
+    question: In a field with $16$ elements let $b,b^2,b^4,b^8$ be a basis over $\mathbb{F}_2$, and $x=b+b^4+b^8$. What is $x^4$?
+    options:
+    - $b+b^4+b^8$
+    - $b+b^2+b^4$
+    - $b+b^2+b^8$
+    - $b^2+b^4+b^8$
+    notes:
+    - 'Move every summand two places: $b\mapsto b^4$, $b^4\mapsto b^{16}$, $b^8\mapsto b^{32}$.'
+    - ''
+    - This is $x^2$. The exponent $4$ means two squarings.
+    - Which summand goes to $b^8$? None?
+    answer: 1
+    explanation: The fourth power respects sums. So $x^4=b^4+b^{16}+b^{32}=b^4+b+b^2$.
+    lean:
+      status: open
+  - id: dev.fld.power.digits.beads-on-a-ring/find-in-nine
+    marks:
+      purpose: find-normal-element
+      capability: apply
+      about: *id002
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every generator of the field gives such a basis.
+    form: choice
+    many: true
+    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, which $b$ give a basis $b,b^3$ over $\mathbb{F}_3$?
+    options:
+    - $i$
+    - $1$
+    - $1+i$
+    - $2+i$
+    notes:
+    - $i^3=-i$.
+    - $1^3=1$.
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: $(x+yi)^3=x-yi$. So $b$ and $b^3$ are $x+yi$ and $x-yi$. They are independent exactly if $x\ne0$ and $y\ne0$. The element $i$ generates the field,
+      but $i+i^3=0$.
+    lean:
+      status: open
+- name: pictures
+  title: Choose the right picture
+  show: 2
+  place: after the two pictures have been compared
+  note: '*What is to become simple?* Products are simple in the exponents, sums in the coordinates. The rotation is simple in both.'
+  items:
+  - id: dev.fld.power.digits.beads-on-a-ring/which-picture
+    marks:
+      purpose: choose-a-description
+      capability: select
+      about:
+      - fld.power.digits
+      - fld.power.normal-basis
+      needs: []
+      world: finite fields
+      load: 1
+      belief: One description serves for everything.
+    form: choice
+    question: In a field with $2^n$ elements one wants to know how many $x$ satisfy $x^2+x=0$, $x^4+x=0$, and more generally which $x$ satisfy $x^2+x=c$ for a given
+      $c$. In which picture is the map $x\mapsto x^2+x$ easier to see?
+    options:
+    - In the digits of the exponents.
+    - In the coordinates of a normal basis.
+    - In both in the same way.
+    notes:
+    - How would you find the exponent of a sum?
+    - ''
+    - The map contains a sum.
+    answer: 1
+    explanation: In a normal basis one takes the word, turns it by one place and adds the two words bead by bead. A sum of two powers of $a$ cannot be read off the
+      exponents.
+    lean:
+      status: open
+  - id: dev.fld.power.digits.beads-on-a-ring/necklaces-four-three
+    marks:
+      purpose: count-by-necklaces
+      capability: apply
+      about:
+      - fld.power.necklaces
+      needs: []
+      world: finite fields
+      load: 2
+      belief: There are as many polynomials as colourings.
+    form: numbers
+    question: How many necklaces with $4$ beads in $3$ colours are there? Add the numbers of monic irreducible polynomials over $\mathbb{F}_3$ of degrees $1$, $2$
+      and $4$, which are $3$, $3$ and $18$, and check with the rotations.
+    rows:
+    - number
+    answer:
+    - 24
+    explanation: '$3+3+18=24$. With rotations: $\frac14(3^4+3^2+2\cdot3)=\frac{96}4=24$. There are $3^4=81$ colourings, but most necklaces belong to four of them.
+      Degree $3$ is missing in the sum because $3$ does not divide $4$.'
+    lean:
+      status: open

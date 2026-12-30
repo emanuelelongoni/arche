@@ -46,7 +46,7 @@ export function AtWork({ id }: { id: string }) {
 }
 
 const MOVES = 4;
-/** At the foot of a reading: the techniques in its proofs, and one place far away for each. */
+/** At the foot of a reading: the techniques in the library's proofs of its theorems, which need not be the proofs that the page tells, and one place far away for each. */
 export function Moves({ moves }: { moves: Move[] }) {
   if (!moves.length) return null;
   const rows = (l: Move[]) => (
@@ -71,7 +71,7 @@ export function Moves({ moves }: { moves: Move[] }) {
   );
   return (
     <section className="links moves" aria-labelledby="moves">
-      <h2 id="moves">What the proofs here do</h2>
+      <h2 id="moves">Techniques that prove these theorems</h2>
       {rows(moves.slice(0, MOVES))}
       {moves.length > MOVES && (
         <details className="more">

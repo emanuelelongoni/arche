@@ -1,0 +1,32 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$E\cong A\oplus C$, in any way'
+- id: B
+  says: 'there are only finitely many linear maps $C\to A$ and $C\to C$'
+lines:
+- says: 'A linear map $C\to E$ goes to $0$ in $\operatorname{Hom}(C,C)$ exactly if its values lie in $A$.'
+  uses: []
+- says: 'So two maps $C\to E$ go to the same map $C\to C$ exactly if they differ by a map $C\to A$.'
+  uses: [1]
+- says: 'A map $C\to E$ is the same as a pair of a map $C\to A$ and a map $C\to C$.'
+  uses: [A]
+- says: 'So $|\operatorname{Hom}(C,E)|=|\operatorname{Hom}(C,A)|\cdot|\operatorname{Hom}(C,C)|$, and this is finite.'
+  uses: [B, 3]
+- says: 'So exactly $|\operatorname{Hom}(C,C)|$ different maps are reached, and these are all.'
+  uses: [B, 2, 4]
+- says: 'The identity of $C$ is reached. What is sent to it is a section.'
+  uses: [5]
+without:
+  A:
+    instead: '$E$ is any extension of $C$ by $A$'
+    stands: [1, 2]
+    why: 'Line 3 falls. A map to $E$ need not be a pair.'
+    still: The first two lines speak only of the projection from $E$ to $C$.
+    example: 'Let $E=\mathbb Z/4$ and $A=\{0,2\}$, so $C=\mathbb Z/2$. There are two homomorphisms $C\to E$, and both go to $0$. The identity is not reached.'
+  B:
+    instead: there may be infinitely many linear maps
+    stands: [1, 2, 3]
+    why: 'Line 4 falls, and with it the count. An infinite set can be as large as a proper part of it.'
+    still: The first three lines do not count anything.
+    example: 'Let $C$ be the sum of infinitely many copies of $\mathbb Z/2$, $E=\mathbb Z\oplus C$ and $A=2\mathbb Z\oplus0$. Then $E/A\cong\mathbb Z/2\oplus C\cong C$. But an element of $E$ over the class of $(1,0)$ has the form $(n,c)$ with $n$ odd, and its double is not $0$.'

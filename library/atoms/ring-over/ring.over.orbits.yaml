@@ -1,0 +1,31 @@
+id: ring.over.orbits
+kind: statement
+cluster: ring-over
+status: draft
+title: Points with the same invariants
+gist: For a finite group two points have the same invariants exactly if they lie in one orbit, and every consistent
+  list of values occurs.
+body: 'Let a finite group $G$ act on a commutative ring $B$ by automorphisms, and let $A$ be the ring of all $b\in
+  B$ with $gb=b$ for all $g\in G$.
+
+
+  (a) $B$ is integral over $A$.
+
+
+  (b) Two prime ideals $Q,Q''$ of $B$ satisfy $Q\cap A=Q''\cap A$ if and only if $Q''=gQ$ for some $g\in G$.
+
+
+  (c) Let $K$ be an algebraically closed field, let $G$ act on $K^n$ by linear maps, and let $A$ be the ring of
+  invariant polynomials. For every homomorphism $\chi:A\to K$ of $K$-algebras there is a point $v\in K^n$ with $\chi(F)=F(v)$
+  for all $F\in A$, and these points form exactly one orbit.'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.going-up
+  capability: read
+  reason: Know prime ideals in integral extensions.
+- atom: ring.invariants.separate
+  capability: read
+  reason: Know that invariants separate orbits.

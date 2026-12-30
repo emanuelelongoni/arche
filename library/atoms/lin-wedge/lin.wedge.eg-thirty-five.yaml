@@ -1,0 +1,29 @@
+id: lin.wedge.eg-thirty-five
+kind: example
+cluster: lin-wedge
+status: draft
+title: Thirty-five planes
+gist: Over the field with two elements one can count which sums of planes are planes.
+body: 'Let $K$ be the field with two elements and $V=K^4$. The space $\Lambda^2V$ has dimension $6$, so it has $63$
+  elements that are not $0$.
+
+
+  A subspace of dimension $2$ contains three vectors that are not $0$, and it has $3\cdot2$ ordered bases. All of
+  them have the same product, because every invertible matrix over $K$ has the determinant $1$. There are $15\cdot14$
+  ordered pairs of independent vectors, so there are $\frac{15\cdot14}{6}=35$ such subspaces. So $35$ of the $63$
+  elements are products, one for each plane.
+
+
+  The other $28$ have the form $v_1\wedge v_2+v_3\wedge v_4$ with a basis $v_1,\ldots,v_4$ of $V$. In coordinates
+  the $35$ are the solutions $p\ne0$ of $p_{12}p_{34}+p_{13}p_{24}+p_{14}p_{23}=0$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.plane-test
+  capability: apply
+  reason: Know the equation for a product.
+- atom: lin.wedge.shortest
+  capability: apply
+  reason: Know the form of the others.

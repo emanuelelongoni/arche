@@ -1,0 +1,114 @@
+owner: geo.inversion.stereographic
+piles:
+- name: shadow
+  title: Sizes
+  show: 2
+  note: '*The factor at the height $t$ is $\frac1{1 - t}$.*'
+  items:
+  - id: geo.inversion.stereographic/shadow-factor
+    marks: {purpose: use-the-factor, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a map of the globe, load: 1}
+    form: numbers
+    question: By which factor does the map enlarge a small piece at the height $t = \frac12$? And one at the height $t = -\frac35$?
+    rows:
+    - $t = \frac12$
+    - $t = -\frac35$
+    answer:
+    - 2
+    - 0.625
+    explanation: $\frac1{1 - \frac12} = 2$ and $\frac1{1 + \frac35} = \frac58$. Areas get the square of this factor, so $4$ and about $0.39$. So on one
+      map two countries of equal size can differ by a factor of ten. The shapes of small pieces are still right, and this makes the difference easy to overlook.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.stereographic/shadow-equator
+    marks: {purpose: see-what-is-kept, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a large triangle, load: 2}
+    form: choice
+    question: On the globe take the triangle of the north-south lines at $0^\circ$ and $90^\circ$ and the equator, on the southern half. All its angles
+      are right. What is its shadow?
+    options:
+    - A quarter of a disc, with three right angles
+    - A triangle with straight sides and three right angles
+    - A quarter of a disc, but the angles are no longer right
+    - A half plane
+    notes:
+    - ''
+    - No such triangle exists in the plane.
+    - The map keeps all angles.
+    - This would need a corner at $\infty$.
+    answer: 0
+    explanation: The two lines through the south pole become rays from $0$, the equator is the unit circle. The three angles are right, as on the globe.
+      The sum of the angles is $270^\circ$. This is no contradiction, because one side is curved. So keeping angles does not mean that straight ways stay
+      straight.
+    lean:
+      status: open
+      scope: To be written.
+- name: rational
+  title: Rational points
+  show: 2
+  note: '*Only $+$, $-$, $\cdot$ and $:$ occur, in both directions.*'
+  items:
+  - id: geo.inversion.stereographic/rational-find
+    marks: {purpose: find-a-point, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a rational shadow, load: 1}
+    form: numbers
+    question: A point of the sphere has the shadow $\frac12 + \frac12i$. What are its coordinates $x$ and $t$?
+    rows:
+    - $x$
+    - $t$
+    answer:
+    - 0.6666667
+    - -0.3333333
+    explanation: '$1 + |z|^2 = \frac32$, so $x = \frac{2 \cdot \frac12}{3/2} = \frac23$, $y = \frac23$ and $t = \frac{\frac12 - 1}{3/2} = -\frac13$. Check:
+      $\frac49 + \frac49 + \frac19 = 1$. So $1^2 + 2^2 + 2^2 = 3^2$ comes from the simplest shadow after $0$ and the points of the axes.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.stereographic/rational-middle
+    marks: {purpose: test-an-idea, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a point that is not rational, load: 2}
+    form: yesno
+    question: A point of the sphere has the coordinates $\bigl(\frac1{\sqrt2}, 0, \frac1{\sqrt2}\bigr)$. Is there a lamp position on the sphere with rational
+      coordinates and a plane through the centre for which its shadow is rational?
+    answer: false
+    explanation: A line through a rational lamp and a second rational point has a rational direction. Then its second common point with the sphere is rational as well, because one solution of the quadratic equation is already rational. So a rational shadow would belong to a rational point, whatever the plane is.
+    lean:
+      status: open
+      scope: To be written.
+- name: rhumb
+  title: A fixed course
+  show: 2
+  note: '*Angles on the globe, and lengths, too.*'
+  items:
+  - id: geo.inversion.stereographic/rhumb-length
+    marks: {purpose: use-the-length, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a ship on a fixed course, load: 1}
+    form: numbers
+    question: A ship sails from pole to pole on a globe of radius $1$ and always makes the angle $60^\circ$ with the direction to the north. How long is
+      its way, as a multiple of $\pi$?
+    rows:
+    - the length divided by $\pi$
+    answer:
+    - 2
+    explanation: The way north grows by $\cos60^\circ = \frac12$ of the way sailed. From pole to pole one has to go $\pi$ to the north, so $2\pi$ in all.
+      This is as long as the equator, although the ship goes around each pole infinitely often. The rounds become shorter so quickly that their sum is finite.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.stereographic/rhumb-shadow
+    marks: {purpose: see-the-shadow, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a ship on a fixed course, load: 1}
+    form: choice
+    question: A ship sails exactly to the east, so at $90^\circ$ to the north. What is the shadow of its way?
+    options:
+    - A circle around $0$
+    - A spiral around $0$
+    - A line
+    - A ray from $0$
+    notes:
+    - ''
+    - It arises for angles between $0^\circ$ and $90^\circ$.
+    - A line comes from a circle through the north pole.
+    - This is the way to the north.
+    answer: 0
+    explanation: 'The way is a circle of latitude, and its shadow crosses all rays from $0$ at a right angle. In the formula $\rho\frac{d\theta}{d\rho}
+      = \tan\alpha$ the angle $90^\circ$ is not allowed. The length $\frac\pi{\cos\alpha}$ grows without a bound for $\alpha$ near $90^\circ$: the ship
+      goes east and comes north very slowly.'
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A matrix is a basis
+  ask: Why is counting invertible matrices the same as counting ordered bases?
+  say: A linear map may do anything on a basis and is known from what it does there. So exactly one matrix carries the standard basis to a given list of
+    $n$ vectors, namely the matrix with this list as its columns, and it is invertible exactly if the list is a basis.
+- part: One vector after the other
+  ask: What must the next vector avoid, and why does it not matter which vectors came before?
+  say: 'It must avoid the span of the vectors that are there. Over a field with $q$ elements the span of $k$ independent vectors has $q^k$ elements, whichever
+    they are. So there are $q^n - q^k$ choices. It is not enough to avoid zero after dividing out the old vectors: multiples of them may still be added.'
+- part: Only the last columns are in danger
+  ask: Why does the share of the invertible matrices over a given finite field not tend to zero as the matrices grow?
+  say: The column after $k$ independent ones spoils the list with the chance $q^{k-n}$. This is tiny except for the last few columns, and the chances add
+    up to a geometric series. So the losses have a bound that does not depend on $n$.
+- part: One danger on the average
+  ask: On the average one sum of columns is zero in a large matrix of coin tosses. Why do many matrices have none?
+  say: The average does not say how the sums are spread. Their number is always one less than a power of two, and the matrices with three or seven of them
+    make up for those with none.
+- part: The matrices of determinant one
+  ask: Why do equally many matrices belong to each determinant other than zero?
+  say: The determinant is a homomorphism from the invertible matrices onto the non-zero numbers of the field. The matrices with a given determinant are
+    a coset of its kernel, and over a finite field all cosets have the same size.

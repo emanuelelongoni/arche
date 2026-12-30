@@ -1,0 +1,203 @@
+owner: dev.top.loops.degree-homotopy.four-bearings
+piles:
+- name: count-turns
+  title: How many turns?
+  show: 2
+  place: after the definition of the degree
+  note: '*Add the angles.* For a product the numbers of turns are added, for a quotient subtracted. A factor that never comes
+    near a certain direction makes no turn.'
+  items:
+  - id: dev.top.loops.degree-homotopy.four-bearings/degrees
+    marks:
+      purpose: compute-degree
+      capability: apply
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 1
+      belief: The conjugate turns as often as z.
+    form: numbers
+    question: Let $z$ go once around the circle $|z| = 1$, counterclockwise. How often does the value turn? Clockwise turns count as negative.
+    rows:
+    - $z^3$
+    - the complex conjugate $\overline z$
+    - $z^2 \, \overline z^{\,5}$
+    - $-z$
+    answer:
+    - '3'
+    - '-1'
+    - '-3'
+    - '1'
+    explanation: On the circle $\overline z = z^{-1}$, so the third value is $z^{-3}$. The constant factor $-1$ moves the
+      angle by $\frac12$ and does not change how much it grows.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.degree-homotopy.four-bearings/angle-functions
+    marks:
+      purpose: degree-from-lift
+      capability: apply
+      about:
+      - top.loops.path-lifting
+      needs: []
+      world: paths
+      load: 1
+      belief: The degree counts all rounds, forwards and backwards alike.
+    form: numbers
+    question: The angle along a path in full turns is given by a formula, for $0 \le s \le 1$. How often does the path turn
+      in all?
+    rows:
+    - $3s - 2s^2$
+    - $\sin 2 \pi s$
+    - $5s + \frac14 \cos 4 \pi s$
+    answer:
+    - '1'
+    - '0'
+    - '5'
+    explanation: Only the values at both ends count. In the second case the angle grows to $1$, falls to $-1$ and comes back
+      to $0$. So the path goes round and back again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.degree-homotopy.four-bearings/no-turn
+    marks:
+      purpose: degree-zero
+      capability: recognise
+      about:
+      - top.loops.degree
+      needs: []
+      world: circle
+      load: 2
+      belief: A map that repeats values makes no turn.
+    form: choice
+    many: true
+    question: Which continuous maps $f$ of the circle to itself certainly have degree $0$?
+    options:
+    - $f$ does not take the value $-1$
+    - $f(1) = 1$
+    - $f(z) = f(\overline z)$ for all $z$
+    - $f(z) = f(-z)$ for all $z$
+    - the real part of $f(z)$ is never negative
+    notes:
+    - ''
+    - Look at the identity.
+    - ''
+    - Look at the square.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If a value is missing, the angle is caught between two neighbours. In the third case the second half of the
+      way is the first half walked back. For $f(z) = f(-z)$ the same way is walked twice, and the degree is even, for example
+      $2$ for $z^2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: deform-or-not
+  title: Can it be deformed?
+  show: 2
+  place: after the theorem on deformations
+  note: '*Compare the numbers of turns.* If they agree, average the angles. If they do not agree, no trick will help.'
+  items:
+  - id: dev.top.loops.degree-homotopy.four-bearings/same-class
+    marks:
+      purpose: classify-maps
+      capability: recognise
+      about:
+      - top.loops.degree-homotopy
+      needs: []
+      world: circle
+      load: 1
+      belief: Changing the speed changes the degree.
+    form: choice
+    many: true
+    question: Which maps of the circle can be deformed into $z \mapsto z^2$, with all stages maps of the circle to itself?
+    options:
+    - $z \mapsto -z^2$
+    - $z \mapsto \overline z^{\,2}$
+    - $z \mapsto z^3 \, \overline z$
+    - $z \mapsto z$, run through at double speed for half of the time, then at rest
+    notes:
+    - ''
+    - In which direction does it turn?
+    - ''
+    - How often does it turn?
+    answer:
+    - 0
+    - 2
+    explanation: The degrees are $2$, $-2$, $2$ and $1$. To deform $z^2$ into $-z^2$, turn all values by half a turn little
+      by little.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.degree-homotopy.four-bearings/least-meetings
+    marks:
+      purpose: count-coincidences
+      capability: apply
+      about:
+      - top.turns.coincidences
+      needs: []
+      world: circle
+      load: 1
+      belief: Maps with the same degree meet somewhere.
+    form: numbers
+    question: $f$ and $g$ are continuous maps of the circle to itself. What is the least number of points $z$ with $f(z) =
+      g(z)$ that is possible?
+    rows:
+    - $\deg f = 5$ and $\deg g = 2$
+    - $\deg f = 2$ and $\deg g = -2$
+    - $\deg f = \deg g = 7$
+    answer:
+    - '3'
+    - '4'
+    - '0'
+    explanation: The difference of the angles passes at least $|\deg f - \deg g|$ whole numbers. For $z^m$ and $z^n$ there
+      are exactly so many meetings, and $z^7$ and $-z^7$ never meet.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.degree-homotopy.four-bearings/short-way
+    marks:
+      purpose: classify-maps
+      capability: reconstruct
+      about:
+      - top.loops.degree-homotopy
+      needs: []
+      world: circle
+      load: 2
+      belief: Any two maps can be deformed into each other along short arcs.
+    form: fault
+    question: Someone wants to deform $f(z) = z$ into $g(z) = z^2$. Which is the first line that does not follow?
+    lines:
+    - For each $z$ the points $f(z)$ and $g(z)$ lie on the circle.
+    - If they are not opposite to each other, there is a shorter arc from $f(z)$ to $g(z)$, and it depends continuously on
+      $z$.
+    - So one can move $f(z)$ along this arc to $g(z)$, for all $z$ at once. This is a homotopy.
+    answer: 2
+    explanation: For $z = -1$ the points $-1$ and $1$ are opposite, and there is no shorter arc. If $z$ passes $-1$, the shorter
+      arc jumps from one side to the other. The degrees $1$ and $2$ show that no other way can work either.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.degree-homotopy.four-bearings/sum-of-notes
+    marks:
+      purpose: notes
+      capability: apply
+      about:
+      - top.turns.notes
+      needs: []
+      world: circle
+      load: 2
+      belief: If the sum is a whole number, it is the right one.
+    form: yesno
+    question: A path on the circle returns to its beginning. It is noted at finitely many times, among them the beginning
+      and the end. Two neighbouring notes are never opposite to each other. Is the sum of the short angles from note to note
+      always a whole number?
+    answer: true
+    explanation: The product of the quotients of neighbouring notes is $1$. So $e$ of the sum is $1$. The sum is a whole number
+      even if it is not the true number of turns.
+    lean:
+      status: open
+      scope: To be written.

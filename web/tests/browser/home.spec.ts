@@ -9,6 +9,8 @@ test("a visitor is told what this place is, and can try a question", async ({ pa
   await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
+  // The question changes with the day. One of them asks for numbers, and its button waits until they are written.
+  for (const field of await card.getByRole("textbox").all()) await field.fill("1");
   await card.getByRole("button").first().click();
   await expect(page.getByRole("link", { name: "Find where to begin" })).toBeVisible();
   // To try the question is not to begin.
@@ -36,7 +38,9 @@ test("somebody who studies here has their next step and their way, and no advert
   await expect(yours.getByText(/you seem to have \d+ of \d+ readings/)).toBeVisible();
   // What they study comes before the page of the day, until they choose otherwise.
   await expect(page.locator(".stage")).toHaveCount(0);
-  await page.getByLabel("The page of the day").check();
+  // The page of the day is fetched first, and the mark follows it a moment later. check() would look too early.
+  await page.getByLabel("The page of the day").click();
+  await expect(page.getByLabel("The page of the day")).toBeChecked();
   await expect(page.locator(".stage")).toBeVisible();
   await page.reload();
   await expect(page.locator(".stage")).toBeVisible();

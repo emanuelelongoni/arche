@@ -1,0 +1,50 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\varphi$ is real and infinitely often differentiable'
+- id: B
+  says: '$g$ is infinitely often differentiable, and $0$ outside a closed bounded interval'
+- id: C
+  says: '$\varphi''$ is $0$ at no point of the interval except $c$'
+- id: D
+  says: '$\varphi''''(c) \ne 0$'
+lines:
+- says: 'If a smooth function is $0$ outside the interval and near all zeros of $\varphi''$, its integral against $e^{i\lambda\varphi}$ is $O(\frac1\lambda)$. Integrate by parts.'
+  uses: [A]
+- says: 'Near $c$ there is a smooth coordinate $u$ with $u(c) = 0$, $u''(c) = \sqrt{|\varphi''''(c)|/2}$ and $\varphi = \varphi(c) + \epsilon u^2$.'
+  uses: [A, D]
+- says: 'For smooth $G$, $0$ outside a bounded interval, $\int G\,e^{\epsilon i\lambda u^2}du = G(0)\sqrt{\frac\pi\lambda}\,e^{\epsilon i\pi/4} + O(\frac1\lambda)$. Here $\varphi$ and $g$ do not occur.'
+  uses: []
+- says: 'Write $g = g_1 + g_2$ with smooth $g_1$ and $g_2$, where $g_1$ is $0$ outside the domain of $u$, and $g_2$ is $0$ near $c$.'
+  uses: [2, B]
+- says: 'The integral with $g_2$ is $O(\frac1\lambda)$.'
+  uses: [1, 4, C]
+- says: 'The integral with $g_1$ becomes one as in line 3, with $G(0) = g(c)\sqrt{2/|\varphi''''(c)|}$.'
+  uses: [2, 3, 4]
+- says: 'The sum of the two is the formula.'
+  uses: [5, 6]
+without:
+  A:
+    instead: '$\varphi$ may have complex values'
+    stands: [3]
+    why: 'Line 1 falls. It uses that $e^{i\lambda\varphi}$ has the size $1$.'
+    still: 'Line 3 does not speak of $\varphi$.'
+    example: 'For $\varphi(t) = -it$ the integrand is $g(t)e^{\lambda t}$. The derivative $\varphi''$ is never $0$, and yet the integral grows exponentially, if $g \ge 0$ is positive at some $t > 0$.'
+  B:
+    instead: '$g$ may be infinite at a point, with a finite integral'
+    stands: [1, 2, 3]
+    why: 'Line 4 falls. One of the two pieces keeps the bad place.'
+    still: 'The first three lines do not speak of $g$.'
+    example: 'For $\varphi(t) = t$ and $g(t) = \frac1{\sqrt{|t|}}$ on $[-1, 1]$ the phase stands still nowhere, and the integral is of the size $\frac1{\sqrt\lambda}$.'
+  C:
+    instead: '$\varphi''$ may be $0$ at another point too'
+    stands: [1, 2, 3, 4, 6]
+    why: 'Line 5 falls. $g_2$ need not be $0$ near the other point.'
+    still: 'The part near $c$ is calculated as before.'
+    example: 'For $\frac{t^3}3 - t$ the points $1$ and $-1$ give two waves of the same size, which add up or cancel.'
+  D:
+    instead: '$\varphi''''(c)$ may be $0$'
+    stands: [1, 3]
+    why: 'Line 2 falls. Near $c$ the phase does not look like a square.'
+    still: 'Line 1 looks only at places where the phase moves, and line 3 is about $u^2$ itself.'
+    example: 'For $t^3$ and $c = 0$ the integral is of the size $\lambda^{-1/3}$, if $g(0) \ne 0$.'

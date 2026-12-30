@@ -1,0 +1,188 @@
+owner: dev.fld.equation.other-roots.a-formula-for-two
+piles:
+- name: one-root
+  title: Is there a formula?
+  show: 2
+  place: after the tool
+  note: '*First look for a rational root, then calculate the discriminant.* It is a square, or it is not.'
+  items:
+  - id: dev.fld.equation.other-roots.a-formula-for-two/which-have
+    marks:
+      purpose: test-the-discriminant
+      capability: apply
+      about:
+      - fld.equation.other-roots
+      needs: []
+      world: cubics over the rationals
+      load: 2
+      belief: Three real roots are enough for a formula.
+    form: choice
+    many: true
+    question: All these polynomials are irreducible over $\mathbb{Q}$. For which ones are the other two roots polynomials in one root, with rational coefficients?
+    options:
+    - $x^3-3x+1$
+    - $x^3-4x+1$
+    - $x^3-9x+9$
+    - $x^3+3x+1$
+    notes:
+    - ''
+    - $D=229$.
+    - ''
+    - $D=-135$ is negative.
+    answer:
+    - 0
+    - 2
+    explanation: $D=-4p^3-27q^2$ is $108-27=81=9^2$ for the first and $2916-2187=729=27^2$ for the third polynomial.
+    lean:
+      status: open
+  - id: dev.fld.equation.other-roots.a-formula-for-two/find-the-others
+    marks:
+      purpose: use-the-formula
+      capability: apply
+      about:
+      - fld.equation.other-roots
+      needs: []
+      world: angles
+      load: 2
+      belief: The other roots cannot be found without solving the equation.
+    form: choice
+    question: Let $a$ be a root of $x^3-3x+1$. Then $a^2-2$ is another root. Which is the third?
+    options:
+    - $2-a-a^2$
+    - $a-a^2+2$
+    - $-a^2-2$
+    notes:
+    - ''
+    - The sum of the three would be $2a$.
+    - The sum would be $a-4$.
+    answer: 0
+    explanation: The sum of the roots is $0$. So the third is $-a-(a^2-2)$.
+    lean:
+      status: open
+  - id: dev.fld.equation.other-roots.a-formula-for-two/difference
+    marks:
+      purpose: derivative-is-product
+      capability: apply
+      about:
+      - fld.equation.other-roots
+      needs: []
+      world: cubics
+      load: 2
+      belief: The derivative at a root says nothing about the other roots.
+    form: choice
+    question: The polynomial $f=(x-a)(x-b)(x-c)$ has three different roots. What is $f'(a)$?
+    options:
+    - $(a-b)(a-c)$
+    - $(a-b)(a-c)(b-c)$
+    - $0$
+    notes:
+    - ''
+    - This is $\delta$.
+    - Then $a$ would be a multiple root.
+    answer: 0
+    explanation: In the derivative of the product only the summand without the factor $x-a$ remains at $a$. So $\delta=f'(a)(b-c)$.
+    lean:
+      status: open
+- name: group
+  title: Even or not
+  show: 2
+  place: after the smallest field
+  note: '*The discriminant is a question to all symmetries at once: are you even?* The answer depends on the field.'
+  items:
+  - id: dev.fld.equation.other-roots.a-formula-for-two/over-larger-field
+    marks:
+      purpose: depends-on-field
+      capability: apply
+      about:
+      - fld.galois.cubic
+      needs: []
+      world: cube roots
+      load: 2
+      belief: The group of an equation does not depend on the field.
+    form: numbers
+    question: How many elements has the group of $x^3-5$ over $\mathbb{Q}$, over $\mathbb{Q}(\sqrt{-3})$ and over $\mathbb{R}$?
+    rows:
+    - over $\mathbb{Q}$
+    - over $\mathbb{Q}(\sqrt{-3})$
+    - over $\mathbb{R}$
+    answer:
+    - 6
+    - 3
+    - 2
+    explanation: '$D=-27\cdot25=(15\sqrt{-3})^2$. Over $\mathbb{R}$ the polynomial has one real root, and the conjugation exchanges the other two. The equation
+      is the same three times, and still the answers differ: over a larger field more numbers must stay fixed, so some symmetries can be lost, and here
+      some are.'
+    lean:
+      status: open
+  - id: dev.fld.equation.other-roots.a-formula-for-two/reducible-case
+    marks:
+      purpose: irreducible-needed
+      capability: explain
+      about:
+      - fld.galois.cubic
+      needs: []
+      world: reducible cubics
+      load: 3
+      belief: A square discriminant always gives three symmetries.
+    form: choice
+    question: $x^3-7x-6=(x+1)(x+2)(x-3)$ has the discriminant $400=20^2$. How many elements has its group over $\mathbb{Q}$?
+    options:
+    - $1$
+    - $3$
+    - $6$
+    notes:
+    - ''
+    - For this the polynomial has to be irreducible.
+    - ''
+    answer: 0
+    explanation: All roots are rational, so each symmetry fixes them. The identity is even, and this agrees with the theorem on the discriminant.
+    lean:
+      status: open
+  - id: dev.fld.equation.other-roots.a-formula-for-two/sign-of-conjugation
+    marks:
+      purpose: real-roots-by-sign
+      capability: apply
+      about:
+      - fld.inverse-galois.discriminant
+      needs: []
+      world: real polynomials
+      load: 2
+      belief: A positive discriminant means that all roots are real.
+    form: choice
+    question: A real polynomial of degree $4$ has four different complex roots and a positive discriminant. What follows for its real roots?
+    options:
+    - All four are real.
+    - None or all four are real.
+    - Two are real.
+    notes:
+    - For $x^4+1$ the discriminant is $256$.
+    - ''
+    - Then the conjugation is one exchange, and the discriminant is negative.
+    answer: 1
+    explanation: The conjugation is an even permutation. So it exchanges no pair or two pairs.
+    lean:
+      status: open
+  - id: dev.fld.equation.other-roots.a-formula-for-two/two-in-characteristic-two
+    marks:
+      purpose: characteristic-not-two
+      capability: explain
+      about:
+      - fld.inverse-galois.discriminant
+      needs: []
+      world: characteristic two
+      load: 3
+      belief: The theorem on the discriminant holds in every characteristic.
+    form: choice
+    question: Why does the theorem on the discriminant say nothing useful in characteristic $2$?
+    options:
+    - Because $\delta=0$ there
+    - Because $\delta=-\delta$ there, so $D$ is always a square in $K$
+    - Because there are no even permutations
+    notes:
+    - The roots are different, so $\delta\ne0$.
+    - ''
+    - ''
+    answer: 1
+    explanation: All permutations fix $\delta$, so $\delta\in K$ whatever the group is.
+    lean:
+      status: open

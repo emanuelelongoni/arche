@@ -1,0 +1,163 @@
+owner: top.mapping.ascoli
+piles:
+- name: margin-or-bound
+  title: Margin or bound?
+  show: 2
+  note: '*Two separate questions.* A bound says where the values are. A margin says how fast they can leave.'
+  items:
+  - id: top.mapping.ascoli/sets-of-functions
+    marks:
+      purpose: compact-closure
+      capability: recognise
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: strip
+      load: 2
+      belief: A bounded set of continuous functions has a compact closure.
+    form: choice
+    many: true
+    question: Which sets of functions on $[0, 1]$ have a compact closure for the greatest distance?
+    options:
+    - all $\cos(x + c)$ with real $c$
+    - all $cx$ with real $c$
+    - all $\sqrt{x + c}$ with $0 \le c \le 1$
+    - all $\frac{1}{1 + kx}$ with $k \ge 1$
+    notes:
+    - ''
+    - Look at the values at $1$.
+    - ''
+    - What happens near $0$?
+    answer:
+    - 0
+    - 2
+    explanation: The first are nowhere steeper than $1$ and lie between $-1$ and $1$. For the third $\sqrt{|y - x|}$ bounds
+      the change, whatever $c$ is, and the values are at most $\sqrt2$. In the fourth all functions have the value $1$ at
+      $0$, and at each $x > 0$ they tend to $0$. So there is no common margin at $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.ascoli/one-function
+    marks:
+      purpose: trivial-case
+      capability: recognise
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: any space
+      load: 1
+      belief: The condition on margins is a condition on each function.
+    form: yesno
+    question: A set contains only one continuous function on a compact space. Does it satisfy both conditions?
+    answer: true
+    explanation: The margin of a single continuous function is a common margin for the set, and one value is a compact set.
+      The same holds for finitely many functions. The conditions say something only for infinite sets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.ascoli/margin-for-ovens
+    marks:
+      purpose: margin-from-speed
+      capability: apply
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: ovens
+      load: 1
+      belief: The margin depends on how hot the oven is.
+    form: numbers
+    question: No oven changes by more than $1000$ degrees per unit of time.
+    rows:
+    - Two times whose distance is less than $\delta$ have temperatures that differ by less than $20$ degrees, for every oven.
+      The greatest $\delta$ for which this is certain is
+    - If one notes temperatures at the times $0, \frac1m, \frac2m, \dots, 1$, the greatest possible distance of a time from
+      a noted one is $\frac1{100}$ for $m =$
+    answer:
+    - 1/50
+    - '50'
+    explanation: $1000 \cdot \frac1{50} = 20$. Between two noted times the middle is the worst place, at a distance of $\frac1{2m}$.
+      The margin depends only on the common bound of the speed, and not on the oven.
+    lean:
+      status: open
+      scope: To be written.
+- name: what-follows
+  title: What follows from what?
+  show: 2
+  note: '*Closure or set?* The theorem speaks about the closure.'
+  items:
+  - id: top.mapping.ascoli/true-sentences
+    marks:
+      purpose: closure-or-set
+      capability: recognise
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: any space
+      load: 2
+      belief: As in space, a closed bounded set of functions is compact.
+    form: choice
+    many: true
+    question: Let $F$ be a set of continuous real functions on a compact space $K$. Which sentences are true?
+    options:
+    - If $F$ is compact, it has a common margin at each place.
+    - If $F$ has a compact closure, $F$ is closed.
+    - If $F$ is closed and satisfies both conditions, it is compact.
+    - If $F$ is closed and bounded, it is compact.
+    notes:
+    - ''
+    - Look at the integrals in the table.
+    - ''
+    - Think of the sines.
+    answer:
+    - 0
+    - 2
+    explanation: Compactness of the closure and closedness of the set are two things. Both together say that $F$ is compact.
+      Closed and bounded is enough for sets in $\mathbb R^n$ and not for sets of functions.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.ascoli/margin-of-closure
+    marks:
+      purpose: margin-of-closure
+      capability: recognise
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: any space
+      load: 2
+      belief: New limits may be steeper than all functions of the set.
+    form: yesno
+    question: A set $F$ has a common margin at each place for each error. Has its closure, for the greatest distance, common
+      margins too?
+    answer: true
+    explanation: Let $U$ be a margin of $F$ for the error $\frac\varepsilon2$. If $f_n \to f$ with $f_n \in F$, then $d(f(y),
+      f(x)) \le \frac\varepsilon2 < \varepsilon$ for $y \in U$. Such conditions with two places pass to limits. This is even
+      true for limits place by place.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.ascoli/necessity-proof
+    marks:
+      purpose: necessity-by-balls
+      capability: reconstruct
+      about:
+      - top.mapping.ascoli
+      needs: []
+      world: any space
+      load: 2
+      belief: For several margins one takes their union.
+    form: fault
+    question: Someone proves that a compact set $\Phi$ of maps has a common margin at $x$ for the error $\varepsilon$. Which
+      is the first line that does not follow?
+    lines:
+    - Finitely many balls of radius $\frac\varepsilon3$ cover $\Phi$, with the centres $f_1, \dots, f_m$.
+    - Each $f_i$ is continuous, so it has a margin $U_i$ at $x$ for the error $\frac\varepsilon3$.
+    - Let $U$ be the union of $U_1, \dots, U_m$. For $y \in U$ all $f_i$ satisfy $d(f_i(y), f_i(x)) < \frac\varepsilon3$.
+    - Each $f \in \Phi$ is close to some $f_i$, and so $d(f(y), f(x)) < \varepsilon$ for $y \in U$.
+    answer: 2
+    explanation: One needs the *intersection*. A place in $U_1$ need not lie in the margin of $f_2$. With the intersection
+      of finitely many open sets the proof is right, and it is another proof of the necessity, without the tube lemma. The
+      last line uses three terms again.
+    lean:
+      status: open
+      scope: To be written.

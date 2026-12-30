@@ -1,0 +1,192 @@
+owner: dev.fld.power.orbit-polynomial.counted-by-orbits
+piles:
+- name: ring
+  title: From an element to its polynomial
+  show: 2
+  place: after the statement on the polynomial of a ring
+  note: '*Follow the element until it returns.* Raise it to the power $q$ again and again. The number of steps is the degree, and the elements on the way are the
+    other roots.'
+  items:
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/degree-of-a-power
+    marks:
+      purpose: degree-from-the-ring
+      capability: apply
+      about: &id001
+      - fld.power.orbit-polynomial
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every element outside the smallest field has the full degree.
+    form: numbers
+    question: Let $a$ generate the group of the $15$ nonzero elements of a field with $16$ elements. Find the degrees over $\mathbb{F}_2$ of these elements.
+    rows:
+    - $a^3$
+    - $a^5$
+    - $a^7$
+    answer:
+    - 4
+    - 2
+    - 4
+    explanation: 'Squaring doubles the exponent modulo $15$. From $3$ one gets $6,12,9$ and then $3$ again: four steps. From $5$ one gets $10$ and then $5$: two steps.
+      From $7$ one gets $14,13,11$ and then $7$: four steps.'
+    lean:
+      status: open
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/other-roots
+    marks:
+      purpose: conjugates-of-a-root
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 1
+      belief: The other roots must be found by dividing.
+    form: choice
+    many: true
+    question: An irreducible polynomial of degree $3$ over $\mathbb{F}_5$ has the root $x$ in a larger field. Which of these are roots of it too?
+    options:
+    - $x^2$
+    - $x^5$
+    - $x^{25}$
+    - $x^{125}$
+    - $-x$
+    notes:
+    - The step is not squaring here. It must respect sums.
+    - ''
+    - ''
+    - ''
+    - Try $X^3+X+1$. There $(-x)^3-x+1=-(x^3+x)+1=2$, and this is not $0$.
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: One step is $x\mapsto x^5$, as $\mathbb{F}_5$ has five elements. The three roots are $x$, $x^5$ and $x^{25}$. And $x^{125}=x$.
+    lean:
+      status: open
+- name: count
+  title: Count without finding
+  show: 2
+  place: after the estimate of the number of irreducible polynomials
+  note: '*First take away what lives in smaller fields.* Then divide by the length of the ring. Only the divisors of $n$ matter, and each is counted with its own
+    rings.'
+  items:
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/degree-four-mod-three
+    marks:
+      purpose: count-irreducibles
+      capability: apply
+      about: &id002
+      - nt.functions.irreducible-count
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Divide the number of all elements by the degree.
+    form: numbers
+    question: How many monic irreducible polynomials of degree $4$ are there over $\mathbb{F}_3$?
+    rows:
+    - number
+    answer:
+    - 18
+    explanation: The field with $81$ elements has the smaller subfields with $3$ and $9$ elements, and the first lies in the second. So $81-9=72$ elements have a
+      ring of length $4$, and $\frac{72}4=18$.
+    lean:
+      status: open
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/product-of-all
+    marks:
+      purpose: which-factors
+      capability: explain
+      about:
+      - fld.power.orbit-polynomial
+      - nt.functions.irreducible-count
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Only polynomials of degree n divide X^(q^n) - X.
+    form: choice
+    many: true
+    question: Which of these are true for $X^{16}-X$ over $\mathbb{F}_2$?
+    options:
+    - Every irreducible polynomial of degree $4$ divides it.
+    - Every irreducible polynomial of degree $3$ divides it.
+    - Every irreducible polynomial of degree $2$ divides it.
+    - The square of some polynomial of degree at least $1$ divides it.
+    notes:
+    - ''
+    - Does $3$ divide $4$?
+    - ''
+    - It has $16$ different roots in the field with $16$ elements.
+    answer:
+    - 0
+    - 2
+    explanation: '$16=2^4$, so the irreducible factors are those of degrees $1$, $2$ and $4$, each once. The degrees add up: $1+1+2+3\cdot4=16$.'
+    lean:
+      status: open
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/exponent-not-prime-power
+    marks:
+      purpose: mistake-in-a-count
+      capability: explain
+      about: *id002
+      needs: []
+      world: finite fields
+      load: 3
+      belief: Taking away the maximal subfields once is enough.
+    form: fault
+    question: Someone counts the irreducible polynomials of degree $6$ over $\mathbb{F}_3$. Which is the first line that is wrong?
+    lines:
+    - The elements of degree $6$ lie in the field with $3^6=729$ elements, but in none of its smaller subfields.
+    - The largest smaller subfields have $3^3=27$ and $3^2=9$ elements.
+    - Together these two have $27+9=36$ elements.
+    - So $729-36=693$ elements have degree $6$.
+    answer: 2
+    explanation: The two subfields share the field with $3$ elements. Together they have $27+9-3=33$ elements. So $729-33=696$ elements have degree $6$, and there
+      are $\frac{696}6=116$ polynomials. The number $693$ is not even a multiple of $6$.
+    lean:
+      status: open
+- name: apart
+  title: Over a larger field
+  show: 2
+  place: after the statement on larger finite fields
+  note: '*Only two numbers matter:* the degree $n$ of the polynomial and the degree $m$ of the larger field over the smaller one. Their greatest common divisor is
+    the number of factors.'
+  items:
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/twelve-over-eight
+    marks:
+      purpose: factor-over-larger
+      capability: apply
+      about: &id003
+      - fld.power.larger-base
+      needs: []
+      world: finite fields
+      load: 1
+      belief: The number of factors is the degree of the extension.
+    form: numbers
+    question: An irreducible polynomial of degree $12$ over $\mathbb{F}_2$ is factored over the field with $2^8$ elements. How many irreducible factors are there,
+      and of which degree?
+    rows:
+    - number of factors
+    - degree of each
+    answer:
+    - 4
+    - 3
+    explanation: $\gcd(8,12)=4$. So the ring with twelve places falls into four rings with three places. It is tempting to answer $8$ factors, the degree of the larger
+      field. But a step of eight places in a ring of twelve meets only every fourth place, so there are $\gcd(8,12)$ rings.
+    lean:
+      status: open
+  - id: dev.fld.power.orbit-polynomial.counted-by-orbits/first-root
+    marks:
+      purpose: smallest-splitting-field
+      capability: apply
+      about: *id003
+      needs: []
+      world: finite fields
+      load: 2
+      belief: All degrees must be multiplied.
+    form: numbers
+    question: A polynomial over $\mathbb{F}_7$ is a product of irreducible polynomials of degrees $2$, $3$ and $4$. The smallest field that contains $\mathbb{F}_7$
+      and over which it splits into factors of degree $1$ has $7^m$ elements. Find $m$.
+    rows:
+    - $m$
+    answer:
+    - 12
+    explanation: A factor of degree $d$ splits exactly if $d$ divides $m$. So $m$ is the least common multiple of $2$, $3$ and $4$. The product $24$ is larger than
+      needed.
+    lean:
+      status: open

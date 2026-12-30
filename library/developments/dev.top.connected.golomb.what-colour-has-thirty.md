@@ -64,7 +64,7 @@ These open sets form a topology on the positive whole numbers. Every row $B(a, b
 [^apart2]: Otherwise $x$ and $y$ would leave the same remainder after division by $p$, and $p$ would divide $y - x$. But $0 < y - x < p$. A space in which any two points lie in disjoint open sets is called a *Hausdorff* space. [When are there enough opens to tell points apart?](/read/dev.top.separation.compact.enough-opens)
 
 :::note
-*Where it comes from.* The space is named after Solomon Golomb, who studied it in 1959. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions) (there on all whole numbers, with rows that go on in both directions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
+*Where it comes from.* The space is called *Golomb space*, after Solomon Golomb, who studied it in 1959. That $m$ touches a set is often said in this way: $m$ lies in the *closure* of the set. If *every* step is allowed, one gets [another topology](/atom/top.nearness.eg-progressions) (there on all whole numbers, with rows that go on in both directions), on which a famous proof rests that there are infinitely many prime numbers. There the even numbers and the odd ones can be painted differently.
 :::
 
 ::drills rows
@@ -84,7 +84,7 @@ Every multiple of $b$ touches the row $B(a, b)$, if $a$ and $b$ have no common f
 
 For the last sentence choose a row $B(a, b)$ in the first set and a row $B(c, d)$ in the second. The number $bd$ touches both.
 
-This is far more than being in one piece. In a space that falls into two open parts no point touches both. But here even two small open sets, far from everything else, have a common point at their borders. The line is in one piece too, and there the intervals $(0, 1)$ and $(2, 3)$ are touched by no common number.
+This is far more than being in one piece. In a space that falls into two open parts no point touches both. But here any two nonempty open sets are touched by a common number, even if they have no number in common. The line is in one piece too, and there the intervals $(0, 1)$ and $(2, 3)$ are touched by no common number.
 
 ::drills touching
 
@@ -102,14 +102,14 @@ The argument used only that the values have a distance. They need not be numbers
 Every continuous map from the space of rows to a space with a distance is constant. In particular the space is connected.
 :::
 
-So we have an answer to the question whether countably many points can hold together. They can.
+So we have an answer to the question whether countably many points can hold together. One has to say what makes this difficult. If only the empty set and the whole space are called open, any points hold together, for nothing can keep them apart. We ask for more: *any two points must lie in two open sets without a common point.* The space of rows has this property, and still it is in one piece.
 
 :::recall guess
 There is no such painting. What stops you is not a lack of small steps: however a blue number and a red one choose, the product of their steps would have to have both colours.
 :::
 
 :::pause
-Why can no such example have a distance? Let $X$ be a countable space with a distance and at least two points $x$ and $y$.
+Why can a countable space in one piece not have a distance, if it has more than one point? Let $X$ be a countable space with a distance and at least two points $x$ and $y$.
 +++
 Look from $x$. The distances from $x$ to the points of $X$ are only countably many numbers. So some number $c$ between $0$ and the distance of $y$ does not occur. [Paint blue what is nearer than $c$][^gap], and red what is farther. Then each point has a neighbourhood in its own colour, and both colours are used.
 :::

@@ -142,14 +142,17 @@ export const pieces = {
       for (const [a, b] of X.blocks(q)) for (const [c, d] of X.blocks(q)) S("rect", { x: f1(x0 + w * a), y: f1(y0 + w * (1 - d)), width: f1(w * (b - a)), height: f1(w * (d - c)), class: cls }, svg);
     };
     S("rect", { x: big[0], y: big[1], width: big[2], height: big[2], class: "sheets__frame" }, svg);
+    for (let i = 0; i < X.CELLS; i++) for (let j = 0; j < X.CELLS; j++) {
+      const w = big[2] / X.CELLS, n = X.darkSheets((i + 0.5) / X.CELLS, (j + 0.5) / X.CELLS);
+      S("rect", { x: f1(big[0] + i * w), y: f1(big[1] + (X.CELLS - 1 - j) * w), width: f1(w), height: f1(w), class: `sheets__cell sheets__cell--${n}` }, svg);
+    }
     [0, 1, 2, 3, 4].forEach((q) => {
-      sheet(big, q, "sheets__dark sheets__dark--thin");
       const [x0, y0, w] = small(q);
       S("rect", { x: x0, y: y0, width: w, height: w, class: "sheets__frame" }, svg);
       sheet(small(q), q, "sheets__dark");
     });
     const spots = [0, 1, 2, 3, 4].map(() => S("circle", { r: 7 }, svg));
-    const hand = grip(svg, { label: () => "The point", cls: "sheets__hand", step: 5, at: () => put(big, p), to: ([x, y]) => ((p = [clamp((x - big[0]) / big[2], 0, 1), clamp(1 - (y - big[1]) / big[2], 0, 1)]), draw()) });
+    const hand = grip(svg, { label: () => "The point", cls: "sheets__hand", step: 5, at: () => put(big, p), to: ([x, y]) => ((p = [clamp((x - big[0]) / big[2], 0.01, 0.99), clamp(1 - (y - big[1]) / big[2], 0.01, 0.99)]), draw()) });
     const draw = () => {
       spots.forEach((s, q) => {
         const [x, y] = put(small(q), p);

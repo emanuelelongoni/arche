@@ -25,7 +25,7 @@ export default function Scale() {
   const steps = p.slice(1).map((x, k) => ({ from: p[k], to: x, h: (k + 1) / 2 ** n }));
   return (
     <>
-      <p>Each round puts one new line in every gap. Pull the first new line: all later ones divide their gaps in the same way.</p>
+      <p>Each round puts one new line in every gap. The steps show the heights that are known so far, and the other line is the mountain in the end. Pull the first new line: all later ones divide their gaps in the same way.</p>
       <Choose names={ROUNDS.map((r) => (r === 1 ? "1 round" : `${r} rounds`))} at={at} on={choose} label="How many rounds" />
       <svg ref={svg} viewBox="0 0 640 340" className="art scale" role="group" aria-label="Contour lines from above, and the mountain from the side">
         <path className="guide" d={`M40 ${Y(0)}H600M40 ${Y(1)}H600`} />

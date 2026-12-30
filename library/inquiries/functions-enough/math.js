@@ -102,8 +102,9 @@ export const blocks = (q) => {
   }
   return out;
 };
+export const darkSheets = (x, y) => [0, 1, 2, 3, 4].filter((q) => dark(x, y, q)).length;
 export const sheetWords = (x, y) => {
-  const n = [0, 1, 2, 3, 4].filter((q) => dark(x, y, q)).length;
+  const n = darkSheets(x, y);
   return `The point lies in a dark square on ${n === 5 ? "all five" : ["none", "one", "two", "three", "four"][n]} ${n === 5 ? "sheets" : "of the five sheets"}.`;
 };
 

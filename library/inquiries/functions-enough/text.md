@@ -43,7 +43,7 @@ It jumps. Let $y = 0$. At $x = 0.5$ the display shows $0.5$. If $x$ is a little 
 
 So with jumps one number tells everything, and counting places leads nowhere. *It is the demand not to jump that makes numbers scarce.* From now on every reading depends continuously on the place.
 
-The other way round it is different. A single moving point can pass through every place of a square field without jumping, so that one number, the time, reaches all places. But then it comes to some places more than once. We shall find the reason when we ask what good readings are worth.
+The other way round it is different. A single moving point can pass through every place of a square field with its rim, from a first moment to a last one and without jumping, so that one number, the time, reaches all places. But then it comes to some places more than once.
 
 :::read R:dev.top.compact.peano-curve.yes-and-no | How does one name every point with yes and no?
 A walk without jumps that leaves out no place, and what it has to pay for this.
@@ -134,7 +134,7 @@ Suppose that two bridges without a common town had a common point. Two straight 
 For every network, however large and tangled, three numbers are enough: there are three continuous readings that tell all its places apart.
 :::
 
-A photograph throws one number away, and for a tangled network two of the bridges cross on it. In space there is so much room that two thin things usually miss each other. If one asks the same question for surfaces, two of them can cross in four dimensions, and in five they usually miss each other. *This is where $2m + 1$ comes from.* Two things that need $m$ numbers near each of their places have room to miss each other in $2m + 1$ dimensions. A [theorem of Menger and Nöbeling](A:top.dimension.embedding) says this for all compact spaces with a distance that have the dimension $m$. (The dimension of a space is a whole number that one can define without any readings. It is $1$ for a network and $2$ for a surface.)
+A photograph throws one number away, and for a tangled network two of the bridges cross on it. In space there is so much room that two thin things usually miss each other. If one asks the same question for surfaces, two of them can cross in four dimensions, and in five they usually miss each other. *This is where $2m + 1$ comes from.* Two things that need $m$ numbers near each of their places have room to miss each other in $2m + 1$ dimensions. A [theorem of Menger and Nöbeling](A:top.dimension.embedding) says this for all compact spaces with a distance that have the dimension $m$. (The dimension of a space is a whole number that one can define without any readings. It is $1$ for a network with at least one road and $2$ for a surface.)
 
 For many spaces fewer numbers are enough. The surface of a ball needs three, although near each place two are enough, away from the poles for example latitude and longitude.
 
@@ -208,7 +208,7 @@ In a compact space one can select a part of the sequence that has a limit.
 
 Two bags are near each other if their numbers can be paired so that partners are near. With this distance the bags form a compact space. So for the bag with two numbers the law says: *whatever one can measure on a bag without jumps is a continuous function of the sum and the product.* The larger of the two numbers, for example, is $\frac12\left(s + \sqrt{s^2 - 4p}\right)$.
 
-The law also answers the question about the point that moves through the whole field. Suppose that it came to each place only once. Then its place, that is two numbers, would tell all moments apart. So by the law the time would be a continuous function of the place, and it would be a single reading that tells all places of the field apart. But in the field there is a round track, and there one reading is not enough.
+The law also answers the question about the point that moves through the whole field, from a first moment to a last one. The stretch of all these moments is compact. Suppose that the point came to each place only once. Then its place, that is two numbers, would tell all moments apart. So by the law the time would be a continuous function of the place, and it would be a single reading that tells all places of the field apart. But in the field there is a round track, and there one reading is not enough.
 
 :::try torn
 Cut the track open at one place, so that it consists of all angles with $0 \le \theta < 2\pi$, and keep the readings $\cos\theta$ and $\sin\theta$. They still tell everything. Which continuous function on the cut track is not a continuous function of them? What is wrong with the proof?
@@ -502,7 +502,7 @@ There are two different prices. Precision is paid in digits, and no trick change
 
 The five sums of Kolmogorov have a hidden price too. The functions $\varphi_q$ are nearly constant on very many blocks of all sizes, and nobody can draw them. The outer functions $g_q$ have to say very different things on intervals that lie extremely close together. Already very small errors in the readings can spoil the result.
 
-Is this only because the construction is clumsy? No. Anatoli Vitushkin [showed in 1964](https://encyclopediaofmath.org/wiki/Composite_function) that inner functions with a continuous derivative cannot do it. However many of them one chooses once and for all, some function is left out, even one that is given by a power series. Already in 1954 he had shown that for smooth functions Hilbert had suspected the right thing. Call a function *smooth to the order $k$* if it can be differentiated $k$ times. Then for each $k \ge 1$ there are functions of three numbers, smooth to the order $k$, that cannot be put together from functions of two numbers that are smooth to the same order. Whether a function of several numbers is true or only looks like one depends on what is allowed on the way.
+Is this only because the construction is clumsy? No. Anatoli Vitushkin [showed in 1964](https://encyclopediaofmath.org/wiki/Composite_function) that inner functions with a continuous derivative cannot do it. However many of them one chooses once and for all, as long as they are finitely many, some function is left out, even one that near each place is given by a power series. Already in 1954 he had shown that for smooth functions Hilbert had suspected the right thing. Call a function *smooth to the order $k$* if it can be differentiated $k$ times. Then for each $k \ge 1$ there are functions of three numbers, smooth to the order $k$, that cannot be put together from functions of two numbers that are smooth to the same order. Whether a function of several numbers is true or only looks like one depends on what is allowed on the way.
 
 ## Too many differences
 

@@ -4,8 +4,7 @@ piles:
   title: Add all the powers
   show: 2
   place: before "The sum of all values"
-  note: '*Is there a number that moves the sum?* Look for a $c$ with $c^k \ne 1$. If you find one, the sum is $0$. But the
-    last step divides, and one may not divide everywhere.'
+  note: '*Is there a number that moves the sum?* Look for a $c$ that has an inverse and for which $c^k \ne 1$. Multiplying by it rearranges the terms. In a field the sum is then $0$. The last step divides, and outside a field this may not be allowed.'
   items:
   - id: dev.nt.remainders.no-permutation.seven-against-three/sums-modulo-eleven
     marks:
@@ -52,7 +51,7 @@ piles:
     - So $S \equiv 0 \pmod 9$.
     answer: 3
     explanation: Modulo $9$ the number $3$ has no inverse. From $3S \equiv 0$ follows only that $S$ is a multiple of $3$.
-      Indeed $S = 204 \equiv 6$. Modulo a prime every number except $0$ has an inverse, and there the last step is allowed.
+      Indeed $S = 204 \equiv 6$. Modulo a prime other than $3$ the class of $3$ has an inverse, and there one could conclude $S \equiv 0$ from $3S \equiv 0$.
     lean:
       scope: To be written.
       status: open
@@ -60,8 +59,7 @@ piles:
   title: Values and degrees
   show: 2
   place: before "Back to the shuffles"
-  note: '*Only few coefficients count.* All terms whose exponent is no positive multiple of $q - 1$ drop out of the sum of
-    the values, the constant term too.'
+  note: '*Look at the exponents.* Exactly the terms whose exponent is a positive multiple of $q - 1$ contribute to the sum of the values, each with the negative of its coefficient. The constant term drops out.'
   items:
   - id: dev.nt.remainders.no-permutation.seven-against-three/add-the-values
     marks:
@@ -108,7 +106,7 @@ piles:
     - 1
     - 9
     - 10
-    explanation: If the sum of the values is not $0$, the degree is at least $10$, and degree $10$ is enough for every function.
+    explanation: Every function on the eleven classes is given by a polynomial of degree at most $10$. If the sum of the values is not $0$, the degree is at least $10$, so the smallest one is $10$.
       This holds for the first and the last. For the second take $x - 4$. For the third the sum is $0$, so a polynomial of
       degree at most $10$ with these values has no term $x^{10}$. It has nine roots and is not $0$, so its degree is $9$.
     lean:
@@ -118,7 +116,7 @@ piles:
   title: Must a value be repeated?
   show: 2
   place: after "The number $3$ divides $6$"
-  note: '*The theorem speaks in one direction.* If the degree divides $q - 1$, some value is repeated. If not, one has to
+  note: '*The theorem speaks in one direction.* If the degree is at least $2$ and divides $q - 1$, some value is repeated. If not, one has to
     look.'
   items:
   - id: dev.nt.remainders.no-permutation.seven-against-three/repeat-modulo-thirteen

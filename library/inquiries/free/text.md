@@ -598,7 +598,7 @@ In the same way all steps $\frac13$, $\frac14$, $\frac15, \dots$ forget. Is this
 Take $m = \sqrt2 - 1 = 0.414\dots$ Try some rounds in the piece. The points stay on an ellipse, much rounder than before. The step is small, it is less than half of the step $1$ that forgets so quickly. And yet:
 
 :::law The twin
-Let $u$ and $v$ be fractions, and let $m = u + v\sqrt2$. If $|u - v\sqrt2| \ge 2$, then with the step length $m$ no history with at least one step brings every pair back. However small $m$ is, the end knows the whole way.
+Let $u$ and $v$ be fractions, and let $m = u + v\sqrt2$ be positive. If $|u - v\sqrt2| \ge 2$, then with the step length $m$ no history with at least one step brings every pair back. However small $m$ is, the end knows the whole way.
 :::
 
 Here $u = -1$ and $v = 1$, and $-1 - \sqrt2 = -2.414\dots$ The small step has a *twin*, and the twin is long.
@@ -620,7 +620,7 @@ Now put $m = u + v\sqrt2$ into such a polynomial and calculate. As $(\sqrt2)^2 =
 $$\begin{aligned} &(r + s\sqrt2)(r' + s'\sqrt2) \\ &\qquad = (rr' + 2ss') + (rs' + sr')\sqrt2, \\ &(r - s\sqrt2)(r' - s'\sqrt2) \\ &\qquad = (rr' + 2ss') - (rs' + sr')\sqrt2 . \end{aligned}$$
 A polynomial is made of sums and products. And $\sqrt2$ is not a fraction. So $r + s\sqrt2 = 0$ only if $r = s = 0$, and then $r - s\sqrt2 = 0$ as well.
 
-So if the history brought all pairs back with the step $m$, it would do so with the step $m' = u - v\sqrt2$, too. But $|m'| \ge 2$. For $m' \ge 2$ this contradicts the law on long steps. For $m' \le -2$ exchange the names of $a$ and $A$, and of $b$ and $B$. This gives the step $-m'$, and a word without detours stays one.
+So if the history brought all pairs back with the step $m$, it would do so with the step $m' = u - v\sqrt2$, too. But $|m'| \ge 2$. (Here $m'$ may be negative. The formulas for the steps keep their meaning.) For $m' \ge 2$ this contradicts the law on long steps. For $m' \le -2$ exchange the names of $a$ and $A$, and of $b$ and $B$. This gives the step $-m'$, and a word without detours stays one.
 :::
 
 This is a strange kind of proof. For $m = \sqrt2 - 1$ one sees nothing. The points go round and round, on the picture no step betrays itself. The reason for the good memory is not in the picture. It is in another picture, that of the twin, where every step is a great jump. And a polynomial with whole coefficients is $0$ for the one exactly if it is $0$ for the other.

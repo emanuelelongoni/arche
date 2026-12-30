@@ -52,7 +52,7 @@ No. Let Anna have seen $(1\,3)$. She writes "$3$", and Clara must know what Ben'
 
 Suppose that a note with which Clara succeeds is the same for two different shuffles $\sigma$ and $\tau$. Then $f(\sigma^{-1}\tau) = f(\sigma)^{-1}f(\tau)$ is the identity. So the note takes $x = \sigma^{-1}\tau$ for "nothing done", and $x \ne e$. So $N$ contains more than $e$. How much more?
 
-Let there be $n \ge 5$ cards. We know [what follows from a single even $x \ne e$](/read/dev.grp.renaming.three-cycle.hundred-cards): with $x$ also its renamed copies and their products lie in $N$, and these are all even shuffles. So if the note is the same for only two different shuffles of the same sign, it remembers at most the sign. And if besides it is the same for an odd shuffle and an even one, it remembers nothing.
+Let there be $n \ge 5$ cards. We know [what follows from a single even $x \ne e$](/read/dev.grp.renaming.three-cycle.hundred-cards): with $x$ also its renamed copies and their products lie in $N$, and these are all even shuffles. So as soon as any two different shuffles of the same sign get the same note, it remembers at most the sign. And if besides it is the same for an odd shuffle and an even one, it remembers nothing.
 
 And if $N$ contains no even permutation besides $e$? Take two odd ones in it, $s$ and $t$. The products $st$ and $s\cdot s$ are even and lie in $N$, so both are $e$, and $s = t$. So $N$ contains at most one odd $s$, and then $N = \lbrace e, s \rbrace$.
 
@@ -151,15 +151,19 @@ One should not conclude that the sign is behind every homomorphism that forgets 
 No. The identity map of $S_3$ gives different values to $e$ and $(1\,2\,3)$, which are both even. It is true if the values lie in a commutative group.
 :::
 
-The reason for the last sentence is that all exchanges are conjugate. In a commutative group conjugate elements are equal, so all exchanges have the same value $t$, and $t^2 = e$. A product of $k$ exchanges then has the value $t^k$, and this depends only on whether $k$ is even.
+Here is the reason for the last sentence. For $n = 1$ there is only $e$, and nothing to show. For $n \ge 2$ let $t$ be the value of $(1\,2)$. Then $t^2 = e$. All exchanges are conjugate, and in a commutative group conjugate elements are equal, so all exchanges have the value $t$. A product of $k$ exchanges then has the value $t^k$, and this depends only on whether $k$ is even.
 
 In the case of four teams the note was worth a great deal. Let $\alpha_1, \alpha_2, \alpha_3, \alpha_4$ be the unknown solutions of an equation of degree four with rational coefficients and first coefficient $1$, and let them be different. Whoever shuffles them, shuffles the three numbers
 
 $$\alpha_1\alpha_2 + \alpha_3\alpha_4, \quad \alpha_1\alpha_3 + \alpha_2\alpha_4, \quad \alpha_1\alpha_4 + \alpha_2\alpha_3$$
 
-exactly as the days. The three numbers are different too: the first minus the second is $(\alpha_1 - \alpha_4)(\alpha_2 - \alpha_3)$, and the other differences look alike. They are the solutions of an equation of degree three, which one can write down without knowing the $\alpha_i$. What it says about the equation of degree four is told [here](/atom/fld.inverse-galois.resolvent), for irreducible ones. Whoever has solved it needs [only quadratic equations][^back] to find the $\alpha_i$. For five unknown solutions, with all their $120$ shuffles, no such step is to be had: a note that says less than the whole shuffle says at most the sign.
+exactly as the days. The three numbers are different too: the first minus the second is $(\alpha_1 - \alpha_4)(\alpha_2 - \alpha_3)$, and the other differences look alike. They are the solutions of an equation of degree three, which one can write down without knowing the $\alpha_i$. For if $e_1, e_2, e_3, e_4$ are the sums of all products of one, two, three and four different $\alpha_i$, which one knows from the coefficients, multiplying out gives
 
-[^back]: Let $e_1, e_2, e_3, e_4$ be the sums of all products of one, two, three and four different $\alpha_i$. One knows them from the coefficients. Let $r = \alpha_1\alpha_2 + \alpha_3\alpha_4$. The sums $s = \alpha_1 + \alpha_2$ and $t = \alpha_3 + \alpha_4$ have the sum $e_1$ and the product $e_2 - r$. The products $p = \alpha_1\alpha_2$ and $q = \alpha_3\alpha_4$ have the sum $r$ and the product $e_4$. So one finds both pairs. Which $p$ belongs to which $s$ is told by $sq + tp = e_3$. If both ways fit, then $s = t$ or $p = q$, and it does not matter. Now solve $X^2 - sX + p = 0$ and $X^2 - tX + q = 0$.
+$$y^3 - e_2y^2 + (e_1e_3 - 4e_4)\,y - (e_1^2e_4 - 4e_2e_4 + e_3^2) = 0 .$$
+
+ What it says about the equation of degree four is told [here](/atom/fld.inverse-galois.resolvent), for irreducible ones. Whoever has solved it needs [only quadratic equations][^back] to find the $\alpha_i$. For five unknown solutions, with all their $120$ shuffles, no such step to four numbers is to be had. If the shuffles of the five also shuffle four numbers, so that products go to products, this says at most the sign. For it cannot tell all $120$ shuffles apart, since four numbers have only $24$.
+
+[^back]: Let $e_1, e_2, e_3, e_4$ be as in the text, and let $r = \alpha_1\alpha_2 + \alpha_3\alpha_4$. The sums $s = \alpha_1 + \alpha_2$ and $t = \alpha_3 + \alpha_4$ have the sum $e_1$ and the product $e_2 - r$. The products $p = \alpha_1\alpha_2$ and $q = \alpha_3\alpha_4$ have the sum $r$ and the product $e_4$. So one finds both pairs. Which $p$ belongs to which $s$ is told by $sq + tp = e_3$. If both ways fit, then $s = t$ or $p = q$, and it does not matter. Now solve $X^2 - sX + p = 0$ and $X^2 - tX + q = 0$.
 
 :::write whole-proof proof | Nothing in between, from memory
 Let $n \ge 5$. You may use that the only normal subgroups of $A_n$ are $\lbrace e \rbrace$ and $A_n$. Prove that a normal subgroup $N$ of $S_n$ is $\lbrace e \rbrace$, $A_n$ or $S_n$.

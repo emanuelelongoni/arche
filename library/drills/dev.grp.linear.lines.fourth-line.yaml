@@ -4,8 +4,8 @@ piles:
   title: Good lines and bad lines
   show: 3
   place: before "Every line, and hardly any"
-  note: '*Which factors does it compare?* Write the vector of the last line with the vectors of the others. A coefficient that is $0$ leaves one factor
-    free.'
+  note: '*Which factors does it compare?* See first whether the vectors of all lines but the last form a basis. If they do, write the vector of the last line in
+    this basis. If a coefficient is $0$, the last line says nothing about the factor that belongs to it.'
   items:
   - id: dev.grp.linear.lines.fourth-line/which-are-frames
     marks: {purpose: recognise-a-frame, capability: recognise, about: [grp.linear.projective-frames], needs: [], world: real space, load: 2, belief: Four
@@ -101,8 +101,9 @@ piles:
     - So $z$ maps every line through $0$ to itself.
     - So $z$ is a multiple of the identity.
     answer: 3
-    explanation: The $n$ axes are not enough to conclude something about all lines. In fact every diagonal matrix commutes with all diagonal matrices. For
-      the last step one needs a further line, and no diagonal matrix singles out the line through $e_1 + e_2$.
+    explanation: The $n$ axes are not enough to conclude something about all lines. In fact every diagonal matrix commutes with all diagonal matrices, and
+      the one with $1, 2, \dots, n$ on the diagonal moves the line through $e_1 + e_2$. The last step is right. It would be enough to know that $z$ also keeps
+      the line through $e_1 + \dots + e_n$. But a diagonal matrix that fixes this vector is the identity, so none fixes exactly the multiples of it.
     lean:
       status: open
       scope: To be written.

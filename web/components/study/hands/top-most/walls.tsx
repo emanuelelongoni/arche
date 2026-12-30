@@ -16,7 +16,8 @@ const show = (v: number) => (v < 0.0005 ? v.toFixed(5) : v < 10 ? v.toFixed(3) :
 export default function Walls() {
   const [p, setP] = useState([0.5, 0.25]);
   const svg = useRef<SVGSVGElement>(null);
-  const put = (i: number, x: number) => {
+  const put = (i: number, to: number) => {
+    const x = Math.round(to * 1e4) / 1e4;
     const old = p[i];
     // The hole itself is no place. One can jump over it, but not stand on it.
     const free = Math.abs(x) < LEAST ? LEAST * (x === 0 ? Math.sign(old) : Math.sign(x)) : x;
@@ -44,14 +45,14 @@ export default function Walls() {
           0
         </text>
         {p.map((v, i) => (
-          <Grip key={i} svg={svg} x={X(v)} y={FOOT} now={Number(v.toFixed(3))} min={-1.2} max={1.2} kind="b" label={i ? "The second point" : "The first point"} move={(px) => put(i, (px - C) / ONE)} nudge={(s) => put(i, v + s * Math.max(LEAST, Math.abs(v) / 20) * (Math.abs(v + s * LEAST) < LEAST ? 2 : 1))} />
+          <Grip key={i} svg={svg} x={X(v)} y={FOOT} now={v} min={-1.2} max={1.2} kind="b" label={i ? "The second point" : "The first point"} move={(px) => put(i, (px - C) / ONE)} nudge={(s) => put(i, v + s * Math.max(LEAST, Math.abs(v) / 20) * (Math.abs(v + s * LEAST) < LEAST ? 2 : 1))} />
         ))}
       </svg>
       <Said tall="8em">
         <p className="big">
           Along the line {show(d)}, up the wall {show(h)}. The new distance is {show(d + h)}.
         </p>
-        <p>{h < 0.05 ? "Both points are at nearly the same height, so the wall adds almost nothing." : h > 20 * d ? "In the old distance they are neighbours. In the new one they are not." : "Pull both points towards the hole."}</p>
+        <p>{h < 0.05 ? "Both points are at nearly the same height, so the wall adds almost nothing." : d < 0.1 + 1e-9 && h > 1 - 1e-9 ? "On the line they are neighbours, at most 0.1 apart. In the new distance they are more than 1 apart." : "Pull both points towards the hole."}</p>
         <p className="hands__acts">
           <Act on={() => setP([x / 2, y / 2])} off={!near || Math.min(Math.abs(x), Math.abs(y)) / 2 < LEAST}>
             Halve both numbers

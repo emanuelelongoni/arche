@@ -5,7 +5,7 @@ import { GOALS, climb, member, terms, usual } from "../../components/study/hands
 import { closes, steps } from "../../components/study/hands/top-most/crowd.ts";
 import { answer, balance, fractions, over, sums, way, type Turn } from "../../components/study/hands/top-most/shares.ts";
 import { ROWS, wait } from "../../components/study/hands/top-most/stage.ts";
-import { away, room, type P } from "../../components/study/hands/top-most/thin.ts";
+import { pieces, room, GRID, type P } from "../../components/study/hands/top-most/thin.ts";
 
 const close = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} ${b}`);
 
@@ -13,13 +13,18 @@ test("each thin set goes through the middle, and in each disc there is a disc of
   for (let n = 0; n < 24; n++) {
     assert.equal(room(n, [0, 0], 0.01), "met");
     for (let i = 0; i < 12; i++) {
-      // Discs of radius 0.2 anywhere: one of radius 0.01 inside them is free.
-      const c: P = [0.7 * Math.cos(i), 0.7 * Math.sin(i)];
-      const inner = Array.from({ length: 400 }, (_, k): P => [c[0] + 0.0095 * ((k % 20) - 10), c[1] + 0.0095 * (Math.floor(k / 20) - 10)]);
-      assert.ok(inner.some((p) => away(n, p) > 0.01), `${n} ${i}`);
+      // Discs of radius 0.1 anywhere: one of radius 0.01 inside them is free.
+      const c: P = [Math.round(70 * Math.cos(i)) / 100, Math.round(70 * Math.sin(i)) / 100];
+      const inner = Array.from({ length: 169 }, (_, k): P => [c[0] + ((k % 13) - 6) / 100, c[1] + (Math.floor(k / 13) - 6) / 100]);
+      assert.ok(inner.some((p) => room(n, p, 0.01) === "free"), `${n} ${i}`);
     }
+    // The picture shows the corners that are tested: they are whole tenths of its unit.
+    for (const [x, y] of pieces(n).lines.flat()) assert.ok([x, y].every((v) => Math.abs(v * GRID - Math.round(v * GRID)) < 1e-6));
   }
   assert.equal(room(0, [0.9, 0], 0.2), "outside");
+  // 72² + 54² = 90²: with the radius 10 the rim touches the rim of the large disc.
+  assert.deepEqual([9, 10, 11].map((r) => room(1, [-0.72, 0.54], r / 100)), ["free", "outside", "outside"]);
+  assert.equal(room(3, [0.03, 0.04], 0.05), "met");
 });
 
 test("a place is reached exactly if some stride of the crowd leads there", () => {

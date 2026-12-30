@@ -7,5 +7,5 @@ export const room = ({ zero, thin }: Covering, y: number) => {
   const own = y > 0 ? (thin ? Math.max(0.6 * y, y - 0.25) : y) : 0;
   return zero ? Math.max(own, 0.1 - y) : own;
 };
-/** The point whose set gives y the most room. */
+/** The point whose set gives y the most room. For the thin sets only for y ≤ 5/8, and the window ends at 0.4: beyond 5/8 no set attains the least upper bound. */
 export const helper = (k: Covering, y: number) => (k.zero && 0.1 - y >= room({ ...k, zero: false }, y) ? 0 : k.thin && y <= 0.625 ? 0.8 * y : 1);

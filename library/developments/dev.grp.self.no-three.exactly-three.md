@@ -157,7 +157,7 @@ For (b): begin with a circle of nine points. Hang something on some of them, so 
 
 (b) Take a circle of nine points $0, 1, \dots, 8$, each joined to the next. To the points $0, 3, 6$ hang one more point each. To the points $1, 4, 7$ hang a tail of two points each. The points $2, 5, 8$ stay as they are. The drawing contains only one closed circle, so every symmetry $f$ carries the nine points to themselves and neighbours to neighbours. A point with one more point goes to a point with one more point, one with a tail to one with a tail. So $f(0)$ is $0$, $3$ or $6$. The neighbour of $f(0)$ with a tail is $f(0) + 1$, so $f(1) = f(0) + 1$. As $f$ carries the circle to itself, $f(2)$ is the neighbour of $f(1)$ on the circle that is not $f(0)$, and so on. So $f(x) = x + f(0)$ on the circle, and the hanging points follow. All three are symmetries.
 
-(c) At the first step already. The map $x \mapsto gxg^{-1}$ is made with the product and the inverse of the group, and so every group has these maps. In a drawing one only knows which points are joined. There is no rule that makes a symmetry from a point in every drawing. Some drawings have many symmetries, but no gift is common to all.
+(c) At the first step already. The map $x \mapsto gxg^{-1}$ is made with the product and the inverse of the group, and so every group has these maps. In a drawing one only knows which points are joined. The drawing supplies no product and no inverse on its points with which one could form $gxg^{-1}$. So the first step cannot be used to conclude that anything commutes.
 :::
 
 ::problem x.grp.homs.automorphisms.10

@@ -62,7 +62,7 @@ Now there are ten fields. But this does not show that there is no eleventh. The 
 Let us go the other way round. Start with a field $M$, take its group $H=\operatorname{Aut}(L/M)$, and take the field of this group, $L^H$. It certainly contains $M$. Is it $M$?
 
 :::pause no
-"Both roads are defined by the same condition, *$\sigma$ fixes $a$*. So over and back is the identity in both directions, automatically." Test this with $\mathbb{Q}(\sqrt[3]2)$ in the place of $L$ and $M=\mathbb{Q}$.
+"Both roads are defined by the same condition, *$\sigma$ fixes $a$*. So over and back is the identity in both directions, automatically." Test this with $\mathbb{Q}(\sqrt[3]2)$ in the place of $L$ and $M=\mathbb{Q}$. Is it right?
 +++
 It is wrong. $\mathbb{Q}(\sqrt[3]2)$ is a real field, and the other two cube roots of $2$ are not real. So the only automorphism is the identity. It fixes everything. The road leads from $M=\mathbb{Q}$ to the trivial group and back to $\mathbb{Q}(\sqrt[3]2)$. The definition gives only $M\subseteq L^H$.
 :::

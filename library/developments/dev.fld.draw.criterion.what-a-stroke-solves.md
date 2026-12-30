@@ -44,7 +44,7 @@ Let $s$ and $q$ be real numbers. The circle with the diameter from $(0,1)$ to $(
 
 If the circle misses the axis, there is no real solution. For $s=0$ and $q=1$ the two ends are the same point, and there is no circle at all.
 
-So ruler and compass can solve every quadratic equation whose coefficients are already on the paper. In particular they find $\sqrt d$ for each number $d>0$ that is there: it is the positive solution of $x^2-d=0$.
+So ruler and compass find all real solutions of every quadratic equation whose coefficients are already on the paper. In particular they find $\sqrt d$ for each number $d>0$ that is there: it is the positive solution of $x^2-d=0$.
 
 ::drills circle
 
@@ -66,7 +66,7 @@ The usual word for such a number is *constructible*. The ruler [has no scale][^s
 
 [^scale]: If only one length were marked on it, how much could one still draw, even without a compass? [Can a stick of length one replace the compass?](/read/dev.fld.reach.totally-real.the-other-picture)
 
-[^perpendicular]: The circles around two points $A,B$ through each other meet in two points. The line through these is perpendicular to $AB$. From this one gets perpendiculars and parallels through any mark.
+[^perpendicular]: The circles around two points $A,B$ through each other meet in two points. The line through these is perpendicular to $AB$. From this one gets perpendiculars and parallels through any mark. Parallels also carry a length: for the marks $P,Q$ and a mark $A$ that is not on the line $PQ$, the parallel to $PQ$ through $A$ and the parallel to $PA$ through $Q$ meet in a point whose distance from $A$ is that of $P$ and $Q$. If $A$ is on the line, do it twice, with a detour over a mark beside the line.
 
 What can one calculate with these tools? Lengths can be added and subtracted by the compass. Products and quotients come from [parallels][^products]. And square roots we have just seen. So:
 
@@ -117,7 +117,7 @@ For two lines $F$ itself is enough.
 
 Put the moves one after the other. The drawing begins in $\mathbb{Q}$. Each new mark either stays in the field that one has, or it needs one real square root, and then the field becomes twice as large: $F(\sqrt d)$ has the degree $2$ over $F$ if $\sqrt d$ is not in $F$. So behind every drawing there is a *tower* of real fields
 
-$$\mathbb{Q}=F_0\subset F_1\subset F_2\subset\dots\subset F_r,\qquad F_{i+1}=F_i(\sqrt{d_i})\ \text{ with }d_i\in F_i,\ d_i>0 .$$
+$$\begin{gathered}\mathbb{Q}=F_0\subset F_1\subset F_2\subset\dots\subset F_r,\\F_{i+1}=F_i(\sqrt{d_i})\ \text{ with }d_i\in F_i,\ d_i>0 .\end{gathered}$$
 
 And conversely, all numbers in such a tower can be drawn, since one can calculate and take square roots.
 
@@ -143,7 +143,7 @@ In the tower all fields are *real*. The number $z=\sqrt{3+4i}+\sqrt{3-4i}$, with
 Yes, it is $4$: $(2+i)^2=3+4i$ and $(2-i)^2=3-4i$. In general a complex square root is not worse than two real ones, since $\sqrt{a+bi}$ has the real part $\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$ and a similar imaginary part. So one may calculate with complex numbers on the way.
 :::
 
-So a question about drawing has become a question about numbers. A pencil never appears in it again.
+So a question about drawing has become a question about numbers. A pencil never appears in it again. Whether $x^3=2$ can be solved by drawing now means: does $\sqrt[3]2$ lie in such a tower? [It does not, and its degree shows it](/read/dev.fld.draw.required.out-of-reach).
 
 ::drills tower
 

@@ -33,7 +33,7 @@ Let $r_1,r_2,r_3$ be the three cube roots of $2$ in some order, and $V=r_2-r_3$.
 $r_2+r_3=-r_1$ and $r_2r_3=\frac2{r_1}=r_1^2$, since $r_1^3=2$. So $V^2=(r_2+r_3)^2-4r_2r_3=r_1^2-4r_1^2=-3r_1^2$, and $V^4=9r_1^4=18r_1$.
 :::
 
-So $r_1=\frac{V^4}{18}$. And the sum and the difference of $r_2$ and $r_3$ give the other two. Also $V^6=(-3r_1^2)^3=-27\cdot4=-108$. One number $V$ knows all three roots and their order.
+So $r_1=\frac{V^4}{18}$. And the sum and the difference of $r_2$ and $r_3$ give the other two. Also $V^6=(-3r_1^2)^3=-27\cdot4=-108$. And no polynomial with rational coefficients of a smaller degree, except $0$, has the root $V$: the field $\mathbb{Q}(V)$ contains $r_1$, of degree $3$, and $\frac{V^3}6$, a square root of $-3$. So the degree of $V$ is a multiple of $3$ and of $2$. One number $V$ knows all three roots and their order.
 
 ## Choosing the number
 
@@ -61,7 +61,7 @@ $$\alpha_i=A_i(V)\qquad\text{with }A_i\in K[y] .$$
 
 ## The table
 
-Let $m$ be the irreducible polynomial over $K$ with the root $V$ and leading coefficient $1$. Take the roots of $m$ one after the other. Put each root $V'$ into $A_1,\dots,A_n$, and write the results in a row.
+Let $m$ be the irreducible polynomial over $K$ with the root $V$ and leading coefficient $1$. It is a factor of $\prod_\pi(X-V_\pi)$, whose coefficients are symmetric in the roots and lie in $K$. For $K=\mathbb{Q}$ one can always find it in finitely many steps. If $f$ and the $c_i$ have whole coefficients and $f$ begins with $x^n$, then so has $m$, by the lemma of Gauss, and its coefficients cannot be larger than the sizes of the $V_\pi$ allow. So only finitely many polynomials are left to try. In every other case one first multiplies the roots and the $c_i$ by suitable whole numbers. Take the roots of $m$ one after the other. Put each root $V'$ into $A_1,\dots,A_n$, and write the results in a row.
 
 ::live fld-ask/table
 
@@ -71,7 +71,7 @@ $$A_1(V'),\ A_2(V'),\ \dots,\ A_n(V'),$$
 where $V'$ runs through the roots of $m$, are exactly the arrangements $\alpha_{\sigma(1)},\dots,\alpha_{\sigma(n)}$ of the roots with $\sigma$ in the group of $f$, each once. The degree of $m$ is the number of the elements of the group.
 :::
 
-The table itself uses neither fields nor maps between them, only polynomials and their roots. It is close to the way in which the group of an equation first appeared, in the writings of Galois. We prove that it gives the group that we know.
+The table itself uses no maps between fields, only polynomials over $K$ and their roots. It depends on $K$, because $m$ has to be irreducible over $K$. It is close to the way in which the group of an equation first appeared, in the writings of Galois. We prove that it gives the group that we know, the automorphisms over $K$ of the field of all roots. This group is called the *Galois group* of $f$, and the polynomial $m$, or the one with all values $V_\pi$ as roots, is called a *resolvent*.
 
 :::pause
 The roots of $m$ are the numbers $\sigma(V)$ with $\sigma$ in the group. Let $V'=\sigma(V)$. What is $A_i(V')$?
@@ -93,7 +93,7 @@ One can find the polynomial with *all* $n!$ values $V_\pi$ as its roots from the
 [^same]: A symmetry that fixes some $V_\pi$ is the identity, because it moves the $n!$ different values as it moves the arrangements. So each orbit has as many elements as the group.
 
 :::pause no
-"Over $\mathbb{Q}(\sqrt{-3})$ the polynomial $y^6+108$ still has six roots, and each of them gives the three cube roots of $2$ in some order. So $x^3-2$ has six symmetries over this field too." What is wrong?
+"Over $\mathbb{Q}(\sqrt{-3})$ the polynomial $y^6+108$ still has six roots, and each of them gives the three cube roots of $2$ in some order. So $x^3-2$ has six symmetries over this field too." Is that right?
 +++
 All six numbers give the three cube roots, this is true. But over $\mathbb{Q}(\sqrt{-3})$ the polynomial factors: $y^6+108=(y^3-6\sqrt{-3})(y^3+6\sqrt{-3})$. $V$ is a root of one factor, and only the roots of *this* factor belong to the table. They are $V$, $\omega V$ and $\omega^2V$ with $\omega=\frac{-1+\sqrt{-3}}2$. Three rows remain, and in them the roots go round.
 :::

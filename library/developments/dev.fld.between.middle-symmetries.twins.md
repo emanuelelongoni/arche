@@ -45,7 +45,7 @@ This answers the opening. If one conjugates the reflection in one diagonal with 
 Which automorphisms does the field $M$ have over $K$, considered for itself? One would like to take a symmetry of $L$ and restrict it to $M$.
 
 :::pause no
-"Restrict each $\sigma\in G$ to $M$. This gives an automorphism of $M$." Test it with $\rho$ and $M=\mathbb{Q}(c)$.
+"Restrict each $\sigma\in G$ to $M$. This gives an automorphism of $M$." Test it with $\rho$ and $M=\mathbb{Q}(c)$. Is it right?
 +++
 It is wrong. $\rho$ carries $\mathbb{Q}(c)$ to $\mathbb{Q}(ic)$, which is another field. The restriction is an *embedding* of $M$ into $L$, and not an automorphism of $M$.
 :::
@@ -125,7 +125,7 @@ Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$.
 So the word "normal" that one knows from groups finds its meaning here: *a normal subgroup is the group of a field that no symmetry moves*. Historically it was this way round. Galois met the normal subgroups in equations.
 
 :::pause no
-"If $M$ is Galois over $K$ and $L$ is Galois over $M$, then $L$ is Galois over $K$." Try $\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt[4]2)$. Which fact about groups lies behind it?
+"If $M$ is Galois over $K$ and $L$ is Galois over $M$, then $L$ is Galois over $K$." Try $\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt[4]2)$, and think of the fact about groups that lies behind it. Is the sentence right?
 +++
 It is false. Both steps have the degree $2$, and such steps are Galois in characteristic $0$. But $\mathbb{Q}(\sqrt[4]2)$ has only two symmetries. In the group of the square, $\{1,\kappa\}$ is normal in $\{1,\rho^2,\kappa,\rho^2\kappa\}$, and this is normal in the whole group. But $\{1,\kappa\}$ is not normal in the whole group.
 :::

@@ -33,7 +33,7 @@ const shuffleOf = (svg, p, at, cls, mid) => p.forEach((j, i) => i !== j && arrow
 /** The machine with n slots: pass three numbers round, run once on and once back. */
 function machine(box, n, starts, first) {
   const svg = picture(box, "0 0 440 440", `${n} slots, with arrows that show where the shuffle carries each card`), says = line(), row = line(), at = round(n, [220, 220], 178), once = [[true, X.still(n)]];
-  let x = starts[first](), made = once, uses = 1, three = [], note = "";
+  let x = starts[first](), made = once, uses = 1n, three = [], note = "";
   const draw = () => {
     svg.replaceChildren();
     shuffleOf(svg, x, at, "way--now", [220, 220]);
@@ -51,14 +51,14 @@ function machine(box, n, starts, first) {
     run.children[0].disabled = three.length < 3;
     const plan = three.length === 3 ? ` Slots ${three.map((i) => i + 1).join(", ")} get the numbers ${[three[1], three[2], three[0]].map((i) => i + 1).join(", ")}.` : ` Choose ${["three slots", "two more slots", "one more slot"][three.length]}.`;
     row.textContent = X.sayUses(made);
-    says.textContent = note || `${uses === 1 ? `The machine moves ${X.moved(x).length === n ? `all ${n} cards` : `${X.moved(x).length} of ${n} cards`}.` : X.sayLeft(x, uses)}${uses > 1 && X.moved(x).length === 3 ? "" : plan}`;
+    says.textContent = note || `${uses === 1n ? `The machine moves ${X.moved(x).length === n ? `all ${n} cards` : `${X.moved(x).length} of ${n} cards`}.` : X.sayLeft(x, uses)}${uses > 1n && X.moved(x).length === 3 ? "" : plan}`;
   };
-  const begin = (name) => ((first = name), (x = starts[name]()), (made = once), (uses = 1), (three = []), (note = ""), draw());
+  const begin = (name) => ((first = name), (x = starts[name]()), (made = once), (uses = 1n), (three = []), (note = ""), draw());
   const run = buttons([
     ["Run on, and back with the new numbers", () => {
       const h = X.ring(n, three), w = X.four(x, h);
-      if (X.moved(w).length) (x = w), (uses *= 2), (made = uses > 4 ? uses : X.useAgain(made, h)), (three = []), (note = "");
-      else note = "Nothing is left over. The machine does not notice these new numbers. Choose others.";
+      if (X.moved(w).length) (x = w), (uses *= 2n), (made = uses > 4n ? uses : X.useAgain(made, h)), (three = []), (note = "");
+      else note = "With these new numbers nothing would be left over. The arrows and the uses still show the shuffle from before. Choose three others.";
       draw();
     }],
     ["Start again", () => begin(first)],
@@ -135,7 +135,7 @@ export const pieces = {
         text(svg, [right[i][0], right[i][1] + 8], "slot__num", i + 1);
       });
       const s = whole && X.shape(both);
-      says.textContent = !whole ? (list.length ? `Your ring: ${list.map((i) => i + 1).join(" to ")} … ${n - list.length} still to come.` : "The shuffle is drawn on the left. Press the places in the order of your ring.") : s[0] === n ? `One ring through all seven.${helped ? " This is the ring that the proof builds." : " You have found it."}` : `Both together have ${s.length ? (s.length > 1 ? `rings of ${s.join(" + ")}` : `one ring of ${s[0]}`) : "no ring at all"}${X.moved(both).length < n ? `, and ${X.word(n - X.moved(both).length)} left alone` : ""}. Try another ring.`;
+      says.textContent = !whole ? (list.length ? `Your ring: ${list.map((i) => i + 1).join(" to ")} … ${n - list.length} still to come.` : "The shuffle is drawn on the left. Press the places in the order of your ring.") : s[0] === n ? `One ring through all seven.${helped ? " This is the ring that the proof builds." : " You have found it."}` : `${s.length ? `Both together have ${s.length > 1 ? `rings of ${s.join(" + ")}` : `one ring of ${s[0]}`}${X.moved(both).length < n ? `, and ${X.word(n - X.moved(both).length)} left alone` : ""}` : "Both together leave all seven alone"}. Try another ring.`;
     };
     box.append(side(says, buttons([["Empty the ring", () => ((list = []), draw())], ["Another shuffle", () => ((p = good()), (list = []), draw())], ["Show one", () => ((list = X.rings(X.fullRing(p))[0]), (helped = true), draw())]])));
     draw();
@@ -205,8 +205,8 @@ export const pieces = {
       seg([0, 0, 1], "axis axis--first");
       const t = (v.c * Math.PI) / 180;
       seg([Math.sin(t), 0, Math.cos(t)], "axis axis--second");
-      rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle).replace("<", "&lt;")}</b></div>`).join("");
-      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${+v.c.toFixed(1)}°. ${X.sayBall(list)}`;
+      rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle, r.nothing).replace("<", "&lt;")}</b></div>`).join("");
+      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${v.c > 0 && v.c < 0.1 ? "less than 0.1" : +v.c.toFixed(1)}°. ${X.sayBall(list)}`;
     };
     for (const [k, label, lo, hi, st] of [["a", "First turn", 5, 180, 1], ["b", "Second turn", 5, 180, 1], ["c", "Angle between the axes", 0, 90, "any"]]) sliders[k] = slider(label, lo, hi, st, v[k], (x) => ((v[k] = x), draw()));
     const set = (a, b, c) => () => {

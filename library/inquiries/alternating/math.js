@@ -144,9 +144,12 @@ export const axis = (A) => {
 export const size = (deg) => 2 * Math.sin((deg * Math.PI) / 360);
 /** g stays; h is replaced again and again by what remains of the four moves of g and h. */
 export function shrink(alpha, beta, between, steps = 6) {
+  // The steps at which nothing is left for a reason, and not only as far as the computer can calculate: equal axes, a half turn at
+  // a right angle, and for a half turn g the doubling of the angle, if the axes are at a right angle or h is a half turn too.
+  const zero = (k) => k > 0 && (between === 0 || (between === 90 && beta === 180 && k > 1) || (alpha === 180 && ((between === 90 && (2 ** k * beta) % 360 === 0) || (beta === 180 && (2 ** (k + 1) * between) % 360 === 0))));
   const t = (between * Math.PI) / 180, g = turn([0, 0, 1], alpha), out = [];
   let h = turn([Math.sin(t), 0, Math.cos(t)], beta);
-  for (let k = 0; k <= steps; k++) out.push({ angle: angle(h), axis: axis(h) }), (h = fourTurns(g, h));
+  for (let k = 0; k <= steps; k++) out.push({ angle: zero(k) ? 0 : angle(h), axis: zero(k) ? null : axis(h), nothing: zero(k) }), (h = fourTurns(g, h));
   return out;
 }
 
@@ -157,16 +160,17 @@ export const word = (n) => words[n] ?? String(n);
 /** The uses of the machine of which x is made: each is [on or back, the renumbering]. The first is done first. */
 export const useAgain = (uses, h) => [...uses, ...uses.toReversed().map(([on, k]) => [!on, after(k, h)])];
 const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).join("");
-/** `uses` is the list, or only the number if there are more than four. */
-export const sayUses = (uses) => (typeof uses === "number" ? `${uses} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
+/** `uses` is the list, or only the number, as a BigInt, if there are more than four. */
+export const sayUses = (uses) => (typeof uses === "bigint" ? `${uses} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
 
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {
   const end = list.at(-1).angle;
-  if (list.some((r) => r.angle < 1e-9)) return "Now nothing is left.";
+  if (list.some((r) => r.nothing)) return "Now nothing is left.";
+  if (end < 0.1) return "After five times less than 0.1° is left.";
   return `After five times ${showAngle(end)} are left.`;
 }
-export const showAngle = (d) => (d < 1e-9 ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
+export const showAngle = (d, nothing) => (nothing ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
 
 /** What the machine says about what is left. */
 export function sayLeft(p, uses) {

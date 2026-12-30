@@ -105,7 +105,7 @@ export const pieces = {
     text(svg, [566, 60], "small small--quiet", "x and y");
     text(svg, [470, 24], "small small--quiet", "x = 0"), text(svg, [170, 24], "small small--quiet", "y = 0"), text(svg, [584, 206], "small small--quiet", "x + y = 0");
     const nums = S("g", {}, svg), here = (q) => t.every((v, i) => v === q[i]);
-    const g = grip(svg, { label: () => `The point ${t.map(n).join(", ")}`, cls: "point", step: 34, at: () => px(t), to: ([X0, Y0]) => { const s = (c[1] - Y0) / u, d = ((X0 - c[0]) * Math.sqrt(3)) / u, q = [Math.round((s - d) / 2), Math.round((s + d) / 2)]; const [a, b] = px(q); if (!here(q) && a > 30 && a < 610 && b > 30 && b < 405) (t = q), draw(); } });
+    const g = grip(svg, { label: () => `The point ${t.map(n).join(", ")}`, cls: "point", step: 34, at: () => px(t), to: ([X0, Y0]) => { const s = (c[1] - Y0) / u, d = ((X0 - c[0]) * Math.sqrt(3)) / u, q = [Math.round((s - d) / 2), Math.round((s + d) / 2)]; const [a, b] = px(q); if (!here(q) && Math.hypot(a - c[0], b - c[1]) < 185) (t = q), draw(); } });
     const draw = keep(box, svg, () => {
       nums.replaceChildren(), seg(nums, [530, 100], [602, 100], "link");
       t.forEach((a, i) => place(nums, [530 + 72 * i, 100], a, i, () => ((t = X.press(X.row(2), t, i)), draw())));

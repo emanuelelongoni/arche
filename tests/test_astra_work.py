@@ -71,6 +71,9 @@ def github(monkeypatch):
         parts = path.split("?")[0].split("/")
         if parts[0] == "pulls" and body:
             return {"number": 77}
+        if path.startswith("pulls?state=all&head="):
+            branch = path.split(":", 1)[1].split("&")[0]
+            return [p for p in said.get("pulls", []) if p["head"]["ref"] == branch]
         if parts[0] == "pulls":
             return said.get("pulls", [])
         if parts[:2] == ["issues", "comments"]:
@@ -146,7 +149,8 @@ def test_board_continuation_keeps_the_old_claims_and_checks_them_for_conflicts(d
     assert w.take(claim.copy())
     old = continue_board(monkeypatch)
     assert not w.take({**claim, "name": "Duplicate"})
-    assert w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"]})
+    assert not w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"]})
+    assert w.take({**claim, "name": "Second", "units": ["atom:grp.b.p"], "sol_lane": "atoms"})
     assert len(github[old]) == 101 and len(github[w.BOARD]) == 1
     first, second = w.board()
     assert first["sol_lane"] == "proofs"
@@ -229,7 +233,8 @@ def test_what_is_left_needs_a_reason_and_is_not_given_out_again(desk, github, tm
     assert "CTwo1" in capsys.readouterr().out
     w.main(["back", "COne1"])
     w.main(["next", "certify"])
-    assert "COne1: certify" in capsys.readouterr().out
+    assert "COne2: certify" in capsys.readouterr().out
+    assert not (w.work() / w.FOLDER / "COne1").exists()
 
 
 def test_a_certificate_comes_back_with_the_corrected_text(desk, github, tmp_path, monkeypatch, capsys):
@@ -246,6 +251,11 @@ def test_a_certificate_comes_back_with_the_corrected_text(desk, github, tmp_path
     git(desk, "push", "-q", "origin", f"HEAD:{w.board()[0]['start']}")
     report.write_text("## Opus 5.6 answer: COne1\nThe statement has changed.\n")
     w.main(["answer", "COne1", "--sha", "HEAD", "--report", str(report)])
+    real = astra.gh
+    branch = w.branch_of("COne1")
+    pr = dict(state="open", head=dict(ref=branch, sha=git(desk, "rev-parse", f"origin/{branch}")),
+              base=dict(ref=w.board()[0]["start"]))
+    monkeypatch.setattr(astra, "gh", lambda path, *a, **kw: pr if path == "pulls/77" else real(path, *a, **kw))
     capsys.readouterr()
     w.main(["next", "certify"])
     said = capsys.readouterr().out
@@ -1151,3 +1161,31 @@ def test_stale_answer_cannot_overwrite_another_turn(desk, github, tmp_path, monk
         w.main(action)
     assert w.board()[0]["turn"] == w.ASTRA
     assert sum("-answer-discussion -->" in c["body"] for c in github[astra.LEDGER]) == 1
+
+
+def test_sol_lane_race_after_preflight(desk, github, monkeypatch):
+    earlier = dict(name="First1", units=["atom:a"], sol_lane="proofs", kind="certify",
+                   state="working", at=w.now().isoformat())
+    real = astra.gh
+
+    def race(path, body=None, method=None):
+        if body and path == f"issues/{w.BOARD}/comments":
+            real(path, {"body": w.written(earlier, "x")})
+        return real(path, body, method)
+
+    monkeypatch.setattr(astra, "gh", race)
+    assert not w.take(dict(earlier, name="Second1", units=["atom:b"]))
+    assert [c["name"] for c in w.board()] == ["First1"]
+
+
+def test_expired_sol_and_pending_delivery_stay_out_of_first_pass(desk, github):
+    import sol_work
+    library = w.Library(ours=["grp.a.p", "grp.b.p"])
+    old = dict(name="Past1", units=["atom:grp.a.p"], sol_lane="proofs", kind="certify",
+               comment=1, state="working", at=(w.now() - datetime.timedelta(hours=4)).isoformat())
+    pending = dict(old, name="Pending1", units=["atom:grp.b.p"], comment=2, state="done",
+                   turn=w.PENDING, pending={"phase": "report"})
+    assert sol_work.select("proofs", library, [old, pending]) is None
+    assert w.choose("certify", [old, pending], library, {"asked": []}, None) == w.again(old)
+    assert w.certificate_conflict(w.again(old), [dict(old, at=w.now().isoformat()), pending])
+    assert w.certificate_conflict(dict(old, name="Fresh1", units=pending["units"]), [old, pending])

@@ -1,0 +1,38 @@
+.nil__small {
+  max-width: 260px;
+}
+.nil__ring {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1;
+}
+.nil__on {
+  fill: var(--other);
+}
+.nil__off {
+  fill: var(--air);
+  stroke: var(--sage);
+  stroke-width: 1.6;
+}
+.nil__key {
+  cursor: pointer;
+}
+.nil__rows {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.nil__rows span {
+  display: flex;
+  gap: 3px;
+}
+.nil__rows i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--sage);
+}
+.nil__rows i[data-on] {
+  background: var(--other);
+  border-color: var(--other);
+}

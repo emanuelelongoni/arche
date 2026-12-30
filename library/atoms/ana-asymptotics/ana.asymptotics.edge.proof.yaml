@@ -1,0 +1,77 @@
+id: ana.asymptotics.edge.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Another enlargement at the edge
+gist: Where the exponent falls at once, only a stretch of the length $\frac1\lambda$ counts, and where it begins level,
+  one of the length $\frac1{\sqrt\lambda}$.
+body: |-
+  *The idea*
+
+  How much of the interval counts depends on how fast $\varphi$ falls. With a slope it is a stretch of the size $\frac1\lambda$, without a slope one of the size $\frac1{\sqrt\lambda}$. Enlarge by this factor.
+
+  *The argument*
+
+  Let $M=\max|g|$.
+
+  *Step 1.* The part of the integral with $t\ge a+\delta$ does not matter, for any fixed $\delta\in(0,b-a)$. By compactness there is $\eta>0$ with $\varphi(t)\le\varphi(a)-\eta$ there. So this part, multiplied by $\lambda e^{-\lambda\varphi(a)}$, is at most $\lambda e^{-\lambda\eta}(b-a)M$ in absolute value, and this tends to $0$.
+
+  *Step 2.* Part (a) holds. Let $\kappa=|\varphi'(a)|$, and choose $\delta$ with $\varphi'\le-\frac\kappa2$ on $[a,a+\delta]$. Put $t=a+\frac u\lambda$. The part with $t\le a+\delta$, multiplied by $\lambda e^{-\lambda\varphi(a)}$, is
+  $$\int_0^{\delta\lambda}g\Bigl(a+\frac u\lambda\Bigr)e^{\lambda(\varphi(a+u/\lambda)-\varphi(a))}\,du.$$
+  By the mean value theorem the exponent is $\varphi'(\xi)u$ with $\xi$ between $a$ and $a+\frac u\lambda$. So for fixed $u$ the integrand tends to $g(a)e^{-\kappa u}$, and its absolute value is at most $Me^{-\kappa u/2}$. By [[ana.measure.dominated]] the integral tends to $g(a)\int_0^\infty e^{-\kappa u}\,du=\frac{g(a)}\kappa$.
+
+  *Step 3.* Part (b) holds. Let $\kappa=|\varphi''(a)|$, and choose $\delta$ with $\varphi''\le-\frac\kappa2$ on $[a,a+\delta]$. Put $t=a+\frac u{\sqrt\lambda}$. By Taylor's formula the exponent is $\frac12\varphi''(\xi)u^2$. So the integrand tends to $g(a)e^{-\kappa u^2/2}$ and is at most $Me^{-\kappa u^2/4}$ in absolute value. By [[ana.measure.dominated]] the integral over $[0,\delta\sqrt\lambda]$ tends to $g(a)\int_0^\infty e^{-\kappa u^2/2}\,du$. This is half of $g(a)\sqrt{2\pi/\kappa}$ by [[ana.integral.gaussian]], as the function is even. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+proves: ana.asymptotics.edge
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit under the integral after the substitution.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the area under the bell curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Far away
+  output: The part of the integral with t at least a+δ does not matter.
+- id: s2
+  title: With a slope
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Without a slope
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: g is continuous
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: φ is largest at a and nowhere else
+  used_in:
+  - s1
+- hypothesis: φ'(a) < 0 in part (a)
+  used_in:
+  - s2
+- hypothesis: φ'(a) = 0 and φ''(a) < 0 in part (b)
+  used_in:
+  - s3
+techniques:
+- atom: tech.enlarge-until-something-remains
+  citation: A stretch at the edge is enlarged by the factor $\lambda$ if there is a slope and by $\sqrt\lambda$ if
+    there is none. Then an exponential function or half a bell comes to rest.
+  distance: 1
+  span:
+  - s2
+  - s3

@@ -138,7 +138,7 @@ Let $n \ge 5$. The only normal subgroups of $A_n$ are $\lbrace e \rbrace$ and $A
 
 For five points this can be seen without any renaming, by [adding up the sizes of the classes](/read/dev.grp.actions.class-equation.conjugating-itself). A normal subgroup consists of whole classes, and for $A_5$ no sum of some of the sizes, with $1$ for $e$, is a proper divisor of $60$ except $1$. This works just as well for [six, seven and eight points][^six-seven-eight]. [For nine it stops][^nine]: there are classes that together have exactly a third of all elements. They do not form a subgroup, but the count cannot know that. Our proof does not mind how many points there are.
 
-[^six-seven-eight]: The sizes of the classes other than that of $e$ are, for six points, $40, 40, 45, 72, 72, 90$. For seven points they are $70, 105, 210, 280, 360, 360, 504, 630$. For eight points they are $105$, $112$, $210$, $1120$, $1260$, three times $1344$, $1680$, $2520$, twice $2880$ and $3360$. One forms all sums of $1$ and some of these numbers and keeps the divisors of $360$, of $2520$ and of $20160$. Each time only $1$ and the whole group are left.
+[^six-seven-eight]: For each even shape one [counts the permutations of this shape](/atom/grp.permutations.count-by-cycle-type). This number [falls into two equal halves](/atom/grp.permutations.class-splitting-in-an) if all lengths, with a $1$ for each point that stays, are odd and different. Otherwise it is the size of one class. So the $144$ circles of five on six points give two classes of $72$. The sizes of the classes other than that of $e$ are, for six points, $40, 40, 45, 72, 72, 90$. For seven points they are $70, 105, 210, 280, 360, 360, 504, 630$. For eight points they are $105$, $112$, $210$, $1120$, $1260$, three times $1344$, $1680$, $2520$, twice $2880$ and $3360$. One forms all sums of $1$ and some of these numbers and keeps the divisors of $360$, of $2520$ and of $20160$. Each time only $1$ and the whole group are left.
 
 [^nine]: The classes are listed at [[grp.renaming.false-class-sums]]. A sum of sizes can only show that something is impossible.
 
@@ -148,7 +148,7 @@ For five points this can be seen without any renaming, by [adding up the sizes o
 
 There are other ways from $x$ to a circle of three, and it is instructive to hold them side by side.
 
-One can **look at the shape of $x$**. If $x$ has a cycle with at least four points, one well-chosen commutator is already a circle of three. If $x$ has two cycles of length three, a commutator is a circle of five. If there is one of length three and otherwise only exchanges, then $x^2$ is a circle of three. And if there are only exchanges, one goes the way of the cards. This is longer, but it says for every $x$ what to do.
+One can **look at the shape of $x$**. If $x$ has a cycle $(a\,b\,c\,d\,\dots)$ with at least four points, take $g = (a\,b\,c)$. Then $gxg^{-1}x^{-1} = (a\,b\,c)(b\,d\,c) = (a\,b\,d)$ is already a circle of three. If $x$ has two cycles $(a\,b\,c)$ and $(d\,e\,f)$, take $g = (a\,b\,d)$. Then $gxg^{-1}x^{-1} = (a\,b\,d)(b\,e\,c) = (a\,b\,e\,c\,d)$ is a circle of five, and the first case goes on from there. If there is one of length three and otherwise only exchanges, then $x^2$ is a circle of three. And if there are only exchanges, one goes the way of the cards. This is longer, but it says for every $x$ what to do.
 
 Or one can **go down by one point**. The first commutator $w$ moves at most five points. So if there are six or more, it leaves some point $i$ where it is. The even permutations that leave $i$ alone form a copy $H$ of $A_{n-1}$, and $w$ lies in $N$ and in $H$. The elements that lie in both form a normal subgroup of $H$, since conjugation by an element of $H$ leads out of neither. It is not $\lbrace e \rbrace$. If $A_{n-1}$ is already known to be simple, it is all of $H$. So $N$ contains $H$, and in it a circle of three. In this way everything is carried back to $A_5$, and there one can count.
 
@@ -185,7 +185,7 @@ With three points there are only $e$ and two circles, a group of order $3$. It h
 
 ::drills four-points
 
-So four points are an exception. From $S_4$ one can go down in steps, to $A_4$, to $V$ and to $\lbrace e \rbrace$, and each group divided by the next is commutative. From five points on one gets stuck at $A_n$, because [every circle of three is a commutator of two circles of three][^perfect]. If one divides $A_n$ by a normal subgroup and the result is commutative, then all commutators become $e$, and with them all of $A_n$. Whether one can go down like this in the group of an equation decides [whether the equation can be solved by roots](/atom/fld.galois.radicals).
+So four points are an exception. From $S_4$ one can go down in steps, to $A_4$, to $V$ and to $\lbrace e \rbrace$, and each group divided by the next is commutative. From five points on one gets stuck at $A_n$, because [every circle of three is a commutator of two circles of three][^perfect]. If one divides $A_n$ by a normal subgroup and the result is commutative, then all commutators become $e$, and with them all of $A_n$. For an equation over a field of characteristic $0$ this decides [whether it can be solved by roots](/atom/fld.galois.radicals): it can exactly if one can go down like this from its Galois group to $\lbrace e \rbrace$.
 
 [^perfect]: For example $(1\,2\,4)$ is $ghg^{-1}h^{-1}$ with $g = (1\,2\,3)$ and $h = (1\,4\,5)$. The two circles that one needs for it can be written in the same way, and so on without end. See [[grp.solvable.an-perfect]].
 
@@ -194,7 +194,7 @@ Let $n \ge 5$, and let $N$ be a normal subgroup of $A_n$ that contains some $x \
 +++ hint
 Take a point $a$ that $x$ moves, and look at $w = gxg^{-1}x^{-1}$ for a circle $g$ through $a$ and $x(a)$.
 +++ hint
-How many points does $w$ move? Why is it not $e$? Which shapes can it have?
+How many points can $w$ move? How must one choose the third point of $g$ so that $g$ and $xgx^{-1}$ send $x(a)$ to different points? Which shapes can $w$ have then?
 +++
 Let $x(a) = b \ne a$. As $n \ge 4$, there is a point $c$ different from $a$, $b$ and $x(b)$. Let $g = (a\,b\,c)$ and $w = gxg^{-1}x^{-1}$. Since $N$ is normal and $g$ is even, $gxg^{-1}$ is in $N$, and so is $w = (gxg^{-1})x^{-1}$.
 

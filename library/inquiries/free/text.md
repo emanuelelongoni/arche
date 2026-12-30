@@ -189,7 +189,7 @@ $D$ carries the numbers $0 \le x < 2$ onto $0 \le x < 1$, and $T$ carries them o
 One of the two histories could be used up first. Then the rest of the other one would be a map that changes nothing. But each step brings any two numbers closer together, to half of their distance.
 :::
 
-So again the end shows the last step, by the place where things lie. Write $0$ for $D$ and $1$ for $T$. Then the way is written in the number itself, with binary digits, if one knows how many steps there were.
+So again the end shows the last step, by the place where things lie. Send in the number $0$. What comes out has the way written in it, with binary digits, $0$ for $D$ and $1$ for $T$. For example, $TDT$ carries $0$ to $1$, then to $\frac12$, then to $1 + \frac14$, and this is $1.01$ in binary digits. One only has to know how many steps there were.
 
 ## Machines that overlap
 
@@ -297,16 +297,16 @@ What went wrong is easy to see. If $x$ and $y$ have different signs, adding the 
 
 ## Longer steps
 
-Make the steps longer. Let $m$ be a number, and let
+Make the steps longer. Let $m$ be a positive number, not necessarily a whole one, and let
 
 $$\begin{aligned} a:&\ (x,y) \mapsto (x + my,\ y), \\ A:&\ (x,y) \mapsto (x - my,\ y), \\ b:&\ (x,y) \mapsto (x,\ y + mx), \\ B:&\ (x,y) \mapsto (x,\ y - mx) . \end{aligned}$$
 
-Look at $m = 2$ first. Now let the number that changes be the smaller one, if one does not look at the signs. Then the step makes it the larger one, even if it passes over zero.
+Look at $m = 2$ first. If $|x| < |y|$, the steps $a$ and $A$ make $x$ the larger one of the two, without its sign, even if it passes over zero.
 
 :::piece home
 :::
 
-*Press on a point.* The piece goes back from it, and in each step it makes the larger number smaller. Points with the same colour come to the same kind of home.
+*Press on a point.* The piece goes back from it, and in each step it makes the larger number smaller, until this is no longer possible. The place where it ends we call the *home* of the point. The green points have their home on the line from left to right, the blue ones on the line from below to above, and the white ones on a diagonal.
 
 :::try visible
 Let $m = 2$. (a) Suppose that $|x| < |y|$. Show that after a step $a$ or $A$ the first number is the larger one, without its sign. (b) Let $x$ and $y$ both be different from $0$, and $|x| \ne |y|$. Show that exactly one of the four steps makes $|x| + |y|$ smaller. (c) Where does it end, if one always takes this step?
@@ -315,7 +315,7 @@ For (a), how small can $|x + 2y|$ be?
 +++ Ours
 (a) $|x \pm 2y| \ge 2|y| - |x| > 2|y| - |y| = |y|$.
 
-(b) Let $|x| > |y|$. The steps $b$ and $B$ change $y$ to $y \pm 2x$, and by (a), with $x$ and $y$ exchanged, this is larger than $|x|$ and so larger than $|y|$. Of $a$ and $A$ one makes $|x|$ larger. The other one makes it $\big||x| - 2|y|\big|$. As $0 < |y| < |x|$, the number $|x| - 2|y|$ lies between $-|x|$ and $|x|$. So $|x|$ becomes smaller. If $|y| > |x|$, exchange the two.
+(b) Let $|x| > |y|$. The steps $b$ and $B$ change $y$ to $y \pm 2x$, and by (a), with $x$ and $y$ exchanged, this is larger than $|x|$ and so larger than $|y|$. Of $a$ and $A$ one goes the same way as the sign of $x$ and makes $|x|$ larger. The other one goes against it and gives $\big||x| - 2|y|\big|$. As $0 < |y| < |x|$, the number $|x| - 2|y|$ lies between $-|x|$ and $|x|$. So $|x|$ becomes smaller. If $|y| > |x|$, exchange the two.
 
 (c) The sum $|x| + |y|$ is a whole number and cannot get smaller for ever. So at some time $x = 0$ or $y = 0$ or $|x| = |y|$. As before the greatest common divisor $d$ never changes. So the way ends at one of the eight points
 $$(\pm d, 0), \quad (0, \pm d), \quad (\pm d, \pm d) .$$
@@ -337,7 +337,7 @@ Now let a pair satisfy the rule. Go home. The rule stays true on the way, and at
 
 Now to the question. The point $(1,0)$ alone does not know everything, since the steps $a$ and $A$ do not move it. So we ask again for the whole map: is it possible that two different histories do the same with *all* pairs?
 
-If they did, cut away the steps at the left end that both have in common. Something is left, since the histories are different. Now do the one and take back the other. Where the two meet there is no detour, or, if one of them is used up, only one of them is left. So there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history that brings everything back?*
+If they did, cut away the steps at the left end that both have in common. Something is left, since the histories are different. Now do the one and take back the other. For example, take $abb$ and $aab$. Both have $a$ at the left end, and $bb$ and $ab$ are left. To do $ab$ and then take back $bb$ is $BBab$. Where the two meet, $B$ and $a$ stand beside each other, and this is no detour, because $a$ and $b$ were different. It is so in general. (If one of the two was used up, only the other one is left.) So there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history that brings everything back?*
 
 :::law Long steps
 Let $m \ge 2$. No history with at least one step brings every pair back to its place. So the map of a history knows the whole way.
@@ -462,27 +462,29 @@ So it depends on the world. In the plane, with turns and shifts, two motions *ne
 
 The steps of two between pairs of numbers are never fooled. But they need room: the numbers in the pairs grow without end. What if there is only a little room? Let us take a world with finitely many places. A step carries each place to some place and can be taken back, so it only rearranges the places.
 
-Such a world forgets. There are infinitely many histories, and only finitely many ways to rearrange the places. And one can say which words fool it.
+Such a world forgets. There are infinitely many histories, and only finitely many ways to rearrange the places. And one can name a word that fools it.
 
 :::try commonword
-Show that in a world with five places the word $x^{60}$, that is $60$ times the same step, brings everything back, whatever $x$ is.
+Show that in a world with five places every step $s$ comes back to the beginning if one takes it $60$ times.
 +++ A hint
 A step moves the places in rings. How long can the rings be?
 +++ Ours
-Follow a place. As the step can be taken back, the way of the place closes to a ring and comes back to the place itself. The lengths of all rings add up to $5$, so each is $1$, $2$, $3$, $4$ or $5$. All these numbers divide $60$. So after $60$ steps each place is back.
+Follow a place. At some time it comes to a place where it was before. The first such place is the one from which it began, for otherwise two different places would be carried to the same one. So its way is a ring. The lengths of all rings add up to $5$, so each is $1$, $2$, $3$, $4$ or $5$. All these numbers divide $60$. So after $60$ steps each place is back.
 :::
 
 In the same way each finite world is fooled by some word. *Now ask the other way round.* Take one word. Is there a small world that notices it?
 
-There is a simple way to make small worlds from the large one. Choose a prime number $p$, for example $5$, and keep only the remainders of the two numbers on division by $p$. Then there are $p^2$ places, and the four steps of two work as before. For two pairs with the same remainders have the same remainders after each step.
+There is a simple way to make small worlds from the large one. Choose an odd prime number $p$, for example $5$, and keep only the remainders of the two numbers on division by $p$. Then there are $p^2$ places, and the four steps of two work as before. For two pairs with the same remainders have the same remainders after each step. (With $2$ nothing would move, since the steps have the length two.)
+
+From here on a *word* has at least one letter, and no letter stands beside its opposite.
 
 :::piece small
 :::
 
-*Write a word and choose a prime number. Which places come back?* The word $aaa$ fools the world with $3$. Find a word that fools the worlds with $3$ and $5$ at the same time.
+*Write a word and choose a prime number. Which places come back?* The word $aaa$ fools the world with $3$, and the world with $5$ notices it.
 
 :::try both
-(a) Find a word that fools both worlds, with $3$ and with $5$. (b) And one for all odd prime numbers up to $100$. (c) Does one word fool all the worlds, for every odd prime number?
+(a) Find a word that fools the worlds with $3$ and with $5$ at the same time. (b) And one for all odd prime numbers up to $100$. (c) Does one word fool all the worlds, for every odd prime number?
 +++ A hint
 For (c), think of the large world.
 +++ Ours
@@ -490,13 +492,13 @@ For (c), think of the large world.
 
 (b) Take $a$ as often as the product of all these prime numbers says.
 
-(c) No, except for the empty word. In the large world the word moves one of the pairs $(1,0)$ and $(0,1)$ by the law on long steps. So one of the numbers changes, by some amount $e \ne 0$. If $p$ does not divide $e$, the remainder changes as well. Only finitely many prime numbers divide $e$.
+(c) No. In the large world the word moves one of the pairs $(1,0)$ and $(0,1)$ by the law on long steps. So one of the numbers changes, by some amount $e \ne 0$. If $p$ does not divide $e$, the remainder changes as well. Only finitely many prime numbers divide $e$.
 :::
 
 So each small world is deceived by some words. But no word deceives all of them. And one can say more: a short word deceives only few.
 
 :::law Few worlds are deceived
-Take a word in $a, A, b, B$ in which no letter stands beside its opposite, with $n \ge 1$ letters. There are at most $n$ odd prime numbers $p$ for which it brings all pairs of remainders back.
+Take a word in $a, A, b, B$ with $n \ge 1$ letters, in which no letter stands beside its opposite. There are at most $n$ odd prime numbers $p$ for which it brings all pairs of remainders back.
 :::
 
 :::try fewworlds
@@ -513,22 +515,22 @@ By the law on long steps one of the two pairs does not come back. So one of its 
 If $p$ is deceived, $p$ divides $e$. Suppose that this happens for $n + 1$ different odd prime numbers. Then their product divides $e$. Each of them is at least $3$, so the product is at least $3^{n+1} = 3 \cdot 3^n$. This is larger than $3^n + 1$. So it cannot happen.
 :::
 
-So a word with a million letters is noticed by all but at most a million of these worlds. To find out whether it brings all pairs back, one need not calculate with the huge numbers. Choose one of the first thousand million odd prime numbers by chance and work with remainders. A word that is not empty after cutting out the detours escapes with a chance of at most one in a thousand.
+So a word with a million letters is noticed by all but at most a million of these worlds. To find out whether it brings all pairs back, one need not calculate with the huge numbers. Choose one of the first thousand million odd prime numbers by chance and work with remainders. The word escapes with a chance of at most one in a thousand.
 
 :::try longword
 A word fools the worlds with $3, 5, 7, 11, \dots$, for all odd prime numbers up to some number. How many letters must it have at least?
 +++ Ours
-At least as many as there are such prime numbers. For if it has $n$ letters, it deceives at most $n$ of them. For all $24$ odd prime numbers up to $100$ it needs at least $24$ letters. (This is only a bound from below. For $3$, $5$ and $7$ it says $3$, while the shortest word has $16$ letters.)
+At least as many as there are such prime numbers. For if it has $n$ letters, it deceives at most $n$ of them. For all $24$ odd prime numbers up to $100$ it needs at least $24$ letters. (This is only a bound from below. For $3$, $5$ and $7$ it says $3$, while the shortest word has $16$ letters, as a computer found.)
 :::
 
-*No small world remembers everything. All together they forget nothing.* The large world is not needed for this, only its shadows.
+*No small world remembers everything. All together they forget nothing.* To see this we needed the large world. But to notice a single word, one of its shadows is enough.
 
 :::read R:dev.grp.free.hopfian.no-pair-lost | When can two words replace the two letters?
 There a finite world is built for each word by hand, with one place more than the word has letters. And it is used to prove something about the free group itself.
 :::
 
 :::found
-A single world with finitely many places never knows the whole way. But each word that is not empty is noticed by some small world. For this one carries the large world over to remainders, and all steps go along.
+A single world with finitely many places never knows the whole way. But each word is noticed by some small world. The word moves something in the large world, and only finitely many prime numbers divide the difference. All others notice it in the remainders.
 :::
 
 # The twin
@@ -536,7 +538,7 @@ A single world with finitely many places never knows the whole way. But each wor
 
 We have put remainders in the place of numbers, and the steps went along. In the same way one may put another *step length* in the place of $2$. For $m = 1$ a word with twelve letters brings everything back. For $m \ge 2$ no word does. What happens for $m$ between $0$ and $2$?
 
-Go in rounds: first $a$, then $B$. In words: $x$ grows by $my$, then $y$ falls by $m$ times the *new* $x$.
+Go in rounds: first $a$, then $B$. This is the word $Ba$, again and again. In words: $x$ grows by $my$, then $y$ falls by $m$ times the *new* $x$.
 
 :::piece rounds
 :::
@@ -554,10 +556,10 @@ We have $x' - my = x$ and $y - mx' = y'$. So one can write the number in the mid
 $$\begin{aligned} x'^2 + y^2 - mx'y &= x'x + y^2 \\ &= x^2 + y^2 + mxy, \\ x'^2 + y^2 - mx'y &= x'^2 + y\,y' \\ &= x'^2 + y'^2 + mx'y' . \end{aligned}$$
 Now
 $$x^2 + y^2 + mxy = \left(1 - \tfrac m2\right)(x^2 + y^2) + \tfrac m2\,(x + y)^2 .$$
-For $0 < m < 2$ both factors are positive. As the number stays the same, $x^2 + y^2$ cannot get large. So the points stay on a closed curve around zero, an ellipse. For $m = 2$ the first factor is $0$, and this reason breaks down. From $2$ on the points may run away.
+For $0 < m < 2$ both factors are positive. As the number stays the same, $x^2 + y^2$ cannot get large. And the points at which $x^2 + y^2 + mxy$ has a given positive value form an ellipse around zero. For $m = 2$ the first factor is $0$, and this reason breaks down. From $2$ on the points may run away.
 :::
 
-So with a step smaller than $2$ the pair walks around zero for ever. Sometimes it comes back exactly.
+So with a step smaller than $2$ the pair stays on its ellipse for ever. Sometimes it comes back exactly.
 
 :::law Rounds
 Let $m = 2\sin\frac{j\pi}{k}$ with whole numbers $0 < j < k$ and $\frac jk \ne \frac12$. Then after $k$ rounds every pair is back in its place. So with this step length the end does not know the way.
@@ -568,16 +570,16 @@ Prove it.
 +++ A hint
 Let $x_0, x_1, x_2, \dots$ be the first number after $0, 1, 2, \dots$ rounds. Find a rule that gives $x_{n+1}$ from $x_n$ and $x_{n-1}$, without $y$.
 +++ Another hint
-Which rule do the numbers $\cos n\theta$ satisfy? Use $\cos(n+1)\theta + \cos(n-1)\theta = 2\cos\theta\cos n\theta$.
+Which rule do the numbers $\cos n\theta$ satisfy? Use $\cos(n+1)\theta + \cos(n-1)\theta = 2\cos\theta\cos n\theta$, and the same for the sine: $\sin(n+1)\theta + \sin(n-1)\theta = 2\cos\theta\sin n\theta$.
 +++ Ours
 We have $x_{n+1} = x_n + my_n$ and $x_n = x_{n-1} + my_{n-1}$, and $y_n = y_{n-1} - mx_n$. So
 $$x_{n+1} - x_n = m y_{n-1} - m^2x_n = x_n - x_{n-1} - m^2x_n ,$$
 and therefore
 $$x_{n+1} + x_{n-1} = (2 - m^2)\,x_n .$$
-Put $\theta = \frac{2j\pi}{k}$. As $m = 2\sin\frac\theta2$, we have $2 - m^2 = 2\cos\theta$. The numbers $\cos n\theta$ and $\sin n\theta$ satisfy the same rule. As $\theta$ is no multiple of $\pi$, $\sin\theta \ne 0$. So one can choose $\alpha$ and $\beta$ such that $\alpha\cos n\theta + \beta\sin n\theta$ is $x_0$ for $n = 0$ and $x_1$ for $n = 1$. By the rule it is then $x_n$ for all $n$. But these numbers repeat after $k$ rounds, since $k\theta$ is a multiple of $2\pi$. And if $x_k = x_0$ and $x_{k+1} = x_1$, then also $y_k = y_0$, since $my_k = x_{k+1} - x_k$ and $m \ne 0$.
+Put $\theta = \frac{2j\pi}{k}$. As $m = 2\sin\frac\theta2$, we have $2 - m^2 = 2 - 4\sin^2\frac\theta2 = 2\cos\theta$. The numbers $\cos n\theta$ and $\sin n\theta$ satisfy the same rule. As $\theta$ is no multiple of $\pi$, $\sin\theta \ne 0$. So one can choose $\alpha$ and $\beta$ such that $\alpha\cos n\theta + \beta\sin n\theta$ is $x_0$ for $n = 0$ and $x_1$ for $n = 1$. By the rule it is then $x_n$ for all $n$. But these numbers repeat after $k$ rounds, since $k\theta$ is a multiple of $2\pi$. And if $x_k = x_0$ and $x_{k+1} = x_1$, then also $y_k = y_0$, since $my_k = x_{k+1} - x_k$ and $m \ne 0$.
 :::
 
-For $k = 6$ and $j = 1$ this is $m = 1$: here everything is back after six rounds, and that is another word with twelve letters. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. So everywhere there are steps that forget.
+For $k = 6$ and $j = 1$ this is $m = 1$: here everything is back after six rounds, and that is another word with twelve letters. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. For the fractions $\frac jk$ lie everywhere between $0$ and $\frac12$, and the sine grows there from $0$ to $1$ without a jump. So everywhere there are steps that forget.
 
 :::try half
 Let $m = \frac12$. This is none of the numbers in the law. Find nevertheless a history that brings every pair back.
@@ -601,6 +603,10 @@ Let $u$ and $v$ be fractions, and let $m = u + v\sqrt2$. If $|u - v\sqrt2| \ge 2
 
 Here $u = -1$ and $v = 1$, and $-1 - \sqrt2 = -2.414\dots$ The small step has a *twin*, and the twin is long.
 
+Look at a short word first, and do not say yet what $m$ is. The word $Ba$ carries $(1,0)$ to $(1, -m)$, and $(0,1)$ to $(m, 1 - m^2)$. In the last place we get
+$$\begin{aligned} m = -1 + \sqrt2:&\quad 1 - m^2 = -2 + 2\sqrt2, \\ m = -1 - \sqrt2:&\quad 1 - m^2 = -2 - 2\sqrt2 . \end{aligned}$$
+The two results are twins again. Is this always so?
+
 :::try twin
 Prove it.
 +++ A hint
@@ -610,12 +616,14 @@ You get polynomials in $m$ with whole numbers. When can such a polynomial be $0$
 +++ Ours
 Let a history with at least one step be given. Leave $m$ as an unknown number, and let $(1,0)$ and $(0,1)$ go the way. In each step a number is multiplied by $m$ and added or subtracted. So at the end there are two pairs of polynomials in $m$ whose coefficients are whole numbers. The history brings every pair back exactly if $(1,0)$ and $(0,1)$ come back, since every other pair is put together from these two. So it brings all back exactly if four polynomials $P_1, \dots, P_4$ with whole coefficients are $0$ for the value of $m$.
 
-Now put $m = u + v\sqrt2$ into such a polynomial and calculate. As $(\sqrt2)^2 = 2$, one gets $r + s\sqrt2$ with fractions $r$ and $s$. If one puts in $u - v\sqrt2$, one gets $r - s\sqrt2$, because all rules for calculating are the same if one writes $-\sqrt2$ in place of $\sqrt2$. And $\sqrt2$ is not a fraction. So $r + s\sqrt2 = 0$ only if $r = s = 0$, and then $r - s\sqrt2 = 0$ as well.
+Now put $m = u + v\sqrt2$ into such a polynomial and calculate. As $(\sqrt2)^2 = 2$, one gets $r + s\sqrt2$ with fractions $r$ and $s$. If one puts in the twin $u - v\sqrt2$, one gets the twin $r - s\sqrt2$. For the sum of two twins is the twin of the sum, and it is the same with products:
+$$\begin{aligned} &(r + s\sqrt2)(r' + s'\sqrt2) \\ &\qquad = (rr' + 2ss') + (rs' + sr')\sqrt2, \\ &(r - s\sqrt2)(r' - s'\sqrt2) \\ &\qquad = (rr' + 2ss') - (rs' + sr')\sqrt2 . \end{aligned}$$
+A polynomial is made of sums and products. And $\sqrt2$ is not a fraction. So $r + s\sqrt2 = 0$ only if $r = s = 0$, and then $r - s\sqrt2 = 0$ as well.
 
-So if the history brought all pairs back with the step $m$, it would do so with the step $m' = u - v\sqrt2$, too. But $|m'| \ge 2$. For $m' \ge 2$ this contradicts the law on long steps. For $m' \le -2$ exchange the names of $a$ and $A$, and of $b$ and $B$. This gives the step $-m'$.
+So if the history brought all pairs back with the step $m$, it would do so with the step $m' = u - v\sqrt2$, too. But $|m'| \ge 2$. For $m' \ge 2$ this contradicts the law on long steps. For $m' \le -2$ exchange the names of $a$ and $A$, and of $b$ and $B$. This gives the step $-m'$, and a word without detours stays one.
 :::
 
-This is a strange kind of proof. For $m = \sqrt2 - 1$ one sees nothing. The points go round and round, on the picture no step betrays itself. The reason for the good memory is not in the picture. It is in another picture, that of the twin, where every step is a great jump. And no polynomial with whole coefficients can tell the two apart.
+This is a strange kind of proof. For $m = \sqrt2 - 1$ one sees nothing. The points go round and round, on the picture no step betrays itself. The reason for the good memory is not in the picture. It is in another picture, that of the twin, where every step is a great jump. And a polynomial with whole coefficients is $0$ for the one exactly if it is $0$ for the other.
 
 :::try everywhere
 Show that there are steps that remember everywhere between $0$ and $2$: in each piece of this line, however short.
@@ -640,7 +648,7 @@ It remembers everything. If a history brought all pairs back with this step, fou
 So a number that obeys no equation is the best step of all. If a word brings everything back for this step, it does so for every step.
 
 :::found
-The end may know the whole way without showing it. It is enough that a twin shows it. A step that satisfies no equation always remembers, because a word that brings everything back with it would do so with the step $2$.
+The end may know the whole way without showing it. It is enough that a twin shows it. A step that satisfies no equation always remembers.
 :::
 
 # Four more

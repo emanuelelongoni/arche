@@ -37,10 +37,14 @@ The theorem of Lindemann (used in the task "unknown" as an example), the theorem
 
 ## What was checked
 
-`check.mjs` runs the pieces' own code: all pairs up to 40, all words with up to 12 steps, all sets of two or three bricks with up to three letters against the method and against trying, the two long histories with exact fractions, all homes up to 25, all reduced words with up to 7 letters for m = 2 and up to 8 for √2 − 1, the word with 14 letters for 200 random pairs of maps, the law on small worlds for all reduced words with up to 6 letters and all odd primes below 200, the shortest words for 3, 5, 7 and for 3 and 5 together, and the rounds for k up to 30.
+`check.mjs` runs the pieces' own code: all pairs up to 40, all words with up to 12 steps, all sets of two or three bricks with up to three letters against the method and against trying, the two long histories with exact fractions, all homes up to 25, all reduced words with up to 7 letters for m = 2 and up to 8 for √2 − 1, the word with 14 letters for 200 random pairs of maps, the law on small worlds for all reduced words with up to 6 letters and all odd primes below 200, the shortest words for 3, for 5, for 7, and for 3 and 5 together, and the rounds for k up to 30.
 
 That no two histories with at most 26 steps give the same map for 2/3 and 3/5 was calculated once by a program in C++. It calculated the number that is added modulo the prime 2^61 − 1 for all words of each length and sorted the results together with the number of steps T. No two agreed. Different remainders belong to different maps. (Words with different numbers of D or T never agree, by the task "slopes".) `check.mjs` repeats this up to 16 steps.
 
 That the shortest word for 3, 5 and 7 together has 16 letters was calculated once with the same function `least`, which takes too long for each check.
 
 Not checked by a computer: the general proofs. No certificate exists yet, and no independent review by Astra.
+
+## Who has read it
+
+Two fresh sessions of Opus 5.6 that did not write it. One reviewed the mathematics and read the corrections again. The other read chapters 3, 4, 6 and 7 as a beginner, on pictures of the page.

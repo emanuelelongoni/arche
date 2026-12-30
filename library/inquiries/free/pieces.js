@@ -82,7 +82,7 @@ export const pieces = {
       w.forEach((h, i) => {
         const [a, b] = X.bar(h, k.l, k.m), y = 226 + i * 50;
         S("rect", { x: x(a) - 2, y, width: Math.max(4, x(b) - x(a) + 4), height: 16, class: `pick pick--${i}` }, svg);
-        text(svg, [20, y + 15], "small small--left", i + 1);
+        S("rect", { x: 18, y: y - 4, width: 34, height: 27, rx: 5, class: `pick pick--${i}` }, svg), text(svg, [35, y + 17], "small small--on", i + 1);
         text(svg, [74, y + 37], "mono", h || "no step");
       });
       says.textContent = X.machinesSay(...w, k);
@@ -144,7 +144,9 @@ export const pieces = {
     let p = 5, word = "aaa", at0 = [1, 0], note = "";
     const u = () => 380 / p, at = ([x, y]) => [320 + (x - (p - 1) / 2) * u(), 210 - (y - (p - 1) / 2) * u()];
     const under = S("g", {}, svg);
-    const pull = grip(svg, { label: () => `The place ${pt(at0)}`, cls: "hold", get step() { return u(); }, at: () => at(at0), to: ([a, b]) => { at0 = [a - 320, 210 - b].map((v) => Math.max(0, Math.min(p - 1, Math.round(v / u() + (p - 1) / 2)))); draw(); } });
+    const pull = grip(svg, { label: () => `The place ${pt(at0)}`, cls: "hold", step: 1, at: () => at(at0), to: ([a, b]) => { const [c, d] = at(at0), [e, f] = [a - c, b - d]; // an arrow key moves by 1: that is one place
+      if (Math.abs(e) + Math.abs(f) === 1) ([a, b] = [c + e * u(), d + f * u()]);
+      at0 = [a - 320, 210 - b].map((v) => Math.max(0, Math.min(p - 1, Math.round(v / u() + (p - 1) / 2)))); draw(); } });
     const draw = () => {
       under.replaceChildren();
       for (const q of X.places(p)) { const home = `${X.carry(word, q, p)}` === `${q}`; dot(under, at(q), Math.min(16, u() * 0.28), home ? "place place--home" : "place"); }

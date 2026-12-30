@@ -37,7 +37,7 @@ export default function Stripes() {
         <Said tall="14em">
           <p className="big">The instrument reports {dec(share, 4)}.</p>
           <p>
-            A grey wall would give 0.5. {2 ** -n / (w / 100) >= 0.5 ? "The instrument is still too narrow for the stripes to promise more than an error of at most 0.5." : `The error is at most ${dec(2 ** -n / (w / 100), 4)}, one stripe divided by the width of the instrument.`}
+            A grey wall would give 0.5. {2 ** -n / (w / 100) >= 0.5 ? "One stripe divided by the width of the instrument is here 0.5 or more. This estimate says nothing new, since the error is never more than 0.5." : `The error is at most ${dec(2 ** -n / (w / 100), 4)}, one stripe divided by the width of the instrument.`}
           </p>
           <p>
             Today&apos;s wall has the distance 0.5 from the grey one, as on every day. The average of all days so far has the distance {dec(1 / (2 * Math.sqrt(n)), 3)}.

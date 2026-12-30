@@ -53,7 +53,7 @@ Your prices are a *linear* function $F$ on the heaps: the price of a heap is the
 
 [^other]: $F(-x) \le p(-x)$ says $F(x) \ge -p(-x)$, and $-p(-x)$ is what the dealer pays for $x$.
 
-So this is the question: *a linear function $f$ is known on a subspace $U$, and $f \le p$ there. Can it be continued to the whole space without ever exceeding $p$?* Let us call such a continuation *honest*. In the example $U$ consists of the heaps of apples alone, and $f$ gives $2$ for each apple.
+So this is the question: *a linear function $f$ is known on a subspace $U$, and $f \le p$ there. Can it be continued to the whole space without ever exceeding $p$?* Let us call a linear continuation of $f$, to the whole space or to a part of it, *honest* if it never exceeds $p$. In the example $U$ consists of the heaps of apples alone, and $f$ gives $2$ for each apple.
 
 If $p$ is a [norm][^norm], we ask for a *measurement*, a linear function to the numbers, that never shows more than there is. But we shall need bounds that are no norms.
 

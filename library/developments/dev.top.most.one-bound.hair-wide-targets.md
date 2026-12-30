@@ -133,7 +133,7 @@ The bound has moved to the ball around $0$. By stretching, $|f(v)| \le \frac{4c}
 ::drills balls
 
 :::recall guess
-This was your guess about the targets.
+This was your guess about the targets. Compare:
 :::
 
 There is such a stride, between $1$ and $1.01$ too, and it is no lucky exception. Most strides hit infinitely many targets. For one stride chosen by hand it may still be hard to say whether it is one of them.

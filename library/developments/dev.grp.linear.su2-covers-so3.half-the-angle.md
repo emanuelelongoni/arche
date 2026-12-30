@@ -21,7 +21,7 @@ The book knows nothing of a sign. Where does it come from? Is it only a blemish 
 
 ## Turn from both sides
 
-A quaternion is $q = t + xi + yj + zk$ with real numbers $t, x, y, z$. If $t = 0$, we call it *pure*, and we read it as the arrow $(x, y, z)$ in space.
+A quaternion is $q = t + xi + yj + zk$ with real numbers $t, x, y, z$. If $t = 0$, we call it *pure*, and we read it as the arrow $(x, y, z)$ in space. The *length* of $q$ is $|q| = \sqrt{t^2 + x^2 + y^2 + z^2}$.
 
 :::atom geo.quaternions.algebra | Calculating with quaternions
 One multiplies out with the rules for $i, j, k$. Lengths multiply: $|pq| = |p|\,|q|$. For $|q| = 1$ the inverse of $q$ is $\bar q = t - xi - yj - zk$. For pure $u$ and $v$ the product is
@@ -54,7 +54,7 @@ Since $u, v, w$ are perpendicular and $u \times v = w$, also $w \times u = v$. S
 $q$ is made of $1$ and $u$, so it commutes with $u$, and $quq^{-1} = u$.
 
 Now $qv = \cos t\, v + \sin t\, w$. With $q^{-1} = \cos t - \sin t\, u$ we get $vq^{-1} = \cos t\, v + \sin t\, w$ and $wq^{-1} = \cos t\, w - \sin t\, v$. So
-$$qvq^{-1} = \cos t\,(\cos t\, v + \sin t\, w) + \sin t\,(\cos t\, w - \sin t\, v) = \cos 2t\, v + \sin 2t\, w .$$
+$$\begin{aligned} qvq^{-1} &= \cos t\,(\cos t\, v + \sin t\, w) + \sin t\,(\cos t\, w - \sin t\, v) \\ &= \cos 2t\, v + \sin 2t\, w . \end{aligned}$$
 In the same way $qwq^{-1} = \cos 2t\, w - \sin 2t\, v$. The map $x \mapsto qxq^{-1}$ is linear. It carries $u, v, w$ to pure quaternions, so it carries all pure ones to pure ones. It fixes $u$ and turns the plane of $v$ and $w$ by $2t$.
 :::
 
@@ -80,7 +80,7 @@ Are there other pairs of quaternions with the same rotation? The rule $\rho_{pq}
 Let $S^3$ be the group of the quaternions of length $1$. The map $q \mapsto \rho_q$ is a homomorphism from $S^3$ onto the group $SO(3)$ of the rotations of space, with the kernel $\lbrace 1, -1 \rbrace$. So every rotation belongs to exactly two quaternions, $q$ and $-q$.
 :::
 
-Follow a turn about one axis, from $\theta = 0°$ to $\theta = 360°$. The rotation is back at the beginning. The quaternion $\cos\frac\theta2 + \sin\frac\theta2\, u$ has gone only from $1$ to $-1$. *It needs two full turns to come home.* [The circle of quaternions][^twice] is wound twice round the circle of rotations.
+Follow a turn about one axis, from $\theta = 0°$ to $\theta = 360°$. The rotation is back at the beginning. The quaternion $\cos\frac\theta2 + \sin\frac\theta2\, u$ has gone only from $1$ to $-1$. *It needs two full turns to come home.* One says that $S^3$ is a *double cover* of $SO(3)$. In many books $S^3$ appears as the group $SU(2)$ of matrices. [The circle of quaternions][^twice] is wound twice round the circle of rotations.
 
 [^twice]: ![twice]
   The double line is the circle of the quaternions $\cos\frac\theta2 + \sin\frac\theta2\,u$. The inner circle is the one of the turns by $\theta$. Over every turn lie two quaternions.
@@ -114,7 +114,7 @@ Every quaternion of length $1$ is a rotation together with a sign. So perhaps th
 :::atom grp.linear.false-su2-is-so3-times-c2 | Rotations and signs, side by side?
 "$S^3$ is a copy of $SO(3) \times \lbrace 1, -1 \rbrace$."
 
-No. In $S^3$ only one element has order $2$, namely $-1$. In the product there are many. Each half turn gives one.
+No. In $S^3$ only one element has order $2$, namely $-1$. In the product there are many. Each half turn $h$ gives two, $(h, 1)$ and $(h, -1)$.
 :::
 
 :::write one-element proof | Only one
@@ -127,7 +127,7 @@ $q^2 = 1$ means $(q - 1)(q + 1) = 0$. Lengths multiply, so $|q - 1|\,|q + 1| = 0
 Suppose that such a choice were possible, and let $c(d)$ be the quaternion chosen for the rotation $d$. The chosen quaternions are closed under products, so $c(d)c(d')$ is the chosen one of $dd'$. Hence $c(dd') = c(d)c(d')$. For the identity $e$ we get $c(e) = c(e)c(e)$, so $c(e) = 1$. Now let $d$ be a half turn. Then $c(d)^2 = c(d^2) = c(e) = 1$, so $c(d) = \pm1$. But both of these give the identity and not a half turn.
 :::
 
-A quotient of a group [sometimes sits inside the group and sometimes not](/read/dev.grp.products.complements.no-copy-inside). Here it does not, and one half turn is enough to see it. *The sign cannot be split off.*
+A quotient of a group [sometimes sits inside the group and sometimes not](/read/dev.grp.products.complements.no-copy-inside). Here it does not. In a copy of $SO(3)$ inside $S^3$ a half turn would have to be an element of order $2$ again. But there is only one, $-1$, and there are many half turns. *The sign cannot be split off.*
 
 This has a consequence for finite groups. Each finite group $K$ of rotations gives a group of $2|K|$ quaternions, all the $q$ with $\rho_q$ in $K$. For the four rotations of a brick these are the eight quaternions $\pm1, \pm i, \pm j, \pm k$. For the cube there are $48$, for the icosahedron $120$.
 
@@ -151,9 +151,9 @@ The sign is no blemish. A rotation by $\theta$ belongs to half the angle, and ha
 ## Problems
 
 :::write camera proof | The camera's shorter way
-In a film made with a computer a camera turns from one position to another. The positions are stored as quaternions $a$ and $b$ of length $1$: the camera has been turned by $\rho_a$ or $\rho_b$ from its first position. Let $a \cdot b$ be the sum of the products of the four coordinates.
+In a film made with a computer a camera turns from one position to another. The positions are stored as quaternions $a$ and $b$ of length $1$: both are measured from a fixed position of rest, so that $\rho_a$ turns the camera from rest to the position $a$, and $\rho_b$ to the position $b$. Let $a \cdot b$ be the sum of the products of the four coordinates.
 
-(a) Which rotation carries the first position to the second? Show that the real part of its quaternion $b\bar a$ is $a \cdot b$.
+(a) Which rotation carries the position $a$ to the position $b$? Show that the real part of its quaternion $b\bar a$ is $a \cdot b$.
 
 (b) Let $\theta$ be the angle of this rotation, with $0° \le \theta \le 180°$. Show that $\cos\frac\theta2 = |a \cdot b|$.
 

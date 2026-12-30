@@ -19,7 +19,7 @@ The symmetries of a group, its *automorphisms*, form a group. This has symmetrie
 | the group of the square | $8$ | $8$ | $8$ | $8$ |
 | the group of the regular octagon | $16$ | $32$ | $64$ | $2048$ |
 
-Three rows seem to stand still, and the last one runs away.
+Such a row is called the *automorphism tower* of the group. Three rows seem to stand still, and the last one runs away.
 
 :::write guess line
 Why do the rows of the pentagon and of $A_5$ stand still? And is the square a case of the same kind?
@@ -32,7 +32,7 @@ The numbers were found with a computer program. We want to understand them.
 Every element $g$ gives a symmetry, the [conjugation](/read/dev.grp.self.no-three.exactly-three) $c_g$. So there is always a map from a group to the next one, $g \mapsto c_g$. *The sequence has come to rest if this map is an isomorphism.* Then the next group is nothing new. It is the old one, looked at in another way.
 
 :::pause
-Is this so for the square? Its group and the group of its symmetries both have eight elements, and they are even isomorphic.
+Is this so for the square? Let $G$ be the group of its eight motions. The group of the symmetries of $G$ also has eight elements, and the two groups are even isomorphic.
 +++
 No. The half turn $r^2$ commutes with everything. So conjugation by $r^2$ is the identity, and $g \mapsto c_g$ is not injective. The two groups are isomorphic by chance, by another map.
 :::
@@ -59,7 +59,7 @@ Begin with a group that is not in the table. Is it complete? If not, which of th
 
 ## Repair it
 
-So the pentagon needs one step. After this step it is at rest. *Why should the symmetries of a group be more perfect than the group itself?*
+So the pentagon needs at least one step. After this step the numbers stand still, and we shall see that the row really is at rest. *Why should the symmetries of a group be more perfect than the group itself?*
 
 Let $G$ be a group in which only $e$ commutes with everything. Let $A$ be the group of its symmetries, and $I$ the group of the conjugations $c_g$. Then $I$ is a copy of $G$ that lies in $A$. And there is one rule that we know already:
 $$f\,c_g\,f^{-1} = c_{f(g)} \qquad\text{for } f \in A .$$
@@ -96,13 +96,13 @@ Let $G$ be a group in which only $e$ commutes with everything, $A$ the group of 
 (c) If $G$ is simple and not commutative, $A$ is complete.
 :::
 
-In (b) one direction is still missing, and it is easy: if every symmetry of $A$ is a conjugation, it keeps $I$, because $I$ is normal in $A$.
+A subgroup that every symmetry keeps is called *characteristic*. So (b) asks whether $I$ is characteristic in $A$. One direction is still missing, and it is easy: if every symmetry of $A$ is a conjugation, it keeps $I$, because $I$ is normal in $A$.
 
 ## The pentagon and $A_5$
 
 *The pentagon.* We have to see that $I$, with ten elements, can be described in $A$, with twenty. $A$ is a copy of the group of [all maps $x \mapsto ax + b$ modulo $5$](/atom/grp.portrait.polygon-relabellings) with $a \ne 0$, and $I$ consists of those with $a = \pm1$.
 
-The five maps $x \mapsto x + b$ form a normal subgroup $T$, and $A/T$ is a copy of the cyclic group of the four numbers $a$. A subgroup with ten elements contains an element of order five, and [the elements $x$ with $x^5 = e$ are exactly those of $T$](/atom/grp.homs.normal-hall-characteristic). So it contains $T$. In the cyclic group $A/T$ there is only one subgroup with two elements. So $I$ is the *only* subgroup with ten elements, and every symmetry keeps it. By (b) $A$ is complete, and the row stands still.
+The five maps $x \mapsto x + b$ form a normal subgroup $T$, and $A/T$ is a copy of the cyclic group of the four numbers $a$. A subgroup with ten elements contains an element of order five, by [Cauchy's theorem](/atom/grp.actions.cauchy), and [the elements $x$ with $x^5 = e$ are exactly those of $T$](/atom/grp.homs.normal-hall-characteristic). So it contains $T$. In the cyclic group $A/T$ there is only one subgroup with two elements. So $I$ is the *only* subgroup with ten elements, and every symmetry keeps it. By (b) $A$ is complete, and the row stands still.
 
 *And $A_5$.* Here one need not know what $A$ looks like. Let $G$ be simple and not commutative. The elements that commute with everything form a normal subgroup, which is not $G$, so only $e$ does. Let $\beta$ be a symmetry of $A$. Then $I$ and $\beta(I)$ are both normal in $A$, and both are copies of the simple group $G$. What do they have in common?
 

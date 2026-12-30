@@ -11,7 +11,7 @@ assumes: []
 
 Take endless squared paper and draw a line through two of its crossings. It passes through infinitely many others. Every line that contains two crossings contains more.
 
-Now cut out a finite piece, in any shape you like. Only one thing is forbidden: the crossings on your piece must not all lie on one line. *Then some line contains exactly two of them.* Try to avoid it.
+Now cut out a finite piece, in any shape you like. Only one thing is forbidden: the crossings on your piece must not all lie on one line. *Then some line contains exactly two of them.* (Such a line is called *ordinary*.) Try to avoid it.
 
 :::write guess line | Write your guess
 Does it matter that the points were crossings of squared paper? What if you may put them anywhere?
@@ -59,13 +59,13 @@ So take not only a line but a line and a point: a line $\ell$ through at least t
 :::pause
 Let $\ell$ contain three of the points. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. Can you find another pair, of a line and a point, with a smaller distance? Make a drawing, and use only the points that you have.
 +++
-Two of the three points are [on the same side of $Q$][^step], where $Q$ itself counts for both sides. Call the nearer one $X$ and the other one $Y$. Now take the line $PY$ and the point $X$.
+The three points lie on $\ell$ to the left or to the right of $Q$. So two of them are [on the same side of $Q$][^step], where $Q$ itself counts for both sides. Call the nearer one $X$ and the other one $Y$. Now take the line $PY$ and the point $X$.
 :::
 
 [^step]: ![step]
   From $P$ and $\ell$ to $X$ and the line $PY$. The dashed distance is shorter.
 
-It looks smaller. Why is it? Compute the area of the triangle $XYP$ in two ways. With the side $XY$ it is $\frac12 |XY| \cdot h$. With the side $PY$ it is $\frac12 |PY| \cdot h'$, where $h'$ is the new distance. So
+So two of the three points lie on the same side of $Q$, where $Q$ counts for both sides. Let $X$ be the nearer one and $Y$ the other one. The new pair is the line $PY$ and the point $X$. Its distance looks smaller. Why is it? Compute the area of the triangle $XYP$ in two ways. With the side $XY$ it is $\frac12 |XY| \cdot h$. With the side $PY$ it is $\frac12 |PY| \cdot h'$, where $h'$ is the new distance. So
 
 $$h' = h \cdot \frac{|XY|}{|PY|} .$$
 
@@ -82,9 +82,9 @@ Let $M$ be a finite set of points in the real plane that do not all lie on one l
 [^sylvester]: As question 11851 in the *Educational Times*. Tibor Gallai found the first proof that became widely known. Leroy Kelly's was printed by H. S. M. Coxeter in *A problem of collinear points*, American Mathematical Monthly 55 (1948).
 
 :::pause
-In which sentence of the proof does the small plane drop out? It has points and lines. One could even try to define a foot $Q$.
+The small plane has points and lines, but no lengths. One could still define a foot $Q$ by an equation. Which sentence about the three points on $\ell$ has no meaning there even then?
 +++
-In the sentence "two of the three points are on the same side of $Q$". Modulo three no point is between two others: the steps $p, p + v, p + 2v$ go round, and each of the three is as much in the middle as the others. There are no sides, and no "nearer" either.
+The sentence "two of them are on the same side of $Q$". Modulo three no point is between two others: the steps $p, p + v, p + 2v$ go round, and each of the three is as much in the middle as the others. There are no sides, and no "nearer" either.
 :::
 
 *Order is what the real plane has more.* So the theorem holds in every plane over numbers that can be ordered, for example with rational coordinates. For complex coordinates it is false. There one finds nine points with the same lines as our nine points modulo three.

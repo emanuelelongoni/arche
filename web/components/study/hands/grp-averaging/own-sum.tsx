@@ -7,6 +7,7 @@ import "./averaging.css";
 
 const NAMES = ["1", "(1 2 3)", "(1 3 2)", "(1 2)", "(1 3)", "(2 3)"];
 const GIVEN = [
+  { name: "(1 2 3) alone", a: [0, 1, 0, 0, 0, 0] },
   { name: "one", a: [1, 0, 0, 0, 0, 0] },
   { name: "all", a: [1, 1, 1, 1, 1, 1] },
   { name: "with signs", a: [1, 1, 1, -1, -1, -1] },

@@ -44,7 +44,7 @@ No. There are finitely many ways to divide six crumbs into three groups. In each
 
 ## Three colours
 
-We leave the crumbs for a while and play another game. There are [three triangles, a red, a green and a blue one][^colours], and each of them contains the point $0$. Choose one red corner, one green and one blue. Can you do it so that the new triangle contains $0$ as well?
+We leave the crumbs for a while and play another game. There are [three triangles, a red, a green and a blue one][^colours] (in the picture full, dashed and dotted), and each of them contains the point $0$. Choose one red corner, one green and one blue. Can you do it so that the new triangle contains $0$ as well?
 
 [^colours]: ![colours]
   Three triangles around the hollow point, drawn as full, dashed and dotted lines. On the left a bad choice of corners, on the right one of them has been exchanged.
@@ -61,7 +61,7 @@ The nearest point lies on the edge of the triangle, on a side or at a corner. So
 More exactly, the wall through $z$ perpendicular to the direction from $0$ to $z$ has the whole triangle behind it. The corners that are needed for $z$ lie in this wall.
 :::
 
-Say the blue corner is not needed. Then it may be exchanged. The wall separates $0$ from the chosen triangle. But the blue *triangle* contains $0$. So it is not entirely behind the wall, and one of its corners $y$ lies on the side of $0$. We need a little more: $y \cdot z \le 0$. If all three blue corners had $y \cdot z > 0$, then so would every average of them, and $0$ would not be one.
+Say the blue corner is not needed. Then it may be exchanged. Let the *wall* be the line through $z$ perpendicular to the direction from $0$ to $z$. As $z$ is the nearest point, the whole chosen triangle lies on the wall or behind it. So the wall separates $0$ from the chosen triangle. But the blue *triangle* contains $0$. So it is not entirely behind the wall, and one of its corners $y$ lies on the side of $0$. We need a little more: $y \cdot z \le 0$. If all three blue corners had $y \cdot z > 0$, then so would every average of them, and $0$ would not be one.
 
 :::pause
 Take $y$ in place of the old blue corner. Why does the new triangle come nearer to $0$?
@@ -79,7 +79,7 @@ There are only finitely many choices, and each exchange makes the distance small
 (Bárány) Let $S_1, \dots, S_{d+1}$ be finite subsets of $\mathbb{R}^d$ with $0$ in the hull of $S_i$ for each $i$. Then there are $x_i \in S_i$ such that $0$ is in the hull of $\lbrace x_1, \dots, x_{d+1} \rbrace$.
 :::
 
-In $\mathbb{R}^d$ the proof is the same. The needed corners lie in a wall of dimension $d - 1$, so [$d$ of them are enough](/read/dev.geo.helly.few.crumbs-and-coin), and one of the $d + 1$ colours is free. If all $S_i$ are the same set $S$, this says that $d + 1$ points of $S$ are enough for the point $0$. We knew this before. The colours make it stronger.
+In $\mathbb{R}^d$ the proof is the same. The needed corners lie in a wall of dimension $d - 1$, so [$d$ of them are enough](/read/dev.geo.helly.few.crumbs-and-coin), and one of the $d + 1$ colours is free. If all $S_i$ are the same set $S$, this says that $d + 1$ points of $S$ are enough for the point $0$. This is Carathéodory's theorem, which we knew before. The theorem on colours is stronger, and it is called the *colourful Carathéodory theorem*.
 
 ::drills colours
 
@@ -97,7 +97,7 @@ For our example the sum is $(\alpha_1 - \alpha_3,\ \alpha_2 - \alpha_3)$. It is 
 
 This is the point of the whole trick: a sum that vanishes says that three things are equal. We want three averages to be equal, one for each group.
 
-Write the crumb $x_i$ with a $1$ below it, as $y_i = (x_i, 1) \in \mathbb{R}^3$. If the crumb number $i$ goes into the group $j$, let it be represented by the $3 \times 2$ matrix $y_iv_j^{\top}$, whose entry in row $a$ and column $b$ is the product of the entry $a$ of $y_i$ and the entry $b$ of $v_j$. These matrices form a space of dimension $6$.
+Write the crumb $x_i$ with a $1$ below it, as $y_i = (x_i, 1) \in \mathbb{R}^3$. If the crumb number $i$ goes into the group $j$, let it be represented by the $3 \times 2$ matrix $y_iv_j^{\top}$, whose entry in row $a$ and column $b$ is the product of the entry $a$ of $y_i$ and the entry $b$ of $v_j$. These matrices lie in the space of all $3 \times 2$ matrices, which has dimension $6$.
 
 :::pause
 Let the colour $S_i$ consist of the three matrices $y_iv_1^{\top}$, $y_iv_2^{\top}$, $y_iv_3^{\top}$. Can the theorem on colours be applied?
@@ -123,7 +123,7 @@ The first two entries of $3w_j$ are then the average of the crumbs of the group 
 Let $d \ge 1$, $r \ge 2$ and $N = (r - 1)(d + 1) + 1$. Any points $x_1, \dots, x_N$ in $\mathbb{R}^d$ can be divided into $r$ groups, none of them empty, such that the hulls of the groups have a common point.
 :::
 
-For $r$ groups one takes $r$ vectors in $\mathbb{R}^{r-1}$ with the sum $0$, and nothing else changes. For four groups in the plane this gives $3 \cdot 3 + 1 = 10$ crumbs.
+For $r$ groups one takes $r$ vectors in $\mathbb{R}^{r-1}$ that have the sum $0$ and span the space. Then the only relations between them have equal coefficients, and nothing else changes. For four groups in the plane this gives $3 \cdot 3 + 1 = 10$ crumbs.
 
 [Helge Tverberg][^tverberg] found the first proof in 1964, on a cold morning in a hotel room in Manchester. The way through the colours is due to Karanbir Sarkaria, and Imre Bárány found the theorem on colours.
 
@@ -139,7 +139,7 @@ Let $d \ge 1$ and $r \ge 2$. Any $(r - 1)(d + 1)$ points in $\mathbb{R}^d$ can b
 
 ## The middle, seen directly
 
-[Every cloud has a middle](/read/dev.geo.helly.middle.endless-vote): a point $c$ such that every closed half-plane that contains $c$ contains at least a third of the crumbs. It was found by counting what large groups miss. Now one can see it.
+[Every cloud has a middle](/read/dev.geo.helly.middle.endless-vote), also called a *centrepoint*: a point $c$ such that every closed half-plane that contains $c$ contains at least a third of the crumbs. It was found by counting what large groups miss. Now one can see it.
 
 :::pause
 Let $n = 3(r - 1) + 1$ crumbs be divided into $r$ groups whose hulls have the common point $c$. Let $H$ be a closed half-plane that contains $c$. Why does it contain at least $r$ crumbs?

@@ -70,7 +70,7 @@ export default function Arrows() {
             {cycle.map(name).join(" ")} | {name(cycle[0])} …
           </p>
           <p>{missed.length ? `No arrow arrives at ${missed.map(name).join(", ")}. More than one arrives at each point with a thick rim.` : "Exactly one arrow arrives at every point. Now no orbit has a tail, wherever it starts."}</p>
-          <p>{missed.length ? "Turn arrows until no orbit has a tail. How few turns are enough?" : "Can you turn one arrow so that there is still no tail?"}</p>
+          <p>{missed.length ? "Turn arrows until no orbit has a tail. How few arrows must you change?" : "Can you turn one arrow so that there is still no tail?"}</p>
           <p className="hands__acts">
             <Act on={() => setStart((start + 1) % N)}>Start one point farther</Act>
             <Act on={() => (setTo(FIRST), setStart(1), setFrom(null))}>Begin again</Act>

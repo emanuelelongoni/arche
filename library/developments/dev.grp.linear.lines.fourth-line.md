@@ -56,7 +56,7 @@ Let this be so. Choose a vector on each of the first three lines, $v_1, v_2, v_3
 If $h$ is another one, then $hv_i = \lambda_iw_i$, and $\lambda_1w_1 + \lambda_2w_2 + \lambda_3w_3$ is a multiple of $w_1 + w_2 + w_3$. So the three factors are equal, and $h$ is a multiple of the first matrix.
 :::
 
-[Between two bases there is exactly one invertible matrix](/read/dev.grp.linear.count.coin-tosses). With lines we know the vectors of a basis only up to three factors. The fourth line removes two of them.
+[Between two bases there is exactly one invertible matrix](/read/dev.grp.linear.count.coin-tosses). With lines we know the vectors of a basis only up to three factors. The fourth line removes two of them: choose $v_1, v_2, v_3$ on the first three lines so that $v_1 + v_2 + v_3$ lies on the fourth, and $w_1, w_2, w_3$ in the same way on the images. Then $v_i \mapsto w_i$ is the matrix, and only one common factor is free.
 
 :::atom grp.linear.projective-frames | Between two frames there is one matrix, up to a factor
 Let $F$ be a field and $n \ge 2$. Let $\ell_1, \dots, \ell_{n+1}$ be lines through $0$ in $F^n$ such that every $n$ of them span $F^n$, and let $m_1, \dots, m_{n+1}$ be lines with the same property. Then there is an invertible matrix that carries $\ell_i$ to $m_i$ for every $i$. Any two such matrices differ only by a factor from $F$.
@@ -77,6 +77,8 @@ An invertible matrix maps every line through $0$ into itself exactly if it is a 
 :::
 
 This is now clear, for the lines of one frame are enough. There are matrices at the other end, too, which keep one line and no other. A slide of the plane, $(x, y) \mapsto (x + y, y)$, keeps the first axis. A vector $(x, y)$ with $y \ne 0$ is moved to the side.
+
+A kept line need not consist of vectors that stay where they are, for they could all be multiplied by a number. For the matrices that follow this number will always be $1$.
 
 In every dimension, and for every line, there is such a matrix. Let $v_1$ be a vector on the line. Complete it to a basis $v_1, \dots, v_n$, and let
 

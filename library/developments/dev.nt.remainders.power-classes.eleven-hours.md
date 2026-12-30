@@ -53,7 +53,7 @@ There is always a solution, for example $2^5 = 32 \equiv 4 \pmod 7$. Perhaps the
 Which modulus would you try next, and why?
 :::
 
-Now we ask the other way round. What was good about $9$? Modulo $9$ there are nine classes, and only three of them are cubes. *A modulus can forbid something if the powers in the equation take few values.* So we have to count powers.
+Now we ask the other way round. What was good about $9$? Modulo $9$ there are nine classes, and only three of them are cubes. The classes $1$, $4$ and $7$ have the same cube, and so do $2$, $5$ and $8$, and also $0$, $3$ and $6$. *A modulus can forbid something if the powers in the equation take few values.* So we have to count powers.
 
 ## Where powers are few
 
@@ -135,7 +135,7 @@ For polynomials with integer coefficients in $k \ge 1$ variables let $N(m)$ be t
 
 So one never has to try $33$ or $1000$. [Prime powers are enough][^powers].
 
-[^powers]: *But not primes.* Modulo $3$ every class is a sum of three cubes, and only $9$ sees that $32$ is not. Modulo $2$ every number is a sum of two squares, and only $4$ sees that $3$ is not.
+[^powers]: *But not primes.* Modulo $3$ every class is a sum of three cubes, and $9$ sees that $32$ is not, but $3$ does not. Modulo $2$ every number is a sum of two squares, and $4$ sees that $3$ is not, but $2$ does not.
 
 ::drills pieces
 
@@ -146,9 +146,9 @@ Now a famous equation, $x^n + y^n = z^n$. Here no modulus can forbid anything, s
 Take $n = 2$ and the modulus $5$. The squares are $0, 1, -1$. Suppose that $5$ divides none of the three numbers $x, y, z$. Then $x^2 + y^2 - z^2$ is a sum of three terms, and each of them is $1$ or $-1$ modulo $5$. Such a sum is one of $3, 1, -1, -3$. It cannot be $0$ modulo $5$. So *in every right triangle with integer sides one side is a multiple of $5$*: $3, 4, 5$ and $8, 15, 17$ and $20, 21, 29$.
 
 :::pause
-What did we use about $5$? Which modulus does the same for cubes?
+What did we use about $5$? For which prime modulus larger than $3$ is every cube $0$, $1$ or $-1$?
 +++
-That a square of a class other than $0$ is $1$ or $-1$, and that the modulus is larger than $3$. The square $x^2$ has the square $x^4 = 1$, since $4 = 5 - 1$. For cubes we want $x^6 = 1$, so the modulus $7$.
+That a square of a class other than $0$ is $1$ or $-1$, and that the modulus is larger than $3$. The square $x^2$ has the square $x^4 = 1$, since $4 = 5 - 1$. For cubes we want $x^6 = 1$, so the modulus $7$. (Among the moduli that are not prime $9$ does it too.)
 :::
 
 :::atom nt.remainders.one-is-divisible | One of the three is a multiple of $q$

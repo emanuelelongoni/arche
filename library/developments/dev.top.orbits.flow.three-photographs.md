@@ -133,7 +133,7 @@ No. The point $1$ would have to move continuously to $-1$ within one second. On 
 ::drills film
 
 :::recall guess
-This was your guess about the lamp.
+This was your guess about the lamp. Compare:
 :::
 
 With $1$ and $\sqrt2$ the lamp did not move. With $1$ and $\frac32$ it may have run round, with a period of $\frac12$ second or a part of it like $\frac14$ or $\frac16$, or it may have rested as well. What decides is whether the quotient of the two times is a fraction.

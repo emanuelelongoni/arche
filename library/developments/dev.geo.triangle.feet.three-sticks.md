@@ -130,7 +130,8 @@ $$c \cdot |PC| \ge b\,x + a\,y .$$
 Divide by $c$. Write down the two inequalities like it, add all three, and collect what belongs to $x$. What do you know about $t + \frac1t$ for $t > 0$?
 +++
 $$\begin{aligned}
-|PA| + |PB| + |PC| &\ge x\Bigl(\frac cb + \frac bc\Bigr) + y\Bigl(\frac ca + \frac ac\Bigr) + z\Bigl(\frac ba + \frac ab\Bigr) \\
+&|PA| + |PB| + |PC| \\
+&\ge x\Bigl(\frac cb + \frac bc\Bigr) + y\Bigl(\frac ca + \frac ac\Bigr) + z\Bigl(\frac ba + \frac ab\Bigr) \\
 &\ge 2(x + y + z),
 \end{aligned}$$
 since $t + \frac1t - 2 = \frac{(t - 1)^2}t \ge 0$.

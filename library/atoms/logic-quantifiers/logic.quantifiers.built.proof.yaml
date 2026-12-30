@@ -1,0 +1,59 @@
+id: logic.quantifiers.built.proof
+kind: proof
+cluster: logic-quantifiers
+status: draft
+title: Ask about each element
+gist: With one-element sets for the adjective one can ask in which region a single element lies.
+body: |-
+  *Step 1.* The relations $\mathrm{every}_C$ and $\mathrm{some}_C$ are conservative. One has $A\cap C\subseteq B$ exactly if $A\cap C\subseteq A\cap B$, and $A\cap C\cap(A\cap B)=A\cap C\cap B$.
+
+  *Step 2.* What is made from conservative relations with "and", "or" and "not" is conservative. The value of such a combination at $(A,B)$ depends only on the values of its parts at $(A,B)$. These do not change if $B$ is replaced by $A\cap B$.
+
+  *Step 3.* Let $e\in E$. Then $\mathrm{some}_{\{e\}}(A,B)$ says that $e\in A\cap B$, and "not $\mathrm{every}_{\{e\}}(A,B)$" says that $e\in A\setminus B$. For $A\cap\{e\}\cap B\neq\varnothing$ means that $e$ lies in $A$ and in $B$. And $A\cap\{e\}\subseteq B$ fails exactly if $e$ lies in $A$ and not in $B$.
+
+  *Step 4.* Let $U,V\subseteq E$ be disjoint. The relation $T_{U,V}$ with $T_{U,V}(A,B)$ if $A\setminus B=U$ and $A\cap B=V$ can be made from the given relations. It says of each of the finitely many $e\in E$ whether $e\in A\setminus B$ and whether $e\in A\cap B$. By Step 3 this is a finite combination with "and" and "not". If $E=\varnothing$, there is nothing to say, and $T_{U,V}$ is the relation that is always true, which is $\mathrm{every}_\varnothing$.
+
+  *Step 5.* Every conservative relation $Q$ can be made. By [[logic.quantifiers.regions]] the value of $Q(A,B)$ is $R(A\setminus B,A\cap B)$ for some $R$. So $Q$ is the combination with "or" of the relations $T_{U,V}$ for which $R(U,V)$ is true. There are finitely many. If there is none, $Q$ is always false, and this is $\mathrm{some}_\varnothing$. Together with Steps 1 and 2 this proves the statement. $\blacksquare$
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+proves: logic.quantifiers.built
+requires:
+- atom: logic.quantifiers.regions
+  capability: apply
+  reason: The value depends only on which elements lie in the two regions.
+steps:
+- id: s1
+  title: The parts are conservative
+  output: The relations $\mathrm{every}_C$ and $\mathrm{some}_C$ are conservative.
+- id: s2
+  title: Putting together keeps it
+  output: What is made from conservative relations with "and", "or" and "not" is conservative.
+- id: s3
+  title: Ask about one element
+  output: Let $e\in E$. Then $\mathrm{some}_{\{e\}}(A,B)$ says that $e\in A\cap B$, and "not $\mathrm{every}_{\{e\}}(A,B)$"
+    says that $e\in A\setminus B$.
+- id: s4
+  title: Name one case
+  output: The relation $T_{U,V}$ can be made from the given relations.
+  after:
+  - s3
+- id: s5
+  title: List the cases
+  output: Every conservative relation $Q$ can be made.
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $E$ is finite.
+  used_in:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers1/Built.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers1.Built.built
+  scope: All finite universes including the empty one. The inductive class uses just every and some restricted by
+    fixed subsets and the three Boolean operations. The proof constructs tests for the two regions via singletons,
+    then lists all accepted cases.

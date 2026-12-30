@@ -1,0 +1,27 @@
+id: logic.quantifiers.both-ways
+kind: statement
+cluster: logic-quantifiers
+status: draft
+title: Conservative in both directions
+gist: A relation that never looks outside either set sees only what the two have in common.
+body: |-
+  Let $E$ be a set and $Q$ a conservative relation between two subsets of $E$. The following are equivalent.
+
+  (a) The reverse of $Q$ is conservative.
+
+  (b) $Q$ is symmetric.
+
+  (c) The value of $Q(A,B)$ depends only on $A\cap B$: if $A\cap B=A'\cap B'$, then $Q(A,B)$ and $Q(A',B')$ have the same value.
+
+  So if a conservative relation is not symmetric, such as "every" on a set $E\neq\varnothing$, its reverse is not conservative.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.between
+  capability: recognise
+  reason: The reverse of a relation and symmetric relations.
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: It is asked for the relation and for its reverse.

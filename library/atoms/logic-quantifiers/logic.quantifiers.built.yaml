@@ -1,0 +1,24 @@
+id: logic.quantifiers.built
+kind: statement
+cluster: logic-quantifiers
+status: draft
+title: What can be built from every and some
+gist: On a finite set, "every", "some", adjectives and the words "and", "or", "not" give all conservative relations and no others.
+body: |-
+  Let $E$ be a finite set. For $C\subseteq E$ consider the relations
+
+  - $\mathrm{every}_C(A,B)$ if $A\cap C\subseteq B$, "every $A$ that is $C$ is $B$",
+  - $\mathrm{some}_C(A,B)$ if $A\cap C\cap B\neq\varnothing$, "some $A$ that is $C$ is $B$".
+
+  A relation between two subsets of $E$ is conservative if and only if it can be made from these relations with "and", "or" and "not".
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.regions
+  capability: apply
+  reason: A conservative relation is a condition on two disjoint sets.
+- atom: logic.sentences.values
+  capability: recognise
+  reason: The relations are combined value by value.

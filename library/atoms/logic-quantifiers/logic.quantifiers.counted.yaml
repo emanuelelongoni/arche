@@ -1,0 +1,22 @@
+id: logic.quantifiers.counted
+kind: statement
+cluster: logic-quantifiers
+status: draft
+title: How many relations are conservative
+gist: Each element has four places to be in, and for a conservative relation only three that can be told apart.
+body: |-
+  Let $E$ be a set with $n$ elements.
+
+  (a) There are $4^n$ pairs of subsets of $E$, and $2^{4^n}$ relations between two subsets of $E$.
+
+  (b) There are $3^n$ pairs of disjoint subsets of $E$, and $2^{3^n}$ conservative relations between two subsets of $E$.
+
+  So for $n=1$ there are $16$ relations and $8$ of them are conservative. For $n=2$ there are $65{,}536$ and $512$.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.conservative
+  capability: read
+  reason: The relations that are counted in the second part.

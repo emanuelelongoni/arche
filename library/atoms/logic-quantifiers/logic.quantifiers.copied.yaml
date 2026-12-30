@@ -1,0 +1,30 @@
+id: logic.quantifiers.copied
+kind: statement
+cluster: logic-quantifiers
+status: draft
+title: Say the noun twice
+gist: Repeating the first set inside the second turns every relation into a conservative one, and changes only those that were not.
+body: |-
+  Let $E$ be a set. For a relation $Q$ between two subsets of $E$ let $Q^{c}$ be the relation with
+  $$Q^{c}(A,B)\quad\text{if and only if}\quad Q(A,A\cap B).$$
+
+  (a) $Q^{c}$ is conservative.
+
+  (b) $Q^{c}=Q$ if and only if $Q$ is conservative.
+
+  (c) So $(Q^{c})^{c}=Q^{c}$, and the conservative relations are exactly the relations $Q^{c}$.
+
+  *Examples.* Let $E$ be finite.
+
+  - For $Q(A,B)$ if $A=B$, the relation $Q^{c}$ is "every".
+  - For $Q(A,B)$ if $|A|=|B|$, too, $Q^{c}$ is "every".
+  - For "only" the relation $Q^{c}$ is always true, and for "not only" it is always false.
+  - For $Q(A,B)$ if $|A|=|B|+1$, the relation $Q^{c}(A,B)$ says that $|A\setminus B|=1$, "all but one".
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: The statement says what the defining condition does to an arbitrary relation.

@@ -598,6 +598,37 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Sampling
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Span
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Projection
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Questions
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand1.Numbers
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand1.Picture
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand1.Share
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand1.Words
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Cases
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Chance
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Machine
+import Arche.Lessons.Astra.ClaimsDevLingQuantityCountedSixtyFiveThousand2.Refutation
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Four
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Pond
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Red
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Regions
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims1.Words
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Animals
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Counts
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Only
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Pass
+import Arche.Lessons.Astra.ClaimsDevLingQuantityEveryWhoSwims2.Verdict
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Counts
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Examples
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals1.Percent
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Argument
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Choir
+import Arche.Lessons.Astra.ClaimsDevLingQuantityExceptionsThirtyPercentLocals2.Relations
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb1.Chance
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb1.Copies
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb1.Guess
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb1.Reversal
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb2.Evidence
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb2.Guess
+import Arche.Lessons.Astra.ClaimsDevLingQuantityLearnedGleeb2.Pictures
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards1.Tables
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
@@ -1213,6 +1244,12 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.LogicQuantifiers1.Both
+import Arche.Lessons.Astra.LogicQuantifiers1.Built
+import Arche.Lessons.Astra.LogicQuantifiers1.Copied
+import Arche.Lessons.Astra.LogicQuantifiers1.Counted
+import Arche.Lessons.Astra.LogicQuantifiers1.Regions
+import Arche.Lessons.Astra.LogicQuantifiers2.Equal
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
@@ -1623,4 +1660,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

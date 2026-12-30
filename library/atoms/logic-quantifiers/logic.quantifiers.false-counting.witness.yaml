@@ -1,0 +1,29 @@
+id: logic.quantifiers.false-counting.witness
+kind: witness
+cluster: logic-quantifiers
+status: draft
+title: As many as
+gist: To compare the sizes of two sets one also has to look at the elements of the second that lie outside the first.
+body: |-
+  *The example*
+
+  Let $E=\{1,2\}$ and let $Q(A,B)$ mean that $A$ and $B$ have the same number of elements. A bijection does not change the number of elements, so $Q$ treats all elements alike. For $A=\{1\}$ and $B=\{2\}$ the relation holds. But $A\cap B=\varnothing$, and $\{1\}$ and $\varnothing$ do not have the same number of elements. So $Q$ is not conservative.
+
+  *Where the argument breaks*
+
+  Treating the elements alike says nothing about which regions matter. Here the region $B\setminus A$ is counted.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+refutes: logic.quantifiers.false-counting
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers2/Equal.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers2.Equal.certificate
+  scope: Equal cardinality on the given two-element set survives every bijection and fails conservativity on the
+    two disjoint singletons.

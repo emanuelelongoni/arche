@@ -1,0 +1,44 @@
+id: logic.quantifiers.copied.proof
+kind: proof
+cluster: logic-quantifiers
+status: draft
+title: The second time nothing happens
+gist: Taking the part in the first set twice is the same as taking it once.
+body: |-
+  *Step 1.* $Q^{c}$ is conservative. The value of $Q^{c}(A,A\cap B)$ is that of $Q(A,A\cap(A\cap B))=Q(A,A\cap B)$, and this is the value of $Q^{c}(A,B)$.
+
+  *Step 2.* (b) holds. That $Q^{c}(A,B)$ and $Q(A,B)$ have the same value for all $A,B$ is the definition of a conservative relation.
+
+  *Step 3.* (c) holds. By Step 1, $Q^{c}$ is conservative, so by Step 2 it is equal to $(Q^{c})^{c}$. Each $Q^{c}$ is conservative, and each conservative $Q$ is of this form, since $Q=Q^{c}$.
+
+  *Step 4.* The examples are right. $A=A\cap B$ holds exactly if $A\subseteq B$. Since $A\cap B\subseteq A$ and $A$ is finite, $|A|=|A\cap B|$ holds exactly if $A=A\cap B$. The statement $A\cap B\subseteq A$ is always true, and its denial never. And $|A|-|A\cap B|=|A\setminus B|$, so $|A|=|A\cap B|+1$ says that $|A\setminus B|=1$. $\blacksquare$
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+proves: logic.quantifiers.copied
+requires:
+- atom: logic.quantifiers.conservative
+  capability: apply
+  reason: The definition is used for the relation and for its copy.
+steps:
+- id: s1
+  title: The copy is conservative
+  output: $Q^{c}$ is conservative.
+- id: s2
+  title: When nothing changes
+  output: (b) holds.
+- id: s3
+  title: Twice is once
+  output: (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The examples
+  output: The examples are right.
+lean:
+  path: lean/Arche/Lessons/Astra/LogicQuantifiers1/Copied.lean
+  declaration: Arche.Lessons.Astra.LogicQuantifiers1.Copied.copied
+  scope: Conservativity, fixed points, idempotence and image of copying for arbitrary universes. All five examples
+    hold already when only the first argument is finite.

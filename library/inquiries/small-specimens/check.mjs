@@ -27,7 +27,7 @@ const line = (p, a) => X.mirror(p, [Math.cos(a), Math.sin(a)]), glide = (g) => g
     }
     if (ok) fits.push(kind.join());
   }
-  assert(fits.includes(X.box.map((b) => b.kind).join()));
+  assert.deepEqual(fits, [X.box.map((b) => b.kind).join()]);
   console.log("  ways to sort the box:", fits.length);
 }
 
@@ -87,8 +87,8 @@ for (let k = 0; k < 50; k++) { const p = pt(), a = 3 * rnd(), d = 360 * rnd(), q
 for (const x of [-2, 0.5, 2]) for (const u of [-1.5, 1]) near([1, x, 1].reduce((s, v, i) => s + v * [1, u, -1 - x * u][i], 0), 0);
 // the angle shown by the piece is a number at every setting, 0 for equal axes and 90 only for perpendicular ones
 for (let x = -2; x <= 2; x += 0.5) for (let u = -2; u <= 2; u += 0.5) for (let y = -5; y <= 3; y += 0.25) { const t = X.axesAngle([1, x, 1], [1, u, y]); assert(t >= 0 && t <= 90); if (x === u && y === 1) near(t, 0, 1e-5); else assert(t > 0.5); assert.equal(Math.abs(t - 90) < 1e-9, 1 + x * u + y === 0); }
-// the ball piece: from each start the half turns lead home, and the sixth axis exchanges the two thin ones
-for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([1, 2, 3].some((i) => X.ballHome(X.ballTurn(f, i))));
+// the ball piece: from each start at most two half turns about axes 2 and 3 lead home, and the sixth axis exchanges the two thin ones
+for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([2, 3].some((i) => X.ballHome(X.ballTurn(f, i)) || [2, 3].some((j) => X.ballHome(X.ballTurn(X.ballTurn(f, i), j)))));
 for (const x of [-3, 0.4, 2]) X.halfTurn([0, 1, -1])([1, x, 0]).forEach((v, i) => near(-v, [1, 0, x][i]));
 
 // the pentagon

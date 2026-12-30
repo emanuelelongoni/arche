@@ -17,7 +17,7 @@ That the reflections and half turns carry the geometry of the plane is well know
 
 ## On trust
 
-In the main line one thing is used and named: that every real number is a sum of fractions times chosen numbers (the axiom of choice). "Still open" reports without proof. That seven and nine corners behave like five is said without proof, and so marked. That a map which only keeps lines comes from a renaming of the numbers is proved in the reading that is linked there.
+In the main line two things are used and named. One is Eisenstein's criterion, for the equation $z^4 = 5z^2 - 5$. The other is that there is a largest independent set of real numbers over the fractions (the axiom of choice). "Still open" reports without proof. That seven and nine corners behave like five is said without proof, and so marked. That a one-to-one map of the paper onto itself that carries every line onto a line is affine up to a renaming of the numbers is proved in the reading that is linked there.
 
 ## Neighbours
 

@@ -35,7 +35,7 @@ Reported without proof, and no argument leans on it: the theorem of Bringmann, t
 | At most one right meaning | `top.mapping.one-topology` |
 | During each bounded time | `top.mapping.wishes`, `top.mapping.uniform-on-compacts` |
 | No right meaning for times that are fractions | `top.mapping.locally-compact` |
-| Nobody can obey in a space with infinitely many directions | `top.mapping.false-everywhere` |
+| Nobody who starts at $0$ can obey in a space with infinitely many directions | `top.mapping.false-everywhere`, whose law is not bounded; the bound $2$ for each coordinate was added here |
 
 For the others no atom was found by a search through names and words.
 

@@ -45,7 +45,7 @@ export const pieces = {
     box.append(pair);
     const land = picture(pair, "0 0 340 280", "The line of the person, the line of the dog, and the leash"), svg = picture(pair, "0 0 350 335", "The square of all pairs of places"), says = line();
     let leash = 1.2, pos = [0, 0];
-    const at = ([x, y]) => [12 + 39 * x, 210 - 50 * y], Q = 290, sq = ([s, t]) => [44 + Q * s, 306 - Q * t];
+    const at = ([x, y]) => [12 + 39 * x, 198 - 39 * y], Q = 290, sq = ([s, t]) => [44 + Q * s, 306 - Q * t];
     S("path", { d: join(X.lines.person.map(at)), class: "leash__line" }, land);
     S("path", { d: join(X.lines.dog.map(at)), class: "leash__line leash__line--dog" }, land);
     const rope = S("line", { class: "leash__rope" }, land), A = dot(land, [0, 0], 9, "leash__person"), B = dot(land, [0, 0], 9, "leash__dog");
@@ -75,9 +75,8 @@ export const pieces = {
       const goal = [(x - 44) / Q, (306 - y) / Q];
       // In several short pulls, so that the trail shows the way.
       for (let k = 0; k < 12; k++) {
-        const next = X.pull(pos, [pos[0] + (goal[0] - pos[0]) / (12 - k), pos[1] + (goal[1] - pos[1]) / (12 - k)], leash);
-        if (next[0] === pos[0] && next[1] === pos[1]) continue;
-        way.push((pos = next));
+        const next = X.pull(pos, [pos[0] + (goal[0] - pos[0]) / (12 - k), pos[1] + (goal[1] - pos[1]) / (12 - k)], leash, way);
+        pos = next;
       }
       draw();
     } });
@@ -159,7 +158,7 @@ export const pieces = {
   },
 
   late(box) {
-    const svg = picture(box, "-330 -230 660 460", "Signs on the ice, and two movements from the same start"), says = line(), at = ([x, y]) => [105 * x, -105 * y];
+    const svg = picture(box, "-330 -270 660 540", "Signs on the ice, and two movements from the same start"), says = line(), at = ([x, y]) => [105 * x, -105 * y];
     let name = "round", delay = 0.2;
     const signs = S("path", { class: "late__signs" }, svg), tips = S("g", {}, svg), true_ = S("path", { class: "late__true" }, svg), hers = S("path", { class: "late__hers" }, svg), start = dot(svg, [0, 0], 8, "late__start"), end = dot(svg, [0, 0], 8, "late__end");
     const rink = () => {

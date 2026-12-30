@@ -76,13 +76,17 @@ const elements = () => {
 };
 
 // ── Bodies ───────────────────────────────────────────────────────────────────────────────────
-/** The convex hull, against the clock. */
+/** Points are kept on a fine grid. Then the products of coordinates below 2⁵ are exact, and so is each sign that is asked for below. */
+const FINE = 2 ** 20;
+export const onGrid = (p) => p.map((t) => Math.round(t * FINE) / FINE + 0);
+/** The convex hull, against the clock: only its corners, also if it is a segment or a point. */
 export const hull = (points) => {
-  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const p = [...new Map(points.map(onGrid).map((q) => [q.join(), q])).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 2) return p;
   const half = (l) => {
     const s = [];
     for (const q of l) {
-      while (s.length > 1 && (s.at(-1)[0] - s.at(-2)[0]) * (q[1] - s.at(-2)[1]) - (s.at(-1)[1] - s.at(-2)[1]) * (q[0] - s.at(-2)[0]) <= 1e-9) s.pop();
+      while (s.length > 1 && (s.at(-1)[0] - s.at(-2)[0]) * (q[1] - s.at(-2)[1]) - (s.at(-1)[1] - s.at(-2)[1]) * (q[0] - s.at(-2)[0]) <= 0) s.pop();
       s.push(q);
     }
     return s.slice(0, -1);
@@ -108,7 +112,7 @@ export const bounded = (k) => {
     const n = a * d - b * c;
     return [(d - b) / n, (a - c) / n, n];
   });
-  return k.length > 2 && l.every((q) => q[2] > 1e-9) ? l.map(([x, y]) => [x, y]) : null;
+  return k.length > 2 && l.every((q) => q[2] > 0) ? l.map(([x, y]) => [x, y]) : null;
 };
 export const size = (l) => l.reduce((s, p, i) => s + p[0] * l[(i + 1) % l.length][1] - p[1] * l[(i + 1) % l.length][0], 0) / 2;
 
@@ -415,6 +419,8 @@ const squares = {
 };
 
 const WIDE = 1.75;
+/** There is room for so many points. Another one is not taken, for it must not push out an earlier one. */
+const MOST = 12;
 const zeros = {
   frame: squares.frame,
   draw: ({ g, o, narrow }, b) => {
@@ -450,7 +456,7 @@ const zeros = {
     o.Z.forEach(([x, y]) => dot(g, ...at(x, y), narrow ? 6 : 9, LIGHT, INK, 2));
     const n = o.Z.length;
     // There are infinitely many polynomials in any case: the beam only shows the direction.
-    return [many(n, "point"), n ? `multiples of a polynomial of degree ${n}` : "all polynomials", n + 1, 6 / (n + 1)];
+    return [n < MOST ? many(n, "point") : `${n} points, no room for more`, n ? `multiples of a polynomial of degree ${n}` : "all polynomials", n + 1, 6 / (n + 1)];
   },
   press: (o, q, b) => {
     const f = squares.frame(b);
@@ -458,7 +464,8 @@ const zeros = {
     if (Math.max(Math.abs(x), Math.abs(y)) > WIDE) return false;
     const i = o.Z.findIndex(([a, c]) => ((Math.hypot(a - x, c - y) * f.s) / WIDE) / 2 < 16);
     if (i >= 0) o.Z = o.Z.filter((_, j) => j !== i);
-    else o.Z = [...o.Z, [x, y]].slice(-12);
+    else if (o.Z.length < MOST) o.Z = [...o.Z, [x, y]];
+    else return false;
     return true;
   },
   hint: "Press a point",
@@ -539,7 +546,7 @@ const bodies = {
     k.forEach((q) => dot(g, ...q, narrow ? 7 : 9, GREEN, CARD, 2));
     o.P.map(at).forEach((q) => dot(g, ...q, narrow ? 3.5 : 5, GREEN));
     g.restore();
-    const area = (l) => `area ${size(l) < 100 ? size(l).toFixed(1) : Math.round(size(l))}`;
+    const area = (l) => `area ${size(l) < 100 ? size(l).toFixed(1) : size(l) < 1e6 ? Math.round(size(l)) : "over a million"}`;
     return [`${many(K.length, "corner")}, ${area(K)}`, end ? `${many(K.length, "side")}, ${area(D)}` : "has no end", size(K), end ? size(D) : 30];
   },
   press: (o, q, b) => {
@@ -552,12 +559,13 @@ const bodies = {
   },
   move: (o, q, b) => {
     const f = bodies.frame(b);
-    o.P = o.P.map((v, i) => (i === o.grip ? [clamp((q[0] - f.x) / f.u, -2.4, 2.4), clamp((f.y - q[1]) / f.u, -2.4, 2.4)] : v));
+    o.P = o.P.map((v, i) => (i === o.grip ? onGrid([clamp((q[0] - f.x) / f.u, -2.4, 2.4), clamp((f.y - q[1]) / f.u, -2.4, 2.4)]) : v));
   },
   hint: "Pull at a corner",
 };
 
-/** The six patterns, by the number of their hours; after half a turn each stands where its partner stood. */
+/** The six patterns, by the number of their hours; after half a turn each stands where its partner stood.
+ *  The partner of a coil or of a field is not one of them, but a set of hours or of maps, and is drawn as such. */
 const SIX = { 1: [0, -1.5], 2: [-0.62, -0.5], 3: [0.62, -0.5], 4: [-0.62, 0.5], 6: [0.62, 0.5], 12: [0, 1.5] };
 const NEXT = [[1, 2], [1, 3], [2, 4], [2, 6], [3, 6], [4, 12], [6, 12]];
 const NAMES = ["hours", "rounds", "elements"];
@@ -577,7 +585,7 @@ const six = {
       const d = t < 0.5 ? +k : 12 / k;
       const [x, y] = at(k);
       const r = u * 0.3;
-      if (o.names === 0) face(g, { x, y, r }, twelve.filter((h) => h % (12 / d) === 0), colour, t < 0.5 ? LIGHT : ROSE);
+      if (o.names === 0 || t >= 0.5) face(g, { x, y, r }, twelve.filter((h) => h % (12 / d) === 0), colour, t < 0.5 ? LIGHT : ROSE);
       else {
         dot(g, x, y, r * 1.2, CARD, colour, 2.5);
         if (o.names === 1) {
@@ -590,7 +598,7 @@ const six = {
     });
     Object.keys(SIX).forEach((k) => {
       const [x, y] = at(k);
-      if (o.names < 2) word(g, String(t < 0.5 ? k : 12 / k), x + u * 0.5, y + u * 0.06, u * 0.17, colour, 600);
+      if (o.names < 2 || t >= 0.5) word(g, String(t < 0.5 ? k : 12 / k), x + u * 0.5, y + u * 0.06, u * 0.17, colour, 600);
     });
     return ["above: large", "below: small", 1, 1];
   },
@@ -603,7 +611,7 @@ const roots = (n) => regular(n, 1, 0);
 export default {
   setup() {
     const o = this;
-    Object.assign(o, { seat: 0, A: [4], strange: null, H: [4], F: [0, 3, 6, 9], glue: 3, k: 4, x: 1234, Z: roots(3), S: [0, 8], P: regular(5, 1.3), grip: 0, over: 0, overTo: 0, names: 0 });
+    Object.assign(o, { seat: 0, A: [4], strange: null, H: [4], F: [0, 3, 6, 9], glue: 3, k: 4, x: 1234, Z: roots(3), S: [0, 8], P: regular(5, 1.3).map(onGrid), grip: 0, over: 0, overTo: 0, names: 0 });
     let seed = 11;
     const chance = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
     const other = () => {
@@ -633,10 +641,10 @@ export default {
       wet: () => (o.S = toggled(o.S, 0)),
       ifthen: () => (o.S = toggled(o.S, 8)),
       forget: () => (o.S = []),
-      tri: () => (o.P = regular(3)),
-      quad: () => (o.P = regular(4, 1.35, 0)),
-      hex: () => (o.P = regular(6)),
-      many: () => (o.P = regular(24, 1.25)),
+      tri: () => (o.P = regular(3).map(onGrid)),
+      quad: () => (o.P = regular(4, 1.35, 0).map(onGrid)),
+      hex: () => (o.P = regular(6).map(onGrid)),
+      many: () => (o.P = regular(24, 1.25).map(onGrid)),
       turn: () => (o.overTo = o.overTo ? 0 : 1),
       names: () => (o.names = (o.names + 1) % NAMES.length),
     };

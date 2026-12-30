@@ -33,7 +33,7 @@ The eight elements $\pm1, \pm i, \pm j, \pm k$ form a group. The element $-1$ co
 :::note
 *Where do they come from?* That these rules fit together, so that $(xy)z = x(yz)$ always holds, needs a reason. One way is to give eight matrices that are multiplied like this:
 $$\begin{aligned} i &\to \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix}, \quad j \to \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \\ k &\to \begin{pmatrix} 0 & \mathrm i \\ \mathrm i & 0 \end{pmatrix} . \end{aligned}$$
-Here the upright $\mathrm i$ is the complex number. Products of matrices always satisfy the rule.
+Here the upright $\mathrm i$ is the complex number. Products of matrices always satisfy the rule. Do the eight elements also follow from fewer rules? [One line of William Hamilton's is enough](/read/dev.grp.obey.hamilton.lost-minus-one).
 :::
 
 Can other cosets help? For this one must know the subgroups. Let $H$ be a subgroup that contains something other than $1$. If it contains one of $\pm i, \pm j, \pm k$, it contains the square of this element, and that is $-1$. Otherwise it contains only $-1$ and $1$. So in every case $-1$ lies in $H$.

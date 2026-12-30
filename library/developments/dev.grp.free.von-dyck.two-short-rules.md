@@ -72,6 +72,8 @@ $$\langle X \mid R \rangle = F(X) / N$$
 is the group with the *generators* $X$ and the *relators* $R$. Such a description is called a *presentation* of the group. A word that lies in $N$ is a *consequence* of $R$.
 :::
 
+The list is not unique. [Lists that look quite different](/read/dev.grp.free.tietze.over-the-pass) may describe the same group. And a list may be infinite, and then [it is not always possible to cut it down](/read/dev.grp.obey.lamps.million-rules).
+
 One may write $\langle a, b \mid b^2 = e, \; bab^{-1} = a^2 \rangle$ as well. Now "it follows from the rules" has an exact meaning. A word follows if it is a product of conjugates of relators and their inverses. For $a^3$ our calculation gives such a product. One of the problems asks for it.
 
 :::pause

@@ -1,4 +1,4 @@
-// The mathematics of the pieces of "Taking turns", without a page.
+// The mathematics of the pieces of "Fair turns", without a page.
 export const range = (n) => Array.from({ length: n }, (_, i) => i);
 const sum = (l) => l.reduce((x, y) => x + y, 0);
 

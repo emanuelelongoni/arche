@@ -1,0 +1,170 @@
+owner: dev.nt.squares.ways.twenty-four-points
+piles:
+- name: two
+  title: Two ways
+  show: 2
+  place: before "Twenty-four"
+  note: '*Two really different ways* give a factor.'
+  items:
+  - id: dev.nt.squares.ways.twenty-four-points/factor-221
+    marks:
+      purpose: factor-from-two-ways
+      capability: apply
+      about:
+      - nt.squares.unique
+      needs: []
+      world: the number 221
+      load: 2
+      belief: One has to try prime factors.
+    form: numbers
+    question: $221 = 5^2 + 14^2 = 11^2 + 10^2$. Let the odd numbers stand first.
+    rows:
+    - the size of $ad - bc$
+    - the largest common divisor of this number and $221$
+    - the other factor of $221$
+    answer:
+    - 104
+    - 13
+    - 17
+    explanation: $5 \cdot 10 - 14 \cdot 11 = 50 - 154 = -104$. $221 = 2 \cdot 104 + 13$ and $104 = 8 \cdot 13$. So $221 = 13 \cdot 17$.
+    lean:
+      status: open
+  - id: dev.nt.squares.ways.twenty-four-points/one-way-not-prime
+    marks:
+      purpose: use-uniqueness-in-the-right-direction
+      capability: explain
+      about:
+      - nt.squares.unique
+      needs: []
+      world: numbers with one way
+      load: 3
+      belief: A number with one way only is a prime.
+    form: choice
+    question: Up to order and signs a number $n$ is a sum of two squares in exactly one way. What follows?
+    options:
+    - Nothing about whether $n$ is prime.
+    - $n$ is prime.
+    - $n$ is prime or the square of a prime.
+    - $n$ is odd.
+    notes:
+    - ''
+    - $10 = 3^2 + 1^2$ has only one way.
+    - $10$ is neither.
+    - $10$ is even.
+    answer: 0
+    explanation: 'The theorem says that a prime has at most one way. The converse is false: $10$, $18$, $20$ and $45$ have one way only. Two ways show that
+      a number is *not* prime. One way shows nothing.'
+    lean:
+      status: open
+  - id: dev.nt.squares.ways.twenty-four-points/line-in-proof
+    marks:
+      purpose: follow-the-uniqueness-proof
+      capability: explain
+      about:
+      - nt.squares.unique
+      needs: []
+      world: '65'
+      load: 3
+      belief: If n divides a product, it divides a factor.
+    form: fault
+    question: Somebody proves that also $65$ has one way only. Which is the first line that does not follow?
+    lines:
+    - Let $65 = a^2 + b^2 = c^2 + d^2$.
+    - Then $(ad - bc)(ad + bc) = 65(a^2 - c^2)$.
+    - So $65$ divides $ad - bc$ or $ad + bc$.
+    - So the two ways are the same up to order and signs.
+    answer: 2
+    explanation: Only a *prime* that divides a product must divide a factor. Here with $1, 8$ and $7, 4$ one gets $ad - bc = 4 - 56 = -52$ and $ad + bc
+      = 60$. One contains $13$ and the other contains $5$. This is just how the factors are found.
+    lean:
+      status: open
+- name: count
+  title: How many ways?
+  show: 2
+  place: before "What to take with you"
+  note: '*Count the choices,* or count the divisors with signs.'
+  items:
+  - id: dev.nt.squares.ways.twenty-four-points/count-ways
+    marks:
+      purpose: count-the-ways
+      capability: apply
+      about:
+      - nt.q-series.two-squares
+      needs: []
+      world: small numbers
+      load: 2
+      belief: The number of ways grows with the number of divisors.
+    form: numbers
+    question: In how many ways is the number a sum of two squares, if order and signs count?
+    rows:
+    - $25$
+    - $50$
+    - $75$
+    - $1105 = 5 \cdot 13 \cdot 17$
+    answer:
+    - 12
+    - 12
+    - 0
+    - 32
+    explanation: $5^2$ gives three choices and $4 \cdot 3 = 12$. The factor $2$ changes nothing. In $75$ the prime $3$ occurs once, and there is no way.
+      For $1105$ one has $4 \cdot 2 \cdot 2 \cdot 2 = 32$.
+    lean:
+      status: open
+  - id: dev.nt.squares.ways.twenty-four-points/why-three
+    marks:
+      purpose: why-a-plus-one
+      capability: explain
+      about:
+      - nt.q-series.two-squares
+      needs: []
+      world: the factor 5 to the power a
+      load: 2
+      belief: Each of the a factors gives two choices.
+    form: choice
+    question: Why does the factor $5^3$ give four choices for $z$, and not $2^3 = 8$?
+    options:
+    - Only the number of factors $2 + i$ in $z$ counts, and it is $0, 1, 2$ or $3$.
+    - Half of the eight choices give the same circle.
+    - Because of the four quarter turns.
+    - Because $5^3$ has four digits in the base $5$.
+    notes:
+    - ''
+    - All ways lie on one and the same circle.
+    - They are counted separately.
+    - This is a coincidence.
+    answer: 0
+    explanation: 'The three factors $2 + i$ are all the same. $z$ is, up to a quarter turn, $(2+i)^s(2-i)^{3-s}$, and $s$ has four values. So $125$ has
+      $4 \cdot 4 = 16$ ways: $\pm2, \pm11$ and $\pm5, \pm10$ in both orders.'
+    lean:
+      status: open
+  - id: dev.nt.squares.ways.twenty-four-points/signed-divisors
+    marks:
+      purpose: count-divisors-with-signs
+      capability: explain
+      about:
+      - nt.q-series.two-squares
+      needs: []
+      world: any number
+      load: 2
+      belief: One has to count the divisors that are 1 modulo 4 only.
+    form: choice
+    question: An odd number $n$ has $d_1$ divisors that are $1$ modulo $4$, and $d_3$ that are $3$ modulo $4$. What is always true?
+    many: true
+    options:
+    - $d_1 \ge d_3$
+    - If $d_1 = d_3$, then $n$ is not a sum of two squares.
+    - If $n \equiv 3$ modulo $4$, then $d_1 = d_3$.
+    - If $n \equiv 1$ modulo $4$, then $d_1 > d_3$.
+    notes:
+    - ''
+    - ''
+    - ''
+    - For $21$ one has $d_1 = d_3 = 2$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $4(d_1 - d_3)$ is a number of ways, so it is never negative, and it is $0$ exactly if there is none. If $n \equiv 3$ modulo $4$, then of
+      two divisors $d$ and $\frac nd$ one is $1$ and the other $3$ modulo $4$. So they are equally many.
+    lean:
+      status: open

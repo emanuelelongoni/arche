@@ -77,7 +77,7 @@ So [the two lists][^lists] have six rows each, and they fit together line by lin
 *Three rows look alike.* The three subgroups with two elements are conjugate. The three fields are different, but a substitution carries one to the other. The three spaces are isomorphic as coverings of the plane of $w$, but the plane of $u$ lies over them in three ways. *Both sides treat conjugate subgroups in the same way.*
 :::
 
-The row with $u^3$ is the first step of the old formula for the cubic. To get $v = u^3$ from $w$ one solves $v^2 - wv + 1 = 0$, by a *square root*. To get $u$ from $v$ one takes a *cube root*.
+The row with $u^3$ is the first step of the old formula for the cubic, here for the equation $z^3 - 3z = w$ with $z = u + \frac1u$. To get $v = u^3$ from $w$ one solves $v^2 - wv + 1 = 0$, by a *square root*. To get $u$ from $v$ one takes a *cube root*.
 
 ::drills read-the-table
 
@@ -85,7 +85,7 @@ The row with $u^3$ is the first step of the old formula for the cubic. To get $v
 
 On both sides one looks at *a set on which a group acts*.
 
-For coverings it is the set of points over $x$, and the loops act on it. We know that [a covering in one piece is determined by a subgroup](/read/dev.top.coverings.classification.twelve-ways). Now we allow several pieces, and we also look at the maps between coverings.
+For coverings it is the set of points over $x$, and the loops act on it. A loop $g$ sends the point $e$ over $x$ to the end of the lift of $g$ that begins at $e$, and one writes $e \cdot g$ for this end. Homotopic loops do the same, so the group of the loops at $x$ acts, the *fundamental group*. This action is called the *monodromy* of the covering. We know that [a covering in one piece is determined by a subgroup](/read/dev.top.coverings.classification.twelve-ways). Now we allow several pieces, and we also look at the maps between coverings.
 
 :::atom top.coverings.equivalence | Coverings are sets with an action of the loops
 Let $X$ be path connected and locally path connected, and let every point have a neighbourhood whose loops can be pulled to a point in $X$. Let $G$ be the group of loops at $x$.
@@ -127,7 +127,7 @@ For two touching rings a covering is a set with two bijections, and they are not
 
 ## Fields as sets
 
-For fields there is a theorem of the same form. Let $L/K$ be a finite Galois extension with the group $G$. An *algebra* over $K$ is here a commutative ring with identity that is also a vector space over $K$ of finite dimension, such that numbers from $K$ can be moved freely in products. For instance every field between $K$ and $L$ is one, and so is a product of such fields. It is *split* by $L$ if it becomes $L \times \dots \times L$ when one allows coefficients in $L$.
+For fields there is a theorem of the same form. Let $L/K$ be a finite Galois extension with the group $G$. An *algebra* over $K$ is here a commutative ring with identity that is also a vector space over $K$ of finite dimension, such that numbers from $K$ can be moved freely in products. For instance every field between $K$ and $L$ is one, and so is a product of such fields. It is *split* by $L$ if it becomes $L \times \dots \times L$ when one allows coefficients in $L$. For example $\mathbb C$, as an algebra over $\mathbb R$, consists of all $a + bX$ with $X^2 = -1$. If one allows complex coefficients $a$ and $b$, one gets $\mathbb C \times \mathbb C$, by $a + bX \mapsto (a + bi, \, a - bi)$. So $\mathbb C$ is split by $\mathbb C$.
 
 :::atom fld.descent.split-algebras | Split algebras and finite sets with an action
 Let $L/K$ be a finite Galois extension with the group $G$. To an algebra $A$ over $K$ that is split by $L$ belongs the set $X(A)$ of its homomorphisms to $L$ over $K$. The group $G$ acts on it.
@@ -161,7 +161,7 @@ An automorphism over $\mathbb C(z)$ multiplies each $z^{1/n}$ by an $n$-th root 
 The choices only have to fit together. For $z^{1/2}, z^{1/4}, z^{1/8}, \dots$ there are two possibilities at each step, once the step before is chosen. *So there are uncountably many automorphisms*, and $\mathbb Z$ is countable. Each finite step alone looks like a whole number of rounds. But for all steps together there need not be one whole number.
 :::
 
-There is a reason. Over the plane without $0$ lies also [the plane of logarithms](/read/dev.top.sheets.rotations.belt), by $z \mapsto e^z$, with infinitely many sheets. The logarithm is not a root of any polynomial with coefficients in $\mathbb C(z)$. *So to this covering no algebraic extension belongs.* The likeness is between finite coverings and finite extensions.
+So the two groups are different. The algebraic side sees only the finite coverings. Over the plane without $0$ lies also [the plane of logarithms](/read/dev.top.sheets.rotations.belt), by $z \mapsto e^z$, with infinitely many sheets. The logarithm is not a root of any polynomial with coefficients in $\mathbb C(z)$. *So to this covering no algebraic extension belongs.* The likeness is between finite coverings and finite extensions.
 
 Which parts of all this are theorems?
 

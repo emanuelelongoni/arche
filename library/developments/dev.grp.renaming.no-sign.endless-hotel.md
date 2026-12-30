@@ -56,7 +56,7 @@ The step by two rooms has nowhere to send the guests of $8$ and $9$. If they go 
 
 On the bench the number of pairs that are left is always even if the action moves only finitely many guests. If all pairs from some place on change places, it is odd exactly if the step is odd. For let the action consist of all pairs from one place on, and move it on by $m$ pairs. Then exactly $m$ pairs are left. If now a single pair is added to the action or taken out of it, this changes what is left at two places only, at this pair and $m$ pairs further on. So the number stays even or stays odd.
 
-The same idea forbids many other things. Suppose that a collection without one of its members looks like the whole collection. If a number is given to such collections, and collections that look alike get the same one, then the whole and the part get the same number. If besides the numbers of two separate parts add up to the number of the whole, the single member can only have the number $0$, and not $1$. The second problem at the end applies this to dimensions.
+The same idea forbids many other things. Suppose that a collection without one of its members looks like the whole collection. If a number is given to such collections, and collections that look alike get the same one, then the whole and the part get the same number. If besides the numbers of two separate parts add up to the number of the whole, and if the numbers are whole numbers, or at least such that $a = a + b$ makes $b = 0$, the single member can only have the number $0$, and not $1$. The second problem at the end applies this to dimensions.
 
 ::drills no-sign
 
@@ -75,10 +75,10 @@ Take a finitary $\sigma$ and a finite set $Y$ that contains all points it moves 
 [^compare]: Two sets $Y$ and $Y'$ need not lie one in the other. But both lie in their union, and it is finite. For the same reason two finitary permutations $\sigma$ and $\tau$ can be looked at on one finite set. There the sign of $\sigma\tau$ is the product of the two signs.
 
 :::atom grp.permutations.finitary-sign | The sign that remains
-Every finitary permutation has a sign, the sign that it has on any finite set which contains all points it moves. For two finitary permutations the sign of the product is the product of the signs.
+Let $X$ be a set with at least one point. Every finitary permutation of $X$ has a sign, the sign that it has on any finite set which contains all points it moves and is not empty. For two finitary permutations the sign of the product is the product of the signs.
 :::
 
-The even ones among them form the group $\operatorname{FAlt}(X)$. It is what becomes of $A_n$ when $n$ grows without end. Has it become more complicated?
+The even ones among them form the group $\operatorname{FAlt}(X)$. It consists of the even permutations of all finite sets $Y$ in $X$, where the points outside $Y$ stay. For $X = \mathbb N$ it is what becomes of $A_n$ when $n$ grows without end. Has it become more complicated?
 
 :::pause
 Let $x$ and $y$ be even finitary permutations of an infinite set, and $x \ne e$. Can $y$ be built from renamed copies of $x$ and of $x^{-1}$? The renamings should be even and finitary too.
@@ -180,9 +180,9 @@ If $\varphi$ is a homomorphism to $\lbrace 1, -1 \rbrace$, then $\varphi(sas^{-1
 ## What to take with you
 
 - To refute every rule of some kind at once, use only what the rule must do in any case. Here it was that it respects products.
-- In an infinite collection a part can look like the whole. Then a quantity that is a number, adds up, and is equal for things that look alike must give the difference between them the value $0$.
-- If a question concerns only finitely many *finitary* permutations at a time, answer it in one finite set that contains everything they move. For other permutations this fails: $asa^{-1}s^{-1} = (0\,1)$ has a solution in the hotel and none on a finite set.
-- A thing and its renamed copy: if they are almost equal, the quotient is small and precise. Or choose the renaming so that it exchanges infinitely many pairs, far from their images, and leaves enough alone. Then the quotient is an exchange with room. Both can be useful.
+- In an infinite collection a part can look like the whole. Then a quantity that is a whole number, adds up, and is equal for things that look alike must give the difference between them the value $0$.
+- To check an equation between products of finitely many *finitary* permutations, or to find their signs, look at them on one finite set that is not empty and contains everything they move. For other permutations this fails: $asa^{-1}s^{-1} = (0\,1)$ has a solution in the hotel and none on a finite set.
+- A thing and its renamed copy: if they are almost equal, the quotient is small and precise. Or let the renaming $g$ exchange infinitely many separate pairs and leave all other points alone. If $\sigma$ carries the points of these pairs to other points, and infinitely many points are neither among them nor among their images, then $g\sigma g^{-1}\sigma^{-1}$ is an exchange with room. Both can be useful.
 - To get everything from one element, first make something simple out of it, then all of the same shape, then their products.
 
 ## Problems

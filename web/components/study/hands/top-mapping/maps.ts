@@ -21,9 +21,11 @@ export function covers(forms: { v: number; w: number }[]) {
 export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: number) => [number, number] }[] = [
   { name: "the turning line t x", at: (t) => (x) => t * x, everywhere: (t) => (t ? [-Infinity, Infinity] : [0, 0]) },
   { name: "the wave sin(x + 3 t)", at: (t) => (x) => Math.sin(x + 3 * t), everywhere: () => [-1, 1] },
-  { name: "the flash", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
+  { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
+/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, two different numbers that are compared here differ by more than 1e-7. */
+const less = (p: number, q: number) => q - p > 1e-13;
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const film = FILMS[i];
@@ -36,7 +38,7 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   for (let k = 1; k < 80; k++) places.push(a + ((b - a) * k) / 80);
   // The places at which the pictures can have their greatest and least values.
   for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
-  return places.every((x) => c < f(x) && f(x) < d);
+  return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
 /** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
@@ -54,7 +56,10 @@ export function granted(i: number, wish: Wish) {
           if (v && Math.abs(v) <= 1) cuts.push((p * (1 + Math.sqrt(1 - v * v))) / v, (p * (1 - Math.sqrt(1 - v * v))) / v);
         }
       }
-  const at = [...new Set(cuts.map((t) => Math.round(t * 1e9) / 1e9))].filter((t) => t >= -1 && t <= 1).sort((p, q) => p - q);
+  // Cuts that differ by the rounding of the machine only are one cut, and −1, 0 and 1 stay as they are.
+  const at = [-1, 0, 1];
+  for (const t of cuts) if (t > -1 && t < 1 && at.every((s) => Math.abs(s - t) > 1e-10)) at.push(t);
+  at.sort((p, q) => p - q);
   const runs: [number, number][] = [];
   let [before, after] = [false, false];
   for (let k = 1; k < at.length; k++) {

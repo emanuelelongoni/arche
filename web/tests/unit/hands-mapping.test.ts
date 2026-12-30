@@ -55,6 +55,19 @@ test("the times that grant a wish are found exactly", () => {
   }
 });
 
+test("a height that is met exactly does not grant the wish", () => {
+  const wish = (a: number, b: number, c: number, d: number) => ({ a, b, c, d, line: false });
+  assert.ok(!grants(0, 0.7, wish(1, 3, -1, 2.1)));
+  assert.ok(!grants(1, -0.3, wish(0.9, 1, 0, 1)));
+  assert.ok(!grants(2, 0.35, wish(0.7, 0.7, -1, 0.8)));
+  // The wave meets the height 1 over the place 0 only at the time π/6, and this time is left out.
+  const { runs } = granted(1, wish(0, 0, -2, 1));
+  assert.equal(runs.length, 2);
+  near(runs[0][1], Math.PI / 6);
+  near(runs[1][0], Math.PI / 6);
+  assert.ok(!grants(1, runs[0][1], wish(0, 0, -2, 1)));
+});
+
 test("two functions with the same list differ by less than a fifth", () => {
   let list = Array.from({ length: 11 }, () => 5);
   for (let k = 0; k < 400; k++) {

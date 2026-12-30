@@ -46,7 +46,7 @@ export const pieces = {
       l.textContent = show === "short" ? "Only the three faces in front are shown, so you see 6 of the 12." : ways.length ? `To the place of: ${ways.join(", ")}.` : "";
     };
     const turn = (k) => () => ((now = X.times(X.turns[k], now)), draw());
-    box.append(side(says, l, choice([["axes", "3 axes"], ["diagonals", "4 long diagonals"], ["faces", "6 faces"], ["corners", "8 corners"], ["edges", "12 edges"], ["short", "12 short diagonals"]], show, (v) => ((show = v), draw())), el('<p class="which">Turn the cube</p>'), buttons([["A quarter turn", turn("quarter")], ["A half turn", turn("half")], ["A third, about a diagonal", turn("third")], ["A half turn, about an edge", turn("edge")], ["As at the beginning", () => ((now = X.still), draw())]])));
+    box.append(side(says, l, choice([["axes", "3 axes"], ["diagonals", "4 long diagonals"], ["faces", "6 faces"], ["corners", "8 corners"], ["edges", "12 edges"], ["short", "12 short diagonals"]], show, (v) => ((show = v), draw())), el('<p class="which">Turn the cube</p>'), buttons([["A quarter turn", turn("quarter")], ["A half turn", turn("half")], ["A third, about a diagonal", turn("third")], ["A half turn, through the middles of two opposite edges", turn("edge")], ["As at the beginning", () => ((now = X.still), draw())]])));
     draw();
   },
 
@@ -123,8 +123,8 @@ export const pieces = {
 
   walk(box) {
     const svg = picture(box, "0 0 640 330", "Two drums, each made of seven triangles, with a stone on each triangle"), says = line(), l = log();
-    let word = "", at;
-    const start = () => ((word = ""), (at = [0, 1].map(() => [0, 1, 2, 3, 4, 5, 6])));
+    let word = "", many = 0, at;
+    const start = () => ((word = ""), (many = 0), (at = [0, 1].map(() => [0, 1, 2, 3, 4, 5, 6])));
     const place = [([x, y]) => [215 + 90 * x, 212 - 90 * y], ([x, y]) => [440 + 90 * x, 212 - 90 * y]];
     const draw = () => {
       svg.replaceChildren();
@@ -136,9 +136,9 @@ export const pieces = {
         return at[d].filter((v, i) => v === i).length;
       });
       says.textContent = word ? `At their beginning: ${times(n[0], "stone")} on the left, ${times(n[1], "stone")} on the right.` : "Each stone stands on its own triangle.";
-      l.textContent = word ? `Pressed: ${word}` : "No letter has been pressed.";
+      l.textContent = word ? (many > 40 ? `The last 40 of ${many} letters: ${word}` : `Pressed: ${word}`) : "No letter has been pressed.";
     };
-    const go = (s) => () => ((word = (word + s).slice(-40)), (at = at.map((p, d) => p.map((i) => X.step(d, s, i)))), draw());
+    const go = (s) => () => ((word = (word + s).slice(-40)), many++, (at = at.map((p, d) => p.map((i) => X.step(d, s, i)))), draw());
     const row = buttons([["$a$", go("a")], ["$b$", go("b")], ["$c$", go("c")], ["Back to the beginning", () => (start(), draw())]]);
     ["a", "b", "c"].forEach((s, i) => row.children[i].classList.add(`key--${s}`));
     box.append(side(says, l, row));
@@ -177,7 +177,7 @@ export const pieces = {
           return out;
         });
         const top = Math.max(...cells.map((c) => Math.abs(c[1])));
-        for (const [p, v] of cells) { const s = Math.abs(v) / top; S("polygon", { points: p.map((q) => q.map((z) => z.toFixed(1)).join()).join(" "), class: v > 0 ? "up" : "down", "fill-opacity": (0.04 + 0.96 * s).toFixed(2), "stroke-opacity": (0.04 + 0.96 * s).toFixed(2) }, svg); }
+        for (const [p, v] of cells) { const s = Math.abs(v) / top; S("polygon", { points: p.map((q) => q.map((z) => z.toFixed(1)).join()).join(" "), class: s < 1e-6 ? "nought" : v > 0 ? "up" : "down", "fill-opacity": s < 1e-6 ? 1 : (0.04 + 0.96 * s).toFixed(2), "stroke-opacity": s < 1e-6 ? 1 : (0.04 + 0.96 * s).toFixed(2) }, svg); }
         X.drums[d].forEach((t, i) => { for (const s of "abc") { const [p, q] = X.sides[s].map((j) => place[d](t[j])); seg(svg, p, q, X.step(d, s, i) === i ? "rim" : "fold"); } });
       });
       says.textContent = `Tone ${k + 1}: λ = ${left[k].tone.toFixed(6)} on the left and ${right[k].tone.toFixed(6)} on the right.`;

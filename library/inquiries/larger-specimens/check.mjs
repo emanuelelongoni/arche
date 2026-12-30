@@ -68,6 +68,24 @@ assert.deepEqual([far(0), far(1)], [10, 13]);
   for (const [name, H] of Object.entries(keepers)) { const has = new Set(H.map(key)), stays = (g) => R.filter((x) => has.has(key(mul(inv(x), mul(g, x))))).length / H.length; table[name] = [1, 2, 3, 4, 7].map((n) => { const v = new Set(of(n).map(stays)); assert.equal(v.size, 1); return [...v][0]; }); }
   assert.deepEqual(table, { A: [7, 3, 1, 1, 0], B: [14, 2, 2, 0, 0], C: [42, 2, 0, 2, 0], D: [56, 0, 2, 0, 0] });
   assert.deepEqual(table.D.map((v, i) => v + 2 * table.A[i]), table.C.map((v, i) => v + 2 * table.B[i]));
-  { const [a, b, c] = [..."abc"].map((s) => id.map((i) => X.step(0, s, i))); assert.equal(order(mul(c, mul(b, a))), 7); }
+  { const [a, b, c] = [..."abc"].map((s) => id.map((i) => X.step(0, s, i))); assert.deepEqual([mul(b, a), mul(c, a), mul(c, mul(b, a))].map(order), [3, 4, 7]); }
   assert.equal(keepers.A.length, 24); assert(X.committees.every((c) => keepers.A.some((g) => !c.every((i) => c.includes(g[i - 1] + 1))))); }
+{ // fewer than seven things in one piece: all subgroups of S_n, and in each transitive one the subgroups of index n with the fingerprint of a keeper
+  const every = (l) => (l.length ? l.flatMap((x, i) => every([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])) : [[]]), found = [];
+  for (let n = 1; n <= 6; n++) {
+    const P = every(Array.from({ length: n }, (_, i) => i)), at = new Map(P.map((p, i) => [p.join(), i])), M = P.map((p) => Int16Array.from(P, (q) => at.get(q.map((v) => p[v]).join()))), one = 0, back = P.map((_, i) => M[i].indexOf(one));
+    const span = (gens) => { const has = new Uint8Array(P.length), list = [one]; has[one] = 1; for (const x of list) for (const g of gens) { const y = M[x][g]; if (!has[y]) (has[y] = 1), list.push(y); } return { has, list: list.sort((a, b) => a - b), gens }; };
+    // one element for each subgroup that consists of the powers of a single element
+    const single = [...new Map(P.map((_, g) => { const H = span([g]); return [H.list.join(), g]; })).values()], all = new Map(), todo = [span([])];
+    all.set(todo[0].list.join(), todo[0]);
+    for (const H of todo) for (const g of single) if (!H.has[g]) { const N = span([...H.gens, g]); if (all.has(N.list.join())) continue; todo.push(N); // one of each kind up to gHg^-1 is enough to go on
+      for (let x = 0; x < P.length; x++) { const C = span(N.gens.map((y) => M[M[x][y]][back[x]])), k = C.list.join(); if (!all.has(k)) all.set(k, C); } }
+    const moves = (G) => new Set(G.list.map((g) => P[g][0])).size === n; found.push([...all.values()].filter(moves).length);
+    for (const G of todo.filter(moves)) {
+      const kind = new Int16Array(P.length).fill(-1); let kinds = 0; for (const x of G.list) if (kind[x] < 0) { for (const g of G.list) kind[M[M[g][x]][back[g]]] = kinds; kinds++; }
+      const print = (l) => { const c = Array(kinds).fill(0); for (const x of l) c[kind[x]]++; return c.join(); }, keeper = G.list.filter((g) => P[g][0] === 0), want = print(keeper);
+      for (const K of all.values()) if (K.list.length * n === G.list.length && K.list.every((x) => G.has[x]) && print(K.list) === want) assert(G.list.some((g) => keeper.every((x) => K.has[M[M[g][x]][back[g]]])));
+    }
+  }
+  assert.deepEqual(found, [1, 1, 2, 9, 20, 279]); }
 console.log("larger-specimens: all numbers agree");

@@ -178,7 +178,7 @@ Do the same with $x_2$, and so on. In the end no unknown is left, and there are 
 
 A system that contradicts itself [betrays itself by adding](A:geo.convex.infeasible). One does not have to be clever, only to add.
 
-This is the wall once more. The shares of the bottles have to satisfy a few equations and inequalities. If the order cannot be mixed, they contradict each other, and the factors with which one adds them are the numbers of the wall: $7$ for the acid and $-1$ for the sugar.
+This is the wall once more. The shares must be $\ge 0$, add up to $1$ and give the right sugar and acid. If the order cannot be mixed, these conditions contradict each other, and one can add them to something false. For the order with $4$ and $8.5$ the acid has in that sum the factor $7$ and the sugar the factor $-1$. An equation may have a negative factor, for it is two inequalities.
 
 :::found
 If one may mix finitely many things, there are only two cases: a mixture, or a wall. If finitely many inequalities have no common solution, adding them shows it. In both cases "no" has a witness that is as easy to check as "yes".
@@ -262,7 +262,7 @@ How much rain falls on the net? How much can fall on one square metre of it?
 Nothing of the rain is lost and nothing is added on the way. Each thread of rain that would hit the disc must meet the net at least once. So at least as much rain falls on the net as on the disc. If in each second one litre falls on each square metre of level ground, it is one litre for each square metre of the disc. But a square metre of the net gets at most one litre, and less if it stands at a slant. So the net has at least as many square metres as the disc.
 :::
 
-The rain is a witness against all nets. If a net has a fold, a thread passes it several times, and in between once from the wrong side. If one counts this passage as negative, the same amount passes through every net. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
+The rain is a witness against all nets. If a net has a fold, a thread passes it several times, and some of these times from the wrong side. If one counts these as negative, the same amount passes through every net that has two sides. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
 
 :::try stream
 Let a net be given by the height $z = u(x, y)$ over a region $D$ of the plane, and let $W = \sqrt{1 + u_x^2 + u_y^2}$. In the whole column over $D$ let water flow with the velocity
@@ -385,7 +385,7 @@ For $v + \frac1k$ you have no plan. So the other one has a plan $w_k$ that keeps
 In every game with a finite table there is a number $v$ so that one side can promise itself at least $v$ on average, and the other side can hold it to at most $v$. Each side needs only one mixed plan. The number $v$ is called the **value** of the game.
 :::
 
-John von Neumann published it in [1928](https://en.wikipedia.org/wiki/Minimax_theorem). It does not matter who announces their lot first. In the theorem two questions meet that seem to have nothing in common: how much can I be sure of, and how low can the other one hold me?
+John von Neumann published it in [1928](https://en.wikipedia.org/wiki/Minimax_theorem). It does not matter who announces their lot first.
 
 :::answer 1
 Once more, with bottles, wells and fingers in mind. **How can one be sure that something cannot be done?**
@@ -410,7 +410,7 @@ Whatever lot you take, the chances add up to $1$. So for each $\varepsilon > 0$ 
 But the other one is no better off. Whatever lot *they* take, you can answer in the same way, and so they cannot hold you to anything less than $+1$.
 :::
 
-In a finite game the largest promise and the best limit are the same number. Here they are as far apart as possible, $-1$ and $+1$. Neither side has a plan that proves anything. Where did the proof break?
+Here the largest promise and the best limit are as far apart as possible, $-1$ and $+1$. Neither side has a plan that proves anything. Where did the proof break?
 
 :::try breaks
 In the game of the larger number let only the numbers up to $n$ be allowed. What are the best plans? What happens to them if $n$ grows? Which step of the proof is no longer possible?
@@ -454,7 +454,7 @@ We may assume that there are at least two different places, so $r > 0$.
 
 (a) Whoever digs at $c$ is never farther away than $r$.
 
-(b) If $c$ were not a mixture of them, there would be a wall: a vector $w$ of the length $1$ with $w\cdot(a_i - c) > 0$ for all places on the rim. (If there were none on the rim, any $w$ would do.) Moving $c$ a little in the direction $w$ would bring it nearer to all of them, and the places inside the disc would stay inside. Then a smaller disc would do, which is impossible.
+(b) If $c$ were not a mixture of the places on the rim, there would be a wall: a vector $w$ of the length $1$ with $w\cdot(a_i - c) > 0$ for all places on the rim. (If there were none on the rim, any $w$ would do.) Moving $c$ a little in the direction $w$ would bring it nearer to all of them, and the places inside the disc would stay inside. Then a smaller disc would do, which is impossible.
 
 (c) So $c = \sum\lambda_ia_i$ with places on the rim and shares $\lambda_i$. Let the treasure be at $a_i$ with the chance $\lambda_i$. The arrows $e_i = \frac{a_i - c}r$ have the length $1$ and $\sum\lambda_ie_i = 0$. For each $x$
 $$\sum\lambda_i|a_i - x| \ge \sum\lambda_i\,e_i\cdot(a_i - x) = \sum\lambda_i\,e_i\cdot(a_i - c) = r .$$
@@ -480,7 +480,7 @@ A lot over the places from $0$ to $1$ gives to each continuous function $g$ its 
 +++ A hint
 For a fixed $y$ the function $g(x) = f(x, y)$ is continuous.
 +++ Ours
-For the chosen part, $P_n(1) = 1$ and $P_n(g) \ge 0$ if $g \ge 0$. Both remain true in the limit, and $P$ is linear as all $P_n$ are. So $P$ is again an average. Here we call every such average a lot, though perhaps no longer one over finitely many places. That it always comes from [a distribution of chances over the road](https://en.wikipedia.org/wiki/Riesz%E2%80%93Markov%E2%80%93Kakutani_representation_theorem) is a theorem of Riesz. For a fixed $y$ let $g(x) = f(x, y)$. Then $P_n(g) \ge v_n - \varepsilon_n$, and in the limit $P(g) \ge v$. In the same way the plans $q_n$ lead to a lot of the other side.
+For the chosen part, $P_n(1) = 1$ and $P_n(g) \ge 0$ if $g \ge 0$. Both remain true in the limit, and $P$ is linear as all $P_n$ are. So $P$ is again an average, though perhaps no longer one over finitely many places. We call every such average a lot. That it always comes from [a distribution of chances over the road](https://en.wikipedia.org/wiki/Riesz%E2%80%93Markov%E2%80%93Kakutani_representation_theorem) is a theorem of Riesz. For a fixed $y$ let $g(x) = f(x, y)$. Then $P_n(g) \ge v_n - \varepsilon_n$, and in the limit $P(g) \ge v$. In the same way the plans $q_n$ lead to a lot of the other side.
 :::
 
 :::law Games on a road
@@ -503,7 +503,7 @@ Let first the number of the other one be fixed.
 If I fix the number $y$ of the other one, my number lies above it with the chance $1$. So for each $y$ I win on average $1$, and the average of this over all $y$ is $1$. But if I fix my own number first, the other one wins each time, and the average is $-1$. The result depends on which lot one asks first, so the question who wins has no answer. With ordinary lots this [does not happen](A:ana.measure.fubini).
 :::
 
-Such lots exist, if one asks for averages only and not for ordinary chances. They can do strange things. But they can also be of use.
+Such lots exist, if the chances have to add up only for finitely many cases at a time. They can do strange things. But they can also be of use.
 
 :::found
 A witness or a best plan is often found as a limit of approximate ones. It exists if nothing can escape and the win is continuous. Where the weight can run away, or where the win jumps, there may be neither a value nor a witness.
@@ -595,7 +595,7 @@ All this becomes visible in space. Two turns about suitable axes through the mid
 
 In the plane the same trick is impossible. The turns and shifts of the plane have a fair average, because [they are built in two steps from groups in which the order does not matter](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the plane.
 
-And the groups in between? One case became famous. Take all ways of stretching the line from $0$ to $1$ onto itself with finitely many kinks, where all kinks lie at fractions like $\frac38$ with a power of two below, and all slopes are powers of two. These form a group, called $F$ after Richard Thompson. It [contains no free group with two generators](https://en.wikipedia.org/wiki/Thompson_groups), so it cannot be doubled as above. Perhaps it can in another way. Does it have a fair average? Thompson himself considered this question [in 1973](https://arxiv.org/abs/2610.18360), and it stayed open for half a century. In September 2026 OpenAI announced a proof that there is none, and in October Sang-hyun Kim and Yash Lodha gave a simpler form of it in a preprint, the one with this link. If it is right, Tarski's theorem says that $F$ can be doubled.
+And the groups in between? One case became famous. Take all ways of stretching the line from $0$ to $1$ onto itself with finitely many kinks, where all kinks lie at fractions like $\frac38$ with a power of two below, and all slopes are powers of two. These form a group, called $F$ after Richard Thompson. It [contains no free group with two generators](https://en.wikipedia.org/wiki/Thompson_groups), so it cannot be doubled as above. Perhaps it can in another way. Does it have a fair average? Thompson himself considered this question [in 1973](https://arxiv.org/abs/2610.18360), and it stayed open for half a century. In September 2026 OpenAI announced a proof that there is none, and in October Sang-hyun Kim and Yash Lodha gave a simpler form of it [in a preprint](https://arxiv.org/abs/2610.18360). If it is right, Tarski's theorem says that $F$ can be doubled.
 
 :::answer 2
 Where do witnesses come from? **How can one be sure that something cannot be done?**
@@ -608,7 +608,7 @@ Against doubling the witness is a fair average. If a group has none, it can be d
 # Without a witness
 @ When does the wall fail?
 
-Everything up to now depended on mixing. With the points of a set, all points between them had to be allowed as well. What if they are not?
+Every wall up to now depended on mixing. With the points of a set, all points between them had to be allowed as well. What if they are not?
 
 Eggs are sold in boxes of $4$ and of $7$. Somebody wants exactly $17$.
 
@@ -751,13 +751,13 @@ For each degree there is [such a best polynomial](A:ana.approx.chebyshev), and t
 :::
 
 :::try paper
-Show that an endless squared sheet cannot be doubled if one cuts it into finitely many sets of squares and shifts each of them. Then look at all lists $(x_1, x_2, \dots, x_k)$ of whole numbers, for any $k$.
+Show that an endless squared sheet cannot be doubled if one cuts it into finitely many sets of squares and shifts each of them.
 +++ A hint
 How many squares of a large square of $N$ by $N$ can leave it in a shift?
 +++ Ours
 In a shift by $(g, h)$ at most $|g|N + |h|N$ squares enter or leave a square of $N$ by $N$. As with the whole numbers, the pieces have at most $N^2$ squares in it, and the moved pieces cover it twice. So $N^2 \ge 2N^2 - cN$ with a fixed number $c$. For $N > c$ this is wrong.
 
-With $k$ places in the list take the cube of $N^k$ lists. A shift changes at most $c\,N^{k - 1}$ of them, and $N^k \ge 2N^k - cN^{k - 1}$ is wrong for $N > c$. The rim is always small compared with the inside. In the net without round trips it is not.
+The rim is always small compared with the inside. In the net without round trips it is not.
 :::
 
 One question stands behind all of this, and nobody can answer it. Take many conditions like those of the baker, but for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none, one whose length grows at most like a fixed power of the length of the question? Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".

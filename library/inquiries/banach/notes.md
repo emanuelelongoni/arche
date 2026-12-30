@@ -30,6 +30,7 @@ Statements of the atoms were read and compared. Their certificates were not look
 |---|---|
 | A mixture or a wall (proved in the text) | `geo.convex.separation`, `geo.convex.nearest-point` |
 | Inequalities without a common solution (proved in the text) | `geo.convex.infeasible` |
+| Adding and the wall are the same, for the bottles | follows from `geo.convex.infeasible`, checked by numbers for the order (4, 8.5) |
 | Finite games (proved in the text) | `geo.convex.minimax` |
 | Smallest disc | near `geo.helly.smallest-ball`, part (b); the text proves the half it needs |
 | Limits of lots, and of averages over long stretches | `ana.duality.alaoglu`, part (b) for continuous functions on a road, part (a) for bounded functions on the whole numbers |

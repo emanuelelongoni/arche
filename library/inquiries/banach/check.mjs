@@ -95,3 +95,4 @@ for (let r = 0; r < 500; r++) {
   for (const i of range(201)) { const x = -1 + i / 100; assert(abs(x * x - 0.5) <= 0.5 + 1e-12 && abs(x ** 3 - 0.75 * x) <= 0.25 + 1e-12); } }
 { const w = X.words(9), at = (n) => w.filter((x) => x.length === n).length; close(at(9) / w.length, 2 / 3, 1e-3); }
 close(X.plans("root", 3).first[0], 0.387, 1e-3);
+assert.deepEqual(X.BOTTLES.map(([, a, b]) => 7 * b - a - 54), [-54, -50, 0, 0]), close(7 * 8.5 - 4 - 54, 1.5);

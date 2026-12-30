@@ -160,7 +160,7 @@ And yet "no slope at any point" is a wish for each point, too, and there are as 
 ::drills wishes
 
 :::recall guess
-This was your guess.
+This was your guess. Compare:
 :::
 
 Repairing one function wish by wish works only if no repair spoils an earlier one. Nobody has to begin anew if each wish is granted by most functions and the wishes fit on a list. Then one function grants them all. What would you do with a wish for each point of the interval?

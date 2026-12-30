@@ -41,9 +41,9 @@ export default function OwnCentre() {
             <circle className="now" cx={v.x([0, 0])} cy={v.y([0, 0])} r={5.5} />
           </Field>
           <div className="duo__say" aria-live="polite">
-            <p className="big">The average stays in the middle.</p>
+            <p className="big">{list(p).every((x) => Math.abs(x - 1 / 3) < 0.005) ? "No exchange moves this list." : "The exchanges move your list."}</p>
             <p>Your list is {say(list(p))}.</p>
-            <p>The six points are its images. Their average is (⅓, ⅓, ⅓), wherever you begin.</p>
+            <p>The six points are its images, and the dot in the middle is their average. Move your point. What does the average do?</p>
           </div>
         </div>
       ) : (

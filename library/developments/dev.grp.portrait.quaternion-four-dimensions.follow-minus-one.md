@@ -12,7 +12,7 @@ mathematics-changed: yes
 So far a figure was given and we asked what its group remembers. Now a group is given, and we ask where it can act.
 
 The *quaternion group* has the eight elements $\pm1, \pm i, \pm j, \pm k$. They are multiplied by the rules
-$$i^2 = j^2 = k^2 = -1, \qquad ij = k, \quad jk = i, \quad ki = j, \qquad ji = -k, \quad kj = -i, \quad ik = -j .$$
+$$\begin{aligned} &i^2 = j^2 = k^2 = -1, \\ &ij = k, \quad jk = i, \quad ki = j, \\ &ji = -k, \quad kj = -i, \quad ik = -j . \end{aligned}$$
 
 The group of the square also has eight elements, and it moves four corners. What does the quaternion group move?
 
@@ -32,7 +32,7 @@ The eight elements $\pm1, \pm i, \pm j, \pm k$ form a group. The element $-1$ co
 
 :::note
 *Where do they come from?* That these rules fit together, so that $(xy)z = x(yz)$ always holds, needs a reason. One way is to give eight matrices that are multiplied like this:
-$$i \to \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix}, \quad j \to \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad k \to \begin{pmatrix} 0 & \mathrm i \\ \mathrm i & 0 \end{pmatrix} .$$
+$$\begin{aligned} i &\to \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix}, \quad j \to \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \\ k &\to \begin{pmatrix} 0 & \mathrm i \\ \mathrm i & 0 \end{pmatrix} . \end{aligned}$$
 Here the upright $\mathrm i$ is the complex number. Products of matrices always satisfy the rule.
 :::
 
@@ -66,7 +66,7 @@ How many points does the group make of $x$?
 If the quaternion group acts on a set and only $1$ leaves every point alone, then some point is carried to eight different points. So the set has at least eight points. And eight are enough: the group acts on its own eight elements by multiplication from the left.
 :::
 
-So we know what this group moves, when it moves as little as possible: a copy of itself. The multiplications by $i$ and by $j$ [run round in two rings of four each][^rings].
+So we know what this group moves, when it moves as little as possible: a copy of itself. The multiplication by $i$ [runs round in two rings of four][^rings], and so does the one by $j$, in two other rings.
 
 [^rings]: ![rings]
   Multiplication by $i$ from the left runs round both rings. Multiplication by $j$ goes from one ring to the other and back.
@@ -120,9 +120,17 @@ $-1$ does nothing on the six cosets. As soon as it does something, to a point or
 
 The eight points $\pm e_1, \dots, \pm e_4$ in four dimensions are carried to one another by the quaternion group. But this figure has many more motions. One may permute the four axes and turn round each of them, which gives $24 \cdot 16 = 384$ motions.
 
-So we have a group of motions that is a copy of the quaternion group. We have not shown a figure that has *only* these eight motions. In the plane and in space there is none, because there is not even a group of motions of this kind.
+So we have a group of motions that is a copy of the quaternion group. It is not yet a figure that has *only* these eight motions. In the plane and in space there is none, because there is not even a group of motions of this kind.
 
-There is a second way to say what goes wrong in space. The turns of space by half a turn about three axes at right angles are multiplied almost like $i, j, k$: the product of two of them is the third. But each of them, done twice, is the identity. If one lets $i$ and $-i$ stand for the same half turn, everything fits. [This holds for all quaternions of length one](/atom/geo.quaternions.rotation): each gives a turn of space, and $q$ and $-q$ give the same one.
+:::pause
+And in four dimensions? Let $P$ be the figure of the eight points $\pm e_1, \dots, \pm e_4$. Add a second set of eight points, farther away from the origin, so that only the eight motions are left.
++++
+Let $M$ be the group of the $384$ motions of $P$. Each of them except the identity leaves alone only a subspace that is not the whole space. Finitely many such subspaces do not fill the space, so there is a point $x$ that no motion in $M$ except the identity leaves alone, and we can choose it farther away than the points of $P$. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
+
+Now let $f$ be a motion of the new figure. It keeps the centre of gravity, which is the origin, so it keeps the distances from it. So it carries $P$ to $P$ and lies in $M$. And it carries $x$ to some $gx$. Then $g^{-1}f$ lies in $M$ and leaves $x$ alone, so it is the identity, and $f = g$. *So there is a figure with sixteen points that has only these eight motions.*
+:::
+
+There is a second way to say what goes wrong in space. The turns of space by half a turn about three axes at right angles are multiplied almost like $i, j, k$: the product of two of them is the third. But each of them, done twice, is the identity. If one lets $i$ and $-i$ stand for the same half turn, everything fits. [This holds for all quaternions](/atom/geo.quaternions.rotation) $t + xi + yj + zk$ with real numbers for which $t^2 + x^2 + y^2 + z^2 = 1$: each gives a turn of space, and $q$ and $-q$ give the same one.
 
 :::write whole-proof proof | No room in space, from memory
 Let $G$ be a group of linear maps of $\mathbb R^m$ that keep the product $\langle v, w \rangle$, and let $G$ be isomorphic to the quaternion group. Show that $m \ge 4$.
@@ -142,7 +150,7 @@ So $v, av, bv, cv$ are four vectors different from $0$, and any two are perpendi
 
 ## What to take with you
 
-- To find where a group can act, follow the element that lies in most subgroups. If it moves something, little else can stand still.
+- To find where a group can act, follow an element other than $e$ that lies in as many subgroups as possible. If it moves something, little else can stand still.
 - An action on small sets is made of cosets, and a subgroup that contains a normal subgroup hides it.
 - From $w^2 = -1$ and "$w$ keeps lengths" it follows that $wv$ is perpendicular to $v$.
 - A name such as $-1$ says nothing about what the element does. That must be proved.

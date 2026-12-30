@@ -46,8 +46,9 @@ export default function OwnNet() {
           </svg>
         </div>
       </div>
+      <p className="line-of">All readers begin at</p>
       <Choose names={[...L]} at={s} on={begin} label="All readers begin at" />
-      <Dial id="net-k" label={`Steps: ${k}. All readers begin at ${L[s]}.`} value={k} min={0} max={40} on={wait} says={`${k} steps`} />
+      <Dial id="net-k" label={`Steps: ${k}.`} value={k} min={0} max={40} on={wait} says={`${k} steps`} />
       <Dial id="net-c" label={`${c} percent of the readers follow a link, the others open any page.`} value={c} min={0} max={100} step={5} on={stay} says={`${c} percent`} />
       <p aria-live="polite">{c < 100 ? `The brown marks show the ranking. The shares differ from it by ${dec(off, 4)} in all, and ${c} percent can promise at most ${dec(2 * (c / 100) ** k, 4)}.` : "Now nobody leaves the links, and nothing is promised. Watch whether the shares settle."}</p>
     </>

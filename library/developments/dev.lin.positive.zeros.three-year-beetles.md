@@ -71,7 +71,7 @@ The difference from before is a small one: $|\lambda| \le \rho$ in place of $|\l
 
 ## The clock
 
-What do the beetles have that hinders them from forgetting? All round trips have a length that is a multiple of $3$. So one can hang up a clock with three hours. Whoever is of age $1$ at hour $0$ is of age $2$ at hour $1$. Take the beetles that are young in the first year and those that are young in the second year. Their descendants *are never of the same age in the same year*.
+What do the beetles have that hinders them from forgetting? All round trips have a length that is a multiple of $3$. So one can hang up a clock with three hours. Whoever is of age $1$ at hour $0$ is of age $2$ at hour $1$. Take the beetles that are young in the first year and those that are young in the second year. A descendant of the first group and one of the second *are never of the same age in the same year*.
 
 In general let $h$ be the greatest common divisor of the lengths of all round trips. It is called the *period* of $A$.
 
@@ -95,7 +95,7 @@ Calculate $(Az)_i$. Which hour have all places $j$ from which an arrow leads to 
 They all have the hour $c(i) - 1$. So $(Az)_i = \sum_j a_{ij}\zeta^{-c(i) + 1}v_j = \zeta \cdot \zeta^{-c(i)}\,(Av)_i = \rho\zeta\,z_i$. *So $\rho\zeta$ is an eigenvalue.*
 :::
 
-For the other direction one reads this backwards. Let $Az = \lambda z$ with $|\lambda| = \rho$. Then $\rho|z| \le A|z|$, and multiplied by the kept positive row $u$ both sides are equal. So $\rho|z| = A|z|$. This means that in no sum $\sum_j a_{ij}z_j$ anything cancels: all numbers that enter at one place have the same direction. So along each arrow the direction turns by the same angle. After a round trip it must be back, and this gives $\zeta^h = 1$.
+For the other direction one reads this backwards. Let $Az = \lambda z$ with $|\lambda| = \rho$. Then $\rho|z| \le A|z|$, and multiplied by the kept positive row $u$ both sides are equal. So $\rho|z| = A|z|$, and $|z|$ is a multiple of $v$, so no $z_j$ is $0$. The equation also says that in no sum $\sum_j a_{ij}z_j$ anything cancels: all numbers that enter at one place have the same direction. So along each arrow the direction turns by the same angle. After a round trip it must be back, and this gives $\zeta^h = 1$.
 
 :::figure powers
 The powers 1 to 7. A dark field is a positive entry. Above: the beetles of the opening. Below: beetles that also have young ones in their second year. From the fifth power on there is no zero.

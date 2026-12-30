@@ -74,7 +74,7 @@ $$q = \frac{\bigl|\sqrt{ad} - \sqrt{bc}\bigr|}{\sqrt{ad} + \sqrt{bc}} ,$$
 and no smaller number will do for all $t$ and $t'$.
 +++
 Let $s = \ln t$ and $f(s) = \ln\frac{at + b}{ct + d}$. Then
-$$f'(s) = \frac{at}{at + b} - \frac{ct}{ct + d} = \frac{(ad - bc)\,t}{(at + b)(ct + d)} .$$
+$$\begin{aligned}f'(s) &= \frac{at}{at + b} - \frac{ct}{ct + d}\\ &= \frac{(ad - bc)\,t}{(at + b)(ct + d)} .\end{aligned}$$
 Divide by $t$ above and below. This gives
 $$f'(s) = \frac{ad - bc}{act + (ad + bc) + \frac{bd}t} .$$
 The denominator is at least $ad + bc + 2\sqrt{abcd} = \bigl(\sqrt{ad} + \sqrt{bc}\bigr)^2$, with equality for $t = \sqrt{\frac{bd}{ac}}$. As $ad - bc = \bigl(\sqrt{ad} - \sqrt{bc}\bigr)\bigl(\sqrt{ad} + \sqrt{bc}\bigr)$, we get $|f'(s)| \le q$, and the value $q$ is taken. The claim follows from the mean value theorem.

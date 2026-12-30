@@ -61,7 +61,7 @@ This way of describing an economy is due to Wassily Leontief, who set up such ta
 
 ## One plan is enough
 
-It may go wrong. If one tonne of coal needed one and a half tonnes of steel, the rounds would become larger and larger. How can one tell whether an economy can meet a demand, and not only this one, but *every* demand?
+It may go wrong. If one tonne of coal needed one and a half tonnes of steel, the rounds would grow without end, though not in every single step. How can one tell whether an economy can meet a demand, and not only this one, but *every* demand?
 
 Suppose that the planners show one single plan $x$ in which *something is left of every good*: $Ax < x$ in every coordinate. In our economy [$x = (1, 1)$ is such a plan][^plans], because $Ax = (0.3, 0.8)$.
 

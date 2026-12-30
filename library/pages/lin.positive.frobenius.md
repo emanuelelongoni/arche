@@ -131,7 +131,7 @@ Let $A$ be irreducible, and let $\pi$ be a permutation of the places with $a_{\p
 Show that $w_i = v_{\pi(i)}$ is also a kept column.
 +++
 Let $w_i = v_{\pi(i)}$. Then
-$$\sum_ja_{ij}w_j = \sum_ja_{\pi(i)\pi(j)}v_{\pi(j)} = \rho\,v_{\pi(i)} = \rho w_i ,$$
+$$\begin{aligned}\sum_ja_{ij}w_j &= \sum_ja_{\pi(i)\pi(j)}v_{\pi(j)}\\ &= \rho\,v_{\pi(i)} = \rho w_i ,\end{aligned}$$
 because $\pi(j)$ runs through all places. So $w$ is a positive kept column, and $w = cv$ with $c > 0$. Both have the same sum of coordinates, so $c = 1$.
 
 In the ring one can turn all places by one. So $v$ has equal coordinates, and $\rho = a + b$. *What looks alike has the same share. Here the theorem on uniqueness replaces a calculation.*

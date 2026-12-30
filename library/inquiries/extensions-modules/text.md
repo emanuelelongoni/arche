@@ -87,7 +87,7 @@ Now forget the balls. We only keep the turns with a lift that bring a column to 
 :::piece motions
 :::
 
-*Choose the number $m$ of places and the column $a$. Then press the motions.* You see how often one has to repeat the pressed one until nothing has moved, if this ever happens. On the right all balls are pushed to one side, so that only their heights can be seen. The ring shows the places from above. A line leads from each place to the place of the next higher ball.
+*Choose the number $m$ of places and the column $a$. Then press the motions.* You see how often one has to repeat the pressed one until nothing has moved, if this ever happens. On the right all balls are pushed to one side, so that only their heights can be seen. The ring shows the places from above. A line leads from each place to the place of the next higher ball. If several stand equally high, it leads to the first of them that one meets going on.
 
 :::try pure
 A column has $m$ places and the number $a$. How many turns *without* a lift bring it to itself, if one counts the turn by $0$ places too?
@@ -138,7 +138,7 @@ Write $a = g a'$, $b = g b'$ and $m = g m'$. First find $w$ such that $a'$ and $
 +++ Ours
 A matching sends pure turns to elements that come back to the beginning after some repetitions. These are again the pure turns. So their numbers are equal.
 
-Conversely let $g$ be the same for both. Then $a'$ and $b'$ have no common divisor with $m'$. So there is a $w$ without a common divisor with $m'$ such that $a'$ and $w b'$ have the same remainder modulo $m'$. Let $t$ be the product of the prime numbers that divide $m$, but neither $m'$ nor $w$, and put $v = w + t m'$. A prime number $p$ that divides $m$ does not divide $v$: if $p$ divides $m'$, it divides $t m'$ and not $w$. If $p$ divides $w$, it divides neither $t$ nor $m'$. If it divides neither $m'$ nor $w$, it divides $t$ and not $w$. So $v$ and $m$ have no common divisor, and $a = g a'$ and $v b = g v b'$ have the same remainder modulo $g m' = m$. Now use the law.
+Conversely let $g$ be the same for both. Then $a'$ and $b'$ have no common divisor with $m'$. So [some multiple of $b'$](A:nt.division.linear-equation), say $u b'$, has the remainder $1$ modulo $m'$. Put $w = a' u$. Then $w b'$ and $a'$ have the same remainder. Neither $a'$ nor $u$ has a common divisor with $m'$, so $w$ has none. Let $t$ be the product of the prime numbers that divide $m$, but neither $m'$ nor $w$, with $t = 1$ if there are none, and put $v = w + t m'$. A prime number $p$ that divides $m$ does not divide $v$: if $p$ divides $m'$, it divides $t m'$ and not $w$. If $p$ divides $w$, it divides neither $t$ nor $m'$. If it divides neither $m'$ nor $w$, it divides $t$ and not $w$. So $v$ and $m$ have no common divisor, and $a = g a'$ and $v b = g v b'$ have the same remainder modulo $g m' = m$. Now use the law.
 :::
 
 :::read R:dev.mod.glue.one-rule.sixfold-is-two | What do you get if you add to the integers a new number $x$ with $6x=2$?
@@ -158,7 +158,7 @@ Whoever adds $27$ and $35$ says: seven and five are twelve, write two, *carry on
 
 Think of the whole numbers as a column with ten places. A place is a last digit, and one step is one ten. The number $1$ is a screw that leads one place on, and ten times this screw is one step. *Ten ones are one ten:* this is $10 x = 1\,e$, the column with $m = 10$ and $a = 1$.
 
-To write numbers one chooses for each place one number that stands there. We are used to $0, 1, 2, \dots, 9$. But $9$ and $-1$ stand at the same place, and so do $4$ and $14$. With $-1$ in place of $9$ one would write $29$ as three tens and the digit $-1$. Whoever says "a quarter *to* nine" and the Romans with their $IX$ did something like this.
+To write numbers one chooses for each place one number that stands there. We are used to $0, 1, 2, \dots, 9$. But $9$ and $-1$ stand at the same place, and so do $4$ and $14$. With $-1$ in place of $9$ one would write $29$ as three tens and the digit $-1$. Whoever says "a quarter *to* nine" does something like this, and so did the Romans with their $IX$.
 
 Let a **choice** contain exactly one number for each of the ten places. If one adds two chosen numbers, the sum stands at some place, and there another number may have been chosen. The difference between the sum and the chosen one is a multiple of $10$. This is the **carry**. For $7 + 5 = 12$ it is $12 - 2 = 10$, the one ten that one means by "carry one". If it is $0$, nothing is carried.
 
@@ -255,7 +255,7 @@ Does this also work for carries, where nobody has drawn a column? Let us say in 
 
 $$f(c, d) = s(c) + s(d) - s(c + d) ,$$
 
-and it is a step. All carries All carries together form a **table**. With the usual digits $E$ consists of the whole numbers, $A$ of the multiples of $10$, the places are the ten last digits, and $s(7) = 7$, $f(7, 5) = 7 + 5 - 2 = 10$.
+and it is a step. All carries together form a **table**. With the usual digits $E$ consists of the whole numbers, $A$ of the multiples of $10$, the places are the ten last digits, and $s(7) = 7$, $f(7, 5) = 7 + 5 - 2 = 10$.
 
 :::try table
 Show that $f(c, d) = f(d, c)$ and
@@ -342,7 +342,7 @@ Let $s$ be chosen for place $1$. Without any carry the chosen numbers would be c
 
 Somebody has made a clumsy choice, and in a few of the pairs a carry occurs. We cannot see whether it could be avoided. But we can let the places **vote**. If nothing is ever carried, then $s(c) = s(c + u) - s(u)$ for each place $u$. So each $u$ has an opinion on what should be chosen over $c$. If only few pairs have a carry, most of them should agree.
 
-An example: in a flat column let the pure turn be chosen over each place, only over place $2$ a turn that is one step too high. What should stand over place $5$? The place $u = 4$ says $s(9) - s(4)$, a pure turn. Only $u = 2$ and the place $u$ with $5 + u = 2$ say something else. And over place $2$ itself almost all others say: a pure turn.
+An example: in a flat column with $24$ places let the pure turn be chosen over each place, only over place $2$ a turn that is one step too high. What should stand over place $5$? The place $u = 4$ says $s(9) - s(4)$, a pure turn. Only $u = 2$ and the place $u$ with $5 + u = 2$ say something else. And over place $2$ itself almost all others say: a pure turn.
 
 :::piece vote
 :::
@@ -405,7 +405,7 @@ Only $1 + 1$ and $(-1) + (-1)$ leave the choice.
 Two of nine pairs have a carry, a share of exactly $\frac29$. A choice without a carry does not exist, for the largest number would be a problem as before. For place $1$ the opinions are $s(1) - s(0) = 1$, $s(-1) - s(1) = -2$, since the place $1 + 1$ is that of $-1$, and $s(0) - s(-1) = 1$. So exactly two thirds are for $1$. For place $-1$ it is the same with $-1$. The vote elects the old choice, and nothing is repaired.
 :::
 
-This theorem comes from computer science. A program is supposed to calculate a function with $h(x + y) = h(x) + h(y)$, and one wants to find out whether it does so by trying a few pairs. Blum, Luby and Rubinfeld asked this in 1990, and with Ben-Or and Coppersmith two of them proved the theorem [in 2008](https://arxiv.org/abs/1309.0434) for all finite groups, not only abelian ones. That it says something about digits was noticed by Diaconis, Shao and Soundararajan, in the paper that also has the proof with the largest number.
+This theorem comes from computer science. A program is supposed to calculate a function with $h(x + y) = h(x) + h(y)$, and one wants to find out whether it does so by trying a few pairs. Blum, Luby and Rubinfeld asked this in 1990, and in a paper that appeared in 2008 two of them, with Ben-Or and Coppersmith, proved the theorem for all finite groups, not only abelian ones. That it says something about digits was noticed by Diaconis, Shao and Soundararajan, in the paper that also has the proof with the largest number.
 
 :::answer 2
 **What remains when one has chosen as well as one can?** One could think that it is a matter of degree, and that a good choice comes closer and closer to a perfect one. What do you say now?
@@ -451,7 +451,7 @@ $(x, y) \mapsto (-x + p, y)$, and once more.
 Twice it is $x \mapsto -(-x + p) + p = x$. So *each* motion over "upright" is undone by itself, whatever has been chosen. It is the reflection in the line $x = \frac p2$. The same holds for the half turns, $(x, y) \mapsto (-x + p, -y)$.
 :::
 
-One can see the reason without calculating. Let $h$ be a motion over "upright" and $h^2$ the step that comes out. A step $e^n$ is turned round by an upright mirror: doing $h$, then $e^n$, then $h$ backwards gives $e^{-n}$. But $h^2$ commutes with $h$. So the step $h^2$ is equal to its own reverse, and among the shifts only the one by $0$ is. *If the steps are like the whole numbers and a motion turns them round, then twice this motion is nothing.* For the screws a turn leaves the steps as they are. This is why there something can remain.
+One can see the reason without calculating. Let $h$ be a motion over "upright" and $h^2$ the step that comes out. A step $e^n$ is turned round by an upright mirror: doing $h$, then $e^n$, then $h$ backwards gives $e^{-n}$. But $h^2$ commutes with $h$. So the step $h^2$ is equal to its own reverse, and among the shifts only the one by $0$ is. *If the steps are like the whole numbers, a motion turns them round, and twice this motion is a step, then it is the step $0$.* For the screws a turn leaves the steps as they are. This is why there something can remain.
 
 :::read R:dev.grp.sections.cocycle.square-roots | What does a section fail by?
 There a table is written down for places that may turn the steps round.
@@ -644,7 +644,7 @@ Let $g > 1$ divide both. Take the column with the rule $m x = e$ and let $n e$ c
 
 ## Still open
 
-We know exactly how few carries are possible for one digit in the whole numbers: $\left\lfloor \frac{b^2}4 \right\rfloor$ for the base $b$, with the same proof as for ten. What about *pairs* of digits, that is, about adding points of the plane, if one chooses one point for each of the $b^2$ pairs of remainders? If one takes the best digits in both coordinates, about $\frac9{16}$ of all pairs have no carry. Diaconis, Shao and Soundararajan conjectured [in 2013](https://arxiv.org/abs/1309.0434) that no choice is better, and they could not prove it. In the same paper it is shown that the share cannot be larger than about $0.59$.
+We know exactly how few carries are possible for one digit in the whole numbers: $\left\lfloor \frac{b^2}4 \right\rfloor$ for the base $b$, with the same proof as for ten. What about *pairs* of digits, that is, about adding points of the plane, if one chooses one point for each of the $b^2$ pairs of remainders? If one takes the best digits in both coordinates, about $\frac9{16}$ of all pairs have no carry. Diaconis, Shao and Soundararajan conjectured [in 2013](https://arxiv.org/abs/1309.0434) that no choice is better, and they could not prove it. As they report there, Shao has shown in another paper that the share cannot be larger than about $0.59$.
 
 They also asked what the best share is for other groups. The two ninths are exact for three places. How much must remain for a given group is in general another question, and each group has its own answer.
 

@@ -20,7 +20,7 @@ $$f=X^5+X^4-4X^3-3X^2+3X+1 .$$
 
 Square it and subtract $2$. You get $0.83083$. Do the same again, and again:
 
-$$1.68250\mapsto0.83083\mapsto-1.30972\mapsto-0.28463\mapsto-1.91899\mapsto1.68250 .$$
+$$\begin{aligned}1.68250&\mapsto0.83083\mapsto-1.30972\\&\mapsto-0.28463\mapsto-1.91899\mapsto1.68250 .\end{aligned}$$
 
 After five steps you are back. And the five numbers that you have met are [all five roots][^five] of $f$. So whoever has one root has all of them.
 
@@ -137,7 +137,7 @@ Let $f$ be a monic polynomial of degree $n\ge1$ over a field $K$, and let $A$ be
 (b) Any two maximal ideals of $A$ are carried into each other by a renumbering of the roots. So any two splitting fields of $f$ over $K$ are isomorphic over $K$.
 :::
 
-You now know this in two ways. How do the two proofs hang together?
+One can also prove this by placing one root after the other. How do the two proofs hang together?
 
 ::proofs place-or-compare
 
@@ -184,7 +184,7 @@ So $L$ has at least as many automorphisms as its degree. But [it cannot have mor
 Let $L$ be a splitting field of $f$ over $K$, and let $f$ have $n$ different roots in $L$. Then $L$ has exactly $[L:K]$ automorphisms over $K$. The ring $A$ has exactly $\frac{n!}{[L:K]}$ maximal ideals, and it is isomorphic to a product of so many copies of $L$.
 :::
 
-So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Each equation between the roots that nobody asked for makes the island smaller and the field cheaper.
+So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Begin with all $n!$ numberings, and take the equations of the given one, one after the other. An equation that some of the remaining numberings do not satisfy leaves fewer of them. An equation that follows from the earlier ones changes nothing. What is left at the end is the island, and the smaller it is, the cheaper is the field.
 
 ::live fld-adjoin/islands
 
@@ -250,7 +250,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write letters proof | Letters for the coefficients
 Let $F$ be a field, and let $P=F[x_1,x_2,x_3]$ be the ring of polynomials in three letters. Let
 
-$$s_1=x_1+x_2+x_3,\qquad s_2=x_1x_2+x_1x_3+x_2x_3,\qquad s_3=x_1x_2x_3 .$$
+$$\begin{aligned}s_1&=x_1+x_2+x_3,\\s_2&=x_1x_2+x_1x_3+x_2x_3,\\s_3&=x_1x_2x_3 .\end{aligned}$$
 
 (a) Let $K=F[c_1,c_2,c_3]$ be the ring of polynomials in three other letters, and $f=X^3-c_1X^2+c_2X-c_3$ over $K$. Show that the ring $A$ of all roots of $f$ over $K$ is isomorphic to $P$, where $c_i$ corresponds to $s_i$.
 
@@ -276,7 +276,7 @@ $$X^2+(x_1-s_1)X+(x_1^2-s_1x_1+s_2)=0 .$$
 
 $x_3$ is the other root, so $x_3^2=(s_1-x_1)x_3-(x_1^2-s_1x_1+s_2)$. With $x_3=s_1-x_1-x_2$ we get
 
-$$x_3^2=(s_1-x_1)^2-(s_1-x_1)x_2-x_1^2+s_1x_1-s_2=(s_1^2-s_2)-s_1x_1-s_1x_2+x_1x_2 .$$
+$$\begin{aligned}x_3^2&=(s_1-x_1)^2-(s_1-x_1)x_2-x_1^2+s_1x_1-s_2\\&=(s_1^2-s_2)-s_1x_1-s_1x_2+x_1x_2 .\end{aligned}$$
 :::
 
 :::write discount proof | A discount without a formula

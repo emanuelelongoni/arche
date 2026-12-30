@@ -17,11 +17,11 @@ Hamilton's quaternions are the sums $x+yi+zj+wk$ with real $x,y,z,w$, where
 
 $$i^2=j^2=k^2=-1,\qquad ij=k=-ji .$$
 
-One can add, subtract and multiply, and one can divide by everything except $0$. Only $ij$ and $ji$ are different.
+One can add, subtract and multiply, and one can divide by everything except $0$. But the order matters: $ij$ and $ji$ are different, and so are $jk$ and $kj$, $ki$ and $ik$.
 
 Now take the coefficients modulo $3$. There are $3^4=81$ such quaternions. Can one still divide? Take $1+i+j$ and multiply it by $1-i-j$:
 
-$$(1+i+j)(1-i-j)=1-(i+j)^2=1-(i^2+j^2+ij+ji)=1+1+1=0 .$$
+$$\begin{aligned}(1+i+j)(1-i-j)&=1-(i+j)^2\\&=1-(i^2+j^2+ij+ji)\\&=1+1+1=0 .\end{aligned}$$
 
 So $1+i+j$ [has no inverse][^noinverse]. Perhaps $3$ is too small. Take $7$, and multiply $1+2i+3j$ by $1-2i-3j$. This gives $1+4+9=14$, and this is $0$ again.
 
@@ -67,7 +67,7 @@ How many elements can $D$ have then?
 $D$ is a vector space over $Z$. If $n$ is its dimension, then $D$ has $q^n$ elements.
 :::
 
-$D$ is a field exactly if $D=Z$, that is, if $n=1$. So the whole question is about *one number*: we want to exclude $n\ge2$.
+Let $n$ be the dimension of $D$ over $Z$. Then $D$ is a field exactly if $D=Z$, that is, if $n=1$. So the whole question is about *one number*: we want to exclude $n\ge2$.
 
 Take an element $x$ that is not in $Z$. Let $C(x)$ be the set of the elements that commute with $x$. This is a division ring too, by the same reasons. It contains $Z$, and it contains $x$, but it is not all of $D$. So it has $q^d$ elements with $1<d<n$.
 
@@ -75,7 +75,7 @@ Which $d$ are possible? The nonzero elements of $C(x)$ form a subgroup of the no
 
 [^gcd]: [Which finite field lies in which?](/read/dev.fld.power.returning.steps-that-return)
 
-:::pause yes
+:::pause
 Now many dimensions $n$ are already impossible. Which ones?
 +++
 $n=2,3,5,7,\dots$, all primes. A prime has no divisor $d$ with $1<d<n$. So there can be no $x$ outside $Z$. The first dimension that needs work is $4$.
@@ -115,7 +115,7 @@ Only $d=2$ is possible, with the size $\frac{q^4-1}{q^2-1}=q^2+1$. So all classe
 
 So that is the pattern. *Find a number that divides all sizes and also $q^n-1$, but is too large to divide $q-1$.* For $n=4$ it was $q^2+1$. For $n=6$ the sizes are $\frac{q^6-1}{q^2-1}=q^4+q^2+1$ and $\frac{q^6-1}{q^3-1}=q^3+1$. Their common factor is $q^2-q+1$:
 
-$$q^4+q^2+1=(q^2-q+1)(q^2+q+1),\qquad q^3+1=(q^2-q+1)(q+1) .$$
+$$\begin{aligned}q^4+q^2+1&=(q^2-q+1)(q^2+q+1),\\q^3+1&=(q^2-q+1)(q+1) .\end{aligned}$$
 
 For $q=2$ this is the $3$ of the last pause. For $q\ge2$ it is larger than $q-1$, since $q^2-q+1-(q-1)=(q-1)^2+1$. So $n=6$ is excluded too.
 
@@ -140,7 +140,7 @@ So collect them:
 
 $$\Phi_n=\prod_{\zeta\text{ of order }n}(X-\zeta) .$$
 
-For $n=4$ these are $i$ and $-i$, and $\Phi_4=X^2+1$. For $n=6$ they are $\frac{1\pm\sqrt{-3}}2$, with the sum $1$ and the product $1$. So $\Phi_6=X^2-X+1$. There are our two factors.
+These are the *cyclotomic polynomials*. For $n=4$ the factors belong to $i$ and $-i$, and $\Phi_4=X^2+1$. For $n=6$ the numbers are $\frac{1\pm\sqrt{-3}}2$, with the sum $1$ and the product $1$. So $\Phi_6=X^2-X+1$. There are our two factors.
 
 Each solution of $z^n=1$ has some order $e$, and $e$ divides $n$. So we can sort the corners by their orders:
 
@@ -188,7 +188,7 @@ A whole number whose absolute value is larger than $q-1$ does not divide $q-1$, 
 Every finite division ring is a field: if in a finite ring with $1\ne0$ every element except $0$ has an inverse, then $ab=ba$ for all elements.
 :::
 
-This was proved by Joseph Wedderburn in 1905. The proof with the unit circle is due to Ernst Witt.
+This is *Wedderburn's little theorem*. Joseph Wedderburn proved it in 1905. The proof with the unit circle is due to Ernst Witt.
 
 Look back at the way. The question was about a system in which $ab$ and $ba$ may differ. It became a question about a sum of whole numbers, and it was decided by *a distance in the plane*.
 

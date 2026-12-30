@@ -1,0 +1,166 @@
+owner: top.mapping.wishes
+piles:
+- name: which-compact-sets
+  title: What can be prescribed?
+  show: 2
+  note: '*Which sets of places are compact?* This decides what near means.'
+  items:
+  - id: top.mapping.wishes/sequences-of-maps
+    marks:
+      purpose: converge-on-finite-sets
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: integers
+      load: 1
+      belief: The greatest value of the function has to tend to 0.
+    form: choice
+    many: true
+    question: The places are the whole numbers, each alone in an open set. Which sequences of functions $f_n$ on the whole
+      numbers tend to $0$ in the compact-open topology?
+    options:
+    - $f_n(k) = \frac kn$
+    - $f_n(k) = 1$ for $k \ge n$ and $0$ for $k < n$
+    - $f_n(k) = (-1)^{n + k}$
+    - $f_n(k) = 1$ for $k \le n$ and $0$ for $k > n$
+    notes:
+    - ''
+    - ''
+    - What are the values at $k = 0$?
+    - Each number is finally among the $k \le n$.
+    answer:
+    - 0
+    - 1
+    explanation: 'Compact sets are finite here. So it is enough that at each single number the values tend to $0$. The greatest
+      value plays no role: in the second sequence it is always $1$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.wishes/open-interval
+    marks:
+      purpose: compact-in-open-interval
+      capability: recognise
+      about:
+      - top.mapping.uniform-on-compacts
+      needs: []
+      world: open interval
+      load: 2
+      belief: Unbounded functions cannot tend to 0.
+    form: yesno
+    question: On the open interval $(0, 1)$ let $f_n(x) = \frac1{nx}$. Does $f_n$ tend to $0$ in the compact-open topology?
+    answer: true
+    explanation: A nonempty compact subset of $(0, 1)$ has a least element $s > 0$, and there $f_n \le \frac1{ns}$. That each
+      $f_n$ grows beyond every bound near $0$ does not matter, for $0$ is not a place, and compact sets stay away from it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.wishes/terms-needed
+    marks:
+      purpose: error-on-compact
+      capability: apply
+      about:
+      - top.mapping.uniform-on-compacts
+      needs: []
+      world: real line
+      load: 1
+      belief: One number of terms serves for all places at which the series converges.
+    form: numbers
+    question: A calculator replaces $\frac1{1 - x}$ by $1 + x + \dots + x^n$. The rest is $\frac{x^{n+1}}{1 - x}$.
+    rows:
+    - The greatest rest on $[0, \frac12]$ for $n = 4$ is
+    - The least $n$ for which the rest is at most $\frac1{1000}$ on all of $[0, \frac12]$ is
+    answer:
+    - 1/16
+    - '10'
+    explanation: The rest grows with $x$, so the greatest value is at $\frac12$, and there it is $2 \cdot 2^{-(n+1)} = 2^{-n}$.
+      One needs $2^n \ge 1000$, and $2^{10} = 1024$. On all of $[0, 1)$ no $n$ is enough.
+    lean:
+      status: open
+      scope: To be written.
+- name: near-or-not
+  title: Families and films
+  show: 2
+  note: '*Read it as a function of two variables.*'
+  items:
+  - id: top.mapping.wishes/continuous-families
+    marks:
+      purpose: family-as-film
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: real line
+      load: 1
+      belief: A family of functions that grow beyond all bounds is not continuous.
+    form: choice
+    many: true
+    question: Which families $z \mapsto f_z$ are continuous maps from $\mathbb R$ to $C(\mathbb R, \mathbb R)$ with the compact-open
+      topology?
+    options:
+    - $f_z(x) = \sin(zx)$
+    - $f_z(x) = \sin \frac xz$ for $z \ne 0$, and $f_0 = 0$
+    - $f_z(x) = e^{zx^2}$
+    - $f_z(x) = z^2 x - x^3$
+    notes:
+    - ''
+    - Look at $x = z$, or at a fixed $x$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first, third and fourth are continuous in $x$ and $z$ together, and nothing else has to be checked. In
+      the second the place $x = \frac{\pi z}2$ sees the value $1$ for all $z \ne 0$, and it runs to $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.wishes/evaluation-at-place
+    marks:
+      purpose: evaluate-at-one-place
+      capability: recognise
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: any space
+      load: 2
+      belief: Evaluation is continuous only on locally compact spaces.
+    form: yesno
+    question: Let $x$ be a place of any space $X$. Is $f \mapsto f(x)$ a continuous map from $C(X, Y)$ with the compact-open
+      topology to $Y$, also if no point of $X$ has a compact neighbourhood?
+    answer: true
+    explanation: The preimage of an open set $U$ is $S(\lbrace x \rbrace, U)$, and a single point is compact. What may fail
+      is the continuity in $f$ *and* $x$ together. For this one needs compact neighbourhoods.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.mapping.wishes/why-hausdorff-neighbourhood
+    marks:
+      purpose: role-of-neighbourhood
+      capability: explain
+      about:
+      - top.mapping.wishes
+      needs: []
+      world: any space
+      load: 2
+      belief: Compactness is used to make the map uniformly continuous.
+    form: choice
+    question: In the proof that the value $f(x)$ is continuous in $f$ and $x$ together one takes a compact neighbourhood $K$
+      of $x$ with $f(K) \subseteq U$. What is it used for?
+    options:
+    - So that $f$ is uniformly continuous on $K$.
+    - So that $S(K, U)$ is an open set around $f$, and all places near $x$ lie in $K$.
+    - So that $X$ becomes compact.
+    - So that $U$ becomes smaller.
+    notes:
+    - No distance is needed.
+    - ''
+    - Only a neighbourhood of $x$ is compact.
+    - $U$ is given.
+    answer: 1
+    explanation: 'For a place $y$ in the interior of $K$ and a map $h \in S(K, U)$ the value $h(y)$ lies in $U$. The set $K$
+      has two duties: it must be compact, so that one can wish something for it, and it must contain all places near $x$.'
+    lean:
+      status: open
+      scope: To be written.

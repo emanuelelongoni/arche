@@ -104,7 +104,7 @@ Squaring must take $b_0$ to $b_1$, $b_1$ to $b_2$ and $b_2$ to $b_0$. So $b_1=b_
 
 Try $b=a$. Then $a+a^2+a^4=a+a^2+a^2+a=0$. The three elements depend on each other. Try $b=a^3=a+1$. Then $b^2=a^2+1$ and $b^4=a^2+a+1$. A sum of two of them is not $0$, as they are different, and $b+b^2+b^4=1$. So they form a basis, and now
 
-$$x=c_0b+c_1b^2+c_2b^4\quad\text{has the square}\quad x^2=c_2b+c_0b^2+c_1b^4 .$$
+$$\begin{aligned}x&=c_0b+c_1b^2+c_2b^4,\\x^2&=c_2b+c_0b^2+c_1b^4 .\end{aligned}$$
 
 [Squaring turns the word][^eight] $c_2c_1c_0$ in the same way as before.
 

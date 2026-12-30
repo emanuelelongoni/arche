@@ -55,7 +55,7 @@ So the work is to find out what is closed. For the group of all automorphisms of
 ## Infinite, and yet nothing is lost
 
 :::pause no
-"For infinite groups the correspondence is lost." Test this with the subgroup $\{1,\varepsilon\}$, where $\varepsilon$ is the substitution $x\mapsto1-x$. It lies in the infinite group $G$.
+"For infinite groups the correspondence is lost." Test this with the subgroup $\{1,\varepsilon\}$, where $\varepsilon$ is the substitution $x\mapsto1-x$. It lies in the infinite group $G$. Is it lost?
 +++
 The function $x(1-x)$ is fixed. By the theorem of Artin $\mathbb{Q}(x)$ has the degree $2$ over the field that $\varepsilon$ fixes, and no other automorphism of $\mathbb{Q}(x)$ fixes this field. So $\{1,\varepsilon\}$ comes back unharmed, although $G$ is infinite.
 :::
@@ -91,7 +91,7 @@ So no distance becomes larger on the way over. [Two ladders][^ladders] hang side
 
 Now let $M$ be *closed*, and let $M'\supseteq M$ have the finite degree $n$ over $M$. We go over and back with both. From the group side $M^{**}=M$ comes back, but from $M'$ perhaps something larger, $M'^{**}\supseteq M'$. Write down the distances:
 
-$$n=[M':M]\;\le\;[M'^{**}:M]\;=\;[M'^{**}:M^{**}]\;\le\;[M^*:M'^*]\;\le\;n .$$
+$$\begin{aligned}n=[M':M]&\le[M'^{**}:M]\\&=[M'^{**}:M^{**}]\\&\le[M^*:M'^*]\le n .\end{aligned}$$
 
 :::pause
 Give the reason for each of the four signs. What follows, since the row begins and ends with $n$?
@@ -124,7 +124,7 @@ Let $G=\operatorname{Aut}(L/K)$. That $L$ is Galois over $K$ says $G^*=K$. Every
 The word *above* in the theorem is important.
 
 :::pause no
-The field $\mathbb{Q}(x)$ is closed, and it has only the degree $3$ over $\mathbb{Q}(x^3)$. "So $\mathbb{Q}(x^3)$ is closed as well." Is it? Which substitutions fix $x^3$?
+The field $\mathbb{Q}(x)$ is closed, and it has only the degree $3$ over $\mathbb{Q}(x^3)$. Which substitutions fix $x^3$? "So $\mathbb{Q}(x^3)$ is closed as well." Is it?
 +++
 It is not closed. A substitution $x\mapsto h$ with $h^3=x^3$ has $h=wx$ with $w^3=1$ and $w\in\mathbb{Q}(x)$. The only such $w$ is $1$. So the group of $\mathbb{Q}(x^3)$ is trivial, and all of $\mathbb{Q}(x)$ comes back. *Below* something closed nothing is promised, not even at a finite distance.
 :::

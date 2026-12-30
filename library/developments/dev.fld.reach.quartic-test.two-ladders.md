@@ -41,7 +41,9 @@ A number that can be drawn lies at the end of a tower of real fields with steps 
 
 Over $M$ the number $A$ has degree $2$. So $A$ is a root of a quadratic polynomial with coefficients in $M$, and this divides our polynomial. So over $M$
 
-$$X^4-2X^3-5X^2+10X-5=(X^2+pX+q)(X^2+rX+s),\qquad p,q,r,s\in M .$$
+$$X^4-2X^3-5X^2+10X-5=(X^2+pX+q)(X^2+rX+s)$$
+
+with $p,q,r,s\in M$.
 
 Compare the coefficients: $p+r=-2$, $q+s+pr=-5$, $ps+qr=10$, $qs=-5$. These are four equations with four unknowns. One combination of the unknowns behaves better than the others: the sum $\theta=q+s$.
 
@@ -100,7 +102,7 @@ Part (b) we have just seen. In part (a) the rational number $\theta$ helps to fi
 ::live fld-draw/quartic
 
 :::pause yes
-Try the test for $X^4-4X-1$. The cubic is $Y^3+4Y-16$. Find a root, and then the two quadratic factors.
+Try the test for $X^4-4X-1$. The cubic is $Y^3+4Y-16$. Find a root, and then the two quadratic factors. Can the real roots of $X^4-4X-1$ be drawn?
 +++
 $Y=2$ is a root. So $q+s=2$ and $qs=-1$, and one can take $q=1-\sqrt2$, $s=1+\sqrt2$. Further $p+r=0$ and $pr=-2$, so $p=-\sqrt2$ and $r=\sqrt2$, or the other way round. The coefficient of $X$ is $ps+qr=-4$, and it decides: $(X^2-\sqrt2X+1-\sqrt2)(X^2+\sqrt2X+1+\sqrt2)$. The first factor has the real roots $\frac{\sqrt2\pm\sqrt{4\sqrt2-2}}2$.
 :::
@@ -135,7 +137,7 @@ One direction resembles what we know. If $z$ can be drawn, it lies in a tower wi
 The other direction is the beautiful one. Let the order of $G$ be a power of $2$. We need a tower of *real* fields.
 
 :::pause no
-The first idea: choose a chain of subgroups from $G$ down to the trivial group, each of index $2$ in the one before. This gives a tower from $\mathbb{Q}$ to $N$. Why is this not yet good?
+The first idea: choose a chain of subgroups from $G$ down to the trivial group, each of index $2$ in the one before. This gives a tower from $\mathbb{Q}$ to $N$. Is this already good enough?
 +++
 The field $N$ need not be real. For $\sqrt[4]2$ it contains $i$. In such a chain a field like $\mathbb{Q}(i)$ may be the first step. Then one has a tower to $z$ that is not a tower of real fields, and the criterion for drawings does not speak about it.
 :::

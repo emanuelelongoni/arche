@@ -19,7 +19,11 @@ piles:
     - '-5'
     - '1'
     explanation: Reporting $X$ costs $2$. The rule $0$ costs $\|\theta\|^2 = 6$. A constant wind $v$ adds $\|v\|^2 = 5$, since the errors have the mean $0$. For $\frac12X$ the cost is $\frac14 \cdot 2 + \frac14 \cdot 2 = 1$.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills2/Risk.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Risk.three_rules
+      scope: "Under the independent variance-one Gaussian model, the three given rules have gains -4, -5 and 1 at the respective squared lengths of the truth."
   - id: dev.prob.statistics.two-means.flat-hills/best-at-one-truth
     marks: {purpose: what-better-means, capability: explain, about: [prob.statistics.risk, prob.statistics.two-means], needs: [], world: one number, load: 2, belief: 'If no rule is better than X, then X is the best rule for each truth.'}
     form: choice
@@ -102,4 +106,8 @@ piles:
     question: Four unknown numbers are measured with independent standard normal errors. For the first two alone no rule is better than reporting the results, and for the last two alone neither. Does it follow that no rule for all four together has a mean total squared error of less than $4$ for all truths?
     answer: false
     explanation: For four numbers the rule $\left(1 - \frac{2}{\|X\|^2}\right)X$ of James and Stein has a mean total squared error of less than $4$ for all truths. It uses the last two results to correct the first two, and the other way round. A rule for one pair alone may not do that.
-    lean: {status: open, scope: To be written.}
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills2/Risk.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills2.Risk.two_pairs
+      scope: "The stated four-coordinate James–Stein rule is measurable and has finite total squared-error risk strictly below four at every truth under the specified independent variance-one normal law."

@@ -15,7 +15,7 @@ The maximal subgroups of $S_4$ have the indices $2$, $3$ and $4$. Those of $A_5$
 What would you try to show first? Think of the largest prime $p$ that divides the number of elements, and of the Sylow subgroups for it.
 :::
 
-[In a supersolvable group](/read/dev.grp.solvable.supersolvable.every-divisor) all these indices are primes. *Do they betray that the group is supersolvable?* It would be enough to look at the subgroups directly below $G$, and one would know all its layers.
+[In a supersolvable group](/read/dev.grp.solvable.supersolvable.every-divisor) all these indices are primes. *Do they betray that the group is supersolvable?* It would be enough to look at the subgroups directly below $G$, and one would know all its *layers*, the quotients of neighbours in a chain of normal subgroups into which no further one fits.
 
 ## The largest prime
 
@@ -118,7 +118,7 @@ $G = NX \cdot N_G(X) = N \cdot N_G(X)$, because $X$ lies in its normaliser. If $
 
 [^frat]: [For a solvable normal subgroup $L$ and a Hall subgroup $X$ of it](/read/dev.grp.solvable.hall.several-primes) one has $G = L \cdot N_G(X)$.
 
-If $X$ were not $\{e\}$, it would contain a minimal normal subgroup of $G$. There is only $N$. But $p$ does not divide $|X|$. So $X = \{e\}$.
+So $X$ is normal in $G$. If $X$ were not $\{e\}$, it would contain a minimal normal subgroup of $G$. There is only $N$. But $p$ does not divide $|X|$. So $X = \{e\}$.
 
 *Hence $aba^{-1}b^{-1} = e$ and $a^{p-1} = e$ for all $a, b$ in $Q$.* We have learned something about $Q$ itself, and so also about how it acts on $N$.
 

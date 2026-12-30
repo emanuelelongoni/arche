@@ -29,7 +29,7 @@ With groups it is possible. Take the fractions $\frac a{2^n}$, and calculate mod
 So let us give this group a multiplication.
 
 :::pause
-Let $a$ and $b$ be two elements of the group. $a$ is killed by some $2^n$, and $b = 2^nc$ for some $c$. What must $ab$ be?
+Let $a$ and $b$ be two elements of the group. Some $2^n$ *kills* $a$, that is, $2^na = 0$. And $b = 2^nc$ for some $c$. What must $ab$ be?
 +++
 $ab = a \cdot 2^nc = 2^na \cdot c = 0 \cdot c = 0$. So every product is $0$. That is a multiplication that respects sums, and the ideals are then the subgroups. So it is a ring with the wanted property, but it has no $1$.
 :::
@@ -68,7 +68,7 @@ Suppose that in a ring $R$ finitely many maximal ideals, perhaps with repetition
 
 $$R \supseteq M_1 \supseteq M_1M_2 \supseteq \cdots \supseteq M_1 \cdots M_n = 0 .$$
 
-What does [one layer][^layers] look like, from $L = M_1 \cdots M_{k-1}$ down to $M_kL$? What lies in $M_kL$ counts as $0$ there. So multiplying by an element of $M_k$ gives $0$. The layer does not notice $M_k$, and one may calculate with $R/M_k$ in place of $R$. This is a field. *So each layer is a vector space.*
+What does [one layer][^layers] look like, that is, the quotient $L/M_kL$ with $L = M_1 \cdots M_{k-1}$? What lies in $M_kL$ counts as $0$ there. So multiplying by an element of $M_k$ gives $0$. The layer does not notice $M_k$, and one may calculate with $R/M_k$ in place of $R$. This is a field. *So each layer is a vector space.*
 
 [^layers]: ![layers]
   The five layers of $\mathbb{Z}/72$. Three are lines over the field with $2$ elements, two are lines over the field with $3$ elements.
@@ -151,7 +151,7 @@ What do Artinian rings look like? Cut the parabola $y = x^2$ with [the horizonta
 ::drills points
 
 :::write whole-proof proof | Down implies up, with nothing in front of you
-Let $R$ be a commutative ring in which every descending sequence of ideals becomes constant, and let $M_1, \dots, M_n$ be maximal ideals with $M_1 \cdots M_n = 0$. Prove that every ascending sequence of ideals of $R$ becomes constant. You may use that in a vector space of infinite dimension some descending sequence of subspaces never becomes constant.
+Let $R$ be a commutative ring with $1$ in which every descending sequence of ideals becomes constant, and let $M_1, \dots, M_n$ be maximal ideals with $M_1 \cdots M_n = 0$. Prove that every ascending sequence of ideals of $R$ becomes constant. You may use that in a vector space of infinite dimension some descending sequence of subspaces never becomes constant.
 +++ hint
 Let $L_k = M_1 \cdots M_k$. What is $L_{k-1}/L_k$?
 +++ hint

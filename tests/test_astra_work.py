@@ -988,3 +988,35 @@ def test_explain_current_record_and_reservation(desk, github):
     records = ([dict(unit=unit, text=lib.base.fingerprint(unit), sha=lib.base.sha)], set(), [])
     assert w.explain(unit, None, [], lib, todo, records)["reason"] == "reserved or outside lane"
     assert w.explain(unit, "courses", [], lib, todo, records)["reason"] == "reviewed at current revision"
+
+
+def test_overnight_titles_include_all_drills_without_existing_reservations():
+    lanes = json.loads((Path(__file__).parents[1] / w.NOTES / "plan.json").read_text())["lanes"]
+    titles = lanes.pop("overnight-474")
+    assert len(titles) == len(set(titles)) == 474
+    assert [sum(u.startswith(k + ":") for u in titles) for k in ("reading", "page", "inquiry")] == [330, 103, 41]
+    units = set(w.with_drills(titles))
+    assert len(units) == 907
+    assert all(units.isdisjoint(w.with_drills(group)) for group in lanes.values())
+
+
+def test_overnight_reservation_and_reply_recovery(desk, github):
+    lane, unit = "overnight-474", "reading:dev.a"
+    plan = {"first": [unit], "asked": [], "lanes": {lane: [unit], "desk-276": []}}
+    lib, records = w.Library(), ([], set(), [])
+    assert w.choose("review", [], lib, plan, records) is None
+    first = w.choose("review", [], lib, plan, records, lane)
+    assert first["units"] == [unit, "drills:dev.a"]
+    first.update(state="working", at=w.now().isoformat())
+    assert w.take(first.copy())
+    assert not w.take(first.copy())
+    assert w.choose("review", w.board(), lib, plan, records, lane) is None
+    held = dict(first, units=["drills:dev.a"], comment=1)
+    assert w.choose("review", [held], lib, plan, records, lane) is None
+    reply = dict(first, comment=2, state="done", turn=w.ASTRA,
+                 at=(w.now() - datetime.timedelta(hours=4)).isoformat())
+    assert w.choose("review", [reply], lib, plan, records) is None
+    assert w.choose("review", [reply], lib, plan, records, "desk-276") is None
+    assert w.choose("review", [reply], lib, plan, records, lane)["after"] == 2
+    assert w.choose("review", [dict(reply, lane=None)], lib, plan, records, lane) is None
+    assert w.paired_sources({"inquiry_sources": {"inquiry:other": [1, 2]}}, lane) == {}

@@ -226,3 +226,14 @@ Use the same helper for `save NAME -m MESSAGE` and `finish NAME --report FILE`. 
 branch and SHA, checks, public link and next action before stopping. Resume from that checkpoint
 in a new session. Astra owns follow-ups. A live first-round worker holds the lane, while an
 Astra follow-up reserves only its units. Existing pinned helpers remain separate until upgraded.
+
+### Overnight readers
+
+Use a separate clean controller per Astra reader. Run `python3 tools/astra_work.py board --status`,
+then `python3 tools/astra_work.py next --lane overnight-474`. The lane reserves 330 readings,
+103 pages and 41 inquiries from the December 30 writing branch. The readings and pages bring
+their drill sets. Start with the two Baire readings. Review the current assigned revisions,
+including figures and interactive mathematics. Recheck replies in this pool. Prior claims stay
+with their original pool. Use `board --explain reading:dev.top.most.baire.keep-some-room --lane overnight-474`
+to distinguish an unavailable title from a finished review. The board counts available titles,
+not approvals. Do not start a second claim in the same checkout.

@@ -54,6 +54,7 @@ CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
 FOLDER = "lean/Arche/Lessons/Astra"
 NOTES = "docs/agents/astra-batch"
 DESK_LANE = "desk-276"
+SHARED_LANES = (DESK_LANE, "overnight-474")
 PROVED = ["proof", "witness", "solution"]  # in this order, first where the statement has no certificate at all; an example of a new pull request comes last
 OPUS, ASTRA, CLOSED = "Opus 5.6", astra.NAME, "closed"
 WAITS = 9  # times five minutes, with `next --wait`
@@ -481,21 +482,27 @@ def by_hand(asked, claims):
     return None
 
 
+def paired_sources(todo, lane):
+    # An empty mapping keeps drills paired without substituting Desk chapter revisions.
+    if lane in SHARED_LANES:
+        return todo.get("inquiry_sources", {}) if lane == DESK_LANE else {}
+
+
 def choose(kind, claims, library, todo, records, lane=None):
     """The next piece: answers, then the texts that the plan names first, what a session left behind, what was asked for
     by hand, and new work.
 
     New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
     answers to its reports. An unattended single-reader lane can pass answers on after STALE hours.
-    The shared Desk lane has its own pool of readers to recover unanswered work.
+    Each shared lane recovers its own unanswered work.
     """
     lanes = todo.get("lanes", {})
 
     def ours(claim):
         theirs = claim.get("lane") if claim.get("lane") in lanes else None
         # Multiple dedicated readers can recover one another's work. Keep their replies in that pool.
-        if theirs == DESK_LANE:
-            return lane == DESK_LANE
+        if theirs in SHARED_LANES:
+            return lane == theirs
         return theirs == lane or (lane is None and age(claim) >= STALE)
 
     mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
@@ -511,7 +518,7 @@ def choose(kind, claims, library, todo, records, lane=None):
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
     if lane:
-        pairs = todo.get("inquiry_sources", {}) if lane == DESK_LANE else None
+        pairs = paired_sources(todo, lane)
         found = to_review(library, claims, records, lanes[lane], inquiry_sources=pairs)
         return found and {**found, "lane": lane}
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
@@ -668,14 +675,14 @@ def next_piece(kind, wait, lane=None, *, selector=None):
         claims = board()  # before the records: a review that is settled in between is found in one of the two
         if getattr(claims, "paused", False):
             sys.exit("New assignments paused by the owner. Finish or checkpoint existing work.")
-        if lane == DESK_LANE:
+        if lane in SHARED_LANES:
             for c in local_claims(claims):
                 if c.get("lane") == lane:
                     sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
         if selector:
             return selector(library, claims)
         records = astra.ledger()
-        if lane != DESK_LANE and note_same(library, *records):
+        if lane not in SHARED_LANES and note_same(library, *records):
             records = astra.ledger()
         return choose(kind, claims, library, todo, records, lane)
 
@@ -815,8 +822,8 @@ def answer(name, path, close, sha, assignment_sha=None):
             else:
                 sys.exit(f"astra: {unit} has neither chapter nor assignment at {tree.sha}")
         else:
-            if claim.get("lane") == DESK_LANE and not all(tree.has(u) for u in claim["units"]):
-                sys.exit("astra: the corrected revision needs every unit of the Desk review")
+            if claim.get("lane") in SHARED_LANES and not all(tree.has(u) for u in claim["units"]):
+                sys.exit("astra: the corrected revision needs every unit of the shared review")
             claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
             claim["units"] = list(claim["shas"])
     say(claim, CLOSED if close else ASTRA, text)
@@ -890,7 +897,7 @@ def explain(unit, lane, claims, library, todo, records):
         sys.exit(f"Unknown lane {lane}")
     owners = [name for name, units in lanes.items() if unit in with_drills(units)]
     related = {unit}
-    if lane == DESK_LANE:
+    if lane in SHARED_LANES:
         for title in lanes[lane]:
             pair = with_drills([title])
             if unit in pair:
@@ -898,7 +905,7 @@ def explain(unit, lane, claims, library, todo, records):
     held = [c for c in claims if holds(c, claims) and not related.isdisjoint(held_for_review(c))]
     kept = {u for units in lanes.values() for u in with_drills(units)}
     queue = review_queue(library, claims, records, lanes.get(lane), () if lane else kept,
-                         inquiry_sources=todo.get("inquiry_sources", {}) if lane == DESK_LANE else None)
+                         inquiry_sources=paired_sources(todo, lane))
     selected = choose("review", claims, library, todo, records, lane)
     reason = "outside current review queue"
     if getattr(claims, "paused", False):
@@ -981,8 +988,8 @@ def show_board(unit=None, lane=None):
     print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     for lane, units in todo.get("lanes", {}).items():
-        if lane == DESK_LANE:
-            queue = review_queue(library, claims, records, units, inquiry_sources=todo.get("inquiry_sources", {}))
+        if lane in SHARED_LANES:
+            queue = review_queue(library, claims, records, units, inquiry_sources=paired_sources(todo, lane))
             available = sum(any(v in queue for v in with_drills([u])) for u in units)
             print(f"lane {lane}: {available} of its {len(units)} titles available for new reviews")
             continue
@@ -1046,8 +1053,8 @@ def main(argv=None):
         answer(args.name, args.report, args.close, args.sha, args.assignment_sha)
         return 0
     claim = held(args.name)
-    if args.command == "post" and claim.get("lane") == DESK_LANE and not holds(claim, [claim]):
-        sys.exit("astra: this Desk review has expired. Check the board before resuming.")
+    if args.command == "post" and claim.get("lane") in SHARED_LANES and not holds(claim, [claim]):
+        sys.exit("astra: this shared review has expired. Check the board before resuming.")
     if args.command == "renew":
         if claim["kind"] != "review" or not holds(claim, [claim]):
             sys.exit("astra: only a live review can be renewed")

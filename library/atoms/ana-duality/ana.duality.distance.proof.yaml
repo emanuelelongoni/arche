@@ -1,0 +1,58 @@
+id: ana.duality.distance.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Prescribe the distance and extend
+gist: On the span of the subspace and the vector the wanted function can be written down.
+body: |-
+  *The idea*
+
+  A function that vanishes on $U$ and shows $d$ at $x$ is completely known on $U+\mathbb Rx$. One only has to see that it is not too large there.
+
+  *The argument*
+
+  *Step 1.* No admissible $f$ shows more than $d$. For $u\in U$ we have $f(x)=f(x-u)\le\|x-u\|$.
+
+  *Step 2.* Some admissible $f$ shows $d$. If $d=0$, take $f=0$. Let $d>0$. Then $x\notin U$, and $g(u+tx)=td$ is a linear function on $U+\mathbb Rx$. For $t\ne0$
+  $$\|u+tx\|=|t|\,\bigl\|x-\bigl(-\tfrac1tu\bigr)\bigr\|\ge|t|\,d=|g(u+tx)|,$$
+  and $g=0$ on $U$. So $|g(y)|\le\|y\|$ on the whole of $U+\mathbb Rx$. By [[ana.duality.extension]] $g$ has an extension $f$ to $X$ with $|f(y)|\le\|y\|$.
+
+  *Step 3.* Part (b) holds. The vector $x$ lies in the closure of $U$ if and only if $d=0$. If $d>0$, the function of the second step is not $0$ at $x$. If $d=0$ and $f\in X^*$ vanishes on $U$, then $|f(x)|\le\|f\|\,\|x-u\|$ for all $u\in U$, so $f(x)=0$. The second claim is the first one for all $x$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.distance
+requires:
+- atom: ana.duality.extension
+  capability: apply
+  reason: Extend the function from the span of U and x.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: An upper bound
+  output: No admissible f shows more than d at x.
+- id: s2
+  title: It is reached
+  output: Some admissible f shows d at x.
+- id: s3
+  title: Closures
+  output: Part (b) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f=0$ on $U$
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The function has to be $0$ on $U$ and $d$ at $x$. This leaves only one candidate on $U+\mathbb Rx$, and its
+    bound is the definition of $d$.
+  distance: 2
+  span:
+  - s2

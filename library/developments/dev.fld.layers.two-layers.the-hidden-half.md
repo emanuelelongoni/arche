@@ -151,7 +151,7 @@ Prove the first half of (c): why is an element of $S\cap P$ in $K$?
 Let $x\in S\cap P$. Its minimal polynomial has only simple roots, as $x\in S$. And it has only one root, as $x\in P$. So it has the degree $1$, and $x\in K$.
 :::
 
-So one can always turn the tower over if the field contains with one root of an irreducible polynomial all its roots. That is enough, but it is not necessary: the field of $X^6-t$ modulo $2$ from the beginning contains only one of the three roots, as there is no cube root of $1$ other than $1$ in it, and still its tower can be turned over.
+So one can always turn the tower over if the field contains with one root of any irreducible polynomial over $K$ all its roots. That is enough, but it is not necessary: the field of $X^6-t$ modulo $2$ from the beginning contains only one of the three roots, as there is no cube root of $1$ other than $1$ in it, and still its tower can be turned over.
 
 ::drills turn
 

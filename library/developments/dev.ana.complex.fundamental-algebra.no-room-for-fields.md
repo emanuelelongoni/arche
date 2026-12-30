@@ -45,9 +45,9 @@ Neither, at first. An odd degree over $\mathbb{C}$ is twice an odd number over $
 So we have two prohibitions, one for each of two small situations. The question is how to get from there to *all* finite extensions.
 
 :::pause no
-"Take the field $\mathbb{C}(a)$ of one root $a$, of degree $8$ say, and go down by halves until the degree is $2$." Is this possible?
+"Take the field $\mathbb{C}(a)$ of one root $a$, of degree $8$ say, and go down by halves until the degree is $2$." Does this always work?
 +++
-One may not assume it. There are extensions of degree $4$ with no field in between, for example $\mathbb{Q}(a)$ with $a^4-2a-2=0$. [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields) An even degree does not promise a field of half the degree. The field of *one* root is the wrong field.
+No, one may not assume it. There are extensions of degree $4$ with no field in between, for example $\mathbb{Q}(a)$ with $a^4-2a-2=0$. [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields) An even degree does not promise a field of half the degree. The field of *one* root is the wrong field.
 :::
 
 ## The group demands fields
@@ -101,9 +101,9 @@ Let $K$ be a field of characteristic $0$ in which every polynomial of odd degree
 Yes. The field of a Sylow subgroup for the prime number $2$ has an odd degree over $K$. So it is $K$. So the degree $[L:K]$ is a power of $2$.
 :::
 
-If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed: every polynomial over it that is not constant has a root in it. The real algebraic numbers, the real roots of polynomials with rational coefficients other than $0$, are such a field. So the algebraic numbers are algebraically closed as well.
+If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed: every polynomial over it that is not constant has a root in it. The real algebraic numbers, the real roots of polynomials other than $0$ with rational coefficients, are such a field. So the algebraic numbers are algebraically closed as well.
 
-[^ordered]: In an *ordered field* some elements are called positive, so that sums and products of positive elements are positive and of $x$ and $-x$ exactly one is positive if $x\ne0$. For such a field it suffices that positive elements have square roots. The square root of $a+bi$ is found with real square roots only: its real part is $\pm\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$.
+[^ordered]: In an *ordered field* some elements other than $0$ are called positive, so that sums and products of positive elements are positive and of $x$ and $-x$ exactly one is positive if $x\ne0$. For such a field it suffices that positive elements have square roots. The square root of $a+bi$ is found with real square roots only: its real part is $\pm\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$.
 
 And where does the proof *break* for the rational numbers? There $X^3-2$ has an odd degree and no root. The first prohibition is missing, and with it everything.
 

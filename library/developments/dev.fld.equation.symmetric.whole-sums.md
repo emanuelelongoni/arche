@@ -70,7 +70,7 @@ Why does the product of the $s_k$ that one reads from the rows have the right le
 The leading term of $s_k$ is $t_1t_2\cdots t_k$. The leading term of a product is the product of the leading terms. A row of length $k$ covers the first $k$ columns, so it adds one to the exponents of $t_1,\dots,t_k$. All rows together give the heights of the columns.
 :::
 
-Subtract this product, with the right coefficient. (For sums of powers the formulas that arise are known as Newton's identities.) What is left is symmetric again, and its leading term comes later in the dictionary. Its staircase is not higher than the first one, because the first exponent has not grown. There are only finitely many staircases with a bounded height and $n$ columns. So the game ends with $0$.
+Subtract this product, with the right coefficient. (For sums of powers the formulas that arise are named after Girard and Waring. *Newton's identities* lead there step by step: with $p_k=t_1^k+t_2^k+t_3^k$ one has $p_3=s_1p_2-s_2p_1+3s_3$.) What is left is symmetric again, and its leading term comes later in the dictionary. Its staircase is not higher than the first one, because the first exponent has not grown. There are only finitely many staircases with a bounded height and $n$ columns. So the game ends with $0$.
 
 :::atom fld.equation.symmetric | Every symmetric polynomial is a polynomial in the elementary ones
 Let $R$ be a commutative ring, and let $p\in R[t_1,\dots,t_n]$ be symmetric. Then there is exactly one polynomial $P$ with coefficients in $R$ such that $p=P(s_1,\dots,s_n)$.

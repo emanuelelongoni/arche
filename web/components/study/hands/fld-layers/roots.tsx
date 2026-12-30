@@ -12,8 +12,8 @@ const TIMES = (e: number) => (e === 1 ? "once" : e === 2 ? "twice" : `${NUMBER[e
 
 /** The same irreducible polynomial in several characteristics: how many roots, and how often each. */
 export default function Roots() {
-  const [k, setK] = useState(2);
-  const [i, setI] = useState(2);
+  const [k, setK] = useState(5);
+  const [i, setI] = useState(1);
   const f = POLYNOMIALS[k];
   const p = PRIMES[i];
   const e = repeated(f, p);

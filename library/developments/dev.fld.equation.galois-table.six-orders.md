@@ -33,7 +33,7 @@ Let $r_1,r_2,r_3$ be the three cube roots of $2$ in some order, and $V=r_2-r_3$.
 $r_2+r_3=-r_1$ and $r_2r_3=\frac2{r_1}=r_1^2$, since $r_1^3=2$. So $V^2=(r_2+r_3)^2-4r_2r_3=r_1^2-4r_1^2=-3r_1^2$, and $V^4=9r_1^4=18r_1$.
 :::
 
-So $r_1=\frac{V^4}{18}$. And the sum and the difference of $r_2$ and $r_3$ give the other two. Also $V^6=(-3r_1^2)^3=-27\cdot4=-108$. And no polynomial of a smaller degree has the root $V$: the field $\mathbb{Q}(V)$ contains $r_1$, of degree $3$, and $\frac{V^3}6$, a square root of $-3$. So its degree is a multiple of $3$ and of $2$. One number $V$ knows all three roots and their order.
+So $r_1=\frac{V^4}{18}$. And the sum and the difference of $r_2$ and $r_3$ give the other two. Also $V^6=(-3r_1^2)^3=-27\cdot4=-108$. And no polynomial with rational coefficients of a smaller degree, except $0$, has the root $V$: the field $\mathbb{Q}(V)$ contains $r_1$, of degree $3$, and $\frac{V^3}6$, a square root of $-3$. So the degree of $V$ is a multiple of $3$ and of $2$. One number $V$ knows all three roots and their order.
 
 ## Choosing the number
 
@@ -61,7 +61,7 @@ $$\alpha_i=A_i(V)\qquad\text{with }A_i\in K[y] .$$
 
 ## The table
 
-Let $m$ be the irreducible polynomial over $K$ with the root $V$ and leading coefficient $1$. It is a factor of $\prod_\pi(X-V_\pi)$, whose coefficients are symmetric in the roots and lie in $K$. For $K=\mathbb{Q}$ one can always find it in finitely many steps. If $f$ and the $c_i$ have whole coefficients and $f$ begins with $x^n$, then so has $m$, by the lemma of Gauss, and its coefficients cannot be larger than the sizes of the $V_\pi$ allow. So only finitely many polynomials are left to try. Take the roots of $m$ one after the other. Put each root $V'$ into $A_1,\dots,A_n$, and write the results in a row.
+Let $m$ be the irreducible polynomial over $K$ with the root $V$ and leading coefficient $1$. It is a factor of $\prod_\pi(X-V_\pi)$, whose coefficients are symmetric in the roots and lie in $K$. For $K=\mathbb{Q}$ one can always find it in finitely many steps. If $f$ and the $c_i$ have whole coefficients and $f$ begins with $x^n$, then so has $m$, by the lemma of Gauss, and its coefficients cannot be larger than the sizes of the $V_\pi$ allow. So only finitely many polynomials are left to try. In every other case one first multiplies the roots and the $c_i$ by suitable whole numbers. Take the roots of $m$ one after the other. Put each root $V'$ into $A_1,\dots,A_n$, and write the results in a row.
 
 ::live fld-ask/table
 

@@ -51,7 +51,7 @@ Does the second polynomial $X^3+X^2+1$ have a root in this field? Try $a+1$.
 $(a+1)^2=a^2+1$, and $(a+1)^3=(a^3)^3=a^9=a^2$. So $(a+1)^3+(a+1)^2+1=a^2+a^2+1+1=0$. Yes, $a+1$ is a root.
 :::
 
-So the friend's field fits into yours, and both have $8$ elements. They are one field again. And these two are the only polynomials of degree $3$ with leading coefficient $1$ and without a root modulo $2$. So whoever invents a root in this way gets this field, and every field with $8$ elements arises in this way. For $8$ elements the matter is settled.
+So the friend's field fits into yours, and both have $8$ elements. They are one field again. And these two are the only polynomials of degree $3$ with leading coefficient $1$ and without a root modulo $2$. So whoever invents a root in this way gets this field, and every field with $8$ elements arises in this way. For in such a field the sums of ones form a smaller field, over which it is a vector space. As $8$ is a power of $2$ only, this smaller field is $\{0,1\}$, and the dimension is $3$. An element outside $\{0,1\}$ has a degree that divides $3$ and is not $1$. So it is a root of one of these two polynomials. For $8$ elements the matter is settled.
 
 But it was settled by trying. For $2^{100}$ elements one would need an irreducible polynomial of degree $100$ modulo $2$. Does one exist? If there are several, do they all give the same field? Trying does not get us far here.
 

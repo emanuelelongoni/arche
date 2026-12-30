@@ -184,7 +184,7 @@ So $L$ has at least as many automorphisms as its degree. But [it cannot have mor
 Let $L$ be a splitting field of $f$ over $K$, and let $f$ have $n$ different roots in $L$. Then $L$ has exactly $[L:K]$ automorphisms over $K$. The ring $A$ has exactly $\frac{n!}{[L:K]}$ maximal ideals, and it is isomorphic to a product of so many copies of $L$.
 :::
 
-So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Each new equation between the roots that holds for the given numbering, but not for the whole island, makes the island smaller and the field cheaper. An equation that follows from the earlier ones changes nothing.
+So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Begin with all $n!$ numberings, and take the equations of the given one, one after the other. An equation that some of the remaining numberings do not satisfy leaves fewer of them. An equation that follows from the earlier ones changes nothing. What is left at the end is the island, and the smaller it is, the cheaper is the field.
 
 ::live fld-adjoin/islands
 

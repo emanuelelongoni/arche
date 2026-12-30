@@ -17,7 +17,7 @@ Hamilton's quaternions are the sums $x+yi+zj+wk$ with real $x,y,z,w$, where
 
 $$i^2=j^2=k^2=-1,\qquad ij=k=-ji .$$
 
-One can add, subtract and multiply, and one can divide by everything except $0$. Only the order matters: $ij$ and $ji$ are different, and so are $jk$ and $kj$, $ki$ and $ik$.
+One can add, subtract and multiply, and one can divide by everything except $0$. But the order matters: $ij$ and $ji$ are different, and so are $jk$ and $kj$, $ki$ and $ik$.
 
 Now take the coefficients modulo $3$. There are $3^4=81$ such quaternions. Can one still divide? Take $1+i+j$ and multiply it by $1-i-j$:
 

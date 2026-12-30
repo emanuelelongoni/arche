@@ -50,3 +50,5 @@ The seven readings on spaces of maps ask what a film is, build the topology from
 ## Reviewed
 
 A fresh Opus 5.6 subagent that wrote none of this read the page on 30 December 2026, derived it anew and calculated with its own programs. It reported seven blocking points: the story of the reports did not fit its answer; the forest piece measured widths only in 720 directions; the rule about what remains in the limit was false for "at most once"; the reason for the staircase compared drawings and not times; the leash was said to judge only the drawing; the task on the disc promised more than its answer; the sentence on three hundred numbers was false. All are corrected. The chapter "Two clocks" was rebuilt after its advice, with a new piece and two new tasks, and the third chapter got the general count and the condition without a speed.
+
+It read the corrections once more and found two further sentences that said too much, the list entry on times with holes and the one on the necessity in the theorem of Ascoli and Arzelà. Both now have its wording.

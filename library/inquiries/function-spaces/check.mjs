@@ -89,13 +89,13 @@ for (let k = 0; k < 400; k++) {
   assert(w <= Math.min(...wide) + 1e-12 && Math.min(...wide) <= w + 0.01);
 }
 // the best walk with five points, by a search that only goes down
-let P5 = [[0.08, -0.02], [0.26, 0.44], [0.49, 0.81], [0.79, 0.4], [0.97, 0]], v5 = X.needed(P5);
-for (let k = 0, h = 0.05; k < 60000; k++, h = Math.max(1e-6, h * 0.9998)) {
+let P5 = [[0.0691, -0.0137], [0.1826, 0.4217], [0.4803, 0.9569], [0.8665, 0.4814], [1.0537, 0.0724]], v5 = X.needed(P5);
+for (let k = 0, h = 0.01; k < 60000; k++, h = Math.max(1e-6, h * 0.9998)) {
   const Q = P5.map((p) => p.map((c) => c + h * (rnd() - 0.5))), n = X.needed(Q);
   if (n < v5) [P5, v5] = [Q, n];
 }
 console.log("best walk with five points", v5.toFixed(4));
-assert(v5 > 2.27829 && v5 < 2.285 && X.forestWords(P5).includes("very close"));
+assert(v5 > 2.27829 && v5 < 2.2825 && X.forestWords(P5).includes("very close"));
 close(Math.sqrt(27 / 28), 0.982, 1e-3);
 assert(X.needed([[0.5, 0.75], [1.05, 1.15], [1.6, 0.8], [2.1, 1.2], [2.65, 0.85]]) > 3);
 

@@ -115,7 +115,7 @@ $$c(i, j) = \max\bigl(d(i, j),\ \min(c(i-1, j),\ c(i, j-1),\ c(i-1, j-1))\bigr) 
 where one leaves out what does not exist. Fill a table with $20 \cdot 20 = 400$ places row by row. In the last place stands the answer. *The walks are many, but they pass through few pairs of places.*
 :::
 
-For lines instead of stones Helmut Alt and Michael Godau used the dark regions in the square in the 1990s. Their method needs a little more than $mn$ steps for lines with $m$ and $n$ corners. Is there a much quicker one? In 2014 Karl Bringmann [showed](https://arxiv.org/abs/1404.1448) that if there were one that needs only about $n^{1.99}$ steps for two lines with $n$ corners, one could also solve certain puzzles with yes and no much faster than by any known method, which most experts think impossible. *Walking the dog takes time*, he says in the title.
+For lines instead of stones Helmut Alt and Michael Godau used the dark regions in the square in the 1990s. Their method needs a little more than $mn$ steps for lines with $m$ and $n$ corners. Is there a much quicker one? In 2014 Karl Bringmann [showed](https://arxiv.org/abs/1404.1448) that if there were one that needs only about $n^{1.99}$ steps for two lines with $n$ corners, one could also solve certain puzzles with yes and no much faster than by any known method, and he considers this unlikely. *Walking the dog takes time*, he says in the title.
 
 So we have two ways of being close. If the places and their order matter, but not the times, take the leash. If two dancers are to be together *at each moment*, take the greatest gap. From here on we stay with the greatest gap.
 
@@ -195,7 +195,7 @@ Now let $g_1$ be the first walk of the first of these lists, $g_2$ a later one i
 At a fixed time $t$ the numbers $g_1(t), g_2(t), \dots$ come as close to each other as one likes, so they have a limit $g(t)$. If one lets $j$ grow in $|g_i(t) - g_j(t)| \le \frac2{k+1}$, one gets $|g_i(t) - g(t)| \le \frac2{k+1}$ for all $i \ge k$, *and for all times together*. So the greatest gap tends to $0$. And $|g(s) - g(t)| \le |s - t|$, since each $g_i$ satisfies this. So $g$ starts at $0$ too and is never faster than $1$.
 :::
 
-Is this a peculiarity of the straight road? Let the walkers move in a room, a bounded part $K$ of the plane or of space, and let none of them be faster than $L$. So the distance of $w(s)$ and $w(t)$ is at most $L\,|s - t|$. You divide the time into equal parts and the room into small cells, and you note for the beginning of each part in which cell the walker is.
+Is this a peculiarity of the straight road? Let the walkers move in a room, a bounded part $K$ of the plane or of space, and let none of them be faster than $L$, where $L > 0$. So the distance of $w(s)$ and $w(t)$ is at most $L\,|s - t|$. You divide the time into equal parts and the room into small cells, and you note for the beginning of each part in which cell the walker is.
 
 :::try cells
 Let an error $\varepsilon > 0$ be allowed. How short must the parts be, and how small the cells, so that two walkers with the same note are never more than $\varepsilon$ apart?
@@ -204,7 +204,7 @@ At the time $t$ go from the one walker back to the beginning of the part, then a
 +++ Ours
 Let the parts be at most $\frac\varepsilon{4L}$ long, and let any two points of the same cell be at most $\frac\varepsilon2$ apart. At the time $t$, in a part that begins at $s$, each of the two is at most $L \cdot \frac\varepsilon{4L} = \frac\varepsilon4$ away from its place at the time $s$. At the time $s$ both are in the same cell. So they are at most $\frac\varepsilon4 + \frac\varepsilon2 + \frac\varepsilon4 = \varepsilon$ apart.
 
-A bounded room has finitely many cells of a given size, and there are finitely many parts of the hour. *So there are finitely many notes.*
+A bounded room has finitely many cells of a given size, and there are finitely many parts of the hour. *So there are finitely many notes.* (If $L = 0$, all stand still, and the cells alone are enough.)
 :::
 
 With these notes in place of the reports one goes on as before. For the errors $1, \frac12, \frac13, \dots$ one crosses out all except infinitely many movements that share a note, and takes one from each list. At each time their places come as close to each other as one likes, so they tend to some place. This place belongs to $K$ if $K$ is *closed*, that is, if it contains the limits of its sequences. A closed and bounded part of the plane or of space is called *compact*.
@@ -229,7 +229,7 @@ At the time $0$ the speed is $\frac{\sqrt k}2$, and this grows beyond all bounds
 We needed the speed only to know that nobody gets farther than $\frac\varepsilon4$ during a short part. For this the parts may be at most $\frac{\varepsilon^2}{16}$ long here. So this is enough: *for each $\varepsilon > 0$ there is one $\delta > 0$, the same for all movements of the list and for all times, such that nobody gets farther than $\varepsilon$ in a time shorter than $\delta$.*
 :::
 
-Such a list is called *equicontinuous*. That this demand, together with a compact room, is enough, and that nothing less will do, is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli).
+Such a list is called *equicontinuous*. In a compact room this demand is enough. It is also necessary, if not only the list itself but each endless part of it is to have a part that tends to a movement. This is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli).
 
 :::read R:dev.top.mapping.ascoli.notes-in-a-grid | When must some functions of a sequence crowd together?
 What one must demand if there is no speed, and why nothing less will do.
@@ -433,7 +433,7 @@ Now $F(x(s))$ depends continuously on $s$. So $x$ has at each time $t$ the veloc
 Let $F$ assign a velocity to each point of the plane, continuously and with a common bound for all speeds. Then from each start $x_0$ there is a movement during the time from $0$ to $1$ that has the velocity $F(x)$ whenever it is at $x$.
 :::
 
-This is [a theorem of Giuseppe Peano](A:ana.contract.peano). It also holds in space, and if the signs change with time. The slow skater is an idea of Leonida Tonelli, and one still speaks of [Tonelli sequences](https://arxiv.org/abs/1202.1152).
+This is [a theorem of Giuseppe Peano](A:ana.contract.peano). It also holds in space, and if the signs change with time. But there are spaces with infinitely many directions in which the signs can be such that [nobody can obey, not even for a moment](A:top.mapping.false-everywhere). The slow skater is an idea of Leonida Tonelli, and one still speaks of [Tonelli sequences](https://arxiv.org/abs/1202.1152).
 
 The steps are the same as in the forest: attempts, crowding, and a limit that keeps the demand. In the forest the demand was to get out for certain, and here it is a law of motion. And in both cases the proof gives no recipe. *Which* part of the attempts tends to something, it does not say, and there may be several limits.
 
@@ -475,7 +475,7 @@ With a millionth of a second it takes a million times as long, but it happens as
 
 So the first judge is too strict here. This judge says that the slow clock is as far from the right one as a clock that stands still at the wrong hour. But if one makes the slow clock better and better, its movement should come nearer to the right one. What can one demand instead? That the gap is small *during a long time*, and the better the clocks agree, the longer it is.
 
-Is this only a way out, or is it right? Let us ask what the word "close" has to do for us. We turn a screw on the clock, and its movement changes. We want to say that it changes *without a jump*. Let $z$ be the position of the screw, and let $w_z(t)$ be the place of the hand at the time $t$. What we can observe is a place, at a time, for a position of the screw. So we agree on this: *the movement changes without a jump if the place $w_z(t)$ depends continuously on $z$ and $t$ together*. If both change a little, the place changes only a little.
+Is this only a way out, or is it right? We turn a screw on the clock, and its movement changes. We want to say that it changes *without a jump*. Let $z$ be the position of the screw, and let $w_z(t)$ be the place of the hand at the time $t$. What we can observe is a place, at a time, for a position of the screw. So we agree on this: *the movement changes without a jump if the place $w_z(t)$ depends continuously on $z$ and $t$ together*. If both change a little, the place changes only a little.
 
 Here are two families of movements to try this on.
 
@@ -531,7 +531,7 @@ Finitely many wishes of the form "during this time stay in this region", and why
 
 ## Where it stops
 
-*Where time has holes.* Suppose that we look only at times that are fractions. Between them there are moments that nobody sees, and at such a moment a movement can hide what it does.
+*Where time has holes everywhere.* Suppose that we look only at times that are fractions. Between them there are moments that nobody sees, and at such a moment a movement can hide what it does.
 
 :::try holes
 Let the times be only the fractions from $0$ to $1$, and let the movements be those on a straight road. Show that now *no* meaning of "close" is right.
@@ -550,8 +550,6 @@ Suppose that a right meaning has been found.
 :::read R:dev.top.mapping.locally-compact.tents-over-holes | Can one always say when functions are close?
 For which spaces of times there is a right meaning, and for which there is none.
 :::
-
-*Where there is too much room.* There are spaces with infinitely many directions in which the signs of the skater can be such that [nobody can obey, not even for a moment](A:top.mapping.false-everywhere).
 
 *Where it becomes too expensive.* Finitely many reports are enough for walks. But how many?
 
@@ -638,7 +636,7 @@ Now let the lake be a large disc with one round island, exactly between $a$ and 
 - In the limit bounds for the distances at given times remain, but directions may be lost, and length can only drop
 - Attempts, crowding, and a limit that keeps the demand: in this way one finds a best way out, a shortest leash, and a movement that obeys a law
 - If the movements have no end, the gap must be small during each bounded time, and this is the only meaning for which exactly the right families change without jumps
-- If time has holes, there is no right meaning at all
+- If one looks only at the times that are fractions, there is no right meaning at all
 - With too much room there need be no crowding, and with many variables it comes too late to be of use
 :::
 

@@ -57,7 +57,7 @@ $$\begin{aligned}x_1^{p-1} + \cdots + x_{2p-1}^{p-1} &= 0, \\ a_1x_1^{p-1} + \cd
 [^dials]: ![dials]
   Five terms and two dials with three hours. One dial counts the chosen terms, the other adds them. Both must point to $0$.
 
-Now count degrees. There are two equations of degree $p - 1$, together $2p - 2$, and there are $2p - 1$ unknowns. This is one more than we need for [the theorem on equations of small degree](/read/dev.nt.remainders.warning.never-fifty). If the degrees add up to less than the number of unknowns, and $(0, \dots, 0)$ is a solution, there is another one.
+Now count degrees. The two equations have a degree of at most $p - 1$ each, together at most $2p - 2$, and there are $2p - 1$ unknowns. This is just enough for [the theorem on equations of small degree](/read/dev.nt.remainders.warning.never-fifty). If the degrees add up to less than the number of unknowns, and $(0, \dots, 0)$ is a solution, there is another one.
 
 So there is a choice that is not empty, and the number of chosen terms is divisible by $p$. It lies between $1$ and $2p - 1$. Only $p$ itself is left.
 
@@ -71,7 +71,7 @@ The strange number $2p - 1$ has explained itself. It is one more than two times 
 
 ## From primes to products
 
-For $n = 4$ the argument fails, since there is no switch modulo $4$. But we can build. Let eleven integers be given, and let us look for six with a sum divisible by $6 = 2 \cdot 3$.
+For $n = 4$ the argument fails, since there is no switch modulo $4$. A polynomial with integer coefficients has values of the same parity at $0$ and at $2$, so it cannot be $0$ at the one and $1$ at the other. But we can build. Let eleven integers be given, and let us look for six with a sum divisible by $6 = 2 \cdot 3$.
 
 Among any three integers there are two with an even sum. Take such a pair away, and again one, as long as there are three left. From eleven integers we get [five pairs][^groups]. Now each pair has an even sum, so half of it is an integer. We have five integers, the five halves, and among them there are three whose sum is divisible by $3$. The six integers in these three pairs have a sum divisible by $6$.
 
@@ -84,7 +84,7 @@ Do the same for $n = km$, if $k$ and $m$ are numbers for which it is already kno
 $2k - 1$ groups, just as many as one needs for $k$. For if $2k - 2$ groups are already taken, there remain $2km - 1 - (2k - 2)m = 2m - 1$ integers, enough for another one. Each group has a sum $m s_j$ with an integer $s_j$. Among the $2k - 1$ numbers $s_j$ there are $k$ with a sum divisible by $k$. Together their groups have $km$ members and a sum divisible by $km$.
 :::
 
-Every $n > 1$ is a product of primes, so we reach all $n$.
+For $n = 1$ one integer is enough, since $1$ divides everything. Every $n > 1$ is a product of primes, so we reach all $n$.
 
 :::atom nt.modular.egz | Among $2n - 1$ integers, $n$ with a sum divisible by $n$
 Let $n \ge 1$. Among any $2n - 1$ integers there are $n$, at different positions, whose sum is divisible by $n$.
@@ -93,7 +93,7 @@ Let $n \ge 1$. Among any $2n - 1$ integers there are $n$, at different positions
 Paul Erdős, Abraham Ginzburg and Abraham Ziv proved this in 1961. For a hundred integers one needs $199$.
 
 :::recall guess
-It is $199$, and $198$ are not enough.
+For two it is three: two of three integers have the same parity, and $0, 1$ are not enough. For a hundred it is $199$, and $198$ are not enough.
 :::
 
 ::drills products
@@ -108,10 +108,10 @@ $$0, \; 0, \; 1, \; 1, \; 2, \; 2, \; 3, \; 3, \; 4 .$$
 
 We look for five. Put the last one, $4$, aside; we shall take it in any case. Join the others in four pairs, each number with the one four places further: $(0, 2), (0, 2), (1, 3), (1, 3)$. From each pair we take exactly one. Then we have five terms, whatever we do. The *number* is right from now on, and only the sum has to be made right.
 
-Begin with the smaller ones, $0 + 0 + 1 + 1 = 2$. We want $-4 \equiv 1$. In each pair we may exchange the smaller number for the larger one, and here this adds $2$ each time. After one exchange we can have $2$ or $4$, after two $2, 4$ or $1$. So exchange two of them, and $2 + 2 + 1 + 1 + 4 = 10$.
+Begin with the smaller ones, $0 + 0 + 1 + 1 = 2$. We want $-4 \equiv 1$. In each pair we may exchange the smaller number for the larger one, and here this adds $2$ each time. If we may exchange in the first pair only, we can have $2$ or $4$. If we may exchange in the first two, we can have $2$, $4$ or $1$. So exchange in both, and $2 + 2 + 1 + 1 + 4 = 10$.
 
 :::pause
-Why does this always work? Let $B$ be the set of classes that can be reached with the first few pairs, and let the next pair have the difference $d \ne 0$. What is the new set, and why is it larger, if $B$ was not already everything?
+Why does this always work? Begin with the sum of the smaller numbers of all pairs. Let $B$ be the set of the classes that one can reach if one may exchange only in the first few pairs, and let the next pair have the difference $d \ne 0$. What is the new set, and why is it larger, if $B$ was not already everything?
 +++
 The new set is $B$ together with $B + d$. If it were not larger, then with each $b$ also $b + d$ would be in $B$, and so $b + 2d, b + 3d, \dots$. Modulo a prime [these are all classes][^grow]. So $B$ would have been everything. We begin with one class, and there are $p - 1$ pairs. In the end all $p$ classes are reached.
 :::
@@ -131,7 +131,7 @@ Both proofs need a prime, but for different reasons. The first uses Fermat's the
 
 ## Points instead of numbers
 
-Take points with two integer coordinates. How many must there be, so that $n$ of them have a centre with integer coordinates? With $n - 1$ copies of each of the four points $(0, 0), (1, 0), (0, 1), (1, 1)$ one cannot do it, so $4n - 4$ are not enough. Arnfried Kemnitz asked in 1983 whether $4n - 3$ are. The equations of this page give a little less: there is one equation more, and the number of chosen points is only known to be a multiple of $p$. In 2003 Christian Reiher, then a student, and independently Carlos di Fiore found the missing idea. They used such equations several times and compared the numbers of solutions. The answer is $4n - 3$.
+Take points with two integer coordinates. How many must there be, so that $n$ of them have a centre with integer coordinates? With $n - 1$ copies of each of the four points $(0, 0), (1, 0), (0, 1), (1, 1)$ one cannot do it. For each coordinate of the sum of $n$ of them lies between $0$ and $n$, and if it is divisible by $n$, it is $0$ or $n$. Then all $n$ points agree in this coordinate. If this holds for both, they are $n$ copies of one point, and there are only $n - 1$. So $4n - 4$ are not enough. Arnfried Kemnitz asked in 1983 whether $4n - 3$ are. The equations of this page give a little less. If $n = p$ is a prime, there are now three of them, with degrees that add up to at most $3p - 3$. So among $3p - 2$ points there is a choice, not empty, with the right sums, but it can have $p$ or $2p$ points. In 2003 Christian Reiher, then a student, and independently Carlos di Fiore found the missing idea. They used such equations several times and compared the numbers of solutions. The answer is $4n - 3$.
 
 :::write whole-proof proof | A switch and two equations, with nothing in front of you
 Let $p$ be a prime. Prove that among any $2p - 1$ integers there are $p$, at different positions, whose sum is divisible by $p$. You may use: polynomials without constant terms modulo $p$, whose degrees add up to less than the number of unknowns, have a common zero other than $(0, \dots, 0)$.
@@ -152,7 +152,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Look first for the example that is just not enough. It tells what the answer can be.
 - Modulo a prime $x^{p-1}$ is a switch. With it a question about choices becomes a question about equations.
-- Each condition costs one equation, and each equation costs its degree in unknowns.
+- Each condition costs one equation, and each equation costs its degree in unknowns. The number of unknowns must be larger than the sum of the degrees, and $0$ must be a solution.
 - From primes one comes to products by making groups, and by treating each group as one number.
 - An existence proof and a procedure are different things, and it is worth having both.
 - A set of classes modulo a prime grows if one adds a copy shifted by some $d \ne 0$, unless it is empty or already everything.
@@ -175,7 +175,7 @@ Let $n \ge 2$, and let $a_1, \dots, a_{n-1}$ be integers such that no non-empty 
 +++ hint
 How many different remainders have $a_1$, $a_1 + a_2$, $a_1 + a_2 + a_3$, and so on?
 +++ hint
-$a_2$ also has a remainder, and it is not $0$.
+For $n = 2$ there is only one integer. For $n \ge 3$ the remainder of $a_2$ is not $0$. Which of the sums has the same one?
 +++
 For $n = 2$ there is nothing to show. Let $n \ge 3$. The sums $s_j = a_1 + \cdots + a_j$ for $1 \le j \le n - 1$ are not divisible by $n$, and no two of them leave the same remainder, for their difference is the sum of a choice. So their remainders are $1, \dots, n - 1$, each once.
 

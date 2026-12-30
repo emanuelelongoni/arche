@@ -10,14 +10,18 @@
   place: Back to the paint, "No order is safe"
   claim: For every l ≥ 2 there is a number c with 0 ≤ c < 1 such that the integral of Legendre's polynomial P_l from c to 1 is 0. So there is a round cap, not larger than a half-sphere, such that every pattern of order l has the average 0 over each cap of this size.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe1/Hidden.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe1.Hidden.certificate
+    scope: "For every l ≥ 2 one height 0 ≤ c < 1 kills the Legendre integral and the averages of every order-l pattern at all centers. Each cap has positive area at most half the sphere. The proof uses integration by parts, lower-degree orthogonality and parity."
 - id: m3
   place: Back to the paint, "for most sizes"
   claim: Except for countably many numbers c with 0 < c < 1 the following holds. If a continuous function on the unit sphere has the same average over all caps {y | x·y ≥ c}, then it is constant.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe1/Most.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe1.Most.certificate
+    scope: "One countable exceptional subset of (0,1) works for all continuous complex functions. For every other height, equality of all cap means implies pointwise constancy, by exchanging center and point, testing every Legendre order and recovering values from small caps."
 - id: m4
   place: One number for each family, the note on the circle
   claim: On the circle there is a linear rule that sends continuous functions of period 1 to continuous functions, commutes with all shifts, and multiplies the waves e^{2πix} and e^{−2πix} by different numbers.
@@ -30,5 +34,7 @@
   place: One number for each family, the tool
   claim: Let −1 < c < 1 and let p be a pattern of order l on the unit sphere. The average of p over the cap {y | x·y ≥ c} is λp(x) with λ = (1 − c)⁻¹ times the integral of P_l from c to 1. For l ≥ 1 this is λ = (P_{l−1}(c) − P_{l+1}(c)) / ((2l + 1)(1 − c)).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSphereOneFactorHalfAGlobe1/Caps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSphereOneFactorHalfAGlobe1.Caps.certificate
+    scope: "For all degrees and −1 < c < 1, every complex homogeneous harmonic polynomial has the stated normalized surface mean at every cap center. The proof uses angular orthogonality, Legendre moments and slices, with the adjacent-degree formula for every positive degree."

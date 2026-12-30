@@ -68,7 +68,7 @@ The denominator has fallen from $17$ to $5$. The nearest integer point is now $(
 
 ## Why the denominator falls
 
-Let $x$ be a point with $x \cdot x = n$, whose coordinates are fractions with the common denominator $t$. Let $y$ be an integer point, $y \ne x$. We calculate the second point once in general. On the line the points are $y + s(x - y)$. Such a point lies on the sphere if $|y + s(x - y)|^2 = n$, that is,
+Let $n$ be a whole number and $x$ a point with $x \cdot x = n$, whose coordinates are fractions with the common denominator $t$. Let $y$ be an integer point, $y \ne x$. We calculate the second point once in general. On the line the points are $y + s(x - y)$. Such a point lies on the sphere if $|y + s(x - y)|^2 = n$, that is,
 
 $$s^2|x - y|^2 + 2s\, y \cdot (x - y) + (y \cdot y - n) = 0 .$$
 
@@ -77,12 +77,12 @@ The solution $s = 1$ gives $x$. So the other one is $s' = \dfrac{y \cdot y - n}{
 :::pause
 Let $t' = t|x - y|^2$. Show that $t'$ is an integer. Then write the second point with the denominator $t'$.
 +++
-$t|x - y|^2 = tn - 2(tx) \cdot y + t(y \cdot y)$, and $tx$ has integer coordinates. So $t'$ is an integer. The second point is
+As $x \cdot x = n$, we have $t|x - y|^2 = tn - 2(tx) \cdot y + t(y \cdot y)$, and $n$ and the coordinates of $tx$ are integers. So $t'$ is an integer. The second point is
 $$y + s'(x - y) = y + \frac{(y \cdot y - n)(tx - ty)}{t'} .$$
 The numerator has integer coordinates.
 :::
 
-*So one can take as new denominator the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
+*So one can take as new denominator the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If $x$ itself has integer coordinates, we are done. If not, and if the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
 
 :::atom nt.counting-squares.fractions-to-integers | From fractions to integers
 Let $k \in \{1, 2, 3\}$. If an integer is a sum of $k$ squares of fractions, it is a sum of $k$ squares of integers.

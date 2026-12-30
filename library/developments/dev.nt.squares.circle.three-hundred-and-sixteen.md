@@ -18,7 +18,7 @@ Subtract and add in turn, $100 - 33 + 20 - 14 + \cdots$, up to $100$ divided by 
 Now draw a circle with the radius $10$ on squared paper, around a crossing. Count the crossings inside and on the circle, without the centre. There are $316$.
 
 :::write guess line
-Is this an accident? And $316$ is close to $100\pi = 314.16$. Where is the circle hidden in the first calculation?
+Is this an accident? And $316$ is close to $100\pi \approx 314.16$. Where is the circle hidden in the first calculation?
 :::
 
 ::live nt-squares/circle
@@ -74,16 +74,16 @@ If one simply leaves out the rounding, this is $L = 1 - \frac13 + \frac15 - \fra
 :::pause
 Each single rounding costs less than $1$. Is this enough? Take $N = 2500$. How many roundings are there?
 +++
-There are $1250$ odd numbers up to $2500$. The sizes of the errors add up to $523$. Compared with $2500$ this is not little, and for larger $N$ it is always about a fifth of $N$. So the sum of the errors might not be small.
+There are $1250$ odd numbers up to $2500$. The sizes of the errors add up to about $523$. Compared with $2500$ this is not little, and for larger $N$ it is always about a fifth of $N$. So the sum of the errors might not be small.
 :::
 
-The size of each error is not enough. But the terms have *signs*, and they become smaller and smaller. For such a sum there is a simple rule: *if the signs change in turn and the sizes do not grow, the whole sum is not larger than its first term.* For
+The size of each error is not enough. But the terms have *signs*, and they become smaller and smaller. For such a sum there is a simple rule: *if the signs change in turn and the sizes do not grow, a sum with finitely many terms is at least $0$ and not larger than its first term.* For
 
 $$\begin{aligned}&c_1 - c_2 + c_3 - c_4 + \cdots\\
 &= c_1 - (c_2 - c_3) - (c_4 - c_5) - \cdots\\
 &= (c_1 - c_2) + (c_3 - c_4) + \cdots\end{aligned}$$
 
-is at most $c_1$ and at least $0$. For finitely many terms this is clear from the brackets. If the sizes go to $0$, the sums of the first terms come together to one value, because from any place on all that follows is at most as large as the next term. So $L$ has a value. The rule holds for the rounded numbers as well, since they do not grow either, and from some place on they are $0$.
+is at most $c_1$, as the second line shows, and at least $0$, as the third line shows. (If a last term is left over there, it is added and not negative.) A sum that goes on for ever need not have a value at all, for example $1 - 1 + 1 - 1 + \cdots$. But if the sizes go to $0$, the sums of the first terms come together to one value, because from any place on every finite piece of what follows is at most as large as its first term. This value too lies between $0$ and $c_1$. So $L$ has a value. The rule holds for the rounded numbers as well, since they do not grow either, and from some place on they are $0$.
 
 :::pause
 Cut the sum at $d = \sqrt N$. How many terms stand before the cut? How large is the first term behind it?
@@ -116,7 +116,7 @@ This was your guess:
 
 The odd numbers come in as divisors, their signs come from the remainders modulo $4$, and these come from the question which primes are sums of two squares. The circle comes in, because $x^2 + y^2$ is the square of a distance.
 
-As a way to calculate $\pi$ this is bad. After a hundred terms four times the sum is $3.1316$. The radius $30$ gives $2820$ crossings besides the centre, and $\frac{2820}{900} = 3.133\dots$ The series was known in Kerala in India long before Gottfried Wilhelm Leibniz found it around $1674$. It is usually proved with the arc tangent.
+As a way to calculate $\pi$ this is bad. After a hundred terms four times the sum is about $3.1316$. The radius $30$ gives $2820$ crossings besides the centre, and $\frac{2820}{900} = 3.133\dots$ The series was known in Kerala in India long before Gottfried Wilhelm Leibniz found it around $1674$. It is usually proved with the arc tangent.
 
 ::drills signs
 
@@ -127,7 +127,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To add up over all divisors of all numbers up to $N$, take each $d$ and count its multiples.
 - The crossings in a disc are counted by its area, up to an error like the length of the edge.
-- If the signs change in turn and the sizes do not grow, the sum is at most its first term.
+- If the signs change in turn and the sizes do not grow, a finite sum lies between $0$ and its first term. If the sizes go to $0$, so does the infinite one.
 - Cut at $\sqrt N$: few terms in front, a small rest behind.
 - So $1 - \frac13 + \frac15 - \frac17 + \cdots = \frac\pi4$, because one set has been counted twice.
 :::

@@ -90,7 +90,7 @@ test("round the circle the primes fall until 2", async ({ page }) => {
   await press(plate, "Begin again", "47");
   await expect(plate).toContainText("after 23 steps");
   await press(plate, "23", "11", "5");
-  await expect(plate).toContainText("The only prime divisor of 4 is 2.");
+  await expect(plate).toContainText("The only prime divisor of 4 is 2, and it is smaller than 5.");
   await press(plate, "2");
   await expect(plate).toContainText("You came as far as 47, 23, 11, 5, 2.");
 });

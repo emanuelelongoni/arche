@@ -22,7 +22,9 @@ function Net({ list }: { list: [number, Record<string, number>][] }) {
         const a = to.a !== undefined && P(at.get(to.a)!);
         const b = to.b !== undefined && P(at.get(to.b)!);
         const d = b ? Math.hypot(b[0] - x, b[1] - y) : 0;
-        const bow = b && d ? [(x + b[0]) / 2 + (b[1] - y) * 0.26, (y + b[1]) / 2 - (b[0] - x) * 0.26] : [0, 0];
+        // Each arrow bends towards the middle, so that it does not run behind the points between.
+        const pull = d ? Math.min(0.75, 28 / Math.max(1, Math.hypot(320 - (x + (b ? b[0] : x)) / 2, 132 - (y + (b ? b[1] : y)) / 2))) : 0;
+        const bow = b && d ? [((x + b[0]) / 2) * (1 - pull) + 320 * pull, ((y + b[1]) / 2) * (1 - pull) + 132 * pull] : [0, 0];
         const t = b && d ? Math.hypot(b[0] - bow[0], b[1] - bow[1]) : 1;
         const [dx, dy] = b && d ? [(b[0] - bow[0]) / t, (b[1] - bow[1]) / t] : [0, 0];
         return (
@@ -122,10 +124,11 @@ export default function Cosets() {
         <>
       <Net list={list} />
       <p>
-        The same as a net: a green line for <i>a</i>, a coloured arrow for <i>b</i>.
+        The same as a net: a green line for <i>a</i>, a coloured arrow for <i>b</i>. A ring means that the letter leaves the row where it is.
       </p>
         </>
       )}
+      {list.length > 14 && <p>With more than 14 rows the net is no longer drawn.</p>}
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         {!open ? (
           <>

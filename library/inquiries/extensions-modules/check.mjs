@@ -110,7 +110,21 @@ for (const [, gift] of X.lists) for (const n of range(X.DAYS + 1)) {
 assert.equal(X.game(-3, X.lists[0][1], 40).length, 41);
 assert.equal(X.game(1, X.lists[2][1], 40).length, 41);
 for (const b of range(4001)) assert(X.game(b - 2000, X.lists[1][1], 40).length < 41);
-for (const [, gift] of X.lists) for (const b of range(60)) X.gameWords(b - 30, gift);
+for (const l of X.lists) for (const b of range(9000)) {
+  // who is told that nothing changes any more lasts for ever, and nobody else does
+  const ever = X.game(b - 4500, l[1], 60).length === 61, words = X.gameWords(b - 4500, l);
+  if (l[2] === undefined) assert(!/any more/.test(words));
+  else assert.equal(/any more/.test(words), ever);
+}
+assert(/How will/.test(X.gameWords(-1365, X.lists[1])));
+// the group of the game: 2 x_k = x_(k-1) + d_k e, in heights times 2^(k-1)
+for (const [, gift] of X.lists) for (const k of range(20).slice(1)) {
+  const D = (n) => range(n).reduce((s, i) => s + gift(i + 1) * 2 ** i, 0);
+  assert.equal(D(k), D(k - 1) + gift(k) * 2 ** (k - 1));
+}
+// groups match exactly if the numbers of pure turns are equal; octagon and star
+for (const m of range(30).slice(1)) for (const a of range(m)) for (const b of range(m)) assert.equal(range(m).some((v) => gcd(v, m) === 1 && mod(v * b - a, m) === 0), X.common(a, m) === X.common(b, m));
+assert.deepEqual([1, 3, 5, 7].map((a) => X.higher(8, a)), [1, 3, 5, 7]);
 
 // the problems at the end
 assert.equal(range(19).slice(1).find((k) => (5 * k) % 18 === 0), 18);
@@ -120,6 +134,6 @@ for (const m of range(9).slice(2)) for (const n of range(9).slice(2)) {
   const free = range(n).some((k) => mod(1 + m * k, n) === 0);
   assert.equal(free, gcd(m, n) === 1);
 }
-for (const m of [6, 8]) for (const a of range(m)) for (const k of range(m)) X.motionWords(m, a, k) + X.sideWords(m, a);
+for (const m of [6, 8]) for (const a of range(m)) for (const k of range(m)) X.motionWords(m, a, k);
 for (const a of range(6)) for (const l of range(25)) for (const t of [0, 1]) X.columnWords(a, t, l - 12);
 console.log("ok");

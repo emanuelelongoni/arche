@@ -32,10 +32,8 @@ export const motionWords = (m, a, k) => {
 };
 /** The heights of all balls from 0 up to `top`, in parts of 1/m. */
 export const heights = (m, a, top) => [...new Set(range(m).flatMap((k) => range(top + 1).map((n) => mod(k * a, m) + n * m)))].filter((h) => h <= top * m).sort((x, y) => x - y);
-export const sideWords = (m, a) => {
-  const g = common(a, m);
-  return `From the side: a height every $${frac(g, m)}$ of a step, with ${g === 1 ? "one ball" : `${g} balls`} at each.`;
-};
+/** How many places on is the ball that stands next higher? */
+export const higher = (m, a) => range(m).slice(1).find((k) => mod(k * a, m) === common(a, m) % m) ?? 1;
 
 /** The carry of a choice s of numbers over the places 0..n-1: whole steps. */
 export const carry = (s, c, d) => (s[c] + s[d] - s[(c + d) % s.length]) / s.length;
@@ -95,7 +93,8 @@ export const ribbonWords = (names, found) => {
 };
 
 // halving
-export const lists = [["1, 1, 0, 0, 0, …", (k) => +(k <= 2)], ["1, 0, 1, 0, 1, …", (k) => k % 2], ["1, 1, 1, 1, 1, …", () => 1], ["0, 1, 1, 0, 1, …", (k) => +[2, 3, 5, 8, 9, 11, 12].includes(k)]];
+/** Name, gifts, and what one has if nothing changes any more (from the third day on), where this is possible. */
+export const lists = [["1, 1, 0, 0, 0, …", (k) => +(k <= 2), 0], ["1, 0, 1, 0, 1, …", (k) => k % 2], ["1, 1, 1, 1, 1, …", () => 1, 1], ["0, 1, 1, 0, 1, …", (k) => +[2, 3, 5, 8, 9, 11, 12].includes(k)]];
 /** What one has after each day, until it cannot be halved; at most `days` days. */
 export const game = (b, gift, days) => {
   const out = [b];
@@ -107,9 +106,9 @@ export const game = (b, gift, days) => {
   return out;
 };
 export const DAYS = 12;
-export const gameWords = (b, gift) => {
+export const gameWords = (b, [, gift, rest]) => {
   const g = game(b, gift, DAYS), n = g.length - 1;
-  if (n === DAYS) return `You last all ${DAYS} days that are shown.${g[DAYS] === g[DAYS - 1] ? " Nothing changes any more." : ""}`;
+  if (n === DAYS) return `You last all ${DAYS} days that are shown.${g[DAYS] === rest ? " Nothing changes any more." : " How will it go on?"}`;
   const x = g[n] + gift(n + 1);
   return `You last ${n} ${n === 1 ? "day" : "days"}. On day ${n + 1} you have $${g[n]}${gift(n + 1) ? " + 1" : ""}${gift(n + 1) ? ` = ${x}` : ""}$, and this is odd.`;
 };

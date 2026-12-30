@@ -12,12 +12,14 @@ const pane = (svg, x, y, w, h) => {
   S("rect", { x, y, width: w, height: h }, S("clipPath", { id }, svg));
   return group(svg, { "clip-path": `url(#${id})` });
 };
+/** We stand a little beside place 0, so that no ball hides behind another. */
+const angle = (k, m) => (TAU * k) / m + 0.22;
 /** Balls on a column with m places: `at` lists [place, height], a step is `step` high. Balls behind are smaller and paler. */
 const ball = (g, { cx, base, r, step, m, turn = 0, up = 0 }, [k, h], cls, size = 11) => {
-  const t = (TAU * (k + turn)) / m, z = Math.cos(t);
-  return S("circle", { cx: cx + r * Math.sin(t), cy: base - (h + up) * step + z * r * 0.16, r: size * (0.8 + 0.2 * z), class: `${cls}${z < -0.2 ? " back" : ""}` }, g);
+  const t = angle(k + turn, m), z = Math.cos(t);
+  return S("circle", { cx: cx + r * Math.sin(t), cy: base - (h + up) * step + (z - 1) * r * 0.1, r: size * (0.8 + 0.2 * z), class: `${cls}${z < -0.2 ? " back" : ""}` }, g);
 };
-const order = (m, turn) => X.range(m).sort((i, j) => Math.cos((TAU * (i + turn)) / m) - Math.cos((TAU * (j + turn)) / m));
+const order = (m, turn) => X.range(m).sort((i, j) => Math.cos(angle(i + turn, m)) - Math.cos(angle(j + turn, m)));
 const post = (g, cx, w, h) => S("rect", { x: cx - w / 2, y: -10, width: w, height: h + 20, class: "post" }, g);
 
 export const pieces = {
@@ -30,7 +32,7 @@ export const pieces = {
       g.replaceChildren();
       const some = (cls, tt, up, behind) => {
         for (const k of order(m, tt)) {
-          if (Math.cos((TAU * (k + tt)) / m) < -0.01 !== behind) continue;
+          if (Math.cos(angle(k + tt, m)) < -0.01 !== behind) continue;
           for (const n of X.range(7)) ball(g, { ...view, turn: tt, up }, [k, (X.mod(k * a, m) / m) + n - 2], `${cls}${cls === "now" && k === 0 ? " first" : ""}`, cls === "was" ? 15 : 10);
         }
       };
@@ -74,13 +76,15 @@ export const pieces = {
   motions(box) {
     let m = 6, a = 1, k = 0, times = 0, run = 0;
     const W = 580, H = 360, cx = 170, step = 110, base = 300;
-    const svg = picture(box, `0 0 ${W} ${H}`, "A column, and beside it the heights of its balls"), g = pane(svg, 0, 0, W, H), side = line(), says = line();
+    const svg = picture(box, `0 0 ${W} ${H}`, "A column, and beside it the heights of its balls"), g = pane(svg, 0, 0, W, H), says = line();
+    const above = picture(box, "0 0 240 240", "The places from above"), both = el('<div class="both"></div>');
+    both.append(svg, above);
     const cols = el('<div class="buttons cols"></div>'), keys = el('<div class="buttons keys"></div>');
     const draw = (turn = 0, up = 0) => {
       g.replaceChildren();
       const size = m > 6 ? 9 : 11, some = (behind) => {
         for (const i of order(m, turn)) {
-          if (Math.cos((TAU * (i + turn)) / m) < -0.01 !== behind) continue;
+          if (Math.cos(angle(i + turn, m)) < -0.01 !== behind) continue;
           for (const n of X.range(14)) ball(g, { cx, base, r: 105, step, m, turn, up }, [i, X.mod(i * a, m) / m + n - 11], `now${i === 0 && n === 11 ? " first" : ""}`, size);
         }
       };
@@ -92,8 +96,17 @@ export const pieces = {
       const x = X.range(m).map((i) => 350 + (i * 170) / (m - 1 || 1));
       for (const h of X.heights(m, a, 5)) X.range(m).filter((i) => X.mod(i * a, m) === h % m).forEach((_, j) => S("circle", { cx: x[j], cy: base - (h / m - 1) * step, r: size * 0.75, class: "now" }, g));
     };
+    const ring = () => {
+      above.replaceChildren();
+      const on = X.higher(m, a), at = (i, r = 84) => [120 + r * Math.sin((TAU * i) / m), 120 + r * Math.cos((TAU * i) / m)];
+      for (const i of X.range(m)) {
+        const [x1, y1] = at(i), [x2, y2] = at(i + on), [x, y] = at(i, 107);
+        S("line", { x1, y1, x2, y2, class: "climb" }, above);
+        S("text", { x, y: y + 6, class: "name" }, above).textContent = i;
+      }
+      for (const i of X.range(m)) S("circle", { cx: at(i)[0], cy: at(i)[1], r: 9, class: `now${i ? "" : " first"}` }, above);
+    };
     const tell = () => {
-      say(side, X.sideWords(m, a));
       say(says, times ? `${X.motionWords(m, a, k)} Done ${times} ${times === 1 ? "time" : "times"}.` : "Press a motion, and press it again.");
     };
     const go = async (i) => {
@@ -122,10 +135,11 @@ export const pieces = {
       }));
       if (had) cols.querySelector(`[data-col="${a}"]`)?.focus({ preventScroll: true });
       draw();
+      ring();
       tell();
     };
-    box.prepend(choice([3, 4, 5, 6, 7, 8].map((n) => [n, `${n} places`]), 6, (n) => load(n, Math.min(a, n - 1))), cols);
-    box.append(side, keys, says);
+    box.prepend(choice([3, 4, 5, 6, 7, 8].map((n) => [n, `${n} places`]), 6, (n) => load(n, Math.min(a, n - 1))), cols, both);
+    box.append(keys, says);
     load(6, 1);
   },
 
@@ -166,7 +180,7 @@ export const pieces = {
       [...c, X.mod(c[0] + c[1], 6)].forEach((a, i) => {
         const cx = 100 + i * 200;
         for (const behind of [true, false]) {
-          for (const k of order(6, 0)) if (Math.cos((TAU * k) / 6) < -0.01 === behind) for (const n of X.range(6)) ball(g, { cx, base: 280, r: 62, step: 90, m: 6 }, [k, X.mod(k * a, 6) / 6 + n - 1], `now${i === 2 ? " third" : ""}`, 9);
+          for (const k of order(6, 0)) if (Math.cos(angle(k, 6)) < -0.01 === behind) for (const n of X.range(6)) ball(g, { cx, base: 280, r: 62, step: 90, m: 6 }, [k, X.mod(k * a, 6) / 6 + n - 1], `now${i === 2 ? " third" : ""}`, 9);
           if (behind) post(g, cx, 78, H);
         }
       });
@@ -189,11 +203,11 @@ export const pieces = {
   },
 
   vote(box) {
-    const n = 24, half = 12, W = 620, H = 330, x = (i) => 40 + (i % half) * 49, y = (h, i = 0) => (i < half ? 65 : 230) - h * 42;
+    const n = 24, half = window.innerWidth < 760 ? 6 : 12, W = 32 + half * 49, H = (n / half) * 165, x = (i) => 40 + (i % half) * 49, y = (h, i = 0) => 65 + 165 * Math.floor(i / half) - h * 42;
     let t = Array(n).fill(0), voted = false;
-    const svg = picture(box, `0 0 ${W} ${H}`, "The chosen balls of a flat column with 24 places, laid out in two rows"), says = line(), result = line();
+    const svg = picture(box, `0 0 ${W} ${H}`, "The chosen balls of a flat column with 24 places, laid out in rows"), says = line(), result = line();
     svg.setAttribute("role", "group");
-    for (const i of [0, half]) for (const h of [-1, 0, 1]) S("line", { x1: 15, x2: W - 15, y1: y(h, i), y2: y(h, i), class: h ? "rung" : "rung main" }, svg);
+    for (const i of X.range(n / half).map((k) => k * half)) for (const h of [-1, 0, 1]) S("line", { x1: 15, x2: W - 15, y1: y(h, i), y2: y(h, i), class: h ? "rung" : "rung main" }, svg);
     const spots = X.range(n).map((i) => {
       S("text", { x: x(i), y: y(-1, i) + 34, class: "name" }, svg).textContent = i;
       return [-1, 0, 1].map((h) => {
@@ -239,19 +253,24 @@ export const pieces = {
   ribbon(box) {
     const W = 640, H = 170, step = 160, mid = 85, on = new Set(), found = new Set();
     const svg = picture(box, `0 0 ${W} ${H}`, "A ribbon"), g = pane(svg, 0, 0, W, H), says = line(), row = el('<div class="flips"></div>');
-    const names = { long: "Reflection in the long line", glide: "Glide by half a step", upright: "Upright mirror", turn: "Half turn on the line of that mirror", beside: "Half turn a quarter step beside it" };
-    const mark = "M14 -12 L14 -62 L44 -50 L22 -38 L22 -12 Z";
+    const names = { long: "Reflection in the long line", glide: "Glide by half a step", upright: "Upright mirror at $0$", turn: "Half turn about $0$", beside: "Half turn about $\\frac14$" };
+    const toes = [[62, -19, 5], [64, -29, 3.6], [62.5, -37, 3.2], [59, -44, 2.8], [54, -50, 2.5]].map(([x, y, r]) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`).join("");
+    const mark = `M9 -31C9 -41 21 -42 28 -39C37 -36 45 -51 53 -42C60 -34 60 -17 52 -14C44 -12 38 -23 28 -22C19 -21 9 -22 9 -31Z${toes}`;
     const draw = () => {
       g.replaceChildren();
       S("line", { x1: 0, x2: W, y1: mid, y2: mid, class: "rung" }, g);
       const all = X.closure([...on]);
       for (const [e, d, p] of all) for (const n of X.range(7)) S("path", { d: mark, transform: `translate(${(n - 1 + p / 4) * step} ${mid}) scale(${e} ${d})`, class: d === 1 ? "mark" : "mark low" }, g);
+      [["0", 0], ["¼", 0.25]].forEach(([t, x]) => {
+        S("line", { x1: (1 + x) * step, x2: (1 + x) * step, y1: mid - 7, y2: mid + 7, class: "rung main" }, g);
+        S("text", { x: (1 + x) * step, y: mid + 27, class: "name small" }, g).textContent = t;
+      });
       if (on.size) found.add(X.kind([...on]).n);
       say(says, on.size ? X.ribbonWords([...on], found) : `Only shifts by a whole step bring this ribbon to itself. That is one kind.`);
       svg.setAttribute("aria-label", `A ribbon ${X.kinds[X.kind([...on]).n]}`);
     };
     for (const n in names) {
-      const b = el(`<button type="button" class="flip" aria-pressed="false">${names[n]}</button>`);
+      const b = el(`<button type="button" class="flip" aria-pressed="false">${inline(names[n])}</button>`);
       b.addEventListener("click", () => {
         on.has(n) ? on.delete(n) : on.add(n);
         b.setAttribute("aria-pressed", on.has(n));
@@ -272,7 +291,7 @@ export const pieces = {
       const [, gift] = X.lists[which], g = X.game(b, gift, X.DAYS);
       days.innerHTML = `<span>Day</span><span>Gift</span><span>You have</span>${X.range(X.DAYS + 1).map((k) => `<small>${k || "start"}</small><small>${k ? gift(k) : ""}</small><b class="${k < g.length ? "" : k === g.length ? "lost" : "none"}">${k < g.length ? inline(`$${g[k]}$`) : k === g.length ? "odd" : ""}</b>`).join("")}`;
       amount.innerHTML = inline(`$${b}$`);
-      say(says, X.gameWords(b, gift));
+      say(says, X.gameWords(b, X.lists[which]));
     };
     const amount = el('<output aria-label="First number"></output>'), row = el('<div class="buttons begin"></div>');
     const by = (d, text) => {

@@ -113,7 +113,7 @@ Let $x^2 + y^2 = mp$ with $1 < m < p$. Show that $m$ does not divide both $x$ an
 If it did, $m^2$ would divide $x^2 + y^2 = mp$, and so $m$ would divide $p$. A prime has only the divisors $1$ and $p$. As $1 < m < p$, this cannot be. For $m = p$ it could: $p^2 + 0^2 = p \cdot p$.
 :::
 
-So $m$ never divides both numbers, as long as it is smaller than $p$. *The first multiple has to be smaller than $p$.* This is easily arranged. Let $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $m < p$.
+So $m$ never divides both numbers, as long as $1 < m < p$. For $m = 1$ we have arrived. *So the first multiple of $p$ must be $mp$ with $m < p$.* This is easily arranged. Let $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $m < p$.
 
 :::atom ring.gauss.fermat | Fermat's theorem on two squares
 An odd prime $p$ is a sum of two squares of integers exactly if $p \equiv 1 \pmod 4$.
@@ -131,7 +131,7 @@ Euclid's algorithm knows a still shorter way. Divide $773$ by $317$, then $317$ 
 
 $$139,\ 39,\ 22,\ 17,\ 5,\ 2,\ 1 .$$
 
-Stop at the first one whose square is less than $773$. This is $22$, and the next one is $17$. *Their squares add up to $773$.* [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it. There one stops in the middle of the list of digits. This is the same place: if $x > y$ are the two numbers there, the number before them is at least $x + y$, and $(x + y)^2 > x^2 + y^2 = p$.
+Look at $317$ and then at these remainders. Stop at the first number whose square is less than $773$. This is $22$, and the next one is $17$. *Their squares add up to $773$.* (For $p = 5$ and $x = 2$ one stops at once, at $2$. The next number is the remainder $1$, and $2^2 + 1^2 = 5$.) [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it. There one stops in the middle of the list of digits. This is the same place: if $x > y$ are the two numbers there, the number before them is at least $x + y$, and $(x + y)^2 > x^2 + y^2 = p$.
 
 ::drills start
 
@@ -177,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Sums of two squares can be multiplied, and the product is one again.
 - To remove a factor $m$, multiply by a pair with the same remainders modulo $m$. Then $m^2$ can be cancelled.
 - The smallest remainders make the multiple at most half as large.
-- The first multiple must be smaller than $p$. Then the descent cannot stop before $1$.
+- The first multiple must be $mp$ with $m < p$. Then the descent cannot stop before $m = 1$.
 - For $x^2 + 5y^2$ the same step can lead up.
 - Euclid's algorithm, stopped in the middle, finds the two squares at once.
 :::

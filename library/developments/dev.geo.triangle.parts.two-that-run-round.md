@@ -160,6 +160,8 @@ The area is $\frac{3\sqrt3}4(|Q|^2 - |P|^2)$, and this is $0$ for $|Q| = |P|$.
 If one part is a point, the triangle is equilateral. If both are equally large, the three corners are on one line. This was your guess about the two parts:
 :::
 
+The two parts come back in several places. Their two numbers are [the whole content of a derivative](/read/dev.geo.triangle.ellipse.two-nails). Their ratio is a point on a sphere, and there one can ask [how likely an obtuse triangle is](/read/dev.geo.triangle.sphere.three-darts). And polygons with more corners [have more parts, which one can remove one by one](/read/dev.geo.triangle.rounds.crooked-quadrilateral).
+
 ## What to take with you
 
 :::pause

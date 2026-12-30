@@ -18,17 +18,19 @@ export default function Dog() {
   const n = r === 0 && m === 1 ? null : turns(pts);
   const size = Math.max(1, ...pts.map(([a, b]) => Math.max(Math.abs(a), Math.abs(b))));
   const P = ([a, b]: [number, number]) => `${(430 + (135 * a) / size).toFixed(1)} ${(155 - (135 * b) / size).toFixed(1)}`;
+  // The nearest that the image comes to 0. The mark at 0 is so small that it does not touch the image.
+  const near = Math.min(...pts.map(([a, b]) => Math.hypot(a, b)));
   const names = MAPS.map((x) => x.name);
   return (
     <>
-      <p>On the left z runs around a circle. On the right you see the way of its image, and the point 0. Pull the radius down to 0.</p>
+      <p>On the left z runs around a circle. On the right you see the way of its image. The two grey lines cross at 0. The words below tell whether the image passes through 0. Pull the radius down to 0.</p>
       <Choose names={names} at={m} on={setM} label="The function" />
       <svg ref={svg} viewBox="0 0 640 390" className="art dog" role="group" aria-label="A circle and its image">
         <path className="guide" d={`M20 155H270M145 30V280M290 155H570M430 15V295M${L} ${Y}H${L + W}`} />
         <circle className="walk" cx={145} cy={155} r={60 * r} />
         <path className="image" d={`M${pts.filter((_, k) => k % 6 === 0).map(P).join("L")}Z`} />
         {r === 0 && <circle className="tree" cx={P(pts[0]).split(" ")[0]} cy={P(pts[0]).split(" ")[1]} r="5" />}
-        <circle className="tree" cx={430} cy={155} r="7" />
+        {n !== null && <circle className="tree" cx={430} cy={155} r={Math.min(7, (0.4 * 135 * near) / size).toFixed(2)} />}
         {[0, 1, 2].map((k) => (
           <text key={k} x={L + (W * k) / 2} y={Y + 32} textAnchor="middle">
             {k}
@@ -38,7 +40,7 @@ export default function Dog() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">
-          Radius {dec(r)}: {n === null ? "the image passes through 0" : `the image turns ${n === 1 ? "once" : `${dec(n, 0)} times`} around 0`}
+          Radius {dec(r)}: {n === null ? "the image passes through 0" : `the image turns ${n === 1 ? "once" : `${dec(n, 0)} times`} around 0`}.{n === null ? "" : ` It comes as near to 0 as about ${near.toPrecision(2)}.`}
         </p>
         <p>
           {n === null

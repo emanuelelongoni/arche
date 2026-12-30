@@ -85,7 +85,7 @@ There is a continuous map from the interval $[0, 1]$ to the square $[0, 1] \time
 The straight walks between the times $0, \frac13, \frac23, 1$, and between $0, \frac19, \frac29, \frac13, \frac23, \frac79, \frac89, 1$. The long middle walk stays as it is for ever.
 :::
 
-:::pause yes
+:::pause no
 Can a path fill the square and come to each point only *once*?
 +++
 No. A continuous bijection from a compact space to a Hausdorff space is [a homeomorphism](/read/dev.top.finite.new-point.over-the-top). If one takes an inner point out of the interval, two pieces remain. If one takes any point $p$ out of the square, it stays in one piece: two other points can be joined by a segment or, if $p$ lies on it, by a way with one corner that avoids $p$. So there is no homeomorphism.

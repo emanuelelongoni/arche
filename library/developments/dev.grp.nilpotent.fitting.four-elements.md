@@ -47,7 +47,7 @@ It does not bring anything up. Each $\gamma_m(H)$ is mapped to itself by all aut
 So a commutator with at least $m$ entries $H$ lies in $\gamma_m(H)$. If there are $c + d + 1$ entries, at least $c + 1$ of them are $H$, or at least $d + 1$ are $K$. In both cases the commutator is $\{e\}$.
 :::
 
-*So the class is at most $c + d$*, and this number can be reached. In the group of the square the four turns are a commutative normal subgroup. So are $e$, the half turn and two reflections in opposite positions. Both have class $1$. [Together they generate the whole group][^fours], and it has class $2$.
+*So the class is at most $c + d$*, and this number can be reached. In the group of the square the four turns are a commutative normal subgroup. So are $e$, the half turn and two reflections whose axes are perpendicular. Both have class $1$. [Together they generate the whole group][^fours], and it has class $2$.
 
 [^fours]: ![two-fours]
   The turns $e, r, r^2, r^3$ and the normal subgroup $e, r^2, s, r^2s$. Their common part is $\{e, r^2\}$, so the product has $\frac{4 \cdot 4}2 = 8$ elements.
@@ -68,13 +68,13 @@ Every finite group $G$ has a nilpotent normal subgroup $F(G)$ that contains all 
 
 From now on let $F = F(G)$. Because $F$ is normal, each $g \in G$ moves the elements of $F$: it takes $x$ to $gxg^{-1}$.
 
-::live grp-nilpotent/movers
-
 :::pause
 When do two elements $g$ and $h$ move the elements of $F$ in the same way? How many elements belong to each way?
 +++
 $gxg^{-1} = hxh^{-1}$ for all $x \in F$ says that $h^{-1}g$ commutes with each $x \in F$. Let $C$ be the subgroup of all elements of $G$ that commute with every element of $F$. So $g$ and $h$ move $F$ in the same way exactly if $gC = hC$. Each way belongs to $|C|$ elements.
 :::
+
+::live grp-nilpotent/movers
 
 So
 
@@ -146,7 +146,7 @@ For the other half it is enough to look at [the lowest layer][^low]. Here the ni
 
 [^low]: For the layers above it one divides by the terms of the chain. The image of $F(G)$ in $G/K$ is nilpotent and normal, so it lies in $F(G/K)$.
 
-This is how $F$ is used in proofs. If all layers are *lines*, that is, have a prime number of elements, then [the automorphisms of each layer commute](/read/dev.grp.homs.cyclic-unit-groups.which-moduli). So every commutator of $G$ does nothing on every layer. By the theorem $G' \subseteq F(G)$, and $G/F(G)$ is commutative. An older proof of [Huppert's theorem on groups in which all maximal subgroups have prime index](/read/dev.grp.solvable.huppert.hidden-floor) uses this for the layers above a hidden floor. Then it finds a line on this floor. [You can read it now](/atom/grp.solvable.huppert-converse).
+This is how $F$ is used in proofs. If all layers are *lines*, that is, have a prime number of elements, then each automorphism of a layer [is a map $x \mapsto x^k$](/read/dev.grp.zoo.q8-automorphisms.names-on-a-cube), and two such maps commute. So every commutator of $G$ does nothing on every layer. By the theorem $G' \subseteq F(G)$, and $G/F(G)$ is commutative. An older proof of [Huppert's theorem on groups in which all maximal subgroups have prime index](/read/dev.grp.solvable.huppert.hidden-floor) uses this for the layers above a hidden floor. Then it finds a line on this floor. [You can read it now](/atom/grp.solvable.huppert-converse).
 
 ::drills layers
 
@@ -165,7 +165,7 @@ Let $F$ have four elements. Conjugating with $g$ permutes the elements of $F$ an
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Two nilpotent *normal* subgroups generate a nilpotent one. The classes add up at most.
+- Two nilpotent *normal* subgroups generate a nilpotent one. Its class is at most the sum of the two classes.
 - So a finite group has a largest nilpotent normal subgroup $F(G)$, the Fitting subgroup.
 - In a finite *solvable* group everything that commutes with $F$ lies in $F$. So $|G|$ divides $|Z(F)| \cdot |\operatorname{Aut}(F)|$. In $A_5$ this fails.
 - $F$ consists of the elements that do nothing on any layer of a normal chain that cannot be refined.

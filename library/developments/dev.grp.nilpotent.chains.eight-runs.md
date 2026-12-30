@@ -142,7 +142,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A symmetry of finite order that does nothing on every layer is the identity if its order has no common prime with $|G|$.
 :::
 
-*What comes next?* For the strings of bits one can take all possible chains with eight steps. [Each has its own group of machines, and together they are the Sylow subgroups](/read/dev.grp.sylow.flags.what-each-one-belongs-to) of the group of all invertible matrices.
+*What comes next?* For the strings of bits one can take all possible chains with eight steps. [Each has its own group of machines, and together they are the Sylow subgroups for the prime $2$](/read/dev.grp.sylow.flags.what-each-one-belongs-to) of the group of all invertible matrices with eight rows modulo $2$.
 
 ## Problems
 

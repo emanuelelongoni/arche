@@ -54,7 +54,7 @@ So a normal subgroup $Q$ is moved by the powers of a single element $x$. In $S_3
 [^pic]: ![carousel]
   In $A_4$ conjugating with $(1\,2\,3)$ moves the three elements of $V$ other than $e$ round.
 
-Most of the proof consists of using one remark three times. In a finite nilpotent group [two elements commute if their orders have no common prime](/read/dev.grp.nilpotent.finite.orders-that-multiply). So let $A$ be a subgroup of $G$ whose number of elements is a power of one prime, and let $B$ be a *normal* subgroup that belongs to another prime. *If $AB$ is not all of $G$, then $AB$ is nilpotent, and the elements of $A$ commute with those of $B$.*
+Most of the proof consists of using one remark again and again. In a finite nilpotent group [two elements commute if their orders have no common prime](/read/dev.grp.nilpotent.finite.orders-that-multiply). So let $A$ be a subgroup of $G$ whose number of elements is a power of one prime, and let $B$ be a *normal* subgroup that belongs to another prime. *If $AB$ is not all of $G$, then $AB$ is nilpotent, and the elements of $A$ commute with those of $B$.*
 
 To begin with one needs a normal subgroup $N$ with a prime index $p$. It exists because [$G$ is solvable][^solv]. As $N$ is nilpotent, its Sylow subgroups are normal in $N$, and then even in $G$. For the primes $r \ne p$ they are the Sylow subgroups of $G$. So only a Sylow subgroup $P$ for $p$ is not normal. For otherwise $G$ would be nilpotent.
 

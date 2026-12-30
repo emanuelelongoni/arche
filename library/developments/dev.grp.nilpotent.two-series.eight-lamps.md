@@ -34,7 +34,7 @@ With six lamps $2^k$ places never lead back to the start, since $6$ does not div
 [^two]: ![rows]
   One lamp among eight, and the eight ticks after it. In the rows $1$, $2$ and $4$ exactly two lamps are on.
 
-Nothing in this used the number six, except that it does not divide any power of $2$. So everything goes dark, from every pattern, exactly if the number of lamps is a [power of $2$][^one].
+In the same way $2^k$ ticks compare lamps that are $2^k$ places apart. Among eight lamps the lamp eight places further is the lamp itself, so after eight ticks everything is dark. With six lamps $2^k$ places never lead back to the start, and a single lit lamp never dies out. This used nothing about the number six, except that it does not divide any power of $2$. So everything goes dark, from every pattern, exactly if the number of lamps is a [power of $2$][^one].
 
 [^one]: One lamp alone counts too, since $1 = 2^0$. Its right neighbour is the lamp itself, so it goes out at the first tick.
 
@@ -42,7 +42,7 @@ Nothing in this used the number six, except that it does not divide any power of
 This was your guess:
 :::
 
-If you tried only eight lamps, you may have thought that each tick loses something. With six lamps something is lost at the first tick, for the number of lit lamps is even from then on. After that the patterns go round in a circle.
+If you tried only eight lamps, you may have thought that each tick loses something. With six lamps something is lost only at the first two ticks. For example, after the first one the number of lit lamps is even. From the second tick on the patterns go round in a circle. For some patterns this circle is only the dark one, but not for a single lit lamp.
 
 :::pause
 Eight ticks are enough for eight lamps. Are fewer enough for every pattern?
@@ -58,7 +58,7 @@ One lit lamp is such a pattern. If it were dark after $m < 8$ ticks, so would be
 
 ## The tick is a commutator
 
-Why does this stand in a text on groups? Let $t$ be the turn of the circle by one place, and let a pattern $f$ be the action "switch the lamps of $f$". Patterns and turns together form [a group][^wreath]. In it $tft^{-1}$ is the pattern $f$, turned by one place. A pattern is its own inverse. So the commutator
+Why does this stand in a text on groups? Let $t$ be the turn of the circle by one place, and let a pattern $f$ be the action "switch the lamps of $f$". Patterns and turns together form [a group][^wreath]. In it $tft^{-1}$ is the pattern $f$, turned by one place. A pattern is its own inverse. The *commutator* of two elements $a$ and $b$ is $[a, b] = aba^{-1}b^{-1}$. It is $e$ exactly if $ab = ba$. Here it is
 
 $$[f, t] = f\,t\,f^{-1}t^{-1} = f \cdot tft^{-1}$$
 
@@ -105,7 +105,7 @@ So the class is the number of rounds. Class $1$ means that the group is commutat
 [^any]: A comparison over $j$ places is one tick of some pattern: add the patterns that are turned by $0, 1, \dots, j-1$ places, and let the clock tick once. The commutator of two elements of the group is a sum of two comparisons, and that of a pattern with any element is one comparison. So after $m$ rounds one has a pattern that comes out of $m$ ticks. After eight ticks all is dark.
 
 :::note
-*The wrong turn.* "In a finite group each round loses something, so it has to end." A round may lose nothing. If $\gamma_{k+1} = \gamma_k$ once, then it stays so for ever, and if this is not $\{e\}$, the game never ends.
+*The wrong turn.* "In a finite group each round loses something, so it has to end." A round may lose nothing. If $\gamma_{k+1} = \gamma_k$ once, then it stays so for ever, and if this is not $\{e\}$, no number of rounds is enough for all choices.
 :::
 
 ::drills above
@@ -132,9 +132,9 @@ is the *upper central series*. It climbs, while the $\gamma_i$ descend. Do they 
 For every group $G$ and every $c \ge 0$: $Z_c = G$ exactly if $\gamma_{c+1} = \{e\}$. In this case $\gamma_{c+1-i} \subseteq Z_i$ for $0 \le i \le c$.
 :::
 
-*From below to above.* If $\gamma_{c+1} = \{e\}$, then all commutators with $c$ rounds are $e$. So every element is in $Z_c$.
+*If the lower series arrives.* If $\gamma_{c+1} = \{e\}$, then all commutators with $c$ rounds are $e$. So every element is in $Z_c$.
 
-*From above to below.* Here one has to be careful. $\gamma_3$ contains commutators $[a, x]$ in which $a$ is a *product* of commutators, and not one commutator. But this is no obstacle, because the $Z_i$ are subgroups.
+*If the upper series arrives.* Here one has to be careful. $\gamma_3$ contains commutators $[a, x]$ in which $a$ is a *product* of commutators, and not one commutator. But this is no obstacle, because the $Z_i$ are subgroups.
 
 :::pause
 Let $Z_c = G$. Show $\gamma_2 \subseteq Z_{c-1}$, then $\gamma_3 \subseteq Z_{c-2}$, and go on.
@@ -142,7 +142,7 @@ Let $Z_c = G$. Show $\gamma_2 \subseteq Z_{c-1}$, then $\gamma_3 \subseteq Z_{c-
 Each commutator $[g, x]$ lies in $Z_{c-1}$, because $g$ lies in $Z_c$. As $Z_{c-1}$ is a subgroup, it contains everything that these commutators generate. So $\gamma_2 \subseteq Z_{c-1}$. If $\gamma_{i} \subseteq Z_{c+1-i}$, then all $[a, x]$ with $a \in \gamma_i$ lie in $Z_{c-i}$, and so does all of $\gamma_{i+1}$. At the end $\gamma_{c+1} \subseteq Z_0 = \{e\}$. On the way we have found $\gamma_{c+1-i} \subseteq Z_i$.
 :::
 
-The same argument shows more. [Every chain][^squeeze] from $\{e\}$ to $G$ in which commutators with $G$ lead down one step has its terms between those of the two series. *The upper series climbs as fast as possible, and the lower one falls as fast as possible.* So neither can be shorter than the class.
+The same argument shows more. [Every chain][^squeeze] from $\{e\}$ to $G$ in which commutators with $G$ lead down one step has its terms between those of the two series. *The upper series climbs as fast as possible, and the lower one falls as fast as possible.* So no such chain can be shorter than the class.
 
 [^squeeze]: ![squeeze]
   Such a chain is called a *central series*. Here $G$ is the product of a group with two elements and the group of the square. The lower series is on the left, the upper one on the right.

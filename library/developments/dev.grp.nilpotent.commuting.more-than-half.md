@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Choose two elements of a finite group at random. The same one may come twice. In the group of the symmetries of a square they commute with the chance $\frac58$, in the group of the symmetries of a triangle with the chance $\frac12$.
+Choose two elements of a finite group at random. The same one may come twice. The chance that they commute is called the *commuting probability* of the group, or its commutativity degree. In the group of the symmetries of a square it is $\frac58$, in the group of the symmetries of a triangle $\frac12$.
 
 Here is a third group. Its elements are the triples $(a, b, c)$, where $a$ and $b$ are pairs of bits and $c$ is one bit. One multiplies them by
 
@@ -22,6 +22,8 @@ Look for a finite group with a chance strictly between $\frac{17}{32}$ and $\fra
 :::
 
 ## What one finds
+
+The quickest way to a chance is [to count classes](/read/dev.grp.actions.orbit-counting.commuting): it is the number of conjugacy classes divided by the number of elements. The square has $5$ classes and $8$ symmetries.
 
 ::live grp-nilpotent/share
 
@@ -50,21 +52,23 @@ $$\frac n2 < nd \le 1 + \frac{n - 1 - t}2 + \frac t3 = \frac{n + 1}2 - \frac t6 
 So $\frac t6 < \frac12$, and $t \le 2$.
 :::
 
-So such elements are very rare. It is tempting to stop here and say that the rows with $\frac13$ do not matter much. *But one cannot get rid of them by counting alone.* Two such cosets are allowed so far.
+So such elements are very rare. It is tempting to stop here and say that the rows with $\frac13$ do not matter much. *But one cannot get rid of them by counting alone.* The count allows $t = 1$ and $t = 2$.
 
 ## A product of two good ones
 
-Here one needs an idea. Suppose that $u$ has $m(u) \ge 3$. We write $u = x \cdot x^{-1}u$, and choose $x$ so that both factors are good, that is, $m(x) = 2$ and $m(x^{-1}u) = 2$. Nearly every $x$ will do. For what can go wrong? Either $m(x) \ne 2$, and $x$ lies in $Z$ or in one of the $t$ cosets. Or $m(x^{-1}u) \ne 2$. These are again [at most $t + 1$ cosets of elements $x$][^four]. Together at most $2t \le 4$ cosets are bad.
+Here one needs an idea. Suppose that $u$ has $m(u) \ge 3$. We write $u = x \cdot x^{-1}u$, and choose $x$ so that both factors are good, that is, $m(x) = 2$ and $m(x^{-1}u) = 2$. What can go wrong? Either $m(x) \ne 2$, and $x$ lies in $Z$ or in one of the $t$ cosets. Or $m(x^{-1}u) \ne 2$. These are again [at most $t + 1$ cosets of elements $x$][^four]. Together at most $2t \le 4$ cosets are bad.
+
+And there are more than four cosets. For $C(u)$ contains $Z$ and also $u$, which is not in $Z$. So $C(u)$ has at least two cosets of $Z$, and $n \ge 3 \cdot 2 = 6$. *So there is a good $x$.*
 
 [^four]: If $x$ runs through all cosets, so does $x^{-1}u$. So the second kind of failure happens for $t + 1$ cosets too. But two of them are already counted in the first kind. For $x \in Z$ the element $x^{-1}u$ has $m \ge 3$, and for $x \in uZ$ it is central. So together there are at most $(t + 1) + (t + 1) - 2 = 2t$.
 
 :::pause
 Let $x$ be good. An element that commutes with $x$ and with $x^{-1}u$ commutes with $u$. What does this say about $m(u)$? You may use that the common part of two subgroups of index $2$ has the index $2$ or $4$.
 +++
-The common part $D$ of $C(x)$ and $C(x^{-1}u)$ lies in $C(u)$. So $m(u)$, the index of $C(u)$, divides the index of $D$, and this is $2$ or $4$. As $m(u) \ge 3$, both are $4$, and $C(u) = D$.
+The common part of $C(x)$ and $C(x^{-1}u)$ lies in $C(u)$. Call it $D$. So $m(u)$, the index of $C(u)$, divides the index of $D$, and this is $2$ or $4$. As $m(u) \ge 3$, both are $4$, and $C(u) = D$.
 :::
 
-So $u$ commutes with only a quarter of $G$. Now comes the contradiction. The element $u$ lies in $C(u) = D$, and $D \subseteq C(x)$. So $u$ commutes with $x$. *This holds for every good $x$, and nearly all $x$ are good.*
+So $u$ commutes with exactly a quarter of $G$, namely with those elements that commute with both $x$ and $x^{-1}u$. Now comes the contradiction. The element $u$ commutes with itself, so it is one of them, and it commutes with $x$. *This holds for every good $x$, and all but at most four cosets are good.*
 
 :::pause
 Finish this. There are $n$ cosets of $Z$, at most $4$ of them are not good, and $C(u)$ consists of $\frac n4$ cosets. Why is $n \ge 8$?
@@ -128,6 +132,8 @@ The groups at the beginning show that each $s$ occurs: take lists $a$ and $b$ of
 Let more than half of all pairs of a finite group commute. Then $d = 1$, or $d = \frac12(1 + 4^{-s})$ with a whole number $s \ge 1$. So the group is nilpotent of class at most $2$.
 :::
 
+The largest number below $1$ is $\frac58$. It belongs to $s = 1$, that is, to the groups whose centre has exactly four cosets.
+
 The possible numbers are $1, \frac58, \frac{17}{32}, \frac{65}{128}, \frac{257}{512}, \dots$ [They crowd towards one half from above.][^line] David Rusin found this in $1979$, and Paul Lescot described the groups more closely in $1995$.
 
 [^line]: ![points]
@@ -161,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Splitting off two elements that do not commute gives a factor $4$ each time.
 :::
 
-*What comes next?* The square and the group with $32$ elements have a centre with two elements, and all their commutators lie in it. Can the same question be asked about other laws? If more than three quarters of all elements satisfy $x^2 = e$, [the group is commutative](/read/dev.grp.self.three-quarters.sixty-one-of-eighty).
+*What comes next?* Can the same question be asked about other laws? If more than three quarters of all elements satisfy $x^2 = e$, [the group is commutative](/read/dev.grp.self.three-quarters.sixty-one-of-eighty).
 
 ## Problems
 

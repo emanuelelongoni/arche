@@ -72,7 +72,8 @@ def page(title="What does an invertible derivative give?", commission=True):
 
 
 def sha_of(text):
-    return hashlib.sha1(text.encode()).hexdigest()
+    data = text.encode()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 class GitHub:
@@ -130,10 +131,18 @@ class GitHub:
             return self.tree(parts[2])
         return {"content": base64.b64encode(self.blobs[parts[2]].encode()).decode()}
 
-    def __call__(self, *command):
-        if command[:2] == ("git", "cat-file"):
-            text = self.local.get(command[3])
-            return subprocess.CompletedProcess(command, 0 if text else 128, text or "", "")
+    def __call__(self, *command, data=None):
+        if command == ("git", "rev-parse", "--is-shallow-repository"):
+            return subprocess.CompletedProcess(command, 0, "true\n", "")
+        if command == ("git", "cat-file", "--batch"):
+            rows = []
+            for sha in data.decode().splitlines():
+                if sha in self.local:
+                    text = self.local[sha].encode()
+                    rows.append(f"{sha} blob {len(text)}\n".encode() + text + b"\n")
+                else:
+                    rows.append(f"{sha} missing\n".encode())
+            return subprocess.CompletedProcess(command, 0, b"".join(rows), b"")
         assert command[:2] == ("gh", "api") and len(command) == 3, "the check only reads"
         path = command[2].removeprefix(begun.REPO + "/")
         self.asked.append(path)
@@ -377,3 +386,133 @@ def test_all_lists_every_text(hub, ask):
     hub.pull(5, {ID: page()}, draft=True)
     code, said = ask("--all")
     assert code == 0 and re.search(rf"implicit +{ID}  What does", said) and "#5 (draft)" in said
+
+
+def test_a_partial_header_reloads_the_exact_blob_or_says_unknown(hub, ask):
+    without_the_written_one(hub)
+    original = page("A different title")
+    hub.pull(5, {FREE: original}, draft=True)
+    row = hub.files[5][0]
+    row["patch"] = row["patch"].split("+commission:")[0]
+    code, said = ask("implicit")
+    assert code == 1 and f"begun: {FREE}" in said and "#5 (draft)" in said
+    hub.fails.add("git/blobs/" + row["sha"])
+    assert ask("implicit")[0] == 2
+    assert ask("--id", FREE)[0] == 1
+
+
+@pytest.mark.parametrize("padding", ["# comment\n" * 17, ""])
+def test_a_commission_can_wrap_or_follow_a_long_header(hub, ask, padding):
+    without_the_written_one(hub)
+    text = page("A different title").replace("commission:", padding + "commission:")
+    hub.pull(5, {FREE: text.replace(" of the inquiry", "\n  of the inquiry")}, patch=False)
+    assert ask("implicit")[0] == 1
+
+
+def test_a_commission_quoted_in_the_body_is_not_a_match(hub, ask):
+    without_the_written_one(hub)
+    hub.pull(5, {FREE: page("Another title", False) + page()})
+    assert ask("implicit")[0] == 0
+
+
+@pytest.mark.parametrize("commission", [True, False])
+def test_a_merged_reading_can_have_a_different_atom(hub, ask, commission):
+    without_the_written_one(hub)
+    text = page("A different title") if commission else page(commission=False)
+    hub.trees["main"][f"{begun.READINGS}/{FREE}.md"] = text
+    code, said = ask("implicit")
+    assert code == 1 and f"begun: {FREE}" in said
+
+
+@pytest.mark.parametrize("repeat", [True, False])
+def test_incomplete_short_file_lists_are_unknown_but_keep_the_hits(hub, ask, repeat):
+    hub.pull(5, {ID: page(), FREE: page("Another title")})
+    original = hub.answer
+
+    def partial(path):
+        response = original(path)
+        if path.startswith("pulls/5/files"):
+            return response[:1] * (2 if repeat else 1)
+        return response
+
+    hub.answer = partial
+    code, said = ask("--id", FREE)
+    assert code == 2 and "1 of its 2 files" in said
+    assert ask("--id", ID)[0] == 1
+
+
+def test_recheck_files_when_only_the_base_revision_moves(hub, ask):
+    hub.pull(5, {ID: page()})
+    original = hub.answer
+
+    def moving(path):
+        if path.startswith("pulls?") and "pulls/5" in hub.asked:
+            hub.pulls[0]["base"]["sha"] = "c" * 40
+            hub.files[5] = [hub.file(FREE, page(), "added", True)]
+        return original(path)
+
+    hub.answer = moving
+    code, said = ask("--id", ID, FREE)
+    assert code == 1 and f"{FREE}: taken" in said and f"{ID}: nothing found" in said
+    assert "cccccccccccc" in said and "bbbbbbbbbbbb" not in said
+
+
+def test_mismatched_remote_blob_is_not_evidence(hub, ask):
+    without_the_written_one(hub)
+    hub.pull(5, {FREE: page()}, patch=False)
+    hub.blobs[sha_of(page())] = page("An unrelated reading", False)
+    code, said = ask("implicit")
+    assert code == 2 and "mismatched blob" in said
+
+
+def test_local_history_reads_only_the_requested_commits(tmp_path, monkeypatch):
+    monkeypatch.setattr(begun, "ROOT", tmp_path)
+
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                        "-c", "commit.gpgSign=false", *args], cwd=tmp_path, text=True).strip()
+
+    git("init", "-q")
+    folder = tmp_path / begun.READINGS
+    folder.mkdir(parents=True)
+    old, new = folder / f"{ID}.md", folder / f"{FREE}.md"
+    old.write_text(page("An entrée"))
+    git("add", ".")
+    git("commit", "-qm", "base")
+    base = git("rev-parse", "HEAD")
+    old.rename(new)
+    git("add", "-A")
+    git("commit", "-qm", "move")
+    tip = git("rev-parse", "HEAD")
+    new.write_text("uncommitted")
+    before = git("show-ref"), git("status", "--porcelain")
+    sha = sha_of(page("An entrée"))
+    assert begun.local_files(base, tip) == [dict(filename=f"{begun.READINGS}/{FREE}.md", sha=sha, status="added")]
+    assert begun.local_files(tip, tip) == []
+    assert begun.local_files(base, "a" * 40) is None
+    assert begun.local_blobs(["a" * 40, sha, sha]) == {sha: page("An entrée").encode()}
+    assert before == (git("show-ref"), git("status", "--porcelain"))
+
+
+def test_a_partial_scan_does_not_clear_a_second_id(hub, ask):
+    hub.pull(5, {ID: page()})
+    hub.fails.add("git/ref/heads/main")
+    code, said = ask("--id", ID, FREE)
+    assert code == 1 and f"{ID}: taken" in said and f"{FREE}: unknown" in said and "Incomplete scan" in said
+
+
+def test_one_blob_is_compared_for_all_its_locations(hub, ask):
+    without_the_written_one(hub)
+    hub.pull(5, {ID: page()}, patch=False)
+    hub.trees["main"][f"{begun.READINGS}/{FREE}.md"] = page()
+    code, said = ask("implicit", "--all")
+    assert code == 1 and f"begun: {ID}" in said and f"begun: {FREE}" in said
+    assert hub.asked.count("git/blobs/" + sha_of(page())) == 1
+
+
+def test_repeated_full_page_is_a_gap(hub, ask):
+    hub.pull(5, {f"dev.a.b.c.n{i}": "x" for i in range(100)})
+    original = hub.answer
+    hub.answer = lambda path: hub.files[5] if path.startswith("pulls/5/files") else original(path)
+    code, said = ask("--id", FREE)
+    assert code == 2 and "same page" in said

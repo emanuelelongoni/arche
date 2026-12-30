@@ -18,7 +18,7 @@ found. 2: nothing was found, but not everything could be read. What was found is
 It needs `gh`, reads GitHub as it stands now and not this checkout's branches, and changes nothing in either.
 It cannot see work that is not pushed, a pushed branch without a pull request, or somebody who starts at the
 same moment. So let one named writer have each entry, and open a draft pull request with your first page.
-Merged readings are compared by the `exists` of the design and by their atom, not by their question.
+For unwritten entries, compare the complete reading headers on both branches as well as in pull requests.
 """
 import argparse
 import base64
@@ -35,6 +35,8 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 
 import yaml
+
+HEADER_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = "docs/proposals/levels/designs"
@@ -53,9 +55,12 @@ class Unknown(Exception):
     """Something could not be read. The rest is still worth printing."""
 
 
-def run(*command):
+def run(*command, data=None):
     try:
-        return subprocess.run(command, capture_output=True, text=True, cwd=ROOT, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+        # Also refuse lazy fetches on Git versions predating GIT_NO_LAZY_FETCH.
+        env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1", "GIT_ALLOW_PROTOCOL": ""}
+        return subprocess.run(command, capture_output=True, input=data, text=data is None, cwd=ROOT,
+                              env=env)
     except FileNotFoundError:
         raise Unknown(f"{command[0]} is not installed") from None
 
@@ -83,6 +88,10 @@ def pages(path):
             got = api(f"{path}{'&' if '?' in path else '?'}per_page=100&page={n}")
         except Unknown as why:
             return out, str(why)
+        if not isinstance(got, list):
+            return out, "expected a list"
+        if n > 1 and got and got == out[-len(got):]:
+            return out, "the same page was returned twice"
         out += got
         if len(got) < 100:
             return out, None
@@ -104,36 +113,124 @@ def folder(commit, path):
         sha = names[part]
 
 
-def blob(sha):
-    """The file with exactly this content, from this checkout if it is here, else from GitHub."""
+def local_blobs(ids):
+    """One read of all available headers by immutable blob ID, even in a partial checkout."""
+    ids = list(dict.fromkeys(ids))
+    if not ids:
+        return {}
+    if not all(re.fullmatch("[0-9a-f]{40}", sha) for sha in ids):
+        raise Unknown("invalid blob ID")
     try:
-        here = run("git", "cat-file", "blob", sha)
+        here = run("git", "cat-file", "--batch", data="".join(sha + "\n" for sha in ids).encode())
     except Unknown:
-        here = None
-    return here.stdout if here and not here.returncode else base64.b64decode(api(f"git/blobs/{sha}")["content"]).decode("utf-8")
+        return {}
+    out, data = {}, here.stdout
+    start = 0
+    for sha in ids:
+        end = data.find(b"\n", start)
+        if end == -1:
+            break
+        meta = data[start:end].split()
+        start = end + 1
+        if meta == [sha.encode(), b"missing"]:
+            continue
+        if len(meta) != 3 or meta[:2] != [sha.encode(), b"blob"] or not meta[2].isdigit():
+            break
+        end = start + int(meta[2])
+        if data[end:end + 1] != b"\n":
+            break
+        out[sha] = data[start:end]
+        start = end + 1
+    return out
+
+
+def remote_blob(sha):
+    """GitHub can answer for a blob absent from the local object store."""
+    data = api(f"git/blobs/{sha}")
+    try:
+        raw = base64.b64decode("".join(data["content"].split()), validate=True)
+        if (data.get("truncated") or data.get("sha", sha) != sha
+                or hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest() != sha):
+            raise Unknown(f"incomplete or mismatched blob {sha[:12]}")
+        return raw.decode("utf-8")
+    except (KeyError, AttributeError, ValueError) as error:
+        raise Unknown(f"cannot read blob {sha[:12]}") from error
 
 
 def head(text):
-    """Title, entry and inquiry from the first lines of a page, or of the patch that adds it."""
-    lines = [line.removeprefix("+") for line in text.splitlines() if not line.startswith("@@")][:16]
-    top = "\n".join(lines)
-    title = re.search(r"^title: *(.+)$", top, re.M)
-    named = NAMED.search(top)
-    return {"title": title.group(1).strip("'\" ") if title else "",
+    """A partial patch can show the title and still omit the commission. Require the closing line."""
+    empty = {"title": "", "entry": None, "inquiry": None}
+    if text.startswith("@@ -0,0 "):
+        text = "\n".join(line[1:] for line in text.splitlines()[1:] if line.startswith("+"))
+    match = re.match(r"\A---\r?\n(.*?)^---[ \t]*\r?$", text, re.S | re.M)
+    if not match:
+        return empty
+    try:
+        fields = yaml.load(match[1], Loader=HEADER_LOADER)
+    except yaml.YAMLError:
+        return empty
+    if not isinstance(fields, dict) or not isinstance(fields.get("title"), str):
+        return empty
+    named = NAMED.search(" ".join(str(fields.get("commission", "")).split()))
+    return {"title": fields["title"].strip(),
             "entry": named.group(1) if named else None, "inquiry": named.group(2) if named else None}
 
 
-def added(pull):
+def full_history():
+    try:
+        return run("git", "rev-parse", "--is-shallow-repository").stdout.strip() == "false"
+    except Unknown:
+        return False
+
+
+def local_files(base, head):
+    """Use only the exact commits in GitHub's listing. Incomplete history falls back to the API."""
+    if not all(re.fullmatch("[0-9a-f]{40}", rev) for rev in (base, head)):
+        return None
+    try:
+        common = run("git", "merge-base", "--all", base, head)
+        if common.returncode or len(common.stdout.split()) != 1:
+            return None
+        # A rename or copy is an addition at its destination. Ignore the deleted path.
+        diff = run("git", "diff-tree", "-r", "--raw", "--no-renames", "--no-ext-diff", "--no-textconv",
+                   "--no-abbrev", "--diff-filter=AMT", "-z", common.stdout.strip(), head, "--", READINGS)
+    except (Unknown, UnicodeError):
+        return None
+    if diff.returncode or diff.stderr:
+        return None
+    fields = diff.stdout.split("\0")
+    if fields.pop() or len(fields) % 2:
+        return None
+    out = []
+    for meta, path in zip(fields[::2], fields[1::2]):
+        _, _, _, sha, status = meta.split()
+        out.append(dict(filename=path, sha=sha, status="added" if status == "A" else "modified"))
+    return out
+
+
+def added(pull, local):
     """The readings that a pull request brings, and what could not be read of it."""
     number, base, sha = pull["number"], pull["base"]["ref"], pull["head"]["sha"]
-    files, why = pages(f"pulls/{number}/files")
-    if not why and len(files) >= 100:  # GitHub lists 3,000 files at most, and says nothing about the rest
+    files = local_files(pull["base"]["sha"], sha) if local else None
+    why = None
+    if files is None:
+        files, why = pages(f"pulls/{number}/files")
+        if why:
+            return readings(pull, files), [f"#{number}: {why}"]
         try:
             now = api(f"pulls/{number}")
-            if now["changed_files"] != len(files) or now["head"]["sha"] != sha:
-                why = f"{len(files)} of its {now['changed_files']} files are listed"
+            count = len({f["filename"] for f in files})
+            if (now["head"]["sha"], now["base"]["ref"], now["base"]["sha"]) != (sha, base, pull["base"]["sha"]):
+                why = "the head or base changed while reading files"
+            elif now["changed_files"] != count or count != len(files):
+                why = f"{count} of its {now['changed_files']} files are listed"
         except Unknown as error:
             why = str(error)
+    return readings(pull, files), [f"#{number}: {why}"] if why else []
+
+
+def readings(pull, files):
+    number, base, sha = pull["number"], pull["base"]["ref"], pull["head"]["sha"]
     out = []
     for f in files:
         page = PAGE.fullmatch(f["filename"])
@@ -142,7 +239,7 @@ def added(pull):
             whole = f["status"] == "added" and (f.get("patch") or "").startswith("@@ -0,0 ")
             out.append({"id": page.group(1), "blob": f["sha"], **head(f["patch"] if whole else ""), "place":
                         f"#{number}{' (draft)' if pull['draft'] else ''} into {base} at {pull['base']['sha'][:12]}, {f['status']}, at {sha[:12]}"})
-    return out, [f"#{number}: {why}"] if why else []
+    return out
 
 
 class Scan:
@@ -151,16 +248,21 @@ class Scan:
     def __init__(self):
         self.branches, self.trees, self.pulls, self.read = {}, {}, {}, {}
         self.texts, self.gaps = [], []
+        self.headers, self.designs = {}, None
+        local = full_history()
         for turn in range(ROUNDS):
             before = {**self.branches}, set(self.pulls)
             listed, listing = pages("pulls?state=open&sort=created&direction=asc")
-            self.pulls = {(p["number"], p["head"]["sha"], p["base"]["ref"]): p for p in listed}
+            self.pulls = {(p["number"], p["head"]["sha"], p["base"]["ref"], p["base"]["sha"], p["draft"]): p
+                          for p in listed}
+            if len({p["number"] for p in listed}) != len(listed):
+                listing = "a pull request appeared twice while paging"
             unread = [key for key in self.pulls if key not in self.read]
             with ThreadPoolExecutor(8) as pool:
-                self.read.update(zip(unread, pool.map(added, [self.pulls[key] for key in unread])))
+                self.read.update(zip(unread, pool.map(lambda key: added(self.pulls[key], local), unread)))
             # After the pull requests: one that is merged meanwhile is then on its branch.
             missing = [why for name in BRANCHES if (why := self.look(name))]
-            if turn and before == (self.branches, set(self.pulls)):
+            if turn and not listing and not missing and before == (self.branches, set(self.pulls)):
                 break
         else:
             missing.append(f"pull requests or branches changed during each of {ROUNDS} looks")
@@ -185,30 +287,43 @@ class Scan:
 
     def heads(self, texts):
         """Read the title and the commission where the patch did not show them."""
-        def fill(text):
-            if text["title"]:
-                return
+        if all(t["title"] for t in texts):
+            return
+        missing = sorted({t["blob"] for t in texts if not t["title"] and t["blob"] not in self.headers})
+        local = local_blobs(missing)
+
+        def fill(sha):
             try:
-                text.update(head(blob(text["blob"])))
-                why = None if text["title"] else "it has no title"
+                header = head(local[sha].decode() if sha in local else remote_blob(sha))
+                return header, None if header["title"] else "no complete header with a title"
             except (Unknown, ValueError) as error:
-                why = error
+                return {}, str(error)
+
+        with ThreadPoolExecutor(8) as pool:
+            self.headers.update(zip(missing, pool.map(fill, missing)))
+        for text in texts:
+            if text["title"]:
+                continue
+            header, why = self.headers[text["blob"]]
+            text.update(header)
             if why:
                 gap = f"{text['id']} in {text['place']} could not be compared: {why}"
                 if gap not in self.gaps:
                     self.gaps.append(gap)
-        with ThreadPoolExecutor(8) as pool:
-            list(pool.map(fill, texts))
 
 
-def design(name, commit):
+def design(name, scan):
     """(the design on the working branch at this commit, where it was read), or the one in this checkout if it is new here."""
-    sha = folder(commit, DESIGNS).get(f"{name}.yaml") if commit else None
-    here = ROOT / DESIGNS / f"{name}.yaml"
-    if sha:
-        return yaml.safe_load(blob(sha)), f"design {sha[:12]} on {BASE} at {commit[:12]}"
+    commit = scan.branches.get(BASE)
     if not commit:
         raise Unknown(f"{BASE} could not be read")
+    if scan.designs is None:
+        scan.designs = folder(commit, DESIGNS)
+    sha = scan.designs.get(f"{name}.yaml")
+    here = ROOT / DESIGNS / f"{name}.yaml"
+    if sha:
+        local = local_blobs([sha])
+        return yaml.safe_load(local[sha] if sha in local else remote_blob(sha)), f"design {sha[:12]} on {BASE} at {commit[:12]}"
     if not here.exists():
         raise Unknown("there is no design of this name")
     text = here.read_bytes()
@@ -227,12 +342,18 @@ def plain(question):
 def compare(entry, inquiry, question, begun):
     """The texts begun for this entry of a design: (certain or near, text), certain ones first."""
     out = []
+    wanted = plain(question)
+    similar = difflib.SequenceMatcher(None, "", wanted)
     for text in begun:
-        if (text["entry"], text["inquiry"]) == (entry["id"], inquiry) or plain(text["title"]) == plain(question):
+        title = plain(text["title"])
+        if (text["entry"], text["inquiry"]) == (entry["id"], inquiry) or title == wanted:
             out.append(("begun", text))
-        elif atom(text["id"]) in entry.get("atoms", []) or \
-                difflib.SequenceMatcher(None, plain(text["title"]), plain(question)).ratio() > 0.8:
-            out.append(("near", text))
+        else:
+            similar.set_seq1(title)
+            # Both quick ratios are upper bounds. The threshold for a warning is unchanged.
+            if atom(text["id"]) in entry.get("atoms", []) or (
+                    similar.real_quick_ratio() > 0.8 and similar.quick_ratio() > 0.8 and similar.ratio() > 0.8):
+                out.append(("near", text))
     return sorted(out, key=lambda pair: pair[0])
 
 
@@ -242,7 +363,9 @@ def show_id(name, scan):
     files = {}
     for text in texts:
         files.setdefault(text["blob"], []).append(text)
-    said = "nothing found" if not files else "taken" if len(files) == 1 else f"taken, with {len(files)} different contents"
+    said = "unknown" if scan.gaps else "nothing found"
+    if files:
+        said = "taken" if len(files) == 1 else f"taken, with {len(files)} different contents"
     print(f"\n{name}: {said}\n  {READINGS}/{name}.md")
     for sha, some in files.items():
         title = next((t["title"] for t in some if t["title"]), "")
@@ -254,21 +377,20 @@ def show_id(name, scan):
 
 def show_design(name, scan):
     try:
-        plan, where = design(name, scan.branches.get(BASE))
+        plan, where = design(name, scan)
     except (Unknown, yaml.YAMLError) as why:
         print(f"\n{name}: unknown")
         scan.gaps.append(f"{name}: {why}")
         return False
     print(f"\n{name}  ({where})")
-    # A merged reading that the design forgot shares an atom with its entry, so read those few.
-    atoms = {a for entry in plan["readings"] if not entry.get("exists") for a in entry.get("atoms", [])}
-    merged = [t for t in scan.merged if atom(t["id"]) in atoms]
+    # Even the atom in the filename may differ when two writers chose different IDs.
+    merged = scan.merged if any(not entry.get("exists") for entry in plan["readings"]) else []
     scan.heads(scan.texts + merged)
     found = False
     for entry in plan["readings"]:
         done = entry.get("exists")
         hits = compare(entry, name, entry["question"], scan.texts + ([] if done else merged))
-        word = "written" if done else hits[0][0] if hits else "nothing found"
+        word = "written" if done else hits[0][0] if hits else "unknown" if scan.gaps else "nothing found"
         found |= word in ("written", "begun")
         print(f"  {word:13} {entry['id']}: {entry['question']}")
         if done:
@@ -307,6 +429,8 @@ def main():
     print()
     for gap in scan.gaps:
         print(f"Not read: {gap}")
+    if scan.gaps:
+        print("Incomplete scan. Any hits still count. Check the gaps before drafting anything else.")
     print(f"{len(calls)} requests to GitHub, {time.monotonic() - began:.0f} seconds.")
     if any(found):
         print("Something asked for is written, begun or taken: do not draft it again before you have looked there.")

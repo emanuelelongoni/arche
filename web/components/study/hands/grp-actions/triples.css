@@ -1,0 +1,47 @@
+.triples {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  font-size: 0.88em;
+}
+.triples > span {
+  padding-right: 8px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.triples button {
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.triples button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.triples [data-one] {
+  color: var(--ink);
+  background: #f3cf9f;
+}
+.triples [data-with] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.triples [data-with][data-one] {
+  color: var(--ink);
+  background: var(--fruit);
+}
+.triples [data-now] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+@media (max-width: 720px) {
+  .triples {
+    gap: 3px;
+    font-size: 0.72em;
+  }
+}

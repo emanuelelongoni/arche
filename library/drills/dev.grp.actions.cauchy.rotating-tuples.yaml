@@ -1,0 +1,201 @@
+owner: dev.grp.actions.cauchy.rotating-tuples
+piles:
+- name: partners
+  title: Partners
+  show: 1
+  place: after the element of order two
+  note: '*Pairs, and what is left.* We have found one element of order $2$. The pairing may tell more than that. Look again
+    at which elements have no partner but themselves, and count them all.'
+  items:
+  - id: dev.grp.actions.cauchy.rotating-tuples/odd-or-even
+    marks: {purpose: parity-of-elements-of-order-two, capability: apply, about: [grp.actions.cauchy], needs: [], world: any,
+      load: 1, belief: One learns only that there is at least one such element.}
+    form: yesno
+    question: A finite group has an even number of elements. Is the number of its elements of order $2$ certainly odd?
+    answer: true
+    explanation: The elements that are not their own inverses go off in pairs. So the number of elements with $a = a^{-1}$
+      is even, like the number of all elements. One of these is $e$, and the others are the elements of order $2$. So their
+      number is odd.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.odd_or_even
+      scope: 'In every finite group with an even number of elements the number of elements of order 2 is odd. Each step
+        of the explanation is proved too: the elements that are not their own inverses are even in number, so are those
+        with a = a⁻¹, and these are e and the elements of order 2.'
+- name: turn-the-ring
+  title: What may be moved?
+  show: 2
+  place: after why the turned product is again e
+  note: '*Not every group is commutative.* Some of these products are $e$ whatever the elements are, others only by luck.
+    Derive an equality from $abcd = e$, or look for elements that break it.'
+  items:
+  - id: dev.grp.actions.cauchy.rotating-tuples/what-may-move
+    marks: {purpose: what-may-move, capability: recognise, about: [grp.actions.rotation-of-tuples-with-product-e], needs: [],
+      world: any, load: 2, belief: 'If a product is $e$, so is the product in the opposite order.'}
+    form: choice
+    many: true
+    question: Let $a, b, c, d$ be elements of a group, not necessarily abelian, with $abcd = e$. Which of these equalities
+      are sure to hold?
+    options:
+    - $bcda = e$
+    - $acbd = e$
+    - $cdab = e$
+    - $dcba = e$
+    - $d^{-1}c^{-1}b^{-1}a^{-1} = e$
+    notes:
+    - ''
+    - Let $a = e$.
+    - ''
+    - Let $a = e$. This is the opposite order, but without the inverses.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: From $abcd = e$ we get $bcd = a^{-1}$, and so $bcda = e$. Doing this twice gives $cdab = e$. The last product
+      is the inverse of $abcd$, and $e^{-1} = e$. For the others let $a = e$ and let $b$ and $c$ be two elements that do
+      not commute, with $d = (bc)^{-1}$. Then $acbd = cb(bc)^{-1} \ne e$. And $dcba = c^{-1}b^{-1}cb \ne e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.what_may_move
+      scope: 'In every group, finite or not, abcd = e gives bcda = e, cdab = e and d⁻¹c⁻¹b⁻¹a⁻¹ = e. The equalities acbd
+        = e and dcba = e do not follow: in every group both fail for a = e, any b and c that do not commute, and d = (bc)⁻¹,
+        and S₃ has such b and c.'
+  - check: dev.grp.actions.cauchy.rotating-tuples.check-01
+    marks: {purpose: product-is-e, needs: [], world: S3, load: 2}
+- name: count-the-rings
+  title: Count the rings
+  show: 1
+  place: after who acts in the proof
+  note: '*Go through the proof with numbers.* How many entries are free? Which rings does the turn leave as they are? All
+    the others come in families of one size.'
+  items:
+  - id: dev.grp.actions.cauchy.rotating-tuples/rings-in-a-pentagon
+    marks: {purpose: count-the-rings, capability: apply, about: [grp.actions.cauchy], needs: [], world: pentagon, load: 2,
+      belief: The tuples that do not change correspond to the elements of order $p$ only.}
+    form: numbers
+    question: 'Let $G$ be the group of the ten symmetries of a regular pentagon. Take all the $(a_1, a_2, a_3, a_4, a_5)$
+      with entries in $G$ and $a_1a_2a_3a_4a_5 = e$, and turn them by one place: the first entry goes to the end. Two of
+      them belong to the same family if repeated turning carries the one to the other. Give the number of these $5$-tuples,
+      the number of those that do not change, and the number of families among the others.'
+    rows:
+    - all such $5$-tuples
+    - those that do not change
+    - families among the others
+    answer:
+    - 10000
+    - 5
+    - 1999
+    explanation: Four entries are free, and the last is determined. So there are $10^4$. Those that do not change are the
+      $(a, a, a, a, a)$ with $a^5 = e$, that is, with $a$ one of the five rotations. For a reflection $a^5 = a \ne e$. Since
+      $5$ is a prime, the remaining $9995$ come in families of five. So there are $1999$ families.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.rings_in_a_pentagon
+      scope: For the ten symmetries of the pentagon the three numbers are 10000, 5 and 1999, and each family that is counted
+        has five members. The solutions of a⁵ = e are the five rotations, and a⁵ = a ≠ e for the other symmetries. A symmetry
+        is taken as a permutation of the five corners that keeps neighbours; that these are the symmetries of the figure
+        in the plane is not proved.
+- name: not-a-prime
+  title: Which orders are forced?
+  show: 2
+  place: after what goes wrong for four
+  note: '*A divisor is not yet an order.* The order of an element divides the order of the group. Whether every divisor
+    occurs is another question. To say no, one group is enough. To say yes, you need a reason for all of them.'
+  items:
+  - check: dev.grp.actions.cauchy.rotating-tuples.check-02
+    marks: {purpose: rings-of-four, needs: [], world: V4, load: 3}
+  - id: dev.grp.actions.cauchy.rotating-tuples/which-orders-must-occur
+    marks: {purpose: which-orders-must-occur, capability: recognise, about: [grp.actions.cauchy, grp.actions.false-element-of-every-divisor-order.witness],
+      needs: [], world: any, load: 1, belief: Every divisor of the order of a group is the order of an element.}
+    form: choice
+    many: true
+    question: A group has $12$ elements. For which of these $m$ is it certain that it has an element of order $m$?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    - $12$
+    notes:
+    - ''
+    - ''
+    - Think of $A_4$.
+    - Think of $A_4$.
+    - Which groups with $12$ elements have such an element?
+    answer:
+    - 0
+    - 1
+    explanation: The primes $2$ and $3$ divide $12$, so by Cauchy's theorem there are elements of order $2$ and $3$. For
+      the other numbers take the group $A_4$. Its elements are $e$, three products of two disjoint swaps, and eight cycles
+      of length three. None has order $4$, $6$ or $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.which_orders_must_occur
+      scope: 'Every group with 12 elements has an element of order 2 and one of order 3. A₄ has 12 elements and none of
+        order 4, 6 or 12: they are e, three products of two disjoint swaps and eight cycles of length three. The cyclic
+        group with 12 elements has elements of order 4, 6 and 12.'
+- name: elements-and-subgroups
+  title: Elements and subgroups
+  show: 3
+  place: after the count of subgroups
+  note: '*Packets that meet only in $e$.* Let $p$ be a prime. A subgroup with $p$ elements is generated by each of its elements
+    except $e$. Ask what two different subgroups of this kind can share.'
+  items:
+  - id: dev.grp.actions.cauchy.rotating-tuples/packets
+    marks: {purpose: packets, capability: apply, about: [grp.actions.solutions-of-x-to-the-p], needs: [], world: any, load: 1,
+      belief: There are as many subgroups of order $p$ as elements of order $p$.}
+    form: numbers
+    question: Fill in what follows from what is given about a finite group.
+    rows:
+    - It has $24$ elements of order $5$. How many subgroups of order $5$?
+    - It has $14$ elements of order $3$. How many subgroups of order $3$?
+    - It has $8$ subgroups of order $7$. How many elements of order $7$?
+    answer:
+    - 6
+    - 7
+    - 48
+    explanation: 'For a prime $p$, a subgroup with $p$ elements contains $p - 1$ elements of order $p$, and different subgroups
+      share none of them. So the numbers are $24/4 = 6$, $14/2 = 7$ and $8 \cdot 6 = 48$. They fit the congruences: $6$
+      leaves $1$ modulo $5$, $7$ leaves $1$ modulo $3$, and $8$ leaves $1$ modulo $7$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.packets
+      scope: In every finite group the numbers given in the three rows force 6, 7 and 48. For every prime p a subgroup with
+        p elements has p − 1 elements of order p, each of them generates it, and two different such subgroups share only
+        e. Groups that meet the three hypotheses are given, with 60, 21 and 56 elements.
+  - check: dev.grp.actions.cauchy.rotating-tuples.check-03
+    marks: {purpose: how-many-of-order-three, needs: [], world: any, load: 2}
+  - check: dev.grp.actions.cauchy.rotating-tuples.check-04
+    marks: {purpose: rings-in-a4, needs: [], world: A4, load: 3}
+- name: from-the-elements
+  title: From the elements to the order
+  show: 2
+  place: after a group told by its elements
+  note: '*Turn it round.* So far we knew the order of the group and looked for elements. Now we know something about every
+    element. Ask what this says about the number of elements, and what it leaves open.'
+  items:
+  - check: dev.grp.actions.cauchy.rotating-tuples.check-05
+    marks: {purpose: order-from-an-equation, needs: [], world: any, load: 2}
+  - id: dev.grp.actions.cauchy.rotating-tuples/only-two-primes
+    marks: {purpose: only-two-primes, capability: apply, about: [grp.actions.cauchy], needs: [], world: any, load: 2, belief: The
+        number of elements must divide $12$.}
+    form: yesno
+    question: In a finite group $x^{12} = e$ for every $x$. Is it certain that no prime except $2$ and $3$ divides the number
+      of elements?
+    answer: true
+    explanation: 'Let a prime $q$ divide the number of elements. Then, by Cauchy''s theorem, there is an element $x$ of
+      order $q$, and $x^{12} = e$. So $q$ divides $12$, and $q$ is $2$ or $3$. The number of elements itself need not divide
+      $12$, or be small: it can be any power of $2$, for instance.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RotatingTuples.lean
+      declaration: Arche.Drills.Items.RotatingTuples.only_two_primes
+      scope: In every finite group with x¹² = e for every x, a prime that divides the number of elements is the order of
+        an element, divides 12, and is 2 or 3. For every n there is such a group with 2ⁿ elements, so the number of elements
+        need not divide 12.

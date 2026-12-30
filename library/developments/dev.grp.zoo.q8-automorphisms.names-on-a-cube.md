@@ -20,7 +20,7 @@ There are five groups with eight elements. How many symmetries have they, renami
 | the quaternion group | $24$ |
 
 The last one has the elements $\pm 1, \pm i, \pm j, \pm k$. The squares of $i$, $j$, $k$ are $-1$, and
-$$ij = k, \quad jk = i, \quad ki = j, \qquad ji = -k, \quad kj = -i, \quad ik = -j .$$
+$$\begin{aligned} ij &= k, & jk &= i, & ki &= j, \\ ji &= -k, & kj &= -i, & ik &= -j . \end{aligned}$$
 
 A renaming exchanges the six elements $\pm i, \pm j, \pm k$. To see that it is a symmetry one would have to check many products. *Do you know a thing with six places that are all alike, on which one can see all $24$ at once?*
 

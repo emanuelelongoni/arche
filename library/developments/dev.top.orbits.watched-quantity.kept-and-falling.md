@@ -126,7 +126,7 @@ In both versions the sum of all numbers is kept, and the sum of the squares neve
 ::drills watch
 
 :::recall guess
-This was your guess about the two means.
+This was your guess about the two means. Compare:
 :::
 
 The number is $\sqrt2$, and one can know it from the product of the first two numbers. Would you have looked for a product? There is no rule for finding what is kept. One tries sums, products, squares, common divisors, and one looks at a few steps with this question in mind.
@@ -140,6 +140,8 @@ Suppose that $T^n(x)$ does not converge to $q$. Then there is $\varepsilon > 0$ 
 
 The numbers $V(T^n(x))$ never rise, since at a fixed point $V$ does not change and at all others it falls. By continuity $V(T^{n_k}(x)) \to V(p)$, so the whole sequence $V(T^n(x))$ converges to $V(p)$. Also by continuity $T^{n_k + 1}(x) \to T(p)$, so $V(T^{n_k + 1}(x)) \to V(T(p))$. This is a subsequence of the same sequence, so $V(T(p)) = V(p)$, a contradiction.
 :::
+
+For a pendulum with friction the energy falls as time passes, and nothing happens in steps. How to go from steps to a time that flows, and back, is told in [What changes when time does not come in steps?](/read/dev.top.orbits.flow.three-photographs)
 
 ## What to take with you
 

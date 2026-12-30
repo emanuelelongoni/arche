@@ -104,7 +104,7 @@ $$P_n(q) = \Bigl(1 - \frac1q\Bigr)\Bigl(1 - \frac1{q^2}\Bigr) \cdots \Bigl(1 - \
 The numbers fall. Each new factor is smaller than $1$. Can they fall to zero?
 
 :::pause
-Let $a_1, \dots, a_m$ be numbers between $0$ and $1$. Show that $(1 - a_1) \cdots (1 - a_m) \ge 1 - (a_1 + \dots + a_m)$. Then find a bound for $P_n(2)$ that does not depend on $n$. Leave the first two factors as they are.
+Let $a_1, \dots, a_m$ be numbers between $0$ and $1$. Show that $(1 - a_1) \cdots (1 - a_m) \ge 1 - (a_1 + \dots + a_m)$. Then find a positive bound from below for $P_n(2)$ that does not depend on $n$. Leave the first two factors as they are.
 +++
 Think of dangers with the chances $a_i$ that have nothing to do with each other. The left side is the chance that none comes true. The chance that at least one does is at most the sum. For a proof without chances add one factor at a time: if the product so far is at least $1 - s$, then $(1 - s)(1 - a) = 1 - s - a + sa \ge 1 - s - a$.
 
@@ -139,9 +139,9 @@ For $n = 100$ the shares are $0.289$ for none, $0.578$ for one, $0.128$ for thre
 
 *An average says how much there is, and not how it is spread.* If the $N = 2^{100} - 1$ dangers had nothing to do with each other, all of them would be avoided with the chance $\bigl(1 - \frac1{N+1}\bigr)^N$, which is about $\frac1e$ or $37$ in a hundred. Here $2$, $4$, $5$ or $6$ vanishing sums never occur, and the shares are others: about $29$ of a hundred matrices have none, and $58$ have exactly one.
 
-## The matrices that keep the volume
+## The matrices of determinant one
 
-Among the invertible matrices are those of determinant $1$. They form a subgroup, written $SL_n(F)$. How many are there?
+Among the invertible matrices are those of determinant $1$. They form a subgroup, the *special linear group* $SL_n(F)$ of the *general linear group* $GL_n(F)$ of all invertible matrices. How many are there?
 
 [The determinant of a product is the product of the determinants](/read/dev.lin.det.maps.same-factor). So $\det$ is a homomorphism from $GL_n(F)$ to the group $F^\ast$ of the $q - 1$ numbers other than zero. It takes every value: put $d$ in the first place of the identity matrix. The matrices of determinant $1$ are its kernel, and [the matrices of determinant $d$ are a coset of the kernel](/read/dev.grp.homs.first-isomorphism.dividing-out-the-kernel). All cosets have the same size.
 

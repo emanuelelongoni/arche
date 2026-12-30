@@ -17,7 +17,7 @@ there are $42$ zeros. With other coefficients there may be $49$, or $56$, or non
 
 ::live nt-remainders/own-count
 
-Something seems to put the solutions into groups of seven. [Where are the groups?][^layers] For the polynomial above the layers $x = 0, 1, \dots, 6$ contain $8, 1, 1, 8, 8, 8, 8$ zeros. None of these numbers is a multiple of $7$. Only their sum is.
+Something seems to put the solutions into bundles of seven. [Where are the bundles?][^layers] For the polynomial above the layers $x = 0, 1, \dots, 6$ contain $8, 1, 1, 8, 8, 8, 8$ zeros. None of these numbers is a multiple of $7$. Only their sum is.
 
 [^layers]: ![layers]
   The zeros of $x^2 + y^2 + z^2 + xy + 3x + 5$ modulo $7$. Each square is one layer, from $x = 0$ to $x = 6$.
@@ -26,11 +26,11 @@ Something seems to put the solutions into groups of seven. [Where are the groups
 Would you expect the same for two unknowns? For degree three?
 :::
 
-For $x^2 + y^2 + z^2 = 0$ there are honest groups. If $(x, y, z)$ is a solution, so is $(cx, cy, cz)$. But such a group has $6$ members and not $7$, and with a constant term in the equation it falls apart. We shall not find the groups. We shall count without them.
+For $x^2 + y^2 + z^2 = 0$ there are honest bundles. If $(x, y, z)$ is a solution, so is $(cx, cy, cz)$. But such a bundle has $6$ members and not $7$, and with a constant term in the equation it falls apart. We shall not find the bundles. We shall count without them.
 
 ## A polynomial that counts
 
-How can one count with polynomials? One needs a function that is $1$ at each solution and $0$ at all other points. Then the sum of its values is the number of solutions.
+How can one count with polynomials? One needs a function that is $1$ at each solution and $0$ at all other points. Then the sum of its values is the number of solutions. If one calculates modulo $7$, one gets this number modulo $7$, and that is what we want to know.
 
 :::pause
 Let $f$ be a polynomial modulo $p$. Make from $f$ a polynomial that has the value $1$ where $f$ is $0$, and the value $0$ elsewhere. Use Fermat's theorem.
@@ -91,7 +91,7 @@ But if *one* solution is known, the theorem becomes strong. The number cannot be
 Let $f_1, \dots, f_r$ be polynomials without constant terms in $n$ unknowns modulo a prime $p$, and let the sum of their degrees be smaller than $n$. Then they have a common zero other than $(0, \dots, 0)$.
 :::
 
-There are even [at least $p - 1$ others][^cloud]. So $x^2 + y^2 + z^2 \equiv 0 \pmod p$ has a solution other than zero for *every* prime $p$, and we have found none of them. Claude Chevalley proved this first, and [in another way][^reduced].
+There are even [at least $p - 1$ others][^cloud]. So $x^2 + y^2 + z^2 \equiv 0 \pmod p$ has a solution other than zero for *every* prime $p$, and we have found none of them. Claude Chevalley proved this first, and [in another way][^reduced]. So the two results together are called the *Chevalley–Warning theorem*.
 
 [^cloud]: ![cloud]
   Modulo $3$. In the plane $x^2 + y^2$ is $0$ only at the origin. In space, drawn in three layers, $x^2 + y^2 + z^2$ has nine zeros.
@@ -132,15 +132,15 @@ If $(x, y, z) \ne (0, 0, 0)$, then $a \ne 0$, and in a field $a$ has an inverse.
 For every finite field $K$ and every $n \ge 1$ there is a polynomial over $K$ in $n$ unknowns, with all terms of degree $n$, whose only zero is $(0, \dots, 0)$.
 :::
 
-One takes a field that has dimension $n$ over $K$, and the determinant of multiplication. [Such a field exists for every $n$](/atom/nt.remainders.norm-form.proof). So in every degree the condition of the theorem is exact: with one unknown more there is always a second solution, and without it there may be none.
+One takes a field that has dimension $n$ over $K$, and the determinant of multiplication. [Such a field exists for every $n$](/atom/nt.remainders.norm-form.proof). So in every degree the condition of the theorem is exact: if there is no constant term, then with one unknown more there is always a zero besides $(0, \dots, 0)$, and with only as many unknowns as the degree there may be none.
 
 ::drills norms
 
-What about the groups of seven? For some equations one can find them. [The map][^shear]
+What about the bundles of seven? For some equations one can find them. [The map][^shear]
 
 $$(x, y, z) \mapsto (x + y,\; y,\; z - 2x - y)$$
 
-does not change $x^2 + yz$. But for an equation of small degree in general nobody hands us such a map, and the theorem holds all the same. The proof never saw a group. It saw only that the degree is small.
+does not change $x^2 + yz$. But for an equation of small degree in general nobody hands us such a map, and the theorem holds all the same. The proof never saw a bundle. It saw only that the degree is small.
 
 [^shear]: $(x + y)^2 + y(z - 2x - y) = x^2 + yz$. If $y \ne 0$, the first coordinate runs through all classes when the map is repeated. So these zeros go in rounds of $p$. The zeros with $y = 0$ have $x = 0$, and there are $p$ of them.
 

@@ -15,6 +15,7 @@ the exercises with their explanations) and reports:
   across      three or more numbered items run along one line instead of down the page
   guess       the reader is asked for a guess, and the page never comes back to it, or comes back only
               with "This was your guess", so that there is nothing to compare it with
+  yes-no      Yes and No stand under a question that they do not answer ("Where is the mistake?")
   alone       the reading links to no other reading, or no other reading links to it
 
 A finding is a place to look at, not a verdict: some references are near enough to be harmless.
@@ -42,6 +43,8 @@ BOOK = re.compile(r"\btextbooks?\b|\bchapter \d+\b|\b(?:Roman|Aluffi|Rotman|Dumm
 MATHS = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+\$")
 GUESS = re.compile(r"^:::write guess\b", re.M)
 RECALL = re.compile(r"^:::recall guess[ \t]*\n(.*?)^:::", re.M | re.S)
+PAUSE = re.compile(r"^:::pause (?:yes|no)[ \t]*\n(.*?)^\+\+\+", re.M | re.S)
+OPEN = re.compile(r"\W*(?:(?:and|but|so|then|now),? +)?(?:which|what|where|how|why|who|whose|when)\b", re.I)
 READ = re.compile(r"/read/(dev(?:\.[\w-]+)+)")
 ATOMS = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}
 
@@ -100,6 +103,16 @@ def guess(source):
     return None
 
 
+def yes_no(source):
+    """The questions with the buttons Yes and No that cannot be answered with yes or no."""
+    found = []
+    for m in PAUSE.finditer(source):
+        parts = re.split(r"(?<=[.?!:])[\"”*_]*\s+", MATHS.sub("M", m[1]).strip())
+        if all(OPEN.match(q) for q in parts if q.rstrip("*_\"”").endswith("?")):
+            found.append(" ".join(m[1].split()))
+    return found
+
+
 def links():
     """For each reading, the other readings that it links to."""
     return {p.stem: set(READ.findall(p.read_text())) - {p.stem} for p in DEVS.glob("dev.*.md")}
@@ -110,6 +123,8 @@ def lint(dev, joined):
     source = (DEVS / f"{dev}.md").read_text()
     if wrong := guess(source):
         found.append(("guess", "the page", wrong, ""))
+    for question in yes_no(source):
+        found.append(("yes-no", "a pause", "not a question of yes or no", question[-170:]))
     if not joined[dev]:
         found.append(("alone", "the page", "links to no other reading", ""))
     if not any(dev in to for to in joined.values()):
@@ -155,7 +170,7 @@ def main():
     ap.add_argument("--summary", action="store_true", help="one row for each development")
     a = ap.parse_args()
     ids = a.ids or sorted(p.stem for p in DEVS.glob("dev.*.md"))
-    kinds = ["far", "look-back", "self", "book", "repeated", "across", "guess", "alone"]
+    kinds = ["far", "look-back", "self", "book", "repeated", "across", "guess", "yes-no", "alone"]
     if a.summary:
         print("  ".join(f"{k:>9}" for k in ["words", *kinds]))
     total = dict.fromkeys(kinds, 0)

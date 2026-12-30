@@ -66,7 +66,7 @@ $$D_6 > \langle r \rangle > \langle r^3 \rangle > \lbrace e \rbrace, \qquad D_6 
 
 The pieces have $2, 3, 2$ elements on the first route and $2, 2, 3$ on the second. The same pieces, in another order. Is that a coincidence? *Which* piece of the first route is which piece of the second?
 
-Let the two routes meet. Write down how many elements every group of the first has in common with every group of the second.
+Let the two routes meet. We write the first one as $G = G_0 > G_1 > \dots$ and the second one as $G = H_0 > H_1 > \dots$. Write down how many elements every group of the first has in common with every group of the second.
 
 | | $D_6$ | $\langle r^2, s \rangle$ | $\langle r^2 \rangle$ | $\lbrace e \rbrace$ |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ Let the two routes meet. Write down how many elements every group of the first h
 | $\langle r^3 \rangle$ | $2$ | $1$ | $1$ | $1$ |
 | $\lbrace e \rbrace$ | $1$ | $1$ | $1$ | $1$ |
 
-Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Both are normal in $D$. So [their product is a normal subgroup](/read/dev.grp.cosets.product-formula.permute), and we can ask: *what does $D$ have that is lost neither by going down nor by going right?* That is the quotient
+Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Both are normal in $D$. So [their product is a normal subgroup](/read/dev.grp.cosets.product-formula.permute), and we can ask: *what does $D$ have that is lost by going down and also by going right?* To see it, we count everything as nothing that lies in one of the two smaller groups. That is the quotient
 $$Q_{ij} = (G_i \cap H_j) \,/\, (G_{i+1} \cap H_j)(G_i \cap H_{j+1}) .$$
 
 :::pause
@@ -151,7 +151,7 @@ The theorem needs its hypotheses. If the pieces are not simple, even the same nu
 No. The hours of a clock, $\mathbb Z/12$, have a subgroup with six elements and one with four. The first gives the pieces $2$ and $6$, the second $3$ and $4$.
 :::
 
-And if the subgroups are not normal in the ones before, the number of steps depends on the route.
+And if the subgroups are not normal in the ones before, the number of steps can depend on the route.
 
 :::atom grp.series.false-maximal-chains-of-subgroups-have-equal-length | Without the rule?
 "All chains of subgroups of a finite group into which nothing can be inserted have the same number of steps."
@@ -182,11 +182,13 @@ The definition of $Q_{ij}$ is symmetric. So for each $j$ exactly one $Q_{ij}$ is
 - An expression that treats both sides alike proves two statements at once.
 - A simple group leaves only two possibilities, everything or nothing. That is how it is used.
 
+Two questions remain. [What can one compare if the pieces are not the last ones?](/read/dev.grp.series.schreier-refinement.four-and-six) And [how many complete routes does a group have?](/read/dev.grp.series.counting-composition-series.ways-down)
+
 ## Problems
 
 :::write two-flags proof | One basis for two chains
 Let $V$ be a vector space of dimension $n$, with two chains of subspaces
-$$V = U_0 > U_1 > \dots > U_n = 0, \qquad V = W_0 > W_1 > \dots > W_n = 0,$$
+$$\begin{aligned} V &= U_0 > U_1 > \dots > U_n = 0, \\ V &= W_0 > W_1 > \dots > W_n = 0, \end{aligned}$$
 in which the dimension falls by one at each step. Show that there is a basis $v_0, \dots, v_{n-1}$ of $V$ such that every $U_i$ and every $W_j$ is spanned by some of the vectors $v_k$.
 +++ hint
 The table works for subspaces as well. Each row has exactly one place $j = \sigma(i)$ at which $U_i \cap W_j$ is larger than $(U_{i+1} \cap W_j) + (U_i \cap W_{j+1})$.

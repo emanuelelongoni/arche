@@ -36,7 +36,7 @@ And it can be undone, with $g^{-1}$ in place of $g$. So it is a symmetry. It is 
 :::pause
 When do $g$ and $h$ give the same conjugation?
 +++
-If $gxg^{-1} = hxh^{-1}$ for all $x$, then $h^{-1}g\,x = x\,h^{-1}g$ for all $x$. So $h^{-1}g$ commutes with everything and lies in the centre $Z(G)$. The converse is the same calculation. So $g$ and $h$ give the same conjugation exactly if $gZ(G) = hZ(G)$.
+If $gxg^{-1} = hxh^{-1}$ for all $x$, then $h^{-1}g\,x = x\,h^{-1}g$ for all $x$. So $h^{-1}g$ commutes with everything. The elements that do so form the *centre* $Z(G)$ of the group. The converse is the same calculation. So $g$ and $h$ give the same conjugation exactly if $gZ(G) = hZ(G)$.
 :::
 
 :::atom grp.homs.inner-automorphisms | The conjugations
@@ -63,7 +63,7 @@ So [$S_3$ and $V_4$ have six symmetries each](/atom/grp.homs.pair-s3-and-v4), an
 
 Let $G$ have exactly three symmetries. They form a group with three elements, so it is cyclic. The conjugations are a part of it. So they form a cyclic group, too. This is already too much.
 
-:::atom grp.homs.inn-not-cyclic | Never cyclic
+:::atom grp.homs.inn-not-cyclic | Cyclic only if trivial
 If the conjugations of $G$ form a cyclic group, then $G$ is commutative, and there is only the conjugation that changes nothing.
 :::
 
@@ -147,7 +147,7 @@ No group has exactly three symmetries. A drawing can.
 
 (a) Draw $n \ge 3$ points on a circle and an arrow from each to the next. A symmetry of the drawing is a permutation of the points that carries arrows to arrows. Show that there are exactly $n$.
 
-(b) Now arrows are forbidden. A drawing consists of points and of lines between them. Find a drawing with exactly three symmetries, and prove it.
+(b) Now arrows are forbidden. A drawing consists of points and of lines between them, and a symmetry is a permutation of the points that carries lines to lines. Find a drawing with exactly three symmetries, and prove it.
 
 (c) Where would the proof of this page fail for drawings?
 +++ hint

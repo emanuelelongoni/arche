@@ -33,10 +33,10 @@ After $X$ it is not hard to see that I lose. The list contains $X$, so of each n
 
 [^constant]: $f$ is its constant term plus a multiple of $X$. So $(X, f)$ and $(X, f(0))$ are the same ideal.
 
-If you begin with another polynomial, this argument is not at hand. We leave that question open and ask what it means that every game ends.
+For most other polynomials at the beginning this argument is not at hand. We leave that question open and ask what it means that every game ends.
 
 :::pause
-Suppose that an ideal $I$ has no finite list of generators. How do I win?
+Suppose that an ideal $I$ has no finite list of generators. How can I go on for ever, whatever you do?
 +++
 Whatever finite list of elements of $I$ you have, it does not generate $I$. So some element of $I$ is missing, and I name it. This never ends, and the ideals of the longer and longer lists climb for ever.
 :::
@@ -159,7 +159,7 @@ By assumption $U = (a_1, \dots, a_k)$. Each $a_i$ lies in some $I_{n_i}$. Let $n
 This was your guess about the game after $X$:
 :::
 
-I cannot go on for ever. But nobody can tell you after your first move how long you will have to wait. Did your guess keep these two apart?
+I cannot go on for ever. But after the move $X$ nobody can tell you how long you will have to wait. Did your guess keep these two apart?
 
 ## What to take with you
 

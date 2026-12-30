@@ -124,7 +124,7 @@ A [*congruence*](/read/dev.alg.structures.quotient.what-one-may-forget) is an eq
 Exchange $a$ for the related $b$: by $\alpha$ the element $p(a, b, c)$ is related to $p(b, b, c) = c$. Exchange $c$ for the related $b$: by $\beta$ it is related to $p(a, b, b) = a$. So one gets from $a$ to $c$ by a step of $\beta$ and then one of $\alpha$. This is $\alpha \circ \beta \subseteq \beta \circ \alpha$. The other inclusion is the same with the roles exchanged.
 :::
 
-So the short cut exists not only in groups. In a class that is described by laws, all congruences have it exactly if there is such a term. In the chain $0 < 1 < 2$ with "the smaller" and "the larger" one corner stays empty: one gets from $0$ to $2$ over the classes $\{0, 1\}, \{2\}$ and then $\{0\}, \{1, 2\}$, but not in the other order.
+One also says that the congruences *permute*. So this is not special to groups. In a class that is described by laws, all congruences permute exactly if there is such a term.[^back] In the chain $0 < 1 < 2$ with "the smaller" and "the larger" one corner stays empty: one gets from $0$ to $2$ over the classes $\{0, 1\}, \{2\}$ and then $\{0\}, \{1, 2\}$, but not in the other order.
 
 :::pause
 Show that (b) implies (c). Let $R$ contain all pairs $(a, a)$. Find rectangles that show that $R$ is symmetric and transitive.
@@ -137,6 +137,8 @@ Show that (b) implies (c). Let $R$ contain all pairs $(a, a)$. Find rectangles t
 This is useful for a "no". *One single relation shows that there is no formula.* On the lattice $\{0, 1\}$ with the operations "the smaller" and "the larger" the pairs with $a \le b$ are closed under both. They contain $(0, 0)$ and $(1, 1)$, and they are not symmetric. So [lattices have no such term](/atom/alg.universal.malcev), and nobody needs to go through all the terms.
 
 ::drills relations
+
+[^back]: *The way back to (a).* Let (c) hold. For congruences $\alpha$ and $\beta$ the pairs of $\alpha \circ \beta$ are an algebra that contains all pairs $(a, a)$. So it is a congruence, and therefore symmetric. Read backwards it is $\beta \circ \alpha$. That is (d). Now let (d) hold, and take the free algebra on $x, y, z$. Let $\alpha$ belong to the map that makes $y$ equal to $x$, and $\beta$ to the one that makes $z$ equal to $y$. By $\alpha$ and then $\beta$ one gets from $x$ over $y$ to $z$. So one gets there by $\beta$ and then $\alpha$ too, over some $p(x, y, z)$. Now $\beta$ says $p(x, y, y) = x$, and $\alpha$ says $p(x, x, z) = z$.
 
 ## Did we use the laws?
 
@@ -240,7 +242,7 @@ For the third part think of adding modulo $2$ in each place.
 Let $A$ be a Latin square with its multiplication and its two divisions. Let $\le$ be an order on $A$ such that $a \le b$ and $c \le d$ always imply $ac \le bd$, $a / c \le b / d$ and $a \backslash c \le b \backslash d$.
 
 1. Show that $a \le b$ only holds if $a = b$.
-2. The integers with addition have a well-known order. Which of the three conditions fails there?
+2. The integers with addition have a well-known order. Which of the three conditions fail there?
 3. Let $A$ now be finite, and suppose only that $a \le b$ and $c \le d$ imply $ac \le bd$. Show that $a \le b$ still only holds if $a = b$.
 +++ hint
 The pairs $(a, b)$ with $a \le b$ are an algebra of pairs. Which pairs does it certainly contain?

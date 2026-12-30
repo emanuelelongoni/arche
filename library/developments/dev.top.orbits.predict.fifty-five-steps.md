@@ -10,7 +10,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Double $0.1$ again and again, and drop the whole part each time. By hand one finds
+Double $0.1$ again and again, and drop the whole part each time, so that $1.6$ becomes $0.6$. By hand one finds
 $$0.1,\ 0.2,\ 0.4,\ 0.8,\ 0.6,\ 0.2,\ \dots$$
 and so on for ever. An ordinary computer agrees for a long time. But after fifty steps it shows $0.40625$ in place of $0.4$, then $0.8125$, $0.625$, $0.25$, $0.5$, and after $55$ steps $0$. There it stays.
 
@@ -29,7 +29,7 @@ In base two, doubling only moves the point, and dropping the whole part only tak
 After $n$ steps the denominator is at most $2^{55-n}$. So after $55$ steps the number is whole, and without its whole part it is $0$. The number $y$ has [a tail of the length $55$](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) and ends at a resting point.
 :::
 
-The computer has shown a true orbit, only not the one we asked for. How far apart were the two at the beginning? We have $2^{55} = 36028797018963968$, and ten times the numerator of $y$ is $36028797018963970$. So
+(As whole parts are dropped, $1$ counts as $0$, and the numbers from $0$ to $1$ form a circle. The points that follow one another are the *orbit* of the first.) The computer has shown a true orbit, only not the one we asked for. How far apart were the two at the beginning? We have $2^{55} = 36028797018963968$, and ten times the numerator of $y$ is $36028797018963970$. So
 $$y - \frac1{10} = \frac{2}{10 \cdot 2^{55}} = \frac1{5 \cdot 2^{55}},$$
 which is less than $10^{-17}$. Each step doubles this difference. After $55$ steps it has become $\frac15$. The true orbit is then at $\frac45$, and the computer is at $1$, which is $0$ on the circle.
 
@@ -55,19 +55,23 @@ $$d\bigl(T^n(x), T^n(y)\bigr) \ge c.$$
 The time depends on the point and on the error. The size $c$ does not.
 :::
 
+So $T$ depends sensitively on the start if there is one number $c > 0$ such that close to every point $x$, however close, there is a point whose orbit is at some time at least $c$ away from the orbit of $x$. The usual name for this is *sensitive dependence on initial conditions*. Many know it as the *butterfly effect*.
+
 It is worth noticing how little one gains by measuring better. If the start is known ten times as exactly, one can see $\log_210 \approx 3.3$ steps further. To see twice as far one needs twice as many digits.
 
 :::pause weather
-Which statements about the future of a measured point are safe, although one cannot say where it is after a hundred steps?
+Doubling is known exactly, and the start up to a small error. One cannot say where the point is after a hundred steps. Name a statement about its future that is safe all the same, and one that is only to be expected.
 +++
-Those that hold for all points near the measured one. A statement that holds for *most* of them can be expected, but it is not certain for this one point. By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) most starts visit each interval at some time. When this happens cannot be known.
+Safe are the statements that hold for all points near the measured one: for instance, where it is after five steps, up to $32$ times the error. A statement that holds for *most* of them can be expected, but it is not certain for this one point. By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) most starts visit each interval at some time. When this happens cannot be known.
 :::
 
 ::drills growth
 
 ## Must the map stretch?
 
-Doubling stretches all small distances, so the result is no wonder. Now comes a theorem in which no distance appears among the assumptions. Suppose of a continuous map $T$ on an infinite metric space only this:
+Doubling stretches all small distances, so the result is no wonder. Now comes a theorem in which no distance appears among the assumptions. Suppose of a continuous map $T$ on an infinite metric space only the following. (A metric space is a set with a distance. Whoever likes may think of the circle.)
+
+There are two assumptions:
 
 - one can get from every [region][^region] to every other region, and
 - each region contains a point that lies on a cycle.
@@ -81,7 +85,7 @@ Take any point $x$. We look for a point near $x$ whose orbit goes away from that
 [^three]: ![three]
   Near $x$ there is a point $p$ on a cycle, and a point $y$ that goes far away. At the right moment $p$ is home and $y$ is not.
 
-*First*, there is a cycle far from $x$.
+*First*, there is a cycle far from $x$. More exactly: there is a number $c > 0$, the same for every $x$, such that for each $x$ some cycle keeps at least the distance $4c$ from it.
 
 :::pause two-cycles
 Why are there two cycles without a common point? And why is one of them far from $x$?
@@ -134,10 +138,10 @@ So visiting every place and being unpredictable are different things.
 ::drills which
 
 :::recall guess
-This was your guess about the computer's mistake.
+This was your guess about the computer's mistake. Compare:
 :::
 
-In none of the steps. The only error was made before the first step, when $\frac1{10}$ was stored. It was smaller than $10^{-17}$, and fifty-five doublings made it visible.
+Back to the computer: in which step did it make its mistake? In none. The only error was made before the first step, when $\frac1{10}$ was stored. It was smaller than $10^{-17}$, and fifty-five doublings made it visible.
 
 :::write whole-proof proof | Doubling cannot be predicted, with nothing in front of you
 Prove that $D(x) = 2x$ on the circle depends sensitively on the start. Then show that for every point $x$ and every $\varepsilon > 0$ there is even a point $y$ with $d(x, y) < \varepsilon$ whose orbit ends at $0$.

@@ -36,7 +36,7 @@ So it does not help to count the points of the sets. What we know about them is 
 
 ## A point, and then a better one
 
-Call the sets $F_1, F_2, F_3, \dots$ The set $F_1$ contains no disc, so there is a point $p_1$ off $F_1$. Close to $p_1$ there is a point $p_2$ that is off $F_2$ as well, close to that one a point $p_3$ off $F_3$ as well, and so on. If each step is much shorter than the one before, the points settle down to some point $p$ of the plane. Is it on none of the sets?
+Call the sets $F_1, F_2, F_3, \dots$ The set $F_1$ contains no disc, so there is a point $p_1$ off $F_1$. Perhaps there is close to $p_1$ a point $p_2$ that is off $F_2$ as well, close to that one a point $p_3$ off $F_3$ as well, and so on. (For lines there always is. For other sets we shall have to look again.) If each step is much shorter than the one before, the points settle down to some point $p$ of the plane. Is it on none of the sets?
 
 :::pause no
 Can one be sure?
@@ -51,7 +51,7 @@ Let $F_1$ be the $x$-axis, and let $p_n = \bigl(0, \frac1{2^n}\bigr)$. Every sin
 
 What was wrong? A point off $F_1$ was found and then left again. The steps after it were small, but nothing kept them from creeping back to $F_1$. What we need is not a point. We need *room*: a whole disc off $F_1$, which we promise never to leave.
 
-Is there such a disc? Around $p_1$ there might be none. If $F_1$ consists of all points whose two coordinates are fractions, it contains no disc, and yet every disc contains points of it. This set has to be excluded, and with good reason. For together with the set of all other points, which contains no disc either, it fills the plane.
+Is there such a disc? Around $p_1$ there might be none. If $F_1$ consists of all points whose two coordinates are fractions, it contains no disc, and yet every disc contains points of it. This set has to be excluded, and with good reason. For together with the set of all other points, which contains no disc either, it fills the plane: off the first set there is a point, but no point is off the second one as well.
 
 So here is what we should have asked about the sets before we began. A set $F$ is *closed* if every point off $F$ has a disc around it that is off $F$ entirely. Lines and circles are closed, and so is $S$: its complement consists of the open gaps between the pieces, in all the rows. From now on, let all the sets be closed.
 
@@ -76,12 +76,12 @@ Now the whole construction. We are given closed sets $F_1, F_2, \dots$, none of 
   A disc, a set that crosses it, a disc off this set, the next set, and so on.
 
 :::pause
-The discs get smaller and smaller. Which radii would you choose so that there is surely a point in all of them?
+The discs get smaller and smaller. How small would you make the radii, so that the centres surely come together at a point, and why does this point lie in every disc, or at worst on its rim?
 +++
 Let the $n$th disc have a radius of at most $\frac1{2^n}$. Let $x_n$ be its centre. All later centres lie in the $n$th disc, so they are closer than $\frac1{2^n}$ to $x_n$. So the centres crowd together, they are a Cauchy sequence, and in the plane they have a limit $x$. From the $n$th on all centres lie in the $n$th disc with its rim, and this is a closed set. So their limit $x$ lies in it too, for every $n$.
 :::
 
-That is all. The point $x$ lies in $B_1$ with its rim, so it is off $F_1$. It lies in $B_2$ with its rim, so it is off $F_2$. And it lies in $B_0$, where we wanted it.
+That is all. If the radii are small enough, the centres crowd together, and in the plane they have a limit $x$. All centres from the $n$th on lie in $B_n$. So the limit lies in $B_n$ too, or at worst on its rim, for every $n$. The point $x$ lies in $B_1$ with its rim, so it is off $F_1$. It lies in $B_2$ with its rim, so it is off $F_2$. And it lies in $B_0$, where we wanted it.
 
 Look at what the plane had to give. Discs, that is, distances. And a limit for every Cauchy sequence. We never used that the plane is flat, or that it has two dimensions. A space with a distance in which every Cauchy sequence converges is called *complete*. In such a space let us say *ball* for a disc: all points closer to the centre than some radius $r > 0$.
 
@@ -92,7 +92,7 @@ Let $X$ be a complete metric space and $U$ an open subset that is not empty.
 - If $G_1, G_2, G_3, \dots$ are open and dense, then some point of $U$ lies in all of them.
 :::
 
-A set is *dense* if it has a point in every ball. The two sentences [say the same thing][^same], once about what is lost and once about what remains. In the first form the theorem is turned round. We began with sets that contain no ball, and found that they do not fill $U$. So if sets do fill $U$, not all of them can be of this kind.
+A set is *dense* if it has a point in every ball. The two sentences [say the same thing][^same], once about what is lost and once about what remains. In the first form the theorem is turned round. We began with sets that contain no ball, and found that they do not fill $U$. This is the *Baire category theorem*. So if sets do fill $U$, not all of them can be of this kind.
 
 [^same]: Let $F$ be the complement of $G$. Then $F$ is closed exactly if $G$ is open. And $F$ contains no ball exactly if every ball has a point in $G$, that is, if $G$ is dense.
 
@@ -104,7 +104,7 @@ For the lines of the beginning we now have three arguments. They need very diffe
 
 ## Among the fractions
 
-Now let the space consist of the fractions only, on the line, with the usual distance. Put them on a list $q_1, q_2, q_3, \dots$, and let $F_n$ contain the one point $q_n$. Each of these sets is closed. None contains a ball, for in every ball there are infinitely many fractions. And together they are the whole space. So here the theorem is false.
+Now let the space consist of the fractions only, on the line, with the usual distance. Put them on a list $q_1, q_2, q_3, \dots$, and let $F_n$ contain the one point $q_n$. Each of these sets is closed. None contains a ball, for in every ball there are infinitely many fractions. And together they are the whole space. So here the conclusion of the theorem is false. One of its hypotheses must fail.
 
 :::pause
 Play the game with rooms in this world, against these sets. Where does the proof break?
@@ -116,7 +116,7 @@ So the game is not lost among the fractions. It finds something, but what it fin
 
 It shows more than that. Nothing was used about the fractions except that they stand on a list. Take *any* list of real numbers, and let $F_n$ contain only the $n$th of them. The theorem gives a number that is not on the list. For this argument the space must be complete, and a single point must never be a ball. A point that has a ball for itself alone is called *isolated*.
 
-:::atom top.most.baire | No list is complete
+:::atom top.most.baire | Complete and without isolated points: no list is enough
 Let $X$ be a complete metric space without isolated points, let $G_1, G_2, \dots$ be open and dense, and let $U$ be open and not empty. Then the points of $U$ that lie in all $G_n$ do not fit on a list.
 :::
 
@@ -150,12 +150,12 @@ In the last two lines the theorem speaks. An interval is not meagre: closed sets
 
 The gain of the word is this. *If each of countably many properties holds for most points, then most points have all of them.* For countably many meagre sets together are again meagre, a list of lists being again a list. No percentage behaves like this. Two properties that hold for $99$ points in a hundred may hold together for only $98$, and after a hundred properties nothing need be left. (The two ways to speak can even [contradict each other](/read/dev.top.most.two-mosts.halving-the-umbrellas).) So it is enough to deal with one property at a time. For a walker with equal strides, for instance, it is enough to show for each $N$ that most strides hit one of infinitely many small targets after the step number $N$. Then most strides [hit infinitely many of them](/read/dev.top.most.one-bound.hair-wide-targets).
 
-But a warning belongs to it. Among the fractions every set is meagre. So there most points have any property you like, also one that no point has at all. The word *most* is honest only in a space where no open set is meagre, except the empty one. Baire's theorem says that the complete spaces are of this kind.
+But a warning belongs to it. Among the fractions every set is meagre. So there most points have any property you like, also one that no point has at all. The word *most* is honest only in a space where no open set is meagre, except the empty one. Baire's theorem says that the complete spaces are of this kind. So are some spaces that look full of holes, [the numbers that are not fractions among them](/read/dev.top.metrisation.polish.walls-at-the-holes).
 
 ::drills words
 
 :::recall guess
-This was your guess.
+This was your guess. Compare:
 :::
 
 What one has to know is not how many points the sets have, nor how thin they look. It is that each of them is closed and contains no disc, and that they fit on a list. Did you ask for one of these? The plane has to bring something too: it is complete.
@@ -171,6 +171,8 @@ Let $B_0$ be any ball. Suppose that an open ball $B_{n-1}$ has been chosen. It i
 
 For $m \ge n$ the centre $x_m$ lies in $B_n$, so $d(x_m, x_n) < 2^{-n}$. So the centres form a Cauchy sequence, and **as $X$ is complete** they have a limit $x$. From $d(x_m, x_n) < r_n$ for all $m \ge n$ follows $d(x, x_n) \le r_n$. So $x$ is off $F_n$, for every $n$.
 :::
+
+The same theorem also finds curves, if the points of the space are functions: [a continuous function without a slope anywhere](/read/dev.ana.second-proofs.nowhere.one-more-wish), found by one wish after another.
 
 ## What to take with you
 

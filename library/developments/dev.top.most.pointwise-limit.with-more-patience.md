@@ -142,7 +142,7 @@ And yet $e$ is not a limit of continuous functions. For forget the interval and 
 The theorem can be used for every closed subset. That is worth remembering: *when you have found what is good at most points, go to the bad points and begin again*. In this way one can even find out that [a function is a polynomial](/read/dev.top.most.vanishing-derivative.name-a-point).
 
 :::recall guess
-This was your guess.
+This was your guess. Compare:
 :::
 
 Two jumps are easy, and a jump at every fraction is possible, with smaller and smaller ramps. A jump at every point is not. If you guessed that the fractions are already too many, look at the staircase again and say which line of the theorem it obeys.

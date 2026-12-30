@@ -16,7 +16,9 @@ Type $1$ into a calculator. Then repeat the same three keys: times $2$, square r
 
 $$\sqrt[3]2=1.25992\ldots$$
 
-Go on, and the two numbers can soon no longer be told apart. After twenty rounds the difference is less than a millionth of a millionth.
+Go on, and the two numbers can soon no longer be told apart. If the calculator made no rounding errors, the difference after twenty rounds would be less than [a millionth of a millionth][^twenty].
+
+[^twenty]: Each round turns $2^e$ into $2^{(1+e)/4}$. So the distance of the exponent from $\frac13$ becomes four times smaller, and after twenty rounds it is $\frac1q$ with $q=3\cdot4^{20}$. The calculator would show $\sqrt[3]2/t$ with $t=2^{1/q}$. As $2=t^q\ge1+q(t-1)$, we have $t-1\le\frac1q$. So the difference is $\sqrt[3]2\cdot\frac{t-1}t<\frac2q<10^{-12}$.
 
 Doubling and taking square roots can be done with ruler and compass. A cube with the edge $\sqrt[3]2$ has twice the volume of a cube with the edge $1$. So one can double the cube as exactly as one likes, more exactly than any pencil can draw.
 
@@ -44,9 +46,13 @@ $$0,\quad\tfrac14,\quad\tfrac5{16},\quad\tfrac{21}{64},\quad\dots$$
 Of course not. One can divide a segment into three equal parts with ruler and compass, exactly and in a few strokes. Only *this procedure* does not arrive at $\frac13$. That one way fails says nothing about the others.
 :::
 
-There are infinitely many ways to begin a drawing. We cannot try them all. We need something that *all* finite drawings have in common, and that $\sqrt[3]2$ does not have.
+A drawing may have any finite number of strokes. So there are infinitely many drawings, and we cannot try them all. We need something that *all* finite drawings have in common, and that $\sqrt[3]2$ does not have.
 
 ::live fld-draw/near
+
+The tool gives [the degree][^shown] of each number that is reached.
+
+[^shown]: After $n$ rounds the first number is $2^{a/4^n}$ with $a=\frac{4^n-1}3$. As $a$ is odd, there are integers $x,y$ with $ax+4^ny=1$. So this number and $2^{1/4^n}$ generate the same field, and its degree is $4^n$, since $X^{4^n}-2$ is irreducible by Eisenstein. The second number is the cosine of the part $\frac{4^n-1}{18\cdot4^n}$ of a full turn. Let $\frac km$ be this fraction in lowest terms. For $m\le2$ the degree is $1$. For $m>2$ a number $\zeta$ of order $m$ [has the degree $\varphi(m)$](/atom/fld.galois.cyclotomic). It is not real and is a root of $X^2-2\cos\left(\frac km360°\right)X+1$, so the cosine has half this degree.
 
 ## Every number that can be drawn has a degree
 
@@ -115,7 +121,7 @@ A rational root of $X^3-3X-1$ would be [a whole number that divides $1$][^ration
 
 People still send in constructions that divide an angle into three equal parts. Many of them are quite good. How should one read them?
 
-A drawing can prove that something is *possible*, if one checks each step. It can never prove that something is impossible, and an exact measurement proves nothing at all. If somebody shows you a drawing for $20°$, there are three possibilities:
+A drawing can prove that something is *possible*, if one checks each step. It can never prove that something is impossible. And a measurement always leaves room for a small error, so it cannot prove that an angle is exactly $20°$. If somebody shows you a drawing for $20°$, there are three possibilities:
 
 - It only comes close. For example, one can add $60°$ to the angle that one has and halve twice, again and again. This gives $15°$, $18.75°$, $19.6875°$, and so on, and it approaches $20°$.
 - It uses a tool that is not allowed, for instance a ruler with two marks.
@@ -139,7 +145,7 @@ Which whole numbers of degrees can be drawn, then? Use that $20°$ cannot be dra
 All multiples of $3°$ can be drawn. Suppose that $n°$ can be drawn, where $3$ does not divide $n$. Then $n°$ and a multiple of $3°$ have the difference $1°$ or $2°$, so $1°$ or $2°$ can be drawn, and in any case $2°$. Then $20°$ could be drawn, as ten times $2°$. This is false. So the angles are exactly the multiples of $3°$.
 :::
 
-Nobody can draw an exact protractor with ruler and compass. The first mark that is missing is the one for $1°$.
+So nobody can draw an exact protractor with a mark for every single degree with ruler and compass. The first mark that is missing is the one for $1°$. A protractor with a mark for every third degree is possible.
 
 ::drills angles
 
@@ -163,10 +169,10 @@ On the other hand $z$ is a root of $X^3-2$. If $\frac ab$ in lowest terms were a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The degree of a number that can be drawn is a power of $2$. So $\sqrt[3]2$ and $\cos20°$ are out of reach.
-- To show that something is impossible, find a quantity that all allowed moves respect. Here it is the degree of the whole drawing.
+- To show that something is impossible, find a property that no allowed move can destroy. Here it is this: the degree of the field of all coordinates is a power of $2$. Each new mark leaves the degree as it is or doubles it.
 - That one procedure never ends proves nothing. $\frac13$ is the limit of a procedure, too.
 - "Impossible" is about the exact number. As near as one likes is always possible.
-- We have found a condition that is *necessary*. Whether it is enough is still open.
+- We have found a condition that is *necessary*. It is not enough: there are numbers of degree $4$ that cannot be drawn. But this needs another argument.
 :::
 
 ## Problems
@@ -198,11 +204,11 @@ Let $\alpha=\frac{360°}7$.
 
 (c) Is there an angle that can be drawn and cannot be divided into three equal parts, and one that cannot be drawn and cannot be divided either?
 +++ hint
-For (b), look for whole numbers $x,y$ such that $\frac\alpha3=x\cdot120°+y\alpha$, that is, $1=7x+3y$.
+For (b), look for integers $x,y$, which may be negative, such that $\frac\alpha3=x\cdot120°+y\alpha$, that is, $1=7x+3y$.
 +++
 (a) Let $u=\zeta+\zeta^{-1}$. Then $u^2=\zeta^2+2+\zeta^{-2}$ and $u^3=\zeta^3+3\zeta+3\zeta^{-1}+\zeta^{-3}$. So $u^3+u^2-2u-1=\zeta^3+\zeta^{-3}+\zeta^2+\zeta^{-2}+\zeta+\zeta^{-1}+1$. As $\zeta^{-k}=\zeta^{7-k}$, this is the sum of all seven powers, so $0$. A rational root would be $1$ or $-1$, and the values there are $-1$ and $1$. So $u$ has degree $3$ and cannot be drawn.
 
 (b) We have $\frac\alpha3=\frac{120°}7$. Try $\frac{120°}7=x\cdot120°+y\cdot\frac{360°}7$. Divided by $\frac{120°}7$ this says $1=7x+3y$, for example $x=1$ and $y=-2$. So $\frac\alpha3=120°-2\alpha$. The angle of $120°$ can be drawn, and $2\alpha$ can be taken away from it.
 
-(c) $60°$ is an example of the first kind. For the second kind take an angle $\beta$ for which $u=2\cos\beta$ satisfies no rational equation at all. There is one, because only countably many numbers satisfy such an equation. The third part has $v=2\cos\frac\beta3$ with $v^3-3v=u$. If $v$ could be drawn from the given $u$, then $v$ would have a power of $2$ as its degree over $\mathbb{Q}(u)$, by the same proof as in the text. But $X^3-3X-u$ is irreducible over $\mathbb{Q}(u)$. For the calculations with $u$ are the same as with a letter, since $u$ satisfies no equation. A root would be a fraction $\frac{P(u)}{Q(u)}$ in lowest terms. From $P^3-3PQ^2=uQ^3$ one sees that $Q$ divides $P^3$, so $Q$ is constant. So a polynomial $P$ would satisfy $P^3-3P=cu$ up to constants, and the degree on the left is a multiple of $3$ or $0$, but on the right it is $1$. So $\beta$ can neither be drawn nor divided.
+(c) $60°$ is an example of the first kind. For the second kind take an angle $\beta$ between $0°$ and $180°$ for which $u=2\cos\beta$ satisfies no rational equation other than $0=0$. There is one, because only countably many numbers satisfy such an equation. So $\beta$ cannot be drawn. The third part has $v=2\cos\frac\beta3$ with $v^3-3v=u$. Suppose that $\beta$ is given on paper, that is, besides $(0,0)$ and $(1,0)$ the point $\left(\frac u2,\sqrt{1-\frac{u^2}4}\right)$ is marked. These coordinates lie in a real field of degree $1$ or $2$ over $\mathbb{Q}(u)$, and each new mark costs at most one more square root. So if $\frac\beta3$ could be drawn from it, $v$ would have a power of $2$ as its degree over $\mathbb{Q}(u)$, by the same proof as in the text. But $X^3-3X-u$ is irreducible over $\mathbb{Q}(u)$. For the calculations with $u$ are the same as with a letter, since $u$ satisfies no equation. A root would be a fraction $\frac{P(u)}{Q(u)}$ in lowest terms. From $P^3-3PQ^2=uQ^3$ one sees that $Q$ divides $P^3$, so $Q$ is constant, and we may take $Q=1$. So a polynomial $P$ would satisfy $P^3-3P=u$. But the left side is constant or has a degree that is a multiple of $3$, and the right side has degree $1$. So $\beta$ can neither be drawn nor divided.
 :::

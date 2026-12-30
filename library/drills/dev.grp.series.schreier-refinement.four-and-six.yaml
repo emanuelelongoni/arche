@@ -75,12 +75,12 @@ piles:
     question: Two routes have been refined by one another. What is certainly the same for both, whatever the routes were?
     options:
     - the groups they pass through
-    - the order of the pieces
+    - which piece comes first, which second, and so on
     - the list of the pieces, up to order
     answer: 2
     notes:
     - In the group of the rectangle only repetitions are inserted, and the two routes still pass through different subgroups.
-    - For $4$ and $6$ the orders are different.
+    - For $4$ and $6$ the second piece has two elements in the one route and three in the other.
     - ''
     explanation: The table is read by rows in one case and by columns in the other. The groups and the order can agree too, but they need not.
     lean:
@@ -127,16 +127,16 @@ piles:
       load: 2
       belief: A group that is not commutative has no such number.
     form: numbers
-    question: Find the number of infinite cyclic pieces.
+    question: Find $h(G)$ for each of these groups $G$. This is the number of infinite pieces in a route in which all pieces are cyclic.
     rows:
     - $\mathbb Z^3 \times S_4$
-    - the motions of the plane that carry the lattice of the points with both coordinates in $\mathbb Z$ to itself
+    - all motions of the plane, mirror images included, that carry the lattice of the points with both coordinates in $\mathbb Z$ to itself
     - $2\mathbb Z/6\mathbb Z$
     answer:
     - 3
     - 2
     - 0
-    explanation: '$S_4 > A_4 > V > C_2 > \lbrace e \rbrace$ has finite cyclic pieces, so only $\mathbb Z^3$ counts. In the second group the shifts form a normal subgroup $\mathbb Z^2$. A motion followed by the shift that brings the image of the origin back fixes the origin and permutes its four nearest lattice points. So the quotient is the group of the square, with eight elements. It has cyclic pieces too: first the four turns, then their quotient $C_2$. And $2\mathbb Z/6\mathbb Z$ has three elements.'
+    explanation: '$S_4 > A_4 > V > C_2 > \lbrace e \rbrace$ has finite cyclic pieces. Multiply each of these groups by $\mathbb Z^3$, and go on with $\mathbb Z^3 > \mathbb Z^2 \times 0 > \mathbb Z \times 0 \times 0 > 0$. This gives three infinite pieces. In the second group carry each motion $v \mapsto Av + b$ to its matrix $A$. This is a homomorphism, and its kernel consists of the shifts, a copy of $\mathbb Z^2$. The matrix permutes the four lattice points nearest to the origin, so in each row and column it has one entry $\pm1$ and otherwise $0$. All eight such matrices carry the lattice to itself. So the image is the group $D$ of the square, with the turns $R$ in it. The route goes through all motions, those with $A$ in $R$, the shifts, the shifts in one direction and the identity. Its pieces are $C_2$, $C_4$, $\mathbb Z$ and $\mathbb Z$. And $2\mathbb Z/6\mathbb Z$ has three elements.'
     lean:
       status: open
       scope: To be written.

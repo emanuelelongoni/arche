@@ -1,0 +1,47 @@
+id: lin.wedge.characteristic.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Expand the image of the top product
+gist: Each of the vectors of a basis either stays or is moved, and the moved ones form a set.
+body: '*The argument*
+
+
+  *Step 1.* Part (a) holds. By [[lin.wedge.maps]](b) the trace of $\Lambda^kf$ is the sum of the $\det A_{S,S}$.
+  By (d) there, over the field of fractions of $K[t]$,
+
+  $$\det(1+tf)\;e_1\wedge\cdots\wedge e_n=(e_1+tf(e_1))\wedge\cdots\wedge(e_n+tf(e_n)).$$
+
+  Multiply out. For each set $S$ there is one term, with $f(e_i)$ in the places $i\in S$ and $e_i$ in the others,
+  and with the factor $t^{|S|}$. In this term only the parts of the $f(e_i)$ in the span of the $e_j$ with $j\in
+  S$ contribute. So it is $\det A_{S,S}\;t^{|S|}\,e_1\wedge\cdots\wedge e_n$.
+
+
+  *Step 2.* Part (b) holds. Since the characteristic polynomial has all its roots in $K$, there is a basis with
+  $f(e_j)=\lambda_je_j+(\text{a combination of }e_1,\ldots,e_{j-1})$. For $S=\{s_1<\cdots<s_k\}$ multiply out $f(e_{s_1})\wedge\cdots\wedge
+  f(e_{s_k})$. One term is $\prod_{i\in S}\lambda_i\cdot e_S$. All others contain at least one $e_i$ with a smaller
+  index, so they are multiples of products $e_T$ for which the sum of the numbers in $T$ is smaller than for $S$.
+  If the sets $S$ are ordered by this sum, the matrix of $\Lambda^kf$ is triangular, with the products of the eigenvalues
+  on the diagonal. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.characteristic
+requires:
+- atom: lin.wedge.maps
+  capability: apply
+  reason: Read the matrix on the products.
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Find a basis in which the matrix is triangular.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The coefficients
+- id: s2
+  output: Part (b) holds.
+  title: The eigenvalues

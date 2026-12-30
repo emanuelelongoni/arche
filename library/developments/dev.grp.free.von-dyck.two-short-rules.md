@@ -164,7 +164,7 @@ Without any rule, $bab^{-1} = s\,a^2$. What are $b\,a^2\,b^{-1}$ and $b^2ab^{-2}
 You get $r\,a\,r^{-1} = (b\,s\,b^{-1})\cdot s\,a^2\,s\,a^2$. Now bring the powers of $a$ together. For example $a^2\,s = (a^2sa^{-2})\,a^2$.
 +++
 In the free group $bab^{-1} = s\,a^2$. So $b\,a^2\,b^{-1} = s\,a^2\,s\,a^2$, and
-$$r\,a\,r^{-1} = b\,(b\,a\,b^{-1})\,b^{-1} = b\,s\,a^2\,b^{-1} = (b\,s\,b^{-1})\,(b\,a^2\,b^{-1}) = (b\,s\,b^{-1})\cdot s\,a^2\,s\,a^2 .$$
+$$\begin{aligned} r\,a\,r^{-1} &= b\,(b\,a\,b^{-1})\,b^{-1} = b\,s\,a^2\,b^{-1} \\ &= (b\,s\,b^{-1})\,(b\,a^2\,b^{-1}) = (b\,s\,b^{-1})\cdot s\,a^2\,s\,a^2 . \end{aligned}$$
 With $a^2\,s\,a^2 = (a^2\,s\,a^{-2})\,a^4$ this becomes $r\,a\,r^{-1} = (bsb^{-1})\cdot s\cdot(a^2sa^{-2})\cdot a^4$. Solve for $a^4$, and multiply by $a^{-1}$ on the right:
 $$a^3 = (a^2 s a^{-2})^{-1}\cdot s^{-1}\cdot(b s b^{-1})^{-1}\cdot r\cdot(a\,r\,a^{-1})^{-1} .$$
 These are five conjugates of relators or of their inverses.

@@ -76,7 +76,7 @@ We have $A^2 = -1$. From $B^2 = B - 1$ we get $B^3 = B^2 - B = -1$. The matrix $
 
 By [von Dyck's theorem](/read/dev.grp.free.von-dyck.two-short-rules) there is a homomorphism from the group to these matrices up to sign. Now calculate the commutator:
 
-$$C = AB\,A^{-1}B^{-1} = (AB)(BA)^{-1}, \qquad \operatorname{tr} C = (w + w^{-1})^2 - 1 = 4\cos^2\tfrac\pi n - 1 .$$
+$$\begin{aligned} C &= AB\,A^{-1}B^{-1} = (AB)(BA)^{-1}, \\ \operatorname{tr} C &= (w + w^{-1})^2 - 1 = 4\cos^2\tfrac\pi n - 1 . \end{aligned}$$
 
 This is one real number for each $n$:
 
@@ -181,13 +181,13 @@ Calculate $AB$ and $BA$. Then $C = (AB)(BA)^{-1}$.
 Use $2\cos p\cos q = \cos(p + q) + \cos(p - q)$ for the first two cosines and for the last two.
 +++
 We have
-$$AB = \begin{pmatrix} w^{-1} & xw - y \\ 0 & w \end{pmatrix}, \qquad BA = \begin{pmatrix} w & 0 \\ y - xw^{-1} & w^{-1} \end{pmatrix}, \qquad (BA)^{-1} = \begin{pmatrix} w^{-1} & 0 \\ xw^{-1} - y & w \end{pmatrix} .$$
+$$\begin{aligned} AB &= \begin{pmatrix} w^{-1} & xw - y \\ 0 & w \end{pmatrix}, \\ BA &= \begin{pmatrix} w & 0 \\ y - xw^{-1} & w^{-1} \end{pmatrix}, \\ (BA)^{-1} &= \begin{pmatrix} w^{-1} & 0 \\ xw^{-1} - y & w \end{pmatrix} . \end{aligned}$$
 So $\operatorname{tr}C = w^{-2} + (xw - y)(xw^{-1} - y) + w^2$. The middle term is $x^2 - xy(w + w^{-1}) + y^2$, and $w^2 + w^{-2} = z^2 - 2$. This gives $x^2 + y^2 + z^2 - xyz - 2$.
 
 With $z = -2\cos\gamma$ we get
-$$\operatorname{tr}C - 2 = 4\bigl(\cos^2\alpha + \cos^2\beta + \cos^2\gamma + 2\cos\alpha\cos\beta\cos\gamma - 1\bigr) .$$
+$$\begin{aligned} \tfrac14(\operatorname{tr}C - 2) = {} & \cos^2\alpha + \cos^2\beta + \cos^2\gamma \\ & + 2\cos\alpha\cos\beta\cos\gamma - 1 . \end{aligned}$$
 On the other hand $2\cos\sigma\cos(\sigma - \alpha) = \cos(\beta + \gamma) + \cos\alpha$, since $2\sigma - \alpha = \beta + \gamma$, and $2\cos(\sigma - \beta)\cos(\sigma - \gamma) = \cos\alpha + \cos(\beta - \gamma)$. The product of the two is
-$$\cos^2\alpha + \cos\alpha\,\bigl(\cos(\beta + \gamma) + \cos(\beta - \gamma)\bigr) + \cos(\beta + \gamma)\cos(\beta - \gamma) .$$
+$$\begin{aligned} \cos^2\alpha &+ \cos\alpha\,\bigl(\cos(\beta + \gamma) + \cos(\beta - \gamma)\bigr) \\ &+ \cos(\beta + \gamma)\cos(\beta - \gamma) . \end{aligned}$$
 The bracket is $2\cos\beta\cos\gamma$, and the last term is $\cos^2\beta + \cos^2\gamma - 1$. So four times the product of the four cosines is a quarter of $\operatorname{tr}C - 2$, and the formula follows.
 
 Finally $\sigma - \alpha = \frac12(\beta + \gamma - \alpha)$. As $\beta + \gamma \le \pi$ and $\alpha > 0$, this is less than $\frac\pi2$. As $\beta + \gamma > 0$ and $\alpha \le \frac\pi2$, it is greater than $-\frac\pi4$. So its cosine is positive, and the other two are treated in the same way.

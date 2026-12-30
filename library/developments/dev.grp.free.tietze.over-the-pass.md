@@ -49,7 +49,7 @@ We have $b^{-1}a = (xy)^{-1}xyx = x$. From $b = xy$ follows $y = x^{-1}b = a^{-1
 
 So $a$ and $b$ generate the group as well. Now everything can be written in the new letters, and $x$ and $y$ may be struck out. What becomes of the relation $xyx = yxy$? With $x = b^{-1}a$ and $y = a^{-1}b^2$
 
-$$xyx = b^{-1}a \cdot a^{-1}b^2 \cdot b^{-1}a = a, \qquad yxy = a^{-1}b^2 \cdot b^{-1}a \cdot a^{-1}b^2 = a^{-1}b^3 .$$
+$$\begin{aligned} xyx &= b^{-1}a \cdot a^{-1}b^2 \cdot b^{-1}a = a, \\ yxy &= a^{-1}b^2 \cdot b^{-1}a \cdot a^{-1}b^2 = a^{-1}b^3 . \end{aligned}$$
 
 So it says $a = a^{-1}b^3$, and this is $a^2 = b^3$. *The first two lists describe the same group.*
 

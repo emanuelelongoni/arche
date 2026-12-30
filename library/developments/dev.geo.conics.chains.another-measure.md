@@ -25,9 +25,9 @@ Look at the length of the steps. They are not equally long. And yet the number o
 
 Let the inner curve be a circle with the *same centre* as the outer one. Then all steps are equal, and each step is a turn by the same angle. If one point is home after $n$ steps, $n$ times the angle is a multiple of $360^\circ$, and then all points are home.
 
-So it would be enough to turn every picture into this one. *Can one move the plane so that both ellipses become circles with one centre?* The movement must carry straight lines to straight lines. An affine map can make one of the two ellipses a circle. But the other one then stays an ellipse in general.
+So it would be enough to turn every picture into this one. *Can one move the plane so that both ellipses become circles with one centre?* The movement must carry straight lines to straight lines. An affine map, that is a linear map followed by a shift, can make one of the two ellipses a circle. But the other one then stays an ellipse in general.
 
-So the picture cannot be changed enough. *But nobody forces us to measure the circle with the usual ruler.* What we need is only this: a way of measuring arcs such that each step has the same length. In this measure the step is a turn.
+So with affine maps the picture cannot be changed enough. *But nobody forces us to measure the circle with the usual ruler.* What we need is only this: a way of measuring arcs such that each step has the same length. In this measure the step is a turn.
 
 ## A chord turns a little
 
@@ -44,7 +44,7 @@ By which quotient do $P'$ and $P$ move? For a very small turn the chord turns ab
 A point at the distance $\varrho$ from $M$ moves by $\varrho \cdot \varepsilon$ across the chord, if the chord turns by the small angle $\varepsilon$. To stay on the circle the end has to move along the circle, and this makes the way longer by a factor that depends only on the angle between the chord and the circle. This angle is the same at both ends. So the two ways have the quotient $|P'M| : |PM|$.
 :::
 
-So a density $g$ on the circle does what we want if
+So a density, that is a positive function $g$ by which the length of each small arc is multiplied, on the circle does what we want if
 
 $$g(P) \cdot |PM| = g(P') \cdot |P'M|$$
 
@@ -67,7 +67,7 @@ $$G(\Phi(\theta)) = G(\theta) + \gamma \quad\text{for all } \theta .$$
 :::
 
 :::pause
-We argued with small movements. Do it with derivatives. Let the chord have the direction $e'(\psi)$ perpendicular to $e(\psi)$ and the distance $H(\psi)$ from the centre, with its ends at the angles $\alpha = \psi - \arccos H$ and $\beta = \psi + \arccos H$. Let $w = \sqrt{1 - H^2}$ be half its length. The point of contact is $M = H\,e(\psi) + H'e'(\psi)$. Calculate $\alpha'$ and $\beta'$, and compare with $|PM|$ and $|P'M|$.
+We argued with small movements. Do it with derivatives. Let the chord have the direction $e'(\psi)$ perpendicular to $e(\psi)$ and the signed distance $H(\psi)$ from the centre, with its ends at the angles $\alpha = \psi - \arccos H$ and $\beta = \psi + \arccos H$. Let $w = \sqrt{1 - H^2}$ be half its length. The point of contact is $M = H\,e(\psi) + H'e'(\psi)$. Calculate $\alpha'$ and $\beta'$, and compare with $|PM|$ and $|P'M|$.
 +++
 $\alpha' = 1 + \frac{H'}w = \frac{w + H'}w$ and $\beta' = 1 - \frac{H'}w = \frac{w - H'}w$. The ends are $H\,e \mp w\,e'$. So $|PM| = w + H'$ and $|P'M| = w - H'$, both positive because $M$ is strictly between the ends. So
 $$g(\alpha)\,\alpha' = \frac{1}{\sqrt k\,(w + H')} \cdot \frac{w + H'}w = \frac1{\sqrt k\,w} = g(\beta)\,\beta' .$$
@@ -107,7 +107,7 @@ We return to the circles around the table. As one chain decides for all, we may 
 Let $D$ be the ellipse with the half axes $a > b$, and $S$ the circle with the same centre and the radius $R > a$. All chains close after three steps if and only if $R = a + b$, and after four steps if and only if $R^2 = a^2 + b^2$.
 :::
 
-Three steps were calculated on the last page, beginning at the top. There $h = R\,\frac{a^2 + b^2 - R^2}{a^2 - b^2 + R^2}$ is the height of the third side, and $h = -b$ becomes $(R - a - b)(R + a - b)(R + b) = 0$. (The third side also touches the ellipse if $h = b$. But this gives $R = b$, $a - b$ or $-a - b$, and none of these is larger than $a$.)
+Begin at the top $(0, R)$. The line $y = R - mx$ touches the ellipse if $R^2 = a^2m^2 + b^2$, so if $m^2 = \frac{R^2 - b^2}{a^2}$. It meets the circle again at the height $h = R\,\frac{1 - m^2}{1 + m^2} = R\,\frac{a^2 + b^2 - R^2}{a^2 - b^2 + R^2}$, and the line with the slope $m$ meets it at the same height. The chain closes after three steps if the level line at this height touches the ellipse. This is the case for $h = -b$, and $h = -b$ becomes $(R - a - b)(R + a - b)(R + b) = 0$. (The third side also touches the ellipse if $h = b$. But this gives $R = b$, $a - b$ or $-a - b$, and none of these is larger than $a$.)
 
 :::pause
 Four steps: begin at the top $P = (0, R)$. Let the chain go to $Q$ and then to $P_2$. By symmetry the chain in the other direction is the mirror image. Where must $P_2$ be, if the chain closes after four steps? What does this say about the two tangents through $Q$?

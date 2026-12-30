@@ -106,7 +106,7 @@ From $p^2 + q^2 = b^2$ and $(p - c)^2 + q^2 = a^2$ one gets $p = \frac{b^2 + c^2
 Let $a, b, c > 0$. There is a triangle in the plane with the sides $a, b, c$ if and only if $D > 0$.
 :::
 
-*So the number whose square root is the area also says whether there is an area at all.* If $D = 0$, the three points are on one line, and if $D < 0$, two circles do not meet.
+*So the number $D = 16F^2$, whose square root is four times the area, also says whether there is an area at all.* If $D = 0$, the three points are on one line. If $D < 0$, two rods cannot reach each other, or one is too long.
 
 ::drills which-numbers
 
@@ -141,7 +141,7 @@ D &= 2xy + 2yz + 2zx - x^2 - y^2 - z^2 \\
 &= (x + y + z)^2 - 2(x^2 + y^2 + z^2) .
 \end{aligned}$$
 
-Take $(x, y, z)$ as a point of space. Its distance from $0$ has the square $x^2 + y^2 + z^2$, and $x + y + z$ is $\sqrt3$ times the length of its shadow on the line $x = y = z$. So $D > 0$ says that the arrow from $0$ to the point is less than $\sqrt{\frac32}$ times as long as its shadow. [This is a round cone][^cone] around the line $x = y = z$.
+Take $(x, y, z)$ as a point of space. Its distance from $0$ has the square $x^2 + y^2 + z^2$, and $x + y + z$ is $\sqrt3$ times the length of its shadow on the line $x = y = z$. So $D > 0$ says that the arrow from $0$ to the point is less than $\sqrt{\frac32}$ times as long as its shadow. [This is a round cone][^cone] around the line $x = y = z$. All its points have three positive coordinates. For $D = 4xy - (x + y - z)^2$, so $D > 0$ needs $xy > 0$, and in the same way $yz > 0$ and $zx > 0$. So all three have the same sign, and their sum is positive.
 
 [^cone]: ![cone]
   The cone, seen from the side. The axis belongs to the equilateral triangles and the boundary to three points on one line.
@@ -186,7 +186,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 (b) Show that the perimeter, the area and *one* side together determine the two other sides, up to their order.
 
-(c) How can one find pairs as in (a)?
+(c) How can one find pairs of different triangles with whole sides, the same perimeter and the same area, as in (a)?
 +++ hint
 Use the three numbers $s - a$, $s - b$, $s - c$ instead of the sides.
 +++ hint

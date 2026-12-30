@@ -78,6 +78,8 @@ An invertible matrix maps every line through $0$ into itself exactly if it is a 
 
 This is now clear, for the lines of one frame are enough. There are matrices at the other end, too, which keep one line and no other. A slide of the plane, $(x, y) \mapsto (x + y, y)$, keeps the first axis. A vector $(x, y)$ with $y \ne 0$ is moved to the side.
 
+A kept line need not consist of vectors that stay where they are, for they could all be multiplied by a number. For the matrices that follow this number will always be $1$.
+
 In every dimension, and for every line, there is such a matrix. Let $v_1$ be a vector on the line. Complete it to a basis $v_1, \dots, v_n$, and let
 
 $$s(v_1) = v_1, \qquad s(v_i) = v_i + v_{i-1} \quad (i \ge 2) .$$

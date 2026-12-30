@@ -112,11 +112,11 @@ $f_1^3$ is the turn about $a$ by $6\alpha$, twice the angle of the triangle. Wri
 $f_1^3 = s_{ca}s_{ab}$, $f_2^3 = s_{ab}s_{bc}$, $f_3^3 = s_{bc}s_{ca}$. In the product everything cancels: $f_1^3f_2^3f_3^3 = 1$.
 :::
 
-So the three points are the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$, and the cubes of the three turns cancel. No angle and no length is left in the problem. The turns are maps $z \mapsto a_iz + b_i$. The product $a_1a_2a_3$ is the turn by $2\alpha + 2\beta + 2\gamma = 120^\circ$, that is $\omega = e^{2\pi i/3}$. The rest is a calculation with these maps, and it gives
+So the three points are the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$, and the cubes of the three turns cancel. No single angle and no length is left in the problem, only the sum of the angles. Now let the plane be the plane of complex numbers. The turns are maps $z \mapsto a_iz + b_i$. The product $a_1a_2a_3$ is the turn by $2\alpha + 2\beta + 2\gamma = 120^\circ$, that is $\omega = e^{2\pi i/3}$. The rest is a calculation with these maps, and it gives
 
 $$p + \omega q + \omega^2r = 0 .$$
 
-This is the [equation of the equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round). *Here one sees where the third of a full turn comes from:* it is the product of the three turns.
+This is the [equation of the equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round): it holds exactly if $p, q, r$ are the corners of an equilateral triangle in one of the two directions, or all three are the same point. *Here one sees where the third of a full turn comes from:* it is the product of the three turns.
 
 :::pause
 You want to see the calculation?
@@ -194,7 +194,7 @@ Prove with mirrors that the three bisectors of a triangle $a, b, c$ (against the
 
 (b) Let $j$ be the common point of the bisectors at $a$ and $b$. Show that $f_1f_2$ fixes $j$, and that $f_1^2f_2^2f_3^2 = 1$.
 
-(c) Show that the distances of $j$ from the three side lines are equal, and conclude that $j$ is on the third bisector.
+(c) Show that the distances of $j$ from the three side lines are equal. You may use that $j$ lies inside the triangle. Conclude that $j$ is on the third bisector.
 +++ hint
 For (c): $s_\ell$ carries the line $ab$ to the line $ca$.
 +++

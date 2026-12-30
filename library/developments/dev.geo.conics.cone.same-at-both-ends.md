@@ -32,7 +32,7 @@ One could calculate. But the two balls know the answer.
 
 ## Two tangents to one ball
 
-Take a point $X$ on the edge of the cut, and look at the small ball. Two lines from $X$ touch it. One lies in the plane and touches the ball at the point $F_1$, where the ball touches the plane. The other one runs along the paper towards the tip, and touches the ball where the ball touches the cone.
+Take a point $X$ on the edge of the cut, and look at the small ball. Many lines from $X$ touch it, and we take two of them. One lies in the plane and touches the ball at the point $F_1$, where the ball touches the plane. The other one runs along the paper towards the tip, and touches the ball where the ball touches the cone.
 
 :::pause
 Which of the two pieces is longer, from $X$ to the ball?
@@ -51,7 +51,7 @@ Down to one circle and up to the other: together this is the piece of a line of 
 [^space]: ![space]
   The two circles of contact on the cone. Each line of the cone has a piece of the same length between them, and the edge of the cut divides this piece into the two distances.
 
-*This is the whole secret.* A curve on which the sum of the distances to two points is constant is an ellipse. Nothing in the argument knows which ball is the small one. So the ellipse cannot know it either, and it has the same shape at both ends. Germinal Pierre Dandelin found this proof in 1822.
+*This is the whole secret.* A curve on which the sum of the distances to two points is constant is an ellipse. Nothing in the argument knows which ball is the small one. So the ellipse cannot know it either, and it has the same shape at both ends. Germinal Pierre Dandelin found this proof in 1822, and the two balls are called *Dandelin spheres*.
 
 :::pause
 One step was too quick. "Down to one circle and up to the other" is the whole piece only if $X$ lies *between* the two circles. Why does it?

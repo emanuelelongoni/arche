@@ -39,7 +39,7 @@ The two numbers $a + b$ and $a - b$ are what $a + bt$ does on the two pieces: $t
 
 The sums $\sum_g a_g\,g$ with complex $a_g$ form the *group algebra* $\mathbb C[G]$. If $G$ acts on a space $V$ by $\rho$, then a sum acts, too, by the matrix $\sum_g a_g\,\rho(g)$. And a product of sums acts by the product of the matrices.
 
-The permutations of three things have three pieces that we know. On the first one every $g$ is $1$. On the second one $g$ is its sign, $1$ or $-1$. The third one is the plane of [the lists with the sum zero](/read/dev.grp.averaging.commute.two-numbers). So each sum gives two numbers and a matrix with four entries:
+The permutations of three things have three irreducible representations that we know. We call them their *pieces*. On the first one every $g$ is $1$. On the second one $g$ is its sign, $1$ or $-1$. The third one is the plane of [the lists with the sum zero](/read/dev.grp.averaging.commute.two-numbers). So each sum gives two numbers and a matrix with four entries:
 
 $$\sum_g a_g\,g \ \longmapsto \ \Big(\sum_g a_g, \ \ \sum_g \operatorname{sgn}(g)\,a_g, \ \ \sum_g a_g\,\rho(g)\Big) .$$
 
@@ -55,7 +55,7 @@ So all pieces together see every sum. The group acting on itself is the test to 
 
 ## How often does each piece occur?
 
-The group algebra, with $G$ acting from the left, is a sum of pieces. Which pieces occur, and how often? Let $V$ be any piece of $G$, that is, any irreducible complex representation of finite dimension. Count the linear maps $T : \mathbb C[G] \to V$ that commute with the group, in two ways.
+The group algebra, with $G$ acting from the left, is the *regular representation*, and it is a sum of pieces. Which pieces occur, and how often? Let $V$ be any piece of $G$, that is, any irreducible complex representation of finite dimension. Two pieces are of the same *kind* if they are isomorphic. We need [Schur's lemma](/atom/grp.extensions.schur-lemma): a linear map between two pieces that commutes with the group is zero if they are of different kinds, and between pieces of the same kind all such maps are the multiples of one isomorphism. Now find the dimension of the space of all linear maps $T : \mathbb C[G] \to V$ that commute with the group, in two ways.
 
 :::pause
 *First way.* $T$ is known if one knows where one single element goes. Which one? And what may its image be?
@@ -64,7 +64,7 @@ The element $1$. For then $T(g) = \rho(g)\,T(1)$ for all $g$. And $T(1)$ may be 
 :::
 
 :::pause
-*Second way.* Write $\mathbb C[G]$ as a sum of pieces. What may $T$ do on each of them, by [Schur's lemma](/atom/grp.extensions.schur-lemma)?
+*Second way.* Write $\mathbb C[G]$ as a sum of pieces. What may $T$ do on each of them, by Schur's lemma?
 +++
 On a piece of another kind than $V$ it is zero. On a piece of the kind $V$ it is a number times a fixed isomorphism. So there is one free number for each piece of the kind $V$.
 :::

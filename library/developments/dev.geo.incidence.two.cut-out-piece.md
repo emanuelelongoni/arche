@@ -11,7 +11,7 @@ assumes: []
 
 Take endless squared paper and draw a line through two of its crossings. It passes through infinitely many others. Every line that contains two crossings contains more.
 
-Now cut out a finite piece, in any shape you like. Only one thing is forbidden: the crossings on your piece must not all lie on one line. *Then some line contains exactly two of them.* Try to avoid it.
+Now cut out a finite piece, in any shape you like. Only one thing is forbidden: the crossings on your piece must not all lie on one line. *Then some line contains exactly two of them.* (Such a line is called *ordinary*.) Try to avoid it.
 
 :::write guess line | Write your guess
 Does it matter that the points were crossings of squared paper? What if you may put them anywhere?
@@ -59,7 +59,7 @@ So take not only a line but a line and a point: a line $\ell$ through at least t
 :::pause
 Let $\ell$ contain three of the points. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. Can you find another pair, of a line and a point, with a smaller distance? Make a drawing, and use only the points that you have.
 +++
-Two of the three points are [on the same side of $Q$][^step], where $Q$ itself counts for both sides. Call the nearer one $X$ and the other one $Y$. Now take the line $PY$ and the point $X$.
+The three points lie on $\ell$ to the left or to the right of $Q$. So two of them are [on the same side of $Q$][^step], where $Q$ itself counts for both sides. Call the nearer one $X$ and the other one $Y$. Now take the line $PY$ and the point $X$.
 :::
 
 [^step]: ![step]
@@ -82,9 +82,9 @@ Let $M$ be a finite set of points in the real plane that do not all lie on one l
 [^sylvester]: As question 11851 in the *Educational Times*. Tibor Gallai found the first proof that became widely known. Leroy Kelly's was printed by H. S. M. Coxeter in *A problem of collinear points*, American Mathematical Monthly 55 (1948).
 
 :::pause
-In which sentence of the proof does the small plane drop out? It has points and lines. One could even try to define a foot $Q$.
+Which is the first sentence of the proof that has no meaning in the small plane? It has points and lines. One could even try to define a foot $Q$.
 +++
-In the sentence "two of the three points are on the same side of $Q$". Modulo three no point is between two others: the steps $p, p + v, p + 2v$ go round, and each of the three is as much in the middle as the others. There are no sides, and no "nearer" either.
+A foot $Q$ could still be defined by an equation. The first sentence without a meaning is "two of them are on the same side of $Q$". Modulo three no point is between two others: the steps $p, p + v, p + 2v$ go round, and each of the three is as much in the middle as the others. There are no sides, and no "nearer" either.
 :::
 
 *Order is what the real plane has more.* So the theorem holds in every plane over numbers that can be ordered, for example with rational coordinates. For complex coordinates it is false. There one finds nine points with the same lines as our nine points modulo three.

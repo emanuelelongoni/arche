@@ -14,7 +14,7 @@ Let $p(z) = z^5 + z + 1$, and let $z$ walk once around the circle $|z| = 3$. The
 Now shrink the walk of $z$, from the radius $3$ down to $0$. In the end nothing moves, and $p(z)$ stands still at $p(0) = 1$. *Five rounds have become none.*
 
 :::write guess line | How can a whole number do that?
-The number of turns does not change if a loop is deformed. And here it has changed. What must have happened on the way?
+The number of turns around $0$ does not change if a loop is deformed in the plane without $0$. And here it has changed. What must have happened on the way?
 :::
 
 ## The moment of the change
@@ -31,7 +31,7 @@ So the polynomial has a root, and we have found it without looking for it. For t
 :::pause
 Between the radii $0.9$ and $1.2$ the number of turns falls from $5$ to $1$. What can you say about the roots?
 +++
-There is a root $z$ with $0.9 < |z| < 1.2$, and another one with $0.3 < |z| < 0.9$. In this example one can say more, for $z^5 + z + 1 = (z^2 + z + 1)(z^3 - z^2 + 1)$. The first factor has two roots with $|z| = 1$.
+There is a root $z$ with $0.9 < |z| < 1.2$, and another one with $0.3 < |z| < 0.9$. In this example one can say more, for $z^5 + z + 1 = (z^2 + z + 1)(z^3 - z^2 + 1)$. The first factor has two roots with $|z| = 1$. That the four numbers of turns are right will be proved below.
 :::
 
 ## The same for continuous maps
@@ -43,14 +43,24 @@ Which part of this has to do with polynomials? Almost none. Let $D$ be the close
 
 (b) Let $F$ be a continuous map from the disc $D$ to the plane that is not $0$ on the rim. If it makes a number of turns on the rim that is not $0$, then $F$ is $0$ somewhere inside.
 
-(c) Let $n \ge 1$ and $c \ne 0$, and let $g$ be a continuous map of the plane to itself with $\frac{g(z)}{|z|^n} \to 0$ for $|z| \to \infty$. Then $c z^n + g(z) = 0$ for some $z$.
+(c) Let $n$ be a positive integer and $c \ne 0$ a complex number, and let $g$ be a continuous map of the plane to itself with $\frac{g(z)}{|z|^n} \to 0$ for $|z| \to \infty$. Then $c z^n + g(z) = 0$ for some $z$.
 :::
 
-*(a) is the argument of the beginning.* Add the disturbance $g$ little by little. The map $f + tg$ is never $0$, for $|f + tg| \ge |f| - |g| > 0$. So its direction is defined for all $t$ from $0$ to $1$, and this is a homotopy. For complex functions that are differentiable on an open set around the disc, [the number of turns is the number of zeros inside, counted with their orders](/read/dev.ana.complex.argument.dog-on-a-leash). So there (a) says that $f$ and $f + g$ have equally many zeros. This is *Rouché's theorem*. Here we know only that the functions do not jump. If the number of turns is not $0$, we learn from (b) only that there is a zero.
+*(a) is the argument of the beginning.* Add the disturbance $g$ little by little. The map $f + tg$ is never $0$, for $|f + tg| \ge |f| - |g| > 0$. So its direction is defined for all $t$ from $0$ to $1$, and this is a homotopy. For complex functions that are differentiable on an open set around the disc and not $0$ on its rim, [the number of turns is the number of zeros inside, counted with their orders](/read/dev.ana.complex.argument.dog-on-a-leash). So there (a) says that $f$ and $f + g$ have equally many zeros. This is *Rouché's theorem*. Here we know only that the functions do not jump. If the number of turns is not $0$, we learn from (b) only that there is a zero.
 
 *(b) is the shrinking.* If $F$ had no zero, the maps $z \mapsto F(tz)$ on the rim would be a homotopy, through maps without a zero, from a constant to $F$. A constant makes no turns.
 
 *(c)* follows from both. On a large circle $|z| = R$ the term $c z^n$ is larger than $g(z)$. So by (a) there are $n$ turns, and by (b) there is a zero inside.
+
+:::pause
+Prove now that the images of the circles with the radii $3$, $1.2$, $0.9$ and $0.3$ under $z^5 + z + 1$ turn $5$, $5$, $1$ and $0$ times. For the third one no term is larger than the two others together. Use the factors.
++++
+For $r = 3$ and $r = 1.2$ we have $r^5 > r + 1$, so $z^5$ decides. For $r = 0.3$ we have $1 > r + r^5$, so the constant decides.
+
+For $r = 0.9$ the number of turns of the product is the sum over its factors. By (a) a factor $z - c$ turns once if $|c| < 0.9$, and not at all if $|c| > 0.9$. The two roots of $z^2 + z + 1$ have $|z| = 1$. For the other factor there is a number $a$ between $0.75$ and $0.76$ with $a^3 + a^2 = 1$, and then
+$$z^3 - z^2 + 1 = (z + a) \bigl( z^2 - (1 + a) z + a (1 + a) \bigr).$$
+The last factor has two conjugate roots, since $(1 + a)^2 < 4a(1 + a)$. So the square of their absolute value is $a (1 + a) = \frac1a > 1$. Only the root $-a$ lies inside the circle, and there is one turn.
+:::
 
 :::pause
 Where in this proof was it used that $n \ge 1$? And why does (c) contain the theorem that each polynomial which is not constant has a complex root?
@@ -80,9 +90,9 @@ For such a map would have no zero, and on the rim it is $z \mapsto z$ and turns 
 
 Stir a cup of coffee without splashing, in a plane way. Is there a point that is in the end where it was at the beginning? Let $f$ be any continuous map from the disc to itself.
 
-*First idea: repeat the map and wait until the points settle.* For a rotation about the centre all other points move for ever.
+*First idea: repeat the map and wait until the points settle.* If the map is a quarter of a turn about the centre, all other points move for ever.
 
-*Second idea: look between left and right.* Some points move to the left and some to the right, so some point in between does neither. But it may move up. *One number at a time is not enough.* What we need is a statement about two numbers at once, and a turn is such a statement.
+*Second idea: look between left and right.* The leftmost point of the disc cannot move to the left, and the rightmost one cannot move to the right. So some point between them, or one of these two, does neither. But it may move up or down. *One number at a time is not enough.* What we need is a statement about two numbers at once, and a turn is such a statement.
 
 Suppose that no point stays. Then for each $x$ the points $f(x)$ and $x$ are different. Draw [the ray that starts at $f(x)$ and passes through $x$][^ray]. Let $r(x)$ be the point where it leaves the disc.
 
@@ -123,7 +133,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The number of turns can change only at a moment at which the loop passes the point around which one counts.
 - If a continuous map on a disc goes round zero on the rim, it is zero somewhere inside. This gives a root of every polynomial that is not constant.
 - A disturbance that is always smaller than the main term does not change the number of turns. This is part (a).
-- A disc cannot be pulled to its rim, and so every continuous map of a closed disc to itself has a fixed point.
+- A closed disc cannot be mapped continuously to its rim in such a way that every point of the rim stays where it is. And so every continuous map of a closed disc to itself has a fixed point.
 - All this says that something exists. It does not say how many, and it gives no formula.
 :::
 

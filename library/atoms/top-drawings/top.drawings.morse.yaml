@@ -1,0 +1,28 @@
+id: top.drawings.morse
+kind: statement
+cluster: top-drawings
+status: draft
+title: Almost every direction gives a good height
+gist: Whatever the shape of a smooth compact body in space, for almost every direction all its critical heights are nondegenerate.
+body: |-
+  (a) Let $M\subseteq\mathbb R^n$ be a submanifold, and for $a\in\mathbb R^n$ let $f_a:M\to\mathbb R$, $f_a(p)=a\cdot p$. For all $a$ outside a set of measure $0$ all critical points of $f_a$ are nondegenerate.
+
+  (b) On every compact manifold there is a smooth function that has only finitely many critical points, all of them nondegenerate.
+
+  A *critical point* of a smooth function $f$ is a point where its derivative is $0$. It is *nondegenerate* if in a chart around it the matrix of the second derivatives is invertible there. In another chart this matrix is $H$ replaced by $B^{\mathsf T}HB$ with an invertible matrix $B$, so the condition does not depend on the chart. The *index* is the number of the negative eigenvalues of $H$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know submanifolds.
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know critical points.
+relations:
+- relation: generalises
+  target: top.morse.generic
+  reason: There the function lives on an open set of a space with coordinates and one adds a linear function; here it
+    lives on a manifold.

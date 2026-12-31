@@ -1,0 +1,39 @@
+id: top.drawings.poincare-hopf
+kind: statement
+cluster: top-drawings
+status: draft
+title: The zeros of a wind on a smooth surface
+gist: On every closed smooth surface the indices of a tangent field with finitely many zeros add up to the alternating
+  sum of corners, edges and faces.
+body: |-
+  (Poincaré and Hopf) Let $M$ be a closed smooth surface.
+
+  (a) Let $v$ be a continuous tangent field on $M$ with only finitely many zeros. For every net on $M$ with $V$ corners, $E$ edges and $F$ faces
+  $$\sum_{v(p)=0}\operatorname{ind}_pv=V-E+F=\chi(M).$$
+
+  (b) There are smooth tangent fields on $M$ with only finitely many zeros.
+
+  (c) If $M$ is connected and not empty and has a continuous tangent field without zeros, then $M$ is homeomorphic to the torus $S_1$ or to the Klein bottle $N_2$.
+
+  *Example*
+
+  Both cases in (c) occur. The constant field $(1,0)$ on the plane does not change under the maps $(x,y)\mapsto(x+1,y)$ and $(x,y)\mapsto(x,y+1)$, so it gives a field without zeros on the torus. It does not change under $(x,y)\mapsto(x+1,-y)$ either. So it gives one on the Klein bottle.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.index
+  capability: read
+  reason: Know the index of a zero.
+- atom: top.drawings.smooth-surfaces
+  capability: state
+  reason: Know that all nets have the same number.
+relations:
+- relation: illuminates
+  target: top.intersections.poincare-hopf
+  reason: There the surface is made of flat triangles and the zeros are at corners; here it is smooth, and the zeros
+    can be anywhere.
+parts:
+- id: example
+  title: Example

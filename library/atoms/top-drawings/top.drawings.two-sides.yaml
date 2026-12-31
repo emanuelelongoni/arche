@@ -1,0 +1,29 @@
+id: top.drawings.two-sides
+kind: statement
+cluster: top-drawings
+status: draft
+title: A closed surface in space has an outside
+gist: A smooth closed surface in space has two sides, so in one piece it is a sphere with handles and never a Klein bottle.
+body: |-
+  Let $M\subset\mathbb R^3$ be a compact submanifold of dimension $2$.
+
+  (a) There is a function $D:\mathbb R^3\setminus M\to\{0,1\}$ that is constant near each point, is $0$ far away from $M$, and takes different values on the two sides of $M$ near each point of $M$. So there is a continuous field $\nu$ of unit vectors on $M$, orthogonal to $M$, that points at each point to the side with $D=0$.
+
+  (b) If $M$ is connected and not empty, it is homeomorphic to a surface $S_g$ with $g\ge0$, a sphere with $g$ handles.
+
+  So the projective plane and the Klein bottle are not homeomorphic to a smooth submanifold of $\mathbb R^3$. That $M$ may be knotted in space makes no difference in (b).
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know submanifolds.
+- atom: top.surfaces.normal-form
+  capability: state
+  reason: Know the list of closed surfaces.
+relations:
+- relation: specialises
+  target: top.drawings.smooth-surfaces
+  reason: Of the closed smooth surfaces on the list only those with two sides can lie in space.

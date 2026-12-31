@@ -1,0 +1,38 @@
+id: top.drawings.landscape
+kind: statement
+cluster: top-drawings
+status: draft
+title: Pits, passes and peaks of a smooth landscape
+gist: On a closed smooth surface the number of pits minus passes plus peaks does not depend on the landscape.
+body: |-
+  Let $M$ be a closed smooth surface and $f:M\to\mathbb R$ smooth.
+
+  (a) Suppose that all critical points of $f$ are nondegenerate. Call those with the index $0$, $1$ and $2$ *pits*, *passes* and *peaks*. For every net on $M$ with $V$ corners, $E$ edges and $F$ faces
+  $$\#\text{pits}-\#\text{passes}+\#\text{peaks}=V-E+F=\chi(M).$$
+
+  (b) Suppose only that $f$ has finitely many critical points. In a chart around a critical point $p$ let $\operatorname{ind}_p\partial f$ be the index of the field of the partial derivatives of $f$. It does not depend on the chart, and
+  $$\sum_p\operatorname{ind}_p\partial f=\chi(M).$$
+
+  (c) In (a) let $M$ be connected and not empty. If $M$ is homeomorphic to $S_g$, there are at least $2g$ passes. If it is homeomorphic to $N_k$, there are at least $k$.
+
+  *Example*
+
+  A point near which $f=x^3-3xy^2$ in a chart is a *monkey saddle*, with three valleys and three ridges. Its derivatives are $3(x^2-y^2)$ and $-6xy$, together $3\,\overline{(x+iy)^2}$. So the index is $-2$, and the point counts as two passes.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.morse
+  capability: read
+  reason: Know nondegenerate critical points and their indices.
+- atom: top.drawings.smooth-surfaces
+  capability: state
+  reason: Know that all nets have the same number.
+relations:
+- relation: illuminates
+  target: top.morse.heights
+  reason: There the landscape is made of flat triangles; here it is smooth.
+parts:
+- id: example
+  title: Example

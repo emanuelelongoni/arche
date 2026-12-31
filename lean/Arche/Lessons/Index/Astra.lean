@@ -879,6 +879,15 @@ import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Larger
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.MatrixSize
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Modulo
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Resultant
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Nets
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Regular
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Saddles
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Wave
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Fault
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Height
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Lift
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Net
+import Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Planet
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber1.Bidual
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
@@ -1142,7 +1151,11 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
+import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.ConvexBalls
+import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Cover
+import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Star
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
+import Arche.Lessons.Astra.GeoRiemannianPSurfacesOnTrust1.Balls
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
@@ -1474,6 +1487,7 @@ import Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bott
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bundle
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Characteristic
+import Arche.Lessons.Astra.TopCellsPSurfacesOnTrust1.Winding
 import Arche.Lessons.Astra.TopCircle1.FiniteOrder
 import Arche.Lessons.Astra.TopCircle1.Rotation
 import Arche.Lessons.Astra.TopCircle2.Gate
@@ -1482,6 +1496,18 @@ import Arche.Lessons.Astra.TopCircle3.Five
 import Arche.Lessons.Astra.TopCircle3.Locked
 import Arche.Lessons.Astra.TopCircle3.Names
 import Arche.Lessons.Astra.TopCircle3.Steep
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Common
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.EdgeGraph
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Landscape
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Links
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Morse
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Nudge
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Poincare
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust2.Complete
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust2.StripTheorem
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Witness
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust4.Passes
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
 import Arche.Lessons.Astra.TopSymbols1.Itinerary
@@ -1623,4 +1649,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

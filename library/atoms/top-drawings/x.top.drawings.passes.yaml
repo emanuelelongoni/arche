@@ -1,0 +1,34 @@
+id: x.top.drawings.passes
+kind: problem
+cluster: top-drawings
+status: draft
+title: Which surface is it?
+gist: From the pits, passes and peaks of one landscape one can sometimes say which surface it lies on.
+body: |-
+  In this problem $f$ is a smooth function on a connected closed smooth surface $M$, and all its critical points are nondegenerate.
+
+  (a) $M$ is a torus, and $f$ has two pits and one peak. How many passes are there?
+
+  (b) $f$ has one pit, one peak and three passes. Which surface is $M$?
+
+  (c) $f$ has one pit, one peak and two passes. Which surfaces are possible?
+
+  (d) Show that every landscape on the projective plane $N_1$ has a pass, and that on the sphere the number of passes is always smaller by $2$ than the number of the pits and peaks together.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.landscape
+  capability: read
+  reason: Know pits, passes and peaks.
+relations:
+- relation: specialises
+  target: top.drawings.landscape
+  reason: It uses the equation for small numbers.
+exercises:
+- atom: top.drawings.landscape
+  capability: apply
+- atom: top.drawings.smooth-surfaces
+  capability: apply
+cue: hinted

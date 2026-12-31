@@ -1,0 +1,27 @@
+id: top.drawings.common-net
+kind: statement
+cluster: top-drawings
+status: draft
+title: Two nets have a common refinement
+gist: After a small push, two nets on one surface can both be refined to the same net.
+body: |-
+  Let $M$ be a closed smooth surface with two nets $N$ and $N'$. Let $O\subseteq M\times M$ be an open set that contains all points $(p,p)$.
+
+  There are a diffeomorphism $h:M\to M$ and a net $N''$ on $M$ such that $(p,h(p))\in O$ for all $p\in M$ and $N''$ refines both $N$ and the net $h(N')$. The map $h$ is connected with the identity by a smooth family of diffeomorphisms. The closures of the faces of $N''$ can be chosen to be strips as in [[top.drawings.strips]] (a).
+
+  The net $h(N')$ has the same numbers of corners, edges and faces as $N'$. So questions about two nets that do not change under refinement can be decided by going from $N$ to $N''$ and from there to $h(N')$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.drawing
+  capability: read
+  reason: Know nets and refinements.
+- atom: top.drawings.strips
+  capability: read
+  reason: Know what a strip is.
+relations:
+- relation: illuminates
+  target: top.drawings.smooth-surfaces
+  reason: That all nets have the same number is seen there with homology; here one net is led to another one.

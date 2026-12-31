@@ -62,7 +62,7 @@ export default function OwnCentre() {
           </div>
           <div className="duo__say" aria-live="polite">
             <p className="big">{!u ? "These are all lists with the sum one." : still ? "This list does not move." : `This list moves. It has ${orbit} images.`}</p>
-            <p>{!u ? "Choose one." : still ? "So it spans a complement that is kept." : all.some((w) => w.every((x) => x === w[0])) ? "Look for another one." : "And so do all others. Nothing can be split off here."}</p>
+            <p>{!u ? "Choose one." : still ? "So it spans a complement that is kept." : all.some((w) => w.every((x) => x === w[0])) ? "Look for another one." : "And so do all others. So the lists with the sum zero have no kept complement here."}</p>
           </div>
         </>
       )}

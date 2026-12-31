@@ -13,7 +13,7 @@ Take three numbers, for example $(5, 1, 0)$. Their average is $2$. So
 
 $$(5, 1, 0) = (2, 2, 2) + (3, -1, -2) .$$
 
-The first part is constant, and the second one has the sum zero. Now somebody mixes up the three places. Each part is mixed up by itself, and the parts stay what they are. *So two kinds of lists live side by side, and no exchange of places leads from one to the other.*
+The first part is constant, and the second one has the sum zero. Now somebody mixes up the three places. Each part is mixed up by itself, and the parts stay what they are. *So two kinds of lists live side by side, and each exchange of places keeps both kinds.* Only the list $(0, 0, 0)$ is of both kinds, because a constant list $(a, a, a)$ has the sum $3a$.
 
 Do the same with lists of two numbers, but calculate modulo $2$. Which lists have the sum zero? $(0, 0)$ and $(1, 1)$. Which are constant? $(0, 0)$ and $(1, 1)$. *Both parts are the same, and nothing has been split.*
 
@@ -30,9 +30,9 @@ A group moves the vectors of a space and keeps a subspace. When is there a secon
 Let $n \ge 2$, let $V$ be the space of all lists of $n$ numbers from a field, and let $S$ be the lists with the sum zero. All $n!$ exchanges of places act on $V$, and they keep $S$. We look for a complement of $S$ that they keep, too. The dimension of $S$ is $n - 1$, because one can choose the first $n - 1$ entries freely, and then the last one is known. So a complement is a line, spanned by a list whose sum is not zero.
 
 :::pause
-Choose a list on such a line that is easy to recognise. Then say what a line that is kept by all exchanges looks like.
+Choose a list on such a complement that is easy to recognise. Then find out which complements of $S$ are kept by all exchanges.
 +++
-Choose the list $u$ with the sum *one*. There is exactly one on each complement. An exchange of places does not change sums. So if it keeps the line, it carries $u$ to a list with the sum one on the same line, and this is $u$. *The line is kept exactly if $u$ does not move.* Then all entries of $u$ are equal.
+Choose the list $u$ with the sum *one*. There is exactly one on each complement. An exchange of places does not change sums. So if it keeps the line, it carries $u$ to a list with the sum one on the same line, and this is $u$. *The complement is kept exactly if $u$ does not move.* This means that all entries of $u$ are equal, $u = (a, \dots, a)$ with $na = 1$. So there is a kept complement exactly if $n$ is not zero in the field, and then there is only one.
 :::
 
 So a complement of $S$ is the same as a list with the sum one. For three places and real numbers these lists form a plane in space, and it contains the three points $e_1 = (1, 0, 0)$, $e_2$, $e_3$. They form [a triangle][^six], and the exchanges of places are its six symmetries. A kept complement is a point that all six leave alone.
@@ -76,7 +76,7 @@ If $\pi(u) = 0$, then $\pi(\rho(g)u) = \rho(g)\pi(u) = 0$.
 Let $\pi_1, \dots, \pi_m$ be projections onto the same $W$, and let $m$ be not zero in the field. The average of vectors of $W$ is in $W$. And the average of $m$ copies of $w$ is $w$. So the average of the $\pi_i$ is a projection onto $W$, too.
 :::
 
-Take any projection $\pi_0$ onto $W$. There is one, for a basis of $W$ can be continued to a basis of $V$. How does an element $g$ move it? Go back with $g^{-1}$, project, and go forward: $\rho(g)\,\pi_0\,\rho(g)^{-1}$. This is the projection onto $W$ along [the moved complement][^skew] $\rho(g)U$.
+Take any projection $\pi_0$ onto $W$, and let $U = \ker \pi_0$. There is one, for a basis of $W$ can be continued to a basis of $V$. How does an element $g$ move it? Go back with $g^{-1}$, project, and go forward: $\rho(g)\,\pi_0\,\rho(g)^{-1}$. This is the projection onto $W$ along [the moved complement][^skew] $\rho(g)U$.
 
 [^skew]: ![skew]
   A plane and three complements that a group of order three carries into each other. Each of them belongs to a projection onto the plane. The thick line is the kernel of the average of these three projections, and the group keeps it.
@@ -116,7 +116,7 @@ So the lists of three numbers have two pieces, of the dimensions one and two.
 
 ## If one may not divide
 
-Is the condition on $|G|$ only a weakness of the proof? Look for a space that cannot be split whenever $|G|$ is zero in the field. For three places the group has six elements, and six is zero modulo $2$. But we *did* split, with $(1, 1, 1)$. So one has to choose the space and the subspace well.
+Is the condition on $|G|$ only a weakness of the proof? Look for a space with a kept subspace that has no kept complement whenever $|G|$ is zero in the field. For three places the group has six elements, and six is zero modulo $2$. But we *did* split, with $(1, 1, 1)$. So one has to choose the space and the subspace well.
 
 Take lists with one place for each *element of the group*, and let the group exchange the places by multiplication. This is the *regular representation*. Again $S$ is the subspace of the lists with the sum zero.
 
@@ -153,7 +153,7 @@ So $M$ turns [this ellipse][^ellipse] in itself. The number $x^2 - xy + y^2$ is 
 [^ellipse]: ![ellipse]
   The ellipse $x^2 - xy + y^2 = 1$. The map $M$ carries the three marked points around.
 
-*Two averages, two gains.* The first proof needs only that one may divide, so it holds over many fields. The second needs a scalar product for which only the vector zero has the length zero, and real and complex numbers have one. But it shows more: [every finite group of real matrices](/atom/grp.extensions.maschke.proof-average-an-inner-product) consists of orthogonal ones, if one chooses the basis well.
+*Two averages, two gains.* The first proof needs only that one may divide, so it holds over many fields. The second needs real or complex numbers and a scalar product for which $\langle v, v\rangle$ is a positive number for each $v \ne 0$. An average of positive numbers is positive, so the new product is again of this kind. But it shows more: [every finite group of real matrices](/atom/grp.extensions.maschke.proof-average-an-inner-product) consists of orthogonal ones, if one chooses the basis well.
 
 ## Not the only one
 
@@ -181,7 +181,7 @@ Let $\pi_0$ be a linear map with $\pi_0(V) \subseteq W$ and $\pi_0(w) = w$ for $
 If one may divide by the number of elements of the group, there always is one: the centre of all the moved complements. Modulo $2$ a group with an even number of elements has no such centre in general. This was your guess:
 :::
 
-The mean over a finite group is a sum. [Over which infinite groups can one still average?](/read/dev.grp.averaging.mean.no-order-to-divide-by) And one can take all sums of the elements of the group themselves, with complex numbers as factors, and multiply them like the group. [This gives a ring, and for a finite group it splits into blocks of matrices](/read/dev.grp.averaging.ring.one-one-four).
+The mean over a finite group is a sum. [Over which infinite groups can one still average?](/read/dev.grp.averaging.mean.no-order-to-divide-by) And one can write down all finite sums of elements of the group with complex numbers in front, where different elements count as independent, and multiply them by multiplying out. [This gives a ring, and for a finite group it splits into blocks of matrices](/read/dev.grp.averaging.ring.one-one-four).
 
 ## What to take with you
 

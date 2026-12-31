@@ -63,7 +63,7 @@ piles:
   title: Why the lowest?
   show: 1
   place: before "From one variable to many"
-  note: '*Only powers $X^k$ with $k \ge 0$ are polynomials.* Look at the exponent of $X$ in each step of the proof. It must not be negative.'
+  note: '*A polynomial has only powers $X^k$ with $k \ge 0$.* If $1 \ne 0$, then $X$ has no inverse among the polynomials. Look at the exponent of $X$ in each step of the proof. It must not be negative.'
   items:
   - id: dev.ring.noether.hilbert.the-lowest-first/without-least-degree
     marks:
@@ -150,12 +150,10 @@ piles:
     notes:
     - ''
     - The number of unknowns is no bound for the number of equations.
-    - The dice may write only multiples of one polynomial.
-    - No such bound exists.
+    - The dice may write $x = 0$ again and again. Then all $(0, y, z)$ are solutions.
+    - The first equation may be $0 = 0$, and it says nothing about the others.
     answer: 0
-    explanation: It says that finitely many of them generate the same ideal as all. How many are needed depends on the equations, and every number $m$ can occur. For $m \ge 1$ take for each $i$ from $1$ to
-      $m$ the product of all $x - j$ with $1 \le j \le m$ and $j \ne i$. Without the one for $i$ the others allow $x = i$. For
-      $m = 0$ take only equations $0 = 0$.
+    explanation: It says that finitely many of them generate the same ideal as all. How many are needed depends on the equations, and every number $m$ can occur. Let the first equation always be $0 = 0$. For $m \ge 1$ let then follow, for each $i$ from $1$ to $m$, the product of all $x - j$ with $1 \le j \le m$ and $j \ne i$, set equal to $0$, and after these $0 = 0$ for ever. Without the product for $i$ the others allow $x = i$, and all together do not. So exactly these $m$ equations are needed. For $m = 0$ take only equations $0 = 0$.
     lean:
       scope: To be written.
       status: open

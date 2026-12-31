@@ -36,7 +36,7 @@ $h$ is lost exactly if $n$ divides $mh$, that is, if $N=mh$ is a common multiple
 In this description $m$ and $n$ play the same part. So for the clock with $m$ hours, multiplied by $n$, one gets the same list.
 
 :::recall guess
-The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ only $0$ and $24$ are there between $0$ and $47$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one between $0$ and $48$ that stands at the top of both clocks.
+The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ the common multiples $N$ with $0\le N<48$ are $0$ and $24$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one with $0<N<48$ that stands at the top of both clocks.
 :::
 
 [^wound]: ![wound]
@@ -83,7 +83,7 @@ For ideals $I$ and $J$ one gets $\operatorname{Tor}_1(R/I,R/J)\cong(I\cap J)/IJ$
 
 The word comes from *torsion*, [an old name][^torsion] for the elements of an abelian group that some positive whole number kills.
 
-[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist, such as the Klein bottle.
+[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist. An example is the Klein bottle. One gets it from a square by gluing its sides in pairs. Round the square one reads $a,b,a^{-1},b$. In the first homology group sums may be formed in any order, so this gives the one rule $a+b-a+b=2b=0$. The group is $\mathbb Z\oplus\mathbb Z/2$, and $b$ has the order $2$.
 
 :::write tor-symmetric proof | Why both sides lose the same
 Tensoring has one good property: [if $L\to Q\to N\to0$ is exact, then so is $K\otimes L\to K\otimes Q\to K\otimes N\to0$](/atom/mod.exact.tensor). So $K\otimes N$ is $K\otimes Q$ modulo the image of $K\otimes L$. Use this to prove the theorem.
@@ -123,7 +123,7 @@ The two axes meet at one point, and this is what one expects of two lines. Two p
 
 ## The sequence goes on to the left
 
-If $A\to B\to C\to0$ is exact, then so is $M\otimes A\to M\otimes B\to M\otimes C\to0$. On the left something may be lost. [For the maps from a module](/read/dev.mod.glue.six.spiral-staircase) the sequence broke off on the right and could be continued. Here one can continue it to the left.
+If $A\to B\to C\to0$ is exact, then so is $M\otimes A\to M\otimes B\to M\otimes C\to0$. On the left something may be lost. [For the maps from a module](/read/dev.mod.glue.six.spiral-staircase) the sequence broke off on the right and could be continued. Here one can continue it to the left, if the map $A\to B$ is injective.
 
 :::atom mod.glue.six-left | The sequence goes on to the left
 Let $A$ be a submodule of $B$ and $C=B/A$, and let $M$ be a module over the same commutative ring. This sequence is exact:

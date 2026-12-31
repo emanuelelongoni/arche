@@ -9,13 +9,15 @@ import { signOf, type Signs } from "./study/signs";
 
 const DIR = path.join(ROOT, "library", "drills");
 
-interface RawDrill {
+export interface RawDrill {
   id: string;
   form: DrillView["form"] | "tool";
   question: string;
   explanation: string;
   options?: string[];
   lines?: string[];
+  /** For the form `tool`. */
+  tools?: string[];
   notes?: string[];
   many?: boolean;
   rows?: string[];
@@ -24,7 +26,7 @@ interface RawDrill {
   marks?: { purpose?: string; load?: 1 | 2 | 3; needs?: string[] };
   lean?: LeanRecord;
 }
-interface RawPile {
+export interface RawPile {
   name: string;
   title: string;
   show?: number;
@@ -153,6 +155,11 @@ export function drillsOf(owner: string): { ids: string[]; shown: number } {
     shown: own.reduce((n, p) => n + (p.show ?? p.items.length), 0),
   };
 }
+
+/** A pile, a drill and a family as their files have them, for whoever needs the words and no page. */
+export const pileAsWritten = (id: string) => read().piles.get(id);
+export const drillAsWritten = (id: string) => read().drills.get(id);
+export const familyAsWritten = (name: string) => (families().includes(name) ? rawFamily(name) : undefined);
 
 /** A pile with its fixed drills set. `older` finds an exercise of the older kind; one drill or family that is missing is an error. */
 export function pileOf(owner: string, name: string, older: (id: string) => { item: PileItem; lean?: LeanRecord } | null): PileView | null {

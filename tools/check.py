@@ -127,6 +127,7 @@ def content(report, fork, full):
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
         "mistakes": py("tools/mistakes.py"),
+        "form of readings": py("tools/form.py"),
         "pages": py("tools/pages.py"),
         "what a reader takes in hand": py("tools/hands.py"),
         "levels": py("tools/levels.py"),

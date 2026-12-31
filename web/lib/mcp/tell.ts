@@ -1,7 +1,10 @@
 // The library in plain text, for an assistant and not for a page: Markdown with LaTeX, and names with their ids.
 import { developments, shownIn } from "../developments";
+import { pileAsWritten } from "../drills";
+import { formOf, withNotes, type Item } from "../form";
 import { gathered } from "../inquiries";
 import { exercise } from "../review/exercise";
+import { fixed } from "../review/fixed";
 import { atomTitle } from "../render";
 import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
 import { answer } from "../search/search";
@@ -42,37 +45,83 @@ const leanOf = (a: Atom) =>
     ? `Lean: ${a.lean.declaration}${a.lean.status ? `, ${a.lean.status}` : ""}${a.lean.scope ? `. Scope: ${plain(String(a.lean.scope))}` : ""}`
     : "Lean: no certificate is recorded.";
 
-/** A reading, with what the page folds away marked as such, and without the answers to its exercises. */
+/** How to come by the answer to what stands here. */
+const HELP = (id: string) => `Before you help with it, call answer_key with ${id}.`;
+const YOURS = "(Here the page shows the reader's own answer again";
+
+/** A reading for somebody who does not see the page: all its words, with what the page folds away marked as such, and without the answers to its exercises. */
 function reading(source: string, page: string): string {
-  return source
-    .replace(/^\[\^[\w-]+\]:\s*(?:!\[[^\]]*\]\s*)?/gm, "Note in the margin: ")
-    .replace(/\[([^\]]+)\]\[\^[^\]]+\]/g, "$1")
-    .replace(/^:::write\s+(\S+)[^\n]*\n([\s\S]*?)^:::\s*$/gm, (_, name: string, text: string) => `EXERCISE ${page}/${name}, to be answered in writing:\n${text.split(/^\+\+\+/m)[0].trim()}\n(The library has hints and an answer, which are not shown here.)`)
-    .replace(/^:::pause[^\n]*\n([\s\S]*?)^:::\s*$/gm, (_, text: string) => {
-      const [question, ...rest] = text.split(/^\+\+\+[^\n]*$/m);
-      return `QUESTION TO STOP AT: ${question.trim()}\n(Folded away on the page until the reader opens it: ${rest.join("\n").trim()})`;
-    })
-    .replace(/^::(?:check|drills)\s+(\S+).*$/gm, `(An exercise with a fixed answer stands here on the page.)`)
-    .replace(/^::(?:proofs|live)\s.*$/gm, "(A picture or an instrument stands here on the page.)")
-    .replace(/^::(?:atom|problem)\s+(\S+)\s*$/gm, (_, id: string) => `${kindName(loadAtom(id)?.kind ?? "")} (${id}): ${plain(loadAtom(id)?.body ?? "")}`)
-    .replace(/^:::atom\s+(\S+)(?:\s*\|\s*(.*))?$/gm, (_, id: string, name?: string) => `**${name ?? nameOf(id)}** (${id})`)
-    .replace(/^:::\s*$/gm, "")
-    .replace(/\]\(\/(atom|read)\//g, `](${SITE}/$1/`)
-    .trim();
+  const { items, notes } = formOf(source);
+  const pictures = (t: string) => t.replace(/^!\[[^\]]*\]\s*$/gm, "(A picture stands here on the page.)");
+  const words = (t: string) => pictures(withNotes(t, notes, (note, phrase) => `(Note in the margin${phrase ? `, at “${phrase}”` : ""}: ${note.trim()})`)).trim();
+  const title = (i: Item) => (i.type === "write" ? i.title || i.name : "");
+  const say = (i: Item): string => {
+    switch (i.type) {
+      case "prose":
+        return words(i.text);
+      case "told":
+        return `**${i.title || nameOf(i.id)}** (${i.id})\n${words(i.text)}`;
+      case "claim":
+        return `**${i.title}**\n${words(i.text)}${i.proof.trim() ? `\n\nProof, folded away on the page: ${words(i.proof)}` : ""}`;
+      case "pause":
+        return `QUESTION TO STOP AT${i.yes === undefined ? "" : `, of yes or no (the right answer is ${i.yes ? "yes" : "no"})`}: ${words(i.text)}${i.answer.trim() ? `\n(Folded away on the page until the reader opens it: ${words(i.answer)})` : ""}`;
+      case "note":
+        return `Note in the margin: ${pictures(i.text).trim()}`;
+      case "aloud":
+        return `How it is said out loud:\n${i.text.trim()}`;
+      case "write": {
+        const has = [i.hints.length && "hints", i.answers.some((t) => t.trim()) && "a good answer"].filter(Boolean).join(" and ");
+        return `EXERCISE ${page}/${i.name}, to be answered in writing${i.title ? ` (${i.title})` : ""}:\n${words(i.text)}${has ? `\n(The library has ${has}. ${HELP(`${page}/${i.name}`)})` : ""}`;
+      }
+      case "recall": {
+        const to = items.map((x) => (x.type === "write" && x.name === i.name ? title(x) : "")).find(Boolean);
+        return `${YOURS}${to ? `, to “${to}”` : ""}.)\n${words(i.text)}`;
+      }
+      case "said":
+        return `${words(i.text)}\n(On the page the reader can change the numbers in this.)`;
+      case "figure":
+        return `(A picture stands here on the page.${i.text.trim() ? ` Below it: ${words(i.text)}` : ""})`;
+      case "live":
+        return "(Something to try with one's own hands stands here on the page.)";
+      case "bench":
+        return `(The proof ${i.atom} stands here on the page, and the reader can take one of its conditions away.)`;
+      case "worlds":
+        return `(The ${i.proof ? "proof" : "statement"} stands here on the page in several settings.)`;
+      case "proofs":
+        return "(A map of proofs stands here on the page.)";
+      case "neighbours":
+      case "techniques":
+        return "";
+      case "check":
+        return `(An exercise with a fixed answer stands here on the page. ${HELP(`${page}.${i.name}`)})`;
+      case "drills": {
+        const pile = pileAsWritten(`${page}#${i.name}`);
+        return pile ? `(EXERCISES with fixed answers stand here on the page: ${pile.title}. Before you help with one, call answer_key with ${page}#${i.name}. It gives the questions and their answers.)` : "";
+      }
+      case "atom":
+      case "problem": {
+        const a = loadAtom(i.id);
+        return a ? `${kindName(a.kind)} (${i.id}): ${a.body.trim()}${a.kind === "problem" && incoming(i.id).solutions.length ? `\n(The library has a solution. ${HELP(i.id)})` : ""}` : "";
+      }
+      case "unknown":
+        return "";
+    }
+  };
+  return items.map(say).filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n").replace(/\]\(\/(?=[a-z])/g, `](${SITE}/`);
 }
 
 export function open(id: string): string | null {
   const d = developments().get(id);
-  if (d) return `# ${plain(d.title)}\nReading ${id}. ${addressOf(id)}\n${DRAFT}\n\n${reading(plain(d.source), id)}`;
+  if (d) return `# ${plain(d.title)}\nReading ${id}. ${addressOf(id)}\n${DRAFT}\n\n${plain(reading(d.source, id))}`;
   const soon = gathered().get(id);
   if (soon) return `# ${plain(soon.title)}\nThis reading is still to be written. Its statements stand together at ${addressOf(id)}`;
   const a = loadAtom(id);
   if (!a) return null;
-  if (a.kind === "solution") return `This is the solution of ${a.solves}. It is not shown here. For reviewing an answer that is already written, answer_key gives it with the exercise ${a.solves}.`;
+  if (a.kind === "solution") return `This is the solution of ${a.solves}. It is not shown here. To help somebody with the exercise ${a.solves}, or to review an answer to it, call answer_key with that id.`;
   const x = incoming(id);
   const parts = [`# ${nameOf(id)}\n${kindName(a.kind)} ${id}. ${addressOf(id)}\n${DRAFT}`, plain(a.body), leanOf(a)];
   if (a.proves) parts.push(`It proves: ${nameOf(a.proves)} (${a.proves})`);
-  if (a.kind === "problem") parts.push(x.solutions.length ? "The library has a solution, which is not shown here." : "The library has no solution to it.");
+  if (a.kind === "problem") parts.push(x.solutions.length ? `The library has a solution, which is not shown here. ${HELP(id)}` : "The library has no solution to it.");
   if (a.kind === "technique") {
     const work = acrossSubjects(occurrences(id)).slice(0, 12);
     if (work.length) parts.push(`At work, among ${x.atWork.length} proofs, in:\n${work.map((o) => line(o.about, loadAtom(o.proof)?.techniques?.find((t) => t.atom === id && isSentence(t.citation ?? ""))?.citation)).join("\n")}`);
@@ -107,12 +156,13 @@ export function connections(id: string): string | null {
 }
 
 const items = (title: string, l: string[]) => (l.length ? `${title}\n${l.map((x) => `- ${x}`).join("\n")}` : "");
-/** What the site's own reviewer is given. It holds the answer. */
+/** An exercise with everything that the library says of it. It holds the answer. */
 export function key(id: string): string | null {
   const x = exercise(id);
-  if (!x) return null;
+  if (!x) return fixed(id)?.replace(REF, (_, i: string, w?: string) => w ?? nameOf(i)) ?? null;
   return [
     `Exercise ${id}\n${x.question}`,
+    x.hints?.length ? items("Hints that the page offers, one after the other:", x.hints) : "",
     x.answer ? `One good answer from the library. Any other correct route is as good.\n${x.answer}` : "The library has no answer to this exercise.",
     x.rubric ? items("What any correct answer must establish:", x.rubric.must) : "The library says nothing about what an answer must establish.",
     x.rubric ? items("What may be used without proof, besides what the exercise gives:", x.rubric.may_use) : "",

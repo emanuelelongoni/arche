@@ -14,9 +14,9 @@ assumes:
 
 Which rational functions with rational coefficients satisfy $f(x+1)=f(x)$?
 
-Only the constants. Suppose that $f$ is not constant. Then it has [a complex zero or a pole][^zero] $r$. With $r$ also $r+1$, $r+2$, $r+3$ and so on are zeros or poles. But a rational function has only finitely many.
+Only the constants. Suppose that $f$ is not constant. Then it has [a complex zero or a pole][^zero] $r$. With $r$ also $r+1$, $r+2$, $r+3$ and so on are zeros or poles. But a rational function that is not constant has only finitely many.
 
-[^zero]: If the numerator and the denominator have no complex zero, both are constant.
+[^zero]: Write $f=P/Q$ in lowest terms. One of $P$ and $Q$ is not constant, so it has a complex root $r$. The two have no common root, so $r$ is a zero or a pole of $f$. And neither $P$ nor $Q$ is the zero polynomial, so there are only finitely many zeros and poles.
 
 So the single substitution $x\mapsto x+1$ leaves only the constants alone. And *all* substitutions $x\mapsto\frac{ax+b}{cx+d}$ together also leave only the constants alone. Now ask back: which substitutions leave the constants alone? All of them. One substitution went out, and everything came back.
 
@@ -63,6 +63,10 @@ The function $x(1-x)$ is fixed. By the theorem of Artin $\mathbb{Q}(x)$ has the 
 So it does not matter how large the surrounding group is. Every *finite* subgroup is closed, by the theorem of Artin. What is it about the first example, then? The trivial group is closed: it fixes everything, and only the identity fixes everything. The finite groups lie a *finite distance above* it. The group of the powers of $x\mapsto x+1$ is infinitely far away.
 
 ::live fld-between/closure
+
+For each finite group the tool names one function $u$, and [the field that the group fixes is $\mathbb{Q}(u)$][^enough].
+
+[^enough]: The function $u$ does not change under the group. For $1-x$ it is the product of $x$ and its image. In the other three cases it is the sum of all images of $x$, with $x$ itself. So $\mathbb{Q}(u)$ lies in the fixed field, over which $\mathbb{Q}(x)$ has the degree $n$, the number of elements of the group. And let $u=P(x)/Q(x)$ as the tool shows it, with $Q=1$ for $x(1-x)$ and $u=(x^2+1)/x$ for $x+\frac1x$. Then $P$ has the degree $n$, and $Q$ has a smaller one. So $x$ is a root of $P(T)-u\,Q(T)$, a polynomial of degree $n$ over $\mathbb{Q}(u)$, and $\mathbb{Q}(x)$ has at most the degree $n$ over $\mathbb{Q}(u)$. So the two fields are equal.
 
 ::drills closed
 
@@ -219,5 +223,5 @@ For a vector outside a subspace there is a linear map that is $0$ on the subspac
 
 (b) Exactly the subspaces. With a basis of $U$ extended to one of $V$, the elements of $U^*$ are given by arbitrary values at the $\dim V-\dim U$ new basis vectors. So $\dim U^*=\dim V-\dim U$.
 
-(c) Free is that the stars reverse inclusions, that $S\subseteq S^{**}$, and that closed things correspond. A reason is needed for the fact that every subspace is closed: one extends linear maps. For fields the reason is another one, the shortest solution and the count of embeddings.
+(c) Free is that the stars reverse inclusions, that $S\subseteq S^{**}$, and that closed things correspond. A reason is needed for the fact that every subspace is closed: one extends linear maps. For fields not everything is closed, as $\mathbb{Q}(x^3)$ in $\mathbb{Q}(x)$ shows. There the shortest solution and the count of embeddings give a reason only for what lies a finite distance above something closed. For a finite Galois extension with its whole group these are all fields in between.
 :::

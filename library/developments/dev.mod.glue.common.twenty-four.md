@@ -83,7 +83,7 @@ For ideals $I$ and $J$ one gets $\operatorname{Tor}_1(R/I,R/J)\cong(I\cap J)/IJ$
 
 The word comes from *torsion*, [an old name][^torsion] for the elements of an abelian group that some positive whole number kills.
 
-[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist. An example is the Klein bottle. One gets it from a square by gluing its sides in pairs. Round the square one reads $a,b,a^{-1},b$. In the first homology group sums may be formed in any order, so this gives the one rule $a+b-a+b=2b=0$. The group is $\mathbb Z\oplus\mathbb Z/2$, and $b$ has the order $2$.
+[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist. An example is the Klein bottle. One gets it from a square by gluing its sides in pairs. Round the square one reads $a,b,a^{-1},b$. All four corners become one point, so $a$ and $b$ are closed ways. The first homology group consists of the sums $ma+nb$ with integers $m,n$, modulo the borders of the faces. There is only one face, and its border is $a+b-a+b=2b$. So the group is $\mathbb Z\oplus\mathbb Z/2$, and $b$ has the order $2$.
 
 :::write tor-symmetric proof | Why both sides lose the same
 Tensoring has one good property: [if $L\to Q\to N\to0$ is exact, then so is $K\otimes L\to K\otimes Q\to K\otimes N\to0$](/atom/mod.exact.tensor). So $K\otimes N$ is $K\otimes Q$ modulo the image of $K\otimes L$. Use this to prove the theorem.
@@ -132,7 +132,7 @@ $$\begin{aligned}\operatorname{Tor}_1(M,A)&\to\operatorname{Tor}_1(M,B)\\ &\to\o
 
 So what $M\otimes A$ loses in $M\otimes B$ is $\operatorname{Tor}_1(M,C)$, up to what already comes from $\operatorname{Tor}_1(M,B)$. For $B=\mathbb Z$ and $A=6\mathbb Z$ this is the opening.
 
-The proof is again a walk through [a diagram with two rows][^rows]. Let $M=P/K$, where $P$ has a basis. In the upper row stand $K\otimes A$, $K\otimes B$ and $K\otimes C$, and in the lower row $P\otimes A$, $P\otimes B$ and $P\otimes C$. The upper row is exact up to $K\otimes C\to0$. The lower one is exact with $0$ at both ends, because $P$ has a basis. The kernels of the vertical maps are the three modules $\operatorname{Tor}_1$. The lower modules modulo the images of the vertical maps are $M\otimes A$, $M\otimes B$ and $M\otimes C$. So [the snake lemma](/atom/mod.exact.snake) gives the whole sequence, and it says that $\delta$ does not depend on the choices. Here is one place by hand.
+The proof is again a walk through [a diagram with two rows][^rows]. Let $M=P/K$, where $P$ has a basis. In the upper row stand $K\otimes A$, $K\otimes B$ and $K\otimes C$, and in the lower row $P\otimes A$, $P\otimes B$ and $P\otimes C$. The upper row is exact up to $K\otimes C\to0$. The lower one is exact with $0$ at both ends, because $P$ has a basis. The kernels of the vertical maps are the three modules $\operatorname{Tor}_1$. The lower modules modulo the images of the vertical maps are $M\otimes A$, $M\otimes B$ and $M\otimes C$. So [the snake lemma](/atom/mod.exact.snake) gives the whole sequence. It also says that for these $P$ and $K$ the map $\delta$ does not depend on which element over the given one one takes. Here is one place by hand.
 
 [^rows]: ![rows]
   The way of $\delta$: begin at the upper right with an element that goes to $0$ below, take something over it, go down, and find it on the left.

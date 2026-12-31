@@ -25,7 +25,7 @@ export default function Where() {
   return (
     <>
       <p>
-        The step takes <i>x</i> to 1 − <Scrub value={a} min={20} max={200} px={4} label="The factor before the square, in hundredths" show={(v) => dec(v / 100)} on={setA} /> <i>x</i>². Start at <Scrub value={s} min={-100} max={100} px={4} label="The start, in hundredths" show={(v) => dec(v / 100)} on={setS} />.
+        The step takes <i>x</i> to 1 − <Scrub value={a} min={20} max={200} px={4} label="The factor before the square" show={(v) => dec(v / 100)} on={setA} /> <i>x</i>². Start at <Scrub value={s} min={-100} max={100} px={4} label="The start" show={(v) => dec(v / 100)} on={setS} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 400" className="art art--square" role="img" aria-label={`The first ${SHOWN + 1} numbers of the orbit in the course of time. At the right edge ${a === 75 ? "is the fixed point 2/3, from the formula" : a === 125 ? "are the two places (1 ± √2)/2.5 of the cycle, from the formula" : p === 0 ? "are 300 numbers from the calculation after forty thousand steps, with rounding" : p === 1 ? "is the place that it seems to approach, by calculation with rounded numbers" : "are the places that it seems to approach, by calculation with rounded numbers"}.`}>

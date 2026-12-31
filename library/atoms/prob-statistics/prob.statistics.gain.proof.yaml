@@ -1,0 +1,102 @@
+id: prob.statistics.gain.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Exchange the unknown for a derivative of the weights
+gist: The unknown error stands next to the normal density as a derivative for the unknown mean, and integration by parts
+  moves this derivative to the weights.
+body: |-
+  *The idea*
+
+  Write $\delta(x)=x+w(x)$. The gain contains a mixed term with the unknown error $X-\theta$. But $(x-\theta)f(x-\theta)$ is a derivative of the density for $\theta$. If one integrates over $\theta$ with weights, this derivative can be moved to the weights. What remains is a square and a mixed term, and one completes the square.
+
+  *The argument*
+
+  Let $w(x)=\delta(x)-x$, and let $E_\theta|w(X)|^2$ be the mean of its squared length.
+
+  *Step 1.* For $\theta\in K$ we have $G(\theta)=-E_\theta|w(X)|^2-2E_\theta\bigl((X-\theta)\cdot w(X)\bigr)$, and $E_\theta|w(X)|^2$ is bounded on $K$. We have $w(X)=(\delta(X)-\theta)-(X-\theta)$, and so $|w(X)|^2\le2|\delta(X)-\theta|^2+2|X-\theta|^2$. Hence $E_\theta|w(X)|^2\le2R(\theta,\delta)+2d\sigma^2$, and this is bounded on $K$. So the products below are integrable by the Cauchy–Schwarz inequality. Expand $|\delta(X)-\theta|^2=|(X-\theta)+w(X)|^2$ and take the mean.
+
+  *Step 2.* For every $x\in\mathbb R^d$ we have $\int u(\theta)^2(x-\theta)f(x-\theta)\,d\theta=-2\sigma^2\int u(\theta)\nabla u(\theta)f(x-\theta)\,d\theta$. The derivative of $f(x-\theta)$ for $\theta_i$ is $\frac{x_i-\theta_i}{\sigma^2}f(x-\theta)$. The function $u(\theta)^2f(x-\theta)$ is $0$ for large $|\theta|$. So by [[ana.integral.parts]] in the variable $\theta_i$ the integral of $u^2(x_i-\theta_i)f(x-\theta)$ is $-\sigma^2$ times the integral of $\frac{\partial u^2}{\partial\theta_i}f(x-\theta)$, and $\frac{\partial u^2}{\partial\theta_i}=2u\frac{\partial u}{\partial\theta_i}$.
+
+  *Step 3.* The function $Gu^2$ is integrable, and $\int G\,u^2\,d\theta=-\int\!\!\int\bigl(u^2|w(x)|^2-4\sigma^2u\,\nabla u\cdot w(x)\bigr)f(x-\theta)\,d\theta\,dx$, where $u$ and $\nabla u$ are taken at $\theta$. Multiply the formula of the first step by $u(\theta)^2$ and integrate over $\theta$. The functions $u$ and $|\nabla u|$ are bounded and $0$ outside $K$. By the first step and the Cauchy–Schwarz inequality the functions $u^2|w(x)|^2f(x-\theta)$, $u^2|x-\theta||w(x)|f(x-\theta)$ and $|u||\nabla u||w(x)|f(x-\theta)$ have finite integrals over all $(\theta,x)$. So by [[ana.measure.fubini]] the function $Gu^2$ is integrable, and we may integrate over $\theta$ first. In the mixed term the second step gives
+  $$-2\int w(x)\cdot\int u^2(x-\theta)f(x-\theta)\,d\theta\,dx=4\sigma^2\int w(x)\cdot\int u\,\nabla u\,f(x-\theta)\,d\theta\,dx.$$
+
+  *Step 4.* The theorem holds. For all $\theta$ and $x$
+  $$-u^2|w(x)|^2+4\sigma^2u\,\nabla u\cdot w(x)=4\sigma^4|\nabla u|^2-\bigl|u\,w(x)-2\sigma^2\nabla u\bigr|^2\le4\sigma^4|\nabla u|^2.$$
+  Multiply by $f(x-\theta)$ and integrate. For each $\theta$ the integral of $f(x-\theta)$ over $x$ is $1$. $\blacksquare$
+
+  *Remarks*
+
+  The two sides differ by the integral of $|u\,w(x)-2\sigma^2\nabla u(\theta)|^2f(x-\theta)$. If the integral of $u^2$ is $1$, one can read $u^2$ as the density of a law for $\theta$. The theorem then speaks of the mean gain of a rule when $\theta$ is drawn by this law.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+proves: prob.statistics.gain
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: The bound minus the integrand is the square of $u\,w-2\sigma^2\nabla u$, whatever the rule is.
+  distance: 1
+  span:
+  - s4
+- atom: tech.exchange-the-order
+  citation: For a fixed observation one integrates over the unknown mean, and there the density can be integrated by
+    parts.
+  distance: 2
+  span:
+  - s3
+requires:
+- atom: prob.statistics.risk
+  capability: read
+  reason: Know the risk of a rule.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move the derivative from the density to the weights.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the unknown mean before the observation.
+relations:
+- relation: same-idea-as
+  target: prob.statistics.stein-lemma
+  reason: There the derivative is taken for the observation and moved to the rule. Here it is taken for the unknown mean
+    and moved to the weights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $\theta\in K$ we have $G(\theta)=-E_\theta|w(X)|^2-2E_\theta\bigl((X-\theta)\cdot w(X)\bigr)$, and $E_\theta|w(X)|^2$
+    is bounded on $K$.
+  title: Expand the gain
+- id: s2
+  output: For every $x\in\mathbb R^d$ we have $\int u(\theta)^2(x-\theta)f(x-\theta)\,d\theta=-2\sigma^2\int u(\theta)\nabla
+    u(\theta)f(x-\theta)\,d\theta$.
+  title: A derivative for the unknown mean
+- id: s3
+  output: The function $Gu^2$ is integrable, and $\int G\,u^2\,d\theta=-\int\!\!\int\bigl(u^2|w(x)|^2-4\sigma^2u\,\nabla
+    u\cdot w(x)\bigr)f(x-\theta)\,d\theta\,dx$, where $u$ and $\nabla u$ are taken at $\theta$.
+  title: Integrate over the unknown mean first
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Complete the square
+  after:
+  - s3
+hypotheses:
+- hypothesis: The errors are independent and normal with the same variance
+  used_in:
+  - s2
+- hypothesis: $u$ has continuous partial derivatives and is $0$ outside a compact set
+  used_in:
+  - s2
+  - s3
+- hypothesis: The risk of the rule is bounded on this set
+  used_in:
+  - s1
+  - s3

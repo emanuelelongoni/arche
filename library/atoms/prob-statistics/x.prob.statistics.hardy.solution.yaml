@@ -1,0 +1,57 @@
+id: x.prob.statistics.hardy.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: Let the noise go to zero
+gist: Put the exact gain into the bound for all gains, and let the variance tend to zero.
+body: |-
+  *The answer*
+
+  Put the gain of the rule of James and Stein into the bound that holds for every rule, divide by $\sigma^4$, and let $\sigma\to0$.
+
+  *The argument*
+
+  *Step 1.* For every $\sigma>0$ we have $(d-2)^2\int u(\theta)^2E\bigl(|\theta+\sigma Z|^{-2}\bigr)d\theta\le4\int|\nabla u|^2d\theta$, where $Z$ has $d$ independent standard normal coordinates. If $\theta$ is the mean, $X$ has the law of $\theta+\sigma Z$. By [[prob.statistics.stein-paradox]] the rule has a risk of at most $d\sigma^2$ and the gain $(d-2)^2\sigma^4E\bigl(|\theta+\sigma Z|^{-2}\bigr)$. Put this into [[prob.statistics.gain]] and divide by $\sigma^4$.
+
+  *Step 2.* The inequality holds. Let $\sigma=\frac1n$ and $n\to\infty$. For each $\theta\ne0$ and each value of $Z$ the numbers $|\theta+\frac1nZ|^{-2}$ tend to $|\theta|^{-2}$. The integral over $\theta$ and the mean over $Z$ are together an integral over a product, by [[ana.measure.fubini]]. So [[ana.measure.fatou]] gives
+  $$(d-2)^2\int\frac{u(\theta)^2}{|\theta|^2}\,d\theta\le\liminf_{n\to\infty}\,(d-2)^2\int u(\theta)^2E\bigl(|\theta+\tfrac1nZ|^{-2}\bigr)d\theta\le4\int|\nabla u|^2d\theta.$$
+  Divide by $4$. $\blacksquare$
+
+  *Remarks*
+
+  The inequality of the first step holds for every variance, and the one of Hardy is its limit for vanishing errors.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+solves: x.prob.statistics.hardy
+requires:
+- atom: prob.statistics.stein-paradox
+  capability: apply
+  reason: The exact gain of one rule.
+- atom: prob.statistics.gain
+  capability: apply
+  reason: The bound for the gain of every rule.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Pass to the limit under the integral.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Read the integral and the mean as one integral.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $\sigma>0$ we have $(d-2)^2\int u(\theta)^2E\bigl(|\theta+\sigma Z|^{-2}\bigr)d\theta\le4\int|\nabla
+    u|^2d\theta$, where $Z$ has $d$ independent standard normal coordinates.
+  title: One rule in the bound for all rules
+- id: s2
+  output: The inequality holds.
+  title: No noise
+  after:
+  - s1

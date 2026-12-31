@@ -1,0 +1,73 @@
+id: prob.statistics.worst-case.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: One hill over the ball
+gist: If a rule gained more than the bound at every point of the ball, one explicit weight function on this ball would
+  contradict the bound for the gain.
+body: |-
+  *The idea*
+
+  A gain of at least $c$ on a whole ball gives an average gain of at least $c$ for all weights on this ball. The energy of a hill over a ball of the radius $r$ is a constant times $\frac1{r^2}$ of the integral of its square.
+
+  *The argument*
+
+  Let $c=\frac{4d(d+8)}3\cdot\frac{\sigma^4}{r^2}$.
+
+  *Step 1.* For a point $p$ let $u(x)=\bigl(1-\frac{|x-p|^2}{r^2}\bigr)^2$ for $|x-p|\le r$ and $u(x)=0$ elsewhere. Then $u$ has continuous partial derivatives, and $\int|\nabla u|^2=\frac{d(d+8)}{3r^2}\int u^2$. Inside the ball the gradient is $-\frac{4(x-p)}{r^2}\bigl(1-\frac{|x-p|^2}{r^2}\bigr)$. It tends to $0$ at the border, so the derivatives are continuous everywhere. By [[ana.lebesgue.polar]] and the substitution $|x-p|=r\sqrt s$ the integrals of $|\nabla u|^2$ and of $u^2$ are, up to one common factor,
+  $$\frac{16}{r^2}\int_0^1s^{d/2}(1-s)^2ds\qquad\text{and}\qquad\int_0^1s^{d/2-1}(1-s)^4ds.$$
+  With $a=\frac d2$ these integrals over $s$ are $\frac2{(a+1)(a+2)(a+3)}$ and $\frac{24}{a(a+1)(a+2)(a+3)(a+4)}$, by [[ana.gamma.beta]]. So the quotient is $\frac{16}{r^2}\cdot\frac{a(a+4)}{12}=\frac{d(d+8)}{3r^2}$.
+
+  *Step 2.* Part (a) holds. Suppose that $R(\theta,\delta)<d\sigma^2-c$ for all $\theta$ in the ball $B$ with the centre $p$. Then the risk is bounded on $B$, and the gain $G(\theta)=d\sigma^2-R(\theta,\delta)$ is greater than $c$ on $B$. Let $u$ be the function of the first step. It is positive inside the ball. So
+  $$c\int u^2<\int G\,u^2\le4\sigma^4\int|\nabla u|^2=c\int u^2$$
+  by [[prob.statistics.gain]]. This is a contradiction.
+
+  *Step 3.* Parts (b) and (c) hold. The set of all $\theta$ with $|\theta|\ge\rho$ contains balls of every radius $r$. So by (a) the supremum is at least $d\sigma^2-c$ for every $r$, and $c\to0$ for $r\to\infty$. $\blacksquare$
+
+  *Remarks*
+
+  For the rule of Stein the gain is about $\frac{(d-2)^2\sigma^4}{|\theta|^2}$ for large $|\theta|$. The bound has the same order in the distance.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+proves: prob.statistics.worst-case
+requires:
+- atom: prob.statistics.gain
+  capability: apply
+  reason: Bound the average gain on the ball by an energy.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Reduce both integrals to integrals over the distance.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Compute the two integrals over the distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For a point $p$ let $u(x)=\bigl(1-\frac{|x-p|^2}{r^2}\bigr)^2$ for $|x-p|\le r$ and $u(x)=0$ elsewhere. Then
+    $u$ has continuous partial derivatives, and $\int|\nabla u|^2=\frac{d(d+8)}{3r^2}\int u^2$.
+  title: The hill and its energy
+- id: s2
+  output: Part (a) holds.
+  title: A ball with too much gain
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Larger and larger balls
+  after:
+  - s2
+hypotheses:
+- hypothesis: The errors are independent and normal with the same variance
+  used_in:
+  - s2
+- hypothesis: Nothing is assumed about the rule except that it is measurable
+  used_in: []
+  note: If its risk is infinite somewhere in the ball, part (a) is clear.

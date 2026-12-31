@@ -1,0 +1,56 @@
+id: x.prob.statistics.fenced-mean.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: The arch of a cosine
+gist: Of all hills over an interval one arch of the cosine has the least energy, and it gives the constant.
+body: |-
+  *The answer*
+
+  (a) $c=\frac{r^2}{r^2+1}$. (b) The bound follows from the weights $u(\theta)=\cos\frac{\pi\theta}{2r}$.
+
+  *The argument*
+
+  *Step 1.* The answer to (a) is right. The risk of $cX$ is $c^2+(1-c)^2\theta^2$. If $c\ne1$, it is largest for $\theta=\pm r$, and in every case the worst risk is $c^2+(1-c)^2r^2$. This is smallest where its derivative $2c-2(1-c)r^2$ is $0$, for $c=\frac{r^2}{r^2+1}$. The value is $\frac{r^4+r^2}{(r^2+1)^2}=\frac{r^2}{r^2+1}$.
+
+  *Step 2.* Let $u(\theta)=\cos\frac{\pi\theta}{2r}$ for $|\theta|\le r$ and $u(\theta)=0$ elsewhere. For every rule $\delta$ whose risk is bounded on $[-r,r]$ the gain $G(\theta)=1-R(\theta,\delta)$ satisfies $\int Gu^2\,d\theta\le4\int_{-r}^ru'(\theta)^2d\theta$. The function $u$ has corners at $\pm r$, so we approximate it. For $0<\eta<1$ let $g(s)=\frac{(s-\eta)^2}s$ for $s>\eta$ and $g(s)=0$ for $s\le\eta$. This function has a continuous derivative with $0\le g'\le1$, since $g'(s)=1-\frac{\eta^2}{s^2}$ for $s>\eta$. So $g(u)$ has a continuous derivative of at most the absolute value $|u'|$, and it is $0$ near $\pm r$ and outside. By [[prob.statistics.gain]] we get $\int G\,g(u)^2d\theta\le4\int_{-r}^ru'^2d\theta$. For $\eta\to0$ we have $g(u)\to u$, and $0\le g(u)\le u\le1$. As $G$ is bounded on $[-r,r]$, the claim follows by [[ana.measure.dominated]].
+
+  *Step 3.* Part (b) holds. Suppose that the worst risk is less than $1-\frac{\pi^2}{r^2}$. Then $G>\frac{\pi^2}{r^2}$ on $[-r,r]$. We have $\int_{-r}^ru^2d\theta=r$ and
+  $$4\int_{-r}^ru'^2d\theta=4\cdot\frac{\pi^2}{4r^2}\int_{-r}^r\sin^2\frac{\pi\theta}{2r}\,d\theta=\frac{\pi^2}{r^2}\cdot r.$$
+  So the second step gives $\frac{\pi^2}{r^2}\cdot r<\int Gu^2d\theta\le\frac{\pi^2}{r^2}\cdot r$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  So for large $r$ the knowledge that $|\theta|\le r$ can lower the worst risk by at least $\frac1{r^2+1}$ and by at most $\frac{\pi^2}{r^2}$. For $r\le\pi$ the bound in (b) says nothing.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+solves: x.prob.statistics.fenced-mean
+requires:
+- atom: prob.statistics.gain
+  capability: apply
+  reason: Compare the gain on the interval with the energy of one arch.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from smooth weights to a function with two corners.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The answer to (a) is right.
+  title: Shortening by a fixed factor
+- id: s2
+  output: Let $u(\theta)=\cos\frac{\pi\theta}{2r}$ for $|\theta|\le r$ and $u(\theta)=0$ elsewhere. For every rule $\delta$
+    whose risk is bounded on $[-r,r]$ the gain $G(\theta)=1-R(\theta,\delta)$ satisfies $\int Gu^2\,d\theta\le4\int_{-r}^ru'(\theta)^2d\theta$.
+  title: Weights with corners
+- id: s3
+  output: Part (b) holds.
+  title: One arch
+  after:
+  - s2

@@ -1,0 +1,30 @@
+id: x.prob.statistics.fenced-mean
+kind: problem
+cluster: prob-statistics
+status: draft
+title: If the mean is known to lie in an interval
+gist: It is known beforehand that a normal mean lies between $-r$ and $r$, and one asks how much this knowledge is worth.
+body: |-
+  Let $X$ be normal with the mean $\theta$ and the variance $1$. It is known that $-r\le\theta\le r$ for a number $r>0$. The *worst risk* of a rule $\delta:\mathbb R\to\mathbb R$ is now the supremum of $E_\theta\bigl((\delta(X)-\theta)^2\bigr)$ over these $\theta$ only.
+
+  (a) Find the number $c$ for which the rule $cX$ has the smallest worst risk, and show that this risk is $1-\frac1{r^2+1}$.
+
+  (b) Show that the worst risk of every rule is at least $1-\frac{\pi^2}{r^2}$.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.gain
+  capability: apply
+  reason: Bound the gain of any rule on the interval.
+relations:
+- relation: specialises
+  target: prob.statistics.worst-case
+  reason: On an interval one can choose the best hill, and the constant becomes pi squared.
+exercises:
+- atom: prob.statistics.gain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

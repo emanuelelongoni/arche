@@ -1,0 +1,25 @@
+id: ana.potential.cheap-fences
+kind: statement
+cluster: ana-potential
+status: draft
+title: Flat hills cost nothing on the line and in the plane
+gist: A smooth function that is one on a ball and zero far away can have an arbitrarily small energy in dimensions one
+  and two, but not in higher ones.
+body: |-
+  Let $d\ge1$ and $r>0$. Let $\mathcal U_r$ be the set of all functions $u:\mathbb R^d\to\mathbb R$ with continuous partial derivatives that are $0$ outside a compact set and have $u(x)=1$ for all $x$ with $|x|\le r$. Call $\int_{\mathbb R^d}|\nabla u|^2dx$ the *energy* of $u$.
+
+  (a) Let $d\le2$. For every $\eta>0$ there is a $u\in\mathcal U_r$ with $0\le u\le1$ and an energy less than $\eta$.
+
+  (b) Let $d\ge3$, and let $A_d$ be the area of the unit sphere in $\mathbb R^d$. Every $u\in\mathcal U_r$ has at least the energy $(d-2)A_dr^{d-2}$.
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the area of the unit sphere and integrals over shells.
+relations:
+- relation: same-idea-as
+  target: prob.walks.closed-streets
+  reason: On a graph the functions of small energy show that a walker surely returns.

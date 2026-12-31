@@ -1,0 +1,30 @@
+id: x.prob.statistics.hardy
+kind: problem
+cluster: prob-statistics
+status: draft
+title: An inequality of Hardy from guessing means
+gist: A rule that is known to be better gives an inequality between a function and its gradient.
+body: |-
+  Let $d\ge3$, and let $u:\mathbb R^d\to\mathbb R$ have continuous partial derivatives and be $0$ outside a compact set. Use what is known about the risk of the rule of James and Stein to prove that
+  $$\frac{(d-2)^2}4\int_{\mathbb R^d}\frac{u(x)^2}{|x|^2}\,dx\le\int_{\mathbb R^d}|\nabla u(x)|^2\,dx.$$
+source:
+  path: docs/commissions/trust-2026-12/22-statistics.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.stein-paradox
+  capability: state
+  reason: Know the exact gain of the rule.
+- atom: prob.statistics.gain
+  capability: state
+  reason: Know the bound for the gain of any rule.
+relations:
+- relation: generalises
+  target: ana.unbounded.hardy
+  reason: Part (a) there is the case of three dimensions, for Schwartz functions with complex values.
+exercises:
+- atom: prob.statistics.gain
+  capability: apply
+cue: hinted
+difficulty:
+- idea

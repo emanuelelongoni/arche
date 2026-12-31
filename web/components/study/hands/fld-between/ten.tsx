@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FIELDS, SYMMETRIES, crowds, fieldOf, move, no, orbit, point, same, type Num } from "./between";
+import { FIELDS, SYMMETRIES, crowds, fieldOf, lead, move, no, orbit, point, same, type Num } from "./between";
 import { Diagram } from "./diagram";
 import "./between.css";
 
@@ -35,14 +35,19 @@ export default function Ten() {
         <svg viewBox="0 0 200 200" className="art btw__small" role="img" aria-label={`The number has ${degree} different image${degree === 1 ? "" : "s"}${close.length ? `, and some of them lie close together: ${close.map((b) => b.n).join(", ")}` : ""}`}>
           <path d="M100 8V192M8 100H192" className="btw__axis" />
           {places.map(([x, y], k) => <circle key={k} cx={x.toFixed(1)} cy={y.toFixed(1)} r={k ? 5 : 7} className={k ? "btw__open" : "btw__root"} />).reverse()}
-          {close.map((b, k) => <text key={k} x={b.x.toFixed(1)} y={b.y.toFixed(1)} className="btw__no">{b.n}</text>)}
+          {close.map((b, k) => (
+            <g key={k}>
+              <path d={lead(b)} className="btw__lead" />
+              <text x={b.x.toFixed(1)} y={(b.y + 4.5).toFixed(1)} className="btw__no">{b.n}</text>
+            </g>
+          ))}
         </svg>
       </div>
       <div aria-live="polite">
         <p className="big">
           {on.length ? on.map((k) => TERMS[k][0]).join(" + ") : "0"} has {degree} {degree === 1 ? "image" : "different images"}, so its degree is {degree}.
         </p>
-        {close.length > 0 && <p>A small number in the picture says how many different images lie there close together.</p>}
+        {close.length > 0 && <p>Each small number says how many different images lie close together at the other end of its line.</p>}
         <p>
           {fix.length === 1 ? "Only the identity fixes it, and it generates the whole field." : fix.length === 8 ? "All eight symmetries fix it. It is a rational number." : `It is fixed by ${fix.map((k) => NAMES[k]).join(", ")}.`}
         </p>

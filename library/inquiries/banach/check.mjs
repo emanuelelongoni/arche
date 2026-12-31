@@ -38,8 +38,8 @@ for (const i of range(41)) for (const j of range(41)) { const x = i / 10, y = j 
 // fingers
 close(X.average(7 / 12), 1 / 12), close(X.average(0.5), -0.5);
 for (const i of range(121)) { assert(X.average(i / 120) <= 1 / 12 + 1e-12); const q = 7 / 12; for (const r of X.WIN) close(r[0] * q + r[1] * (1 - q), 1 / 12); }
-{ // each fixed habit loses, against the one who watches
-  for (const plan of [() => 0, () => 1, (i) => i % 2]) { const m = []; let s = 0; for (let i = 0; i < 100; i++) { const a = plan(i); s += X.WIN[a][X.answer(X.habit(m))]; m.push(a); } assert(s < -150, s); }
+{ // always one, always two and taking turns lose, against the one who watches the last 60 moves
+  for (const plan of [() => 0, () => 1, (i) => i % 2]) { const m = []; let s = 0; for (let i = 0; i < 100; i++) { const a = plan(i); s += X.WIN[a][X.answer(X.habit(m.slice(-60)))]; m.push(a); } assert(s < -150, s); }
   for (const k of [25, 30, 35, 42]) { let s = 0; for (let i = 0; i < 400000; i++) s += X.WIN[rnd() * 60 < k ? 0 : 1][X.answer(k / 60)]; assert(abs(s / 400000 - X.average(k / 60)) < 0.02); }
 }
 words(X.fingerWords(0, 0, null)), words(X.fingerWords(1, -2, [0, 0])), words(X.fingerWords(2, 0, [0, 1])), words(X.fingerWords(3, 1, [1, 0]));
@@ -56,6 +56,16 @@ for (let r = 0; r < 200; r++) {
 { const A = [[0, 0], [4, 0], [2, 0.5]]; assert.deepEqual(X.best(A).at, A[2]); }
 for (const A of [[[40, 180], [390, 140], [350, 200]], [[25, 25], [35, 25], [25, 35]], [[25, 25], [675, 25], [350, 212.6]], [[25, 25], [675, 25], [350, 212.7]]]) { // nearly 120 degrees, in the units of the picture
   const { at, arrows } = X.best(A); for (const P of [[25, 25], [675, 415], at]) { const l = X.along(P, A, arrows); assert(l <= X.total(P, A) + 1e-9), assert(X.total(at, A) - l < 1e-6); } }
+
+{ // villages on whole units, also close together: the arrows show the whole length, and their number does not change with the well
+  const near = (v, d, a, b) => Math.min(b, Math.max(a, Math.round(v + d * (2 * rnd() - 1))));
+  for (let r = 0; r < 3000; r++) {
+    const c = [25 + 650 * rnd(), 25 + 390 * rnd()], d = [2, 20, 200, 700], A = range(3).map(() => { const s = d[Math.floor(4 * rnd())]; return [near(c[0], s, 25, 675), near(c[1], s, 25, 415)]; }), { at, arrows } = X.best(A), l = X.shadow(A, arrows);
+    assert(abs(X.total(at, A) - l) < 1e-6, `${JSON.stringify(A)} ${X.total(at, A) - l}`), assert(abs(X.along([100, 180], A, arrows) - l) < 1e-9);
+  }
+  const A = [[25, 25], [25, 25 + 1e-10], [675, 25]], { at, arrows } = X.best(A); assert(X.total(at, A) - X.shadow(A, arrows) < 1e-6 && X.shadow(A, arrows) > 650 - 1e-6);
+  const B = [[25, 25], [40, 45], [55, 65]], e = X.best(B).arrows, last = (P) => X.townWords(P, B, e, 80).split("Measured")[1]; for (let y = 25; y <= 415; y++) assert.equal(last([100, y]), last([100, 175]));
+}
 
 // rain
 { const T = range(27).map((i) => 25 + 25 * i), n = T.filter((x) => x > 137 && x <= 563).length;

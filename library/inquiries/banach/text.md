@@ -144,7 +144,7 @@ Let $w = t - q$. This is not $0$, since $t$ is not a mixture. By the last task $
 Let finitely many points, at least one, and a point $t$ be given in a space with finitely many dimensions. Then exactly one of two things is true. Either $t$ is a mixture of the points, or there is a vector $w$ with $w\cdot t > w\cdot p$ for each of the points $p$.
 :::
 
-This is different from the clones. There a witness came from a good idea. Here nobody needs an idea. Whoever says "it works" can show the shares, and whoever says "it does not" can show a wall. Each of the two can be checked in a minute, and one of them exists.
+This is different from the clones. There a witness came from a good idea. Here nobody needs an idea. Whoever says "it works" can show the shares, and whoever says "it does not" can show a wall. To check the shares one works out the mixture. To check the wall one compares its value for the order with its value for each bottle. And one of the two always exists.
 
 The proof used that the set of all mixtures has no gaps and that with two points it contains the line between them. In this form it is a theorem about [every closed convex set that is not empty](A:geo.convex.separation).
 
@@ -215,7 +215,7 @@ Three arrows are the witness. They do not see where the well is. Whoever moves t
 :::piece arrows
 :::
 
-*The same villages. The yellow line under the picture measures the three ways along the arrows.*
+*This picture begins again with the villages of the first one, wherever you have moved them. The yellow line under the picture measures the three ways along the arrows. An arrow that is too short to be seen is not drawn, but it is counted.*
 
 Do such arrows always exist? If one angle of the triangle is very wide, there is no place with three equal angles.
 
@@ -249,7 +249,7 @@ If there is at least one village, a best place always exists: far away the sum i
 
 A flat round frame has a net stretched over it. Does a flat net need the least material? Of course, one would say. But why? There are endlessly many nets, hanging down, standing up, with bumps.
 
-A net is here a surface made of finitely many smooth pieces with the frame as its rim. It has no other hole. To say this exactly: the net and the flat disc together enclose one or more bounded parts of space, and at every point of the disc that is not on the net, one side of the disc belongs to these parts and the other side does not.
+A net is here a surface made of finitely many smooth pieces with the frame as its rim. It has no other hole. To say this exactly: the net is the flat disc itself, or the net and the flat disc together enclose one or more bounded parts of space, and at every point of the disc that is not on the net, one side of the disc belongs to these parts and the other side does not.
 
 :::piece rain
 :::
@@ -285,7 +285,7 @@ The water crosses the first net upwards. So into an enclosed part *above* the fi
 :::
 
 :::law The stream as a witness
-Let $u$ be a function with two continuous derivatives on a closed and bounded region $D$ of the plane with a smooth rim, and let it satisfy the equation of the last task. Then no net in the column over $D$ with the same rim has a smaller area than the net $z = u(x, y)$. Here a net means a surface made of finitely many smooth pieces. Together with the first one it encloses bounded parts of space, whose surfaces are made of finitely many smooth pieces too. At every point of the first net inside the rim that is not on the other net, one side belongs to these parts and the other side does not.
+Let $u$ be a function with two continuous derivatives on a closed and bounded region $D$ of the plane with a smooth rim, and let it satisfy the equation of the last task. Then no net in the column over $D$ with the same rim has a smaller area than the net $z = u(x, y)$. Here a net means a surface made of finitely many smooth pieces. If it is not the first one itself, the two together enclose bounded parts of space, whose surfaces are made of finitely many smooth pieces too. At every point of the first net inside the rim that is not on the other net, one side belongs to these parts and the other side does not.
 :::
 
 One net that is not flat at all: over the square $|x| < \frac\pi2$, $|y| < \frac\pi2$ take
@@ -328,7 +328,7 @@ What happens if you always show one finger? If you take turns? If you throw a co
 +++ A hint
 With a fair coin, work out your average against each of the two answers.
 +++ Ours
-The other one looks at what you have shown so far after a move like your last one. If you always show the same, or if you take turns, they soon know your next move, and from then on you lose each time.
+The other one looks back at your last $60$ moves, or at all of them if there are fewer, and at what came there after a move like your last one. If you always show the same, or if you take turns, they soon know your next move, and from then on you lose each time.
 
 With a fair coin you get $\frac{-2 + 3}2 = \frac12$ on average if the other shows one finger, and $\frac{3 - 4}2 = -\frac12$ if they show two. They know this and always show two. You lose half a coin per round on average.
 :::
@@ -586,7 +586,7 @@ The help came from the theorem of Banach and Alaoglu again, now for all bounded 
 The fair average gives a number to *every* set, also to those whose share never settles down. But this proof gives no way to work out the number of any set we like.
 
 :::read R:dev.ana.duality.banach-limit.never-settles | A limit for what never settles
-What such an average says about a sequence that goes up and down for ever, and when all fair averages agree.
+There the averages belong to sequences $x_1, x_2, \dots$ that begin somewhere. What does such an average say about a sequence that goes up and down for ever, and for which sequences do all these averages agree?
 :::
 
 So the whole numbers have a fair average and cannot be doubled. The free group can be doubled and has none. Is there a group that has no fair average and still cannot be doubled?
@@ -597,7 +597,7 @@ A group has a fair average if and only if it cannot be doubled by its own moves.
 
 One half is proved above. The other half is [the hard one](A:grp.amenable.means), and it is again a theorem about a witness: if doubling is impossible, there is a *reason* for it, one measurement of all parts that is the same after each move. As with the bottles there are two cases and no third. But the witness is no longer a list of numbers that one can write on a slip of paper.
 
-All this becomes visible in space. Two turns about suitable axes through the middle of a ball [have no relation](A:grp.amenable.rotations) with each other: if one makes some of these turns one after another, and never undoes a turn at once, then not all points of the ball are back in their old places. So among the turns there is a free group. This is the first step of a proof that one can cut a ball into finitely many pieces and put them together, by turns and shifts, as [two balls of the same size](A:grp.amenable.banach-tarski). This is the theorem of Banach and Tarski. Raphael Robinson showed in 1947 that [five pieces are enough, and that four are not](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox). The volume, one would think, must be a witness against it. But not all of the pieces can have a volume. Some are too rough for it, and so the witness cannot be heard.
+All this becomes visible in space. Take a ball whose radius is larger than $0$. Two turns about suitable axes through its middle [have no relation](A:grp.amenable.rotations) with each other: if one makes some of these turns one after another, and never undoes a turn at once, then not all points of the ball are back in their old places. So among the turns there is a free group. This is the first step of a proof that one can cut such a ball into finitely many pieces and put them together, by turns and shifts, as [two balls of the same size](A:grp.amenable.banach-tarski). This is the theorem of Banach and Tarski. Raphael Robinson showed in 1947 that [five pieces are enough, and that four are not](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox). The volume, one would think, must be a witness against it. But not all of the pieces can have a volume. Some are too rough for it, and so the witness cannot be heard.
 
 The whole plane cannot be doubled by turns and shifts. These moves have a fair average, because [their group is built in two steps from groups in which the order does not matter](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the whole plane. About a disc this says nothing. Any number of shifted copies of a disc find room side by side in the plane, so this average gives every disc the number $0$.
 
@@ -631,7 +631,7 @@ With parts of boxes $17$ is easy, $\frac{17}4$ boxes of $4$. So there can be no 
 The wall answers a softer question, namely whether it is possible with parts of boxes. If the answer to this is no, we are done. If it is yes, nothing is decided. Sometimes another kind of witness helps.
 
 :::try halves
-Another shop also takes full boxes *back*, so negative numbers are allowed. It has boxes of $6$, $10$ and $14$ eggs. Can one leave it with $7$ eggs more than before? In general let the boxes hold $s_1, \dots, s_k$ eggs, whole numbers larger than $0$, and let $t$ be the whole number that is wanted. When can it not be done, and what is the witness?
+Another shop also takes full boxes *back*, so negative numbers are allowed. It has boxes of $6$, $10$ and $14$ eggs. Can one leave it with $7$ eggs more than before? In general let there be $k \ge 1$ kinds of boxes. They hold $s_1, \dots, s_k$ eggs, whole numbers larger than $0$, and let $t$ be the whole number that is wanted. When can it not be done, and what is the witness?
 +++ A hint
 Halve everything.
 +++ Ours
@@ -640,7 +640,7 @@ All boxes are even, and so is each sum of them. $7$ is odd. In other words: if o
 In general let $g$ be the greatest common divisor of the $s_i$. If $g$ divides $t$, it can be done, since $g$ itself is a sum of the $s_i$ with whole factors. This is [Bézout's identity](A:ring.gcd.pid-bezout), used for the numbers $\frac{s_i}g$, which have no common divisor except $1$ and $-1$. If not, multiply by $\frac1g$: all boxes become whole, and $\frac tg$ is not. So here too there are two cases and no third. The witness is a fraction.
 :::
 
-So there is always a simple witness if the boxes are whole but may be given back, and also if nothing is given back but boxes may be cut. If both restrictions come together, whole boxes *and* nothing given back, the greatest common divisor is no longer enough: with boxes of $4$ and $7$ it is $1$, and $17$ is impossible. There is still a test. Let $m$ be the smallest box. For each remainder on division by $m$ find the smallest number of eggs with this remainder that one can buy, if there is one. Then $t$ eggs are possible exactly if the number found for the remainder of $t$ exists and is at most $t$, for what is missing can be added in boxes of $m$. But this table has $m$ lines, and that is very many if $m$ is a number with many digits.
+So there is always a simple witness if the boxes are whole but may be given back, and also if nothing is given back but boxes may be cut. If both restrictions come together, whole boxes *and* nothing given back, the greatest common divisor is no longer enough: with boxes of $4$ and $7$ it is $1$, and $17$ is impossible. There is still a test. Let $m$ be the smallest box. For each remainder on division by $m$ find the smallest number of eggs with this remainder that one can buy, if there is one. Then $t$ eggs are possible exactly if the number found for the remainder of $t$ exists and is at most $t$, for what is missing can be added in boxes of $m$. To find these smallest numbers it is enough to look at purchases of at most $m - 1$ boxes. For put the boxes of a purchase down one after another, and note the remainder of the eggs so far, beginning with $0$. With $m$ boxes or more some remainder comes twice. Leave out the boxes between these two moments, and fewer eggs have the same remainder. But this table has $m$ lines, and that is very many if $m$ is a number with many digits.
 
 There is a second place where one can miss the wall. It is about inequalities themselves. How does one show that a polynomial never becomes negative? The simplest witness is a sum of squares. $x^2 - 2x + 2$ is $(x - 1)^2 + 1^2$, and nobody has to try any $x$.
 
@@ -695,12 +695,12 @@ In the last two, the power $x^6y^2$ has the factor $\frac14 + \frac34 = 1$, and 
 $x^2 + y^2 + 1$ is always positive. If the product with it is never negative, then $M$ is never negative.
 :::
 
-One had to multiply first, and then the squares were there. That something of this kind always works was one of the problems that David Hilbert posed in 1900, his seventeenth. Emil Artin solved it [in 1927](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem): every real polynomial that is never negative is [a sum of squares of fractions](A:logic.real.seventeen) of polynomials. Why is this a witness? Multiply by the square of a common denominator $q$, which is not the zero polynomial. Then $q^2p$ is a sum of squares of polynomials, so $p \ge 0$ wherever $q$ is not $0$. The places where $q$ is $0$ fill no open ball, so near each of them there are others, and by continuity $p \ge 0$ there too. So such a witness always exists. But it can be much larger than the question.
+One had to multiply first, and then the squares were there. That something of this kind always works was one of the problems that David Hilbert posed in 1900, his seventeenth. Emil Artin solved it [in 1927](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem): every real polynomial that is never negative is [a sum of squares of fractions](A:logic.real.seventeen) of polynomials. Why is this a witness? Multiply by the square of a common denominator $q$, which is not the zero polynomial. Then $q^2p$ is a sum of squares of polynomials, so $p \ge 0$ wherever $q$ is not $0$. The places where $q$ is $0$ fill no open ball. For a polynomial in one unknown that is $0$ on a whole interval has infinitely many roots, so it is the zero polynomial. With more unknowns, sort by the powers of the last one. A ball contains a product of intervals. If the polynomial is $0$ there, each factor of these powers is $0$ on the product of the other intervals, and one goes on with one unknown less. So near each place where $q$ is $0$ there are others, and by continuity $p \ge 0$ there too. So such a witness always exists. But it can be much larger than the question.
 
 The third place is infinity itself. In spaces with infinitely many dimensions two convex sets without a common point need not have any wall between them, not even one that both may touch, and not even if one of them is a single point.
 
 :::read R:dev.ana.duality.separation.last-entry | Between two sets without a wall
-There one takes the endless lists that have only zeros from some place on, but not only zeros, and whose last entry different from $0$ is positive. They form a convex set without the zero list. And yet every measurement that is not always $0$ is negative at some of them. If the convex set is closed and not empty, there is a wall against each point outside, also in infinitely many dimensions.
+There the space consists of all endless lists of real numbers that have only zeros from some place on. Take those that are not the zero list and whose last entry different from $0$ is positive. They form a convex set without the zero list. And yet every linear measurement on this space that is not always $0$ is negative at some of them. In a real space with a length, also in infinitely many dimensions, a closed convex set that is not empty has a wall against each point outside.
 :::
 
 :::found
@@ -731,7 +731,7 @@ Finitely many pegs weigh less than $1$. A peg on the goal would weigh $1$. So it
 John Conway found this [in 1961](https://en.wikipedia.org/wiki/Conway%27s_Soldiers). As with the three clones the sum of all places is exactly what one would need, and finitely many are not enough.
 
 :::try teams
-In a league of finitely many teams each team has played each other once, and there were no draws. Perhaps every team has lost to somebody. Show that there is a lot over the teams with this property: against *each* team of the league, the team drawn by the lot has won at least as often as it has lost, on average.
+In a league of finitely many teams, at least one, each team has played each other once, and there were no draws. Perhaps every team has lost to somebody. Show that there is a lot over the teams with this property: against *each* team of the league, the team drawn by the lot has won at least as often as it has lost, on average.
 +++ A hint
 Two trainers each choose a team, and whoever has chosen the winner of the match between them gets a coin.
 +++ Another hint
@@ -766,7 +766,7 @@ In a shift by $(g, h)$ at most $|g|N + |h|N$ squares enter a square of $N$ by $N
 The rim of a large square is small compared with its inside. In the net without round trips it is not so, however far one goes.
 :::
 
-One question stands behind all of this, and nobody can answer it. Take many conditions like those of the baker, with whole numbers as factors, positive or negative. But for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none? This means: a proof that is checked by one fixed method, and both its length and the time for checking it grow at most like a fixed power of the length of the question. Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".
+One question stands behind all of this, and nobody can answer it. Take finitely many conditions like those of the baker, where the factors and the bounds are whole numbers, positive, negative or $0$. But for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none? This means: a proof that is checked by one fixed method, and both its length and the time for checking it grow at most like a fixed power of the length of the question. Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".
 
 :::answer 3
 A last time. **How can one be sure that something cannot be done?**

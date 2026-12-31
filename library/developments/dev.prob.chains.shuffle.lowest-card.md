@@ -84,7 +84,7 @@ $$\text{distance after } k \text{ moves} \le P(T > k) .$$
 
 If $i - 1$ cards lie below the red one, the next card comes below it with the chance $\frac in$. For this one waits $\frac ni$ moves on average. These are the waits for $i = 1, \ldots, n - 1$, and the one last move is $\frac nn$. So on average $T$ is
 $$n\left(1 + \tfrac12 + \tfrac13 + \cdots + \tfrac1n\right) ,$$
-and this is about $n\log n$. For $52$ cards it is $236$.
+and this is about $n\log n$. For between $i$ and $i + 1$ the function $\frac1x$ lies between $\frac1{i+1}$ and $\frac1i$. If one adds up the areas from $1$ to $n$, one sees that $\log n$ is at most the sum in the bracket and at least this sum minus $1$. So the mean is at least $n\log n$ and at most $n\log n + n$. For $52$ cards it is about $236$.
 
 These waits are known from collecting pictures. Let there be $n$ different ones, and let each purchase give each of them with the same chance, independently of the other purchases. Then the last new one takes $n$ purchases on average, the one before it $\frac n2$, and so on. The same chances occur, in the reversed order. And in both cases the waits are independent of each other, because each one uses only new purchases or new moves. So $T$ has the same distribution as the number of purchases until the album is full.
 
@@ -120,7 +120,7 @@ At least $1 - 8e^{-6} > 0.98$ against $\frac1{40320}$. So a bet on these eight c
 
 For a million cards $n\log n$ is about $13.8$ million. A time of $6n$ moves before it the deck is nearly untouched in one respect, and $6n$ moves after it no event is wrong by more than $e^{-6} < 0.0025$. *The deck does not become random little by little. It is not shuffled for a long time, and then it is, rather suddenly.*
 
-This holds for every accuracy, if the deck is large enough. Let $\varepsilon > 0$. Take $j$ with $\frac1{j!} < \frac\varepsilon2$ and then $c$ with $j\,e^{-c} < \frac\varepsilon2$. For all large $n$ the distance is more than $1 - \varepsilon$ at the time $n\log n - cn$ and less than $\varepsilon$ at the time $n\log n + cn$. And the time between them, $2cn$, is a smaller and smaller part of $n\log n$. This is called a *cutoff*.
+This holds for every accuracy, if the deck is large enough. Let $\varepsilon > 0$. Take $j$ with $\frac1{j!} < \frac\varepsilon2$ and then $c$ with $j\,e^{-c} < \frac\varepsilon2$. For all large $n$ the distance is more than $1 - \varepsilon$ after $n\log n - cn$ moves, rounded down to a whole number, and less than $\varepsilon$ after $n\log n + cn$ moves, rounded up. Between them lie less than $2cn + 2$ moves, and this is a smaller and smaller part of $n\log n$. This is called a *cutoff*.
 
 :::figure cutoff
 The exact distance for 13, 52 and 1000 cards, calculated after every move, after every second and after every 77th move and joined by lines. The time is measured in units of n log n moves.
@@ -143,7 +143,7 @@ Let the protocol be given. If $i$ cards lie below the marked one and another one
 :::
 
 :::recall guess
-Fifty-two moves are not enough, and this is shown by one single card. On average the perfect moment comes after $236$ moves, and after $445$ no event is wrong by more than $1$ percent. An [exact calculation][^exact] shows that $281$ are enough for this. If you guessed "one move for each card", then think of the collector: with $52$ purchases hardly anybody has $52$ different pictures. This was your guess:
+Fifty-two moves are not enough, and this is shown by one single card. On average the perfect moment comes after about $236$ moves, and after $445$ no event is wrong by more than $1$ percent. An [exact calculation][^exact] shows that $281$ are enough for this. If you guessed "one move for each card", then think of the collector: with $52$ purchases hardly anybody has $52$ different pictures. This was your guess:
 :::
 
 [^exact]: Reverse each move and the order of the moves. Then each time any card, chosen with equal chances, goes to the top. The distance from the uniform distribution stays the same, because each order is only replaced by its inverse. Let $p_j$ be the chance that after $k$ of these moves exactly $j$ cards have never been chosen. At the beginning $p_n = 1$, and after one more move $p_j$ becomes $\frac{(n - j)\,p_j + (j + 1)\,p_{j+1}}n$. The cards that were never chosen lie at the bottom in their old order, and every set of $j$ cards is equally likely for them. The others lie above in any order, with equal chances. So for given $j$ each order whose last $j$ cards are in their old order has $j!$ times the chance $\frac1{n!}$, and the other orders have the chance $0$. If the longest such end of an order has $l$ cards, its chance is $r_l = p_0 + 1!\,p_1 + \cdots + l!\,p_l$ times $\frac1{n!}$. In a random deck the longest end has at least $l$ cards with the chance $\frac1{l!}$. So the distance is the sum over $l$ of $\bigl(\frac1{l!} - \frac1{(l+1)!}\bigr)\max(1 - r_l, 0)$, for $l = n$ with $\frac1{n!}$ in place of the difference. For $n = 52$ this is about $0.01004$ after $280$ moves and $0.00967$ after $281$.
@@ -157,20 +157,20 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "Nearly random" is a statement about all bets at once. One good bet refutes it.
 - To prove it, look for a moment at which the order is exactly random, whatever this moment is.
-- Whoever wants to have every card at least once, with a random card each time, needs about $n\log n$ steps on average and not $n$. The last missing card alone costs $n$ steps on average.
+- Whoever wants to have every card at least once, with a new card each time, drawn with equal chances and independently of the earlier ones, needs about $n\log n$ steps on average and not $n$. The last missing card alone costs $n$ steps on average.
 - A chain can be far from random for a long time and be ready all at once.
 :::
 
 ## Problems
 
 :::write top proof | From anywhere to the top
-Here is the reversed way to shuffle: choose any card, each with the same chance, and put it on top. Let $T$ be the first time at which every card has been chosen at least once. Show that after $T$ moves all orders of the $n$ cards are equally likely, whatever $T$ is.
+Here is the reversed way to shuffle: in each move choose a card, each with the same chance and independently of all earlier choices, and put it on top. Let $T$ be the first time at which every card has been chosen at least once. Show that after $T$ moves all orders of the $n$ cards are equally likely, whatever $T$ is.
 +++ hint
 What decides the order of the deck at this moment? Then give the cards other names.
 +++
 At the time $T$ each card has been chosen. The card that was chosen last lies on top, below it the one whose last choice was just before, and so on. So the order depends only on the list of the choices, and not on the order at the beginning.
 
-If one gives the cards new names by a permutation, each list of choices becomes another list with the same chance and the same value of $T$. The order at the end is renamed in the same way. So for each value of $T$ an order and every renamed order have the same chance. Each order can be renamed into every other one. *So all orders are equally likely.* The time is again that of the collector. Its mean is $n\left(1 + \frac12 + \cdots + \frac1n\right)$, and this differs from $n\log n$ by at most $n$.
+If one gives the cards new names by a permutation, each list of choices becomes another list with the same chance and the same value of $T$. The order at the end is renamed in the same way. So for each value of $T$ an order and every renamed order have the same chance. Each order can be renamed into every other one. *So all orders are equally likely.* The time is again that of the collector. Its mean is $n\left(1 + \frac12 + \cdots + \frac1n\right)$, and this differs from $n\log n$ by at most $n$, as we saw with the red card.
 :::
 
 :::write between-two proof | Two walkers and the distance

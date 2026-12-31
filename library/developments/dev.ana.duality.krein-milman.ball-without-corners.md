@@ -70,7 +70,7 @@ For (b) look at each place by itself. An entry with $|x_n| < 1$ can be moved bot
 
 ## Compact means corners
 
-How does one find a corner if one cannot see the set? In $\mathbb R^n$ take a linear function that is not constant on the set, and keep only the points where it is largest. They form a compact convex set of smaller dimension. Repeat this until a single point is left. In infinitely many dimensions one could go on like this for ever. So one argues in one stroke.
+How does one find a corner if one cannot see the set? Begin with a compact convex set in $\mathbb R^n$ that is not empty. As long as it has two different points, take a linear function that has different values at them, and keep only the points of the set where this function is largest. They form a compact convex set of smaller dimension, and it is not empty. In the end a single point is left. In infinitely many dimensions one could go on like this for ever. So one argues in one stroke.
 
 From here on $K$ is a *nonempty compact convex* set in a space in which nearness is given by [seminorms](/read/dev.ana.duality.separation.last-entry) that tell any two points apart. This includes normed spaces, and also weak and weak-star nearness.
 
@@ -113,7 +113,7 @@ Let $K$ be a nonempty compact convex subset of a locally convex space.
 
 In finite dimension every point is an average of corners, without the word *closure*. Here it can be necessary. Part (b) shows it for $T = [0, 1]$. (Its claim on the corners is proved in a problem at the end.) An average of finitely many evaluations looks at finitely many points, and some continuous $f \ge 0$ is $0$ at all of them and has a positive integral. So $\varphi(f) = \int_0^1f$, which is in $P$, is no such average. It is only a limit of averages, for example [of the sums][^riemann] $\frac1n\sum_{k = 1}^nf\bigl(\frac kn\bigr)$.
 
-[^riemann]: These are the sums of Riemann. By a theorem of Riesz and Markov [each element of $P$][^measures] is the integral with exactly one way to distribute a mass of $1$ on the interval, a *probability measure*. The evaluation at $t$ belongs to the whole mass at the point $t$.
+[^riemann]: These are the sums of Riemann. By a theorem of Riesz and Markov [each element of $P$][^measures] is the integral with respect to exactly one probability measure on the Borel sets of the interval, that is, one way to distribute a mass of $1$. The evaluation at $t$ belongs to the whole mass at the point $t$.
 
 [^measures]: This is the representation theorem of Riesz and Markov for the compact interval $[0, 1]$. It is quoted here and not proved, and nothing below uses it. The mass is $1$ because $\varphi(1) = 1$.
 

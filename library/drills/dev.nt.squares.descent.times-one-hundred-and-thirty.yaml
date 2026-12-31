@@ -37,7 +37,7 @@ piles:
       about:
       - nt.squares.brahmagupta
       needs: []
-      world: the multiple 65
+      world: the multiple 25 of 13
       load: 2
       belief: Every way to write m as a sum of two squares lets one cancel.
     form: choice
@@ -73,8 +73,8 @@ piles:
       load: 2
       belief: The multiple goes down by one in each step.
     form: choice
-    question: The descent for two squares begins with a multiple below $1000$. Which is the smallest of these numbers of steps that is surely enough to
-      reach the multiple $1$?
+    question: The descent for two squares begins with $mp = x^2 + y^2$, where $1 \le m < p$ and $m < 1000$. Then no multiple on the way is $0$, as the next
+      part of the reading shows. Which is the smallest of these numbers of steps that is surely enough to reach the multiple $1$?
     options:
     - $9$
     - $2$
@@ -86,15 +86,15 @@ piles:
     - This is enough, but far more than one needs.
     - Each new multiple is at most half as large as the one before.
     answer: 0
-    explanation: In each step the multiple is at least halved. After nine steps it is at most $\frac{1000}{512} < 2$, so it is $1$. For a prime with $100$
-      digits about $330$ steps are enough, although one could never try all squares.
+    explanation: In each step the multiple is at least halved. After nine steps it is less than $\frac{1000}{512} < 2$, and it is not $0$, so it is
+      $1$. If one begins with $m < p$ for a prime $p$ with $100$ digits, $332$ steps are enough, since $10^{100} < 2 \cdot 2^{332}$. But one could never try all squares.
     lean:
       status: open
 - name: start
   title: Where to begin
   show: 2
   place: before "Where the same steps lead up"
-  note: '*In $mp$ the factor $m$ must be smaller than $p$,* or the descent may stop.'
+  note: '*If in $mp$ the factor $m$ is smaller than $p$,* the descent is safe. Otherwise it may stop at $0$.'
   items:
   - id: dev.nt.squares.descent.times-one-hundred-and-thirty/where-it-stops
     marks:

@@ -70,7 +70,7 @@ Let $M$ be a module in which every sequence of submodules $N_1 \subseteq N_2 \su
 
 ## A quotient
 
-What becomes $0$ makes a ring simpler. [The ideals of $R/I$ are the ideals of $R$ that contain $I$](/read/dev.ring.quotient.kill.maps-out). So a climb in $R/I$ gives a climb in $R$. If $R$ is Noetherian, it stops.
+What becomes $0$ makes a ring simpler. For an ideal of $R/I$ take all elements of $R$ whose classes lie in it. [This matches the ideals of $R/I$ one to one with the ideals of $R$ that contain $I$](/read/dev.ring.quotient.kill.maps-out), and a larger ideal gives a larger one. So a climb in $R/I$ gives a climb in $R$. If $R$ is Noetherian, it stops.
 
 :::atom ring.quotient.chain-conditions | Below and above an ideal
 Let $I$ be an ideal of a ring $R$. Then $R$ is Noetherian if and only if $R/I$ is Noetherian and every climb of ideals of $R$ inside $I$ stops.

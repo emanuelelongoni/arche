@@ -2,24 +2,48 @@
 - id: m1
   place: '"Without chance" and "Choosing by chance"'
   claim: For A = (2 0; 0 1) the largest of the least entries of the rows is 0 and the smallest of the largest entries of the columns is 1. For 0 <= q <= 1 the number max(2q, 1 - q) is smallest for q = 1/3 only, where it is 2/3. For 0 <= p <= 1 the number min(2p, 1 - p) is largest for p = 1/3 only, where it is 2/3.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Games.m1
+    scope: "Both pure bounds for the given matrix, and the unique mixed-game extrema on the two closed probability intervals."
 - id: m2
   place: '"Rows against columns" and the proof "Why two choices prove the value"'
   claim: Let A be a real m by n matrix, m, n >= 1, p >= 0 and q >= 0 with sum 1, and v real. If every entry of A^T p is >= v and every entry of A q is <= v, then p^T A q' >= v for all q' >= 0 with sum 1 and p'^T A q <= v for all p' >= 0 with sum 1. So max over p' of min over q' of p'^T A q' = v = min over q' of max over p' of p'^T A q'.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Games.m2
+    scope: "Entry bounds for arbitrary real finite nonempty matrices give both guarantees and the attained maximin and minimax equalities."
 - id: m3
   place: '"A plan and its prices", on rational numbers'
   claim: If all entries of A are rational, there are p, q and v as in the minimax theorem with rational entries.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Rational.m3
+    scope: "Rational simplex strategies and a rational value satisfying both minimax guarantees for each rational finite nonempty matrix."
 - id: m4
   place: '"A plan and its prices", the first step'
   claim: If s is added to every entry of A, the value of the game rises by s, and the pairs p, q with the property of the minimax theorem remain the same.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Games.m4
+    scope: "Adding any real constant shifts the value and preserves the exact pairs of securing strategies in both directions."
 - id: m5
   place: The problem "More than two hands"
   claim: Let a_1, ..., a_n > 0, n >= 1. The game with the diagonal matrix of the a_i has the value v with 1/v = sum of the 1/a_i, and p_i = q_i = v/a_i are best choices of both sides. For n = 10, a_1 = 1000 and a_i = 1 otherwise, v = 1000/9001.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Games.m5
+    scope: "Reciprocal sum, identical securing probability vectors, value of the positive diagonal game, and the ten-hand value."
 - id: m6
   place: The problem "Rock, paper, scissors"
   claim: If A is a real n by n matrix with A^T = -A, n >= 1, the value of the game is 0. For A = (0 -2 1; 2 0 -1; -1 1 0) the only column p >= 0 with the sum 1 and A^T p >= 0 in every entry is (1/4, 1/4, 1/2).
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinInequalitiesGameLeftOrRight1/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinInequalitiesGameLeftOrRight1.Games.m6
+    scope: "The value of each nonempty skew-symmetric real matrix game is zero. The stated simplex vector is unique in the concrete example."

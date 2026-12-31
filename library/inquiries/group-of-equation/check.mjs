@@ -138,7 +138,7 @@ same([X.size(15, 12), X.size(-5, 12), X.size(20, 16), X.size(-4, 2), X.size(-55,
 {
   const l = X.rare(), n = (k) => l.filter((v) => v[2] === k).length;
   same([n(0), n(20), n(10), n(60)], [246, 101, 3, 2]);
-  for (const [a, b, k] of l) if (k && a && k !== 60) { const y = X.starValue(a, b); assert(4 * (y + 2 * a) ** 3 * (y * y + 16 * a * a) + 2 * y * (y + 2 * a) ** 4 !== 3125 * b ** 4, `${a} ${b} simple`); }
+  for (const [a, b, k] of l) if (k && k !== 60) { const y = X.starValue(a, b); assert(4 * (y + 2 * a) ** 3 * (y * y + 16 * a * a) + 2 * y * (y + 2 * a) ** 4 !== 3125 * b ** 4, `${a} ${b} simple`); }
   assert.equal(l.filter((v) => v[2] && v[0]).length, 8);
   const groups = { 20: affine, 10: affine.filter(X.even), 60: S[5].filter(X.even) }, pats = Object.fromEntries(Object.entries(groups).map(([k, G]) => [k, new Set(G.map((p) => X.pattern(p).join()))]));
   for (const [a, b, k] of l) if (k && a) { const seen = Object.keys(tally([1, 0, 0, 0, a, b], 500)); assert(seen.every((s) => pats[k].has(s)), `${a} ${b}`); }

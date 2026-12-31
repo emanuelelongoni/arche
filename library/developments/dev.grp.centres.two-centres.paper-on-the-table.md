@@ -94,7 +94,7 @@ $gh$ is already a shift, because two half turns make a full one. $gh(x) = 2p - (
 
 ## Few motions near each point
 
-What does (c) mean? Choose for $g$ a third of a turn and for $h$ a turn by $1°$. The group contains shifts in two directions, but there are so many that they carry each point arbitrarily close to every other. For let $B$ be the linear part of $h$. With the shift by $u$ the group contains the one by $Bu$, and so also the one by $Bu - u$. This vector is shorter than $u$ by the factor $2\sin 0.5° \approx 0.017$, and it is not $0$. Go on in this way until you have a vector $w$ as short as you like. Now $w$ and $Aw$ are independent. Any arrow is $sw + tAw$ with real $s$ and $t$. If one rounds $s$ and $t$ to whole numbers, one gets the vector of a shift in the group that differs from the arrow by at most $|w|$.
+What does (c) mean? Choose for $g$ a third of a turn and for $h$ a turn by $1°$. The group contains shifts in two directions, but there are so many that they carry each point arbitrarily close to every other. For let $B$ be the linear part of $h$. Take a shift by a vector $u \ne 0$, for example the one from (a). With it the group contains the shift by $Bu$, and so also the one by $Bu - u$. This vector is shorter than $u$ by the factor $2\sin 0.5° \approx 0.017$, and it is not $0$. Go on in this way until you have a vector $w$ as short as you like. Now $w$ and $Aw$ are independent. Any arrow is $sw + tAw$ with real $s$ and $t$. If one rounds $s$ and $t$ to whole numbers, one gets the vector of a shift in the group that differs from the arrow by at most $|w|$.
 
 If the colours of a picture with this symmetry change only gradually from place to place, the whole picture has one colour. One excludes such groups by a condition.
 
@@ -111,7 +111,7 @@ Now a hope that sounds plausible.
 :::pause no
 "A discrete group with infinitely many elements must contain a shift by a vector other than $0$. For there are only few motions near each point, so sooner or later the motions must repeat." Is this right in the plane? In space?
 +++
-In the plane it is right. The elements that do not turn the plane over are at least half of the group, so there are infinitely many. Suppose that none of them is a shift, except the identity. Then all others are turns, and two different centres would give a shift. So all are turns about one point $c$. But these move $0$ by at most $2|c|$, and there are only finitely many such elements. This is a contradiction.
+In the plane the conclusion is right, but not the reason. The motions need not repeat: the shifts by $(n, 0)$ with whole $n$ are all different, and they form a discrete group. Here is a proof. If some element turns the plane over, multiplication by it pairs the elements that do so with those that do not. If none does, there is nothing to pair. In both cases infinitely many elements do not turn the plane over. Suppose that none of them is a shift, except the identity. Then all others are turns, and two different centres would give a shift. So all are turns about one point $c$. But these move $0$ by at most $2|c|$, and there are only finitely many such elements. This is a contradiction.
 
 In space it is not right. Take a *screw*: turn about an axis by $1$ radian and move along the axis by $1$ at the same time. Let $0$ lie on the axis. The $n$-th power moves $0$ by $n$ along the axis, so only finitely many powers move $0$ by at most $r$. So the group is discrete. But the $n$-th power turns by $n$ radians. For $n \ne 0$ this is never a whole number of full turns, because $\pi$ is no fraction. So the group contains no shift except the identity.
 :::
@@ -142,7 +142,7 @@ So $y' = 0$, and $|w'| \le \frac12|a|$. By the choice of $a$ this means $w' = 0$
 
 If $\Gamma$ contains a motion with the linear part $A$, then $A$ carries $L$ to itself, because $g\tau_vg^{-1} = \tau_{Av}$. So $A$ carries $a$ and $b$ to vectors of $L$ of the same lengths. There are only finitely many of these, and $A$ is known from the images of $a$ and $b$. So there are only finitely many linear parts. And [the rotations of a lattice](/read/dev.grp.reflections.crystal.five-arrows) come in. Only the orders $1, 2, 3, 4, 6$ remain.
 
-Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and only four kinds of turns are possible.* Nobody has asked for the repetition. It comes by itself.
+Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and every turn other than the identity has one of the four orders $2$, $3$, $4$ and $6$.* Nobody has asked for the repetition. It comes by itself.
 
 ::drills discrete
 

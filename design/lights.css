@@ -9,6 +9,8 @@
 
    .light-now   an element that takes the light of the hour, whatever colours stand around it
    .light-day   a sheet of paper with inks of its own, which stays as it is by day
+   .plate, .fig a picture or an exercise. At night it is a sheet of paper under a lamp, not a dark picture: many texts
+                say "the dark points" or "the shaded square", and that has to stay true.
    Printed pages are always day.
    ========================================================================= */
 
@@ -159,9 +161,28 @@
     --read-edge: #ffc56b;
     --read-soft: #5a4218;
   }
+
+  [data-light="night"] :is(.plate, .fig):not(.light-day *) {
+    color-scheme: light;
+    color: var(--ink);
+    --air: #ece6d4;
+    --air-2: #f4efdf;
+    --air-3: #e2dbc6;
+    --air-4: #d3cab0;
+    --vellum: #ebe2c8;
+    --field: #e0d9c5;
+    --moss-soft: #cdd8b6;
+    --canopy-tint: #cdd8b6;
+    --rule-strong: rgba(33, 51, 40, 0.3);
+  }
+  /* A figure that does not lie on a plate brings its paper with it, without taking more room. */
+  [data-light="night"] :is(.plate, .fig):not(.light-day *):where(.fig:not(.plate *)) {
+    background: var(--field);
+    border-radius: 2px;
+    box-shadow: 0 -4px 0 8px var(--field);
+  }
 }
 
-/* The sky is the first thing that says what time it is. */
 .light-now {
   color: var(--ink);
 }

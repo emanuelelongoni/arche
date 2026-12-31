@@ -94,7 +94,7 @@ test("a course includes the written treatise, subject and cross-subject works, e
     await page.goto("/way");
     await page.getByText("Manage", { exact: true }).click();
     await page.getByRole("button", { name: "Leave this journey" }).click();
-    await expect(page.locator("#main canvas")).toBeVisible();
+    await expect(page.locator("#main canvas[role]")).toBeVisible();
   }
 });
 
@@ -129,7 +129,7 @@ for (const width of [390, 1440]) {
     await page.goBack();
     await expect(sheet.getByRole("searchbox")).toHaveValue("every order once");
     await expect(link).toBeVisible();
-    await expect(page.locator("#main canvas")).toBeAttached();
+    await expect(page.locator("#main canvas[role]")).toBeAttached();
     await add.click();
     await expect(add).toHaveAccessibleName(/^Remove .* from your journey/);
     await expect(sheet.getByRole("searchbox")).toHaveValue("every order once");

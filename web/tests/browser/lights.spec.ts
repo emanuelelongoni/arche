@@ -26,6 +26,13 @@ for (const [hour, light] of [[7, "morning"], [12, "day"], [18, "evening"], [2, "
     else expect(paper - ink).toBeGreaterThan(0.6);
   });
 
+test("a picture is paper with dark ink at night too, as its caption says", async ({ page }) => {
+  await at(page, 23, READING);
+  expect(await lum(page, ".plate", "backgroundColor")).toBeGreaterThan(0.7);
+  expect(await lum(page, ".plate", "color")).toBeLessThan(0.3);
+  expect(await lum(page, ".fig:not(.plate *)", "backgroundColor")).toBeGreaterThan(0.7);
+});
+
 test("a printed page is day, and paper with inks of its own stays paper", async ({ page }) => {
   await at(page, 23, READING);
   await page.emulateMedia({ media: "print" });

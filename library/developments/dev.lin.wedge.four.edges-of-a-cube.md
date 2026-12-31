@@ -40,7 +40,7 @@ So the lines that meet all three are as many as the points of $L_1$. Move the po
 
 ::live lin-wedge/cube
 
-The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line can meet this surface in two points, in one point or in none, or lie on it. Over the complex numbers, with the points at infinity, there are in general exactly two points. This already looks like the answer. But we want to understand it from the inside.
+The lines sweep out a surface, [a hyperboloid][^surface], as an equation will show later. A fourth line can meet this surface in two points, in one point or in none, or lie on it. Over the complex numbers, with the points at infinity, there are in general exactly two points. This already looks like the answer. But we want to understand it from the inside.
 
 [^surface]: ![surface]
   The lines that meet the three edges. They fill a surface of degree two, and the three edges lie on it too.
@@ -112,6 +112,10 @@ $$xy+yz+zx-w(x+y+z)+w^2=0 .$$
 For $w=1$ it is
 $$xy+yz+zx-x-y-z+1=0 .$$
 So a point lies on a line of the family exactly if it satisfies this equation. The lines for $a=1$, with $x=1$ and $y=0$, and for the point at infinity of $L_1$, with $y=1$ and $z=0$, belong to it too.
+
+Which surface is it? Move the origin to the centre of the cube, with $X=x-\frac12$, $Y=y-\frac12$, $Z=z-\frac12$. Then the equation is $XY+YZ+ZX+\frac14=0$. Now turn the axes, so that $s=\frac{X+Y+Z}{\sqrt3}$ is measured along the diagonal and $u,v$ perpendicular to it. As $2(XY+YZ+ZX)=(X+Y+Z)^2-(X^2+Y^2+Z^2)=3s^2-(u^2+v^2+s^2)$, one gets
+$$u^2+v^2-2s^2=\tfrac12 .$$
+Over the real numbers this is a hyperboloid of one sheet.
 
 :::pause
 Check that the three edges lie on this surface. Then put in the points $(t,t,t)$ of the diagonal.

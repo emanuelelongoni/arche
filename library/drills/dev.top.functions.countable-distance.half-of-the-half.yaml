@@ -5,7 +5,8 @@ piles:
   show: 2
   place: after the question why weights are needed
   note: '*What can the far terms still add?* With the weights $2^{-n}$ all places after the first $N$ are together worth at
-    most $2^{-N}$. With other weights look at the sum of the weights that are left. So near means that the first digits agree.'
+    most $2^{-N}$. With other weights look at the sum of the weights that are left. If all weights are positive and their
+    sum is finite, near means that many of the first digits agree.'
   items:
   - id: dev.top.functions.countable-distance.half-of-the-half/distance-of-lists
     marks:
@@ -57,8 +58,8 @@ piles:
     - '4'
     - '10'
     explanation: All later places together are worth at most $2^{-N}$, and this value is reached. So one needs $2^{-N} < \frac1{10}$,
-      that is $N = 4$, and $2^{-10} = \frac1{1024}$. For the bound $1$ the value $N = 0$ is not enough, since two lists may
-      differ everywhere.
+      that is $N \ge 4$, and the smallest such $N$ is $4$. For $\frac1{1000}$ it is $10$, since $2^{-10} = \frac1{1024}$ and
+      $2^{-9} = \frac1{512}$. For the bound $1$ the value $N = 0$ is not enough, since two lists may differ everywhere.
     lean:
       status: open
       scope: To be written.
@@ -91,10 +92,13 @@ piles:
     answer:
     - 0
     - 3
-    explanation: All weights must be positive, and their sum must be finite. This is also enough. For each $\varepsilon >
-      0$ the weights after some place $N$ add up to less than $\varepsilon$, so lists that agree up to $N$ are nearer than
-      $\varepsilon$. And if the distance is less than each of the weights $w_1, \dots, w_N$, the lists agree up to the place
-      $N$. In the last case two lists that differ only at the first place would have the distance $0$.
+    explanation: All weights must be positive, and their sum must be finite. To test the sum, take the places $n$ with $2^k
+      \le n < 2^{k+1}$ together. There are $2^k$ of them. The weights $\frac1n$ add up to at least $\frac12$ in each such
+      block, so their sum is infinite. The weights $\frac1{n^2}$ add up to at most $2^{-k}$, so their sum is finite. The two
+      conditions are also enough. For each $\varepsilon > 0$ the weights after some place $N$ add up to less than $\varepsilon$,
+      so lists that agree up to $N$ are nearer than $\varepsilon$. And if the distance is less than each of the weights $w_1,
+      \dots, w_N$, the lists agree up to the place $N$. In the last case two lists that differ only at the first place would
+      have the distance $0$.
     lean:
       status: open
       scope: To be written.

@@ -71,10 +71,10 @@ If two lists agree in the first $n$ places, their times differ by at most $3^{-n
 
 Since $S$ is compact, its image $C$ is compact, and so it is a closed subset of the line. A time $t$ outside of $C$ therefore lies in a gap, between a last time $u$ of $C$ before it and a first time $v$ of $C$ after it. In this gap one walks straight from the place $g(u)$ to the place $g(v)$.
 
-*Inside a gap nothing jumps.* It remains to look at a time $t$ in $C$. Let first $t < 1$, and look at the times after $t$. If a gap begins at $t$, one starts to walk straight from $g(t)$, and there is no jump. Otherwise there are times of $C$ after $t$, [as near to $t$ as one likes][^squeeze]. Let $\varepsilon > 0$. Choose a time $t'$ of $C$ after $t$, so near to $t$ that all times of $C$ between $t$ and $t'$ have their places in the disc of radius $\varepsilon$ around $g(t)$. Now let $s$ be a time in a gap, between $t$ and $t'$. This gap begins and ends between $t$ and $t'$. So both ends of the straight walk lie in the disc, and with them *the whole segment*. So $g(s)$ lies in the disc too. For $t > 0$ and the times before $t$ it is the same.
+*Inside a gap nothing jumps.* It remains to look at a time $t$ in $C$. Let first $t < 1$, and look at the times after $t$. If a gap begins at $t$, one starts to walk straight from $g(t)$, and there is no jump. Otherwise there are times of $C$ after $t$, [as near to $t$ as one likes][^squeeze]. Let $\varepsilon > 0$. Choose a time $t'$ of $C$ after $t$, so near to $t$ that all times of $C$ from $t$ to $t'$, both included, have their places in the disc of radius $\varepsilon$ around $g(t)$. Now let $s$ be a time in a gap, between $t$ and $t'$. This gap begins after $t$, and it ends at $t'$ or before. So both ends of the straight walk lie in the disc, and with them *the whole segment*. So $g(s)$ lies in the disc too. For $t > 0$ and the times before $t$ it is the same.
 
 [^squeeze]: ![squeeze]
-  Below: the times, sketched at an early stage, with a gap between the times $t$ and $t'$ of $C$. Above: this gap is walked along a segment, and a disc contains each segment between two of its points.
+  Below: the times, sketched at an early stage, with a gap between the times $t$ and $t'$ of $C$. Above: this gap is walked down a vertical segment to the right of $g(t)$, and a disc contains each segment between two of its points.
 
 :::atom top.compact.peano-curve | A curve that fills a square
 There is a continuous map from the interval $[0, 1]$ to the square $[0, 1] \times [0, 1]$ that reaches every point of the square.
@@ -102,9 +102,9 @@ What have the first two answers told us? The first answer says whether we are in
 [^quarters]: ![quarters]
   Two answers name a quarter, four answers one of $16$ small squares. The pieces have common edges, and there a point has more than one name.
 
-Can this be done with a circle, a ball, or a crooked compact thing? One needs only pieces, and compactness gives them.
+Can this be done with a circle, a ball together with its surface, or a crooked compact thing? One needs only pieces, and compactness gives them.
 
-:::atom top.compact.cantor | Compact spaces with a distance come from coin tosses
+:::atom top.compact.cantor | Nonempty compact spaces with a distance come from coin tosses
 Let $X$ be a nonempty compact space with a distance. There is a continuous map from the space $S$ of all endless lists of zeros and ones to $X$ that reaches every point of $X$.
 :::
 
@@ -154,7 +154,7 @@ Two different lists of answers never have the same time, so these are all, and t
 
 There is exactly one other time. Between $\frac13$ and $\frac23$ one walks straight from $(\frac12, 1)$ to $(\frac12, 0)$, and at the time $\frac12$ one is in the middle.
 
-In every other gap the first digit is $0$ or $2$. Its two ends have lists that agree up to some place and go on with $0, 1, 1, \dots$ and $1, 0, 0, \dots$ So one coordinate is the same at both ends, and the other one is not, for there the late digits are all $1$ at one end and all $0$ at the other. If the lists agree in the first two places or more, both ends lie in the same closed quarter of the square. The middle of the square is a corner of this quarter, so it can only be an end of the segment, and the ends belong to times that we have counted. If they agree in the first place only, the gap is the one between $\frac19$ and $\frac29$ or the one between $\frac79$ and $\frac89$. One walks from $(\frac12, \frac12)$ to $(0, \frac12)$ or from $(1, \frac12)$ to $(\frac12, \frac12)$, and again the middle is only an end.
+In every other gap the first digit is $0$ or $2$. Its two ends have lists that agree up to some place. There the earlier end has $0$ and the later end has $1$. After it the earlier end has only the digit $1$, for if a $0$ came later, one could change it to $1$ and would get a time of $C$ inside the gap. In the same way the later end has only the digit $0$ after it. So the lists go on with $0, 1, 1, \dots$ and $1, 0, 0, \dots$ Therefore one coordinate is the same at both ends, and the other one is not, for there the late digits are all $1$ at one end and all $0$ at the other. If the lists agree in the first two places or more, both ends lie in the same closed quarter of the square. The middle of the square is a corner of this quarter, so it can only be an end of the segment, and the ends belong to times that we have counted. If they agree in the first place only, the gap is the one between $\frac19$ and $\frac29$ or the one between $\frac79$ and $\frac89$. One walks from $(\frac12, \frac12)$ to $(0, \frac12)$ or from $(1, \frac12)$ to $(\frac12, \frac12)$, and again the middle is only an end.
 :::
 
 :::write memory proof | From memory

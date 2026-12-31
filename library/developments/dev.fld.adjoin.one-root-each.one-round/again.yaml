@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One root, and perhaps the wrong one
+  ask: The field $\mathbb{Q}(\sqrt[3]2)$ has one cube root of $2$ and not the others. Why is this no objection to "one root of each polynomial is enough"?
+  say: 'Because of the word *each*. A field with a root of every nonconstant rational polynomial also has a root of $X^6+108$, and this one brings all cube roots of $2$.'
+- part: Each element has its own map
+  ask: Let $L$ be the splitting field of a polynomial over $K$, and let the algebraic extension $E$ of $K$ have a root of each nonconstant polynomial over $K$. Which elements of $L$ can be sent into $E$, and what is still missing?
+  say: 'Fix a splitting field $\Omega$ of the same polynomial over $E$. Each single element of $L$ is sent into $E$ by some embedding $L\to\Omega$ over $K$. But this finds a map for one element at a time. One still has to show that one map serves all of them. There are finitely many embeddings $L\to\Omega$ over $K$, since roots of the polynomial go to its roots in $\Omega$. The elements that one of them sends into $E$ form a subspace of $L$ over $K$.'
+- part: A plane is not a few lines
+  ask: Why can finitely many proper subspaces not fill a vector space over an infinite field?
+  say: 'If each of them is needed, there is a $u$ that only $V_1$ contains. Take $w$ outside $V_1$. The infinitely many points $w+tu$ avoid $V_1$, so two of them lie in one other $V_j$. Then $u$ lies in it, a contradiction.'
+- part: One round is enough
+  ask: An algebraic extension $E$ of $K$ contains one root of each nonconstant polynomial over $K$. Why do nonconstant polynomials with coefficients in $E$ have all their roots in $E$?
+  say: 'First, each nonconstant polynomial over $K$ is a product of factors of degree $1$ over $E$. A root of a nonconstant polynomial over $E$ is algebraic over $E$, so also over $K$, and it is one of the roots of its minimal polynomial over $K$.'
+- part: How to make it
+  ask: How can one impose a root of every nonconstant polynomial over $K$ at once? Why does no contradiction arise?
+  say: 'Take one letter $x_f$ for each $f$, impose $f(x_f)=0$, and divide by a maximal ideal. A contradiction $1=\dots$ would use only finitely many of the equations, and finitely many polynomials do have roots in some extension.'
+- part: Is it the only one?
+  ask: How does one compare two algebraic closures of the same field?
+  say: 'Bring both into one field $E$. There each of them is the set of all elements that are algebraic over $K$. So they are the same subfield of $E$. This gives an isomorphism over $K$. In general there are several, and none is preferred, as for the identity and $z\mapsto\bar z$ on $\mathbb{C}$ over $\mathbb{R}$.'

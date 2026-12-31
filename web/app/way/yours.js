@@ -19,7 +19,7 @@ export async function mountYours(host, signal) {
   if (signal.aborted) return;
   const { S, R, has, goal } = makeJourney(D, placement);
   const done = R.flatMap((_, i) => (has(i) ? [i] : []));
-  if (!done.length && !S.goals.length) return;
+  if (!done.length && !S.goals.length) return void host.shadowRoot?.replaceChildren();
   const per = new Map();
   for (const i of done) if (D.subjects[R[i].t]) per.set(R[i].t, (per.get(R[i].t) ?? 0) + 1);
   // First the ways that were chosen, then the subjects in which something is done.
@@ -38,7 +38,7 @@ export async function mountYours(host, signal) {
     .sort((a, b) => b.changed - a.changed)
     .slice(0, 4);
   const root = surface(host);
-  root.innerHTML = `<section class="scene scene--yours"><div class="on"><h2>Your country</h2><p>${done.length ? `${n(done.length, "step")} done, in ${n(per.size, "subject")}. What you have done is gold.` : "What you have done turns gold."}</p></div>${country("Your country: the library with what you have done in gold. Up and down choose a name, Enter goes there, minus goes back.")}</section>
+  root.innerHTML = `<section class="scene scene--yours"><div class="on"><h2>Your country</h2><p>${done.length ? `${n(done.length, "step")} behind you${per.size ? `, in ${n(per.size, "subject")}` : ""}. What lies behind you is gold.` : "What you have done turns gold."}</p></div>${country("Your country: the library with what lies behind you in gold. Up and down choose a name, Enter goes there, minus goes back.")}</section>
     <div class="own"><section><h3>Your ways</h3><ul class="own__ways">${ways.map(line).join("")}</ul></section>${
       words.length
         ? `<section><h3>In your words</h3><ul class="own__words">${words.map((p) => `<li><a href="${esc(p.ask?.page ?? "/atom/" + p.id.slice(7))}"><div>${wordsToHtml(p.answer.source)}</div><small>${esc(p.title)}</small></a></li>`).join("")}</ul></section>`

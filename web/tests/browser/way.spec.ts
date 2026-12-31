@@ -263,7 +263,7 @@ test("the account page shows a reader's own country, ways and words", async ({ p
   await page.goto("/account");
   const country = page.getByRole("heading", { name: "Your country" });
   await expect(country).toBeVisible();
-  await expect(page.locator(".scene--yours")).toContainText("1 step done, in 1 subject");
+  await expect(page.locator(".scene--yours")).toContainText("1 step behind you, in 1 subject");
   await expect(page.locator(".own__ways li").first()).toContainText("1 of");
   // Before signing in, signing in comes first.
   const above = async (a: string, b: string) => (await page.locator(a).boundingBox())!.y < (await page.locator(b).boundingBox())!.y;
@@ -279,4 +279,43 @@ test("the account page shows a reader's own country, ways and words", async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.locator(".own__ways a").first().click();
   await expect(page).toHaveURL(/\/way#journey$/);
+});
+
+test("a goal of another build is kept, but never leads the journey", async ({ page }) => {
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("arche-next")!));
+  await page.goto("/way");
+  await page.evaluate(() => localStorage.setItem("arche-next", JSON.stringify({ v: 1, goal: "all", journey: null, also: ["subject:of-another-build"], rest: [], says: {} })));
+  await page.goto("/way#subjects");
+  await page.reload();
+  await page.locator('[data-go="subject-groups"]').click();
+  await expect.poll(async () => (await saved()).goal).toBe("subject:groups");
+  // "Study everything" gives way to a journey, as it always did. What this build does not know stays.
+  expect((await saved()).also).toEqual(["subject:of-another-build"]);
+  await page.getByText("Manage", { exact: true }).click();
+  await page.getByRole("button", { name: "Leave this journey" }).click();
+  await expect.poll(async () => (await saved()).goal).toBeNull();
+  await page.getByRole("link", { name: "Find anything" }).click();
+  await page.locator("#q").fill("Analysis");
+  await page.getByRole("button", { name: "Add Analysis to your journey" }).first().click();
+  await expect.poll(async () => (await saved()).goal).toBe("subject:analysis");
+  expect((await saved()).also).toEqual(["subject:of-another-build"]);
+});
+
+test("Escape closes a stage, and an emptied country leaves the account page", async ({ page, context }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.getByRole("button", { name: "The way up" }).click();
+  const stage = page.locator(".stage.now");
+  await expect(stage).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".sheet-over")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sheet-over")).toHaveCount(0);
+  await expect(stage).toBeFocused();
+  const account = await context.newPage();
+  await account.goto("/account");
+  await expect(account.getByRole("heading", { name: "Your country" })).toBeVisible();
+  await page.getByText("Manage", { exact: true }).click();
+  await page.getByRole("button", { name: "Leave this journey" }).click();
+  await expect(account.getByRole("heading", { name: "Your country" })).toHaveCount(0);
 });

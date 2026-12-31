@@ -1,7 +1,7 @@
 import { courseFor } from "../../lib/subjectKeys";
 import { Way } from "./way.js";
 import { Plan } from "./plan.js";
-import { wayOf } from "../../lib/study/way";
+import { EVERYTHING, wayOf } from "../../lib/study/way";
 import { said, say, answers, beliefOf, walked } from "../../lib/study/next";
 
 // The map, home and What next use one order and one account record.
@@ -76,6 +76,8 @@ export function makeJourney(D, placement) {
     if (x.has) S.have[r.id] = "known";
     else delete S.have[r.id];
   }
+  /** Can this build draw the way to a saved goal? */
+  const valid = (id) => typeof id === "string" && /^[a-z0-9._:/#-]+$/i.test(id) && !!goal(local(id));
   function restore() {
     const s = saved = said();
     // Search also covers proofs, examples, families and other places which
@@ -87,11 +89,11 @@ export function makeJourney(D, placement) {
       append({ id: href.startsWith("/atom/") ? href.slice(6) : "page:" + href, href, h: esc(x.title), p: x.title,
         kind: esc(x.kind.toLowerCase()), t: -1, about: "", n: [], m: 0 });
     }
-    const valid = (id) => typeof id === "string" && /^[a-z0-9._:/#-]+$/i.test(id) && goal(local(id));
     const goals = [s.goal, ...(s.also ?? [])].filter(valid);
     S.goals = [...new Set(goals.map(local))];
-    // A goal that this build does not know may be back in the next one. It is kept beside the others, unseen.
-    unknown = [...new Set([s.goal, ...(s.also ?? [])].filter((id) => typeof id === "string" && !valid(id)))];
+    // A goal that this build does not know may be back in the next one. It is kept beside the others, unseen, and is
+    // never the first of them. "Study everything" on /next is not such a goal: a journey takes its place.
+    unknown = [...new Set([s.goal, ...(s.also ?? [])].filter((id) => typeof id === "string" && id !== EVERYTHING && !valid(id)))];
     asleep = (s.rest ?? []).filter((id) => unknown.includes(id));
     const resting = new Set((s.rest ?? []).filter(valid).map(local));
     S.rest = S.goals.length > 1 ? S.goals.filter((x) => resting.has(x)) : [];
@@ -177,5 +179,5 @@ export function makeJourney(D, placement) {
     return active.length === 1 ? active[0].order : plan().sequence;
   }
   restore();
-  return { S, R, topics, has, keep, restore, goal, planOf, plan, itinerary, local, permanent, canonical };
+  return { S, R, topics, has, keep, restore, goal, planOf, plan, itinerary, local, permanent, canonical, valid };
 }

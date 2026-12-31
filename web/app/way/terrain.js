@@ -170,6 +170,8 @@ function shoals(L) {
   return [-23, -15, -8.5, -3.6].map((v) => Land.rings(z, gx, gy, v).map((l) => l.map(([u, w]) => [L.x0 + (u - pad) * L.step, L.y0 + (w - pad) * L.step])));
 }
 
+/** What a search met. Not gold, which means that something is done. */
+const FOUND = [198, 66, 72];
 export class Terrain {
   static style = {
     ground: [226, 236, 212],
@@ -247,6 +249,7 @@ export class Terrain {
       this.air();
     });
     this.eye.observe(canvas);
+    document.addEventListener("visibilitychange", () => this.air(), { signal: this.gone.signal });
     this.size(true);
   }
   destroy() {
@@ -254,6 +257,7 @@ export class Terrain {
     this.see.disconnect();
     this.eye.disconnect();
     clearTimeout(this.breath);
+    clearTimeout(this.fine);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.rest);
     Terrain.last = { yaw: this.yaw, path: this.path.slice(0, Math.round(this.deep)) };
@@ -323,13 +327,29 @@ export class Terrain {
       x.height = this.h * d;
       x.getContext("2d").setTransform(d, 0, 0, d, 0, 0);
     }
-    this.dense = d;
+    this.dense = this.grain = d;
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     if (this.w) this.arrange();
     first ? this.stir() : this.draw();
   }
+  /** On a device that cannot keep up, the land is drawn with fewer points while it moves. The names stay sharp. */
+  pace() {
+    const now = performance.now();
+    if (this.quick && this.moving && now - this.moving < 400) {
+      this.slow = mixed(this.slow ?? 16, now - this.moving, 0.3);
+      if (this.slow > 30) this.weak = true;
+    }
+    this.moving = this.quick ? now : 0;
+    const d = this.quick && this.weak ? this.dense * 0.55 : this.dense;
+    if (this.grain === d) return;
+    this.grain = d;
+    this.sheet.width = this.w * d;
+    this.sheet.height = this.h * d;
+    this.cx.setTransform(d, 0, 0, d, 0, 0);
+  }
   stir() {
+    if (this.gone.signal.aborted) return;
     this.frame ||= requestAnimationFrame(() => this.draw());
   }
   run(what, to, long = 750) {
@@ -352,10 +372,10 @@ export class Terrain {
     found?.forEach((k) => {
       const w = this.F.where.get(k);
       if (!w) return;
-      if (k[0] === "e") put(leaves, k, [214, 124, 34]);
+      if (k[0] === "e") put(leaves, k, FOUND);
       const t = this.F.trees[w[0]].boughs[w[1]].twigs[w[2]];
       t.mark = `${w[0]}/${w[1]}/${w[2]}`;
-      if (!lit.has(t.mark)) lit.set(t.mark, [[214, 124, 34]]);
+      if (!lit.has(t.mark)) lit.set(t.mark, [FOUND]);
     });
     Object.assign(this, { lit: goals.length || found?.length > 1 ? lit : null, leaves, had, next: new Map(next.map((n) => [n.i, n.ink])) });
     const ways = new Map();
@@ -520,6 +540,7 @@ export class Terrain {
       else delete this.going[k];
     }
     this.quick = !!(this.hands.size || Object.keys(this.going ?? {}).length);
+    this.pace();
     clearTimeout(this.fine);
     if (this.quick) this.fine = setTimeout(() => this.stir(), 160);
     const { cx, F, w: W, h: H } = this,
@@ -1030,8 +1051,8 @@ export class Terrain {
             dim = this.level === 3 && this.over && !hit ? 0.55 : 1;
           const [A, B] = x
             ? [
-                [232, 160, 74],
-                [214, 124, 34],
+                tint(FOUND, [255, 236, 214], 0.36),
+                FOUND,
               ]
             : isDef && ll > 7
               ? [tint(L, [250, 250, 232], 0.66), tint(D2, [250, 250, 232], 0.56)]

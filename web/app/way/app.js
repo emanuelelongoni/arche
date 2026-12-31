@@ -427,7 +427,7 @@ export function mountWay(root) {
       nx = next(o);
     const how = shape === "list" ? "list" : "tree";
     if (chosen !== null && !o.stages[chosen]) chosen = null;
-        const side = draft
+    const side = draft
       ? `<div class="next preview-actions">
           ${l.length ? begin(g, l) : "<p>You have completed this path.</p>"}
           ${fromSearch ? '<button type="button" class="link" data-results>Back to results</button>' : '<a class="link" href="#plan">Find another journey</a>'}
@@ -460,6 +460,7 @@ export function mountWay(root) {
     about.classList.add("sheet-over");
     about.classList.toggle("sheet-over--left", box.left + box.width / 2 > innerWidth / 2);
     about.tabIndex = -1;
+    about.addEventListener("keydown", (e) => e.key === "Escape" && $("[data-close-stage]").click());
     about.insertAdjacentHTML("afterbegin", `<button type="button" class="close close-stage" data-close-stage aria-label="Close stage">×</button>`);
   }
   /** What the chosen stage stands on, and what stands on it, in a stronger line. */
@@ -716,7 +717,7 @@ export function mountWay(root) {
         sheet = $(".sheet-over");
       (sheet && e.detail === 0 ? sheet : node)?.focus({ preventScroll: true });
       // On a narrow window the sheet lies over the foot of the picture. What was chosen stays in sight above it.
-      if (sheet && innerWidth < 860) {
+      if (sheet && sheet.offsetWidth > innerWidth * 0.8) {
         const under = node.getBoundingClientRect().bottom + 12 - sheet.getBoundingClientRect().top;
         if (under > 0) scrollBy({ top: under });
       }

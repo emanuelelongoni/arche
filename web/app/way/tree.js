@@ -73,7 +73,7 @@ export function treeTools({ R, topics, S, has }) {
         goal: s.fruit ? colour(s) : null,
       })),
       o.needs,
-      { width: Math.max(280, Math.round(room)), compact, summit: !o.stages.some((s) => s.fruit) },
+      { width: Math.max(compact ? 240 : 280, Math.floor(room)), compact, summit: !o.stages.some((s) => s.fruit) },
     );
     const nodes = o.stages.map((s, k) => {
       const [x, y] = M.at[k];

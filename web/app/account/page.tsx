@@ -11,11 +11,11 @@ export default function AccountPage() {
     <>
       <Header />
       <Place>
-      <main className="page page--account">
-        <h1 className="t-h1">Your account</h1>
-        <AccountJourney />
-        <Account />
-      </main>
+        <main className="page page--account">
+          <h1 className="t-h1">Your account</h1>
+          <AccountJourney />
+          <Account />
+        </main>
       </Place>
     </>
   );

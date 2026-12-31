@@ -21,7 +21,7 @@ In the main line two things are used and named. One is Eisenstein's criterion, f
 
 ## Neighbours
 
-The five finite readings on what a figure's group knows (the triangle, the square, new names, the star, the quaternion group) are the same question with few points. One of them is linked. New here: the whole plane, the planes over the fractions and with $\sqrt2$, the ball. The reading `dev.grp.portrait.corners-inside.only-the-table` begins with the same scene and is linked. The long page "constructible" (in pull request 2177) also turns a pentagon into its star, by the choice of a crossing in a drawing; here it is a renaming of all motions at once. The reading `dev.geo.affine.lines.where-did-it-go` asks about maps that only keep lines.
+The five finite readings on what a figure's group knows (the triangle, the square, new names, the star, the quaternion group) are the same question with few points. The triangle and the star are linked. New here: the whole plane, the planes over the fractions and with $\sqrt2$, the ball. The reading `dev.grp.portrait.corners-inside.only-the-table` begins with the same scene and is linked. The long page "constructible" (in pull request 2177) also turns a pentagon into its star, by the choice of a crossing in a drawing; here it is a renaming of all motions at once. The reading `dev.geo.affine.lines.where-did-it-go` asks about maps that only keep lines.
 
 ## Checked, and not
 

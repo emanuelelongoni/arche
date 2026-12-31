@@ -49,6 +49,7 @@ for (let k = 0; k < 500; k++) {
   // three points
   same(mul(X.point(P), X.point(Q), X.point(R)), X.point([P[0] - Q[0] + R[0], P[1] - Q[1] + R[1]]));
   // five midpoints, four midpoints
+  assert.equal(X.beside([164, 200], [156, 200]), "8 units to the left of"), assert.equal(X.beside([0, 0], [8, -1]), "8 units to the right of and 1 unit above");
   const five = [pt(), pt(), pt(), pt(), pt()], C = X.mid(P, X.round(P, five).at(-1));
   near(X.far(C, X.round(C, five).at(-1)), 0);
   const four = [P, Q, R, [P[0] - Q[0] + R[0], P[1] - Q[1] + R[1]]];

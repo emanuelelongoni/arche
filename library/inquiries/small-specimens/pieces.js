@@ -139,7 +139,7 @@ export const pieces = {
       list.forEach((m, i) => (spot(under, m, 15, "middle"), text(under, [m[0], m[1] + 6], "middle__num", i + 1)));
       g.draw();
       const out = way.some(([x, y]) => x < 0 || x > 720 || y < 0 || y > 480) ? " Part of the way lies outside the picture." : "";
-      says.textContent = (shut ? "The way closes. All the points are the midpoints of its sides." : list.length === 5 ? "The way does not close. The dashed line shows what is missing." : "The way does not close. Pull the first corner, and look at the dashed line.") + out;
+      says.textContent = (shut ? "The way closes. All the points are the midpoints of its sides." : gap < 48 ? `The way does not close. Its last point is ${X.beside(A, end)} the first corner, so near that the dashed line can hardly be seen.` : list.length === 5 ? "The way does not close. The dashed line shows what is missing." : "The way does not close. Pull the first corner, and look at the dashed line.") + out;
     };
     const kinds = choice([[5, "Five midpoints"], [4, "Four midpoints"]], 5, (k) => ((list = (k === 5 ? five : four).map((p) => [...p])), (A = [120, 248]), (next = 0), draw()));
     box.append(side(says, kinds, buttons([["Another first corner", () => ((A = [...starts[next++ % 4]]), draw())], ["Move the last midpoint into place", () => {

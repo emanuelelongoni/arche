@@ -52,6 +52,11 @@ export const crossing = ([p, u], [q, v]) => {
 export const middleLine = (p, q) => [mid(p, q), [p[1] - q[1], q[0] - p[0]]];
 /** The way from a by half turns about the points of the list: all corners, the last one too. */
 export const round = (a, list) => list.reduce((way, m) => [...way, act(point(m), way.at(-1))], [a]);
+/** Where the last point of a way lies, seen from the first corner. */
+export const beside = ([x, y], [u, v]) => {
+  const part = (d, more, less) => (d ? `${Math.abs(d)} unit${Math.abs(d) === 1 ? "" : "s"} ${d > 0 ? more : less}` : "");
+  return [part(Math.round(u - x), "to the right of", "to the left of"), part(Math.round(v - y), "below", "above")].filter(Boolean).join(" and ");
+};
 
 // ---- Numbers a + b sqrt(2), as [a, b].
 export const R2 = Math.SQRT2;

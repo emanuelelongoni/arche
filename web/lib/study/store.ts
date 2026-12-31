@@ -4,6 +4,7 @@
 // Everything is a record with an id that says what it is: "page:/read/…" for what is written on a
 // page, "board:…" for a whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for
 // a place kept, "done:…" for what was answered to exercises (done.ts).
+import { begin, count, failure } from "../diagnostics/probe";
 import { DONE, joinDone, type Done } from "./done";
 import { arrived, drilled, forget as forgetDone, onKept, saidAt } from "./drilled";
 import { drawer, reader, WHO, type Reader } from "./reader";
@@ -148,6 +149,14 @@ async function work<T>(f: (t: IDBTransaction) => Promise<T>, db?: IDBDatabase): 
   await done;
   return out;
 }
+/** Observe the original transaction promise. A successful put alone does not mean a commit. */
+function saving<T>(write: (t: IDBTransaction) => Promise<T>) {
+  const end = begin("save");
+  const committed = work(write);
+  if (end) void committed.then(() => end("ok"), (e) => end(failure(e)));
+  return committed;
+}
+
 /** The ids given have changed here, and the account has to hear of it. */
 const owe = (t: IDBTransaction, ...ids: string[]) => {
   if (reader) for (const id of ids) t.objectStore("todo").put({ id });
@@ -214,8 +223,10 @@ async function found(db: IDBDatabase, name: string, kept: boolean): Promise<IDBD
       }
       await done;
       if (localStorage.getItem(key) === text) localStorage.removeItem(key);
+      count("recovery", "ok");
     }
   } catch {
+    count("recovery", "failed");
     // It stays where it is, for the next time.
   }
   return db;
@@ -239,14 +250,22 @@ export const onOwed = (f: () => void) => void (wanted = f);
 
 const read = async () => (await open()).transaction("papers").objectStore("papers");
 export const load = async (id: string) => {
-  const p = await ask<Paper | undefined>((await read()).get(id));
-  return p && upgrade(p);
+  const end = begin("load");
+  try {
+    const p = await ask<Paper | undefined>((await read()).get(id));
+    const paper = p && upgrade(p);
+    end?.("ok");
+    return paper;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
 };
 export const all = async () => (await ask<Paper[]>((await read()).getAll())).map(upgrade);
 const stamped = (p: Paper): Paper => ({ ...p, v: VERSION, changed: Date.now() });
 const saved = () => (tellAll(), lasting(), wanted());
 export async function save(p: Paper) {
-  await work(async (t) => put(t, stamped(p)));
+  await saving(async (t) => put(t, stamped(p)));
   saved();
 }
 let asked = false;
@@ -258,7 +277,7 @@ function lasting() {
 }
 /** Brings back a copy, all of it or none, and says how many records it changed. */
 export async function restore(copy: Paper[]): Promise<number> {
-  const n = await work(async (t) => {
+  const n = await saving(async (t) => {
     const back = join((await ask<Paper[]>(t.objectStore("papers").getAll())).map(upgrade), copy);
     put(t, ...back);
     return back.length;
@@ -268,7 +287,7 @@ export async function restore(copy: Paper[]): Promise<number> {
   return n;
 }
 export async function remove(id: string) {
-  await work(async (t) => {
+  await saving(async (t) => {
     t.objectStore("papers").delete(id);
     owe(t, id);
   });
@@ -338,7 +357,7 @@ async function flush(s: Shared) {
   // Set at once: the next change may be stored before this one is done.
   const next = (s.last = s.now = stamped(mine));
   going.set(next.id, { paper: next, on: last?.changed });
-  const [out, ...others] = await work(async (t) => {
+  const [out, ...others] = await saving(async (t) => {
     const there = await ask<Paper | undefined>(t.objectStore("papers").get(mine.id));
     const all = there && there.changed !== last?.changed ? merge(last, next, upgrade(there)) : ([next] as const);
     const done = [all[0] === next ? next : stamped(all[0]), ...all.slice(1)];
@@ -497,7 +516,9 @@ export const owed = (without: Set<string>): Promise<{ since: number; life: numbe
     const { version: since = 0, life = 0 } = (await ask<Synced | undefined>(synced.get(""))) ?? {};
     const send: Sent[] = [];
     let size = 0;
-    for (const id of (await ask(t.objectStore("todo").getAllKeys())) as string[]) {
+    const pending = (await ask(t.objectStore("todo").getAllKeys())) as string[];
+    count("pending", "ok", undefined, pending.length);
+    for (const id of pending) {
       if (without.has(id)) continue;
       const p = await ask<Paper | undefined>(t.objectStore("papers").get(id));
       const was = await ask<Synced | undefined>(synced.get(id));
@@ -548,6 +569,7 @@ export async function settle(sent: Sent[], reply: Reply): Promise<void> {
         if (!paper) todo.delete(id);
         else if (!was?.paper || !sameWork(paper, was.paper)) (papers.put(paper), todo.delete(id), (changed = true));
       } else if (paper) {
+        count("settle", "conflict");
         const [p, ...others] = merge(was?.paper ?? undefined, now, paper);
         put(t, sameWork(p, now) ? now : stamped(p), ...others);
         changed = true;

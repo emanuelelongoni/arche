@@ -210,7 +210,7 @@ export const pieces = {
     const row = el('<ol class="list__row"></ol>'), now = el('<p class="list__now" aria-live="polite"></p>'), words = line(), start2 = el('<div class="list__start"></div>');
     let kind = "add", a = 3, b = 2, n, steps, used, stopped, found;
     const MOST = 50000;
-    const begin = () => ((n = kind === "primes" ? 2n : 2n ** BigInt(a) * 3n ** BigInt(b)), (steps = 0), (used = -1), (stopped = false), (found = []), draw());
+    const begin = () => ((n = kind === "primes" ? 2n : 2n ** BigInt(a) * 3n ** BigInt(b)), (steps = 0), (used = -1), (stopped = !X.next(X.lists[kind].of, n)), (found = []), draw());
     const draw = () => {
       row.innerHTML = X.lists[kind].of.map(([p, q], i) => `<li class="${i === used ? "list__used" : ""}">${inline(`$\\frac{${p}}{${q}}$`)}</li>`).join("");
       now.innerHTML = inline(`${X.product(n)}${n > 9n && n < 10n ** 12n ? ` $= ${n}$` : ""}`);

@@ -88,7 +88,7 @@ export const frac = ([p, q]) => {
 export const fold = ([p, q]) => [2 * p <= q ? 2 * p : 2 * q - 2 * p, q];
 export const letter = ([p, q]) => (2 * p <= q ? "L" : "R");
 export const doughWords = (way) => {
-  const now = way.at(-1), n = way.length - 1, first = way.findIndex(([p, q]) => p * now[1] === now[0] * q), folds = (k) => (k === 1 ? "one fold" : `$${k}$ folds`);
+  const now = way.at(-1), n = way.length - 1, first = way.findIndex(([p, q]) => BigInt(p) * BigInt(now[1]) === BigInt(now[0]) * BigInt(q)), folds = (k) => (k === 1 ? "one fold" : `$${k}$ folds`);
   const place = `${n ? `After ${folds(n)} the` : "The"} raisin is at ${frac(now)}.`;
   if (first === n) return place;
   if (n - first === 1 || fold(now)[0] === now[0]) return `${place} It rests.`;
@@ -169,7 +169,7 @@ export const product = (n) => (n === 1n ? "$1$" : `$${factors(n).map(([p, e]) =>
 export const powerOf2 = (n) => (n & (n - 1n) ? 0 : n.toString(2).length - 1);
 export const listWords = (steps, stopped, found) => {
   const s = steps === 1 ? "one step" : `$${steps}$ steps`;
-  if (stopped) return `No fraction will do. The run has stopped after ${steps ? s : "no step at all"}.`;
+  if (stopped) return steps ? `No fraction will do. The run has stopped after ${s}.` : "No fraction will do for the number at the beginning. The run has stopped without a step.";
   if (found?.length) return `${steps ? `After ${s}.` : ""} After the first number the powers of $2$ so far have the exponents $${found.join(", ")}$.`;
   return steps ? `After ${s}. The fraction that was used is marked.` : "Take a step: the first fraction that gives a whole number is used.";
 };

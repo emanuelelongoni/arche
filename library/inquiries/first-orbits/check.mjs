@@ -110,6 +110,11 @@ for (let n = 1; n <= 40; n++) {
 // the heaps in any order, places with different denominators, words that are too long, and small numbers
 assert.deepEqual([X.future([1, 3, 4]).tail, X.canBefore([1, 3, 4]), X.canBefore([1, 1, 2, 3, 3])], [0, true, false]);
 assert(!X.doughWords([[1, 2], [1, 1]]).includes("rests")), assert(X.doughWords([[1, 3], [4, 6], [2, 3]]).includes("rests"));
+{
+  const x = [5366666666666667, 8050000000000000]; // two places that a rounded product cannot tell apart
+  assert(!X.doughWords([x, X.fold(x)]).includes("rests"));
+}
+assert.match(X.listWords(0, X.next(X.lists.add.of, 27n) === null), /without a step/);
 assert.throws(() => X.pieceOf("L".repeat(53))), assert.throws(() => X.ringPlace("")), assert.equal(X.T(2 ** -60), 2 ** -59);
 // the late places of L R LL RR LLL RRR ...
 {

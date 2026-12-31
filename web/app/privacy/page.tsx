@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 
           <h2>If you only read</h2>
           <p>
-            What you write or answer without an account stays in your browser and is not sent to us, unless you ask for something that needs the server. Our host, Vercel, sees the address of your connection, as every host must to send you a page. It also counts visits and measures speed for us, without cookies: which page, when, from which country and city, with what kind of device and browser, and which site led to it. That is not tied to you, and what recognises you as the same visitor is thrown away after 24 hours. What you type into the search goes to our server to be answered, and we do not store it.
+            What you write or answer without an account stays in your browser and is not sent to us, unless you ask for something that needs the server. Our host, Vercel, sees the address of your connection, as every host must to send you a page. It also counts visits and measures speed for us, without cookies: which page, when, from which country and city, with what kind of device and browser, and which site led to it. With a page it notes how fast it came and answered to a touch, in steps such as “under a second”, and if something broke, which part of our program it was, never what you wrote. None of that is tied to you, and what recognises you as the same visitor is thrown away after 24 hours. If your browser tells sites not to track you (Global Privacy Control or Do Not Track), nothing of this is counted. What you type into the search goes to our server to be answered, and we do not store it.
           </p>
 
           <h2>If you have an account</h2>

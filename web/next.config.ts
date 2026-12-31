@@ -50,6 +50,11 @@ const config: NextConfig = {
       ...["/fonts/:file", "/treatise/:file(.*\\.woff2)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] })),
     ];
   },
+  // So that the place of an error on the site can be read as a line of ours (scripts/live.mjs). The source is public anyway,
+  // and a browser fetches these files only for whoever opens its tools for developers.
+  productionBrowserSourceMaps: true,
+  // Which release a report of an error or of the speed is about.
+  env: { ARCHE_BUILD: (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 9) || "local" },
   devIndicators: false,
   // Next would otherwise write an AGENTS.md here.
   agentRules: false,

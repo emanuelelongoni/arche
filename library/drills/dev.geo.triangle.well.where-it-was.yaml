@@ -16,8 +16,8 @@ piles:
     answer:
     - 25
     explanation: The directions at the old well have not changed, so it is still the best place, with $14 + 5 + 6$. A town that moves away seems to pull
-      harder. But only the direction of the road counts, not its length, because a step of the well changes the length of a long road as much as that of
-      a short one.
+      harder. But only the direction of the road counts, not its length. The sum is smallest where the three arrows of length $1$ to the towns have the sum
+      $0$, and moving a town along its road does not change its arrow.
     lean:
       status: open
       scope: To be written.
@@ -34,10 +34,11 @@ piles:
     - ''
     - Perhaps another one has $20.1$.
     - If one angle is larger than $120^\circ$, the bound is not reached.
-    - The bound speaks of lengths of roads, not of places.
+    - For an equilateral triangle with $3|Q| = 20$ there are places more than two kilometres from the best one with the total length $20.5$.
     answer: 0
     explanation: Every sum is at least $20$. That is all that the bound says. If an angle is larger than $120^\circ$, no place has the total length $20$,
-      and the place found may be even better than it looks. Nor does a small difference in length say that the best place is near.
+      and the place found may even be the best one. This happens for two roads of $10.25$ kilometres with the angle $120^\circ + 2\alpha$, where $\cos\alpha
+      = \frac{40}{41}$. Nor does a small difference in length say that the best place is near. Around its smallest value the sum changes slowly.
     lean:
       status: open
       scope: To be written.
@@ -201,7 +202,8 @@ piles:
     - 2
     - 3
     explanation: Seen from the centres, the three sides appear under $120^\circ$ each, a full turn together, and this is Napoleon's theorem. For the tips
-      themselves the turns do not cancel. But each segment from a tip to the opposite corner is as long as the three shortest roads together, and all pass
+      this is false in general. The towns $1$, $2\omega$, $3\omega^2$ of the reading have the tips $-5$, $-4\omega$, $-3\omega^2$, and the squares of their distances
+      are $61$, $37$, $49$. But each segment from a tip to the opposite corner is as long as the three shortest roads together, and all pass
       through the well. One easily mixes up the two theorems, because the same three triangles are drawn.
     lean:
       status: open

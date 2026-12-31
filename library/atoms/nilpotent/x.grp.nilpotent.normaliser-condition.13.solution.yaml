@@ -15,21 +15,12 @@ techniques: []
 references:
 - grp.foundations.subgroups-of-cyclic
 requires:
-- atom: grp.nilpotent.normaliser-condition
-  capability: apply
-  reason: The normaliser condition gives $N_G(M)=G$ for the maximal subgroup $M$, which is the step that makes $M \trianglelefteq G$.
-- atom: grp.foundations.maximal-subgroup
-  capability: read
-  reason: Maximality of $M$ is what rules out a subgroup strictly between $1$ and $Q=G/M$.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The quotient $Q=G/M$ supplies the group in which $x$ is chosen and whose order gives $[G:M]=p$.
-- atom: grp.homs.correspondence
-  capability: apply
-  reason: The correspondence for $G/M$ turns maximality of $M$ into the statement that the only subgroups of $Q$ are $1$ and $Q$.
 - atom: grp.foundations.cyclic-group
   capability: read
-  reason: From $\langle x\rangle=Q$ the solution concludes that $Q$ is cyclic.
+  reason: The argument uses that $Q=\langle x\rangle$ has order $m$, so the powers of the cyclic generator and the subgroups $\langle x^d\rangle$ are available.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The infinite-order alternative is excluded because $x^2\ne e$ and $x=x^{2k}$ would force $x^{2k-1}=e$.

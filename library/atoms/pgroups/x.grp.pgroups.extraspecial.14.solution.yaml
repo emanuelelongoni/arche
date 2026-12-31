@@ -84,9 +84,9 @@ requires:
 - atom: grp.pgroups.elementary-abelian-classification
   capability: apply
   reason: For $n=1$ it identifies the elementary abelian group $K=Z(K)$ of order $p^2$ as $C_p\times C_p$.
-- atom: grp.pgroups.extraspecial-normal-form
-  capability: read
-  reason: It fixes what a symplectic family of $E$ for $z$ is, and the constructed elements $x_2,y_2,\dots,x_n,y_n$ must be checked to form one.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: apply
+  reason: It defines a symplectic family for $z$ and guarantees that the extraspecial group $E$ has one, so the chosen $x_2,y_2,\dots,x_n,y_n$ and the check of the enlarged list are justified.
 annotations:
   technique_note:
   - '[[tech.turn-the-commutator-into-a-form]] and [[tech.do-linear-algebra-over-fp]]: the homomorphism

@@ -17,18 +17,15 @@ task:
   form: explore
 references: []
 requires:
-- atom: grp.linear.general-linear-group
-  capability: read
-  reason: The groups W_n^+ consist of signed permutation matrices, so the question works with matrix groups.
 - atom: lin.exterior.determinant
   capability: read
-  reason: The condition det D=\operatorname{sgn}(\sigma) and the definition of W_n^+ use the determinant of a matrix.
+  reason: The condition $\det D=\operatorname{sgn}(\sigma)$ and the definition of $W_n^+$ use the determinant of a matrix.
 - atom: grp.permutations.sign
   capability: read
-  reason: The sign \operatorname{sgn}(\sigma) of a permutation occurs both in the definition of W_n^+ and in the map to S_n.
+  reason: The definition of $W_n^+$ uses the sign $\operatorname{sgn}(\sigma)$ of the permutation $\sigma$.
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
-  reason: Each element of W_n^+ is written as D P_\sigma with D a diagonal matrix.
+  reason: Each element of $W_n^+$ is written as $D P_\sigma$ with $D$ a diagonal matrix.
 - atom: grp.extensions.split-extension
   capability: read
-  reason: The question asks for which n the surjection \pi \colon W_n^+ \to S_n has a homomorphic section.
+  reason: The question asks for which $n$ the surjection $\pi \colon W_n^+ \to S_n$ has a homomorphic section.

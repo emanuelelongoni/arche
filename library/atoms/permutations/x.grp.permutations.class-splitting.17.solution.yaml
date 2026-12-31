@@ -41,9 +41,6 @@ requires:
 - atom: grp.cosets.centraliser
   capability: apply
   reason: The stabiliser computation identifies $g \cdot [x]_H = [x]_H$ with membership in $H\,C_G(x)$.
-- atom: grp.cosets.centraliser-is-subgroup
-  capability: apply
-  reason: The proof uses that $C_G(x)$ is a subgroup when it forms the product $H\,C_G(x)$ and takes its index.
 - atom: grp.actions.action
   capability: apply
   reason: The proof defines $g \cdot [y]_H = g [y]_H g^{-1}$ and checks that this gives an action on $\mathcal{P}$.

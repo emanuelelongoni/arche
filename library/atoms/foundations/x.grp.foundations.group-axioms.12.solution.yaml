@@ -46,7 +46,7 @@ requires:
   reason: Class equality such as $[r]=[c]$ and the product rule $\rho(a\odot b)=[ab]=[a][b]$ use congruence modulo $n$.
 - atom: nt.division.coprime-divisor
   capability: apply
-  reason: The closure step uses that a prime dividing $ab$ and $n$ divides $a$ or $b$, and the gcd comparison uses common divisors of a difference.
+  reason: 'The closure step uses statement (c): a prime dividing both $ab$ and $n$ would divide $a$ or $b$, contrary to $\gcd(a,n)=1$ and $\gcd(b,n)=1$.'
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply
   reason: It gives that $\gcd(a,n)=1$ makes $[a]$ invertible and identifies the group $(\mathbb{Z}/n)^\times$ used for $\rho$.

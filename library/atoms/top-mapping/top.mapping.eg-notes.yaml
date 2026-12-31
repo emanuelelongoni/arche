@@ -29,7 +29,7 @@ requires:
   reason: The bound $11\cdot3^{10}=649539$ comes from one initial choice and at most three choices at each of the remaining ten places.
 - atom: top.trace.angles
   capability: apply
-  reason: The functions $h_j(x)=\frac12\bigl(1+\sin(2^j\pi x)\bigr)$ are continuous with values in $[0,1]$, and at the chosen points they take $1$ and $\frac12$.
+  reason: The sine is continuous with values in $[-1, 1]$, so each $h_j(x) = \frac12\bigl(1 + \sin(2^j\pi x)\bigr)$ is a continuous function $[0,1] \to [0,1]$.
 - atom: ana.exchange.uniform
   capability: read
   reason: The example shows that no subsequence of $h_0,h_1,\ldots$ converges uniformly and uses the uniform error bound $\frac15$.

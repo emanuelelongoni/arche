@@ -23,9 +23,6 @@ task:
   form: order-lines
 references: []
 requires:
-- atom: grp.actions.action
-  capability: read
-  reason: The lines concern the kernel and faithfulness of the action of $G$ on $X$ and its associated permutation representation.
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: read
   reason: Lines B, F and H speak of the kernel $K$ and of a point stabiliser, so the connection between these notions must be known.
@@ -44,3 +41,6 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: read
   reason: Line D speaks of elements of prime order and of a subgroup of prime order, so the order of an element must be understood.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The lines speak of the permutation representation, of the kernel of an action and of faithfulness, all defined in this entry.

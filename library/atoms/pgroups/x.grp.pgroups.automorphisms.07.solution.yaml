@@ -42,9 +42,9 @@ requires:
 - atom: tech.define-on-generators-and-check-relations
   capability: read
   reason: A homomorphism with $x\mapsto u$ and $y\mapsto v$ exists only when $u$ and $v$ satisfy the relations $4u=0$, $2v=0$ and $u+v=v+u$.
-- atom: grp.pgroups.aut-of-small-p-groups
+- atom: grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square
   capability: apply
-  reason: 'Its proof of part 3 supplies the correct count $8$: four choices for $u$ of order $4$ and two for $v$ of order $2$ other than $2u$.'
+  reason: 'Its proof of part 3 counts the automorphisms: $u$ has four choices of order $4$ and $v$ two choices of order $2$ other than $2u$, and every such pair occurs.'
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: list the candidates, then test which candidates work.

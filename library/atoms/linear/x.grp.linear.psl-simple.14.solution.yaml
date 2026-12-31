@@ -32,7 +32,7 @@ requires:
   reason: It supplies the rational function field $F=\mathbb{F}_2(x)$ used as an infinite field in the counterexample to part (b).
 - atom: ring.characteristic
   capability: apply
-  reason: The field $\mathbb{F}_2(x)$ has $1+1=0$, so $(a-1)^2=a^2-2a+1$ reduces to $a^2+1$.
+  reason: It defines characteristic and gives $kr=(k1)r$, so from $1+1=0$ we get $2a=0$ and $(a-1)^2=a^2+1$ in $\mathbb{F}_2(x)$.
 - atom: grp.linear.centre-of-gl
   capability: apply
   reason: The centre consists of scalar matrices, so in part (c) it is $\lbrace aI:a^2=1\rbrace=\lbrace I,-I\rbrace$.

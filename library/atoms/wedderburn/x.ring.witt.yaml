@@ -40,12 +40,12 @@ requires:
 - atom: ring.witt.product
   capability: apply
   reason: The divisibility argument in Step 4 uses the product formula expressing a power minus one through cyclotomic polynomials.
-- atom: ring.witt.equation
-  capability: apply
-  reason: This result turns the displayed equation and exact divisions into the required divisibility by the cyclotomic value.
 - atom: ring.witt.small-divisor
   capability: apply
   reason: The final conclusion of Step 4, that the index must be one, is the content of this small-divisor result.
+- atom: ring.witt.quotient
+  capability: apply
+  reason: Step 4 uses it to show that $\Phi_n(q)$ divides each exact quotient $(q^n-1)/(q^{d_i}-1)$, hence their sum and $q-1$.
 task:
   parts:
   - x.ring.witt.centre

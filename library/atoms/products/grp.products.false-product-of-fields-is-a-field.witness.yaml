@@ -16,6 +16,6 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: The conclusion fails because the nonzero element $(1, 0)$ has no inverse, while a field allows division by every nonzero element.
-- atom: ring.divisors.pairs
+- atom: grp.products.product-of-structures
   capability: read
-  reason: The multiplication $(1, 0)(x, y) = (x, 0)$ in $\mathbb{F}_2 \times \mathbb{F}_2$ is coordinatewise.
+  reason: The ring $\mathbb{F}_2 \times \mathbb{F}_2$ is the product of two rings with multiplication entry by entry, so $(1,0)(x,y)=(x,0)$.

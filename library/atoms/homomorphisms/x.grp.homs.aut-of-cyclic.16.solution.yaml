@@ -38,12 +38,12 @@ requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: A cyclic group has at most one element of order $2$, so in the cyclic case $V$ must be the pair consisting of $1$ and $-1$.
-- atom: grp.cosets.coset
-  capability: apply
-  reason: The cosets of the four-element subgroup $W$ are said to partition $V$ by the coset decomposition.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: The checks that $V$ and $W$ are subgroups use the criterion for being a subgroup.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The distinct cosets of $W$ partition $V$, so the product over $V$ is the product of the products over its coset blocks.
 annotations:
   technique_note:
   - None from the registry. The solution quotes the theorem on the product of all elements and splits

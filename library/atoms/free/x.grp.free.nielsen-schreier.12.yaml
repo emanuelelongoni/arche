@@ -32,9 +32,9 @@ requires:
 - atom: grp.free.words-over-an-alphabet
   capability: read
   reason: The argument uses words of the form $t=u\,y$, their length, their letters, and the last letter $y$.
-- atom: grp.free.elementary-reduction
-  capability: read
-  reason: Line (P) speaks of the reduced form $\rho(u'y)$ and of its length and first differing letter.
 - atom: grp.order.chain-conditions
   capability: read
   reason: Choosing the least word in each coset and deriving $u'<u$ depend on the fixed well-ordering used to define $T$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Line (P) speaks of the reduced form $\rho(u'y)$; this theorem defines $\rho(w)$ as the unique reduced word to which $w$ reduces.

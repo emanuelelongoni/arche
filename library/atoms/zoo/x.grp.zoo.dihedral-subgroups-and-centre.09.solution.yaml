@@ -17,9 +17,6 @@ references:
 - grp.solvable.commutator
 - grp.zoo.dn-derived-subgroup-and-quotients
 requires:
-- atom: grp.zoo.dn
-  capability: apply
-  reason: The dihedral relations give $s r s = r^{-1}$ and $s^{-1} = s$ in the displayed computation.
 - atom: grp.solvable.commutator
   capability: apply
   reason: The missing computation rewrites the commutator $r s r^{-1} s^{-1}$ as $r \cdot r$.
@@ -29,6 +26,9 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation by $s$ is a homomorphism, which yields $s r^{-1} s = (s r s)^{-1}$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form theorem gives $s^2=e$ and $s r s=r^{-1}$, which yield $s^{-1}=s$ and $s r^{-1}s=r$.
 annotations:
   technique_note:
   - None from the registry. The step applies the defining relation to an inverse.

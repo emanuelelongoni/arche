@@ -19,9 +19,6 @@ references:
 - grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality
 - grp.zoo.dicn
 requires:
-- atom: grp.actions.conjugacy-class
-  capability: apply
-  reason: Part (a) uses that the conjugate $g t g^{-1}$ has the same order as $t$, namely $2$.
 - atom: grp.cosets.order-of-element-divides
   capability: apply
   reason: Part (b) concludes that $|G|$ is even because the order of $t$ divides the order of the group.
@@ -34,15 +31,18 @@ requires:
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: The claim that $g^4$ is the only element of order $2$ in $C_8$ uses the order formula for powers of a generator.
-- atom: grp.zoo.q8
-  capability: read
-  reason: The example uses that $Q_8$ has $-1$ as its only element of order $2$ and is non-abelian because $ij = k$ while $ji = -k$.
 - atom: grp.zoo.s3-classes-and-trivial-centre
   capability: apply
   reason: Part (c) uses that $S_3$ has even order, trivial centre and three elements of order $2$.
 - atom: grp.foundations.isomorphism-preserves-order
   capability: apply
   reason: The conclusion that $C_8$ and $Q_8$ are not isomorphic because one is abelian and the other is not uses that isomorphisms preserve commutativity.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Part (a) uses that the conjugate $g t g^{-1}$ has the same order as $t$, namely $2$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: 'The example uses the multiplication of $Q_8$: its squares show that $-I$ is the only element of order $2$, and $AB = C$ while $BA = -C$ shows that $Q_8$ is not abelian.'
 annotations:
   technique_note:
   - None from the registry. Part (a) uses that conjugation keeps the order of an element.

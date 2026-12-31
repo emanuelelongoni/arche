@@ -44,9 +44,6 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.zoo.d4
 requires:
-- atom: grp.linear.general-linear-group
-  capability: read
-  reason: The two examples are groups of $3\times3$ upper triangular matrices over $\mathbb{F}_3$ and $\mathbb{F}_2$.
 - atom: grp.cosets.centre
   capability: read
   reason: The answer identifies the centre as the elements $(0,0,c)$ in both cases.
@@ -65,3 +62,6 @@ requires:
 - atom: grp.foundations.exponent-two-abelian
   capability: apply
   reason: The answer uses that a group in which every element squares to $e$ is abelian, so no non-abelian order-$8$ group has exponent $2$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The two cases are the upper unitriangular groups $U_3(\mathbb F_3)$ and $U_3(\mathbb F_2)$ defined here.

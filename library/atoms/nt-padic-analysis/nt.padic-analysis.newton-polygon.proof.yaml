@@ -34,9 +34,9 @@ requires:
 - atom: fld.symm.elementary
   capability: read
   reason: Up to sign, the coefficient is the elementary symmetric expression of the corresponding degree in the roots.
-- atom: ana.deriv.convex
+- atom: ana.ineq.jensen
   capability: read
-  reason: The final step checks that the piecewise-linear bound is the largest convex function below the values $v(a_i)$, using the chord criterion for convex functions.
+  reason: The final step bounds a convex function at an intermediate point by the convex combination of its endpoint values, so it uses the definition of convexity on an interval.
 proves: nt.padic-analysis.newton-polygon
 parts:
 - id: idea

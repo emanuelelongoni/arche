@@ -43,7 +43,7 @@ requires:
   reason: The quotient space $V/L$ has dimension $n-1$, which allows the induction hypothesis to be applied.
 - atom: lin.bases.matrix
   capability: apply
-  reason: The matrix $Q$ with columns $v_1,\dots,v_n$ works because the $j$-th column of $Q^{-1}AQ$ gives the coordinates of $Av_j$ in that basis.
+  reason: By the definition of the matrix of a linear map in a basis, the $j$-th column of the matrix of $A$ in the basis $v_1,\dots,v_n$ is the coordinate vector of $Av_j$ in that basis.
 - atom: lin.bases.change
   capability: apply
   reason: The matrix in the new basis is the conjugate $Q^{-1}AQ$ of the original matrix, so triangular form in that basis gives the required form.

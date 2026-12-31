@@ -73,9 +73,9 @@ requires:
 - atom: grp.products.direct-factor
   capability: apply
   reason: A direct factor of order $2$ would in particular be a normal subgroup of order $2$.
-- atom: grp.cosets.centre
+- atom: grp.actions.normal-of-smallest-prime-order-is-central
   capability: apply
-  reason: A normal subgroup of order $2$ consists of central elements, so it would lie in the centre and give an element of order $2$ there.
+  reason: Since $|G|=18$, the smallest prime dividing $|G|$ is $2$, so a normal subgroup of order $2$ is contained in $Z(G)$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]; in (b) [[tech.distinguish-by-an-invariant]] (element orders);

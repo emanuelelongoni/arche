@@ -25,13 +25,13 @@ references: []
 requires:
 - atom: grp.zoo.roots-of-unity-cyclic
   capability: read
-  reason: The proof uses $\zeta=e^{2\pi i/k}$ and the fact that its powers up to $\zeta^{k-1}$ are the relevant roots of unity.
+  reason: The number $\zeta=e^{2\pi i/k}$ has order exactly $k$, so $\zeta\ne1$ for $k\ge2$ and only the exponents divisible by $k$ give $1$.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: After $\zeta^m=1$ or $\zeta^n=1$ is obtained, the criterion says that this forces $m$ or $n$ to be divisible by $k$.
 - atom: ring.divisors.field
   capability: apply
-  reason: The field property makes $\zeta-1$ cancellable in $\frac{\zeta^k-1}{\zeta-1}$ and makes a zero product of the two factors force one factor to vanish.
+  reason: If the product of the two factors is $0$ in $\mathbb C$, one of the factors is $0$, so $\zeta^m=1$ or $\zeta^n=1$.
 proves: comb.games.bars
 parts:
 - id: idea

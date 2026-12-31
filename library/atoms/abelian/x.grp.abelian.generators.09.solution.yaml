@@ -37,9 +37,6 @@ requires:
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: The deduction $xy=y \Rightarrow x=e$ in (a) cancels the common right factor $y$.
-- atom: grp.zoo.dn
-  capability: apply
-  reason: In (b) the rotation $r$ and reflection $s$ of $D_n$ satisfy $|r|=n$, $|s|=2$ and $srs=r^{-1}$, which are used to compute $(rs)^2$.
 - atom: grp.zoo.dn-order
   capability: apply
   reason: Part (b) concludes that the dihedral group has order $2n$, which is the number of symmetries of a regular $n$-gon.
@@ -49,9 +46,12 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: In (c) the maps are shown to have order $2$ and their product $st$ is shown to have infinite order.
-- atom: grp.foundations.order-of-power-infinite
+- atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: Part (c) shows that $st$ has infinite order, so its powers are distinct and the generated group is therefore infinite.
+  reason: The rotation $r$ and reflection $s$ satisfy $|r|=n$, $|s|=2$ and $srs=r^{-1}$, which are used to compute $(rs)^2$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part (c) shows that $st$ has infinite order, so its powers are pairwise different and the subgroup they generate is infinite.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]], in (b) and (c).'

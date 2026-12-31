@@ -85,7 +85,7 @@ requires:
   reason: This example lists the fourteen solutions of the unit-fraction equation that are then tested for divisibility.
 - atom: grp.actions.few-classes.proof-unit-fractions
   capability: apply
-  reason: The class-equation proof supplies the unit-fraction equation for the centraliser orders with $m_4=n$ and identifies the entries equal to $n$ with the centre.
+  reason: It supplies the unit-fraction equation for the centraliser orders, with $c_1=|G|$ and every $c_i$ dividing $|G|$, so the sorted tuple has largest entry $|G|$.
 - atom: grp.cosets.class-of-central-element
   capability: apply
   reason: It makes a conjugacy class a singleton exactly for a central element, so abelian groups have one-element classes and the central entries count $|Z(G)|$.
@@ -124,7 +124,7 @@ requires:
   reason: For the candidate with centraliser order $9$, this result makes $C_G(x)$ of order $3^2$ abelian.
 - atom: grp.actions.cauchy
   capability: apply
-  reason: Cauchy's theorem gives elements of order $3$ in one candidate and an element of order $2$ in $C_G(y)$ in another.
+  reason: Cauchy's theorem supplies an element of order $3$ in the candidate $(2,4,6,12)$, and an element of order $2$ in the centraliser $C_G(y)$ of that element.
 - atom: grp.foundations.order-of-conjugate
   capability: apply
   reason: Conjugates have the same order, so a class containing an element of order $3$ cannot contain an element of order $2$.
@@ -149,9 +149,6 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The formula gives $|MQ|=|M||Q|/|M\cap Q|=12$, hence $MQ=G$.
-- atom: grp.cosets.normaliser
-  capability: apply
-  reason: The elements normalising $Q$ form a subgroup containing $M$ and $Q$, so $G=MQ$ also normalises $Q$.
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
   reason: Conjugation gives the action of $G$ on the four subgroups $Q$ of order $3$, with kernel $M$.
@@ -170,6 +167,9 @@ requires:
 - atom: grp.zoo.dn-normal-form
   capability: apply
   reason: The rules $x^5=e$, $t^2=e$ and $t x t^{-1}=x^{-1}$, together with the unique forms $r^i s^\epsilon$, identify the group of the candidate as $D_5$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser $N_G(Q)$ is a subgroup containing $Q$; since the kernel $M$ normalises $Q$ as well, $N_G(Q)$ contains $MQ=G$, so $Q$ is normal.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]

@@ -58,16 +58,16 @@ requires:
   reason: The quotients of orders $21$ or $15$ in (a), and $12$, $44$ or $33$ in (c), are solvable because they have order less than $60$.
 - atom: grp.solvable.closure-properties
   capability: apply
-  reason: In every part, solvability of $G$ is deduced from a solvable normal Sylow subgroup and solvable quotient by closure under extensions.
+  reason: In parts (a), (c), (d) and (e), solvability of $G$ is deduced from a solvable normal subgroup and a solvable quotient by closure under extensions.
 - atom: grp.solvable.p-groups-solvable
   capability: apply
   reason: The quotients of order $8$ in (d) and the Sylow subgroups of prime-power order are solvable as finite $p$-groups.
 - atom: grp.solvable.false-three-primes-always-solvable.witness
   capability: apply
   reason: The witness $A_5$ of order $60 = 2^2 \cdot 3 \cdot 5$ is the non-solvable group that answers (b).
-- atom: x.grp.solvable.mixed-sheet.14.solution
+- atom: grp.classification.twice-odd-index-two
   capability: apply
-  reason: Part (e) quotes the conclusion from Exercise 14 that a group of order $210$ has a normal subgroup of order $105$.
+  reason: In part (e), the theorem on groups of order twice an odd number gives a normal subgroup of index $2$, hence of order $105$ in a group of order $210$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] in (a) and (c); [[tech.act-on-itself-by-translation]]

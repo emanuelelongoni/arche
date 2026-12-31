@@ -43,15 +43,15 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: It says $\mathbb F_q^\ast$ is the cyclic group $C_{q-1}$, so the number of homomorphisms to $C_m$ is $\gcd(m,q-1)$.
-- atom: grp.linear.false-derived-subgroup-of-gl2-f2.witness
-  capability: apply
-  reason: It supplies the exceptional derived subgroup of order $3$ in $GL_2(\mathbb F_2)$, making the quotient have order $2$ and the count $\gcd(4,2)=2$.
 - atom: grp.homs.correspondence
   capability: apply
   reason: It turns the subgroups between $SL_n(\mathbb F_q)$ and $GL_n(\mathbb F_q)$ into subgroups of their quotient.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: A cyclic group of order $q-1$ has one subgroup for each divisor, giving four for $q=7$ and one for $q=2$.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: Part 4 gives the derived series of $GL_2(\mathbb F_2)$ with orders $6,3,1$, so $GL_2(\mathbb F_2)'$ has order $3$ and the quotient has order $2$.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: homomorphisms to an abelian group are counted on $G/G''$.'

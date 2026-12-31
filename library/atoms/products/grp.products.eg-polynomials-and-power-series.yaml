@@ -31,6 +31,6 @@ requires:
 - atom: ring.seq.series
   capability: read
   reason: The definition of formal power series identifies $\sum_{n\ge0}c_nx^n$ with its coefficient sequence and supplies its multiplication, as in $x\cdot x=x^2$.
-- atom: ring.content.polynomials
+- atom: ring.poly.degree
   capability: read
-  reason: The formal-polynomial entry supplies the finite-support description carried by the isomorphism onto the polynomials.
+  reason: It defines a polynomial as a finite sum of powers of $X$, so polynomials correspond exactly to finitely supported coefficient sequences.

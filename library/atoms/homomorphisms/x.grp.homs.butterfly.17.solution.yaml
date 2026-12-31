@@ -38,9 +38,6 @@ requires:
 - atom: grp.homs.butterfly
   capability: apply
   reason: It matches the wings with the body, so non-abelian wings force the body $C/K$ to be non-abelian.
-- atom: grp.zoo.s4
-  capability: apply
-  reason: It supplies the subgroups of $S_4$ of order at least $6$, the fact that $S_4$ has $24$ elements, and the fact that the only subgroups containing a copy of $S_3$ are that copy and $S_4$.
 - atom: grp.permutations.normal-subgroups-of-s4
   capability: apply
   reason: It lists the normal subgroups of $S_4$ and of $A_4$, which is why $A_0$ contains $V_4$ and why the quotients of $A_4$ are abelian.
@@ -68,6 +65,9 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Since $A_0 \cap B = \lbrace e \rbrace$ with $A_0 = V_4$, the product count gives $L = V_4 B = S_4$ its $24$ elements.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: 'It tabulates all subgroups of $S_4$ by order: four copies of $S_3$, three subgroups of order $8$ isomorphic to $D_4$, one subgroup $A_4$ of order $12$, and $S_4$ itself, which are exactly the subgroups of order at least $6$.'
 annotations:
   technique_note:
   - None from the registry. Part (b) runs through the list of subgroups and normal subgroups of $S_4$,

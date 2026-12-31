@@ -33,15 +33,15 @@ requires:
 - atom: grp.zoo.d4
   capability: state
   reason: Completeness of the list of eight corner permutations is justified by the statement that a square has eight symmetries.
-- atom: grp.foundations.subgroup
-  capability: read
-  reason: To conclude $P\le S_4$, the solution checks that $P$ contains the identity and is closed under products and inverses, as required for a subgroup.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The index of the eight-element subgroup $P$ in $S_4$ is obtained as $24/8=3$.
-- atom: comb.tally.maps
+- atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: The bound of eight elements for $P$ is obtained by counting $4$, then $2$, then $1$ choices for the images of successive corners.
+  reason: Checking that $P$ contains $e$ and is closed under products and inverses is the subgroup test that gives $P \le S_4$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counting rules give the bound $4\cdot 2\cdot 1\cdot 1 = 8$ from the successive choices for the images of the corners.
 annotations:
   technique_note:
   - None from the registry. Each symmetry is written as a permutation of the corners, and counting finishes

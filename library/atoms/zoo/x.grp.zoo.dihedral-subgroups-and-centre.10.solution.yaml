@@ -34,9 +34,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: A subgroup is normal once it contains every conjugate of each element, as checked for $r^k$.
-- atom: grp.zoo.dn
+- atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: The elements of $D_n$ are rotations or reflections, and conjugating $r^k$ by a reflection sends it to $r^{-k}$.
+  reason: The normal form theorem lists every element of $D_n$ as a rotation or a reflection, and its multiplication rule shows that conjugating $r^k$ by a reflection gives $r^{-k}$.
 annotations:
   technique_note:
   - None from the registry. Lagrange's theorem excludes the reflections, and normality is checked on the two kinds

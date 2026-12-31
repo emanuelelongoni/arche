@@ -25,9 +25,6 @@ requires:
 - atom: grp.nilpotent.eg-heisenberg-over-rings
   capability: apply
   reason: With $R=\mathbb{Z}/4$ it gives $H(\mathbb{Z}/4)$ of order $64$, its centre and the quotient map to $\mathbb{Z}/4\times\mathbb{Z}/4$.
-- atom: grp.solvable.abelianisation-universal-property
-  capability: apply
-  reason: Because $G/Z$ is abelian, the quotient map kills commutators, which is what gives $G'\le Z$.
 - atom: grp.cosets.centre
   capability: read
   reason: The subgroup written as $Z$ in $G/Z$ and in $G'\le Z$ is the centre.
@@ -43,6 +40,9 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: It turns a cyclic group whose exponent is $4$ into a group of order $4$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Because $G/Z$ is abelian, the smallest-abelian-kernel formulation gives $G'\le Z$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

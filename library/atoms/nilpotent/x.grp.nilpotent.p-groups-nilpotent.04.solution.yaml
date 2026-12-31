@@ -28,9 +28,6 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Since $t$ has order $b$, the subgroup $\langle t\rangle$ has $b$ elements, so $H$ has order $2b$.
-- atom: grp.zoo.dn
-  capability: apply
-  reason: The relations $s^{-1}ts=t^{-1}$ and $s\notin\langle t\rangle$ identify $H$ with $D_b$.
 - atom: grp.cosets.centre
   capability: apply
   reason: The proof computes the centre of $D_b$ and finds it trivial for odd $b\ge3$.
@@ -43,6 +40,9 @@ requires:
 - atom: grp.nilpotent.closure-properties
   capability: apply
   reason: Subgroups of nilpotent groups are nilpotent, so $D_n$ cannot be nilpotent when it contains the subgroup $H\cong D_b$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The subgroup $H$ has order $2b$ and contains $t$ of order $b$ inverted by the involution $s\notin\langle t\rangle$, so the recognition lemma gives $H\cong D_b$.
 annotations:
   technique_note:
   - None from the registry. The solution transfers a known failure from a subgroup to the whole group,

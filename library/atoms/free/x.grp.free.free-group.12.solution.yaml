@@ -41,15 +41,15 @@ requires:
 - atom: grp.free.eg-maps-of-sets-induce-homomorphisms
   capability: apply
   reason: Part (c) uses the induced homomorphism from a bijection of symbol sets and its inverse.
-- atom: grp.foundations.check-on-generators
-  capability: apply
-  reason: It identifies the composite with $f$ once they agree on $X$.
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
   reason: The conclusion that $f$ is an isomorphism uses closure of isomorphisms under composition.
 - atom: grp.homs.isomorphic-groups
   capability: read
   reason: Part (c) calls the resulting bijective homomorphism an isomorphism, which is the notion defined here.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It says that two homomorphisms out of $F(X)$ which agree on $X$ are equal, which identifies the composite with $f$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] in (c). Parts (a) and (b) apply the basis criterion and compute a single

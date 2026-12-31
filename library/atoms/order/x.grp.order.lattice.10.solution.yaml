@@ -30,9 +30,6 @@ references:
 - grp.order.sublattice-and-homomorphism
 - x.grp.order.lattice.02
 requires:
-- atom: x.grp.order.lattice.02
-  capability: apply
-  reason: Part (c) quotes this entry for the claim that the positive integers form a non-complete sublattice of the complete lattice $(\mathbb{N},\mid)$.
 - atom: grp.foundations.lattice
   capability: read
   reason: Parts (a), (d) and (f) use the defining properties of a lattice and of a complete lattice.
@@ -48,6 +45,9 @@ requires:
 - atom: grp.order.complete-lattice
   capability: apply
   reason: Part (f) uses statement 3 to obtain the least and greatest elements $0$ and $1$ when $S$ or $T$ is empty.
+- atom: grp.order.eg-divisibility-complete
+  capability: apply
+  reason: Part (c) uses that $(\mathbb{N},\mid)$ is a complete lattice.
 annotations:
   technique_note:
   - 'None from the registry. Part (f) makes the move of testing against a bound: to show $\bigvee S \le

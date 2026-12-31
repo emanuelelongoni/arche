@@ -43,9 +43,6 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: It gives $[G:N_G(M)]\cdot[N_G(M):M]=[G:M]=p$, so $[G:N_G(M)]=1$.
-- atom: grp.cosets.normaliser
-  capability: apply
-  reason: It lets the equality $N_G(M)=G$ be read as normality of $M$ in $G$.
 - atom: grp.actions.smallest-prime-index
   capability: apply
   reason: In part (b) it shows that a subgroup of index $p$, the smallest prime dividing $|G|=p^n$, is normal.
@@ -67,6 +64,9 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: It makes the kernel $K=M$ normal in $G$, so $M$ is normal.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It states that a subgroup is normal in $G$ exactly when its normaliser is $G$, which is how part (a) concludes that $M$ is normal.
 annotations:
   technique_note:
   - '[[tech.climb-by-normalisers]] for (a); [[tech.use-the-smallest-prime-divisor]] for (b); [[tech.act-on-cosets]]

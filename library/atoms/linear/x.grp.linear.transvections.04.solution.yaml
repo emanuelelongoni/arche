@@ -27,9 +27,9 @@ requires:
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: It justifies line D's conclusion that $N$ has rank $1$ when $N^2=0$ and $N\ne0$ in dimension $2$.
-- atom: grp.linear.transvections-generate
-  capability: read
-  reason: The counterexample to line Y uses the elementary transvection $E_{12}(1)$, for which $E_{12}(1)-I=e_{12}$ is non-zero with square $0$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines $E_{12}(1)$ and states that a transvection $g$ has $g-I$ of rank $1$ with $(g-I)^2=0$, so $E_{12}(1)-I$ is a non-zero matrix whose square is $0$.
 annotations:
   technique_note:
   - None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation

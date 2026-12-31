@@ -28,9 +28,9 @@ requires:
 - atom: grp.solvable.derived-subgroup
   capability: read
   reason: The conclusion that the unitriangular matrices lie in $B'$ uses the definition of the derived subgroup.
-- atom: lin.bases.matrix-laws
-  capability: apply
-  reason: The missing step is a computation of the matrix product $h u_x h^{-1}$, so the rule for multiplying matrices is needed.
 - atom: grp.linear.elementary-matrix-relations
   capability: apply
   reason: The quoted identity $u_x u_y = u_{x+y}$ is one of the elementary transvection relations used in the calculation.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The missing step needs the entrywise multiplication rule $(AB)_{ij}=\sum_k a_{ik}b_{kj}$ for the displayed $2\times2$ matrices.

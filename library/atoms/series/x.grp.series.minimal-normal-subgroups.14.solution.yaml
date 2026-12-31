@@ -71,12 +71,12 @@ requires:
 - atom: grp.products.internal-semidirect-product
   capability: apply
   reason: The subgroup $\Pi$ meets $B$ trivially and $\operatorname{Aut}(G) = B\,\Pi$, so this criterion describes $\operatorname{Aut}(G)$ as a semidirect product.
-- atom: grp.series.eg-minimal-normal-subgroups-of-standard-groups
-  capability: apply
-  reason: It records the three minimal normal subgroups of $C_2 \times C_2$, so an automorphism need not preserve the two coordinate subgroups.
 - atom: grp.homs.aut-of-v4
   capability: apply
   reason: It shows that every permutation of the three non-identity elements of $C_2 \times C_2$ is an automorphism, explaining why the first step fails for $S = C_2$.
+- atom: grp.series.eg-growing-a-direct-product-of-conjugates-in-v4
+  capability: apply
+  reason: It states that every subgroup of order 2 of V4 is a minimal normal subgroup and names three such subgroups, so C2×C2 has three minimal normal subgroups.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups, and

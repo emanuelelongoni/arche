@@ -44,9 +44,9 @@ requires:
 - atom: grp.classification.twice-odd-index-two
   capability: apply
   reason: It identifies the subgroup of order $21$ as the unique index-$2$ subgroup and as the odd-order elements.
-- atom: grp.cosets.lagrange
+- atom: grp.cosets.order-of-element-divides
   capability: apply
-  reason: It ensures that every element of an odd-order subgroup has odd order.
+  reason: For each element of $L$, its order divides $|L|$, which is odd, so every element of $L$ has odd order.
 annotations:
   technique_note:
   - None from the registry. Part (a) computes in the quotient of order $2$, part (d) applies the theorem

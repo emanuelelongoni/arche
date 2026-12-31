@@ -33,9 +33,9 @@ requires:
 - atom: grp.foundations.integer-powers
   capability: read
   reason: Every line of the displayed proof uses group powers such as $(\sigma\tau)^m$, $\sigma^m$ and $\tau^m$.
-- atom: grp.foundations.shifted-power-law
-  capability: read
-  reason: Its consequence for commuting elements is exactly the identity $(\sigma\tau)^m=\sigma^m\tau^m$ asserted in step 2.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: read
   reason: It explains why an equation such as $(\sigma\tau)^m=e$ in steps 4 and 6 gives a divisibility statement about the order.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: For commuting elements, item 4 gives $(\sigma\tau)^m=\sigma^m\tau^m$, the identity asserted in step 2.

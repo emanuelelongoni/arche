@@ -19,9 +19,6 @@ task:
 references:
 - grp.zoo.dicn
 requires:
-- atom: grp.zoo.dicn
-  capability: read
-  reason: The presentation of $\mathrm{Dic}_n$ and the known order $4n$ with normal forms are the definition and data of the dicyclic group.
 - atom: grp.foundations.involution
   capability: read
   reason: Part (a) asks for the number of involutions, so the meaning of an involution is needed.
@@ -31,3 +28,6 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: read
   reason: Part (b) asks for cyclic subgroups $N$ and $C$, so the notion of a cyclic group is required.
+- atom: grp.free.dicyclic-presentation
+  capability: read
+  reason: The theorem gives the presentation $a^{2n}=e$, $b^2=a^n$, $bab^{-1}=a^{-1}$, the order $4n$ and the unique normal forms $a^i b^j$ with $0 \le i < 2n$ and $j \in \{0,1\}$.

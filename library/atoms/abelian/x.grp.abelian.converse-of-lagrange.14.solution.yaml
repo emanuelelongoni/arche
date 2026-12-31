@@ -76,7 +76,7 @@ requires:
   reason: It turns the kernel $P[p]$ of order $p$ and the image $P^p$ into $|P^p|=p^{n-1}$.
 - atom: grp.foundations.order-of-power
   capability: apply
-  reason: It gives $|z^p|=p^{n-1}>1$, so $p\mid |z|$, and then $|z^p|=|z|/p$ yields $|z|=p^n$.
+  reason: With $|z^p|=p^{n-1}$ known because $z^p$ generates $P^p$, its statement that $|z^p|$ divides $|z|$ and its formula $|z^p|=|z|/\gcd(|z|,p)$ force $p\mid |z|$ and then $|z|=p^n$.
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: It identifies $|\langle x\rangle|$ with $|x|$ and, at the end, makes $|z|=p^n$ give $P=\langle z\rangle$.

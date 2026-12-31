@@ -43,12 +43,12 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The surjective map with kernel $U'$ identifies $U/U'$ with the space of first superdiagonals.
-- atom: grp.linear.vector-space-basis
-  capability: read
-  reason: The last sentence uses linear independence of the first superdiagonals, so the meaning of linear independence in a vector space is needed.
 - atom: grp.abelian.minimal-number-of-generators
   capability: read
   reason: The conclusion that $U$ needs three generators and that the three elementary matrices attain the bound uses the meaning of the least number of generators.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The last sentence needs the definition of linear independence in $\mathbb F_2^3$.
 annotations:
   technique_note:
   - '[[tech.abelianise]].'

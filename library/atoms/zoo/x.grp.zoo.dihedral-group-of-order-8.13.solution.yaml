@@ -38,12 +38,12 @@ requires:
 - atom: grp.homs.image-of-normal-subgroup
   capability: apply
   reason: An isomorphism between $G$ and $S_3$, and its inverse, carries normal subgroups to normal subgroups, so the normal subgroups of $G$ match those listed for $S_3$.
-- atom: grp.zoo.s3
-  capability: apply
-  reason: It lists the normal subgroups $\lbrace e\rbrace$, $A_3$ and $S_3$ of $S_3$, leaving only the three cases examined for $H$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: When $H=A_3$ has order $3$, Lagrange's theorem leaves only $\lbrace e\rbrace$ and $A_3$ as subgroups.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: This theorem states that the normal subgroups of $S_3$ are $\lbrace e\rbrace$, $A_3$ and $S_3$, leaving the three cases examined for $H$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian ones are dismissed

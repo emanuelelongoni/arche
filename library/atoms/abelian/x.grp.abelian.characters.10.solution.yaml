@@ -39,13 +39,13 @@ requires:
   reason: The notation $\chi\in\widehat{G}$, the values $\chi(g)$ and their inverses are those of characters of $G$.
 - atom: lin.spaces.functions
   capability: apply
-  reason: The space of functions $G\to\mathbb{C}$ and the coordinate functions on single elements are the finite-dimensional space used in (c).
+  reason: The pointwise vector space of all functions $G\to\mathbb{C}$ is the ambient space in which part (c) speaks of a basis.
 - atom: lin.coords.between
   capability: apply
   reason: A spanning set of $|G|$ characters contains a basis, so this statement reducing a spanning set to a basis is used.
 - atom: grp.series.finite-bases-have-the-same-cardinality
   capability: apply
-  reason: Since the space has dimension $|G|$ and the spanning set of characters also has $|G|$ members, equality of the number of vectors in all bases identifies it as a basis.
+  reason: Once a basis contained in the characters is found, every basis has $|G|$ elements, so that basis must be the whole set of $|G|$ characters.
 - atom: lin.coords.basis
   capability: read
   reason: (c) concludes that the characters are a basis, so the definition of a basis is required.

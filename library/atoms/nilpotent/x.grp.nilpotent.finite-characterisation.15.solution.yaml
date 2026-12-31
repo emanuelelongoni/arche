@@ -41,12 +41,9 @@ requires:
 - atom: grp.nilpotent.lower-central-series
   capability: apply
   reason: It defines the lower series terms used to read the nilpotency class off from the first trivial one.
-- atom: grp.nilpotent.lower-central-series-properties
-  capability: apply
-  reason: It identifies the second lower central term with the derived subgroup, so the computed $\gamma_2$ terms also give $D_8'$ and $H'$.
 - atom: grp.nilpotent.series-of-products
   capability: apply
-  reason: It says that the derived series splits factorwise on a direct product, justifying $(A \times B)' = A' \times B'$ here.
+  reason: It gives $\gamma_2(A\times B)=\gamma_2(A)\times\gamma_2(B)$, and with $\gamma_2(G)=G'$ this yields $(A\times B)'=A'\times B'$.
 - atom: grp.solvable.derived-series
   capability: read
   reason: This defines the derived length that is read off from $D_8'$ and $H'$.

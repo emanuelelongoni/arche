@@ -27,10 +27,10 @@ requires:
   reason: The argument works over the field $k$, forms $k(t)$ and uses that nonzero elements have inverses when solving the equations.
 - atom: ring.multiple.derivative
   capability: read
-  reason: It gives the formal derivative of $F(\gamma(t))$ and of the quotient $\frac vu$ used in the last step.
+  reason: It defines the formal derivatives of the polynomials $u,v,w$ and of $F(\gamma(t))$.
 - atom: ring.multiple.product
   capability: apply
-  reason: The differentiation of $F(\gamma(t))=0$ and of $uv'-vu'$ uses the product rule.
+  reason: The product rule supplies the formal differentiation of the products in $F(\gamma(t))$.
 - atom: ring.poly.degree
   capability: read
   reason: The proof takes $e$ as the greatest degree of $u,v,w$ and compares it with the degrees $2e-2$ and $(d-1)e$.

@@ -26,9 +26,6 @@ references:
 - grp.zoo.q8
 - tech.project-onto-a-factor
 requires:
-- atom: grp.zoo.cn
-  capability: apply
-  reason: The solution writes $C_4 = \mathbb{Z}/4$ and uses reduction modulo $2$ with kernel $\lbrace 0, 2 \rbrace$.
 - atom: grp.products.fibre-product
   capability: apply
   reason: The fibre product of the reduction with itself is subdirect of order $16/2 = 8$, and the diagonal is the fibre product of the identity with itself.
@@ -47,6 +44,9 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: The condition $xZ = yZ$ in the fibre product is converted into $y = \pm x$.
+- atom: grp.zoo.cn-quotients
+  capability: apply
+  reason: For $n=4$ and $d=2$ it gives reduction modulo $2$ as a surjection onto the quotient of order $2$, with kernel the subgroup of order $2$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: the bound $|L| \ge 4$ in (a) comes from the projection onto the first

@@ -59,12 +59,6 @@ requires:
 - atom: grp.series.direct-factors-and-normality
   capability: apply
   reason: Part 4 gives $N\le C_G(A)=B\times Z(A)=B$ when $N\cap A=1$.
-- atom: x.grp.series.composition-factors-in-practice.10
-  capability: apply
-  reason: Since $|V|$ and $|T|$ are coprime, every subgroup of $B=VT$ is a subgroup of $V$ times one of $T$, giving $5\cdot2=10$.
-- atom: grp.zoo.v4
-  capability: apply
-  reason: It supplies the five subgroups of $V_4$ used in the count $5\cdot2=10$.
 - atom: grp.series.length-inequalities
   capability: apply
   reason: For the direct product of four simple groups it gives $r=\operatorname{cl}=l=4$.
@@ -80,9 +74,6 @@ requires:
 - atom: grp.series.composition-series-of-cyclic-groups
   capability: apply
   reason: It gives $c(C_6)=2$ in the computation $c(C_2\times C_3\times A_5)=2+2+2=6$.
-- atom: x.grp.series.mixed-sheet.02.solution
-  capability: apply
-  reason: It gives $c(B)=c(V_4\times C_3)=9$ used in the recursion for $c(G)$.
 - atom: grp.series.krull-remak-schmidt
   capability: apply
   reason: It forces a Remak decomposition to use indecomposable normal subgroups of orders $2,2,3,60$.
@@ -98,6 +89,12 @@ requires:
 - atom: grp.series.characteristic-series
   capability: apply
   reason: It gives $\operatorname{ch}(G)=3$ from the eight characteristic subgroups and the six longest chains.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Since $|V|$ and $|T|$ are coprime, it gives that every subgroup of $B=V\times T$ is a subgroup of $V$ times a subgroup of $T$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It lists the five subgroups of $V_4$, giving the factor $5$ in $5\cdot2=10$.
 annotations:
   technique_note:
   - '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]

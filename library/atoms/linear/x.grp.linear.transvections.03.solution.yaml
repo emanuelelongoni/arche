@@ -33,9 +33,6 @@ requires:
 - atom: grp.cosets.centraliser
   capability: apply
   reason: 'The commuting condition determines the centraliser $\lbrace \pm E_{12}(b): b\in\mathbb F_q\rbrace$ in part (b).'
-- atom: grp.linear.transvections-generate
-  capability: read
-  reason: The identification $E_{12}(1)=I+e_{12}$ and the elementary transvection notation are used in (b) and (c).
 - atom: grp.linear.two-by-two-trace-determinant-identity
   capability: apply
   reason: The step $\det g=a^2=1$ in part (b) uses the two-by-two determinant formula.
@@ -48,6 +45,9 @@ requires:
 - atom: grp.linear.transvections-conjugate
   capability: apply
   reason: It says that all or exactly half of the transvections are conjugate to $E_{12}(1)$ according as $q$ is even or odd, which gives the comparison in (c).
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines the elementary transvection $E_{12}(1)$ through $E_{ij}(c)v=v+c\,v_j\,e_i$, which gives $E_{12}(1)=I+e_{12}$ in the commuting computation.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]], run backwards: the order of the group and of the

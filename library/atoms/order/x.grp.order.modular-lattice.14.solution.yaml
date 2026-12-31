@@ -27,9 +27,6 @@ references:
 - grp.zoo.d4-quotient-by-centre
 - tech.lift-from-a-quotient
 requires:
-- atom: grp.order.eg-normal-subgroup-lattices
-  capability: apply
-  reason: The example gives the chains of normal subgroups for $S_3$, $A_4$ and $S_4$ that make those three lattices distributive in part (a).
 - atom: grp.order.eg-diamonds-among-normal-subgroups
   capability: apply
   reason: The diamonds listed for $V_4$, $Q_8$ and $D_4$ are the copies of $M_3$ that make their normal subgroup lattices non-distributive.
@@ -51,6 +48,9 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: read
   reason: The meaning of a sublattice is needed to say that the interval above $N$ is a sublattice of $\operatorname{NSub}(G)$ and contains a copy of $M_3$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example gives the chains of normal subgroups of $S_3$, $A_4$ and $S_4$ used in part (a).
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the diamond is found in $G/N$ and lifted to the subgroups containing

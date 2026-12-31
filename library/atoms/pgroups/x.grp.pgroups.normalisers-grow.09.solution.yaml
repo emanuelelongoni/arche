@@ -31,9 +31,6 @@ requires:
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
   reason: Both (a) and (b) use that a maximal subgroup of a finite $p$-group is normal of index $p$.
-- atom: grp.cosets.prime-order-cyclic
-  capability: apply
-  reason: The quotient $G/M$ of order $p$ is cyclic.
 - atom: grp.foundations.cyclic-is-abelian
   capability: apply
   reason: It makes the cyclic quotient $G/M$ abelian, so commutators die there.
@@ -49,9 +46,6 @@ requires:
 - atom: grp.solvable.derived-series
   capability: apply
   reason: Part (c) works with $G = G^{(0)}$ and the successive derived subgroups in the derived series.
-- atom: grp.solvable.derived-length-and-abelian-series
-  capability: apply
-  reason: It connects reaching the trivial subgroup by the derived series with being solvable, which is the final inference of (c).
 - atom: grp.solvable.solvable-group
   capability: read
   reason: The conclusion that $G$ is solvable uses the definition of a solvable group named in part (c).

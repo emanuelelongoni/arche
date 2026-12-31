@@ -14,15 +14,9 @@ refutes: grp.foundations.false-never-union-of-three
 references:
 - grp.zoo.q8
 requires:
-- atom: grp.foundations.subgroup
-  capability: read
-  reason: The witness exhibits three subgroups of $V_4$ whose union is all of $V_4$.
-- atom: grp.foundations.subgroup-conventions
-  capability: read
-  reason: Each of the three subgroups is proper because it is not the whole of $V_4$.
 - atom: grp.zoo.v4-subgroup-lattice
   capability: apply
-  reason: This theorem lists the three two-element subgroups of $V_4$, so the three sets in the displayed union are subgroups.
+  reason: This theorem states that $V_4$ is the union of its three proper subgroups of order $2$, which supplies the counterexample.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B06.lean
   declaration: Arche.Lessons.Sol.L1.B06.never_union_of_three_false

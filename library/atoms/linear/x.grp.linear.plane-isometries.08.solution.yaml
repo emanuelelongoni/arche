@@ -31,9 +31,6 @@ requires:
 - atom: grp.linear.rotation-reflection-rules
   capability: apply
   reason: Rule (R1) gives $\mathrm{Rot}(\alpha)\mathrm{Rot}(\theta)\mathrm{Rot}(-\alpha)=\mathrm{Rot}(\theta)$ and rule (R3) gives the conjugate of a rotation by a reflection.
-- atom: grp.linear.rotation-and-reflection-composition-identities
-  capability: apply
-  reason: It supplies the mixed products $\mathrm{Ref}(\varphi)\mathrm{Rot}(\theta)=\mathrm{Ref}(\varphi-\theta/2)$ and $\mathrm{Rot}(\theta)\mathrm{Ref}(\varphi)=\mathrm{Ref}(\varphi+\theta/2)$ used in the computations.
 - atom: grp.actions.conjugacy-class
   capability: read
   reason: The computations list exactly the elements obtained by conjugating the given rotation or reflection, which is what the definition asks for in a conjugacy class.

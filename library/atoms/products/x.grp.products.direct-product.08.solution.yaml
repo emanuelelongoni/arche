@@ -58,9 +58,6 @@ requires:
 - atom: grp.products.eg-s3-indecomposable
   capability: apply
   reason: The non-example supplies the proof that $S_3$ cannot be written as a product of two non-trivial groups.
-- atom: grp.zoo.a4
-  capability: apply
-  reason: The data sheet gives the three double transpositions and eight $3$-cycles that are the non-identity elements of $A_4$.
 - atom: grp.products.centre-of-product
   capability: apply
   reason: It says the centre of $C_2 × K$ contains $C_2 × 1$, so an isomorphic $A_4$ would have a non-trivial centre.
@@ -85,6 +82,9 @@ requires:
 - atom: grp.foundations.cyclic-classification
   capability: apply
   reason: It says cyclic groups of the same finite order are isomorphic, giving $C_{12} ≅ C_3 × C_4$ once that product is cyclic of order $12$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It states that $A_4$ consists of $e$, the three double transpositions and the eight $3$-cycles, and that its centre is trivial.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], [[tech.transport-structure-along-an-isomorphism]].'

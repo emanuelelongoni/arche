@@ -41,9 +41,6 @@ requires:
 - atom: grp.free.universal-property
   capability: apply
   reason: It produces the endomorphism $\theta_n$ with $\theta_n(x)=x$ and $\theta_n(y)=x^n y$.
-- atom: grp.foundations.check-on-generators
-  capability: apply
-  reason: It shows that the composites such as $\theta_{-n}\circ\theta_n$ are the identity because they agree on $x$ and $y$.
 - atom: grp.free.basis-criterion
   capability: apply
   reason: It is used to show that $B_n$ is a free basis and that the reduced word $s^{n+1}t^{-n}$ keeps $T_n$ from being one.
@@ -53,6 +50,9 @@ requires:
 - atom: grp.foundations.generating-set
   capability: apply
   reason: It lets $y\in T_n$ and $x=x^{n+1}(x^n)^{-1}$ show that $T_n$ generates $F(x,y)$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that homomorphisms out of $F(x,y)$ are equal when they agree on the generating symbols $x$ and $y$, so the composites are the identity.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]]: the automorphisms $\theta_n$ are defined by choosing the images

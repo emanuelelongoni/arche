@@ -54,9 +54,6 @@ requires:
 - atom: grp.nilpotent.stability-group-coprime
   capability: apply
   reason: The coprime stability theorem then forces every prime dividing the order of $\alpha$ to divide $|G|$.
-- atom: grp.products.eg-order-21
-  capability: apply
-  reason: The counterexample is the group $C_7 \rtimes C_3$ of order $21$ presented as this example describes.
 - atom: grp.free.homs-out-of-a-presentation
   capability: apply
   reason: The map $\alpha$ with $\alpha(x)=x^{-1}$ and $\alpha(y)=y$ is shown to respect the displayed relations, so it defines an automorphism.
@@ -66,6 +63,9 @@ requires:
 - atom: grp.nilpotent.lower-central-series
   capability: apply
   reason: The closing computation uses that the lower central series stops at $\gamma_2 = \gamma_3 = \langle x\rangle$.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The counterexample is the non-abelian group $C_7 \rtimes C_3$ of order $21$, with generators of orders $7$ and $3$ fulfilling $bab^{-1}=a^2$, as defined here.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]], [[tech.check-on-generators]].'

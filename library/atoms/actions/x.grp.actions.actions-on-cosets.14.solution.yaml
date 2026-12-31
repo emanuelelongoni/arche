@@ -40,7 +40,7 @@ requires:
   reason: The action of $S_4$ on four points is identified with $S_4/K$, where $K$ is the stabiliser of $4$.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
-  reason: Orbit-stabiliser gives that each orbit size divides $|H|$ and rules out a transitive subgroup of order $8$ by bounding its orbit sizes.
+  reason: Orbit-stabiliser gives that every orbit size divides $|H|$, so a transitive subgroup has order divisible by $4$ and an intransitive subgroup of order $8$ has all orbits of size at most $2$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Lagrange's theorem restricts the order of $H$ to divisors of the order $24$ of $S_4$ once $4$ divides $|H|$.
@@ -52,7 +52,7 @@ requires:
   reason: A non-cyclic subgroup of order $4$ is a Klein four-group, consisting of the identity and three elements of order $2$.
 - atom: grp.permutations.disjoint-permutations-commute
   capability: apply
-  reason: The transposition $(c d)$ and the product $(a b)(c d)$ commute with $(a b)$ because their supports are disjoint.
+  reason: Disjoint permutations commute, so $(a b)$ commutes with $(c d)$ and hence also with their product $(a b)(c d)$.
 - atom: grp.permutations.klein-four-in-s4
   capability: read
   reason: The normal subgroup made of the identity and the three double transpositions supplies the transitive Klein four-group in $S_4$.

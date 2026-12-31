@@ -46,9 +46,6 @@ requires:
 - atom: grp.homs.power-subgroup-fully-invariant
   capability: apply
   reason: The description $⟨b^2⟩$ as the set of $x^2$ with $x∈G$ exhibits it as $G^2$, which is fully invariant.
-- atom: grp.homs.centre-characteristic
-  capability: apply
-  reason: The description $Ω$ by the equation $x^2=e$ makes it fully invariant by part 3 of the theorem on subgroups described without choices.
 - atom: grp.homs.characteristic-subgroup
   capability: read
   reason: Deciding that the remaining four subgroups are not characteristic uses the definition of a characteristic subgroup.
@@ -67,6 +64,9 @@ requires:
 - atom: grp.order.finite-injective-iff-surjective
   capability: apply
   reason: Once the endomorphism of the finite group $G$ is onto, the finite-set criterion makes it bijective and hence an automorphism.
+- atom: grp.homs.centre-characteristic.proof-push-the-property
+  capability: apply
+  reason: For $\Omega=\{x\in G:x^2=e\}$ the proof gives $f(x)^2=f(x^2)=e$ for every endomorphism $f$ and notes that bijectivity was never used, so $\Omega$ is fully invariant.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]], [[tech.pin-down-a-map-by-generator-images]].'

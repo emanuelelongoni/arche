@@ -28,9 +28,6 @@ references:
 - grp.zoo.dn
 - x.grp.permutations.conjugacy.18
 requires:
-- atom: x.grp.permutations.conjugacy.18
-  capability: apply
-  reason: Part (a) starts from Exercise 18's writing $σ=ts$ with the maps $a_i↦a_{-i}$ and $a_i↦a_{1-i}$ on each cycle.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
   reason: The cases after the construction classify $σ$ by whether its disjoint cycles have length at least $3$, length $1$ or $2$.
@@ -52,6 +49,9 @@ requires:
 - atom: grp.zoo.s3
   capability: read
   reason: Part (b) uses that the elements of $S_3$ are the identity, three transpositions and two $3$-cycles.
+- atom: x.grp.permutations.conjugacy.18.solution
+  capability: apply
+  reason: Part (a) uses the explicit permutations constructed there on each cycle, sending $a_i$ to $a_{-i}$ and to $a_{1-i}$.
 annotations:
   technique_note:
   - None from the registry. Part (a) repairs the factorisation of Exercise 18 in the cases where one factor

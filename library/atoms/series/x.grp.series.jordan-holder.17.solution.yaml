@@ -78,9 +78,6 @@ requires:
 - atom: grp.homs.n-over-c
   capability: apply
   reason: It embeds $G/C_G(M)$ in $\operatorname{Aut}(M)$ under conjugation on $M$.
-- atom: grp.zoo.cn-automorphisms
-  capability: apply
-  reason: It gives $|\operatorname{Aut}(M)|=\varphi(n/p)$ for the cyclic group $M$ of order $n/p$.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Since $M\le C_G(M)$, it makes $[G:C_G(M)]$ divide $[G:M]=p$.
@@ -98,7 +95,10 @@ requires:
   reason: It makes $\langle a\rangle\cap\langle b\rangle$ trivial for the commuting elements of coprime prime orders.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
-  reason: From $(ab)^t=e$ it gives that the orders $r$ and $s$ both divide $t$, so $rs$ divides $t$.
+  reason: Once $a^t=e$ and $b^t=e$ have been obtained from the trivial intersection, it makes the orders $r$ and $s$ divide $t$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(M)|=\varphi(n/p)$ for the cyclic group $M$ of order $n/p$.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]]: induction on the number of composition factors, removing the top

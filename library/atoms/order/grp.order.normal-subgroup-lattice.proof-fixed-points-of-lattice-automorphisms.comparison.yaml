@@ -34,6 +34,6 @@ requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: read
   reason: The fixed-point proof reads normality as being fixed by the conjugation action on the subgroup lattice.
-- atom: grp.order.knaster-tarski
-  capability: read
-  reason: The closure of pre-fixed points under meets is the first step of the Knaster-Tarski pre-fixed-point proof.
+- atom: grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+  capability: apply
+  reason: The comparison uses that the pre-fixed points of an order-preserving map are closed under meets, the starting fact of this proof.

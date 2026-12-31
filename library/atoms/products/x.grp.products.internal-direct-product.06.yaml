@@ -25,9 +25,6 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The subgroups $H_1, \dots, H_n$ are assumed to be normal in $G$.
-- atom: grp.cosets.product-set
-  capability: read
-  reason: The product $H_1 \cdots H_n$ and the products $H_1 \cdots H_{k-1}$ are products of subsets of $G$.
 - atom: grp.products.direct-product
   capability: read
   reason: Line D and the map $\mu$ use the direct product $H_1 \times \dots \times H_n$.
@@ -43,3 +40,6 @@ requires:
 - atom: grp.products.internal-direct-product-multiplication-isomorphism
   capability: read
   reason: 'Line D states that the multiplication map $\nu : M \times H_n \to G$ is an isomorphism.'
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The products $H_1 \cdots H_n$ and $H_1 \cdots H_{k-1}$ are products of several subsets of $G$.

@@ -24,12 +24,6 @@ references:
 - grp.zoo.q-not-finitely-generated
 - grp.zoo.q8
 requires:
-- atom: grp.free.universal-property
-  capability: apply
-  reason: The universal property turns an assignment of images into a homomorphism exactly when the relations of the free generators are preserved, which is what each attempted map fails to do.
-- atom: grp.zoo.infinite-dihedral
-  capability: read
-  reason: It defines the two order-$2$ generators $s$ and $t$ whose relation $s^2 = e$ blocks the map to $\mathbb{Z}$.
 - atom: grp.zoo.q8
   capability: read
   reason: It gives $Q_8$ with generators $i$ and $j$ satisfying $i^2 = j^2$, the equation that prevents the proposed images $i \mapsto 1$, $j \mapsto 0$ from extending.
@@ -42,3 +36,9 @@ requires:
 - atom: grp.zoo.q-not-finitely-generated
   capability: apply
   reason: It says $\mathbb{Q}$ is not finitely generated, so no single element can be a free basis for it.
+- atom: grp.free.free-group
+  capability: read
+  reason: The definition of a free basis requires every assignment of its elements to a group to extend to a homomorphism, and the displayed equations are exactly what the proposed assignments fail to preserve; so the listed generators are not a free basis.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: read
+  reason: It states the presentation $\langle s,t \mid s^2,\ t^2\rangle \cong D_\infty$, so $s$ and $t$ are generators of order $2$ and $s^2=e$ blocks the proposed map to $\mathbb{Z}$.

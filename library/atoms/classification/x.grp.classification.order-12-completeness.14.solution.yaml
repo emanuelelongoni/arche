@@ -41,9 +41,6 @@ requires:
 - atom: grp.classification.order-4
   capability: apply
   reason: Every group of order $4$ is abelian, so the subgroup $P$ used in the central case has commuting elements.
-- atom: x.grp.classification.order-12-completeness.02.solution
-  capability: apply
-  reason: The cited exercise gives the product decomposition $G = \langle a \rangle P$ used in the central case.
 - atom: grp.actions.cauchy
   capability: apply
   reason: It provides an element $z$ of order $2$ in the kernel $C$ of order $6$.
@@ -71,6 +68,9 @@ requires:
 - atom: grp.zoo.a4-normal-subgroups
   capability: apply
   reason: It shows that an order-$3$ subgroup of $A_4$ is not normal, so some conjugate of a $3$-cycle differs from it.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $\langle a\rangle\cap P=\lbrace e\rbrace$, it gives $|\langle a\rangle P|=3\cdot 4=12$, so $G=\langle a\rangle P$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] for the sign $\varepsilon$ and its kernel; [[tech.pass-through-a-characteristic-subgroup]]

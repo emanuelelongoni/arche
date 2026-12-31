@@ -32,9 +32,9 @@ requires:
 - atom: grp.pgroups.subgroups-of-every-order
   capability: apply
   reason: For $n=p^k$ it provides subgroups of order $p^j$ for each $j\le k$, covering the prime-power orders below $12$.
-- atom: x.grp.abelian.converse-of-lagrange.04.solution
+- atom: grp.actions.cauchy
   capability: apply
-  reason: Exercise 4(c) is recorded there, giving subgroups of orders $2$ and $p$ in every group of order $2p$ without assuming the group is abelian.
+  reason: Since $2$ and $p$ divide $|G|=2p$, it gives elements of order $2$ and $p$, hence subgroups of those orders, without assuming $G$ is abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

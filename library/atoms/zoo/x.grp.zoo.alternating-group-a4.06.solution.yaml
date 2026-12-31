@@ -38,7 +38,7 @@ requires:
   reason: The intersection of two distinct subgroups of order $3$ is a subgroup, hence has order dividing $3$ and less than $3$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The order of that intersection divides $3$ and every subgroup order divides $12$, which forces the intersection to be trivial.
+  reason: The intersection is contained in a subgroup of order $3$, so its order divides $3$; since the two subgroups of order $3$ are distinct, the intersection is proper and has order $1$.
 annotations:
   technique_note:
   - None from the registry. The solution reads the containments off the subgroup list.

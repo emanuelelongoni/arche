@@ -55,12 +55,12 @@ requires:
 - atom: grp.free.rank
   capability: apply
   reason: The free group left after eliminating $x_1$ is isomorphic to $F(X)$ by the rank theorem.
-- atom: grp.free.free-group
-  capability: read
-  reason: The word $x_1$ is a non-empty reduced word and so is not the identity of $F(X)$.
 - atom: grp.free.von-dyck
   capability: apply
   reason: Von Dyck gives the homomorphism $q \colon \langle X \mid R \rangle \to \langle X \mid S \rangle$ with $q(\bar x) = \bar x$ in (d).
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: The empty word is the identity of $F(X)$, so the non-empty reduced word $x_1$ is not equal to $e$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (d); [[tech.change-the-presentation]] in (c). The others

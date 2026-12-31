@@ -38,9 +38,6 @@ references:
 - grp.zoo.q8
 - grp.zoo.q8-hamiltonian
 requires:
-- atom: grp.zoo.q8
-  capability: read
-  reason: The first case uses the elements and multiplication relations of $Q_8$ and its six subgroups.
 - atom: grp.zoo.q8-hamiltonian
   capability: read
   reason: The fact that every subgroup of $Q_8$ is normal makes each join a product and lets Dedekind's law apply.
@@ -62,3 +59,6 @@ requires:
 - atom: grp.cosets.dedekind-law
   capability: read
   reason: The product version of Dedekind's law under the containment hypothesis is the identity that remains true in both cases.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: States that the listed six subgroups are exactly the subgroups of $Q_8$.

@@ -46,9 +46,6 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A subgroup $S$ of order $|G|$ has $x^{|G|}=e$ for every $x\in S$ by Lagrange's theorem.
-- atom: grp.products.aut-of-product-factorwise
-  capability: apply
-  reason: The elements satisfying $x^{|G|}=e$ are exactly those of $G\times 1$ in the coprime-order case.
 - atom: grp.foundations.order-of-group
   capability: read
   reason: The comparison uses a subgroup of order $|G|$, so the order of a finite group is used.
@@ -61,6 +58,9 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Computing $\varphi(x y x^{-1} y^{-1})=\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1}$ uses that an automorphism preserves products and inverses.
+- atom: grp.products.aut-of-coprime-product
+  capability: apply
+  reason: Part 1 of the theorem on products of coprime orders identifies $G\times 1$ as the set of elements $x$ with $x^{|G|}=e$.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]]: in the coprime case of (c), $G \times 1$ is characteristic because

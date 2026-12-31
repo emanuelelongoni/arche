@@ -31,6 +31,6 @@ requires:
 - atom: grp.cosets.coset-partitions
   capability: apply
   reason: The argument quotes that those cosets partition the group.
-- atom: grp.permutations.cycle
+- atom: grp.actions.colouring-action
   capability: read
-  reason: 'The cycle of $r^j$ through bead $i$ is the set $\lbrace i+t j : t\in\mathbb{Z}\rbrace$.'
+  reason: It defines the cycle of $g$ through $x$ as $\{g^t\cdot x:t\in\mathbb{Z}\}$, which for $r^j$ through bead $i$ is $\{i+tj:t\in\mathbb{Z}\}$.

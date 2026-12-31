@@ -47,7 +47,7 @@ requires:
   reason: It supplies the pair $(x,y)$, the data $(r,s)$ and the normal form $x^a y^b$ used to count all automorphisms.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: It preserves the group relations and generated subgroups used to say that an automorphism carries $(x,y)$ to a pair with the same data.
+  reason: It preserves products, inverses and powers, so the relations $yxy^{-1}=x^r$ and $y^2=x^s$ hold for the images as well.
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: It preserves element orders, so $\varphi(x)$ must again have order $N$.
@@ -62,10 +62,10 @@ requires:
   reason: It supplies the counts of outside elements with the required square in the dihedral, quaternion and semidihedral cases.
 - atom: grp.pgroups.dihedral-quaternion-semidihedral
   capability: read
-  reason: It gives that outside elements have order at most $4<N$ and how they square in those three families.
+  reason: It supplies the data $(r,s)$ of the dihedral, quaternion and semidihedral groups, in particular the conjugating power $r$ and the square $y^2=x^s$.
 - atom: grp.pgroups.modular-group-properties
   capability: apply
-  reason: Part 4 gives the $2^{n-1}$ elements of order $N$ in $M_{2^n}$, and the relations needed to count their partners $y'$.
+  reason: Parts 1--3 give $yxy^{-1}=x^{1+2^{n-2}}$, that $z$ is central, that squares of elements lie in $\langle x\rangle$, and that the involutions are $z,y,zy$; part 4 gives the $2^{n-1}$ elements of order $N$.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: It identifies the unique involution $z$ of the cyclic subgroups $\langle x\rangle$ and $\langle x'\rangle$.

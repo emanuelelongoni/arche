@@ -25,9 +25,9 @@ requires:
 - atom: fld.finite.prime-base
   capability: read
   reason: The text needs $𝔽_2$ to be the two-element subfield of $𝔽_4$ containing all entries of the two generators.
-- atom: grp.linear.transvections-generate
+- atom: grp.linear.transvection
   capability: read
-  reason: The two generators are elementary transvections, which explains what the matrices with entries $0$ and $1$ are.
+  reason: The generators $E_{12}(1)$ and $E_{21}(1)$ are elementary transvections, and this definition gives their action and matrix entries.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.two_transvections_do_not_generate

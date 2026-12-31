@@ -21,10 +21,7 @@ requires:
   reason: The image of a homomorphism and its kernel are used when $f$ is shown not injective and $\ker f$ is formed.
 - atom: grp.free.homs-from-a-free-group
   capability: apply
-  reason: The rule $f(x_1)=e$ and $f(x_{i+1})=x_i$ defines a homomorphism from $F(X)$ because homomorphisms out of a free group are determined by generator images.
-- atom: grp.free.free-group-unique
+  reason: Every map from $X$ to a group extends to a homomorphism on $F(X)$, so there is an $f$ with $f(x_1)=e$ and $f(x_{i+1})=x_i$.
+- atom: grp.free.reduced-words-form-a-group
   capability: apply
-  reason: The basis elements generate $F(X)$ and $x_1$ is not the identity, so the image contains every generator and $f$ is not injective.
-- atom: grp.homs.first-isomorphism
-  capability: apply
-  reason: Since the image is all of $F(X)$, the first isomorphism theorem identifies $F(X)/\ker f$ with $F(X)$.
+  reason: Part 3 says $X$ generates $F(X)$, and part 1 says the empty word is the identity, so the one-letter word $x_1$ is not the identity; hence the image of $f$ contains every generator and $f(x_1)=e$ shows that $f$ is not injective.

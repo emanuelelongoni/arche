@@ -74,10 +74,10 @@ requires:
   reason: It ensures that the commutator terms and their product are normal in $G$, so $N$ may be used in the three subgroups lemma.
 - atom: grp.zoo.s4-normal-series
   capability: apply
-  reason: It supplies the normal subgroups $1,V_4,A_4,S_4$ and their commutators for the test on $S_4$.
-- atom: grp.nilpotent.false-three-subgroups-without-normality.witness
+  reason: It lists the normal subgroups of $S_4$ that are tested and identifies $S_4'=A_4$.
+- atom: grp.solvable.eg-commutator-subgroups-in-s4
   capability: apply
-  reason: It supplies the subgroups of $S_4$ and commutator values showing in part (d) that the inclusion fails without normality.
+  reason: It computes $[S_4,A_4]=A_4$, $[S_4,V_4]=[A_4,V_4]=V_4$ and $[V_4,V_4]=1$, the commutator values used in the test.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);

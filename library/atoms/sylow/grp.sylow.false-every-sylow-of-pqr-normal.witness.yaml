@@ -25,12 +25,12 @@ requires:
 - atom: grp.foundations.cyclic-group-on-symbols
   capability: read
   reason: The factor $C_5$ is interpreted as a cyclic group of that order in the product $S_3 \times C_5$.
-- atom: grp.order.subgroups-of-cyclic-as-divisors
-  capability: apply
-  reason: Since $2$ does not divide the order of $C_5$, this theorem shows that the Sylow $2$-subgroup of $C_5$ is trivial.
 - atom: grp.sylow.sylow-of-direct-product
   capability: apply
   reason: This theorem identifies the Sylow $2$-subgroups of $S_3 \times C_5$ from the factor $S_3$, giving $n_2 = 3$.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Because $n_2 = 3$, the Sylow $2$-subgroup of $S_3 \times C_5$ is not normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Since $2$ does not divide the order of $C_5$, the case where the prime does not divide the order gives a trivial Sylow $2$-subgroup, so $n_2(C_5)=1$.

@@ -35,9 +35,6 @@ requires:
 - atom: grp.actions.stabiliser-is-subgroup
   capability: apply
   reason: The set $H$ is described as the stabiliser of the triangle $\lbrace w_0,w_2,w_4\rbrace$, so this theorem shows that $H$ is a subgroup.
-- atom: grp.zoo.s3-times-c2
-  capability: apply
-  reason: Restriction to the triangle gives $H\cong S_3$ as in its proof, and the isomorphism $D_6\cong S_3\times C_2$ later gives the order of the centre.
 - atom: grp.linear.o2-rotations-and-reflections
   capability: apply
   reason: The plane symmetries used are rotations and reflections, and the half turn $r^3$ is $x\mapsto -x$, which commutes with every linear map.
@@ -59,6 +56,9 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: The half turn $r^3$ lies in $Z(D_6)$, and the final identification gives $Z(D_6)=\lbrace\mathrm{id},r^3\rbrace$.
+- atom: grp.zoo.s3-times-c2.proof-centre-by-components-and-hexagon
+  capability: apply
+  reason: It proves both parts, including that the symmetries carrying the alternating triangle to itself form a subgroup isomorphic to $S_3$ and that $D_6 \cong S_3 \times C_2$ has centre of order $2$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures inside the hexagon,

@@ -41,9 +41,6 @@ requires:
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: It identifies the quotient of $HK$ by $K$ with the quotient of $H$ by its intersection with $K$.
-- atom: x.grp.pgroups.centre.04
-  capability: apply
-  reason: It makes the quotient of $H$ appearing in the second isomorphism theorem a $p$-group because it is a homomorphic image of $H$.
 - atom: x.grp.pgroups.centre.05
   capability: apply
   reason: It combines the normal $p$-subgroup $K$ and the $p$-group quotient $HK/K$ to conclude that $HK$ is a $p$-group.
@@ -71,6 +68,9 @@ requires:
 - atom: grp.pgroups.p-group-iff-prime-power-order
   capability: apply
   reason: It singles out the normal subgroups whose orders are powers of $2$, namely the identity and $V$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: With the definition of a $p$-group, it makes every nonidentity image element have order a power of $p$, so a homomorphic image of a $p$-group is a $p$-group.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] for (a); [[tech.multiply-by-a-normal-subgroup]]

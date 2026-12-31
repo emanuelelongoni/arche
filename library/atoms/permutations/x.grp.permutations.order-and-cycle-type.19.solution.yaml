@@ -33,7 +33,7 @@ references:
 requires:
 - atom: grp.permutations.power-of-a-cycle
   capability: apply
-  reason: Part 2 describes how squaring a cycle produces one odd cycle or two equal even cycles, which determines the possible sorting of the cycles of $\sigma$.
+  reason: Parts 2 and 3 describe how squaring a cycle gives one cycle of odd length or two cycles of equal length, and how this determines the possible sorting of the cycles of $\sigma$.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Exponent laws give $\rho=\rho^{L+1}=(\rho^2)^{(L+1)/2}=c^{(L+1)/2}$ and the corresponding interleaving computations.
@@ -42,7 +42,7 @@ requires:
   reason: It allows cycles placed on disjoint supports to be multiplied in any order and ensures the product of chosen roots squares to $\sigma$.
 - atom: grp.permutations.orbits-of-a-permutation
   capability: apply
-  reason: The pair argument uses that the two cycles $A$ and $B$ are the orbits under $\langle cc'\rangle$ and that $\rho$ maps these orbits according to $\rho((cc')^iy)=(cc')^i\rho(y)$.
+  reason: It defines the orbit of a point under a permutation, so the supports $A$ and $B$ of $c$ and $c'$ are recognised as the orbits of points under $\langle cc'\rangle$.
 - atom: comb.count.binomial
   capability: read
   reason: It explains the factor $\binom{m}{2j}$ for choosing which $2j$ of the $m$ cycles are to be paired.

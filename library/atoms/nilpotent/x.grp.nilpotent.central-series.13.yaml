@@ -22,9 +22,6 @@ requires:
 - atom: grp.nilpotent.upper-central-series
   capability: read
   reason: It defines $Z_2(G)$ and $Z_1(G)$ in the questions and the commutator criterion for $x \in Z_2(G)$.
-- atom: grp.solvable.commutator-identities
-  capability: read
-  reason: The map $\varphi_x$ is defined by $g \mapsto [x, g]$, so the commutator notation used throughout must be understood.
 - atom: grp.solvable.derived-subgroup
   capability: read
   reason: It defines $G'$, which appears in $G/G'$ and in the assertion that the kernel contains $G'$.
@@ -34,3 +31,6 @@ requires:
 - atom: grp.nilpotent.grun-lemma
   capability: read
   reason: Part (d) names Grün's lemma without stating it, so the reader needs its statement to know what is to be deduced.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: It defines the commutator [a,b], and in particular [x,g], appearing in the definition of φ_x.

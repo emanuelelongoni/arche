@@ -44,9 +44,6 @@ requires:
 - atom: grp.pgroups.elementary-abelian
   capability: apply
   reason: Since every non-identity element has order $2$, this makes $V_4$ a vector space of dimension $2$ over $\mathbb{F}_2$.
-- atom: lin.bases.matrix
-  capability: read
-  reason: It turns the linear endomorphisms of $\mathbb{F}_2^2$ into the $2 \times 2$ matrices over $\mathbb{F}_2$, of which there are $16$.
 - atom: grp.zoo.v4-automorphisms
   capability: apply
   reason: This theorem gives the count of $6$ automorphisms by their action on the three elements other than $e$.
@@ -65,6 +62,9 @@ requires:
 - atom: grp.series.sum-of-endomorphisms
   capability: apply
   reason: Part (b) uses the pointwise sum $N_c + N_d$ and evaluates it on $c$, $d$ and $cd$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Part (b) identifies linear endomorphisms of $\mathbb{F}_2^2$ with all $2 \times 2$ matrices over $\mathbb{F}_2$, so there are $16$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: $V_4$ is read as a plane over $\mathbb{F}_2$.'

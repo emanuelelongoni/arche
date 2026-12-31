@@ -25,9 +25,6 @@ references:
 - grp.order.kernel-of-a-map
 - tech.fibres-are-cosets
 requires:
-- atom: grp.homs.homomorphism
-  capability: apply
-  reason: Parts (a) and (c) compute $f(x^{-1} y)=f(x)^{-1}f(y)$ and $f(x y^{-1})=f(x)f(y)^{-1}$ using the product and inverse rules for a homomorphism.
 - atom: grp.order.kernel-of-a-map
   capability: apply
   reason: Part (b) recognises the relation $f(x)=f(y)$ as the kernel of the map $f$, so it is an equivalence relation with the non-empty fibres as classes.
@@ -46,6 +43,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: recognise
   reason: Part (c) uses that equality of the left and right coset partitions gives the condition $gNg^{-1}=N$ for every $g$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Parts (a) and (c) use $f(a^{-1})=f(a)^{-1}$ when computing $f(x^{-1}y)$ and $f(xy^{-1})$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

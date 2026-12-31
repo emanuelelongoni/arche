@@ -34,12 +34,12 @@ requires:
 - atom: grp.products.generalised-dihedral
   capability: apply
   reason: For $A = -I$ the example identifies the resulting group as the generalised dihedral group of $N$.
-- atom: lin.channels.spaces
-  capability: read
-  reason: The decomposition $v = v_+ + v_-$ splits the plane into the eigenspaces for $1$ and $-1$.
 - atom: lin.turn.similarity
   capability: read
   reason: The classification of the possible matrices uses that two matrices are conjugate when they represent the same operator in different bases.
 - atom: grp.products.centre-of-product
   capability: apply
   reason: The stated centres of $C_3 \times (C_3 \rtimes_{-1} C_2) \cong C_3 \times S_3$ and of the abelian product are read from the product decomposition.
+- atom: lin.invariant.multiplicity
+  capability: read
+  reason: The decomposition $v=v_+ + v_-$ splits $\mathbb{F}_3^2$ into the eigenspaces of $A$ for the eigenvalues $1$ and $-1$.

@@ -25,6 +25,9 @@ requires:
 - atom: grp.foundations.integer-powers
   capability: read
   reason: The comparison pair is written as $x_0 = g^3 = (1\,2)$ and $y_0 = g^4 = (4\,5\,6)$, so integer powers are used.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a product of disjoint cycles is the least common multiple of their lengths, so $g$, $x$ and $y$ have the orders $6$, $2$ and $3$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B04.lean
   declaration: Arche.Lessons.Sol.L1.B04.factorisation_not_unique_witness

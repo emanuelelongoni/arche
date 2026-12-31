@@ -39,9 +39,6 @@ references:
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
 requires:
-- atom: grp.foundations.false-prime-exponents-suffice.witness
-  capability: apply
-  reason: It is the $Q_8$ counterexample showing that at most $p$ solutions of $x^p=e$ for every prime $p$ does not force cyclicity.
 - atom: grp.foundations.cyclic-by-counting
   capability: apply
   reason: Part (b) is implication 4 to 1 and part (f) uses implication 1 to 3 of the counting criterion.
@@ -63,6 +60,9 @@ requires:
 - atom: grp.zoo.v4
   capability: read
   reason: It supplies the abelian group $V_4$ with four solutions of $x^2=e$ that refutes (f).
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: read
+  reason: It tabulates that $Q_8$ has one element of order $2$ and no element of order $8$, so $x^2=e$ has two solutions and $x^p=e$ has one solution for every odd prime $p$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the three witnesses, [[tech.drop-a-hypothesis]] in (a) and (e).'

@@ -17,9 +17,6 @@ source:
 references:
 - grp.pgroups.aut-of-small-p-groups
 requires:
-- atom: grp.pgroups.aut-of-small-p-groups
-  capability: apply
-  reason: The example uses part 4 of this theorem to identify conjugation by an element of $D_8$ with the automorphism $f_{i,j}$.
 - atom: grp.zoo.dn
   capability: read
   reason: The example works with the dihedral groups $D_4$ and $D_8$, their rotations and reflections and their orders.
@@ -32,3 +29,6 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: The final column pairing uses that $\varrho^4$ is the non-identity element of $Z(D_8)$.
+- atom: grp.pgroups.aut-of-small-p-groups.proof-d4-images-of-generators
+  capability: apply
+  reason: The octagon proof computes conjugation by $\varrho^a t^\varepsilon$ as the automorphism $f_{i,j}$ with $i = (-1)^\varepsilon$ and $j \equiv a \pmod 4$.

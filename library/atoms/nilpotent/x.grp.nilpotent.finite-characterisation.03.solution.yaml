@@ -36,9 +36,6 @@ requires:
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Since each $P_i$ is the only Sylow subgroup for its prime, this theorem makes it normal in $G$.
-- atom: grp.nilpotent.direct-product-of-sylows
-  capability: apply
-  reason: Its argument gives that $N=P_1\cdots P_m$ is the internal direct product of the $P_i$, is normal, and has order $|P_1| \cdots |P_m| = |G| / |G|_q$.
 - atom: grp.cosets.coprime-order-intersection
   capability: apply
   reason: Because $|N|$ is prime to $q$ and $Q$ has prime-power order, the intersection $N\cap Q$ is trivial.
@@ -48,6 +45,9 @@ requires:
 - atom: grp.nilpotent.finite-characterisation
   capability: apply
   reason: The $P_i$ are normal Sylow subgroups of $N$, so this characterisation gives that $N$ is nilpotent.
+- atom: grp.nilpotent.direct-product-of-sylows.proof-normal-subgroups-of-coprime-order-commute
+  capability: apply
+  reason: The proof of the partial products shows that normal subgroups of distinct prime-power orders have normal products of order $|P_1|\cdots|P_i|$, giving the internal direct product $N=P_1\cdots P_m$ of order $|G|/|G|_q$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]].'

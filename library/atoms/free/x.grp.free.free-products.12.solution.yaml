@@ -35,9 +35,6 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: The maps $n \mapsto k^n$ are homomorphisms because $k^{m+n} = k^m k^n$.
-- atom: grp.foundations.check-on-generators
-  capability: apply
-  reason: Checking on the generator $1$ gives uniqueness of a homomorphism $\mathbb{Z} \to K$ with a prescribed value.
 - atom: grp.free.free-product
   capability: apply
   reason: The universal property of the free product produces $f \colon P \to K$ and gives its uniqueness.
@@ -53,6 +50,9 @@ requires:
 - atom: grp.free.free-group-unique
   capability: apply
   reason: The uniqueness theorem for free groups gives $P \cong F(x, y)$ by an isomorphism fixing $x$ and $y$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that a homomorphism from $\mathbb{Z}$ is determined by its value at $1$, giving uniqueness of the homomorphism with prescribed image of $1$.
 annotations:
   technique_note:
   - '[[tech.universal-property-uniqueness]]; [[tech.extend-from-a-free-basis]] for the homomorphisms out

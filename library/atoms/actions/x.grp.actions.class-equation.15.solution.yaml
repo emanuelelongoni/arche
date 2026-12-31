@@ -105,9 +105,9 @@ requires:
 - atom: lin.bases.matrix-laws
   capability: apply
   reason: The equations for $J^t$, for its action on the column vectors and for $M$ use matrix multiplication and powers.
-- atom: ring.residues.field-test
+- atom: ring.residues.prime-field
   capability: read
-  reason: The coordinate space and the scalars in the odd-$p$ construction are taken over the field $\mathbb{F}_p$.
+  reason: Since $p$ is prime, $\mathbb{Z}/p$ is a field, so the odd-$p$ construction takes its vectors and scalars over $\mathbb{F}_p$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the class-size

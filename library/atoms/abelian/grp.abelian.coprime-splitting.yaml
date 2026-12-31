@@ -17,18 +17,6 @@ requires:
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: read
   reason: The symbols $A[m]$, $A[n]$, $A^n$ and $A^m$ denote the power and torsion subgroups introduced there.
-- atom: grp.products.internal-direct-product
+- atom: grp.products.direct-factor
   capability: read
-  reason: The conclusion says that $A$ is the internal direct product of $A[m]$ and $A[n]$, so that construction must be understood.
-- atom: grp.products.internal-direct-product-equivalents
-  capability: apply
-  reason: The proof verifies the internal direct product by checking the two subgroup conditions and intersection needed in this recognition criterion.
-- atom: grp.foundations.laws-of-exponents
-  capability: apply
-  reason: The computations of the components use that $a^{mn}=e$ and its consequences under multiplication and taking powers.
-- atom: grp.cosets.abelian-all-normal
-  capability: apply
-  reason: The subgroups $A[m]$ and $A[n]$ are normal because every subgroup of an abelian group is normal.
-- atom: grp.homs.order-of-image-finite-domain
-  capability: apply
-  reason: Part 3 counts the finite abelian group through the kernel and image of a power map, multiplying their sizes to get $|A|$.
+  reason: The statement says that $A$ is the internal direct product of $A[m]$ and $A[n]$, so the definition of the internal direct product of two subgroups is needed.

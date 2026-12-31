@@ -34,9 +34,6 @@ requires:
 - atom: grp.linear.transvection
   capability: read
   reason: The matrices $E_{12}(b)$ and $E_{21}(b)$ are elementary transvections, so their notation and products are in use.
-- atom: grp.solvable.derived-subgroup
-  capability: read
-  reason: Step 4 speaks of commutators and the claim that every $E_{12}(c)$ is a commutator.
 - atom: grp.solvable.perfect-group
   capability: read
   reason: Step 4 concludes that $S$ is perfect, which is the notion of a group equal to its derived subgroup.
@@ -46,3 +43,6 @@ requires:
 - atom: fld.finite.quoted-characteristic
   capability: read
   reason: The last assertion of Step 4 says $3 \ne 0$, whose truth in $\mathbb{F}_3$ is exactly the characteristic question.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Step 4 computes a commutator $[a,b]$, whose definition is $[a,b]=aba^{-1}b^{-1}$.

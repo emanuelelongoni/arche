@@ -70,9 +70,6 @@ requires:
 - atom: grp.permutations.normal-subgroups-of-s4
   capability: apply
   reason: The chain $\lbrace e\rbrace<V<A_4<S_4$ of normal subgroups makes $V$ the only minimal normal subgroup of $S_4$.
-- atom: x.grp.order.chains-and-antichains.11
-  capability: apply
-  reason: 'It supplies the subgroup list of $S_4$: the three subgroups of order $8$ and the four subgroups of order $6$ among the coatoms, and the nine subgroups of order $2$ and four of order $3$ among the atoms.'
 - atom: grp.permutations.generators-of-sn
   capability: apply
   reason: It states that all transpositions generate $S_n$, which is why the atoms of $S_4$ join to $S_4$.
@@ -82,6 +79,9 @@ requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: In the cyclic group $C_{12}$ every subgroup is normal, so its minimal normal subgroups are the atoms.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: 'It gives the numbers of subgroups of $S_4$ of each order: $9$ of order $2$, $4$ of order $3$, $4$ of order $6$ and $3$ of order $8$, which supply the atoms and the non-$A_4$ coatoms.'
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: the coatoms and atoms are the elements covered by the top and covering

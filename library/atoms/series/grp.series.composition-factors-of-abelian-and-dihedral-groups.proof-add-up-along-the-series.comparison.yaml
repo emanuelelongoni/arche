@@ -24,9 +24,6 @@ requires:
 - atom: grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-add-up-along-the-series
   capability: reconstruct
   reason: The comparison says this proof takes part 1 as input and adds the factors along a subnormal series.
-- atom: grp.series.schreier-refinement
-  capability: apply
-  reason: The refinement proof uses Schreier's refinement theorem to compare the series it builds with another series.
 - atom: grp.series.composition-series
   capability: read
   reason: The comparison contrasts building one composition series with never writing one down for $G$.
@@ -36,3 +33,6 @@ requires:
 - atom: grp.series.subnormal-subgroup
   capability: read
   reason: The generalisation is stated for a group with a subnormal series whose pieces are known.
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  capability: apply
+  reason: The refinement proof refines the given subnormal series to a composition series with this theorem before reading off its factors.

@@ -33,12 +33,12 @@ requires:
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: Since $TS-\lambda$ is not injective on $T(V)$, its kernel is nonzero and the map $T'=(TS-\lambda)T$ has rank strictly smaller than that of $T$.
-- atom: lin.rank.factorisation
-  capability: apply
-  reason: A rank-one map takes the form $x\mapsto f(x)y$, and at the end every linear map is decomposed as a sum of rank-one maps.
 - atom: lin.further.annihilators
   capability: apply
   reason: If the subspace $W$ of the dual space is not the whole dual, there is a nonzero vector $x$ annihilating every $f\circ S'$ in $W$.
+- atom: lin.factor.normal-form
+  capability: apply
+  reason: A linear map of rank $r$ has a basis normal form sending $b_i$ to $c_i$ for $i\le r$ and to $0$ otherwise, which gives the form $x\mapsto f(x)y$ for rank $1$ and a sum of rank-one maps in general.
 proves: ring.noncomm.burnside
 parts:
 - id: idea

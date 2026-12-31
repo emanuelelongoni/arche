@@ -59,15 +59,15 @@ requires:
 - atom: grp.zoo.a4
   capability: apply
   reason: It gives the normal subgroups $1,V_4,A_4$ and that $V_4$ consists of the elements with $x^2=e$.
-- atom: x.grp.series.composition-factors-in-practice.10
-  capability: apply
-  reason: Because the orders of $V$ and $T$ are coprime, it gives $X=(X\cap V)\times(X\cap T)$ for a characteristic subgroup $X$ of $C_6\times C_2$.
 - atom: grp.series.eg-reading-the-lattice-of-normal-subgroups
   capability: apply
   reason: It supplies the normal subgroups of $D_6$ from which its characteristic subgroups are selected.
 - atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: The normal form of $D_6$ gives the generators $r,s$, the elements with $x^3=e$, and the endomorphism values $f(r^3)=s$ and $f(r)=s$.
+  reason: It gives the normal form and multiplication in $D_6$, so that $\langle r^2\rangle$ is the set of elements with $x^3=e$ and the calculation of $f$ can be followed.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Because $|V|$ and $|T|$ are coprime, it gives $X=(X\cap V)\times(X\cap T)$ for every subgroup $X$ of $C_6\times C_2=V\times T$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: subgroups defined by a property of their elements

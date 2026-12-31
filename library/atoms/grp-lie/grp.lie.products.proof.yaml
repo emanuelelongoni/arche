@@ -30,9 +30,9 @@ requires:
 - atom: ana.operators.exponential
   capability: read
   reason: The expressions $e^{A/k}$, $e^{B/k}$ and $e^{[A,B]/k^2}$ are given by the matrix exponential.
-- atom: ana.near.limits
-  capability: apply
-  reason: Both limits in parts (a) and (b) use convergence and the estimate $O(k^{-1})$.
+- atom: top.baire.sequences
+  capability: read
+  reason: The conclusions of parts (a) and (b) are statements that a sequence of matrices converges in the metric induced by the norm.
 proves: grp.lie.products
 parts:
 - id: idea

@@ -48,12 +48,6 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: The calculation $\Psi(c_g)(y)=c_{\psi(g)}(y)$ uses that $c_g$ is conjugation by $g$ and shows $\Psi(\operatorname{Inn}(G))=\operatorname{Inn}(H)$.
-- atom: grp.homs.outer-automorphism-group
-  capability: read
-  reason: The last part uses the quotient $\operatorname{Out}(H)=\operatorname{Aut}(H)/\operatorname{Inn}(H)$ and the projection $\pi$ onto it.
-- atom: grp.homs.first-isomorphism
-  capability: apply
-  reason: It identifies $\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)$ with the image of $\pi\Psi$, which is $\operatorname{Out}(H)$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]; [[tech.identify-a-quotient-by-a-surjection]] for

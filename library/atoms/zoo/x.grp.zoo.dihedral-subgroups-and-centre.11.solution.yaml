@@ -35,7 +35,7 @@ requires:
   reason: The definition of $D_n$ provides the generators $r,s$ and the total size against which $|ZK| = 2 \cdot 2m$ is compared.
 - atom: grp.zoo.dn-centre
   capability: apply
-  reason: The theorem identifies $Z = \langle r^m \rangle = \lbrace e, r^m \rbrace$ as the centre of $D_n$, in particular as a two-element central subgroup.
+  reason: 'The theorem shows that $r^m = r^{n/2}$ is central for even $n$: for even $n \ge 3$ it gives $Z(D_n) = \lbrace e, r^{n/2}\rbrace$, and for $n = 2$ it says that $D_2$ is abelian.'
 - atom: grp.zoo.dn-subgroups
   capability: apply
   reason: The subgroup theorem identifies $K = \langle r^2, s \rangle = H_{2,0}$ of order $n$ and gives $K \cong D_{n/2} = D_m$.
@@ -47,7 +47,7 @@ requires:
   reason: Since $K$ has index $2$, it is normal, supplying one of the two normality claims.
 - atom: grp.cosets.centre-subgroup-properties
   capability: apply
-  reason: The centre $Z$ is normal because a centre is an abelian normal subgroup.
+  reason: Every subgroup of the centre is normal in the group, so the central subgroup $Z$ is normal.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: With $Z$ and $K$ normal, meeting trivially and satisfying $ZK = D_n$, the recognition theorem makes $D_n$ their internal direct product.

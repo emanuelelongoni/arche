@@ -31,9 +31,6 @@ requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: It rules out a cyclic quotient by the centre, both when $|Z(G)| = p^2$ and when $|Z(G)| = p$.
-- atom: grp.pgroups.order-p-squared
-  capability: apply
-  reason: A group of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$, and the cyclic case is excluded.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Because $G / Z(G)$ is abelian, every commutator lies in $Z(G)$, so $G' \le Z(G)$.
@@ -43,6 +40,9 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: A nontrivial subgroup of the group $Z(G)$ of prime order $p$ must be all of $Z(G)$, hence $G' = Z(G)$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: Every group of order $p^2$ is isomorphic to $C_{p^2}$ or $C_p \times C_p$, and the cyclic case is excluded.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.translate-into-commutator-language]].'

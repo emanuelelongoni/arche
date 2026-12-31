@@ -181,9 +181,6 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The quotient $G/L$ and its order $112/|L|$ require the construction and order formula for the quotient by a normal subgroup.
-- atom: grp.actions.orbit
-  capability: read
-  reason: The argument speaks of the $W$-orbits on seven points and uses that conjugation permutes them and that they partition the seven points.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: The size of a $W$-orbit is shown to divide $|W|$ by the finite orbit–stabiliser formula.
@@ -217,6 +214,9 @@ requires:
 - atom: grp.cosets.coprime-order-intersection
   capability: apply
   reason: The deduction that $t x t^{-1}=x^{-1}$ uses that $P \cap L$ is trivial because $|P|$ and $|L|$ are coprime.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The W-orbits partition the seven points, so their common size divides 7.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]

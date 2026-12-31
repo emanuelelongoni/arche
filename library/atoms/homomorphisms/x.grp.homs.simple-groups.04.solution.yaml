@@ -44,15 +44,15 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The proof works with the quotients $C_4/N$ and $S_3/A_3$ and reads their orders as $2$.
-- atom: grp.zoo.s3
-  capability: apply
-  reason: Part (b) takes $S_3$ with $A_3$ as a normal subgroup of order $3$ and uses that $S_3$ is not simple.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: A group of prime order is cyclic, which is used for the quotients of order $2$ and $3$ and for groups of prime order $2$ or $3$ among the smaller cases.
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: No smaller non-abelian group exists because a group of order $4$ is abelian.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives $A_3$ as a normal subgroup of $S_3$ of order $3$, so $S_3$ has a proper non-trivial normal subgroup.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses are $C_4$, the smallest group that is neither

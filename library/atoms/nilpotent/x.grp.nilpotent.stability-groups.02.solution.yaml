@@ -21,9 +21,6 @@ references:
 - grp.nilpotent.eg-unitriangular-small
 - grp.nilpotent.stability-group-of-two-steps
 requires:
-- atom: grp.nilpotent.eg-unitriangular-small
-  capability: apply
-  reason: The proof takes from this example that $H'=Z(H)$ has order $3$ and that $H/H'\cong C_3\times C_3$.
 - atom: grp.nilpotent.stability-group-of-two-steps
   capability: apply
   reason: The automorphisms inducing the identity on both steps form the stability group, identified with $\mathrm{Hom}(H/H',H')$.
@@ -39,6 +36,9 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: The last count uses $|\operatorname{Inn}(G)|=|G/Z(G)|$, here $9$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The proof uses that $H'=Z(H)$ has order $3$ and that $H/H'=H/Z(H)\cong C_3\times C_3$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.nilpotent.stability-group-of-two-steps]] and counts

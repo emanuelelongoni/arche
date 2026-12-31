@@ -44,12 +44,12 @@ requires:
 - atom: grp.nilpotent.maximal-class-series
   capability: apply
   reason: It then gives the centre of order $2$ and the derived subgroup of order $4$.
-- atom: grp.zoo.q8
-  capability: read
-  reason: The factor $Q_8$ in item 3 has centre $\lbrace\pm1\rbrace$ and derived subgroup $\lbrace\pm1\rbrace$.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The computations pass to $G/Z$ and to quotients by $\langle a^2\rangle$ or $\langle r^4\rangle$.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: This gives both $Q_8'=\{\pm 1\}$ and $Z(Q_8)=\{\pm 1\}$, which are used for the factor $Q_8$ in item 3.
 annotations:
   technique_note:
   - None from the registry. Each part computes commutators of generators and the centre directly.

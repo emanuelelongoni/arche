@@ -22,9 +22,6 @@ references:
 - grp.zoo.pair-class-sums-in-a4-and-a5
 - grp.zoo.s5-normal-subgroups-and-subgroups
 requires:
-- atom: grp.cosets.normal-subgroup
-  capability: read
-  reason: It supplies the requirement that a subgroup be closed under multiplication, which the union of classes described as $N$ fails.
 - atom: grp.cosets.normal-union-of-classes
   capability: apply
   reason: 'It explains why step 1 gives only a necessary condition: a normal subgroup must be a union of classes, but such a union need not be a subgroup.'
@@ -34,6 +31,9 @@ requires:
 - atom: grp.zoo.s5-normal-subgroups-and-subgroups
   capability: apply
   reason: It lists the only normal subgroups of $S_5$ as $\lbrace e\rbrace$, $A_5$ and $S_5$, so an order-$40$ normal subgroup is impossible.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It requires the product of any two elements of a subgroup to lie in the subgroup, which $N$ fails since the product of two of its double transpositions is a $3$-cycle outside $N$.
 annotations:
   technique_note:
   - None from the registry. One product of two elements of the set is computed.

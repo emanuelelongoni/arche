@@ -26,12 +26,12 @@ references:
 - tech.interpret-the-fixed-points
 - tech.turn-coset-equality-into-membership
 requires:
-- atom: grp.cosets.coset
-  capability: apply
-  reason: The first equivalence uses that two left cosets $aP$ and $bP$ are equal exactly when $b^{-1}a\in P$, with $a=hg$ and $b=g$.
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: The second equivalence identifies membership $h\in gPg^{-1}$ with the existence of $u\in P$ having $h=gug^{-1}$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: '$hgP=gP$ holds exactly when $g^{-1}hg\in P$, which is the equality criterion for two left cosets.'
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]], [[tech.interpret-the-fixed-points]].'

@@ -76,7 +76,7 @@ requires:
   reason: An automorphism sends a power to the same power, so $α(g^p)=α(g)^p$ in the invariance calculation.
 - atom: grp.pgroups.burnside-basis
   capability: apply
-  reason: The generating pair $a,b$ gives a basis of $V=G/Φ(G)$, and later generating pairs lift to automorphisms.
+  reason: Since $a,b$ generate $G$ and $d(G)=2$, it makes their images a basis of $V=G/\Phi(G)$.
 - atom: grp.linear.ordered-bases-are-a-torsor
   capability: apply
   reason: A linear map fixing the image of $b$ is determined by the image of $a$, which may be any of the $p^2-p$ vectors outside the line of $b$.
@@ -91,7 +91,7 @@ requires:
   reason: For every admissible pair, the displayed relations recognize the model $C_{p^2} ⋊ C_p$ and produce an automorphism.
 - atom: grp.homs.inner-automorphisms
   capability: apply
-  reason: It gives $Inn(G)≤K$ and $|Inn(G)|=p^2$, forcing equality.
+  reason: It gives $|\operatorname{Inn}(G)|=|G|/|Z(G)|=p^2$, which together with $\operatorname{Inn}(G)\le K$ and $|K|$ dividing $p^2$ forces $K=\operatorname{Inn}(G)$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] (two homomorphisms agreeing on $a$ and $b$), [[tech.do-linear-algebra-over-fp]],

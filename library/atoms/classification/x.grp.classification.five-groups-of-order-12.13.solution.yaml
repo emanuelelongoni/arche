@@ -47,9 +47,6 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: The number of subgroups of order $3$ divides $4$ and is congruent to $1$ modulo $3$, so it is $4$ when not one.
-- atom: grp.cosets.coprime-order-intersection
-  capability: apply
-  reason: Two different subgroups of order $3$ meet only in $e$ because their orders are coprime.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Once $P$ is the only subgroup of order $4$, it is a Sylow $2$-subgroup and hence normal.
@@ -68,6 +65,9 @@ requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: A cyclic group has only one subgroup of each order dividing its order, which contradicts the existence of four subgroups of order $3$.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The intersection of two subgroups of order $3$ has order dividing $\gcd(3,3)=3$, and because the subgroups are distinct it is not $3$, so it is $\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],

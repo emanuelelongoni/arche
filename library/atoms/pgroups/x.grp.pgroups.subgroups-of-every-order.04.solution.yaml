@@ -27,9 +27,6 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.existence
 requires:
-- atom: grp.cosets.eg-index-two-in-v4-d4-q8
-  capability: apply
-  reason: Part (a) uses that $V_4$ has three subgroups of order $2$, all normal.
 - atom: grp.pgroups.subgroups-of-every-order
   capability: apply
   reason: Parts (b) and (c) apply the theorem on normal subgroups of every order $p^k$ to groups of orders $2^5$ and $2^4$.
@@ -45,6 +42,9 @@ requires:
 - atom: grp.cosets.centre-subgroup-properties
   capability: apply
   reason: It supplies that every subgroup of the abelian group $C_6$ is normal.
+- atom: grp.pgroups.false-unique-subgroup-of-each-order.witness
+  capability: apply
+  reason: Part (a) quotes this false claim, whose counterexample $V_4$ has three normal subgroups of order $2$.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by a witness or by applying a theorem directly; (c) combines

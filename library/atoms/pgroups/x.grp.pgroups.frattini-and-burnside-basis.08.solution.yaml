@@ -37,7 +37,7 @@ requires:
   reason: The proof chooses a basis $v_1,\dots,v_d$ of $V$ and spans the subspace $W$ of dimension $d-k$.
 - atom: grp.homs.canonical-projection
   capability: apply
-  reason: It supplies the quotient map $\pi$ and its kernel, whose preimage is the subgroup $N$.
+  reason: It supplies the quotient map $\pi:G\to G/\Phi(G)=V$, under which $N=\pi^{-1}(W)$ is the preimage of the subspace $W$.
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: It makes every subgroup of the abelian group $V$ normal, in particular $W$, so the composite $G\to V\to V/W$ is defined.

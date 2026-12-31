@@ -15,18 +15,15 @@ references:
 - grp.foundations.eg-chain-of-roots-of-unity
 - x.grp.foundations.subgroup-lattice.16
 requires:
-- atom: grp.foundations.eg-number-systems
-  capability: read
-  reason: The witness speaks of complex roots of unity, so the complex numbers need to be available among the number systems.
 - atom: grp.foundations.eg-chain-of-roots-of-unity
   capability: read
   reason: The witness takes the infinite group $\mu_{2^\infty}$ and its finite subgroups $\mu_{2^k}$ from the chain of roots of unity.
-- atom: x.grp.foundations.subgroup-lattice.16
-  capability: apply
-  reason: The witness applies the description of the proper subgroups of $\mu_{2^\infty}$ as exactly the finite groups $\mu_{2^k}$.
 - atom: grp.foundations.subgroup-conventions
   capability: read
   reason: The example shows there is no infinite proper subgroup, so the convention that proper means not the whole group is used.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The theorem identifies the subgroups of the Prüfer 2-group in its model $\mu_{2^\infty}$ as the layers $\mu_{2^k}$ and the whole group, so every proper subgroup is finite.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B05.lean
   declaration: Arche.Lessons.Sol.L1.B05.infinite_group_without_infinite_proper_subgroup

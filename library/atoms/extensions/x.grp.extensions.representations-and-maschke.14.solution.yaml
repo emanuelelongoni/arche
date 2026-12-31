@@ -36,9 +36,9 @@ requires:
 - atom: grp.extensions.maschke
   capability: apply
   reason: Because $|G|$ is invertible in $\mathbb{F}_p$, it provides an invariant complement $C$ with $A = B \oplus C$.
-- atom: grp.products.internal-direct-product
+- atom: grp.products.direct-factor
   capability: apply
-  reason: With $A=B\oplus C$ and both $B$ and $C$ normal in the abelian group $A$, it is exactly the internal direct product required.
+  reason: It defines an internal direct product as normal subgroups whose product is the whole group and whose intersection is the identity; the proof verifies exactly these conditions for B and C.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

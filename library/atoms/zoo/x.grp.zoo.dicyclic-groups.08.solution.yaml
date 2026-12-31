@@ -20,13 +20,10 @@ references:
 requires:
 - atom: grp.zoo.dicn-classes
   capability: apply
-  reason: The listed classes and the conjugations by $a$ and $b$ are those of the conjugacy-class theorem with $n=4$.
+  reason: The listed conjugacy classes are exactly those given by the conjugacy-class theorem for $n=4$.
 - atom: grp.zoo.dicn
   capability: apply
   reason: The commutator computation $bab^{-1}a^{-1}=a^{-2}$ uses the standard relations of $\mathrm{Dic}_4$.
-- atom: grp.cosets.class-of-central-element
-  capability: apply
-  reason: The classes of size $1$ are precisely the central elements, so the centre is $\{e,a^4\}$.
 - atom: grp.cosets.centre
   capability: read
   reason: The conclusion identifies the centre as $\{e,a^4\}$ by collecting the central elements.

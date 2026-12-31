@@ -15,9 +15,6 @@ task:
   form: prove
 references: []
 requires:
-- atom: grp.products.eg-real-and-complex-units
-  capability: read
-  reason: The problem is about a subgroup of the multiplicative group $\mathbb{C}^\times$ of non-zero complex numbers, whose construction must be available.
 - atom: grp.zoo.roots-of-unity-cyclic
   capability: read
   reason: The target $\mu_n$ is the group of $n$-th roots of unity, which this entry defines and orders.
@@ -27,3 +24,6 @@ requires:
 - atom: grp.homs.isomorphic-groups
   capability: read
   reason: The deduction asks for a subgroup isomorphic to $V_4$, so the isomorphism notion is needed.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It establishes that the non-zero complex numbers form the multiplicative group $\mathbb{C}^\times$.

@@ -50,9 +50,6 @@ requires:
 - atom: grp.homs.order-of-image-finite-domain
   capability: apply
   reason: The image $\bar P$ is a $p$-group because it is the image of the finite $p$-group $P$.
-- atom: grp.linear.triangular-and-diagonal-groups
-  capability: apply
-  reason: The upper unitriangular group $U_n(\mathbb{F}_p)$ has order $p^{n(n-1)/2}$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Since $P$ is a subgroup of $U_n(\mathbb{F}_p)$, Lagrange's theorem gives $|P| \le p^{n(n-1)/2}$.
@@ -65,6 +62,9 @@ requires:
 - atom: grp.nilpotent.lower-central-series
   capability: apply
   reason: The final induction uses $\gamma_{j+1}(P) = [\gamma_j(P), P] \le [\gamma_j(S), S]$ to conclude $\gamma_n(P) = 1$.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Setting $k=1$ in $|U_{n,k}(\mathbb{F}_q)|=q^{(n-k)(n-k+1)/2}$ gives $|U_n(\mathbb{F}_p)|=p^{n(n-1)/2}$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'

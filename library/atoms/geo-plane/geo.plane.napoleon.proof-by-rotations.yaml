@@ -31,7 +31,7 @@ requires:
   reason: The complex number $\omega$ of modulus one represents a rotation through $120^\circ$.
 - atom: geo.affine.map
   capability: apply
-  reason: The rotations $\rho_u$ and their composition have the affine form $z\mapsto az+b$, and a translation with a fixed point is the identity.
+  reason: The rotations $\rho_u(z)=u+\omega(z-u)$ and their composition have the affine form $z\mapsto az+b$.
 - atom: geo.affine.fixed
   capability: apply
   reason: The composition $\rho_{r_b}\rho_{r_c}\rho_{r_a}$ becomes the translation $z\mapsto z+t$, and having the fixed point $c$ forces $t=0$.

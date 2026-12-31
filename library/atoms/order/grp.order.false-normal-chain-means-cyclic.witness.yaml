@@ -18,9 +18,6 @@ requires:
 - atom: grp.zoo.s3-subgroup-lattice
   capability: read
   reason: The witness lists the normal subgroups of $S_3$ as $\lbrace e \rbrace < A_3 < S_3$, so the reader needs the subgroups of $S_3$ and which of them are normal.
-- atom: grp.cosets.normal-subgroup
-  capability: read
-  reason: The hypothesis to be checked is that the normal subgroups of $S_3$ are exactly the listed ones, so the reader needs the definition of a normal subgroup.
 - atom: grp.order.chains-and-antichains
   capability: recognise
   reason: The witness observes that $\lbrace e \rbrace < A_3 < S_3$ is a chain, so the reader must see this list as a case of the definition of a chain.

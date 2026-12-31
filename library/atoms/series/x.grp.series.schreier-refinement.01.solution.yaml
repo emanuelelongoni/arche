@@ -31,7 +31,7 @@ requires:
   reason: It identifies $\mathbb{Z}/30$ as cyclic, so its subgroups are described by divisors of $30$.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: It gives $|\langle d\rangle|=30/d$, $\langle d\rangle+\langle d'\rangle=\langle\gcd(d,d')\rangle$ and $\langle d\rangle\cap\langle d'\rangle=\langle\operatorname{lcm}(d,d')\rangle$.
+  reason: It identifies the subgroup <d> as the unique subgroup of order 30/d in the cyclic group, which is used to compute the grid cells.
 - atom: grp.series.butterfly-grid
   capability: apply
   reason: The formulas $H_{i,j}=H_{i+1}(H_i\cap K_j)$ and $K_{j,i}=K_{j+1}(K_j\cap H_i)$ are the grid cells computed in the solution.

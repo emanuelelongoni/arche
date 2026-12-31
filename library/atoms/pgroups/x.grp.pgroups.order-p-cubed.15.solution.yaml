@@ -59,7 +59,7 @@ requires:
   reason: The alternatives $bxb^{-1}=x^{-1}$ and $b^2\in\lbrace e,x^2\rbrace$ use which powers of an element of order $4$ have each order.
 - atom: grp.cosets.order-of-element-divides
   capability: apply
-  reason: The step $b^p=x^{pj}$ uses that the order of $b$ divides the group order and so $b^p$ has order at most $p$.
+  reason: Since $|b|$ divides $p^3$ and cannot equal $p^3$ in the non-abelian group, $b^p$ has order at most $p$; inside $\langle x\rangle$ this forces $b^p=x^{pj}$.
 - atom: grp.products.semidirect-product
   capability: read
   reason: The expression $G = \langle x \rangle \rtimes \langle b \rangle$ in the first case uses the semidirect product construction.

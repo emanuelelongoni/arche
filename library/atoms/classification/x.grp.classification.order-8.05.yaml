@@ -35,7 +35,7 @@ requires:
   reason: The subgroup $A = \langle a \rangle$ and generation by $a$ and $b$ use generated subgroups.
 - atom: grp.cosets.index-two-normal
   capability: read
-  reason: An index-$2$ subgroup $A$ is normal and contains no element outside itself, which is used both for conjugation and for $b^2 \in A$.
+  reason: An index-$2$ subgroup $A$ is normal, so $bab^{-1}\in A$, and the coset $bA=G\setminus A$ forces $b^2\in A$ when $b\notin A$.
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The claim asserts that $A$ is normal and then that conjugating $a$ by $b$ stays in $A$.

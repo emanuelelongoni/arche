@@ -35,12 +35,9 @@ references:
 - tech.check-on-generators
 - tech.multiply-by-a-normal-subgroup
 requires:
-- atom: grp.cosets.normaliser
-  capability: apply
-  reason: The elements stabilizing $A_0$ form the normaliser, and it contains $r$ and $s$, hence all of $D_6$.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: From $r$ and $s$ lying in the subgroup one obtains $⟨r, s⟩ = D_6$.
+  reason: The normaliser of $A_0$ is a subgroup containing $r$ and $s$, so it contains the subgroup $\langle r, s \rangle$ that these generate, namely $D_6$.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: The checks that products of $r^3$, $s$ and $r^3s$ stay in $B$ establish that $B$ is a subgroup.
@@ -59,6 +56,9 @@ requires:
 - atom: grp.homs.butterfly-configuration
   capability: apply
   reason: The definitions of $C$, $K$, $L$, $L_0$, $R$ and $R_0$ tell how the listed elements are grouped.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: For $H \le G$ the normaliser $N_G(H)$ is a subgroup and $H$ is normal in $K$ exactly when $K \le N_G(H)$; since $N_G(A_0)$ contains $r$ and $s$, it contains $D_6=\langle r,s\rangle$, and $A_0 \trianglelefteq D_6$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$ is checked

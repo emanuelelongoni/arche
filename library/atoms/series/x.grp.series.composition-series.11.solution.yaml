@@ -38,15 +38,12 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The factor above $L$ in $C_p \times C_p > L > 1$ has order $p$ by the order of a quotient group.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: The factor above $L$ in $C_p \times C_p > L > 1$ has order $p$ by Lagrange's theorem applied to the subgroup $L$.
-- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
-  capability: apply
-  reason: Both factors have order $p$, so they are simple by the classification of simple abelian groups.
 - atom: grp.products.subgroups-of-cp-squared
   capability: apply
   reason: The $p+1$ subgroups of order $p$ in $C_p \times C_p$ are counted by the proposition on subgroups of $C_p \times C_p$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Both factors have order $p$, so they are simple by the theorem on simple abelian groups.
 annotations:
   technique_note:
   - None from the registry. (a) reads off the theorem on cyclic groups; (b) identifies the series with

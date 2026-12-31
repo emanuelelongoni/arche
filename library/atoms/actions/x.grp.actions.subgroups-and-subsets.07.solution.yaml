@@ -40,7 +40,7 @@ requires:
   reason: The theorem gives $[G:N_G(H)]=2$ from the two conjugates and identifies the number of conjugates with an index.
 - atom: grp.cosets.index-two-normal
   capability: apply
-  reason: The subgroup $N_G(H)$ has index $2$, so it is normal and contains $H$.
+  reason: The subgroup $N_G(H)$ has index $2$, so it is normal.
 - atom: grp.actions.action
   capability: apply
   reason: The second form of an action turns the action on the $n$ conjugates into a homomorphism to $S_n$.
@@ -58,7 +58,7 @@ requires:
   reason: The intersection of the conjugate normalisers is normal because it is a kernel.
 - atom: grp.homs.simple-group
   capability: read
-  reason: A simple group has only the identity subgroup and $G$ as normal subgroups, so the nontrivial kernel must be trivial.
+  reason: A simple group has only the identity subgroup and $G$ as normal subgroups, and the kernel lies in $N\ne G$, so the kernel is the identity subgroup.
 - atom: grp.zoo.a5-normal-subgroups
   capability: apply
   reason: The theorem that $A_5$ is simple verifies that $A_5$ satisfies the hypothesis of part (c).

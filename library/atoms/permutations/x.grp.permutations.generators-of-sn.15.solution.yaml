@@ -43,9 +43,6 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The transpositions such as $(1\,5)$ and the cycles formed by powers of $\rho$ and $\rho_8$ are read in cycle notation.
-- atom: grp.permutations.transposition-and-n-cycle
-  capability: apply
-  reason: The criterion turns $\gcd(b-a,6)=1$ into $\langle (a\,b),\rho\rangle=S_6$ and forces the odd-even partition when $\gcd(4,6)=2$.
 - atom: grp.permutations.transposition-graph
   capability: apply
   reason: The connected-components criterion for transposition sets shows that the transpositions found within the odd and even points generate groups of orders $3!\cdot3!=36$ and $4!\cdot4!=576$.
@@ -79,6 +76,9 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The product formula gives $|H|=16\cdot8/2$ using the order $16$ of $K$, the factor $8$ in $16\cdot8/2$, and $|K\cap\langle\rho_8\rangle|=2$.
+- atom: grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
+  capability: apply
+  reason: For $d>1$ the proof shows that $(a\,b)$ and $\rho$ permute the residue classes modulo $d$, giving the odd-even and four-class partitions, and for $d=1$ it gives $\langle(a\,b),\rho\rangle=S_n$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order; [[tech.compare-sizes-to-force-equality]]

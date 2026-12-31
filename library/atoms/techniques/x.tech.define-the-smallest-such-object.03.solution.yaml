@@ -31,6 +31,9 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: The subgroup tests identify a subset containing $e$ that is closed under products and inverses as a subgroup, which is what is checked for $E$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The product rule $\varphi(gh)=\varphi(g)\varphi(h)$ shows that $E$ is closed under products.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

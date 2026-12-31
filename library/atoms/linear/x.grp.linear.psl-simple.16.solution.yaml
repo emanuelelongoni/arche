@@ -30,9 +30,6 @@ requires:
 - atom: ring.forced.reduction
   capability: apply
   reason: It gives the ring map $\mathbb{Z}\to\mathbb{F}_p$ reducing entries modulo $p$.
-- atom: lin.pivot.product
-  capability: apply
-  reason: The row rule for matrix products shows that applying the ring map to every entry carries a product of matrices to the product of their reductions.
 - atom: grp.linear.sl2-over-the-integers
   capability: apply
   reason: It gives $SL_2(\mathbb{Z})$ and states that the reduction map $\rho_p:SL_2(\mathbb{Z})\to SL_2(\mathbb{F}_p)$ is surjective.
@@ -57,6 +54,9 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: The correspondence theorem turns the distinct normal subgroups containing $\lbrace I,-I\rbrace$ into infinitely many distinct normal subgroups of $PSL_2(\mathbb{Z})$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: It defines the product of square matrices over any ring entry by entry, so a ring map applied to entries carries a product of matrices to the product of their images.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]].'

@@ -48,9 +48,6 @@ requires:
 - atom: grp.zoo.dn-normal-subgroups
   capability: apply
   reason: The subgroup $\langle r^2\rangle$ is normal because every subgroup of the rotations is normal in $D_n$.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: The quotient orders $2$ and $4$ in part (a) follow by dividing the group order by the order of the subgroup.
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: The upper bound in part (a) uses that a group of order $4$ is abelian.
@@ -66,6 +63,9 @@ requires:
 - atom: grp.permutations.an-generated-by-3-cycles
   capability: apply
   reason: Once $G'$ contains all $3$-cycles, this theorem gives $A_n\le G'$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms quotient groups and uses the formula for their orders, notably for the quotient by the rotation subgroup in part (a).
 annotations:
   technique_note:
   - 'None from the registry beyond the definition: a commutator is computed for the lower bound, and an

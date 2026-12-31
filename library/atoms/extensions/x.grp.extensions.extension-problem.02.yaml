@@ -26,9 +26,9 @@ requires:
 - atom: grp.extensions.outer-action
   capability: read
   reason: The automorphisms $\kappa_g$ are defined by $\iota(\kappa_g(n)) = g\,\iota(n)\,g^{-1}$, which is the outer action of the extension.
-- atom: grp.homs.inner-automorphism
-  capability: read
-  reason: The symbol $c_m$ in the quoted conclusion denotes conjugation by $m$, an inner automorphism.
 - atom: grp.homs.outer-automorphism-group
   capability: read
   reason: The final claim is equality of images in $\operatorname{Out}(N)$, so the outer automorphism group must be known.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The map $c_m$ in the quoted conclusion is conjugation $x \mapsto m x m^{-1}$, as defined here.

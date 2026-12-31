@@ -22,7 +22,7 @@ requires:
   reason: The sets $(K\cap L)H$ and $KH\cap L$ are products of subsets, and $x=kh$ is read with that definition.
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Since $L$ is a subgroup it contains $h^{-1}$ and is closed under products, which gives $k=xh^{-1}\in L$.
+  reason: Since $h\in H\subseteq L$, the subgroup test for $L$ gives $h^{-1}\in L$, and closure of $L$ under products then gives $k=xh^{-1}\in L$.
 - atom: grp.foundations.cancellation-solve-right
   capability: apply
   reason: From $x=kh$ the missing step solves for $k$ on the right and gets $k=xh^{-1}$.

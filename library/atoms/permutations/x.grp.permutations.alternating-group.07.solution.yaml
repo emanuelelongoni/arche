@@ -28,12 +28,9 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: It makes the product of the even permutation with a transposition odd, so the induction hypothesis cannot be applied.
-- atom: grp.permutations.sign-of-a-cycle
-  capability: apply
-  reason: It supplies that the transposition used in line H is odd.
 - atom: grp.permutations.cycle
   capability: read
-  reason: The rejected line H uses a transposition and says the product still fixes $n$, which are read in cycle notation.
+  reason: The explanation uses the transposition $(m\,n)$ and states that the product $\rho\sigma$ still fixes $n$, both read in cycle notation.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix one more

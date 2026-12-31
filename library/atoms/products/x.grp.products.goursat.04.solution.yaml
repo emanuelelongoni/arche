@@ -30,9 +30,9 @@ requires:
 - atom: grp.cosets.product-set
   capability: apply
   reason: The equality $(S\cap H)(S\cap K)=1\ne S$ compares the product of subgroups with $S$.
-- atom: grp.foundations.subgroup-tests
+- atom: grp.homs.kernel-image-subgroups
   capability: apply
-  reason: The diagonal $S=\lbrace(x,x):x\in C_p\rbrace$ is verified to be a subgroup of $C_p\times C_p$.
+  reason: The diagonal $S=\lbrace(x,x):x\in C_p\rbrace$ is the image of the homomorphism $x\mapsto(x,x)$, hence a subgroup.
 annotations:
   technique_note:
   - None from the registry. The witness is the diagonal, and its two intersections are read off from the

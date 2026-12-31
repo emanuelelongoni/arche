@@ -44,7 +44,7 @@ requires:
   reason: In (a) the normal subgroups $H$ and $K$ of coprime orders $3$ and $4$ with product $12$ make the group their internal direct product.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: The recognition theorem decides the cases from normality, $HK = G$ and $H \cap K = \lbrace e \rbrace$, and part 2 gives (f).
+  reason: Part 2 shows that in (f) the external direct product $S_3\times C_2$ is the internal direct product of its coordinate subgroups.
 - atom: grp.zoo.dn-normal-form
   capability: apply
   reason: In (c) the list of elements $r^{2i}$ and $r^a s$ and the product rules for them use the normal form in the dihedral group.
@@ -66,9 +66,9 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: In (g) conjugating $((1\,2), a)$ by $((1\,3), e)$ gives $((2\,3), a)$, which lies outside $K$.
-- atom: grp.products.direct-product
-  capability: read
-  reason: In (f) the group is the external product and $H$ and $K$ are its coordinate subgroups.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The definition's conditions that $H$ and $K$ be normal, that $HK=G$, and that $H\cap K=\lbrace e\rbrace$ settle parts (b), (c), (d), (e) and (g).
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

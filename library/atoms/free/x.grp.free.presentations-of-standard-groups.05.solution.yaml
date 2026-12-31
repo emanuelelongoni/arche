@@ -78,13 +78,13 @@ requires:
   reason: The transpositions generate $S_4$, so one transposition's image determines the image of the generated group.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Conjugates in the source have conjugates as images, and abelian targets make those images equal; identity preservation is also used for plane maps.
+  reason: In (d), preservation of products and inverses sends conjugate elements to conjugate images, which are equal in an abelian target, and the power rule evaluates the powers of the generator images.
 - atom: lin.turn.fields
   capability: read
   reason: Part (e) works in the complex plane when defining $\alpha(z)=-z$ and $\beta(z)=iz+1$.
 - atom: grp.zoo.euclidean-plane
   capability: apply
-  reason: The maps $\alpha(z)=-z$ and $\beta(z)=iz+1$ are read as plane isometries, and the stated order properties give the orders of $\beta$ and of translations.
+  reason: The maps $\alpha(z)=-z$ and $\beta(z)=iz+1$ are plane isometries, and the multiplication and inverse formulas of $E(2)$ compute the powers of $\beta$ and the translation $z\mapsto z+2$.
 - atom: grp.homs.order-of-image-element
   capability: apply
   reason: In (e) the infinite order of the image of $bab^{-1}a$ forces the element itself to have infinite order.

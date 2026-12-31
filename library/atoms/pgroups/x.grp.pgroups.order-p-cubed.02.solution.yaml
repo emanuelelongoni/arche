@@ -36,12 +36,9 @@ requires:
 - atom: grp.actions.conjugacy-class
   capability: read
   reason: It supplies the notion of conjugacy class needed for the statement that every element of an abelian group is its own class and for counting classes.
-- atom: grp.actions.class-size-is-centraliser-index
-  capability: apply
-  reason: It turns the strict centraliser inclusion into the class size $p$ used for the non-central classes.
 - atom: grp.pgroups.centraliser-sandwich
   capability: apply
-  reason: It gives that a non-central element has centraliser strictly between the centre and the group, which is what makes every other class have size $p$.
+  reason: For a non-abelian group of order $p^3$ it gives $|Z(G)| = p$ and that every element outside $Z(G)$ has a conjugacy class of $p$ elements, which yields the $p$ classes of size $1$ and the remaining classes of size $p$.
 - atom: grp.foundations.abelian-group
   capability: read
   reason: It defines abelian groups, whose commutativity is what makes every element its own class in the count of $125$ classes.

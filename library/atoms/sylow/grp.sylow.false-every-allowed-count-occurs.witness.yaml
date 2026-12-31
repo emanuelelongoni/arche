@@ -42,9 +42,9 @@ requires:
 - atom: grp.cosets.coprime-order-intersection
   capability: apply
   reason: The subgroups $Q$ and $P$, of orders $3$ and $5$, meet only in $e$ because their orders are coprime.
-- atom: grp.cosets.normaliser
-  capability: read
-  reason: The subgroup $N_G(P)$ and the inclusion $QP \le N_G(P)$ require the definition of the normaliser.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: From $QP \le N_G(P)$ and $|QP| = 15$ the proof gets $|N_G(P)| \ge 15$ and hence index at most $2$ in $G$ of order $30$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser $N_G(P)$ is a subgroup, and since $P$ is normal in $QP$ the criterion here gives $QP \le N_G(P)$.

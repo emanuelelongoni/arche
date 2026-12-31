@@ -46,9 +46,9 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Since $K∩H={e}$, it gives $|HK|=|H||K|=|G|$, hence $HK=G$.
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: With $H,K$ normal, $HK=G$ and $H∩K={e}$, it gives $G=H×K$.
 - atom: grp.cosets.centre-subgroup-properties
   capability: apply
   reason: Because $H$ lies in the centre of $G$, it makes $H$ normal in $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: With $H,K$ normal, $HK=G$ and $H\cap K=\{e\}$, its definition makes $G$ the internal direct product $H\times K$.

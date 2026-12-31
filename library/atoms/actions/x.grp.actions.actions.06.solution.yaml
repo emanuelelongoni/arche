@@ -37,15 +37,15 @@ requires:
 - atom: grp.actions.pair-diagonals-and-turning-the-plane
   capability: recognise
   reason: The identifications $a=r$ and $b=r^2s$ show that $H$ is the group of eight symmetries of a square acting on corners $1,2,3,4$.
-- atom: grp.actions.stabiliser
-  capability: apply
-  reason: The permutations fixing $f$ form a subgroup of $S_4$ because they are the stabiliser of $f$ under the action on polynomials.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Any subgroup of $S_4$ containing $a$ and $b$ must contain the subgroup $H$ that they generate.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Lagrange's theorem makes the order of a subgroup containing $H$ both a multiple of $8$ and a divisor of $24$.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The solution uses that the stabiliser of a point, the set of elements fixing it, is a subgroup of the acting group.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]].'

@@ -15,12 +15,6 @@ references:
 - grp.pgroups.maximal-subgroups
 - grp.zoo.q-and-q-mod-z
 requires:
-- atom: grp.zoo.q-and-q-mod-z
-  capability: read
-  reason: The witness uses the group $C_{p^\infty}$ of complex roots of unity under multiplication.
-- atom: lin.turn.fields
-  capability: read
-  reason: The witness represents the elements of $C_{p^\infty}$ as complex numbers.
 - atom: lin.channels.closed
   capability: apply
   reason: The proof needs a complex number $\eta$ with $\eta^p = \omega$ whenever $\omega^{p^k} = 1$.
@@ -54,3 +48,6 @@ requires:
 - atom: nt.division.euclid
   capability: apply
   reason: The proof chooses $q'$ with $q q' \equiv 1 \pmod{p^k}$.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The witness uses $C_{p^\infty}$ as the group $\mu_{p^\infty}$ of complex $p$-power roots of unity under multiplication, which this entry defines.

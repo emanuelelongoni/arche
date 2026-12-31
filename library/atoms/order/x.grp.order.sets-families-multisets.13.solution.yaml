@@ -34,6 +34,9 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: read
   reason: The solution says step (2) is the computation making the corrected argument work, so the relabelling action of conjugation on a cycle is needed.
+- atom: grp.order.multiset
+  capability: read
+  reason: Two multisets are equal when each element has the same multiplicity, which is what a pairing of cycles by length needs.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what its hypothesis supplies; step (3) asks for

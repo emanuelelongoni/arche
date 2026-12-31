@@ -37,7 +37,7 @@ requires:
   reason: A polynomial of degree $m$ has at most $m$ roots counted with multiplicity, so $f'$ has precisely $m-1$ real roots.
 - atom: ring.free.roots
   capability: apply
-  reason: The reversed polynomial has the roots $1/\alpha$ from the linear factors of $f$ and also $0$ when the degree is raised.
+  reason: The definition of a root, $p(a)=0$, shows that the roots of $X^n f(1/X)$ are $1/\alpha$ for the nonzero roots $\alpha$ of $f$, and also $0$ when $n>\deg f$.
 - atom: comb.count.binomial
   capability: apply
   reason: The derivative coefficients are collected using $k\binom nk=n\binom{n-1}{k-1}$.

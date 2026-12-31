@@ -20,13 +20,13 @@ references: []
 requires:
 - atom: ana.measure.probability
   capability: read
-  reason: The random family tree is an infinite probability space, and the claims about what happens almost surely need such a space.
-- atom: prob.finite.martingale
-  capability: read
-  reason: Part (a) asks for a number making the family sizes into a fair game, so the definition of a fair game in terms of the expected next value given the past is needed.
+  reason: The numbers of children are independent random variables, and part (b) speaks of what happens almost surely.
 - atom: ana.line.supremum
   capability: read
-  reason: Part (b) speaks of $Z_n$ tending to $0$ or to $\infty$, so convergence of a sequence of real numbers must be understood.
+  reason: Part (b) says that $Z_n$ tends to $0$ or to $\infty$; the first is convergence of a sequence of real numbers.
+- atom: prob.limits.martingale
+  capability: read
+  reason: 'The powers $s^{Z_0}, s^{Z_1}, s^{Z_2}, \ldots$ are a fair game if they form a martingale: given the generations up to $n$, the mean of $s^{Z_{n+1}}$ is $s^{Z_n}$.'
 exercises:
 - atom: prob.martingales.no-debts
   capability: recognise

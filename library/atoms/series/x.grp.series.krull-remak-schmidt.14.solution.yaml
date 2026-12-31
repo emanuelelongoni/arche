@@ -26,9 +26,6 @@ references:
 - tech.homomorphisms-to-the-centre
 - tech.search-the-small-groups-first
 requires:
-- atom: x.grp.series.krull-remak-schmidt.02.solution
-  capability: apply
-  reason: It establishes that $D_6$ has exactly the two Remak decompositions given, which witnesses the first request.
 - atom: grp.series.remak-decompositions-and-central-automorphisms
   capability: apply
   reason: It puts all Remak decompositions in one orbit under central automorphisms, reducing uniqueness for the product of $S_3$ and $C_3$ to checking that orbit.
@@ -50,6 +47,9 @@ requires:
 - atom: grp.series.central-automorphism
   capability: apply
   reason: It writes a central automorphism as the identity plus a homomorphism into the centre, which is the form whose effect on the two factors is checked.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: For $n=6$, part 2 gives exactly the two displayed decompositions and says both are Remak decompositions, while part 3 shows that the factor $S_3$ cannot be split further.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses are the first groups in which the phenomena

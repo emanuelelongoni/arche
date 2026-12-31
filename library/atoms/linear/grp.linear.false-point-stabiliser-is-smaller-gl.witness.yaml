@@ -20,9 +20,9 @@ requires:
 - atom: grp.linear.general-linear-group
   capability: read
   reason: The two groups $GL_2(\mathbb{F}_2)$ and $GL_1(\mathbb{F}_2)$ compared in the witness are general linear groups of invertible matrices.
-- atom: grp.linear.transvections-generate
+- atom: grp.linear.transvection
   capability: read
-  reason: The notation $E_{12}(1)$ for an elementary transvection is supplied here, so the displayed stabiliser $\{I,E_{12}(1)\}$ can be read as a set of two matrices.
+  reason: This defines the elementary transvection $E_{12}(1)$ used in the displayed stabiliser.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B11.lean
   declaration: Arche.Lessons.Sol.L4.B11.point_stabiliser_not_smaller_gl

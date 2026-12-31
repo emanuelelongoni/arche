@@ -64,7 +64,7 @@ requires:
   reason: It gives the exponent $6$ of $S_3$ and hence the surviving condition that $n$ is $0$ or $1$ modulo the exponent.
 - atom: grp.foundations.inverse-of-product
   capability: apply
-  reason: It shows that inversion is a homomorphism only when the group is abelian, which rules out $n = 5$ for $S_3$.
+  reason: It gives $(ab)^{-1}=b^{-1}a^{-1}$, so the inversion map $x\mapsto x^{-1}$ is a homomorphism only when $a^{-1}b^{-1}=b^{-1}a^{-1}$ for all $a,b$, which fails in $S_3$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'

@@ -34,7 +34,7 @@ references:
 requires:
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: apply
-  reason: It identifies the kernel of the action with $\bigcap_g gMg^{-1}$, the core of $M$, which faithfulness makes $1$.
+  reason: It identifies the kernel of the action with the intersection of the point stabilisers, which is trivial because the action is faithful.
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: It gives $N \cap G_{g \cdot x} = g(N \cap M)g^{-1}$ for $y = g \cdot x$.
@@ -74,9 +74,6 @@ requires:
 - atom: grp.cosets.dedekind-law
   capability: apply
   reason: In part (c) it gives $L = L \cap TH = (L \cap T)H$ for $H \le L \le A$.
-- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
-  capability: apply
-  reason: It makes the subgroup $W$ of translations in $L \cap T$ a subspace of $V$.
 - atom: grp.actions.transitive-action
   capability: read
   reason: Part (c) uses that $A$ is transitive on $V$ through the translations before applying the maximal-stabiliser criterion.

@@ -31,9 +31,6 @@ requires:
 - atom: grp.homs.simple-group
   capability: read
   reason: The required homomorphism is onto a simple group.
-- atom: grp.homs.kernel-normal
-  capability: read
-  reason: The conclusion asks for the kernel of a homomorphism to contain $N$.
 - atom: grp.cosets.quotient-group
   capability: read
   reason: Lines D and B form the quotient $G/M$ and discuss its normal subgroups.
@@ -52,3 +49,6 @@ requires:
 - atom: grp.free.fg-subgroup-not-fg
   capability: read
   reason: Line G relies on the question whether every subgroup of a finitely generated group is finitely generated.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion speaks of the kernel of a homomorphism, which this entry defines.

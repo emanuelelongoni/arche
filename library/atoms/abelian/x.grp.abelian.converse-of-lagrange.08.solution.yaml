@@ -47,12 +47,12 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: It gives the quotient and its order used in lines E, G and H and in the count for line D.
-- atom: grp.zoo.v4
-  capability: apply
-  reason: It gives the three subgroups of order $2$ in $V_4$ that show line B's uniqueness assertion is false.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: It supplies the subgroup $N$ of order $2$ in $C_4$ that is used with $d=2$ to refute line G.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: Its list of the five subgroups of $V_4$ contains the three subgroups of order $2$ that refute line B.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'

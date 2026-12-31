@@ -39,15 +39,15 @@ requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Step 3 identifies $(x^{-1}\alpha(x))^{-1}$ with $\alpha(x)^{-1}x$ when it proves $\alpha(g)=g^{-1}$.
-- atom: x.grp.homs.homomorphisms.02.solution
-  capability: apply
-  reason: Step 4 uses that inversion is a homomorphism only for abelian groups, since inversion equals the homomorphism $\alpha$.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: Step 5 infers from $g^2=e$ that no non-identity element can have order $2$.
 - atom: grp.foundations.even-order-has-involution
   capability: apply
   reason: Step 5 uses that a finite group of even order has an element of order $2$, so $|G|$ must be odd.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: 'Step 4 uses part 1: inversion, which equals the homomorphism $\alpha$, is a homomorphism only for abelian groups.'
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness

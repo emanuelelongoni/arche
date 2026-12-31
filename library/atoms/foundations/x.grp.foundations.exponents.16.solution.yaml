@@ -58,9 +58,6 @@ requires:
 - atom: grp.zoo.d4
   capability: apply
   reason: Part (c) uses that every element of $D_4$ has order $1$, $2$ or $4$, so $x^4=e$ and powers depend only on the exponent modulo $4$.
-- atom: grp.zoo.q8
-  capability: apply
-  reason: 'Part (c) uses the same facts for $Q_8$: every element has order $1$, $2$ or $4$, and hence $x^4=e$.'
 - atom: grp.products.direct-product
   capability: apply
   reason: The counterexample to the conjecture is built from the direct product of $Q_8$ with $C_3$, with componentwise multiplication.
@@ -73,6 +70,9 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: read
   reason: In part (d), the assertion that the second component is abelian is used to rearrange the product and let the power law hold in that component.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication theorem gives $A^2=B^2=C^2=-I$, so every element of $Q_8$ has order $1$, $2$ or $4$ and $x^4=e$ for all $x$; it also gives $AB=C\ne -C=BA$, so $Q_8$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: three small groups are worked out, a pattern is stated, and it is tested on a

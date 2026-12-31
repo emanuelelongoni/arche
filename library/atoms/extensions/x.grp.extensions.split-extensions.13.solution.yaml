@@ -41,12 +41,9 @@ requires:
 - atom: grp.homs.homomorphism
   capability: read
   reason: The proof forms $\mathrm{Hom}(Q,G)$ and uses homomorphisms, their images and their kernels.
-- atom: grp.homs.order-of-image-index
-  capability: apply
-  reason: For the homomorphism $\Pi$, the image has $|\mathrm{Hom}(Q,G)|/|\mathrm{Hom}(Q,N)|$ elements.
 - atom: grp.homs.isomorphic-groups
   capability: read
-  reason: An isomorphism $G\cong N\times Q$ transports $\mathrm{Hom}(Q,G)$ bijectively to $\mathrm{Hom}(Q,N\times Q)$.
+  reason: The hypothesis $G\cong N\times Q$ uses the notion of an isomorphism of groups, namely a bijective homomorphism.
 - atom: grp.products.product-universal-property
   capability: apply
   reason: Homomorphisms into $N\times Q$ are pairs of homomorphisms into the two factors, which gives the product of the cardinalities.
@@ -56,6 +53,9 @@ requires:
 - atom: grp.extensions.retraction-gives-direct-product
   capability: apply
   reason: With $K$ normal in the abelian group, the split extension gives the internal direct product $G=N\times K$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The finite domain $\mathrm{Hom}(Q,G)$ with kernel $\mathrm{Hom}(Q,N)$ gives $|\mathrm{im}\Pi|=|\mathrm{Hom}(Q,G)|/|\mathrm{Hom}(Q,N)|$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

@@ -33,9 +33,6 @@ requires:
 - atom: grp.actions.colouring-action
   capability: read
   reason: The set $Y$ carries the rotations of the colourings, and fixed colourings are those constant on the cycles of the rotation.
-- atom: grp.actions.necklace-count
-  capability: apply
-  reason: The cycle description of the rotation power gives $n/d$ cycles each of length $d$.
 - atom: grp.actions.colouring-count
   capability: apply
   reason: A colouring fixed by a rotation is constant on each cycle, so its black beads form a union of cycles.
@@ -48,6 +45,9 @@ requires:
 - atom: grp.cosets.euler-phi
   capability: read
   reason: The grouped coefficient is a value of Euler's function of the rotation order, so this definition fixes the symbol in the formula being proved.
+- atom: grp.actions.necklace-count.proof-cycles-of-a-rotation
+  capability: apply
+  reason: The rotation-cycle proof shows that a rotation of order $d$ has $n/d$ cycles, each of length $d$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the group.'

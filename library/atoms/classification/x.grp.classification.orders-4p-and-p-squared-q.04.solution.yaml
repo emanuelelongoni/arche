@@ -57,9 +57,6 @@ requires:
 - atom: grp.zoo.dicn
   capability: read
   reason: The computation in $\mathrm{Dic}_5$ uses the generators $x,y$ and the relation $y x^{-1}=x y$ to describe the elements $x^k y$.
-- atom: grp.zoo.f20
-  capability: read
-  reason: The classes of $F_{20}$ are read from the relation $b a b^{-1}=a^2$ and from the normal forms $a^k b^j$.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Different cosets $b^j\langle a\rangle$ are not conjugate because the quotient $G/\langle a\rangle$ is abelian, and this uses the quotient-group structure.
@@ -81,6 +78,9 @@ requires:
 - atom: grp.products.generalised-dihedral
   capability: read
   reason: The counts for $\mathrm{Dih}(C_3 \times C_3)$ use its description as $C_3 \times C_3$ together with the nine inverting elements outside it.
+- atom: grp.classification.f4p
+  capability: read
+  reason: For $p=5$ with $i=2$ it supplies the normal forms $a^k b^j$ of $F_{20}$ and the relation $b a b^{-1}=a^2$ used to count the classes.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]] in (a); [[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]]

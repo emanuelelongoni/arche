@@ -46,9 +46,6 @@ references:
 - tech.check-on-generators
 - tech.do-linear-algebra-over-fp
 requires:
-- atom: grp.foundations.check-on-generators
-  capability: apply
-  reason: It concludes equality of $\sigma\circ\theta$ with $L_{M(\theta)}\circ\sigma$ and shows composites are identities by testing on generators.
 - atom: grp.free.universal-property
   capability: apply
   reason: It produces $\sigma$, the endomorphisms defining $\alpha',\beta,\gamma$, and the maps $\theta,\psi$ in (d) from prescribed generator images.
@@ -73,6 +70,9 @@ requires:
 - atom: lin.pivot.invertible
   capability: apply
   reason: It turns $M(\theta)M(\theta^{-1})=M(\mathrm{id})$ into invertibility of $M(\theta)$ in (a).
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that homomorphisms agreeing on generators are equal, which gives the equality on $x_j$ and identifies the composites fixing $a,b$ or $u,w$ with the identity.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: automorphisms are studied through their action on the vector

@@ -46,9 +46,6 @@ requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: The equality $(u^{-1}c)(v^{-1}c)^{-1}=u^{-1}c\,c^{-1}v=u^{-1}v$ expands the inverse of a product.
-- atom: grp.cosets.coset
-  capability: apply
-  reason: Part (c) uses left cosets $gA$ and that two left cosets with a common element are equal to show that $G$ is the disjoint union of $A$ and $uA$.
 - atom: grp.foundations.powers-form-a-subgroup
   capability: apply
   reason: It gives $\langle i\rangle=\lbrace\pm1,\pm i\rbrace$ and the analogous power sets for $j$ and $k$ in $Q_8$.
@@ -58,6 +55,9 @@ requires:
 - atom: grp.zoo.q8-multiplication
   capability: apply
   reason: The products giving the squares and the set $j\langle i\rangle=\lbrace\pm j,\pm k\rbrace$ come from the multiplication rule in $Q_8$.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The distinct left cosets of a subgroup partition $G$, so two left cosets with a common element are equal.
 annotations:
   technique_note:
   - 'None from the registry. The solution repeats the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]]:

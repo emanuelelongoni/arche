@@ -27,9 +27,6 @@ requires:
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: It gives that powers of $r$ have orders dividing $6$, which excludes elements of order $4$ among the rotations.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: In a subgroup of order $4$, element orders divide $4$; since no element has order $4$, its three nonidentity elements must have order $2$.
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: A cyclic subgroup of order $4$ would have an element of order $4$, so the absence of such an element shows that a subgroup of order $4$ is not cyclic.
@@ -42,6 +39,9 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: It says their number divides $3$ and is odd, so it can only be $1$ or $3$, never $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the subgroup of order $4$, the order of each element divides $4$; since no element has order $4$, the three nonidentity elements have order $2$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (b).'

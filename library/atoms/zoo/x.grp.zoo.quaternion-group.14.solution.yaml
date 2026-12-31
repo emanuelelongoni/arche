@@ -68,9 +68,6 @@ requires:
 - atom: grp.zoo.sl2-f3
   capability: read
   reason: The conjecture names $SL_2(\mathbb{F}_3)$, so its definition is needed before the order and element facts can be checked.
-- atom: grp.zoo.q8-automorphisms
-  capability: apply
-  reason: Its matrix-conjugation proof supplies the unique involution of $SL_2(\mathbb{F}_3)$ and the six elements of order $4$.
 - atom: grp.zoo.sl2-f3-quaternion-subgroup
   capability: apply
   reason: It supplies the normal copy of $Q_8$ formed by the eight elements of $SL_2(\mathbb{F}_3)$ of order dividing $4$.
@@ -80,6 +77,9 @@ requires:
 - atom: lin.charpoly.cayley-hamilton
   capability: apply
   reason: It converts trace $1$ and trace $2=-1$ into $g^2=g-I$ and $g^2=-g-I$, hence the orders $6$ and $3$.
+- atom: grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
+  capability: apply
+  reason: Its matrix-conjugation argument shows that $-I$ is the only involution of $SL_2(\mathbb{F}_3)$ and that the six trace-zero matrices have order $4$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]; [[tech.count-elements-by-order]] to test the conjecture against $S_4$

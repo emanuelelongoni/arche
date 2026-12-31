@@ -16,9 +16,9 @@ requires:
 - atom: grp.linear.general-linear-group
   capability: read
   reason: The codomain is $GL_n(\mathbb{F}_2)$ under reduction modulo $2$.
-- atom: grp.homs.kernel-image-subgroups
-  capability: read
-  reason: The statement speaks of the kernel of reduction modulo $2$.
 - atom: grp.foundations.torsion
   capability: read
   reason: The claim asserts that this kernel is torsion-free.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of the kernel of a homomorphism is needed to read the kernel of reduction modulo $2$.

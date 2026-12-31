@@ -82,12 +82,12 @@ requires:
 - atom: grp.order.basis-exists
   capability: apply
   reason: The proof extends two distinct non-zero elements to a basis of this vector space over $\mathbb{F}_2$.
-- atom: lin.bases.map-on-basis
-  capability: apply
-  reason: A basis containing two distinct $u,v$ lets one define a linear bijection exchanging them and fixing the others.
 - atom: grp.products.semidirect-direct-iff-trivial-action
   capability: apply
   reason: Part (d) uses the criterion that the complement $\widehat{A}$ is normal exactly when the action is trivial.
+- atom: lin.bases.free
+  capability: apply
+  reason: Values on a basis can be prescribed freely, so swapping two basis vectors and fixing the rest defines a linear endomorphism, and doing the swap twice gives its inverse.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), in the form "an inner automorphism preserves each normal

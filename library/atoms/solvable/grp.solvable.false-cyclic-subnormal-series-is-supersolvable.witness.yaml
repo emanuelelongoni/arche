@@ -24,9 +24,6 @@ requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: Because $V_4$ is abelian, every subgroup such as $\langle (1\,2)(3\,4) \rangle$ is normal in it.
-- atom: grp.zoo.a4
-  capability: read
-  reason: The data sheet supplies the order of $A_4$, needed together with the subgroups of $V_4$ to obtain the factor orders.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The factors of the series are quotient groups whose orders are the corresponding indices.
@@ -39,3 +36,6 @@ requires:
 - atom: grp.solvable.eg-a4-not-supersolvable
   capability: apply
   reason: The witness ends by using that $A_4$ is not supersolvable.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The theorem gives $|A_4|=4!/2=12$, which together with $|V_4|=4$ and the order-2 subgroup gives the factor orders $3,2,2$.

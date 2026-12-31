@@ -21,7 +21,7 @@ references:
 requires:
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
-  reason: An upper triangular matrix group fixes $e_1$, which the witness uses to turn triangularity into the existence of an eigenvector of $g$.
+  reason: The flag description gives $A V_1 \subseteq V_1$ for $V_1=\langle e_1\rangle$ whenever $A$ is upper triangular, so $e_1$ is a common eigenvector; the witness uses this to turn triangularity into the existence of an eigenvector of $g$.
 - atom: grp.nilpotent.nilpotent-group
   capability: read
   reason: The group $\langle g\rangle$ is cyclic of order $3$ and abelian, and the refutation uses the definition of a nilpotent group to see that this abelian group qualifies.

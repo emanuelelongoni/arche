@@ -24,4 +24,4 @@ requires:
   reason: Since deleting $a\, a^{-1}$ leaves the reduced word $b$, uniqueness of the reduced form gives $\rho(uv) = b$.
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: The cancellation theorem gives $c = \epsilon$ here, because $u$ does not end with $b^{-1}$.
+  reason: The recipe of the cancellation theorem tests whether $u$ ends with a word whose inverse begins $v$; since $u$ does not end with $b^{-1}$, it selects $c = \epsilon$ and returns $uv$.

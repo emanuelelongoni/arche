@@ -37,15 +37,15 @@ requires:
 - atom: grp.foundations.monoid
   capability: read
   reason: Part (c) concerns monoids with multiplication and a neutral element.
-- atom: grp.foundations.lattice
-  capability: read
-  reason: Parts (d) and (e) concern lattices and lattices in which every two elements are comparable.
 - atom: ring.divisors.ring
   capability: read
   reason: Part (f) concerns rings with identity satisfying $xx=x$.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: Part (g) concerns groups in which every element has finite order.
+- atom: grp.order.lattice
+  capability: read
+  reason: Parts (d) and (e) concern lattices, whose binary operations $\wedge$ and $\vee$ and their laws are defined there.
 exercises:
 - atom: alg.laws.preserved
   capability: apply

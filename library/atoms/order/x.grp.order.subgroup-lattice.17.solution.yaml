@@ -84,7 +84,7 @@ requires:
   reason: The three Sylow $2$-subgroups form one conjugacy class, as used for the three conjugate order $8$ subgroups.
 - atom: grp.sylow.containment
   capability: apply
-  reason: A unique Sylow $2$-subgroup would contain every element of $2$-power order, which is why there are $1+9+6=16$ such elements inside order $8$.
+  reason: If there were only one Sylow $2$-subgroup, it would contain every element of order a power of $2$; there are $16$ of these, more than $8$.
 - atom: grp.zoo.d4
   capability: read
   reason: An order $8$ subgroup that is the symmetry group of a square is identified as $D_4$.
@@ -97,6 +97,9 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: The class sizes in the table and the final singleton-class test use conjugacy classes of subgroups.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It shows that each of the three subgroups of order $8$ is the symmetry group of a square with corners $1,2,3,4$, a copy of $D_4$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the cyclic subgroups of each order are counted from the elements

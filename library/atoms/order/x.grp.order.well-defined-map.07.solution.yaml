@@ -41,9 +41,6 @@ references:
 - tech.check-well-definedness
 - tech.turn-coset-equality-into-membership
 requires:
-- atom: grp.cosets.coset
-  capability: apply
-  reason: Equalities of cosets are converted using $aH=bH$ precisely when $a^{-1}b∈H$.
 - atom: grp.order.well-defined-map
   capability: apply
   reason: The criterion $R(gh)=R(g)$ for all $h∈H$ is what decides every rule.
@@ -59,6 +56,9 @@ requires:
 - atom: grp.zoo.s3
   capability: read
   reason: The witness for part (d) is a direct computation in $S_3$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Equalities of cosets are converted by $aH=bH$ if and only if $a^{-1}b\in H$, and $Ha=Hb$ if and only if $ab^{-1}\in H$, as stated in this entry.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'

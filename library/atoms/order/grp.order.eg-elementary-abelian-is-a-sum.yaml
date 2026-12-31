@@ -21,9 +21,6 @@ references:
 - grp.order.abelian-maximal-subgroup-criterion
 - grp.order.basis-exists
 requires:
-- atom: grp.order.abelian-maximal-subgroup-criterion
-  capability: apply
-  reason: The vector-space structure on $E=E/pE$ with $(k+p\mathbb{Z})\cdot g=kg$ is taken from the proof of this theorem.
 - atom: grp.linear.vector-space-basis
   capability: read
   reason: It explains what it means for $B$ to be a basis, so that spanning gives onto and independence gives one-to-one.
@@ -36,3 +33,6 @@ requires:
 - atom: grp.homs.homomorphism
   capability: read
   reason: The map $(c_b)\mapsto\sum_b c_b b$ is checked to be a homomorphism of groups.
+- atom: grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+  capability: apply
+  reason: The proof constructs the vector space structure on $E/pE$ over the field with $p$ elements by $(k+p\mathbb{Z})\cdot g=kg$.

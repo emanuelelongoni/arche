@@ -29,9 +29,9 @@ requires:
 - atom: prob.finite.space
   capability: apply
   reason: The witness compares the probability $\frac13$ for two independent uniform pairs with the certainty that the two colours seen at $y$ are equal.
-- atom: prob.independence.product
+- atom: prob.independence.blocks
   capability: apply
-  reason: For two independent uniform pairs of different colours the entries at $y$ are independent and uniform in $\{1,2,3\}$.
+  reason: The projection from each pair to its entry at $y$ is a function, so part (b) keeps the two entries independent when the pairs are independent.
 refutes: logic.interactive.false-same-colours
 parts:
 - id: what-is-true

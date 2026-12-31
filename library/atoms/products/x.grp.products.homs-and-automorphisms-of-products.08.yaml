@@ -22,9 +22,6 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The groups $G\times G$ and $W=S_3\times S_3$ are direct products whose two factors are used.
-- atom: grp.zoo.s3
-  capability: read
-  reason: The group $S_3$ is the factor in $W=S_3\times S_3$ and the model for the normal subgroups in part (b).
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: Part (b) asks for the normal subgroups of $W$ that are isomorphic to $S_3$.
@@ -34,3 +31,6 @@ requires:
 - atom: grp.homs.isomorphic-groups
   capability: read
   reason: The condition in part (b) concerns subgroups isomorphic to $S_3$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_3$ occurring as a factor of $W$ is the symmetric group on three points.

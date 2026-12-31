@@ -40,9 +40,9 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: The rewrites $g=(gx)x^{-1}$ and $x=g^{-1}(gx)$ use the group laws for identity, inverses and products.
-- atom: grp.cosets.coset
+- atom: grp.cosets.right-cosets-partition
   capability: apply
-  reason: Part (d) uses that right cosets $Hg$ partition $G$, that two right cosets with a common element are equal, and that $H=He$ is one of them.
+  reason: The distinct right cosets of $H$ partition $G$, so two right cosets with a common element are equal and $Hg$ differs from $H$ for $g \notin H$.
 annotations:
   technique_note:
   - None from the registry. The solution multiplies an element of $H$ by an element outside $H$, which lands outside

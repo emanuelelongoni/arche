@@ -30,7 +30,7 @@ requires:
   reason: The homology in degree $n$ is the quotient by the boundaries, so the dimension of a quotient gives $\dim H_n(C)=z_n-b_n$.
 - atom: mod.exact.sequence
   capability: apply
-  reason: Exactness makes all $H_n(C)$ zero, and applied in each degree to the short exact sequence it yields $\dim B_n=\dim A_n+\dim C_n$.
+  reason: It supplies the degreewise short exact sequences $0\to A_n\to B_n\to C_n\to0$ and the equalities $\operatorname{im}=\ker$ used to conclude that the homology vanishes for an exact complex.
 proves: mod.exact.euler
 parts:
 - id: idea

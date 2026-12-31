@@ -56,9 +56,6 @@ requires:
 - atom: grp.order.zorn-for-set-families
   capability: apply
   reason: Zorn's lemma for families of sets produces a maximal member $P \in \mathcal{F}$.
-- atom: grp.foundations.poset
-  capability: read
-  reason: The reduction checks that $x < y$ when $y - x \in P$ is irreflexive, transitive, asymmetric and total, hence a total order.
 - atom: grp.foundations.abelian-group
   capability: read
   reason: Commutativity is used in $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$ and in $mk(x + y) = k(mx) + m(ky)$.
@@ -68,6 +65,9 @@ requires:
 - atom: grp.order.chains-and-antichains
   capability: read
   reason: To see that the union of a chain lies in $\mathcal{F}$, two elements of the union are placed in one member of the chain.
+- atom: grp.order.poset
+  capability: read
+  reason: The reduction checks the defining conditions and concludes that the relation is a total order as defined in this entry.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (for the

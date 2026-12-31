@@ -84,9 +84,6 @@ requires:
 - atom: grp.zoo.dn-normal-form
   capability: apply
   reason: In $D_6$ the element $srs^{-1}r^{-1}=r^{-2}$ is computed to show that the middle chief factor is not central.
-- atom: grp.zoo.dic3
-  capability: apply
-  reason: The presentation of $\mathrm{Dic}_3$ gives $(a^ix)^2=a^3$ and the normal subgroups lying in $\langle a\rangle$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A normal subgroup of $\mathrm{Dic}_3$ containing an element of order $4$ has order divisible by $4$, which limits the possible chief series.
@@ -96,6 +93,9 @@ requires:
 - atom: grp.series.chief-jordan-holder
   capability: apply
   reason: The number of central factors does not depend on the chosen chief series, so it may be computed from any one of them.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The data sheet gives the six elements $a^i b$ of order $4$ and the five normal subgroups $1$, $\langle a^3\rangle$, $\langle a^2\rangle$, $\langle a\rangle$ and $G$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]. [[tech.count-by-successive-choices]] for the chief series of

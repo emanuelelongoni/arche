@@ -28,9 +28,6 @@ requires:
 - atom: prob.finite.space
   capability: read
   reason: The random choice of $(x,y)$ in $V_i\times V_j$ and the density $Z$ are interpreted as a random variable on a finite probability space.
-- atom: prob.finite.expectation
-  capability: apply
-  reason: Comparing the mean of $Z$ and the contribution to $q(\mathcal Q)$ uses linearity of expectation.
 - atom: ana.ineq.jensen
   capability: apply
   reason: The conditional mean $d(X,Y)$ gives a lower bound for the variance of $Z$ by applying convexity to its square.

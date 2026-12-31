@@ -42,18 +42,12 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: The centre $Z(S)$ consists of the elements commuting with everything, so $Z(S) = \lbrace e \rbrace$ yields an $s$ with $s f(j) \neq f(j) s$.
-- atom: grp.cosets.centre-subgroup-properties
-  capability: apply
-  reason: The centre of $S$ is a normal subgroup, and it is not all of $S$ because $S$ is not abelian.
 - atom: grp.homs.simple-group
   capability: apply
   reason: 'The subgroup $M = \lbrace x \in S : \iota_j(x) \in N \rbrace$ contains $t \neq e$, so simplicity gives $M = S$.'
 - atom: grp.products.direct-sum
   capability: apply
   reason: Every element of $W_J$ is the finite product of its coordinates $\iota_j(f(j))$, which puts $W_J \subseteq N$.
-- atom: grp.products.cardinality-of-products
-  capability: apply
-  reason: For finite $S$ the group $W$ itself is countable, as the solution notes.
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: The non-commutation $s f(j) \neq f(j) s$ makes $s f(j) s^{-1} f(j)^{-1} \neq e$, so $c(j) \neq e$.

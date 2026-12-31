@@ -67,9 +67,9 @@ requires:
 - atom: grp.actions.count-of-elements-of-order-p
   capability: apply
   reason: Each subgroup of order $p$ accounts for $p-1$ elements of order $p$, turning the count $p-1$ into $(p-1)/(p-1)=1$ subgroup.
-- atom: grp.zoo.v4
-  capability: read
-  reason: The four-group $V_4$ has exactly three subgroups of order $2$, as used in the quotient counterexample in part (e).
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It states that $V_4$ has exactly three subgroups of order $2$, which the quotient $Q_8/\{\pm 1\}\cong V_4$ therefore has.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are

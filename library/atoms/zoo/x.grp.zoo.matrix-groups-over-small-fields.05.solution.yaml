@@ -47,9 +47,9 @@ requires:
 - atom: grp.zoo.sl2-f3
   capability: read
   reason: The quotient $24/6$ uses the order of $SL_2(\mathbb{F}_3)$.
-- atom: grp.zoo.gl2-f3-data-sheet
+- atom: grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace
   capability: apply
-  reason: The claim that a conjugator in $SL_2(\mathbb{F}_3)$ would have the form $\begin{pmatrix} \alpha & \beta \\ 0 & -\alpha \end{pmatrix}$ with $-\alpha^2 = 1$ comes from the proof of the data sheet.
+  reason: The proof shows that a matrix $k$ with $ku k^{-1}=u^{-1}$ has the form $\begin{pmatrix}\alpha & \beta \\ 0 & -\alpha\end{pmatrix}$, so $\det k=-\alpha^2$, which cannot equal $1$ over $\mathbb{F}_3$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.classify-matrices-by-canonical-form]].'

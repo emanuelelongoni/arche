@@ -27,9 +27,9 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The witness compares elements of order $3$ with an element of infinite order.
-- atom: grp.homs.homomorphism
-  capability: read
-  reason: The step from infinite order of the image $\alpha\beta^{-1}$ to infinite order of $a b^{-1}$ in $T(3,3,3)$ uses that homomorphisms carry powers across.
 - atom: grp.linear.eg-rotation-about-another-point
   capability: apply
   reason: The maps are rotations of the complex plane, and the witness computes the orders of $\alpha(z)=\omega z$, of $\beta(z)=\omega z+1$ and of their products.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: 'The step from infinite order of $\alpha\beta^{-1}$ to infinite order of $a b^{-1}$ uses that a homomorphism carries inverses and powers across: if $(a b^{-1})^n=e$, then $(\alpha\beta^{-1})^n=e$.'

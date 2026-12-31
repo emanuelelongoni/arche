@@ -36,15 +36,15 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: read
   reason: The counterexample to X takes $A=B=C_2$ and uses the cyclic group of order $2$.
-- atom: grp.products.direct-product
-  capability: read
-  reason: The coordinate swap in the counterexample is an automorphism of the direct product determined by $A=B=C_2$ and $n=2$.
 - atom: x.grp.products.homs-and-automorphisms-of-products.17.solution
   capability: apply
   reason: The refutation of Y uses the count $\hom(C_2, D_4) = 6$ obtained in Exercise 17.
 - atom: grp.zoo.d4
   capability: read
   reason: The number $|D_4| = 8$, compared with $6$ to show the claimed divisibility fails, comes from the group $D_4$.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The counterexample takes $\theta$ to be the coordinate swap, which the commutativity theorem shows to be an isomorphism $C_2 \times C_2 \to C_2 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]: line C counts homomorphisms into $A^n$ as $n$-tuples of

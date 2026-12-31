@@ -21,9 +21,6 @@ references:
 - grp.homs.kernel-normal
 - grp.linear.order-of-gl
 requires:
-- atom: grp.permutations.even-and-odd
-  capability: read
-  reason: It supplies the meaning of even and odd permutations used when the sign of $x$ is $1$.
 - atom: grp.permutations.sign
   capability: apply
   reason: The displayed computation uses multiplicativity of the sign and the fact that its values commute.
@@ -32,7 +29,7 @@ requires:
   reason: It states that $A_n$ is a subgroup consisting of the permutations of sign $1$, so the conjugate lying in $A_n$ finishes the proof.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: The final sentence identifies the conjugate condition just verified with the definition of a normal subgroup.
+  reason: The solution matches the verified conjugate condition, together with $A_n$ being a subgroup, with the definition of a normal subgroup.
 annotations:
   technique_note:
   - None from the registry. The definition of normality is checked directly, using that the sign is a

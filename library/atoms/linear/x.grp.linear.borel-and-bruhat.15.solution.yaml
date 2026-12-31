@@ -46,7 +46,7 @@ references:
 requires:
 - atom: grp.linear.borel-self-normalising
   capability: apply
-  reason: Statement 3 identifies the number of Sylow $p$-subgroups with the number of complete flags, which is what (a) evaluates and (c) counts for $q=2$.
+  reason: Statement 3 identifies the number of Sylow $p$-subgroups with the number of complete flags, which part (a) evaluates.
 - atom: grp.linear.flag-action
   capability: apply
   reason: The proof uses the action on flags, reads the fixed flag of $gUg^{-1}$ as $g\cdot\mathcal V$, and uses that $B$ is the stabiliser of $\mathcal V$.
@@ -82,7 +82,7 @@ requires:
   reason: The allowed identification of this group as dihedral of order $8$ is what permits the count of its elements of order $2$.
 - atom: grp.sylow.eg-gl3-f2
   capability: apply
-  reason: The allowed fact that the $21$ elements of order $2$ are all conjugate is used on the other side of the double count.
+  reason: The target records that $GL_3(\mathbb{F}_2)$ has $21$ elements of order $2$, which supplies the number of elements on one side of the double count.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]]: "$t$ lies in the Sylow subgroup belonging to a flag" is translated into

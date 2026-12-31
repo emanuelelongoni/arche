@@ -47,7 +47,7 @@ requires:
   reason: The counterexamples use the sign on $S_3$ and on $S_4$, where the two transposition subgroups map onto $\lbrace 1,-1\rbrace$.
 - atom: grp.zoo.d4
   capability: read
-  reason: The $D_4$ counterexample uses $A=\langle s\rangle$ and $B=\langle r^2 s\rangle$ and their equal image under $D_4\to D_4/Z(D_4)$.
+  reason: It supplies the elements $s$ and $r^2s$ and their orders in $D_4$, which the counterexample uses.
 - atom: grp.zoo.q8-subgroup-lattice
   capability: apply
   reason: Every subgroup of $Q_8$ other than $\lbrace 1\rbrace$ contains $-1$, which is why $Q_8\to Q_8/Z(Q_8)$ is intersection-preserving.
@@ -62,7 +62,7 @@ requires:
   reason: The reductions $\mathbb{Z}/4\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ and the two from $\mathbb{Z}/6\mathbb{Z}$ are maps between residue-class groups.
 - atom: grp.foundations.subgroup-lattice-of-cyclic
   capability: apply
-  reason: In a cyclic group the subgroups correspond to divisors of the order, with intersection and product given by lcm and gcd, which decides the $\mathbb{Z}/6\mathbb{Z}$ case and gives the chain for $\mathbb{Z}/4\mathbb{Z}$.
+  reason: In a finite cyclic group the subgroups are indexed by their orders, with $|A\cap B|=\gcd(|A|,|B|)$ and the product $AB$ having order $\operatorname{lcm}(|A|,|B|)$, which decides the $\mathbb{Z}/6\mathbb{Z}$ case and gives the chain for $\mathbb{Z}/4\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]], in the last paragraph: having settled when images preserve intersections,

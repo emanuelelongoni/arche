@@ -39,12 +39,12 @@ requires:
 - atom: grp.free.homs-from-a-free-group
   capability: apply
   reason: The map $f\colon F_n\to C_k$ sending $x_1$ to a generator and the other $x_i$ to the identity is constructed there.
-- atom: grp.homs.first-isomorphism
-  capability: apply
-  reason: The surjectivity of $f$ gives that $\ker f$ has index $k$.
 - atom: grp.free.free-group-small-rank
   capability: apply
-  reason: It supplies the infinite cyclic subgroup of $F_n$ that rules out the case $m=1$ when $n\ge2$.
+  reason: A free group of rank $1$ is infinite cyclic, so for $m = 1$ the subgroup in question is an infinite cyclic subgroup of $F_n$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Since $f$ is surjective, $\lvert\operatorname{im} f\rvert=k$, so $[F_n:\ker f]=k$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] in the form "a subgroup of index $k$ as the kernel of a map onto

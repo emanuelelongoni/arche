@@ -27,7 +27,7 @@ references:
 requires:
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
-  reason: Part (a) uses that $M$ is maximal normal exactly when $C_{36}/M$ is simple, and parts (b) and (c) test maximality among normal subgroups by this criterion.
+  reason: Part (a) uses the criterion that M is maximal normal exactly when G/M is simple, while parts (b) and (c) use the definition of a maximal normal subgroup.
 - atom: grp.homs.simple-abelian
   capability: apply
   reason: It is used to say that a simple abelian group has prime order, hence that the subgroups of prime index are the maximal normal ones.
@@ -43,15 +43,15 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The first step speaks of every quotient of $C_{36}$ and uses $C_{36}/M$, so quotient groups must be known.
-- atom: grp.zoo.dn
-  capability: apply
-  reason: The normal subgroups of $D_6$ listed in part (b) come from the data on the dihedral group, including the three subgroups of order $6$.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: The quotients of order $2$ or $3$ are identified as $C_2$ and $C_3$ because a group of prime order is cyclic.
-- atom: grp.zoo.a4
+- atom: grp.zoo.dn-normal-subgroups
   capability: apply
-  reason: Part (c) uses the list of normal subgroups of $A_4$, namely $\lbrace e \rbrace$, $V_4$ and $A_4$, to see which is maximal.
+  reason: It lists all normal subgroups of $D_6$, including the three of order $6$ and the two non-trivial ones, of orders $2$ and $3$, that lie properly inside the rotation subgroup.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It states that the normal subgroups of $A_4$ are exactly $1$, $V$ and $A_4$, which decides maximality in part (c).
 annotations:
   technique_note:
   - None from the registry. Each part lists the normal subgroups and reads off the maximal ones; part

@@ -34,9 +34,6 @@ requires:
 - atom: grp.extensions.twisted-classes
   capability: apply
   reason: It uses the relation $E_2=E_1^{(\mathrm{id},-1)}$ and the identity isomorphism of middle groups.
-- atom: grp.pgroups.order-p-squared
-  capability: apply
-  reason: It classifies groups of order $9$ as $C_9$ or $C_3\times C_3$.
 - atom: grp.extensions.count-classes-on-a-middle-group
   capability: apply
   reason: It applies the count of classes on a fixed middle group with $P=\operatorname{Aut}(C_3)\times\operatorname{Aut}(C_3)$ of order $4$.
@@ -49,3 +46,6 @@ requires:
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
   reason: The automorphisms fixing the line $K$ are upper triangular, with diagonal entries $(a,d)$ acting on $K$ and on the quotient.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The example uses the classification of groups of order $9$ as $C_9$ or $C_3 \times C_3$ to count the classes on each middle group.

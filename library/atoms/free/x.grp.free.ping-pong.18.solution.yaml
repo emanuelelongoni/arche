@@ -56,9 +56,6 @@ requires:
 - atom: grp.linear.two-by-two-trace-determinant-identity
   capability: read
   reason: The computations use the trace and determinant of $2\times 2$ matrices and the identity $ps-1=qr$ from determinant $1$.
-- atom: ring.divisors.rows
-  capability: apply
-  reason: The products $a_m^p b_m^q$, $M^2$ and the commutator are computed entry by entry with the row-column product of $2\times 2$ matrices.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The cases $t=0,1,-1$ are decided by identifying the least positive power of $M$ that equals $I$.
@@ -92,6 +89,9 @@ requires:
 - atom: fld.embeddings.one-root
   capability: apply
   reason: The map $u+v\sqrt2\mapsto u-v\sqrt2$ is the embedding of $\mathbb{Q}(\sqrt2)$ obtained by sending $\sqrt2$ to its other root, so it respects sums and products.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The products $a_m^p b_m^q$, $M^2$ and the commutator are computed entry by entry with the row-by-column formula for matrices over a ring.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the form "the

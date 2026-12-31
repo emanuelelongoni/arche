@@ -30,9 +30,6 @@ references:
 - grp.zoo.z-subgroups
 - tech.identify-a-quotient-by-a-surjection
 requires:
-- atom: grp.foundations.cyclic-group
-  capability: apply
-  reason: The law of exponents $g^{j + k} = g^j g^k$ for all integers $j, k$ is what shows $\theta(j + k) = \theta(j)\theta(k)$.
 - atom: grp.foundations.powers-form-a-subgroup
   capability: read
   reason: The image is the set of all powers of $g$, which is the subgroup $\langle g \rangle$.
@@ -51,6 +48,9 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The least positive $k$ with $g^k = e$ is what the order of $g$ means, so the solution reads $n$ as the order of $g$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The law $g^{j+k}=g^j g^k$ for all integers $j,k$ gives $\theta(j+k)=\theta(j)\theta(k)$, so $\theta$ is a homomorphism.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]]: the surjection $\theta : \mathbb{Z} \to \langle g \rangle$ with

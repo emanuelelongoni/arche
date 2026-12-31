@@ -21,12 +21,12 @@ requires:
 - atom: grp.zoo.a4-normal-subgroups
   capability: apply
   reason: It states that $A_4$ has the normal subgroup $V$, which is proper and non-trivial.
-- atom: grp.zoo.v4-data
-  capability: apply
-  reason: The data for the Klein four-group show that the stated subgroup $V$ has order $4$.
 - atom: grp.homs.simple-group
   capability: read
   reason: A proper non-trivial normal subgroup such as $V$ contradicts the defining condition of a simple group.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It states that $V$ is the one subgroup of order $4$ of $A_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.psl2

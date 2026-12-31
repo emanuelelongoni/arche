@@ -39,9 +39,6 @@ requires:
 - atom: grp.series.subnormal-closure-properties
   capability: apply
   reason: Parts 4 and 5 of the closure theorem send subnormality from $H$ to the image $HN/N$ and pull it back to the preimage.
-- atom: grp.cosets.quotient-group
-  capability: read
-  reason: The proof forms $G/N$ and uses its quotient map when it writes $HN/N$.
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
   reason: The proof needs that $HN$ is a subgroup containing $N$ when $N$ is normal.
@@ -60,6 +57,9 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The final lower bound multiplies the indices $[N_i:N_{i+1}]$ to obtain $[G:H]$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: 'The proof writes the quotient map $\varphi : G \to G/N$ and uses that it is a surjective homomorphism when applying the image and preimage clauses to $H$.'
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.restrict-and-project-a-series]], [[tech.search-the-small-groups-first]].'

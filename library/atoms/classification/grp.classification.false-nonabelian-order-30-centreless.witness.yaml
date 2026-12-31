@@ -22,18 +22,12 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: The witness computes the centre of the product, so the definition of the centre is needed.
-- atom: grp.zoo.s3
-  capability: read
-  reason: The data sheet of $S_3$ gives its six elements, so the product is not trivial.
 - atom: grp.zoo.s3-classes-and-trivial-centre
   capability: apply
   reason: The centre of $S_3$ is the identity only, so only the first factor survives in the centre of the product.
 - atom: grp.foundations.cyclic-is-abelian
   capability: apply
   reason: The cyclic factor $C_5$ is abelian.
-- atom: grp.cosets.centre-subgroup-properties
-  capability: apply
-  reason: A group equals its centre exactly when it is abelian; the computed centre is a proper part of the product, so the product is non-abelian.
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Since $C_5$ is cyclic of order $5$, together with the six elements of $S_3$ the product has the required order, and the centre has order $5$.

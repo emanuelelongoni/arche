@@ -28,7 +28,7 @@ requires:
   reason: All additions and multiplications in $\mathbb{F}_5$ and $\mathbb{F}_7$ are done with residue-class arithmetic.
 - atom: ring.residues.prime-field
   capability: apply
-  reason: It guarantees that $5$ and $7$ are primes so that the non-zero elements used as denominators have inverses.
+  reason: Since $5$ and $7$ are prime, it makes the residue rings modulo $5$ and modulo $7$ fields, so the non-zero residues used as denominators have inverses.
 - atom: grp.linear.fixed-points-of-mobius-maps
   capability: apply
   reason: It gives the quadratic $z^2-z-2=0$ and the discriminant test used to check the fixed points $2$ and $4$.

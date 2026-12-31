@@ -61,9 +61,6 @@ requires:
 - atom: x.grp.pgroups.cyclic-maximal-subgroup.05.solution
   capability: apply
   reason: It gives the numbers of elements of order $4$, namely $2$, $2^{n-1}+2$, $2^{n-2}+2$ and $4$, which are then halved.
-- atom: grp.pgroups.cyclic-index-p-normal-form
-  capability: apply
-  reason: It provides the pair $(x,y)$, the element $z=x^8$, and the outside elements $g$ and $zg$ used in the counts.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: It bounds $V\cap\langle x\rangle$ below by two elements from $\lvert V\langle x\rangle\rvert\le2^n$.
@@ -79,12 +76,6 @@ requires:
 - atom: grp.pgroups.counting-subgroups
   capability: recognise
   reason: The common oddness of $17,1,9,3$ and $9,9,9,3$ is an instance of this congruence modulo $p$ for subgroup counts.
-- atom: grp.pgroups.dihedral-quaternion-semidihedral
-  capability: read
-  reason: It gives that in the dihedral, quaternion and semidihedral families every element outside $\langle x\rangle$ has $g^2\in\lbrace e,z\rbrace$.
-- atom: grp.pgroups.modular-group
-  capability: read
-  reason: It identifies the fourth group $M_{32}$ in the table and the family $M_{2^n}$ treated separately.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]. [[tech.count-elements-by-order]]: cyclic subgroups are counted through

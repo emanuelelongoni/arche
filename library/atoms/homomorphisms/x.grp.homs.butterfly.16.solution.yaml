@@ -60,9 +60,6 @@ requires:
 - atom: grp.homs.butterfly-normality
   capability: read
   reason: Part (a) analyses which uses of $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ are made in parts 1 and 3 of the normality theorem's proof.
-- atom: grp.homs.butterfly-body-meets-wings
-  capability: read
-  reason: Part (a) follows the element-chasing proof of the lemma on the body and the wings, whose part 1 uses $A_0 \trianglelefteq A$ only through $x^{-1}A_0x = A_0$ for $x \in C$.
 - atom: grp.homs.butterfly
   capability: apply
   reason: Once $(A', A_0; B', B_0)$ is a butterfly configuration, applying the butterfly lemma to it is exactly the weak lemma.
@@ -87,6 +84,9 @@ requires:
 - atom: grp.permutations.disjoint-permutations-commute
   capability: apply
   reason: The permutations $(1\,4)$ and $(2\,3)$ are disjoint and hence commute, which is why $C = \lbrace e, (1\,4)(2\,3) \rbrace$ normalises $B_0$.
+- atom: grp.homs.butterfly-body-meets-wings.proof-chase-elements
+  capability: read
+  reason: Part (a) follows this element-chasing proof of the lemma, whose part 1 uses $A_0 \trianglelefteq A$ only through $x^{-1}A_0x = A_0$ for $x \in C$.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],

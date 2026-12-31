@@ -55,12 +55,9 @@ requires:
 - atom: grp.actions.permutation-representation
   capability: apply
   reason: An action on the three cosets gives a homomorphism from $A_6$ to $S_3$, so a trivial kernel embeds $A_6$ in $S_3$.
-- atom: grp.actions.kernel-of-left-coset-action
-  capability: apply
-  reason: The kernel of the coset action is a normal subgroup of $A_6$, which the proof shows is not all of $A_6$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Lagrange's theorem gives the index $360/120 = 3$ and the order comparison $|A_6| = 360 > 6 = |S_3|$.
+  reason: Lagrange's theorem gives the index $[A_6:H]=|A_6|/|H|=360/120=3$ used for the action on the three cosets.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'

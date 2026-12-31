@@ -27,9 +27,6 @@ requires:
 - atom: grp.products.semidirect-decomposition
   capability: apply
   reason: Steps 1 to 4 give $A_4 = V \rtimes H$, so the wrong step is the claim that the decomposition is direct.
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: A direct product of this form requires both subgroups to be normal, whereas only $V$ is normal.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Conjugating by $(1\,2)(3\,4)$ relabels the cycle $(1\,2\,3)$ as $(2\,1\,4) = (1\,4\,2)$, which shows $H$ is not normal.
@@ -48,6 +45,12 @@ requires:
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: An isomorphism preserves commutativity, so $A_4$ cannot be isomorphic to the abelian group $V_4 \times C_3$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: It defines the internal direct product of two subgroups, requiring both subgroups to be normal as well as their product being the whole group and their intersection being trivial.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A normal subgroup contains every conjugate of its elements; $H$ does not contain the conjugate $(1\,4\,2)$ of $(1\,2\,3)$, so it is not normal.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]: the repair is its last clause, "direct exactly when $H$

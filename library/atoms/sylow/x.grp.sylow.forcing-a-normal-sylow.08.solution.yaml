@@ -34,9 +34,6 @@ requires:
 - atom: grp.sylow.forced-means-normal
   capability: apply
   reason: This makes the Sylow subgroups $P_3$ of order $9$ and $P_5$ of order $5$ both normal.
-- atom: grp.products.coprime-normal-subgroups
-  capability: apply
-  reason: The normal subgroups $P_3$ and $P_5$ have coprime orders $9$ and $5$, so they meet trivially and their product is the direct product and equals $G$.
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: The subgroup $P_3$ of order $9 = 3^2$ is abelian.
@@ -49,6 +46,9 @@ requires:
 - atom: grp.products.product-abelian-iff
   capability: apply
   reason: A direct product of the abelian groups $P_3$ and $P_5$ is abelian, and hence $G$ is abelian.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Since $P_3$ and $P_5$ are normal, meet in $\lbrace e \rbrace$ and multiply to $G$, the multiplication map is an isomorphism $P_3 \times P_5 \to G$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'

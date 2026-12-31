@@ -32,10 +32,7 @@ requires:
   reason: The repair uses the computation in that proof after choosing $w$ with $w^m=\psi(x^m)$ to show $\chi$ is well defined.
 - atom: grp.abelian.dual-of-cyclic
   capability: apply
-  reason: For $C_4$ it leaves $w=\pm i$ as the two possible values at the generator that restrict to $\psi(x^2)=-1$.
-- atom: grp.abelian.eg-characters-of-c4
-  capability: apply
-  reason: The two characters obtained in the instance are the ones named $\chi_1$ and $\chi_3$ in the list of characters of $C_4$.
+  reason: It lists the characters of $C_4$ as $\chi_j(x^k) = i^{jk}$, so the extensions with $w = i$ and $w = -i$ are $\chi_1$ and $\chi_3$.
 annotations:
   technique_note:
   - '[[tech.extend-a-homomorphism-one-element-at-a-time]].'

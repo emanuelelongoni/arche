@@ -30,9 +30,6 @@ requires:
 - atom: grp.sylow.counting
   capability: state
   reason: The comparison is about the congruence for $n_p$ proved by the two arguments, so its exact statement must be known.
-- atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
-  capability: state
-  reason: The orbit proof uses part 1 of the lemma and the fixed-coset proof uses part 3, so the exact parts of that lemma matter.
 - atom: grp.sylow.counting-mod-higher-power
   capability: read
   reason: The orbit proof is said to give the finer congruence modulo a higher power of $p$, which is the theorem linked there.
@@ -42,3 +39,6 @@ requires:
 - atom: grp.cosets.normaliser
   capability: read
   reason: The middle congruence $[N_G(H):H]\equiv[G:H]\pmod p$ uses the normaliser $N_G(H)$.
+- atom: grp.sylow.normaliser-p-elements
+  capability: state
+  reason: The comparison refers to both part 1 and part 3 of the lemma on the normaliser, and this entry states both parts.

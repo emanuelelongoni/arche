@@ -57,9 +57,6 @@ requires:
 - atom: grp.order.subgroups-form-a-chain
   capability: read
   reason: It provides the Prüfer group $C_{2^\infty}$ with layers $P_m$ of order $2^m$ that form a chain.
-- atom: grp.zoo.infinite-dihedral
-  capability: read
-  reason: It supplies $D_\infty$ with elements $r^k$ and $r^k s$ and the relation $srs^{-1}=r^{-1}$ used in the computations.
 - atom: grp.order.abelian-maximal-subgroup-criterion
   capability: apply
   reason: Its prime-index statement for abelian groups identifies the maximal subgroups $p\mathbb{Z}$ of $\mathbb{Z}$ and rules out others in the abelian cases.
@@ -81,3 +78,6 @@ requires:
 - atom: grp.order.m3-n5-criterion
   capability: apply
   reason: The diamond exhibited in $\mathbb{Q}\times C_2$ and the copy of $\operatorname{Sub}(V_4)$ above $\langle r^2\rangle$ in $D_\infty$ make those lattices non-distributive by this criterion.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: It gives every element of $D_\infty$ as $r^k$ or $r^k s$, with $r$ of infinite order, $s^2=e$ and $srs^{-1}=r^{-1}$.

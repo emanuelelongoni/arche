@@ -36,9 +36,6 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: The even permutation $(2\,3)(4\,5)$ carries $(1\,2\,3)$ to $(1\,3\,2)$ by relabelling, and $(1\,2)$ carries one $5$-cycle to the other as a witness.
-- atom: grp.permutations.sign-of-a-cycle
-  capability: apply
-  reason: The permutations $(2\,3)(4\,5)$, $(1\,2)$, $(1\,4)(2\,5)(3\,6)$ and $(1\,2\,3\,4)$ are called even or odd from their cycle decompositions.
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: The observation that a transposition carries one cycle to the other while its centraliser consists only of even permutations implies every conjugator is odd by the coset description of conjugators.
@@ -51,6 +48,9 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: The type $4,2,1,1$ is even, so its class lies in $A_8$, whose elements are the even permutations.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The formula computes the sign from the cycle lengths, so it shows that a product of two disjoint transpositions is even, a product of three disjoint transpositions is odd, a 4-cycle is odd, and an odd-length cycle is even.
 annotations:
   technique_note:
   - None from the registry. Each part applies [[grp.permutations.class-splitting-in-an]] to a cycle type,

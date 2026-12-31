@@ -27,7 +27,7 @@ requires:
   reason: The columns are chosen so that any $d-1$ of them are linearly independent, and a word with at most $d-1$ nonzero places would give a linear relation among at most that many columns.
 - atom: lin.coords.basis
   capability: apply
-  reason: Coordinates in a basis give $q^r$ vectors in $K^r$ and the dimensions $n$ and $r$ used in the kernel count.
+  reason: Coordinates in a basis express every vector of $K^r$ by $r$ coordinates from $K$, so $K^r$ has $q^r$ vectors.
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: The code $C$ is the kernel of the linear map $x\mapsto\sum x_jh_j$ into $K^r$, so its dimension satisfies $\dim C\ge n-r$.

@@ -23,15 +23,12 @@ requires:
 - atom: grp.linear.general-linear-group
   capability: read
   reason: The subgroup $P \le GL_n(\mathbb{F}_p)$ and its matrix action come from the general linear group.
-- atom: lin.bases.matrix
-  capability: apply
-  reason: The equation $Av=v$ uses a matrix as the linear map acting on the vector $v \in \mathbb{F}_p^n$.
 - atom: ring.residues.classes
   capability: read
   reason: The field $\mathbb{F}_p$ is built as the residue ring modulo $p$.
-- atom: ring.residues.field-test
-  capability: apply
-  reason: Since $p$ is prime, the residue ring modulo $p$ is a field, so $\mathbb{F}_p$ has its field operations.
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The set $V=\mathbb{F}_p^n$ has $p^n$ elements and $P$ acts on it, so the fixed vectors have number divisible by $p$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Since $p$ is prime, the residue ring modulo $p$ is a field, so $\mathbb F_p$ has its field operations.

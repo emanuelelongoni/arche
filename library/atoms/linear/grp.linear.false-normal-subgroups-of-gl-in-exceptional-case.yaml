@@ -36,9 +36,6 @@ requires:
 - atom: grp.solvable.derived-series-fully-invariant
   capability: apply
   reason: Invariance of every derived-series term under endomorphisms makes that second derived subgroup $Q_8$ normal in $GL_2(\mathbb{F}_3)$.
-- atom: grp.zoo.q8
-  capability: read
-  reason: The quaternion group $Q_8$ has order $8$ and is not abelian, so it cannot be central.
-- atom: grp.zoo.sl2-f3
-  capability: read
-  reason: '$SL_2(\mathbb{F}_3)$ has order $24$, so the subgroup $Q_8$ of order $8$ cannot contain it.'
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: The theorem states that $Q_8$ is not abelian, so it cannot be contained in the centre.

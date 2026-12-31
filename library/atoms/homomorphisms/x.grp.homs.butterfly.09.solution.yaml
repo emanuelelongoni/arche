@@ -26,9 +26,6 @@ references:
 - grp.series.schreier-refinement
 - tech.apply-dedekind-modular-law
 requires:
-- atom: grp.homs.false-intersection-distributes.witness
-  capability: apply
-  reason: This is the false claim used in step 2, refuted by the subgroups of $V_4$ with $X \cap YZ = X$ but $(X \cap Y)(X \cap Z) = \lbrace e \rbrace$.
 - atom: grp.zoo.v4
   capability: read
   reason: 'The counterexample is computed in $V_4 = \lbrace e, a, b, ab \rbrace$: the products of the elements of $Y = \lbrace e, a \rbrace$ and $Z = \lbrace e, b \rbrace$ fill the whole group.'

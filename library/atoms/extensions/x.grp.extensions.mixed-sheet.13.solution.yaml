@@ -54,15 +54,9 @@ requires:
 - atom: grp.extensions.burnside-fusion
   capability: apply
   reason: It gives $u \in N_G(P)$ with $y = u x u^{-1}$ when $x, y \in P$ are conjugate.
-- atom: grp.cosets.normaliser
-  capability: read
-  reason: The element $u$ is placed in $N_G(P)$ in Solution B while the assumption is $N_G(P) = C_G(P)$.
 - atom: grp.cosets.centraliser
   capability: read
   reason: The assumption says $u$ then lies in $C_G(P)$, so it commutes with $x$.
-- atom: grp.solvable.derived-subgroup
-  capability: read
-  reason: Both proofs use the hypothesis $G' = G$ and the intersections with $G'$.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]] and [[tech.abelianise]] in Solution A; [[tech.control-fusion-in-the-normaliser]]

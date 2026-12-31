@@ -29,9 +29,6 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: The fact that normal subgroups are exactly kernels turns the condition on every kernel containing $R$ into one on every normal subgroup containing $R$.
-- atom: tech.define-the-smallest-such-object.eg-normal-closure
-  capability: apply
-  reason: The normal closure of $R$ supplies the least normal subgroup containing $R$, whose existence is needed for $K$.
 - atom: grp.permutations.normal-subgroups-of-s4
   capability: apply
   reason: The list of normal subgroups of $S_4$ shows which of them contain the double transposition in $R$.
@@ -44,3 +41,6 @@ requires:
 - atom: grp.free.free-group
   capability: read
   reason: The free group $F(X)$ gives the generators $X$ and the words in which relators live before the normal closure is formed.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The normal closure of $R$ is the smallest normal subgroup of $G$ containing $R$, hence the $K$ that lies inside every normal subgroup containing $R$.

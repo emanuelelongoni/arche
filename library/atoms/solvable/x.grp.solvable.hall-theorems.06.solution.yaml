@@ -31,7 +31,7 @@ requires:
   reason: It gives $gHg^{-1} \le gNg^{-1}=N$ because $N$ is normal in $G$.
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
-  reason: It gives that $gHg^{-1}$ has order $|H|=|N|_\pi$ and is therefore a Hall $\pi$-subgroup of $N$.
+  reason: It gives that $gHg^{-1}$ is a subgroup of the same order as $H$.
 - atom: grp.cosets.normaliser
   capability: apply
   reason: Line (A) reads $x^{-1}g \in N_G(H)$ as saying that $x^{-1}g$ normalises $H$.
@@ -41,12 +41,6 @@ requires:
 - atom: grp.solvable.hall-subgroup
   capability: apply
   reason: It identifies a subgroup of order $|N|_\pi$ as a Hall $\pi$-subgroup of $N$.
-- atom: grp.zoo.a4
-  capability: apply
-  reason: It provides $N=A_4$, of order $12$, and a subgroup of order $3$ for the counterexample to line (B).
-- atom: grp.zoo.s4
-  capability: apply
-  reason: It provides the ambient group $S_4$ in which $A_4$ sits and that order-$3$ subgroup is not normal.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

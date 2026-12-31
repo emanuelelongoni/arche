@@ -21,9 +21,6 @@ requires:
 - atom: grp.homs.homomorphism
   capability: read
   reason: The claim speaks of the image of an element under every homomorphism from $G$ to an abelian group.
-- atom: grp.solvable.abelianisation
-  capability: read
-  reason: It defines the derived subgroup $G'$, so that the condition $xG'=yG'$ in the claim is well defined.
 - atom: grp.solvable.abelianisation-universal-property
   capability: apply
   reason: The universal property shows that $x$ and $y$ have the same image under every homomorphism to an abelian group exactly when $xG'=yG'$.
@@ -36,3 +33,6 @@ requires:
 - atom: grp.foundations.order-of-conjugate
   capability: apply
   reason: Conjugate elements have the same order, which is what the claim asserts in particular.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: It defines the derived subgroup $G'$ that occurs in the equivalent condition $xG'=yG'$.

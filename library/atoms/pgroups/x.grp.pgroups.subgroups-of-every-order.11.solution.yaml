@@ -34,7 +34,7 @@ requires:
   reason: The step from at least $5$ elements to an order at least $8$ dividing $16$ uses Lagrange's theorem.
 - atom: grp.pgroups.order-p-squared
   capability: apply
-  reason: Groups of order $p$ or $p^2$ are said to be abelian, using the theorem on groups of order $p^2$.
+  reason: The groups of order $p^2$ occurring in the smaller-order argument, namely those of orders $4$ and $9$, are abelian by this theorem.
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: In an abelian $G$ every subgroup is normal, as used to pass to the quotient $G/H$ and pull subgroups back.
@@ -44,9 +44,6 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: The preimage of that subgroup is a normal subgroup of order $p^{k+1}$ containing $H$ by correspondence.
-- atom: grp.pgroups.eg-groups-of-order-8
-  capability: apply
-  reason: The fact that the non-abelian groups of order $8$ have centre of order $2$ is quoted here from the count for groups of order $8$.
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
   reason: When $H$ is not contained in $Z(G)$, the product of $H$ with $Z(G)$ is a subgroup of order $2 · 2 = 4$.
@@ -56,6 +53,9 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The quotient $G/H$ and its subgroups are quotient group constructions throughout the smaller-order argument.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The non-abelian groups of order $8$ are the case $p=2$ of this theorem, so their centre has order $2$.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

@@ -39,12 +39,12 @@ requires:
 - atom: grp.nilpotent.class-two-commutator-pairing
   capability: apply
   reason: The paragraph calls the commutator pairing non-degenerate by part 3 of this theorem.
-- atom: grp.nilpotent.frattini-of-quotient
-  capability: apply
-  reason: Since $G/Z$ is elementary abelian, this theorem gives $\Phi(G) \le Z$.
 - atom: grp.pgroups.burnside-basis
   capability: apply
   reason: Burnside's basis theorem gives that $G/\Phi(G)$ is elementary abelian.
 - atom: grp.pgroups.extraspecial-group
   capability: recognise
   reason: 'The conclusion uses this definition: $\Phi(G) = Z(G) = G''$ has order $p$, so $G$ is extraspecial.'
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 3 applied to the normal subgroup $Z$ gives $\Phi(G)\le Z$, since $G/Z$ is elementary abelian.

@@ -42,7 +42,7 @@ requires:
   reason: The opening step that the upper series of $G/Z(G)$ is $Z_{i+1}/Z(G)$ comes from this definition.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: The proof passes to $G/Z(G)$ and later to the quotient of the constructed group.
+  reason: The proof forms the quotient $G/Z(G)$ and uses its order to infer the class of $G$.
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: In part (a) the quotient $G/Z(G)$ has order $p^2$, hence is abelian.
@@ -64,9 +64,6 @@ requires:
 - atom: grp.nilpotent.nilpotent-group
   capability: read
   reason: The two examples are presented as having class $3$ and class $2$.
-- atom: grp.nilpotent.generalised-heisenberg
-  capability: apply
-  reason: The multiplication $(x,z)(x',z')$ defined with the bilinear map $\beta$ is an instance of this class-two construction.
 annotations:
   technique_note:
   - '[[tech.pass-to-quotient-by-centre]]: the class of $G$ is read from the class of $G/Z(G)$.'

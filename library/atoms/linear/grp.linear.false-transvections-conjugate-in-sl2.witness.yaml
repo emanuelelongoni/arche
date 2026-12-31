@@ -26,12 +26,12 @@ requires:
 - atom: grp.linear.eg-counting-transvections
   capability: apply
   reason: The final quoted count of $8$ transvections in $SL_2(\mathbb{F}_3)$ comes from this counting.
-- atom: grp.actions.class-size-is-centraliser-index
-  capability: apply
-  reason: The step from a centraliser of $6$ elements to a class of $24/6 = 4$ elements uses the class-size formula.
 - atom: grp.cosets.centraliser
   capability: read
   reason: The direct computation counts the matrices commuting with $E_{12}(1)$, which is its centraliser.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: For the finite group $SL_2(\mathbb{F}_3)$ it gives $|\mathrm{cl}(E_{12}(1))| = |SL_2(\mathbb{F}_3)|/|C_{SL_2(\mathbb{F}_3)}(E_{12}(1))| = 24/6 = 4$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B13.lean
   declaration: Arche.Lessons.Sol.L4.B13.transvectionsNotConjugate

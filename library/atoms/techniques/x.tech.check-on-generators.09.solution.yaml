@@ -30,9 +30,6 @@ requires:
 - atom: grp.actions.action
   capability: read
   reason: The cancellation $s^{-1}·(s·x)=x$ uses the action law of a group action.
-- atom: grp.actions.action-on-subsets
-  capability: read
-  reason: The image $s·A$ and the later action on the set of subsets of $X$ are read from the action on subsets.
 - atom: grp.actions.stabiliser
   capability: read
   reason: The set $G_A$ of elements with $g·A=A$ is the stabiliser of the point $A$ in the induced action.
@@ -42,6 +39,9 @@ requires:
 - atom: grp.foundations.check-on-generators
   capability: apply
   reason: Because $S$ generates $G$, the subgroup $G_A$ containing every element of $S$ must contain all of $G$.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: 'It supplies the induced action $g\cdot B=\lbrace g\cdot b : b\in B\rbrace$ of $G$ on the subsets of $X$, the action in which $G_A$ is the stabiliser of the point $A$.'
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

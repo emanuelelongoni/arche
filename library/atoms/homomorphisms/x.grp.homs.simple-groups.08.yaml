@@ -39,6 +39,6 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: read
   reason: The hypothesis says $A$ is abelian and step 3 uses that $A/M$ is abelian, so the meaning of abelian is needed.
-- atom: grp.cosets.prime-order-cyclic
+- atom: grp.cosets.order-of-element-divides
   capability: read
-  reason: Step 5 uses that in a group of order $p$ every element $z$ satisfies $pz = 0$.
+  reason: In a group of order $p$, the assertion that every element $z$ satisfies $pz=0$ is the statement $g^{|G|}=e$ with $|G|=p$, written additively.

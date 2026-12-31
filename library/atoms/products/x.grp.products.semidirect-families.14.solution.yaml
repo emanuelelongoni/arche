@@ -29,9 +29,6 @@ references:
 - grp.products.eg-no-decomposition
 - grp.products.sn-indecomposable
 requires:
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: The proof begins with the necessary condition $N\cap K=\lbrace e\rbrace$ for an internal direct product.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: The step turning a normal subgroup of order $2$ into a central element uses the definition of normality.
@@ -47,6 +44,9 @@ requires:
 - atom: grp.permutations.normal-subgroups-of-sn
   capability: apply
   reason: For $n \ge 5$ the proof uses the complete list of normal subgroups of $S_n$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The proof starts from the defining condition $N \cap K = \lbrace e \rbrace$ for an internal direct product.
 annotations:
   technique_note:
   - None from the registry. The list of normal subgroups is consulted and found to be a chain.

@@ -30,9 +30,6 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
 requires:
-- atom: grp.actions.action
-  capability: read
-  reason: Parts (a) and (b) identify the kernel of an action with the elements fixing every point and use that $K=\{e\}$ means the action is faithful.
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: apply
   reason: The text uses the description of the kernel as an intersection of point stabilisers to conclude that $K$ is a subgroup whose order divides $7$.
@@ -48,6 +45,9 @@ requires:
 - atom: grp.homs.order-of-image-element
   capability: apply
   reason: An injective homomorphism from $C_8$ into $S_4$ would send $c$ to an element of order $8$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The proof uses the kernel of an action and the description of faithfulness as injectivity of the permutation representation.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'

@@ -29,13 +29,10 @@ requires:
   reason: The question asks for the normaliser in the quotient $G/N$ and uses the subgroup $PN/N$ of that quotient.
 - atom: grp.sylow.sylow-subgroup
   capability: read
-  reason: It speaks of $P \in \operatorname{Syl}_p(G)$ and of $PN/N$ as a Sylow subgroup of $G/N$ in the count.
+  reason: It defines the Sylow subgroup notation used for $P$ in $G$ and for the number $n_p(G/N)$ of Sylow $p$-subgroups of $G/N$.
 - atom: grp.cosets.normaliser
   capability: read
   reason: The equality to prove is about $N_{G/N}(PN/N)$ and $N_G(P)$.
 - atom: grp.cosets.product-set
   capability: read
   reason: The expressions $PN/N$ and $N_G(P)N/N$ use the product of subgroups and their images in the quotient.
-- atom: grp.sylow.counting
-  capability: read
-  reason: The quantity $n_p(G/N)$ in the deduction is the number of Sylow $p$-subgroups of $G/N$.

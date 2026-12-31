@@ -33,12 +33,12 @@ requires:
 - atom: grp.series.minimal-normal-subgroup
   capability: apply
   reason: The flaw is that a minimal normal subgroup of $G$ must first be normal in $G$, not merely normal in $N$.
-- atom: grp.zoo.d4
-  capability: apply
-  reason: It supplies $N=\langle r^2\rangle\times\langle s\rangle$, the fact that $\langle s\rangle$ is not normal in $D_4$, and $\operatorname{Soc}(D_4)=\langle r^2\rangle$.
 - atom: grp.homs.simple-abelian
   capability: apply
   reason: It makes the order-two factors $\langle r^2\rangle$ and $\langle s\rangle$ simple, so $N$ is a product of simple groups.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the six normal subgroups of $D_4$, among them $K_1=\lbrace e,r^2,s,r^2s\rbrace=\langle r^2\rangle\times\langle s\rangle$, and states that $\langle s\rangle$ is not normal; hence $\langle r^2\rangle$ is the only minimal normal subgroup and the socle.
 annotations:
   technique_note:
   - 'None from the registry. The check is the same as in Exercise 9: in which group is the subgroup normal?'

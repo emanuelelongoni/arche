@@ -21,15 +21,15 @@ requires:
 - atom: grp.linear.heisenberg-over-prime-fields
   capability: apply
   reason: It gives that $H(\mathbb{F}_2)$ has five elements of order $2$.
-- atom: grp.zoo.q8
-  capability: read
-  reason: The definition of $Q_8$ gives that its only element of order $2$ is $-1$.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The two groups are compared by the number of their elements of order $2$.
 - atom: grp.foundations.isomorphism-preserves-element-orders
   capability: apply
   reason: An isomorphism preserves the number of elements of order $2$, so the count of five against exactly one rules out an isomorphism.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The orders of the elements of $Q_8$ are $1$ for $I$, $2$ for $-I$ and $4$ for the other six, so $-I$ is its only element of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B8.lean
   declaration: Arche.Lessons.Sol.L4.B8.heisenbergTwoNotQuaternion

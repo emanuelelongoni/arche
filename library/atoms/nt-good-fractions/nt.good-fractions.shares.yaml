@@ -22,9 +22,9 @@ requires:
 - atom: nt.approx.continued-fraction
   capability: read
   reason: The digits $a_i$ and the quantities $q_{k-1}$ and $q_k$ are those belonging to the continued fraction of the numbers being counted.
-- atom: ana.measure.space
+- atom: ana.lebesgue.existence
   capability: read
-  reason: Part (c) asserts that a set has Lebesgue measure $0$, so the notion of a measure and a null set must be available.
+  reason: Part (c) states that a set has Lebesgue measure 0, so the definition of Lebesgue measure is needed.
 relations:
 - relation: uses
   target: nt.continued-fractions.bounded

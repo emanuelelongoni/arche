@@ -45,9 +45,9 @@ requires:
 - atom: grp.homs.circle-models
   capability: apply
   reason: It supplies the isomorphism from $\mathbb{R}/\mathbb{Z}$ onto $SO_2(\mathbb{R})$ sending $t+\mathbb{Z}$ to rotation by $2\pi t$.
-- atom: grp.homs.isomorphic-groups
+- atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: It lets an isomorphism satisfy $f(nx)=f(x)^n$ and carry the $n$ solutions of $nx=0$ bijectively to those of $A^n=I$.
+  reason: It gives $f(0)=I$ and $f(nx)=f(x)^n$ (with additive notation on $\mathbb{R}/\mathbb{Z}$), so the isomorphism carries solutions of $nx=0$ to solutions of $A^n=I$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in the last paragraph; [[tech.distinguish-by-an-invariant]]

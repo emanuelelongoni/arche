@@ -36,15 +36,15 @@ requires:
 - atom: grp.cosets.abelian-all-normal
   capability: apply
   reason: The group $C_3 \times C_3$ is abelian, so all its subgroups are normal.
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: A pair counts only when the subgroup orders multiply to $9$ and the intersection is trivial.
 - atom: grp.cosets.factorisation-iff-count
   capability: apply
   reason: The condition $|H| \cdot |K| = 9$ with trivial intersection is checked with the count of a subgroup product.
 - atom: comb.tally.rules
   capability: apply
   reason: The counts $8/2 = 4$, $4 \cdot 3 = 12$ and $(p^2 - 1)/(p - 1) = p + 1$ use the rules of counting.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The definition supplies the conditions for $G$ to be the internal direct product of $H$ and $K$; in this abelian group only $HK=G$ and $H\cap K=\lbrace e\rbrace$ remain to be checked.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

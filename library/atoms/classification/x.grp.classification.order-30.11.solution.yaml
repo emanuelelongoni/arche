@@ -32,9 +32,6 @@ requires:
 - atom: grp.foundations.elements-of-order-d-in-cyclic
   capability: apply
   reason: A cyclic group of even order has exactly one element of order $2$, $C_3$ has none, and $C_{18}$ has an element of order $18$.
-- atom: grp.cosets.centre-subgroup-properties
-  capability: apply
-  reason: Both groups are abelian of order $18$, so each is its own centre, of order $18$.
 - atom: grp.foundations.isomorphism-preserves-element-orders
   capability: apply
   reason: The element of order $18$ in $C_{18}$ against the identity $x^6 = e$ for every element of $C_6 \times C_3$ prevents an isomorphism.
@@ -47,6 +44,9 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: At order $2$ there is only one group because every group of prime order is cyclic.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since both groups are abelian, each equals its own centre, so the centre has order $18$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

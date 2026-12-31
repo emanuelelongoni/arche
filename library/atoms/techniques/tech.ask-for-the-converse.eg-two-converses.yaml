@@ -30,9 +30,6 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: It turns $(ab)^L=e$ into $|ab|$ dividing $L$, and then $|ab|=|a||b|$ forces $gcd(|a|,|b|)=1$.
-- atom: grp.foundations.shifted-power-law
-  capability: apply
-  reason: Since $ab=ba$, it gives $(ab)^L=a^L b^L=e$.
 - atom: nt.division.exponents
   capability: apply
   reason: It lets the formula $L=|a||b|/gcd(|a|,|b|)$ be read from the prime exponents.
@@ -42,3 +39,6 @@ requires:
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: It gives $|a|=2$, $|b|=3$ and $|ab|=6$ from their cycle forms.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Since $ab=ba$, part 4 gives $(ab)^L=a^L b^L$.

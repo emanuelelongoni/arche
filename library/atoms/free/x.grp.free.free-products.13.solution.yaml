@@ -167,9 +167,6 @@ requires:
 - atom: grp.foundations.exponent-two-abelian
   capability: apply
   reason: Since $(k x_m)^2 = e$ for every element of $E$, this result makes $E$ abelian and lets $\nu$ be defined.
-- atom: grp.cosets.false-converse-of-lagrange.witness
-  capability: apply
-  reason: It supplies the fact that $A_4$ has no subgroup of order $6$ needed to rule out a nontrivial homomorphism $A_4 \to C_2$.
 - atom: grp.permutations.cycle
   capability: read
   reason: The elements $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2)$ and $(2\,3\,4)$ are read as permutation cycles in the examples and in $A_4$.
@@ -179,6 +176,9 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: At the end $A \cong Q/K \cong A_4$ is read from the first isomorphism theorem for the map with kernel $K$.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: It states that $A_4$ has no subgroup of index $2$, equivalently no subgroup of order $6$, which rules out a non-trivial homomorphism $A_4 \to C_2$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (a) to (c); [[tech.narrow-the-sylow-count]] and [[tech.let-the-group-act]]

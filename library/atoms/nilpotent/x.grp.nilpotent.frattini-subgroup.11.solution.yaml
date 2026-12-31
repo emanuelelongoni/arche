@@ -29,12 +29,9 @@ requires:
 - atom: grp.foundations.maximal-subgroup
   capability: read
   reason: 'The contradiction at step 4 depends on the definition of a maximal subgroup: $\langle M, L \rangle$ strictly larger than $M$ must be $G$.'
-- atom: grp.cosets.subgroup-times-normal
-  capability: apply
-  reason: The equality $HM = G$ for $H \not\le M$ and normal $M$ uses that a subgroup times a normal subgroup is a subgroup.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: The isomorphism $H/(H \cap M) \cong HM/M = G/M$ comes from the second isomorphism theorem.
+  reason: Part 1 makes $HM$ a subgroup, so maximality of $M$ gives $HM=G$, and part 4 gives $H/(H\cap M) \cong HM/M=G/M$.
 - atom: grp.cosets.prime-index-maximal
   capability: apply
   reason: Once $H \cap M$ has index $p$ in $H$, the prime-index theorem makes it a maximal subgroup of $H$.

@@ -58,12 +58,12 @@ requires:
 - atom: grp.zoo.v4
   capability: apply
   reason: The test in part (c) sends the eight elements of $Q_8$ to $e,a,b,ab$ and uses $e^2 a^2 b^2 (ab)^2 = e$ in $V_4$.
-- atom: grp.zoo.q8
-  capability: apply
-  reason: The test uses $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$ to see that the map to $V_4$ respects products.
 - atom: grp.foundations.abelian-group
   capability: read
   reason: Part (c) concludes that the product in $A$ does not depend on the order because $A$ is abelian, which uses the commutation law of an abelian group.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Part (c) uses the rules $A^2=B^2=C^2=-I$ and $AB=C=-BA$ of $Q_8$ to check that forgetting signs gives a map to $V_4$ that respects products.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: $\sigma$ and $\rho$ are quantities with two values that add up along products.

@@ -25,9 +25,6 @@ references:
 - grp.products.internal-direct-product
 - grp.zoo.units-mod-n
 requires:
-- atom: grp.zoo.units-mod-n
-  capability: apply
-  reason: The values of $\varphi(n)$ used for $\varphi(n)=8$ and the general structure of unit groups come from the data sheet for $U(n)$.
 - atom: grp.homs.units-mod-n-decomposition
   capability: apply
   reason: The isomorphisms $(\mathbb{Z}/20)^\times\cong(\mathbb{Z}/4)^\times\times(\mathbb{Z}/5)^\times$ and $(\mathbb{Z}/24)^\times\cong(\mathbb{Z}/8)^\times\times(\mathbb{Z}/3)^\times$ split the modulus into coprime factors.
@@ -49,6 +46,9 @@ requires:
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: read
   reason: The notations $|G[2]|$ and $|G[4]|$ denote the elements killed by $2$ and by $4$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The groups $(\mathbb{Z}/20)^\times$ and $(\mathbb{Z}/24)^\times$ are the groups of invertible residue classes modulo $20$ and $24$, whose order is $\varphi(n)$.
 relations:
 - relation: illuminates
   target: grp.abelian.false-finite-unit-group-of-ring-cyclic

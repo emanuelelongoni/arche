@@ -30,7 +30,7 @@ requires:
   reason: The proof works in a probability space with events $A_k$ and $B_t$ and with expectations of random variables.
 - atom: ana.measure.continuity
   capability: apply
-  reason: Continuity for the increasing unions that describe the events with some $k>m$ exceeding the level, and then for their intersection over $m$, gives $P(B_t)=0$ from the finite bounds.
+  reason: For each fixed $m$ the events that some $m<k\le n$ reaches the level increase with $n$, so continuity from below gives the bound for some $k>m$; these bounds then tend to $0$ as $m\to\infty$.
 - atom: ana.line.cauchy
   capability: apply
   reason: Outside the union of the events $B_{1/j}$ the partial sums $S_k$ form a Cauchy sequence, which is the criterion for convergence.

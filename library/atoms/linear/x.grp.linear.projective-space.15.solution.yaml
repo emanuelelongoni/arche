@@ -24,9 +24,6 @@ references:
 - grp.linear.fano-plane
 - grp.linear.projective-frames
 requires:
-- atom: ring.witt.field
-  capability: apply
-  reason: The identities $w \ne w^2$ and the order $3$ of $\mathbb{F}_4^\ast$ come from the given description of $\mathbb{F}_4$.
 - atom: fld.finite.quoted-characteristic
   capability: apply
   reason: The simplification $(a + b)^2 = a^2 + 2ab + b^2 = a^2 + b^2$ uses $2 = 0$, the characteristic of a field with four elements.
@@ -42,9 +39,6 @@ requires:
 - atom: grp.linear.projective-space-action
   capability: apply
   reason: Points are one-dimensional subspaces, so $\langle v \rangle \mapsto \langle \varphi(v) \rangle$ is well defined from $\varphi(cv) = c^2\varphi(v)$.
-- atom: grp.linear.projective-space-incidence-and-counts
-  capability: apply
-  reason: Lines have dimension two, so the fact that $\varphi(W)$ has the same dimension as $W$ makes it carry points to points and lines to lines.
 - atom: grp.linear.projective-frames
   capability: apply
   reason: If a projective transformation fixed the standard frame it would be the identity, by the theorem on frames.

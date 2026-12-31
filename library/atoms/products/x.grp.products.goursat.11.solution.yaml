@@ -26,7 +26,7 @@ requires:
   reason: The proof multiplies and inverts pairs in $G \times G$ componentwise when it computes $(gg', hh')$ and conjugates in $L_N$.
 - atom: grp.foundations.inverse-of-product
   capability: apply
-  reason: It uses $(gg')^{-1} = g'^{-1}g^{-1}$, and in the counterexample simplifies products and inverses of permutations.
+  reason: It gives $(gg')^{-1}=g'^{-1}g^{-1}$, which rewrites $(gg')^{-1}(hh')$ in Step 3.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: A conjugate of $g^{-1}h \in N$ lies in $N$ because $N$ is normal, while the subgroup $\lbrace e, (1\,2) \rbrace$ fails this test.

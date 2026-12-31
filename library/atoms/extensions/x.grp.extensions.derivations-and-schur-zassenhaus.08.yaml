@@ -29,7 +29,7 @@ requires:
   reason: Step 1 forms the quotient $Q=C_4/A=\lbrace e,t\rbrace$ as a group.
 - atom: grp.cosets.abelian-all-normal
   capability: read
-  reason: Since $C_4$ is abelian, it makes $A$ normal and makes conjugation on $A$ trivial.
+  reason: It makes $A$ normal in $C_4$, because every subgroup of an abelian group is normal.
 - atom: grp.extensions.section
   capability: read
   reason: Step 2 chooses a normalised section $s$ of the quotient map $C_4\to C_4/A$.
@@ -39,9 +39,6 @@ requires:
 - atom: grp.extensions.two-cocycle
   capability: read
   reason: Steps 4 and 5 use cocycles, coboundaries and the differential notation $dc$.
-- atom: grp.extensions.normalised-cochains-compute-second-cohomology
-  capability: read
-  reason: Step 5 asks for a normalised cochain $c'$ with prescribed values in $A$.
 - atom: grp.extensions.split-iff-complement
   capability: read
   reason: Step 6 concludes that the image of a homomorphic section is a complement.

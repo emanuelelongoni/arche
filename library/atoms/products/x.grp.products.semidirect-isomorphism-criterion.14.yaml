@@ -20,12 +20,9 @@ task:
   form: find-flaw
 references: []
 requires:
-- atom: grp.products.semidirect-product
-  capability: read
-  reason: The argument concerns the groups $C_3 \rtimes_\varphi H$ and their dependence on the action $\varphi$.
 - atom: grp.products.direct-product
   capability: read
-  reason: The acting group is $H=C_4\times C_2$, whose elements and multiplication occur in the proposed argument.
+  reason: The acting group is the direct product $C_4\times C_2$, whose structure is needed to test the claim in step 3 about its automorphisms.
 - atom: grp.homs.automorphism-group
   capability: read
   reason: The homomorphisms take values in $\operatorname{Aut}(C_3)$, and step 3 introduces an element of $\operatorname{Aut}(H)$.

@@ -18,9 +18,9 @@ requires:
 - atom: grp.products.complement
   capability: read
   reason: Both the hypothesis that $N$ has a complement and the conclusion about $G$ use the definition of a complement of a normal subgroup.
-- atom: grp.products.internal-direct-product
-  capability: read
-  reason: The conclusion that $G$ is the direct product of $N$ and the complement uses the internal recognition of a direct product.
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The conclusion asks whether the complement is normal in $G$, so the meaning of a normal subgroup is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: 'The conclusion that $G$ is the internal direct product of $N$ and its complement is read from the definition: both factors are normal, $NH=G$ and $N \cap H = \lbrace e \rbrace$.'

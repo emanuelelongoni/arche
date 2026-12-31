@@ -37,12 +37,12 @@ requires:
 - atom: ana.lebesgue.existence
   capability: apply
   reason: Integration over the ball and the volume $V_n(R+2)^n$ are taken with Lebesgue measure.
-- atom: ana.integral.rules
-  capability: apply
-  reason: Integrating the pointwise bound and replacing each cloud integral by the same value uses linearity and monotonicity of the integral.
 - atom: ana.integral.antiderivative
   capability: apply
   reason: The radial integral $\int_0^{\sqrt2}\bigl(1-\frac{r^2}2\bigr)r^{n-1}dr$ is evaluated using antiderivatives.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: The pointwise bound is integrated over the ball and the cloud integrals are summed using linearity and monotonicity of the measure integral.
 proves: geo.packing.blichfeldt
 parts:
 - id: idea

@@ -50,9 +50,6 @@ requires:
 - atom: grp.order.finitely-many-subgroups
   capability: apply
   reason: The group $L=A_x\vee A_y$ has only finitely many subgroups, so the cited theorem makes it finite.
-- atom: x.grp.order.subgroup-lattice.15
-  capability: apply
-  reason: The cited classification for a finite group with four subgroups implies that $L$ is cyclic of order $q^3$ or $qr$.
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
   reason: Injectivity of the map to $G$ uses that a product of commuting elements of pairwise coprime prime orders has product order.
@@ -68,6 +65,9 @@ requires:
 - atom: grp.products.crt
   capability: apply
   reason: For finite $S$, part (c) uses the cited Chinese remainder theorem to see that the product of the prime cyclic factors is cyclic.
+- atom: x.grp.order.subgroup-lattice.15.solution
+  capability: apply
+  reason: Its answer classifies the groups with exactly four subgroups as cyclic of order $q^3$ or $qr$ for distinct primes $q$ and $r$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: atoms, intervals and suprema are carried from

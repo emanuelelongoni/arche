@@ -50,9 +50,6 @@ requires:
 - atom: grp.products.coordinate-factor-quotients
   capability: apply
   reason: It identifies the quotient of $C_4 × C_2$ by $1 × C_2$ as $C_4$.
-- atom: grp.zoo.d4-elements-and-classes
-  capability: apply
-  reason: It supplies the element orders of $D_4$ and the fact that its only possible normal subgroup of order $2$ is $⟨r^2⟩$.
 - atom: grp.zoo.dn-normal-form
   capability: apply
   reason: The formulas for squaring $r^k$ and a reflection $r^j s$ show that every square lies in $⟨r^2⟩$.
@@ -65,6 +62,9 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: A quotient of order $2$ is therefore $C_2$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It shows that $\langle r^2\rangle$ is normal in $D_4$ and the four reflection subgroups are not, so it is the only normal subgroup of order $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -20,6 +20,6 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: In $C_2=\langle a\rangle$ one has $a^2=e$, while $C_3=\langle c\rangle$ has order $3$ and $c^2\ne e$.
-- atom: grp.homs.homomorphism
-  capability: read
-  reason: A homomorphism with $a\mapsto c$ must send $e=a^2$ to $c^2$, contradicting $c^2\ne e$ because the identity goes to the identity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Parts 1 and 3 give $f(e)=e$ and $f(a^2)=f(a)^2$, so $f(a)=c$ would force $e=c^2$.

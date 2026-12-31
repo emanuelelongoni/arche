@@ -42,15 +42,15 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: Each subgroup of order $3$ has two non-identity elements of order $3$, since a group of prime order is cyclic.
-- atom: grp.sylow.sylow-subgroup
-  capability: apply
-  reason: A Sylow $2$-subgroup of a group of order $12$ exists and has order $4$.
 - atom: grp.foundations.order-divides-group-order
   capability: apply
   reason: Elements of a Sylow $2$-subgroup have order dividing $4$, so none of them has order $3$.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Once the remaining four elements form the only Sylow $2$-subgroup, this theorem makes it normal.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The theorem states that a group of order $12$ has a subgroup of order $4$, and that its Sylow $2$-subgroups are exactly the subgroups of order $4$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo $p$. [[tech.count-elements-until-no-room]]:

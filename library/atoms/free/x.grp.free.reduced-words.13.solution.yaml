@@ -28,7 +28,7 @@ requires:
   reason: The argument compares parities of lengths and uses words of length $3$ in the counterexample.
 - atom: grp.free.elementary-reduction
   capability: apply
-  reason: The word $u^{-1}$ and the product are checked to be reduced by examining neighbouring inverse pairs, here the pairs of $u$ inverted.
+  reason: A word is reduced if no two neighbouring letters are formal inverses, and this is checked for $u^{-1}$.
 - atom: grp.free.word
   capability: apply
   reason: The inverse word $u^{-1}$ is formed by inverting and reversing the letters of $u$, and the solution argues from those inverted pairs.

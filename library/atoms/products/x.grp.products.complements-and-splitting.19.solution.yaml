@@ -31,9 +31,6 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: Line D concludes that $H$ is normal and line F uses the normality of both $N$ and $H$.
-- atom: grp.products.internal-direct-product-multiplication-isomorphism
-  capability: apply
-  reason: The theorem turns the normality of $N$ and $H$, together with $NH=G$ and $N\cap H=\lbrace e\rbrace$, into the internal direct product stated in line F.
 - atom: grp.products.direct-product
   capability: read
   reason: The counterexample for line G forms $G=C_2\times S_3$.
@@ -46,6 +43,9 @@ requires:
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: Because $G/N\cong S_3$, an isomorphism carries non-commutativity to $G/N$, so $G/N$ need not be abelian.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: 'Line F uses the definition of the internal direct product: $N$ and $H$ are normal in $G$, $NH=G$ and $N\cap H=\lbrace e\rbrace$.'
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

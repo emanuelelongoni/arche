@@ -28,12 +28,12 @@ requires:
 - atom: lin.spectral.self-adjoint-real
   capability: read
   reason: The numerical order of the eigenvalues of the Hermitian matrix rests on their being real.
-- atom: ana.fourier.bessel
-  capability: apply
-  reason: The estimate that the weights $w_j$ are at most $1$ is in the text called Bessel's inequality.
 - atom: lin.rail.inner
   capability: read
   reason: The proof uses the inner-product values on the orthonormal vectors to write the sum as a weighted combination of the eigenvalues.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: 'Part (a) is Bessel''s inequality: for the orthonormal system $u_1,\dots,u_k$ and the unit vector $e_j$ it gives $w_j=\sum_{i\le k}|\langle u_i,e_j\rangle|^2\le\|e_j\|^2=1$.'
 proves: lin.inequalities.ky-fan
 parts:
 - id: idea

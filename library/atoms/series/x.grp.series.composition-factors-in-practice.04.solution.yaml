@@ -33,9 +33,6 @@ references:
 - tech.lift-from-a-quotient
 - tech.take-a-maximal-normal-subgroup
 requires:
-- atom: grp.homs.simple-abelian
-  capability: apply
-  reason: Since $G$ is abelian, the theorem on simple abelian groups identifies maximal normal subgroups with subgroups of index $p$.
 - atom: grp.products.direct-product
   capability: apply
   reason: The proof writes $G = C_{p^2} \times C_p$ and computes with pairs, so the direct-product operation is used throughout.
@@ -60,6 +57,9 @@ requires:
 - atom: grp.series.composition-series-of-cyclic-groups
   capability: apply
   reason: The cyclic-group theorem gives $c(C_{p^2}) = 1$, the last contribution to the final sum $2p + 1$.
+- atom: grp.order.abelian-maximal-subgroup-criterion
+  capability: apply
+  reason: In the abelian group $G$, every subgroup is normal, and this theorem identifies its maximal subgroups with the subgroups of prime index; here that prime is $p$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]]; [[tech.lift-from-a-quotient]] to find the subgroups of index

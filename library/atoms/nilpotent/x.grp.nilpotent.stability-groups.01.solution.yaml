@@ -45,7 +45,7 @@ requires:
   reason: Part (c) identifies the group with $\operatorname{Hom}(G/\Omega,\Omega)$, and part (e) uses the same two-step description.
 - atom: grp.products.homs-out-of-product
   capability: apply
-  reason: The counts $\operatorname{Hom}(C_2,C_2\times C_2)$ and $\operatorname{Hom}(V_4,C_2)$ come from maps out of a direct product.
+  reason: Part (e) counts $\operatorname{Hom}(V_4,C_2)$ with $V_4=C_2\times C_2$ as pairs of homomorphisms out of the two factors.
 - atom: grp.homs.homs-from-finite-cyclic
   capability: apply
   reason: Counting homomorphisms from a cyclic group fixes the image of a generator, as in the four choices in (c) and the two in (e).
@@ -61,9 +61,9 @@ requires:
 - atom: grp.classification.order-8
   capability: apply
   reason: Part (d) reduces a non-abelian group of order $8$ to $D_4$ or $Q_8$.
-- atom: grp.zoo.q8-classes-and-centre
+- atom: grp.zoo.q8-versus-d4
   capability: apply
-  reason: Part (d) uses that $Q_8$ has one element of order $2$, and part (e) uses $\operatorname{Hom}(V_4,C_2)$ after replacing $Q_8/Z$ by $V_4$.
+  reason: Part (d) uses that $Q_8$ has only one element of order $2$, and part (e) uses that its centre has order $2$ and its central quotient is $V_4$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

@@ -41,7 +41,7 @@ references:
 requires:
 - atom: grp.series.endomorphism-chains-stabilise
   capability: apply
-  reason: The proof gets the eventual constancy of the kernel and image chains from part 2 of this theorem.
+  reason: Once an equality of consecutive kernels or images is reached, part 2 keeps it for all later terms, so a common $n$ gives $K_m=K_n$ and $I_m=I_n$ for all $m \ge n$.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: It uses that $K=K_n$ is normal as a kernel.
@@ -62,7 +62,7 @@ requires:
   reason: The quotient $D_4/\langle r^2\rangle$ has order $4$ of exponent $2$, and the centre is $\langle r^2\rangle$.
 - atom: grp.zoo.dn-normal-form
   capability: apply
-  reason: The computation of $u(r^i s^j)$ and of the squares in $D_4$ uses the normal forms $r^i$ and $r^i s$.
+  reason: The computation uses the normal forms $\rho^k$ and $\sigma\rho^k$, together with $\rho^k\sigma=\sigma\rho^{-k}$ to move $s$ past a power of $r$.
 - atom: grp.products.homs-out-of-product
   capability: apply
   reason: The map $\bar r^{\,i}\bar s^{\,j}\mapsto s^i r^{2j}$ is built because $D_4/\langle r^2\rangle$ is a product of two subgroups of order $2$.

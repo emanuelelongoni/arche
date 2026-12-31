@@ -36,12 +36,12 @@ requires:
 - atom: ana.integral.rules
   capability: apply
   reason: The identities for $\int h_I$ and for products such as $\iint Df_r$, as well as the absolute-value estimate, use linearity, inequalities and interval additivity of integrals.
-- atom: ana.integral.fubini
-  capability: apply
-  reason: Products such as $\iint h_I(x)h_{I'}(y)dxdy$ are separated into products of one-variable integrals by computing the double integral one direction at a time.
 - atom: ana.inequalities-two.hoelder
   capability: apply
   reason: The Cauchy--Schwarz step $(\iint DF)^2\le(n+1)\iint D^2$ is the case of Hölder's integral inequality with both exponents equal to two.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: The step functions $h_I$, $h_{I'}$ and $D$ are measurable and integrable, so Tonelli--Fubini allows the double integrals of their products to be computed one variable at a time.
 proves: nt.equidistribution.roth
 parts:
 - id: idea

@@ -58,9 +58,6 @@ requires:
 - atom: grp.linear.projective-groups
   capability: read
   reason: The text works with $PSL_2(\mathbb{F}_q)$ as a quotient group, and its elements and subgroups are understood through that definition.
-- atom: grp.linear.order-of-sl
-  capability: apply
-  reason: The orders $6,12,60,60,168,504,360,660,1092$ and the value $17\cdot288/2=2448$ come from the order of $SL_2(\mathbb{F}_q)$ and the scalar centre.
 - atom: grp.linear.orders-of-simple-psl
   capability: apply
   reason: The quotient-order formula for $PSL_2(\mathbb{F}_q)$ converts the $SL_2$ order into the listed orders for even and odd $q$.
@@ -93,7 +90,7 @@ requires:
   reason: For $q=8$ it conjugates a subgroup of order $4$ into the Sylow $2$-subgroup consisting of translations.
 - atom: fld.finite.quoted-characteristic
   capability: read
-  reason: The characteristic-$2$ arithmetic of $\mathbb{F}_8$ makes every translation have order at most $2$ and leaves $c^3=1$ with $c\in\mathbb{F}_8^\ast$ only $c=1$.
+  reason: In characteristic $2$ every translation $z\mapsto z+b$ satisfies $2b=0$, so its square is the identity and its order is at most $2$.
 - atom: grp.linear.projective-line-action
   capability: read
   reason: The Möbius description explains the translations $z\mapsto z+b$, the affine form $z\mapsto cz+d$ when $\infty$ is fixed, and the unique fixed point $\infty$ of a nonzero translation.

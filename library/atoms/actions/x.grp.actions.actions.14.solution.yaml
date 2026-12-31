@@ -38,9 +38,6 @@ references:
 - tech.tabulate-and-guess
 - x.grp.actions.orbit-stabiliser.16
 requires:
-- atom: grp.actions.quotient-acts-faithfully
-  capability: apply
-  reason: The opening step identifies a faithful action of $C_n$ on $k$ points with a permutation of those $k$ points having order exactly $n$.
 - atom: grp.foundations.cyclic-group
   capability: apply
   reason: The cyclic group $C_n$ has a generator, and a faithful permutation image of that generator must have order exactly $n$.
@@ -53,6 +50,9 @@ requires:
 - atom: grp.products.lcm-equals-product
   capability: apply
   reason: For pairwise coprime lengths $q_1,\dots,q_t$, their least common multiple is the product $q_1\cdots q_t=n$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Faithfulness means that the permutation representation of $C_n$ into $\operatorname{Sym}(X)$ is injective.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

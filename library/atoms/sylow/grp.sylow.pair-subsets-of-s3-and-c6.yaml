@@ -40,9 +40,6 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The subsets are classified by the set of $g$ with $gS = S$, the stabiliser.
-- atom: grp.actions.orbit
-  capability: read
-  reason: The count $20 = 2 + 6 + 6 + 6$ and $15 = 3 + 6 + 6$ is a decomposition into orbits.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: The orbit sizes $2$, $6$ and $3$ are obtained as the group order divided by the stabiliser order.
@@ -58,3 +55,6 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: read
   reason: In Case 2 the group is $C_6 = \langle a \rangle$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The totals $20 = 2 + 6 + 6 + 6$ and $15 = 3 + 6 + 6$ add the orbit sizes because the orbits partition the set.

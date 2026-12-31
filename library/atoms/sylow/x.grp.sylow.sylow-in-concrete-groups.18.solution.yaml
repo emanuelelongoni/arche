@@ -44,7 +44,7 @@ requires:
   reason: The index is the binomial coefficient counting $m$-element subsets.
 - atom: grp.cosets.index-multiplicative
   capability: apply
-  reason: Because $P$ is contained in $Y$ and $Y$ in $S_n$, the tower law turns containment into divisibility of $[S_n:Y]$ by $[S_n:P]$.
+  reason: Since $P \le Y \le S_n$, the tower law gives $[S_n:P]=[S_n:Y][Y:P]$, so $[S_n:Y]$ divides $[S_n:P]$.
 - atom: grp.sylow.maximal-has-full-order
   capability: apply
   reason: This shows that $[S_n:P]$ is prime to $p$ and identifies subgroups of full $p$-power order as Sylow.

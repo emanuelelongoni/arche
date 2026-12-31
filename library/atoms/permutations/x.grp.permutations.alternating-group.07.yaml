@@ -34,7 +34,7 @@ requires:
   reason: Line E mentions an even number of transpositions and line H depends on the parity of a product, so the parity theorem and sign homomorphism are needed.
 - atom: grp.permutations.sign-of-a-cycle
   capability: read
-  reason: Line H treats a transposition as odd while the proof uses $3$-cycles as even, so signs of cycles are needed.
+  reason: The transposition proposed in line H is odd, while the $3$-cycle chosen in line D is even, so the signs of cycles are needed to see which line can belong.
 - atom: grp.permutations.inversions
   capability: read
   reason: Line G refers to inversions of the permutation, so the definition of an inversion is necessary to judge whether that line belongs.
@@ -43,4 +43,4 @@ requires:
   reason: Line G concludes that a restriction is even from its number of inversions, which uses the formula computing sign from inversions.
 - atom: grp.permutations.cycle
   capability: read
-  reason: Line D forms a $3$-cycle and line H a transposition, and both mention fixing $n$, so cycle notation and fixed points must be understood.
+  reason: Line D forms a $3$-cycle and line H a transposition, while lines B and F speak of fixing $n$, so cycle notation and fixed points must be understood.

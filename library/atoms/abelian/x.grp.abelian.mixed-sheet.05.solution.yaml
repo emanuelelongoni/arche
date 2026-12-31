@@ -38,15 +38,15 @@ requires:
 - atom: grp.cosets.order-of-element-divides
   capability: apply
   reason: It gives $4q = 0$ for every $q \in Q$ from $|Q| = 4$.
-- atom: x.grp.abelian.smith-normal-form.16
-  capability: apply
-  reason: It supplies the count of seven index-$4$ subgroups of $\mathbb{Z}^2$ and the generators $(a, b)$, $(0, d)$ with $ad = 4$.
 - atom: grp.abelian.order-p-squared
   capability: apply
   reason: It classifies the quotients of order $4$, so the six quotients of order $4$ are $C_4$ and the quotient by $2\mathbb{Z}^2$ is $C_2 \times C_2$.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The element $u$ is shown to have order $4$ because $k(1, 0) \in H$ exactly when $4$ divides $k$.
+- atom: grp.sums.count-lattices
+  capability: apply
+  reason: It gives the number of subgroups of index $4$ in $\mathbb{Z}^2$ as $\sigma(4)=7$.
 annotations:
   technique_note:
   - None from the registry. The solution tests step (3) against the cyclic group of order $4$ and separates

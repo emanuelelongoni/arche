@@ -48,16 +48,13 @@ requires:
   reason: The subgroup $\langle 0,4,12\rangle$ of $\mathbb{Z}$ is identified as $4\mathbb{Z}$ by the description of subgroups of the integers.
 - atom: grp.order.equivalence-relation
   capability: apply
-  reason: Counting the pairs uses that the classes of an equivalence relation are disjoint, here of sizes $3$, $2$ and $1$.
+  reason: Part (c) uses the classes of an equivalence relation and part (d) its transitivity, both defined here.
 - atom: grp.order.generated-equivalence
   capability: apply
   reason: The classes in the third task are read off from zigzags of the given pairs, as described here.
 - atom: grp.order.generated-from-below
   capability: apply
   reason: The transitive closures in the last task are computed by the rule stages of generation from below.
-- atom: grp.order.poset
-  capability: apply
-  reason: Deciding which sets of pairs are transitive and noting that the closure need not be reflexive uses transitivity as defined for partial orders.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]]: (a) and (b) find the least coset by asking which subgroups

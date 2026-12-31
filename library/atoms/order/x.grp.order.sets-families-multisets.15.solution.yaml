@@ -27,12 +27,6 @@ requires:
 - atom: grp.order.binary-relation
   capability: apply
   reason: The chain of equivalences for $(Q\circ R)^{-1}=R^{-1}\circ Q^{-1}$ and the description of $Q\circ R$ use the definitions of converse and composite relations from this entry.
-- atom: grp.order.equivalence-relation
-  capability: read
-  reason: All passing and failing cases for reflexive, symmetric and transitive are checked against the three defining clauses of an equivalence relation.
-- atom: grp.order.poset
-  capability: read
-  reason: Antisymmetry is tested directly in the intersection, union and composite cases, as the defining clause of a partial order.
 annotations:
   technique_note:
   - None from the registry. Each "yes" is checked on one or two pairs at a time; each "no" is a witness

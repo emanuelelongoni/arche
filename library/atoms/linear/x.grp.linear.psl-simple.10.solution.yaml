@@ -30,7 +30,7 @@ references:
 requires:
 - atom: grp.homs.simple-group
   capability: read
-  reason: Because $G$ is not simple, there is a normal subgroup $M$ with $\lbrace e\rbrace\ne M\ne G$.
+  reason: Because $G$ is neither trivial nor simple, it has a nontrivial proper normal subgroup $M$.
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
   reason: Choosing a maximal normal subgroup $N$ above $M$ makes the quotient $G/N$ simple.
@@ -49,9 +49,6 @@ requires:
 - atom: grp.solvable.order-below-60-solvable
   capability: apply
   reason: Since every group of order less than $60$ is solvable, the simple group $G/N$ has order at least $60$.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: Lagrange's theorem gives $|G|=|N|\cdot|G/N|$ for the normal subgroup $N$.
 - atom: grp.linear.order-of-sl
   capability: apply
   reason: It supplies the order $120$ of $SL_2(\mathbb{F}_5)$ used to show that the bound occurs.

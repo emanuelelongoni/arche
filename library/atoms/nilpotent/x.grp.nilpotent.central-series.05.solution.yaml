@@ -28,12 +28,9 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: It is used when conjugating a central element such as $[x, g]$ by $h$ is said to leave it unchanged.
-- atom: grp.solvable.commutator-identities
-  capability: apply
-  reason: It supplies the rule $[x, gh] = [x, h] [x, g]^h$ and allows both sides to be multiplied out to $x^{-1} h^{-1} g^{-1} x g h$.
-- atom: grp.nilpotent.commutator-subgroup-basics
+- atom: grp.nilpotent.hall-witt
   capability: read
-  reason: It fixes the commutator $[x, g]$ and the power $[x, g]^h$ whose expansions are compared in the first equality.
+  reason: Its conventions $[a,b]=a^{-1}b^{-1}ab$ and $a^b=b^{-1}ab$ make both sides of the first equality expand to $x^{-1}h^{-1}g^{-1}xgh$ and fix the conjugates in the chain.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]].'

@@ -44,9 +44,6 @@ requires:
 - atom: grp.pgroups.p-group
   capability: apply
   reason: Part (a) reasons that an element whose order exceeds $p$ in the finite abelian $p$-group $A$ has a power of order $p^2$.
-- atom: x.grp.abelian.p-groups.07
-  capability: apply
-  reason: Part (b) invokes Exercise 7 to give the subgroup $\langle\bar c\rangle$ a complement $\bar K$ in the exponent $p$ quotient $\bar A=A/A^p$.
 - atom: grp.homs.correspondence
   capability: apply
   reason: The subgroup $K$ containing $A^p$ is obtained from $\bar K$ by the correspondence theorem, which also gives $[A:K]=[\bar A:\bar K]=p$ and $c\notin K$.
@@ -71,6 +68,9 @@ requires:
 - atom: grp.cosets.order-in-quotient
   capability: apply
   reason: Part (c) identifies $(gH)^j$ with the identity coset exactly when $g^j\in H$ and hence exactly when $p^k$ divides $j$.
+- atom: grp.pgroups.elementary-abelian-complement-exists
+  capability: apply
+  reason: Part (b) applies the theorem that every subgroup of a finite elementary abelian $p$-group has a complement to $\langle\bar c\rangle$ in $\bar A=A/A^p$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]], in (b).'

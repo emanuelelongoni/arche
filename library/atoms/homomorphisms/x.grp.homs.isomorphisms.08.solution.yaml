@@ -44,12 +44,12 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: Part (c) uses coordinatewise multiplication in $C_2\times S_3$, namely $(u,v)(u',v')=(uu',vv')$.
-- atom: grp.foundations.eg-standard-cyclic-groups
-  capability: read
-  reason: Part (c) writes $C_2=\lbrace e,c\rbrace$ and defines $f$ on its non-identity element.
 - atom: grp.foundations.isomorphic-groups
   capability: read
   reason: Part (d) uses that an isomorphism is both surjective and injective, so the inclusions from (a) and (b) apply to it.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: Part (c) takes a cyclic group $C_2$ of order $2$; this theorem constructs $C_n$ for $n=2$, with a non-identity element $c$ satisfying $c^2=e$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (c).'

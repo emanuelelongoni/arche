@@ -35,6 +35,6 @@ requires:
 - atom: grp.actions.orbit
   capability: read
   reason: The second step identifies the orbit of that pairing as all three pairings.
-- atom: grp.cosets.coset
-  capability: read
-  reason: The last step uses that two different left cosets of $V$ are disjoint.
+- atom: grp.cosets.left-cosets-partition
+  capability: state
+  reason: Step 5 needs that distinct left cosets of a subgroup are disjoint, which is the statement that the left cosets partition the group.

@@ -18,9 +18,6 @@ task:
   form: prove
 references: []
 requires:
-- atom: grp.free.rank
-  capability: read
-  reason: Part (a) speaks of $F_n$ and part (c) compares its count with $F_2$.
 - atom: grp.cosets.index
   capability: read
   reason: Every part counts or bounds subgroups of index $k$.
@@ -33,3 +30,6 @@ requires:
 - atom: grp.free.finitely-generated-group
   capability: read
   reason: Part (c) quantifies over finitely generated abelian groups $A$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The problem speaks of the free groups $F_n$ and $F_2$, and this defines that notation.

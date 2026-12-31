@@ -61,15 +61,15 @@ requires:
 - atom: grp.cosets.centraliser
   capability: read
   reason: It defines $C(H)$ and hence the double centraliser $C(C(H))$.
-- atom: grp.order.eg-normal-closures
-  capability: apply
-  reason: It shows that taking the normal closure is a closure operator, so its map is order-preserving, extensive and idempotent.
 - atom: grp.order.galois-closure
   capability: apply
   reason: Passing through a Galois connection twice gives a closure, making the double centraliser a closure operator.
 - atom: grp.order.eg-core-as-interior
   capability: apply
   reason: It states that the core map is an interior operator on subgroups.
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: It identifies the normal closure as the closure operator attached to the intersection-closed family of normal subgroups, so the normal-closure map is extensive, order-preserving and idempotent.
 annotations:
   technique_note:
   - '[[tech.combine-all-conjugates]]: normal closures and cores are computed from the conjugates of each

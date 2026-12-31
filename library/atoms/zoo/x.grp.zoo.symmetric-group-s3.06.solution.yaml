@@ -37,9 +37,6 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The quotients $S_3/N$ in part (b) are read from the normal subgroups and have orders $6$, $2$ and $1$.
-- atom: grp.zoo.s3-subgroup-lattice
-  capability: apply
-  reason: It supplies the normal subgroups $1,A_3,S_3$, the subgroup $A_3$ containing the $3$-cycles, and the fact that two different transpositions generate $S_3$.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Part (c) identifies the image of $f$ with $S_3/\ker f$ by the first isomorphism theorem.
@@ -52,6 +49,9 @@ requires:
 - atom: grp.foundations.cyclic-group-on-symbols
   capability: apply
   reason: The order $3$ of $C_3$, used when Lagrange's theorem is applied to its image, comes from the cyclic group of each order.
+- atom: grp.zoo.s3-subgroup-lattice.proof-what-two-elements-generate
+  capability: apply
+  reason: Its proof supplies the normal subgroups $1$, $A_3$, $S_3$, identifies $A_3$ as the subgroup of the two $3$-cycles, and proves that two different transpositions generate $S_3$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$, $S_3$.'

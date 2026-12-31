@@ -23,9 +23,6 @@ requires:
 - atom: grp.foundations.meet-and-join
   capability: read
   reason: Join and meet of the empty set are evaluated here as least upper bound and greatest lower bound in $P$.
-- atom: grp.order.eg-number-orders
-  capability: read
-  reason: It supplies the divisor order $D(12)$ used in the first bullet, where $1$ is least and $12$ is greatest.
 - atom: grp.order.eg-divisibility-complete
   capability: read
   reason: This example supplies the two values $\bigvee\varnothing=1$ and $\bigwedge\varnothing=0$ in $(\mathbb{N},\mid)$.
@@ -35,3 +32,6 @@ requires:
 - atom: grp.order.complete-lattice
   capability: apply
   reason: Statement 3 explains why a complete lattice must have a least and a greatest element, the reason the empty join and meet exist there.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: It supplies the divisor order $D(12)$ on the positive divisors of $12$, with $1$ least and $12$ greatest.

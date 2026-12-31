@@ -28,12 +28,9 @@ requires:
 - atom: grp.cosets.centraliser
   capability: read
   reason: The conditions involve the centralisers $C_G(h)\subseteq H$ for $h\in H$ and $C_G(a)=\{e,a\}$ for $a\in G\setminus H$.
-- atom: grp.actions.conjugacy-class
-  capability: read
-  reason: The equivalence is between the centraliser condition and $G\setminus H$ being a single conjugacy class of $G$.
 - atom: grp.actions.class-size-is-centraliser-index
   capability: apply
-  reason: The class size is the index of the centraliser, which links $C_G(h)\subseteq H$ with the class of $h$ lying outside $H$.
+  reason: It gives $|\mathrm{cl}(a)|=[G:C_G(a)]$, which links the condition $C_G(h)\subseteq H$ for $h\in H\setminus\{e\}$ with the class of an element $a\in G\setminus H$ filling $G\setminus H$.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: The centraliser $C_G(a)=\{e,a\}$ forces $a$ to be its own inverse, so every element outside $H$ has order $2$.

@@ -53,15 +53,15 @@ requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply
   reason: It provides the matrix carrying the standard ordered basis $e_1, \dots, e_n$ to $w_1, \dots, w_n$, hence carrying the standard flag to the given flag.
-- atom: x.grp.linear.gl-and-sl.08
-  capability: apply
-  reason: The cited entry supplies the identification of the stabiliser of the standard flag with $B_n(\mathbb{F}_q)$; the $n$ non-zero diagonal entries and $n(n-1)/2$ free entries above them then give its order.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: It converts transitivity and the computed value of $|B_n(\mathbb{F}_q)|$ into the number of flags.
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Its second form, $q^{n(n-1)/2} \prod_{i=1}^n (q^i - 1)$, supplies the numerator divided by $|B_n(\mathbb{F}_q)|$.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: It states that the stabiliser of the standard flag is $B_n(F)$ and gives $|B_n(F_q)|=(q-1)^n q^{n(n-1)/2}$, which the orbit-stabiliser count uses.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to find the

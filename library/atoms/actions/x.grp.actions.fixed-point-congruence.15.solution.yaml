@@ -80,12 +80,12 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The final step applies the fixed-point congruence to the conjugation action on $S$, so $|S|$ is congruent to the corresponding count for $Z(G)$ modulo $p$.
-- atom: grp.cosets.eg-unitriangular
-  capability: apply
-  reason: The table value $26$ for the upper unitriangular group uses that every element other than $e$ has order $3$.
 - atom: grp.classification.order-27-nonabelian-with-element-of-order-nine
   capability: apply
   reason: The row for $C_9\rtimes C_3$ uses its description with a generator of $C_3$ acting on $C_9$ by multiplication by $4$.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: Part 3 with $p=3$ says every element of $H(\mathbb{F}_3)$ other than the identity has order $3$, giving the count $26$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

@@ -51,7 +51,10 @@ requires:
   reason: The structure theorem gives a primary cyclic decomposition and shows that the orders of the cyclic factors, counted with multiplicity, are unique.
 - atom: grp.foundations.elements-of-order-d-in-cyclic-count
   capability: apply
-  reason: It supplies the count of elements whose order divides a power of $p$ in a cyclic $p$-group, used for $p^{s_j}$.
+  reason: In $C_{p^a}$ there are $\varphi(p^i)$ elements of order $p^i$ for $i \le a$; adding these for $i \le \min(a, j)$ gives $p^{\min(a, j)}$ elements whose order divides $p^j$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In a cyclic group of order $n$ the solutions of $x^d = e$, for $d \mid n$, form the one subgroup of order $d$; so $C_{p^a}$ has $p^{\min(a, j)}$ elements whose order divides $p^j$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]], and [[tech.distinguish-by-an-invariant]] to show that the two groups

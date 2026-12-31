@@ -52,9 +52,6 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: The subgroup $A$ is built from the alternating group $A_n$, and the index of $A_n$ in $S_n$ is used to infer $|M| = 4$.
-- atom: grp.permutations.an-simple
-  capability: apply
-  reason: Simplicity of $A$ leaves only the identity for the intersection of $M$ with $A$ in the case $|M| = 4$.
 - atom: grp.cosets.disjoint-normals-commute
   capability: apply
   reason: The commutator of an element of $M$ and an element of $A$ lies in both normal subgroups, so triviality of their intersection forces it to be the identity.
@@ -76,9 +73,6 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: The correspondence theorem pulls the three subgroups of order $2$ of $G/A$ back to the three subgroups of index $2$ containing $A$.
-- atom: grp.series.composition-series-of-sn-and-an-for-n-at-least-five
-  capability: apply
-  reason: For the degrees in the problem this gives a unique composition series for $S_n$ and $A_n$, so $M_2$ and $M_3$ contribute one series each.
 - atom: grp.series.counting-composition-series
   capability: apply
   reason: Part 1 sums the contributions over the maximal normal subgroups and yields $c(G) = 2 + 1 + 1 = 4$.

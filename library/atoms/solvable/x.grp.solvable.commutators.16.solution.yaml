@@ -56,9 +56,6 @@ requires:
 - atom: grp.cosets.centraliser
   capability: apply
   reason: The proof considers the centraliser of $c$ and uses it to infer that $c$ commutes with all of $H$.
-- atom: grp.cosets.centraliser-is-subgroup
-  capability: apply
-  reason: The centraliser of $c$ is a subgroup containing $x$ and $y$, so it contains $H = \langle x, y \rangle$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: It gives $|G| \ge 2|H|$ because $H$ is proper, and the possible orders below $24$ then follow.

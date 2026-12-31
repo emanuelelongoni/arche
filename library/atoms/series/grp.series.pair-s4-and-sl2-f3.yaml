@@ -64,12 +64,6 @@ requires:
 - atom: grp.series.eg-s3-a4-s4
   capability: apply
   reason: This example gives the normal subgroups of $S_4$ and hence its three composition series $S_4>A_4>V_4>K>1$.
-- atom: x.grp.series.jordan-holder.04
-  capability: apply
-  reason: The case on the matrix group $SL_2$ over three elements uses the trace identity $g^2=tg-I$ and the resulting normal subgroup $Q$ isomorphic to $Q_8$.
-- atom: x.grp.series.composition-series.02
-  capability: apply
-  reason: The composition series of $Q_8$ counted for the matrix group are supplied by this exercise.
 - atom: grp.sylow.no-simple-below-60
   capability: apply
   reason: The argument uses that a simple quotient of order less than $60$ must be abelian.
@@ -85,3 +79,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The index-$3$ case uses that $|M|=8$, so every element of $M$ has order dividing $8$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: For a $2\times 2$ matrix of determinant $1$ the identity $A^2-tA+dI=0$ gives $g^2=tg-I$, which the comparison uses to sort the matrices by trace.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: This theorem states that the elements of order dividing $4$ form a normal subgroup $Q\cong Q_8$ of $SL_2(\mathbb F_3)$.

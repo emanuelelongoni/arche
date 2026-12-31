@@ -35,7 +35,7 @@ requires:
   reason: Passing from the disjoint pieces $S\cap(Q+k)$ to the sum of their volumes uses countable additivity of measure.
 - atom: ana.measure.monotone
   capability: apply
-  reason: If $h\le m$ everywhere, then $\int_Qh(x)\,dx\le m$ by monotonicity of the integral.
+  reason: The equality $\int_Q h(x)\,dx=\sum_{k\in\mathbb Z^n}\operatorname{vol}(S\cap(Q+k))$ comes from monotone convergence applied to the partial sums of the indicators of the pieces.
 proves: geo.lattice.blichfeldt
 parts:
 - id: idea

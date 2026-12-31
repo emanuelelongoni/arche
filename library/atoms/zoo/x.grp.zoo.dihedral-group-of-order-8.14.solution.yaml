@@ -44,9 +44,6 @@ requires:
 - atom: grp.foundations.cyclic-is-abelian
   capability: apply
   reason: An element of order $8$ would make $G$ cyclic, and cyclic groups are abelian, contradicting the earlier conclusion.
-- atom: grp.cosets.normality-at-index-two
-  capability: apply
-  reason: Because $\langle a\rangle$ has index $2$, it is normal in $G$.
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: Normality gives that $b a b^{-1}$ lies in $\langle a\rangle$.
@@ -56,6 +53,9 @@ requires:
 - atom: grp.zoo.d4-recognition
   capability: apply
   reason: With $a$ of order $4$ and $b$ outside $\langle a\rangle$ satisfying $bab^{-1} = a^{-1}$, this lemma gives the isomorphism $r^i s^j \mapsto a^i b^j$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $\langle a\rangle$ has index $2$, this theorem gives that it is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'

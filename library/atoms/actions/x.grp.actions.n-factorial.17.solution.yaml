@@ -43,7 +43,7 @@ references:
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The proof uses the indices of $C$ in $H$, of $H$ in $S_n$, and of the trivial subgroup in the final examination of $n=3$ and $n=4$.
+  reason: The proof uses that $H$ has index $n$ in $S_n$, that a subgroup of $S_3$ has index $3$, that $H$ has index $4$ in $S_4$, and that $C$ has index $2$ in $H$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of a subgroup is obtained from its index in $S_3$, $S_4$ or $S_n$, and the cyclic subgroup of order $3$ has index $2$ in $H$.
@@ -64,7 +64,7 @@ requires:
   reason: The coset action of $S_n$ on the cosets of $H$ gives a homomorphism to the symmetric group with kernel the core.
 - atom: grp.cosets.core
   capability: apply
-  reason: The core is the kernel of that coset action and is the largest normal subgroup of $S_n$ contained in $H$.
+  reason: The proof uses that the core is a normal subgroup of $S_n$ contained in $H$, so the list of normal subgroups of $S_n$ forces it to be the trivial subgroup.
 - atom: grp.homs.automorphism-group
   capability: read
   reason: An injective homomorphism from the finite group $S_n$ to itself is a bijection, hence an automorphism.
@@ -88,7 +88,7 @@ requires:
   reason: It identifies the six points of the projective line over the field of five elements with the residues modulo $5$ together with the point at infinity.
 - atom: grp.linear.projective-line-action
   capability: apply
-  reason: It supplies the fractional linear permutations of those six points, their composition from matrix multiplication, and their transitivity.
+  reason: It gives the fractional linear action of invertible matrices on the six points and the rule that composing these maps corresponds to multiplying their matrices.
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: The quoted count $(25-1)(25-5)=480$ is the order of the group of invertible two-by-two matrices over the field of five elements.

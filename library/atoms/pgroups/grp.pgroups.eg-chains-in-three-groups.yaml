@@ -30,9 +30,6 @@ references:
 - grp.pgroups.normal-subgroups-around-a-normal-subgroup
 - grp.zoo.heisenberg-p
 requires:
-- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup
-  capability: apply
-  reason: The opening step uses the remark after its proof that a normal chain with each step of index $p$ is a central chain.
 - atom: grp.nilpotent.central-series-definition
   capability: read
   reason: The example aims to exhibit central chains, so the definition of a central series fixes what the chains must satisfy.
@@ -57,3 +54,6 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The direct conjugation computations for $L$ and $C$ use the criterion for a subgroup to be normal.
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n
+  capability: apply
+  reason: The closing remark of this proof shows that every chain of normal subgroups whose steps have index $p$ is a central chain.

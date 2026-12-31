@@ -25,9 +25,6 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - tech.take-a-minimal-normal-subgroup
 requires:
-- atom: grp.pgroups.omega-and-p-th-powers
-  capability: apply
-  reason: The set $M[p]=\lbrace x\in M:x^p=e\rbrace$ is a subgroup because it is the kernel of $x\mapsto x^p$ in the abelian group $M$, as in the cited theorem on $p$-th powers.
 - atom: grp.actions.cauchy
   capability: apply
   reason: Cauchy's theorem gives an element of order $p$ in $M[p]$, so $M[p]$ is not $\lbrace e\rbrace$.
@@ -49,6 +46,9 @@ requires:
 - atom: grp.pgroups.minimal-normal-order-p
   capability: apply
   reason: The comparison says that in a finite $p$-group a minimal normal subgroup has order $p$ and is central, unlike the minimal normal subgroup $V$ in $A_4$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: In the abelian group $M$ the $p$-th power map is a homomorphism with kernel $M[p]$, so $M[p]$ is a subgroup.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: $M[p]$ is characteristic in the normal subgroup

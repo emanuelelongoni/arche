@@ -40,16 +40,13 @@ requires:
   reason: The identity $\mu_a(\mu_b(r))=abr=\mu_{ab}(r)$ is used to recognise $a\mapsto\mu_a$ as a homomorphism.
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
-  reason: Composing $a\mapsto\mu_a$ with the sign produces the homomorphism $\chi$ with $\chi(g^k)=(-1)^k$.
+  reason: Composing the homomorphism $a\mapsto\mu_a$ with the sign homomorphism gives the homomorphism $\chi$.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: A homomorphism preserves powers, so from $\chi(g)=-1$ the text reads $\chi(g^k)=(-1)^k$.
 - atom: grp.permutations.sign-on-a-finite-set
   capability: apply
   reason: The text quotes part 4 for the single cycle of $\mu_g$ and obtains $\operatorname{sgn}(\mu_g)=(-1)^{(p-1)-1}=-1$.
-- atom: grp.permutations.sign-of-a-cycle
-  capability: apply
-  reason: The cycle through $r$ has even length $p-1$, so this theorem gives its sign as $-1$.
 - atom: grp.permutations.cycle
   capability: read
   reason: The text follows the cycle $r,gr,g^2r,\dots$ through $r$ and concludes that every cycle of $\mu_g$ has length $p-1$.

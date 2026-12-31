@@ -51,7 +51,7 @@ requires:
   reason: It makes isomorphic groups have the same number of elements, so the final order argument forces $\lvert N\rvert=1$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: It gives $\lvert G/N\rvert=\lvert G\rvert/\lvert N\rvert$, so the two equal finite orders force $N$ to be trivial.
+  reason: It gives $|G|=[G:N]|N|$ for the subgroup $N$, and together with $|G/N|=[G:N]$ the equality of the finite orders forces $|N|=1$.
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The quotient $G/N$ has order $[G:N]$, which is the index used in the formula for its order.

@@ -27,9 +27,6 @@ references:
 - tech.bezout-on-exponents
 - tech.use-the-transfer
 requires:
-- atom: grp.sylow.sylow-subgroup
-  capability: read
-  reason: Because $P$ is a Sylow $p$-subgroup, $n=[G:P]$ is prime to $p$.
 - atom: grp.extensions.transfer-into-central-subgroup
   capability: apply
   reason: The explicit theorem gives $V(z)=z^n P'$ for $z\in Z(G)\cap P$ without assuming $P$ central.
@@ -54,6 +51,9 @@ requires:
 - atom: grp.zoo.sl2-f3-data-sheet
   capability: apply
   reason: The example borrows the centre, the normal Sylow $2$-subgroup and the derived subgroup of $SL_2(\mathbb{F}_3)$ from this data sheet.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The theorem gives $|P|=p^n$ for the Sylow subgroup, so $[G:P]$ is prime to $p$.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.bezout-on-exponents]].'

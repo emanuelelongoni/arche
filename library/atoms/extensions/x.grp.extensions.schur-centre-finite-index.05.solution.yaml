@@ -25,9 +25,6 @@ references:
 - grp.zoo.sl2-f3
 - lesson.grp.extensions.central-extensions
 requires:
-- atom: grp.zoo.sl2-f3
-  capability: read
-  reason: The example takes $G=SL_2(\mathbb{F}_3)$ of order $24$ with the surjective homomorphism $\rho \colon G \to A_4$ of kernel $\lbrace\pm I\rbrace$.
 - atom: grp.zoo.a4
   capability: read
   reason: The argument uses that $Z(A_4)$ is trivial and that $A_4'=V_4$.
@@ -40,6 +37,9 @@ requires:
 - atom: grp.solvable.commutator
   capability: read
   reason: The element $-I$ is exhibited as the commutator $[a, b] = (ab)^2$ of explicit matrices.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: read
+  reason: The data sheet gives $|G|=24$ and $G/\{\pm I\}\cong A_4$, so the quotient map is the surjection onto $A_4$ with kernel $\{\pm I\}$.
 annotations:
   technique_note:
   - None from the registry. The witness is found among small finite groups, and its derived subgroup is

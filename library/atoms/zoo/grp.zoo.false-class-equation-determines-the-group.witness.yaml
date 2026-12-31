@@ -14,18 +14,6 @@ refutes: grp.zoo.false-class-equation-determines-the-group
 references:
 - grp.zoo.q8-versus-d4
 requires:
-- atom: grp.zoo.q8
-  capability: read
-  reason: It defines $Q_8$, one of the two groups being compared.
-- atom: grp.zoo.d4
-  capability: read
-  reason: It defines $D_4$, the other group in the comparison.
 - atom: grp.zoo.q8-versus-d4
   capability: apply
   reason: It states that $Q_8$ and $D_4$ both have order $8$ and class sizes $1, 1, 2, 2, 2$ but are not isomorphic.
-- atom: grp.actions.conjugacy-class
-  capability: read
-  reason: The listed numbers $1, 1, 2, 2, 2$ are conjugacy class sizes, so the definition of class is used.
-- atom: grp.homs.isomorphic-groups
-  capability: read
-  reason: The conclusion that the two groups are not isomorphic uses group isomorphism.

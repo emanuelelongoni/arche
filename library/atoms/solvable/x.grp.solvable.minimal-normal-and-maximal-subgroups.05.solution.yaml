@@ -42,7 +42,7 @@ requires:
   reason: The automorphism group of the cyclic group $N$ of order $p$ has order $p - 1$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The order $|G/C_G(N)|$ divides $|G|$ and also divides the order $p - 1$ of the subgroup of $\operatorname{Aut}(N)$.
+  reason: The order of $G/C_G(N)$ divides $|G|$ and also divides $p-1$, the order of $\operatorname{Aut}(N)$, because $G/C_G(N)$ is isomorphic to a subgroup of $\operatorname{Aut}(N)$.
 - atom: grp.cosets.centraliser
   capability: read
   reason: The solution forms $C_G(N)$ as the kernel and also uses $C_{S_3}(A_3)$ in the $S_3$ example.

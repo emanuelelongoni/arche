@@ -46,9 +46,9 @@ requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: A cyclic quotient $G/Z(G)$ then forces $G$ to be abelian, contradicting class $c\ge2$.
-- atom: grp.homs.eg-sign-on-s3
+- atom: grp.zoo.s3-classes-and-centre
   capability: apply
-  reason: The counterexample $S_3$ has abelianisation $S_3/A_3\cong C_2$ cyclic while $S_3$ itself is not cyclic.
+  reason: The theorem gives $S_3' = A_3$ and $S_3/S_3' \cong C_2$, which is cyclic, while $S_3' \ne \lbrace e \rbrace$ shows that $S_3$ is not cyclic.
 annotations:
   packaging:
   - Induction on the class, ending in a contradiction at the inductive step.

@@ -27,9 +27,6 @@ references:
 - grp.cosets.coset
 - grp.order.transversal
 requires:
-- atom: grp.cosets.coset
-  capability: read
-  reason: Both cases use the cosets of a subgroup and their partition of the ambient group.
 - atom: grp.order.transversal
   capability: read
   reason: The chosen sets meeting each coset exactly once are transversals, as defined here.
@@ -39,3 +36,6 @@ requires:
 - atom: grp.order.axiom-of-choice
   capability: read
   reason: The final paragraph contrasts a rule-defined transversal with the axiom of choice, which asserts that choice functions exist for all families of non-empty sets.
+- atom: grp.cosets.left-cosets-partition
+  capability: read
+  reason: The distinct left cosets of a subgroup partition the ambient group, as used in both cases.

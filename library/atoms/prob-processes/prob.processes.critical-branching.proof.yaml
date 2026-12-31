@@ -44,9 +44,6 @@ requires:
 - atom: ana.series.cesaro
   capability: apply
   reason: The convergent increments $\frac1{1-q_{n+1}}-\frac1{1-q_n}\to\frac{\sigma^2}2$ have averages tending to the same limit, giving $\frac1{n(1-q_n)}\to\frac{\sigma^2}2$.
-- atom: prob.martingales.families
-  capability: apply
-  reason: It shows that the mean of $Z_n$ is $1$ for all $n$ when the mean number of children is $1$.
 - atom: prob.martingales.conditional
   capability: apply
   reason: The identity $E(Z_n\mid Z_n>0)=\frac1{P(Z_n>0)}$ uses conditional expectation given the event $\{Z_n>0\}$ and the value $E(Z_n)=1$.

@@ -13,9 +13,6 @@ source:
 references:
 - grp.series.counting-composition-series
 requires:
-- atom: grp.series.counting-composition-series
-  capability: read
-  reason: The claim gives a formula for $c(A \times B)$ in terms of $c(A)$ and $c(B)$, the numbers of composition series of finite groups.
 - atom: grp.series.composition-factors
   capability: read
   reason: The formula uses the composition lengths $l(A)$ and $l(B)$.
@@ -25,3 +22,6 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The claim concerns the direct product $A \times B$ of two finite groups.
+- atom: grp.series.counting-composition-series-flags-and-shuffles
+  capability: read
+  reason: It defines $c(G)$ as the number of composition series and states the coprime product formula used in the claim.

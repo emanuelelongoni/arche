@@ -49,9 +49,6 @@ references:
 - grp.extensions.factor-set
 - grp.zoo.q8
 requires:
-- atom: grp.zoo.q8
-  capability: read
-  reason: Case 2 computes with $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ and the relation $ij = k = -ji$.
 - atom: grp.cosets.quotient-group
   capability: read
   reason: Both cases pass to quotients $G/A$ and read representatives modulo the kernel.
@@ -61,3 +58,6 @@ requires:
 - atom: grp.extensions.factor-set
   capability: recognise
   reason: The associativity identity $f(y, z)\, f(x, yz) = f(x, y)\, f(xy, z)$ with the conjugation twist is identified as the factor-set condition.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Case 2 uses the multiplication rules of $Q_8$, such as $i^2=j^2=k^2=-1$ and $ij=k=-ji$, to compute the sign table.

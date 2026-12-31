@@ -26,15 +26,15 @@ requires:
 - atom: grp.products.internal-direct-product-multiplication-isomorphism
   capability: apply
   reason: Line D applies this theorem to the normal subgroups $M$ and the last one to get the isomorphism $\nu$.
-- atom: grp.homs.isomorphism-equivalence
-  capability: apply
-  reason: Line E concludes that a composite of isomorphisms is an isomorphism.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Line C needs the earlier factors to be normal inside $M$.
 - atom: grp.products.false-pairwise-trivial-suffices.witness
   capability: apply
   reason: Line F is false in general, as this witness shows.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Line E concludes that a composite of two isomorphisms is an isomorphism.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

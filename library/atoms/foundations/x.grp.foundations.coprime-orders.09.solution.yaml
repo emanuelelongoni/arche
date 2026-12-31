@@ -41,15 +41,15 @@ requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
   reason: It supplies the additive groups modulo $6$ and $10$ in part (e).
-- atom: grp.zoo.a4
-  capability: read
-  reason: It gives the identity, the three double transpositions and the eight $3$-cycles that list the elements of $A_4$ by order.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
   reason: It justifies that the cycle lengths of a permutation of five points form a partition of $5$ and give the listed shapes.
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: It gives the listed orders of the permutations of five points from their cycle lengths.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: 'Its first part lists the elements of $A_4$: $e$, the three double transpositions of order $2$, and the eight $3$-cycles of order $3$.'
 annotations:
   technique_note:
   - None from the registry. Each part lists the element orders and takes their least common multiple.

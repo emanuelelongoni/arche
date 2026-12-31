@@ -44,9 +44,9 @@ requires:
 - atom: grp.linear.projective-line-action
   capability: read
   reason: The maps $z\mapsto az$ and $z\mapsto a/z$ are read as elements of $PGL_2(\mathbb{F}_7)$ using this action on the projective line.
-- atom: grp.zoo.dn
-  capability: read
-  reason: The generators $r:z\mapsto 3z$ and $s:z\mapsto 1/z$ with $srs^{-1}=r^{-1}$, and the elements $r^i$ or $r^is$, exhibit the order-$12$ group as $D_6$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $n=6$ the normal-form theorem gives $\rho^6=e$, $\sigma^2=e$, $\sigma\rho\sigma=\rho^{-1}$, and the twelve forms $\rho^k$ and $\sigma\rho^k$, matching $r$ and $s$.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]].'

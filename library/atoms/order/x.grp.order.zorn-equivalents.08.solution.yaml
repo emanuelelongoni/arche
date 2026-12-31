@@ -25,9 +25,6 @@ requires:
 - atom: grp.order.poset
   capability: read
   reason: The contradiction between the inequality $s$ at most $x$ and the strict inequality $x<s$ uses antisymmetry and strict inequality in a poset.
-- atom: grp.order.chains-and-antichains
-  capability: read
-  reason: The step chooses an element $c$ of $C$ and compares it with $x$ inside the chain $C$, so the definition of a chain is used.
 annotations:
   technique_note:
   - None from the registry. The step negates "upper bound" to find a witness $c$, and uses the dichotomy

@@ -39,12 +39,9 @@ requires:
 - atom: grp.free.universal-property
   capability: apply
   reason: The homomorphism $\theta\colon F(a,b)\to\mathbb{Z}/2\mathbb{Z}$ with $a\mapsto0$ and $b\mapsto1$ is defined by its values on the free generators.
-- atom: x.grp.free.free-group.10.solution
-  capability: apply
-  reason: The value of $\theta(w)$ in terms of $\sigma_b(w)$ modulo $2$ uses the exponent-sum definition of $\sigma_b$.
 - atom: grp.homs.kernel-normal
   capability: apply
-  reason: The kernel of $\theta$ is a normal subgroup, so it contains the normal closure of $a$ and $b^2$.
+  reason: The kernel of $\\theta$ is a normal subgroup containing $a$ and $b^2$, so it contains the normal closure of these two elements.
 - atom: grp.cosets.normal-closure
   capability: apply
   reason: The inclusion $N\subseteq\ker\theta$ follows because $N$ is the smallest normal subgroup containing $a$ and $b^2$.
@@ -60,6 +57,9 @@ requires:
 - atom: grp.free.false-normal-closure-finitely-generated.witness
   capability: apply
   reason: The assertion that this normal closure is not finitely generated comes from the witness for the false claim.
+- atom: x.grp.free.free-group.10
+  capability: read
+  reason: The exponent-sum notation $\\sigma_b(w)$ is introduced there and gives the value of $\\theta(w)$ modulo $2$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in (a); [[tech.rewrite-along-a-transversal]], in (b).'

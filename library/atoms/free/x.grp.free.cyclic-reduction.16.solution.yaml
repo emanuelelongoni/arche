@@ -32,9 +32,9 @@ requires:
 - atom: grp.free.word-monoid
   capability: apply
   reason: It allows cancellation of $z$ and of $x$ on the left in equations between words, as in $zqz=zy$ giving $y=qz$.
-- atom: grp.free.rotations-of-a-word
+- atom: grp.free.cyclically-reduced-word
   capability: read
-  reason: Since $x=pq$ and $y=qp$, the final sentence identifies $y$ as the rotation of $x$ by $\ell(p)$ places.
+  reason: Since $x=pq$ and $y=qp$, the definition of rotation gives that $y$ is the rotation of $x$ by $\ell(p)$ places.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]]: induction on the length of $z$, removing one copy of $x$ from its

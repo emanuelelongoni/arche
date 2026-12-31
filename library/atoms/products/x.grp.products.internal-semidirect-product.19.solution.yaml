@@ -65,15 +65,15 @@ requires:
 - atom: grp.products.semidirect-finite-criterion
   capability: apply
   reason: Coprime orders and trivial intersection turn a normal Sylow subgroup together with its complementary Sylow subgroup into a semidirect decomposition.
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: If both Sylow subgroups are normal, their trivial intersection and product $G$ make $G$ their internal direct product.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: It says that a group of order $3$ is cyclic.
 - atom: grp.classification.order-4
   capability: apply
   reason: It records that both groups of order $4$ are abelian.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: If both Sylow subgroups are normal, meet only in $e$, and have product $G$, then $G$ is their internal direct product.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

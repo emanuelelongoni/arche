@@ -87,9 +87,6 @@ requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: Once $G/Z(G)$ is cyclic, this theorem makes $G$ abelian.
-- atom: grp.sylow.eg-order-85
-  capability: apply
-  reason: Route 2 uses the argument of the order $85$ example to conclude that $G/P_{17}$ of order $33$ and $G/P_{11}$ of order $51$ are cyclic.
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: The two quotient maps $g \mapsto gP_{11}$ and $g \mapsto gP_{17}$ are homomorphisms with kernels $P_{11}$ and $P_{17}$.
@@ -114,6 +111,9 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: An element of order $561$ in the group of order $561$ generates the whole group, so $G$ is cyclic.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: For primes $p < q$ with $p \nmid q - 1$, every group of order $pq$ is cyclic, which applies to the quotients of orders $33$ and $51$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]

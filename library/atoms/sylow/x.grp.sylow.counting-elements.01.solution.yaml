@@ -26,7 +26,7 @@ references:
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: The counts use $|S_5| = 120$ and the description of permutations in $S_5$ by their cycles.
+  reason: The solution works in $S_5$, the symmetric group on five points.
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: Elements of order $5$ and order $3$ are identified as $5$-cycles and $3$-cycles using the lcm rule for cycle lengths.
@@ -35,7 +35,7 @@ requires:
   reason: The equalities $24=4n_5$ and $20=2n_3$ use the theorem on elements of prime order.
 - atom: comb.tally.maps
   capability: apply
-  reason: The count uses $4! = 24$ and the values $\binom{5}{3} = 10$ and $2$ cyclic orders.
+  reason: The counts use that an $n$-element set has $n!$ permutations, in particular $4!=24$ and $|S_5|=5!=120$.
 - atom: grp.sylow.maximal-has-full-order
   capability: apply
   reason: Part (c) uses that $|S_5|=2^3\cdot 15$ makes a Sylow $2$-subgroup have order $8$.

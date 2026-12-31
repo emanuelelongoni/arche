@@ -31,15 +31,15 @@ requires:
 - atom: grp.order.finite-poset-has-maximal
   capability: apply
   reason: In (b), every element of the finite poset $A$ lies below a maximal element of $A$.
-- atom: grp.order.false-proper-subgroup-in-maximal.witness
-  capability: apply
-  reason: In (c), the witness $G=\mathbb{Q}\times C_2$ has the unique maximal subgroup $\mathbb{Q}\times\lbrace 0\rbrace$, as recorded for this false claim.
 - atom: grp.sylow.containment
   capability: apply
   reason: In (d), every $p$-subgroup lies in a Sylow $p$-subgroup.
 - atom: grp.sylow.sylow-subgroup
   capability: apply
-  reason: The Sylow $p$-subgroups all have the same order, so none is strictly contained in another.
+  reason: By the maximal formulation, a Sylow $p$-subgroup is contained in no larger $p$-subgroup, so no Sylow $p$-subgroup lies strictly inside another.
+- atom: grp.homs.unique-maximal-subgroup
+  capability: apply
+  reason: In (c), the theorem gives that $\mathbb{Q}\times C_2$ has exactly one maximal subgroup, so the displayed maximal subgroup $\mathbb{Q}\times\lbrace 0\rbrace$ is the only one.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] in (c): the converse rests on the finite climb, so a witness

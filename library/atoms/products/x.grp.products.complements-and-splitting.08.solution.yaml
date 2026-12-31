@@ -29,9 +29,6 @@ references:
 - tech.rule-out-a-complement-by-element-orders
 - tech.search-the-small-groups-first
 requires:
-- atom: grp.products.false-complement-passes-to-smaller-normal.witness
-  capability: apply
-  reason: The $D_4$ witness uses the fact that $M$ has no complement because every subgroup of order $4$ contains $r^2$.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: The subgroup $N$ of order $4$ in $D_4$ has index $2$, which is why it is normal.
@@ -53,6 +50,9 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The projection to the second coordinate is surjective with kernel $N$, so the first isomorphism theorem gives $G/N\cong\mathbb{Z}$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The list of the ten subgroups shows that every subgroup of order $4$ in $D_4$ contains $r^2$, so $M=\langle r^2\rangle$ has no complement.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.rule-out-a-complement-by-element-orders]].'

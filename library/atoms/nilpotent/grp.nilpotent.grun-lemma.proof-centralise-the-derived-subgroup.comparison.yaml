@@ -25,15 +25,12 @@ requires:
 - atom: grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
   capability: reconstruct
   reason: This is the proof producing a homomorphism from the commutator with an element of $Z_2$.
-- atom: grp.nilpotent.lower-centralises-upper
-  capability: apply
-  reason: The comparison says its case $i=2$ does the conjugation and expansion work used by the centralising proof.
-- atom: grp.solvable.commutator-identities
-  capability: apply
-  reason: The shared expansion $[a,bc]=[a,c]\,[a,b]^c$ is an instance of these commutator identities.
 - atom: grp.solvable.commutator
   capability: read
   reason: The symbols $[a,g]$ and $[a,bc]$ in the comparison are commutators of group elements.
 - atom: grp.nilpotent.upper-central-series
   capability: read
   reason: The condition $x \in Z_2$ refers to the second term of the upper central series.
+- atom: grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre
+  capability: apply
+  reason: Its step for $i=2$ is the conjugation and the expansion $[a,bc]=[a,c][a,b]^c$ used by the centralising proof.

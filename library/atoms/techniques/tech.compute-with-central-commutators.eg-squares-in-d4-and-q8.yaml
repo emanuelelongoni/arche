@@ -36,9 +36,6 @@ requires:
 - atom: grp.pgroups.non-abelian-order-p-cubed-shape
   capability: apply
   reason: The equalities $G'=Z(G)$, $\lvert Z(G)\rvert=2$ and $V\cong C_2 \times C_2$ come from the shape theorem for non-abelian groups of order $8$.
-- atom: tech.compute-with-central-commutators.eg-commutator-pairing
-  capability: apply
-  reason: The well-defined multiplicative $\beta$ with $\beta(xZ(G), yZ(G))=[x,y]$ is the commutator pairing.
 - atom: grp.cosets.centre
   capability: read
   reason: The argument that $(xw)^2=x^2 w^2$ uses that $w \in Z(G)$ is central and $w^2=e$.
@@ -57,3 +54,6 @@ requires:
 - atom: grp.cosets.cosets-same-size
   capability: apply
   reason: Each non-trivial coset holds two elements because every coset of $Z(G)$ has the same size.
+- atom: grp.pgroups.class-two-commutator-pairing
+  capability: apply
+  reason: The commutator pairing theorem makes $\beta(xZ(G),yZ(G))=[x,y]$ a well-defined map, multiplicative in each variable.

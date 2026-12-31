@@ -34,7 +34,7 @@ references:
 requires:
 - atom: grp.permutations.cycle
   capability: apply
-  reason: The factors in $T_k$ are transpositions acting only on points up to $k$, so $t_n^2=e$ and $t_n(n)$ fixes the last factor.
+  reason: The factors in $T_k$ are transpositions acting only on points up to $k$, so $t_2,\dots,t_{n-1}$ fix $n$ and $t_n^2=e$, which makes the value $t_n(n)$ determine $t_n$.
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: After comparing the images of $n$, cancelling $t_n$ on the right reduces uniqueness to the induction hypothesis.

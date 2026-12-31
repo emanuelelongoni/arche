@@ -31,21 +31,18 @@ requires:
 - atom: grp.zoo.d4
   capability: apply
   reason: It supplies the count of elements of order $2$ in $D_4$ that separates the two groups.
-- atom: grp.zoo.q8
-  capability: apply
-  reason: It supplies the fact that $Q_8$ has one element of order $2$, unlike $D_4$.
 - atom: grp.series.decomposition-of-dihedral-groups
   capability: apply
   reason: The theorem identifies $D_6$ with the product of $S_3$ and $C_2$, allowing the left-hand side to be rewritten.
 - atom: grp.products.crt
   capability: apply
   reason: It splits the cyclic group of order $6$ as the product of the cyclic groups of orders $2$ and $3$.
-- atom: grp.products.product-isomorphism-swap-and-relabel
-  capability: apply
-  reason: It lets the isomorphism of one factor be carried through a direct product and lets the factors be exchanged.
 - atom: grp.products.product-commutative-associative
   capability: apply
   reason: Associativity up to isomorphism allows the regrouped factors to be recognised as the same threefold product.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Its formulas for the products show that $-I$ is the only element of order $2$ in $Q_8$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), after cancellation has reduced the question to $D_4$

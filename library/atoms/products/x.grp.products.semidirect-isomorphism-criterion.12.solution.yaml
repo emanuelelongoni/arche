@@ -46,7 +46,7 @@ references:
 requires:
 - atom: grp.zoo.z-automorphisms
   capability: apply
-  reason: The opening value $\operatorname{Aut}(\mathbb{Z})=\{\pm1\}$ is what determines all actions of $\mathbb{Z}$ in (a) and (b).
+  reason: The opening value $\operatorname{Aut}(\mathbb{Z})=\{\pm1\}$ is the target of every action on $\mathbb{Z}$ in (a) and (b), so only the images $1$ and $-1$ are available.
 - atom: grp.homs.homs-from-cyclic
   capability: apply
   reason: A homomorphism from $\mathbb{Z}$ or from $C_n$ is fixed by the image of a generator, which gives the two possible actions on $\mathbb{Z}$.
@@ -67,7 +67,7 @@ requires:
   reason: The number of classes of involutions is read as the index of $(I-A)\mathbb{Z}^2$ in $\ker(I+A)$.
 - atom: grp.foundations.isomorphism-preserves-order
   capability: apply
-  reason: The counts $2$, $1$ and $4$ distinguish the three groups because an isomorphism preserves element orders and hence involutions.
+  reason: An isomorphism preserves orders and sends conjugates to conjugates, so it maps the conjugacy classes of involutions bijectively; hence the counts $2$, $1$ and $4$ distinguish the groups.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]] in (a) and (b); [[tech.distinguish-by-an-invariant]]

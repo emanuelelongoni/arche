@@ -44,12 +44,12 @@ requires:
 - atom: grp.foundations.translations-are-bijections
   capability: apply
   reason: It shows that the shifts $t_k(x)=x+k$ are bijections of $\mathbb{Z}$.
-- atom: grp.products.eg-roots-of-unity
-  capability: apply
-  reason: It gives the defining property that a root of unity satisfies $z^n=1$ for some $n\ge1$, hence has finite order in $\mathbb{C}^{\ast}$.
 - atom: grp.foundations.eg-bijections-of-a-set
   capability: apply
   reason: It identifies the ambient group of all bijections of $\mathbb{Z}$ under composition in which the shifts are tested for being a subgroup.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: It defines the $n$-th roots of unity by $w^n=1$, so a root of unity has a positive power equal to $1$ and hence finite order in $\mathbb{C}^{\ast}$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by counting, and (a)

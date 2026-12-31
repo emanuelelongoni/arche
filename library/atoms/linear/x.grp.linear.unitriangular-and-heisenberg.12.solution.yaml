@@ -50,7 +50,7 @@ requires:
   reason: The criterion that $g=I+N$ has order dividing $p$ exactly when $N^p=0$, and the case $n\le p$, come from this theorem.
 - atom: grp.linear.superdiagonal-filtration
   capability: apply
-  reason: The product of $p$ matrices in $\mathcal{N}_1$ and the entry $n_{12}n_{23}n_{34}$ are read from this filtration.
+  reason: Multiplication of levels gives $\mathcal{N}_1^p \subseteq \mathcal{N}_p$, so $N^p$ can be nonzero only in the superdiagonal place $(1,n)$.
 - atom: grp.actions.conjugation-action
   capability: read
   reason: The action of $U$ on $X$ by conjugation is checked before the fixed-point congruence can be applied.
@@ -62,7 +62,7 @@ requires:
   reason: The centre of $U$ is used as the set $\lbrace I + a\, e_{1n} \rbrace$ of elements fixed by all conjugations.
 - atom: grp.linear.elementary-matrix-relations
   capability: apply
-  reason: The products of the matrix $e_{1n}$ that make $(I + a\, e_{1n})^p = I$ and the entry computation for $N^p$ are read from the matrix-unit rules.
+  reason: The relation $E_{ij}(a)^m = E_{ij}(ma)$ makes the elementary transvection $I + a\,e_{1n}$ satisfy $(I + a\,e_{1n})^p = I$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-elements]].'

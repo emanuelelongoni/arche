@@ -57,16 +57,13 @@ references:
 requires:
 - atom: grp.foundations.totient
   capability: apply
-  reason: Step 1 uses $\varphi(n)$ and the values $\varphi(2^a)=1,1,2,4,8,16$.
+  reason: Step 1 works with Euler's totient $\varphi(n)$, the number of integers up to $n$ coprime to $n$.
 - atom: grp.foundations.totient-multiplicative
   capability: apply
   reason: The formula $\varphi(n)=\varphi(2^a)2^b4^c16^d$ for $n=2^a3^b5^c17^d$ uses multiplicativity on coprime factors.
 - atom: grp.series.arithmetic-from-jordan-holder
   capability: apply
   reason: Step 1 writes the prime divisors of $n$ as $2,3,5,17$ and lets each of $3,5,17$ occur at most once, using unique factorisation.
-- atom: grp.zoo.units-mod-n
-  capability: read
-  reason: Step 2 identifies $(\mathbb Z/n)^\times$ as the group of units whose order is $\varphi(n)$.
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: For $p=3,5,17$ the groups $(\mathbb Z/p)^\times$ are cyclic by the cited theorem.
@@ -85,6 +82,9 @@ requires:
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: read
   reason: The notation $G[2]$ for the elements killed by $2$ is the $n$-torsion subgroup used in the count for $32$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Step 2 works with $(\mathbb Z/n)^\times$ as the group of invertible classes modulo $n$, whose order is $\varphi(n)$.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list of moduli;

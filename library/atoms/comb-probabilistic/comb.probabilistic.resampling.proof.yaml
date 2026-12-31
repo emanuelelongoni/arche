@@ -31,9 +31,9 @@ requires:
 - atom: prob.independence.blocks
   capability: apply
   reason: For different vertices $w$ the prepared values lie at different places in the independent lists, so the $k$ conditions are independent and their probabilities multiply.
-- atom: prob.chance.discrete
+- atom: ana.measure.probability
   capability: apply
-  reason: The number of times that $A$ is taken is a nonnegative integer-valued random variable, and its finite mean is the sum of the probabilities over the different trees.
+  reason: It gives the probability space for the infinite lists of independent values, the expectation of a count, and the independence of functions of disjoint groups of variables.
 proves: comb.probabilistic.resampling
 parts:
 - id: idea

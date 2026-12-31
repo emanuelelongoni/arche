@@ -18,9 +18,9 @@ requires:
 - atom: grp.order.equivalence-relation
   capability: apply
   reason: The final step uses transitivity to pass from $xy∼x'y$ and $x'y∼x'y'$ to $xy∼x'y'$.
-- atom: grp.order.quotient-operation-from-binary-compatibility
+- atom: grp.order.well-defined-operation
   capability: apply
-  reason: The two first steps are exactly multiplying a relation on the right and on the left as compatibility allows.
+  reason: The first two steps use compatibility on the right and on the left to multiply $x\sim x'$ by $y$ and $y\sim y'$ by $x'$.
 annotations:
   technique_note:
   - None from the registry. The step changes one factor of a product at a time and joins the two steps by transitivity.

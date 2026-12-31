@@ -40,12 +40,12 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The text writes the stabiliser of a corner in $H$ as $H \cap G_x$, where $G_x$ is its stabiliser in $D_4$.
-- atom: grp.zoo.d4
-  capability: read
-  reason: The data sheet supplies $r^2 = (1\,3)(2\,4)$, $s = (2\,4)$ and $rs = (1\,2)(3\,4)$ for reading the orbits.
 - atom: grp.zoo.d4-subgroup-lattice
   capability: state
-  reason: It lists the subgroups of order $4$ as $\langle r \rangle$, $V = \lbrace e, r^2, rs, r^3 s \rbrace$ and $W = \lbrace e, r^2, s, r^2 s \rbrace$.
+  reason: It lists the three subgroups of order $4$, namely $\langle r\rangle$ and the two Klein four-groups $\lbrace e,r^2,s,r^2s\rbrace$ and $\lbrace e,r^2,rs,r^3s\rbrace$.
+- atom: grp.actions.eg-dihedral-on-vertices
+  capability: read
+  reason: The worked example gives the action of $D_4$ with $s=(2 4)$, $rs=(1 2)(3 4)$, and shows that the stabiliser of corners $1$ and $3$ is $\langle s\rangle$ and that of corners $2$ and $4$ is $\langle r^2s\rangle$.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'

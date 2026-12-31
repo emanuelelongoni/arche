@@ -23,9 +23,6 @@ requires:
 - atom: logic.complexity.machine
   capability: apply
   reason: The proof decides in space $C'\,s(n)^2$, using the space $s(n)$ and the input length $n$ that enter the definition of space.
-- atom: logic.machines.tape
-  capability: apply
-  reason: A configuration consists of the state, the positions of the heads and the contents of the work tapes, and the input tape has at most $n+2$ positions.
 - atom: logic.machines.bounded-run
   capability: apply
   reason: A shortest way from the beginning to an accepting configuration repeats no configuration, so the number of configurations bounds its length.

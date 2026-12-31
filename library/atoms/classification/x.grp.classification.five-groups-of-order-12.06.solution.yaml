@@ -44,15 +44,15 @@ requires:
 - atom: grp.classification.standard-invariants
   capability: apply
   reason: An isomorphism carries the centre onto the centre, which separates $A_4$ from $T$ and $D_6$.
-- atom: grp.sylow.sylow-subgroup
-  capability: read
-  reason: Both groups have order $12 = 4 \cdot 3$, so a Sylow $2$-subgroup has order $4$ by the definition of a Sylow subgroup.
 - atom: grp.zoo.v4-characterisation
   capability: apply
   reason: The subgroup $P$ has order $4$ and three non-identity elements squaring to $e$, so it is isomorphic to $V_4$.
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: All Sylow $2$-subgroups of a finite group are conjugate, hence all Sylow $2$-subgroups of $T$ are cyclic and those of $D_6$ are isomorphic to $V_4$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It shows that every Sylow 2-subgroup of a group of order 12 has order 4, so the Sylow 2-subgroups of T and of D6 do.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

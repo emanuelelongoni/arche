@@ -62,7 +62,7 @@ requires:
   reason: The subgroup $\varphi(S)\cap A_m$ has index $1$ or $2$ in $\varphi(S)$, and $\varphi(S)\le A_m$ yields divisibility by $m!/2$.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
-  reason: An index-$2$ quotient is abelian and would therefore contain the derived subgroup $\varphi(S)$, contradicting the index being $2$.
+  reason: The quotient $\varphi(S)/(\varphi(S)\cap A_m)$ would be abelian of order $2$, so the criterion forces $\varphi(S)\cap A_m$ to contain the derived subgroup $\varphi(S)$, impossible at index $2$.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Lagrange's theorem gives that $|PSL_2(\mathbb{F}_q)|$ divides $m!/2$ from $\varphi(S)\le A_m$.

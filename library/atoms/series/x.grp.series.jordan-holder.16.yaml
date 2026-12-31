@@ -27,6 +27,6 @@ requires:
 - atom: grp.homs.isomorphic-groups
   capability: read
   reason: The claim is that $G/D$ is isomorphic to that direct product.
-- atom: grp.foundations.intersection-of-subgroups
-  capability: read
-  reason: Although $D=M_1\cap\cdots\cap M_k$ is formed as an intersection, the quotient $G/D$ needs the fact that it is a subgroup.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: recognise
+  reason: Since each $M_i$ is a normal subgroup of $G$, this theorem makes their intersection $D$ a normal subgroup of $G$, so that the quotient $G/D$ is defined.

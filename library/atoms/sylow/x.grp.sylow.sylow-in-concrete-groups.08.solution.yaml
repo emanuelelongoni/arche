@@ -17,16 +17,16 @@ references:
 requires:
 - atom: lin.charpoly.nilpotent
   capability: apply
-  reason: It lets the fact that $N$ has a power equal to $0$ be read from its characteristic polynomial.
+  reason: It characterises nilpotent matrices as those with a vanishing power, so $N^2=0$ confirms that the witness $N$ is nilpotent.
 - atom: lin.charpoly.triangular
   capability: apply
-  reason: It gives that a matrix whose characteristic polynomial splits is conjugate to a triangular one, so a nilpotent matrix need not itself be strictly upper triangular.
+  reason: For the nilpotent $N$, whose characteristic polynomial is $t^2$, it gives a conjugate that is upper triangular with zero diagonal, hence strictly upper triangular.
 - atom: lin.turn.similarity
   capability: read
   reason: It fixes what it means for a matrix to be conjugate to a strictly upper triangular one.
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
-  reason: It fixes strictly upper triangular matrices and the subgroup $U$ used to test $g \notin U$.
+  reason: It defines upper triangular matrices and the upper unitriangular group $U$, here the matrices with rows $(1,b)$ and $(0,1)$, which the witness $g$ is shown not to lie in.
 - atom: grp.foundations.order-of-element
   capability: read
   reason: It fixes what it means for the witness $g$ to have order $3$ from the displayed powers.

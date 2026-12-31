@@ -73,9 +73,6 @@ requires:
 - atom: grp.products.centre-of-product
   capability: apply
   reason: The formula $Z(G)=Z(S_3)\times Z(C_2)=1\times C_2$ computes the centre in part (d).
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: Part (e) checks that $G=HK$ with $H\cap K=A_3\times\lbrace e\rbrace$ would have to satisfy the internal direct product conditions, which it does not.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: The assertion that $H$ and $K$ are normal because each has index $2$ uses this theorem.
@@ -85,6 +82,9 @@ requires:
 - atom: grp.zoo.s3-subgroup-lattice
   capability: apply
   reason: The cases with $A=S_3$ or $A=A_3$ use the subgroup list of $S_3$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The internal direct product is defined by $H\trianglelefteq G$, $K\trianglelefteq G$, $HK=G$ and $H\cap K=\lbrace e\rbrace$; the last condition fails here.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: in (a) $K \le \Gamma$ and $|K| \ge 6 = |\Gamma|$, and in

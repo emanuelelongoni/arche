@@ -42,7 +42,7 @@ requires:
   reason: Since $P$ has order $3$ and index $4$, the definition makes it a normal Hall subgroup of $G$.
 - atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
   capability: apply
-  reason: It supplies a complement $H$ of order $4$ and later recognizes subgroups of order $4$ as complements.
+  reason: It turns any subgroup of order $4=[G:P]$ into a complement of $P$, and conversely identifies the complements with the subgroups of order $4$.
 - atom: grp.products.complement
   capability: apply
   reason: It gives the meaning of the complement $H$ used to write $G\cong P\rtimes H$ and to count complements.
@@ -63,13 +63,13 @@ requires:
   reason: It says that a group of order $4$ is $C_4$ or $V_4$.
 - atom: grp.products.crt
   capability: apply
-  reason: It identifies $C_3\times C_4$ with $C_{12}$ and $C_3\times V_4$ with $C_6\times C_2$ because the orders are coprime.
+  reason: It gives $C_3\times C_4\cong C_{12}$ and $C_3\times C_2\cong C_6$; with $V_4=C_2\times C_2$ this also yields $C_3\times V_4\cong C_6\times C_2$.
 - atom: grp.products.semidirect-direct-iff-trivial-action
   capability: apply
   reason: When $\varphi$ is trivial, it turns $P\rtimes H$ into the direct product.
 - atom: grp.zoo.s3-realisations
   capability: apply
-  reason: It identifies $P\langle a\rangle\cong S_3$ when $a$ inverts $P$.
+  reason: It gives the isomorphism $D_3\cong S_3$, which identifies $P\langle a\rangle$ with $S_3$ once $P\langle a\rangle$ is recognised as $D_3$.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: Because $P\langle a\rangle$ has index $2$, this result makes it normal in $G$.

@@ -40,12 +40,12 @@ requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: The subgroup $K$ has index $2$ and is therefore normal, so an element of $K$ fixes both cosets.
-- atom: grp.homs.order-of-image-index
-  capability: apply
-  reason: The transfer maps onto $\{e,r^2\}$, so the index formula for the kernel gives a kernel of order $4$.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: The kernel is a subgroup, so from $rs\cdot r^2=r^3s$ it also contains $r^3s$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: Since $D_4$ is finite, $|D_4|=|\operatorname{im}V|\cdot|\ker V|$, so $|\operatorname{im}V|=2$ gives $|\ker V|=4$.
 annotations:
   technique_note:
   - None from the registry. The transfer named in the statement is computed on generators from the definition

@@ -30,12 +30,9 @@ requires:
 - atom: grp.sylow.sylow-subgroup
   capability: apply
   reason: Each intersection has order $2$, so it is a Sylow $2$-subgroup of $H$ of order $6$.
-- atom: grp.permutations.cycle-type
+- atom: grp.permutations.cycle-decomposition
   capability: read
-  reason: The description by $4$-cycles, products of two disjoint transpositions and transpositions uses the cycle decomposition of a permutation.
-- atom: grp.sylow.counting
-  capability: read
-  reason: The notation $n_2(H)$ and $n_2(S_4)$ used in the answer is the number of Sylow $2$-subgroups.
+  reason: The description of the elements as $4$-cycles, products of two disjoint transpositions and transpositions uses the disjoint cycle decomposition of a permutation.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'

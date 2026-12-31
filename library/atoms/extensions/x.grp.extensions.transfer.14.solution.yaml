@@ -55,9 +55,9 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The size of $PK$ is computed from the sizes of $P$, $K$ and their intersection with the subgroup product formula.
-- atom: grp.products.internal-direct-product
-  capability: apply
-  reason: The final step recognises an internal direct product of $P$ and $K$ from the normal subgroups, their product and their trivial intersection.
+- atom: grp.products.direct-factor
+  capability: recognise
+  reason: The final step checks normality, $PK = G$ and $P \cap K = \lbrace e \rbrace$, which are exactly the defining conditions for the internal direct product.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.recognise-a-product-from-inside]].'

@@ -29,9 +29,6 @@ requires:
 - atom: grp.permutations.sign-is-unique
   capability: apply
   reason: Parts (a), (b) and (d) count homomorphisms into abelian groups, and the theorem says these are controlled by the sign.
-- atom: grp.foundations.cyclic-classification
-  capability: apply
-  reason: The counts in $C_{12}$ and $C_m$ solve $2a ≡ 0$ modulo $m$ using the classification of cyclic groups.
 - atom: grp.products.direct-product
   capability: apply
   reason: In $C_2 × C_2$ all four elements satisfy $a + a = 0$, which uses componentwise addition in the direct product.
@@ -47,6 +44,9 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Once the transpositions generate $S_n$, the common value $z$ on them determines $φ$ by the theorem on homomorphisms and generators.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: The elements of $C_m$ are the symbols $a^i$ with $a^i a^j=a^{(i+j)\bmod m}$, so $a^{2i}=a^0$ exactly when $2i\equiv 0\pmod m$, which gives the counts in $C_{12}$ and $C_m$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

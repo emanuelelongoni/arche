@@ -68,12 +68,12 @@ requires:
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: An isomorphism carries centres onto centres, so the different centre orders prove non-isomorphism.
-- atom: grp.zoo.eg-triangle-is-s3
-  capability: apply
-  reason: It identifies $S_3$ with $D_3$, so the odd dihedral centre computation gives $Z(S_3) = 1$.
 - atom: nt.division.coprime-divisor
   capability: apply
   reason: For odd $n$, $r^{2k} = e$ means $n$ divides $2k$, and the coprime-divisor lemma then gives that $n$ divides $k$.
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: It states that recording the symmetries of an equilateral triangle by their permutations of the corners gives an isomorphism $D_3 \cong S_3$, so $Z(S_3)$ is computed as $Z(D_3)$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

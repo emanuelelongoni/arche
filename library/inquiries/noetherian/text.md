@@ -106,7 +106,7 @@ Put $y$ and $x + y$ into $q$:
 
 $$(x + y)^2 - y(x + y) - y^2 = x^2 + xy - y^2 = -q .$$
 
-So $q$ changes its sign with each jump, and $q^2 - 1$ remains as it is. The second look says nothing new. The points are $(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), \dots$ So for neighbours $u, v$ among the Fibonacci numbers $v^2 - uv - u^2$ is always $1$ or $-1$.
+So $q$ changes its sign with each jump, and $q^2 - 1$ remains as it is. The second look says nothing new. The points are $(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), \dots$ So if $u$ is a Fibonacci number and $v$ is the next one in the sequence $0, 1, 1, 2, 3, 5, \dots$, then $v^2 - uv - u^2$ is $1$ or $-1$, by turns.
 
 For the circle we have $(3x - 4y)^2 + (4x + 3y)^2 = 25x^2 + 25y^2$. Again $p_1 = p_0$. The rule is a turn about $(0, 0)$.
 :::
@@ -273,7 +273,7 @@ Let a rule in $n$ coordinates be given by polynomials, and let $p$ be a polynomi
 
 For the list $p_0, p_1, p_2, \dots$ cannot go on being new. Take for $N$ the number of entries before the first one that is not new. If these are $0$ at a point, so is that one, and by the law of standstill all later ones are.
 
-Hilbert's theorem, which we have just used, is usually called his *basis theorem*. Its beginning is famous. An invariant is an expression in the coefficients of a polynomial that stays the same when the unknowns are changed in certain ways, as $b^2 - 4ac$ does for $ax^2 + bx + c$ when $x$ is replaced by $x + t$. All of them arise from a finite list by adding and multiplying, if one is lucky. Paul Gordan had calculated such lists for polynomials in two unknowns in which all terms have the same degree. Hilbert used his theorem to show that they exist for more unknowns too, without giving one. "That is not mathematics, that is theology", Gordan is said to have cried. It is doubtful whether he did: the oldest report that has been found was written $25$ years later, when he was dead. Emmy Noether saw in 1921 how much follows from the ending of lists alone, whatever the elements are. Rings in which no list of elements can go on being new for ever are therefore called **Noetherian**.
+Hilbert's theorem, which we have just used, is usually called his *basis theorem*. Its beginning is famous. Take polynomials in which all terms have the same fixed degree, with coefficients in a field that contains the fractions. An invariant is a polynomial in their coefficients that stays the same under every linear change of the unknowns with determinant $1$, as $b^2 - 4ac$ does for $ax^2 + bxy + cy^2$. If one is lucky, there is a finite list of invariants from which all others arise by adding and multiplying, where numbers of the field may be used too. Paul Gordan had calculated such lists for polynomials in two unknowns. Hilbert used his theorem to show that they exist for more unknowns too, without giving one. "That is not mathematics, that is theology", Gordan is said to have cried. It is doubtful whether he did: the oldest report that has been found was written $25$ years later, when he was dead. Emmy Noether saw in 1921 how much follows from the ending of lists alone, whatever the elements are. Rings in which no list of elements can go on being new for ever are therefore called **Noetherian**.
 
 :::read R:dev.ring.noether.hilbert.the-lowest-first | Can infinitely many equations say more than finitely many?
 The same theorem with whole numbers as coefficients, or with elements of any Noetherian ring. There one always takes a new polynomial of the lowest degree.
@@ -288,7 +288,7 @@ Something that does not look like polynomials at all, and yet it ends for the sa
 
 The proof says that $N$ exists. It does not say how large $N$ is. For a given rule one can find it by going on until nothing is new. But before that? The curve with a hundred factors needed $101$ looks. So the number of unknowns alone gives no bound.
 
-What if one knows how fast things grow? Let us put a limit on the game with crossings. The first point may have a sum of coordinates of at most $m$, the second of at most $m + 1$, the third of at most $m + 2$, and so on.
+What if one knows how fast things grow? Let us put a limit on the game with crossings. Let $m$ be one of the numbers $0, 1, 2, \dots$ The first point may have a sum of coordinates of at most $m$, the second of at most $m + 1$, the third of at most $m + 2$, and so on.
 
 :::piece slow
 :::
@@ -309,7 +309,7 @@ Suppose there are games of every length. For the first move there are only finit
 Without a limit there are infinitely many first moves, and infinitely many bounds need not have a largest one. On one line one sees it at once. After the first move $a$ one can make at most $a$ further moves, $a - 1, \dots, 0$. Each first move has its bound, but there is no bound for all. In the plane some first moves, such as $(1, 1)$, do not even have one.
 :::
 
-For the limits $m, m + 1, m + 2, \dots$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
+For the limits $m, m + 1, m + 2, \dots$ with a whole number $m \ge 0$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
 
 :::try plane
 Show that $L_2(m) \ge 2^{m+2} - m - 3$. Begin with $(0, m)$, and then play in the row $y = m - 1$, as long as possible.
@@ -369,7 +369,7 @@ The game is made move by move, so an endless list would give an endless game. Th
 There is a number that depends only on the number $n$ of the unknowns, the degree $e$ of the condition and the degree $d$ of the rule, and with so many looks one always knows whether a point stays for ever.
 :::
 
-So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new. If one can add, multiply and divide the coefficients exactly and see whether a number is $0$, as with fractions or on a clock $p$, Buchberger's method decides this. Then one *knows* that it is over.
+So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new. If one can add, multiply and divide the coefficients exactly and see whether a number is $0$, as with fractions or on a clock with a prime number of hours, Buchberger's method decides this. Then one *knows* that it is over.
 
 :::read R:dev.ring.noether.finish.what-is-missing | Can one go on for ever naming elements that are missing?
 The same game in the whole numbers and with polynomials over them. Why each climb stops, and why there need not be a longest.

@@ -71,7 +71,7 @@ Such a number is called a *Lebesgue number* of the covering.
 For $[0, 1]$ there always is one. If your reason was that every point has some margin, it is not enough yet: this holds for the numbers strictly between $0$ and $1$ too, and there the open sets $\frac x2 < y < 2x$ have no common margin, because every margin of $y$ is less than $y$.
 :::
 
-In the tool you can examine the points up to $0.4$ and, in a second view, those up to $0.04$. The height of the curve above a point is the least upper bound of all its margins, for all sets of the family. Where the curve leaves the window, the words below still tell this number.
+In the tool you can examine the points up to $0.4$ and, in a second view, those up to $0.04$. In the space without $0$ the marked point can be pulled down to $0.002$ in the first view and to $0.0002$ in the second. The height of the curve above a point is the least upper bound of all its margins, for all sets of the family. Where the curve leaves the window, the words below still tell this number.
 
 ::live top-compact/margins
 

@@ -11,7 +11,7 @@ import { at, corners, digits } from "../../components/study/hands/top-compact/wa
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
-test("the room of a point is the best margin that some set gives it", () => {
+test("the room of a point is the least upper bound of its margins, possibly infinite", () => {
   for (const zero of [true, false])
     for (const thin of [true, false]) {
       const k = { zero, thin };
@@ -27,10 +27,14 @@ test("the room of a point is the best margin that some set gives it", () => {
         for (let j = 1; j <= 2000; j++) best = Math.max(best, margin(y, j / 2000));
         if (best === Infinity) {
           assert.equal(room(k, y), Infinity);
+          assert.equal(margin(y, helper(k, y)), Infinity);
           continue;
         }
         assert.ok(best <= room(k, y) + 1e-9 && best >= room(k, y) - 2e-3, `${JSON.stringify(k)} ${y}`);
-        if (helper(k, y)) near(margin(y, helper(k, y)), Math.min(room(k, y), margin(y, helper(k, y))));
+        // The named set gives the whole room, except beyond 5/8 for the thin sets, where no set does.
+        const got = margin(y, helper(k, y));
+        if (thin && y > 0.625) assert.ok(got > 0 && got < room(k, y));
+        else near(got, room(k, y));
       }
     }
 });

@@ -1,6 +1,10 @@
 import Mathlib
 
+set_option maxHeartbeats 800000
+
 namespace Trial
+
+open Real
 
 /- Moser spindle: seven points in the Euclidean plane. -/
 
@@ -54,9 +58,10 @@ lemma edist_eq_sqrt3_iff (p q : ℝ × ℝ) : edist p q = √3 ↔ dsq p q = 3 :
   constructor
   · intro h
     have := congrArg (fun t : ℝ => t ^ 2) h
-    simpa [sq_sqrt (dsq_nonneg p q), sq_sqrt3] using this
+    rw [sq_sqrt (dsq_nonneg p q), sq_sqrt3] at this
+    exact this
   · intro h
-    rw [Real.sqrt_eq_iff_eq_sq (dsq_nonneg p q) (by positivity), h, sq_sqrt3]
+    rw [sqrt_eq_iff_eq_sq (dsq_nonneg p q) (by positivity), h, sq_sqrt3]
 
 lemma edist_symm (p q : ℝ × ℝ) : edist p q = edist q p := by
   unfold edist dsq
@@ -68,6 +73,8 @@ lemma dsq_self (p : ℝ × ℝ) : dsq p p = 0 := by simp [dsq]
 lemma edist_self (p : ℝ × ℝ) : edist p p = 0 := by simp [edist, dsq_self]
 
 lemma dsq_A (p : ℝ × ℝ) : dsq p A = p.1 ^ 2 + p.2 ^ 2 := by simp [dsq, A]
+
+lemma dsq_symm (p q : ℝ × ℝ) : dsq p q = dsq q p := by simp [dsq]; ring
 
 lemma ip_self (p : ℝ × ℝ) : ip p p = dsq p A := by simp [ip, dsq, A]; ring
 
@@ -150,21 +157,27 @@ lemma dsq_A_C : dsq A C = 1 := by
   norm_num
 
 lemma dsq_B_C : dsq B C = 1 := by
-  simp [dsq, B, C]
-  ring
+  unfold dsq B C
+  norm_num
 
 lemma dsq_B_D : dsq B D = 1 := by
-  simp [dsq, B, D]
-  field_simp [sq_sqrt3]
+  unfold dsq B D
+  have : √3 / 2 - √3 = -√3 / 2 := by ring
+  rw [this]
+  field_simp
+  rw [sq_sqrt3]
   norm_num
 
 lemma dsq_C_D : dsq C D = 1 := by
-  simp [dsq, C, D]
-  field_simp [sq_sqrt3]
+  unfold dsq C D
+  have : √3 / 2 - √3 = -√3 / 2 := by ring
+  rw [this]
+  field_simp
+  rw [sq_sqrt3]
   norm_num
 
 lemma dsq_A_D : dsq A D = 3 := by
-  simp [dsq, A, D, sq_sqrt3]
+  simp [dsq, A, D]
 
 lemma edist_A_B : edist A B = 1 := (edist_eq_one_iff _ _).mpr dsq_A_B
 lemma edist_A_C : edist A C = 1 := (edist_eq_one_iff _ _).mpr dsq_A_C
@@ -173,11 +186,15 @@ lemma edist_B_D : edist B D = 1 := (edist_eq_one_iff _ _).mpr dsq_B_D
 lemma edist_C_D : edist C D = 1 := (edist_eq_one_iff _ _).mpr dsq_C_D
 lemma edist_A_D : edist A D = √3 := (edist_eq_sqrt3_iff _ _).mpr dsq_A_D
 
+lemma sqrt3_ne_one : √3 ≠ 1 := by
+  intro h
+  have : √3 ^ 2 = (1 : ℝ) ^ 2 := congrArg (fun t : ℝ => t ^ 2) h
+  rw [sq_sqrt3] at this
+  norm_num at this
+
 lemma edist_A_D_ne_one : edist A D ≠ 1 := by
   rw [edist_A_D]
-  intro h
-  have : √3 ^ 2 = (1 : ℝ) ^ 2 := by rw [h]
-  simp [sq_sqrt3] at this
+  exact sqrt3_ne_one
 
 /- Second rhombus by rotation. -/
 
@@ -207,11 +224,12 @@ lemma edist_Cpp_Dpp : edist C'' D'' = 1 := by
     _ = 1 := edist_C_D
 
 lemma Dpp_coord : D'' = (5 * √3 / 6, √33 / 6) := by
-  simp only [D'', rot, D, cθ, sθ, Prod.mk.injEq]
-  constructor
+  unfold D'' rot D cθ sθ
+  apply Prod.ext
   · ring
-  · rw [sqrt11_mul_sqrt3]
-    ring
+  · calc √11 / 6 * √3 + 5 / 6 * 0
+        = √11 * √3 / 6 := by ring
+      _ = √33 / 6 := by rw [sqrt11_mul_sqrt3]
 
 lemma dsq_A_Dpp : dsq A D'' = 3 := by
   calc dsq A D'' = dsq (rot A) (rot D) := by simp [D'', rot_A]
@@ -222,9 +240,7 @@ lemma edist_A_Dpp : edist A D'' = √3 := (edist_eq_sqrt3_iff _ _).mpr dsq_A_Dpp
 
 lemma edist_A_Dpp_ne_one : edist A D'' ≠ 1 := by
   rw [edist_A_Dpp]
-  intro h
-  have : √3 ^ 2 = (1 : ℝ) ^ 2 := by rw [h]
-  simp [sq_sqrt3] at this
+  exact sqrt3_ne_one
 
 lemma dsq_D_Dpp : dsq D D'' = 1 := by
   have hD := Dpp_coord
@@ -247,37 +263,43 @@ lemma unique_unit_from_A_D (P : ℝ × ℝ) (hA : edist P A = 1) (hD : edist P D
   have hD' : (P.1 - √3) ^ 2 + P.2 ^ 2 = 1 := by
     have := (edist_eq_one_iff P D).mp hD
     simpa [dsq, D] using this
-  have hexp : P.1 ^ 2 - 2 * P.1 * √3 + 3 + P.2 ^ 2 = 1 := by
-    convert hD' using 1
-    ring_nf
-    simp [sq_sqrt3]
-  have hlin : 3 - 2 * P.1 * √3 = 0 := by linarith
+  have hexp : P.1 ^ 2 - 2 * P.1 * √3 + √3 ^ 2 + P.2 ^ 2 = 1 := by
+    have : (P.1 - √3) ^ 2 = P.1 ^ 2 - 2 * P.1 * √3 + √3 ^ 2 := by ring
+    rwa [this] at hD'
+  rw [sq_sqrt3] at hexp
   have hmul : P.1 * √3 = 3 / 2 := by linarith
-  have h√3 : (√3 : ℝ) ≠ 0 := by positivity
   have hx : P.1 = √3 / 2 := by
-    apply mul_left_cancel₀ h√3
-    calc √3 * P.1 = P.1 * √3 := mul_comm _ _
-      _ = 3 / 2 := hmul
-      _ = √3 * (√3 / 2) := by
-          field_simp [sq_sqrt3]
-          ring
+    have hne : (√3 : ℝ) ≠ 0 := by positivity
+    calc P.1 = P.1 * √3 / √3 := (mul_div_cancel_right₀ P.1 hne).symm
+      _ = (3 / 2) / √3 := by rw [hmul]
+      _ = √3 / 2 := by
+          field_simp
+          rw [sq_sqrt3]
   have hy : P.2 ^ 2 = (1 / 2 : ℝ) ^ 2 := by
-    have : (√3 / 2) ^ 2 + P.2 ^ 2 = 1 := by simpa [hx] using hA'
-    have : (3 : ℝ) / 4 + P.2 ^ 2 = 1 := by
-      convert this using 2
-      field_simp [sq_sqrt3]
+    have hsub : (√3 / 2) ^ 2 + P.2 ^ 2 = 1 := by simpa [hx] using hA'
+    have hsq : (√3 / 2) ^ 2 = (3 : ℝ) / 4 := by
+      rw [div_pow, sq_sqrt3]
+      norm_num
+    rw [hsq] at hsub
     linarith
-  have hy' : P.2 = 1 / 2 ∨ P.2 = -(1 / 2) := (sq_eq_sq_iff_eq_or_eq_neg).mp hy
-  rcases hy' with hy' | hy'
+  rcases (eq_or_eq_neg_of_sq_eq_sq P.2 (1 / 2 : ℝ) hy) with hy' | hy'
   · left; ext <;> simp [B, hx, hy']
-  · right; ext <;> simp [C, hx, hy']
+  · right
+    ext
+    · simp [C, hx]
+    · simp [C, hy']
+      ring
 
 lemma unique_unit_from_A_Dpp (P : ℝ × ℝ) (hA : edist P A = 1) (hD : edist P D'' = 1) :
     P = B'' ∨ P = C'' := by
   have hA' : edist (rotInv P) A = 1 := by
-    simpa [rotInv_A, edist_rotInv] using hA
+    calc edist (rotInv P) A = edist (rotInv P) (rotInv A) := by rw [rotInv_A]
+      _ = edist P A := edist_rotInv P A
+      _ = 1 := hA
   have hD' : edist (rotInv P) D = 1 := by
-    simpa [rotInv_Dpp, edist_rotInv] using hD
+    calc edist (rotInv P) D = edist (rotInv P) (rotInv D'') := by rw [rotInv_Dpp]
+      _ = edist P D'' := edist_rotInv P D''
+      _ = 1 := hD
   rcases unique_unit_from_A_D (rotInv P) hA' hD' with h | h
   · left
     calc P = rot (rotInv P) := (rot_rotInv P).symm
@@ -290,24 +312,29 @@ lemma unique_unit_from_A_Dpp (P : ℝ × ℝ) (hA : edist P A = 1) (hD : edist P
 
 lemma sqrt33_ne_one : √33 ≠ 1 := by
   intro h
-  have : √33 ^ 2 = (1 : ℝ) ^ 2 := by rw [h]
-  simp [sq_sqrt33] at this
+  have : √33 ^ 2 = (1 : ℝ) ^ 2 := congrArg (fun t : ℝ => t ^ 2) h
+  rw [sq_sqrt33] at this
+  norm_num at this
 
 lemma sqrt33_ne_three : √33 ≠ 3 := by
   intro h
-  have : √33 ^ 2 = (3 : ℝ) ^ 2 := by rw [h]
-  simp [sq_sqrt33] at this
+  have : √33 ^ 2 = (3 : ℝ) ^ 2 := congrArg (fun t : ℝ => t ^ 2) h
+  rw [sq_sqrt33] at this
   norm_num at this
 
 lemma Bpp_snd : B''.2 = (5 + √33) / 12 := by
-  simp only [B'', rot, B, cθ, sθ]
-  rw [sqrt11_mul_sqrt3]
-  ring
+  unfold B'' rot B cθ sθ
+  calc √11 / 6 * (√3 / 2) + 5 / 6 * (1 / 2)
+      = √11 * √3 / 12 + 5 / 12 := by ring
+    _ = √33 / 12 + 5 / 12 := by rw [sqrt11_mul_sqrt3]
+    _ = (5 + √33) / 12 := by ring
 
 lemma Cpp_snd : C''.2 = (√33 - 5) / 12 := by
-  simp only [C'', rot, C, cθ, sθ]
-  rw [sqrt11_mul_sqrt3]
-  ring
+  unfold C'' rot C cθ sθ
+  calc √11 / 6 * (√3 / 2) + 5 / 6 * (-1 / 2)
+      = √11 * √3 / 12 - 5 / 12 := by ring
+    _ = √33 / 12 - 5 / 12 := by rw [sqrt11_mul_sqrt3]
+    _ = (√33 - 5) / 12 := by ring
 
 lemma B_ne_C : B ≠ C := by
   intro h
@@ -334,9 +361,9 @@ lemma B_ne_Cpp : B ≠ C'' := by
     field_simp at this
     linarith
   have : √33 = 11 := by linarith
-  have : √33 ^ 2 = (11 : ℝ) ^ 2 := by rw [this]
-  simp [sq_sqrt33] at this
-  norm_num at this
+  have hsq : √33 ^ 2 = (11 : ℝ) ^ 2 := by rw [this]
+  rw [sq_sqrt33] at hsq
+  norm_num at hsq
 
 lemma C_ne_Bpp : C ≠ B'' := by
   intro h
@@ -365,14 +392,16 @@ lemma C_ne_Cpp : C ≠ C'' := by
 lemma D_ne_unit_Bpp : edist D B'' ≠ 1 := by
   intro h
   have hA : edist B'' A = 1 := by rw [edist_symm]; exact edist_A_Bpp
-  rcases unique_unit_from_A_D B'' hA h with h' | h'
+  have hD : edist B'' D = 1 := by rwa [edist_symm] at h
+  rcases unique_unit_from_A_D B'' hA hD with h' | h'
   · exact B_ne_Bpp h'.symm
   · exact C_ne_Bpp h'.symm
 
 lemma D_ne_unit_Cpp : edist D C'' ≠ 1 := by
   intro h
   have hA : edist C'' A = 1 := by rw [edist_symm]; exact edist_A_Cpp
-  rcases unique_unit_from_A_D C'' hA h with h' | h'
+  have hD : edist C'' D = 1 := by rwa [edist_symm] at h
+  rcases unique_unit_from_A_D C'' hA hD with h' | h'
   · exact B_ne_Cpp h'.symm
   · exact C_ne_Cpp h'.symm
 
@@ -400,10 +429,12 @@ lemma ip_B_C : ip B C = 1 / 2 := by
   norm_num
 
 lemma ip_B_B : ip B B = 1 := by
-  simpa [ip_self] using dsq_A_B
+  rw [ip_self, dsq_symm]
+  exact dsq_A_B
 
 lemma ip_C_C : ip C C = 1 := by
-  simpa [ip_self] using dsq_A_C
+  rw [ip_self, dsq_symm]
+  exact dsq_A_C
 
 lemma ip_B_Bpp : ip B B'' = 5 / 6 := by
   simp only [B'']
@@ -428,8 +459,10 @@ lemma cross_C_B : C.2 * B.1 - C.1 * B.2 = -√3 / 2 := by
 lemma ip_B_Cpp : ip B C'' = (5 + √33) / 12 := by
   simp only [C'']
   rw [ip_p_rot_q, ip_B_C, cross_B_C, cθ, sθ]
-  rw [sqrt11_mul_sqrt3]
-  ring
+  calc 5 / 6 * (1 / 2) + √11 / 6 * (√3 / 2)
+      = 5 / 12 + √11 * √3 / 12 := by ring
+    _ = 5 / 12 + √33 / 12 := by rw [sqrt11_mul_sqrt3]
+    _ = (5 + √33) / 12 := by ring
 
 lemma ip_C_B : ip C B = 1 / 2 := by
   simp [ip, B, C]
@@ -439,8 +472,10 @@ lemma ip_C_B : ip C B = 1 / 2 := by
 lemma ip_C_Bpp : ip C B'' = (5 - √33) / 12 := by
   simp only [B'']
   rw [ip_p_rot_q, ip_C_B, cross_C_B, cθ, sθ]
-  rw [sqrt11_mul_sqrt3]
-  ring
+  calc 5 / 6 * (1 / 2) + √11 / 6 * (-√3 / 2)
+      = 5 / 12 - √11 * √3 / 12 := by ring
+    _ = 5 / 12 - √33 / 12 := by rw [sqrt11_mul_sqrt3]
+    _ = (5 - √33) / 12 := by ring
 
 lemma unit_iff_ip_half {p q : ℝ × ℝ} (hp : dsq p A = 1) (hq : dsq q A = 1) :
     dsq p q = 1 ↔ ip p q = 1 / 2 := by
@@ -469,10 +504,8 @@ lemma ip_C_Bpp_ne_half : ip C B'' ≠ 1 / 2 := by
   have hnn : 0 ≤ √33 := Real.sqrt_nonneg _
   linarith
 
-lemma dsq_symm (p q : ℝ × ℝ) : dsq p q = dsq q p := by simp [dsq]; ring
-
-lemma dsq_B_A : dsq B A = 1 := by rw [dsq_symm]; exact dsq_A_B
-lemma dsq_C_A : dsq C A = 1 := by rw [dsq_symm]; exact dsq_A_C
+lemma dsq_B_A : dsq B A = 1 := (dsq_symm B A).trans dsq_A_B
+lemma dsq_C_A : dsq C A = 1 := (dsq_symm C A).trans dsq_A_C
 lemma dsq_Bpp_A : dsq B'' A = 1 := by
   rw [dsq_symm]
   exact (edist_eq_one_iff _ _).mp edist_A_Bpp
@@ -514,6 +547,26 @@ lemma edist_C_Dpp_ne_one : edist C D'' ≠ 1 := by
   rw [edist_symm]
   exact Dpp_ne_unit_C
 
+lemma edist_B_A : edist B A = 1 := by rw [edist_symm]; exact edist_A_B
+lemma edist_C_A : edist C A = 1 := by rw [edist_symm]; exact edist_A_C
+lemma edist_C_B : edist C B = 1 := by rw [edist_symm]; exact edist_B_C
+lemma edist_D_B : edist D B = 1 := by rw [edist_symm]; exact edist_B_D
+lemma edist_D_C : edist D C = 1 := by rw [edist_symm]; exact edist_C_D
+lemma edist_Dpp_D : edist D'' D = 1 := by rw [edist_symm]; exact edist_D_Dpp
+lemma edist_Bpp_A : edist B'' A = 1 := by rw [edist_symm]; exact edist_A_Bpp
+lemma edist_Cpp_A : edist C'' A = 1 := by rw [edist_symm]; exact edist_A_Cpp
+lemma edist_Cpp_Bpp : edist C'' B'' = 1 := by rw [edist_symm]; exact edist_Bpp_Cpp
+lemma edist_Dpp_Bpp : edist D'' B'' = 1 := by rw [edist_symm]; exact edist_Bpp_Dpp
+lemma edist_Dpp_Cpp : edist D'' C'' = 1 := by rw [edist_symm]; exact edist_Cpp_Dpp
+lemma edist_D_A_ne : edist D A ≠ 1 := by rw [edist_symm]; exact edist_A_D_ne_one
+lemma edist_Dpp_A_ne : edist D'' A ≠ 1 := by rw [edist_symm]; exact edist_A_Dpp_ne_one
+lemma edist_Bpp_D_ne : edist B'' D ≠ 1 := by rw [edist_symm]; exact D_ne_unit_Bpp
+lemma edist_Cpp_D_ne : edist C'' D ≠ 1 := by rw [edist_symm]; exact D_ne_unit_Cpp
+lemma edist_Bpp_B_ne : edist B'' B ≠ 1 := by rw [edist_symm]; exact edist_B_Bpp_ne_one
+lemma edist_Cpp_C_ne : edist C'' C ≠ 1 := by rw [edist_symm]; exact edist_C_Cpp_ne_one
+lemma edist_Cpp_B_ne : edist C'' B ≠ 1 := by rw [edist_symm]; exact edist_B_Cpp_ne_one
+lemma edist_Bpp_C_ne : edist B'' C ≠ 1 := by rw [edist_symm]; exact edist_C_Bpp_ne_one
+
 /- The seven labelled vertices of the spindle. -/
 
 inductive Pt | A | B | C | D | Bpp | Cpp | Dpp
@@ -547,55 +600,32 @@ def unitEdges : Finset (Sym2 Pt) :=
 
 lemma unitEdges_card : unitEdges.card = 11 := by decide
 
-lemma edist_coord : ∀ v w : Pt, (edist (coord v) (coord w) = 1) ↔
-    s(v, w) ∈ unitEdges ∧ v ≠ w := by
-  intro v w
-  cases v <;> cases w <;> simp [coord, unitEdges, edist_self,
-    edist_A_B, edist_A_C, edist_B_C, edist_B_D, edist_C_D, edist_D_Dpp,
-    edist_A_Bpp, edist_A_Cpp, edist_Bpp_Cpp, edist_Bpp_Dpp, edist_Cpp_Dpp,
-    edist_symm A B, edist_symm A C, edist_symm B C, edist_symm B D, edist_symm C D,
-    edist_symm D D'', edist_symm A B'', edist_symm A C'', edist_symm B'' C'',
-    edist_symm B'' D'', edist_symm C'' D'',
-    edist_A_D_ne_one, edist_A_Dpp_ne_one,
-    D_ne_unit_Bpp, D_ne_unit_Cpp, Dpp_ne_unit_B, Dpp_ne_unit_C,
-    edist_B_Bpp_ne_one, edist_C_Cpp_ne_one, edist_B_Cpp_ne_one, edist_C_Bpp_ne_one,
-    edist_B_Dpp_ne_one, edist_C_Dpp_ne_one,
-    edist_A_D, edist_A_Dpp]
-  all_goals try
-    (first
-      | exact edist_A_D_ne_one
-      | exact edist_A_Dpp_ne_one
-      | exact D_ne_unit_Bpp
-      | exact D_ne_unit_Cpp
-      | exact Dpp_ne_unit_B
-      | exact Dpp_ne_unit_C
-      | exact edist_B_Bpp_ne_one
-      | exact edist_C_Cpp_ne_one
-      | exact edist_B_Cpp_ne_one
-      | exact edist_C_Bpp_ne_one
-      | rw [edist_symm]; exact D_ne_unit_Bpp
-      | rw [edist_symm]; exact D_ne_unit_Cpp
-      | rw [edist_symm]; exact Dpp_ne_unit_B
-      | rw [edist_symm]; exact Dpp_ne_unit_C
-      | rw [edist_symm]; exact edist_B_Bpp_ne_one
-      | rw [edist_symm]; exact edist_C_Cpp_ne_one
-      | rw [edist_symm]; exact edist_B_Cpp_ne_one
-      | rw [edist_symm]; exact edist_C_Bpp_ne_one
-      | rw [edist_symm]; exact edist_A_D_ne_one
-      | rw [edist_symm]; exact edist_A_Dpp_ne_one)
+lemma edist_coord (v w : Pt) :
+    edist (coord v) (coord w) = 1 ↔ s(v, w) ∈ unitEdges := by
+  cases v <;> cases w <;>
+    simp [coord, unitEdges, edist_self,
+      edist_A_B, edist_B_A, edist_A_C, edist_C_A, edist_B_C, edist_C_B,
+      edist_B_D, edist_D_B, edist_C_D, edist_D_C, edist_D_Dpp, edist_Dpp_D,
+      edist_A_Bpp, edist_Bpp_A, edist_A_Cpp, edist_Cpp_A,
+      edist_Bpp_Cpp, edist_Cpp_Bpp, edist_Bpp_Dpp, edist_Dpp_Bpp,
+      edist_Cpp_Dpp, edist_Dpp_Cpp,
+      edist_A_D_ne_one, edist_D_A_ne, edist_A_Dpp_ne_one, edist_Dpp_A_ne,
+      D_ne_unit_Bpp, edist_Bpp_D_ne, D_ne_unit_Cpp, edist_Cpp_D_ne,
+      Dpp_ne_unit_B, Dpp_ne_unit_C,
+      edist_B_Bpp_ne_one, edist_Bpp_B_ne, edist_C_Cpp_ne_one, edist_Cpp_C_ne,
+      edist_B_Cpp_ne_one, edist_Cpp_B_ne, edist_C_Bpp_ne_one, edist_Bpp_C_ne,
+      edist_B_Dpp_ne_one, edist_C_Dpp_ne_one]
+
+lemma mem_unitEdges_ne {v w : Pt} (h : s(v, w) ∈ unitEdges) : v ≠ w := by
+  rintro rfl
+  cases v <;> simp [unitEdges] at h
 
 lemma adj_iff (v w : Pt) : G.Adj v w ↔ s(v, w) ∈ unitEdges := by
   rw [G_adj, edist_coord]
   constructor
-  · rintro ⟨hne, hmem, _⟩
-    exact hmem
-  · intro hmem
-    have hne : v ≠ w := by
-      intro h
-      subst h
-      have : s(v, v) ∈ unitEdges := hmem
-      simp [unitEdges] at this
-    exact ⟨hne, hmem, hne⟩
+  · exact And.right
+  · intro h
+    exact ⟨mem_unitEdges_ne h, h⟩
 
 lemma edgeSet_eq : G.edgeSet = (unitEdges : Set (Sym2 Pt)) := by
   ext e
@@ -605,13 +635,20 @@ lemma edgeSet_eq : G.edgeSet = (unitEdges : Set (Sym2 Pt)) := by
 
 noncomputable instance : Fintype G.edgeSet :=
   Fintype.ofFinset unitEdges fun e => by
-    rw [Set.mem_setOf_eq]
-    change e ∈ G.edgeSet ↔ e ∈ unitEdges
-    rw [edgeSet_eq]
-    rfl
+    constructor
+    · intro he
+      rw [edgeSet_eq]
+      exact he
+    · intro he
+      rw [edgeSet_eq] at he
+      exact he
 
 lemma card_unit_pairs : G.edgeFinset.card = 11 := by
-  rw [SimpleGraph.edgeFinset, ← Set.toFinset_card, edgeSet_eq, Set.toFinset_coe, unitEdges_card]
+  have h : G.edgeFinset = unitEdges := by
+    ext e
+    rw [SimpleGraph.mem_edgeFinset, edgeSet_eq]
+    simp
+  rw [h, unitEdges_card]
 
 def spindleColor : Pt → Fin 4
   | .A | .D => 0
@@ -689,7 +726,9 @@ lemma colors_used (C : G.Coloring (Fin 4)) : (Finset.univ.image C).card = 4 := b
       fun h => by
         intro heq
         exact C.valid h (Subtype.ext_iff.mp heq)
-  have hc : G.Colorable (Finset.univ.image C).card := C'.colorable
+  have hc : G.Colorable (Fintype.card α) := C'.colorable
+  have hcard : Fintype.card α = (Finset.univ.image C).card := Fintype.card_coe _
+  rw [hcard] at hc
   have hle : (Finset.univ.image C).card ≤ 4 := by
     simpa using (Finset.univ.image C).card_le_univ
   have hn3 : ¬ (Finset.univ.image C).card ≤ 3 := by
@@ -697,11 +736,135 @@ lemma colors_used (C : G.Coloring (Fin 4)) : (Finset.univ.image C).card = 4 := b
     exact not_colorable_three (hc.mono h)
   omega
 
+lemma ne_of_snd_ne {p q : ℝ × ℝ} (h : p.2 ≠ q.2) : p ≠ q :=
+  fun hp => h (congrArg Prod.snd hp)
+
+lemma ne_of_fst_ne {p q : ℝ × ℝ} (h : p.1 ≠ q.1) : p ≠ q :=
+  fun hp => h (congrArg Prod.fst hp)
+
+lemma A_ne_B : A ≠ B := ne_of_snd_ne (by simp [A, B])
+lemma A_ne_C : A ≠ C := ne_of_snd_ne (by simp [A, C]; norm_num)
+lemma A_ne_D : A ≠ D := ne_of_fst_ne (by simp [A, D]; positivity)
+lemma A_ne_Bpp : A ≠ B'' := ne_of_snd_ne <| by
+  rw [show A.2 = 0 from rfl, Bpp_snd]
+  intro h
+  have : (0 : ℝ) = 5 + √33 := by field_simp at h; linarith
+  have hnn : 0 ≤ √33 := sqrt_nonneg _
+  linarith
+lemma A_ne_Cpp : A ≠ C'' := ne_of_snd_ne <| by
+  rw [show A.2 = 0 from rfl, Cpp_snd]
+  intro h
+  have : √33 = 5 := by field_simp at h; linarith
+  have : √33 ^ 2 = (5 : ℝ) ^ 2 := by rw [this]
+  rw [sq_sqrt33] at this
+  norm_num at this
+lemma A_ne_Dpp : A ≠ D'' := ne_of_snd_ne <| by
+  rw [show A.2 = 0 from rfl, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have hz : √33 = 0 := by field_simp at h; linarith
+  have hsq : √33 ^ 2 = (0 : ℝ) ^ 2 := by rw [hz]
+  rw [sq_sqrt33] at hsq
+  norm_num at hsq
+lemma B_ne_D : B ≠ D := ne_of_snd_ne (by simp [B, D])
+lemma C_ne_D : C ≠ D := ne_of_snd_ne (by simp [C, D])
+lemma B_ne_Dpp : B ≠ D'' := ne_of_snd_ne <| by
+  rw [show B.2 = 1 / 2 from rfl, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have : (3 : ℝ) = √33 := by field_simp at h; linarith
+  exact sqrt33_ne_three this.symm
+lemma C_ne_Dpp : C ≠ D'' := ne_of_snd_ne <| by
+  rw [show C.2 = -1 / 2 from rfl, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have : √33 = -3 := by field_simp at h; linarith
+  have hnn : 0 ≤ √33 := sqrt_nonneg _
+  linarith
+lemma D_ne_Bpp : D ≠ B'' := ne_of_snd_ne <| by
+  rw [show D.2 = 0 from rfl, Bpp_snd]
+  intro h
+  have : (0 : ℝ) = 5 + √33 := by field_simp at h; linarith
+  have hnn : 0 ≤ √33 := sqrt_nonneg _
+  linarith
+lemma D_ne_Cpp : D ≠ C'' := ne_of_snd_ne <| by
+  rw [show D.2 = 0 from rfl, Cpp_snd]
+  intro h
+  have : √33 = 5 := by field_simp at h; linarith
+  have : √33 ^ 2 = (5 : ℝ) ^ 2 := by rw [this]
+  rw [sq_sqrt33] at this
+  norm_num at this
+lemma D_ne_Dpp : D ≠ D'' := ne_of_snd_ne <| by
+  rw [show D.2 = 0 from rfl, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have : √33 = 0 := by field_simp at h; linarith
+  have : √33 ^ 2 = (0 : ℝ) ^ 2 := by rw [this]
+  rw [sq_sqrt33] at this
+  norm_num at this
+lemma Bpp_ne_Cpp : B'' ≠ C'' := ne_of_snd_ne <| by
+  rw [Bpp_snd, Cpp_snd]
+  intro h
+  have : (5 : ℝ) + √33 = √33 - 5 := by field_simp at h; linarith
+  linarith
+lemma Bpp_ne_Dpp : B'' ≠ D'' := ne_of_snd_ne <| by
+  rw [Bpp_snd, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have : 5 + √33 = 2 * √33 := by field_simp at h; linarith
+  have : √33 = 5 := by linarith
+  have hsq : √33 ^ 2 = (5 : ℝ) ^ 2 := by rw [this]
+  rw [sq_sqrt33] at hsq
+  norm_num at hsq
+lemma Cpp_ne_Dpp : C'' ≠ D'' := ne_of_snd_ne <| by
+  rw [Cpp_snd, show D''.2 = √33 / 6 from congrArg Prod.snd Dpp_coord]
+  intro h
+  have : √33 - 5 = 2 * √33 := by field_simp at h; linarith
+  have : √33 = -5 := by linarith
+  have hnn : 0 ≤ √33 := sqrt_nonneg _
+  linarith
+
 lemma coord_injective : Function.Injective coord := by
   intro p q h
-  cases p <;> cases q <;> simp [coord] at h ⊢
-  · exact (by have := congrArg Prod.snd h; simp [A, B] at this)
-  all_goals sorry
+  cases p <;> cases q <;> first
+    | rfl
+    | exact (A_ne_B h).elim
+    | exact (A_ne_C h).elim
+    | exact (A_ne_D h).elim
+    | exact (A_ne_Bpp h).elim
+    | exact (A_ne_Cpp h).elim
+    | exact (A_ne_Dpp h).elim
+    | exact (B_ne_C h).elim
+    | exact (B_ne_D h).elim
+    | exact (B_ne_Bpp h).elim
+    | exact (B_ne_Cpp h).elim
+    | exact (B_ne_Dpp h).elim
+    | exact (C_ne_D h).elim
+    | exact (C_ne_Bpp h).elim
+    | exact (C_ne_Cpp h).elim
+    | exact (C_ne_Dpp h).elim
+    | exact (D_ne_Bpp h).elim
+    | exact (D_ne_Cpp h).elim
+    | exact (D_ne_Dpp h).elim
+    | exact (Bpp_ne_Cpp h).elim
+    | exact (Bpp_ne_Dpp h).elim
+    | exact (Cpp_ne_Dpp h).elim
+    | exact (A_ne_B h.symm).elim
+    | exact (A_ne_C h.symm).elim
+    | exact (A_ne_D h.symm).elim
+    | exact (A_ne_Bpp h.symm).elim
+    | exact (A_ne_Cpp h.symm).elim
+    | exact (A_ne_Dpp h.symm).elim
+    | exact (B_ne_C h.symm).elim
+    | exact (B_ne_D h.symm).elim
+    | exact (B_ne_Bpp h.symm).elim
+    | exact (B_ne_Cpp h.symm).elim
+    | exact (B_ne_Dpp h.symm).elim
+    | exact (C_ne_D h.symm).elim
+    | exact (C_ne_Bpp h.symm).elim
+    | exact (C_ne_Cpp h.symm).elim
+    | exact (C_ne_Dpp h.symm).elim
+    | exact (D_ne_Bpp h.symm).elim
+    | exact (D_ne_Cpp h.symm).elim
+    | exact (D_ne_Dpp h.symm).elim
+    | exact (Bpp_ne_Cpp h.symm).elim
+    | exact (Bpp_ne_Dpp h.symm).elim
+    | exact (Cpp_ne_Dpp h.symm).elim
 
 theorem main :
     edist A B = 1 ∧ edist A C = 1 ∧ edist B C = 1 ∧ edist B D = 1 ∧ edist C D = 1 ∧

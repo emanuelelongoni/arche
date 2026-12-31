@@ -12,7 +12,7 @@ lemma eq_option1 : X ^ 5 - 5 • (X : ℚ[X]) = X * (X ^ 4 - C 5) := by
 
 lemma eq_option2 :
     (X ^ 6 - 3 • X ^ 3 + 1 : ℚ[X]) = (X ^ 2 - 3 • X + 1 : ℚ[X]).comp (X ^ 3) := by
-  rw [comp_eq_aeval, map_add, map_sub, map_nsmul, aeval_X_pow, aeval_one]
+  rw [comp_eq_aeval, map_add, map_sub, map_nsmul, aeval_X_pow, aeval_X, aeval_one]
   ring
 
 lemma option0_mem {α : ℂ} (h : aeval α (X ^ 5 - C (7 : ℚ)) = 0) :
@@ -45,7 +45,7 @@ lemma option2_mem {α : ℂ} (h : aeval α (X ^ 6 - 3 • (X : ℚ[X]) ^ 3 + 1) 
   have hy : y ^ 2 - (3 : ℂ) * y + 1 = 0 := by
     have h' : aeval y (X ^ 2 - 3 • (X : ℚ[X]) + 1) = 0 := by
       rwa [eq_option2, aeval_comp, aeval_X_pow] at h
-    rw [nsmul_eq_mul, ← C_eq_natCast, map_add, map_sub, map_mul, aeval_X_pow, aeval_C,
+    rw [nsmul_eq_mul, ← C_eq_natCast, map_add, map_sub, map_mul, aeval_X_pow, aeval_X, aeval_C,
       aeval_one, map_natCast] at h'
     exact h'
   have hpow : (2 * y - 3) ^ 2 = algebraMap ℚ ℂ 5 := by
@@ -82,10 +82,10 @@ lemma natDegree_quad : (X ^ 2 - 3 • (X : ℚ[X]) + 1).natDegree = 2 := by
 
 lemma gal_quad : Group.IsSolvable (X ^ 2 - 3 • (X : ℚ[X]) + 1).Gal := by
   set p : ℚ[X] := X ^ 2 - 3 • X + 1
-  haveI : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) := ⟨SplittingField.splits p⟩
+  have : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) := ⟨SplittingField.splits p⟩
   have hcard : Nat.card (p.rootSet p.SplittingField) ≤ 2 := by
     rw [Nat.card_coe_set_eq]
-    exact (ncard_rootSet_le p _).trans (by simp [p, natDegree_quad])
+    exact (ncard_rootSet_le p _).trans (le_of_eq natDegree_quad)
   haveI : IsMulCommutative (Equiv.Perm (p.rootSet p.SplittingField)) :=
     (Equiv.Perm.isMulCommutative_iff_card_le_two).2 hcard
   exact Group.isSolvable_of_isSolvable_injective

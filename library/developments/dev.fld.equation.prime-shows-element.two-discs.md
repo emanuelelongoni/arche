@@ -31,7 +31,7 @@ How can remainders say anything about complex numbers? What would you like to kn
 
 ## A number without a remainder
 
-One wants to say: "take the five roots modulo $2$". But what is the remainder of $1.1673\ldots$ modulo $2$? The number has none. It is not whole, and not even a fraction.
+One wants to say: "take the five roots modulo $2$". But what is the remainder of $1.1673\ldots$ modulo $2$? Neither $0$ nor $1$ will do. The number $\alpha=1.1673\ldots$ satisfies $\alpha^5-\alpha-1=0$. A remainder that respects sums and products would satisfy this equation modulo $2$, but $0$ and $1$ both give the value $1$ there.
 
 Let us look at an easier case. Which remainder modulo $5$ has $i$? In the remainders modulo $5$ there are two numbers with the square $-1$, namely $2$ and $3$. So one can send $i$ to $2$, and $a+bi$ to $a+2b$. Or one can send $i$ to $3$. Both maps respect sums and products of the numbers $a+bi$ with whole $a$ and $b$. Neither of them is better than the other. And they differ by the complex conjugation.
 
@@ -57,7 +57,7 @@ $r=P(\alpha_1,\dots,\alpha_n)$ with whole coefficients. The product of all $T-P(
 
 [^values]: The permutations only exchange the factors. [What can one know about the roots of an equation without finding them?](/read/dev.fld.equation.symmetric.whole-sums)
 
-So $\frac1p$ does not lie in $R$, and $pR$ is not all of $R$. Every element of $R$ is a sum of whole multiples of the finitely many products $\alpha_1^{k_1}\cdots\alpha_n^{k_n}$ with $k_i<n$. So $R/pR$ is a *finite* ring with $1\ne0$. Divide it by a largest proper ideal. The result is a finite field of characteristic $p$, and it has a copy in $\Omega$.
+So $\frac1p$ does not lie in $R$, and $pR$ is not all of $R$. Every element of $R$ is a sum of whole multiples of the finitely many products $\alpha_1^{k_1}\cdots\alpha_n^{k_n}$ with $k_i<n$. So $R/pR$ is a *finite* ring with $1\ne0$. Take a proper ideal with as many elements as possible. No proper ideal contains it without being equal to it. So if one divides by it, the result is a finite field of characteristic $p$, and it has a copy in $\Omega$.
 
 *Each such map $\varphi$ sends the $n$ complex roots to the $n$ roots modulo $p$, one to one.* For $f=\prod(x-\alpha_i)$ becomes $\bar f=\prod(x-\varphi(\alpha_i))$, and $\bar f$ has no multiple root by our choice of $p$.
 
@@ -108,7 +108,7 @@ There is exactly one $\sigma\in G$ with $\varphi(\sigma(a))=\varphi(a)^p$ for al
 
 Why these lengths? The threads turn $\sigma$ into the map $x\mapsto x^p$ on the roots modulo $p$. These lie in $\varphi(R)$, which is a finite field: $\varphi$ sends $pR$ to $0$, so the image is finite, and a finite ring inside a field is a field. And there this map moves [the roots of each irreducible factor of $f$ modulo $p$ in one cycle][^orbits].
 
-[^orbits]: [How many polynomials do not factor?](/read/dev.fld.power.orbit-polynomial.counted-by-orbits) The orbits of $x\mapsto x^p$ are the sets of roots of the irreducible polynomials over $\mathbb{F}_p$.
+[^orbits]: [How many polynomials do not factor?](/read/dev.fld.power.orbit-polynomial.counted-by-orbits) In the finite field $\varphi(R)$ the orbits of $x\mapsto x^p$ are the sets of roots of those irreducible polynomials over $\mathbb{F}_p$ that have a root there. The irreducible factors of $\bar f$ are among them, since all roots of $\bar f$ lie in $\varphi(R)$.
 
 ::live fld-ask/primes
 
@@ -174,7 +174,7 @@ No. It is a good reason for a guess, and it tells one which expression to ask. (
 
 ## An equation of your own
 
-The primes can speak about [your equation][^own] as well. The list shows the degrees of its factors modulo the primes below $100$.
+The primes can speak about [your equation][^own] as well. The list shows the degrees of its irreducible factors modulo each prime below $100$ at which the four roots stay different. The other primes below $100$ are named after it.
 
 [^own]: The equation $x^4+px^2+qx+r$ that you chose on another page about the group of an equation, if you did it in this browser. You can also choose one here.
 

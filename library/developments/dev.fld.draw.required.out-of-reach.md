@@ -121,13 +121,14 @@ A rational root of $X^3-3X-1$ would be [an integer that divides $1$][^rational],
 
 People still send in constructions that divide an angle into three equal parts. Many of them are quite good. How should one read them?
 
-A drawing can prove that something is *possible*, if one checks each step. It can never prove that something is impossible. And a measurement always leaves room for a small error, so it cannot prove that an angle is exactly $20°$. If somebody shows you a drawing for $20°$, there are three possibilities:
+A drawing can prove that something is *possible*, if one checks each step. But if one attempt to draw $20°$ fails, this does not exclude all other attempts. And a measurement always leaves room for a small error, so it cannot prove that an angle is exactly $20°$. If somebody shows you a drawing for $20°$, look for one of these:
 
 - It only comes close. For example, one can add $60°$ to the angle that one has and halve twice, again and again. This gives $15°$, $18.75°$, $19.6875°$, and so on, and it approaches $20°$.
 - It uses a tool that is not allowed, for instance a ruler with two marks.
+- It begins with more than the segment of length $1$. If an angle of $40°$ is already on the paper, one can halve it.
 - It contains a mistake.
 
-A fourth possibility does not exist. One knows this without looking at the drawing, and this is the answer to the question at the beginning: one refutes the claim with the *degree* of the number.
+At least one of these is the case. For a drawing that begins with the segment of length $1$, uses only the allowed steps and contains no mistake can only come close to $20°$. One knows this without looking at the drawing, and this is the answer to the question at the beginning: one refutes the claim with the *degree* of the number.
 
 :::pause yes
 Someone says: "I can draw an angle whose cosine agrees with $\cos20°$ in the first hundred digits." Can this be true?

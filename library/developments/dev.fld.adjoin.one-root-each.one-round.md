@@ -138,7 +138,7 @@ An *algebraic closure* of a field $K$ is an algebraic extension $C$ of $K$ such 
 
 For $\mathbb{R}$ this is $\mathbb{C}$, [as we know](/read/dev.ana.complex.fundamental-algebra.unseen-roots). For $\mathbb{Q}$ one can take all complex numbers that are algebraic over $\mathbb{Q}$. But does every field have one, also a field that does not lie in $\mathbb{C}$?
 
-A first idea is to take all algebraic extensions of $K$ and to form their union. But these extensions do not lie in one another, nor in one common field. What should be the sum of an element of one and an element of another? In general there is not even [a set of all of them][^set].
+A first idea is to take all algebraic extensions of $K$ and to form their union. If each nonconstant polynomial over $K$ already splits into factors of degree $1$ over $K$, there is only $K$ itself, and nothing has to be made. But otherwise two such extensions need not lie in one another, and we do not yet have one common field that contains them all. What should be the sum of an element of one and an element of another? In general there is not even [a set of all of them][^set].
 
 [^set]: Suppose that $K$ has an algebraic extension that is larger than $K$. Then one gets another one by giving new names to the elements outside $K$. The names can be anything. So "all algebraic extensions" are as many as all things, and this is no set. There is a proof that repairs the idea. It works inside one large set that is chosen beforehand. [A proof by a large set](/atom/fld.galois.closure)
 
@@ -204,7 +204,7 @@ So $L$ is the union of $V_1,\dots,V_r$. As $K$ is infinite, $V_i=L$ for some $i$
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "One root of each nonconstant polynomial" is much more than "one root of this one". If a polynomial tells too little, look for another one, whose roots know more.
-- If for each element there is a map, and there are finitely many maps, then one map serves all elements, provided that the elements one map serves form a subspace over an infinite field.
+- Let $V$ be a vector space over an infinite field. Suppose that there are finitely many maps, that the elements which one map serves always form a subspace of $V$, and that each element of $V$ is served by some map. Then one map serves all of $V$.
 - To compare infinite with finite, draw a line.
 - Infinitely many polynomial equations over $K$ have a common solution in some extension field if any finitely many of them have one. For a contradiction $1=\dots$ would use only finitely many.
 - Before you repeat a construction again and again, ask whether it was finished after the first time.

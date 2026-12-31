@@ -109,7 +109,7 @@ export const pieces = {
         const u = (k / steps) * far, a = (first * Math.PI) / 180 - 2 * Math.PI * u, r = 14 + 7 * Math.abs(u);
         return [r * Math.cos(a), r * Math.sin(a)];
       });
-      S("path", { d: join(spiral), class: "turn__spiral" }, dial);
+      if (i < X.unclear(now)) S("path", { d: join(spiral), class: "turn__spiral" }, dial);
       const a = (heading(now, i) * Math.PI) / 180;
       seg(dial, [[0, 0], [38 * Math.cos(a), 38 * Math.sin(a)]], "turn__hand");
       says.textContent = X.turnWords(now, i);

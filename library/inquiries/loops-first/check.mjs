@@ -26,6 +26,22 @@ for (let k = 0; k < 12; k++) {
   assert(X.crossings(pts).length >= most - 1);
 }
 
+// the flower: each of its three outer regions has its own number
+{
+  const three = X.labels(X.lines.flower.points).filter((l) => l.n === -1);
+  assert(three.length === 3 && three.every((l) => X.around(X.lines.flower.points, l.at) === -1));
+  for (const l of Object.values(X.lines)) for (const { at, n } of X.labels(l.points)) assert.equal(X.around(l.points, at), n);
+}
+// a stroke there and back has no turning number, and through the nails it has no word
+{
+  const stroke = X.fromFinger(range(61).map((i) => [0.1 + (0.8 * i) / 60, 0.52])).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4));
+  assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).startsWith("Here the direction is not clear"));
+  assert(X.noWord(stroke).startsWith("The line runs into a nail"));
+  for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert.equal(X.unclear(l.points), Infinity);
+  for (const l of Object.values(X.cords)) assert.equal(X.noWord(l.points), "");
+  assert(X.noWord([[0.34, 0.2], [0.5, 0.9], [0.1, 0.9]]).startsWith("The line begins on a cut"));
+}
+
 // turning numbers of the given lines, and one of the two numbers is odd, the other one even
 for (const [k, t] of Object.entries({ ring: 1, eight: 0, loop: 2, flower: -2 })) assert.equal(X.turning(X.lines[k].points) + 0, t);
 const soft = () => {

@@ -1,0 +1,147 @@
+owner: dev.grp.nilpotent.heisenberg.ten-thousand
+piles:
+- name: rules
+  title: Calculate
+  show: 2
+  place: before "A walk"
+  note: '*In class two commutators may be put aside,* because they commute with everything. First check that the class is at most two.'
+  items:
+  - id: dev.grp.nilpotent.heisenberg.ten-thousand/powers
+    marks:
+      purpose: powers-of-a-product
+      capability: apply
+      about:
+      - grp.nilpotent.class-two-identities
+      needs: []
+      world: triples
+      load: 2
+      belief: The power of a product is the product of the powers.
+    form: numbers
+    question: In the group of the triples let $x = (1, 0, 0)$ and $y = (0, 1, 0)$. What stands in the corner?
+    rows:
+    - of $x^4y^4$
+    - of $(xy)^4$
+    - of $y^4x^4$
+    answer:
+    - 16
+    - 10
+    - 0
+    explanation: '$x^4y^4 = (4, 4, 16)$. In $(xy)^4$ the factors $y$ add $1, 2, 3$ and $4$ to the corner, together $10$. This is $16 - \frac{4 \cdot 3}2$,
+      as the formula says. In $y^4x^4$ all steps up are taken at $a = 0$. A quick check for such calculations: go through the word and add $a$ at each $y$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.heisenberg.ten-thousand/which-group
+    marks:
+      purpose: when-exponents-may-be-moved
+      capability: explain
+      about:
+      - grp.nilpotent.class-two-identities
+      needs: []
+      world: any group
+      load: 2
+      belief: The rule for powers of commutators holds in every group.
+    form: choice
+    question: In the group of the symmetries of a triangle let $s$ be a reflection and $r$ a turn by $120°$. (The triangle is equilateral.) Is $[s^2, r] = [s, r]^2$?
+    options:
+    - No. The left side is $e$, and the right side is a turn other than $e$.
+    - Yes, exponents may always be taken out of a commutator.
+    - Yes, both sides are $e$.
+    - No. Both sides are turns other than $e$, but different ones.
+    notes:
+    - ''
+    - This needs that $[s, r]$ commutes with $s$.
+    - $[s, r] = srs^{-1}r^{-1} = r^{-2}$, and its square is not $e$.
+    - $s^2 = e$ commutes with $r$.
+    answer: 0
+    explanation: The rule $[s^2, r] = s[s, r]s^{-1} \cdot [s, r]$ holds in every group. Only if $s$ commutes with $[s, r]$ does this become $[s, r]^2$.
+      Here conjugating with $s$ turns $[s, r]$ round, and the product is $e$.
+    lean:
+      status: open
+- name: walks
+  title: Walk round it
+  show: 2
+  place: before "Near from outside"
+  note: '*Nearly a square* is best.'
+  items:
+  - id: dev.grp.nilpotent.heisenberg.ten-thousand/costs
+    marks:
+      purpose: find-the-shortest-product
+      capability: apply
+      about:
+      - grp.quiet.area
+      needs: []
+      world: triples of integers
+      load: 2
+      belief: The cost grows in proportion to the exponent.
+    form: numbers
+    question: How many factors $x^{\pm1}, y^{\pm1}$ does one need at least?
+    rows:
+    - for $z^{12}$ with $z = xyx^{-1}y^{-1}$
+    - for $z^{13}$
+    - for $z^{25}$
+    answer:
+    - 14
+    - 16
+    - 20
+    explanation: $12 = 3 \cdot 4$ is a rectangle with half its perimeter equal to $7$. For $13$ one has $7^2 = 49 < 52$, so half the perimeter has to be
+      $8$. $25$ is a square with half its perimeter equal to $10$. So ask for the smallest $s$ with $s^2 \ge 4m$, and double it.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.heisenberg.ten-thousand/twice-round
+    marks:
+      purpose: why-loops-do-not-help
+      capability: explain
+      about:
+      - grp.quiet.area
+      needs: []
+      world: walks on a grid
+      load: 3
+      belief: Going round twice doubles the area for less than double the length.
+    form: fault
+    question: Somebody wants $z^{50}$ and argues like this. Which is the first line that is wrong?
+    lines:
+    - A square of side $5$ has the area $25$. One walks round it against the clock in $20$ steps, beginning at $(0, 0)$, and gets $z^{25}$.
+    - If one goes round it twice in the same direction, the area counts twice. So this gives $z^{50}$ with $40$ factors.
+    - One encloses the area $25$ only once in reality, so there is no shorter way to $z^{50}$.
+    answer: 2
+    explanation: Going round twice is allowed and gives $z^{50}$. But a rectangle with the sides $7$ and $8$, from which one cuts a strip of $1$ by $6$ at
+      a corner, has the area $50$. One walks round it against the clock in only $30$ steps. If the length is doubled, a square has four times the area and not twice.
+    lean:
+      status: open
+- name: form
+  title: Which elements commute?
+  show: 1
+  place: before "What to take with you"
+  note: '*Only $a$ and $b$ matter,* never $c$.'
+  items:
+  - id: dev.grp.nilpotent.heisenberg.ten-thousand/commuting-triples
+    marks:
+      purpose: read-the-commutator-form
+      capability: apply
+      about:
+      - grp.nilpotent.class-two-commutator-pairing
+      needs: []
+      world: triples of integers
+      load: 2
+      belief: Elements with different corner entries do not commute.
+    form: choice
+    many: true
+    question: Which triples commute with $(2, 4, 7)$?
+    options:
+    - $(1, 2, 0)$
+    - $(-3, -6, 5)$
+    - $(0, 0, 9)$
+    - $(4, 2, 7)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $2 \cdot 2 - 4 \cdot 4 = -12$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $(a, b, c)$ commutes with $(2, 4, 7)$ exactly if $2b - 4a = 0$, that is, if $(a, b)$ and $(2, 4)$ lie on a line through $0$. The corner
+      entries play no part. $(1, 2, 0)$ is not a power of $(2, 4, 7)$, and the two commute all the same.
+    lean:
+      status: open

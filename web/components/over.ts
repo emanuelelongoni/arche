@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef, type RefObject } from "react";
 const open: symbol[] = [];
 
 /**
- * A sheet over the page: `veil` is a `popover="manual"` that covers the window, and `sheet` lies in it with
+ * A sheet over the page: `veil` is a `popover="manual"` in the body that covers the window, and `sheet` lies in it with
  * role="dialog" and aria-modal. It is not a modal <dialog>, because that makes the browser style the whole page behind
  * it again, once on opening and once on closing, and a reading has twenty thousand elements: a fifth of a second each on
  * a slow machine, in which nothing moves. So what a modal dialog does by itself is done here: Escape, Tab, the way back
@@ -23,7 +23,7 @@ export function useOver(shown: boolean, veil: RefObject<HTMLElement | null>, she
     let at = document.activeElement;
     while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
     const opener = at instanceof HTMLElement && at !== document.body ? at : null;
-    // Where a browser knows no popovers, the sheet lies above the page by its style alone.
+    // Where a browser knows no popovers, the sheet lies above the page by its style alone, as a child of the body.
     over.showPopover?.();
     (box.querySelector<HTMLElement>("input") ?? box).focus({ preventScroll: true });
     // Before the page hears of it: some pages close something of their own with Escape.
@@ -33,27 +33,67 @@ export function useOver(shown: boolean, veil: RefObject<HTMLElement | null>, she
       e.stopPropagation();
       closing.current();
     };
-    /** Whether something under the finger or the wheel can still move that way itself. */
-    const still = (e: Event) => {
-      if (!e.cancelable || (e instanceof WheelEvent && e.ctrlKey)) return;
+    /** Whether something between the pointer and the veil still moves that way. */
+    const moves = (e: Event, x: number, y: number) => {
       const path = e.composedPath();
-      const within = path.slice(0, path.indexOf(over));
-      if (!within.some((x) => x instanceof HTMLElement && x.scrollHeight > x.clientHeight && /auto|scroll/.test(getComputedStyle(x).overflowY))) e.preventDefault();
+      return path.slice(0, path.indexOf(over)).some((n) => {
+        if (!(n instanceof HTMLElement)) return false;
+        const style = getComputedStyle(n);
+        const free = (by: number, at: number, all: number, seen: number, how: string) => by !== 0 && /auto|scroll/.test(how) && (by < 0 ? at > 0 : at + seen < all - 1);
+        return Math.abs(x) > Math.abs(y) ? free(x, n.scrollLeft, n.scrollWidth, n.clientWidth, style.overflowX) : free(y, n.scrollTop, n.scrollHeight, n.clientHeight, style.overflowY);
+      });
+    };
+    const wheel = (e: WheelEvent) => {
+      // With Control, the wheel zooms.
+      if (e.cancelable && !e.ctrlKey && !(e.shiftKey && !e.deltaX ? moves(e, e.deltaY, 0) : moves(e, e.deltaX, e.deltaY))) e.preventDefault();
+    };
+    let from: Touch | undefined;
+    const touch = (e: TouchEvent) => void (from = e.touches[0]);
+    const drag = (e: TouchEvent) => {
+      // Two fingers zoom.
+      if (!e.cancelable || !from || e.touches.length > 1) return;
+      if (!moves(e, from.clientX - e.touches[0].clientX, from.clientY - e.touches[0].clientY)) e.preventDefault();
+    };
+    /** The keys that would otherwise reach the page behind: those that scroll, and Tab backwards from the sheet itself. */
+    const press = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || open.at(-1) !== me) return;
+      const on = e.composedPath()[0];
+      if (e.key === "Tab") {
+        if (!e.shiftKey || (on !== box && on !== document.body)) return;
+        e.preventDefault();
+        return ends(box, true);
+      }
+      if (on instanceof HTMLElement && (on.isContentEditable || on.closest("input, textarea, select") || (e.key === " " && on.closest("button, a, summary")))) return;
+      const tall = (n: Element) => n.scrollHeight > n.clientHeight && /auto|scroll/.test(getComputedStyle(n).overflowY);
+      const all = [box, ...box.querySelectorAll(".sheet__body")];
+      const list = all.find(tall);
+      const page = (list?.clientHeight ?? 0) * 0.85;
+      const by = { ArrowDown: 60, ArrowUp: -60, PageDown: page, PageUp: -page, " ": e.shiftKey ? -page : page, End: list?.scrollHeight ?? 0, Home: -(list?.scrollHeight ?? 0) }[e.key];
+      if (by === undefined) return;
+      e.preventDefault();
+      list?.scrollBy({ top: by });
     };
     window.addEventListener("keydown", escape, true);
-    over.addEventListener("wheel", still, { passive: false });
-    over.addEventListener("touchmove", still, { passive: false });
+    window.addEventListener("keydown", press);
+    over.addEventListener("wheel", wheel, { passive: false });
+    over.addEventListener("touchstart", touch, { passive: true });
+    over.addEventListener("touchmove", drag, { passive: false });
     return () => {
       open.splice(open.indexOf(me), 1);
       window.removeEventListener("keydown", escape, true);
-      over.removeEventListener("wheel", still);
-      over.removeEventListener("touchmove", still);
+      window.removeEventListener("keydown", press);
+      over.removeEventListener("wheel", wheel);
+      over.removeEventListener("touchstart", touch);
+      over.removeEventListener("touchmove", drag);
       opener?.focus({ preventScroll: true });
     };
   }, [shown, veil, sheet]);
   /** For the two ends of the sheet: Tab goes round within it. */
-  return (last: boolean) => {
-    const all = [...(sheet.current?.querySelectorAll<HTMLElement>("input, button, a[href], select, summary") ?? [])].filter((x) => !x.matches(":disabled") && x.offsetParent);
-    (all.at(last ? -1 : 0) ?? sheet.current)?.focus();
-  };
+  return (last: boolean) => ends(sheet.current, last);
+}
+
+/** Goes to the first or the last thing in the sheet that takes the focus. */
+function ends(sheet: HTMLElement | null, last: boolean) {
+  const all = [...(sheet?.querySelectorAll<HTMLElement>("input, button, a[href], select, summary") ?? [])].filter((x) => !x.matches(":disabled") && x.offsetParent);
+  (all.at(last ? -1 : 0) ?? sheet)?.focus();
 }

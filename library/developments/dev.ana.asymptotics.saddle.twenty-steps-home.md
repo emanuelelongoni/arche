@@ -79,13 +79,13 @@ This is the plan of the *saddle point method*.
 For our steps, near $z = 1$, we have $f(z) = \ln\bigl(\frac1z + 1 + z\bigr)$ and $\lambda = n$, and from $d\theta = \frac{dz}{iz}$ we get $g(z) = \frac1{2\pi iz}$. One speaks of the *saddle point method*, or of the method of *steepest descent*.
 
 :::write local proof | Over the pass
-Let $f'(z_0) = 0$ and $f''(z_0) \ne 0$. Let the path $\gamma$ go through $z_0 = \gamma(0)$ with the velocity $w = \gamma'(0)$. Put $A = -f''(z_0)w^2$, and assume that $A$ has a positive real part. What is $f(\gamma(t)) - f(z_0)$ near $t = 0$? What does the enlargement $t = \frac u{\sqrt\lambda}$ show, and what does the pass contribute?
+Let $f'(z_0) = 0$ and $f''(z_0) \ne 0$. Let $\gamma : [-1, 1] \to U$ be a piecewise continuously differentiable path in the open set where $f$ and $g$ are holomorphic. Let $\gamma$ be continuously differentiable near $0$, with $\gamma(0) = z_0$ and $\gamma'(0) = w$. So it comes to the pass from one side and leaves it on the other. Put $A = -f''(z_0)w^2$, and assume that $A$ has a positive real part. What is $f(\gamma(t)) - f(z_0)$ near $t = 0$? What does the enlargement $t = \frac u{\sqrt\lambda}$ show, and what does the pass contribute?
 +++ hint
 $\gamma(t) - z_0$ is about $wt$. And $\int e^{-Au^2/2}\,du = \sqrt{\frac{2\pi}A}$ holds for complex $A$ with a positive real part too.
 +++
 By Taylor's formula $f(\gamma(t)) - f(z_0) = \frac12f''(z_0)w^2t^2 + o(t^2) = -\frac A2t^2 + o(t^2)$. As $\operatorname{Re}A > 0$, there is $\delta > 0$ such that the real part is at most $-\frac{\operatorname{Re}A}4t^2$ for $|t| \le \delta$. The factor $g(\gamma(t))\,\gamma'(t)$ tends to $g(z_0)w$. And with $t = \frac u{\sqrt\lambda}$ the function $e^{\lambda(f(\gamma(t)) - f(z_0))}$ tends to $e^{-Au^2/2}$, and its size is at most $e^{-\operatorname{Re}(A)u^2/4}$. By dominated convergence the pass contributes
 $$\frac1{\sqrt\lambda}\,e^{\lambda f(z_0)}\,g(z_0)\,w\int_{-\infty}^\infty e^{-Au^2/2}\,du = g(z_0)\,e^{\lambda f(z_0)}\,w\sqrt{\frac{2\pi}{\lambda A}} ,$$
-up to a factor that tends to $1$, if $g(z_0) \ne 0$. For the rest of the path one needs one more condition: $\operatorname{Re}f(\gamma(t)) < \operatorname{Re}f(z_0)$ for all $t \ne 0$. Then on the closed part with $|t| \ge \delta$ the difference has a smallest value $\eta > 0$, and this part is smaller by a factor of the size $\sqrt\lambda\,e^{-\lambda\eta}$, as in Laplace's method.
+up to a factor that tends to $1$, if $g(z_0) \ne 0$. For the rest of the path one needs one more condition: $\operatorname{Re}f(\gamma(t)) < \operatorname{Re}f(z_0)$ for all $t \ne 0$. Then on the closed part with $|t| \ge \delta$ the difference has a smallest value $\eta > 0$, and this part, multiplied by $\sqrt\lambda\,e^{-\lambda f(z_0)}$, has at most the size $C\sqrt\lambda\,e^{-\lambda\eta}$ with $C = \int_\gamma|g|\,|dz|$. This tends to $0$, as in Laplace's method.
 :::
 
 :::atom ana.asymptotics.saddle | The saddle point method
@@ -94,7 +94,7 @@ $$\sqrt\lambda\,e^{-\lambda f(z_0)}\int_\gamma g\,e^{\lambda f}\,dz \to g(z_0)\,
 where the root with positive real part is meant.
 :::
 
-The square of the right side is $-\frac{2\pi g(z_0)^2}{f''(z_0)}$, whatever $w$ is. So another $w$ can change at most the sign. If $g(z_0) \ne 0$, the sign says from which side one comes over the pass. If $g(z_0) = 0$, the limit is $0$. One need not take the steepest way down. Any direction with $\operatorname{Re}\bigl(f''(z_0)w^2\bigr) < 0$ will do. If it is not the steepest, a part cancels near the saddle, and the complex root takes care of it. With $A = -f''(z_0)w^2$ the share that is left is $\sqrt{\frac{\operatorname{Re}A}{|A|}}$. It is $1$ for the steepest way, and near $0$ if one hardly goes down at all.
+The square of the right side is $-\frac{2\pi g(z_0)^2}{f''(z_0)}$, whatever $w$ is. So another $w$ can change at most the sign. If $g(z_0) \ne 0$, the sign says from which side one comes over the pass. If $g(z_0) = 0$, the limit is $0$. One need not take the steepest way down. Any direction with $\operatorname{Re}\bigl(f''(z_0)w^2\bigr) < 0$ will do. If it is not the steepest, a part cancels near the saddle, and the complex root takes care of it. How much is left? Let $A = -f''(z_0)w^2$, and compare the size of the integral with the integral of the size. If $g(z_0) \ne 0$, the quotient tends to $\sqrt{\frac{2\pi}{|A|}}$ divided by $\sqrt{\frac{2\pi}{\operatorname{Re}A}}$, and this is $\sqrt{\frac{\operatorname{Re}A}{|A|}}$. It is $1$ for the steepest way, and near $0$ if one hardly goes down at all. If $g(z_0) = 0$, the theorem says nothing about this quotient.
 
 ::drills saddle
 
@@ -128,9 +128,9 @@ The equation $r\varphi'(r) = \varphi(r)$ says that $\frac{\varphi(r)}r$ has the 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A path may be moved without changing the integral, as long as it keeps its ends, or stays closed, and crosses no hole. Choose the one on which as little as possible has to cancel.
+- A path may be moved without changing the integral, as long as it keeps its ends, or stays closed, and crosses no hole. Try to move it so that less has to cancel. A path on which the least cancels need not exist.
 - The absolute value of a holomorphic function that is not constant on a connected open set has no summits. So lead the path over a point $z_0$ with $f'(z_0) = 0$ and $f''(z_0) \ne 0$, in a direction $w$ with $\operatorname{Re}\bigl(f''(z_0)w^2\bigr) < 0$, and lower everywhere else.
-- Under these conditions one sees a bell once more at the pass, perhaps with a complex width.
+- Under these conditions the enlarged exponential factor tends to a bell $e^{-Au^2/2}$, perhaps with a complex $A$. If $g(z_0) = 0$, the leading part is $0$.
 - A coefficient is an integral over a circle. Look for the radius where the largest value on the circle is smallest, if there is one. For the coefficient of $z^n$ in $\varphi(z)^n$ this is the solution of $r\varphi'(r) = \varphi(r)$.
 :::
 

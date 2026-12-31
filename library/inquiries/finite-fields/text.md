@@ -145,7 +145,7 @@ The map $c_0 + c_1t + \dots + c_{n-1}t^{n-1} \mapsto c_0 + c_1s + \dots + c_{n-1
 For every prime $p$ and every $n \ge 1$ there is a field with $p^n$ elements, and any two of them differ only in the names of their numbers.
 :::
 
-One writes $\mathbb{F}_q$ for [the field with $q$ elements](A:fld.power.one-field). It is *the* field, although nobody has to say which polynomial was used. For infinite fields the number of elements says very little: the fractions and the numbers $u + v\sqrt2$ with fractions $u$ and $v$ can both be put in a list. But no change of names turns one field into the other, for only the second contains a solution of $x^2 = 2$.
+One writes $\mathbb{F}_q$ for [the field with $q$ elements](A:fld.power.one-field). It is *the* field, although nobody has to say which polynomial was used. For infinite fields the number of elements says very little: the fractions and the numbers $u + v\sqrt2$ with fractions $u$ and $v$ can both be put in a list. For each $N = 1, 2, 3, \dots$ write down the finitely many $u + v\sqrt2$ in which the numerators and denominators of $u$ and $v$ have at most the size $N$, and leave out what is there already. With $v = 0$ this lists the fractions. But no change of names turns one field into the other. It would keep $1$ and so $2 = 1 + 1$, and only the second field contains a solution of $x^2 = 2$. For if a fraction $\frac ab$ in lowest terms were one, then $a^2 = 2b^2$. So $a$ would be even, then $b$ too, and the fraction would not be in lowest terms.
 
 :::read R:dev.fld.power.one-field.eight-elements | Is there a field with $8$ elements, and is there only one?
 Here the same is done the other way round: one does not look for an irreducible polynomial at all. One takes a field in which $x^q - x$ falls into factors of degree $1$, with $q = p^n$ and where $p$ ones are $0$, and finds that the solutions of $x^q = x$ in it are a field by themselves.
@@ -167,7 +167,7 @@ All twelve numbers other than $0$ have come, each once. Write them round a circl
 
 *Turn the inner ring until its $1$ stands at your first number. Look for the second number on the inner ring, and read the product outside.* Then change the world. What must one do to divide?
 
-Turn back: division subtracts the places. The worlds with $8$ and $9$ numbers are not worlds of remainders, and it works there as well. Is that always so? In the world modulo $13$ not every number visits all the others: $3$ gives only $1, 3, 9$. One has to choose the right one. Why is there always a right one?
+Turn back: division subtracts the places. The worlds with $8$ and $9$ numbers are not the clocks with $8$ and $9$ hours, where $2 \cdot 4 = 0$ and $3 \cdot 3 = 0$, and it works there as well. Is that always so? In the world modulo $13$ not every number visits all the others: $3$ gives only $1, 3, 9$. One has to choose the right one. Why is there always a right one?
 
 For $x \ne 0$ let the **order** of $x$ be the smallest $m \ge 1$ with $x^m = 1$. It says how many different places the walk $1, x, x^2, \dots$ visits.
 
@@ -199,7 +199,7 @@ So $x^m = 1$ for all $q - 1$ numbers other than $0$. The polynomial $x^m - 1$ ha
 In every field with $q$ elements there is a number $g \ne 0$ whose powers $1, g, g^2, \dots, g^{q-2}$ are all numbers other than $0$, each once.
 :::
 
-[Such a $g$](A:grp.abelian.finite-subgroup-of-field-cyclic) is called a primitive element. The law does not say which number it is. One has to try. But if $g$ is one, the others are the $g^k$ with $\gcd(k, q - 1) = 1$. For $(g^k)^s = 1$ says that $q - 1$ divides $ks$, and the smallest such $s \ge 1$ is $\frac{q-1}{\gcd(k,\,q-1)}$. Modulo $13$ the walkers are $2$, $2^5 = 6$, $2^7 = 11$ and $2^{11} = 7$.
+[Such a $g$](A:grp.abelian.finite-subgroup-of-field-cyclic) is called a primitive element. The law does not say which number it is. One has to try. But if $g$ is one, then all of them, $g$ included, are the $g^k$ with $\gcd(k, q - 1) = 1$. For $(g^k)^s = 1$ says that $q - 1$ divides $ks$, and the smallest such $s \ge 1$ is $\frac{q-1}{\gcd(k,\,q-1)}$. Modulo $13$ the walkers are $2$, $2^5 = 6$, $2^7 = 11$ and $2^{11} = 7$.
 
 So the products of a world with $q$ numbers are no secret. They are the turns of a circle with $q - 1$ places. But this circle has forgotten the sums. Where on the circle is the sum of $g^i$ and $g^j$?
 
@@ -214,7 +214,7 @@ $g^i + g^j = g^i\,(1 + \dots)$.
 +++ Ours
 (a) For the $k$ with $g^k = -1$, since there is no place for $0$. If $q$ is odd, this is the place opposite to $1$: let $h = g^{(q-1)/2}$, then $h^2 = 1$ and $h \ne 1$, so $h = -1$. If $q$ is a power of $2$, then $-1 = 1$, and it is the place $0$.
 
-(b) If one of the two numbers is $0$, the sum is the other one. For all others $g^i + g^j = g^i(1 + g^{j-i}) = g^{\,i + Z(j-i)}$. One goes from $i$ to $j$, looks up the distance in the list, and turns $i$ by the number that stands there. Where the list is silent at $j - i$, there is nothing to turn, and the sum is $0$.
+(b) If one of the two numbers is $0$, the sum is the other one. For all others $g^i + g^j = g^i(1 + g^{j-i})$. One goes from $i$ to $j$ and looks up the distance $j - i$ in the list. If the list is silent there, then $1 + g^{j-i} = 0$, and the sum is $0$. Otherwise the sum is $g^{\,i + Z(j-i)}$: one turns $i$ by the number that stands there.
 :::
 
 *So a whole world is a circle and one list.* For the world with $9$ numbers and a $g$ with $g^2 = g + 1$ this is all:
@@ -372,7 +372,7 @@ Subtract $A$ times the first equation from the second: $(B - A)Y = 1 - A$. If $A
 
 With $q = 9$ this gives a board with $7$ columns, with $q = 32$ one with $30$. Here also the worlds that are no clocks are put to work.
 
-So one can now draw such a world. It is a circle on which a single number walks. Multiplication turns the circle, and addition is a list that says for each place except one where the number stands that is one more. On the circle the sums look like chance. But one rule ties them to the products, and one can divide. So an equation $ax = b$ with $a \ne 0$ has exactly one solution. *That is why two different lines of the plane meet exactly once, and a signal and its shifted copy at most once.*
+So one can now draw such a world. It is a circle on which a single number walks. Multiplication turns the circle, and addition is a list that says for each place except one where the number stands that is one more. On the circle the sums look like chance. But one rule ties them to the products, and one can divide. So an equation $ax = b$ with $a \ne 0$ has exactly one solution. *That is why two different lines of our plane meet exactly once, and why a signal made by one walker or by two meets a copy of itself that is really shifted at most once.*
 
 :::found
 - A circle and one list, and in them a whole world
@@ -438,7 +438,7 @@ One can write $\gcd(n, d) = un + vd$ with whole numbers $u$ and $v$. Jumping $un
 :::
 
 :::try inside
-Let $d \ge 1$ divide $n$. Show that the numbers that are back after $d$ jumps, with $0$ and with those that were back earlier too, form a world with $p^d$ numbers, and that there is no other world with $p^d$ numbers in the large one.
+Let $d \ge 1$ divide $n$. Take all numbers that stand in their own place again after $d$ jumps, also $0$, and also those that have been back before, if they are back at the $d$th jump too. Show that they form a world with $p^d$ numbers, and that there is no other world with $p^d$ numbers in the large one.
 +++ A hint
 They satisfy $x^{p^d} = x$. Why is the set closed under addition?
 +++ Another hint
@@ -543,9 +543,9 @@ Such an $x$ goes to $x^p$ in a jump. When is it back?
 +++ Ours
 Modulo $p \ne 7$ the number $1$ is no root, since $7 \ne 0$. So the roots are the numbers $x$ of order $7$ in some world with $p^n$ numbers. There are six of them as soon as $7$ divides $p^n - 1$, namely the powers of one of them other than $1$.
 
-The jump takes $x$ to $x^p$. It is back after $d$ jumps if $p^d$ leaves the remainder $1$ modulo $7$. So all six numbers lie in rings of the same length $d$, where $d$ is the smallest number with $7 \mid p^d - 1$. Each ring gives an irreducible factor of degree $d$. So there are $\frac6d$ factors of degree $d$.
+The jump takes $x$ to $x^p$. It is back after $d$ jumps if $p^d$ leaves the remainder $1$ modulo $7$. So all six numbers lie in rings of the same length $d$, where $d$ is the smallest number $\ge 1$ with $7 \mid p^d - 1$. Each ring gives an irreducible factor of degree $d$. So there are $\frac6d$ factors of degree $d$.
 
-Modulo $2$: $2^3 = 8$, so $d = 3$, and there are two factors of degree $3$: $x^3 + x + 1$ and $x^3 + x^2 + 1$. Modulo $3$: the powers of $3$ modulo $7$ are $3, 2, 6, 4, 5, 1$, so $d = 6$, and it stays irreducible. (This also shows that it is irreducible over $\mathbb{Q}$. By a lemma of Gauss a factorisation over $\mathbb{Q}$ would give one with integer coefficients and leading coefficients $1$, and modulo $3$ the factors would keep their degrees.) Modulo $13$: $13 = -1$ modulo $7$, so $d = 2$, and there are three factors of degree $2$. Modulo $29$: $29 = 1$, so there are six factors of degree $1$.
+Modulo $2$: $2^3 = 8$, so $d = 3$, and there are two factors of degree $3$: $x^3 + x + 1$ and $x^3 + x^2 + 1$. Modulo $3$: the powers of $3$ modulo $7$ are $3, 2, 6, 4, 5, 1$, so $d = 6$, and it stays irreducible. (This also shows that it is irreducible over $\mathbb{Q}$. By [a lemma of Gauss](A:ring.content.criterion) a factorisation over $\mathbb{Q}$ would give one with integer coefficients and leading coefficients $1$, and modulo $3$ the factors would keep their degrees.) Modulo $13$: $13 = -1$ modulo $7$, so $d = 2$, and there are three factors of degree $2$. Modulo $29$: $29 = 1$ modulo $7$, so $d = 1$, and there are six factors of degree $1$.
 
 It stays irreducible exactly if $d = 6$, that is, if $p$ visits all of $1, \dots, 6$ modulo $7$. These are the primes with the remainders $3$ and $5$ modulo $7$.
 :::

@@ -45,7 +45,7 @@ It remains to find an equation with rational coefficients whose group is so larg
 
 ## Three roots on the line
 
-Look at the curve $y=x^5-5x$. Its slope is $5x^4-5$. So [it rises](/read/dev.ana.deriv.sign.under-your-feet) until $x=-1$, falls until $x=1$, and rises again. The roots of $x^5-5x+t$ lie where the curve has [the height $-t$][^curve].
+Look at the curve $y=x^5-5x$. Its slope is $5x^4-5$. So [it rises](/read/dev.ana.deriv.sign.under-your-feet) until $x=-1$, falls until $x=1$, and rises again. The real roots of $x^5-5x+t$ are the places $x$ where the curve has [the height $-t$][^curve]. The other roots do not show on this sketch.
 
 [^curve]: ![curve]
   The curve $y=x^5-5x$ and three horizontal lines, at the heights $-1$, $-3$ and $-12$.
@@ -126,7 +126,23 @@ and take the real fifth roots of the four numbers
 
 $$\begin{aligned}&-1+\tfrac2{\sqrt5}+\tfrac35r,&&-1+\tfrac2{\sqrt5}-\tfrac35r,\\ &-1-\tfrac2{\sqrt5}+\tfrac35r',&&-1-\tfrac2{\sqrt5}-\tfrac35r' .\end{aligned}$$
 
-Their sum is the real root. The four fifth roots do not fall from the sky. They are $\frac15$ of the sums $\alpha_0+\zeta^k\alpha_1+\zeta^{2k}\alpha_2+\zeta^{3k}\alpha_3+\zeta^{4k}\alpha_4$ for $k=1,2,3,4$, with a fifth root of unity $\zeta$, [Lagrange's sums](/read/dev.fld.radical.cubic.six-and-two) for five roots in a suitable order. If one permutes the roots in all ways, the fifth powers of these sums take $24$ values. For most equations of degree five the symmetries carry one of them to all the others. Here they carry it to only four, the four numbers above, and square roots reach these.
+Their sum is the real root. The four fifth roots do not fall from the sky. They are [Lagrange's sums](/read/dev.fld.radical.cubic.six-and-two) for five roots. Let $\zeta=\cos72°+i\sin72°$, and call the four fifth roots, in the order printed, $a,d,c,b$. [The five roots of the equation are](/atom/fld.radical.eg-solvable-neighbour)
+
+$$\alpha_j=\zeta^{-j}a+\zeta^{-2j}b+\zeta^{-3j}c+\zeta^{-4j}d,\qquad j=0,1,2,3,4 .$$
+
+With the roots in this order let
+
+$$S_k=\tfrac15\bigl(\alpha_0+\zeta^k\alpha_1+\zeta^{2k}\alpha_2+\zeta^{3k}\alpha_3+\zeta^{4k}\alpha_4\bigr) .$$
+
+Then $S_1,S_2,S_3,S_4$ are $a,b,c,d$. For $1+\zeta^m+\zeta^{2m}+\zeta^{3m}+\zeta^{4m}$ is $5$ if $5$ divides $m$, and $0$ if not. So the four numbers under the fifth roots are the $S_k^5$.
+
+Why are these so simple? For five independent letters the $120$ permutations give $24$ different expressions $S_1^5$, since a turn of the order multiplies $S_1$ by a fifth root of $1$ only. For particular roots there can be fewer values. If all permutations are symmetries that fix $\zeta$, they carry each value to every other one. Here the symmetries, also those that move $\zeta$, carry $a^5$ only to the four numbers above. And square roots reach these.
+
+:::pause
+Why can $a^5$ really go to all four? Calculate the product of $r^2$ and $r'^2$.
++++
+It is $\frac{625-605}{25}=\frac45$. This is not the square of a rational number, so $r^2$ is not a square in $\mathbb Q(\sqrt5)$. (If $r^2=(u+v\sqrt5)^2$ with rational $u$ and $v$, then $r^2r'^2=(u^2-5v^2)^2$.) So a symmetry can keep $\sqrt5$ or change its sign, and in both cases both signs of the second square root occur. These are the four numbers.
+:::
 
 :::pause
 Check it with a calculator. The four numbers under the fifth roots are about $0.064821$, $-0.275967$, $-0.004727$ and $-3.784127$.
@@ -134,7 +150,7 @@ Check it with a calculator. The four numbers under the fifth roots are about $0.
 The fifth roots are about $0.57855$, $-0.77299$, $-0.34271$ and $-1.30495$. Their sum, calculated with more digits, is $-1.842086$. And $(-1.84209)^5+5\cdot1.84209+12$ is $0$ up to a few units in the fourth decimal.
 :::
 
-That it is exactly a root [can be checked by multiplying out](/atom/fld.radical.eg-solvable-neighbour), and the calculation is finite and not beautiful. This equation has only ten symmetries, those of a regular pentagon. [One can prove this without a computer](/read/dev.fld.radical.prime.three-is-forbidden), once one knows that there is a formula.
+That it is exactly a root [can be checked by multiplying out](/atom/fld.radical.eg-solvable-neighbour), and the calculation is finite and not beautiful. The field of the roots of this equation has only ten symmetries, those of a regular pentagon. [One can prove this without a computer](/read/dev.fld.radical.prime.three-is-forbidden), once one knows that there is a formula.
 
 :::atom fld.radical.false-degree-five | Is the degree to blame?
 "An irreducible polynomial of degree $5$ with rational coefficients is not solvable by radicals."
@@ -142,7 +158,7 @@ That it is exactly a root [can be checked by multiplying out](/atom/fld.radical.
 No. $x^5-2$ and $x^5-5x+12$ are irreducible over $\mathbb Q$, and both are solvable by radicals.
 :::
 
-So how rare are the solvable ones? Let $t$ run through the whole numbers from $1$ to $30$. Then $x^5-5x+t$ splits for $t=3,4,22,28$. For $t=12$ it does not split and has a formula. For the other $25$ values, a computer says, there is none. For $t=1$ we have seen why, and for $t=2$ the same proof works with $x-2$ in the place of $x$. (How does a computer know the group? [Prime numbers show its elements](/read/dev.fld.equation.prime-shows-element.two-discs).) [There is a deeper reason](/read/dev.fld.radical.prime.three-is-forbidden) why exactly three real roots exclude a formula, and it works in every prime degree from five on.
+So how rare are the solvable ones? Let $t$ run through the whole numbers from $1$ to $30$. Then $x^5-5x+t$ is a product of polynomials of smaller degree with rational coefficients for $t=3,4,22,28$, and all four have a formula. For the other values it is irreducible. For $t=12$ there is a formula. For the remaining $25$ values, a computer says, there is none. For $t=1$ we have seen why, and for $t=2$ the same proof works with $x-2$ in the place of $x$. (How does a computer know the group? [Prime numbers show its elements](/read/dev.fld.equation.prime-shows-element.two-discs).) [There is a deeper reason](/read/dev.fld.radical.prime.three-is-forbidden) why exactly three real roots exclude a formula for an irreducible polynomial over $\mathbb Q$ of degree five, and it works in every prime degree from five on. (The polynomial $x^5-5x+3$ at the beginning has three real roots and a formula. It is not irreducible.)
 
 ::drills which-neighbour
 
@@ -156,7 +172,7 @@ Can the product of all differences $\alpha_i-\alpha_j$ with $i<j$ be reached wit
 Yes. Its square does not change when the roots change places, so it is a rational number. One square root is enough.
 :::
 
-One can go this one step down, from $120$ permutations to the $60$ even ones. And there one is stuck. No further root sign, however chosen, makes the group smaller again.
+This product is not $0$, and each odd permutation changes its sign. So if one adjoins it, exactly the $60$ even permutations are left. One can go this one step down. And there one is stuck. No further root sign, however chosen, makes the group smaller again.
 
 :::write nothing-more proof | A thousand root signs later
 Let $L$ be the field of the roots of $x^5-5x+1$. Let $F$ be a field that contains the rational numbers, and suppose that the group of $LF$ over $F$ contains all cycles of three among the permutations of the roots. Let $F'$ be a Galois extension of $F$ whose group is commutative, inside a common larger field. Show that the group of $LF'$ over $F'$ again contains all cycles of three.
@@ -172,6 +188,8 @@ $F'$ is Galois over $F$ with a commutative group. So every subgroup of this grou
 By the theorem on larger bases, applied to $LF$ over $F$ and the larger base $F'$, restriction gives an isomorphism from the group of $LF'$ over $F'$ to the group of $LF$ over $LF\cap F'=M$, which is $N$. Both act on the roots in the same way.
 
 Now begin with $F=\mathbb Q$, where all permutations are symmetries. Suppose that a tower contains a root $\alpha$. Let $n$ be a common multiple of its exponents, and first adjoin a root of unity of order $n$. This step is Galois with a commutative group. After that each root sign of the tower gives a Galois step with a cyclic group, since the roots of $1$ are there. So in the end the group still contains all cycles of three. But it has to fix $\alpha$, a contradiction.
+
+*And why nothing more than the sign is lost.* [The cycles of three generate all even permutations.](/read/dev.grp.solvable.rounds.four-books) So over every such tower, with the root of unity adjoined, all $60$ even permutations are still symmetries. Without this root of unity the group can only be larger. So over each tower the group has $120$ or $60$ elements, and it has $60$ as soon as the product of the differences is there.
 :::
 
 This proof does not repair the tower. It carries the equation up the tower and looks each time at what is left of its group. *A commutative layer can take away the sign, but never a cycle of three.*
@@ -188,7 +206,7 @@ Between $t=1$ and $t=12$ the number of real roots changes, from three to one. Th
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Among five things each cycle of three is a commutator of two such cycles. So they survive in every layer, and the group of all permutations is not solvable.
-- An irreducible equation gives a cycle of length five. Exactly two roots that are not real give an exchange. Together they give everything.
+- An irreducible polynomial of degree five over $\mathbb Q$ gives a cycle of length five. If exactly two roots are not real, conjugation gives an exchange. Together they give everything.
 - The degree five is not the reason. $x^5-2$ and $x^5-5x+12$ have formulas.
 - What has no formula is each single root of $x^5-5x+1$. The product of the differences can be reached with one square root.
 :::

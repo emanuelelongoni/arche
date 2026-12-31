@@ -108,10 +108,12 @@ piles:
     - Finitely many of the sets $V_x$ cover $[0, 1]$.
     - The least of the finitely many $\delta_x$ serves for all places.
     answer: 1
-    explanation: Each single picture $f_t$ is continuous, so for each $t$ there is such a neighbourhood. But it depends on
-      $t$, and there are infinitely many $t < \delta_x$. In a film one can choose $V_x$ and a bound for the times *together*,
-      and this bound may have to be smaller than the $\delta_x$ of the first line. The later lines are sound. Look in such
-      proofs for the moment at which one choice is asked to serve for infinitely many cases.
+    explanation: Each single picture $f_t$ is continuous, so for each $t$ there is such a neighbourhood. But it may depend
+      on $t$. For the clip $\frac{2tx}{t^2 + x^2}$ take the place $0$ and $\varepsilon = \frac12$. Each neighbourhood of $0$
+      contains a place $x' > 0$ with $x' < \delta_0$, and at the time $t = x'$ its brightness is $1$. In a film one can choose
+      $V_x$ and a bound for the times *together*, and this bound may have to be smaller than the $\delta_x$ of the first line.
+      The later lines are sound. Look in such proofs for the moment at which one choice is asked to serve for infinitely many
+      cases.
     lean:
       status: open
       scope: To be written.
@@ -143,7 +145,7 @@ piles:
     - This is one fixed place, and it sees $\frac n{2^{n+1}} \to 0$.
     - There the value is less than $n \cdot \frac1{n^2}$.
     - ''
-    - There $x_n^n$ is tiny.
+    - There the value is $n^{1-n} \left( 1 - \frac1n \right)$. For $n \ge 2$ this is at most $2^{1-n}$, so it tends to $0$.
     answer: 2
     explanation: At $1 - \frac1n$ the value is $\left( 1 - \frac1n \right)^n$, and it tends to $\frac1e$. The factor $n$ makes
       up for the short way to the edge, and $x^n$ has not yet died. One finds the place by asking where two factors are in

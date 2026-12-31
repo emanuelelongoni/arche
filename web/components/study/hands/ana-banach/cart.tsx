@@ -55,10 +55,10 @@ export default function Cart() {
             After one second it is {there || close ? "" : "about "}{dec(end.x, 3)} metres further on, and its velocity is {there || close ? "" : "about "}{dec(end.v, 2)} metres per second. It should be 1 and 0{close ? ", and these numbers are rounded" : ""}. {beyond ? "The arrow says that the cart is outside the picture." : ""}
           </p>
           <p>The dashed lines are at 4 newton. {there ? (best ? "This is the plan from the text." : "Can you arrive and stay between the lines all the time?") : "The button finds a plan that arrives. Among all of them it takes the one with the smallest sum of the squares of the ten changes."}</p>
-          <p>
+          <p className="hands__acts">
             <Act on={() => setPlan(arrive(plan))} off={there}>
               Make it arrive
-            </Act>{" "}
+            </Act>
             <Act on={() => setPlan(START)}>Start again</Act>
           </p>
         </Said>

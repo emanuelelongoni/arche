@@ -97,7 +97,9 @@ First add the letters $Y$ one by one, each with its definition $y = w_y$. The gr
 
 In the same way one climbs from $\langle Y \mid S \rangle$ to the same long list. And every move can be undone by another. So one goes up on one side and down on the other. $\square$
 
-*Notice what we needed.* The proof begins with an isomorphism. If one does not know any, the theorem says that there is a way if the groups are isomorphic, but not where it is. The number of moves can even be bounded. If the lists have no letter in common, our way needs at most $2(|X| + |Y|) + |R| + |S|$ of them. But nothing in the proof bounds the lengths of the words $w_y$ and $v_x$, and nothing tells how to see that a relation follows. So a search that has found nothing up to some length does not prove anything.
+*Notice what we needed.* The proof begins with an isomorphism. If one does not know any, the theorem says that there is a way if the groups are isomorphic, but not where it is. The number of moves can even be bounded. If the lists have no letter in common, our way needs at most $2(|X| + |Y|) + |R| + |S|$ of them. But nothing in the proof bounds the lengths of the words $w_y$ and $v_x$, or the lengths of the proofs that a relation follows.
+
+Still one can search. A relation follows if its word is [a product of conjugates of relators and their inverses](/read/dev.grp.free.von-dyck.two-short-rules). One can list all such products one after the other, and in the same way all chains of moves together with these proofs. *If the groups are isomorphic, this search finds a chain at some time.* But it does not say when. So a search that has found nothing up to some length does not show in general that the groups are different.
 
 ::drills moves
 
@@ -119,7 +121,7 @@ So this is a presentation of *the trivial group*, for which the empty list would
 
 ## How to show that two groups are different
 
-If the groups are isomorphic, one can be lucky and find a way. If they are not, the search never ends. *Then one needs something that is the same for isomorphic groups and can be calculated from a list.* The shadow is one such thing. Here is another one, which sometimes helps where the shadow does not. Choose a finite group $H$, and count the homomorphisms from the group onto $H$. An isomorphism turns the homomorphisms of the one group onto $H$ into those of the other, so the numbers are equal for isomorphic groups. For a finite list this is a finite search, for one has to test [which choices of images obey the relations](/read/dev.grp.free.von-dyck.two-short-rules), and for which of them the images generate all of $H$.
+If the groups are isomorphic, the search through all chains of moves finds a way at some time. If they are not, it never ends. *Then one needs something that is the same for isomorphic groups and can be calculated from a list.* The shadow is one such thing. Here is another one, which sometimes helps where the shadow does not. Choose a finite group $H$, and count the homomorphisms from the group onto $H$. An isomorphism turns the homomorphisms of the one group onto $H$ into those of the other, so the numbers are equal for isomorphic groups. For a finite list this is a finite search, for one has to test [which choices of images obey the relations](/read/dev.grp.free.von-dyck.two-short-rules), and for which of them the images generate all of $H$.
 
 :::recall guess
 The first two belong together. That the third is a different group is still to be shown. All three have the same shadow.

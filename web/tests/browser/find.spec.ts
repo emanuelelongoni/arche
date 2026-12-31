@@ -106,6 +106,8 @@ test("an atom beside the text keeps the keys and the wheel to itself", async ({ 
     await expect(sheet).toBeVisible({ timeout: 500 });
   }).toPass();
   await expect(sheet.locator(".sheet__body")).not.toBeEmpty();
+  // The way through the page stays with the page, and does not lie over the text of the sheet.
+  await expect(sheet.locator(".way").first()).toBeHidden();
   const top = await page.evaluate(() => scrollY);
   const inside = () => sheet.evaluate((el) => el.contains(document.activeElement));
   await page.keyboard.press("PageDown");

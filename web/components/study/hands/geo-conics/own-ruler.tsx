@@ -6,6 +6,8 @@ import { Dial, Sheet } from "./parts";
 import { at, oval, sixth, type Line, type P } from "./table";
 
 const v = view(40);
+/** Half the width and half the height of the picture. */
+const [WIDE, HIGH] = [5.5, 5];
 const deg = Math.PI / 180;
 const FIVE = [20, 195, 70, 300, 120].map((t) => at(t * deg));
 const SAY = [
@@ -27,10 +29,14 @@ export default function OwnRuler() {
   const long = (p: P, q: P) => v.line([q[1] - p[1], p[0] - q[0]], (q[1] - p[1]) * p[0] + (p[0] - q[0]) * p[1]);
   const lines: [number, P, P][] = [[1, FIVE[0], FIVE[1]], [1, FIVE[3], FIVE[4]], [2, FIVE[2], FIVE[3]], [3, FIVE[1], FIVE[2]]];
   const names: [number, string, P | undefined][] = [[1, "X", s?.X], [2, "Z", s?.Z], [3, "Y", s?.Y]];
-  const last = stage > 0 ? names[Math.min(stage, 3) - 1] : null;
-  const far = last?.[2] && (Math.abs(last[2][0]) > 5.4 || Math.abs(last[2][1]) > 4.9) ? last[2] : null;
-  const side = far && [far[1] > 4.9 ? "above" : far[1] < -4.9 ? "below" : "", far[0] > 5.4 ? "to the right" : far[0] < -5.4 ? "to the left" : ""].filter(Boolean).join(" and ");
-  const say = SAY[stage] + (far ? ` The point ${last![1]} lies outside the picture, ${side}. Turn g until you see it.` : "");
+  // The points that the sentence of this stage speaks of, and where they are if one cannot see them well.
+  const used = names.filter(([k]) => (stage === 3 ? true : k === Math.min(stage, 3)));
+  const places = used.flatMap(([, n, p]) => {
+    if (!p) return [];
+    const side = (e: number) => [p[1] > HIGH - e ? "upper" : p[1] < e - HIGH ? "lower" : "", p[0] > WIDE - e ? "right" : p[0] < e - WIDE ? "left" : ""].filter(Boolean).join(" and the ");
+    return side(0) ? [` The point ${n} lies outside the picture, beyond the ${side(0)} edge.`] : side(0.15) ? [` The point ${n} lies at the ${side(0.15)} edge.`] : [];
+  });
+  const say = SAY[stage] + places.join("") + (places.some((x) => x.includes("outside")) ? " Turn g towards 210 degrees. There you see all points." : "");
   const kept = !!s && found.some((p) => Math.hypot(p[0] - s.six[0], p[1] - s.six[1]) < 1e-6);
   return (
     <>

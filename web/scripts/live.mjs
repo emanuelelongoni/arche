@@ -27,11 +27,14 @@ if (what === "where") {
       continue;
     }
     const from = new URL(`/_next/static/${file}`, SITE);
+    const code = await (await fetch(from)).text();
     // The file names its map in its last line.
-    const named = /\/\/# sourceMappingURL=([\w~.-]+\.map)\s*$/.exec(await (await fetch(from)).text())?.[1];
+    const named = /\/\/# sourceMappingURL=([\w~.-]+\.map)\s*$/.exec(code)?.[1];
     const r = named ? await fetch(new URL(named, from)) : { ok: false, status: "none named" };
     if (!r.ok) {
-      console.log(`${place}: no map (${r.status}). The file is of another release: read it from the build of the commit that the report names.`);
+      // On the site the maps are only for who is signed in to Vercel ("Protected Source Maps"). Names of properties and words stay as we wrote them, so the code itself can be searched for.
+      const here = code.split("\n")[line - 1]?.slice(Math.max(0, column - 121), +column + 80);
+      console.log(`${place}: no map (${r.status})${here && named ? `. Search our code for what stands there:\n  ${here}` : ". The file is of another release: read it from the build of the commit that the report names."}`);
       continue;
     }
     const map = await r.json();

@@ -37,7 +37,7 @@ With fewer than 20 loads, note it and look again the next day. Everybody can sen
 
 A finding has the shape that the editors' comments have, so that one triage can take both: `id`, `source: "site"`, `page`, `where`, `words`, `version` (the commit), `at`.
 
-1. `node web/scripts/live.mjs where '<file:line:column>'` says which line of ours stands at a place.
+1. `node web/scripts/live.mjs where '<file:line:column>'` says which line of ours stands at a place, or shows the code there if Vercel keeps the map to itself. An error in Safari often names a place a few signs before the fault.
 2. Look in the open pull requests and the notes of the last round. What is known is not reported again.
 3. Make it happen in a test, mend it on a branch, and open a pull request as [AGENTS.md](../../AGENTS.md) asks. A pull request says what broke and where. The repository is public: no logs, addresses, cities, numbers of visitors or names of accounts go into it.
 4. What cannot be mended so, or needs a choice, a setting or money, goes to the owner in one message.

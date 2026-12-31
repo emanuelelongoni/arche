@@ -2,6 +2,7 @@
 import katex from "katex";
 import { Marked } from "marked";
 import { hasAtom, hasReading, loadAtom } from "./repo";
+import { onSite } from "./subjectKeys";
 
 const marked = new Marked({ gfm: true });
 
@@ -90,7 +91,7 @@ export function shape(md: string): string {
 
 /** A link to a reading that is not here yet: its words stay, and say so. It is a link again as soon as the reading is there. */
 const toCome = (html: string) =>
-  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : `${words} <span class="to-come">(to come)</span>`));
+  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : !onSite(id) ? words : `${words} <span class="to-come">(to come)</span>`));
 
 /** Markdown with mathematics to HTML. */
 export function md(source: string, options: RenderOptions = {}): string {

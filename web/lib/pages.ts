@@ -6,6 +6,7 @@ import { developments, figures, readingOf, type Block, type Section } from "./de
 import { teachHtml } from "./drills";
 import { atomTitle, inline, md } from "./render";
 import { ROOT, hasAtom, type LeanRecord } from "./repo";
+import { onSite } from "./subjectKeys";
 
 const DIR = path.join(ROOT, "library", "pages");
 
@@ -83,7 +84,7 @@ export function pageOf(id: string): PageView | null {
   const entry = ({ atom, name, says, how, more }: RawEntry): Entry => ({ atom: atom && hasAtom(atom) ? atom : undefined, name: inline(name), says: inline(says), how: how ? inline(how) : "", more });
   const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).flatMap((k) => {
     const g = front.neighbours?.[k];
-    return g ? [{ title: GROUPS[k], note: g.note ? teachHtml(g.note, figures(devs)) : "", items: g.items.map(entry) }] : [];
+    return g ? [{ title: GROUPS[k], note: g.note ? teachHtml(g.note, figures(devs)) : "", items: g.items.filter((i) => !i.atom || onSite(i.atom)).map(entry) }] : [];
   });
   const dev = typeof front.reading === "string" ? developments().get(front.reading) : undefined;
   const maths = path.join(DIR, `${id}.mathematics.yaml`);

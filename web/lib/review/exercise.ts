@@ -2,6 +2,7 @@
 import { parse } from "yaml";
 import { blocks } from "../../inquiry/parse.js";
 import { formOf, wordsOf, type Form, type Item } from "../form.ts";
+import { onSite } from "../subjectKeys.ts";
 import { incoming, listDir, loadAtom, readText } from "../repo.ts";
 
 /** What library/rubrics says of an exercise. */
@@ -49,6 +50,7 @@ const readBefore = (items: Item[], notes: Form["notes"]) =>
 
 /** What stands in `:::write <name> …` on a page or in a reading: the question, hints, and one good answer. */
 function written(page: string, name: string): Omit<Exercise, "id"> | null {
+  if (!onSite(page)) return null;
   for (const folder of ["pages", "developments"]) {
     if (!listDir("library", folder).includes(`${page}.md`)) continue;
     const { items, notes } = formOf(readText("library", folder, `${page}.md`).replace(/^---\n[\s\S]*?\n---\n/, ""));

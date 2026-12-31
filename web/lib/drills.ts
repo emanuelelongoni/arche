@@ -6,6 +6,7 @@ import { isBrief, keyOf, writtenOf, type DrillView, type FamilyView, type PileIt
 import { escapeHtml, inline, md } from "./render";
 import { ROOT, listDir, type LeanRecord } from "./repo";
 import { signOf, type Signs } from "./study/signs";
+import { onSite } from "./subjectKeys";
 
 const DIR = path.join(ROOT, "library", "drills");
 
@@ -42,7 +43,7 @@ function read() {
   const piles = new Map<string, RawPile>();
   const drills = new Map<string, RawDrill>();
   for (const f of existsSync(DIR) ? listDir("library/drills") : []) {
-    if (!f.endsWith(".yaml") || f === "background.yaml") continue;
+    if (!f.endsWith(".yaml") || f === "background.yaml" || !onSite(f)) continue;
     const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; tools?: string[]; piles?: RawPile[] };
     for (const p of file.piles ?? []) {
       piles.set(`${file.owner}#${p.name}`, p);

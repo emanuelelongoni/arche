@@ -546,7 +546,6 @@ export function mountWay(root) {
   function entry(i) {
     const e = D.entries[i];
     if (!e) return lost();
-    if (D.families[e[7]][1] === null) return location.replace("/atom/" + e[0]);
     const f = e[7],
       [name, t] = D.families[f],
       l = t < 0 ? [] : Ref.theme(D, f),
@@ -578,7 +577,7 @@ export function mountWay(root) {
   }
   /** The start page, with one entry shown where it stands. */
   function land(i) {
-    if (D.entries[i] && (D.families[D.entries[i][7]][1] ?? -1) < 0) return location.replace("/atom/" + D.entries[i][0]);
+    if (D.entries[i] && D.families[D.entries[i][7]][1] < 0) return location.replace("/atom/" + D.entries[i][0]);
     start(true);
     const w = placeOf(`e${i}`);
     if (!w) return;

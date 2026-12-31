@@ -125,7 +125,7 @@ for (const width of [1280, 390])
     await expect(offers).toHaveCount(4);
     // What one knows from elsewhere changes the offers.
     const before = await offers.allTextContents();
-    await page.getByRole("checkbox", { name: "Philosophy" }).check();
+    await page.getByRole("checkbox", { name: "Programming" }).check();
     await expect.poll(() => offers.allTextContents()).not.toEqual(before);
     await page.getByText("All goals: ideas").click();
     await page.getByRole("button", { name: "Filling the gaps" }).click();

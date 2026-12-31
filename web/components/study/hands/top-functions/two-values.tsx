@@ -30,8 +30,8 @@ export default function TwoValues() {
         <path className="guide" d="M190 135H450M320 15V255" />
         <path className="image" d={`M${path}`} />
         <circle className="zero" cx={zx} cy={zy} r="8" />
-        {pair === 1 && <circle className="hole" cx={P([-1, 0])[0]} cy={P([-1, 0])[1]} r="6" />}
         <circle className="moving" cx={px} cy={py} r="8" />
+        {pair === 1 && <circle className="hole" cx={P([-1, 0])[0]} cy={P([-1, 0])[1]} r="5" />}
         <path className="image" d={`M${L} ${Y}H${L + W}`} />
         <circle className="zero" cx={L} cy={Y} r="8" />
         <circle className="hole" cx={L + W} cy={Y} r="6" />
@@ -47,7 +47,7 @@ export default function TwoValues() {
         <p className="big">
           Distance from 0 on the stretch {dec(t)}, distance of the images {dec(d)}
         </p>
-        <p>{t < 0.8 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "The images are very near. At t = π itself both functions are 0, as at t = 0. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : "Here the two values tell the point from 0 clearly."}</p>
+        <p>{t < 0.8 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "The images are very near. At t = π itself both functions are 0, as at t = 0. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : pair === 1 && t > 5.9 ? "The image comes near to the point (−1, 0), but it never gets there. The two values tell the point from 0 clearly." : "Here the two values tell the point from 0 clearly."}</p>
       </div>
     </>
   );

@@ -14,7 +14,7 @@ const MOST = 5;
 /** So many times in a row the account was not reached. Once is a train in a tunnel. */
 const AWAY = 3;
 /** The kinds of pages, by the first part of the address. */
-const PAGES = ["about", "account", "arc", "atlas", "atom", "board", "connect", "crown", "day", "desk", "drill", "family", "find", "guide", "inquiry", "library", "map", "mistake", "next", "plan", "privacy", "read", "reports", "subject", "techniques", "treatise", "views", "way"];
+const PAGES = ["about", "account", "arc", "atlas", "atom", "board", "connect", "crown", "day", "desk", "drill", "false", "family", "find", "guide", "inquiry", "library", "map", "mistake", "next", "plan", "privacy", "read", "reports", "subject", "techniques", "treatise", "views", "way"];
 let cleaned = false;
 
 export function kind(path: string): string {

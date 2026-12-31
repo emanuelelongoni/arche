@@ -23,10 +23,10 @@ export default function Track() {
   return (
     <>
       <p>
-        The gate is at the top, and the runners go round clockwise. Start at <Scrub value={s} min={1} max={999} px={2} label="The start, in thousandths of the track" show={(v) => dec(v / 1000, 3)} on={(v) => (setS(v), setN(0))} /> of the track.
+        The gate is at the top, and the runners go round clockwise. Start at <Scrub value={s} min={1} max={999} px={2} label="The start as a part of the track" show={(v) => dec(v / 1000, 3)} on={(v) => (setS(v), setN(0))} /> of the track.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The runner is at ${dec(x, 3)} of the round track`}>
+        <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The runner is at about ${dec(x, 3)} of the round track`}>
           <circle className="rl-pale" cx={230} cy={230} r={R} style={{ fill: "none" }} />
           <path className="rl-dash" d={`M${at(0, R - 22)}L${at(0, R + 22)}`} />
           <text x={230} y={230 - R - 32} textAnchor="middle">the gate</text>

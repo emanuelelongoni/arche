@@ -215,7 +215,7 @@ piles:
       load: 2
       belief: Finiteness only makes the proof shorter.
     form: choice
-    question: A common time $N$ is known for $\varepsilon$. Which step of the proof of stability needs that $N$ is one number?
+    question: A common time $N$ is known for $\varepsilon$. If it is $0$, we take $1$ instead, so let $N \ge 1$. Which step of the proof of stability needs that $N$ is one number?
     options:
     - that each $T^n$ is continuous
     - that one can choose a positive radius for each time before $N$ and take the smallest of those chosen
@@ -225,7 +225,7 @@ piles:
     - ''
     - This has nothing to do with $N$.
     answer: 1
-    explanation: Before the time $N$ there are only the start itself and the maps $T, \dots, T^{N-1}$. For each of them one chooses a positive $\delta$ that serves for it, and finitely many positive numbers have a smallest one, which is positive. Infinitely many need not have one. For example, no positive number is smaller than all of $1, \frac12, \frac13, \dots$
+    explanation: Before the time $N$ there are only the start itself and the maps $T, \dots, T^{N-1}$. For each of them one chooses a positive $\delta$ that serves for it. These are $N$ positive numbers, at least one, so there is a smallest one among them, and it is positive. Infinitely many need not have one. For example, no positive number is smaller than all of $1, \frac12, \frac13, \dots$
     lean:
       status: open
       scope: To be written.

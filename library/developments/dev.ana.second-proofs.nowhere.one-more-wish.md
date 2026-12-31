@@ -115,7 +115,8 @@ They all lie in $[0, 1]$, so [a subsequence converges](/atom/ana.line.bolzano-we
 
 $$g(x) = p(x) + r\,s(Kx) .$$
 
-[^fine]: The height of $r\,s(Kx)$ is at most $\frac r2$, whatever $K$ is. So $g$ stays in the ribbon with its edges. Take a slightly smaller $r$ to be strictly inside.
+[^fine]: ![fine]
+  In the picture $f$ is a polynomial itself, the straight line in the middle, and we take $p = f$. The teeth rise by $\frac r2$ above it. For the height of $r\,s(Kx)$ is at most $\frac r2$, whatever $K$ is. So $g$ stays in the ribbon with its edges. Take a slightly smaller $r$ to be strictly inside.
 
 The zigzag has the slopes $rK$ and $-rK$. Every $x$ lies on one of its straight pieces, and for another $y$ on the same piece
 
@@ -169,7 +170,7 @@ And yet "no slope at any point" is a wish for each point, too, and there are as 
 This was your guess. Compare:
 :::
 
-Repairing one function wish by wish works only if no repair spoils an earlier one. Nobody has to begin anew if each wish is granted by most functions and the wishes fit on a list. Then one function grants them all. What would you do with a wish for each point of the interval?
+Whoever repairs one function wish by wish has to check that all the wishes hold in the end. For an endless list this is hard, since even a uniform limit can lose a wish that held at every stage: the constants $1, \frac12, \frac13, \dots$ are not $0$ at the point $0$, and their limit is. Nobody has to begin anew if each wish is granted by most functions and the wishes fit on a list. Then one function grants them all. What would you do with a wish for each point of the interval?
 
 :::write whole-proof proof | Few functions have a slope
 Let $F_n$ be the set of all continuous $f$ on $[0, 1]$ for which there is $x$ in $[0, 1]$ with $|f(y) - f(x)| \le n|y - x|$ for all $y$ in $[0, 1]$. Prove that each function with a derivative at one point at least lies in some $F_n$, that $F_n$ is closed, and that it contains no ball. You may use that near every continuous function there is a polynomial.
@@ -182,7 +183,7 @@ For the last part, a zigzag may be low and steep at once.
 
 *Closed.* Let $f_k \in F_n$ converge to $f$, with the points $x_k$. Pass to a subsequence with $x_k \to x$. Then $f_k(x_k) \to f(x)$, since $|f_k(x_k) - f(x)| \le \max|f_k - f| + |f(x_k) - f(x)|$. In $|f_k(y) - f_k(x_k)| \le n|y - x_k|$ let $k \to \infty$.
 
-*No ball.* Let $f$ and $r > 0$ be given. Let $p$ be a polynomial with $|p - f| \le \frac r4$ everywhere, and $L$ a bound for $|p'|$ on $[0, 1]$. Let $g(x) = p(x) + r\,s(Kx)$ with $s$ the distance to the nearest integer. Then $|g - f| \le \frac r4 + \frac r2 < r$. Each $x$ lies on a piece of length $\frac1{2K}$ on which $r\,s(Kx)$ is straight with slope $\pm rK$, at least if $K$ is a whole number. For another $y$ of the piece $|g(y) - g(x)| \ge (rK - L)|y - x|$. For $rK > L + n$ this is more than $n|y - x|$, so $g \notin F_n$.
+*No ball.* Let $f$ and $r > 0$ be given. Let $p$ be a polynomial with $|p - f| \le \frac r4$ everywhere, and $L$ a bound for $|p'|$ on $[0, 1]$. Choose a positive integer $K$ with $rK > L + n$, and let $g(x) = p(x) + r\,s(Kx)$ with $s$ the distance to the nearest integer. Then $|g - f| \le \frac r4 + \frac r2 < r$. Each $x$ lies on a piece of length $\frac1{2K}$ on which $r\,s(Kx)$ is straight with slope $\pm rK$. For another $y$ of the piece $|g(y) - g(x)| \ge (rK - L)|y - x|$. As $rK - L > n$, this is more than $n|y - x|$, so $g \notin F_n$.
 :::
 
 ## What to take with you

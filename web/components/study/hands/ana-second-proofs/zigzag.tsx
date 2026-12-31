@@ -20,9 +20,17 @@ export default function Zigzag() {
   const { f, most } = wave(a / 100, b / 100);
   const w = r / 100;
   const need = Math.floor((100 * (most + n)) / r + 1e-9) + 1;
-  // The slope of the zigzag in hundredths is a whole number. The bounds are rounded to the safe side.
-  const steep = Math.floor(r * K - 100 * most) / 100;
   const enough = K >= need;
+  // The least absolute slope of the sum on a straight piece of the zigzag, and the numbers that are shown. They are rounded to the
+  // safe side, with as many places as it takes to see that the bound is more than n, or more than 0.
+  const bound = (r * K) / 100 - most;
+  const shown = (places: number) => {
+    const u = 10 ** places;
+    return { low: Math.floor(bound * u + 1e-7) / u, high: Math.ceil(most * u - 1e-7) / u };
+  };
+  let places = 2;
+  while (places < 6 && bound > 1e-9 && shown(places).low <= (enough ? n : 0)) places++;
+  const { low, high } = shown(places);
   const equal = most === 0 && r * K === 100 * n;
   // A fine mesh that contains all corners of the zigzag.
   const mesh = 2 * K * Math.ceil(100 / K);
@@ -42,13 +50,13 @@ export default function Zigzag() {
           <path className="rl-wash" d={`M${[...edge(1), ...edge(-1).reverse()].join("L")}Z`} />
           <path className="rl-pale" d={graph(f, X, Y, 0, 1, 100)} />
           <path className="rl-a" style={{ strokeWidth: K > 150 ? 0.6 : 1.8 }} d={"M" + Array.from({ length: mesh + 1 }, (_, i) => i / mesh).map((x) => `${round(X(x))} ${round(Y(f(x) + w * near(K * x)))}`).join("L")} />
-          <Grip svg={svg} x={X(0.25)} y={Y(q)} now={Math.round(q * 100)} min={25} max={75} kind="b" label="The height of your curve at one quarter" move={(_, y) => pull("q", (330 - y) / 290)} nudge={(d) => put(a + d, b)} />
-          <Grip svg={svg} x={X(0.125)} y={Y(e)} now={Math.round(e * 100)} min={0} max={100} kind="b" label="The height of your curve at one eighth" move={(_, y) => pull("e", (330 - y) / 290)} nudge={(d) => put(a, b + d)} />
+          <Grip svg={svg} x={X(0.25)} y={Y(q)} now={Math.round(q * 100)} min={25} max={75} says={dec(q)} kind="b" label="The height of your curve at one quarter" move={(_, y) => pull("q", (330 - y) / 290)} nudge={(d) => put(a + d, b)} />
+          <Grip svg={svg} x={X(0.125)} y={Y(e)} now={b} min={-15} max={15} says={`about ${e.toFixed(4)}`} kind="b" label="The height of your curve at one eighth" move={(_, y) => pull("e", (330 - y) / 290)} nudge={(d) => put(a, b + d)} />
         </svg>
         <Said tall="13em">
           <p className="big">{enough ? `Steeper than ${n} near every point, and still inside the ribbon.` : equal ? `The bound equals ${n}. It must exceed ${n}.` : "Not steep enough to be sure."}</p>
           <p>
-            The slopes of your curve have absolute values up to {dec(Math.ceil(100 * most) / 100)}. The zigzag has the slope {dec((r * K) / 100)}, up or down. {steep > 0 ? `So from every point there are chords of the sum, as short as you like, whose slope has an absolute value of at least ${dec(steep)}.` : "Your curve could still make up for it."}
+            The slopes of your curve have absolute values up to {dec(high, places)}. The zigzag has the slope {dec((r * K) / 100)}, up or down. {low > 0 ? `So from every point there are chords of the sum, as short as you like, whose slope has an absolute value of at least ${dec(low, places)}.` : "Your curve could still make up for it."}
           </p>
           <p>{enough ? "However narrow the ribbon is, and however steep you want it, a finer zigzag will do." : `With ${need} teeth it is enough.`}</p>
         </Said>

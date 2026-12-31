@@ -119,7 +119,9 @@ $uv - vw + wu$. This is the excentre opposite to $a$.
 
 Now take a polynomial in $a$ and $\bar a$ that gives the incentre along a first piece of the walk. It agrees with our point for infinitely many places of $a$, so it agrees with it on the whole walk, by the argument with the coefficients. But the polynomial returns after one round, and the point does not. *So there is no such polynomial.*
 
-(The incentre itself does not become an excentre, of course. Suppose that $a$ comes first to $b$ and then to $c$. When $a$ passes through $b$ there is no triangle for a moment, and both points come to $b$. The short arc between $a$ and $b$ closes and opens again, and its middle goes on without a jump. But the arc from $b$ to $c$ without $a$ is now the other one, and so is the arc from $c$ to $a$ without $b$. Their middles jump to the opposite points. So the incentre turns a corner at $b$, and the point that goes on smoothly with the root $u$ is now $-m_a - m_b + m_c$. This is $2m_c - j$, the excentre opposite to $c$. When $a$ passes through $c$, the signs of $m_a$ and $m_c$ change in the same way. Then the point is $m_a - m_b - m_c = 2m_a - j$, the excentre opposite to $a$.)
+(The incentre itself does not become an excentre, of course. Suppose that $a$ comes first to $b$ and then to $c$. When $a$ passes through $b$ there is no triangle for a moment, and both points come to $b$. The short arc between $a$ and $b$ closes and opens again, and its middle goes on without a jump. But the arc from $b$ to $c$ without $a$ is now the other one, and so is the arc from $c$ to $a$ without $b$. Their middles jump to the opposite points. The incentre [turns a corner][^corner] at $b$, and the point that goes on smoothly with the root $u$ is now $-m_a - m_b + m_c$. This is $2m_c - j$, the excentre opposite to $c$. When $a$ passes through $c$, the signs of $m_a$ and $m_c$ change in the same way. Then the point is $m_a - m_b - m_c = 2m_a - j$, the excentre opposite to $a$.)
+
+[^corner]: Let $M$ be the limit of $m_b$ just before $a$ comes to $b$. Then $m_a$ is $-M$ before this moment and $M$ after it. On each side $m_b$ and $m_c$ turn together, by half the angle that $a$ walks, and $m_a$ is fixed. So $j = m_a + m_b + m_c$ runs on a circle about $-M$ before and on a circle about $M$ after. At $b$ the arrows from the two centres are $b + M$ and $b - M$. They are perpendicular, because $|b| = |M| = 1$, and neither is $0$, because $M^2 = bc \ne b^2$. So the way of the incentre turns by a right angle there.
 
 This does not mean that one cannot construct the incentre. The compass takes square roots, and halving angles is one of the first things that one learns with it. *"No polynomial" excludes only the formulas made of sums and products.* In the formula with the roots one has to choose the signs, and the choice depends on the whole triangle: each of the three middles must lie on the arc that does not contain the third corner.
 
@@ -161,7 +163,7 @@ Let $j$ be the incentre of three points $a, b, c$ of the unit circle.
 +++ hint
 For (a) use the same moving corner. For (b) and (c) use $j = m_a + m_b + m_c$ and $j_a = 2m_a - j$.
 +++
-(a) No. For $b = 1$, $c = -1$, $a = u^2$ the incentre is $(1 + i)u - i$, and its mirror image is $(1 - i)u^{-1} + i$. The product is $2 + 1 + i(1 + i)u - i(1 - i)u^{-1} = 3 - (1 - i)u - (1 + i)u^{-1}$. It contains odd powers of $u$, and a polynomial would give only even ones. The same argument with infinitely many zeros shows that it cannot be one.
+(a) No. For $b = 1$, $c = -1$ and $a = u^2$ with $u = e^{it}$, $0 < t < \frac\pi2$, the incentre is $(1 + i)u - i$, and its mirror image is $(1 - i)u^{-1} + i$. The product is $2 + 1 + i(1 + i)u - i(1 - i)u^{-1} = 3 - (1 - i)u - (1 + i)u^{-1}$. It contains odd powers of $u$, and a polynomial would give only even ones. The same argument with infinitely many zeros shows that it cannot be one.
 
 (b) $j_a + j_b + j_c = 2(m_a + m_b + m_c) - 3j = 2j - 3j = -j$.
 

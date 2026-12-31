@@ -24,6 +24,15 @@ test("the difference of the lanes counts the turns", () => {
     near(x.other - x.length, TAU * 0.1 * turns, 1e-4);
   }
 });
+test("a lane is measured well at a tight bend, and a road that stops has no lane", () => {
+  const with2 = (k: number, q: [number, number]) => ([[4, 0], [2, 1], [1, 4], [-2, 2], [-4, 0], [-1, -2], [2, -4]] as [number, number][]).map((p, j) => (j === k ? q : p));
+  const a = lane(with2(2, [-1, 4]), 0.4), b = lane(with2(1, [2.5, -1]), 0.4);
+  assert.equal(a.turns, 1);
+  near(a.other, 27.29173, 1e-4);
+  near(a.other - a.length, TAU * 0.4, 1e-4);
+  assert.equal(b.turns, -1);
+  assert.ok(lane([0, 1, 2, 3, 4, 5, 6].map((j) => [j - 3, 0]), 0.4).still);
+});
 test("a road from its radii closes without the first wave, and then has at least four vertices", () => {
   const end = bent(radius(1, 0, 0, 0)).at(-1)!;
   near(end[0], Math.PI);

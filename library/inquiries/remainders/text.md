@@ -105,7 +105,7 @@ One need not try the clock $10$ if one has tried $2$ and $5$. If there is a solu
 A polynomial equation with whole coefficients has a solution on every clock if it has one on each clock $p^e$, where $p$ is a prime and $e \ge 1$.
 :::
 
-[The numbers of solutions on such clocks are even multiplied.](A:nt.remainders.one-prime-power)
+[The numbers of solutions are even multiplied.](A:nt.remainders.one-prime-power) For a clock $m > 1$ take for each prime that divides $m$ the largest power of it that divides $m$. The number of solutions on the clock $m$ is the product of the numbers on these clocks. (They must have no common factor: $x^2 = 0$ has one solution on the clock $2$, two on the clock $8$, and four on the clock $16$.)
 
 But the powers count. Two squares can give $2028$ on the clock $3$, by $0 + 0$, and on the clock $9$ they cannot.
 
@@ -229,7 +229,7 @@ Let $p$ be a prime and $j \ge 1$. On the clock $p$ the sum $S_j$ is $-1$ if $p -
 :::try sums
 Prove the rest: that such a $c \ne 0$ exists if $p - 1$ does not divide $j$, and that the sum is $-1$ if it does.
 +++ A hint
-By Fermat you may replace $j$ by its remainder on division by $p - 1$.
+By Fermat you may replace the exponent in $c^j$ by its remainder on division by $p - 1$, if $c$ is not $0$. The term $0^j = 0$ stays by itself.
 +++ Ours
 Let $r$ be the remainder of $j$ on division by $p - 1$. Then $c^j = c^r$ for every $c$ that is not $0$. If $0 < r < p - 1$, the equation $c^r = 1$ has at most $r$ solutions on the clock $p$, fewer than there are places other than $0$. So there is a $c \ne 0$ with $c^r \ne 1$.
 
@@ -256,7 +256,7 @@ For $p = 7$ this is $N \equiv -\binom32 k = -3k$. For $k = 11$ that is $-33$, wh
 
 And now look at the right side. In the binomial coefficient only numbers up to $\frac{p-1}2$ are multiplied, and $p$ divides none of them. If $p$ does not divide $k$ either, then the right side is not $0$ on the clock $p$. *So $N$ is not divisible by $p$. So $N$ is not $0$.* There is a solution, and we have not seen it.
 
-The remainder $0$ would not have been enough, for $0$ itself is a multiple of $p$. (Here it comes only if $p$ divides $k$, and then one can see the solutions of $y^2 = x^3$: they are the pairs $(t^2, t^3)$, one for each $t$, so $N = p$.) A remainder other than $0$ promises something. The remainder $0$ by itself promises nothing.
+The remainder $0$ would not have been enough, for $0$ itself is a multiple of $p$. (Here it comes only if $p$ divides $k$, and then one can see the solutions of $y^2 = x^3$: they are the pairs $(t^2, t^3)$, one for each $t$, so $N = p$. For $x = 0$ gives $y = 0$ and comes only from $t = 0$. And if $x \ne 0$, only $t = \frac yx$ is possible, and it does, since $t^2 = \frac{x^3}{x^2} = x$ and $t^3 = tx = y$.) A remainder other than $0$ promises something. The remainder $0$ by itself promises nothing.
 
 :::try gap
 Finish the proof that no clock ever objects. Let $p$ leave $1$ on division by $3$. Find a solution on the clock $p$ from which one can climb to all clocks $p^e$. What if $p$ divides $k$? What if $y \equiv 0$?
@@ -401,11 +401,11 @@ Let $u$ and $v$ be whole numbers that agree on some clocks, no two of which have
 For the product divides $u - v$, and the only multiple of it that is small enough is $0$. Both numbers of Cole have $21$ digits. The product of the primes from $2$ to $59$ has $22$ digits. So if the two agree on these seventeen clocks, they are equal.
 
 :::try books
-Two libraries each have a file with a million letters, and they want to know over the telephone whether the two are the same. Read each file as one huge number, with $8$ binary digits for each letter. One library chooses at random a prime below $10^{12}$, each with the same chance. It reads out this prime and the remainder of its number. Suppose the files differ. How likely is it that the clock does not notice? There are more than $37\,000\,000\,000$ primes below $10^{12}$.
+Two libraries each have a file with a million letters, and they want to know over the telephone whether the two are the same. Read each file as one huge number, with $8$ binary digits for each letter. One library chooses at random a prime below $10^{12}$, each with the same chance. It reads out this prime and the remainder of its number. Suppose the files differ. Find a bound, the same for all such files, for the chance that the clock does not notice. There are more than $37\,000\,000\,000$ primes below $10^{12}$.
 +++ A hint
 How many different primes can divide the difference of the two numbers?
 +++ Ours
-The difference is less than $2^{8\,000\,000}$. If $r$ different primes divide it, it is at least $2^r$. So fewer than $8\,000\,000$ primes divide it. The clock fails only if it is one of these. The chance is less than $\frac{8\,000\,000}{37\,000\,000\,000}$, which is less than one in $4600$.
+The difference is less than $2^{8\,000\,000}$. If $r$ different primes divide it, it is at least $2^r$. So fewer than $8\,000\,000$ primes divide it. The clock fails exactly if it is one of these. How many there are below $10^{12}$ depends on the files. But in every case the chance is less than $\frac{8\,000\,000}{37\,000\,000\,000}$, which is less than one in $4600$.
 
 Two numbers of at most twelve digits replace a million letters. If that is not safe enough, choose three primes in this way, each without regard to the others. Then the chance is less than one in $97$ thousand million. But a clock agreed on once and for all would not do. Whoever knows it can change a file so that it does not notice.
 :::
@@ -442,7 +442,7 @@ So one asks two witnesses: all clocks, and the size. If an equation has solution
 
 If one asks only for fractions, the two witnesses are sometimes enough. Take an equation $ax^2 + by^2 + cz^2 = 0$ with whole numbers $a$, $b$, $c$, none of them $0$, and look for a solution other than $(0,0,0)$. Here clocks and size together decide, if one asks for real numbers that are not all $0$, and on each clock $p^e$ for a solution in which $p$ does not divide all three numbers. [That is a theorem of Adrien-Marie Legendre.](A:nt.quadratic.ternary) For cubes it breaks. The equation $3x^3 + 4y^3 + 5z^3 = 0$ [passes all these tests](A:nt.places.selmer), and it has no solution other than $(0,0,0)$, as Ernst Selmer showed in 1951.
 
-Both links speak of $p$-adic numbers where we speak of all clocks $p^e$. That comes to the same. On each clock $p^e$ there are only finitely many solutions of our kind, and each gives one on every smaller clock $p^d$. So one can choose a solution on the clock $p$ that comes from solutions on arbitrarily large clocks, then one on the clock $p^2$ that continues it and has the same property, and so on. Such a sequence is a $p$-adic solution other than $(0,0,0)$. Conversely, multiply a $p$-adic solution other than $(0,0,0)$ by a power of $p$, so that all three numbers are whole and $p$ does not divide all of them. Its remainders are the solutions on the clocks.
+Both links speak of $p$-adic numbers where we speak of all clocks $p^e$. That comes to the same. On each clock $p^e$ there are only finitely many solutions of our kind, and each gives one on every smaller clock $p^d$. So one can choose a solution on the clock $p$ that comes from solutions on arbitrarily large clocks, then one on the clock $p^2$ that continues it and has the same property, and so on. Such a sequence is a $p$-adic solution other than $(0,0,0)$. Conversely, take a $p$-adic solution other than $(0,0,0)$. Multiply it by a power of $p$, so that all three numbers are $p$-adic integers and $p$ does not divide all of them. It is still a solution, since all terms of the equation have the same degree. A $p$-adic integer has a remainder on each clock $p^e$, and these remainders are the solutions on the clocks.
 
 :::try strong
 Why must one ask for a solution in which $p$ does not divide all three numbers? Show that $ax^3 + by^3 + cz^3 = 0$ has a solution other than $(0,0,0)$ on the clock $8$, whatever $a$, $b$, $c$ are. Then show that the stronger demand is a fair one.

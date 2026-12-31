@@ -166,7 +166,10 @@ function* entries(): Generator<Entry> {
     if (a) heads.set(id, a);
   }
   const trains = new Map<string, string[]>();
-  for (const id of heads.keys()) for (const p of incoming(id).problems) trains.set(p, [...(trains.get(p) ?? []), id]);
+  const train = (p: string, id: string) => trains.set(p, [...new Set([...(trains.get(p) ?? []), id])]);
+  for (const id of heads.keys()) for (const p of incoming(id).problems) train(p, id);
+  // The exercises of a lesson have its name: x.grp.cosets.lagrange.01.
+  for (const [p, a] of heads) if (a.kind === "problem" && heads.has(p.replace(/^x\.(.+)\.[^.]+$/, "$1"))) train(p, p.replace(/^x\.(.+)\.[^.]+$/, "$1"));
   for (const [id, a] of heads) {
     // The solution of a problem is not for somebody who looks for the problem.
     if (a.kind === "solution" || !listed(id.split(".")[0])) continue;

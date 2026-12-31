@@ -70,6 +70,10 @@ test("keeps to the kinds that are asked for", () => {
     const five = search(asked).hits.slice(0, 5).map((h) => h.doc);
     assert.ok(five.filter((d) => d.kind === "problem").length >= 3 && five.some((d) => d.id.startsWith(own)), asked);
   }
+  // The same where only exercises are looked through, and what is about the thing goes before what uses it.
+  assert.ok(search("Lagrange's theorem", { kinds: new Set(["problem"]) }).hits[0].doc.id.startsWith("x.grp.cosets.lagrange."));
+  assert.ok(search("exercises on the class equation").hits.slice(0, 3).every((h) => h.doc.id.startsWith("x.grp.actions.class-equation.")));
+  assert.equal(search("exercises about ideals").hits[0].doc.id, "x.ring.maps.image-ideal");
   assert.ok(search("problems about sylow subgroups").hits.slice(0, 3).every((h) => h.doc.kind === "problem"));
 });
 

@@ -23,5 +23,5 @@ test("a name that only repeats a word goes into brackets, once", () => {
 });
 
 test("a sentence that waits for the name is left alone", () => {
-  for (const s of ["the order of [[grp.order]]", "By [[grp.lagrange]] it divides.", "This is false [[grp.lagrange]].", "a domain [[ring.domain|of this kind]]", "with [[no.such]]", "$G$ [[grp.normal]]"]) assert.equal(say(s), s);
+  for (const s of ["the order of [[grp.order]]", "By [[grp.lagrange]] it divides.", "This is false [[grp.lagrange]].", "a domain [[ring.domain|of this kind]]", "with [[no.such]]", "$G$ [[grp.normal]]", "the missing step, inside [[grp.normal]]"]) assert.equal(say(s), s);
 });

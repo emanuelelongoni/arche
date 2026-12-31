@@ -2,9 +2,9 @@
 // or a part of it, the reader would see it twice: "In every integral domain Integral domain, …".
 
 /** Words, each followed by one space, and then a link without words of its own. */
-const AFTER = /((?:[\p{L}][\p{L}'’–-]* ){1,8})\[\[([A-Za-z][\w-]*\.[\w.-]+)\]\]/gu;
+const AFTER = /(?<![\p{L}'’–-])((?:[\p{L}][\p{L}'’–-]* ){1,8})\[\[([A-Za-z][\w-]*\.[\w.-]+)\]\]/gu;
 /** After these a name is expected: "the order of [[…]]". */
-const LEADS = new Set("a an the this that these those each every any some no its their our by in of on at to from for with without under over into onto within through via as is are was be been being and or nor but not if when where while since because so then thus hence than like unlike between among against before after see use uses using used apply applies applying call calls cite cites follow follows need needs give gives say says prove proves show shows both also only just even case".split(" "));
+const LEADS = new Set("a an the this that these those each every any some no its their our by in of on at to from for with without under over into onto within through via as is are was be been being and or nor but not if when where while since because so then thus hence than like unlike between among against before after see use uses using used apply applies applying call calls cite cites follow follows need needs give gives say says prove proves show shows both also only just even case what which who whose how why inside outside above below near behind beside about except per".split(" "));
 
 const bare = (w: string) => {
   const s = w.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");

@@ -52,7 +52,7 @@ export default function Line() {
         </svg>
         <div className="duo__say" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>
-            You are at {say(now)}. {now.t === 1 ? `Both are integers: ${n} = ${Math.abs(now.x)}² + ${Math.abs(now.y)}².` : "Touch a crossing. The line through it leads to a second point."}
+            You are at {say(now)}. {now.t === 1 ? `Both are integers: ${n} = ${Math.abs(now.x)}² + ${Math.abs(now.y)}².` : "Touch a crossing and look where the line through it leads."}
           </p>
           <p aria-live="polite">
             {same && "You stand on this crossing. Choose another one."}

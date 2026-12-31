@@ -26,7 +26,7 @@ Multiply all nine signs, first row by row and then column by column.
 +++ Ours
 Row by row the nine signs give $1 \cdot 1 \cdot 1 = 1$. Column by column they give $1 \cdot 1 \cdot (-1) = -1$. But it is the same product. So the six wishes contradict each other.
 
-Five are always possible. Leave out one row, say the last. Put $+$ in the first two rows. The third row has to repair the columns, one sign for each: $+$, $+$, $-$. In the same way one can leave out another row, or a column.
+Five are always possible. Leave out one row, say the last. Put $+$ in the first two rows. The third row has to repair the columns, one sign for each: $+$, $+$, $-$. In the same way one can leave out another row. If the third column is left out, put $+$ everywhere. If the first or the second one is left out, put $-$ in the first row, in this column and in the third one, and $+$ everywhere else.
 :::
 
 There are $2^9 = 512$ ways to fill the boxes. One could try them all. But nobody who has seen the two products will do that. *The reason is shorter than the search*, and it convinces somebody who was not there.
@@ -86,7 +86,7 @@ Let the letters stand for the amounts. The first and the third equation give $a 
 :::
 
 :::found
-Equations that are only added either have a solution or have a reason, and one finds it by removing the unknowns one by one. The reason is a sum of multiples of the given equations, and it says $0 = 1$.
+Linear equations over a field either have a solution in this field or have a reason, and one finds it by removing the unknowns one by one. The reason is a sum of the given equations, each multiplied by a number from the field, and it says $0 = 1$.
 :::
 
 # The search that fails
@@ -184,11 +184,11 @@ The product $(x_i - s_i)\,\ell_{s_i}(x_i)$ is a number times $\prod_{t\in S}(x_i
 :::
 
 :::answer 1
-Every puzzle with finitely many possibilities has a solution or a reason, even if the reason is only the list of all failures. But there are infinitely many numbers. **If there is no solution, is there always a reason?**
+Every puzzle with finitely many possibilities has a solution or a reason, if the possible values are written down as equations too. Perhaps the reason is only the list of all failures. But there are infinitely many numbers. **If there is no solution, is there always a reason?**
 :::
 
 :::found
-A reason is a sum of multiples of the equations that is equal to $1$. If each unknown has only finitely many possible values, then the search that fails is a reason, written as a sum of products.
+A reason is a sum of multiples of the equations that is equal to $1$. If each unknown has only finitely many possible values, add for each one the equation that allows only these. Then the search that fails is a reason, written as a sum of products.
 :::
 
 # Too many to try
@@ -344,7 +344,7 @@ is a reason of degree $12$.
 :::piece dominoes
 :::
 
-*Press a domino to cut the row there*, until all parts have only one step. The order of the cuts counts. The piece shows the degree that comes out. Among all orders of the cuts the best degree for sixteen steps is $6$. (Other reasons, which are not made by such cuts, can have a slightly smaller degree. For two steps there is one of degree $2$: $1 = (1-x_0)(1-x_1) + x_0(1-x_1) + x_1(1-x_2) + x_1x_2$.)
+*Press a domino to cut the row there*, until all parts have only one step. The order of the cuts counts. The piece shows the degree that comes out. The degree is $2$ plus the largest number of cuts that lie one inside the other, for each of them multiplies by one more factor. Three cuts one inside the other give at most $8$ parts. So sixteen steps need four, and the best degree among all orders of the cuts is $6$. (Other reasons, which are not made by such cuts, can have a slightly smaller degree. For two steps there is one of degree $2$: $1 = (1-x_0)(1-x_1) + x_0(1-x_1) + x_1(1-x_2) + x_1x_2$.)
 
 So one should not walk along the row but ask in the middle. Samuel Buss and Toniann Pitassi showed in the 1990s that [this is nearly the best possible](https://doi.org/10.1006/jcss.1998.1585).
 
@@ -608,7 +608,7 @@ $$\tfrac2{\sqrt2}\big(a(b+b') + a'(b-b')\big) = \sqrt2\,S .$$
 So the right side is $\frac1{\sqrt2}(4 - \sqrt2\,S) = 2\sqrt2 - S$. Nobody asked whether $bb' = b'b$ or $aa' = a'a$.
 :::
 
-What can a square say here? Let the four actions also be symmetric, that is $v \cdot Aw = Av \cdot w$ for all vectors. Then $v \cdot M^2v = Mv \cdot Mv \ge 0$ for every sum $M$ of multiples of them. So $v \cdot Sv \le 2\sqrt2\,(v \cdot v)$ for every vector $v$, and $Sv = 3v$ is impossible for $v \ne 0$. For signs the bound was $2$. Between $2$ and $2\sqrt2 = 2.828\dots$ there is room. Is it used?
+What can a square say here? Let the four actions also be symmetric, that is $v \cdot Aw = Av \cdot w$ for all vectors. Let $M$ be a sum of these four actions, each multiplied by a real number. Then $M$ is symmetric too, and $v \cdot M^2v = Mv \cdot Mv \ge 0$. So $v \cdot Sv \le 2\sqrt2\,(v \cdot v)$ for every vector $v$, and $Sv = 3v$ is impossible for $v \ne 0$. For signs the bound was $2$. Between $2$ and $2\sqrt2 = 2.828\dots$ there is room. Is it used?
 
 :::try reach
 Write a number on each of the four places of the cards. Let $a$ exchange the rows, $a'$ change the signs in the bottom row, $p$ exchange the columns, and $q$ change the signs on the right. Take $b = \frac{p + q}{\sqrt2}$ and $b' = \frac{p - q}{\sqrt2}$. Show that $b^2 = b'^2 = 1$, and find $v$ with $Sv = 2\sqrt2\,v$.
@@ -622,7 +622,7 @@ To exchange the columns and then change the signs on the right is the opposite o
 We have $b + b' = \sqrt2\,p$ and $b - b' = \sqrt2\,q$. So $S = \sqrt2\,(ap + a'q)$. The action $ap$ moves each number to the opposite corner. The action $a'q$ changes the signs at the top right and at the bottom left, and twice at the bottom right. Let $v$ have $1$ at the top left and at the bottom right and $0$ at the two other places. Neither of the two actions changes it. So $Sv = \sqrt2\,(v + v) = 2\sqrt2\,v$.
 :::
 
-So the bound from the squares cannot be made smaller. In physics [the bound $2$ is due to John Bell](A:ana.quantum.bell), in this form to Clauser, Horne, Shimony and Holt, and [the bound $2\sqrt2$ to Boris Tsirelson](A:ana.quantum.tsirelson). There $S$ is put together from four averages, one for each pair of measurements. Measured values exceed $2$. So it cannot be that the particles carry signs that were fixed in advance, that what is measured far away does not matter, *and* that the signs have nothing to do with the choice of what is measured.
+So the bound from the squares cannot be made smaller. In physics [the bound $2$ is due to John Bell](A:ana.quantum.bell), in this form to Clauser, Horne, Shimony and Holt, and [the bound $2\sqrt2$ to Boris Tsirelson](A:ana.quantum.tsirelson). There $S$ is put together from four expected values, one for each pair of measurements. For suitable measurements quantum mechanics predicts $2\sqrt2$. So if it is right, it cannot be that the particles carry signs that were fixed in advance, that what is measured far away does not matter, *and* that the signs have nothing to do with the choice of what is measured. For then the expected value is at most $2$. An experiment gives only averages of finitely many measurements. They can exceed $2$ by chance too, and one has to take this into account.
 
 :::found
 Each world has its own reasons. Among real numbers they may use squares, and then there is again always a solution or a reason. Some reasons with squares also hold for symmetric linear actions. In them one may change the order only where this is allowed.
@@ -652,7 +652,7 @@ Here it is easy to find another reason. But we look for *one kind* of reason tha
 What do we expect of a reason, whatever it is? It is a finite text. Somebody can check it without having any ideas, so a program can do it. And if there is a solution, there is no reason. We ask no more than this.
 
 :::try two
-Suppose that there is a kind of reason for whole numbers such that every polynomial equation without a solution has one. Describe a program that decides for every polynomial equation whether it has a solution in whole numbers.
+Take polynomial equations whose coefficients are whole numbers, written as a finite list of terms. We look for whole numbers as values of all unknowns. Suppose that there is a kind of reason such that every one of these equations without a solution has one. Describe a program that decides for each of these equations whether it has a solution.
 +++ A hint
 A program can go through all lists of whole numbers, one after another. What else can it go through?
 +++ Another hint
@@ -664,7 +664,7 @@ All lists of $n$ whole numbers can be put in one sequence, and so can all finite
 David Hilbert asked for such a program in 1900. It was the tenth of his famous problems. In 1970 Yuri Matiyasevich completed a proof on which Martin Davis, Hilary Putnam and Julia Robinson had worked for many years: [there is no such program](A:logic.diagonal.mrdp).
 
 :::law No reasons for whole numbers
-Whatever one calls a reason: if a program can check it, and if no equation with a solution has one, then some polynomial equation has no solution in whole numbers and has no reason either.
+Whatever one calls a reason: if a program can check it, and if no equation with a solution has one, then some polynomial equation with whole numbers as coefficients has no solution in whole numbers and has no reason either.
 :::
 
 This is not a remark about our patience. There is an equation with nothing to find, and with nothing to say about it in the language that was chosen. If one takes a larger language, this equation may get a reason. But then there is another one.
@@ -702,11 +702,11 @@ Signs, finite puzzles, complex numbers, real numbers, actions, whole numbers. **
 :::ours
 It depends on where one looks for solutions, and a reason must use the rules of this place.
 
-- If one may only add, a sum of multiples of the equations says $0 = 1$. Always a solution or a reason.
-- For finite puzzles and for complex numbers the multiples are formed with polynomials. Always a solution or a reason.
+- For linear equations over a field a sum of the equations, each multiplied by a number from the field, says $0 = 1$. Always a solution in the field or a reason.
+- For finite puzzles and for complex numbers the multiples are formed with polynomials. Always a solution or a reason, if for a finite puzzle the equations that allow only the possible values are in the list.
 - Among real numbers one needs squares, and with them there is again always a solution or a reason.
 - For actions on arbitrary sets there is always a reason if there is no solution. But no kind of proof that a program can check shows every solution.
-- Among whole numbers no kind of reason that a program can check is enough.
+- Among whole numbers, for polynomial equations with whole numbers as coefficients, no kind of reason that a program can check is enough.
 
 A reason that was found in one world need not hold in another one. The table with nine signs is impossible and can be laid with four cards. And where there is no reason up to a given degree, there is a ghost, which passes every test by sums of multiples up to this degree.
 :::
@@ -785,6 +785,6 @@ This is a real reason, and its degree is $2$ for every $n \ge 1$. The left side 
 
 ## Still open
 
-A finite puzzle without a solution always has a reason, but it may be as long as the search. Is there a kind of reason that is always *short*? Let us say exactly what we ask. The puzzles are lists of conditions like those for the party: each one says that at least one of some named people comes, or does not come. The size of a puzzle is the length of its list, letter by letter. One program checks reasons, and its time grows no faster than some power of the size of the puzzle and the length of the reason. Every puzzle without a solution has a reason, and no other puzzle has one. The length of the shortest reason grows no faster than some power of the size of the puzzle. Sums of multiples over the complex numbers can be long: for the equations of $2k + 1$ people who want to form pairs, the number of all products of unknowns up to the degree that is needed grows faster than any power of $k$. Whether some other kind of reason is always short, nobody knows. [The questions for which a "yes" has a short text that can be checked quickly](A:logic.complexity.np) are called NP. Here one asks for such texts for the "no", and this is the question whether NP and coNP are the same.
+A finite puzzle without a solution always has a reason, but it may be as long as the search. Is there a kind of reason that is always *short*? Let us say exactly what we ask. The puzzles are lists of conditions like those for the party: each one says that at least one of some named people comes, or does not come. The size of a puzzle is the length of its list, letter by letter. One program checks reasons, and its time grows no faster than some power of the size of the puzzle and the length of the reason. Every puzzle without a solution has a reason, and no other puzzle has one. The length of the shortest reason grows no faster than some power of the size of the puzzle. Take sums of multiples over the complex numbers, and $2k + 1$ people who want to form pairs. A search that writes down all products of unknowns up to the degree that is needed has too much to write, for their number grows faster than any power of $k$. How many terms one reason needs, this does not say. Whether some kind of reason is always short, nobody knows. [The questions for which a "yes" has a short text that can be checked quickly](A:logic.complexity.np) are called NP. Here one asks for such texts for the "no". [Every question in NP can be translated quickly into a puzzle of our kind](A:logic.complexity.cook-levin). So short reasons for all these puzzles without a solution would give short texts for the "no" to every question in NP, and the other way round. This is the question whether NP and coNP are the same.
 
 For whole numbers there is no program. For fractions the same question was open for half a century. In 2026 a preprint claimed that there is none for them either. [A paper by Zhi-Wei Sun](https://arxiv.org/abs/2610.20691), in its version of December 2026, builds on it and says that this is so already for $27$ unknowns. This is new and has not been examined for long.

@@ -3,6 +3,10 @@
 
     python3 tools/astra_work.py next [certify|review] [--wait]  take the next piece of work, and say what it is
     python3 tools/astra_work.py next --lane LANE [--wait]      the same for a session that reads only one list of the plan
+    python3 tools/astra_work.py next certify --replies-only   only a returned certificate
+    python3 tools/astra_work.py next --lane LANE --replies-only   only a return to this reading lane
+    python3 tools/astra_work.py reconcile-claim                check an interrupted acquisition or renewal without posting
+    python3 tools/astra_work.py resume NAME                    show a live local assignment and prepare it if needed
     python3 tools/astra_work.py renew NAME                     renew a live review in this checkout
     python3 tools/astra_work.py save NAME [-m MESSAGE]         push the certificates so far, and keep the claim
     python3 tools/astra_work.py finish NAME --report FILE      check the certificates, push them, open the pull request
@@ -35,6 +39,7 @@ import json
 import os
 import platform
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -44,6 +49,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astra  # noqa: E402
+import astra_receipts as receipts  # noqa: E402
+from astra_receipts import desk, intent  # noqa: E402
 
 # Append a new issue when the current one fills. Earlier claims can still change turns in place.
 BOARDS = (1686, 3191)
@@ -75,6 +82,16 @@ class Claims(list):
     comment_count = 0
 
 
+def claim_data(match):
+    try:
+        data = receipts.decode(match[1])
+        if "comment" not in data and "url" not in data:
+            return data
+    except ValueError:
+        pass
+    sys.exit("astra: damaged or ambiguous claim record. Reconcile before proceeding.")
+
+
 def board():
     """All claims, oldest first. Comment IDs link successive rounds across issues."""
     out = Claims()
@@ -88,15 +105,20 @@ def board():
                     and command in ("/arche pause", "/arche resume")):
                 control = c["id"]
                 out.paused = command == "/arche pause"
-            found = CLAIM.search(c["body"]) if astra.ours(c) else None
-            if found:
-                out.append({**json.loads(found[1]), "comment": c["id"], "url": c["html_url"]})
+            if "<!-- astra-claim " in c["body"] and astra.ours(c):
+                found = CLAIM.search(c["body"])
+                if not found or c["body"].count("<!-- astra-claim ") != 1:
+                    sys.exit("astra: missing or more than one record in a claim comment. Reconcile before proceeding.")
+                out.append({**claim_data(found), "comment": c["id"], "url": c["html_url"]})
     out.sort(key=lambda claim: claim["comment"])
     return out
 
 
 def age(claim):
-    return (now() - datetime.datetime.fromisoformat(claim["at"])).total_seconds() / 3600
+    try:
+        return (now() - datetime.datetime.fromisoformat(claim["at"])).total_seconds() / 3600
+    except (ValueError, KeyError, TypeError):
+        sys.exit("astra: invalid claim time. Reconcile before proceeding.")
 
 
 def followed(claim, claims):
@@ -127,8 +149,12 @@ def written(claim, text):
     return f"{astra.quiet(text).replace('<!--', '&lt;!--')}\n\n<!-- astra-claim {hidden} -->"
 
 
+def working_text(claim, author):
+    return f"**{claim['name']}**: {author} is at work on\n\n" + "\n".join(f"- `{u}`" for u in claim["units"])
+
+
 def update(claim, text=None):
-    text = text or f"**{claim['name']}**: {astra.NAME} is at work on\n\n" + "\n".join(f"- `{u}`" for u in claim["units"])
+    text = text or working_text(claim, astra.NAME)
     astra.gh(f"issues/comments/{claim['comment']}", {"body": written(claim, text)}, "PATCH")
 
 
@@ -136,6 +162,25 @@ def certificate_history(c):
     # A first attempt put back before delivery can still go through the ordinary queue.
     return c["kind"] == "certify" and (c["state"] != "back" or any(
         key in c for key in ("place", "said", "left", "turn", "pending", "rejected")))
+
+
+def continuation(claim, claims):
+    """Rebuild the one legal successor from the board before its own comment."""
+    rows = [c for c in claims if c["comment"] == claim["after"]]
+    if len(rows) != 1:
+        return False
+    prior, = rows
+    if matches(prior, claims) != rows or followed(prior, claims) or "pending" in prior or (
+            "parent_hash" in claim and claim["parent_hash"] != receipts.digest(prior)):
+        return False
+    if prior["state"] == "done" and prior.get("turn") == ASTRA:
+        expected = again(prior, round=prior.get("round", 1) + 1)
+    elif prior["state"] == "working" and not holds(prior, claims) and (
+            prior["kind"] == "certify" or prior.get("round", 1) > 1):
+        expected = again(prior)
+    else:
+        return False
+    return expected == {k: v for k, v in claim.items() if k not in ("state", "at", "comment", "url", "attempt", "parent_hash")}
 
 
 def certificate_conflict(claim, claims):
@@ -148,18 +193,8 @@ def certificate_conflict(claim, claims):
                  (c["name"] == old["name"] or not units.isdisjoint(c["units"]))]
         if history_digest(trail) != old["history"]:
             return True
-    if "after" in claim:
-        prior = next((c for c in claims if c["comment"] == claim["after"]), None)
-        if not prior or followed(prior, claims) or prior.get("pending"):
-            return True
-        if prior["state"] == "done" and prior.get("turn") == ASTRA:
-            expected = again(prior, round=prior.get("round", 1) + 1)
-        elif prior["state"] == "working" and not holds(prior, claims):
-            expected = again(prior)
-        else:
-            return True
-        if expected != {k: v for k, v in claim.items() if k not in ("state", "at", "comment", "url")}:
-            return True
+    if "after" in claim and not continuation(claim, claims):
+        return True
     branch = branch_of(claim["name"])
     for other in claims:
         if other["kind"] != "certify":
@@ -186,41 +221,158 @@ def certificate_conflict(claim, claims):
     return False
 
 
-def take(claim):
-    """Post the claim. True if no earlier claim holds one of its units or its name."""
-    if claim["kind"] == "certify":
-        before = board()
-        if getattr(before, "paused", False):
-            sys.exit("New assignments paused by the owner.")
-        if certificate_conflict(claim, before):
-            return False
-    text = f"**{claim['name']}**: {astra.NAME} is at work on\n\n" + "\n".join(f"- `{u}`" for u in claim["units"])
-    posted = astra.gh(f"issues/{BOARD}/comments", {"body": written(claim, text)})
-    claim.update(comment=posted["id"], url=posted["html_url"])
-    time.sleep(SETTLE)
-    claims = board()
-    if getattr(claims, "paused", False):
-        astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
-        sys.exit("Paused during claim. No new work taken.")
-    if claim["kind"] == "certify":
-        if claim not in claims:
-            sys.exit("astra: cannot confirm the posted certificate claim. Reconcile before retrying.")
-        earlier = [c for c in claims if c["comment"] < claim["comment"]]
-        if certificate_conflict(claim, earlier):
-            astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
-            return False
+def review_conflict(claim, claims):
+    if "after" in claim and not continuation(claim, claims):
         return True
     units = set(claim["units"])
+    paired = set(with_drills(units))
     for other in claims:
-        if other["comment"] >= claim["comment"] or not holds(other, claims):
+        if other["comment"] == claim.get("after"):
             continue
         busy = held_for_review(other)
-        if other["name"] == claim["name"] or not units.isdisjoint(busy):
-            astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
-            print(f"Conflict with {other['name']} on {sorted(units.intersection(busy)) or 'piece name'} "
-                  f"at {other.get('url', other['comment'])}")
+        if claim.get("lane") in SHARED_LANES or other.get("lane") in SHARED_LANES:
+            overlap = not paired.isdisjoint(with_drills(busy))
+        else:
+            overlap = not units.isdisjoint(busy)
+        if (other["name"] == claim["name"] or overlap) and holds(other, claims):
+            return True
+    return False
+
+
+def conflicts(claim, claims):
+    return (certificate_conflict if claim["kind"] == "certify" else review_conflict)(claim, claims)
+
+
+def matches(claim, claims):
+    return [c for c in claims if c["comment"] == claim.get("comment") or
+            (claim.get("attempt") and c.get("attempt") == claim["attempt"])]
+
+
+def assignment(claim):
+    """Both a new attempt and an older receipt must describe a complete piece."""
+    units = claim.get("units")
+    if (claim.get("state") != "working" or "pending" in claim or not isinstance(units, list) or not units
+            or not all(isinstance(u, str) and ":" in u for u in units) or len(set(units)) != len(units)
+            or type(claim.get("round", 1)) is not int or claim.get("round", 1) < 1):
+        return False
+    if claim.get("round", 1) > 1 and not (type(claim.get("after")) is int and type(claim.get("place")) is int
+                                          and isinstance(claim.get("said"), str) and claim["said"].strip()):
+        return False
+    if claim.get("kind") == "certify":
+        return isinstance(claim.get("start"), str) and bool(claim["start"])
+    pins = claim.get("shas")
+    if (claim.get("kind") != "review" or type(claim.get("place")) is not int
+            or not isinstance(pins, dict) or set(pins) != set(units)):
+        return False
+    shas = list(pins.values())
+    if "assignment_sha" in claim:
+        if len(units) != 1 or not units[0].startswith("inquiry:"):
             return False
+        shas.append(claim["assignment_sha"])
+    return all(isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{40}", sha) for sha in shas)
+
+
+def complete(claim):
+    if "attempt" in claim and not (isinstance(claim["attempt"], str) and re.fullmatch(r"[a-f0-9]{32}", claim["attempt"])):
+        return False
+    return (assignment(claim) and type(claim.get("comment")) is int
+            and isinstance(claim.get("url"), str) and bool(claim["url"]))
+
+
+def confirmed(claim, claims, *, acquiring=False):
+    """Receipt identity is separate from precedence. Only a proven loser can withdraw."""
+    if matches(claim, claims) != [claim] or followed(claim, claims) or not complete(claim):
+        sys.exit(f"astra: cannot confirm the posted {claim['kind']} claim. Reconcile manually.")
+    if not holds(claim, claims) or age(claim) < 0:
+        if claim["kind"] == "review":
+            sys.exit("astra: review expired or invalid. Only a live review can be renewed or posted.")
+        sys.exit("astra: certificate claim expired or invalid. Reconcile before resuming.")
+    earlier = [c for c in claims if c["comment"] < claim["comment"]]
+    if "after" in claim:
+        prior = [c for c in earlier if c["comment"] == claim["after"]]
+        if len(prior) != 1 or matches(prior[0], claims) != prior or not continuation(claim, prior):
+            sys.exit("astra: predecessor changed or missing. Reconcile manually.")
+    # The earlier claimant wins an acquisition race. On restart wait for
+    # any later claimant to withdraw before assuming exclusive ownership.
+    others = earlier if acquiring else [c for c in claims if c["comment"] != claim["comment"]]
+    return not conflicts(claim, others)
+
+
+def check_current(claim, claims, checkpoint):
+    if "after" in claim:
+        current(next(c for c in claims if c["comment"] == claim["after"]))
+    before, after = current(claim)
+    if "attempt" in claim and (not checkpoint or after or before != astra.quiet(working_text(claim, checkpoint["author"]))):
+        sys.exit("astra: working comment edited. Reconcile before continuing.")
+
+
+def take(claim, *, selected=None, pins=None):
+    """One attempt. The caller holds the local lock, including during selection."""
+    before = board()
+    if getattr(before, "paused", False):
+        sys.exit("Paused during claim. No new work taken.")
+    if "after" in claim:
+        previous = [c for c in before if c["comment"] == claim["after"]]
+        if len(previous) != 1 or (selected is not None and
+                previous != [c for c in selected if c["comment"] == claim["after"]]):
+            sys.exit("astra: predecessor changed since selection. Check the board.")
+        claim["parent_hash"] = receipts.digest(previous[0])
+    if conflicts(claim, before):
+        return False
+    if not assignment(claim) or age(claim) < 0 or not holds(claim, []) or "comment" in claim or "url" in claim:
+        sys.exit("astra: incomplete or stale assignment. Check the board before claiming.")
+    ensure_free(before)
+    if "after" in claim:
+        current(previous[0])
+    claim["attempt"] = secrets.token_hex(16)
+    record = receipts.start("take", claim, work=pins)
+    text = working_text(claim, record["author"])
+    posted = astra.gh(f"issues/{BOARD}/comments", {"body": written(claim, text)})
+    claim.update(comment=posted["id"], url=posted["html_url"])
+    record = receipts.change(record, claim=claim)  # pin the acknowledged comment before the next read
+    time.sleep(SETTLE)
+    claims = board()
+    won = confirmed(claim, claims, acquiring=True)
+    if not won or getattr(claims, "paused", False):
+        record = receipts.change(record, action="withdraw")
+        check_current(claim, claims, record)
+        astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
+        remaining = board()
+        if matches(claim, remaining) or followed(claim, remaining):
+            sys.exit("astra: cannot confirm withdrawal. Reconcile manually.")
+        receipts.clear(record)
+        if getattr(claims, "paused", False):
+            sys.exit("Paused during claim. No new work taken.")
+        return False
+    ensure_free(claims)
+    check_current(claim, claims, record)
+    receipts.commit(record, claim)
     return True
+
+
+def reconcile_claim():
+    """Never replay a write. Restore only the exact live assignment journaled here."""
+    if not os.path.lexists(intent()):
+        sys.exit("astra: no unresolved local claim attempt. Check board --status.")
+    record = receipts.read(intent())
+    proposed = record.get("claim")
+    if record.get("action") == "withdraw":
+        sys.exit("astra: withdrawal interrupted. Check the board and reconcile manually.")
+    if (record.get("action") not in ("take", "renew") or not isinstance(proposed, dict)
+            or not {"previous", "active", "work", "author"} <= record.keys() or not proposed.get("attempt")):
+        sys.exit("astra: damaged claim attempt. Reconcile manually.")
+    claims = board()
+    if claims.paused:
+        sys.exit("astra: paused. Keep this checkout and check with the coordinator.")
+    found = matches(proposed, claims)
+    if len(found) != 1 or {"comment": found[0]["comment"], "url": found[0]["url"], **proposed} != found[0]:
+        sys.exit("astra: no unique exact claim found. Keep the receipt and reconcile manually.")
+    claim, = found
+    if not confirmed(claim, claims) or local_claims(claims, restoring=claim["name"]):
+        sys.exit("astra: conflicting claim. Reconcile manually.")
+    check_current(claim, claims, record)
+    receipts.commit(record, claim)
+    print(f"Restored {claim['name']} at {claim['url']}. Check board --status, then resume {claim['name']}.")
 
 
 # ---- what there is to do ----
@@ -470,6 +622,64 @@ def review_tree(claim, unit):
     return tree
 
 
+def discussion_kind(claim):
+    """Use the recorded answer link, including for discussions on an earlier issue."""
+    repo = re.escape(astra.REPO)
+    match = re.fullmatch(rf"https://github\.com/{repo}/(pull|issues)/{claim['place']}#issuecomment-[1-9][0-9]*",
+                         claim["said"])
+    if not match:
+        sys.exit("astra: answer link does not match the recorded discussion.")
+    return match[1]
+
+
+def open_pull(number):
+    """Check the identity of a return without changing its discussion or revision."""
+    pr = astra.gh(f"pulls/{number}")
+    if (not isinstance(pr, dict) or pr.get("number") != number or pr.get("state") != "open"
+            or pr.get("draft") is not False or any(
+                ((pr.get(side) or {}).get("repo") or {}).get("full_name") != astra.REPO
+                or not pr[side].get("ref") for side in ("head", "base"))):
+        sys.exit(f"astra: cannot verify open, non-draft PR #{number} in this repository.")
+    return pr
+
+
+def review_sources(claim, todo):
+    """Validate all the requested objects before taking a return. A newer PR tip is not a return pin."""
+    if not assignment(claim):
+        sys.exit("astra: incomplete returned review. Check its units, discussion and commit pins.")
+    if discussion_kind(claim) == "pull":
+        head = open_pull(claim["place"])["head"]
+        fetched = astra.git("rev-parse", "--verify", "--quiet", f"origin/{head['ref']}", fails=True).strip()
+        if not fetched or fetched != head.get("sha"):
+            sys.exit("astra: review PR changed during selection. Refresh before claiming.")
+    by_sha, trees = {}, {}
+
+    def pinned(sha):
+        if sha not in by_sha:
+            tree = astra.Tree(sha)
+            if tree.sha != sha:
+                sys.exit("astra: a return pin must identify the exact commit.")
+            by_sha[sha] = tree
+        return by_sha[sha]
+
+    for unit in claim["units"]:
+        if not astra.UNIT.fullmatch(unit):
+            sys.exit("astra: invalid review unit in return.")
+        tree = pinned(claim["shas"][unit])
+        if "assignment_sha" in claim:
+            try:
+                tree = with_assignment(tree, unit, pinned(claim["assignment_sha"]))
+            except ValueError as error:
+                sys.exit(f"astra: {error}")
+        elif claim.get("lane") == DESK_LANE and unit in todo.get("inquiry_sources", {}):
+            sys.exit("astra: missing assignment pin for a two-source return.")
+        elif not tree.has(unit):
+            tree.missing(unit)
+        tree.parts(unit)
+        trees[unit] = tree
+    return trees
+
+
 def desk_pairs(library, sources, done, busy):
     """Pick only complete inquiries. A merged source is now on the working branch."""
     pulls = {n: tree for n, _, tree, _ in library.pulls}
@@ -544,7 +754,7 @@ def to_review(library, claims, records, only=None, without=(), *, inquiry_source
 
 def again(claim, **more):
     """The same piece for another session, or for another round."""
-    return {**{k: v for k, v in claim.items() if k not in ("comment", "url", "state", "at", "left")},
+    return {**{k: v for k, v in claim.items() if k not in ("comment", "url", "state", "at", "left", "attempt", "parent_hash")},
             "after": claim["comment"], **more}
 
 
@@ -563,14 +773,8 @@ def paired_sources(todo, lane):
         return todo.get("inquiry_sources", {}) if lane == DESK_LANE else {}
 
 
-def choose(kind, claims, library, todo, records, lane=None):
-    """The next piece: answers, then the texts that the plan names first, what a session left behind, what was asked for
-    by hand, and new work.
-
-    New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
-    answers to its reports. An unattended single-reader lane can pass answers on after STALE hours.
-    Each shared lane recovers its own unanswered work.
-    """
+def pool(kind, claims, todo, lane):
+    """The terminal claims for this reader, in board order."""
     lanes = todo.get("lanes", {})
 
     def ours(claim):
@@ -580,16 +784,32 @@ def choose(kind, claims, library, todo, records, lane=None):
             return lane == theirs
         return theirs == lane or (lane is None and age(claim) >= STALE)
 
-    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
-    for c in mine:
+    followed_ids = {c["after"] for c in claims if "after" in c}
+    return [c for c in claims if kind in (None, c["kind"]) and c["comment"] not in followed_ids and ours(c)]
+
+
+def reply(kind, claims, todo, lane=None):
+    """Only the answer step of choose. Never allocate new work or revive an expired claim."""
+    for c in pool(kind, claims, todo, lane):
         if c["state"] == "done" and c.get("turn") == ASTRA:
+            if "pending" in c:
+                sys.exit("astra: a returned assignment has a pending handoff. Check board --status.")
             return again(c, round=c.get("round", 1) + 1)
+    return None
+
+
+def choose(kind, claims, library, todo, records, lane=None):
+    """Answers, priority texts, unfinished work, explicit requests and finally new work."""
+    answer = reply(kind, claims, todo, lane)
+    if answer:
+        return answer
+    lanes = todo.get("lanes", {})
     kept = {u for units in lanes.values() for u in with_drills(units)}
     if not lane:
         urgent = to_review(library, claims, records, todo.get("first", []), kept) if kind != "certify" else None
         if urgent:
             return urgent
-    for c in mine:
+    for c in pool(kind, claims, todo, lane):
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
     if lane:
@@ -610,10 +830,6 @@ def choose(kind, claims, library, todo, records, lane=None):
 
 # ---- the worktree for certificates ----
 
-def desk(name):
-    return astra.ROOT / f"build/astra/{name}.json"
-
-
 def work():
     return astra.ROOT / "build/work"
 
@@ -624,8 +840,7 @@ def branch_of(name):
 
 def run(*args, cwd=None):
     args = [str(a) for a in args]
-    r = astra.patient(lambda: subprocess.run(args, cwd=cwd or work(), capture_output=True, text=True),
-                      lambda r: args[:2] == ["git", "push"] and "[rejected]" not in r.stderr)
+    r = subprocess.run(args, cwd=cwd or work(), capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"astra: {' '.join(args[:3])}: {(r.stdout + r.stderr).strip()[-3000:]}")
     return r.stdout
@@ -653,6 +868,28 @@ def packages():
     return "MISSING: run `lake exe cache get` in build/work/lean (it can take twenty minutes)"
 
 
+def certificate_pins(claim, heads=None, *, legacy=False):
+    """Bind the fetched source and proposal to the local attempt, not to mutable branch names."""
+    if heads is None:
+        from astra_acceptance import remote_heads
+        heads = remote_heads()
+    branch, start = branch_of(claim["name"]), claim["start"]
+    source = astra.git("rev-parse", "--verify", "--quiet", f"origin/{start}", fails=True).strip()
+    if not source or source != heads.get(start):
+        sys.exit("astra: source branch missing or changed. Refresh before claiming.")
+    proposal = astra.git("rev-parse", "--verify", "--quiet", f"origin/{branch}", fails=True).strip()
+    if proposal != heads.get(branch, "") or (proposal and "after" not in claim and not legacy):
+        sys.exit("astra: certificate branch changed during selection.")
+    if claim.get("round", 1) > 1 and (discussion_kind(claim) == "issues") != (claim["place"] in BOARDS):
+        sys.exit("astra: certificate answer and discussion disagree.")
+    if claim.get("place") and claim["place"] not in BOARDS:
+        pr = open_pull(claim["place"])
+        if (not proposal or pr["head"]["ref"] != branch or pr["head"].get("sha") != proposal
+                or pr["base"]["ref"] != start):
+            sys.exit("astra: cannot resume this certificate PR. Check its state and branches.")
+    return dict(source=source, proposal=proposal)
+
+
 def certificate_identity(claim, library, claims):
     """Allocate a fresh destination, or verify a continuation against the fetched refs."""
     from astra_acceptance import remote_heads
@@ -664,16 +901,7 @@ def certificate_identity(claim, library, claims):
         if heads.get(start) != old["source_sha"] or heads.get(branch_of(old["name"])) != old["head"]:
             sys.exit("astra: source or declined proposal branch missing or changed.")
     if "after" in claim:
-        branch = branch_of(claim["name"])
-        local = astra.git("rev-parse", "--verify", "--quiet", f"origin/{branch}", fails=True).strip()
-        if local != heads.get(branch, ""):
-            sys.exit("astra: certificate branch changed during selection.")
-        if claim.get("place") and claim["place"] not in BOARDS:
-            pr = astra.gh(f"pulls/{claim['place']}")
-            if (pr["state"] != "open" or pr["head"]["ref"] != branch or not local
-                    or pr["head"]["sha"] != local or pr["base"]["ref"] != start):
-                sys.exit("astra: cannot resume this certificate PR. Check its state and branches.")
-        return
+        return certificate_pins(claim, heads)
     if not heads.get(start) or astra.git("rev-parse", "--verify", f"origin/{start}").strip() != heads[start]:
         sys.exit("astra: source branch missing or changed. Refresh before claiming.")
     used = {branch_of(c["name"]) for c in claims}
@@ -690,7 +918,7 @@ def certificate_identity(claim, library, claims):
                 sys.exit("astra: cannot establish certificate PR history.")
             if not pulls:
                 claim["name"] = name
-                return
+                return dict(source=heads[start], proposal="")
         if "asked" in claim:
             sys.exit(f"astra: manual certificate name {name} already used.")
         stem, number = re.fullmatch(r"(.*?)([0-9]+)", name).groups()
@@ -764,36 +992,137 @@ def returned_file(library, claims, args):
                 units=[unit], only=ids, rejected=evidence)
 
 
+def work_head():
+    if (not work().is_dir() or work().resolve() != astra.ROOT.resolve() / "build/work"
+            or Path(run("git", "rev-parse", "--show-toplevel").strip()) != work().resolve()
+            or run("git", "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
+            != astra.git("rev-parse", "--path-format=absolute", "--git-common-dir").strip()):
+        sys.exit("astra: expected the certificate worktree at build/work. Check board --status.")
+    if run("git", "rev-parse", "--abbrev-ref", "HEAD").strip() != "HEAD":
+        sys.exit("astra: the certificate worktree must be detached.")
+    return run("git", "rev-parse", "HEAD").strip()
+
+
+def check_worktree(claim):
+    if claim.get("attempt"):
+        ready = (receipts.marker().get("work") or {}).get("ready")
+        if not ready:
+            sys.exit(f"astra: certificate worktree not prepared. Run resume {claim['name']} first.")
+        if work_head() != ready:
+            sys.exit("astra: certificate worktree changed. Reconcile before saving.")
+    else:
+        # A legacy checkout may already contain unsaved work. Never reset it.
+        head = work_head()
+        pins = certificate_pins(claim, legacy=True)
+        if head != (pins["proposal"] or pins["source"]) and not (
+                pins["proposal"] and claim.get("round", 1) > 1 and
+                run("git", "log", "-1", "--format=%P").split() == [pins["proposal"], pins["source"]]):
+            sys.exit("astra: cannot identify the legacy certificate worktree. Reconcile manually.")
+
+
 def prepare(claim):
-    if not astra.git("rev-parse", "--verify", "--quiet", f"origin/{claim['start']}", fails=True):
-        if "after" not in claim:
-            sys.exit("astra: source branch unavailable. Reconcile before starting.")
-        claim["start"] = astra.AHEAD.removeprefix("origin/")  # the pull request has been merged and its branch deleted
+    """Only materialize an unprepared claim. A restart must not rewind saved work."""
+    marker = receipts.marker()
+    if not claim.get("attempt") or (marker["work"] or {}).get("ready"):
+        check_worktree(claim)
+        return "existing checkout", True
+    pins = marker["work"]
+    if not pins or pins != certificate_pins(claim):
+        sys.exit("astra: certificate or source moved since selection. Reconcile before preparing.")
     if not work().exists():
-        run("git", "worktree", "add", "--detach", work(), f"origin/{claim['start']}", cwd=astra.ROOT)
+        run("git", "worktree", "add", "--detach", work(), pins["source"], cwd=astra.ROOT)
+    work_head()
     if run("git", "status", "--porcelain").strip():
-        sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    mine = f"origin/{branch_of(claim['name'])}"
-    old = subprocess.run(["git", "rev-parse", "--verify", "--quiet", mine], cwd=work(), capture_output=True)
-    begun = not old.returncode
-    if begun and "after" not in claim:
-        sys.exit(f"astra: unexpected existing branch {mine}. Stop and reconcile ownership.")
-    run("git", "checkout", "-q", "--detach", mine if begun else f"origin/{claim['start']}")
-    if begun and claim.get("round", 1) > 1:  # the text may have changed since; what Astra wrote stands
+        sys.exit("astra: build/work holds changes that were not saved. Reconcile before preparing.")
+    begun = bool(pins["proposal"])
+    run("git", "checkout", "-q", "--detach", pins["proposal"] or pins["source"])
+    if begun and claim.get("round", 1) > 1:
         run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com",
-            "merge", "-q", "--no-edit", "-X", "ours", f"origin/{claim['start']}")
-    return packages(), begun
+            "merge", "-q", "--no-edit", "-X", "ours", pins["source"])
+    result = packages()
+    pins["ready"] = work_head()
+    receipts.write(receipts.active(), marker)
+    return result, begun
 
 
-def held(name):
-    """The claim that this session took, if nobody has taken it over since."""
+def local_claims(claims, *, restoring=None):
+    """Scan from disk, including receipts no longer present in a board listing.
+
+    During journal replay commit() checks the old or partially replaced target.
+    All other receipts must pass the normal checks first.
+    """
+    marker = receipts.marker()
+    if marker is not None and marker.get("name") != restoring:
+        path = desk(marker.get("name"))
+        if receipts.digest(receipts.read(path)) != marker.get("digest"):
+            sys.exit("astra: local receipt changed. Reconcile manually.")
+    live_here = []
+    for path in receipts.directory().glob("*.json"):
+        if path == intent() or path.stem == restoring:
+            continue
+        claim = receipts.read(path)
+        if desk(claim.get("name")) != path or not complete(claim):
+            sys.exit(f"astra: damaged or misplaced local receipt {path.name}. Reconcile manually.")
+        found = matches(claim, claims)
+        if len(found) != 1 or any(found[0].get(k) != claim.get(k) for k in ("comment", "url", "name", "attempt")):
+            sys.exit(f"astra: missing, changed or duplicated receipt for {path.stem}. Reconcile manually.")
+        live, = found
+        if "pending" in live:
+            sys.exit(f"astra: {path.stem} has a pending handoff. Check board --status before taking work.")
+        if live["state"] in ("done", "back") or followed(live, claims):
+            continue
+        if live["state"] == "working" and not holds(live, claims):
+            continue  # expired receipts do not prevent an explicit takeover
+        if (live != claim or ("attempt" in claim and (not marker or marker["name"] != claim["name"]))
+                or not confirmed(claim, claims)):
+            sys.exit(f"astra: assignment changed for {path.stem}. Reconcile before resuming.")
+        live_here.append(claim)
+    if len(live_here) > 1:
+        sys.exit("astra: multiple live local receipts. Reconcile before resuming.")
+    return live_here
+
+
+def ensure_free(claims):
+    for c in local_claims(claims):
+        sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
+
+
+def held(name, *, resume=False):
+    """Check both copies, including full legacy receipts without attempt IDs."""
+    receipts.guard()
     if not desk(name).exists():
-        sys.exit(f"astra: this checkout has not taken {name}; ask for work with `next`")
-    claim = json.loads(desk(name).read_text())
+        sys.exit(f"astra: this checkout has not taken {name}. Check board --status.")
     claims = board()
-    if followed(claim, claims) or not any(c["comment"] == claim["comment"] and c["state"] == "working" for c in claims):
-        sys.exit(f"astra: {name} is no longer yours: another session went on with it, or it is finished. Take other work.")
-    return next(c for c in claims if c["comment"] == claim["comment"])
+    local = receipts.read(desk(name))
+    found = matches(local, claims)
+    if len(found) == 1 and found[0]["state"] == "working" and not followed(found[0], claims):
+        if not holds(found[0], claims):
+            if found[0]["kind"] == "review":
+                sys.exit("astra: review expired. Only a live review can be renewed or posted.")
+            sys.exit("astra: certificate claim expired. Reconcile before resuming.")
+    claim = next((c for c in local_claims(claims) if c["name"] == name), None)
+    if not claim:
+        sys.exit(f"astra: {name} is no longer yours: superseded, expired or finished. Check board --status.")
+    check_current(claim, claims, receipts.marker())
+    if claim["kind"] == "certify" and not resume:
+        check_worktree(claim)
+    return claim
+
+
+def renew(before, claim):
+    """A lost PATCH acknowledgement must match this exact proposed renewal."""
+    if held(before["name"]) != before:
+        sys.exit("astra: claim changed before renewal. Reconcile manually.")
+    claim.setdefault("attempt", secrets.token_hex(16))
+    claim["at"] = now().isoformat(timespec="microseconds")
+    pins = {"ready": work_head()} if claim["kind"] == "certify" else None
+    record = receipts.start("renew", claim, work=pins, before=before)
+    update(claim)
+    claims = board()
+    if not confirmed(claim, claims) or local_claims(claims, restoring=claim["name"]):
+        sys.exit("astra: conflicting renewal. Reconcile manually.")
+    check_current(claim, claims, record)
+    receipts.commit(record, claim)
 
 
 def save(claim, message):
@@ -807,7 +1136,11 @@ def save(claim, message):
         # never the name and address of the account that runs the session: this repository is public
         run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com", "commit", "-qm", f"{claim['name']}: {message} ({astra.NAME})")
     run("git", "push", "-q", "origin", f"HEAD:refs/heads/{branch_of(claim['name'])}")
-    claim["at"] = now().isoformat(timespec="seconds")
+    # A successful push can also precede a failed handoff. Never rewind it on resume.
+    if claim.get("attempt"):
+        marker = receipts.marker()
+        marker["work"]["ready"] = work_head()
+        receipts.write(receipts.active(), marker)
 
 
 # ---- the commands ----
@@ -815,8 +1148,17 @@ def save(claim, message):
 def notes(claim, library):
     """Files with the writers' hints that name a unit of this piece or its pull request."""
     words = {about(u) for u in claim["units"]}
-    words |= {str(n) for n, branch, tree, _ in library.pulls
-              if branch == claim.get("start") or tree.sha in claim.get("shas", {}).values()}
+    if library is None:
+        # Match Library's fetched revisions even when PR metadata has moved since fetch.
+        refs = dict(line.split("\t") for line in astra.git(
+            "for-each-ref", "--format=%(refname:strip=3)%09%(objectname)", "refs/remotes/origin").splitlines())
+        heads = ((p["number"], p["head"]["ref"], refs.get(p["head"]["ref"])) for p in waiting(plan()["skip"]))
+    else:
+        heads = ((n, branch, tree.sha) for n, branch, tree, _ in library.pulls)
+    pins = set(claim.get("shas", {}).values())
+    if "assignment_sha" in claim:
+        pins.add(claim["assignment_sha"])
+    words |= {str(n) for n, branch, sha in heads if branch == claim.get("start") or sha in pins}
     out = []
     for path in astra.git("ls-tree", "-r", "--name-only", "origin/main", "--", NOTES).splitlines():
         text = astra.git("show", f"origin/main:{path}") if path.endswith(".md") else ""
@@ -844,15 +1186,19 @@ def note_same(library, read, _, same):
     return count
 
 
-def next_piece(kind, wait, lane=None, *, selector=None):
+@receipts.locked()
+def next_piece(kind, wait, lane=None, *, selector=None, replies_only=False):
+    if replies_only and (selector or wait or not (lane and kind in (None, "review") or not lane and kind == "certify")):
+        sys.exit("astra: --replies-only needs a review lane or certify, without --wait")
     if os.environ.get("ARCHE_GITHUB_STALE"):
         sys.exit("astra: unset ARCHE_GITHUB_STALE before taking work")
+    receipts.guard()
     refresh()
     todo = plan()
     if lane and lane not in todo.get("lanes", {}):
         sys.exit(f"astra: the plan has no lane {lane}; it has {', '.join(todo.get('lanes', {})) or 'none'}")
     kind = "review" if lane else kind  # a lane is a list of texts to read
-    refused = may_push() if kind != "review" else ""
+    refused = may_push() if kind != "review" and not replies_only else ""
     if refused:  # certificates could not be handed in, reviews can
         print(f"GitHub does not let this session push, so it gets reviews only. Tell the owner, with these words:\n{refused}\n")
         if kind == "certify":
@@ -860,46 +1206,57 @@ def next_piece(kind, wait, lane=None, *, selector=None):
         kind = "review"
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
+    library = None
+    if not replies_only:
+        library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []),
+                          todo.get("pulls_first", []), todo.get("certified_here", []),
+                          todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
         if getattr(claims, "paused", False):
             sys.exit("New assignments paused by the owner. Finish or checkpoint existing work.")
-        if lane in SHARED_LANES:
-            for c in local_claims(claims):
-                if c.get("lane") == lane:
-                    sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
-        if selector:
+        ensure_free(claims)
+        if replies_only:
+            claim = reply(kind, claims, todo, lane)
+        elif selector:
             claim = selector(library, claims)
         else:
             records = astra.ledger()
             if lane not in SHARED_LANES and note_same(library, *records):
                 records = astra.ledger()
             claim = choose(kind, claims, library, todo, records, lane)
-        if claim and claim["kind"] == "certify":
-            certificate_identity(claim, library, claims)
-        return claim
+        return claim, claims
 
-    for _ in range(6):
-        claim = pick()
-        for _ in range(WAITS if wait else 0):  # an answer may still come
-            if claim:
-                break
-            time.sleep(300)
-            claim = pick()
-        if not claim:
-            open_ones = [c["name"] for c in board() if c.get("turn") == OPUS]
-            print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
-            return 0
-        claim.update(state="working", at=now().isoformat(timespec="seconds"))
-        if take(claim):
+    claim, selected = pick()
+    for _ in range(WAITS if wait else 0):
+        if claim:
             break
-    else:
-        sys.exit("astra: other sessions were faster six times; ask again")
-    desk(claim["name"]).parent.mkdir(parents=True, exist_ok=True)
-    desk(claim["name"]).write_text(json.dumps(claim))
+        time.sleep(300)
+        claim, selected = pick()
+    if not claim:
+        if replies_only:
+            print("No returned assignments for this lane. No new work requested.")
+            return 0
+        open_ones = [c["name"] for c in selected if c.get("turn") == OPUS]
+        print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
+        return 0
+    claim.update(state="working", at=now().isoformat(timespec="seconds"))
+    pins = trees = None
+    if claim["kind"] == "certify":
+        if not assignment(claim):
+            sys.exit("astra: incomplete certificate assignment. Check the board.")
+        if replies_only and (refused := may_push()):
+            sys.exit(f"astra: cannot push a returned certificate. {refused}")
+        pins = certificate_identity(claim, library, selected)
+    elif "after" in claim:
+        trees = review_sources(claim, todo)
+    if not take(claim, selected=selected, pins=pins):
+        sys.exit("astra: assignment conflict. Check board --status before asking again.")
+    return describe(claim, library, trees=trees, replies_only=replies_only)
+
+
+def describe(claim, library, *, trees=None, replies_only=False):
     print(f"{claim['name']}: {claim['kind']}\n")
     if "rejected" in claim:
         old = claim["rejected"]
@@ -907,11 +1264,13 @@ def next_piece(kind, wait, lane=None, *, selector=None):
               f"Source #{old['source']} at {old['source_sha']}. Use only the new folder and branch.")
     if claim.get("round", 1) > 1:
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
-              f"Read the whole discussion there: gh api --paginate 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
+              f"Read all rounds: python3 tools/coordination.py read discussion:{claim['name']} --all --paced\n"
+              "Require complete=true. See the paginated fallback in docs/agents/astra-reviews.md.\n")
     if claim["kind"] == "review":
-        last = {r["unit"]: r["sha"] for r in astra.records()[0]}
+        # A reply starts with its linked discussion. Skip the optional ledger-wide diff hint.
+        last = {} if replies_only else {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
-            tree = review_tree(claim, unit)
+            tree = trees[unit] if trees else review_tree(claim, unit)
             paths = tree.parts(unit)
             if claim.get("assignment_sha"):
                 assignment = f"library/inquiries/{unit.partition(':')[2]}.yaml"
@@ -925,6 +1284,7 @@ def next_piece(kind, wait, lane=None, *, selector=None):
         mathlib, begun = prepare(claim)
         folder = f"{FOLDER}/{claim['name']}"
         print(f"worktree      build/work, at {'the work of an earlier session' if begun else claim['start']}\n"
+              f"commit        {work_head()}\n"
               f"Mathlib       {mathlib}\n"
               f"write only in {folder}/\n"
               f"namespace     Arche.Lessons.Astra.{claim['name']}.<File>\n"
@@ -994,10 +1354,12 @@ PENDING = "handoff pending"
 def current(expected):
     """Check the actual issue comment immediately before a side effect. What stands before and after its record."""
     c = astra.gh(f"issues/comments/{expected['comment']}")
+    if not c or c.get("id") != expected["comment"] or c.get("html_url") != expected["url"]:
+        sys.exit("astra: claim changed or unavailable. Check board --status.")
     if c["body"].count("<!-- astra-claim ") > 1:
         sys.exit("astra: the claim comment holds more than one record. Reconcile it before proceeding.")
     match = CLAIM.search(c["body"]) if astra.ours(c) else None
-    if not match or json.loads(match[1]) != {k: v for k, v in expected.items() if k not in ("comment", "url")}:
+    if not match or claim_data(match) != {k: v for k, v in expected.items() if k not in ("comment", "url")}:
         sys.exit("astra: claim changed during handoff. Check board --status before retrying.")
     return c["body"][:match.start()].rstrip(), c["body"][match.end():]
 
@@ -1205,21 +1567,20 @@ def post(claim, path, settled):
     start_handoff(claim.copy(), claim, CLOSED if settled else OPUS, text, marks=marks)
 
 
-def local_claims(claims):
-    for c in claims:
-        if c["state"] == "working" and holds(c, claims) and re.fullmatch(r"[a-zA-Z0-9_-]+", c["name"]):
-            path = desk(c["name"])
-            if path.exists() and json.loads(path.read_text()).get("comment") == c["comment"]:
-                yield c
-
-
 def status(claims):
-    return {"board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, 2500 - claims.comment_count),
-            "paused": claims.paused,
-            "pending": [dict(name=c["name"], url=c["url"], phase=c["pending"]["phase"])
-                        for c in claims if c.get("pending")],
-            "resume": [{k: c[k] for k in ("name", "round", "url", "said", "start", "shas", "assignment_sha") if k in c}
-                       for c in local_claims(claims)]}
+    result = {"board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, 2500 - claims.comment_count),
+              "unconfirmed_claim": os.path.lexists(intent()), "paused": claims.paused,
+              "pending": [dict(name=c["name"], url=c["url"], phase=c["pending"]["phase"])
+                          for c in claims if c.get("pending")],
+              "resume": []}
+    if not result["unconfirmed_claim"]:
+        try:
+            fields = ("comment", "name", "kind", "units", "round", "after", "at", "url", "said", "place",
+                      "start", "shas", "assignment_sha", "lane", "sol_lane")
+            result["resume"] = [{k: c[k] for k in fields if k in c} for c in local_claims(claims)]
+        except SystemExit as error:
+            result["local_error"] = str(error)
+    return result
 
 
 def explain(unit, lane, claims, library, todo, records):
@@ -1336,10 +1697,13 @@ def show_board(unit=None, lane=None):
 def main(argv=None):
     top = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = top.add_subparsers(dest="command", required=True)
+    sub.add_parser("resume", help="show and prepare an existing local claim").add_argument("name")
+    sub.add_parser("reconcile-claim", help="restore an interrupted local claim receipt without writing to GitHub")
     p = sub.add_parser("next")
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     p.add_argument("--lane", help="only the texts that the plan keeps under this name")
+    p.add_argument("--replies-only", action="store_true", help="only a returned assignment for a review lane or certify")
     p = sub.add_parser("reclaim", help="Astra only: reclaim a rejected file certificate on a fresh branch")
     p.add_argument("comment", type=int, help="last returned board comment ID")
     p.add_argument("--source", type=int, required=True, help="open source PR")
@@ -1369,10 +1733,14 @@ def main(argv=None):
     if args.command != "board" and os.environ.get("ARCHE_GITHUB_STALE"):
         top.error("unset ARCHE_GITHUB_STALE before changing shared state")
     os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
+    if args.command == "reconcile-claim":
+        with receipts.locked():
+            reconcile_claim()
+        return 0
     if args.command == "reclaim":
         return next_piece("certify", False, selector=lambda lib, claims: returned_file(lib, claims, args))
     if args.command == "next":
-        return next_piece(args.kind, args.wait, args.lane)
+        return next_piece(args.kind, args.wait, args.lane, replies_only=args.replies_only)
     if args.command == "board":
         if args.lane and not args.explain:
             top.error("--lane requires --explain")
@@ -1401,24 +1769,25 @@ def main(argv=None):
         refresh()
         answer(args.name, args.report, args.close, args.sha, args.assignment_sha)
         return 0
+    with receipts.locked():
+        if args.command == "resume":
+            return describe(held(args.name, resume=True), None)
+        return work_command(args)
+
+
+def work_command(args):
     claim = held(args.name)
-    if args.command == "post" and claim.get("lane") in SHARED_LANES and not holds(claim, [claim]):
-        sys.exit("astra: this shared review has expired. Check the board before resuming.")
     if args.command == "renew":
-        if claim["kind"] != "review" or not holds(claim, [claim]):
+        if claim["kind"] != "review":
             sys.exit("astra: only a live review can be renewed")
-        current(claim)
-        claim["at"] = now().isoformat(timespec="seconds")
-        update(claim)
-        desk(args.name).write_text(json.dumps(claim))
+        renew(claim.copy(), claim)
         return 0
     if (claim["kind"] == "review") != (args.command == "post"):
         sys.exit(f"astra: {args.name} is a {claim['kind']} piece; see `--help`")
     if args.command == "save":
         before = claim.copy()
         save(claim, args.message)
-        current(before)
-        update(claim)
+        renew(before, claim)
     elif args.command == "finish":
         finish(claim, args.report, args.settled)
     else:

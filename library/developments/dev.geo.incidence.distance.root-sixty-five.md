@@ -163,7 +163,7 @@ So for every number $C$ there is a finite set of points in the plane with more t
 
 *So no bound of the form $u \le Cn$ is true.* But the grid beats $n$ only by a little. If one takes $k$ as small as possible, the factor $j + 1$ grows like a logarithm of $n$. [With better numbers][^better] than $5^j$ it grows a bit faster, but more slowly than every power $n^\varepsilon$.
 
-[^better]: For $m = 65^j$ there are $4(j + 1)^2$ arrows, by Jacobi's theorem. If $k \ge 4\sqrt m$, each of them fits at least $\left(\frac{3k}4\right)^2$ times. This makes at least $\frac98(j + 1)^2n$ pairs, and with the smallest $k$ this is about $n(\log n)^2$, up to a constant factor. On the other hand, a number $m$ has at most four times as many arrows as divisors, and the number of divisors of $m$ grows more slowly than every power of $m$. The last fact is quoted.
+[^better]: For $m = 65^j$ there are $4(j + 1)^2$ arrows, by Jacobi's theorem. If $k \ge 4\sqrt m$, each of them fits at least $\left(\frac{3k}4\right)^2$ times. This makes at least $\frac98(j + 1)^2n$ pairs, and with the smallest $k$ this is about $n(\log n)^2$, up to a constant factor. On the other hand, let $m$ be the square of any distance that occurs in a grid of $n = k^2$ points. Then $m \le 2(k - 1)^2 < 2n$. A number $m$ has at most four times as many arrows as divisors, and each arrow fits at most $n$ times. The number of divisors of $m$ grows more slowly than every power of $m$, and this is quoted. So the number of pairs, divided by $n$, grows more slowly than every power of $n$.
 
 ## A conjecture of eighty years
 
@@ -231,7 +231,7 @@ For (a) choose one vector after the other. Which vectors are forbidden for $v_{j
 
 (b) For each $i$ and each sum $s$ that does not use $v_i$ the points $s$ and $s + v_i$ have the distance $1$. There are $k$ choices for $i$ and $2^{k-1}$ for $s$. The set of vectors used in $s$ and in $s + v_i$ differs only in $i$, so different choices give different pairs. This makes $k\,2^{k-1} = \frac12\,n \log_2 n$ pairs.
 
-(c) $\frac12 \log_2 n$ is larger than $C$ if $n$ is large enough. *Nothing about numbers is used here, only that there is much room for directions.* It is the picture of a cube of dimension $k$, flattened to the plane, with all its edges of the length $1$. The grid needs numbers with many sums of two squares. With the numbers $65^j$ it has at least about $n(\log n)^2$ pairs, up to a constant factor, and this is more than the edges that we have counted here.
+(c) $\frac12 \log_2 n$ is larger than $C$ if $n$ is large enough. *Nothing about numbers is used here, only that there is much room for directions.* It is the picture of a cube of dimension $k$, flattened to the plane, with all its edges of the length $1$. The grid needs numbers with many sums of two squares. For large $n$ the grid is better than the edges that we have counted here. Let $s$ be the integer part of $\sqrt n$, and take the largest $j$ with $16 \cdot 65^j \le s^2$. A grid of $s$ by $s$ points has at least $\frac98(j + 1)^2s^2$ pairs at the distance $\sqrt{65^j}$. Make this distance the unit, and add $n - s^2$ other points. Here $j$ grows like $\log n$ and $s^2$ is nearly $n$. So this is at least a fixed multiple of $n(\log n)^2$, and in the end more than $\frac12\,n\log_2 n$.
 :::
 
 :::write four-dimensions proof | It is different in four dimensions

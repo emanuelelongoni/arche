@@ -143,7 +143,7 @@ Let $X$ be path connected and locally path connected, $p$ a covering of $X$ by a
 
 (a) Show that $q$ has $n$ sheets exactly if $p$ is normal. Conclude that $p$ is normal if $n = 2$.
 
-(b) Let $X$ be two rings that touch, with the loops $a$ and $b$. Let $a$ exchange the sheets $1$ and $2$, and $b$ the sheets $2$ and $3$. Draw $\widehat E$. How many independent loops has it?
+(b) Let $X$ be two rings that touch, with the loops $a$ and $b$, and let $n = 3$. Let $a$ exchange the sheets $1$ and $2$ and leave $3$ in its place, and let $b$ exchange $2$ and $3$ and leave $1$ in its place. Draw $\widehat E$. How many independent loops has it?
 
 (c) Show that for each $n \ge 1$ the two rings have a covering in one piece with $n$ sheets for which $q$ has $n!$ sheets.
 +++ hint
@@ -155,7 +155,7 @@ For (c), which two shuffles generate all shuffles of $n$ things?
 
 (b) The six lists are the knots. The loop $a$ exchanges the entries $1$ and $2$ of a list, and $b$ exchanges $2$ and $3$. So from each list a wire $a$ goes to another list, and from there a wire $a$ comes back. These are two wires between the same two knots. The same holds for $b$. If one follows $a$ and $b$ in turn, one comes back only after six steps. So $\widehat E$ is a hexagon whose sides are doubled, in turn by two wires $a$ and by two wires $b$. It has $6$ knots and $12$ wires, and *$12 - 6 + 1 = 7$ independent loops*.
 
-(c) For $n = 1$ take the identity of $X$. For $n \ge 2$ let $a$ exchange $1$ and $2$, and let $b$ lead from $1$ to $2$, from $2$ to $3$, and so on, and from $n$ to $1$. Any two shuffles may be chosen. Take $n$ knots over the point where the rings touch. From each knot $i$ let a wire lead to $a(i)$ that runs once around the first ring, and one to $b(i)$ that runs once around the second. At each knot one wire of each kind begins and one ends. So over a small star around the point below lie $n$ copies of it, and over a short piece of a ring lie $n$ copies too. The space above is in one piece because of $b$. If one does $b$ some times, then $a$, and then $b$ backwards as many times, one exchanges two neighbours, and all pairs of neighbours $i, i + 1$ occur. Every shuffle can be put together from exchanges of neighbours. So $P$ contains all $n!$ shuffles.
+(c) For $n = 1$ take the identity of $X$. For $n \ge 2$ let $a$ exchange $1$ and $2$ and leave all others in their places, and let $b$ lead from $1$ to $2$, from $2$ to $3$, and so on, and from $n$ to $1$. Any two shuffles may be chosen. Take $n$ knots over the point where the rings touch. From each knot $i$ let a wire lead to $a(i)$ that runs once around the first ring, and one to $b(i)$ that runs once around the second. At each knot one wire of each kind begins and one ends. So over a small star around the point below lie $n$ copies of it, and over a short piece of a ring lie $n$ copies too. The space above is in one piece because of $b$. If one does $b$ some times, then $a$, and then $b$ backwards as many times, one exchanges two neighbours, and all pairs of neighbours $i, i + 1$ occur. Every shuffle can be put together from exchanges of neighbours. So $P$ contains all $n!$ shuffles.
 :::
 
 :::write four-sheets proof | Which numbers occur for four sheets?

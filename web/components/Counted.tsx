@@ -3,7 +3,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { bare } from "../lib/diagnostics/bare";
+import { clean } from "../lib/diagnostics/bare";
 import { loopback, onMount, unwilling } from "../lib/diagnostics/start";
 
 const never = () => () => {};
@@ -18,5 +18,5 @@ export default function Counted() {
   useEffect(onMount, [path]);
   // The server does not know whom it writes for, so this comes only when the page stands.
   const counted = useSyncExternalStore(never, counts, () => false);
-  return counted ? <Analytics beforeSend={(e) => ({ ...e, url: bare(e.url) })} /> : null;
+  return counted ? <Analytics beforeSend={clean} /> : null;
 }

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import "../../scripts/hooks.mjs";
 
 const { failed } = await import("../../lib/diagnostics/failed.ts");
-const { bare } = await import("../../lib/diagnostics/bare.ts");
+const { bare, clean } = await import("../../lib/diagnostics/bare.ts");
 const { archeServer } = await import("../../lib/mcp/server.ts");
 
 const HERE = "https://www.arche.academy";
@@ -20,6 +20,15 @@ test("an error is told by its kind and its place, and never by its message", () 
   assert.deepEqual(failed(thrown("Error", "", `    at ${HERE}/board/CANARY?q=CANARY:12:3`), HERE), { what: "Error", where: "in the page" });
 });
 
+test("the place comes from the browser and never from the message", () => {
+  const url = `bad ${HERE}/_next/static/CANARY.js:1:1`;
+  assert.deepEqual(failed(thrown("Error", url, OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
+  assert.deepEqual(failed(thrown("Error", `${url}\n    at g (${HERE}/_next/static/CANARY.js:1:1)`, OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
+  assert.deepEqual(failed(thrown("Error", "see https://elsewhere.example/a.js:1:2", OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
+  // The message was changed after the error was made.
+  assert.deepEqual(failed({ ...thrown("Error", url, OURS), message: "other" }, HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
+});
+
 test("nothing is told about what is not ours", () => {
   for (const what of [
     undefined, null, "CANARY", { name: "Error", message: "CANARY" },
@@ -27,6 +36,8 @@ test("nothing is told about what is not ours", () => {
     thrown("Error", "", "    at x (moz-extension://abc/content.js:1:2)", OURS),
     thrown("Error", "", "    at https://elsewhere.example/a.js:1:2", OURS),
     thrown("Error", "", `    at ${HERE}.elsewhere.example/_next/static/chunks/a.js:1:2`),
+    { name: "Error", message: "", stack: `f@webkit-masked-url://hidden/:1:2\ng@${HERE}/_next/static/chunks/a.js:1:2` },
+    { name: "Error", message: "", stack: `f@user-script:3:1:2\ng@${HERE}/_next/static/chunks/a.js:1:2` },
     thrown("AbortError", "", OURS),
     { get stack() { throw new Error("CANARY"); } },
   ]) assert.equal(failed(what, HERE), null);
@@ -35,6 +46,7 @@ test("nothing is told about what is not ours", () => {
 test("an address is counted without a question in it and without the name of a reader's whiteboard", () => {
   assert.equal(bare(`${HERE}/library?q=CANARY#CANARY`), `${HERE}/library`);
   assert.equal(bare(`${HERE}/board/CANARY-0f2e`), `${HERE}/board/_`);
+  assert.deepEqual(clean({ type: "event", url: `${HERE}/board/CANARY#x` }), { type: "event", url: `${HERE}/board/_` });
   assert.equal(bare(`${HERE}/read/dev.grp.cosets.lagrange.equal-cosets`), `${HERE}/read/dev.grp.cosets.lagrange.equal-cosets`);
 });
 

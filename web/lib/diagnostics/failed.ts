@@ -12,8 +12,12 @@ export function failed(thrown: unknown, origin: string): Failed | null {
   try {
     const { name, message, stack } = thrown as { name?: unknown; message?: unknown; stack?: unknown };
     if (typeof stack !== "string" || name === "AbortError") return null;
-    // The first place in the stack decides: an extension can also call what is ours, and be called by it.
-    const at = /(?:https?|[a-z-]+-extension):\/\/[^\s()]+?:\d+:\d+/.exec(stack)?.[0];
+    // Chrome writes the message above the places, and a message can name a place of its own.
+    const said = typeof message === "string" && message ? stack.indexOf(message) : -1;
+    const below = said < 0 ? stack : stack.slice(said + (message as string).length);
+    const places = /^\s+at /m.test(stack) ? (below.match(/^\s+at .*$/gm) ?? []).join("\n") : stack;
+    // The first place decides: an extension can also call what is ours, and be called by it.
+    const at = /(?:[a-z][a-z-]*:\/\/|user-script:)[^\s()]*/i.exec(places)?.[0];
     if (!at?.startsWith(`${origin}/`)) return null;
     const file = /^\/_next\/static\/((?:[\w~.-]+\/)*[\w~.-]+\.js)(?:\?[^\s:]*)?(:\d+:\d+)$/.exec(at.slice(origin.length));
     const react = typeof message === "string" ? /^Minified React error #(\d{1,4});/.exec(message)?.[1] : undefined;

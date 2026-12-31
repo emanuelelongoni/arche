@@ -13,18 +13,18 @@ The local part is by GPT-6.3 Astra (#3336, 30 December 2026). The part for the s
 
 | Event | When | Fields |
 |---|---|---|
-| `page` | Once for each page loaded, when it is first hidden | `answer`, `shown`, `touch`: time to the first byte, LCP and INP, in steps (`<=1000ms`). `jumps`: CLS, in steps. `slow`: only if a touch took over 200 ms, the element and its first style name (`button.goto`). |
-| `failed` | At most five for each page loaded, each only once | `what`: the kind of error from a list in `failed.ts`, `React <number>`, or the work that failed (`save`, `progress`, `load`, `placement`, `sync`, `recovery`). `where`: file, line and column in our own scripts, `in the page`, or `failed` or `timeout` for work. |
+| `page` | Once for each page loaded from the server, when it is first hidden | `from`: the kind of page that was loaded, from a list in `live.ts` (`read`, `atom`, `home`). `answer`, `shown`: its time to the first byte and its LCP, in steps (`<=1000ms`). `touch`, `jumps`: INP and CLS, in steps, over that page and all that the reader went on to without loading anew. `slow`: only if a touch took over 200 ms, the element and its first style name (`button.goto`). |
+| `failed` | At most five for each page loaded, each only once | `what`: the kind of error from a list in `failed.ts`, `React <number>`, or the work that failed (`save`, `progress`, `load`, `placement`, `sync`, `recovery`). `sync` is told only when the account was not reached three times in a row, or refused something. `where`: file, line and column in our own scripts, `in the page`, or `failed`, `timeout` or `refused` for work. |
 
 Both have `build`, the first nine signs of the commit that is online.
 
-**What never leaves the browser:** the message of an error, since it can quote what somebody wrote; anything about code that is not ours, such as extensions; a question typed into the search; the name of a whiteboard; any number that belongs to one reader. The tests plant the word CANARY in all these places and look for it in what is sent (`tests/unit/diagnostics-live.test.ts`, `tests/browser/diagnostics-live.spec.ts`). Whoever adds a field adds it to this table, to the tests and to the privacy page.
+**What is never in an event:** the message of an error, since it can quote what somebody wrote; errors of code that is not ours, such as extensions; a question typed into the search; the name of a whiteboard; any number that belongs to one reader. The tests plant the word CANARY in all these places and look for it in what is sent (`tests/unit/diagnostics-live.test.ts`, `tests/browser/diagnostics-live.spec.ts`). Whoever adds a field adds it to this table, to the tests and to the privacy page.
 
 **Who is not counted at all:** readers whose browser sends Global Privacy Control or Do Not Track, and pages on `localhost`.
 
-**What it costs a reader.** Every page carries only `start.ts` and `probe.ts`. The rest is fetched when the page has loaded and has nothing else to do, or at once when something breaks. The numbers of 31 December 2026 are in the pull request that brought this.
+**What it costs a reader.** Every page carries only `start.ts` and `probe.ts`. The rest is fetched when the page has loaded and has nothing else to do, or at once when something breaks. Measured on 31 December 2026, compressed: 0.9 kB with the page and 5.8 kB when it is idle. Speed Insights, which this replaces, took 7.6 kB when idle. The browser goes on measuring after `page` was sent, because the library of the measurements cannot be stopped.
 
-**What it does not see:** errors before our first script runs, a browser that crashes, readers who leave within the first seconds (no `page`), and what happens after a page was hidden for the first time. So a page without numbers is not a fast page.
+**What it does not see:** errors before our first script runs, a page whose scripts never come to life at all (Vercel's script comes only after that), a browser that crashes, readers who leave within the first seconds (no `page`), and what happens after a page was hidden for the first time. So a page without numbers is not a fast page.
 
 **Off switch.** Take `start()` out of `instrumentation-client.ts` and deploy. The probes in the code then cost one look at an empty variable.
 

@@ -107,7 +107,7 @@ export function sync(): Promise<void> {
           const retry = state !== "start" && state !== "same" && state !== "ahead";
           if (retry) count("sync", "retry");
           return round().then((next) => {
-            end(next === "same" ? (retry ? "recovered" : "ok") : next === "ahead" ? "unknown" : next === "away" ? "failed" : "refused");
+            end(next === "same" ? (retry ? "recovered" : "ok") : next === "ahead" ? "unknown" : next === "away" ? "failed" : next === "signin" ? "cancelled" : "refused");
             return next;
           }, (e): State => { end(problem(e)); return "away"; });
         };

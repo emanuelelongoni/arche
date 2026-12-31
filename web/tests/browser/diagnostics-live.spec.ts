@@ -33,7 +33,8 @@ test("a page says once how fast it was, in steps and with nothing else", async (
   await hide(page);
   const said = await named(page, "page");
   expect(said).toHaveLength(1);
-  expect(Object.keys(said[0].data).sort()).toEqual(["answer", "build", "jumps", "shown", "slow", "touch"]);
+  expect(Object.keys(said[0].data).sort()).toEqual(["answer", "build", "from", "jumps", "shown", "slow", "touch"]);
+  expect(said[0].data.from).toBe("read");
   for (const key of ["answer", "shown", "touch"]) expect(said[0].data[key]).toMatch(/^(<=|>)\d+ms$/);
   expect(said[0].data.jumps).toMatch(/^(<=|>)[\d.]+$/);
   expect(said[0].data.slow).toMatch(/^[a-z0-9]+\.[\w-]+$/);
@@ -75,6 +76,34 @@ test("an error before the observer has loaded is told too, and so is work that c
   await expect.poll(async () => (await named(page, "failed")).map((e) => [e.data.what, e.data.where].join(" ")).sort(), { timeout: 10_000 }).toEqual(["RangeError chunks/early.js:1:1", "progress failed"]);
   expect(JSON.stringify(await events(page))).not.toContain("CANARY");
 });
+
+for (const path of ["/library?q=CANARY#CANARY", "/board/CANARY"])
+  test(`the address of ${path} is cleaned even if an error is the first thing told`, async ({ page }) => {
+    // As soon as our first script listens, and so before the count of visits has come.
+    await page.addInitScript(() => {
+      const listen = window.addEventListener;
+      window.addEventListener = function (this: Window, ...on: any[]) {
+        listen.apply(window, on as never);
+        if (on[0] !== "unhandledrejection") return;
+        window.addEventListener = listen;
+        dispatchEvent(new ErrorEvent("error", { error: Object.assign(new RangeError("CANARY"), { stack: `RangeError\n    at ${location.origin}/_next/static/chunks/early.js:1:1` }) }));
+      } as never;
+    });
+    await page.goto(SITE + path);
+    await expect.poll(async () => (await named(page, "failed")).length).toBe(1);
+    // Vercel's script goes through what waits in order, and gives each event the address of the page.
+    const sent = await page.evaluate(() => {
+      let clean = (e: { url: string }) => e;
+      const urls: string[] = [];
+      for (const [what, e] of (window as any).vaq) {
+        if (what === "beforeSend") clean = e;
+        else if (what === "event") urls.push(clean({ url: location.href }).url);
+      }
+      return urls;
+    });
+    expect(sent.length).toBeGreaterThan(0);
+    expect(sent.join()).not.toContain("CANARY");
+  });
 
 for (const [name, signal] of [["Global Privacy Control", "globalPrivacyControl"], ["Do Not Track", "doNotTrack"]] as const)
   test(`with ${name} nothing is counted, and nothing more is fetched`, async ({ page }) => {

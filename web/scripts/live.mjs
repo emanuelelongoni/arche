@@ -37,6 +37,10 @@ if (what === "where") {
     const map = await r.json();
     // Turbopack joins the maps of several pieces into one with sections.
     const all = (map.sections ?? [{ offset: { line: 0, column: 0 }, map }]).filter((s) => s.offset.line < line - 1 || (s.offset.line === line - 1 && s.offset.column <= column - 1));
+    if (!all.length) {
+      console.log(`${place}: nothing of ours stands there`);
+      continue;
+    }
     const { offset, map: own } = all.at(-1);
     const at = new SourceMap(own).findEntry(line - 1 - offset.line, column - 1 - (line - 1 === offset.line ? offset.column : 0));
     console.log(`${place}: ${at.originalSource ? `${at.originalSource.replace(/^.*?\[project\]\//, "")}:${at.originalLine + 1}:${at.originalColumn + 1}` : "nothing of ours stands there"}`);

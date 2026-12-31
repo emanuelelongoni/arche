@@ -230,7 +230,13 @@ export class Terrain {
         this.stir();
       }
     });
-    if (!Terrain.last && !this.still) {
+    // The land rises once in a visit. After that the reader has come for something else.
+    let risen = !!Terrain.last || this.still;
+    try {
+      risen ||= !!sessionStorage.getItem("arche-risen");
+      sessionStorage.setItem("arche-risen", "1");
+    } catch {}
+    if (!risen) {
       this.rise = 0;
       this.run("rise", 1, 1500);
     }
@@ -266,7 +272,8 @@ export class Terrain {
       for (let i = 0; i < 21; i++) {
         const z = 0.03 + i * step,
           r = L.rings(z);
-        if (r.length) L.sheets.push({ z, r, step });
+        // While the land moves, every second point of a shore is enough.
+        if (r.length) L.sheets.push({ z, r, step, rough: r.map((l) => (l.length > 16 ? l.filter((_, i) => i % 2) : l)) });
       }
       L.shoals = shoals(L);
     }
@@ -580,7 +587,7 @@ export class Terrain {
     const h = Terrain.hours[this.hour],
       o = (1 - smooth(this.deep * 1.4)) * smooth(this.rise * 2 - 1),
       { w: W, h: H, unit: u, inn } = this;
-    if (o < 0.02) return;
+    if (o < 0.02 || u <= 0) return;
     const t = this.still ? 0 : performance.now() / 1000,
       slim = W < 560;
     for (const [x, y, k, v] of slim ? [[0.12, 0.05, 0.5, 5], [0.72, 0.6, 0.42, 4]] : [[0.02, 0.1, 0.62, 5], [0.45, 0.02, 0.5, 6.5], [0.8, 0.72, 0.72, 4], [0.3, 0.86, 0.5, 5.5]]) {
@@ -742,9 +749,9 @@ export class Terrain {
     // the light falls across the whole country, not across each sheet
     const left = this.to(...this.ground(L.x0, 0, 0, 1))[0],
       right = this.to(...this.ground(L.x0 + L.gx * L.step, 0, 0, 1))[0];
-    L.sheets.forEach(({ z, r }, i) => {
+    L.sheets.forEach(({ z, r, rough }, i) => {
       const c = tint(colour(z), st.air, fade),
-        P = this.outline(r, z);
+        P = this.outline(quick ? rough : r, z);
       // its shadow on what lies lower
       cx.fillStyle = `rgb(38 62 58 / ${i ? h.shade * 0.62 : h.shade * 0.5})`;
       for (const f of quick ? [2] : i ? [2.6, 1.5] : [3.4, 2]) {

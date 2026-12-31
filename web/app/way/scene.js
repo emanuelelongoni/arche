@@ -37,17 +37,18 @@ export function mountScene(section, D, { before = [], way, ...hooks }, signal) {
   section.dataset.sun = light();
   /** The room that is left: beside what stands before the land on a wide window, above or below it on a narrow one. */
   let foot = 0;
+  const beside = () => getComputedStyle(section).display === "grid";
   const room = (W, H) => {
     const inn = { l: 0, r: 0, t: 12, b: 10 },
       box = canvas.getBoundingClientRect();
     for (const e of before) {
       if (!e?.offsetHeight) continue;
       const r = e.getBoundingClientRect();
-      if (W >= 860) inn.l = Math.max(inn.l, r.right - box.left + 16);
+      if (beside()) inn.l = Math.max(inn.l, r.right - box.left + 16);
       else if (r.top + r.bottom < box.top + box.bottom) inn.t = Math.max(inn.t, r.bottom - box.top + 6);
       else inn.b = Math.max(inn.b, box.bottom - r.top + 10);
     }
-    if (W >= 860) inn.t = 40;
+    if (beside()) inn.t = 40;
     else if (inn.t < 58) inn.t = 58;
     // A card that fills the window leaves the land behind it.
     if (H - inn.t - inn.b < 200) inn.t = inn.b = 10;

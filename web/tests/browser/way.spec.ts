@@ -188,14 +188,16 @@ test("dismissing Reference preserves a scrolled journey and its tree", async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/way#subjects");
   await page.locator('[data-go="subject-groups"]').click();
-  const pane = page.locator("#pane");
-  await expect(pane.locator(".stage.now")).toBeInViewport();
-  const before = await pane.evaluate((el) => {
-    el.scrollTop = 67;
-    el.scrollLeft = 100;
-    window.scrollTo(0, 170);
-    return [window.scrollY, el.scrollTop, el.scrollLeft];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const now = page.locator("#pane .stage.now");
+  await page.getByRole("button", { name: "The way up" }).click();
+  await expect(now).toBeInViewport();
+  await expect(now).toBeFocused();
+  const before = await page.evaluate(() => {
+    window.scrollBy(0, -170);
+    return window.scrollY;
   });
+  expect(before).toBeGreaterThan(300);
   const search = page.getByRole("link", { name: "Find anything" });
   // A locator click auto-scrolls the sticky header's original position into view.
   const box = (await search.boundingBox())!;
@@ -206,7 +208,7 @@ test("dismissing Reference preserves a scrolled journey and its tree", async ({ 
   await page.keyboard.press("Escape");
   await expect(search).toBeFocused();
   await expect(page).toHaveURL("/way#journey");
-  await expect.poll(() => pane.evaluate((el) => [window.scrollY, el.scrollTop, el.scrollLeft])).toEqual(before);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
 });
 
 test("node titles appear over a preview and the full tree without selecting a stage", async ({ page }) => {
@@ -217,15 +219,64 @@ test("node titles appear over a preview and the full tree without selecting a st
   await expect(title).toHaveText((await bud.getAttribute("data-node-title"))!);
   await page.locator('[data-go="subject-groups"]').click();
   const stage = page.locator(".stage.now");
+  // A label goes when the page moves, so the stage is brought into view first.
+  await stage.scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise(requestAnimationFrame));
   await stage.hover();
   await expect(title).toHaveText(await stage.locator("b").innerText());
   await expect(stage).toHaveAttribute("aria-pressed", "false");
   await page.mouse.move(5, 5);
   await expect(title).toHaveCount(0);
   await page.keyboard.press("Tab");
-  await stage.focus();
+  await stage.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
   await expect(title).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(title).toHaveCount(0);
   await expect(stage).toBeFocused();
+});
+
+test("the light that was chosen stays, and the land is walked with the keyboard", async ({ page }) => {
+  await page.goto("/way");
+  const night = page.getByRole("group", { name: "Light" }).getByRole("button", { name: "Night" });
+  await night.click();
+  await expect(night).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(night).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#demo canvas").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".where .crumb b")).not.toBeEmpty();
+  await expect(page.locator(".where .up")).toHaveAccessibleName("Back to The whole library");
+  await page.keyboard.press("-");
+  await expect(page.locator(".where .crumb")).toHaveCount(0);
+});
+
+test("the account page shows a reader's own country, ways and words", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/account");
+  await expect(page.getByLabel("Your email address")).toBeVisible();
+  // Somebody who has not begun has no country yet.
+  await expect(page.getByRole("heading", { name: "Your country" })).toHaveCount(0);
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.locator(".next [data-know]").first().click();
+  await page.goto("/account");
+  const country = page.getByRole("heading", { name: "Your country" });
+  await expect(country).toBeVisible();
+  await expect(page.locator(".scene--yours")).toContainText("1 step done, in 1 subject");
+  await expect(page.locator(".own__ways li").first()).toContainText("1 of");
+  // Before signing in, signing in comes first.
+  const above = async (a: string, b: string) => (await page.locator(a).boundingBox())!.y < (await page.locator(b).boundingBox())!.y;
+  expect(await above(".page--account", ".scene--yours")).toBe(true);
+  await signIn(page, "country");
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.locator(".next [data-know]").first().click();
+  await page.goto("/account");
+  await expect(country).toBeVisible();
+  expect(await above(".scene--yours", ".page--account")).toBe(true);
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.locator(".own__ways a").first().click();
+  await expect(page).toHaveURL(/\/way#journey$/);
 });

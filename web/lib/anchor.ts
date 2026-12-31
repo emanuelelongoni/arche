@@ -213,16 +213,25 @@ const common = (a: string, b: string) => {
 };
 const back = (s: string) => [...s].reverse().join("");
 
-/** Where the passage stands in a text now. Of several equal ones the one with the same neighbours; if its own words were changed, what now stands between those neighbours. */
-export function locate(text: string, { quote, before, after }: Pick<Anchor, "quote" | "before" | "after">): [number, number] | null {
+type Around = Pick<Anchor, "quote" | "before" | "after">;
+/** A few words stand in many places. Unless this much beside them is the same too, they are not the ones that were meant. */
+const LONG = 30;
+const BESIDE = 12;
+
+/** Of the places where these very words stand, the one with most of the same neighbours, and how many characters of them are the same. */
+function equal(text: string, { quote, before, after }: Around): { at: [number, number]; alike: number } | null {
   if (!quote) return null;
   let best: [number, number] | null = null;
-  let most = -1;
+  let most = quote.length >= LONG ? -1 : Math.min(BESIDE, before.length + after.length) - 1;
   for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
     const alike = common(back(text.slice(Math.max(0, i - before.length), i)), back(before)) + common(text.slice(i + quote.length, i + quote.length + after.length), after);
     if (alike > most) [most, best] = [alike, [i, i + quote.length]];
   }
-  if (best || before.length < 12 || after.length < 12) return best;
+  return best && { at: best, alike: most };
+}
+/** If the words themselves were changed: what now stands between their neighbours. */
+function changed(text: string, { quote, before, after }: Around): [number, number] | null {
+  if (!quote || before.length < BESIDE || after.length < BESIDE) return null;
   const i = text.indexOf(before);
   if (i < 0 || text.indexOf(before, i + 1) >= 0) return null;
   const from = i + before.length;
@@ -230,6 +239,8 @@ export function locate(text: string, { quote, before, after }: Pick<Anchor, "quo
   const now = to - from;
   return now > 0 && now < quote.length * 2 + 20 && now > quote.length / 2 - 20 && text.slice(from, to).trim() ? [from, to] : null;
 }
+/** Where the passage stands in a text now. Of several equal ones the one with the same neighbours; if its own words were changed, what now stands between those neighbours; null rather than a guess. */
+export const locate = (text: string, a: Around): [number, number] | null => equal(text, a)?.at ?? changed(text, a);
 
 /**
  * The passage or part on the page as it is now, or null. To find several, give the same `known` each time, so that the
@@ -245,9 +256,17 @@ export function find(anchor: Anchor, root: Element = document.body, known: Map<E
   }
   if (el && !root.contains(el)) el = null;
   if (anchor.kind === "Words") {
-    for (const home of el && el !== root ? [el, root] : [root]) {
-      const at = locate(flat(home).text, anchor);
-      if (at) return rangeIn(flat(home), ...at);
+    // The place it had is only where to look first: a paragraph put in above moves every place below it. The whole page is
+    // read if anything beside the words is different there.
+    const home = el && el !== root ? el : null;
+    const near = home && equal(flat(home).text, anchor);
+    if (near && near.alike === anchor.before.length + anchor.after.length) return rangeIn(flat(home), ...near.at);
+    const far = equal(flat(root).text, anchor);
+    if (near && near.alike >= (far?.alike ?? 0)) return rangeIn(flat(home), ...near.at);
+    if (far) return rangeIn(flat(root), ...far.at);
+    for (const part of home ? [home, root] : [root]) {
+      const at = changed(flat(part).text, anchor);
+      if (at) return rangeIn(flat(part), ...at);
     }
     return null;
   }

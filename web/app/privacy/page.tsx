@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
           <h2>If you have an account</h2>
           <p>
-            We keep your email address, to sign you in, and what you write, answer and keep, so that you have it on all your devices. One cookie remembers that you are signed in. We need these to give you the account, and you are free not to have one. The people who run the site can technically reach the database, and look at what you wrote only if you ask for help or something is broken. That holds for your comments and highlights too: no other reader sees them, and neither do those who edit the texts.
+            We keep your email address, to sign you in, and what you write, answer and keep, so that you have it on all your devices. One cookie remembers that you are signed in. We need these to give you the account, and you are free not to have one. The people who run the site can technically reach the database, and look at what you wrote only if you ask for help or something is broken. That holds for your comments and highlights too: no other reader sees them, and neither do those who edit the texts, unless they also run the site.
           </p>
           <p>It stays until you delete it. Every night a copy of all accounts is put away in case of an accident, and each copy is thrown away after 30 days, so what you delete is gone from those too by then. If you delete only what you wrote, a list of which pages and whiteboards there were stays with the account, without what was on them, so that your other devices delete them too.</p>
 

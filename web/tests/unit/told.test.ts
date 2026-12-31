@@ -46,5 +46,7 @@ test("the reader's own comments and highlights are not told", () => {
   assert.match(text, /a note/);
   assert.doesNotMatch(text, /private word|marked passage|beside this/);
   // A page with nothing else on it is not named either.
+  const drawn = { id: "s", at: "", tool: "marker", ink: "canopy", size: 2, pts: [[0, 0, 0.5], [9, 0, 0.5]] } as Paper["strokes"][number];
+  assert.doesNotMatch(told([paper("page:/c", "Only highlighted", { strokes: [drawn] })], now), /Only highlighted|handwriting/);
   assert.doesNotMatch(told([paper("page:/b", "Only marked", { things: [mark("m3", { anchor })] })], now), /Only marked/);
 });

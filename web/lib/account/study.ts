@@ -16,7 +16,12 @@ export async function studyOf(reader: string): Promise<string> {
     [
       // All answers, not only those that a browser keeps at hand.
       db`select body::text as body from study_papers where reader = ${reader} and body is not null and id like 'done:%'`,
-      db`select body::text as body from study_papers where reader = ${reader} and body is not null and id not like 'done:%' and size < ${HEAVY}::int order by version desc limit ${LATEST}::int`,
+      // Pages with nothing but comments and highlights are not told, and take no place from the others.
+      db`select body::text as body from study_papers where reader = ${reader} and body is not null and id not like 'done:%' and size < ${HEAVY}::int
+        and (id not like 'page:%'
+          or exists (select 1 from json_array_elements(body->'things') t where t->>'type' <> 'mark')
+          or exists (select 1 from json_array_elements(body->'strokes') s where s->>'tool' <> 'marker'))
+        order by version desc limit ${LATEST}::int`,
       // What the reader called wrong is not held against them.
       db`
         select exercise, outcome, remarks, extract(epoch from asked)::float8 * 1000 as asked from study_reviews

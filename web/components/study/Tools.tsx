@@ -27,7 +27,7 @@ const NAME: Record<Tool, string> = {
   marker: "Highlighter",
   eraser: "Eraser, for ink and for things",
   hand: "Move about",
-  comment: "Comment, on words or anywhere. Only you see it",
+  comment: "Comment, on words or anywhere. It is private",
   text: "Type a note",
   board: "Place a whiteboard",
   link: "Place a link",

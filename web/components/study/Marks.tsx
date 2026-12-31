@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { anchorOf, find, type Anchor } from "../../lib/anchor";
 import { isWritten } from "../../lib/study/backup";
 import { lightNow } from "../../lib/light";
@@ -59,7 +59,7 @@ const short = (s: string) => (s.length > 60 ? `${s.slice(0, 60).trimEnd()}…` :
 const same = (a: Anchor, b: Anchor) => a.quote === b.quote && a.before === b.before && a.after === b.after && a.way === b.way;
 
 /** The reader's own highlights and comments on a page. Only they see them. */
-export function Marks({ marks, space, host, layer, ink, alter, discard, hold, ref }: {
+export function Marks({ marks: stored, space, host, layer, ink, alter, discard, hold, ref }: {
   marks: Mark[];
   space: Space;
   host: HTMLElement;
@@ -74,12 +74,15 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
   const { on, tool, chosen } = useTools();
   const [spots, setSpots] = useState<Map<string, Spot>>(new Map());
   const [open, setOpen] = useState<Open | null>(null);
+  /** A comment just begun. It is kept once something is in it, so one left empty leaves nothing behind, not even a step to undo. */
+  const [draft, setDraft] = useState<Mark | null>(null);
+  const marks = useMemo(() => (draft && !stored.some((m) => m.id === draft.id) ? [...stored, draft] : stored), [stored, draft]);
   /** The highlight just made: for a moment it offers to let go of the words again. */
   const [made, setMade] = useState<string | null>(null);
   const wet = useRef<SVGPathElement>(null);
   const live = useRef<{ from: Range; to: Range } | null>(null);
-  const now = useRef({ marks, ink, open, spots });
-  now.current = { marks, ink, open, spots };
+  const now = useRef({ marks, stored, ink, open, spots });
+  now.current = { marks, stored, ink, open, spots };
   const found = useRef(new Map<string, { range: Range | null; says: string; turn: number }>());
   /** What the hand drew, as long as the page is open: to let go of the words gives it back. */
   const drawn = useRef(new Map<string, Stroke>());
@@ -157,13 +160,17 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
     if (!o) return;
     now.current.open = null;
     setOpen(null);
+    setDraft(null);
     const m = now.current.marks.find((x) => x.id === o.id);
-    if (m && !isWritten(m) && (o.fresh || !m.anchor)) alter((p) => ({ things: p.things.filter((x) => x.id !== m.id) }), false);
+    if (m && !isWritten(m) && (o.fresh || !m.anchor) && now.current.stored.includes(m)) alter((p) => ({ things: p.things.filter((x) => x.id !== m.id) }), false);
   }, [alter]);
   const add = useCallback(
-    (m: Omit<Mark, "id" | "type" | "source" | "hand" | "ink">) => {
+    (m: Omit<Mark, "id" | "type" | "source" | "hand" | "ink">, comment: boolean) => {
       const thing: Mark = { ...m, id: newId(), type: "mark", ink: now.current.ink, source: "", hand: null };
-      alter((p) => ({ things: [...p.things, thing] }));
+      if (comment) {
+        setDraft(thing);
+        setOpen({ id: thing.id, writing: true, fresh: true });
+      } else alter((p) => ({ things: [...p.things, thing] }));
       return thing.id;
     },
     [alter],
@@ -174,14 +181,18 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
       if (!anchor) return;
       getSelection()?.removeAllRanges();
       const there = now.current.marks.find((m) => m.anchor && same(m.anchor, anchor));
-      if (there) return comment ? setOpen({ id: there.id, writing: true }) : undefined;
+      if (there) {
+        if (comment) setOpen({ id: there.id, writing: true });
+        // The same words again, with another ink.
+        else if (there.ink !== now.current.ink) alter((p) => ({ things: p.things.map((x) => (x.id === there.id ? ({ ...x, ink: now.current.ink } as Thing) : x)) }));
+        return;
+      }
       const b = barsOf(range)[0];
-      const id = add({ at: space.anchorAt(b?.x ?? 0, b?.y ?? 0).key, x: 0, y: 0, anchor });
+      const id = add({ at: space.anchorAt(b?.x ?? 0, b?.y ?? 0).key, x: 0, y: 0, anchor }, comment);
       if (stroke) drawn.current.set(id, stroke);
-      if (comment) setOpen({ id, writing: true, fresh: true });
-      else setMade(id);
+      if (!comment) setMade(id);
     },
-    [add, space],
+    [add, alter, space],
   );
 
   /** What was tied to words becomes ink where it stands, and its comment a comment beside it. */
@@ -218,6 +229,11 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
     [alter, space],
   );
 
+  /** What belongs to no words, until the layer places it with everything else. */
+  const stand = (m: Mark, el: HTMLElement | null) => {
+    const at = el && m === draft && space.matrix(m.at);
+    if (at) el.style.transform = `translate(${at.x + m.x * at.k}px, ${at.y + m.y * at.k}px) scale(${at.k})`;
+  };
   const show = (range: Range | null) => {
     if (!wet.current) return;
     wet.current.setAttribute("d", range ? pathOf(onLayer(barsOf(range))) : "");
@@ -253,7 +269,7 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
       const a = space.anchorAt(x, y);
       const m = space.matrix(a.key) ?? { x: 0, y: 0, k: 1 };
       const [u, v] = space.toLayer(Math.max(4, Math.min(x - SIGN / 2, innerWidth - SIGN - 4)), y - SIGN / 2);
-      setOpen({ id: add({ at: a.key, quote: a.quote, x: (u - m.x) / m.k, y: (v - m.y) / m.k }), writing: true, fresh: true });
+      add({ at: a.key, quote: a.quote, x: (u - m.x) / m.k, y: (v - m.y) / m.k }, true);
     },
     at,
     place,
@@ -277,6 +293,17 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
     host.addEventListener("click", press);
     return () => host.removeEventListener("click", press);
   }, [at, host]);
+
+  // A formula too wide for its place is moved in it, and the words marked in it move along.
+  useEffect(() => {
+    let frame = 0;
+    const moved = (e: Event) => {
+      if (e.target === document || !now.current.spots.size || !(e.target as Element).querySelector?.(".katex")) return;
+      frame ||= requestAnimationFrame(() => ((frame = 0), place()));
+    };
+    host.addEventListener("scroll", moved, true);
+    return () => (cancelAnimationFrame(frame), host.removeEventListener("scroll", moved, true));
+  }, [host, place]);
 
   useEffect(() => {
     if (!made) return;
@@ -333,7 +360,7 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
         // What opens stands below the words, and the sign beside the passage.
         const below = s && last ? { x: last.x + last.w - s.x - 40, y: last.y + last.h + 8 - s.y } : { x: 0, y: SIGN + 6 };
         return (
-          <div key={m.id} ref={m.anchor ? undefined : (el) => hold(m.id, el)} className="remark" data-study="" data-mark={m.id} style={s && { transform: `translate(${s.x}px, ${s.y}px)` }}>
+          <div key={m.id} ref={m.anchor ? undefined : (el) => (hold(m.id, el), stand(m, el))} className="remark" data-study="" data-mark={m.id} style={s && { transform: `translate(${s.x}px, ${s.y}px)` }}>
             <button
               type="button"
               className="remark__sign"
@@ -352,22 +379,24 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
                   writing={mine.writing}
                   onWrite={() => setOpen({ ...mine, writing: true })}
                   onChange={({ source, hand }) => {
-                    const first = writing.current !== m.id && !mine.fresh;
+                    if (writing.current !== m.id && m === draft && !isWritten({ source, hand })) return;
+                    const first = writing.current !== m.id;
                     writing.current = m.id;
-                    alter((p) => ({ things: p.things.map((x) => (x.id === m.id ? ({ ...x, source, hand } as Thing) : x)) }), first);
+                    const next = { ...m, source, hand };
+                    alter((p) => ({ things: p.things.some((x) => x.id === m.id) ? p.things.map((x) => (x.id === m.id ? ({ ...x, source, hand } as Thing) : x)) : [...p.things, next] }), first);
                   }}
                   onDone={close}
                 />
                 <p className="remark__foot">
-                  <span>Only you see this.</span>
-                  {m.anchor && act("loose", LOOSEN, () => loosen(m))}
-                  {act("remove", "Remove", () => (setOpen(null), discard(m)))}
+                  <span>Private: no reader or editor sees this.</span>
+                  {m.anchor && m !== draft && act("loose", LOOSEN, () => loosen(m))}
+                  {act("remove", "Remove", () => (m === draft ? close() : (setOpen(null), setDraft(null), discard(m))))}
                 </p>
               </Beside>
             )}
             {mine && !some && !mine.writing && (
               <Beside at={below}>
-                {act("comment", "Add a comment. Only you see it", () => setOpen({ id: m.id, writing: true }))}
+                {act("comment", "Add a comment. It is private", () => setOpen({ id: m.id, writing: true }))}
                 {m.anchor && act("loose", LOOSEN, () => loosen(m))}
                 {act("remove", "Remove", () => (setOpen(null), discard(m)))}
               </Beside>

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { INK, outline } from "../../lib/study/ink";
 import type { Matrix, Space } from "../../lib/study/space";
-import { merge } from "../../lib/study/backup";
+import { isWritten, merge } from "../../lib/study/backup";
 import { blank, newId, save, usePaper, type Mark, type Pt, type Stroke, type Thing } from "../../lib/study/store";
 import { pencilUsed, tools, useTools } from "../../lib/study/tool";
 import { Finder } from "./Finder";
@@ -137,7 +137,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     let now: { pointer: number; stroke: Stroke; m: Matrix; x: number; y: number; t: number; far: number; pen: boolean; sheets: ReturnType<typeof papers> } | null = null;
     /** Over words the highlighter and the comment take the words. The highlighter's stroke is kept beside, to go back to. */
     let choosing: { pointer: number; comment: boolean; words: boolean; x: number; y: number; t: number; far: number; stroke?: Stroke; m: Matrix } | null = null;
-    let rubbing: { pointer: number; before: Held; any: boolean } | null = null;
+    let rubbing: { pointer: number; before: Held; any: boolean; x: number; y: number; far: number } | null = null;
     let last = { t: -1e9, x: 0, y: 0 };
     let quietUntil = 0;
     let rubbedOut = -1e9;
@@ -164,7 +164,8 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       const p = latest.current;
       if (!p || !rubbing) return;
       const mark = marking.current?.at(e.clientX, e.clientY);
-      if (mark && p.things.some((t) => t.id === mark.id)) {
+      // A highlight goes like ink. A comment does not go because the eraser passed over the words it is on.
+      if (mark && !isWritten(mark) && p.things.some((t) => t.id === mark.id)) {
         rubbing.any = true;
         alter((q) => ({ things: q.things.filter((t) => t.id !== mark.id) }), false);
       }
@@ -246,7 +247,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       e.stopPropagation();
       // The other end of some pencils rubs out.
       if ((ours && tool === "eraser") || e.buttons & 32) {
-        rubbing = { pointer: e.pointerId, before: { strokes: latest.current?.strokes ?? [], things: latest.current?.things ?? [] }, any: false };
+        rubbing = { pointer: e.pointerId, before: { strokes: latest.current?.strokes ?? [], things: latest.current?.things ?? [] }, any: false, x: e.clientX, y: e.clientY, far: 0 };
         rub(e);
         return;
       }
@@ -291,6 +292,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       }
       if (rubbing?.pointer === e.pointerId) {
         e.stopPropagation();
+        rubbing.far = Math.max(rubbing.far, Math.hypot(e.clientX - rubbing.x, e.clientY - rubbing.y));
         return rub(e);
       }
       if (choosing?.pointer === e.pointerId) {
@@ -316,28 +318,43 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
         if (choosing) marking.current?.reach(to[0], to[1]);
       });
     };
+    /** The click of a tap, where the browser was kept from making one. It says where it was, since marked words are found by that. */
+    const press = (x: number, y: number) => {
+      if (!stylus) return;
+      quietUntil = 0;
+      document.elementFromPoint(x, y)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, composed: true, view: window, clientX: x, clientY: y }));
+    };
     const up = (e: PointerEvent) => {
       fingers.delete(e.pointerId);
       apart = 0;
       if (dragging === e.pointerId) dragging = null;
       if (rubbing?.pointer === e.pointerId) {
-        const { before, any } = rubbing;
+        const { before, any, x, y, far } = rubbing;
         rubbing = null;
         quietUntil = e.timeStamp + 400;
         if (any) {
           setPast((x) => [...x.slice(-80), before]);
           setFuture([]);
+        } else if (far < 4 && e.type !== "pointercancel") {
+          // Put down on the words of a comment and lifted again: that one is meant, and it can be put back.
+          const mark = marking.current?.at(x, y);
+          if (mark) discard(mark);
         }
         return;
       }
       if (choosing?.pointer === e.pointerId) {
-        const { comment, far, stroke, x, y } = choosing;
+        const { comment, far, stroke, x, y, t } = choosing;
         choosing = null;
         cancelAnimationFrame(frame);
         frame = 0;
+        if (e.type === "pointercancel") return marking.current?.leave();
+        // With the case shut a tap of the pencil is a click, with the highlighter in hand too.
+        if (!tools.get().on && far < 4 && e.timeStamp - t < 350) {
+          marking.current?.leave();
+          return press(x, y);
+        }
         last = { t: e.timeStamp, x: e.clientX, y: e.clientY };
         quietUntil = e.timeStamp + 400;
-        if (e.type === "pointercancel") return marking.current?.leave();
         if (far >= 4) marking.current?.reach(e.clientX, e.clientY);
         return marking.current?.end(far < 4, x, y, comment, stroke);
       }
@@ -351,11 +368,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       // With the case closed a tap of the pencil is a click, unless it is the dot of an i just written.
       const dot = e.timeStamp - last.t < 1500 && Math.hypot(x - last.x, y - last.y) < 160;
       if (pen && !ours && tap && !dot) {
-        if (stylus) {
-          quietUntil = 0;
-          (document.elementFromPoint(x, y) as HTMLElement | null)?.click();
-        }
-        return;
+        return press(x, y);
       }
       last = { t: e.timeStamp, x, y };
       quietUntil = e.timeStamp + 400;

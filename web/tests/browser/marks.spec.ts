@@ -82,7 +82,7 @@ test("a comment on words: written with a formula, read, changed, found on the de
   await tool(page, COMMENT);
   await over(page, passage(page, 1), 240, 31);
   const box = page.getByRole("dialog", { name: "Your comment" });
-  await expect(box).toContainText("Only you see this.");
+  await expect(box).toContainText("Private: no reader or editor sees this.");
   await box.locator(".cm-content").pressSequentially("Why is $H$ not enough?");
   // A press elsewhere closes it and does nothing else.
   await page.mouse.click(1000, 300);
@@ -110,8 +110,16 @@ test("a comment on no words stands where it was put, and one left empty was not 
   await page.mouse.click(1000, 300);
   const box = page.getByRole("dialog", { name: "Your comment" });
   await expect(box.locator(".cm-content")).toBeFocused();
+  // Nothing is kept before something is in it: not over a reload, and not as a step to undo.
+  await page.reload();
+  await expect(page.locator(".case")).toBeVisible();
+  await tool(page, COMMENT);
+  await expect(page.locator(".remark")).toHaveCount(0);
+  await page.mouse.click(1000, 300);
+  await expect(box.locator(".cm-content")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator(".remark")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Undo" })).toBeDisabled();
   await page.mouse.click(1000, 300);
   await box.locator(".cm-content").pressSequentially("Read this again");
   await page.keyboard.press("Escape");
@@ -197,4 +205,76 @@ test("marks are on the reader's other devices, and nobody else gets them", async
   await expect(other.locator(".case")).toBeVisible();
   await other.waitForTimeout(500);
   await expect(other.locator(".remark")).toHaveCount(0);
+});
+
+/** Changes the first mark as it is stored. */
+const rewrite = (page: Page, how: "way" | "words") =>
+  page.evaluate(async (how) => {
+    const done = <T>(r: IDBRequest<T>) => new Promise<T>((yes, no) => ((r.onsuccess = () => yes(r.result)), (r.onerror = no)));
+    const db = await done(indexedDB.open("arche-study", 1));
+    const papers = db.transaction("papers", "readwrite").objectStore("papers");
+    const p = (await done(papers.getAll())).find((x) => x.id.startsWith("page:"));
+    const a = p.things[0].anchor;
+    if (how === "way") a.way = a.way.replace(/nth-of-type\((\d+)\)(?!.*nth-of-type)/, (_: string, n: string) => `nth-of-type(${+n + 1})`);
+    else Object.assign(a, { quote: "the", before: "words that were taken out, ", after: " like all that followed" });
+    await done(papers.put(p));
+    db.close();
+  }, how);
+
+test("the eraser passes over a comment, and takes it only when it is put down on it", async ({ page }) => {
+  await page.goto(READING);
+  await tool(page, COMMENT);
+  await over(page, passage(page));
+  await page.getByRole("dialog", { name: "Your comment" }).locator(".cm-content").pressSequentially("Precious");
+  await page.keyboard.press("Escape");
+  await tool(page, /^Eraser/);
+  await over(page, passage(page), 200);
+  await expect(signs(page)).toHaveCount(1);
+  await press(page, passage(page));
+  await expect(signs(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Put it back" }).click();
+  await expect(signs(page)).toHaveCount(1);
+});
+
+test("a mark follows its words, is on no others, and can be removed on the desk", async ({ page }) => {
+  await page.goto(READING);
+  await tool(page, /^Highlighter/);
+  await over(page, passage(page), 200);
+  const place = await marks(page).getAttribute("d");
+  await page.waitForTimeout(400);
+  await rewrite(page, "way");
+  await page.reload();
+  await expect(marks(page)).toHaveAttribute("d", place!);
+  await rewrite(page, "words");
+  await page.reload();
+  await expect(page.locator(".case")).toBeVisible();
+  await expect(page.locator(".layer__marks")).toBeAttached();
+  await page.waitForTimeout(400);
+  await expect(marks(page)).toHaveCount(0);
+  await page.goto("/desk");
+  await page.getByRole("button", { name: /^Remove the highlight/ }).click();
+  await page.getByRole("button", { name: "Remove for good" }).click();
+  await expect(page.locator(".remarks")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Pages you have written on" })).toHaveCount(0);
+});
+
+test("with the case shut a tap of the pencil is a click, after the highlighter too, and another ink is another colour", async ({ page }) => {
+  await page.goto(READING);
+  await tool(page, /^Highlighter/);
+  await over(page, passage(page), 200);
+  const ink = () => marks(page).evaluate((e) => (e as SVGElement).style.fill);
+  const was = await ink();
+  await page.locator(".case").getByRole("button", { name: "Red ink" }).click();
+  await over(page, passage(page), 200);
+  await expect(marks(page)).toHaveCount(1);
+  expect(await ink()).not.toBe(was);
+  await page.getByRole("button", { name: "Done writing" }).click();
+  // An iPad's browser makes no click of its own here, since the touch was refused.
+  const b = (await passage(page).boundingBox())!;
+  await page.evaluate(({ x, y }) => {
+    const on = document.elementFromPoint(x, y)!;
+    on.dispatchEvent(Object.assign(new Event("touchstart", { bubbles: true, cancelable: true }), { changedTouches: [{ touchType: "stylus" }] }));
+    for (const type of ["pointerdown", "pointerup"]) on.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 9, pointerType: "pen", clientX: x, clientY: y }));
+  }, { x: b.x + 60, y: b.y + 14 });
+  await expect(page.getByRole("button", { name: LOOSEN })).toBeVisible();
 });

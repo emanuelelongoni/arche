@@ -11,7 +11,7 @@ export function Remark({ mark: m, writing, onWrite, onChange, onDone }: { mark: 
   const html = useMemo(() => wordsToHtml(m.source), [m.source]);
   if (writing) return <MathField small focus value={m} placeholder="A comment" label="Your comment. Mathematics may be typed as LaTeX or with symbols." onChange={onChange} onDone={onDone} />;
   return (
-    <div className="card__text" role="button" tabIndex={0} aria-label="Change this comment" onClick={onWrite} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onWrite())}>
+    <div className="card__text" role="button" tabIndex={0} aria-label="Change this comment" onClick={onWrite} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onWrite())}>
       {m.source.trim() && <div dangerouslySetInnerHTML={{ __html: html }} />}
       {m.hand && <HandView hand={m.hand} />}
     </div>

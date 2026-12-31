@@ -138,7 +138,7 @@ export function reuse(now: Paper, next: Paper): Paper {
  */
 export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...Paper[]] {
   const [late, early] = b.changed > a.changed ? [b, a] : [a, b];
-  const both = <T extends { id: string }>(l: T[], e: T[], from: T[] | undefined, spare: (x: T) => T[]) => {
+  const both = <T extends { id: string }>(l: T[], e: T[], from: T[] | undefined, spare: (x: T, kept: T) => T[]) => {
     const inEarly = new Map(e.map((x) => [x.id, x]));
     const inLate = new Set(l.map((x) => x.id));
     const inBase = new Map(from?.map((x) => [x.id, x]));
@@ -151,7 +151,7 @@ export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...P
         if (!was || !same(x, was)) out.push(x);
       } else if (same(x, other)) out.push(x);
       else if (was && same(x, was)) out.push(other);
-      else out.push(x, ...(was && !same(other, was) ? spare(other) : []));
+      else out.push(x, ...(was && !same(other, was) ? spare(other, x) : []));
     }
     for (const x of e) if (!inLate.has(x.id) && (!inBase.has(x.id) || !same(x, inBase.get(x.id)))) out.push(x);
     return out;
@@ -159,7 +159,10 @@ export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...P
   const p = { ...early, ...late } as Paper;
   if (base) for (const k of ["title", "parent", "kind", "ask"] as const) if (same(late[k], base[k]) && early[k] !== undefined) Object.assign(p, { [k]: early[k] });
   p.strokes = both(late.strokes, early.strokes, base?.strokes, () => []);
-  p.things = both<Thing>(late.things, early.things, base?.things, (x) => ((x.type === "text" || x.type === "mark") && x.source.trim() ? [{ ...x, id: `${x.id}-${nameOf(x.source)}`, y: x.y + 60 }] : []));
+  p.things = both<Thing>(late.things, early.things, base?.things, (x, kept) => {
+    if ((x.type !== "text" && x.type !== "mark") || !isWritten(x) || (kept.type === x.type && sameAnswer(x, kept))) return [];
+    return [{ ...x, id: `${x.id}-${nameOf(x.source + (x.hand?.strokes.length ? JSON.stringify(x.hand.strokes) : ""))}`, y: x.y + 60 }];
+  });
   p.made = Math.min(late.made, early.made);
   const answers = (x?: Written, y?: Written) => (x && y ? sameAnswer(x, y) : !isWritten(x) && !isWritten(y));
   if (late.answer && early.answer && sameAnswer(late.answer, early.answer)) {

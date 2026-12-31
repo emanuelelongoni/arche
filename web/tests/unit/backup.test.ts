@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fromFile, join, toFile, upgrade, VERSION, type Read } from "../../lib/study/backup.ts";
+import { fromFile, join, merge, toFile, upgrade, VERSION, type Read } from "../../lib/study/backup.ts";
 import type { Paper, Stroke, Thing } from "../../lib/study/store.ts";
 
 const stroke = (id: string, x = 0): Stroke => ({ id, at: "P1", quote: "Let G be", tool: "pen", ink: "ink", size: 2.6, pts: [[x, 0, 0.5], [x + 5, 5, 0.7]] });
@@ -95,4 +95,12 @@ test("two different solutions are both kept, once", () => {
 test("a solution emptied since comes back", () => {
   const [p] = join([paper("answer:x", { changed: 20, answer: { source: "", hand: null } })], [paper("answer:x", { answer: { source: "kept", hand: null } })]);
   assert.equal(p.answer?.source, "kept");
+});
+
+test("a comment by hand that two devices changed is kept in both forms, and one that was only moved is there once", () => {
+  const mark = (y: number, ink: number, source = "") => ({ id: "m", at: "", x: 0, y, type: "mark", ink: "canopy", source, hand: { width: 100, height: 100, strokes: [[[ink, 1, 0.5], [ink, 9, 0.5]]] } }) as unknown as Paper["things"][number];
+  const of = (changed: number, t: Paper["things"][number]) => paper("page:/x", { changed, things: [t] });
+  const [p] = merge(of(1, mark(0, 1)), of(2, mark(0, 2)), of(3, mark(0, 3)));
+  assert.deepEqual(p.things.map((t) => t.type === "mark" && (t.hand as unknown as { strokes: number[][][] }).strokes[0][0][0]), [3, 2]);
+  assert.equal(merge(of(1, mark(0, 1)), of(2, mark(5, 1)), of(3, mark(9, 1)))[0].things.length, 1);
 });

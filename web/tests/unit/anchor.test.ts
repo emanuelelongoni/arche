@@ -19,3 +19,13 @@ test("a passage whose words were changed is found between its neighbours, and on
   assert.equal(at("gone", "", ""), null);
   assert.equal(at("", "Let", "be"), null);
 });
+
+test("a few words are not taken for the same ones beside other words, and many are", () => {
+  assert.equal(at("cosets of $H$", "The number of all left ", " divides the order"), null);
+  assert.equal(at("$H$", "in the middle of ", " and nowhere"), null);
+  // What was changed beside them on one side only does not matter.
+  assert.equal(at("cosets of $H$", "or disjoint. So two ", " are as large"), "71:cosets of $H$");
+  assert.equal(at("Two cosets of $H$ are equal or disjoint", "Everything new here. ", " And here."), "23:Two cosets of $H$ are equal or disjoint");
+  // A whole paragraph has nothing beside it.
+  assert.equal(at("disjoint"), "54:disjoint");
+});

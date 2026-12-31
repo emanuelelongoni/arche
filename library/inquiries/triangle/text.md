@@ -8,7 +8,7 @@ form: chapters
 # A map for triangles
 @ Where do all triangles live?
 
-Draw a triangle. Now do something to it that gives a new triangle: join the middles of its sides, or the feet of its heights, or the points where its inner circle touches the sides. Do the same to the new triangle. And once more. And once more.
+Draw a triangle. Now do something to it that gives a new triangle: join the middles of its sides, or the feet of its heights, or the points where its inner circle touches the sides. Do the same to the new triangle. And once more. And once more, as long as a triangle comes out.
 
 Most of these triangles become small very fast. Do not mind that. Blow each one up again, and look only at its *shape*. Does it become rounder and rounder? Does it come back? Or does it do something that nobody can foresee?
 
@@ -25,7 +25,7 @@ Join the point with the three corners of the large triangle and look at areas.
 +++ Ours
 Let $s$ be the side of the large triangle and $x, y, z$ the three distances. The lines from the point to the corners cut the large triangle into three with the areas $\frac{sx}2$, $\frac{sy}2$, $\frac{sz}2$. Together they are $\frac{180s}2$. So $x + y + z = 180$. (This is called Viviani's theorem.)
 
-So each point inside belongs to three positive numbers with the sum $180$. Conversely, given such numbers $\alpha, \beta, \gamma$, draw the parallel to the first side at the distance $\alpha$ and the parallel to the second side at the distance $\beta$. They meet in one point, and its third distance is what is left, $\gamma$. This point is inside, since all three distances are positive.
+So each point inside belongs to three positive numbers with the sum $180$. Conversely, let such numbers $\alpha, \beta, \gamma$ be given. Now count the distance from a side line as positive on the side of the triangle and as negative on the other side. Then the sum is $180$ for every point of the plane, because the three areas, with the same signs, still add up to the large triangle. Draw the parallel to the first side at the distance $\alpha$ and the parallel to the second side at the distance $\beta$, both on the positive side. They meet in one point, and its third distance, with its sign, is what is left, $\gamma$. All three are positive, so the point is on the inner side of all three lines, that is, inside.
 :::
 
 So the map of all triangles is itself a triangle. The corners have names on it: with other names a triangle has another place, in general one of six. Mirror images with the same names have the same angles, so they share a place.
@@ -40,10 +40,10 @@ Where is $\alpha = 90$?
 +++ Ours
 The equilateral triangle is the point in the middle, with three distances $60$. The isosceles triangles lie on the three lines of symmetry, where two distances are equal. The place $\alpha = 90$ is the line halfway between the first side and the corner opposite to it. Three such lines cut the map into four equal triangles, by the middles of its sides. In the middle one are all acute triangles, and in each of the others are the triangles that are obtuse at one corner. The lines between them hold the right triangles.
 
-At the edge one angle is $0$ or two are. There is no triangle there any more. If one angle is $0$, two corners have fallen together. If two are $0$, there are three points on a line.
+At the edge one angle is $0$ or two are. There is no triangle there any more. Keep the longest side at the length $1$ and go towards the edge. If only one angle tends to $0$, two corners fall together. If two angles tend to $0$, the triangle becomes flat, with the third corner between the two others. Where it lies there, the angles do not say. It may even fall together with one of them.
 :::
 
-So the acute triangles have a quarter of the map. Does this mean that a quarter of all triangles are acute? Only if one chooses the point of the map evenly. There are other ways to choose a triangle at random, and [throwing three darts](R:dev.geo.triangle.sphere.three-darts) belongs to a different map, on a sphere. It is a curious fact that there, too, exactly a quarter are acute.
+So the acute triangles have a quarter of the map. Does this mean that a quarter of all triangles are acute? It does, if one chooses the point of the map evenly. There are other ways to choose a triangle at random, and with them the answer can be another one. For example, [throwing three darts](R:dev.geo.triangle.sphere.three-darts) belongs to a different map, on a sphere. It is a curious fact that there, too, exactly a quarter are acute.
 
 :::try circle
 Choose three points on a circle, independently and evenly. What is the probability that the centre of the circle lies inside their triangle?
@@ -79,11 +79,11 @@ $$\alpha' = \frac{\beta + \gamma}2 = 90^\circ - \frac\alpha2 .$$
 :::
 
 :::try calm
-What does this step do on the map? How far from the equilateral triangle is a triangle with the angles $170^\circ$, $6^\circ$, $4^\circ$ after seven steps?
+What does this step do on the map? A triangle has the angles $170^\circ$, $6^\circ$, $4^\circ$. By how much do its angles still differ from $60^\circ$ after seven steps?
 +++ A hint
 Look at the deviation $\alpha - 60$.
 +++ Ours
-$\alpha' - 60 = 30 - \frac\alpha2 = -\frac12(\alpha - 60)$, and the same for the others. So each deviation is halved and changes its sign. On the map *each point jumps through the centre to the other side, half as far away*. After $n$ steps all deviations have been divided by $2^n$. The largest one here is $110$, so after seven steps no angle differs from $60^\circ$ by as much as one degree: $\frac{110}{128} < 1$.
+$\alpha' - 60 = 30 - \frac\alpha2 = -\frac12(\alpha - 60)$, and the same for the others. So each deviation is halved and changes its sign. On the map *each point jumps through the centre to the other side, half as far away*. After $n$ steps all deviations have been multiplied by $\bigl(-\frac12\bigr)^n$. The largest one here is $110$, so after seven steps no angle differs from $60^\circ$ by as much as one degree: $\frac{110}{128} < 1$.
 :::
 
 So this construction is calm. It forgets where it began, and it has only one goal. The points $D$, $E$, $F$ where the inner circle touches the sides $BC$, $CA$, $AB$ do the same. The triangle $AEF$ has two equal sides, so its angles at $E$ and $F$ are $90^\circ - \frac\alpha2$. At $D$ the triangles beside it leave $180^\circ - (90^\circ - \frac\beta2) - (90^\circ - \frac\gamma2) = \frac{\beta + \gamma}2$, the same formula.
@@ -111,7 +111,7 @@ The middles of the arcs halve all deviations from $60^\circ$ and change their si
 # The feet of the heights
 @ What if one takes the heights instead?
 
-From each corner drop the perpendicular to the opposite side line. The three feet $D$, $E$, $F$ form a new triangle, the *orthic triangle*. Do it again. The picture looks as harmless as before.
+From each corner drop the perpendicular to the opposite side line. If the triangle has no right angle, the three feet $D$, $E$, $F$ form a new triangle, the *orthic triangle*. (At a right angle two feet fall together, and one has to stop.) Do it again. The picture looks as harmless as before.
 
 :::piece feet
 :::
@@ -191,7 +191,7 @@ The feet of the heights multiply all angles between the sides by $-2$, modulo $1
 # A word for each triangle
 @ Can one foresee it?
 
-Go back to the last piece, take any angles, and send a close neighbour along. Two triangles whose places differ by a little differ by twice as much after one step, as long as both are in the same part of the map. A thousandth of a degree has become more than a degree after ten steps and is as large as the map after some seventeen. So a drawing is of no use, and a measurement does not help for long. Is there nothing that one can say?
+Go back to the last piece, take any angles, and send a close neighbour along. Two triangles whose places differ by a little differ by twice as much after one step, as long as both are in the same part of the map. If this goes on for ten steps, a thousandth of a degree has become more than a degree, and after some seventeen it would be as large as the map. (If the two are ever in different parts, they can also come closer again.) So a drawing is of no use, and a measurement does not help for long. Is there nothing that one can say?
 
 Write down only one letter in each step: $O$ if the triangle is acute, and $A$, $B$ or $C$ if it is obtuse at that corner. The name of the corner goes along with the foot: $D$ becomes the new $A$, and so on. In this way each triangle writes a *word*, letter after letter, unless it meets a right angle.
 
@@ -257,7 +257,27 @@ So
 $$4^n - 3\cdot2^n + 3$$
 shapes come back. For $n = 1$ this is $1$, the equilateral triangle. For $n = 2$ it is $7$: the equilateral one and three pairs like that of the pentagon. For $n = 3$ it is $43$.
 
-If the corners may change their names, more shapes come back. Then there are $4^n - 2^n$ of them, up to the names. For $n = 1$ these are two: the equilateral one and the one with the ratio $1 : 2 : 4$.
+If the corners may change their names, more shapes come back. For $n = 1$ we know two: the equilateral one and the one with the ratio $1 : 2 : 4$.
+:::
+
+:::try names
+Now two triangles count as the same shape if they have the same three angles, at whatever corners. Show that exactly $4^n - 2^n$ shapes come back after $n$ steps.
++++ A hint
+There are six ways to exchange the names. For each of them count the points $p$ inside the map that go in $n$ steps to the point $p$ with exchanged names.
++++ Another hint
+For each word and each exchange there is again exactly one point. Which of these points lie at the edge?
++++ Ours
+Let $\sigma$ be one of the six exchanges of names, and look for the points $p$ that go to $\sigma(p)$ in $n$ steps. As before there is exactly one such point for each word: go back from $\sigma(p)$, and this way back shrinks the map into a part of itself. A point inside the map that does this never meets a right angle, since it would go to the edge. So it belongs to one word only. We must take away the words whose point lies at the edge. Remember that a side of the map goes into itself, that each corner stays, and that the middle of a side goes to a corner.
+
+*No exchange.* These are the $3\cdot2^n - 3$ words from above. So $4^n - 3\cdot2^n + 3$ points are left.
+
+*Two names exchanged, say $B$ and $C$.* Then $\sigma$ carries the side $\alpha = 0$ to itself and exchanges the two other sides. So a point at the edge is on the side $\alpha = 0$ or in the opposite corner. On the side there is one for each of the $2^n$ words made of $B$ and $C$. The corner belongs to the word $AA\dots A$. So $4^n - 2^n - 1$ points are left. There are three exchanges of this kind.
+
+*All three names moved round.* Then no side and no corner goes to itself, and no point is at the edge. So all $4^n$ are left, for two exchanges.
+
+Together these are
+$$\begin{aligned}&(4^n - 3\cdot2^n + 3) + 3\,(4^n - 2^n - 1) + 2\cdot4^n\\ &\quad= 6\,(4^n - 2^n)\end{aligned}$$
+pairs of a point and an exchange. How often is each shape counted? If its angles are all different, it has six places on the map, and for each of them one exchange fits. If two angles are equal, it has three places, and for each of them two exchanges fit. The equilateral shape has one place, and all six fit. So each shape is counted six times.
 :::
 
 ## A die with four faces
@@ -272,9 +292,9 @@ How large is the part of the map in which the words begin with four given letter
 The triangles whose word begins with $n$ given letters fill a small triangle with sides $2^n$ times shorter. Its area is $\frac1{4^n}$ of the map. So every word of $n$ letters has the same probability $4^{-n}$, here $\frac1{256}$. This is exactly the law for throwing a fair die with four faces $n$ times. So the letters are independent, and each has the probability $\frac14$ at every place, also at the thousandth. (Right angles do not matter. The triangles that ever meet one lie on countably many segments, and these have the area $0$.)
 :::
 
-So a rule without any chance in it, and a throw of a die, cannot be told apart by looking at the words. By the law of large numbers *almost every* triangle is acute in a quarter of all steps in the long run. And almost every triangle sooner or later comes as close as one likes to every shape there is, since each word of finite length appears in its word.
+So a rule without any chance in it, and a throw of a die, cannot be told apart by looking at the words. By the law of large numbers *almost every* triangle is acute in a quarter of all steps in the long run. And almost every triangle sooner or later comes as close as one likes to every shape there is, since each word of finite length appears in its word. Why? Cut the endless word into blocks of $k$ letters. The probability that a given word of $k$ letters is none of the first $N$ blocks is $(1 - 4^{-k})^N$, and this tends to $0$. There are only countably many finite words, so almost every triangle has all of them. And the triangles whose word begins with a long given word are all close together.
 
-Almost every, but not all. The shapes that come back are also everywhere, since to every word one can add letters so that its point lies inside the map. So are the shapes that end with a right angle.
+Almost every, but not all. The shapes that come back are also everywhere. Take any beginning of a word, add the letter $O$, and repeat the whole for ever. The point that comes back with this word lies inside the map, because the words at the edge have no $O$. The shapes that end with a right angle are everywhere, too: from any right triangle go back along the given letters.
 
 :::try whole
 A triangle has three angles that are whole numbers of degrees. Show that sooner or later its shapes repeat, or that it ends with a right angle. Then show that it never goes through more than $14$ different shapes.
@@ -291,7 +311,7 @@ For the number $14$: one step makes all angles even, or it takes $180$ from an e
 This sequence of triangles has a history. John Kingston and John Synge studied it in 1988 and corrected older formulas for the angles. Peter Lax proved in 1990 what we have seen with the die. In the same year Peter Ungar put sequences of signs in the place of the triangles, and James Alexander later wrote them with four letters, as we do. Gyula Vályi had counted returning triangles already in 1903.
 
 :::found
-Each triangle has a word of four letters, and the step removes the first letter. Among the triangles there are those that repeat, those that end, and, for almost every choice, those whose word looks like the throws of a fair die.
+Each triangle has a word made of the letters $O$, $A$, $B$ and $C$, endless or not, and the step removes the first letter. A right angle ends the word. Among the triangles there are those that repeat, those that end, and, for almost every choice, those whose word looks like the throws of a fair die.
 :::
 
 # A third of each side
@@ -303,7 +323,7 @@ The middles of the sides give a triangle of the same shape, as everybody knows: 
 :::
 
 :::try thirds
-Let $a$, $b$, $c$ be the corners as complex numbers. After one step the corners are $\frac{2a + b}3$, $\frac{2b + c}3$, $\frac{2c + a}3$. The new triangle has another shape. Calculate the triangle after *two* steps and compare it with the first.
+Let $a$, $b$, $c$ be the corners as complex numbers. After one step the corners are $\frac{2a + b}3$, $\frac{2b + c}3$, $\frac{2c + a}3$. In general the new triangle has another shape. Calculate the triangle after *two* steps and compare it with the first.
 +++ A hint
 Let the centroid be $0$, so $a + b + c = 0$.
 +++ Ours
@@ -312,23 +332,23 @@ $$\frac{2\cdot\frac{2a + b}3 + \frac{2b + c}3}3 = \frac{4a + 4b + c}9 = \frac{4(
 In the same way the others are $-\frac a3$ and $-\frac b3$. So after two steps there is the *old triangle again*, turned by half a turn and three times smaller. Only the names of the corners have moved on.
 :::
 
-So this step does not settle and does not run wild. It goes to and fro between two shapes, and the names move on. What about a quarter of each side? On the map of the angles the points jump about in a way that is hard to read. It is the wrong map for this step. We need one on which going along the sides is simple.
+So this step does not settle and does not run wild. If one does not look at the names, it goes to and fro between at most two shapes. And after each two steps the names have moved on, so that with the names everything is back after six steps. What about a quarter of each side? On the map of the angles the points jump about in a way that is hard to read. It is the wrong map for this step. We need one on which going along the sides is simple.
 
 Every triangle is, up to its place, [the sum of two equilateral ones](R:dev.geo.triangle.parts.two-that-run-round). With $\omega = e^{2\pi i/3}$ and the centroid at $0$
 $$\begin{aligned}a &= Q + P,\\ b &= \omega Q + \omega^2P,\\ c &= \omega^2Q + \omega P .\end{aligned}$$
-One finds them from $3Q = a + \omega^2b + \omega c$ and $3P = a + \omega b + \omega^2c$. In the part $Q$ the letters run counterclockwise, and in the part $P$ clockwise. If one turns and enlarges the triangle, $P$ and $Q$ are multiplied by the same number. So the quotient $q = \frac PQ$ depends only on the shape.
+One finds them from $3Q = a + \omega^2b + \omega c$ and $3P = a + \omega b + \omega^2c$. In the part $Q$ the letters run counterclockwise, and in the part $P$ clockwise. One of the two parts may be $0$. If one turns and enlarges the triangle, $P$ and $Q$ are multiplied by the same number. So the quotient $q = \frac PQ$ depends only on the shape, for $Q \ne 0$. Here a triangle and its mirror image have different numbers. On the map of the angles they share a place. So for each place of that map we take the triangle whose letters run counterclockwise. We shall see at once that $Q \ne 0$ then.
 
 :::try secondmap
 Where on the map of the numbers $q$ is the equilateral triangle? Which triangles have $|q| = 1$? What happens to $q$ if the corners get the names $b, c, a$ in place of $a, b, c$?
 +++ A hint
-For $|q| = 1$ try $q = 1$ and look at $a$, $b$, $c$. The area of the triangle is a positive multiple of $|Q|^2 - |P|^2$.
+For $|q| = 1$ try $q = 1$ and look at $a$, $b$, $c$. The area of the triangle, counted as negative if the letters run clockwise, is a positive multiple of $|Q|^2 - |P|^2$.
 +++ Ours
-If the letters run counterclockwise, the equilateral triangle has $P = 0$, so $q = 0$. [The area](A:geo.shapes.parts) is a multiple of $|Q|^2 - |P|^2$. So $|q| < 1$ holds for the triangles whose letters run counterclockwise, and $|q| = 1$ for three points on one line. For example $q = 1$ gives $b = c$. So this map is a round disc, with the equilateral triangle in the centre. (The other triangles are outside, with $Q = 0$ at infinity. Bend the plane to a sphere, and one has the map of the three darts.)
+If the letters run counterclockwise, the equilateral triangle has $P = 0$, so $q = 0$. [The area with its sign](A:geo.shapes.parts) is a positive multiple of $|Q|^2 - |P|^2$. So $|q| < 1$ holds for the triangles whose letters run counterclockwise, and $|q| = 1$ for three points on one line. For example $q = 1$ gives $b = c$. So this map is a round disc, with the equilateral triangle in the centre. (The other triangles are outside, with $Q = 0$ at infinity. Bend the plane to a sphere, and one has the map of the three darts.)
 
 If the first corner is called $b$, it is $\omega Q + \omega^2P$. So $\omega Q$ takes the place of $Q$ and $\omega^2P$ that of $P$, and $q$ becomes $\omega q$. New names turn the disc by a third of a full turn.
 :::
 
-The two maps do not even agree at the edge. A whole side of the map of angles, where $A$ and $B$ have fallen together, is one single point of the disc. And the rest of the circle around the disc, with all kinds of three different points on a line, is squeezed into the three corners of the other map.
+The two maps do not even agree at the edge. A whole side of the map of angles, where $A$ and $B$ have fallen together, is one single point of the disc. And the rest of the circle around the disc, with all kinds of three different points on a line, is squeezed into the three corners of the other map. (If a triangle becomes flat so that two of its corners fall together, its place on the disc has a limit, but its angles need not have one.)
 
 :::try turning
 Let the step go the part $t$ of each side, with $0 < t < 1$. Show that $Q$ becomes $\lambda Q$ and $P$ becomes $\bar\lambda P$ with $\lambda = 1 - t + t\omega$. What does the step do on the disc? Check it for $t = \frac12$ and $t = \frac13$.
@@ -412,12 +432,12 @@ $$\kappa' = -\frac{\rho^2}{1 + \rho^2}\,\chi' .$$
 At the end $\chi$ has grown by $360^\circ$ and the shape is the first one again. So $Q$, and with it the whole triangle, is turned by $-\frac{\rho^2}{1 + \rho^2}\cdot360^\circ$. For $\rho = \frac12$ this is $-72^\circ$. *They have turned without ever turning.*
 :::
 
-A cat does the same when it falls. It has no angular momentum at the beginning and cannot get any on the way. But it can change its shape and come back to it, and so it lands on its feet.
+A falling cat uses the same effect. Suppose that it is let go without any spin, and forget the air. Then its angular momentum stays $0$. But by changing its shape and coming back to it, it can turn over in the air.
 
 The angle has a surprising meaning. On the sphere of shapes the height of a point is $h = \frac{1 - \rho^2}{1 + \rho^2}$ [above the middle](A:geo.shapes.sphere), and the equilateral shape is at the top. So $\frac{\rho^2}{1 + \rho^2} = \frac{1 - h}2$.
 
 :::try area
-Archimedes found that the part of the unit sphere above the height $h$ has the area $2\pi(1 - h)$. Express the angle by this area. Then let the shape run round *any* loop on the sphere that goes once around the top, so that $h$ is a function of the angle $\chi$. Which angle do you expect, and why is it true?
+Archimedes found that the part of the unit sphere above the height $h$ has the area $2\pi(1 - h)$. Express the angle by this area. Then let $\rho$ change on the way: let $q = \rho(\chi)e^{i\chi}$, where $\chi$ grows from $0$ to $2\pi$ and $\rho$ is a differentiable function with $0 < \rho < 1$ and $\rho(0) = \rho(2\pi)$. Which angle do you expect, and why is it true?
 +++ A hint
 The formula for $\kappa'$ did not need that $\rho$ is constant.
 +++ Another hint
@@ -427,13 +447,13 @@ The angle, measured in radians, is $-2\pi\cdot\frac{1 - h}2$. This is *minus hal
 
 In general still $|Q|^2\kappa' + |P|^2\eta' = 0$, and so $\kappa' = -\frac{1 - h}2\chi'$ with the height at that moment. A sector of the sphere between $\chi$ and $\chi + d\chi$ and above the height $h$ has the area $(1 - h)\,d\chi$, since the whole cap has $2\pi(1 - h)$. So
 $$\int\kappa'\,dt = -\frac12\int_0^{2\pi}(1 - h)\,d\chi ,$$
-and the integral is the area inside the loop.
+and the integral is the area of the part of the sphere between the loop and the top. If the skaters run through the same loop backwards, $\chi'$ changes its sign, and so does the angle.
 :::
 
-So a walk through the shapes leaves behind an area. The speed does not matter, nor how large the triangle was on the way. Only the loop on the map counts. (This is true for every loop on the sphere, if one counts areas with signs and full turns do not matter. We have shown it for those that go once around the top.) Here the map is more than a list of places. It has a geometry, and the skaters feel it.
+So a walk through the shapes leaves behind an area. The speed does not matter, nor how large the triangle was on the way. Only the loop on the map counts. (We have shown it for loops that go once around the top and meet each half circle from the top to the equator once.) Here the map is more than a list of places. It has a geometry, and the skaters feel it.
 
 :::found
-With angular momentum $0$ a triangle that returns to its shape is in general turned. For a loop that goes once around the equilateral shape, the angle is minus half the area inside it on the sphere. The shape alone does not know this.
+With angular momentum $0$ a triangle that returns to its shape is in general turned. If $q$ goes once counterclockwise around $0$ and its distance from $0$ is a function of its angle, the triangle is turned by minus half the area between the loop and the equilateral shape on the sphere. The shape alone does not know this.
 :::
 
 :::read R:dev.geo.triangle.sphere.three-darts | How many shapes of triangles are there?
@@ -498,7 +518,7 @@ Calculate $u' - 1$ and $u' - 4$, and divide.
 +++ Ours
 $u^2 - 5u + 4 = 0$ has the solutions $1$ and $4$. At $u = 1$ is the equilateral triangle. At $u = 4$ the base is as long as both sides together, so this is the edge of the map. Now
 $$u' - 1 = \frac{u - 1}{5 - u}, \qquad u' - 4 = \frac{4(u - 4)}{5 - u} .$$
-So the number $w = \frac{u - 1}{4 - u}$ satisfies $w' = \frac14w$. *On the map of the numbers $w$ the step divides by four.* Hence $w \to 0$ and $u \to 1$: every triangle with two equal sides tends to the equilateral shape. It does this faster in the end than with the middles of the arcs, where one only halves.
+So the number $w = \frac{u - 1}{4 - u}$ satisfies $w' = \frac14w$. *On the map of the numbers $w$ the step divides by four.* Hence $w \to 0$ and $u \to 1$: every triangle with two equal sides tends to the equilateral shape. If it is not equilateral from the beginning, it does this faster in the end than with the middles of the arcs. To see this, compare the same thing, the deviation of the angle $\alpha$ at the top from $60^\circ$. We have $u = 2 - 2\cos\alpha$. Near $60^\circ$ both $u$ and $w$ change in proportion to $\alpha$, up to smaller errors. So in the end each step divides this deviation by nearly $4$, and the arcs only halve it.
 :::
 
 For all other triangles the shapes tend to the equilateral one, too. Dan Ismailescu and Jacob Jacobs proved it in 2006. We know no map of all triangles on which this step is as simple as on the one line, and we did not find one in the books. That does not say that there is none.
@@ -543,7 +563,7 @@ How many shapes have the word that begins with five letters $O$ and then ends wi
 +++ A hint
 Go backwards. Where are the right triangles, and what does the step back with the letter $O$ do to them?
 +++ Ours
-The first five triangles are acute and the sixth has a right angle. The right triangles lie on the three sides of the middle triangle, without its corners. Going back with the letter $O$ is the calm step: times $-\frac12$ from the centre. So after five steps back the shapes lie on the three sides of a triangle that is $32$ times smaller than the middle triangle, around the centre, without its corners. There are infinitely many.
+The first five triangles are acute and the sixth has a right angle. The right triangles lie on the three sides of the middle triangle, without its corners. Going back with the letter $O$ is the calm step: times $-\frac12$ from the centre. So five steps back are times $-\frac1{32}$. The shapes lie on the three sides, without the corners, of a triangle around the centre that is $32$ times smaller than the middle triangle and turned by half a turn. For example $90, 45, 45$ comes from $59.0625$, $60.46875$, $60.46875$. There are infinitely many.
 
 On the sides of the middle triangle the largest angle is $90$. It deviates from $60$ by $30$, and the two others deviate by at most $60$ (an angle $0$ belongs to the corners, which are left out). So after five steps back all deviations are smaller than $\frac{60}{32} = 1.875$ degrees, and one is exactly $\frac{30}{32} = 0.9375$ degrees. So a triangle that looks equilateral to the eye can still meet a right angle after five steps.
 :::
@@ -578,7 +598,7 @@ If $v = 1$, then $c = 2\cos(2\psi)$ is one of $-2, -1, 0, 1, 2$, where $\psi$ is
 
 ## Still open
 
-**A ball in a triangle.** A ball runs in a triangle without friction and bounces off the sides like light from a mirror. In an acute triangle it can run round for ever on the triangle of the feet of the heights, because the heights halve its angles. In an obtuse triangle two of the feet lie outside. Is there always some other closed path? For a right angle there is one. For obtuse angles up to $100^\circ$ Richard Schwartz found the paths, with much help from a computer, and in 2018 George Tokarsky, Jacob Garber, Boyan Marinov and Kenneth Moore went up to $112.3^\circ$. In June 2026 Giovanni Forni posted an argument that every polygon has a closed path. When we wrote this, we found no word of others who had checked it. It is a proof by contradiction, so it does not show the path. How to find one in an arbitrary obtuse triangle, nobody knows.
+**A ball in a triangle.** A ball runs in a triangle without friction and bounces off the sides like light from a mirror. In an acute triangle it can run round for ever on the triangle of the feet of the heights, because the heights halve its angles. In an obtuse triangle two of the feet lie outside. Is there always some other closed path? For a right angle there is one. For obtuse angles up to $100^\circ$ Richard Schwartz found the paths, with much help from a computer, and in 2018 George Tokarsky, Jacob Garber, Boyan Marinov and Kenneth Moore went up to $112.3^\circ$. In June 2026 Giovanni Forni posted an argument that every polygon has a closed path. When we wrote this, we found no word of others who had checked it. We have not checked it either, and we have not taken from it a way to find such a path or to say how often the ball bounces.
 
 **How long is the round?** Take a prime number $p > 3$ and a triangle whose angles are whole multiples of $\frac{180^\circ}p$. The angles between its sides are multiplied by $-2$ in each step, modulo $p$ such parts. As $p$ is odd, no right angle appears, and as $-2$ can be undone modulo $p$, the triangle comes back. After how many steps?
 

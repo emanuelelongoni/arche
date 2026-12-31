@@ -11,7 +11,7 @@ import { tools } from "../../lib/study/tool";
 import { Words } from "./Words";
 import css from "./bar.module.css";
 
-type Draft = { id: string; page: string; title: string; spot: Spot | null; words: string; old?: boolean };
+type Draft = { id: string; page: string; title: string; spot: Spot | null; words: string; old?: boolean; reply?: string | null };
 type Box = { left: number; top: number; width: number; height: number };
 
 const clip = (s: string, most: number) => (s.length > most ? `${s.slice(0, most).trimEnd()}…` : s);
@@ -237,7 +237,7 @@ export function Bar({ off }: { off: () => void }) {
                     {c.mine && (
                       <>
                         <button type="button" className={css.plain} onClick={() => setDraft({ ...c, old: true })}>
-                          Edit
+                          {c.reply && !c.settled ? "Answer" : "Edit"}
                         </button>
                         <button type="button" className={css.plain} onClick={() => void act(() => drop(c.id))}>
                           Delete
@@ -247,7 +247,7 @@ export function Bar({ off }: { off: () => void }) {
                     <button type="button" className={css.plain} onClick={() => void act(() => settle([c.id], !c.settled))}>
                       {c.settled ? "Open again" : "Settled"}
                     </button>
-                    {c.handed && !c.settled && <span className={css.small}>Claude has it</span>}
+                    {c.handed && !c.settled && <span className={css.small}>{c.reply ? "Claude waits for your answer" : "Claude has it"}</span>}
                   </p>
                 </article>
               ))}
@@ -306,6 +306,7 @@ function Composer({ draft, leave, kept }: { draft: Draft; leave: () => void; kep
         <h2>{draft.old ? "Change the comment" : "A comment"}</h2>
       </header>
       <p className={css.spot}>{draft.spot ? <About spot={draft.spot} /> : "The whole page"}</p>
+      {draft.reply && <div className={css.reply}><Words of={draft.reply} /></div>}
       <textarea ref={field} value={words} maxLength={10_000} placeholder="What should change?" aria-label="Your comment" onKeyDown={key} onChange={(e) => (set(e.target.value), drafts.set(draft.page, { ...draft, words: e.target.value }))} />
       <p className={css.acts}>
         <button type="button" className={css.go} disabled={busy || !words.trim()} title="⌘ Enter" onClick={() => void send()}>

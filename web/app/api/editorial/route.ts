@@ -63,7 +63,7 @@ export const POST = (request: Request) =>
     return same ? (same.mine ? say(200, { done: true }) : say(403, { why: "closed" })) : say(429, { why: "often" });
   });
 
-/** Settles or reopens a comment, or notes that some were given to Claude. Any editor may. */
+/** Settles a comment, reopens it (it is then new for Claude again), or notes that some were given to Claude. Any editor may. */
 export const PATCH = (request: Request) =>
   forEditors(request, async () => {
     const sent = (await request.json().catch(() => null)) as { ids?: unknown; settled?: unknown; handed?: unknown } | null;
@@ -71,7 +71,7 @@ export const PATCH = (request: Request) =>
     if (!ids.length || ids.length > 1000 || (typeof sent!.settled !== "boolean" && sent!.handed !== true)) return say(400, { why: "unread" });
     const done =
       typeof sent!.settled === "boolean"
-        ? await sql()`update study_editorial set settled = case when ${sent!.settled}::boolean then now() end where id::text = any(${ids}) returning id`
+        ? await sql()`update study_editorial set settled = case when ${sent!.settled}::boolean then now() end, handed = case when ${sent!.settled}::boolean then handed end where id::text = any(${ids}) returning id`
         : await sql()`update study_editorial set handed = now() where id::text = any(${ids}) returning id`;
     return say(done.length ? 200 : 404, { done: done.length });
   });

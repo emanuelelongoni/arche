@@ -35,11 +35,13 @@ const text = (x: unknown, most: number): x is string => typeof x === "string" &&
 /** An address on this site, and not one that leads elsewhere. */
 export const isPage = (x: unknown): x is string => text(x, 500) && /^\/(?![/\\])[^?#\s]*$/.test(x);
 
+const isId = (x: unknown): x is string => text(x, 36) && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(x);
+
 /** What a browser sent, with nothing in it that is not a comment, or null. */
 export function readComment(sent: unknown): Pick<Comment, "id" | "page" | "title" | "spot" | "words"> | null {
   if (!sent || typeof sent !== "object") return null;
   const { id, page, title, spot, words } = sent as Record<string, unknown>;
-  if (!text(id, 36) || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) return null;
+  if (!isId(id)) return null;
   if (!isPage(page) || !text(title, 500) || !text(words, LONGEST) || !words.trim()) return null;
   if (spot === null || spot === undefined) return { id, page, title, words: words.trim(), spot: null };
   if (typeof spot !== "object") return null;
@@ -50,6 +52,26 @@ export function readComment(sent: unknown): Pick<Comment, "id" | "page" | "title
     clean[name] = x;
   }
   return { id, page, title, words: words.trim(), spot: clean as unknown as Spot };
+}
+
+/** What Claude says to a comment. Without a reply it only takes it. */
+export interface Answer {
+  id: string;
+  /** The comment's `changed`, as it was read. */
+  changed: string;
+  reply: string | null;
+  settles: boolean;
+}
+export function readAnswers(sent: unknown): Answer[] | null {
+  if (!Array.isArray(sent) || !sent.length || sent.length > 200) return null;
+  const out: Answer[] = [];
+  for (const x of sent as Record<string, unknown>[]) {
+    if (!x || typeof x !== "object" || !isId(x.id) || !text(x.changed, 40) || !/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d[\d.:+-]*$/.test(x.changed)) return null;
+    const { id, changed, reply = null, settles = false } = x;
+    if ((reply !== null && !(text(reply, LONGEST) && reply.trim())) || typeof settles !== "boolean" || (settles && reply === null)) return null;
+    out.push({ id, changed, reply: reply && (reply as string).trim(), settles });
+  }
+  return out;
 }
 
 const quoted = (words: string) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");

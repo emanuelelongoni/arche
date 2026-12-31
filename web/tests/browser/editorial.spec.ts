@@ -137,6 +137,50 @@ test("an editor can comment on an entry that lies open beside the text", async (
   await expect.poll(() => sql("select spot->>'within' from study_editorial where words = 'About the entry'")).toEqual([[expect.stringMatching(/^[a-z]+\./)]]);
 });
 
+test("Claude reads the open comments with its key, asks, is answered and settles", async ({ browser, request }) => {
+  const work = "/api/editorial/work";
+  const key = { authorization: "Bearer a key of thirty-two letters, for the tests" };
+  type Open = { id: string; changed: string; words: string; reply: string | null; handed: string | null };
+  const open = async () => ((await (await request.get(work, { headers: key })).json()) as { comments: Open[] }).comments;
+  const say = async (data: object[]) => ((await (await request.post(work, { headers: key, data })).json()) as { done: string[] }).done;
+
+  const page = await device(browser);
+  await signIn(page, "chief");
+  const mine = some({ page: READING, words: "The bound is wrong" });
+  expect(await api(page, "POST", mine)).toBe(200);
+  // Not without the key, and an editor's sign-in is no key.
+  expect((await request.get(work)).status()).toBe(403);
+  expect((await request.get(work, { headers: { authorization: "Bearer wrong" } })).status()).toBe(403);
+  expect((await request.post(work, { data: [] })).status()).toBe(403);
+  expect(await api(page, "GET", undefined, work)).toBe(403);
+  // The key opens this and nothing else.
+  expect((await request.get("/api/editorial", { headers: key })).status()).toBe(403);
+  expect((await request.get("/api/editorial/editors", { headers: key })).status()).toBe(403);
+
+  const read = (await open()).find((c) => c.id === mine.id)!;
+  expect(JSON.stringify(await open())).not.toMatch(/@|user-chief/);
+  expect(await say([{ id: mine.id, changed: read.changed, reply: "Which bound do you mean?" }])).toEqual([mine.id]);
+
+  await page.goto(READING);
+  await page.getByRole("button", { name: /^Comments, / }).click();
+  const list = page.getByRole("region", { name: "Editors' comments on this page" });
+  await expect(list.getByText("Claude waits for your answer")).toBeVisible();
+  await list.getByRole("button", { name: "Answer" }).click();
+  await expect(page.getByText("Which bound do you mean?")).toBeVisible();
+  await field(page).fill("The bound is wrong: the second one");
+  await page.getByRole("button", { name: "Keep", exact: true }).click();
+  await expect.poll(async () => (await open()).find((c) => c.id === mine.id)).toMatchObject({ words: "The bound is wrong: the second one", reply: null, handed: null });
+
+  // What was read before the answer came settles nothing.
+  expect(await say([{ id: mine.id, changed: read.changed, reply: "Done.", settles: true }])).toEqual([]);
+  const now = (await open()).find((c) => c.id === mine.id)!;
+  expect(await say([{ id: mine.id, changed: now.changed, reply: "Done.", settles: true }])).toEqual([mine.id]);
+  expect((await open()).some((c) => c.id === mine.id)).toBe(false);
+  // Opened again by hand, it is new for Claude, with the answer it had.
+  expect(await api(page, "PATCH", { ids: [mine.id], settled: false })).toBe(200);
+  expect((await open()).find((c) => c.id === mine.id)).toMatchObject({ reply: "Done.", handed: null });
+});
+
 test("a visitor without an account asks nothing about editors", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (r) => void (r.url().includes("editorial") && asked.push(r.url())));

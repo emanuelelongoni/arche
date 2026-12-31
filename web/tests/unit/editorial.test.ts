@@ -4,7 +4,7 @@ import { test } from "node:test";
 import "../../scripts/hooks.mjs";
 import type { Comment } from "../../lib/editorial.ts";
 
-const { handing, isPage, readComment } = await import("../../lib/editorial.ts");
+const { handing, isPage, readAnswers, readComment } = await import("../../lib/editorial.ts");
 const id = "3f0a1c5e-0000-4000-8000-000000000001";
 const spot = { kind: "Words", quote: "so $G$ is cyclic", before: "", after: "", way: "#a > p", heading: null, address: "/read/x", within: null };
 
@@ -27,4 +27,12 @@ test("the hand-off says where each comment stands, page by page, and not who wro
   const text = handing([one(3, { page: "/map", title: "The map", spot: null }), one(2, { words: "Two\nlines" }), one(1, {})]);
   assert.match(text, /^## Comments from the live site\nA reading \(`\/read\/x`\):\n- `[^`]+1` on Words, "so \$G\$ is cyclic", version 0123456789ab\n {2}> Why\?\n- `[^`]+2`.*\n {2}> Two\n {2}> lines\nThe map \(`\/map`\):\n/);
   assert.doesNotMatch(text, /@/);
+});
+
+test("an answer names the state of the comment that it answers, and only a reply can settle", () => {
+  const changed = "2026-12-31 10:00:00.123456+00";
+  assert.deepEqual(readAnswers([{ id, changed }]), [{ id, changed, reply: null, settles: false }]);
+  assert.deepEqual(readAnswers([{ id, changed, reply: " Done. ", settles: true, more: 1 }]), [{ id, changed, reply: "Done.", settles: true }]);
+  for (const bad of [null, {}, [], [null], [{ id }], [{ id: "1", changed }], [{ id, changed: "now()" }], [{ id, changed, reply: " " }], [{ id, changed, reply: null, settles: true }], [{ id, changed, settles: "yes" }]])
+    assert.equal(readAnswers(bad), null, JSON.stringify(bad));
 });

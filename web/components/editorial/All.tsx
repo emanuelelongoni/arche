@@ -79,7 +79,7 @@ export function All() {
               <p className={css.foot}>
                 <span>
                   {c.by || "An editor whose account is gone"}, {day(c.at)}
-                  {c.handed && !c.settled && ". Claude has it"}
+                  {c.handed && !c.settled && (c.reply ? ". Claude waits for an answer" : ". Claude has it")}
                 </span>
                 <button type="button" onClick={() => void act(() => settle([c.id], !c.settled))}>
                   {c.settled ? "Open again" : "Settled"}

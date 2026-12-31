@@ -32,7 +32,7 @@ For the moment a *walk* in a net is a finite list of wires, each run through fro
 :::pause
 Why does (b) follow from (a), also for a tree with infinitely many wires?
 +++
-The thread is compact. So it passes only finitely many knots, and it meets the inner points of only finitely many wires. Take these knots, these wires with their ends, and the ways in the tree between all these knots. This gives a *finite* tree. If the thread begins inside a wire, make its beginning a new knot. A finite tree with more than one knot has at least two knots at which only one wire ends, so it has one that is not the beginning of the thread. Pull its wire together to the other end. After finitely many such steps only the beginning is left.
+The thread is compact. So it passes only finitely many knots, and it meets the inner points of only finitely many wires. Take these knots, these wires with their ends, and the ways in the tree between all these knots. This gives a *finite* tree. If the thread begins inside a wire, make its beginning a new knot. A finite tree with more than one knot has at least two knots at which only one wire ends. For a walk in a tree that never turns back at once passes no knot twice, since the part between would be a closed walk that is not empty. So there is a longest walk of this kind. Its two ends are different, and at each of them only one wire ends, for another wire would make the walk longer. So one of these two knots is not the beginning of the thread. Pull its wire together to the other end. After finitely many such steps only the beginning is left.
 :::
 
 Now choose in the net of the cube a tree that reaches all eight corners. [It needs seven wires][^tree], for each new wire reaches one new corner. The cube has twelve wires, so five are left. *These five are the ones that matter.*
@@ -91,10 +91,11 @@ And the faces? Leave out one face, and turn the cube so that it is on top. For t
 :::pause
 Which words belong to the walks around the bottom and around the four sides?
 +++
-Go to each face from $v$ in the tree, and back by the same way. The bottom gives $b$ or $b^{-1}$. Three of the sides give one letter $t_i$ or its inverse. The fourth side contains $t_4$ and $b$, so it gives a word with these two letters. From the bottom one gets $b$, then from the fourth side $t_4$, and the other three directly. *So the walks around any five faces are enough, if one goes to them in this tree.* With other ways to the faces five such walks may fail.
+Go to each face from $v$ in the tree, and back by the same way. The bottom gives $b$ or $b^{-1}$. Three of the sides give one letter $t_i$ or its inverse. The fourth side contains $t_4$ and $b$, so it gives a word with these two letters. From the bottom one gets $b$, then from the fourth side $t_4$, and the other three directly. *So the walks around any five faces are enough, if one goes to them in this tree.* 
+With other ways to the faces five such walks may fail. For example, go once around $\gamma_{t_2}$ before you go to the first side, and once around $\gamma_{t_1}$ before you go to the second side, and come back the same way each time. For the other three keep the ways in the tree. Now send $\gamma_{t_1}$ to the exchange of $1$ and $2$, $\gamma_{t_2}$ to the exchange of $2$ and $3$, and the other three loops to the shuffle that does nothing. The walks around the first and the second side both go to the exchange of $1$ and $3$, and the other three do nothing. So from these five walks one gets only two shuffles of three things, but from all walks one gets all six.
 :::
 
-The walk around the sixth face is put together from the others. On the surface of the cube one could simply pull it over the other faces.
+With the ways in the tree the walk around the sixth face is put together from the others. On the surface of the cube one could simply pull it over the other faces.
 
 :::recall guess
 This was your guess. Five are needed, and any five faces will do, if one chooses good ways to them.

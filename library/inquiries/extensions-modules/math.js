@@ -20,7 +20,7 @@ export const columnWords = (a, t, l) => {
   return `${how} Every ball covers a ball.${t ? " Do other lifts fit too?" : " A whole step always fits. Now turn as well."}`;
 };
 
-/** The motion that leads k places on in the column a with m places, with its smallest lift: how often until it is over the same place, and how many steps higher it is then. */
+/** The motion that leads k places on in the column a with m places, with its only lift from 0 up to, but not including, one step: how often until it is over the same place, and how many steps higher it is then. */
 export const motion = (m, a, k) => {
   const lift = mod(k * a, m), times = m / gcd(k, m);
   return { lift, times, up: (times * lift) / m };
@@ -53,7 +53,7 @@ export const addWords = (a, b) => {
 export const over = (t, a, c, d) => t[c] + t[d] - t[(c + d) % t.length] + (c + d >= t.length ? a : 0);
 export const bad = (t, a) => range(t.length).flatMap((c) => range(t.length).filter((d) => over(t, a, c, d))).length;
 export const opinion = (t, a, c, u) => t[(c + u) % t.length] - t[u] - (c + u >= t.length ? a : 0);
-/** The most frequent opinion on the place c, how many places have it, and whether another one is as frequent. Then the smaller height wins, and after that the opinion that was read first. */
+/** The most frequent opinion on the place c, how many places have it, and whether another one is as frequent. Then the height nearer to 0 wins, and after that the opinion that is read first, in the order of the places. */
 export const poll = (t, a, c) => {
   const n = new Map();
   for (const u of range(t.length)) n.set(opinion(t, a, c, u), (n.get(opinion(t, a, c, u)) ?? 0) + 1);

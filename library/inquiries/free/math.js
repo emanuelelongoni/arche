@@ -40,7 +40,7 @@ export const remnants = (bricks) => {
   while (todo.length) { const r = todo.pop(); if (r) for (const b of bricks) add(over(r, b)); }
   return [...out];
 };
-/** The word of which both u and v are repetitions, or null. */
+/** For two bricks that are not empty: the longest word of which both are repetitions, of length gcd(|u|, |v|), or null if there is none. */
 export const root = (u, v) => { const w = u.slice(0, gcd(u.length, v.length)); return u + v === v + u ? w : null; };
 
 // ---- Two machines on the line: D multiplies by l, T multiplies by m and adds 1

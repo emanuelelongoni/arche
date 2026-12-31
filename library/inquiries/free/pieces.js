@@ -75,13 +75,15 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       const k = X.kinds[kind], p = 1 / (1 - k.m), x = (v) => 74 + (v / p) * 540;
+      // the outline of a bar is 1 wide and lies inside, so that the bar ends exactly at its ends
       for (let n = 0; n <= 6; n++) {
         text(svg, [54, 28 + n * 27], "small small--right", n);
-        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m); S("rect", { x: x(a), y: 14 + n * 27, width: Math.max(1.5, x(b) - x(a)), height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
+        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m); S("rect", { x: x(a) + 0.5, y: 14 + n * 27, width: x(b) - x(a) - 1, height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
       }
       w.forEach((h, i) => {
         const [a, b] = X.bar(h, k.l, k.m), y = 226 + i * 50;
-        S("rect", { x: x(a) - 2, y, width: Math.max(4, x(b) - x(a) + 4), height: 16, class: `pick pick--${i}` }, svg);
+        S("rect", { x: x(a), y, width: x(b) - x(a), height: 16, class: `pick pick--${i}` }, svg);
+        if (x(b) - x(a) < 4) S("path", { d: `M${x(a)} ${y - 1}l-6 -10h12z`, class: `pick pick--${i}` }, svg);
         S("rect", { x: 18, y: y - 4, width: 34, height: 27, rx: 5, class: `pick pick--${i}` }, svg), text(svg, [35, y + 17], "small small--on", i + 1);
         text(svg, [74, y + 37], "mono", h || "no step");
       });

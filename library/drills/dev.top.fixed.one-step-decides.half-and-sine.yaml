@@ -52,8 +52,7 @@ piles:
     - ''
     - It is satisfied if it is the forced value.
     answer: 1
-    explanation: $x_1 = f^n(z)$ for some $z$ of the first stair, and $h(x_1) = g^n(h_0(z))$ is fixed already. So a second wish is allowed only if it agrees
-      with the first, or one gives up the freedom at $z$.
+    explanation: $x_1 = f^n(z)$ for some $z$ of the first stair, and $h(x_1) = g^n(h_0(z))$ is fixed already. So once $h_0$ is chosen, only this value works. If one may choose $h_0$ anew and $z$ is an inner point of the first stair, $h(x_1)$ can be any inner point of the matching stair. If $x_1$ is an end of a stair, its name is always the same, $g^n(b)$ for $x_1 = f^n(a)$.
     lean:
       status: open
       scope: To be written.
@@ -68,7 +67,7 @@ piles:
       load: 1
       belief: The slope at $0$ has to be $\frac12$.
     form: choice
-    question: Which of these continuous increasing maps of $[0, 1]$ to itself is conjugate to $\frac x2$?
+    question: Which of these continuous, strictly increasing maps of $[0, 1]$ to itself is conjugate to $\frac x2$?
     many: true
     options:
     - $\frac{x}{1 + x}$
@@ -83,7 +82,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: All that is needed is $f(x) < x$ for $x > 0$. For $x^2$ the point $1$ is kept too, and $\frac x2$ has only one fixed point. $\sqrt x$ keeps
+    explanation: All four are continuous, strictly increasing and keep $0$. So $f(x) < x$ for all $x > 0$ is enough, and this holds for the first and the last one. For $x^2$ the point $1$ is kept too, and $\frac x2$ has only one fixed point. $\sqrt x$ keeps
       $0$ and $1$ and moves the others up.
     lean:
       status: open
@@ -92,7 +91,7 @@ piles:
   title: The seven kinds
   show: 2
   place: after the seven kinds
-  note: '*What survives a change of names?* Fixed points, coming in and going out, sides, and coming back after two steps.'
+  note: '*What survives a change of names?* Fixed points, coming in and going out, whether the two sides of a fixed point are exchanged, and coming back after two steps.'
   items:
   - id: dev.top.fixed.one-step-decides.half-and-sine/same-kind
     marks:
@@ -155,8 +154,7 @@ piles:
     form: yesno
     question: Could a homeomorphism of the line with $h(0) = 0$ that *reverses* the order translate $\frac x2$ into $-\frac x2$?
     answer: false
-    explanation: If $h$ reverses the order, it exchanges the two sides of $0$. But $x$ and $\frac x2$ lie on the same side, so their names do too, while
-      $h(x)$ and $-\frac12h(x)$ do not.
+    explanation: If $h$ reverses the order, it exchanges the two sides of $0$. Take $x > 0$. Then $x$ and $\frac x2$ lie on the same side, so their names do too, while $h(x)$ and $-\frac12h(x)$ do not.
     lean:
       status: open
       scope: To be written.
@@ -177,8 +175,7 @@ piles:
       load: 1
       belief: The slope is the quotient of the multipliers.
     form: choice
-    question: $f$ has the multiplier $\frac12$ at $0$, and $g$ has the multiplier $\frac14$. A dictionary $h$ from $f$ to $g$ is differentiable at $0$.
-      What is $h'(0)$?
+    question: Both $f$ and $g$ keep $0$. There $f$ has the multiplier $\frac12$ and $g$ the multiplier $\frac14$. A dictionary $h$ from $f$ to $g$ with $h(0) = 0$ is differentiable at $0$. What is $h'(0)$?
     options:
     - $0$
     - $\frac12$
@@ -206,10 +203,9 @@ piles:
       load: 1
       belief: In one dimension and in the plane the result is the same.
     form: yesno
-    question: In the plane two maps with the fixed point $0$ are translated into each other by a dictionary with an invertible derivative there. Must their
-      derivatives at $0$ be the same matrix?
+    question: In the plane two maps keep $0$ and are differentiable there. A dictionary $h$ with $h(0) = 0$ and an invertible derivative at $0$ translates one into the other. Must their derivatives at $0$ be the same matrix?
     answer: false
-    explanation: They are similar, $DG = H\,DF\,H^{-1}$. In one dimension numbers commute, so similar means equal. In the plane only the eigenvalues and
+    explanation: They are similar, $DG = H\,DF\,H^{-1}$, but need not be equal. Exchanging the two coordinates translates $(2x, 3y)$ into $(3x, 2y)$. In one dimension numbers commute, so similar means equal. In the plane only the eigenvalues and
       what else similar matrices share are the same.
     lean:
       status: open

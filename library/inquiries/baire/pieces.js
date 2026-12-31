@@ -71,7 +71,7 @@ export const pieces = {
     };
     for (let x = 0; x < 10; x++) {
       const b = el(`<button type="button" aria-label="Go on with ${x}">${x}</button>`);
-      b.addEventListener("click", () => d.length < 60 && (d.push(x), draw()));
+      b.addEventListener("click", () => d.length < X.DEEP && (d.push(x), draw()));
       grid.append(b);
     }
     const start = () => ((d = []), draw());
@@ -125,7 +125,7 @@ export const pieces = {
         press(g, `Number ${n}`, () => go(n));
       }
       const full = [...Array(N).keys()].every((i) => to.has(i + 1) || arrived(i + 1));
-      says(words, `${note}${from ? `The arrow from $${from}$ goes to which number?` : `${X.arrowWords(to)} ${full ? "Every number of the picture is taken. Think of infinitely many others." : chains.length ? "Hand over when you like." : turn > 1 ? "I have closed everything." : "Draw some arrows."}`}`);
+      says(words, `${note}${from ? `The arrow from $${from}$ goes to which number?` : `${X.arrowWords(to)} ${full ? "Every number of the picture is taken. Think of infinitely many others." : chains.length ? "Hand over when you like." : turn > 1 ? "I have closed everything, and added new rings as far as there was room." : "Draw some arrows."}`}`);
       note = "";
     };
     const hand = () => {
@@ -174,15 +174,17 @@ export const pieces = {
   },
 
   series(box) {
-    const svg = picture(box, "-40 -250 760 500", "Your curve and the sum of the series"), words = line(), px = (x) => x * 660, py = (y) => -y * 215;
+    // The curves stay below 1.46 in size, so that with the margin everything fits into the picture.
+    const UNIT = 158;
+    const svg = picture(box, "-40 -250 760 500", "Your curve and the sum of the series"), words = line(), px = (x) => x * 660, py = (y) => -y * UNIT;
     const { at, wt } = X.points(2400);
     let h = [0.5, 0.8, 0.3, -0.4, 0], s = at.map(() => 0), m = 0, stages = [];
     const path = (cls) => S("path", { class: cls }, svg);
     S("line", { x1: 0, x2: 660, y1: 0, y2: 0, class: "axis" }, svg);
     const band = path("series__band"), mine = path("series__mine"), sum = path("series__sum");
-    const d = (xs, ys) => `M${xs.map((x, i) => `${px(x).toFixed(1)} ${py(Math.max(-1.12, Math.min(1.12, ys[i]))).toFixed(1)}`).join("L")}`;
+    const d = (xs, ys) => `M${xs.map((x, i) => `${px(x).toFixed(1)} ${py(ys[i]).toFixed(1)}`).join("L")}`;
     const thin = at.map((_, i) => i).filter((i) => i % 4 === 0 || i === at.length - 1), few = (v) => thin.map((i) => v[i]);
-    const grips = h.map((_, i) => grip(svg, { label: () => `Height at ${(i + 1) / 5}: ${h[i].toFixed(2)}`, cls: "series__grip", step: 10, at: () => [px((i + 1) / 5), py(h[i])], to: ([, y]) => ((h[i] = Math.max(-1, Math.min(1, -y / 215))), draw(), tell("Let the series follow this curve.")) }));
+    const grips = h.map((_, i) => grip(svg, { label: () => `Height at ${(i + 1) / 5}: ${h[i].toFixed(2)}`, cls: "series__grip", step: 10, at: () => [px((i + 1) / 5), py(h[i])], to: ([, y]) => ((h[i] = Math.max(-1, Math.min(1, -y / UNIT))), draw(), tell("Let the series follow this curve.")) }));
     const tell = (w) => says(words, w);
     const draw = () => {
       const f = X.curve(h), up = X.xs.map((x) => f(x) + X.EPS), down = X.xs.map((x) => f(x) - X.EPS);
@@ -207,14 +209,14 @@ export const pieces = {
     let list, part = 0.6;
     const act = (g) => {
       if (part === 1) return says(words, X.cutWords(list, true));
-      const old = list;
-      if (list.length < 600) list = X.lay(list, g, part);
-      keep(svg, () => draw(old === list));
+      const old = list, full = list.length >= X.LIMIT;
+      if (!full) list = X.lay(list, g, part);
+      keep(svg, () => draw(full ? "full" : old === list ? "narrow" : ""));
     };
-    const draw = (narrow) => {
+    const draw = (why, thin) => {
       svg.replaceChildren();
       S("line", { x1: 0, x2: 1000, y1: 0, y2: 0, class: "cut__rest" }, svg);
-      for (const [a, b] of list) S("rect", { x: a * 1000, width: Math.max(1.5, (b - a) * 1000), y: -24, height: 48, class: "cut__piece" }, svg);
+      for (const [a, b] of list) S("rect", { x: a * 1000, width: (b - a) * 1000, y: -24, height: 48, class: "cut__piece" }, svg);
       const all = X.gaps(list);
       // of very narrow gaps only the widest can be pressed
       const widest = [...all.keys()].sort((i, j) => all[j][1] - all[j][0] - all[i][1] + all[i][0]).slice(0, 8);
@@ -224,16 +226,16 @@ export const pieces = {
         S("rect", { x: mid - w / 2, width: w, y: -50, height: 100, class: "cut__far" }, g);
         press(g, `Gap ${i + 1} of ${all.length}`, () => act(i));
       });
-      says(words, X.cutWords(list, false, narrow));
+      says(words, X.cutWords(list, false, why, thin));
     };
     const start = () => ((list = X.firstPieces), draw());
     const kinds = choice([[0.6, "a piece in the middle"], [0.96, "nearly the whole gap"], [1, "from end to end"]], part, (p) => (part = p));
     box.append(side(words, el('<p class="quiet">Lay into the gap that I press:</p>'), kinds, buttons([["Into every gap", () => {
       if (part === 1) return says(words, X.cutWords(list, true));
-      const old = list;
-      for (let i = X.gaps(list).length - 1; i >= 0 && list.length < 600; i--) list = X.lay(list, i, part);
-      draw(old === list);
-    }], ["Begin again", start]])));
+      const all = X.layAll(list, part);
+      list = all.list;
+      draw(all.why, all.thin);
+    }], ["Begin again", start]]), el('<p class="quiet">The narrowest pieces and gaps cannot be seen in the picture. Count on the words.</p>')));
     start();
   },
 };

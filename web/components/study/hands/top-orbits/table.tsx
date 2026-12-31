@@ -19,13 +19,14 @@ export default function Table() {
   const sum = first.reduce((a, b) => a + b, 0);
   const squares = (v: number[]) => v.reduce((a, b) => a + b * b, 0);
   const spread = Math.max(...x) - Math.min(...x);
+  const shown = x.map((v) => dec(v, 2));
   const odd = Math.abs(first[0] + first[2] + first[4] - first[1] - first[3] - first[5]) / 3;
   return (
     <>
       <p>Everybody takes the mean of</p>
       <Choose names={["the own number and the right neighbour’s", "both neighbours’ numbers"]} at={both} on={(i) => (setBoth(i), setN(0))} label="Whose numbers count" />
       <div className="duo">
-        <svg viewBox="0 0 460 430" className="art art--square" role="img" aria-label={`The numbers at the table: ${x.map((v) => dec(v, 2)).join(", ")}`}>
+        <svg viewBox="0 0 460 430" className="art art--square" role="img" aria-label={`The numbers at the table: ${shown.join(", ")}`}>
           <circle className="rl-thin" cx={230} cy={215} r={95} />
           {x.map((v, i) => {
             const [cx, cy] = seat(i);
@@ -45,7 +46,7 @@ export default function Table() {
             The sum is {sum}, as before. The sum of the squares is {dec(squares(x), 2)}
             {n > 0 && `, and it was ${dec(squares(first), 0)} at the start`}.
           </p>
-          <p>{n === 0 ? <>You may change the numbers: {first.map((v, i) => <span key={i}><Scrub value={v} min={0} max={9} px={16} label={`Number ${i + 1}`} on={(w) => setFirst(first.map((y, k) => (k === i ? w : y)))} />{i < 5 ? ", " : ""}</span>)}.</> : spread < 0.005 ? "All numbers agree now, as far as they are shown." : both === 1 && n > 30 && odd > 0.005 ? "As far as it is shown, the sum of the squares has stopped falling, but the numbers have not come to rest. Every second person has the same number, and at each step the two numbers change places." : "Go on. What will be the end?"}</p>
+          <p>{n === 0 ? <>You may change the numbers: {first.map((v, i) => <span key={i}><Scrub value={v} min={0} max={9} px={16} label={`Number ${i + 1}`} on={(w) => setFirst(first.map((y, k) => (k === i ? w : y)))} />{i < 5 ? ", " : ""}</span>)}.</> : shown.every((v) => v === shown[0]) ? "All numbers agree now, as far as they are shown." : spread < 0.005 ? "No two of the numbers differ by as much as 0.005 now. Rounded, they can still look different." : both === 1 && n > 30 && odd > 0.005 && shown.every((v, i) => v === shown[i % 2]) ? "As far as it is shown, the sum of the squares has stopped falling, but the numbers have not come to rest. Rounded, every second person has the same number, and at each step the two rounded numbers change places." : "Go on. What will be the end?"}</p>
           <p className="hands__acts">
             <Act on={() => setN(n + 1)}>One step</Act>
             <Act on={() => setN(n + 20)} off={n > 400}>

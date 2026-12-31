@@ -5,8 +5,8 @@
     do not converge.
 - part: With more patience
   ask: How does one reach a jump at every fraction?
-  say: Add ramps, one for each fraction on a list, with the heights $\frac12, \frac14, \frac18, \dots$, and let them get steeper. The limit is the sum of
-    all $2^{-n}$ with $r_n < x$. It jumps at each fraction and is continuous at all other numbers.
+  say: Put the fractions on a list, each of them once. The $k$th function is a sum of $k$ ramps. The ramp for $r_n$ is $0$ up to $r_n$, rises to $\frac1{2^n}$ at $r_n + \frac1k$, and stays there. The limit is the sum of
+    all $2^{-n}$ with $r_n < x$, for the ramps late in the list have a small sum. It jumps at each fraction and is continuous at all other numbers.
 - part: How long must one wait?
   ask: Why is the stage that is good enough described without the limit?
   say: So that the points for which the stage $N$ serves form a closed set. The condition compares only stages with stages, $|f_m(x) - f_n(x)| \le \frac1k$
@@ -14,7 +14,7 @@
 - part: Most points are spared
   ask: Baire’s theorem is used twice. For what?
   say: 'For one error it gives balls, in every ball, on which one stage serves. Then it gives points that lie in such balls for every error at once. At
-    these points the limit is continuous. The space must be complete: among the fractions every function is a limit of continuous ones.'
+    these points the limit is continuous. Completeness gives such a point in every ball. Among the fractions, a space that is not complete, every function is a limit of continuous ones, even one that is continuous nowhere.'
 - part: Derivatives
   ask: Why is a derivative continuous at most points?
   say: It is the limit of the slopes over the steps $\frac1n$, and for fixed $n$ these depend continuously on the place. It need not be continuous everywhere,

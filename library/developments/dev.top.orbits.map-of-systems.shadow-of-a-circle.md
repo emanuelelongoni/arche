@@ -19,16 +19,16 @@ $$128\,t^8 - 256\,t^6 + 160\,t^4 - 32\,t^2 - t + 1 = 0 .$$
 How many real solutions would you expect, and how would you look for them?
 :::
 
-For equations of degree eight there is no general formula with roots, as there is for degree two. And yet the solutions of this one fit on one line, and one can find them without looking at the equation at all. One only has to notice that $c$ is a very simple motion with inconvenient names.
+The formula for quadratic equations does not help here directly. And yet the solutions of this equation fit on one line, and one can find them without looking at the equation at all. One only has to notice that on the numbers from $-1$ to $1$ the map $c$ is the shadow of a very simple motion on a circle. A shadow can come back even when the point on the circle has not.
 
 ## Other names
 
-Multiply by $2$ and take the remainder modulo $5$. From $1$ one gets $1, 2, 4, 3, 1, \dots$ Now add $1$ and take the remainder modulo $4$. From $0$ one gets $0, 1, 2, 3, 0, \dots$ One motion multiplies and the other adds, but as motions they are the same: four places, visited in a circle. The dictionary [is a power of two][^dictionary], $h(k) = 2^k$. It leads from $0, 1, 2, 3$ to $1, 2, 4, 3$.
+Take the four remainders $1, 2, 3, 4$ modulo $5$. The step multiplies by $2$ and takes the remainder. From $1$ one gets $1, 2, 4, 3, 1, \dots$ Now take the remainders $0, 1, 2, 3$ modulo $4$. The step adds $1$ and takes the remainder. From $0$ one gets $0, 1, 2, 3, 0, \dots$ One motion multiplies and the other adds, but as motions they are the same: four places, visited in a circle. The dictionary [is a power of two][^dictionary]: $h(k)$ is the remainder of $2^k$ modulo $5$. It leads from $0, 1, 2, 3$ to $1, 2, 4, 3$.
 
 [^dictionary]: ![dictionary]
   Above, the step adds $1$. Below, it multiplies by $2$. One may first step and then translate, or first translate and then step.
 
-What makes $h$ a good dictionary? If one first takes a step and then translates, one gets the same as if one first translates and then takes the step on the other side: $h(k + 1) = 2 \cdot h(k)$. This is all.
+What makes $h$ a good dictionary? If one first takes a step and then translates, one gets the same as if one first translates and then takes the step on the other side: $h(k + 1) = 2 \cdot h(k)$, modulo $5$. And $h$ is a bijection: every place on either side has exactly one name on the other. Nothing else is needed.
 
 :::atom top.orbits.map-of-systems | Maps of systems
 Let $T : X \to X$ and $S : Y \to Y$ be steps. A *map of systems* from $(X, T)$ to $(Y, S)$ is a map $h : X \to Y$ with $h(T(x)) = S(h(x))$ for all $x \in X$. If $h$ is a bijection, the two systems are called *conjugate*.
@@ -51,9 +51,9 @@ Let us first look at the simplest systems of all. In one of them one only counts
 Now count on a round clock with $p$ hours, where the hour $p$ is the hour $0$.
 
 :::pause clock
-Which points $x$ of $(X, T)$ belong to the maps of systems from the clock with $p$ hours to $(X, T)$?
+Take a map of systems from the clock with $p$ hours to $(X, T)$. To which points $x$ can it send the hour $0$? And how many such maps are there for each of these points?
 +++
-Those with $T^p(x) = x$, for the clock comes back to $0$ after $p$ steps, and its image must do the same. If this is so, $h(k) = T^k(x)$ does not depend on whether one calls an hour $k$ or $k + p$. Each such $x$ belongs to exactly one map. The map joins no two hours exactly if $p$ is the *least* number of steps after which $x$ is back.
+To those with $T^p(x) = x$, for the clock comes back to $0$ after $p$ steps, and its image must do the same. If this is so, $h(k) = T^k(x)$ does not depend on whether one calls an hour $k$ or $k + p$. So for each such $x$ there is exactly one map with $h(0) = x$. The map joins no two hours exactly if $p$ is the *least* number of steps after which $x$ is back.
 :::
 
 :::atom top.orbits.orbit-as-map | Points are maps
@@ -99,7 +99,7 @@ $c(1) = 1$ and $c(-\frac12) = -\frac12$. The other two change places.
 
 These are four different solutions of an equation of degree four, so there are no others, nor any outside the interval.
 
-Look at the fifths. On the circle the orbit is $\frac15, \frac25, \frac45, \frac35, \frac15, \dots$, a cycle of length four. Its image has length two, because $\frac45$ is $-\frac15$, and both have the same shadow. The third, too, lies on a cycle of length two, $\frac13, \frac23$, and has a single point as its shadow. The theorem allows a divisor of the old length, and here one sees where it comes from. *A cycle becomes shorter when it meets its own mirror image.*
+Look at the fifths. On the circle the orbit is $\frac15, \frac25, \frac45, \frac35, \frac15, \dots$, a cycle of length four. Its image has length two, because $\frac45$ is $-\frac15$, and both have the same shadow. The third, too, lies on a cycle of length two, $\frac13, \frac23$, and has a single point as its shadow. The theorem allows a divisor of the old length, and here one sees where it comes from. *A cycle becomes shorter exactly if it contains two different points $x$ and $-x$*, for only such points have the same shadow.
 
 :::recall guess
 This was your guess about the equation. Compare:
@@ -129,7 +129,7 @@ Find two systems with three points each that have the same numbers of returns an
 Let one of the three points be fixed. Either both others go straight to it, or one goes to the other and this one goes to the fixed point. In both systems exactly one point is back after $n$ steps, for every $n$. But only the second has a tail of the length $2$.
 :::
 
-The numbers of returns say nothing about the tails. If the step is a bijection, there are no tails, and then the numbers say everything.
+For a finite system of known size the numbers of returns tell how many points lie on no cycle. But in general they do not tell how the tails are arranged. If the step is a bijection, there are no tails, and then the numbers say everything.
 
 :::atom top.orbits.counts-decide | Counting returns
 Let $X$ and $Y$ be finite sets with bijective steps $T$ and $S$. The systems are conjugate exactly if for each $n \ge 1$ as many points $x$ satisfy $T^n(x) = x$ as points $y$ satisfy $S^n(y) = y$.
@@ -160,7 +160,7 @@ For [permutations of the same points](/read/dev.grp.permutations.conjugacy-is-cy
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Two motions are the same if one dictionary turns the one step into the other. One checks a single step.
+- Two motions are the same up to names if a bijection turns the one step into the other. For this one checks a single step, at every point.
 - A point is a map out of counting. A point that is back after $p$ steps is a map out of the clock with $p$ hours.
 - Under a map of systems tails can become shorter and cycles can fold up. Nothing is torn.
 - If a step looks complicated, look for a simple motion of which it is the shadow.
@@ -181,9 +181,9 @@ In general there is a root exactly if for each even $p$ the number of cycles wit
 :::write factor-of-doubling proof | Multiplying by three
 Let $h(x) = 3x$ on the circle. Show that $h$ is a map of systems from doubling to doubling. Find a point with a cycle of length $6$ whose image has a cycle of length $3$, and one with a cycle of length $2$ whose image is fixed. Can the image of a point with a tail lose its tail?
 +++
-$h(2x) = 6x = 2h(x)$. The least $p$ for which $q$ divides $2^p - 1$ is $6$ for $q = 9$, $3$ for $q = 7$ and $6$ for $q = 21$. So $\frac1{21}$ has a cycle of the length $6$, and its image $\frac17$ one of the length $3$. And $\frac13$ has a cycle of the length $2$, while its image is $0$.
+$h(2x) = 6x = 2h(x)$. The least $p \ge 1$ for which $q$ divides $2^p - 1$ is $6$ for $q = 9$, $3$ for $q = 7$ and $6$ for $q = 21$. So $\frac1{21}$ has a cycle of the length $6$, and its image $\frac17$ one of the length $3$. And $\frac13$ has a cycle of the length $2$, while its image is $0$.
 
-A tail is not lost here. The length of the tail is the exponent of $2$ in the denominator, and multiplying by $3$ does not change it: in $\frac{3k}m$ only factors $3$ can cancel.
+A tail is not lost here. A point with a tail has an orbit that repeats, so it is a fraction. Write it as $\frac km$ in lowest terms. The length of the tail is the exponent of $2$ in $m$. In $\frac{3k}m$ only a factor $3$ can cancel, since $k$ and $m$ have no common factor. So the exponent of $2$ stays the same, and with it the length of the tail.
 :::
 
 ::problem x.top.orbits.equation-of-degree-eight

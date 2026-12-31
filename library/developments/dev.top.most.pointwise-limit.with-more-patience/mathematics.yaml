@@ -22,7 +22,7 @@
     scope: To be written.
 - id: m4
   place: The tool "waiting"
-  claim: 'For the tent f_n of height 1 with top 1/n and feet 0 and 2/n on [0, 1] (n >= 1), and for x^n / n: the smallest N with |f_m(x) - f_n(x)| <= e for
+  claim: 'For the tent f_n(x) = max(0, 1 - |n x - 1|) on [0, 1] (n >= 1, so f_1(x) = x), and for x^n / n: the smallest N with |f_m(x) - f_n(x)| <= e for
     all m, n >= N exists at each x in [0, 1] and each e > 0. For the tents and e < 1 it has no bound near 0, for x^n / n it is bounded on [0, 1].'
   lean:
     status: open
@@ -44,7 +44,7 @@
 - id: m7
   place: '"Can one read the theorem backwards?"'
   claim: 'Let C be the Cantor set and e: [0, 1] -> R the function with value 1 at the end points of the removed open intervals and 0 elsewhere. e is continuous
-    at each point outside C, and C is closed and nowhere dense in [0, 1]. The restriction of e to C is continuous at no point of C. So e is not a pointwise
+    at each point outside C, and C is closed and nowhere dense in [0, 1]. Each open interval that meets C contains a point of C with e = 1 and a point of C with e = 0. The restriction of e to C is continuous at no point of C. So e is not a pointwise
     limit of continuous functions on [0, 1].'
   lean:
     status: open

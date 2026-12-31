@@ -246,7 +246,7 @@ Before each proof stands what one needs to follow it, beyond what the statement 
 
 **False claims.** Which claim is the converse of which theorem, or a theorem with an assumption changed, stands in [library/false-claims.yaml](../library/false-claims.yaml), and every page takes it from there (`lib/false.ts`). A theorem's page shows them under *What is not true*, each below the word for what was changed; the claim's page names the theorem. A false claim is never shown without a word or a heading that says it is false.
 
-**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement with what its file assumes for it, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
+**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement below the lines on variables in force where it stands, with a sentence on which of them count, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
 
 **An exercise** offers the techniques by what is wanted (*No idea how to begin?*), and never says there which one its solution uses. Those stand behind the solution.
 

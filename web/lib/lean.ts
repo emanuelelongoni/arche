@@ -12,15 +12,13 @@ export interface Formal {
   line: number;
   /** Whether it is a theorem. Otherwise it is a definition, and Lean has accepted it. */
   proved: boolean;
-  /** What the file assumes once for several theorems, and this one among them, as it stands there. */
+  /** The lines on variables in force where it stands. Of a named assumption in them it has only what it mentions or `include` names. */
   given: string;
 }
 
 const DECLARES = /^(?:@\[[^\]]*\]\s*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)\s+)*)(theorem|lemma|def|abbrev|structure|inductive|class(?:\s+inductive)?|instance|opaque)\s+([^\s:({\[⦃]+)/;
-/** So many lines of a definition are shown; a statement is shown whole. */
-const LINES = 60;
 
-/** Where a proof or a value begins: the first `:=` outside all brackets that does not belong to a `let` or `have`. */
+/** Where a proof begins: at `where`, or at the first `:=` outside all brackets that does not belong to a `let` or `have`. */
 function endOf(text: string): number {
   let deep = 0;
   let own = 0;
@@ -30,6 +28,7 @@ function endOf(text: string): number {
     else if ("([{⟨⦃".includes(c)) deep++;
     else if (")]}⟩⦄".includes(c)) deep--;
     else if (deep === 0 && /\s/.test(text[i - 1] ?? " ") && /^(?:let|have|letI|haveI)\s/.test(text.slice(i, i + 6))) own++;
+    else if (deep === 0 && /\s/.test(text[i - 1] ?? " ") && /^where(?:\s|$)/.test(text.slice(i, i + 6))) return i;
     else if (deep === 0 && text.startsWith(":=", i)) {
       if (!own) return i;
       own--;
@@ -79,7 +78,7 @@ export function statementIn(source: string, name: string): Omit<Formal, "path"> 
     while (to < lines.length && (/^\s/.test(lines[to]) || /^[|})\]]/.test(lines[to]) || (!lines[to] && /^\s+\S/.test(lines[to + 1] ?? "")))) to++;
     const text = lines.slice(i, to).join("\n");
     const proved = d[2] === "theorem" || d[2] === "lemma";
-    const shown = (proved ? text.slice(0, endOf(text)) : text.split("\n").slice(0, LINES).join("\n")).trimEnd();
+    const shown = (proved ? text.slice(0, endOf(text)) : text).trimEnd();
     return { statement: shown, line: i + 1, proved, given: [...open.flatMap((o) => o.given), ...own].join("\n") };
   }
   return null;

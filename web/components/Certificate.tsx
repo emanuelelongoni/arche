@@ -24,10 +24,9 @@ export function Certificate({ name, path, at, children }: { name: string; path?:
         </pre>
       )}
       <p>
-        {formal && !formal.proved
-          ? "Lean, a program that checks proofs, has accepted this definition, with every proof that it contains."
-          : `Lean, a program that checks proofs, has checked a proof of ${formal ? "this statement" : "a formal statement"}.`}{" "}
-        Whether it says the same as the text here is for a reader to compare. {formal && "Names that Mathlib does not know are defined in the file, or in one that it imports."}
+        Lean, a program that checks proofs, {!formal ? "has accepted the formal text behind this" : formal.proved ? "has checked a proof of this statement" : "has accepted this definition, with every proof that it contains"}. Whether it says the same as the text here is for a reader to compare.{" "}
+        {formal?.given && "The lines above it stand in the file for several theorems: of the assumptions with a name in them, it has only those that it mentions or that include lists. "}
+        {formal && "Names that Mathlib does not know are defined in the file, or in one that it imports."}
       </p>
       <p>
         {!formal && (

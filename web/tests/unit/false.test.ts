@@ -51,6 +51,12 @@ theorem one.{u} (h : n = 1) :
 
 theorem oneMore : True := trivial
 
+theorem both : True ∧ True where
+  left := trivial
+  right := trivial
+
+inductive Many
+${"  | one\n".repeat(80)}
 def two : Nat := 2
 end Arche
 `;
@@ -60,6 +66,8 @@ end Arche
   assert.equal(one.line, 13);
   assert.ok(one.proved);
   assert.match(statementIn(file, "Arche.free")!.given, /omit hp in$/);
+  assert.equal(statementIn(file, "Arche.both")!.statement, "theorem both : True ∧ True");
+  assert.equal(statementIn(file, "Arche.Many")!.statement.split("\n").length, 81);
   assert.equal(statementIn(file, "Arche.two")!.proved, false);
   assert.equal(statementIn(file, "Arche.three"), null);
 });

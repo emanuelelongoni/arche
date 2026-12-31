@@ -1,5 +1,5 @@
 import { editor } from "../../../lib/account/editors";
-import { exists, foreign, missing, ready, sql, staying } from "../../../lib/account/server";
+import { exists, foreign, missing, reader, ready, sql, staying } from "../../../lib/account/server";
 import { isPage, LONGEST, readComment, readStates, type Comment } from "../../../lib/editorial";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,9 @@ async function forEditors(request: Request, f: (who: NonNullable<Awaited<ReturnT
   if (missing().length) return say(403, { why: "closed" });
   try {
     const who = await editor();
-    return who ? await f(who) : say(403, { why: "closed" });
+    if (who) return await f(who);
+    // Somebody whose sign-in has run out may well be an editor.
+    return (await reader()) ? say(403, { why: "closed" }) : say(401, { why: "signed out" });
   } catch (e) {
     // The kind of error, and nothing of what was written.
     console.error("editorial", e instanceof Error ? `${e.name} ${"code" in e ? e.code : ""}` : "unknown");
@@ -28,7 +30,7 @@ export const GET = (request: Request) =>
     const page = new URL(request.url).searchParams.get("page");
     if (page !== null && !isPage(page)) return say(400, { why: "unread" });
     const rows = await sql()`
-      select c.id, c.page, c.title, c.spot, c.words, c.version, c.made as at, c.changed::text as changed, c.reply, c.settled, c.handed, coalesce(u.email, '') as by, c.reader = ${who.id} as mine
+      select c.id, c.page, c.title, c.spot, c.words, c.version, c.made as at, c.changed::text as changed, c.reply, c.replied, c.settled, c.handed, coalesce(u.email, '') as by, c.reader = ${who.id} as mine
       from study_editorial as c left join neon_auth."user" as u on u.id::text = c.reader
       where (${page}::text is null or c.page = ${page}) order by c.settled is not null, c.made desc limit 1000`;
     return say(200, { keeper: who.keeper, comments: (rows as Comment[]).reverse() });
@@ -56,8 +58,8 @@ export const POST = (request: Request) =>
         insert into study_editorial as c (id, reader, page, title, spot, words, version)
         select ${c.id}::uuid, ${who.id}, ${c.page}, ${c.title}, ${c.spot && JSON.stringify(c.spot)}::json, ${c.words}, ${process.env.VERCEL_GIT_COMMIT_SHA ?? null}
         where ${exists(who.id)} and (exists (select 1 from study_editorial where id = ${c.id}::uuid) or (select count(*) from study_editorial where reader = ${who.id} and made > now() - interval '1 day') < ${DAILY}::int)
-        on conflict (id) do update set words = excluded.words, changed = now(), handed = null, settled = null
-        where c.reader = excluded.reader and (c.words <> excluded.words or (c.reply is not null and c.settled is null))
+        on conflict (id) do update set words = excluded.words, changed = now(), handed = null, replied = null, settled = null
+        where c.reader = excluded.reader and (c.words <> excluded.words or (c.replied is not null and c.settled is null))
         returning id`,
     ]);
     if (made.length) return say(200, { done: true });
@@ -77,10 +79,11 @@ export const PATCH = (request: Request) =>
     const done =
       typeof sent!.settled === "boolean"
         ? await sql()`
-            update study_editorial as c set settled = case when ${sent!.settled}::boolean then now() end, handed = case when ${sent!.settled}::boolean then handed end
+            update study_editorial as c set settled = case when ${sent!.settled}::boolean then now() end, handed = case when ${sent!.settled}::boolean then handed end,
+              replied = case when ${sent!.settled}::boolean then replied end
             from unnest(${ids}::uuid[], ${states}::timestamptz[]) as m (id, changed) where c.id = m.id and c.changed = m.changed returning c.id`
         : await sql()`
-            update study_editorial as c set handed = now()
+            update study_editorial as c set handed = now(), replied = null
             from unnest(${ids}::uuid[], ${states}::timestamptz[]) as m (id, changed) where c.id = m.id and c.changed = m.changed returning c.id`;
     return say(done.length === meant.length ? 200 : 409, { done: done.length });
   });

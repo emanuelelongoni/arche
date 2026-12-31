@@ -91,13 +91,23 @@ test("what an editor has written is not lost by looking at something else", asyn
   await page.keyboard.press("Escape");
   await page.reload();
   await expect(field(page)).toHaveValue("B");
-  await page.getByRole("button", { name: "Discard" }).click();
+
+  // The sign-in runs out while somebody writes.
+  const cookies = await page.context().cookies();
+  await page.context().clearCookies();
+  await page.getByRole("button", { name: "Keep", exact: true }).click();
+  await expect(page.getByText("You are signed out")).toBeVisible();
+  await expect(field(page)).toHaveValue("B");
+  await page.context().addCookies(cookies);
+  await page.getByRole("button", { name: "Keep", exact: true }).click();
+  await expect(list).toContainText("B");
   await expect(field(page)).toHaveCount(0);
+  await sql("delete from study_editorial where words = 'B'");
 });
 
 test("nobody but editors reads, writes or changes a comment", async ({ browser, request }) => {
-  expect((await request.get("/api/editorial")).status()).toBe(403);
-  expect((await request.post("/api/editorial", { data: some() })).status()).toBe(403);
+  expect((await request.get("/api/editorial")).status()).toBe(401);
+  expect((await request.post("/api/editorial", { data: some() })).status()).toBe(401);
   const page = await device(browser);
   await signIn(page, "reader-only");
   // The browser believes it is an editor, and the server does not.
@@ -195,7 +205,7 @@ test("Claude reads the open comments with its key, asks, is answered and settles
   expect((await request.post(work, { data: [] })).status()).toBe(403);
   expect(await api(page, "GET", undefined, work)).toBe(403);
   // The key opens this and nothing else.
-  expect((await request.get("/api/editorial", { headers: key })).status()).toBe(403);
+  expect((await request.get("/api/editorial", { headers: key })).status()).toBe(401);
   expect((await request.get("/api/editorial/editors", { headers: key })).status()).toBe(403);
 
   const read = (await open()).find((c) => c.id === mine.id)!;
@@ -211,6 +221,11 @@ test("Claude reads the open comments with its key, asks, is answered and settles
   await field(page).fill("The bound is wrong: the second one");
   await page.getByRole("button", { name: "Keep", exact: true }).click();
   await expect.poll(async () => (await open()).find((c) => c.id === mine.id)).toMatchObject({ words: "The bound is wrong: the second one", reply: "Which bound do you mean?", handed: null });
+
+  // Taken once more, it is Claude's turn and not the editor's, whatever was said before.
+  const answered = (await open()).find((c) => c.id === mine.id)!;
+  expect(await say([{ id: mine.id, changed: answered.changed }])).toEqual([mine.id]);
+  expect((await open()).find((c) => c.id === mine.id)).toMatchObject({ handed: expect.any(String), replied: null, reply: "Which bound do you mean?" });
 
   // What was read before the answer came settles nothing.
   expect(await say([{ id: mine.id, changed: read.changed, reply: "Done.", settles: true }])).toEqual([]);

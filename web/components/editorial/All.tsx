@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { handing, type Comment } from "../../lib/editorial";
-import { handed, load, settle } from "../../lib/editorialClient";
+import { Closed, handed, load, settle } from "../../lib/editorialClient";
 import { Words } from "./Words";
 import css from "./all.module.css";
 
@@ -29,8 +29,8 @@ export function All() {
       tell(done);
       await fetchAll();
     } catch (e) {
+      if (e instanceof Closed && e.stale) await fetchAll();
       tell(e instanceof Error ? e.message : "That did not work.");
-      await fetchAll();
     }
   };
   if (!got) return <p role="status">{told}</p>;
@@ -74,14 +74,14 @@ export function All() {
               <Words of={c.words} />
               {c.reply && (
                 <div className={css.reply}>
-                  {!c.handed && !c.settled && <p>Claude, before the last change:</p>}
+                  {!c.replied && !c.settled && <p>Claude, before the last change:</p>}
                   <Words of={c.reply} />
                 </div>
               )}
               <p className={css.foot}>
                 <span>
                   {c.by || "An editor whose account is gone"}, {day(c.at)}
-                  {c.handed && !c.settled && (c.reply ? ". Claude waits for an answer" : ". Claude has it")}
+                  {c.handed && !c.settled && (c.replied ? ". Claude waits for an answer" : ". Claude has it")}
                 </span>
                 <button type="button" onClick={() => void act(() => settle(c, !c.settled))}>
                   {c.settled ? "Open again" : "Settled"}

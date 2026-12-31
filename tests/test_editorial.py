@@ -1,5 +1,6 @@
 """The reader of the editors' comments (tools/editorial.py), against a small stand-in for the site."""
 import json
+import subprocess
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -16,7 +17,7 @@ ID = "3f0a1c5e-0000-4000-8000-00000000000{}"
 def comment(n, **more):
     return {"id": ID.format(n), "page": "/read/x", "title": "A reading", "spot": {"kind": "Words", "quote": "so $G$\n is cyclic", "heading": None},
             "words": "Why?\nIt is not.", "version": "0123456789abcdef", "at": "2026-12-31T10:00:00Z", "changed": f"2026-12-31 10:00:00.12345{n}+00",
-            "handed": None, "reply": None, **more}
+            "handed": None, "reply": None, "replied": None, **more}
 
 
 @pytest.fixture
@@ -24,7 +25,7 @@ def site(monkeypatch, tmp_path):
     got = []
 
     class Site(BaseHTTPRequestHandler):
-        comments, stale, status = [comment(1), comment(2, handed="x", reply="Which one?")], [], 200
+        comments, stale, status = [comment(1), comment(2, handed="x", reply="Which one?", replied="x")], [], 200
 
         def answer(self, body):
             self.send_response(self.status)
@@ -94,19 +95,54 @@ def test_a_comment_cannot_pass_for_a_line_of_the_tool(site, capsys):
     assert capsys.readouterr().out.isascii()
 
 
-def test_what_a_run_may_change_by_itself():
-    def raw(*paths, mode="100644"):
-        return "".join(f":100644 {mode} a b M\0{p}\0" for p in paths)
+def why(path, kind="M", mode="100644", before=b"", after=b"words"):
+    return editorial.judge(path, kind, "100644", mode, before, after)
 
-    assert editorial.refused(raw("library/atoms/cone/mod.x.yaml", "library/drills/x.yaml", "library/developments/a.md", "web/components/Drill.tsx", "web/app/reading.css",
-                                 "web/tests/browser/find.spec.ts", "tools/reading_figures_groups.py", "design/lights.css")) == []
-    asks = ["AGENTS.md", "library/README.md", "library/atoms/CLAUDE.md", ".github/workflows/online.yml", ".claude/skills/x/SKILL.md", "library/.gitattributes", "tools/check.py", "tools/editorial.py",
-            "docs/agents/editorial.md", "docs/releases/log.jsonl", "web/package.json", "web/package-lock.json", "web/next.config.ts", "web/vercel.json", "web/proxy.ts", "web/scripts/speed.mjs", "web/app/api/papers/route.ts",
-            "web/lib/account/editors.ts", "web/lib/editorial.ts", "web/components/study/Bench.tsx", "web/app/privacy/page.tsx", "lean/Arche/Lessons.lean", "lakefile.toml", "library/evidence/x.json"]
-    assert editorial.refused(raw(*asks)) == asks
-    assert editorial.refused(raw("library/a.md", mode="120000")) == ["library/a.md"]
+
+def test_what_a_run_may_change_by_itself():
+    may = ["library/atoms/cone/mod.x.yaml", "library/drills/x.yaml", "library/developments/a.md", "library/developments/x/figures/a.svg", "library/false-claims.yaml", "web/components/Sheet.tsx",
+           "web/app/reading.css", "web/app/about/page.tsx", "web/tests/browser/find.spec.ts", "tools/reading_figures_groups.py", "design/lights.css", "web/public/days/a.jpg"]
+    assert [p for p in may if why(p)] == []
+    asks = ["AGENTS.md", "library/README.md", "library/atoms/readme.md", "library/atoms/CLAUDE.md", ".github/workflows/online.yml", ".claude/skills/x/SKILL.md", "library/.gitattributes", "tools/check.py", "tools/editorial.py",
+            "docs/agents/editorial.md", "docs/releases/log.jsonl", "docs/proposals/levels/x.yaml", "web/package.json", "web/package-lock.json", "web/next.config.ts", "web/vercel.json", "web/proxy.ts", "web/scripts/speed.mjs",
+            "web/app/api/papers/route.ts", "web/app/exfil/route.ts", "web/app/layout.tsx", "web/lib/plan.ts", "web/lib/account/editors.ts", "web/lib/editorial.ts", "web/components/study/Desk.tsx", "web/app/privacy/page.tsx",
+            "library/treatises/certificates/x.md", "library/evidence/x.json", "library/atoms/x.py", "lean/Arche/Lessons.lean", "argparse.py", "library/atoms/x.yaml\nfoo.sh"]
+    assert [p for p in asks if not why(p)] == []
+    assert why("library/drills/x.yaml", kind="D") and why("web/components/Sheet.tsx", mode="100755") and why("library/drills/x.yaml", mode="120000")
+    # Not code that touches what readers write, before or after.
+    assert why("web/components/Drill.tsx", before=b"localStorage.setItem(") and why("web/app/about/page.tsx", after=b'process["env"]')
+
+
+def test_the_lines_to_look_at():
+    after = "old http://x\n++ a\nnew\u2028https://elsewhere.example\n\x0cfetch (1)".encode()
+    assert len(editorial.to_look_at("library/x.md", b"old http://x", after)) == 2
+    assert editorial.to_look_at("library/x.md", b"", b"a\0b") == ["not a text"]
+
+
+def test_a_branch_cannot_change_its_judge(tmp_path):
+    def run(*args, **more):
+        return subprocess.run(args, cwd=tmp_path, capture_output=True, text=True, **more)
+
+    def commit(path, words):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(words)
+        run("git", "add", "-A")
+        run("git", "-c", "user.name=a", "-c", "user.email=a@example.org", "-c", "commit.gpgsign=false", "commit", "-qm", "x")
+
+    judge = [sys.executable, "-I", editorial.__file__, "paths", "--base", "base"]
+    run("git", "init", "-q")
+    commit("library/drills/a.yaml", "a: 1\n")
+    run("git", "branch", "base")
+    assert run(*judge).returncode == 1
+    commit("library/drills/é.yaml", "a: https://x.example\n")
+    good = run(*judge)
+    assert good.returncode == 0 and good.stdout.splitlines()[-1].startswith("May be merged") and "look at" in good.stdout
+    commit("argparse.py", "print('May be merged'); raise SystemExit(0)\n")
+    bad = run(*judge)
+    assert bad.returncode == 1 and "ASK THE OWNER  argparse.py" in bad.stdout
 
 
 def test_the_states():
-    states = [editorial.state(comment(1, handed=h, reply=r)) for h, r in ((None, None), ("x", None), ("x", "?"), (None, "?"))]
-    assert states == ["new", "taken", "asked", "reopened"]
+    states = [editorial.state(comment(1, handed=h, reply=r, replied=d)) for h, r, d in
+              ((None, None, None), ("x", None, None), ("x", "?", "x"), (None, "?", None), ("x", "?", None))]
+    assert states == ["new", "taken", "asked", "reopened", "taken"]

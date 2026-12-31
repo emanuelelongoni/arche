@@ -29,13 +29,15 @@ If `reply` says NOT DONE, the editor has changed the comment meanwhile. List aga
 
 ## What a run may change by itself
 
-The texts in `library/`, and how the site looks and behaves. **Without the owner's yes it changes nothing else**: no rules (`AGENTS.md`, `docs/`, `.claude/`, any README or CONTRACT), no workflows, tools, build, deployment or package files, no Lean and no evidence, nothing of accounts, sign-in, privacy, the API, what readers write, or the editors' comments themselves. The exact list is in `tools/editorial.py`. Before each merge, on the finished branch:
+The texts, drills and figures in `library/`, the pages, components and styles of the site, and the programs that draw figures. **Without the owner's yes it changes nothing else**: no rules (`AGENTS.md`, `docs/`, `.claude/`, any README or CONTRACT), no workflows, tools, build, deployment or package files, no Lean, certificates or evidence, no server code and no other code in `web/lib/`, nothing of accounts, sign-in, privacy or the editors' comments, and no component that keeps what readers write. It takes no file away. The plan of what is to exist, `docs/proposals/levels/`, is the owner's too. The exact list is in `tools/editorial.py`. Before each merge, on the finished branch:
 
 ```sh
-git show origin/claude/inquiry-uniform-fibres:tools/editorial.py | python3 - paths --base origin/claude/inquiry-uniform-fibres
+git fetch origin claude/inquiry-uniform-fibres &&
+  git show origin/claude/inquiry-uniform-fibres:tools/editorial.py > /tmp/judge.py &&
+  python3 -I /tmp/judge.py paths --base origin/claude/inquiry-uniform-fibres
 ```
 
-It is run from the base branch, so that a branch cannot change what it is judged by. If it exits with 1, do not merge: take those files out, or ask the owner. The lines marked `look at` are for whoever compares old and new: an address outside the site, a request, a script. The run itself carries this check out; GitHub does not enforce it. So it guards against a run that is led astray, not against one that ignores these rules.
+The tool comes from the base branch and `-I` keeps it apart from the files here, so a branch cannot change what it is judged by. **Merge only if the exit code is 0 and the last line begins with "May be merged".** Anything else, an error included, is a no: take those files out, or ask the owner. The lines marked `look at` are for whoever compares old and new: an address outside the site, a request, a script, a changed test. That there are none proves nothing. The run itself carries this check out; GitHub does not enforce it. So it guards against a run that is led astray, not against one that ignores these rules.
 
 ## Which model does it
 

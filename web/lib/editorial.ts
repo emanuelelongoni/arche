@@ -21,7 +21,10 @@ export interface Comment {
   at: string;
   /** The state of its words. Whoever settles or takes a comment names it, so that no newer words are settled unread. */
   changed: string;
+  /** What Claude said last. It stays when the editor answers. */
   reply: string | null;
+  /** When Claude said it, as long as that is the last word: then it is the editor's turn. */
+  replied: string | null;
   /** When it was settled. Until then it asks for a change. */
   settled: string | null;
   /** When it was given to Claude. */

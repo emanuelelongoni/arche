@@ -31,7 +31,7 @@ test("nothing in a comment can pass for a line of somebody else, or stop a print
 });
 
 test("the hand-off says where each comment stands, page by page, and not who wrote it", () => {
-  const one = (n: number, more: Partial<Comment>): Comment => ({ id: id.replace(/1$/, String(n)), page: "/read/x", title: "A reading", spot, words: "Why?", version: "0123456789abcdef", at: `2026-12-31T10:0${n}:00Z`, changed: "2026-12-31 10:00:00+00", reply: null, settled: null, handed: null, by: "chief@example.org", mine: true, ...more });
+  const one = (n: number, more: Partial<Comment>): Comment => ({ id: id.replace(/1$/, String(n)), page: "/read/x", title: "A reading", spot, words: "Why?", version: "0123456789abcdef", at: `2026-12-31T10:0${n}:00Z`, changed: "2026-12-31 10:00:00+00", reply: null, replied: null, settled: null, handed: null, by: "chief@example.org", mine: true, ...more });
   const text = handing([one(3, { page: "/map", title: "The map", spot: null }), one(2, { words: "Two\nlines" }), one(1, {})]);
   assert.match(text, /^## Comments from the live site\nA reading \(`\/read\/x`\):\n- `[^`]+1` on Words, "so \$G\$ is cyclic", version 0123456789ab\n {2}> Why\?\n- `[^`]+2`.*\n {2}> Two\n {2}> lines\nThe map \(`\/map`\):\n/);
   assert.doesNotMatch(text, /@/);

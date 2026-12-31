@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as Key } from "react";
 import { anchorAt, anchorOf, find, part, type Anchor, type Flat } from "../../lib/anchor";
 import type { Comment, Spot } from "../../lib/editorial";
-import { drop, keep, load, settle } from "../../lib/editorialClient";
+import { Closed, drop, keep, load, settle } from "../../lib/editorialClient";
 import { reader } from "../../lib/study/reader";
 import { titleOf } from "../../lib/study/space";
 import { tools } from "../../lib/study/tool";
@@ -70,6 +70,8 @@ export function Bar({ off }: { off: () => void }) {
         const got = await load(page, signal);
         if (signal?.aborted) return;
         if (got) setComments(got.comments);
+        // Whoever still has words here keeps the field for them.
+        else if (drafts.all(page).length) tell("You are not signed in as an editor any more. What you wrote is still here.");
         else off();
       } catch {
         if (!signal?.aborted) tell("The comments could not be fetched.");
@@ -171,8 +173,8 @@ export function Bar({ off }: { off: () => void }) {
       await fetchAll();
       return true;
     } catch (e) {
+      if (e instanceof Closed && e.stale) await fetchAll();
       tell(e instanceof Error ? e.message : "That did not work.");
-      await fetchAll();
       return false;
     }
   };
@@ -261,7 +263,7 @@ export function Bar({ off }: { off: () => void }) {
                   {!c.mine && <p className={css.small}>{c.by || "An editor whose account is gone"}</p>}
                   {c.reply && (
                     <div className={css.reply}>
-                      {!c.handed && !c.settled && <p className={css.small}>Claude, before the last change:</p>}
+                      {!c.replied && !c.settled && <p className={css.small}>Claude, before the last change:</p>}
                       <Words of={c.reply} />
                     </div>
                   )}
@@ -269,7 +271,7 @@ export function Bar({ off }: { off: () => void }) {
                     {c.mine && (
                       <>
                         <button type="button" className={css.plain} onClick={() => setDraft({ ...(drafts.all(page).find((d) => d.id === c.id) ?? c), reply: c.reply, old: true })}>
-                          {c.reply && c.handed && !c.settled ? "Answer" : "Edit"}
+                          {c.replied && !c.settled ? "Answer" : "Edit"}
                         </button>
                         <button type="button" className={css.plain} onClick={() => void act(() => drop(c.id))}>
                           Delete
@@ -279,7 +281,7 @@ export function Bar({ off }: { off: () => void }) {
                     <button type="button" className={css.plain} onClick={() => void act(() => settle(c, !c.settled))}>
                       {c.settled ? "Open again" : "Settled"}
                     </button>
-                    {c.handed && !c.settled && <span className={css.small}>{c.reply ? "Claude waits for your answer" : "Claude has it"}</span>}
+                    {c.handed && !c.settled && <span className={css.small}>{c.replied ? "Claude waits for your answer" : "Claude has it"}</span>}
                   </p>
                 </article>
               ))}
@@ -339,7 +341,7 @@ function Composer({ draft, leave, discard, kept }: { draft: Draft; leave: () => 
       </header>
       <p className={css.spot}>{draft.spot ? <About spot={draft.spot} /> : "The whole page"}</p>
       {draft.reply && <div className={css.reply}><Words of={draft.reply} /></div>}
-      <textarea ref={field} value={words} maxLength={10_000} placeholder="What should change?" aria-label="Your comment" onKeyDown={key} onChange={(e) => (set(e.target.value), drafts.set(draft.page, draft.id, { ...draft, words: e.target.value }))} />
+      <textarea ref={field} value={words} readOnly={busy} maxLength={10_000} placeholder="What should change?" aria-label="Your comment" onKeyDown={key} onChange={(e) => (set(e.target.value), drafts.set(draft.page, draft.id, { ...draft, words: e.target.value }))} />
       <p className={css.acts}>
         <button type="button" className={css.go} disabled={busy || !words.trim()} title="⌘ Enter" onClick={() => void send()}>
           Keep

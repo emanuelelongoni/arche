@@ -22,7 +22,7 @@ export const GET = (request: Request) =>
   forAgents(request, async () => {
     // `changed` as text, because a date in JavaScript would lose its last digits and never match again.
     const comments = await sql()`
-      select id, page, title, spot, words, version, made as at, changed::text as changed, handed, reply
+      select id, page, title, spot, words, version, made as at, changed::text as changed, handed, reply, replied
       from study_editorial where settled is null order by made limit 1000`;
     return say(200, { comments });
   });
@@ -38,7 +38,8 @@ export const POST = (request: Request) =>
     const db = sql();
     const rows = await db.transaction(
       answers.map((a) => db`
-        update study_editorial set handed = now(), reply = coalesce(${a.reply}::text, reply), settled = case when ${a.settles}::boolean then now() end
+        update study_editorial set handed = now(), reply = coalesce(${a.reply}::text, reply),
+          replied = case when ${a.reply}::text is not null then now() end, settled = case when ${a.settles}::boolean then now() end
         where id = ${a.id}::uuid and changed = ${a.changed}::timestamptz and settled is null returning id`),
     );
     return say(200, { done: rows.flat().map((r) => (r as { id: string }).id) });

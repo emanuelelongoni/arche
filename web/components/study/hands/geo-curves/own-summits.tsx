@@ -22,7 +22,8 @@ export default function OwnSummits() {
   const xs = flat.map((p) => p[0]), ys = flat.map((p) => p[1]);
   const size = Math.max(...xs) - Math.min(...xs), high = Math.max(...ys) - Math.min(...ys);
   const v = seen(Math.min(380 / Math.max(size, 0.01), 320 / Math.max(high, 0.01), 150), [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2]);
-  const top = summits(way, up), K = bends(way).reduce((s, x) => s + x, 0);
+  const h = way.map((p) => dot(p, up)), level = h.some((x, k) => Math.abs(x - h.at(k - 1)!) < 1e-6);
+  const top = level ? [] : summits(way, up), K = bends(way).reduce((s, x) => s + x, 0);
   let sum = 0;
   for (let k = 0; k < n; k++) sum += summits(way, direction(k, N)).length;
   return (
@@ -37,7 +38,7 @@ export default function OwnSummits() {
           {flat.map((p, k) => <circle key={k} className={top.includes(k) ? "tick" : "crumb"} cx={v.x(p)} cy={v.y(p)} r={top.includes(k) ? 7 : 3.5} />)}
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p>Held like this it has {top.length} {top.length === 1 ? "summit" : "summits"}, the large {top.length === 1 ? "point" : "points"}.</p>
+          <p>{level ? "Held like this a side is level. Turn it a little to count the summits." : `Held like this it has ${top.length} ${top.length === 1 ? "summit" : "summits"}, the large ${top.length === 1 ? "point" : "points"}.`}</p>
           <p>Over {n} ways to hold it the mean number of summits is {dec(sum / n, 3)}. Times 360° this is {dec((360 * sum) / n, 0)}°.</p>
           <p>The outer angles add up to {dec(K, 1)}°.</p>
         </div>

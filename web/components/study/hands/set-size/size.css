@@ -55,3 +55,93 @@
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-md);
 }
+
+/* The game with rows, and the subsets of five letters. */
+.rowgame {
+  display: grid;
+  gap: 5px;
+  max-width: 24em;
+}
+.rowgame > div {
+  display: grid;
+  grid-template-columns: 2.2em repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  border-radius: var(--r-md);
+}
+.rowgame span {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.rowgame b {
+  padding: 5px 0;
+  font-weight: 400;
+  font-size: 1.15em;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+  background: var(--air-2);
+  border-radius: 6px;
+}
+.rowgame b[data-on] {
+  background: var(--moss-soft);
+}
+.rowgame [data-same] {
+  outline: 2px solid var(--other);
+  outline-offset: 2px;
+}
+.rowgame__own {
+  margin-top: 8px;
+}
+.rowgame__own b {
+  font-weight: 600;
+}
+.rowgame__acts button {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 18px;
+  font: inherit;
+  font-size: 1.15em;
+  font-feature-settings: "lnum";
+  color: var(--air);
+  background: var(--canopy);
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.subsets {
+  display: grid;
+  gap: 5px;
+  max-width: 21em;
+}
+.subsets__row {
+  display: grid;
+  grid-template-columns: 1.6em repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+}
+.subsets__row :is(button, span:not(:first-child)) {
+  height: 44px;
+  padding: 0;
+  background: var(--air-2);
+  border: 0;
+  border-radius: 8px;
+}
+.subsets__row button {
+  cursor: pointer;
+}
+.subsets__row :is(button[aria-pressed="true"], [data-on]) {
+  background: var(--canopy);
+}
+.subsets__row button[data-own] {
+  box-shadow: 0 0 0 2.5px var(--other);
+}
+.subsets__missing {
+  margin-top: 10px;
+}
+.cutfig .keep {
+  fill: var(--canopy);
+}
+.cutfig .move {
+  fill: var(--moss-soft);
+}

@@ -34,7 +34,7 @@ export default function OwnFraction() {
           ),
         )}
       </ol>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "9.4em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">
           <Frac n={low[0]} d={low[1]} /> comes at place {at.toLocaleString("en")}.
         </p>

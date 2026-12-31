@@ -23,7 +23,7 @@ export default function OwnText() {
           <span key={i}>{w}</span>
         ))}
       </p>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "8.6em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big digits--place">Place {place.toLocaleString("en")}</p>
         <p>{text === "" ? "The empty word is a word too, and it is the first of all." : `This number has ${digits} digit${digits === 1 ? "" : "s"}. Whoever gets it can read your text again: write it in base two, leave out the first 1, and cut the rest into blocks of five.`}</p>
       </div>

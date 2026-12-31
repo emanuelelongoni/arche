@@ -160,7 +160,7 @@ From $(a, b)$ go with $A$ to $(0, b)$. There $B$ turns the lower wheel by $3^0 =
 The remainder: begin with $(a, b)$. After $A$ we are at $(a + 1, b)$, after $B$ at $(a + 1, b + 3^{a+1})$. Undoing $A$ leads to $(a, b + 3^{a+1})$, and undoing $B$ to $(a, b + 3^{a+1} - 3^a)$. So it turns the lower wheel by $3^{a+1} - 3^a = 2 \cdot 3^a$, and the upper one not at all. It does the same as $B$ done twice.
 :::
 
-So one opens such a lock from the top. When the upper wheels stand right, one goes on only with moves that never turn them. If the next wheel has the size $m$, one gets from these the moves that leave this wheel alone as well: the remainder of any two of them, and each of them done $m$ times. In the lock $A$ done four times and the remainder of $A$ and $B$ do not turn the upper wheel.
+So one opens such a lock from the top. When the upper wheels stand right, one goes on with moves that leave them where they are now. At other settings such a move may turn them. How does one find moves that also leave the next wheel alone, as it stands now? If it has the size $m$, two kinds are certain: the remainder of any two of these moves, and each of them done $m$ times. There can be others. In the lock $A$ done four times and the remainder of $A$ and $B$ do not turn the upper wheel, and neither does $B$ itself.
 
 :::read R:dev.grp.solvable.commutators.order-of-factors | Does the order of the factors matter, and how much?
 What remainders know about a group as a whole, and why one can divide by them.
@@ -387,7 +387,7 @@ For larger matrices of this kind, of any fixed size, take the entries above the 
 $$U_{ij} + \sum_{i < r < j} U_{ir}X_{rj} .$$
 The entries $X_{rj}$ in this sum are nearer to the diagonal, so they stand further up. So this is a move.
 
-So wheels that lie side by side may be counted as one *layer*. The number of rounds is at most the number of layers. For the sheet and for these matrices it is $2$.
+So wheels that lie side by side may be counted as one *layer*. The number of rounds is at most the number of layers. For the sheet and for the matrices of the task there are two layers, and two rounds are needed. For matrices with $n \ge 1$ rows the entries at the same distance from the diagonal form a layer, so there are $n - 1$ layers.
 
 What about a ball, held at its centre? There are no wheels for its turns. It can be turned like a [dodecahedron](A:grp.actions.dodecahedron-is-a5) that sits in it. Each of the $60$ turns of the dodecahedron rearranges five cubes that are inscribed in it, and all even rearrangements occur, the rings of three as well. So the turns of a ball contain a group that never comes to rest. *A sheet of paper runs on wheels, and a ball does not.*
 
@@ -406,7 +406,7 @@ The elements of a quotient are classes and not moves. If $N \ne \{e\}$, a class 
 
 So far every move could be undone. The machines around us are not like that. A door that is pushed shut is shut, whether it was open before or not. How can one build *any* machine from simple parts?
 
-A **machine** here has finitely many states, at least one, and finitely many buttons. In each state each button leads to a certain state. We build it again from parts, one under another. When a button is pressed, each part gets an order that depends on the button and on what the parts above show. But now we allow a second kind of part next to the wheels: a **switch**. It shows $0$ or $1$, and there are three orders for it: *leave*, *set to $0$*, *set to $1$*. The last two forget what was there before. From now on every part has only finitely many settings, so the endless wheels are not allowed any more.
+A **machine** here has finitely many states, at least one, and finitely many buttons. In each state each button leads to a certain state. We build it again from parts, one under another. When a button is pressed, each part gets an order that depends on the button and on what the parts above show. But now we allow a second kind of part next to the wheels: a **switch**. It shows $0$ or $1$, and there are three orders for it: *leave*, *set to $0$*, *set to $1$*. The last two forget what was there before. From now on we build with finitely many parts, and every part has only finitely many settings. So the endless wheels are not allowed any more.
 
 Our machine may have more settings than are needed. We use a set of settings that no button leaves. From each of them one can read a state of the original machine, every state can be read from at least one, and each button changes the settings in such a way that the state changes as it should.
 
@@ -468,13 +468,13 @@ So the upper part is only rearranged, and the lower one is only left or set. The
 The upper parts show rearrangements of $n$, of $n - 1$, and so on down to $2$ things. And up to four things these run on wheels.
 
 :::law Four states and five
-Every machine with at most four states can be built from wheels and switches. There is a machine with five states that cannot. (All parts have finitely many settings.)
+Every machine with at most four states can be built from wheels and switches. There is a machine with five states that cannot. (There are finitely many parts, each with finitely many settings.)
 :::
 
 For the second half take five books of which one looks only at a single one: the state is its place. The buttons are the $20$ rings of three.
 
 :::try switches
-Suppose that this machine has been built from $k$ parts, wheels and switches. A *row* of buttons is pressed one after the other. All parts have finitely many settings. We count only the settings that are used: no button leads out of them, and from each of them one can read the place. For each row look at the set of all settings that are possible after it, whichever of these settings one begins with. Choose a row $z$ for which this set has as few elements as possible, and call the set $X$.
+Suppose that this machine has been built from $k$ parts, wheels and switches. A *row* of buttons is pressed one after the other. Here $k$ is finite, and so is the number of settings of each part. We count only the settings that are used: no button leads out of them, and from each of them one can read the place. For each row look at the set of all settings that are possible after it, whichever of these settings one begins with. Choose a row $z$ for which this set has as few elements as possible, and call the set $X$.
 
 (a) Show: for each row $w$ there is a row that begins with $w$, moves the books like $w$, and rearranges the settings in $X$ among themselves.
 
@@ -514,7 +514,7 @@ So there are switches, wheels, and those simple groups that do not run on wheels
 So five books are not a curiosity. They are the first building stone that wheels and switches cannot replace.
 
 :::read R:dev.grp.solvable.five-objects.four-switches | What can five objects compute?
-What five books can do because they never come to rest: they can tell whether any number of switches are all on.
+For any number $n \ge 1$ of switches, five books can tell in fewer than $4n^2$ steps whether all are on. One joins two halves by a remainder, again and again, and with five books something is left each time.
 :::
 
 # How common are wheels?
@@ -611,7 +611,7 @@ So the first round can leave moves that do *whatever we like* where the first wh
 
 **Almost all?** Among the groups with at most $2000$ elements nearly all have $1024$. Many believe that this goes on: if one counts all groups with at most $n$ elements, the share of those whose size is a power of $2$ comes closer and closer to $1$. Nobody has proved it.
 
-**How many layers?** Build a machine from blocks, one under another. In some blocks all parts are switches, and in the others every part only rearranges its settings. What is the least number of blocks of the second kind, if blocks of switches may stand before, between and after them? This number is called the *complexity* of the machine, after Krohn and Rhodes. Is there a method that finds it for every machine? The question was open for more than fifty years. In June 2024 Stuart Margolis, John Rhodes and Anne Schilling [announced a proof](https://arxiv.org/abs/2406.18477) that there is one.
+**How many layers?** Build a machine from finitely many blocks, one under another, each with finitely many settings. In some blocks all parts are switches, and in the others every part only rearranges its settings. What is the least number of blocks of the second kind, if blocks of switches may stand before, between and after them? This number is called the *complexity* of the machine, after Krohn and Rhodes. Is there a method that finds it for every machine? The question was open for more than fifty years. In June 2024 Stuart Margolis, John Rhodes and Anne Schilling [announced a proof](https://arxiv.org/abs/2406.18477) that there is one.
 
 :::answer 3
 **What can be built from wheels if each one is moved only by those above it?** Answer for the last time. How does one recognise it, how does one build it, and what is the smallest thing that cannot be built?
@@ -622,7 +622,7 @@ So the first round can leave moves that do *whatever we like* where the first wh
 
 Many groups are of this kind: all whose size is a power of a prime, all of odd size, and more than $99$ of $100$ among the small ones. The motions of a sheet of paper are of this kind too, with endless wheels.
 
-The smallest group that cannot be built are the even rearrangements of five books. There a ring of three is what is left of two rings of three, and so something is left for ever. No clockwork, however large, can do what five books do, and switches that forget do not help. From wheels and switches one can build every machine that has at most four states. If all parts have finitely many settings, then from five states on there are machines that also need such building stones as the five books.
+The smallest group that cannot be built are the even rearrangements of five books. There a ring of three is what is left of two rings of three, and so something is left for ever. No clockwork, however large, can do what five books do, and switches that forget do not help. From wheels and switches one can build every machine that has at most four states. If one uses finitely many parts, each with finitely many settings, then from five states on there are machines that also need such building stones as the five books.
 :::
 
 :::found
@@ -633,6 +633,6 @@ The smallest group that cannot be built are the even rearrangements of five book
 - A finite group runs on wheels exactly if it is solvable
 - Five books run on no wheels, and neither do the turns of a ball
 - Every machine with at most four states, built from wheels that never forget and switches that never turn
-- A machine with five states that cannot be built so from finitely many settings
+- A machine with five states that cannot be built so from finitely many parts with finitely many settings
 - Every group with $p^k$ elements runs on $k$ wheels of size $p$
 :::

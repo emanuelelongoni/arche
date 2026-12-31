@@ -47,9 +47,9 @@ Such an ideal is called *primary*. Once more, since everything rests on it:
 
 The elements that have a power in $Q$ form an ideal $P$, the *radical* of $Q$. For a primary ideal [it is prime][^radical]. For $(8)$ it is $(2)$, for $(4, X)$ it is $(2, X)$.
 
-[^integers]: $0$ is prime. Modulo $p^k$ a multiple of $p$ has the $k$-th power $0$, and any other number has an inverse, since it has no common factor with $p^k$. If $n$ has two different prime factors, write $n = uv$ with $u, v > 1$ without a common factor. Then $uv$ lies in $(n)$, but $u$ does not, and no power of $v$ is a multiple of $u$.
+[^integers]: $0$ is prime. Every other ideal that is not the whole ring is $(n)$ with $n > 1$. Modulo $p^k$ a multiple of $p$ has the $k$-th power $0$, and any other number has an inverse, since it has no common factor with $p^k$. If $n$ has at least two different prime factors, let $u$ be the full power of one of them in $n$, and $v = \frac nu$. Then $u, v > 1$ have no common factor. Then $uv$ lies in $(n)$, but $u$ does not, and no power of $v$ is a multiple of $u$.
 
-[^radical]: *Why?* It is an ideal: if $a^m$ and $b^n$ lie in $Q$, then so does $(a + b)^{m+n}$, because each of its terms contains $a^m$ or $b^n$. It does not contain $1$, since $Q \ne R$. Let $ab$ have a power $a^nb^n$ in $Q$, and let no power of $a$ lie in $Q$. Then a power of $b^n$ does.
+[^radical]: *Why?* It is an ideal. It contains $0$. If $a^m$ lies in $Q$, so does $(ra)^m = r^ma^m$ for every $r$ in $R$. And if $a^m$ and $b^n$ lie in $Q$, then so does $(a + b)^{m+n}$, because each of its terms contains $a^m$ or $b^n$. It does not contain $1$, since $Q \ne R$. Let $ab$ have a power $a^nb^n$ in $Q$, and let no power of $a$ lie in $Q$. Then a power of $b^n$ does.
 
 Prime ideals are primary. In the integers the primary ideals are $0$ and the $(p^k)$ with a prime $p$ and $k \ge 1$, [and no others][^integers]. In other rings there are more, and they do not always look like powers.
 
@@ -59,14 +59,14 @@ Prime ideals are primary. In the integers the primary ideals are $0$ and the $(p
 
 Now let $R$ be *Noetherian*, so that [no climb of ideals goes on for ever](/read/dev.ring.noether.finish.what-is-missing). We want to write every ideal other than the whole ring as an intersection of primary ideals. As with numbers, split as long as it is possible: write $I = I_1 \cap I_2$ with two larger ideals, and go on with these. This ends. For suppose that some ideals can be split without end. As $R$ is Noetherian, one of them lies in no larger one of this kind. After its first splitting at least one of the two parts can be split without end. But both parts are larger, which is impossible. So we arrive at finitely many ideals that cannot be split.
 
-So the question is whether an ideal, other than the whole ring, that cannot be split is primary. We may calculate modulo this ideal, so let it be $0$. Suppose that $ab = 0$, and that no power of $b$ is $0$. We must show that $a = 0$. We look for two ideals other than $0$ whose intersection is $0$. The first is $(a)$. For the second take $(b^n)$ with a large $n$.
+So the question is whether an ideal, other than the whole ring, that cannot be split is primary. We may calculate modulo this ideal, so let it be $0$. Suppose that $ab = 0$, and that no power of $b$ is $0$. We must show that $a = 0$. Suppose that $a \ne 0$. Then we look for two ideals other than $0$ whose intersection is $0$, for this is a contradiction. The first is $(a)$. For the second take $(b^n)$ with a large $n$.
 
 :::pause
 Which elements does $b$ kill, which does $b^2$ kill, and so on? What happens in the Noetherian ring? Now let $y$ lie in $(a)$ and in $(b^n)$.
 +++
 The elements that $b^n$ kills form an ideal, and it grows with $n$. So from some $n$ on nothing is added: what $b^{n+1}$ kills, $b^n$ kills already.
 
-Let $y = db^n$ be also a multiple of $a$. Then $yb = 0$, because $ab = 0$. So $db^{n+1} = 0$, hence $db^n = 0$, and $y = 0$. So $(a) \cap (b^n) = 0$. As $0$ cannot be split and $(b^n) \ne 0$, we get $(a) = 0$.
+Let $y = db^n$ be also a multiple of $a$. Then $yb = 0$, because $ab = 0$. So $db^{n+1} = 0$, hence $db^n = 0$, and $y = 0$. So $(a) \cap (b^n) = 0$. But $(a) \ne 0$ and $(b^n) \ne 0$, and $0$ cannot be split. This is the contradiction, so $a = 0$.
 :::
 
 *An ideal other than the whole ring that cannot be split is primary.* So we have the decomposition. The primary ideals that occur are called the *components*. If two components have the same radical, [their intersection is again primary][^collect] with this radical, and we put them together. If a component contains the intersection of the others, we leave it out. What remains is called a *minimal* decomposition.
@@ -122,7 +122,7 @@ The ideal $(x^2, y)$ asks that $f$ is $0$ at the origin and does not begin to gr
 
 ::live ring-noether/thick-point
 
-So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But [the component itself is not determined][^minimal]. The zeros of $I$ belong to its radical $(x)$, and at the origin $I$ asks for more than lying in $(x)$. Such a point may be called *thick*. *One sees where the thick point is, and not in which direction it is thick.*
+So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But [the component itself is not determined][^minimal]. The ideal $I$ has the same zeros as its radical $(x)$, the points of the line. But at the origin it asks for more than lying in $(x)$. Such a point may be called *thick*. *One sees where the thick point is, and not in which direction it is thick.*
 
 [^minimal]: These are minimal decompositions. Let $Q_c = (x^2, y + cx)$. Modulo $Q_c$ one has $y = -cx$, and the elements $\alpha + \beta x$ with $x^2 = 0$ are left. Each has an inverse or the square $0$. So $Q_c$ is primary, with the radical $(x, y)$. The ideal $(x)$ is prime. $x$ does not lie in $Q_c$, and $y + cx$ does not lie in $(x)$, so neither component contains the other. And $y + cx$ lies in $Q_c$, but not in $Q_{c'}$ if $c' \ne c$. (The last problem has the details.)
 
@@ -136,7 +136,7 @@ Every power of a prime number gives a primary ideal. For prime ideals this break
 Let $P$ be a prime ideal in a commutative Noetherian ring. Then $P^2$ is primary.
 :::
 
-This is false. Take the surface $xy = z^2$ in space. [It is a cone][^cone], and the line $x = z = 0$ lies on it. Let $R$ be the ring $K[x, y, z]$ with a field $K$, in which one puts $xy - z^2$ equal to $0$. It is Noetherian, like [every such ring](/read/dev.ring.noether.parts.more-than-the-whole). The line belongs to the ideal $P = (x, z)$ of $R$. It is prime, since modulo $P$ the polynomials in $y$ are left.
+This is false. Take the surface $xy = z^2$ in space. [It is a cone][^cone], and the line $x = z = 0$ lies on it. Let $R$ be the ring $K[x, y, z]$ with a field $K$, in which one puts $xy - z^2$ equal to $0$. It is Noetherian, like [every such ring](/read/dev.ring.noether.parts.more-than-the-whole). The zeros of the ideal $P = (x, z)$ of $R$ on the cone are the points of this line. It is prime, since modulo $P$ the polynomials in $y$ are left.
 
 [^cone]: ![cone]
   The cone $xy = z^2$ with one of its lines.
@@ -147,7 +147,9 @@ Find a product that lies in $P^2$ and shows that $P^2$ is not primary.
 $z^2$ lies in $P^2$, and $z^2 = xy$. But $x$ does not lie in $P^2$, since all elements of $P^2$ come from polynomials without terms of degree $1$, and so does the relation $xy - z^2$. And no power of $y$ lies in $P^2$, not even in $P$, since modulo $P$ the polynomials in $y$ are left, and there no power of $y$ is $0$.
 :::
 
-It is the tip that does it. On the line, away from the tip, $y$ is not $0$, and near such a point $x = \frac{z^2}y$. So there $z$ alone generates the ideal of the line. At the tip [one generator is not enough][^two], even if one may divide by everything that is not $0$ there.
+It is the tip that does it. For $P^2$ is generated by $x^2$, $xz$ and $z^2 = xy$, so it consists of the multiples of $x$ by elements of $(x, y, z)$. So modulo $P^2$ the element $x$ is not $0$, and it is killed by all of $(x, y, z)$, the ideal of the tip. On the line, away from the tip, $y$ is not $0$. If one may divide by $y$, then $x = \frac{z^2}y$, and [there the square is primary][^away]. Also the number of generators differs. Away from the tip $z$ alone generates the ideal of the line. At the tip [one generator is not enough][^two], even if one may divide by everything that is not $0$ there.
+
+[^away]: The ring is then $K[y, y^{-1}, z]$, and $P$ is generated by the prime element $z$. Let $ab$ be a multiple of $z^2$, and let no power of $b$ be one. Then $b$ is no multiple of $z$. So $a = za'$, and $a'b$ is a multiple of $z$. So $a'$ is one, and $a$ is a multiple of $z^2$.
 
 [^two]: Suppose that $x = au$ and $z = bu$ with one $u$ in the ideal of the line, where fractions with denominators other than $0$ at the origin are allowed. Like all elements of this ideal, $u$ begins with terms $\alpha x + \beta z$. This makes sense, since the relation $xy - z^2$ has only terms of degree $2$. So $x$ and $z$ would begin with multiples of the same $\alpha x + \beta z$, which is impossible.
 

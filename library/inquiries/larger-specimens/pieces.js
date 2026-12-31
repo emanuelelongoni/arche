@@ -16,8 +16,7 @@ const keep = (svg, draw) => {
 };
 const times = (k, one, more = `${one}s`) => `${k} ${k === 1 ? one : more}`;
 const log = () => el('<p class="log" aria-live="polite"></p>');
-/** A point of space on the paper, seen from the right, from above and from the front. */
-const flat = ([x, y, z], [cx, cy], k, [ex, ey, ez] = [1, 1, 1]) => [cx + k * (0.94 * x * ex - 0.42 * z * ez), cy + k * (-0.97 * y * ey + 0.24 * x * ex + 0.3 * z * ez)];
+const { flat } = X;
 const front = ([x, y, z]) => 0.36 * x + 0.32 * y + 0.88 * z > 0;
 const onFront = (p) => p.includes(1);
 const box8 = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x, y, z])));
@@ -31,7 +30,7 @@ const tag = (svg, [x, y], words, cls) => {
 
 export const pieces = {
   cube(box) {
-    const svg = picture(box, "0 0 640 420", "A cube with numbers on some things that belong to it"), says = line(), l = log();
+    const svg = picture(box, "0 0 640 430", "A cube with numbers on some things that belong to it"), says = line(), l = log();
     let show = "faces", now = X.still;
     const draw = () => {
       svg.replaceChildren();
@@ -39,7 +38,9 @@ export const pieces = {
       const things = X.pictures[show], to = X.goes(things, now), home = to.filter((v, i) => v === i).length;
       if (show === "diagonals" || show === "short") for (const [p, q] of things) if (show !== "short" || onFront(p)) seg(svg, flat(p, [320, 216], 112), flat(q, [320, 216], 112), "thread");
       const spots = things.flatMap((t, i) => things[to[i]].map((p) => [p, i])).filter(([p]) => show !== "short" || onFront(p));
-      for (const [p, i] of spots.sort((a, b) => front(a[0]) - front(b[0]))) tag(svg, flat(p.map((v) => v * (show === "diagonals" || show === "axes" ? 1.12 : 1)), [320, 216], 112), i + 1, `${to[i] === i ? "still" : ""} ${front(p) ? "" : "back"}`);
+      spots.sort((a, b) => front(a[0]) - front(b[0]));
+      const at = X.apart(spots.map(([p]) => flat(p.map((v) => v * (show === "diagonals" || show === "axes" ? 1.12 : 1)), [320, 216], 112)));
+      for (const [j, [p, i]] of spots.entries()) tag(svg, at[j], i + 1, `${to[i] === i ? "still" : ""} ${front(p) ? "" : "back"}`);
       const moved = `${now}` !== `${X.still}`;
       says.textContent = !moved ? "The cube stands as at the beginning." : home === things.length ? "All numbers are back in their places. But the cube has been turned!" : `The cube has been turned. ${home} of ${times(things.length, "number")} ${home === 1 ? "is" : "are"} in ${home === 1 ? "its place" : "their places"}.`;
       const ways = to.flatMap((v, i) => (v === i ? [] : [`${i + 1} → ${v + 1}`]));
@@ -67,7 +68,7 @@ export const pieces = {
       on.forEach((n, i) => wheel([225 + w / 2 + i * w, 105], r, n, n, ""));
       const all = X.lcm(on), sum = on.reduce((a, b) => a + b, 0);
       says.textContent = on.length ? `${times(sum, "tooth", "teeth")} altogether. The wheels all stand at the beginning again after ${times(all, "tick")}. ${all === m ? "So they show the clock." : `The clock needs ${m}.`}` : "No wheel is chosen.";
-      l.textContent = full ? "There is room for six wheels. Take one away first." : `${times(t, "tick")} so far.${t && on.length && t % all === 0 ? " All wheels stand at the beginning." : ""}${t && t % m === 0 ? " The clock does too." : ""}`;
+      l.textContent = full ? "There is room for six wheels. Take one away first." : `${times(t, "tick")} so far.${t && on.length && t % all === 0 ? " All wheels stand at the beginning." : ""}${t && t % m === 0 ? (on.length && t % all === 0 ? " The clock does too." : " The clock is back at the beginning.") : ""}`;
     };
     const ask = () => pick.replaceChildren(...[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => { const b = buttons([[`${n}`, () => ((full = !on.includes(n) && on.length === 6), full || (on = on.includes(n) ? on.filter((v) => v !== n) : [...on, n].sort((a, c) => a - c)), (t = 0), ask(), draw(), pick.querySelector(`[data-n="${n}"]`).focus())]]).firstChild; b.dataset.n = n; b.setAttribute("aria-pressed", on.includes(n)); return b; }));
     pick.className = "buttons";

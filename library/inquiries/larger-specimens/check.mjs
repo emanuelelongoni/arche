@@ -14,6 +14,11 @@ for (const [k, t] of Object.entries(X.pictures)) {
 }
 assert.deepEqual([stays(X.goes(X.pictures.edges, X.turns.half)), stays(X.goes(X.pictures.short, X.turns.half))], [0, 4]);
 assert.deepEqual([stays(X.goes(X.pictures.corners, X.turns.edge)), stays(X.goes(X.pictures.diagonals, X.turns.edge))], [0, 2]);
+// the numbers on the cube: no two of them cover each other, and each covers its own place
+for (const [k, t] of Object.entries(X.pictures)) {
+  const real = t.flat().filter((p) => k !== "short" || p.includes(1)).map((p) => X.flat(p.map((v) => v * (k === "diagonals" || k === "axes" ? 1.12 : 1)), [320, 216], 112)), at = X.apart(real);
+  at.forEach((p, i) => { assert(Math.hypot(p[0] - real[i][0], p[1] - real[i][1]) < 19, `${k} ${i} ${p} ${real[i]}`), assert(p[0] > 20 && p[0] < 620 && p[1] > 20 && p[1] < 410, `${k} ${p}`); at.forEach((q, j) => assert(i === j || Math.hypot(p[0] - q[0], p[1] - q[1]) > 39, k)); });
+}
 // clocks: the least number of teeth, by trying all sets of wheels
 const parts = (n, most = n) => (n === 0 ? [[]] : Array.from({ length: Math.min(n, most) }, (_, i) => i + 1).flatMap((a) => parts(n - a, a).map((r) => [a, ...r])));
 for (let m = 2; m <= 60; m++) if (X.teeth(m) <= 24) { let t = 1; while (!parts(t).some((l) => X.lcm(l) === m)) t++; assert.equal(t, X.teeth(m)); }

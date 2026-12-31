@@ -8,8 +8,8 @@ piles:
   - id: dev.geo.incidence.meet.thousand-and-nine/twelve-points
     marks: {purpose: count-pairs, capability: apply, about: [comb.incidence.lines.proof], needs: [], world: any plane, load: 2}
     form: choice
-    question: Twelve points and some lines are given, and each of the lines contains at least four of the points. What is the largest number of lines that
-      the count of pairs allows?
+    question: Twelve points and some lines are given, and each of the lines contains at least four of the points. Divide the number of all pairs of points
+      by the smallest number of pairs that a line can contain, and round down. Which bound for the number of lines do you get?
     options:
     - $11$
     - $12$
@@ -22,7 +22,8 @@ piles:
     - These are the pairs.
     answer: 0
     explanation: There are $\frac{12 \cdot 11}2 = 66$ pairs, and each line contains at least $\frac{4 \cdot 3}2 = 6$ of them. So there are at most $11$
-      lines. The count does not say that there are twelve points with $11$ such lines.
+      lines. The count does not say that there are twelve points with $11$ such lines. In fact there are not, because each point has $11$ partners, and each line through it takes at least three
+      of them, so at most three lines pass through it. That leaves at most $\frac{12 \cdot 3}4 = 9$ lines.
     lean:
       status: open
       scope: To be written.
@@ -47,7 +48,7 @@ piles:
     - 0
     - 3
     explanation: At most two circles of radius $1$ pass through two different points. Two points with different first coordinates lie on exactly
-      one parabola $y = x^2 + bx + c$, and points one above the other on none. But arbitrarily many circles of all sizes pass through two points, and many
+      one parabola $y = x^2 + bx + c$, and points one above the other on none. But if the radius may be chosen, infinitely many circles pass through two points, one for each centre on the line that halves their segment at a right angle. And infinitely many
       planes contain one line.
     lean:
       status: open
@@ -137,7 +138,7 @@ piles:
   - id: dev.geo.incidence.meet.thousand-and-nine/another-p
     marks: {purpose: choose-the-size, capability: apply, about: [comb.probabilistic.crossing.proof], needs: [], world: a drawing, load: 3}
     form: choice
-    question: In a drawing with $n$ vertices and $e = 100\,n$ edges you keep each vertex with the probability $p = \frac1{50}$. What does $p^4\,\mathrm{cr}
+    question: In a drawing with $n \ge 1$ vertices and $e = 100\,n$ edges you keep each vertex with the probability $p = \frac1{50}$, independently of the others. What does $p^4\,\mathrm{cr}
       \ge p^2e - 3pn$ say about the crossings?
     options:
     - nothing, because the right side is negative
@@ -161,7 +162,7 @@ piles:
     form: choice
     question: Why does the proof need that edges with a common end do not cross?
     options:
-    - Such a crossing would survive with the probability $p^3$, which is larger than $p^4$.
+    - Such a crossing would survive with the probability $p^3$, which is larger than $p^4$ for $0 < p < 1$.
     - Such a crossing would survive with the probability $p^2$.
     - Euler's formula is false for such drawings.
     - Without this one could not remove an edge from each crossing.

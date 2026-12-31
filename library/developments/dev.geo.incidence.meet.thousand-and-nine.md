@@ -73,7 +73,7 @@ It gives $k - 1$ edges, and so there are $I - m$ edges together. Two lines cross
 
 *Many meetings mean many edges, but there are only few crossings.* Can this be? We need to know how many crossings a drawing with many edges must have.
 
-From now on, no two vertices of a graph are joined twice. In a drawing no edge passes through other vertices, and no two edges have a whole piece in common. We count the *pairs of edges* that cross.
+From now on, each edge of a graph joins two different vertices, and no two vertices are joined twice. In a drawing no edge passes through other vertices, no two edges have a whole piece in common, and edges with a common end do not cross. For pieces of straight lines the last rule holds by itself. We count the *pairs of edges* that cross.
 
 There is a famous beginning. By Euler's formula a drawing *without* crossings has at most $3n - 6$ edges for $n \ge 3$ vertices. This is quoted here. It is attained if all faces are triangles.
 
@@ -98,7 +98,7 @@ Throw a coin for each vertex, and let no throw depend on the others. If the coin
 :::pause
 Let the coin show heads with the probability $p$. With what probability does an edge stay? A crossing?
 +++
-An edge has two ends, so it stays with the probability $p^2$. The two edges of a crossing have *four* different ends. (We suppose from now on that edges with a common end do not cross. For pieces of straight lines this is clear.) So a crossing stays only with the probability $p^4$.
+An edge has two ends, so it stays with the probability $p^2$. The two edges of a crossing have *four* different ends. For edges with a common end do not cross, as we have agreed. So a crossing stays only with the probability $p^4$.
 :::
 
 ::live geo-incidence/own-coins
@@ -125,7 +125,7 @@ Consider drawings of a finite graph in the plane in which the vertices are diffe
 (b) If $e \ge 4n$ and $n \ge 1$, then $\operatorname{cr} \ge \dfrac{e^3}{64n^2}$.
 :::
 
-For the $100$ points joined in all ways this gives more than $189\,000$ crossings instead of $4650$. The count by fives was better there, but this one works for every drawing with $e \ge 4n$. [Nothing was put in but the weak bound and some coins.][^ajtai]
+For the $100$ points joined in all ways this gives more than $189\,000$ crossings instead of $4650$. The count by fives was better there, but this one works for every drawing with $n \ge 1$ and $e \ge 4n$. [Nothing was put in but the weak bound and some coins.][^ajtai]
 
 [^ajtai]: The lemma was found by Ajtai, Chvátal, Newborn and Szemerédi, and by Leighton. The proof with coins came later. It is one of the favourite examples of what chance can do in a proof that is not about chance.
 
@@ -133,7 +133,7 @@ For the $100$ points joined in all ways this gives more than $189\,000$ crossing
 
 ## Back to the lines
 
-Now everything is there. There are $n$ points and $m$ lines, $e = I - m$ edges and at most $\frac{m^2}2$ crossings. (Lines without points can be left out. No two points are joined twice, since they have only one line.)
+Now everything is there. There are $n \ge 1$ points and $m$ lines, $e = I - m$ edges and at most $\frac{m^2}2$ crossings. (Lines without points can be left out. No two points are joined twice, since they have only one line.)
 
 :::pause
 Finish it. Treat the cases $e < 4n$ and $e \ge 4n$ one after the other.
@@ -157,7 +157,7 @@ Szemerédi and Trotter proved this in 1983 with much work. [The proof that you h
 :::pause
 With as many points as lines the bound in every plane is about $n^{3/2}$, and on paper it is about $4\,n^{4/3}$. For which $n$ is the new main term smaller? What does the bound give for the plane of the beginning?
 +++
-$4\,n^{4/3} < n^{3/2}$ means $4 < n^{1/6}$, or $n > 4^6 = 4096$. With all terms one compares $4\,n^{4/3} + 5n$ and $n^{3/2} + n$, and then the new bound is smaller from $n = 5682$ on. *For small numbers the simple count is better.* The new bound is about growth.
+$4\,n^{4/3} < n^{3/2}$ means $4 < n^{1/6}$, or $n > 4^6 = 4096$. With all terms one compares $4\,n^{4/3} + 5n$ and $n^{3/2} + n$, and then the new bound is smaller from $n = 5682$ on. (Put $x = n^{1/6}$. Then the comparison says $x^2(x - 4) > 4$. The left side is not positive up to $x = 4$, and from there on it grows. For $n = 5681$ it is a little less than $4$, about $3.9993$, and for $n = 5682$ a little more, about $4.0017$.) *For small numbers the simple count is better.* The new bound is about growth.
 
 For $n = 1\,018\,081$ points and $m = 1\,019\,090$ lines $4(mn)^{2/3} + m + 4n$ is about $415$ million.
 :::
@@ -174,7 +174,7 @@ There are $n = 2k^3$ points, $m = k^3$ lines and $k^4$ meetings. And $(mn)^{2/3}
 :::
 
 :::write whole-proof proof | From the weak bound to the strong one
-You know that a drawing with $n$ vertices and $e$ edges, in which nothing crosses and no two vertices are joined twice, has at most $3n$ edges. Prove without looking back that $n \ge 1$ points and $m \ge 1$ lines of the real plane meet at most $4(mn)^{2/3} + m + 4n$ times.
+You know that a drawing with $n$ vertices and $e$ edges, in which nothing crosses, each edge joins two different vertices and no two vertices are joined twice, has at most $3n$ edges. Prove without looking back that $n \ge 1$ points and $m \ge 1$ lines of the real plane meet at most $4(mn)^{2/3} + m + 4n$ times.
 +++ hint
 First show $\mathrm{cr} \ge e - 3n$. Then, if $e \ge 4n$, keep each vertex with the probability $\frac{4n}e$.
 +++ hint

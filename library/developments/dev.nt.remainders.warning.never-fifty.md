@@ -91,12 +91,12 @@ But if *one* solution is known, the theorem becomes strong. The number cannot be
 Let $f_1, \dots, f_r$ be polynomials without constant terms in $n$ unknowns modulo a prime $p$, and let the sum of their degrees be smaller than $n$. Then they have a common zero other than $(0, \dots, 0)$.
 :::
 
-There are even [at least $p - 1$ others][^cloud]. So $x^2 + y^2 + z^2 \equiv 0 \pmod p$ has a solution other than zero for *every* prime $p$, and we have found none of them. Claude Chevalley proved this first, and [in another way][^reduced]. So the two results together are called the *Chevalley–Warning theorem*.
+There are even [at least $p - 1$ others][^cloud]. So $x^2 + y^2 + z^2 \equiv 0 \pmod p$ has a solution other than zero for *every* prime $p$, and the count does not tell us where it lies. (For $p = 3$ the picture shows all eight.) Claude Chevalley proved the general theorem above, that there is another common zero, and [in another way][^reduced]. So his result and the count together are called the *Chevalley–Warning theorem*.
 
 [^cloud]: ![cloud]
   Modulo $3$. In the plane $x^2 + y^2$ is $0$ only at the origin. In space, drawn in three layers, $x^2 + y^2 + z^2$ has nine zeros.
 
-[^reduced]: *Chevalley's way.* Suppose $0$ were the only zero. Then $1 - f^{p-1}$ would be $1$ at one point and $0$ elsewhere. Now replace $x_i^p$ by $x_i$ as long as one can. No value changes, and the degree does not grow. A function comes from only one polynomial with all exponents smaller than $p$, and for this function it is the product of all $1 - x_i^{p-1}$. It has the degree $n(p-1)$, and this is too much. [A comparison](/atom/nt.modular.chevalley-warning.comparison)
+[^reduced]: *Chevalley's way,* first for one equation $f = 0$ of degree smaller than $n$. Suppose $0$ were the only zero. Then $1 - f^{p-1}$ would be $1$ at one point and $0$ elsewhere. Now replace $x_i^p$ by $x_i$ as long as one can. No value changes, and the degree does not grow. A function comes from only one polynomial with all exponents smaller than $p$, and for this function it is the product of all $1 - x_i^{p-1}$. It has the degree $n(p-1)$, and this is too much. For several equations take the product of all $1 - f_i^{p-1}$ in the place of $1 - f^{p-1}$. [A comparison](/atom/nt.modular.chevalley-warning.comparison)
 
 :::recall guess
 Three unknowns are enough for degree two, and four for degree three.
@@ -162,7 +162,7 @@ The degree of $P$ is at most $d(p-1) < n(p-1)$. Let $x_1^{k_1} \cdots x_n^{k_n}$
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To count modulo $p$, make a polynomial that is $1$ at what you count and $0$ elsewhere, and add its values. For the common zeros of $f_1, \dots, f_r$ Fermat's theorem gives one, the product of all $1 - f_i^{p-1}$.
-- If each factor depends on one unknown only, and each on another one, the sum of the products over all points is a product of sums. If one of these sums is $0$, all is $0$.
+- Write a term as a product with one factor for each unknown, and take $1$ as the factor of an unknown that does not occur. Then its sum over all points is the product of the $n$ sums, one for each unknown. If one of these sums is $0$, all is $0$. For an unknown that does not occur the sum is $p$, so it is $0$ modulo $p$.
 - Modulo a prime $p$: if the degrees add up to less than the number of unknowns, the number of solutions is a multiple of $p$. This does not say that there is one.
 - One known solution then brings at least $p - 1$ others, and nobody has to find them.
 - An example that shows a condition to be needed often comes from a structure. Here it is a larger field, in which every element except $0$ has an inverse.

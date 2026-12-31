@@ -69,7 +69,7 @@ export default function Cosets() {
     <>
       <p>
         The rules are <i>a</i>² = <i>b</i>³ = (<i>ab</i>)
-        <sup>{n}</sup> = <i>e</i>, and the row 1 is the subgroup of the powers of <i>ab</i>. Press a gap to invent a new row there. Everything that follows from the rules is filled in at once.
+        <sup>{n}</sup> = <i>e</i>, and the row 1 is the subgroup of the powers of <i>ab</i>. Press a gap to invent a new row there. Then each rule is followed from both of its ends in every row. A single missing step is filled in, and rows that must be the same are united.
       </p>
       <Choose
         names={ORDERS.map((k) => (
@@ -141,11 +141,11 @@ export default function Cosets() {
           </>
         ) : full ? (
           <p>
-            {rows} rows have been invented, and there are still gaps. {n === 6 ? "Whether the table will ever close it does not say." : "With other choices it closes earlier."}
+            You have added {rows - 1} rows to the first one, and there are still gaps. {n === 6 ? "Whether the table will ever close it does not say." : "With other choices it closes earlier."}
           </p>
         ) : before ? (
           <p>
-            The new row is the row {rows}. {fell ? `The rules show that ${fell === 1 ? "one row is" : `${fell} rows are`} the same as an older one, so the table has become shorter: ${merged.slice(-fell).map(([x, y]) => `row ${x} is row ${y}`).join(", ")}.` : filled - was > 1 ? `Besides your entry ${filled - was - 1 === 1 ? "one more follows" : `${filled - was - 1} more follow`} from the rules.` : "Nothing else follows yet."}
+            The new row is the row {rows}. {fell ? `The rules show that ${fell === 1 ? "one row is" : `${fell} rows are`} the same as an older one: ${merged.slice(-fell).map(([x, y]) => `row ${x} is row ${y}`).join(", ")}. Now the table has ${table.size} rows.` : filled - was > 1 ? `Besides your entry ${filled - was - 1 === 1 ? "one more is found" : `${filled - was - 1} more are found`} from the rules.` : "In this way no further entry is found. Choose another gap."}
           </p>
         ) : (
           <p>

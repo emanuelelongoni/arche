@@ -2339,3 +2339,4 @@ import Arche.Lessons.Index.Sol5
 import Arche.Lessons.Index.Sol6
 import Arche.Lessons.Index.Sol7
 import Arche.Lessons.Index.Sol8
+import Arche.Lessons.Index.EasyPieces

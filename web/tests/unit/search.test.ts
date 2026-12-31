@@ -94,6 +94,7 @@ test("a false claim is never shown as if it were true", () => {
   // A label is not the claim, and the words that call it false do not stand behind "Not true:".
   assert.deepEqual(falseClaim({ title: "Normality is not transitive", body: "*The false claim*\n\n\"Normality is transitive.\" This is [[x.y]] turned round.\n\n*Why it is tempting*\n\nIt looks so." }), { name: "Normality is not transitive", claim: "Normality is transitive." });
   assert.deepEqual(falseClaim({ title: "Zero and monic", body: "The following claim is false. Every polynomial is monic." }), { name: "Zero and monic", claim: "Every polynomial is monic." });
+  assert.deepEqual(falseClaim({ title: "One group for each", body: "*Claim.* Two such groups are equal." }), { name: "One group for each", claim: "Two such groups are equal." });
   // A beginning may be true, and says so by `cut`.
   assert.equal(falseClaim({ title: "Orders", body: `Let $n\\ge1$. ${"One carries out a multiplication. ".repeat(12)}Then they all agree.` }).cut, true);
   // Any other name may even be the truth, so nothing is said about it.

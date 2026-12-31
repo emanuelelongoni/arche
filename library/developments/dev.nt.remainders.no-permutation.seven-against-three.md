@@ -93,7 +93,7 @@ Let $f$ have degree three modulo $7$, with the leading coefficient $a \ne 0$, th
 :::pause
 Where did we use that $7$ and $3$ fit together? What happens modulo $5$?
 +++
-A power of $f$ had to have exactly the degree $q - 1$, and so $3$ had to divide $q - 1$. Modulo $5$ the powers of $f$ have the degrees $3, 6, 9, \dots$, and never $4$. So the argument does not begin there, and $x^3$ shows that it cannot.
+A power of $f$ had to have exactly the degree $q - 1$, and so $3$ had to divide $q - 1$. If $f$ has degree three modulo $5$, its powers $f, f^2, f^3, \dots$ have the degrees $3, 6, 9, \dots$ there, and never $4$. So the argument does not begin, and $x^3$ shows that it cannot. (If $5$ divides the leading coefficient, the degree modulo $5$ is smaller. For example $5x^3 + x^2$ is $x^2$ modulo $5$, and this repeats values.)
 :::
 
 :::atom nt.remainders.no-permutation | Polynomials that must repeat a value

@@ -134,7 +134,7 @@ For a function with a bound $m$ this is clear: over a set of size $\delta$ there
 Cut $g$ off at the height $m$. For growing $m$ the functions $\min(g, m)$ grow to $g$. So for some $m$ the area cut off is less than $\frac\varepsilon2$. The rest has the bound $m$, and over a set of size less than $\frac\varepsilon{2m}$ it has less than the area $\frac\varepsilon2$.
 :::
 
-One integrable function cannot do what the block does that goes up. It cannot gather its area on smaller and smaller sets. But a whole sequence can, and that is why *one* function must stand over all of them.
+One integrable function cannot do what the block does that goes up. It cannot gather its area on smaller and smaller sets. But a whole sequence can. The theorem of this page excludes this by *one* integrable function over all of them. (Such a roof is enough, but it is not always needed. Blocks of the height $\frac1n$ on $[n, n + 1]$ tend to $0$, and so do their areas $\frac1n$. But the area under their lowest roof is $1 + \frac12 + \frac13 + \cdots$, and that is infinite.)
 
 ## A knob on the integral
 

@@ -33,7 +33,7 @@ piles:
       subgroup with $6$ elements would contain all squares, so all cycles of three letters, and there are eight of them. So there is none, and the four groups
       with three elements are maximal. Two of them have only $e$ in common. For $8$ corners the maximal subgroups are the turns and two groups that contain
       $r^2$ and a reflection. For $9$ corners they are the turns and three groups that contain $r^3$ and a reflection. The common part consists of the powers
-      of $r^2$ and of $r^3$. (The problem "All polygons" at the end shows this for every number of corners.) The centre is something else: for $9$ corners it is trivial.'
+      of $r^2$ and of $r^3$. (The problem "All polygons" at the end shows this for every number of corners.) The centre is something else. For $9$ corners it is trivial: no reflection commutes with the smallest turn $r$, and a turn $r^a$ commutes with a reflection only if $r^a = r^{-a}$, so only if $9$ divides $2a$, and then $r^a = e$.'
     lean:
       status: open
   - id: dev.grp.nilpotent.frattini.three-eighths/always-left-out
@@ -90,7 +90,7 @@ piles:
     notes:
     - ''
     - This is the chance that *one* random element generates it.
-    - This belongs to a quotient in which every element is its own inverse.
+    - This was the chance for the square, where $G/\Phi(G)$ has four elements and each is its own inverse. Here $G/\Phi(G)$ is cyclic with six elements.
     - Count the pairs of even numbers and the pairs of multiples of $3$.
     answer: 0
     explanation: The pair fails if both numbers are even, with the chance $\frac14$, or both are divisible by $3$, with the chance $\frac19$. Modulo $\Phi$

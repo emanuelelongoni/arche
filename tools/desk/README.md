@@ -6,7 +6,7 @@ A set of tools for the owner of the library, on their own computer: read what is
 node tools/desk/desk.mjs        # or a double click on tools/desk/Desk.command
 ```
 
-It opens http://localhost:4600/_desk/. The first start takes about five minutes, later ones a few seconds. A newer desk reaches your computer only with `git pull` in the checkout it was started from; Today says when one is merged. It needs git 2.43 (an older one works, more slowly), Node 22 or later, Python 3.10 or later, about 9 GB of disk, and GitHub's command line, signed in (`gh auth login`).
+It opens http://localhost:4600/_desk/. The first start takes about five minutes, later ones a few seconds. A newer desk reaches your computer only with `git pull` in the checkout it was started from; Today says when one is merged. It needs a Mac, Linux or WSL, git 2.43 (an older one works, more slowly), Node 22 or later, Python 3.10 or later, about 9 GB of disk, and GitHub's command line, signed in (`gh auth login`).
 
 ## What it does
 

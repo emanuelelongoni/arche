@@ -21,12 +21,12 @@ The derivative comes from a rule of calculation, $z^3$ becomes $3z^2$. What coul
 
 ## An ellipse without a search
 
-First, forget the polynomial. Is there an ellipse that touches the three sides in their middles? If the triangle is equilateral, there is a circle that does it, the incircle.
+First, forget the polynomial. Let $a, b, c$ be three points that are not on one line. Is there an ellipse that touches the three sides of their triangle in the middles? If the triangle is equilateral, there is a circle that does it, the incircle.
 
 :::pause
 How can one use the equilateral triangle for all others?
 +++
-An [affine map](/read/dev.geo.affine.determined.three-points) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
+An [affine map](/read/dev.geo.affine.determined.three-points) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. As $a, b, c$ are not on one line, this map is a bijection. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
 :::
 
 No tangent had to be computed. But is the image of the circle an *ellipse*, a curve with two nails? For this we need the map in a good form. We have it already. [Each triangle is $g$ and two equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round) that run around in opposite directions:
@@ -52,12 +52,12 @@ $$\varphi(z) - g = \tfrac12Qe^{it} + \tfrac12Pe^{-it} .$$
 ::live geo-triangle/own-nails
 
 :::pause
-When is the sum of the two arrows as long as possible, and when as short as possible? How long is it then?
+For $P = 0$ the second arrow is $0$, and the sum always has the length $\frac12|Q|$. Now let $P \ne 0$. When is the sum of the two arrows as long as possible, and when as short as possible? How long is it then?
 +++
 It is longest when both point in the same direction, with the length $A = \frac12(|Q| + |P|)$. It is shortest when they point in opposite directions, with the length $B = \frac12(|Q| - |P|)$. In between each arrow makes a quarter turn. So the longest and the shortest position are perpendicular to each other.
 :::
 
-If $P = 0$, the sum is a circle with the radius $\frac12|Q|$ around $g$. Then both foci are $g$, and $PQ = 0$. Now let $P \ne 0$. Measure the time from a moment in which both arrows point in the same direction $e^{i\kappa}$. After the angle $s$ they are $\frac12|Q|e^{i\kappa}e^{is}$ and $\frac12|P|e^{i\kappa}e^{-is}$. Now $e^{\pm is} = \cos s \pm i\sin s$, so the sum is
+If $P = 0$, the sum runs on a circle with the radius $\frac12|Q|$ around $0$. So the image of the incircle is the circle with this radius around $g$. Both foci are $g$, and $PQ = 0$. Now let $P \ne 0$. Measure the time from a moment in which both arrows point in the same direction $e^{i\kappa}$. After the angle $s$ they are $\frac12|Q|e^{i\kappa}e^{is}$ and $\frac12|P|e^{i\kappa}e^{-is}$. Now $e^{\pm is} = \cos s \pm i\sin s$, so the sum is
 
 $$e^{i\kappa}\,(A\cos s + iB\sin s) .$$
 

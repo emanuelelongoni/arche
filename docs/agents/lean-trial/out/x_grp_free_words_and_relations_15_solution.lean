@@ -5,36 +5,31 @@ namespace Trial
 variable {G : Type*} [Group G]
 
 /-- Left multiplication by `a`. -/
-def λ_ (a : G) : G → G := fun x => a * x
+def lmul (a : G) : G → G := fun x => a * x
 
 /-- Right multiplication by `a`. -/
-def ρ_ (a : G) : G → G := fun x => x * a
+def rmul (a : G) : G → G := fun x => x * a
 
 /-- (a): rows compose as the product of their labels. -/
-theorem lambda_comp (a b : G) : λ_ a ∘ λ_ b = λ_ (a * b) := by
+theorem lmul_comp (a b : G) : lmul a ∘ lmul b = lmul (a * b) := by
   funext x
   exact (mul_assoc a b x).symm
 
 /-- (a): columns compose in the opposite order. -/
-theorem rho_comp (a b : G) : ρ_ a ∘ ρ_ b = ρ_ (b * a) := by
+theorem rmul_comp (a b : G) : rmul a ∘ rmul b = rmul (b * a) := by
   funext x
   exact mul_assoc x b a
 
 /-- (a): every row commutes with every column. -/
-theorem lambda_commute_rho (a b : G) : λ_ a ∘ ρ_ b = ρ_ b ∘ λ_ a := by
+theorem lmul_commute_rmul (a b : G) : lmul a ∘ rmul b = rmul b ∘ lmul a := by
   funext x
   exact (mul_assoc a x b).symm
 
 /-- (b): a map that commutes with every column is left multiplication by its value at `e`. -/
-theorem eq_lambda_of_commute_rho (φ : G → G) (h : ∀ b : G, φ ∘ ρ_ b = ρ_ b ∘ φ) :
-    φ = λ_ (φ 1) := by
+theorem eq_lmul_of_commute_rmul (φ : G → G) (h : ∀ b : G, φ ∘ rmul b = rmul b ∘ φ) :
+    φ = lmul (φ 1) := by
   funext x
-  have hx : x = ρ_ x 1 := (one_mul x).symm
-  calc
-    φ x = φ (ρ_ x 1) := by rw [hx]
-    _ = (φ ∘ ρ_ x) 1 := rfl
-    _ = (ρ_ x ∘ φ) 1 := by rw [h x]
-    _ = φ 1 * x := rfl
+  simpa [lmul, rmul] using congrFun (h x) 1
 
 /-- Every result of the solution: the three identities of (a), and the characterisation (b).
 Remarks on the multiplication table and the citation of the rows test are out of scope. -/
@@ -49,8 +44,8 @@ theorem main :
         φ = fun x : G => φ 1 * x) := by
   refine ⟨?_, ?_⟩
   · intro G _ a b
-    exact ⟨lambda_comp a b, rho_comp a b, lambda_commute_rho a b⟩
+    exact ⟨lmul_comp a b, rmul_comp a b, lmul_commute_rmul a b⟩
   · intro G _ φ h
-    exact eq_lambda_of_commute_rho φ h
+    exact eq_lmul_of_commute_rmul φ h
 
 end Trial

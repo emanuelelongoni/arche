@@ -1,0 +1,101 @@
+owner: dev.geo.conics.table.never-forgets
+piles:
+- name: product
+  title: The kept number
+  show: 3
+  note: '*Three steps.* Write the line as $ux + vy = w$, divide so that $u^2 + v^2 = 1$, and take $k = w^2 - c^2u^2$.'
+  items:
+  - id: dev.geo.conics.table.never-forgets/upright-line
+    marks: {purpose: compute-the-kept-number, capability: apply, about: [geo.table.focal-product], needs: [], world: a line across the table, load: 1}
+    form: numbers
+    question: The table has the half axes $5$ and $4$. A ball runs on the vertical line $x = \sqrt{13}$.
+    rows:
+    - $k$
+    - half the width of the free ellipse
+    - half its length, squared
+    answer:
+    - 4
+    - 2
+    - 13
+    explanation: $c = 3$, $u = 1$, $w^2 = 13$. So $k = 13 - 9 = 4$. The half axes are $\sqrt4 = 2$ and $\sqrt{4 + 9} = \sqrt{13}$. The vertical line touches
+      the ellipse at its end.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.table.never-forgets/horizontal-line
+    marks: {purpose: compute-the-kept-number, capability: apply, about: [geo.table.focal-product], needs: [], world: a line across the table, load: 1}
+    form: choice
+    question: On a table with the foci $(\pm c, 0)$ a ball runs on a line parallel to the long axis at the distance $1$ from it. How wide is the free ellipse?
+    options:
+    - $2$
+    - $1$
+    - $2\sqrt{1 + c^2}$
+    - there is none
+    notes:
+    - ''
+    - Is this the whole width?
+    - This is its length.
+    - On which side of the line are the foci?
+    answer: 0
+    explanation: The line is $y = 1$ or $y = -1$. So $u = 0$, $v = 1$, $w^2 = 1$, and $k = 1$. The short half axis is $1$. The line touches the ellipse at the end of its short axis.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.table.never-forgets/which-kind
+    marks: {purpose: signs-decide, capability: recognise, about: [geo.table.caustic], needs: [], world: a ball on the table, load: 2}
+    form: choice
+    question: On our table with $a = 4$, $b = 3$ a ball crosses the long axis at $(1, 0)$, not along the axis. Where can it cross the long axis at some
+      later time?
+    options:
+    - only between the foci
+    - everywhere on the long axis
+    - only outside the segment between the foci
+    - only at $(1, 0)$ and $(-1, 0)$
+    notes:
+    - ''
+    - What is the sign of $k$?
+    - What is the sign of $k$ for the first line?
+    - Try the table above with a kick towards $(1, 0)$.
+    answer: 0
+    explanation: The first line separates the foci, so $k < 0$, and every line of the path separates them.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.table.never-forgets/not-the-sum
+    marks: {purpose: look-for-what-stays, capability: explain, about: [geo.table.caustic.proof], needs: [], world: a ball on the table, load: 2, belief: Any
+        symmetric expression in the two distances stays the same.}
+    form: choice
+    question: Let $e_1, e_2$ be the signed distances of the two foci from a line of the path. Why is $e_1e_2$ kept by a reflection, but $e_1 + e_2$ in general
+      not?
+    options:
+    - $e_i = d_i \cdot \langle f_i, n\rangle$, and only the second factors change places
+    - $e_1$ and $e_2$ change places, and the sign of a sum may change
+    - a reflection changes no distance, so both are kept
+    - the sum is kept as well, but it is always zero
+    notes:
+    - ''
+    - If $e_1$ and $e_2$ just changed places, what would happen to the sum?
+    - The foci stay where they are, and the line moves.
+    - Take a line that has both foci on the same side.
+    answer: 0
+    explanation: Let the mirror carry the normal $n$ to the new normal, too. Then the new distances are $d_1\langle f_2, n\rangle$ and $d_2\langle f_1,
+      n\rangle$. The product has the same four factors as before. The old sum minus the new one is $(d_1 - d_2)(\langle f_1, n\rangle - \langle f_2, n\rangle)$,
+      and in general this is not $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.table.never-forgets/number-from-hyperbola
+    marks: {purpose: compute-the-kept-number, capability: apply, about: [geo.table.focal-product], needs: [], world: a ball on the table, load: 2}
+    form: numbers
+    question: On a table with $a = 5$, $b = 4$ a ball passes through the centre on the line $y = x$. Its lines touch a hyperbola $\frac{x^2}{A} - \frac{y^2}{A'}
+      = 1$ with the same foci or are its asymptotes.
+    rows:
+    - $2A$
+    - $2A'$
+    answer:
+    - 9
+    - 9
+    explanation: $w = 0$ and $u^2 = \frac12$, so $k = -\frac92$. Then $A = c^2 + k = \frac92$ and $A' = -k = \frac92$. The line $y = x$ itself is an asymptote.
+    lean:
+      status: open
+      scope: To be written.

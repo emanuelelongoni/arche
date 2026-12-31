@@ -36,7 +36,7 @@ export default function Cobweb() {
           <circle className="rl-dot--b" cx={round(X(o[n]))} cy={round(Y(0))} r={6} />
         </svg>
         <Said tall="15em">
-          <p className="big">After {n === 1 ? "1 step" : `${n} steps`}: {dec(o[n], 4)}</p>
+          <p className="big">After {n === 1 ? "1 step" : `${n} steps`}: about {dec(o[n], 4)}</p>
           <p>
             The number that stays put is {dec(p, 4)}. The slope there is {dec(slope, 3)}.
           </p>
@@ -45,14 +45,14 @@ export default function Cobweb() {
             <Act on={() => setN(Math.min(LAST, n + 1))} off={n >= LAST}>
               Take a step
             </Act>
-            <Act on={() => setN(Math.min(LAST, n + 10))} off={n >= LAST}>
+            <Act on={() => setN(n + 10)} off={n + 10 > LAST}>
               Take ten
             </Act>
             {n > 0 && <Act on={() => setN(0)}>Begin again</Act>}
           </p>
         </Said>
       </div>
-      <p>Change the number before the cosine. Between which two values does the way stop coming in, and what does the slope do there? (On the axis: the present number. Black: the number that stays put. Dashed: the diagonal.)</p>
+      <p>Change the number before the cosine. Between which two values does the way stop coming in, and what does the slope do there? (On the axis: the present number. Black: the number that stays put. Dashed: the diagonal.) The computer rounds at each step. With a large factor these errors can grow, and after many steps even the digits shown can be wrong.</p>
     </>
   );
 }

@@ -125,7 +125,7 @@ So the right count is by pairs of choices and not by choices. The bound eight is
 ::drills count
 
 :::write whole-proof proof | At most eight
-Three circles have the centres $a_1, a_2, a_3$, which do not lie on one line, and the radii $r_1, r_2, r_3$. Prove without looking back that at most eight circles touch all three. You may use that the quadratic equation for $\rho$ that comes up is never $0 = 0$.
+Three circles have the centres $a_1, a_2, a_3$, which do not lie on one line, and the radii $r_1, r_2, r_3$. Prove without looking back that at most eight circles touch all three. You may use that the equation for $\rho$ that comes up at the end is never $0 = 0$.
 +++ hint
 Fix the signs. Which terms disappear when one subtracts two of the equations? Which choices of signs belong together?
 +++
@@ -140,12 +140,12 @@ If one replaces $\rho$ by $-\rho$ and all signs by their opposites, the equation
 :::
 
 :::recall guess
-In each of three pairs there is one special coin, and in the end both circles are this coin. [On the way one of the two becomes larger and larger, is a line for a moment, and comes back from the other side.][^line] Two of the six vanish into each coin. This was your guess:
+In each of three pairs there is one special coin, and in the end both circles are this coin. [On the way the radius of one of the two grows beyond all bounds. For a moment this circle is a line, and then it comes back from the other side.][^line] Two of the six vanish into each coin. This was your guess:
 :::
 
-[^line]: Let $H$ be the distance of the special centre from the line through the two other centres. While one pushes, $H$ goes from more than $2$ down to $\sqrt3$. For $H = 2$ the line in the middle between the special centre and the two others is at the distance $1$ from all three centres, so it touches all three coins. Put the centres at $(0, 0)$, $(H, a)$ and $(H, b)$. Then the equation for $\rho$ is $\bigl(\frac4{H^2} - 1\bigr)\rho^2 + \frac{2ab}{H^2}\rho + \dots = 0$. The first coefficient changes its sign at $H = 2$, and there the second one is not $0$, because the coins are still apart, so $a, b \ne 0$. So one solution stays finite, and the other goes to infinity and comes back with the other sign.
+[^line]: Let $H$ be the distance of the special centre from the line through the two other centres. While one pushes, $H$ goes from more than $2$ down to $\sqrt3$. For $H = 2$ the line in the middle between the special centre and the two others is at the distance $1$ from all three centres, so it touches all three coins. Put the centres at $(0, 0)$, $(H, a)$ and $(H, b)$. Then the equation for $\rho$ is $\bigl(\frac4{H^2} - 1\bigr)\rho^2 + \frac{2ab}{H^2}\rho + \dots = 0$. The first coefficient changes its sign at $H = 2$, and there the second one is not $0$, because the coins are still apart, so $a, b \ne 0$. So one solution stays finite, and the other goes to infinity and comes back with the other sign. Its circle really becomes this line. For its centre $(x, y)$ satisfies $x = \frac{H^2 - ab - 4\rho}{2H}$ and $y = \frac{a + b}2$. Its equation is $X^2 + Y^2 - 2xX - 2yY + 1 - 2\rho = 0$. Divide by $2\rho$ and let $H$ go to $2$ and $|\rho|$ to infinity. Then $\frac x\rho$ goes to $-1$, and $X - 1 = 0$ is left.
 
-That for fixed signs there are at most two solutions is a case of something general. The two linear equations describe a line, and the third one a surface of degree two, and [a line meets it in at most two points or lies in it](/read/dev.geo.conics.box.always-twenty).
+That for fixed signs there are at most two solutions is a case of something general. The two linear equations describe a line, and the third one a surface of degree two, and a line meets it in at most two points or lies in it. For if one puts the points $P + tV$ of the line into the equation of the surface, one gets a polynomial in $t$ of degree at most two. It is $0$ for all $t$, or it has at most two zeros.
 
 ## What to take with you
 

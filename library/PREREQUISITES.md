@@ -20,16 +20,17 @@ Leave out what serves only a closing remark, a comparison, a special case, an ex
 - Sets, subsets, unions, intersections, pairs, finite lists; maps, composition, injective, surjective, bijective, inverse map; "for all", "there is", proof by contradiction and induction.
 - Integers, rationals and reals with their arithmetic and order; divisibility, division with remainder, primes, greatest common divisor, and $a \equiv b \pmod n$ as notation.
 
-A theorem about these things is not assumed: Bézout's identity and unique factorisation are listed where they are used. The entries that teach the basics (sets and maps in `cat.quotients` and `set`, integers in `nt` and `ring.euclid`) do list them, so that they have an order among themselves.
+A theorem about these things is not assumed: Bézout's identity and unique factorisation are listed where they are used. Entries of the subjects that teach the basics are the exception: those in `cat.quotients` and `set` list sets and maps, and those in `nt` and `ring.euclid` list divisibility and congruence, so that these entries have an order among themselves.
 
 ## How to write a link
 
 1. **Direct use only.** List what the entry itself uses, by name or by symbol. Do not list what is needed only to understand another prerequisite. If the entry uses both a notion and the one below it, both are listed.
 2. **The entry that defines or proves it.** Not one that merely mentions it, and never a problem or its solution if a statement says the same.
-3. **The weakest capability that suffices**, one of the seven: `read` for a term that must be understood, `state` if its exact wording matters, `recognise` if the reader must see that something is a case of it, `apply` if a result is used as a step, then `select`, `reconstruct`, `explain`. A definition or statement nearly always needs `read`.
-4. **A reason a reader can use.** One sentence that says what the prerequisite does in this entry. It is shown on the site. No line numbers, no "above" or "part of the proof", and no sentence that would fit any entry.
-5. **A mention goes elsewhere.** Neighbours, contrasts and consequences go in `relations` or `references`. A claim that turned out false is never a prerequisite, except for its own witness and for a proof about it.
-6. **No circles.** If two entries seem to need each other, one of them only mentions the other. Keep the link that the definition or the claim cannot do without.
+3. **The weakest capability that suffices**, one of the seven: `read` for a term that must be understood, `state` if its exact wording matters, `recognise` if the reader must see that something is a case of it, `apply` if a result is used as a step, then `select`, `reconstruct`, `explain`. A definition, a statement or a problem nearly always needs `read`, and a proof or solution often `apply`.
+4. **A reason a reader can use.** One sentence that says what the prerequisite does in this entry. It is shown on the site, so mathematics is written in LaTeX, as in the body. No line numbers, no "above" or "part of the proof", and no sentence that would fit any entry.
+5. **A mention goes elsewhere.** Neighbours, contrasts and consequences go in `relations` or `references`. A claim that turned out false is never a prerequisite.
+6. **Not what the entry is already tied to.** A proof is tied to its statement by `proves`, a solution to its problem by `solves`, a witness to its claim by `refutes`, a comparison to its proofs by `compares`. Do not repeat that entry in `requires`, nor what is needed only to understand it.
+7. **No circles.** If two entries seem to need each other, one of them only mentions the other. Keep the link that the definition or the claim cannot do without.
 
 Most definitions and statements have one to four prerequisites, and a proof has two to six. More than eight is a sign that remarks or indirect needs were listed.
 

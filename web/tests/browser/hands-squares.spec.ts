@@ -40,7 +40,7 @@ test("the odd divisors count the crossings", async ({ page }) => {
   await expect(plate).toContainText("84 too many");
   await plate.getByRole("slider", { name: "Largest divisor" }).focus();
   for (let i = 0; i < 49; i++) await page.keyboard.press("ArrowRight");
-  await expect(plate).toContainText("316, the number of crossings.");
+  await expect(plate).toContainText("316, the number of crossings besides the centre.");
 });
 
 test("for a number that is not a prime the descent can stand still", async ({ page }) => {

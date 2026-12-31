@@ -1,0 +1,138 @@
+owner: dev.grp.averaging.ring.one-one-four
+piles:
+- name: blocks
+  title: Sizes of blocks
+  show: 3
+  note: '*Two rules.* The squares have the sum $|G|$, and there are as many of them as classes.'
+  items:
+  - id: dev.grp.averaging.ring.one-one-four/s4-dimensions
+    marks: {purpose: write-as-squares, capability: apply, about: [grp.chars.group-algebra], needs: [], world: permutations of four things, load: 2}
+    form: numbers
+    question: The permutations of four things are $24$, and they have five conjugacy classes. Which dimensions do the irreducible complex representations
+      have, in increasing order?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    - fifth
+    answer:
+    - 1
+    - 1
+    - 2
+    - 3
+    - 3
+    explanation: We need five squares other than zero with the sum $24$. Begin with five ones. To replace a one by $4$, $9$ or $16$ adds $3$, $8$ or $15$, and
+      $19$ is missing. With $15$ there would remain $4$, which is not a sum of threes and eights. Without it, $19 - 8b$ must be a multiple of $3$ and not
+      negative, so $b = 2$, and one $3$ remains. So $24 = 1 + 1 + 4 + 9 + 9$ is the only way.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.ring.one-one-four/count-classes
+    marks: {purpose: read-off-the-classes, capability: apply, about: [grp.chars.group-algebra], needs: [], world: a group algebra, load: 1}
+    form: numbers
+    question: A finite group has the algebra $\mathbb C \times \mathbb C \times \mathbb C \times \mathbb C \times M_2(\mathbb C) \times M_2(\mathbb C)$.
+    rows:
+    - How many elements has the group?
+    - How many conjugacy classes?
+    answer:
+    - 12
+    - 6
+    explanation: The dimension is $4 \cdot 1 + 2 \cdot 4 = 12$. In each of the six factors what commutes with everything has the dimension one. So together it
+      has the dimension six, and this is the number of classes. (A single class does not belong to a single factor.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.ring.one-one-four/abelian-if
+    marks: {purpose: compare-sum-and-number, capability: explain, about: [grp.chars.group-algebra], needs: [], world: all pieces are lines, load: 2}
+    form: choice
+    question: All irreducible complex representations of a finite group $G$ have the dimension one. Which reason shows that $G$ is abelian?
+    options:
+    - Then there are $|G|$ of them, so there are $|G|$ conjugacy classes, and each class has one element.
+    - Then $\mathbb C[G]$ has dimension one.
+    - Then each element of $G$ acts as the identity.
+    - Then $|G|$ is a prime number.
+    notes:
+    - ''
+    - The dimension of $\mathbb C[G]$ is $|G|$.
+    - An element may act as a number other than $1$.
+    - Look at the group with four elements in which each is its own inverse.
+    answer: 0
+    explanation: A class with one element means that this element commutes with all others.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.ring.one-one-four/impossible-size
+    marks: {purpose: write-as-squares, capability: recognise, about: [grp.chars.group-algebra], needs: [], world: a table of dimensions, load: 1}
+    form: choice
+    question: 'Somebody says: this group of order $15$ has irreducible complex representations of the dimensions $1, 1, 2, 3$. What is wrong?'
+    options:
+    - Nothing is wrong with the sum, but every group of order $15$ is abelian, so all dimensions are one.
+    - The sum of the squares is not $15$.
+    - The dimension one can occur only once.
+    - In every finite group all dimensions are equal.
+    notes:
+    - ''
+    - $1 + 1 + 4 + 9 = 15$.
+    - The group with two elements has two of them.
+    - What about the permutations of three things?
+    answer: 0
+    explanation: The rule on the sum of the squares is not enough. $15$ is the product of the two primes $3$ and $5$, and $3$ does not divide $5 - 1$, so
+      [the group is cyclic](/atom/grp.sylow.order-pq-structure). So it has $15$ classes, and by the second rule there must be $15$ dimensions and not four.
+    lean:
+      status: open
+      scope: To be written.
+- name: idempotents
+  title: Calculating with sums
+  show: 2
+  note: '*What does the sum do on each piece?* This is often faster than multiplying out.'
+  items:
+  - id: dev.grp.averaging.ring.one-one-four/sum-of-all
+    marks: {purpose: multiply-the-sum-of-all, capability: apply, about: [grp.chars.group-algebra], needs: [], world: the sum of all elements, load: 1}
+    form: numbers
+    question: Let $s$ be the sum of all six permutations of three things. Then $s^2 = c\,s$.
+    rows:
+    - $c$
+    answer:
+    - 6
+    explanation: $gs = s$ for each $g$, so $s^2$ is the sum of six copies of $s$. So $\frac16 s$ is equal to its square.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.ring.one-one-four/blocks-of-a-sum
+    marks: {purpose: evaluate-on-pieces, capability: apply, about: [grp.chars.group-algebra], needs: [], world: three exchanges, load: 2}
+    form: numbers
+    question: Let $x$ be the sum of the three exchanges of two of three things. It commutes with everything, so it acts as a number on each piece.
+    rows:
+    - on the piece where each $g$ is $1$
+    - on the piece where $g$ is its sign
+    - on the plane of the lists with the sum zero
+    answer:
+    - 3
+    - -3
+    - 0
+    explanation: On the lists of three numbers each exchange has the trace $1$, so $x$ has the trace $3$. It is $3$ on the constant lists. So the trace
+      on the plane is $0$, and the number is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.ring.one-one-four/divides-zero
+    marks: {purpose: find-a-zero-divisor, capability: recognise, about: [grp.chars.group-algebra], needs: [], world: a group algebra, load: 2, belief: 'If
+        no factor is zero, a product is not zero.'}
+    form: choice
+    question: Let $g$ have the order three. Which product is zero?
+    options:
+    - $(1 - g)(1 + g + g^2)$
+    - $(1 + g)(1 - g + g^2)$
+    - $(1 - g)(1 + g)$
+    - $(1 - g)(1 - g^2)$
+    notes:
+    - ''
+    - This is $1 + g^3 = 2$.
+    - This is $1 - g^2$.
+    - This is $1 - g - g^2 + g^3 = 2 - g - g^2$.
+    answer: 0
+    explanation: It is $1 - g^3 = 0$.
+    lean:
+      status: open
+      scope: To be written.

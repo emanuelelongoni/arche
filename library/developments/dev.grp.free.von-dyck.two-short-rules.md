@@ -50,7 +50,7 @@ At most six, though the rules do not mention the order of $a$. Not every list of
 
 ## Building the largest group
 
-We want a group in which the rules hold, *and nothing holds that need not hold*. Begin with [a group in which nothing holds but what holds in every group](/read/dev.grp.free.universal-property.two-commands), the free group $F$ on the letters $a$ and $b$. Its elements are words. To be written as a word, a rule $u = v$ becomes $uv^{-1} = e$. The words that shall become $e$ are called *relators*. Here they are
+We want a group in which the rules hold, *and nothing holds that need not hold*. Begin with [a group in which nothing holds but what holds in every group](/read/dev.grp.free.universal-property.two-commands), the free group $F$ on the letters $a$ and $b$. Its elements are the reduced words, in which no letter stands beside its inverse. If we name an element of $F$ by another word, we mean the reduced word that is left when all such pairs are cancelled. To be written as a word, a rule $u = v$ becomes $uv^{-1} = e$. The words that shall become $e$ are called *relators*. Here they are
 
 $$r = b^2, \qquad s = b\,a\,b^{-1}a^{-2} .$$
 
@@ -67,9 +67,9 @@ So we need all products of [conjugates][^conjugate] $w\,r\,w^{-1}$, $w\,s\,w^{-1
 [^conjugate]: The element $wrw^{-1}$ is called a *conjugate* of $r$. The smallest normal subgroup that contains some elements is called their *normal closure*.
 
 :::atom grp.free.presentation | A group given by letters and relations
-Let $X$ be a set of letters and $R$ a set of words in them. Let $N$ be the smallest normal subgroup of the free group $F(X)$ that contains $R$. The group
+Let $X$ be a set of letters and $R$ a set of words in them and their inverses. Let $N$ be the smallest normal subgroup of the free group $F(X)$ that contains the reduced forms of all words in $R$. The group
 $$\langle X \mid R \rangle = F(X) / N$$
-is the group with the *generators* $X$ and the *relators* $R$. Such a description is called a *presentation* of the group. A word that lies in $N$ is a *consequence* of $R$.
+is the group with the *generators* $X$ and the *relators* $R$. Such a description is called a *presentation* of the group. A word whose reduced form lies in $N$ is a *consequence* of $R$.
 :::
 
 The list is not unique. [Lists that look quite different](/read/dev.grp.free.tietze.over-the-pass) may describe the same group. And a list may be infinite, and then [it is not always possible to cut it down](/read/dev.grp.obey.lamps.million-rules).
@@ -157,7 +157,7 @@ Let $G = \langle X \mid R \rangle = F(X)/N$, and choose for each letter $x$ an e
 :::
 
 :::write conjugates proof | Write it as a product of conjugates
-Let $r = b^2$ and $s = bab^{-1}a^{-2}$ in the free group on $a$ and $b$. Write $a^3$ as a product of conjugates of $r$, $s$ and their inverses. Do not calculate in the quotient. Your equation has to hold for words.
+Let $r = b^2$ and $s = bab^{-1}a^{-2}$ in the free group on $a$ and $b$. Write $a^3$ as a product of conjugates of $r$, $s$ and their inverses. Do not calculate in the quotient. Both sides must have the same reduced form, if one only cancels letters that stand beside their inverses.
 +++ hint
 Without any rule, $bab^{-1} = s\,a^2$. What are $b\,a^2\,b^{-1}$ and $b^2ab^{-2}$ then?
 +++ hint

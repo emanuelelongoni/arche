@@ -26,55 +26,62 @@ export const clear = (p: Spot, q: Spot, others: Spot[]) => {
     return Math.hypot(p[0] + t * dx - x, p[1] + t * dy - y) >= NEAR - 1e-6;
   });
 };
-/** The corners at which one may turn when somebody stands in the way. */
-const CELL = 8;
-const [COLS, ROWS] = [75, 32];
-const node = (k: number): Spot => [24 + CELL * (k % COLS), 24 + CELL * Math.floor(k / COLS)];
-/** In the field: a way from the place of one person to a wanted place, as a list of corners. Each straight part keeps the distance NEAR from the others. If the place cannot be reached, the way ends as near to it as the corners allow, and it is empty if nothing is nearer. */
+/** Two corners next to each other round somebody are seen from every place at the distance NEAR between them. */
+const CORNERS = 96;
+const WIDE = NEAR / Math.cos((2 * Math.PI) / CORNERS) + 0.001;
+/** The places at which two circles of the radius r meet. */
+const meet = (a: Spot, b: Spot, r: number): Spot[] => {
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const d = Math.hypot(dx, dy);
+  if (!d || d > 2 * r) return [];
+  const h = Math.sqrt(r * r - (d * d) / 4) / d;
+  return [1, -1].map((e): Spot => [a[0] + dx / 2 - e * h * dy, a[1] + dy / 2 + e * h * dx]);
+};
+/** The places at which a circle of the radius r meets the edge of the field. */
+const atEdge = ([x, y]: Spot, r: number): Spot[] => [
+  ...[24, 616].filter((u) => Math.abs(u - x) <= r).flatMap((u) => [1, -1].map((e): Spot => [u, y + e * Math.sqrt(r * r - (u - x) ** 2)])),
+  ...[24, 276].filter((v) => Math.abs(v - y) <= r).flatMap((v) => [1, -1].map((e): Spot => [x + e * Math.sqrt(r * r - (v - y) ** 2), v])),
+];
+/**
+ * In the field: a way from the place of one person towards a wanted place, as a list of corners. Each straight part keeps
+ * the distance NEAR from the others. The corners lie round those who wait. Among the wanted place and some places round
+ * the others the nearest one to the wanted place is taken that the search reaches. The way is empty if none of them is
+ * nearer than the present place. The search can miss a way through a gap that is only a little wider than needed.
+ */
 export const route = (at: Spot[], i: number, to: Spot): Spot[] => {
   const others = at.filter((_, j) => j !== i);
   const here = at[i];
-  let goal = to;
-  for (const o of others) {
-    // Nobody can stand too near to somebody else: take the nearest place outside.
-    const d = Math.hypot(goal[0] - o[0], goal[1] - o[1]);
-    const f = (NEAR + 0.01) / (d || 1);
-    if (d < NEAR) goal = d ? [o[0] + f * (goal[0] - o[0]), o[1] + f * (goal[1] - o[1])] : [o[0] - NEAR - 0.01, o[1]];
-  }
-  const good = inside(goal) && clear(goal, goal, others);
-  if (good && clear(here, goal, others)) return Math.hypot(goal[0] - here[0], goal[1] - here[1]) > 1e-6 ? [goal] : [];
-  // Search from corner to corner, breadth first, from all corners next to the present place.
-  const from = new Map<number, number>();
-  const queue: number[] = [];
-  const reach = (p: Spot, k: number) => Math.max(Math.abs(p[0] - node(k)[0]), Math.abs(p[1] - node(k)[1])) <= 2 * CELL;
-  for (let k = 0; k < COLS * ROWS; k++) if (reach(here, k) && clear(here, node(k), others)) (from.set(k, -1), queue.push(k));
-  const far = (k: number) => Math.hypot(goal[0] - node(k)[0], goal[1] - node(k)[1]);
-  let last = -1;
-  let arrived = false;
-  for (let h = 0; h < queue.length && !arrived; h++) {
-    const k = queue[h];
-    if (last < 0 || far(k) < far(last)) last = k;
-    if (good && reach(goal, k) && clear(node(k), goal, others)) [last, arrived] = [k, true];
-    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-      const [c, r] = [(k % COLS) + a, Math.floor(k / COLS) + b];
-      const n = r * COLS + c;
-      if (c >= 0 && c < COLS && r >= 0 && r < ROWS && !from.has(n) && clear(node(k), node(n), others)) (from.set(n, k), queue.push(n));
+  const out = NEAR + 0.01;
+  const ends: Spot[] = [to, ...others.map((o): Spot => {
+    const d = Math.hypot(to[0] - o[0], to[1] - o[1]);
+    return d ? [o[0] + (out / d) * (to[0] - o[0]), o[1] + (out / d) * (to[1] - o[1])] : [o[0] - out, o[1]];
+  }), ...others.flatMap((o) => atEdge(o, out)), ...meet(others[0], others[1], out)];
+  const corners = others.flatMap((o) => Array.from({ length: CORNERS }, (_, k): Spot => [o[0] + WIDE * Math.cos((2 * Math.PI * k) / CORNERS), o[1] + WIDE * Math.sin((2 * Math.PI * k) / CORNERS)]));
+  const spots = [here, ...[...ends, ...corners].filter((p) => inside(p) && clear(p, p, others))];
+  const off = (p: Spot) => Math.hypot(p[0] - to[0], p[1] - to[1]);
+  // The shortest ways from the present place to all others that can be reached from corner to corner.
+  const long = spots.map((_, k) => (k ? Infinity : 0));
+  const from = spots.map(() => -1);
+  const done = spots.map(() => false);
+  for (;;) {
+    let k = -1;
+    for (let n = 0; n < spots.length; n++) if (!done[n] && long[n] < Infinity && (k < 0 || long[n] < long[k])) k = n;
+    if (k < 0) break;
+    done[k] = true;
+    if (off(spots[k]) < 1e-9) break;
+    for (let n = 1; n < spots.length; n++) {
+      if (done[n]) continue;
+      const d = long[k] + Math.hypot(spots[n][0] - spots[k][0], spots[n][1] - spots[k][1]);
+      if (d < long[n] && clear(spots[k], spots[n], others)) [long[n], from[n]] = [d, k];
     }
   }
-  if (last < 0 || (!arrived && far(last) >= Math.hypot(goal[0] - here[0], goal[1] - here[1]) - 1e-6)) return [];
-  const all: Spot[] = arrived ? [goal] : [];
-  for (let k = last; k >= 0; k = from.get(k)!) all.unshift(node(k));
-  // Leave out every corner that is not needed.
+  let best = 0;
+  for (let n = 1; n < spots.length; n++) if (done[n] && off(spots[n]) < off(spots[best]) - 1e-6) best = n;
   const way: Spot[] = [];
-  for (let p = here, k = 0; k < all.length; k++) {
-    let n = all.length - 1;
-    while (n > k && !clear(p, all[n], others)) n--;
-    way.push((p = all[n]));
-    k = n;
-  }
+  for (let k = best; k > 0; k = from[k]) way.unshift(spots[k]);
   return way;
 };
-/** Go at most the length `by` along a way. The part that is left is given back too. It is empty if somebody has stepped into the way. */
+/** Go at most the length `by` along a way. The part that is left is given back too. If the next step is blocked, the person stays and gives up the rest of the way. Later parts are not looked at yet. */
 export const pace = (at: Spot[], i: number, way: Spot[], by: number): { spot: Spot; left: Spot[] } => {
   const here = at[i];
   if (!way.length) return { spot: here, left: [] };

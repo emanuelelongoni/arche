@@ -43,7 +43,7 @@ piles:
       load: 1
       belief: The light falls like one over the exponent.
     form: numbers
-    question: For the exponent $n$ the light of a lamp is about $0.4$, and near its middle the brightness falls like $1 - at^2$. About how large is the
+    question: The light of a lamp for the exponent $m$ is about $\sqrt{\frac\pi{am}}$. Suppose that this is already accurate for $m = n$, where it gives $0.4$, and for $m = 100n$. About how large is the
       light for the exponent $100n$? By which factor must the glass enlarge more?
     rows:
     - the light
@@ -77,7 +77,7 @@ piles:
   title: Find the place, then the number
   show: 2
   place: after the proof of the theorem
-  note: '*Four numbers are enough.* The place $c$, and there $\varphi(c)$, $\varphi''''(c)$ and $g(c)$.'
+  note: '*If $g(c) \ne 0$, four numbers give the leading term.* The place $c$, and there $\varphi(c)$, $\varphi''''(c)$ and $g(c)$.'
   items:
   - id: dev.ana.asymptotics.laplace.copy-of-a-copy/sine-power
     marks:
@@ -98,7 +98,7 @@ piles:
     answer:
     - '2'
     - 1/2
-    explanation: The highest point is $\frac\pi2$. There $\varphi = \ln\sin t$ has the value $0$ and the second derivative $-1$. So the integral is about
+    explanation: The highest point is $\frac\pi2$. Use the theorem on $[\frac\pi4, \frac{3\pi}4]$, since at the ends $0$ and $\pi$ the logarithm is not defined. The rest gives at most $\frac\pi2 \cdot 2^{-n/2}$. At $\frac\pi2$ $\varphi = \ln\sin t$ has the value $0$ and the second derivative $-1$. So the integral is about
       $\sqrt{\frac{2\pi}n}$.
     lean:
       status: open
@@ -139,7 +139,7 @@ piles:
       load: 2
       belief: Of two tops only one can win.
     form: choice
-    question: The exponent $\varphi$ has two highest points of the same height, with $\varphi'' = -1$ at the first and $\varphi'' = -4$ at the second. Let
+    question: On a closed interval the continuous function $\varphi$ is largest at exactly two points, both inside the interval. Near each it is twice continuously differentiable, with $\varphi'' = -1$ at the first and $\varphi'' = -4$ at the second. Let
       $g = 1$. Which share of the integral does the first one give in the limit?
     options:
     - one half
@@ -168,7 +168,7 @@ piles:
       load: 1
       belief: The sign ∼ means that the difference tends to zero.
     form: choice
-    question: '"Laplace''s method gives $n! \sim \sqrt{2\pi n}(\frac ne)^n$. So the error of the formula tends to $0$ as $n$ grows." What is wrong?'
+    question: '"Laplace''s method gives $n! \sim \sqrt{2\pi n}(\frac ne)^n$. So the difference of the two sides tends to $0$ as $n$ grows." What is wrong?'
     options:
     - Only the relative error tends to $0$.
     - The formula is right only for even $n$.
@@ -178,7 +178,7 @@ piles:
     - ''
     - Compute the difference for $n = 10$, where $10! = 3\,628\,800$ and the formula gives $3\,598\,696$.
     answer: 0
-    explanation: The *quotient* tends to $1$. The difference $n! - \sqrt{2\pi n}(\frac ne)^n$ grows without bound. For $n = 10$ it is about $30\,000$, and
+    explanation: The *quotient* tends to $1$, so the relative error tends to $0$. The difference $n! - \sqrt{2\pi n}(\frac ne)^n$ grows without bound. For $n = 10$ it is about $30\,000$, and
       the relative error is below one per cent.
     lean:
       status: open

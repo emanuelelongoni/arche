@@ -97,28 +97,30 @@ export const FAMILIES: { name: string; f: (k: number, x: number) => number; most
   { name: "sin(2ʲ π x)", f: (k, x) => Math.sin(2 ** (k - 1) * Math.PI * x), most: 9 },
   { name: "√(x + 1/k)", f: (k, x) => Math.sqrt(x + 1 / k), most: 60 },
 ];
-/** The places from 0 to 1 at which the kth function of a family has the value v. */
+/** Heights that differ by at most this much count as equal. At the settings of the tool two different heights are much farther apart, and the rounding of the machine is smaller. The tests check both. */
+export const SAME = 1e-13;
+/** The places from 0 to 1 at which the kth function of a family has the value v. A value outside the range of the function has no such place. The ends 0 and 1 are tested by the value there, and only the places strictly between them come from the inverse. */
 function places(i: number, k: number, v: number): number[] {
-  const found: number[] = [];
-  // A place or a sine that leaves its range by the rounding of the machine only is put back to the end.
-  const put = (y: number) => {
-    if (y > -1e-12 && y < 1 + 1e-12) found.push(Math.min(1, Math.max(0, y)));
+  const { f } = FAMILIES[i];
+  const found = [0, 1].filter((y) => Math.abs(f(k, y) - v) <= SAME);
+  const inside = (y: number) => {
+    if (y > 0 && y < 1) found.push(y);
   };
-  const waves = (s: number, w: number) => {
-    if (Math.abs(s) > 1 + 1e-12) return;
-    const a = Math.asin(Math.min(1, Math.max(-1, s)));
+  const waves = (height: number, w: number) => {
+    if (Math.abs(v) > height + SAME) return;
+    const a = Math.asin(Math.min(1, Math.max(-1, v / height)));
     for (let n = -1; 2 * Math.PI * n <= w + Math.PI; n++) {
-      put((a + 2 * Math.PI * n) / w);
-      put((Math.PI - a + 2 * Math.PI * n) / w);
+      inside((a + 2 * Math.PI * n) / w);
+      inside((Math.PI - a + 2 * Math.PI * n) / w);
     }
   };
-  if (i === 0 && v > -1e-12) put(Math.max(v, 0) ** (1 / k));
-  if (i === 1) waves(k * v, k);
-  if (i === 2) waves(v, 2 ** (k - 1) * Math.PI);
-  if (i === 3 && v > -1e-12) put(v * v - 1 / k);
+  if (i === 0 && v > 0) inside(v ** (1 / k));
+  if (i === 1) waves(1 / k, k);
+  if (i === 2) waves(1, 2 ** (k - 1) * Math.PI);
+  if (i === 3 && v > 0) inside(v * v - 1 / k);
   return found;
 }
-/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and a place closer than 1e-12 to an end of the interval counts as the end. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and heights closer than SAME count as equal. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
 export function margin(i: number, n: number, x: number, e: number) {
   let best = Infinity;
   for (let k = 1; k <= n; k++) {

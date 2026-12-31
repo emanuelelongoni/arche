@@ -220,7 +220,7 @@ Let $C$ be the curve $y=x^2$ over the complex numbers.
 +++ hint
 For the third part ask which polynomials $F(X,1)$ have no root.
 +++
-1. $F=x^2$ or $-x^2$, so $F(c,1)=0$ only for $c=0$. This is the light in the direction of the axis of the parabola. The equation is $y-u^2=0$. It is monic in $y$, but its degree is $1$ and not $2$. No point is missing, and none runs away. There is one point over *every* $u$ in place of two. So $F(c,1)\ne0$ is sufficient for an integral $y$, and not necessary.
+1. $F=x^2$ or $-x^2$, so $F(c,1)=0$ only for $c=0$. This is the light in the direction of the axis of the parabola. The equation is $y-u^2=0$. It is monic in $y$, but its degree is $1$ and not $2$. No point is missing, and none runs away. For $c=0$ there is exactly one point over *every* $u$. For $c\ne0$ the equation $c^2y^2+(2cu-1)y+u^2=0$ has the discriminant $1-4cu$, so there are two different points over each $u$ except $u=\frac1{4c}$, where there is one. The light with $c=0$ shows that $F(c,1)\ne0$, which is sufficient for an integral $y$, is not necessary.
 
 2. $x^2-u=0$ is monic in $x$. Above $u\ne0$ lie two points, above $0$ one.
 

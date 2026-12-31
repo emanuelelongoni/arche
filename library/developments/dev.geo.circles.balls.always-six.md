@@ -26,7 +26,7 @@ For [beads between two circles](/read/dev.geo.circles.beads.four-in-a-ring) the 
 
 ## One direction more
 
-In the plane [there are two places for a circle or line that touches three circles that touch each other](/read/dev.geo.circles.radii.never-a-quarter). We repeat that argument, but in space. First we look for vectors, and later we ask which of them belong to balls.
+In the plane [there are two places for a circle or line that touches three circles, if these touch each other in three different points](/read/dev.geo.circles.radii.never-a-quarter). We repeat that argument, but in space. First we look for vectors, and later we ask which of them belong to balls.
 
 A ball with the centre $a \in \mathbb R^3$ and the radius $s$ becomes the vector
 
@@ -61,7 +61,7 @@ That is the whole secret. From one ball to the next the vector turns by $60^\cir
 The sizes of the three balls appear nowhere in this calculation. They are hidden in $n$ and in the position of the plane $P$, but not in the angle.
 
 :::atom geo.circles.six-balls | Always six
-Let three balls touch each other from outside. Suppose that one can put seven balls one after the other so that each touches all three and the one before it from outside, and none is the same as the ball two places before it. Then the seventh ball is the first one, and the first six are different. Two opposite balls of the ring have together the curvature
+Let three balls with the radii $a, b, c$ touch each other from outside. Suppose that one can put seven balls one after the other so that each touches all three and the one before it from outside, and none is the same as the ball two places before it. Then the seventh ball is the first one, and the first six are different. Two opposite balls of the ring have together the curvature
 $$2\Bigl(\frac1a + \frac1b + \frac1c\Bigr) .$$
 :::
 
@@ -78,13 +78,15 @@ Opposite means turned by $180^\circ$. So the vectors are $n + t$ and $n - t$ wit
 
 ## The same with an inversion
 
-There is another way to see it. *Send the point where two of the three balls touch to infinity.* Then the surfaces of these two become parallel planes, the walls. The two balls themselves become what lies beyond the walls, and all other balls lie between them. The third ball touches both walls, and so does every ball of the ring. So all have the same size, half the distance of the walls. Seen from above they are equal coins, and those of the ring lie around the one in the middle.
+There is another way to see it. *Send the point where two of the three balls touch to infinity.* Then the surfaces of these two become parallel planes, the walls. The two balls themselves [become what lies beyond the walls][^solid]. All balls that touch these two from outside become balls between the walls. The third ball touches both walls, and so does every ball of the ring. So all have the same size, half the distance of the walls. Seen from above they are equal coins, and those of the ring lie around the one in the middle.
 
 :::pause
 Why do exactly six equal coins fit around an equal one, if each touches the next?
 +++
 The centres of the middle coin and of two neighbours form a triangle with three sides of length $2s$. So the angle at the middle is $60^\circ$, and $360 = 6 \cdot 60$.
 :::
+
+[^solid]: Take the inversion with the centre $0$ and the radius $1$, and put $x = \frac y{|y|^2}$ into $|x - C|^2 \le s^2$. This gives $(|C|^2 - s^2)|y|^2 - 2\,C \cdot y + 1 \le 0$. If the ball has the radius $s = a$ and $0$ is on its surface, then $C = ae$ with an arrow $e$ of length $1$, and one gets $e \cdot y \ge \frac1{2a}$. This is a wall and all that lies beyond it, seen from $0$. If $0$ is outside of the ball, $D = |C| > s$, one gets the ball with the centre $\frac C{D^2 - s^2}$ and the radius $\frac s{D^2 - s^2}$.
 
 This picture is shorter, and the vectors do more. They give all six radii.
 
@@ -95,7 +97,7 @@ This picture is shorter, and the vectors do more. They give all six radii.
 Let $x_j$ be the first entry of $t_j$. So the ball with the number $j$ has the curvature $S + x_j$ with $S = \frac1a + \frac1b + \frac1c$.
 
 :::pause
-Look at three vectors of the same length in a plane, each turned by $60^\circ$ from the one before. How can one get the middle one from the two others? What does it say about the curvatures?
+Take a vector in a plane, turn it by $60^\circ$, and turn the result by $60^\circ$ once more in the same direction. Look at the three vectors. How can one get the middle one from the two others? What does it say about the curvatures?
 +++
 $t_1 = t_0 + t_2$, for the three corners of a regular hexagon. So $x_1 = x_0 + x_2$. *If one knows two neighbours, one gets all*: $x_2 = x_1 - x_0$ and so on.
 :::
@@ -114,11 +116,11 @@ Every $t$ on the circle gives a vector $u = n + t$ with the right products. When
 If its first entry is positive. The first entry is $S + x$, and $x$ is the first entry of $t$. If the circle is large in this direction, $x$ can be smaller than $-S$.
 :::
 
-[^other]: Let $a_i$ be the centres and $s_i$ the radii of the three, and $u = (k, w, m)$. *If $k = 0$*, then $|w| = 1$, and $\langle u, v_i\rangle = -1$ says $w \cdot a_i = \frac m2 - s_i$. So the plane $w \cdot z = \frac m2$ touches all three. *If $k < 0$*, let $R = -\frac1k$ and $c = \frac wk$. Then $|c - a_i| = |R - s_i|$. So of this ball and each of the three one contains the other. It cannot lie in one of the three, since then it could neither contain nor lie in another one. So it contains all three. For any other ball of the six the product with $u$ is $-1$, $-5$ or $-7$, and in the same way it lies in the large ball.
+[^other]: Let $a_i$ be the centres and $s_i$ the radii of the three, and $u = (k, w, m)$. *If $k = 0$*, then $|w| = 1$, and $\langle u, v_i\rangle = -1$ says $w \cdot a_i = \frac m2 - s_i$. So the plane $w \cdot z = \frac m2$ touches all three. *If $k < 0$*, let $R = -\frac1k$ and $c = \frac wk$. Then $|c - a_i| = |R - s_i|$. So of this ball and each of the three one contains the other. It cannot lie in one of the three, since then it could neither contain nor lie in another one. So it contains all three. The other five first entries are positive, because $S \ge \sqrt{3\Sigma}$ (see below) and at most one of the six directions is less than $30^\circ$ away from the one with the least $x$. Such a ball with the radius $s$ has the product $-1$, $-5$ or $-7$ with $u$. If $d$ is the distance of the centres, this product is $\frac{d^2 - R^2 - s^2}{2Rs}$. It is at most $-1$, so $d \le |R - s|$, and one of the two contains the other. The ball touches the three from outside, so it cannot contain the large one. So it lies in it.
 
 [On the circle $x$ takes the values from $-2\sqrt\Sigma$ to $2\sqrt\Sigma$][^cosine], with $\Sigma = \frac1{ab} + \frac1{bc} + \frac1{ca}$. The six values are $2\sqrt\Sigma\cos(\varphi + 60^\circ j)$.
 
-[^cosine]: Put the centres of the three balls into the plane $z_3 = 0$. There we know [the two places $n \pm 2d$ of the plane](/read/dev.geo.circles.radii.never-a-quarter), and the first entry of $d$ is $\sqrt\Sigma$. In space there is one more vector that is perpendicular to the three: $e = (0, w, 0)$ with $w = (0, 0, 1)$. It has $\langle e, e\rangle = 1$ and $\langle d, e\rangle = 0$. So the circle consists of the vectors $t = 2\cos\varphi\,d + 2\sin\varphi\,e$, and their first entry is $2\sqrt\Sigma\cos\varphi$.
+[^cosine]: Put the centres of the three balls into the plane $z_3 = 0$. There we know [the two places $n \pm 2d$ of the plane](/read/dev.geo.circles.radii.never-a-quarter), with the first entries $S \pm 2\sqrt\Sigma$. We choose the sign of $d$ so that $n + 2d$ belongs to the plus. Then the first entry of $d$ is $\sqrt\Sigma$. In space there is one more vector that is perpendicular to the three: $e = (0, w, 0)$ with $w = (0, 0, 1)$. It has $\langle e, e\rangle = 1$ and $\langle d, e\rangle = 0$. So the circle consists of the vectors $t = 2\cos\varphi\,d + 2\sin\varphi\,e$, and their first entry is $2\sqrt\Sigma\cos\varphi$.
 
 :::atom geo.circles.ring-exists | When there is a ring
 Three balls that touch each other from outside have a ring of six balls that touch each of them and their two neighbours from outside if and only if the three are not all equally large.
@@ -135,7 +137,7 @@ If the three are not equal, $S^2 > 3\Sigma$, because $S^2 - 3\Sigma$ is half the
 ::drills exists
 
 :::write whole-proof proof | Why always six
-Let $v_1, v_2, v_3$ be vectors in a space with a product, with $\langle v_i, v_i\rangle = 1$ and $\langle v_i, v_j\rangle = -1$ for $i \ne j$. The vectors perpendicular to all three form a plane on which $\langle t, t\rangle > 0$ for $t \ne 0$. A *ring* consists of at least three different balls in a circular order. Each of them touches the three balls and the next one from outside, and the last one touches the first. Prove that a ring around three balls has six members.
+Let $v_1, v_2, v_3$ be the vectors of three balls that touch each other from outside. You may use that $\langle v, v\rangle = 1$ for the vector of each ball, that two balls touch from outside exactly if their product is $-1$, and that the vectors perpendicular to all three form a plane on which $\langle t, t\rangle > 0$ for $t \ne 0$. A *ring* consists of at least three different balls in a circular order. Each of them touches the three balls from outside and the next one from outside, and the last one touches the first. Prove that a ring around three balls has six members.
 +++ hint
 Write the vector of a ball in the ring as $v_1 + v_2 + v_3 + t$.
 +++
@@ -170,7 +172,7 @@ Three balls touch each other and have the curvatures $2$, $3$ and $6$. Two balls
 
 (a) Go on with the rule and find the next four curvatures. What do you notice?
 
-(b) For a vector $t$ in the plane $P$ with the length $2$ let $x$ and $x'$ be the first entries of two neighbours $t, t'$. Show that $x^2 - xx' + x'^2 = 3\Sigma$ with $\Sigma = \frac1{ab} + \frac1{bc} + \frac1{ca}$, and check it for the given numbers.
+(b) For a vector $t$ in the plane $P$ with the length $2$ let $x$ and $x'$ be the first entries of two neighbours $t, t'$. Show that $x^2 - xx' + x'^2 = 3\Sigma$ with $\Sigma = \frac1{ab} + \frac1{bc} + \frac1{ca}$, where $a, b, c$ are the radii of the three balls, and check it for the given numbers.
 +++ hint
 (b) $x = 2\sqrt\Sigma\cos\theta$ and $x' = 2\sqrt\Sigma\cos(\theta + 60^\circ)$.
 +++
@@ -190,7 +192,7 @@ The vectors $n + t$ with $t \in P$ all lie in the space $U$ of dimension $3$ tha
 :::
 
 :::write two-proofs proof | How one sees the size in the other picture
-Send the point where the balls $A$ and $B$ touch to infinity, by an inversion with the radius $1$. Let $h$ be the distance of the two walls.
+Three balls touch each other from outside. Two of them are $A$ and $B$, with the radii $a$ and $b$. Send the point where $A$ and $B$ touch to infinity, by an inversion with the radius $1$. Let $h$ be the distance of the two walls.
 
 (a) Show that $h = \frac1{2a} + \frac1{2b}$.
 
@@ -198,7 +200,7 @@ Send the point where the balls $A$ and $B$ touch to infinity, by an inversion wi
 +++ hint
 (a) The surface of a ball of radius $a$ that goes through the centre of the inversion becomes a plane. How far away is it? (b) Recall what an inversion does with a radius.
 +++
-(a) The point opposite to the centre of the inversion on $A$ is at the distance $2a$ and goes to the distance $\frac1{2a}$. The plane is perpendicular to this direction. So the wall that comes from $A$ is at the distance $\frac1{2a}$ from the centre of the inversion, and the one that comes from $B$ at the distance $\frac1{2b}$ on the other side.
+(a) Put the centre of the inversion at $0$. The ball $|x - C|^2 \le s^2$ becomes the set of all $y$ with $(|C|^2 - s^2)|y|^2 - 2\,C \cdot y + 1 \le 0$, since $x = \frac y{|y|^2}$. For $A$ we have $s = a$ and $C = ae$ with $|e| = 1$. So this is $e \cdot y \ge \frac1{2a}$. So the wall that comes from $A$ is at the distance $\frac1{2a}$ from the centre of the inversion, and the one that comes from $B$ at the distance $\frac1{2b}$ on the other side.
 
-(b) As for circles, a ball of radius $s$ whose centre is at the distance $D > s$ goes to a ball of radius $\frac s{D^2 - s^2}$. With $s = \frac h2$ the curvature is $\frac{D^2 - s^2}s = \frac{2D^2}h - \frac h2$. *So a ball in the ring is small if its equal image is far away. The six images of the ring are not all equally far from the centre of the inversion.* They would be only if this centre were straight above or below the middle of the seventh ball, or in it. But it lies between the walls, so its height differs from that of the middle by less than $\frac h2$. Then it would be inside the seventh ball, and it is outside.
+(b) For $D = |C| > s$ the same inequality says $\bigl|y - \frac C{D^2 - s^2}\bigr| \le \frac s{D^2 - s^2}$. So the ball goes to a ball of radius $\frac s{D^2 - s^2}$. With $s = \frac h2$ the curvature is $\frac{D^2 - s^2}s = \frac{2D^2}h - \frac h2$. *So a ball in the ring is small if its equal image is far away. The six images of the ring are not all equally far from the centre of the inversion.* They would be only if this centre were straight above or below the middle of the seventh ball, or in it. But it lies between the walls, so its height differs from that of the middle by less than $\frac h2$. Then it would be inside the seventh ball, and it is outside.
 :::

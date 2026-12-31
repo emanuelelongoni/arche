@@ -33,7 +33,7 @@ This works for every group. For a group $G$ let $G'$ be the subgroup that its co
 
 $$G = G^{(0)} \supseteq G^{(1)} \supseteq G^{(2)} \supseteq \cdots .$$
 
-After $n$ rounds one is in $G^{(n)}$. If some $G^{(n)}$ is $\{e\}$, the group is called [*solvable*][^word]. For the four books the numbers of elements are [$24, 12, 4, 1$][^stairs]. So far we know that $S_4' \subseteq A_4$ and $A_4' \subseteq V$. And nothing is missing: $[(a\,b), (a\,c)] = (a\,b\,c)$ gives all cycles of three, and they generate $A_4$. In $A_4$ the commutators $[(a\,b\,d), (a\,c\,d)] = (a\,d)(b\,c)$ give all of $V$.
+After $n$ rounds one is in $G^{(n)}$. If some $G^{(n)}$ is $\{e\}$, the group is called [*solvable*][^word]. For the four books the numbers of elements are [$24, 12, 4, 1$][^stairs]. So far we know that $S_4' \subseteq A_4$ and $A_4' \subseteq V$. And nothing is missing: $[(a\,b), (a\,c)] = (a\,b\,c)$ gives all cycles of three, and they generate $A_4$. In $A_4$ the commutators $[(a\,b\,d), (a\,c\,d)] = (a\,d)(b\,c)$, for all ways to give the four books the names $a, b, c, d$, are the three elements of $V$ other than $e$. So $A_4' = V$.
 
 [^word]: Or *soluble*. The word comes from equations: [a group belongs to each polynomial](/atom/fld.galois.radicals) with rational coefficients that is not constant. It is solvable exactly if one gets all roots from rational numbers by the four operations and by taking roots $\sqrt[n]{\phantom{x}}$, also of complex numbers.
 
@@ -128,11 +128,13 @@ So the result is $(a\,b\,c)$.
 Let $n \ge 5$. Every cycle of three letters is a commutator of two such cycles. So the group $A_n$ of the even permutations is equal to its derived subgroup, and $S_n$ and $A_n$ are not solvable.
 :::
 
-For [the cycles of three letters generate $A_n$][^gen]. A group with $G' = G$ is called *perfect*. The derived series of $S_5$ has $120, 60, 60, 60, \dots$ elements. And $60$ is the smallest number at which this can happen: [every group with fewer elements is solvable](/read/dev.grp.solvable.orders.harmless-numbers).
+For [the cycles of three letters generate $A_n$][^gen]. A group with $G' = G$ is called *perfect*. The derived series of $S_5$ has $120, 60, 60, 60, \dots$ elements. The group $\{e\}$ is perfect too. Every other perfect group has at least $60$ elements, as $A_5$ has, for [every group with fewer elements is solvable](/read/dev.grp.solvable.orders.harmless-numbers).
+
+[^rare]: Let $q_r$ be the chance that the books are not back after $r$ rounds, for independent uniform choices. A commutator can differ from $e$ only if both of its elements do, and these come from independent halves. So $q_{r+1} \le q_r^2$. From $q_7 < \frac1{1000}$ one gets $q_8 < 10^{-6}$, $q_9 < 10^{-12}$, and so on.
 
 [^gen]: *Why.* An even permutation is a product of an even number of exchanges. Two exchanges in a row give $e$, a cycle $(a\,b)(a\,c) = (a\,c\,b)$, or $(a\,b)(c\,d) = (a\,b)(a\,c) \cdot (a\,c)(c\,d)$.
 
-And chance? It is a bad adviser here. For every number of rounds there are choices after which the books are not back. But if the number is large, they are so rare that a few trials will hardly find one. *That something happens in $999$ of $1000$ cases does not make it a law.*
+And chance? It is a bad adviser here. For every number of rounds there are choices after which the books are not back. But if the number is large, [they are so rare][^rare] that a few trials will hardly find one. *That something happens in $999$ of $1000$ cases does not make it a law.*
 
 :::atom grp.solvable.false-three-cycle-argument-with-four-points | The same with four?
 Every cycle of three letters is a commutator of two such cycles. So $A_4$ is perfect too.

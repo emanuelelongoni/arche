@@ -13,7 +13,7 @@ import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, decimals, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, together, which } from "../../components/study/hands/fld-ask/quartic.ts";
+import { type Own, decimals, discriminant, equal, away, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, together, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -360,7 +360,13 @@ test("an equation of one's own: roots that are equal or touch in the picture kee
   assert.deepEqual(equal({ p: 0, q: -1, r: -1 }, ownRoots({ p: 0, q: -1, r: -1 })), []);
   for (let p = -12; p <= 12; p++) for (let q = -12; q <= 12; q++) for (let r = -12; r <= 12; r++) {
     const at = ownRoots({ p, q, r }), far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
-    const all = numbers(at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), 80);
+    const points = at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), all = numbers(points, 80, 170);
+    for (const l of all) {
+      // A label stands inside the picture, clear of all marks, and nearest to its own.
+      const own = l.text.split(", ").map((n) => points[+n - 1]), least = Math.min(...own.map((p) => away(p, l)));
+      assert(l.y >= 12 && l.y <= 158 && l.x - half(l.text) >= 0 && l.x + half(l.text) <= 340 && points.every((o) => away(o, l) >= 7.5), `${p} ${q} ${r}: ${JSON.stringify(l)}`);
+      assert(points.every((o) => own.includes(o) || away(o, l) > least), `${p} ${q} ${r}: ${JSON.stringify(l)} at another mark`);
+    }
     assert.deepEqual(all.flatMap((a) => a.text.split(", ")).sort(), ["1", "2", "3", "4"]);
     assert.equal(equal({ p, q, r }, at).length > 0, discriminant({ p, q, r }) === 0);
     if (discriminant({ p, q, r })) assert.equal(new Set(at.map(decimals)).size, 4, `${p} ${q} ${r}`);

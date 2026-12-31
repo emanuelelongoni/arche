@@ -108,7 +108,7 @@ Let $h \in H$, $k \in K$, $l \in L$. Put $x = h$, $y = k$, $z = l$. The first fa
 So each $k \in K$ commutes with all $[h^{-1}, l]$. These elements generate $[H, L]$, since $h^{-1}$ runs through all of $H$. The elements that commute with $k$ form a subgroup, so $k$ commutes with all of $[H, L] = [L, H]$.
 :::
 
-If $H, K, L$ are normal, one may take for $N$ [the product of two of the three subgroups][^prod]. Then the lemma says: *each of the three lies in the product of the other two.*
+Let $H, K, L$ be normal, and let $A = [[H, K], L]$, $B = [[K, L], H]$ and $C = [[L, H], K]$. For $N$ one may take [the product $BC$][^prod]. Then the lemma says that $A$ lies in $BC$. In the same way $B$ lies in $CA$, and $C$ in $AB$.
 
 [^prod]: For normal subgroups $H, K$ the subgroup $[H, K]$ is normal too, because conjugation takes commutators to commutators. And the product of two normal subgroups is a normal subgroup.
 

@@ -103,7 +103,7 @@ If a place $c$ as in the theorem is proposed, nobody can beat it badly.
 :::pause
 There are $1000$ friends in the plane. How many of them can prefer another place $y$ to $c$, at most?
 +++
-Those who do not prefer $y$ live in a closed half-plane that contains $c$. There are at least $\frac{1000}3$ of them, so at least $334$. So at most $666$ prefer $y$.
+Those who do not prefer $y$ live in a closed half-plane that contains $c$. There are at least $\frac{1000}3$ of them, so at least $334$. So at most $666$ prefer $y$. This number can occur: let $334$ friends live at $c$ and $666$ at $y$. Then each closed half-plane that contains $c$ contains at least $334$ friends, and exactly $666$ prefer $y$.
 
 And at least $334$ prefer $c$. For the line through $c$ perpendicular to the segment from $c$ to $y$ also bounds a closed half-plane that contains $c$, on the side away from $y$. At least $334$ friends live there, and all of them are nearer to $c$ than to $y$.
 :::
@@ -159,11 +159,11 @@ A cake is so thin that we take it for a part of the plane, and this part is conv
 +++ hint
 (c) Two points lie on a line.
 +++
-(a) Take $c$ as in the theorem. The two closed sides of a line through $c$ are closed half-planes that contain $c$. So each contains at least $\frac n3$ of the cherries. The point $c$ lies in the hull of the cherries, since otherwise a closed half-plane would contain $c$ and no cherry. So it lies on the cake, because the cake is convex.
+(a) Take the $c$ from the proof of the theorem. It lies in the hull of every group of more than two thirds of the cherries. The two closed sides of a line through $c$ are closed half-planes that contain $c$. So each contains at least $\frac n3$ of the cherries. All cherries together are such a group, so $c$ lies in their hull. So it lies on the cake, because the cake is convex.
 
 (b) Let all cherries lie at one place and all nuts at another one. For the cherries only their own place is good: another place $c$ lies in a closed half-plane that contains no cherry. For the nuts it is the same, and the two places are different.
 
 (c) Let $c$ be good for the cherries and $c'$ for the nuts. Take the line through $c$ and $c'$, or any line through $c$ if $c = c'$. Each of its closed sides contains both $c$ and $c'$. 
 
-*In fact there is even a line such that each closed side has at least half of the cherries and at least half of the nuts.* This needs another idea: one turns a direction $u$ of length $1$ slowly. Let $a(u)$ be the median of the numbers $u \cdot x$ for the cherries $x$, where one takes the mean of the two middle numbers if $n$ is even. Let $b(u)$ be the same for the nuts. Both change continuously with $u$, and $a(-u) = -a(u)$, $b(-u) = -b(u)$. So $a - b$ changes its sign during half a turn, and somewhere $a(u) = b(u)$. The line of all $x$ with $u \cdot x = a(u)$ is the one we want.
+*In fact there is even a line such that each closed side has at least half of the cherries and at least half of the nuts.* This needs another idea: one turns a direction $u$ of length $1$ slowly. Let $a(u)$ be the median of the numbers $u \cdot x$ for the cherries $x$, where one takes the mean of the two middle numbers if $n$ is even. Let $b(u)$ be the same for the nuts. Both change continuously with $u$. For if each of the numbers $u \cdot x$ changes by at most $\varepsilon$, the one at place $k$ in their order also changes by at most $\varepsilon$: at least $k$ of the new numbers are at most the old one plus $\varepsilon$, and the same holds with old and new exchanged. Also $a(-u) = -a(u)$ and $b(-u) = -b(u)$. If $a(u) = b(u)$ in the direction in which we begin, we are done. Otherwise $a - b$ has opposite signs at the beginning and at the end of half a turn, so somewhere in between $a(u) = b(u)$. The line of all $x$ with $u \cdot x = a(u)$ is the one we want.
 :::

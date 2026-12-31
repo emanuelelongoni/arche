@@ -1,0 +1,192 @@
+owner: dev.top.most.pointwise-limit.with-more-patience
+piles:
+- name: wait
+  title: Which stage is good enough?
+  show: 2
+  place: after the closed sets of points
+  note: '*Every point waits for itself.* First calculate how long some points have to wait. Then ask what it helps to know the stage at one point only.'
+  items:
+  - id: dev.top.most.pointwise-limit.with-more-patience/stages-of-powers
+    marks:
+      purpose: stage-at-a-point
+      capability: apply
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: powers
+      load: 2
+      belief: The point where the limit jumps has to wait the longest.
+    form: numbers
+    question: For the functions $x^n$ on $[0, 1]$, find the smallest stage $N \ge 1$ such that $|x^m - x^n| \le \frac1{100}$ for all $m, n \ge N$.
+    rows:
+    - $x = \frac1{10}$
+    - $x = \frac12$
+    - $x = \frac9{10}$
+    - $x = 1$
+    answer:
+    - 2
+    - 7
+    - 44
+    - 1
+    explanation: For $x < 1$ the later values lie between $0$ and $x^N$ and come as close to $0$ as one likes, so the condition is $x^N \le \frac1{100}$.
+      We have $\frac1{128} < \frac1{100} < \frac1{64}$, and $0.9^{44} < 0.01 < 0.9^{43}$. At $1$ nothing ever changes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.pointwise-limit.with-more-patience/stage-at-only
+    marks:
+      purpose: around-not-at
+      capability: explain
+      about:
+      - top.most.pointwise-limit.proof
+      needs: []
+      world: functions
+      load: 2
+      belief: If a stage is good enough at a point, it is good enough near it.
+    form: fault
+    question: 'Someone “proves”: *if continuous functions $f_n$ converge to $f$ at each point, then $f$ is continuous at each point $x$.* Which is the first
+      line that does not follow?'
+    lines:
+    - Let $\varepsilon > 0$. There is a stage $N$ with $|f(x) - f_N(x)| \le \varepsilon$.
+    - For $y$ close enough to $x$ also $|f(y) - f_N(y)| \le \varepsilon$.
+    - Since $f_N$ is continuous, $|f_N(y) - f_N(x)| \le \varepsilon$ for $y$ close enough to $x$.
+    - So $|f(y) - f(x)| \le 3\varepsilon$ for $y$ close enough to $x$.
+    answer: 1
+    explanation: The stage was found for the point $x$ alone. For $x^n$ and the point $1$ every stage is good enough at the point, and none is good enough for an $\varepsilon < 1$ on an interval around it, for the stage $N$ is still larger than $\varepsilon$ at points $y < 1$ close to $1$, where $f(y) = 0$. If one stage serves on an interval around $x$, for every error, the rest of the proof is right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.pointwise-limit.with-more-patience/no-jump-no-stage
+    marks:
+      purpose: around-not-at
+      capability: explain
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: functions
+      load: 2
+      belief: If the limit is continuous, the convergence is uniform near each point.
+    form: yesno
+    question: Continuous functions $f_n$ on $[0, 1]$ converge to $0$ at each point. Must there be, for the error $\frac1{10}$, one stage that serves for
+      all points near $0$?
+    answer: false
+    explanation: Let $f_n$ be a tent of height $1$ over $\frac1n$ with its feet at $0$ and $\frac2n$ (for $n = 1$ only its left half lies in $[0, 1]$). At each point the values are $0$ from some place on,
+      but near $0$ there is always a later tent with the value $1$. The limit is continuous all the same. If for *every* error there is a stage that serves near the point, the limit is continuous there. This is enough, and it is not necessary.
+    lean:
+      status: open
+      scope: To be written.
+- name: spared
+  title: What can be excluded?
+  show: 2
+  place: after the example among the fractions
+  note: '*The theorem only says no.* It can show that a function is not a limit of continuous functions. A function that is continuous at most points passes this test on the whole space. But the theorem may still exclude it on a closed subset.'
+  items:
+  - id: dev.top.most.pointwise-limit.with-more-patience/excluded
+    marks:
+      purpose: exclude-by-continuity
+      capability: recognise
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: real line
+      load: 2
+      belief: A function with infinitely many jumps is no limit of continuous functions.
+    form: choice
+    question: For which of these functions on the line does the theorem show that they are no limit of continuous functions?
+    many: true
+    options:
+    - $1$ at the fractions, $0$ elsewhere
+    - $1$ for $x > 0$, $0$ for $x \le 0$
+    - $\frac1q$ at a fraction $\frac pq$ in lowest terms with $q \ge 1$, $0$ elsewhere
+    - $x$ at the fractions, $0$ elsewhere
+    notes:
+    - ''
+    - At how many points is it not continuous?
+    - Is it continuous at $\sqrt2$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first is continuous nowhere, and the last only at $0$. In both cases there are intervals without a point where the function is continuous.
+      The second jumps at one point. The third is continuous at each $x$ that is not a fraction, since in a bounded interval around $x$ only finitely many fractions have a denominator of at most $M$, so a smaller interval avoids them, and there the values are less than $\frac1M$. And these $x$ are most points. For these two functions the theorem says nothing on a closed subset either. There too each of them is continuous except at countably many points, and none of the exceptions is isolated in the subset. So each single exception is a closed set without a ball, and most points of the subset are spared.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.pointwise-limit.with-more-patience/sum-of-ramps
+    marks:
+      purpose: exclude-by-continuity
+      capability: apply
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: real line
+      load: 2
+      belief: A sum of infinitely many jumps jumps everywhere.
+    form: numbers
+    question: The fractions are on a list $r_1, r_2, r_3, \dots$, each of them once, and the list begins with $0, 1, \frac12, \frac13$. Let $f(x)$ be the sum of all $\frac1{2^n}$ with
+      $r_n < x$. By how much does $f$ increase just after these points, that is, what is the limit of $f(y) - f(x)$ for $y \to x$ from the right?
+    rows:
+    - at $x = 0$
+    - at $x = \frac12$
+    - at $x = \sqrt2$
+    answer:
+    - 1/2
+    - 1/8
+    - '0'
+    explanation: The point $\frac12$ is $r_3$. Just after it the term $\frac1{2^3}$ is added. All other terms that are added between $\frac12$ and $y$ belong
+      to fractions that lie late on the list if $y$ is close to $\frac12$, so they have a small sum. At $\sqrt2$ there is no term of its own.
+    lean:
+      status: open
+      scope: To be written.
+- name: slopes
+  title: A slope that swings
+  show: 2
+  place: after the example with the sine
+  note: '*Two different questions.* Does the derivative exist at $0$? Is it continuous there? Answer the first with chords from $0$, the second with the
+    formula beside $0$.'
+  items:
+  - id: dev.top.most.pointwise-limit.with-more-patience/swinging-slope
+    marks:
+      purpose: derivative-as-limit
+      capability: apply
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: functions
+      load: 2
+      belief: If the slopes beside a point have no limit, there is no slope at the point.
+    form: numbers
+    question: Let $g(x) = x^2\sin\frac1x$ for $x \ne 0$ and $g(0) = 0$. What is $g^{\prime}(x)$ at these points?
+    rows:
+    - $x = 0$
+    - $x = \frac1{2\pi}$
+    - $x = \frac1\pi$
+    answer:
+    - 0
+    - -1
+    - 1
+    explanation: At $0$ the chords have the slopes $x\sin\frac1x$, which tend to $0$. Elsewhere $g^{\prime}(x) = 2x\sin\frac1x - \cos\frac1x$. At $\frac1{2\pi}$
+      the sine is $0$ and the cosine $1$. At $\frac1\pi$ the sine is $0$ and the cosine $-1$. In the same way the slope is $-1$ at $\frac1{2\pi n}$ and
+      $1$ at $\frac1{(2n+1)\pi}$, as near to $0$ as you like.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.pointwise-limit.with-more-patience/derivative-everywhere-bad
+    marks:
+      purpose: derivative-as-limit
+      capability: explain
+      about:
+      - top.most.pointwise-limit
+      needs: []
+      world: real line
+      load: 1
+      belief: A derivative can be as discontinuous as any function.
+    form: yesno
+    question: Let $g$ be differentiable at each point of the line. Can there be an interval of positive length that contains no point at which $g^{\prime}$
+      is continuous?
+    answer: false
+    explanation: The derivative is the limit of the functions $n(g(x + \frac1n) - g(x))$, which are continuous. So it is continuous at some point of every
+      interval of positive length. It can still fail to be continuous at a single point, as the derivative of $x^2\sin\frac1x$ does at $0$.
+    lean:
+      status: open
+      scope: To be written.

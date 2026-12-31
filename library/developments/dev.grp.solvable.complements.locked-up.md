@@ -106,7 +106,7 @@ At which place does the proof break down if $|G|$ has only two prime divisors? S
 A finite group that has a $p$-complement for some prime $p$ that divides its order is solvable.
 :::
 
-This is false. $A_5$ has one for $p = 5$, namely the even permutations that fix the letter $5$. The simple group with $168$ elements even has two of the three. *So even the complements for all primes but one need not be enough.*
+This is false. $A_5$ has one for $p = 5$, namely the even permutations that fix the letter $5$. The simple group with $168$ elements even has a $2$-complement and a $7$-complement, and only a $3$-complement is missing. *So even the complements for all primes but one need not be enough.*
 
 ::drills meet
 
@@ -154,7 +154,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - From one complement for each prime one gets a subgroup for every set of primes, by intersecting.
 - A finite group is solvable exactly if it has a complement for every prime.
 - In the proof a normal subgroup of $A$ is locked up in $B$. This needs a third prime. For two primes one needs Burnside's theorem.
-- The complements for all primes but one need not be enough. The simple group with $168$ elements has two of three.
+- The complements for all primes but one need not be enough. The simple group with $168$ elements has a $2$-complement and a $7$-complement, but no $3$-complement.
 :::
 
 ## Problems

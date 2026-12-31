@@ -31,7 +31,7 @@ Take $xy^2-y+1=0$. How many complex points lie over $x=\frac29$, and how many ov
 +++
 For $x=\frac29$ the equation $2y^2-9y+9=0$ has the two roots $3$ and $\frac32$. For $x=0$ only $-y+1=0$ is left, with the one root $1$.
 
-The product of the two roots $y_1,y_2$ is $\frac1x$, and their sum is $\frac1x$ too. So $\frac1{y_1}+\frac1{y_2}=1$. The product becomes very large, so at least one root does. Then the other one is near $1$. The large one runs away.
+Let $x\ne0$, and let $y_1,y_2$ be the two roots, the same one twice if it is a double root. Their product is $\frac1x$, and their sum is $\frac1x$ too. So $\frac1{y_1}+\frac1{y_2}=1$. The product becomes very large, so at least one root does. Then the other one is near $1$. The large one runs away.
 :::
 
 ::live ring-over/runaway
@@ -70,7 +70,7 @@ For $a_0(x)\ne0$ the quotient $\frac{a_i(x)}{a_0(x)}$ is, up to its sign, [the s
 
 ## A word for it
 
-An equation with the first coefficient $1$ is called *monic*. We have met such equations [with whole numbers as coefficients](/read/dev.nt.whole.powers.which-numbers-are-whole). There they told which numbers deserve to be called whole. Here the coefficients are polynomials in $x$. The definition is the same for all rings.
+An equation with the first coefficient $1$ is called *monic*. We have met such equations [with integers as coefficients](/read/dev.nt.whole.powers.which-numbers-are-whole). There a number was called whole if it satisfies such an equation. Here the coefficients are polynomials in $x$. The definition is the same for all rings.
 
 :::atom ring.comm.integral | Integral elements
 Let $A\subseteq B$ be commutative rings with the same $1$. For $b\in B$ the following say the same. In this case $b$ is called *integral* over $A$.
@@ -101,12 +101,12 @@ In all except the second one. Up to the sign these three are monic in $y$. The s
 
 ## Many coordinates
 
-With one monic equation for $y$ it is clear that over every $x$ there is a point, if every polynomial over $K$ that is not constant has a root in $K$. But a point can have many coordinates. Say that $y$ and $z$ satisfy a monic equation each, and that there are other equations between them. For a given $x$ each coordinate has finitely many possible values. Is there always a choice that satisfies *all* equations?
+In this section let every polynomial over $K$ that is not constant have a root in $K$, as over $\mathbb C$. Then with one monic equation for $y$ it is clear that over every $x$ there is a point. But a point can have many coordinates. Say that $y$ and $z$ satisfy a monic equation each, and that there are other equations between them. For a given $x$ each coordinate has finitely many possible values. Is there always a choice that satisfies *all* equations?
 
 :::pause
 Try $y^2=x$, $z^2=x$ and $yz=1$. Over which $x$ is there a point?
 +++
-From $y^2z^2=x^2$ and $yz=1$ follows $x^2=1$. So there are points only over $x=1$ and $x=-1$, for example $y=z=1$ over $1$, and $y=i$, $z=-i$ over $-1$.
+From $y^2z^2=x^2$ and $yz=1$ follows $x^2=1$. So there are points only over $x=1$ and $x=-1$, for example $y=z=1$ over $1$, and $y=i$, $z=-i$ over $-1$, where $i^2=-1$. (If $1+1=0$ in $K$, both are the same $x$.)
 :::
 
 Here $x$ is not free. An equation for $x$ alone follows from the others. This is the only thing that can go wrong.
@@ -163,7 +163,7 @@ The tool shows real points. For $c=-1$ some real $u$ have no real point above th
 $-y^2+uy-1=0$ has the discriminant $u^2-4$. For $|u|<2$ there is no real root. The two points are there, but their coordinates are not real.
 :::
 
-What have the bad directions in common? Take a curve $f=0$ of degree $n$ and insert $x=u+cy$. The power $y^n$ comes only from the terms of degree $n$. If $F$ is the sum of these terms, then the coefficient of $y^n$ is $F(c,1)$. So all is well if $F(c,1)\ne0$. We call $c$ *bad* if $F(c,1)=0$. Then a point *may* be missing, but it need not. *At most $n$ numbers $c$ are bad.* For the hyperbola $F=xy$, and only $c=0$ is bad. The horizontal direction $(1,0)$ is not of the form $(c,1)$. For it one takes the shadow on the vertical axis, $u=y$, and it is bad if $F(1,0)=0$. For the hyperbola it is, and again $0$ is missing. With this direction too [there are at most $n$ bad ones][^horizontal]. [These directions are the directions in which the curve goes to infinity][^asymptotes].
+What have the bad directions in common? Take a curve $f=0$ of degree $n$ and insert $x=u+cy$. The power $y^n$ comes only from the terms of degree $n$. If $F$ is the sum of these terms, then the coefficient of $y^n$ is $F(c,1)$. So all is well if $F(c,1)\ne0$. We call $c$ *bad* if $F(c,1)=0$. Then a point *may* be missing, but it need not. *At most $n$ numbers $c$ are bad.* For the hyperbola $F=xy$, and only $c=0$ is bad. The horizontal direction $(1,0)$ is not of the form $(c,1)$. For it one takes the shadow on the vertical axis, $u=y$, and it is bad if $F(1,0)=0$. For the hyperbola it is, and again $0$ is missing. With this direction too [there are at most $n$ bad ones][^horizontal]. [For the hyperbola the two bad directions are the directions of the two axes, along which its arms go to infinity][^asymptotes].
 
 [^horizontal]: $F(1,0)$ is the coefficient of $x^n$. If it is $0$, then $F(c,1)$ has at most the degree $n-1$ in $c$, so at most $n-1$ numbers $c$ are bad.
 
@@ -179,10 +179,12 @@ If $B$ is integral over $A$, [no maximal ideal of $A$ is missing][^all], even if
 :::pause no
 "If over every $x$ there is exactly one point, then $y$ is integral over $K[x]$." Is this right? You may take a curve and one more point.
 +++
-No. Take the hyperbola and [put the point $(0,0)$ in by hand][^patched]. The equations are $x(xy-1)=0$ and $y(xy-1)=0$. Over every $x$ lies exactly one point. But both equations hold for $y=\frac1x$. So a monic equation for $y$ over $K[x]$ would hold for $\frac1x$ too, and we know that there is none. So $y$ is not integral. Over $\mathbb C$ one sees the reason: near $x=0$ the points still run away.
+No. Take the hyperbola and [put the point $(0,0)$ in by hand][^patched]. The equations are $x(xy-1)=0$ and $y(xy-1)=0$. Over every $x$ lies exactly one point. [The same holds for all maximal ideals of $K[x]$][^residue]. But both equations hold for $y=\frac1x$. So a monic equation for $y$ over $K[x]$ would hold for $\frac1x$ too, and we know that there is none. So $y$ is not integral. Over $\mathbb C$ one sees the reason: near $x=0$ the points still run away.
 :::
 
 [^all]: Suppose that $\mathfrak m$ generates all of $B$. Then $1=m_1b_1+\dots+m_kb_k$ with $m_i\in\mathfrak m$. The finitely many $b_i$ are integral, so the ring that they generate over $A$ consists of the combinations of finitely many elements. In this ring $\mathfrak m$ generates $1$ too, and the determinant above excludes this. So $\mathfrak m$ generates a proper ideal of $B$. It lies in a maximal ideal $\mathfrak n$, and $\mathfrak n\cap A=\mathfrak m$ as before.
+
+[^residue]: Let $\mathfrak m$ be a maximal ideal of $K[x]$ and $a$ the class of $x$ in the field $L=K[x]/\mathfrak m$. Let $b=0$ if $a=0$, and $b=\frac1a$ otherwise. Then $(a,b)$ satisfies both equations. Inserting it maps the ring of the two equations onto $L$, and what goes to $0$ is a maximal ideal above $\mathfrak m$. It is the only one. For modulo any maximal ideal above $\mathfrak m$ both equations hold, so there too the class of $y$ is $0$ if $a=0$, and $\frac1a$ otherwise.
 
 [^patched]: ![patched]
   Over every $x$ lies exactly one point. Still the curve runs away on both sides of $0$.
@@ -200,7 +202,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Over $\mathbb C$ a root runs to infinity where the first coefficient becomes $0$ and some other coefficient does not. If the first coefficient is $1$, nothing runs away.
 - $b$ is integral over $A$ if it satisfies a monic equation with coefficients in $A$. For generators this is enough.
-- If $B$ is generated by $n$ elements as a module over $A\subseteq B$, then above every maximal ideal of $A$ there is at least one of $B$, and there are at most $n$.
+- Let $A\subseteq B$ be commutative rings with the same $1$. If $B$ is generated by $n$ elements as a module over $A$, then above every maximal ideal of $A$ there is at least one of $B$, and there are at most $n$.
 - A curve of degree $n\ge1$ has at most $n$ bad directions of projection. Over $\mathbb C$ all others miss nothing.
 - One point over every point is not enough for integral.
 :::

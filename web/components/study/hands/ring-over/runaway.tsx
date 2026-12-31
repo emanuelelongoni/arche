@@ -34,7 +34,7 @@ export default function Runaway() {
     <>
       <Choose names={ABOVE.map((c) => c.name)} at={i} on={choose} label="The curve" />
       <div className="duo">
-        <svg viewBox="-112 -122 224 244" className="ro" role="img" aria-label={`${ABOVE[i].name}, with the points over x = ${dec(x, 4)}`}>
+        <svg viewBox="-112 -122 224 244" className="ro" role="img" aria-label={`${ABOVE[i].name}, with the points over x = ${exact(k)}`}>
           <path className="g" d="M-108 0H108M0 -118V118" />
           <path className="l" style={{ strokeLinecap: "round" }} d={dots.join("")} />
           <path className="o" d={`M${x * S} -118V118`} />

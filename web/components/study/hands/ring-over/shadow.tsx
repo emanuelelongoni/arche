@@ -51,7 +51,7 @@ export default function Shadow() {
           <div aria-live="polite">
             <p className="big">{ys.length === 0 ? "No point has this shadow." : ys.length === 1 ? "One point has this shadow." : "Two points have this shadow."}</p>
             {ys.map((r, j) => <p key={j}>{say(r, u, c)}</p>)}
-            {outside > 0 && <p>{outside === 1 ? "One real point lies" : "Two real points lie"} outside the picture.</p>}
+            {outside > 0 && <p>{outside === 1 ? "One real point lies" : "Two real points lie"} beyond the ends of the drawn axes.</p>}
             {ys.length > real.length && <p>They are not real, so the picture does not show them.</p>}
           </div>
         </div>

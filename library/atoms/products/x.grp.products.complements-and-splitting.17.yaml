@@ -17,3 +17,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ ensures that $\varphi_h(n)=hnh^{-1}$ is again in $N$.
+- atom: grp.products.complement
+  capability: read
+  reason: The hypothesis that $H$ is a complement of $N$ supplies its subgroup and intersection properties.

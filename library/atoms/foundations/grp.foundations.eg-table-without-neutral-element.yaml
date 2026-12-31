@@ -19,3 +19,16 @@ source:
   first: 364
   last: 376
 references: []
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The checks that no row or column repeats $1,a,b$ and that $1\ast a=b$ are read against the definition of left and right neutral elements.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The observation that the table is symmetric about the diagonal uses the definition of a commutative binary operation to conclude that $\ast$ is commutative.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The counterexample $(1\ast1)\ast a=b$ against $1\ast(1\ast a)=a$ uses the definition of associativity to show that $\ast$ is not associative.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that this is not the table of a group rests on the group requirement that the operation be associative and have a neutral element, both of which fail here.

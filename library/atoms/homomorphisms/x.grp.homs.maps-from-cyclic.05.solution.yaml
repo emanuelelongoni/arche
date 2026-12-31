@@ -21,6 +21,19 @@ references:
 - grp.homs.false-generator-image-arbitrary
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: In the cyclic group $C_n$ every element is written as $a^k$, and the same description gives the elements of $C_3$ used in the instance.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Since $a$ has order $n$, the entry gives $a^k=a^{k+n}$, and in $C_3$ it gives $c^2\ne e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rewrite $h^k=h^{k+n}$ is equivalent to $h^n=e$, and the quoted exponent calculations use the laws $a^ka^l=a^{k+l}$ and $h^{k+l}=h^kh^l$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It is the product rule defining a homomorphism that steps (4) and (5) would establish for a well-defined $\varphi$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

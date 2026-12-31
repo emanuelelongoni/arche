@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: It supplies the total computable function $f$ whose set of values is $S$, since $S$ is infinite and listable.
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: The functions $f$ and $g$ are total computable, and the definition is used to form $g(n+1)=f(m)$ and to test membership among $g(0),\ldots,g(x)$.
 solves: x.logic.diagonal.decidable-part
 parts:
 - id: answer

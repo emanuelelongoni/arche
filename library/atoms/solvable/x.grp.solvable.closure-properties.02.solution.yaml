@@ -27,6 +27,28 @@ references:
 - grp.solvable.false-extension-of-abelian-is-abelian
 - grp.solvable.supersolvable-group
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Parts (a) and (b) are the subgroup and quotient bounds of the closure theorem, and the final summary uses its extension bound.
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: apply
+  reason: Part (c) uses the description of $S_4/V_4$ as $S_3$ and the fact that this quotient is metabelian.
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: Both counterexamples use the facts $A_4'=V_4$, $V_4'=1$ and $\operatorname{dl}(S_4)=3$ from the derived series of $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The quotient $S_4/A_4$ has order $2$ because $A_4$ has index $2$ in $S_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $2$ is cyclic by the theorem on groups of prime order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: That quotient of order $2$ is abelian because cyclic groups are abelian.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both quotients $S_4/V_4$ and $S_4/A_4$ are used in the counterexamples.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]].'

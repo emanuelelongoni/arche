@@ -26,6 +26,31 @@ references:
 - grp.zoo.s4
 - grp.zoo.sl2-f3
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The $9$ involutions in $S_4$ are its six transpositions and three double transpositions.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: For a matrix in the special linear group over the field with three elements, the determinant is $1$.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: The factorisation of $A^2-I$ into two distinct linear factors makes $A$ diagonalisable over the field with three elements.
+- atom: lin.charpoly.trace-sum
+  capability: apply
+  reason: The determinant of $A$ equals the product of its two eigenvalues, so the eigenvalues are both $1$ or both $-1$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Elements of $C_2$ times $A_4$ are handled as pairs with componentwise multiplication.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The elements of $A_4$ of order dividing $2$ are the identity and the three double transpositions.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a pair is the least common multiple of the two coordinate orders, which decides which pairs have order $2$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The conclusion that the three groups are pairwise non-isomorphic uses the invariance of the number of elements of order $2$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

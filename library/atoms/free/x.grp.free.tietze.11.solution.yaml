@@ -25,6 +25,16 @@ references:
 - grp.free.higman-three-generators-trivial
 - grp.free.trefoil-two-presentations
 - x.grp.free.tietze.07
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: The rearrangements $\Delta a = (bab)a = b(aba) = b\Delta$ and $\Delta b = (aba)b = a(bab) = a\Delta$ use associativity.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $\Delta$ is a homomorphism, so after the displayed identities it sends $a^4$ to $b^4$ and $b^5$ to $a^5$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism carries the equation $a^4 = b^5$ to $b^4 = a^5$ by preserving powers.
 annotations:
   technique_note:
   - None from the registry. The step finds an element whose conjugation exchanges the two generators and

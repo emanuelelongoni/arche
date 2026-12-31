@@ -24,3 +24,13 @@ references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.abelian.unique-subgroup-of-order-p-cyclic.proof-element-of-order-p-outside
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p.proof-p-th-power-map-has-kernel-of-order-p
+  capability: read
+  reason: The comparison describes the kernel proof as going into the image of the power map and returning with a root.
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k
+  capability: read
+  reason: The comparison describes the solution-counting proof as climbing the chain of kernels and never leaving the group.
+- atom: tech.study-the-nth-power-map
+  capability: read
+  reason: The comparison says that both proofs study the $p$-th power map as the common technique.

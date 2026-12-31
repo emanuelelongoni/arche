@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The question asks whether $\lambda(g)$ is an even permutation of a group of odd order $n$ or of order $8$.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: read
+  reason: Both statements concern whether the permutation $\lambda(g)$ of the finite set $G$ is even.

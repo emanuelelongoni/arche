@@ -12,3 +12,13 @@ source:
   last: 322
 refutes: grp.pgroups.false-order-p-squared-cyclic
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first counterexample is the Klein four-group $V_4$, whose multiplication and element orders are given by its definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Since no nonidentity element can generate the whole group, the definition of a cyclic group is used to see that $V_4$ is not cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness states that every element other than the identity has order $p$, which uses the element-order notion.

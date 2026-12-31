@@ -20,3 +20,10 @@ source_proof_group:
 - grp.extensions.central-coprime-is-direct.proof-transfer-into-the-kernel
 references:
 - grp.extensions.burnside-normal-complement
+requires:
+- atom: grp.extensions.central-coprime-is-direct.proof-split-and-the-complement-is-normal
+  capability: read
+  reason: 'The comparison''s splitting proof is this one: it obtains a complement through Schur–Zassenhaus and uses centrality to see that the complement is normal.'
+- atom: grp.extensions.central-coprime-is-direct.proof-transfer-into-the-kernel
+  capability: read
+  reason: The comparison describes this proof's use of the transfer to find the projection as the $n$-th power map and to name the complement.

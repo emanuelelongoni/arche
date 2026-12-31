@@ -28,3 +28,28 @@ references:
 - grp.linear.point-stabiliser-structure
 - grp.linear.sl-two-transitive-on-points
 - grp.permutations.s4-modulo-v4
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The example identifies $P^2(\mathbb{F}_2)$ with the Fano plane, uses its seven points and their lines as kernels of the seven non-zero forms, and uses the number $168$.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Statement 6 describes the stabiliser $P$ as having order $2^2 \cdot 1 \cdot |GL_2(\mathbb{F}_2)| = 4 \cdot 6$ and gives its subgroup $Q$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula gives $|P| = 168/7 = 24$ from the transitive action on the seven points.
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: The theorem states that $GL_3(\mathbb{F}_2)$ acts $2$-transitively on the points, so the stabiliser of $100$ has the orbits $\lbrace 100\rbrace$ and the six remaining points.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: A group of order $24$ acting faithfully on four lines embeds in the symmetric group on four objects, so it is all of $S_4$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The group $Q$ has order $4$ and every element is its own inverse, so the characterisation gives $Q \cong V_4$.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: The statement identifies $GL_2(\mathbb{F}_2)$ with $S_3$, which is used in $P/Q \cong S_3$.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: It identifies the quotient $P/Q$ with the quotient of $S_4$ by the Klein four-group when $Q$ is seen as the double transpositions.

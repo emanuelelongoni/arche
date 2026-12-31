@@ -27,6 +27,25 @@ references:
 - grp.cosets.product-formula
 - grp.sylow.normal-iff-unique
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem produces an element of order $q$ in $G$ because $q$ divides $pq=|G|$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection $Q_1 \cap Q_2$ is again a subgroup, so its possible orders can be restricted.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the order of $Q_1 \cap Q_2$, a subgroup of $Q_1$ of order $q$, to $1$ or $q$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $\frac{|Q_1| \cdot |Q_2|}{|Q_1 \cap Q_2|}=q^2$ counts the elements of $Q_1Q_2$ even though it is not known to be a subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugating a subgroup gives a subgroup of the same order, so $gQg^{-1}$ has order $q$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The equality of $Q$ with every conjugate $gQg^{-1}$ is exactly what makes $Q$ normal.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]], for the last step. The first step, forcing two large subgroups

@@ -25,6 +25,22 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-on-cosets
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: It gives an isomorphism from $G$ onto a subgroup of $A_n$ from the action on the cosets of $H$, hence $|G|$ divides $n!/2$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: The theorem gives that $|G|$ is at least $60$, which rules out $n = 2, 3, 4$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order $|A_5| = 60$ and the values $n!/2 = 1, 3, 12$ for $n = 2, 3, 4$ come from the order of alternating groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that $|G|$ divides $n!/2$ as a subgroup order and that $|G| = 60$ forces the image of $G$ to equal $A_5$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final conclusion that the isomorphism identifies $G$ with $A_5$ uses the notion of isomorphic groups.
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]], [[tech.act-on-cosets]].'

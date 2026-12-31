@@ -23,6 +23,40 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.units-mod-n
 - tech.split-off-an-element-of-maximal-order
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The calculations take place in the unit group $A$ of the residues modulo $32$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The powers of $3$ give $|3| = 8$, and elements of order $2$ and order $8$ are counted.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If an element of $A$ had order $16$, then $A$ would be cyclic, because a finite group is cyclic exactly when it has an element of order equal to the order of the group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Under $3^i 31^j \mapsto (i, j)$, elements of order $8$ are exactly those with $i$ odd, as the order formula shows.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The largest possible order is bounded through the divisors of the order $16$ of $A$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has at most one subgroup of order $2$, so $A$ cannot be cyclic when it has three elements of order $2$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroups $\langle 3 \rangle$, $\langle 15 \rangle$ and $\langle 31 \rangle$ are listed as the candidates.
+- atom: grp.products.complement
+  capability: apply
+  reason: Complements of $\langle 3 \rangle$ must have order $2$ and avoid $17 = 3^4$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order $16 / 8 = 2$ of a complement and the count $8 \cdot 2 = 16$ come from the size formula for subgroup products.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The decompositions $A = \langle 3 \rangle \times \langle 31 \rangle \cong C_8 \times C_2$ and coordinates in $C_8 \times C_2$ use direct products.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The transfer under $3^i 31^j \mapsto (i, j)$ uses that an isomorphism preserves element orders when it selects the elements of order $8$.
 annotations:
   technique_note:
   - '[[tech.split-off-an-element-of-maximal-order]].'

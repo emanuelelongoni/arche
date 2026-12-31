@@ -12,3 +12,16 @@ source:
   last: 313
 refutes: grp.pgroups.false-abelian-central-quotient
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness takes $D_4$, with $rs\ne sr$ and $r^2\in Z(D_4)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The equation $r^2\in Z(D_4)$ says that $r^2$ is central in $D_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness uses the central quotient $G/Z(G)$ and compares the cosets $rsZ$ and $srZ$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The central quotient of $D_4$ is $V_4$, which is abelian.

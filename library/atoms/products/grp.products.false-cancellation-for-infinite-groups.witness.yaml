@@ -21,3 +21,13 @@ references:
 - grp.products.direct-sum
 - grp.products.hom-counts-determine-group
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $K$ is the direct sum of countably many copies of $\mathbb{Z}$, so its elements are the finitely supported integer sequences given by the direct-sum definition.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison $\mathbb{Z} \times K \cong K \cong 1 \times K$ uses the external direct product of two groups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $(m, (k_1, k_2, \dots)) \mapsto (m, k_1, k_2, \dots)$ is checked to be a homomorphism and a bijection, so the notion of a homomorphism is used.

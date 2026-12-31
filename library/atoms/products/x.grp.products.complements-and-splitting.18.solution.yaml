@@ -23,6 +23,31 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.retraction-gives-direct-factor
 - grp.products.semidirect-unique-factorisation
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: 'Moving $h$ past $n''$ uses normality of $N$: the factor $hn''h^{-1}$ is again in $N$.'
+- atom: grp.products.complement
+  capability: read
+  reason: The definitions of the projections and the computation are for a complement $H$ of $N$.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: The theorem certifies that steps 1, 2 and 3, including unique decomposition and the projection $\pi_H$, are correct.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness uses $S_3$ with $N=A_3$, $H=\langle(2\,3)\rangle$ and $r=(1\,2\,3)$, and relies on its multiplication for $(r(2\,3))^2=e$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The contradiction compares the value of $\rho$ on the square of $r(2\,3)$ with $\rho(r(2\,3))\rho(r(2\,3))$, so it uses the product rule for a homomorphism.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The condition that the displayed value equals $nn'$ exactly when every $h$ commutes with every element of $N$ uses the notion of commuting elements.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The remark that step 5 would be correct uses the direct product into which the two projections are paired.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The same remark uses that a homomorphism which is a bijection is an isomorphism.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by multiplying two elements in the form $nh$ and comparing.

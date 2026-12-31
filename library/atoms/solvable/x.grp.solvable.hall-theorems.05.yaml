@@ -19,3 +19,16 @@ task:
   marking: judged
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The question takes a $p$-complement $H_p$ and a $q$-complement $H_q$ and uses the numbers $n_p$ and $n_q$.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The final step claims that $H_p \cap H_q$ is a Hall $\pi$-subgroup.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: 'Step 2 uses $[G : H_p \cap H_q] = [G : H_p] \cdot [H_p : H_p \cap H_q]$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step 5 reads the order $|H_p \cap H_q|$ from its index via the order $n$ of $G$.

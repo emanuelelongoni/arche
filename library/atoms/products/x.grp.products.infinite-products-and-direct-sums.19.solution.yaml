@@ -19,6 +19,37 @@ references:
 - grp.products.cardinality-of-products
 - grp.products.eg-finitary-permutations
 - grp.products.homs-from-sum-commuting-images
+requires:
+- atom: grp.products.homs-from-sum-commuting-images
+  capability: apply
+  reason: 'The maps $\varphi_n : C_2 \to \operatorname{Sym}(\mathbb{N})$ with commuting images give exactly one homomorphism $\varphi$ with $\varphi \circ \iota_n = \varphi_n$.'
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The transpositions $\tau_m$ and $\tau_n$ for $m \neq n$ move disjoint pairs of points, so they commute.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Injectivity of $\varphi$ is concluded from the trivial kernel, since $\varphi(f)$ sends $2n - 1$ to $2n$ whenever $n \in \operatorname{supp} f$.
+- atom: grp.products.support
+  capability: apply
+  reason: The set $\operatorname{supp} f$ determines where $\sigma_f$ swaps and which factors $\tau_n$ appear in $\varphi(f)$.
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: In the product $\prod_n C_2$ the check of $\sigma_f \sigma_g = \sigma_{f+g}$ is made on each pair of index $n$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (a) uses the coordinate embeddings $\iota_n$ of the direct sum $\bigoplus_{n \in \mathbb{N}} C_2$.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: Part (c) uses that $\prod_n C_2$ is uncountable and injects into $\operatorname{Sym}(\mathbb{N})$.
+- atom: set.size.same-size
+  capability: apply
+  reason: The uncountability of $\prod_n C_2$ is transferred along its embedding into $\operatorname{Sym}(\mathbb{N})$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target group is $\operatorname{Sym}(\mathbb{N})$, the group of all permutations of $\mathbb{N}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution checks that $\sigma_f \sigma_g = \sigma_{f+g}$, the homomorphism property in part (b).
 annotations:
   technique_note:
   - None from the registry. (a) applies the theorem on maps out of a direct sum; (b) defines the permutation

@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed argument writes fixed points as cycles of length $1$, so the notions of cycle and fixed point are the ones defined there.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Step (1) asserts that each permutation is written as a product of disjoint cycles, which is the decomposition stated there.
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: The displayed formula $\rho\,(a_1\,a_2\,\dots\,a_k)\,\rho^{-1} = (\rho(a_1)\,\rho(a_2)\,\dots\,\rho(a_k))$ in step (2) is the relabelling identity stated there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Step (6) concludes $\rho \sigma \rho^{-1} = \tau$, so the meaning of conjugate elements is needed to see what the claimed conclusion says.

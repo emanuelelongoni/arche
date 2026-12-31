@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: All four statements concern nilpotence, nilpotency class and class $2$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (c) quantifies over finitely generated subgroups, so the notion of finite generation is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (d) asks whether the derived subgroup is abelian in a group of class $2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) forms an infinite direct product of copies of $D_4$.

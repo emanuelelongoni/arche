@@ -17,3 +17,10 @@ source_proof_group:
 - grp.pgroups.order-of-aut-divides.proof-kernel-times-image
 - grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples
 references: []
+requires:
+- atom: grp.pgroups.order-of-aut-divides.proof-kernel-times-image
+  capability: read
+  reason: The comparison contrasts this proof's use of the map $\rho$ and the subgroup $K$ with the proof that counts generating tuples directly.
+- atom: grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples
+  capability: read
+  reason: The comparison describes this proof's free action on generating tuples and its use of the number of bases.

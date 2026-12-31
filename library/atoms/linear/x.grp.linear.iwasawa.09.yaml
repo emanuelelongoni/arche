@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group $G$ is assumed to be simple, so the definition of a simple group is required.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroup $H$ is assumed maximal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $n$ is the finite index of $H$ in $G$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part (a) asks for the action to be faithful, a property of its permutation representation.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Part (a) asks for a primitive action.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) concerns the alternating group $A_5$.

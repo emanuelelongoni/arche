@@ -13,3 +13,22 @@ source:
   first: 240
   last: 252
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The list of agreeing invariants includes the centres of the two groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The invariants include the quotients by the centre, which need the quotient group construction.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The list includes the abelianisations of the two groups.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The condition on conjugacy classes with the same sizes uses the definition of conjugate elements and classes.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition counts normal subgroups of each order.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the two groups are isomorphic.

@@ -19,6 +19,16 @@ references:
 - grp.cosets.lagrange
 - grp.zoo.dn
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The only subgroup orders considered for $Q_8$ are $1,2,4,8$, and the step uses that the order of $\langle x,y\rangle$ divides $8$, both by Lagrange's theorem.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The conclusion uses that $Q_8$ has order $8$ and that a subgroup with $8$ elements is the whole of $Q_8$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: To see that $\langle x,y\rangle$ contains the four elements of $\langle x\rangle$ and the element $y$, the construction of the generated subgroup is used.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

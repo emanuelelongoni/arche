@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks for actions of the cyclic group $C_p$, so the reader needs the notion of a cyclic group and its generator.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Actions are counted up to isomorphism, so the reader must know when two actions are isomorphic.

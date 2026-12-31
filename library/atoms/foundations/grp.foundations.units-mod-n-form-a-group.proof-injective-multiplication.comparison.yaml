@@ -26,3 +26,16 @@ source_proof_group:
 - grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
 references:
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group.proof-bezout
+  capability: apply
+  reason: The comparison identifies this as the Bézout proof, which finds the inverse $u$ of $a$ from Bézout's identity.
+- atom: grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
+  capability: apply
+  reason: The comparison identifies this as the bijection proof, which proves multiplication by $[a]$ injective and gets the bijection from finiteness.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: The comparison attributes to this size comparison the step from injectivity of multiplication by $[a]$ to surjectivity on the finite set $\mathbb{Z}/n$.
+- atom: nt.division.euclid
+  capability: read
+  reason: The Bézout proof and its polynomial or ring generalisations use Bézout's identity, whose integer form the comparison names.

@@ -32,3 +32,37 @@ source:
 references:
 - grp.sylow.conjugacy
 - grp.sylow.first-facts
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Case 1 works with $S_4$ and its order $24$ as permutations of the four corners.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The eight symmetries of the square are listed as permutations in cycle notation.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Case 2 concerns $GL_2(\mathbb{F}_3)$ and its invertible $2\times 2$ matrices.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices in Case 2 have entries in $\mathbb{F}_3$, which is a field because $3$ is prime.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The four lines through $0$ in $\mathbb{F}_3^2$ and the non-zero vectors on them use vector spaces and subspaces.
+- atom: lin.coords.basis
+  capability: read
+  reason: The assertion that $v,w$ is a basis whenever $w$ lies off the line $L$ uses the notion of a basis and its coordinates.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The subgroups $P_\Pi$ of order $8$ and $P_L$ of order $3$ are Sylow subgroups because their orders are the full relevant prime powers.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Every Sylow $2$-subgroup in Case 1 and every Sylow $3$-subgroup in Case 2 is conjugate to the exhibited one.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counts $n_2(S_4)=3$ and $n_3=4$ give the normaliser orders $24/3=8$ and $48/4=12$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Both cases determine the normaliser of a Sylow subgroup and compare its order with the subgroup.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The comparison identifies the normaliser of a Sylow subgroup with the stabiliser of its splitting or line.

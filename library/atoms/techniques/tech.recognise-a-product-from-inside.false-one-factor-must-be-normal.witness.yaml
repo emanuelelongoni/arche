@@ -27,3 +27,19 @@ references:
 - grp.classification.order-12-normal-sylow
 - grp.pgroups.order-p-squared
 - grp.sylow.order-pq
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies $D_4$ and the relations between its generators $r$ and $s$ needed to multiply inside $C_2\times D_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2\times D_4$ is formed componentwise, so the displayed sets $H$ and $K$ can be multiplied and tested inside it.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that the elements have order at most $2$ and are closed under products make $H$ and $K$ subgroups.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $H$ and $K$ are subgroups of order $4$ meeting only in $(e,e)$, it gives $|HK|=16$, hence $HK=G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Conjugation by $(e,r)$ sends $(e,s)$ and $(e,rs)$ outside $H$ and $K$ respectively, so neither subgroup is normal.

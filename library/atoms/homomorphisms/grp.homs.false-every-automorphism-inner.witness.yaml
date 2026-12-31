@@ -14,3 +14,16 @@ refutes: grp.homs.false-every-automorphism-inner
 references:
 - grp.homs.automorphisms-permute-classes
 - grp.homs.inversion-automorphism
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_3=\lbrace e,g,g^2\rbrace$ is the cyclic group used for the counterexample.'
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The assertion that every conjugation on $C_3$ is the identity uses that cyclic groups are abelian.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The sentence about conjugations and their being the identity in an abelian group uses the definition of conjugation.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: The map $x\mapsto x^{-1}$ is an automorphism and exchanges $g$ and $g^2$ by the inversion theorem.

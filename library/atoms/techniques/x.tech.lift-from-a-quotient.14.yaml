@@ -15,3 +15,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The group in the question is the group of $2\times2$ matrices of determinant $1$ over the field with three elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The stated data and the requested subgroup depend on the numbers of elements of orders $1,2,3,4$ and $6$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement gives $Q$ as a normal subgroup of $G$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The statement describes $Q$ as isomorphic to $Q_8$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The statement uses the notion of an isomorphism in saying that $Q$ is isomorphic to $Q_8$.

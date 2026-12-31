@@ -11,3 +11,13 @@ source:
   first: 496
   last: 504
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proposed subgroup is $GL_{n-1}(\mathbb{F}_q)$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The stabiliser is taken for the action of $GL_n(\mathbb{F}_q)$ on points of $P^{n-1}(\mathbb{F}_q)$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The claim is about the stabiliser of a point.

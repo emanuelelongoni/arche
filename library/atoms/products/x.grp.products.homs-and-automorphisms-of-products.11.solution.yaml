@@ -16,6 +16,28 @@ references:
 - grp.abelian.smith-normal-form
 - grp.linear.eg-integer-matrices
 - grp.products.endomorphisms-as-matrices
+requires:
+- atom: grp.products.endomorphisms-as-matrices
+  capability: apply
+  reason: The whole calculation starts by applying the theorem on maps between sums of abelian groups with $A=B=\mathbb{Z}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The solution works with $\mathbb{Z}\times\mathbb{Z}$ as pairs $(m,n)$ and checks the resulting endomorphism on such pairs.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion identifies an endomorphism as an automorphism exactly when it has an inverse homomorphism, here an inverse integer matrix.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part 3 gives the formula $f(m)=m f(1)$ for a homomorphism $f:\mathbb{Z}\to\mathbb{Z}$ in additive notation.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The expressions $\det M$, $\det I$, and the equation $ad-bc=\epsilon$ use the determinant of a two-by-two integer matrix.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The step $\det M \cdot \det N = \det I = 1$ uses that the determinant of a product is the product of the determinants.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Multiplying out the displayed inverse $N$ to obtain $MN=NM=I$ uses the two-by-two matrix product rule.
 annotations:
   technique_note:
   - None from the registry; the solution applies the matrix theorem and the multiplicativity of the determinant.

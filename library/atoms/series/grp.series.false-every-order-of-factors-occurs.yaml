@@ -12,3 +12,10 @@ source:
   last: 468
 references:
 - grp.series.composition-series-of-cyclic-groups
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The statement talks about the composition factors of a group and all their orderings.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The ordering must be the sequence of factors of some composition series, so that series notion is needed.

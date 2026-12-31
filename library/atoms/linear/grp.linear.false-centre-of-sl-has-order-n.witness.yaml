@@ -13,6 +13,16 @@ source:
 refutes: grp.linear.false-centre-of-sl-has-order-n
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The first counterexample is the group $SL_2(\mathbb{F}_2)$, defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion that its centre is trivial uses the definition of the centre.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: This theorem identifies the centre of $SL_2(\mathbb{F}_2)$ with scalar matrices, and because $-I=I$ only $I$ remains.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.centreOfSL

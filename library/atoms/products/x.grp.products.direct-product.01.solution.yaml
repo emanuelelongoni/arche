@@ -26,6 +26,19 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.products.crt
 - grp.products.order-in-product
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order of a residue $k$ in $\mathbb{Z}/n$, the step used for every residue calculation in (a) and (b).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It converts each cycle length such as those of $(1 2 3)$ or $(1 2 3 4)$ into the permutation order.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the order of each pair as the least common multiple of the two coordinate orders.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: It identifies $k$ in $\mathbb{Z}/n$ as a power of the generator and makes the orders used in the formula finite.
 annotations:
   technique_note:
   - None from the registry. The solution computes the order of each entry from a known formula and applies

@@ -24,6 +24,28 @@ references:
 - grp.zoo.s3-automorphisms.proof-count-generator-images
 - grp.zoo.s3-classes-and-centre
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The possible images of the generators are counted among the elements of $S_3$, and $b a b^{-1}=a^2$ is used to reject line G.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The count of possible pairs in line C uses how many elements of each order the symmetric group has.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The assertion in line C that an automorphism keeps the order of each element is what makes the count of possible pairs valid.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The construction of six distinct inner automorphisms and the trivial kernel of the conjugation map are supplied by the inner automorphism theorem.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The triviality of the centre and the distinctness of the six inner automorphisms come from the theorem on the classes and centre.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The conclusion that the inner automorphisms are all the automorphisms uses the definition of an inner automorphism.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The proof compares the total number of automorphisms with the inner ones, so the notion of the automorphism group is used.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by the possible images

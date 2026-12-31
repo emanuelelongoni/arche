@@ -17,3 +17,10 @@ source_proof_group:
 - grp.products.product-universal-property.proof-uniqueness-by-two-maps
 references:
 - x.grp.products.direct-product.11
+requires:
+- atom: grp.products.product-universal-property.proof-compose-with-projections
+  capability: read
+  reason: The comparison distinguishes the proof of part (a), which builds the map and uses no other groups, from the uniqueness proof.
+- atom: grp.products.product-universal-property.proof-uniqueness-by-two-maps
+  capability: read
+  reason: The comparison describes the proof of part (b) as using only existence and uniqueness of maps, so that proof must be read.

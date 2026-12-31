@@ -29,6 +29,34 @@ references:
 - grp.homs.first-isomorphism
 - tech.abelianise
 - tech.cyclically-reduce-first
+requires:
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Part (a) applies statement 3 to write a non-identity finite-order $z$ as $u \cdot x \cdot u^{-1}$ with $x$ in $G$ or $H$.
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: Part (b) needs that $st$ has infinite order in the free product of two order-two groups.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The description of a reduced word as alternating letters $s$ and $t$, and the count of its numbers $m$ and $n$ of those letters, use the free product normal form.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The value $\pi(x)$ is read as $(x,e)$ or $(e,x)$, neither of which is the identity of $G \times H$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The criterion for $w \in \ker \pi$ to hold exactly when $\pi(w)=e$ uses the definition of the kernel.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Computing $\pi(z)=\pi(u)\,\pi(x)\,\pi(u)^{-1}$ and $\pi(w)=(s^m,t^n)$ uses that a homomorphism preserves products, inverses and powers.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $(ts)^m=(st)^{-m}$ rewrites the inverse of the product $st$ using $s^2=e$ and $t^2=e$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The kernel $\lbrace (st)^{2j}:j\in\mathbb{Z}\rbrace$ is identified as the infinite cyclic group $\langle (st)^2 \rangle$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $\pi$ is onto $G \times H$, the first isomorphism theorem gives the index $|G \times H|=4$ of the kernel.
 annotations:
   technique_note:
   - '[[tech.cyclically-reduce-first]], through the theorem, in (a); [[tech.abelianise]] in (b), where

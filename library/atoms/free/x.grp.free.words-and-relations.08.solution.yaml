@@ -21,6 +21,19 @@ references:
 - grp.foundations.false-latin-square-is-a-group-table
 - grp.free.associativity-on-generators
 - grp.free.false-latin-square-with-identity-is-a-group
+requires:
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: The witness uses two-sided identity laws such as $eb=b$ and $ae=a$, and the reading of the identity in the three-element table uses the same notion.
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: The witness is nonassociative because $(ab)b=eb=b$ while $a(bb)=ae=a$, and the forced table in part (a) is a group table, hence associative.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: The forced three-element table in part (a) is the table of the cyclic group whose elements are $e,x,x^2$, with $a=x$ and $b=x^2$, so it is a group table.
+- atom: grp.foundations.closed-subset
+  capability: apply
+  reason: To see that $T=\{a\}$ generates the witness, the proof checks that every closed set containing $a$ also contains $aa=b$ and $ab=e$.
 annotations:
   technique_note:
   - None from the registry. Part (a) fills the table cell by cell; part (b) is settled by a witness.

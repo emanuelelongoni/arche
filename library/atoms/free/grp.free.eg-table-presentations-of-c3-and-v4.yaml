@@ -14,3 +14,13 @@ source:
   last: 395
 references:
 - grp.free.tietze-moves-preserve-the-group
+requires:
+- atom: grp.free.multiplication-table-presentation
+  capability: apply
+  reason: It explains why the nine or sixteen table relators present $C_3$ or $V_4$, so the shortened lists can be compared with them.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: The equivalence of relators being consequences of each other is what makes the two lists have the same normal closure and present the same group.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: It justifies the removal of $x_0$ and $x_2$ to pass from the three relators to $\langle x_1 \mid x_1^3 \rangle$.

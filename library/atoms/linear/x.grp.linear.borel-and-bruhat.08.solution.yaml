@@ -21,6 +21,19 @@ references:
 - grp.linear.bruhat.proof-relative-position-of-two-flags
 - tech.separate-orbits-by-an-invariant
 - x.grp.linear.projective-space.11
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: 'Step (2) is read in $B$: right multiplication combines a column with earlier columns, and left multiplication combines lower rows.'
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Column $j$ of $P_wb'$ has its leading vector $e_{w(j)}$ and earlier vectors $e_{w(k)}$, by the columns of $P_w$.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: For $n=2$ and $w=21$, a nonzero lower left entry puts the witness in $BP_wB$ by statement 2.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The false assertion in step (5) comes from how right multiplication forms column $j$ as a combination with earlier columns.
 annotations:
   technique_note:
   - '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against both multiplications.'

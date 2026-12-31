@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{mn}$, $C_m$ and $C_n$ in the question are cyclic groups denoted by their orders.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question concerns the automorphism groups of those cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product on the right of the required isomorphism is the direct product of two groups.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The deduction uses the group of units modulo $mn$, $m$ and $n$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for isomorphisms between automorphism groups and between unit groups.

@@ -24,6 +24,19 @@ references:
 - grp.free.metacyclic-presentation
 - tech.conjugate-to-a-power-and-collapse
 - x.grp.free.presentations-of-standard-groups.08
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Line (V) passes from $(b a b^{-1})^n$ to $b a^n b^{-1}$, which is the rule that a conjugate of a power is the power of the conjugate.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The comparison $a^n = a^{-n}$ and the conclusion $a^{2n} = e$ use the laws of exponents.
+- atom: grp.free.dicyclic-presentation
+  capability: apply
+  reason: Line (S) identifies the three relators $a^{2n}$, $a^n b^{-2}$, $b a b^{-1} a$ with the dicyclic presentation, and the rejection of (Q) and (U) uses the orders in that group.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: The conclusion (S) that a relator already holding may be added without changing the group uses the criterion that consequences are exactly the elements of the normal closure of the relators.
 annotations:
   technique_note:
   - '[[tech.conjugate-to-a-power-and-collapse]].'

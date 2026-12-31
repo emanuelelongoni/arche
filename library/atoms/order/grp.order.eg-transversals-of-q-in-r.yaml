@@ -16,3 +16,25 @@ source:
 references:
 - grp.order.basis-exists
 - grp.order.choice-formulations
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The sets described are transversals of cosets of $\mathbb{Z}$ and $\mathbb{Q}$ in $\mathbb{R}$.
+- atom: grp.order.transversal
+  capability: read
+  reason: The relation $x-y\in\mathbb{Q}$ and its restriction to $[0,1)$ are handled through transversals of equivalence relations.
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: The construction of the Vitali set and of the basis both invoke the axiom of choice in the form stated there.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Viewing $\mathbb{R}$ as a vector space over $\mathbb{Q}$ and extending $\lbrace 1\rbrace$ to a basis uses the notion of a vector-space basis.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: The extension of $\lbrace 1\rbrace$ to a basis $B$ of $\mathbb{R}$ over $\mathbb{Q}$ uses the basis-existence theorem.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The final claim that $\mathbb{R}$ is the direct sum of its subgroups $\mathbb{Q}$ and $W$ uses internal direct sums.
+- atom: ana.line.dense
+  capability: apply
+  reason: The claim that no interval of positive length is a transversal of $\mathbb{Q}$ rests on the density of the rationals and their translates.

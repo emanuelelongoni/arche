@@ -15,3 +15,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The question asks which groups can have prescription composition factors $C_2,C_3$, $C_2,C_2$ or $C_2,A_5$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The lists in (a) and (b) are required only up to isomorphism, and the groups in (c) must be non-isomorphic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_2$ and $C_3$ in the prescribed lists stand for cyclic groups of those orders.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The symbol $A_5$ in part (c) names the group whose definition and basic data are given there.

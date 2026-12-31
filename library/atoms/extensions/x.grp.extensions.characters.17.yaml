@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.permutation-character
+  capability: read
+  reason: The symbol $\pi$ is the permutation character of the action on $X$, so the reader must know which character is meant.
+- atom: grp.extensions.character
+  capability: read
+  reason: The question uses the inner product $\langle \pi,\pi\rangle$ and the terms irreducible character and $1_G$, so those character notions are needed.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (b) assumes that the action is transitive, so the condition that any point can be carried to any other must be understood.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) asks for the number of orbits of $G$ on $X\times X$, so the notion of an orbit is required.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) names $D_4$ acting on the four corners of a square, so this group and its corner action are part of the question.

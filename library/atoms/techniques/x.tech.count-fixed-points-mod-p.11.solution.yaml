@@ -25,6 +25,19 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.15
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Conjugation gives the action $g\cdot K=gKg^{-1}$ on the set $\mathcal{S}$ of subgroups of order $p^k$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A subgroup $K$ is fixed by every conjugation exactly when $gKg^{-1}=K$ for every $g$, which is normality.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Since $G$ is a $p$-group, the number of fixed subgroups in $\mathcal{S}$ is congruent to $|\mathcal{S}|$ modulo $p$.
+- atom: grp.sylow.subgroups-of-prime-power-order-modulo-p
+  capability: apply
+  reason: The allowed fact supplies $|\mathcal{S}|\equiv 1$ modulo $p$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-subgroups]].'

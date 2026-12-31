@@ -20,6 +20,19 @@ refutes: grp.foundations.false-group-needs-ambient-identity
 references:
 - grp.foundations.subgroup-identity
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The witness computes products such as $2 \cdot 2 = 4$ modulo $10$, so multiplication of residue classes modulo $10$ is used.
+- atom: grp.foundations.group
+  capability: read
+  reason: The witness checks closure, associativity, a neutral element and inverses before concluding that the four residues form a group with identity $6$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The witness verifies that $6$ is neutral by $6x \equiv x$ for each of the four residues, so the definition of a neutral element is used.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The witness uses $2 \cdot 8 \equiv 4 \cdot 4 \equiv 6 \cdot 6 \equiv 6$ to give each element an inverse, so the definition of a two-sided inverse is used.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B04.lean
   declaration: Arche.Lessons.Sol.L1.B04.group_needs_ambient_identity_witness

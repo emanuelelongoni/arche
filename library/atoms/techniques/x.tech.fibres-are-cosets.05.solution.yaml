@@ -22,6 +22,16 @@ references:
 - grp.actions.cauchy
 - tech.fibres-are-cosets.false-squaring-has-equal-fibres
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proof uses what $x^{-1}$ and $x^2$ mean when it passes from $x=x^{-1}$ to $x^2=e=e^2$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Pairing each element with its inverse and finding two-element pairs uses that taking inverses twice returns the original element.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The parity argument counts the elements with $x=x^{-1}$ among the $|G|$ elements, so the meaning of the order of $G$ is used.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claims concern groups with $4$, $5$, $6$ or $8$ elements, so the order of a finite group is part of each statement.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each claim asserts that any two groups of the stated size are isomorphic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (c) and (d) restrict the groups to non-abelian or abelian ones.

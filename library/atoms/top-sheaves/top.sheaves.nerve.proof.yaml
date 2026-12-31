@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The left-hand complex and its coboundary are the Čech cochains of the cover.
+- atom: top.cohomology.cochains
+  capability: read
+  reason: The right-hand complex is the simplicial cochain complex of the nerve, with the same rules for exchanged indices.
+- atom: top.connected.in-one-piece
+  capability: apply
+  reason: A locally constant section on a nonempty connected intersection is shown to be constant using connectedness.
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: The identification uses restriction of sections, the value on the empty set, and the sheaf rule for sections on intersections.
+- atom: top.sheaves.sheafify
+  capability: read
+  reason: The constant coefficient object $R_X$ is the sheaf whose sections on connected sets are the constant functions.
 proves: top.sheaves.nerve
 parts:
 - id: idea

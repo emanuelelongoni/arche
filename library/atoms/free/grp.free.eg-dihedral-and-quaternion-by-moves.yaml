@@ -23,3 +23,19 @@ source:
 references:
 - grp.free.dihedral-presentation
 - grp.free.quaternion-presentation
+requires:
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Each numbered move (T1), (T2) and (T3) is an instance of one of the Tietze moves defined for presentations.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The chain of moves proves the two presentations define isomorphic groups because Tietze moves preserve the group.
+- atom: grp.free.presentation
+  capability: read
+  reason: The words called relators and consequences, and the statement that two sets have the same normal closure, use the definitions for a presentation.
+- atom: grp.free.dihedral-presentation
+  capability: read
+  reason: The two presentations of $D_n$ joined in the first part are those of the theorem on two presentations of the dihedral group.
+- atom: grp.free.quaternion-presentation
+  capability: read
+  reason: The two presentations of $Q_8$ compared in the second part are those of the theorem on two presentations of the quaternion group.

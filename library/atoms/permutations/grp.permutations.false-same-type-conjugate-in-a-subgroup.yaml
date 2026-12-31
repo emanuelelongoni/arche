@@ -11,3 +11,10 @@ source:
   first: 423
   last: 431
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The hypothesis compares two elements of a subgroup $H$ by their cycle type, which is the notion defined there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion that they are conjugate in $H$ uses the definition of conjugacy with the conjugating element restricted to $H$.

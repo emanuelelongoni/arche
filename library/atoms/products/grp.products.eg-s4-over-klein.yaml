@@ -30,6 +30,31 @@ references:
 - grp.products.semidirect-intermediate-subgroups
 - grp.products.semidirect-relabel-factors
 - grp.zoo.s4
+requires:
+- atom: grp.zoo.s4
+  capability: state
+  reason: The group $S_4$, its subgroup $V=\lbrace e,y_1,y_2,y_3\rbrace$ and the factor sizes $|V|\cdot|P|=4\cdot6=24$ are the facts recorded in the data sheet for $S_4$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $P$ is defined as the stabiliser of the point $4$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugating a cycle relabels its entries, which gives $\varphi_\sigma(y_j)=y_{\sigma(j)}$ for $\sigma\in P$.
+- atom: grp.homs.aut-of-v4
+  capability: state
+  reason: The group $\operatorname{Aut}(V_4)$ has six elements, so the injective action of $P$ on the three involutions is onto.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem turns a normal subgroup with a complement into $S_4=V\rtimes P$ and then into $S_4\cong V\rtimes_\varphi P$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: The relabelling theorem changes the action to the natural action of $\operatorname{Aut}(V_4)$ and later turns the cyclic subgroup into $C_3$.
+- atom: grp.products.semidirect-intermediate-subgroups
+  capability: apply
+  reason: From $V\le A_4\le S_4$ the intermediate-subgroup theorem gives $A_4=V\rtimes(A_4\cap P)$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ and the even permutations $A_4\cap P=\langle c\rangle$ are alternating-group notions.
 relations:
 - relation: illuminates
   target: grp.products.holomorph

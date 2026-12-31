@@ -26,3 +26,28 @@ references:
 - grp.nilpotent.normal-meets-centre
 - grp.pgroups.order-p-squared-classification
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The group $U=U_3(\mathbb{F}_p)$ is the Heisenberg group whose matrices and order are used throughout.
+- atom: grp.nilpotent.eg-order-p-cubed
+  capability: apply
+  reason: It supplies that $U$ has order $p^3$, is non-abelian, and has centre $Z$ of order $p$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It rules out a cyclic $U/Z$, because a cyclic quotient by the centre would make $U$ abelian.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It turns $|U/Z|=p^2$ and non-cyclicity into $U/Z\cong C_p\times C_p$.
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: A subgroup $A$ of order $p^2$ has index $p$ and is maximal, so it is normal in the nilpotent group $U$.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: It gives $A\cap Z\ne 1$, hence $A\ge Z$, and shows that an abelian normal subgroup of order $p$ is $Z$.
+- atom: grp.homs.correspondence-for-surjections
+  capability: apply
+  reason: It turns the subgroups $A$ containing $Z$ into subgroups of order $p$ of the quotient $U/Z$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The final description of the $p+1$ subgroups as each equal to its own centraliser uses the centraliser notion.

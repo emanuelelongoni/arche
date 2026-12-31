@@ -28,6 +28,25 @@ references:
 - grp.zoo.q8
 - tech.interpret-the-fixed-points
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Part 5 makes a subgroup fixed by the conjugation action exactly when it is normal, which is the step from normality to fixed points in (b), and the same action supplies the conjugates in (c).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $4$ of $Q_8$ has index $2$ and is therefore normal, as needed before applying the fixed-point criterion.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It justifies that the cyclic subgroup $\langle h \rangle$ lies in $H$ when $h \in H$, as used in $\langle h \rangle \subseteq H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The word normal is used for the trivial subgroup, for $Q_8$, and for the index two subgroups, so its conjugation condition must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity gives $aha^{-1} = h$ in (a), while $ij = k$ and $ji = -k$ show that the quaternion group is not abelian in (b).
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It states $AB=C$ and $BA=-C$, so with $i,j,k$ in the places of $A,B,C$ it gives $ij=k$ and $ji=-k$, showing $Q_8$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]], [[tech.search-the-small-groups-first]].'

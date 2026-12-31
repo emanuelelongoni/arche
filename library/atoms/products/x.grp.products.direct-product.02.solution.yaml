@@ -21,6 +21,16 @@ references:
 - grp.products.crt
 - grp.products.internal-direct-product
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The calculation of $p_1((g, h)(g', h'))$ uses the coordinatewise multiplication of $G \times H$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The missing step must verify exactly the defining equation for the map $p_1$ to be a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: recognise
+  reason: The supplied step is needed because the first isomorphism theorem in line 4 only applies to a homomorphism.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]].'

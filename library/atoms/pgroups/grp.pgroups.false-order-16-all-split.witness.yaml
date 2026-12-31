@@ -12,4 +12,20 @@ references:
 - grp.pgroups.two-groups-of-maximal-class-data
 - grp.actions.cauchy
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: The uniqueness of the involution in $Q_{16}$ is taken from the cited data theorem for the quaternion family.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an involution in each nontrivial subgroup of $Q_{16}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem guarantees that every nontrivial subgroup of $Q_{16}$ has even order, so Cauchy applies.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The two subgroups are forced to share the unique involution, so what an involution is must be understood.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The final step uses the fact that the two factors of an internal semidirect product intersect trivially.
 refutes: grp.pgroups.false-order-16-all-split

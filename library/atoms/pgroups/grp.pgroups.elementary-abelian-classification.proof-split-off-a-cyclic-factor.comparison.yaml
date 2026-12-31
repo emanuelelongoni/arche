@@ -30,3 +30,19 @@ references:
 - grp.abelian.cyclic-of-maximal-order-is-direct-factor
 - grp.pgroups.eg-c4-times-c2-not-elementary
 - grp.pgroups.elementary-abelian-complements
+requires:
+- atom: grp.pgroups.elementary-abelian-classification.proof-choose-a-basis
+  capability: read
+  reason: The comparison takes from the basis proof the use of the vector-space structure and of a finite spanning set that contains a basis.
+- atom: grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor
+  capability: read
+  reason: The comparison takes from this proof the extremal choice of $H$ and the fact that every non-zero residue modulo $p$ is invertible.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The basis proof is described as using the vector space structure and a basis of that space.
+- atom: lin.bases.finite-selection
+  capability: read
+  reason: The comparison explicitly cites the fact that a finite spanning set contains a basis when it describes the basis proof.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The comparison states that any non-identity element generates a direct factor, so the notion of a direct factor is in use.

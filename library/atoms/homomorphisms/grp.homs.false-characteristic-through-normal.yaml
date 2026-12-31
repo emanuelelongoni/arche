@@ -13,3 +13,10 @@ source:
 references:
 - grp.homs.characteristic-in-normal
 - grp.homs.characteristic-transitive
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The false statement uses characteristic subgroups both for $H$ in $K$ and for $H$ in $G$, so the defining invariance condition is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $K$ is normal in $G$ uses the definition of a normal subgroup.

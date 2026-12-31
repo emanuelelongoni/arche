@@ -19,6 +19,25 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Continuity of $g$ makes $E$ open and lets the inequality on each interval $(a_k,b_k)$ pass to $g(a_k)$ at the left end.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: The largest value of $g$ on $[x,b_k]$ is attained, and continuity makes the set of maximisers closed.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The maximisers of $g$ on $[x,b_k]$ have a last point $y$ because a nonempty bounded set has a supremum.
+- atom: top.connected.components
+  capability: read
+  reason: Since $E$ is open, its connected pieces are disjoint open intervals whose endpoints $a_k$ and $b_k$ lie outside $E$.
+- atom: ana.line.dense
+  capability: apply
+  reason: Each such open interval contains a rational number, which distinguishes the intervals.
+- atom: set.size.calkin-wilf
+  capability: apply
+  reason: The Calkin-Wilf tree lists the positive rationals, and together with their negatives and zero it gives countably many rational numbers with which to distinguish the disjoint intervals.
 proves: ana.lebesgue.rising-sun
 parts:
 - id: idea

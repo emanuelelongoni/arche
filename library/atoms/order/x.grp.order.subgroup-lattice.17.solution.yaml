@@ -54,6 +54,52 @@ references:
 - grp.zoo.s4-subgroups-of-order-6
 - tech.count-elements-by-order
 - x.grp.order.chains-and-antichains.12
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation in $S_4$ relabels points and therefore preserves cycle type and carries a subgroup to one of the same type.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: apply
+  reason: The numbers $1,6,3,8,6$ of permutations of the five cycle types are read from the class sizes of $S_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The assertion that every subgroup order divides $24$ uses Lagrange's theorem.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic subgroup of order $d$ has $\varphi(d)$ generators, which gives the divisions $8/2$ and $6/2$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The commuting of the two double transpositions and the resulting subgroup $V$ are given by the normal four-group of $S_4$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: A transposition commutes with a disjoint transposition and with their product because disjoint permutations commute.
+- atom: grp.zoo.s4-subgroups-of-order-6
+  capability: apply
+  reason: There are exactly four subgroups of order $6$ in $S_4$, the point stabilisers, and they are conjugate.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $2$-subgroups divides $3$ and is odd.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The three Sylow $2$-subgroups form one conjugacy class, as used for the three conjugate order $8$ subgroups.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: If there were only one Sylow $2$-subgroup, it would contain every element of order a power of $2$; there are $16$ of these, more than $8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: An order $8$ subgroup that is the symmetry group of a square is identified as $D_4$.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: The only subgroup of order $12$ of $S_4$ is $A_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final line that a subgroup is normal exactly when its class has one member uses the definition of a normal subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The class sizes in the table and the final singleton-class test use conjugacy classes of subgroups.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It shows that each of the three subgroups of order $8$ is the symmetry group of a square with corners $1,2,3,4$, a copy of $D_4$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the cyclic subgroups of each order are counted from the elements

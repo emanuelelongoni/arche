@@ -28,6 +28,22 @@ references:
 - grp.zoo.dn
 - tech.count-elements-by-order
 - x.grp.actions.class-equation.07
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The computation of the rotations uses the order formula for a power to give the order of $r^j$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The reflection calculation uses $s r^k s^{-1} = (s r s^{-1})^k$ for the power of a conjugate.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: For odd $p$ the $p - 1$ rotations of order $p$ lie in one subgroup by the result that elements of order $p$ come in blocks of $p - 1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument distinguishes elements of order $2$ and elements of order $p$, so it uses the definition of the order of an element.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The count of subgroups of order $2$ and of the single subgroup for odd $p$ uses the definition of a subgroup.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -15,3 +15,28 @@ source:
   first: 163
   last: 171
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The theorem counts equivalence classes of extensions of $N$ by $Q$ and self-equivalences of one extension.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The argument uses $\operatorname{Aut}(G)_K$, $\operatorname{Aut}(K)$ and $\operatorname{Aut}(G/K)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced automorphism $\bar\varphi(gK)=\varphi(g)K$ and the group $Q\cong G/K$ use the quotient group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of classes is the index $[\operatorname{Aut}(K)\times\operatorname{Aut}(G/K):\rho(\operatorname{Aut}(G)_K)]$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $K$ is normal and the last count uses normal subgroups $K$ with $K\cong N$ and $G/K\cong Q$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The last count takes one subgroup $K$ from each orbit of $\operatorname{Aut}(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The self-equivalences of an extension are described as $\ker\rho$, so the kernel of the homomorphism $\rho$ is used.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The index of $\rho(\operatorname{Aut}(G)_K)$ and the subgroup $\ker\rho$ rely on images and kernels of a homomorphism being subgroups.

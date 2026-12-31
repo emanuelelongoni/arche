@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The definition of continuity explains why $U_n$ is open, as the locus where $f(x)-f_n(x)<\varepsilon$.
+- atom: top.family.compact
+  capability: apply
+  reason: Compactness turns the increasing covering $U_1\subseteq U_2\subseteq\cdots$ of $X$ into finitely many sets whose largest is already all of $X$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The real limit in $f_n(x)\to f(x)$ gives, for every $\varepsilon>0$, an index after which $f(x)-f_n(x)<\varepsilon$.
 proves: top.compact.dini
 parts:
 - id: idea

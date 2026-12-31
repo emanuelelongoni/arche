@@ -11,3 +11,16 @@ source:
   first: 415
   last: 423
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim concerns an abelian Sylow $p$-subgroup $P$ of $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $P$ is abelian is part of the statement.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion distinguishes being conjugate in $G$ from being conjugate in $C_G(P)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_G(P)$ is the centraliser of $P$, so its definition is needed to read where conjugacy is required.

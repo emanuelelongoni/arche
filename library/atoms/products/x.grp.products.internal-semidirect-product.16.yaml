@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $r$ and the groups $\ker r$ and $r(G)$ are data of a homomorphism, whose kernel and image are defined there.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question calls $r$ an endomorphism of $G$, that is, a homomorphism from $G$ to itself.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The line defining $N=\ker r$ and $H=r(G)$ uses that an image is a subgroup and a kernel is a subgroup.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The assertion $N \trianglelefteq G$ for $N=\ker r$ is the normality of the kernel of a homomorphism.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The target decomposition $G=\ker r \rtimes r(G)$ is obtained by recognising a normal subgroup and a complement.

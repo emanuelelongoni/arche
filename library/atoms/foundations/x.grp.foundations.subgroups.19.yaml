@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Each part asks whether a non-empty closed subset is a subgroup of the group named.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It supplies the additive group $\mathbb{Q}$ and the multiplicative group $\mathbb{C}^{\ast}$ used in parts (b) and (c).
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: read
+  reason: Part (d) works inside the group of all bijections $\mathbb{Z}\to\mathbb{Z}$ under composition.
+- atom: grp.zoo.circle
+  capability: read
+  reason: It defines the $n$-th roots of unity by $w^n=1$ and the group of all complex roots of unity, among which part (c) takes its sets.

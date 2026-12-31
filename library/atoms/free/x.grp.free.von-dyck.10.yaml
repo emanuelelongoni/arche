@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $G = \langle a, b \mid a^3, b^2, (ab)^2 \rangle$ and the relators it names are what the lines rearrange.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements $\alpha = (1\,2\,3)$ and $\beta = (1\,2)$ in $S_3$ and the claim that they generate it are used when the lines are checked.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines speak of a homomorphism $f \colon G \to S_3$, of its image and of its kernel.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The goal of the ordering is to prove that $G \cong S_3$, so the notion of isomorphic groups is applied to the two groups.

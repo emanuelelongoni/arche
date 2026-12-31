@@ -19,3 +19,16 @@ source_proof_group:
 - grp.series.chain-conditions-closure.proof-count-generators
 references:
 - grp.abelian.subgroups-of-n-generated
+requires:
+- atom: grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
+  capability: read
+  reason: The comparison sets the two-image proof beside the generator-counting proof, so the two-image proof must be read.
+- atom: grp.series.chain-conditions-closure.proof-count-generators
+  capability: read
+  reason: The comparison sets the generator-counting proof beside the two-image proof, so the counting proof must be read.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The comparison rests on Max and Min and on what they mean for subgroups, so the chain-condition definitions are used.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: read
+  reason: The comparison says generator counting works only for Max because Max is described by generators, and it reports the resulting bound on generators of a subgroup.

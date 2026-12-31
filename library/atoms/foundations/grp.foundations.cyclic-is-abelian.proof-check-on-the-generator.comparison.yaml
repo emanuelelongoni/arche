@@ -17,3 +17,10 @@ compares:
 - grp.foundations.cyclic-is-abelian.proof-check-on-the-generator
 references:
 - grp.foundations.generated-by-commuting
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The exponent-adding proof is contrasted by its need for the laws of exponents stated there.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: read
+  reason: The generator proof is described as using only the fact that the elements commuting with a given element form a subgroup, which is this statement.

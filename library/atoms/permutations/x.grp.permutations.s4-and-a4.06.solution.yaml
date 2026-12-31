@@ -21,6 +21,25 @@ references:
 - grp.permutations.eg-cosets-of-v-in-s4
 - grp.permutations.s4-modulo-v4
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.permutations.eg-cosets-of-v-in-s4
+  capability: apply
+  reason: The table gives the cosets of $V$ that represent the images of the listed permutations and the stabilisers used in the second part.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Two elements in the same coset of the kernel have the same image, so the other elements of that coset give the same permutation.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: The map in the question is onto with kernel $V$ by the theorem identifying the quotient by $V$ with the pairing action.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups of $S_4$ containing $V$ correspond to the subgroups of the image under the correspondence theorem.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of the copy of $S_3$ on the three pairings are listed by the subgroup theorem for $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation on the pairings and on the points is used throughout the computations.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

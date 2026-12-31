@@ -19,3 +19,25 @@ task:
   form: explore
 references:
 - grp.products.point-stabiliser-normal-complement
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The question fixes a point $x_0$ and works with the subgroup $G_{x_0}$ that fixes it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $K$ is required to be normal in $G$, so its defining condition has to be understood.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The defining condition $G = K \rtimes G_{x_0}$ is the internal semidirect product named in the question.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) asks for a complement for $D_n$ acting on the corners of the $n$-gon.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part (b) asks for a complement in $\operatorname{Aff}(\mathbb{F}_q)$ acting on $\mathbb{F}_q$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Parts (b) and (c) ask about $A_4$ and $A_n$ as permutation groups on four and on $n$ points.
+- atom: grp.products.point-stabiliser-normal-complement
+  capability: read
+  reason: Part (d) explicitly refers to the theorem on which normal complements the point stabiliser has in $S_n$.

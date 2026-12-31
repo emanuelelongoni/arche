@@ -15,6 +15,10 @@ source:
 references:
 - grp.abelian.clt-groups
 - grp.zoo.s4
+requires:
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The example checks, divisor by divisor, the defining condition that a finite group have subgroups of every order dividing $|G|$.
 lean:
   path: lean/Arche/Lessons/EasyPieces/SubgroupsOfS4.lean
   declaration: Arche.Lessons.EasyPieces.SubgroupsOfS4.main

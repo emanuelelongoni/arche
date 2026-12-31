@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis compares $|N|$ with the index, and part (a) asks for subgroups of order $|N|$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition is that $[G:N]$ and $|N|$ have no common prime factor.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in the finite group $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (b) counts how often each composition factor occurs in $G$, in $N$ and in $G/N$.

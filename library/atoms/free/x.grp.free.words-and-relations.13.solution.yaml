@@ -27,6 +27,25 @@ references:
 - tech.detect-in-a-concrete-model
 - tech.evaluate-a-product-two-ways
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) evaluates $(ab)^{-1}$ both as $ab$ and as $b^{-1} a^{-1}$, which uses the inverse-of-a-product rule.
+- atom: grp.free.eg-z-squared
+  capability: apply
+  reason: The reduction of every word to $a^p b^q$ uses the relation $ab = ba$ exactly as in the example with the same commuting relation.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The claim that the $mn$ words $a^p b^q$ are normal forms uses the definition of normal forms for a set of relations.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: The bound that $\langle a, b \rangle$ has at most $mn$ elements comes from the normal-forms bound theorem.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The example $C_m \times C_n$ with $a = (x, e)$ and $b = (e, y)$ uses the direct product and its coordinatewise powers.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The elements $a^p b^q = (x^p, y^q)$ are all different because the powers of $x$ and $y$ are distinct in their cyclic groups.
 annotations:
   technique_note:
   - (a) [[tech.evaluate-a-product-two-ways]]. (b) [[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]].

@@ -15,3 +15,13 @@ references:
 - grp.nilpotent.false-trivial-on-frattini-quotient
 - grp.pgroups.aut-acts-on-frattini-quotient
 - grp.pgroups.central-shear-automorphisms
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It fixes the elements $r$ and $s$ of $D_4$ with which the conjugation $r\mapsto r$, $s\mapsto r^2s$ is described.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: It records that the Frattini subgroup of $D_4$ is $\lbrace e,r^2\rbrace$, the subgroup whose cosets are preserved.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It makes conjugation by $r$ an automorphism, so $c_r$ is an admissible counterexample rather than only a map of elements.

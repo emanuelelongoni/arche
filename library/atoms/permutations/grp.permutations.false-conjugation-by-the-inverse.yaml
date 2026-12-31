@@ -11,3 +11,10 @@ source:
   first: 405
   last: 413
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim refers to the entries of $\tau$ and to the expression $\sigma \tau \sigma^{-1}$, so cycle notation is needed.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The expression $\sigma \tau \sigma^{-1}$ is conjugation by $\sigma$, whose meaning is given by the definition of conjugate elements.

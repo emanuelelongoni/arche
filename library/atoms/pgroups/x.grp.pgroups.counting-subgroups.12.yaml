@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The number $c_k$ counts cyclic subgroups of $G$ of order $p^k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) counts the elements of $G$ of order $p^k$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) asks for an example in a $2$-group.

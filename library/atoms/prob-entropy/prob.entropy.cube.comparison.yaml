@@ -12,6 +12,10 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: The comparison reads $\log_2|A|$ as the number of bits describing an element and compares this entropy argument with a function of one number.
 compares:
 - prob.entropy.cube.proof-by-entropy
 - prob.entropy.cube.proof-by-halves

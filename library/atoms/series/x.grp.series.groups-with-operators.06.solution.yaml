@@ -33,6 +33,37 @@ references:
 - grp.series.subnormal-subgroup
 - tech.search-the-small-groups-first
 - x.grp.series.groups-with-operators.02
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: Part (a) restricts the operators, and parts (c) to (f) use the definition of a $W$-subgroup.
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: Parts 3 and 4 turn a characteristic subgroup into an $\operatorname{Inn}(G)$-subgroup and hence a normal subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The first step of (b) uses that a characteristic subgroup is mapped onto itself by every automorphism.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes $K$ normal in $H$ and $H$ normal in $D_4$ in the counterexample to (c).
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The value $r s r^{-1} = r^2 s$ showing $K$ is not normal comes from the normal form in $D_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (d) uses that a normal subgroup is carried into itself by every conjugation $c_g$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts (d) and (e) use that simple means no normal subgroups other than $1$ and $G$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: It defines $W$-simple and the tautological $W$-composition series $\mathbb{Q} > 0$ used in (f).
+- atom: grp.series.false-operator-simple-means-simple.witness
+  capability: apply
+  reason: The $V_4$ example with $W=A_4$ supplies the $W$-simple group that is not simple in (e).
+- atom: grp.series.false-abelian-with-operator-composition-series-is-finite.witness
+  capability: apply
+  reason: The example $(\mathbb{Q},+)$ with rational scalars supplies the infinite abelian $W$-group with a $W$-composition series in (f).
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] (part (c): the witness is found among the dihedral groups).'

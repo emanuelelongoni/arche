@@ -21,6 +21,22 @@ references:
 - grp.extensions.derived-exponent-divides-index
 - grp.extensions.false-abelian-subgroup-of-finite-index-suffices
 - grp.extensions.false-central-by-finite-is-finite-times-abelian
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis concerns the centre $Z(G)$ and its finite index $n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The integer $n$ is the index of the centre $Z(G)$ in $G$, so the index of a subgroup is used.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: All four clauses concern the derived subgroup $G'$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Clause 2 says every element of $G'$ is a product of at most $n^3$ commutators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Clause 4 says every element of $G'$ has order dividing $n$.
 relations:
 - relation: uses
   target: grp.free.schreier-lemma

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { same, signIn } from "./account";
+import { loseList } from "./gap";
 
 const selector = (page: Page) => page.getByRole("link", { name: "Find a journey" });
 const hits = (page: Page) => page.locator("#hits li");
@@ -183,6 +184,7 @@ for (const width of [390, 1290]) {
   test(`combined entry goals count each step and warn only about active gaps at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     const bar = page.locator("#main .bar");
+    await loseList(page, "grp.foundations.mixed-group");
     await page.goto("/way#atom-grp.foundations.mixed-group");
     await expect(bar).toContainText("0 of 1");
     await page.locator(".preview [data-go]").click();

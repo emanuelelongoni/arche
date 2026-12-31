@@ -25,3 +25,13 @@ source:
 references:
 - grp.extensions.character-determines-representation
 - grp.extensions.permutation-character
+requires:
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: Part 4 gives the full character table through $1 + 1 + 4 = 6$, and the same theorem gives the regular character $(6, 0, 0)$ used for six points.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Part 1 identifies the three displayed averages with the multiplicities of $1_G$, $\operatorname{sgn}$ and $\chi_S$ in $\pi$ and in $\pi^2$.
+- atom: grp.extensions.character
+  capability: read
+  reason: The averages $\langle \pi, 1_G \rangle$ and $\langle \pi^2, \chi_S \rangle$ are computed with the inner product of characters defined there.

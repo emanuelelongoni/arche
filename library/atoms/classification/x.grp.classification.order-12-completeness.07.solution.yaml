@@ -27,6 +27,31 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-on-cosets
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $3$ divides $12$, Cauchy's theorem gives an element of order $3$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The element of order $3$ generates a subgroup $H$ of order $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the index $4$ of $H$ and forces the kernel $K$ inside $H$ to have order $1$ or $3$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: 'The action on the four left cosets gives the homomorphism $\pi : G \to S_4$ whose kernel is the intersection of the conjugates of $H$.'
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $K$ of $\pi$ is a normal subgroup of $G$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once $K$ is trivial, the homomorphism $\pi$ is injective.
+- atom: grp.classification.s4-index-two-is-a4
+  capability: apply
+  reason: The image of $\pi$ is a subgroup of $S_4$ of order $12$, and the lemma says that the only such subgroup is $A_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The injective homomorphism from $G$ onto its image makes $G$ isomorphic to $A_4$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], then [[tech.identify-by-a-faithful-action-and-order]].'

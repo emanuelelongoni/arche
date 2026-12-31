@@ -12,6 +12,13 @@ source:
   last: 173
 references:
 - grp.actions.false-no-group-is-a-union-of-conjugates
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The union is taken over all the conjugates of $H$, which is the conjugate of a subset by an element of the group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound $|G| - [G:H] + 1$ is stated in terms of the index $[G:H]$.
 relations:
 - relation: uses
   target: grp.actions.number-of-conjugates

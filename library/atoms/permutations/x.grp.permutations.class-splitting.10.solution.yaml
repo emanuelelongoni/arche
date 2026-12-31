@@ -19,6 +19,22 @@ references:
 - grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count
 - grp.permutations.conjugate-to-inverse-in-an
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: Line F is justified by this corollary because line B gives pairwise distinct cycle lengths.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: Line E applies the splitting criterion once line A has produced the inclusion in the alternating group.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Line D treats an odd-length cycle as even when deciding that its powers are even.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Line D then keeps the product even because signs multiply.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The exclusion of line G uses that with distinct parts the part $1$ occurs at most once, so $x$ has at most one fixed point.
 annotations:
   technique_note:
   - None from the registry. The order is found by asking which line each line needs.

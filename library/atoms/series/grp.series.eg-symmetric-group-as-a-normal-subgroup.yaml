@@ -20,3 +20,16 @@ references:
 - grp.homs.aut-of-s3
 - grp.permutations.aut-of-sn
 - grp.series.complete-normal-subgroup-is-a-direct-factor
+requires:
+- atom: grp.series.complete-normal-subgroup-is-a-direct-factor
+  capability: apply
+  reason: The main claim that a normal subgroup isomorphic to $S_3$ forces $G = N \times C_G(N)$ is the statement of that theorem under its completeness hypotheses.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The hypotheses are verified for $S_3$ because every automorphism of $S_3$ is inner.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The application also needs $Z(S_3) = 1$, verified from the centre and classes of $S_3$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conclusion is written with $C_G(N)$, and in $D_6$ the example identifies $C_{D_6}(N) = \langle r^3 \rangle$.

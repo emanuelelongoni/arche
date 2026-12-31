@@ -21,3 +21,16 @@ source:
   first: 615
   last: 629
 references: []
+requires:
+- atom: grp.free.pair-shears-by-two-and-by-one
+  capability: read
+  reason: The matrices $a=a_2$ and $b=b_2$ and the regions $A$ and $B$ are those of the pair.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The words $a^2b^{-1}a$ and $a^2ba^{-1}b^{-1}a^{-1}$ are treated as reduced words with three blocks.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The shears are $2\times2$ real matrices acting on points of the plane, and the computation multiplies them.
+- atom: grp.free.ping-pong.proof-follow-a-point-through-the-word
+  capability: apply
+  reason: Conjugating a reduced word with different first and last symbols by a suitable power of the first symbol gives a word beginning and ending with that symbol, with $t\ne 0$ and $t\ne -n_1$, as used here with $t=1$.

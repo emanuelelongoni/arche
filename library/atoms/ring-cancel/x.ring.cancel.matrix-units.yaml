@@ -16,6 +16,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The computations with $e_{ij}$ and $f_n$ use the additive, multiplicative and identity laws of a ring with identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: The right ideals $f_nR$ and their inclusions in part (c) are instances of the notion defined there.
 exercises:
 - atom: ring.cancel.many-inverses
   capability: apply

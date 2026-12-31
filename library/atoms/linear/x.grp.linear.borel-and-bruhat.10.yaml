@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question forms the diagonal action $g\cdot(x,y)=(g\cdot x,g\cdot y)$ on $X\times X$, so the reader needs the notion of a group action there.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The set $X$ consists of the left cosets of $H$, and the map $(aH,cH)\mapsto Ha^{-1}cH$ is written on those cosets.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) concerns the orbits of $\Gamma$ on $X\times X$, and part (b) asks when one orbit contains every ordered pair of distinct points.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The values $Ha^{-1}cH$ and the condition on double cosets in (b) are double cosets of $H$ in $\Gamma$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (c) specialises the question to $\Gamma=GL_n(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Part (c) takes $H=B$, the group of invertible upper triangular matrices.

@@ -30,6 +30,22 @@ references:
 - grp.zoo.a4
 - tech.double-inclusion
 - x.grp.order.lattice.01
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The value $|H||K|/|H\cap K|$ asked for in every part is the size $|HK|$ that the product formula gives.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: It yields $H\cap K=\lbrace e\rbrace$ for the pairs of coprime order, so that $|HK|=|H||K|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of $H\vee K$ a multiple of the orders of the contained subgroups and a divisor of $12=|A_4|$, and excludes the value $|TU|=9$.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Statement 4 gives $V\vee T=VT$ because $V$ is normal, and the theorem also shows that the join contains the products such as $VT$ and lies in every subgroup containing both.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data sheet gives $|A_4|=12$, the normality of $V$, and the fact that $A_4$ has no subgroup of order $6$.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]]: in (a) and (d) the join is shown to equal the set product by showing that

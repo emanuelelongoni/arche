@@ -25,6 +25,13 @@ source:
 references:
 - x.grp.actions.subgroups-and-subsets.02
 - x.grp.actions.subgroups-and-subsets.09
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: It defines the action by left translation on the subsets of a group, which is the action in which $S$ has a stabiliser.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It defines the stabiliser of an object under an action, which is the set of elements whose size the claim gives as $|S|$.
 relations:
 - relation: contrasts-with
   target: grp.actions.stabiliser-of-subset-under-translation

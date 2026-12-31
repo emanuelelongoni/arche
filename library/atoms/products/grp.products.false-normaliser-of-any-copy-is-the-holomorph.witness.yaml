@@ -12,3 +12,16 @@ source:
   last: 703
 refutes: grp.products.false-normaliser-of-any-copy-is-the-holomorph
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: A permutation normalises $T$ exactly when conjugation carries $T$ to itself, which is the condition counted here.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The comparison is with $\operatorname{Hol}(V_4)$, built from $V_4$ and its automorphisms.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Together with the definition of the holomorph it accounts for the order $24$ stated for $\operatorname{Hol}(V_4)$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup $T$ is identified as a copy of the four-group $V_4$ whose holomorph appears in the claim.

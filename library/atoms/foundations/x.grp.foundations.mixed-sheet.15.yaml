@@ -20,3 +20,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The question works with products, inverses such as $x^{-1}$, and the condition $f(xy) = f(x) f(y)$, so the group laws are needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Parts (a), (e) and (f) use integer powers $g^k$, $x^2$ and $x^3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (d), (e) and (f) ask whether $G$ is abelian, so the meaning of commutativity in a group is needed.

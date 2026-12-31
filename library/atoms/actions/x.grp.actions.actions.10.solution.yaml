@@ -19,6 +19,13 @@ techniques: []
 references:
 - grp.actions.eg-permuting-variables
 - grp.actions.false-right-multiplication-is-a-left-action
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The correction uses the second law in the form $h\cdot(g\cdot x)=(hg)\cdot x$, and the counterexample evaluates both resulting functions at a point.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counterexample writes $g=(1\,2)$ and $h=(1\,3)$ in $S_3$, giving $hg=(1\,2\,3)$ and $gh=(1\,3\,2)$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the law it cites.

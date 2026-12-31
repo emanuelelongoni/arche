@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The task is to list subgroups of $\mathbb{Z}/8$, $Q_8$ and $D_4$, so the definition of a subgroup is needed.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part (a) concerns $\mathbb{Z}/8$, the residues modulo $8$ under addition, whose construction is given there.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The presentations of $Q_8$ and $D_4$ use powers such as $i^2$, $r^m$ and $r^4=e$, so integer powers are part of the question.

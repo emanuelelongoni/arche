@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis $Z(G)\le G'$ is stated with the centre, and $\operatorname{Hom}(G,Z(G))$ uses it as target.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis is stated in terms of the derived subgroup $G'$, so the reader must know that subgroup.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The symbol $\operatorname{Aut}_c(G)$ in the question is defined there as the central automorphism group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for an isomorphism from $\operatorname{Hom}(G,Z(G))$ onto $\operatorname{Aut}_c(G)$, so this notion is needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ whose central automorphisms are asked for is defined there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ whose central automorphisms are asked for is defined there.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The phrase Klein four-group in the question is defined as $V_4$ here.

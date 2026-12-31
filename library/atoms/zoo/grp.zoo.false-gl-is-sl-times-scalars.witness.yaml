@@ -14,6 +14,16 @@ refutes: grp.zoo.false-gl-is-sl-times-scalars
 references:
 - grp.products.internal-direct-product
 - grp.zoo.gl2-f3-not-a-direct-product
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: It defines the general linear group over the field with three elements and gives its order $48$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: It defines the special linear group over the field with three elements and gives its order $24$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: It defines the determinant, which the witness evaluates to see that $-I$ lies in the special linear group.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B2.lean
   declaration: Arche.Lessons.Sol.L8.B2.gl_sl_scalars_witness

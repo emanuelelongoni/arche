@@ -21,6 +21,16 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.solvable.derived-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ gives $g n^{-1} g^{-1} \in N$, so the product $n \cdot (g n^{-1} g^{-1})$ lies in $N$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The element $c = n g n^{-1} g^{-1}$ is a commutator, hence belongs to the derived subgroup $G'$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since $ng = gn$ for every $g \in G$, the definition of the centre gives $n \in Z(G)$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], with $G''$ in the place of the second normal subgroup and

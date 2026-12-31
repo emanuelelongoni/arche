@@ -14,6 +14,19 @@ refutes: grp.zoo.false-psl2-always-simple
 references:
 - grp.linear.psl-simple
 - grp.zoo.eg-a4-as-psl2-f3
+requires:
+- atom: grp.zoo.eg-a4-as-psl2-f3
+  capability: apply
+  reason: It identifies $PSL_2$ over the field with three elements with $A_4$, transferring the normal subgroup to the $p = 3$ group.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It states that $A_4$ has the normal subgroup $V$, which is proper and non-trivial.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A proper non-trivial normal subgroup such as $V$ contradicts the defining condition of a simple group.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It states that $V$ is the one subgroup of order $4$ of $A_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.psl2

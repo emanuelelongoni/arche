@@ -29,6 +29,34 @@ references:
 - grp.permutations.unique-subgroup-of-index-two
 - grp.solvable.derived-subgroup
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The step that any two transpositions $\tau,\tau'$ are conjugate in $S_n$ follows from the conjugacy criterion.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The computation $c^2=f(\tau^2)=f(e)$ uses that a transposition has square the identity.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equality $f(\sigma\tau\sigma^{-1})=f(\sigma)f(\tau)f(\sigma)^{-1}$ uses the product rule for a homomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The same calculation uses that a homomorphism preserves the identity and inverses, giving the factor $f(\sigma)^{-1}$ and $f(e)=e$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Because $A$ is abelian, the conjugated value reduces to $f(\tau)$ and all transpositions have one image.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Every permutation is written as a product $\rho=\tau_1\tau_2\cdots\tau_k$ of transpositions using this generation theorem.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Part (b) applies the first part to the projection $\pi:S_n\to S_n/N$ and then uses $N=\ker\pi$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The parity of an expression of a permutation as a product of transpositions determines whether $k$ is even.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The set of even permutations obtained for $N$ is exactly $A_n$ by this definition.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

@@ -16,3 +16,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $M$ and $N$ are normal in $G$, and $D$ is tested as a normal subgroup of $N$ or $M$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The question uses maximal normal subgroups of $G$, $N$ and $M$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statements involve the quotient groups $N/D$ and $G/M$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Assertion (a) asks whether $N/D$ and $G/M$ are isomorphic.

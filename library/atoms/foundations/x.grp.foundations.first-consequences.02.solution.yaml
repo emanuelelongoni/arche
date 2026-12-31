@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.foundations.cancellation-left
 - grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The rewrite $xx=x=xe$ uses that $e$ is the identity element.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Left cancellation of $x$ turns $xx=xe$ into $x=e$.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The counterexample relies on the integers under multiplication forming a monoid with identity $1$, where $0$ is different from $1$.
 annotations:
   technique_note:
   - None from the registry. Part (a) is one cancellation; part (b) is a witness in a familiar monoid.

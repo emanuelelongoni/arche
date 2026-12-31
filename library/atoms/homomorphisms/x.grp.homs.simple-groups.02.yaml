@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The task is to list maximal normal subgroups of three groups, so the condition defining a maximal normal subgroup is needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Each answer must name the simple group that the quotient is, so the notion of a simple group must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each part asks for a quotient and the simple group it is, so the construction of a quotient group is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) starts from $C_{36} = \langle g \rangle$, and its cyclic structure is what makes the subgroup list meaningful.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) writes $D_6 = \langle r, s \rangle$ as the symmetries of a regular hexagon, so this dihedral group must be known.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (c) asks for the maximal normal subgroups of $A_4$, so the definition of this alternating group is needed.

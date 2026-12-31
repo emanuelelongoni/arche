@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question asks which adjacent inverse pairs can be deleted from the displayed words and which resulting words are reduced.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The requested reduced forms and the question of where the removal sequences end use the unique reduced word of each word.

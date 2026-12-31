@@ -26,6 +26,25 @@ references:
 - grp.products.goursat
 - grp.products.subgroups-of-cp-squared
 - tech.count-by-successive-choices
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The solution writes $C_p = \mathbb{Z}/p$ and $C_{p^2} = \mathbb{Z}/p^2$, using the standard model of a finite cyclic group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the subgroup $P = p\mathbb{Z}/p^2$ of order $p$ and the complete list of subgroups of the two cyclic groups.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The sections of $\mathbb{Z}/p$ and $\mathbb{Z}/p^2$ are classified by their cyclic quotients $1$, $C_p$ and $C_{p^2}$.
+- atom: grp.products.goursat
+  capability: apply
+  reason: The subgroup corresponding to a section pair has order $|A| \cdot |B_0|$, and matching cyclic quotients determine the possible pairs.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Each matched pair of quotients $C_p$ has $p - 1$ isomorphisms, one for each automorphism of $C_p$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof adds the product contributions and the $p - 1$ graph subgroups to obtain $2 + (p - 1) = p + 1$ in each middle order.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

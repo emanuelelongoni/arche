@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question works with the group of units modulo $8$, $16$, $9$ and $27$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The unit group is to be written as a product of cyclic groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks in each case whether the group is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The required lists are the elements of order $2$ and the elements of order $3$.

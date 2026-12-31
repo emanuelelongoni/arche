@@ -16,3 +16,16 @@ refutes: grp.sylow.false-sylow-2-of-sn-is-dihedral
 references:
 - grp.permutations.order-from-cycle-type
 - grp.sylow.sylow-of-sn
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow $2$-subgroup of $S_6$ of order $16$ is the object being tested.
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: From $6=4+2$ it gives the decomposition of a Sylow $2$-subgroup as $W_2\times W_1$ on the blocks of four and two points.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: A dihedral group of order $16$ has a rotation of order $8$ by the definition of $D_n$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: An element of $S_6$ of order $8$ would need a cycle of length $8$, which is impossible on six points.

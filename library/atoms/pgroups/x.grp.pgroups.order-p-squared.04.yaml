@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (c) speak of elements of order $p^2$ and of subgroups of order $p$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question about the number of subgroups other than the trivial subgroup and itself uses the notion of subgroup.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_{2p}$ in part (d) is a symmetric group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion that a group is isomorphic to a subgroup of $S_{2p}$ uses the notion of isomorphic groups.

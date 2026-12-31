@@ -16,3 +16,10 @@ refutes: grp.abelian.false-cyclic-decomposition-unique-as-subgroups
 references:
 - grp.abelian.primary-decomposition-unique
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The definition shows that $4$ and $2$ are the elementary divisors of $G$, so the hypothesis of the claim is met.
+- atom: grp.products.direct-factor
+  capability: recognise
+  reason: The definition of an internal direct product confirms that each displayed pair of subgroups, meeting only in $e$, gives a decomposition.

@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The lines to be ordered argue that $G$ has an abelian series through $Q$, so the notion of solvable group is needed to judge them.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Line B uses the divisibility and congruence conditions on $n_q$, and line X offers the same count for $n_p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line E concludes that the Sylow $q$-subgroup is normal, and line F forms the quotient by it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line F speaks of $G/Q$ and its order $p^2$, so the group structure on cosets of a normal subgroup must be available.

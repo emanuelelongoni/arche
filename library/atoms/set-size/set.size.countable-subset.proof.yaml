@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: It gives the function $c$ choosing $c(X\setminus F)\in X\setminus F$ for every finite $F\subseteq X$.
+- atom: set.numbers.recursion
+  capability: apply
+  reason: The recurrence $x_{n+1}=c(X\setminus\{x_0,\ldots,x_n\})$ defines the infinite sequence from $x_0$.
+- atom: set.size.same-size
+  capability: read
+  reason: The conclusion $|X\cup\{y\}|=|X|$ is read through the bijection constructed from $X\cup\{y\}$ to $X$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The exclusion of finite sets uses that an injective map from a finite set to itself is surjective.
 proves: set.size.countable-subset
 parts:
 - id: idea

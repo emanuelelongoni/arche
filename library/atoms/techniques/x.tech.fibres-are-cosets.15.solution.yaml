@@ -28,6 +28,22 @@ references:
 - grp.cosets.index-multiplicative
 - grp.actions.union-of-conjugates
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The number $c$ of conjugates of $H$ is identified with the index $[G:N_G(H)]$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The relation $[G:H]=[G:N_G(H)]\cdot[N_G(H):H]$ gives $c\le m$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The inequality starts from the fact that $H\le N_G(H)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Each conjugate $gHg^{-1}$ has $|H|$ elements, so each contributes at most $|H|-1$ new elements besides $e$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The substitution $m(|H|-1)+1=|G|-m+1$ uses Lagrange's theorem for the index $m=[G:H]$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]] for the number of conjugates, followed by a bound on the

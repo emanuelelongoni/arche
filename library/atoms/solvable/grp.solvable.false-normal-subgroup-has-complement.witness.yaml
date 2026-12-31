@@ -15,6 +15,10 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
 - grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
 - x.grp.solvable.schur-zassenhaus.11
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: In $C_4$, a complement of $N = \{0,2\}$ would have to meet $N$ only in $0$ and supply the order $2$ of the quotient.
 relations:
 - relation: uses
   target: grp.zoo.cyclic-subgroup-divisor-correspondence

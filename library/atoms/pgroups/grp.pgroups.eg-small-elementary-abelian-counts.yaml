@@ -18,3 +18,10 @@ references:
 - grp.homs.correspondence
 - grp.linear.fano-plane
 - grp.pgroups.elementary-abelian-subgroup-count
+requires:
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It supplies the subgroup counts of $V_4$, $C_3^2$ and $C_2^3$, including $\frac{(2^3-1)(2^2-1)}{(2^2-1)(2-1)}=7$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It makes the subgroups of order $4$ containing a fixed subgroup $\langle u\rangle$ correspond to the three lines of the plane $\mathbb{F}_2^3/\langle u\rangle$.

@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem fixes the order $210=2\cdot3\cdot5\cdot7$ and asks for subgroups of orders $105$ and $35$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It asks for a normal subgroup of order $105$ and one of order $35$, so normality is part of the request.

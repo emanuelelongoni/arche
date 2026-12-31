@@ -24,6 +24,28 @@ references:
 - grp.pgroups.false-p-th-power-map-homomorphism
 - grp.pgroups.non-abelian-order-p-cubed-shape
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: It gives the power identity $(xy)^p = x^p y^p [y,x]^{p(p-1)/2}$ whose exponent is $1$ at $p=2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It fixes the elements $s$ and $r$ of $D_4$ used in the check that $s$ and $sr$ square to $e$ while their product does not.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the multiplication in $D_4$ by which $s$ and $sr$ square to $e$ while $s\cdot sr = r$ has order $4$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It is the definition of homomorphism against which the map $x\mapsto x^2$ is shown to fail, since $s$ and $sr$ square to $e$ but their product does not.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It confirms that step 1 is correct for a non-abelian group of order $8$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: It records that $Q_8$ is non-abelian of order $8$ and is not $D_4$, refuting the claimed conclusion.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that in $Q_8$ the set $K$ is $\lbrace e, a^2 \rbrace$, so the element $y$ of step 5 does not exist.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: the proof for odd $p$ uses that $p$ divides $p(p-1)/2$, and this

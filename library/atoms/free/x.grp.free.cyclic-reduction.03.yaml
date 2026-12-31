@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The question counts cyclically reduced words of length $2$ and length $3$, so the defining condition for cyclically reduced words must be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks how many conjugacy classes the words fill, so the definition of conjugacy classes is needed.

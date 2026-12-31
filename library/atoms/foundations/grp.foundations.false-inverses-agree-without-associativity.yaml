@@ -12,3 +12,10 @@ source:
   last: 456
 references:
 - grp.foundations.inverse-in-a-monoid-unique
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The false assertion assumes only that the binary operation has a neutral element, so the definition of a neutral element is needed.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The assertion is about having at most one two-sided inverse, so the definition of left, right and two-sided inverses is needed.

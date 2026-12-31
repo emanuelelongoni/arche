@@ -23,3 +23,16 @@ references:
 - grp.zoo.d4
 - grp.zoo.d4-fixes-the-centre-of-the-square
 - grp.zoo.euclidean-plane
+requires:
+- atom: grp.zoo.euclidean-plane
+  capability: apply
+  reason: It gives that every isometry of the plane has the form $g(x) = Ax + b$ with $A$ orthogonal.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: 'It supplies the closure used here: $AA''$ is orthogonal and $A^{\mathsf T} = A^{-1}$ is orthogonal.'
+- atom: grp.zoo.d4
+  capability: state
+  reason: It identifies the symmetries of the square as $D_4$ of order $8$ with $s^2 = e$, $r^4 = e$ and $sr = r^3 s$.
+- atom: grp.zoo.d4-fixes-the-centre-of-the-square
+  capability: apply
+  reason: It gives that every symmetry of $Q$ fixes $0$, so the translation subgroup meets $D_4$ only in the identity.

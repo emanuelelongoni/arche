@@ -34,6 +34,25 @@ references:
 - grp.homs.fibres-of-homomorphism
 - tech.exponent-map
 - tech.fibres-are-cosets
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It writes $U=\langle g\rangle$ of order $p-1$ and, in part 2, gives $\gcd(k,p-1)=c$ powers $y$ with $y^k=1$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives $|g^c|=(p-1)/c$, so the powers of $g^c$ number $(p-1)/c$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part 2 identifies $\langle g^c\rangle$ with the set of $x\in U$ satisfying $x^{(p-1)/c}=1$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity $c=uk+v(p-1)$ turns $c\mid m$ into a solution $t=um'$ of $kt\equiv m\pmod{p-1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They rewrite $x^k=x_0^k$ as $(x x_0^{-1})^k=1$ and give the form $x=x_0y$ when $y^k=1$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: It justifies that different $y$ give different $x$, since $x_0$ is a common left factor that can be cancelled.
 annotations:
   technique_note:
   - '[[tech.exponent-map]] in (a); (b) translates one solution by the solutions of $y^k = 1$, the move the registry

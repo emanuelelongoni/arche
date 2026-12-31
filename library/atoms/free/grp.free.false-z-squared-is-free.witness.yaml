@@ -14,3 +14,16 @@ refutes: grp.free.false-z-squared-is-free
 references:
 - grp.abelian.false-zn-is-a-free-group
 - grp.abelian.free-abelian-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The witness tests the asserted free basis $(1,0),(0,1)$ by extending their assignment to $S_3$, which uses the universal property of a free basis.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The values $f((1,0)+(0,1))$ and $f((0,1)+(1,0))$ are compared with $f(1,1)$, which uses the coordinatewise addition in the direct product.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target group is $S_3$, so the symmetric group on three points must be known.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computations use $(1\,2)(1\,2\,3)=(2\,3)$ and $(1\,2\,3)(1\,2)=(1\,3)$, so cycle notation and multiplication must be understood.

@@ -16,3 +16,7 @@ references:
 - grp.free.false-positive-ping-pong-gives-a-free-group
 - grp.free.false-unipotent-pair-is-free
 - grp.free.free-subgroup-of-so3
+requires:
+- atom: grp.free.free-subgroup-of-so3
+  capability: read
+  reason: It supplies the rotation $\alpha$ about the $z$-axis whose square $\alpha' = \alpha^2$ commutes with it, so the reduced word $x\,y\,x^{-1} y^{-1}$ has value $I$.

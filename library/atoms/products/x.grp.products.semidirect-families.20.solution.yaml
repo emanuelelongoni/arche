@@ -49,6 +49,40 @@ references:
 - grp.sylow.frattini-argument
 - tech.frattini-argument
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Part (a) uses the decomposition $G = K \rtimes G_{x_0}$ to read off $K \cap G_{x_0} = \lbrace e \rbrace$ and to recover an element from its two factors.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Choosing $k \in K$ with $k(x_0) = g(x_0)$ makes $k^{-1}g$ fix $x_0$, so it belongs to the stabiliser $G_{x_0}$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: '$D_n$ is defined as the symmetry group of the regular $n$-gon, whose action on the $n$ corners is used in the examples and in part (d).'
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: For $D_n$ the subgroup $K = \langle r \rangle$ is the normal rotation subgroup in the semidirect description of the dihedral group.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: For $\operatorname{Aff}(\mathbb{F}_q)$ the translations $T$ supply $K$, since $t_b(0) = b$.
+- atom: grp.products.sn-as-semidirect
+  capability: apply
+  reason: For $A_4$ the complement is $K = V$, identified through the description of $A_4$ as a semidirect product.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The cases $n = 3$ and $n \ge 5$ use that $A_3$ has order $3$ and that $A_n$ has order $n!/2$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: For $n \ge 5$ the nonexistence of a complement rests on the simplicity of $A_n$.
+- atom: grp.products.point-stabiliser-normal-complement
+  capability: apply
+  reason: The rows for $S_2$, $S_3$, $S_4$ and the statement that the answer is the same as for $S_n$ use the theorem on normal complements in $S_n$.
+- atom: ring.multiple.field-size
+  capability: apply
+  reason: The table's claim that $q$ is a prime power and that the additive group has characteristic $p$ follows from the cardinality of a finite field.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The pattern in part (d) compares the orders of the elements of the complements, including the assertion that every element other than $e$ has order $p$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]] in (a): an element of $G$ is corrected by an element of the transitive

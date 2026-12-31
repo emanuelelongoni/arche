@@ -16,6 +16,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: Taking $B$ as the integer part of $(NA)^{M/(N-M)}$ gives $B+1>(NA)^{M/(N-M)}$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The number of vectors with entries in $\{0,\ldots,B\}$ is $(B+1)^N$, and the possible images are at most $(NA)^M(B+1)^M$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Because there are fewer images than vectors, two different vectors have the same image, and their difference is the required nonzero solution.
 proves: nt.transc.siegel
 parts:
 - id: idea

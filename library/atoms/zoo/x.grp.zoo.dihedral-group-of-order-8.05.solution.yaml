@@ -20,6 +20,10 @@ references:
 - grp.zoo.d4-normality-not-transitive
 - grp.zoo.dn
 - tech.check-on-generators
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The equalities use the defining relation $s r s^{-1} = r^{-1}$ and $r^4 = e$ of $D_4$, which decide which power belongs in the blank.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason being the first sentence

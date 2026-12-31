@@ -29,6 +29,43 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Sylow subgroups of orders $9$ and $11$ must exist before their numbers can be counted.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The proof uses that $n_{11}$ divides $9$ and is $\equiv 1 \pmod{11}$, and that $n_3$ divides $11$ and is $\equiv 1 \pmod 3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The uniqueness of $n_{11}$ and $n_3$ gives normality of the Sylow subgroups by the criterion that a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: It gives $P \cap Q = \lbrace e \rbrace$ because the orders $9$ and $11$ are coprime.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula turns the trivial intersection and $9 \cdot 11 = 99$ into $PQ = G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Since both Sylow subgroups are normal and fill $G$ while meeting trivially, the recognition theorem gives $G \cong P \times Q$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The Sylow subgroup of order $9$ is abelian by the theorem on groups whose order is a prime square.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the Sylow $11$-subgroup $Q$ cyclic, since its order is the prime $11$.
+- atom: grp.classification.eg-order-9
+  capability: apply
+  reason: The explicit list $C_9$ and $C_3 \times C_3$ supplies the two possible groups for the Sylow subgroup of order $9$.
+- atom: grp.products.crt
+  capability: apply
+  reason: Coprimality of $9$ and $11$ gives $C_9 \times C_{11} \cong C_{99}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It tells how element orders in $C_9 \times C_{11}$ and in $C_3 \times C_3 \times C_{11}$ are read from their coordinates, so that one group has an element of order $99$ and the other does not.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The presence of an element of order $99$ is preserved by isomorphism, so it separates the two groups.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] to get the normal subgroups, then [[tech.recognise-a-product-from-inside]].'

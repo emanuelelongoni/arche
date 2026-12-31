@@ -23,3 +23,37 @@ source:
   last: 320
 references:
 - grp.solvable.abelianisation-universal-property
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The reduction replaces $G$ by its abelianisation $G^{\mathrm{ab}}$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property gives the bijection between homomorphisms $G \to C_m$ and homomorphisms $G^{\mathrm{ab}} \to C_m$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_k = \langle u \rangle$ and $C_m = \langle g \rangle$ are cyclic groups in the sense of this definition.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Well-definedness of $u^a \mapsto x^a$ uses that $u^a = u^b$ forces $k \mid a-b$ in a cyclic group of order $k$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The count of $t$ with $(g^t)^k = e$ uses the criterion $g^{tk} = e$ exactly when $m \mid tk$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: For the Klein four-group calculation the target $C_m$ is abelian because every cyclic group is abelian.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism on a cyclic group or on $\langle u,v \rangle$ is fixed by the images of those generators, and the image choices described in the example determine it.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The bullet for $S_n$ uses the stated abelianisation $S_n^{\mathrm{ab}} \cong C_2$ for $n \ge 2$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: The bullet for $D_n$ uses the stated abelianisation of the dihedral group in the odd and even cases.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: The bullet for $Q_8$ applies the count $\gcd(2,m)^2$ that came from the abelianisation found above.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: The bullet for $A_4$ uses the stated quotient $A_4^{\mathrm{ab}} \cong C_3$.

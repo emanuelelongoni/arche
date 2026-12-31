@@ -12,6 +12,13 @@ source:
   last: 417
 references:
 - grp.series.direct-factors-compose
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim concludes that $A$ is a direct factor of $G$ from the decomposition $M = A \times B$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses $M \trianglelefteq G$ and $A \trianglelefteq G$ are normality conditions on subgroups.
 relations:
 - relation: contrasts-with
   target: grp.series.direct-factors-compose

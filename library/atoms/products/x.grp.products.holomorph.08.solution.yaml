@@ -31,6 +31,37 @@ references:
 - grp.zoo.dn-automorphisms
 - grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.products.automorphisms-become-inner
+  capability: apply
+  reason: Part 2 connects $\widehat{K}$ being normal in the holomorph with $K$ being characteristic in $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The rest of the solution tests whether each listed subgroup is carried to itself by every automorphism of $G$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The enumeration and the automorphisms on pairs $(a,b)$ are computed in the direct product $\mathbb{Z}/4 \times \mathbb{Z}/2$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The five subgroups of $V_4$ are needed to see that only the trivial subgroup and $V_4$ survive.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Every permutation of the three non-identity elements of $V_4$ is an automorphism, so its three subgroups of order $2$ are carried to one another.
+- atom: grp.products.eg-subgroups-of-c2-times-c4
+  capability: apply
+  reason: The eight subgroups of $\mathbb{Z}/4 \times \mathbb{Z}/2$ listed in the proof are the ones checked for characteristicity.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The ten subgroups of $D_4$ listed in the proof come from this theorem.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: The centre $\langle r^2 \rangle$ is characteristic by this theorem.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The automorphism with $\alpha(r)=r$ and $\alpha(s)=sr$ cycles the reflection subgroups and exchanges the two four-groups.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Since $\langle r \rangle$ contains the only elements $r$ and $r^3$ of order $4$, an automorphism must carry it to itself.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], in its first half: a subgroup defined without choices

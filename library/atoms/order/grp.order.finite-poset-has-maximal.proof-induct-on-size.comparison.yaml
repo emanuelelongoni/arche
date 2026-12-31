@@ -22,3 +22,13 @@ source_proof_group:
 references:
 - grp.order.acc-iff-maximal-condition
 - grp.order.zorn
+requires:
+- atom: grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+  capability: read
+  reason: The comparison contrasts the climbing proof with the element-removing one, so the reader needs the climb that builds an increasing sequence.
+- atom: grp.order.finite-poset-has-maximal.proof-induct-on-size
+  capability: read
+  reason: The comparison describes the proof that removes an element and repairs the maximal element, so that argument must be known.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The comparison says a maximal element above $x$ is reached by strict steps, so the definition of maximal element is needed.

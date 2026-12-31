@@ -13,6 +13,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The statement starts with a finite ring $R$ with $1\ne0$ and multiplication not assumed commutative, so the definition of a ring with identity is used.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The conclusion describes the additive group of $R$ as a product $C_p^n$ of cyclic groups of order $p$, so the elementary abelian notion is used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The additive group is said to be isomorphic to $C_p^n$, so the notion of group isomorphism is used.
 relations:
 - relation: uses
   target: grp.self.all-alike

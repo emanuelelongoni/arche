@@ -41,6 +41,43 @@ references:
 - tech.lift-from-a-quotient
 - tech.supplement-a-maximal-subgroup
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: It supplies $G_p$, the translation subgroup $T$, and the calculation of $G_p/T \cong \mathbb{F}_p^\times$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $T$ has prime order $p$, it has no subgroup other than $1$ and $T$, so $T$ is an abelian minimal normal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns maximal subgroups containing $T$ into maximal subgroups of $G_p/T \cong \mathbb{F}_p^\times$.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It makes $\mathbb{F}_p^\times$ cyclic of order $p - 1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives one subgroup of order $n/q$ for each prime $q \mid n$ and hence the maximal subgroups of the cyclic quotient.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes the cyclic quotient $\mathbb{F}_p^\times$ abelian, so its subgroups are normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes every subgroup of the abelian quotient $G_p/T$ normal, so the preimages containing $T$ are normal in $G_p$.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: When $T \not\le M$, it makes the maximal subgroup $M$ a complement of $T$.
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: It gives $M \cong G_p/T$ for the complement and hence makes $M$ cyclic of order $p - 1$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: 'It makes the image $a$ of a generator $g : x \mapsto ax + b$ have order $p - 1 > 1$.'
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Conversely, each $G_c$ has prime index $p$, so it is maximal.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The fixed point $c = b(1 - a)^{-1}$ and the cancellation $a(c - d) = c - d$ use that $\mathbb{F}_p$ is a field.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'

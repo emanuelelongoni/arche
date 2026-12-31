@@ -22,3 +22,13 @@ source_proof_group:
 - grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn
 references:
 - grp.permutations.centraliser-of-permutation
+requires:
+- atom: grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn
+  capability: read
+  reason: The comparison contrasts this proof's successive choices, which multiply, with the template proof's division of $n!$ arrangements.
+- atom: grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide
+  capability: read
+  reason: The comparison explains how the factors $\prod_i i^{m_i}m_i!$ arise in the template proof and what that proof shows.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: read
+  reason: The comparison identifies $P$ as the order of the centraliser and treats this as the first sign of the theorem.

@@ -31,6 +31,34 @@ references:
 - grp.zoo.a4
 - grp.zoo.dic3
 - grp.zoo.dn
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The enumeration of nilpotent orders uses that every group of order $4$ or $9$ is abelian.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The theorem enumerates the groups of order $8$, so only abelian groups, $D_4$ and $Q_8$ need checking.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: read
+  reason: The text uses that $D_4$ and $Q_8$ have class at most $2$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The order-$6$ case is settled by the enumeration of groups of order at most $7$, leaving $C_6$ or $S_3$.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: The order-$10$ case is settled by the theorem on groups of order $2p$, leaving $C_{10}$ or $D_5$.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: The order-$12$ case is settled by this classification, giving the five listed groups.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: The groups with trivial centre are ruled out as nilpotent by the theorem that a non-trivial normal subgroup meets the centre.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: For $D_6$ and $\mathrm{Dic}_3$ the non-nilpotent quotient by the centre is $S_3$, so part 2 of the criterion shows that $G$ is not nilpotent.
+- atom: grp.actions.eg-class-equation-proof-on-small-groups
+  capability: read
+  reason: The assertion that $S_3$ and $A_4$ have trivial centre is the small-group data supplied by this example.
 annotations:
   technique_note:
   - None from the registry. The list comes from the classification of small groups, and each verdict applies

@@ -23,3 +23,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assumption that $N$ is normal in $G$ and the claim that $C$ is a normal subgroup both use normality.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis $Z(N)=1$ and the comparison $N\cap C=Z(N)=1$ use the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: '$C=C_G(N)$ is the centraliser that the proof shows is a normal complement.'
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The hypothesis and lines (F) and (H) speak of an automorphism of $N$ being inner.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Line (G) maps into the automorphism group of $N$ and uses automorphisms of $N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line (G) calls $C$ the kernel of a homomorphism from $G$ to the automorphism group.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The conjugation map in line (G) and the restriction to $N$ in line (C) rely on conjugation being an automorphism and on the assignment of conjugations being a homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: To see that line (G) can show $C$ is normal, one uses that kernels of homomorphisms are normal subgroups.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion $G=N\times C$ from $NC=G$ and $N\cap C=1$ is the internal direct product criterion.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line (D) speaks of $N$ and $C$ being abelian, so that property must be understood when judging the line.

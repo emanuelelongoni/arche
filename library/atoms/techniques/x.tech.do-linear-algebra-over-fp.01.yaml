@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_5$ in the question is a cyclic group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_5\times C_5$ is an external direct product.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question counts the subgroups of $C_5\times C_5$ and asks which of them are cyclic.

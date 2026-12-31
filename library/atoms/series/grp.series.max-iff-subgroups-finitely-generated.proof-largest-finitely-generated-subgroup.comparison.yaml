@@ -17,3 +17,22 @@ source_proof_group:
 - grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
 references:
 - grp.order.acc-iff-maximal-condition
+requires:
+- atom: grp.series.max-iff-subgroups-finitely-generated.proof-add-generators-one-at-a-time
+  capability: read
+  reason: The one-generator-at-a-time proof is the one whose sequence and choices the comparison describes.
+- atom: grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
+  capability: read
+  reason: The largest-subgroup proof is the one whose hidden maximal-element choice the comparison points out.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: state
+  reason: The comparison talks about the first half and the second half of this theorem, so its statement is needed.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The sequence form and maximal-member form of Max are chain conditions on subgroups, so the definition of Max must be understood.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: read
+  reason: The largest-subgroup proof hides its choices inside the equivalence between the ascending chain condition and maximal members.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The enlargement argument speaks of a finitely generated proper subgroup, so the definition of finitely generated group is needed.

@@ -12,3 +12,7 @@ source:
   last: 560
 references:
 - grp.foundations.coprime-factorisation
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement is about $|g| = mn$, $|x| = m$ and $|y| = n$, so the order of an element must be known.

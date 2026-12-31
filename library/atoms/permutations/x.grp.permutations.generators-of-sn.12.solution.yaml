@@ -18,6 +18,13 @@ references:
 - grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
 - grp.permutations.transposition-graph.proof-conjugate-along-a-path
 - tech.check-on-generators
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It explains why membership of both generators in $Q$ forces the whole subgroup they generate into $Q$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: It uses that the transposition swaps $a$ and $b$, fixes every other point, and preserves each residue class.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

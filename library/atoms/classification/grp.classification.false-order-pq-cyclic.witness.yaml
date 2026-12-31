@@ -13,3 +13,10 @@ source:
 refutes: grp.classification.false-order-pq-cyclic
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet gives that $S_3$ has order $6$, a product of two distinct primes, and is not abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The theorem that cyclic groups are abelian gives the contradiction with the non-abelian nature of $S_3$ recorded in its data sheet.

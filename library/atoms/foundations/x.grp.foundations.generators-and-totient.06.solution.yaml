@@ -28,6 +28,31 @@ references:
 - grp.foundations.primitive-root-mod-p
 - grp.foundations.units-mod-n-form-a-group
 - x.grp.foundations.order-of-element.15
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Since $23$ is prime, it gives that $(\mathbb{Z}/23)^\times$ has $\varphi(23) = 22$ elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes the order of the residue $5$ divide $22$, so only $1$, $2$, $11$ and $22$ are possible.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It gives the meaning of $\varphi(23) = 22$ and $\varphi(22) = 10$, the two counts used in the solution.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It computes the values $\varphi(23) = 22$ and $\varphi(22) = 10$ from the primes dividing the numbers.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives that a group of order $22$ containing the element $5$ of order $22$ is cyclic with generator $5$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part 1 identifies the elements of order $22$ as the powers $5^k$ with $\gcd(k, 22) = 1$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part 2 identifies the elements of order $11$ as the powers $5^{2r}$ with $1 \le r \le 10$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites $5^{11}$ as $5 \cdot (5^2)^5$ and turns $5^2 \equiv 2$ into the rule that $5^{k+2}$ is twice $5^k$ mod $23$.
 annotations:
   technique_note:
   - None from the registry. The order of $5$ is found by testing the divisors of the group order; the rest is read

@@ -16,3 +16,22 @@ source_proof_group:
 - grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
 references:
 - grp.actions.fixed-point-congruence
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre
+  capability: reconstruct
+  reason: This is the order-induction proof that passes through $G/Z(G)$.
+- atom: grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall
+  capability: reconstruct
+  reason: This is the upper-series proof that iterates through the centres of successive quotients.
+- atom: grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
+  capability: reconstruct
+  reason: This is the matrix proof whose different idea and weaker class bound are being compared.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The comparison identifies the shared engine of the first two proofs as the non-trivial centre of every non-trivial quotient of a finite $p$-group.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The comparison traces the matrix proof and the centre argument underneath to counting fixed points modulo $p$.
+- atom: grp.sylow.sylow-theorems
+  capability: state
+  reason: It notes that the matrix proof leans on the Sylow theorems while the other proofs do not.

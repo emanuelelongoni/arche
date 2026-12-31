@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis excludes groups isomorphic to $A_5$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ named in the question is the alternating group on five letters.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for an element of order $15$.

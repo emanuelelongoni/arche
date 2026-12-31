@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question speaks of a Sylow $3$-subgroup, so the definition of a Sylow subgroup is needed to understand what is being asked.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_3(\mathbb{F}_3)$ in the question is a general linear group, so its definition is needed to know which group is meant.
+- atom: grp.classification.order-27
+  capability: read
+  reason: The question asks which of the five groups of order $27$ the Sylow subgroup is, so the classification of the groups of order $27$ is needed.

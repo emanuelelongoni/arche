@@ -26,3 +26,10 @@ references:
 - grp.linear.sl2-over-the-integers
 - grp.permutations.generators-of-sn
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
+  capability: read
+  reason: The row-reduction proof is followed as the entry-based algorithm producing the normal form.
+- atom: grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension
+  capability: read
+  reason: The dimension-induction proof is followed for moving a vector that fixes $0$ and then passing to a stabiliser.

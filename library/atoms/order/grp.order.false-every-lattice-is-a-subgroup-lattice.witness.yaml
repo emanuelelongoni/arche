@@ -12,3 +12,16 @@ source:
   last: 562
 refutes: grp.order.false-every-lattice-is-a-subgroup-lattice
 references: []
+requires:
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The witness is the pentagon $N_5$, and that entry fixes its five elements and incomparabilities.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: For the cyclic alternative of order $p^4$, this gives the chain of five subgroups that fails to match $N_5$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: For the $V_4$ alternative, this gives the three incomparable subgroups and hence the diamond $M_3$ rather than $N_5$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The final comparison speaks of one element being covered by the top, so the covering relation in a poset is needed.

@@ -14,3 +14,13 @@ source:
   last: 220
 references:
 - grp.actions.fixed-points-constant-on-classes
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The claim chooses one representative $g_i$ from each of the $k$ conjugacy classes of $G$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The quantity claimed to equal the average is the number of orbits of the action on $X$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Each summand $|\operatorname{fix}(g_i)|$ counts the points fixed by the chosen class representative.

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks whether the subgroup $H$ inherits a composition series from $G$, so the reader needs that definition.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ is assumed to have finite index in $G$, so the reader needs the index of a subgroup.

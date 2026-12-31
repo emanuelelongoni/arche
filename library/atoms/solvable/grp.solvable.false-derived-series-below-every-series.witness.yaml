@@ -13,3 +13,13 @@ source:
 refutes: grp.solvable.false-derived-series-below-every-series
 references:
 - grp.solvable.abelian-quotient-criterion
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The witness evaluates the first derived-series term $S_3^{(1)}$ as the derived subgroup of $S_3$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The data for $S_3$ give $S_3^{(1)} = A_3$, a subgroup of order $3$, which cannot lie in $G_1 = 1$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The chain $S_3 = G_0 \ge G_1 = 1$ counts as a subnormal series.

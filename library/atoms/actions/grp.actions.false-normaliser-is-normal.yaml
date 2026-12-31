@@ -11,3 +11,10 @@ source:
   first: 354
   last: 362
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The claim's subject is $N_G(H)$, so its definition as the elements carrying $H$ to itself must be read.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $N_G(H)$ is a normal subgroup of $G$ requires the conjugation condition for normality.

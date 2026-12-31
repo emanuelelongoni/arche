@@ -25,6 +25,19 @@ references:
 - grp.permutations.false-3-cycles-conjugate-in-every-an
 - grp.permutations.three-cycles-conjugate-in-an
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusion is about a conjugator in $A_4$, and the failure is stated as no even permutation doing it.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The candidates $(2 3)$, $(1 3)$ and $(1 2)$ and the cycles $x=(1 2 3)$ and $y=(1 3 2)$ are read as permutations in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Step 3 and the identity $(\sigma(1)\,\sigma(2)\,\sigma(3))=(1\,3\,2)$ use the relabelling rule for conjugating a cycle.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The three possible $\sigma$ are transpositions, hence odd, which is the sign of a cycle of length $2$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]]: all conjugators are found by lining up the two cycles in each

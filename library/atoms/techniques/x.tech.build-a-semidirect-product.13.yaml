@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: It explains the group $(Z/2)^3$ and its structure as an elementary abelian group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $G/N$ is required to be cyclic of order $7$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The existence statement concerns normal subgroups $N$ and requires the normal subgroups of $G$ lying inside $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/N$ and its being cyclic of order $7$ use the quotient group construction.

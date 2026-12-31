@@ -18,6 +18,16 @@ references:
 - grp.abelian.finite-structure
 - grp.classification.eg-census-of-small-groups
 - grp.classification.order-up-to-15
+requires:
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: Uniqueness of the cyclic group at each of those orders comes from this completeness of the order on cyclic groups.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The $15$ cyclic groups are included in the abelian count because every cyclic group is abelian.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list of the remaining eight groups $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, $Dic_3$, $D_7$ and the total $28$ are the classification stated there.
 annotations:
   technique_note:
   - None from the registry. The answer is read off the statement of [[grp.classification.order-up-to-15]].

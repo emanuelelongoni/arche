@@ -22,6 +22,19 @@ references:
 - grp.pgroups.normal-meets-centre.proof-union-of-classes
 - grp.pgroups.normal-of-order-p-central
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The congruence modulo $p$ between the number of fixed points and the size $p$ of $N_{i+1}/N_i$ is the fixed-point congruence applied to $G/N_i$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N_i$ and its subgroup $N_{i+1}/N_i$ are quotient group constructions.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Showing that $N_{i+1}/N_i$ is normal in $G/N_i$ uses that $N_{i+1}$ is normal in $G$ and the definition of normality.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The last conclusion reads a point fixed by every element of $G/N_i$ as commuting with every such element, which is membership in the centre.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

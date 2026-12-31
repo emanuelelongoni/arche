@@ -25,6 +25,31 @@ references:
 - grp.solvable.false-solvable-has-normal-sylow-subgroup
 - grp.solvable.nontrivial-normal-p-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In part (a) every subgroup of the abelian group $G$ is normal, so $\langle x \rangle$ is a normal subgroup inside $N$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: If $x$ has order $m$ and $p$ divides $m$, then $x^{m/p}$ has order $p$, which supplies the prime-order element used in part (a).
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The minimality of the normal subgroup $N$ forces $N = \langle x \rangle$ in part (a), and minimal normal subgroups are also used in part (d).
+- atom: x.grp.solvable.minimal-normal-and-maximal-subgroups.01.solution
+  capability: apply
+  reason: Exercise 1 supplies the two minimal normal subgroups of $C_6$, of orders $2$ and $3$, which refute part (b).
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) uses the centre of $S_3$ and its triviality to refute the claim.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The group data for $S_3$ show that $S_3$ is solvable, that a transposition fails to commute with a $3$-cycle, and that $Z(S_3)$ is trivial.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (c) recognizes the series $S_3 > A_3 > 1$ as an abelian series witnessing solvability.
+- atom: grp.solvable.nontrivial-normal-p-subgroup
+  capability: apply
+  reason: Part (d) uses the theorem that a non-trivial finite solvable group has a non-trivial abelian normal subgroup.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

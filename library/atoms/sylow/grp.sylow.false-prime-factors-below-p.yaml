@@ -13,3 +13,10 @@ source:
 references:
 - grp.sylow.index-below-p
 - grp.sylow.order-p-times-q-power
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion speaks of a Sylow $p$-subgroup, so the reader must know which subgroup of a finite group that is.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that this Sylow subgroup is normal, so the definition of a normal subgroup is required.

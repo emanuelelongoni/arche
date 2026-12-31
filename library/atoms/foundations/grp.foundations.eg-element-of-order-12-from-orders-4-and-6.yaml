@@ -14,3 +14,13 @@ source:
   last: 459
 references:
 - grp.foundations.element-of-lcm-order
+requires:
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: The construction of $a b^2$ and its order $12$ in the first case and $30$ in the second is the construction supplied by that theorem.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The computations with $a=3$ and $a=5$ take place in the additive residue groups modulo $12$ and modulo $30$ described there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|a|=4$, $|b|=6$ and the computed orders are element orders as defined there.

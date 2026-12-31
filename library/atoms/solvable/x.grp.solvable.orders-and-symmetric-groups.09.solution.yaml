@@ -20,6 +20,22 @@ references:
 - grp.solvable.order-below-60-solvable
 - grp.solvable.smallest-nonsolvable-group
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that the order of $G_i/G_{i+1}$ divides $|G_i|$ and that this divides $|G|=60$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives $|G_i/G_{i+1}|=|G_i|/|G_{i+1}|$, which forces $|G_i|=60$ and $|G_{i+1}|=1$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It rules out every order below $60$ for the non-abelian simple factor $G_i/G_{i+1}$, leaving $60$.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: Its part (b) is what makes a non-solvable $G$ have a composition factor that is non-abelian simple.
+- atom: grp.series.composition-series
+  capability: read
+  reason: It fixes the notation $G_i$ and the factors $G_i/G_{i+1}$ of the composition series used in the missing step.
 annotations:
   technique_note:
   - None from the registry. The step combines Lagrange's theorem with the Sylow cluster's list of small

@@ -28,6 +28,22 @@ references:
 - grp.homs.injective-iff-trivial-kernel
 - tech.extend-from-a-free-basis
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It gives the homomorphisms with $\varphi(a)=a$, $\varphi(b)=b^2$ and with $f(x_0)=x_0$, $f(x_i)=x_{i-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It shows that homomorphisms preserve powers and inverses, which is used to compute $\varphi(w)$ block by block and to evaluate $f(x_0^{-1}x_1)=x_0^{-1}x_0=e$.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Its product rule shows that the block concatenation in (a) is reduced, and it separates a non-empty reduced word such as $x_0^{-1}x_1$ from $e$ in (b).
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It turns the trivial kernel of $\varphi$ into injectivity in (a).
+- atom: grp.free.free-group
+  capability: read
+  reason: It identifies non-empty reduced words as different from $e$ and describes the free group $F(X)$ in (b).
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]]: both homomorphisms are defined by the images of the symbols. [[tech.test-against-infinite-groups]]:

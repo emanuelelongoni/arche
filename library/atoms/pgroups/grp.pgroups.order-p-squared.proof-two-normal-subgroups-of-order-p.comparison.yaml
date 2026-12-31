@@ -20,3 +20,25 @@ references:
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.false-order-two-primes-abelian
+requires:
+- atom: grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+  capability: read
+  reason: The comparison describes this proof's work in the quotient $G/Z(G)$ and its use of the cyclic-quotient lemma.
+- atom: grp.pgroups.order-p-squared.proof-centraliser-too-big
+  capability: read
+  reason: The comparison describes this proof's work with one element and its centraliser.
+- atom: grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p
+  capability: read
+  reason: The comparison describes this proof's use of two normal subgroups of order $p$ without mentioning the centre.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The cyclic-quotient and centraliser proofs both rely on this theorem to obtain a non-trivial centre.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The cyclic-quotient proof applies this lemma to the quotient $G/Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The centraliser proof needs only this theorem to control the index of the centraliser of an element.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The two-subgroups proof uses this theorem to make subgroups of order $p$ normal at index $p$.

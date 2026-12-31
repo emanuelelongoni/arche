@@ -39,3 +39,28 @@ references:
 - grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
 - grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
 - grp.actions.transporter-is-coset
+requires:
+- atom: grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
+  capability: recognise
+  reason: The comparison describes the orbit-map proof, the extra equivariance check, and its converse clause.
+- atom: grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
+  capability: recognise
+  reason: The comparison describes the proof built from a fixed point and its use of maps out of $G/L$.
+- atom: grp.actions.orbit-stabiliser.proof-coset-bijection
+  capability: recognise
+  reason: The orbit-map proof is identified as the coset proof of the orbit–stabiliser theorem with one more line.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: Both the orbit-map proof and its description use the lemma that the elements carrying one point to another form a coset.
+- atom: grp.actions.maps-between-coset-spaces
+  capability: read
+  reason: The fixed-point proof is said to use the description of maps out of a coset space, so this theorem is needed.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: read
+  reason: The fixed-point proof is said to use what equivariant maps do to stabilisers.
+- atom: grp.actions.stabilisers-conjugate
+  capability: read
+  reason: The fixed-point proof is said to use the conjugacy of stabilisers along an orbit.
+- atom: grp.actions.coset-action
+  capability: state
+  reason: The orbit-map proof quotes parts 3 and 4 of the action on left cosets for its final converse clause.

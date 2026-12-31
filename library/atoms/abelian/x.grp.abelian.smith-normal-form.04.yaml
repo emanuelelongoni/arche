@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $\mathbb{Z}^2 / \langle (3, 5) \rangle$ and $\mathbb{Z}^3 / \langle (2, 4, 6) \rangle$ in (a) and (c) are quotient groups.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: Part (c) asks for the torsion subgroup of a quotient of $\mathbb{Z}^3$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part (a) asks whether a quotient is torsion-free, and part (b) concerns elements of infinite order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) speaks of elements of infinite order and part (c) of elements of finite order.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) asks whether the specified elements together with $0$ form a subgroup.

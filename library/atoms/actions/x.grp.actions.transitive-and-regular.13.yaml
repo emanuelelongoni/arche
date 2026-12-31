@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis says that $G$ acts transitively on the set $X$ of $p$ elements.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal, written $N\trianglelefteq G$.

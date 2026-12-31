@@ -11,6 +11,13 @@ source:
   first: 347
   last: 355
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim quantifies over groups in which every subgroup is normal, so normality must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion asserts that the group is abelian, whose definition is needed.
 relations:
 - relation: illuminates
   target: grp.cosets.dedekind-group

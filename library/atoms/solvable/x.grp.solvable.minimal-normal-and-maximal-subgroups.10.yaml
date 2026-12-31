@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question concerns a finite solvable group $G$, and parts (b) and (c) ask whether $S_6$, $A_6$ and $S_5$ are solvable.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (a) assumes that $G$ acts transitively on $X$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Part (a) also assumes that the action on $X$ is primitive.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Parts (b) and (c) ask about the symmetric groups $S_6$ and $S_5$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) asks about $A_6$ and forbids using its simplicity.

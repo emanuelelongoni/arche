@@ -21,6 +21,10 @@ references:
 - grp.cosets.false-left-coset-is-right-coset
 - grp.cosets.normal-subgroup
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: From the definitions of $gH$ and $Hk$, $g=ge\in gH=Hk$ gives $g=hk$ for some $h\in H$, and then $Hg=Hhk=Hk$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

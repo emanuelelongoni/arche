@@ -32,6 +32,31 @@ references:
 - grp.zoo.q8
 - lesson.grp.order.poset
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The solution translates covering $\lbrace e \rbrace$ and being covered by the whole group into subgroup orders, so the definition of covering is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is named when the solution excludes subgroup orders other than $2$ and $4$ in the groups of order $8$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It supplies the fact that a subgroup of order $4$ or $8$ contains an element of order $2$ and hence a subgroup of order $2$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: It supplies the subgroup list of the cyclic group $C_8$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It provides the elements and normal form of $D_4$, from which the solution enumerates its subgroups by order.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: It defines the eight elements of $Q_8$ as matrices, from which the solution reads their orders and lists the subgroups.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 6 says that the number of subgroups distinguishes the subgroup posets, which is why the five different numbers already settle the question.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Statement 3 says that isomorphic groups have isomorphic subgroup posets, so nonisomorphic subgroup posets rule out isomorphic groups.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

@@ -17,3 +17,13 @@ task:
   form: prove
 references:
 - grp.order.disjoint-and-ordinal-sum
+requires:
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: read
+  reason: The question is to prove that the two sums defined there are partial orders and to compute their height and width.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The quantities $h_P, h_Q, w_P, w_Q$ and the requested height and width are stated in terms of chains and antichains.
+- atom: grp.order.poset
+  capability: read
+  reason: Two of the tasks are to prove that the constructed relations are partial orders, so reflexivity, antisymmetry and transitivity must be available.

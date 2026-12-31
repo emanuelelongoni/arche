@@ -12,3 +12,16 @@ source:
   last: 540
 references:
 - grp.order.knaster-tarski
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The proposed replacement hypothesis is that the map is order-preserving, whose definition fixes the condition being tested.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis about every chain having a supremum uses the definition of a chain in a poset.
+- atom: grp.order.supremum
+  capability: read
+  reason: The hypothesis about a chain having a supremum is stated in terms of least upper bounds, so that notion is needed.
+- atom: grp.order.bourbaki-witt
+  capability: read
+  reason: The opening reference to the fixed-point theorem and to its inflationary hypothesis is to this statement, whose hypothesis the false claim proposes to replace.

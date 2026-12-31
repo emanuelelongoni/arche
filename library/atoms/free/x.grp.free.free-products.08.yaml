@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The group $P = C_2 \ast C_2$ and the reduced sequences that encode its elements are needed in both parts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors $C_2$ are cyclic groups of order two.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) asks for conjugacy classes of elements of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) studies the elements of order $2$ in $P$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for the subgroups of index $2$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (b) asks for generators of each subgroup of index $2$.

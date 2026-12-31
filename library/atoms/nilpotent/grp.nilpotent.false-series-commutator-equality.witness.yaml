@@ -12,3 +12,13 @@ source:
   last: 584
 refutes: grp.nilpotent.false-series-commutator-equality
 references: []
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The classes and derived subgroup of $S_3$ identify $A_3$ as the second lower term and show that it is abelian.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The chain $S_3 > A_3 = A_3 = \cdots$ is read from the definition of the lower central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: apply
+  reason: The calculation $[\gamma_2, \gamma_2] = [A_3, A_3] = 1$ is a commutator of subgroups.

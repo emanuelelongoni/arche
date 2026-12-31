@@ -19,6 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis is a subnormal series $G=G_0\ge\cdots\ge G_n=1$ and the problem uses subnormal subgroups of the series.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The definition $L_i=G_{i+1}(G_i\cap N)$ and the expressions $G_iN$ and $G_{i+1}N$ use products of a subgroup with a normal subgroup.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: read
+  reason: The claimed factors are identified with the factors of the series induced on $N$ and on $G/N$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The final deduction when $G$ is finite is about the orders of the factors and their product.
 relations:
 - relation: specialises
   target: grp.series.schreier-refinement

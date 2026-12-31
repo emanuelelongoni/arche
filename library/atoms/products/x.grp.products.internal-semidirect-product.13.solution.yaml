@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.products.eg-d4-two-ways
 - grp.products.false-factor-unique-as-subgroup
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4 \times C_2$ and $C_4 \times C_2 \times C_2$ are read through the coordinatewise product denoted by $\times$.
+- atom: grp.products.complement
+  capability: read
+  reason: The argument decides whether $N_1$ and $N_2$ have a complement, a subgroup meeting them trivially and multiplying to $G$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It is used to conclude that both subgroups of order $2$ are normal because $G$ is abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It identifies the subgroup of order $4$ with $C_4$ and $N_2$ with $V_4$, and distinguishes these two groups.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The relations $N_1 \cap H_1 = \lbrace 0 \rbrace$ and $N_1+H_1=G$ recognise $G=N_1 \rtimes H_1$, and the same check with the roles exchanged gives the second decomposition.
 annotations:
   technique_note:
   - None from the registry. Both parts are found by listing the subgroups of small abelian groups.

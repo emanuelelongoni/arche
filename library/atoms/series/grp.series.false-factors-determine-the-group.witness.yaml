@@ -15,3 +15,16 @@ references:
 - grp.classification.order-up-to-7
 - grp.series.extension-problem
 - grp.series.order-from-factors
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The groups $C_4$ and $V_4$ are abelian, so the subgroups used in the displayed series are normal and the series are subnormal.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The theorem distinguishes $C_4$ and $V_4$ as the two non-isomorphic groups of order $4$, and describes $V_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives both quotients index $2$, hence order $2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $2$ is cyclic and therefore is $C_2$, giving the factors $C_2,C_2$ in both series.

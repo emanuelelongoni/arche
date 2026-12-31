@@ -16,6 +16,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.numbers.postulates
+  capability: read
+  reason: The values $0,1,2,3$ used in the contradiction are distinct natural numbers by the successor postulates.
+- atom: set.numbers.arithmetic
+  capability: read
+  reason: The map $g(y)=y+1$ and the resulting values $1,2,3$ use addition by one as the successor in the natural numbers.
 refutes: set.numbers.false-induction-suffices
 parts:
 - id: the-example

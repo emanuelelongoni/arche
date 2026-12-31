@@ -27,3 +27,25 @@ references:
 - grp.abelian.false-dual-isomorphic-infinite
 - grp.abelian.finite-structure
 - grp.abelian.isomorphism-criterion
+requires:
+- atom: grp.abelian.dual-group.proof-cyclic-factors
+  capability: read
+  reason: The factor-by-factor proof is the first proof compared, and the comparison describes the choices it makes.
+- atom: grp.abelian.dual-group.proof-count-killed-characters
+  capability: read
+  reason: The character-counting proof is the second proof compared, and the comparison describes its matching by counts and its lack of choices.
+- atom: grp.abelian.character-extension
+  capability: read
+  reason: The comparison quotes part 2 of the character extension theorem for the size of the annihilator of $G^n$.
+- atom: grp.abelian.isomorphism-criterion
+  capability: read
+  reason: The character-counting proof leaves the existence of an isomorphism to the criterion for two finite abelian groups to be isomorphic.
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: The comparison refers to the structure theorem, which states the existence of a primary cyclic decomposition of $G$ and the uniqueness of the orders of its cyclic factors.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The comparison uses the subgroups of $n$-th powers and of elements killed by $n$, written $G[n]$ and $G^n$.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The comparison identifies the characters killed by $n$ with the annihilator of $G^n$, so the annihilator notation is needed.

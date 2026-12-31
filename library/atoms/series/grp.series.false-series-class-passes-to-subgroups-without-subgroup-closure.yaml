@@ -9,3 +9,10 @@ source:
   first: 433
   last: 439
 references: []
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The assertion concerns poly-$\mathcal{X}$ groups and classes $\mathcal{X}$ closed under quotients, so the definition of poly-$\mathcal{X}$ groups is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis that the class is closed under quotients refers to quotient groups, whose definition is therefore needed.

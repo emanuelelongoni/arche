@@ -16,3 +16,16 @@ source:
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.units-mod-n-form-a-group
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The residues $1,3,5,7$ coprime to $8$ are recognised as a group under multiplication by the result on invertible classes modulo $n$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The congruences $3^2 = 9$, $5^2 = 25$ and $7^2 = 49$ all $\equiv 1 \pmod 8$ let part 4 of the theorem on generated subgroups bound each generated subgroup by two elements.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The failure of any single element to generate all four elements is what the definition of a cyclic group rules out.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The value $d=2$ says that two elements $3$ and $5$ suffice and no single element generates the group, so the definition of $d$ for a finitely generated group is used.

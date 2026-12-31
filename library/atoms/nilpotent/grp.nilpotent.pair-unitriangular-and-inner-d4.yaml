@@ -38,3 +38,40 @@ references:
 - grp.nilpotent.stability-group-nilpotent
 - grp.nilpotent.unitriangular-nilpotent
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: In Case 1, $V=\mathbb{F}_p^3$ under addition is treated as elementary abelian and its automorphisms as invertible $3\times 3$ matrices.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The matrices found in Case 1 form $U_3(\mathbb{F}_p)$ of order $p^3$, not abelian but of class $2$, and their commutators lie in the centre.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Both cases ask which automorphisms satisfy a condition and compute the resulting groups of automorphisms.
+- atom: grp.homs.centre-is-characteristic
+  capability: apply
+  reason: The assertion that the second condition holds for every automorphism of $D_4$ uses that every automorphism carries the centre onto itself.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: Case 2 identifies the four automorphisms as inner ones and concludes $\mathrm{Inn}(D_4)\cong D_4/Z\cong V_4$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The induced automorphism of $D_4/Z$ is shown to be the identity because it fixes the generators $rZ$ and $sZ$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Case 1 uses the centre of $U_3(\mathbb{F}_p)$, and Case 2 starts with $Z=Z(D_4)=\lbrace e,r^2\rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Case 2 uses the induced automorphism of $D_4/Z$ and the quotient $D_4/Z$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 2 uses the generators $r,s$ of $D_4$, the orders of $r^{\pm1}$ and $s$, and the relation $r^2$ central.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The quotient $D_4/Z$ is identified as the Klein four-group $V_4$, which is abelian.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The facts $Z(D_4)=\lbrace e,r^2\rbrace$ and $D_4/Z\cong V_4$ are used to identify $\mathrm{Inn}(D_4)$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The closing comparison of class $2$, class $1$ and the number of steps uses the notion of nilpotency class.

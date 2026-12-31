@@ -24,6 +24,13 @@ references:
 - grp.series.direct-decomposition-exists
 - grp.series.direct-factors-compose
 - tech.induct-on-the-order
+requires:
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: When $G$ is indecomposable, the one-term list consisting of $G$ itself is the required Remak decomposition.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Part 2 combines the decompositions of $H$ and $K$ into an internal direct decomposition of $G = H \times K$.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]].'

@@ -15,3 +15,19 @@ source:
 references:
 - grp.series.arithmetic-from-jordan-holder
 - grp.series.order-from-factors
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: state
+  reason: It gives the composition series of $C_{60}$ with factors $C_2,C_2,C_3,C_5$ and their orders.
+- atom: grp.permutations.a5-simple
+  capability: state
+  reason: The example needs that $A_5$ is simple, so that $A_5>1$ is its only composition series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both groups are described through their composition series.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The conclusion speaks of the composition factors of a finite group and their number.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The conclusion that the composition factors determine the order of a finite group uses this theorem.

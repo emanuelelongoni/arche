@@ -18,3 +18,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks that $M$ and $N$ are normal subgroups and that every term be normal in the term before it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) compares the quotients of consecutive terms of the two chains.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Both chains contain the product $MN$ of the two subgroups.
+- atom: grp.homs.butterfly
+  capability: read
+  reason: Part (b) asks for choices of $A$, $A_0$, $B$, $B_0$ from which the butterfly lemma gives each isomorphism.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The six subgroups that part (b) asks to check are those of a butterfly configuration.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for isomorphisms between the quotients of the two chains.

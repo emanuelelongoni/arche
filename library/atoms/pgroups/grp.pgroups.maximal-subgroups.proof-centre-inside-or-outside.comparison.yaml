@@ -17,3 +17,25 @@ source_proof_group:
 - grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
 references:
 - grp.pgroups.normalisers-grow
+requires:
+- atom: grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
+  capability: read
+  reason: This is the normaliser proof compared with the centre-position proof.
+- atom: grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside
+  capability: read
+  reason: This is the centre-position proof that splits according to whether the centre lies inside $M$ or not.
+- atom: grp.pgroups.normalisers-grow
+  capability: read
+  reason: The comparison says the normaliser proof is short because the work was done in the theorem on normalisers growing.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The contrast says that the normaliser proof never uses the centre while the centre-position proof needs it.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The common final fact is about a non-trivial $p$-group with only two subgroups.
+- atom: grp.foundations.no-proper-subgroups
+  capability: apply
+  reason: The fact that a group with only two subgroups has prime order is what gives the index in both proofs.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The extra conclusion for Case 1 speaks of the quotient $G/M$ and its relation to the abelian group $Z(G)$.

@@ -17,3 +17,10 @@ source:
 refutes: grp.series.false-subnormal-defect-at-most-two
 references:
 - grp.series.normal-closure-series
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The witness asserts that $\langle s \rangle$ has defect exactly $3$, so the definition of defect for a subnormal subgroup is needed.
+- atom: grp.series.normal-closure-series
+  capability: apply
+  reason: This theorem turns the computed normal closure chain $D_8 > \langle r^2, s \rangle > \langle r^4, s \rangle > \langle s \rangle$ into the statement that $\langle s \rangle$ has defect $3$.

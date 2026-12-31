@@ -30,6 +30,28 @@ references:
 - grp.pgroups.centre-nontrivial
 - tech.induct-on-the-order
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $y\ne e$ is taken in $Z(G)$, and every element commutes with $z$ because $z$ lies in $Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that the order of $y$ is $p^j$ and that $G/P$ has order $p^{n-1}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns the order of $y$ into the size of $\langle y\rangle$ and gives the subgroup $P=\langle z\rangle$ of order $p$ its $p$ elements.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $z=y^{p^{j-1}}$ has order $p^j/\gcd(p^j,p^{j-1})=p$ by this formula.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The calculation $g z^i g^{-1}=z^i$ shows that every conjugate of an element of $P$ stays in $P$, which makes $P$ normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induction hypothesis is applied inside the quotient group $G/P$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1, 2, 4 and 5 lift the chain from $G/P$ to subgroups $H_k$ containing $P$, preserving inclusion, order and normality.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]].'

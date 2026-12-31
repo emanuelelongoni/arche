@@ -24,3 +24,22 @@ source:
 references:
 - grp.linear.bruhat
 - grp.linear.fano-plane
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Statement 2 reads $w(1)$ and $w(2)$ from ranks of corner blocks, and statement 3 reads the last column from $\dim(V_i\cap gV_j)$.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The cell-size formula gives the sizes $8\cdot2^{\ell(w)}$ in the table.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order $|G|=168$ of $GL_3(\mathbb{F}_2)$ is obtained from the order formula.
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The standard point $p_0=\langle e_1\rangle$ and line $L_0=V_2$ and the count $21=7\cdot3$ refer to the Fano plane.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The symbol $g\cdot\mathcal{V}=(p,L)$ and the standard flag used in the last column require the definition of a complete flag.
+- atom: lin.rank.minors
+  capability: apply
+  reason: The conditions $\mu=0$ and $\mu\ne0$, where $\mu=g_{21}g_{32}-g_{31}g_{22}$ is a $2\times2$ minor, decide the relevant corner ranks.

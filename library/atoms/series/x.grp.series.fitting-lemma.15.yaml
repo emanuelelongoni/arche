@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The exercise starts with a normal endomorphism and in part (b) assumes that it is nilpotent; both terms are defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $\operatorname{im} f \le Z(G)$ and the hypothesis $Z(G)=1$ use the centre.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Part (c) assumes that $G$ is indecomposable before asking for all normal endomorphisms.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Part (c) also assumes that the indecomposable group $G$ satisfies Max-n and Min-n.

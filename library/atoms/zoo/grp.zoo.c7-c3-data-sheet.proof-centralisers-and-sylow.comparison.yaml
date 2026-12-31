@@ -17,3 +17,10 @@ source_proof_group:
 - grp.zoo.c7-c3-data-sheet.proof-centralisers-and-sylow
 references:
 - grp.zoo.affine-group-of-fp
+requires:
+- atom: grp.zoo.c7-c3-data-sheet.proof-conjugate-the-translation
+  capability: read
+  reason: The comparison describes the direct proof as computing in the model, naming every class and subgroup, and identifying the order-$3$ subgroups as point stabilisers.
+- atom: grp.zoo.c7-c3-data-sheet.proof-centralisers-and-sylow
+  capability: read
+  reason: The comparison says this proof uses only that $G$ has order $21$ and is not abelian, so the numbers are forced without naming the elements.

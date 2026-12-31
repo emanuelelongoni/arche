@@ -26,6 +26,22 @@ references:
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The names $0$ and $m$ of $[0]_m$ and the classes $[kx]_n$ are residue classes modulo $m$ and $n$.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The criterion that changing $x$ to $x+am$ must not change $[kx]_n$ decides whether the rule is a map.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Part (c) uses that a homomorphism sends sums and inverses to sums and inverses and has a kernel.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $n_1 | k m_1$ to $n_1 | k$ uses Euclid's lemma because $n_1$ and $m_1$ are coprime.
+- atom: grp.homs.induced-homomorphism
+  capability: apply
+  reason: The converse reads the map as induced by $x\mapsto[kx]_n$ once its kernel contains $m\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'

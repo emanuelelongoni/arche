@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question concerns a homomorphism $f \colon G \to K$ and its kernel $\ker f$, so these terms must be understood.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Parts (a) and (c) ask for $f^{-1}(f(H))$ and $f(f^{-1}(L))$, so image and preimage of a subset are required.

@@ -23,6 +23,34 @@ references:
 - grp.products.false-one-normal-suffices
 - tech.recognise-a-product-from-inside
 - tech.recognise-a-product-from-inside.eg-hexagon
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Steps 1 to 4 give $A_4 = V \rtimes H$, so the wrong step is the claim that the decomposition is direct.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $(1\,2)(3\,4)$ relabels the cycle $(1\,2\,3)$ as $(2\,1\,4) = (1\,4\,2)$, which shows $H$ is not normal.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It is needed to identify $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and to see that $(1\,4\,2)$ is not in it.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $(1\,2\,3)$ has order $3$, its generated subgroup has exactly the three displayed powers.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies the fact that $V_4$ is abelian, so the product $V_4 \times C_3$ is abelian.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The contradiction uses that $A_4$ is not abelian because $(1\,2)(3\,4)$ does not commute with $(1\,2\,3)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves commutativity, so $A_4$ cannot be isomorphic to the abelian group $V_4 \times C_3$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: It defines the internal direct product of two subgroups, requiring both subgroups to be normal as well as their product being the whole group and their intersection being trivial.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A normal subgroup contains every conjugate of its elements; $H$ does not contain the conjugate $(1\,4\,2)$ of $(1\,2\,3)$, so it is not normal.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]: the repair is its last clause, "direct exactly when $H$

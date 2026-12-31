@@ -18,3 +18,16 @@ source_proof_group:
 - grp.classification.order-30.proof-through-twice-odd
 references:
 - grp.sylow.order-pqr
+requires:
+- atom: grp.classification.order-30.proof-by-counting
+  capability: read
+  reason: The comparison describes this proof as using the Sylow theorems, the lists $\{1,10\}$ and $\{1,6\}$, and the inequality $44>30$.
+- atom: grp.classification.order-30.proof-through-twice-odd
+  capability: read
+  reason: The comparison identifies this as the index-$2$ proof, which obtains the subgroup of order $15$ from the theorem on groups of order twice an odd number.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: The comparison says both proofs need the fact that a group of order $15$ is cyclic, using that $3$ does not divide $5-1$.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: The comparison says both proofs end with the theorem on a cyclic half.

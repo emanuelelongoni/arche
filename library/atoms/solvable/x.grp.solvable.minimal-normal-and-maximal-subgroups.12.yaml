@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks for all chief series and chief factors of the three groups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) concerns $S_4$ and its permutations.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part (b) concerns the affine group of $\mathbb{F}_7$ of order $42$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: Part (c) concerns $SL_2(\mathbb{F}_3)$ of order $24$.

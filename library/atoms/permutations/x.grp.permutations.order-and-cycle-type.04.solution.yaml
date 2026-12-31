@@ -33,6 +33,16 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.involution-class-sizes
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table's types $1^6$, $1^4 2^1$ and the others are read in the notation for cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The theorem counts each cycle type, giving entries such as $720/(24\cdot2)=15$ and $720/48=15$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order column is obtained by taking the least common multiple of the cycle lengths of each type.
 annotations:
   technique_note:
   - None from the registry. The solution applies the counting theorem and the order theorem to each partition of

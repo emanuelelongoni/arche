@@ -12,3 +12,10 @@ source:
   last: 491
 references:
 - grp.products.crt
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The assertion concerns the groups of units modulo $m$, $n$ and $mn$, so the construction of those groups is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It asks whether these unit groups are cyclic, so the definition of a cyclic group is used.

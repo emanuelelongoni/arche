@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines $E_2$, $O_2$ and the translation $t_a$ in the normal form $f=t_a s$ with $s\in O_2$.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: It defines $\mathrm{Rot}(\theta)$ and $\mathrm{Ref}(\varphi)$, the two kinds of $s$ whose fixed points are to be found.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Parts (a) to (c) ask for the fixed points of $f$, so the notion of a point fixed by a map is needed.
+- atom: lin.coords.basis
+  capability: read
+  reason: Part (c) asks to write $a$ in the basis $u_\varphi,v_\varphi$, which uses coordinates in a basis.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (d) asks which elements of $E_2$ are conjugate in $E_2$ to an element of $O_2$, which uses this definition of conjugacy.

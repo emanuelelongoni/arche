@@ -14,3 +14,25 @@ references:
 - grp.pgroups.central-product
 - grp.pgroups.central-product-of-extraspecial-groups
 - grp.pgroups.centre-index-at-least-p-squared
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The construction is the central product of $C_4$ and $D_4$ along $\theta(c^2)=r^2$, in the general sense where $A$ is not the whole centre.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The notation $D_4=\langle r,s\rangle$ and $Z(D_4)=\langle r^2\rangle$ comes from the data for $D_4$.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The conclusion that $P$ is not extraspecial compares the order of $Z(P)$ with the defining condition for an extraspecial $p$-group.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: Since $P$ is non-abelian and $Z(P)$ contains $\langle c\rangle$ of order $4$, the centre-bound forces $|Z(P)|=4$ exactly.
+- atom: grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor
+  capability: apply
+  reason: The formulas $[c^k g,c^l h]=[g,h]$ and $(c^k g)^2=c^{2k}g^2$ for $g,h \in D_4$ are taken from the cited proof of the central-product theorem.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The equality $P'=\Phi(P)=\langle z\rangle$ involves the derived subgroup $P'$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: read
+  reason: The equality $P'=\Phi(P)=\langle z\rangle$ also involves the Frattini subgroup of the $2$-group $P$.

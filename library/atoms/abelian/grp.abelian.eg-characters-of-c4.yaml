@@ -23,3 +23,22 @@ source:
 references:
 - grp.abelian.annihilator-correspondence
 - grp.abelian.dual-of-cyclic
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The example works with $C_4=\langle g\rangle$, its elements and its powers as the cyclic group of order four.
+- atom: grp.abelian.character
+  capability: read
+  reason: The characters $\chi_j$ satisfy $\chi_j(g^k)=i^{jk}$ and form the dual group, so the definition of a character is needed.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: The assertion that the displayed characters are all characters and that $\widehat{C_4}=\langle\chi_1\rangle=\langle\chi_3\rangle$ comes from this proposition.
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: The identification of $H^\perp$ and the relation $H^\perp\cong\widehat{C_4/H}$ with its order as an index are uses of the annihilator correspondence.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The claim that a homomorphism $C_4\to\widehat{C_4}$ is fixed by the image of $g$ and is an isomorphism exactly when that image generates uses this theorem on homomorphisms out of a cyclic group.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The choice between the two isomorphisms is described as a choice between the two generators of $\mu_4$, so the notation for the fourth roots of unity is needed.

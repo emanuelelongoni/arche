@@ -21,3 +21,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question counts elements lying in Sylow $2$-, $3$- and $5$-subgroups, so it uses the definition of a Sylow $p$-subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a), (c) and (d) speak of elements of order $5$, $3$, $6$, $10$ and $15$, so the order of an element is needed.

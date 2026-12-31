@@ -20,3 +20,10 @@ source_proof_group:
 - grp.series.endomorphisms-under-chain-conditions.proof-largest-kernel-with-the-same-quotient
 references:
 - grp.series.fitting-lemma
+requires:
+- atom: grp.series.endomorphisms-under-chain-conditions
+  capability: read
+  reason: The discussion of part 1 and its dual part 2 is about the two assertions of this theorem.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The claim that $K_k = \ker f^k$ belongs to the family uses that $f^k$ is surjective and hence $G/K_k \cong G$.

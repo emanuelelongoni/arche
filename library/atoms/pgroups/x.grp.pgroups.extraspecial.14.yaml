@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The hypothesis and part (b) concern extraspecial groups of orders $p^{1+2n}$ and $p^{2n-1}$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: '$G$ is assumed to have exponent $p^2$, and the set $K$ collects the elements satisfying $x^p=e$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) asserts that $K$ is a subgroup of index $p$ in $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z=Z(G)$ and the centre $Z(K)$ are used in parts (a) and (b).
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (a) states that $Z(K)$ is elementary abelian of order $p^2$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: Part (b) asks to write $K=E\times\langle w\rangle$ as an internal direct product.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: read
+  reason: It defines a symplectic family for $z$, the notion used to state the conclusion of part (c).

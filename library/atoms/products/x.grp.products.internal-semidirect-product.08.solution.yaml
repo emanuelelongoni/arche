@@ -28,6 +28,34 @@ references:
 - grp.zoo.dn
 - grp.zoo.dn-centre
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, which is used for $\langle\rho\rangle$ and for $E$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form distinguishes rotations from elements $\rho^k\sigma$ and shows why the listed elements give the stated subgroup sizes.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The criterion supplies $D_m=\langle\rho\rangle\rtimes\langle\sigma\rangle$ and $D_{2n}=E\rtimes\langle\rho\sigma\rangle$ from the order counts and trivial intersection.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It gives the order $n$ of $\rho^2$ from the order $2n$ of $\rho$.
+- atom: grp.zoo.dihedral-generator-recognition
+  capability: apply
+  reason: The generators $\rho^2$ and $\sigma$ satisfy the dihedral relations and generate the subgroup $E$ of order $2n$, so the recognition theorem gives $E\cong D_n$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: A complement $K$ of $E$ has order $2$ because its trivial intersection with $E$ makes the product of the subgroup orders fill the group.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: For $D_{2n}$ the centre is $\lbrace e,\rho^n\rbrace$, so any central element of an order-two subgroup must be $\rho^n$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of the order-two complement $K$ forces the conjugate of its non-identity element to stay in $K$.
+- atom: x.grp.products.internal-semidirect-product.03.solution
+  capability: apply
+  reason: Exercise 3 supplies the step from the trivial action of $\langle\rho^n\rangle$ to the internal direct product of $E$ and $K$ when $n$ is odd.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] in (a) and (b).'

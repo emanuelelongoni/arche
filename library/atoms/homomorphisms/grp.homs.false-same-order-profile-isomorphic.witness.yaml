@@ -18,3 +18,19 @@ refutes: grp.homs.false-same-order-profile-isomorphic
 references:
 - grp.homs.isomorphism-invariants
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The witness takes $H$ to be the Heisenberg group of upper unitriangular $3 \times 3$ matrices over $\mathbb{Z}/3$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The source $G = C_3 \times C_3 \times C_3$ is described as triples of integers modulo $3$ under componentwise addition, so $\mathbb{Z}/3$ as a group is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness compares orders by showing the identity has order $1$ and every other element has order $3$ in both groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The final distinguishing check uses that $G$ is abelian and $H$ is not, with $[1, 0, 0][0, 1, 0] = [1, 1, 1]$ while $[0, 1, 0][1, 0, 0] = [1, 1, 0]$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: By part 3 an isomorphism preserves being abelian, so $G$ and $H$ cannot be isomorphic.

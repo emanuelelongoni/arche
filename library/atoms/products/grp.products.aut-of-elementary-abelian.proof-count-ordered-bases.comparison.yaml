@@ -18,3 +18,13 @@ source_proof_group:
 - grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear
 - grp.products.aut-of-elementary-abelian.proof-count-ordered-bases
 references: []
+requires:
+- atom: grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear
+  capability: reconstruct
+  reason: The comparison describes this as the linearity proof, which identifies the group with $GL_n(\mathbb{F}_p)$ and then quotes linear algebra for the count.
+- atom: grp.products.aut-of-elementary-abelian.proof-count-ordered-bases
+  capability: reconstruct
+  reason: The comparison describes this as the generator-image proof, which proves the count from scratch and proves the $p^k$ size in Step 2 with subgroups.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison's statement that one proof adds an isomorphism with a matrix group is about the general linear group $GL_n(\mathbb{F}_p)$.

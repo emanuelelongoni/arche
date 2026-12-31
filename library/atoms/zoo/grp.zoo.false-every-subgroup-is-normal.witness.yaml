@@ -14,6 +14,16 @@ refutes: grp.zoo.false-every-subgroup-is-normal
 references:
 - grp.foundations.exponent-two-abelian
 - grp.zoo.s3-subgroup-lattice
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality requires every conjugate of $(1\,2)$ to stay in $\langle (1\,2) \rangle$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It lists $\langle (1\,2) \rangle$ and $\langle (1\,3) \rangle$ as different subgroups of $S_3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,2)$ by $(2\,3)$ relabels it as $(1\,3)$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B1.lean
   declaration: Arche.Lessons.Sol.L8.B1.s3_not_normal

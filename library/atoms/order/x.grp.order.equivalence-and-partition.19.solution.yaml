@@ -28,6 +28,37 @@ references:
 - grp.order.false-sharing-a-power
 - grp.order.kernel-of-a-map
 - grp.order.zorn
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The checks of reflexivity, symmetry and transitivity use the defining laws of an equivalence relation on the set $G$ with $e$ removed.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It gives $x \in \langle x\rangle$ and says that $\langle z\rangle$ consists of the powers of $z$, which is used throughout the cyclic-subgroup arguments.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Subgroup closure under products and inverses is what forces a subgroup containing $(0, 1)$ and $(1, 1)$ to contain $(1, 0)$ and one containing $i$ and $j$ to contain $k = ij$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The cyclic group data identify $C_6$ as cyclic and give the coordinate groups in $C_2 \times C_4$ their orders, so $C_6$ has all elements related and no element of $C_2 \times C_4$ can have order $8$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It shows that the non-trivial cyclic subgroups of $S_3$ are the three of order $2$ and $A_3$, which gives the stated classes.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product definition gives the additive coordinate description used for $(0, 2)$, $(0, 1)$, $(1, 1)$ and $(1, 0)$ in $C_2 \times C_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The definition gives the group of eight elements $Q_8$, so with no element of order $8$ it cannot be cyclic.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies $-1 = i^2 = j^2$ and $k = ij$, the two products behind the chain $i \sim -1 \sim j$ and the conclusion that all of $Q_8$ is contained.
+- atom: grp.order.kernel-of-a-map
+  capability: recognise
+  reason: It lets the map from each $x$ to its unique maximal cyclic subgroup $M(x)$ be recognised as giving an equivalence relation.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: It turns the class decomposition into the count $|G| - 1$ obtained by summing the sizes $|M| - 1$ over maximal cyclic subgroups.
 annotations:
   technique_note:
   - None from the registry. The relation is shown to be the kernel of a map, which is the move of [[grp.order.kernel-of-a-map]],

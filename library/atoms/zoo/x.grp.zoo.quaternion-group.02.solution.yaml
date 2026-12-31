@@ -19,6 +19,16 @@ references:
 - grp.zoo.q8-multiplication
 - grp.zoo.q8-versus-d4
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The elements $I,-I$ and $\pm A,\pm B,\pm C$ are the eight elements of $Q_8$ whose powers are being counted.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The identities $I^2=(-I)^2=I$ and $(\pm X)^2=-I$ for $X\in\lbrace A,B,C\rbrace$ are read from the multiplication theorem for $Q_8$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusions that $-I$ has order $2$ and the six others have order $4$ use the criterion that their square is not $I$ while their fourth power is.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -26,3 +26,16 @@ references:
 - grp.solvable.orders-pq-p2q-pqr-solvable
 - grp.solvable.p-groups-solvable
 - grp.sylow.eg-table-below-60
+requires:
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: The orders that are powers of a prime are settled by the theorem that finite groups of prime-power order are solvable.
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: The shapes $pq$, $p^2q$ and $pqr$ are settled by the theorem covering those three factorisation shapes.
+- atom: grp.solvable.burnside-paqb
+  capability: apply
+  reason: The six remaining orders all have two prime factors, so Burnside's theorem settles them.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The sorting asks which rule settles the solvability of a group of each order, so the definition of a solvable group is used.

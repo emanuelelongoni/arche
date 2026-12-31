@@ -52,6 +52,46 @@ references:
 - grp.linear.element-order-in-gl2-by-eigenvalues
 - tech.distinguish-by-an-invariant
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: read
+  reason: The computations use the trace and determinant of $2\times 2$ matrices and the identity $ps-1=qr$ from determinant $1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The cases $t=0,1,-1$ are decided by identifying the least positive power of $M$ that equals $I$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The proof uses that the order divides $6$ once $M^6=I$, and that no smaller exponent equal to $I$ excludes the corresponding orders.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The words such as $(x\,y^{-1})^6$ are checked to be non-empty and reduced because their adjacent letters are not inverses.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: A non-empty reduced word with value $I$ is exactly what shows that the pair is not a free basis.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: In (d), from $u^2\mid jv^2$ and the absence of a common prime factor of $u$ and $v$, one concludes that $u^2\mid j$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The entries of $w(a_m,b_m)$ are evaluated as polynomials in $m$, and the equation $w(a_{m_0},b_{m_0})=I$ gives $P_w(m_0)=0$.
+- atom: grp.free.sanov-subgroup
+  capability: apply
+  reason: The proof uses $w(a_2,b_2)\ne I$ to get a non-zero polynomial and uses the theorem for $m_1=3+2\sqrt2>2$ in part (f).
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Each non-zero polynomial $P_w$ has only finitely many roots, so the exceptional values of $m$ are finite-stage by finite-stage.
+- atom: set.size.countable-union
+  capability: apply
+  reason: There are countably many words, so the union of their finitely many roots is countable.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: The conclusion that there are uncountably many $m$ with $|m|<2$ outside the countable exceptional set uses that such an interval is not countable.
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: The map $u+v\sqrt2\mapsto u-v\sqrt2$ is the embedding of $\mathbb{Q}(\sqrt2)$ obtained by sending $\sqrt2$ to its other root, so it respects sums and products.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The products $a_m^p b_m^q$, $M^2$ and the commutator are computed entry by entry with the row-by-column formula for matrices over a ring.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the form "the

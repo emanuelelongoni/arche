@@ -36,6 +36,31 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The subgroup lattice of $D_4$ supplies the normal subgroups and the subgroups of order $4$ used in part (a), including the fact that every order-$4$ subgroup contains $r^2$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The criterion for being a complement decides, for each normal subgroup in part (a) and for $N = \langle v \rangle$ in part (b), which listed subgroups are complements.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives the order of a complement from the order of the normal subgroup, which is used when a complement has order $4$ or is a plane in part (b).
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The orbits under conjugation give the numbers of conjugacy classes of complements in parts (a) and (b).
+- atom: grp.pgroups.eg-small-elementary-abelian-counts
+  capability: apply
+  reason: The subgroup count for $\mathbb{F}_2^3$ yields the $7$ planes and the $3$ planes containing $v$ in part (b).
+- atom: grp.solvable.schur-zassenhaus-conjugacy
+  capability: apply
+  reason: Part (d) invokes the conjugacy theorem to assert that the complements form one conjugacy class in the coprime case.
+- atom: grp.products.conjugates-of-a-complement
+  capability: apply
+  reason: 'The number of conjugates of a complement is $[N : C_N(H)]$, which gives the divisor of $|N|$ in part (d).'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_N(H)$ occurring in that count is the centraliser in $N$ of $H$, so its defining property is needed.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.drop-a-hypothesis]], [[tech.act-by-conjugation-on-subgroups]].'

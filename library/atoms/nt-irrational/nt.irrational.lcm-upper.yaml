@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: '$d_n$ is the least common multiple of $1,2,\ldots,n$, so its meaning is given by the lcm definition.'
+- atom: top.dyadic.floor
+  capability: read
+  reason: The factorials $\lfloor\frac n2\rfloor!$ and the other floors in $M_n$ require the floor function.
 relations:
 - relation: contrasts-with
   target: nt.elementary-primes.chebyshev

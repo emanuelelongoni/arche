@@ -12,3 +12,13 @@ source:
   last: 484
 refutes: grp.permutations.false-alternating-odd-subgroup-contains-a-transposition
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed elements are read in cycle notation, and none is a transposition.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The two odd and two even elements are classified by the sign computed from their cycle forms.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The witness uses the terms odd and even for the elements of the cyclic subgroup.

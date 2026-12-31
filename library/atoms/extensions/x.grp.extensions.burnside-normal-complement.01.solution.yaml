@@ -39,6 +39,37 @@ references:
 - grp.classification.order-12
 - grp.sylow.counting
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: For the abelian rows, Burnside's theorem supplies the normal complement once $P$ is central in $N_G(P)$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The table and the discussions of complements refer to a normal $p$-complement, so its definition is needed to read the answer.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For $D_6$ the alternatives $1$ or $3$ for the number of Sylow $2$-subgroups, and the order $12/3 = 4$ of $N_G(P)$, use the counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The subgroup $\langle r^2 \rangle$ is called normal because it is the only subgroup of order $3$, and a normal $3$-complement is ruled out when there are three Sylow $2$-subgroups, both by uniqueness.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The $A_4$ row uses that $V_4$ is the Sylow $2$-subgroup and that there are four Sylow $3$-subgroups.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The claim that $P = V_4$ is not central in $A_4$ uses that $(1\,2\,3)$ moves its involutions, so the elements and classes of $A_4$ are needed.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_6$ the description of elements as rotations or reflections gives the element orders and the product of two distinct reflections.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The computations $N_G(P)=G$ and $N_G(P)=P$ identify the normaliser of $P$ with $G$ or with $P$, using the definition of $N_G(P)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The entries yes and no for $P$ central in $N_G(P)$ concern whether $P$ lies in the centre.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The computation of $\langle c \rangle \cap \langle d \rangle = \lbrace e \rbrace$ from the orders $3$ and $4$ uses that subgroups of coprime orders meet trivially.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], for the number of Sylow $2$-subgroups of $D_6$ and $\mathrm{Dic}_3$.'

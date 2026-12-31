@@ -30,6 +30,31 @@ references:
 - grp.abelian.finitely-generated-structure
 - tech.extend-a-homomorphism-one-element-at-a-time
 - tech.split-with-a-section
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: The quotient $A/D$ is written as an internal direct sum of cyclic subgroups, some infinite and some of orders $n_j$, by the structure theorem.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commutativity in $A$ is used both when adjusting the lifts and when checking that the formula for $s$ is a homomorphism.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $A$ is abelian, the subgroup $D$ is normal, so the quotient $A/D$ and the complement condition make sense.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map $A\to A/D$ has kernel $D$, so an element such as $n_jy'_j$ lying over $0$ belongs to $D$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The definition on sums is checked to be well defined and to respect addition, hence to define the homomorphism $s$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $K=s(A/D)$ of the homomorphism $s$ is a subgroup of $A$.
+- atom: grp.products.complement
+  capability: apply
+  reason: Since $s$ sends each coset to an element over it, its image $K=s(A/D)$ meets $D$ trivially and is the complement stated in the text.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The complementary subgroups $D$ and $K$ in the abelian group $A$ give the direct decomposition $A=D\oplus K$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]]; [[tech.extend-a-homomorphism-one-element-at-a-time]] would also do.'

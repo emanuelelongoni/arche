@@ -19,6 +19,19 @@ references:
 - grp.extensions.false-central-with-abelian-quotient-is-abelian
 - grp.extensions.false-every-extension-splits
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: Item 1 gives $z\,z'^{-1}=[s(x), s(y)]$, the value of the commutator pairing, and item 6 says that $f_s(x,y)=f_s(y,x)$ holds exactly when $G$ is abelian.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The central corrections $f_s(x, y)$ attached to the section $s$ are the factors whose symmetry step (4) wrongly assumes.
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: The section $s$ selects the representatives $s(x)$ and $s(y)$ whose two products are being compared.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The counterexample uses that $Q_8 / \lbrace \pm 1 \rbrace \cong V_4$ is abelian while $Q_8$ is not.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'

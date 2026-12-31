@@ -12,6 +12,16 @@ source:
   last: 209
 refutes: tech.count-two-ways.false-sylows-share-no-elements
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness takes $D_6$ with rotation $r$ and reflection $s$, and writes its elements as $r^j s$.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The three subgroups $\{e,r^3,r^js,r^{j+3}s\}$ for $j=0,1,2$ are exactly the subgroups of order $4$, hence the three Sylow $2$-subgroups.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The elements of order $2$ are the six reflections together with the half turn $r^3$, giving $7$ in all and $3$ in each listed Sylow subgroup.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B39.lean
   declaration: Arche.Lessons.Sol.L8.B39.sylows_share_elements

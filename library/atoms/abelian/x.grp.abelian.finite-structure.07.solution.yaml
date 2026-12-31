@@ -18,6 +18,19 @@ references:
 - grp.abelian.false-cyclic-decomposition-unique-as-subgroups
 - grp.abelian.false-subgroup-of-given-order-unique
 - grp.abelian.type-of-p-group-unique
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The quoted assertion in step (4) is true for one cyclic group, whose two subgroups of the same order coincide.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Step (1) is checked by the rule that an element of a product has order the least common multiple of its component orders.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The property $(z_1 \cdots z_m)^n = e$ exactly when every $z_i^n = e$, and the decompositions used in the example, rely on the internal product description.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Step (5) is correct because quotienting an internal direct product by one direct factor leaves the other factors.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its warrant.

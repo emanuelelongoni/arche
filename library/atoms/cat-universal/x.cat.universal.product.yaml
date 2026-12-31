@@ -14,6 +14,25 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: Part (a) asks to extend $F$ to a functor $\mathcal D^{\mathrm{op}}\to\mathbf{Set}$, so functoriality on arrows and composition is used.
+- atom: cat.square.opposite
+  capability: read
+  reason: The functor $F$ is defined on $D^{op}$, so the opposite category of $D$ is needed to read its arrows.
+- atom: cat.universal.element
+  capability: read
+  reason: Part (a) asks that the universal elements of $F$ are the products, so the definition of universal element is needed.
+- atom: cat.products.binary
+  capability: read
+  reason: The objects to be identified with universal elements are products of $X$ and $Y$, whose defining arrows are pairs $(f,g)$.
+- atom: cat.order.thin
+  capability: read
+  reason: Part (b) reads a partially ordered set as a category, where the order relations become the only arrows between objects.
+- atom: grp.order.poset
+  capability: read
+  reason: Part (b) speaks of a partially ordered set, whose order relation is needed before it is read as a category.
 exercises:
 - atom: cat.universal.element
   capability: apply

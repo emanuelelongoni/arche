@@ -14,3 +14,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_{p^a}\times C_{p^b}$ in the question is an external direct product of two cyclic groups.
+- atom: grp.series.characteristic-series
+  capability: read
+  reason: The symbol $\operatorname{ch}(G)$ refers to the characteristic-series length defined for this kind of group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_{p^a}$ and $C_{p^b}$ are cyclic groups of the indicated orders.

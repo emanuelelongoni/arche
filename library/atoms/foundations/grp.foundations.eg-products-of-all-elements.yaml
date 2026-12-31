@@ -14,3 +14,19 @@ source:
   first: 300
   last: 307
 references: []
+requires:
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: Parts 1 and 2 decide the product from the number of elements of order $2$ in each of the four groups.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: In the additive group $\mathbb Z/6$ classes are added by adding integers, so the sum is the class of $15$, which is $3$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It supplies $V_4=\lbrace e,a,b,ab\rbrace$ with $a^2=b^2=e$ and $ab=ba$ for the product computation.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the groups $(\mathbb{Z}/8)^{\times}$ and $(\mathbb{Z}/7)^{\times}$ used in the last two products.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Determining the elements of order $2$ in the four groups uses the definition of the order of an element.

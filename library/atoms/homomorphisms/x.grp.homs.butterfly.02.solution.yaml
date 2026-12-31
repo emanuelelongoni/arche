@@ -28,6 +28,31 @@ references:
 - grp.homs.eg-s4-modulo-v4
 - tech.multiply-by-a-normal-subgroup
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The subgroups $C$, $K$, $L$, $L_0$, $R$ and $R_0$ are read off from the butterfly configuration.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: The isomorphism $A_4/V_4 \cong T$ is the butterfly lemma applied to these subgroups.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normality of $V_4$ in $A_4$ is obtained from its normality in $S_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection $V_4 \cap T = {e}$ follows because its order divides $4$ and $3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product $V_4T$ has $4 \cdot 3 / 1 = 12$ elements, hence $V_4T = A_4$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The equality $V_4T = A_4$ and the listed elements of $V_4$ and $T$ use the data of $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate $(1 2 3)(1 2)(3 4)(1 2 3)^{-1}$ is computed by replacing entries by their images.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The fact that the conjugate $(1 4)(2 3)$ lies outside $A_0$ shows that $A_0$ is not normal in $A_4$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]], [[tech.multiply-by-a-normal-subgroup]]. In (a) the order of $V_4T$

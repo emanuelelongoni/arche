@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The map $\Phi$ is defined on classes of central extensions, so the middle group and kernel are those of a central extension.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The source $H^2(Q, A)$ and the classes of cocycles entering the question are defined for $Q$-modules.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The value of $\Phi$ is the commutator pairing of the chosen central extension.
+- atom: grp.nilpotent.alternating-pairing
+  capability: read
+  reason: The target $\operatorname{Alt}(Q, A)$ consists of the alternating maps between the abelian groups $Q$ and $A$.

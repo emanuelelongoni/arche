@@ -15,6 +15,19 @@ source:
   first: 206
   last: 214
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is $G\times G$ and the diagonal is $\Delta=\lbrace(g,g):g\in G\rbrace$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups indexed by $N$ are normal in $G$, and part 2 decides when $\Delta$ is normal in $G\times G$.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: The equality of cosets $gN=hN$ is rewritten as $g^{-1}h\in N$ in the definition of $L_N$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 3 characterizes when $\Delta$ is maximal by $G$ being simple.
 relations:
 - relation: specialises
   target: grp.products.goursat

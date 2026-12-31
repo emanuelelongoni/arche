@@ -12,3 +12,16 @@ source:
   last: 349
 refutes: grp.order.false-normal-subgroup-of-same-index
 references: []
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The witness lists the normal subgroups of $S_3$ as $\lbrace e \rbrace$, $A_3$ and $S_3$, so the reader needs the subgroups of $S_3$ and their normality.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness asks which normal subgroups of $S_3$ lie inside $H = \langle (1\,2) \rangle$, so the reader needs the definition of a normal subgroup.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The witness says that $H = \langle (1\,2) \rangle$ has index $3$ and that $\lbrace e \rbrace$ has index $6$, so the reader needs the definition of the index of a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The two indices $3$ and $6$ are read off from the orders of $S_3$ and of its subgroups by Lagrange's theorem.

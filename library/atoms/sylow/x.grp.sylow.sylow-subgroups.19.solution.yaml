@@ -33,6 +33,31 @@ references:
 - grp.sylow.product-with-normal-p-subgroup
 - tech.multiply-by-a-normal-subgroup
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $n_{p_i}(G)=1$, each $P_i$ is normal, and later the normal copy of $P_i$ in the product is the only Sylow $p_i$-subgroup.
+- atom: grp.sylow.normal-sylow-index
+  capability: apply
+  reason: Applied to the normal subgroup $P_i$, it gives that $P_i$ has the full order $p_i^{a_i}$.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The intersections $P_i\cap P_j$ and $P_i$ with the product of the other factors are trivial because the relevant orders are coprime.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: 'It supplies the subgroup-product fact that the text cites through the counting proof of the normal-$p$-subgroup proposition: $M_{k-1}P_k$ is a subgroup because $M_{k-1}$ is normal.'
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|M_k|=|M_{k-1}|\cdot|P_k|$ once the intersection is trivial.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: It turns normality, generation and trivial mutual intersections into the internal direct product and the isomorphism from $P_1\times\cdots\times P_r$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: In the converse, a normal subgroup of order $p_i^{a_i}$, the full power of $p_i$, is a Sylow $p_i$-subgroup by part (c).
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is unfolded to put $xyx^{-1}$ in $P_j$ and $yx^{-1}y^{-1}$ in $P_i$, and to check that the products $M_k$ and the coordinate copy of $P_i$ are normal.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] for the products $M_{k-1} P_k$; [[tech.recognise-a-product-from-inside]]

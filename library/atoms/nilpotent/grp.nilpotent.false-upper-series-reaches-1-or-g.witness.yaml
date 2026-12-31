@@ -22,3 +22,25 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.order-p-squared
 - grp.products.internal-direct-product
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The values $Z_1 = Z_2 = \langle r^3 \rangle$ must be seen as a proper non-trivial term between $1$ and $D_6$.
+- atom: grp.nilpotent.eg-where-the-series-stall
+  capability: apply
+  reason: The quoted computation $Z_1 = Z_2 = \langle r^3 \rangle$ for $D_6$ comes from this worked example.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The recognition of $D_6$ as the internal product of $\langle r^3 \rangle$ and $\langle r^2, s \rangle \cong S_3$ yields $D_6 \cong C_2 \times S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The external direct product $C_2 \times S_3$ and the product in $Z_i = C_2 \times Z_i(S_3)$ use the direct-product construction.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ has the upper-series terms used on the right-hand side of $Z_i = C_2 \times Z_i(S_3)$.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: The formula $Z_i = C_2 \times Z_i(S_3) = C_2 \times 1$ for every $i \ge 1$ is an application of this theorem.
+- atom: grp.nilpotent.pair-d4-and-s3
+  capability: apply
+  reason: The value $Z_i(S_3)=1$ used in the product formula comes from the series of $S_3$ in the pair calculation.

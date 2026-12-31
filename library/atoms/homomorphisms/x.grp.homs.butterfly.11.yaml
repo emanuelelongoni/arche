@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.butterfly
+  capability: read
+  reason: The exercise asks for subgroups to which the butterfly lemma applies and which yield its conclusion $HN/N \cong H/(H \cap N)$.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The six subgroups to be checked are those of a butterfly configuration.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The problem gives $N \trianglelefteq G$, and checking the hypotheses of the butterfly lemma requires knowing what normality of a subgroup means.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $HN/N$ and $H/(H \cap N)$ are quotient groups by normal subgroups, and their cosets must be understood.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The subgroup $HN$ is the product of $H$ and $N$.

@@ -23,6 +23,37 @@ references:
 - grp.series.composition-factors
 - grp.series.false-chief-length-equals-composition-length
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: A finite group has a chief series, so one can fix $G = G_0 > \cdots > G_c = 1$ at the start.
+- atom: grp.series.chief-factor-structure
+  capability: apply
+  reason: Parts 1 and 3 express each $G_i/G_{i+1}$ as a direct product of $k_i$ copies of a simple group and give $l=k_0+\cdots+k_{c-1}$.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: A direct product of at least two non-trivial groups is not simple because its first factor is a proper non-trivial normal subgroup.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Part 2 says every chief factor of $G$ is isomorphic to a factor of the fixed chief series.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: A normal series whose factors are simple is a composition series, and condition (iii) begins with a composition series.
+- atom: grp.series.composition-factors
+  capability: apply
+  reason: The composition series in (iii) has length $l$ by the definition of composition length.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: An intermediate normal subgroup $X$ between $L_{j+1}$ and $L_j$ yields a normal subgroup $X/L_{j+1}$ of the quotient $L_j/L_{j+1}$ by the correspondence theorem.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Once no normal subgroup lies strictly between consecutive terms, the series is a chief series by the characterisation of chief factors.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The proof compares the length of the fixed chief series with the composition length and uses the definition of chief factors.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: A proper non-trivial normal subgroup $X/L_{j+1}$ is impossible because $L_j/L_{j+1}$ is simple.
 annotations:
   technique_note:
   - None from the registry. The solution reads the two lengths off one chief series by the structure theorem.

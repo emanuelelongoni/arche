@@ -30,6 +30,31 @@ references:
 - grp.products.goursat
 - tech.bezout-on-exponents
 - tech.project-onto-a-factor
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: The coprime orders $p^i$ and $q^j$ give integers $u,v$ with $u p^i+v q^j=1$ by Bézout's identity.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The power $(x,y)^{v q^j}=(x^{v q^j},(y^{q^j})^v)$ is computed in the direct product.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Simplifying $x^{v q^j}=x^{1-u p^i}$ and $(x^{p^i})^{-u}$ uses the laws of exponents.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Because $(x,y)^{v q^j}$ is a power of an element of $L$, it lies in $L$.
+- atom: grp.products.goursat-common-quotient
+  capability: read
+  reason: The sentence with $A,B$ projections and $A_0,B_0$ axis parts uses the notation for the two axis parts of a subgroup of a product.
+- atom: grp.products.goursat
+  capability: apply
+  reason: The second route applies Goursat's lemma to obtain an isomorphism $A/A_0\cong B/B_0$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Every coset $aA_0$ has order dividing the order of $a$, hence a power of $p$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism $A/A_0\to B/B_0$ preserves each element order, forcing every order to be both a power of $p$ and a power of $q$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]: the element $(x, y)$ is split into its two coordinate parts by raising

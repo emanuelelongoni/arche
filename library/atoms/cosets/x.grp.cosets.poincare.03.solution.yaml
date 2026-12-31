@@ -19,6 +19,31 @@ source:
 solves: x.grp.cosets.poincare.03
 techniques: []
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is $G=\mathbb{Z}\times\mathbb{Z}$, and $(1,0)=(1,1)+(0,-1)$ is computed with its componentwise addition.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Each parity expression respects addition and is even at the identity, so the set where it is even is a subgroup and the two parity classes are its cosets.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The indices are found by listing cosets such as $E$, $(1,0)+E$, $(0,1)+E$ and $(1,1)+E$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The cosets $E,(1,0)+E,(0,1)+E,(1,1)+E$ are distinct and exhaust the four parity classes by the test for equality of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) ask for the indices of $H$, $K$, $L$, of their intersections and of $H\cap K\cap L$.
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: The sums $E+L$ and the pairwise sums $H+K$ are products of subsets of $G$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: From $E\subseteq L$ the proof deduces $E+L=L$, using the subgroup product laws.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+  reason: It is the equality criterion by which $[G:H\cap K]=[G:H][G:K]$ yields $H+K=G$ for each pairwise sum.
 annotations:
   technique_note:
   - None from the registry. The cosets are listed by parities, and the comparison in (b) is read off from the indices.

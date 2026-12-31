@@ -11,6 +11,16 @@ source:
   first: 381
   last: 391
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The false statement concerns the group $GL_n(F)$ of invertible matrices.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup $SL_n(F)$ appearing in the claimed direct product is defined by determinant $1$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The phrase that $GL_n(F)$ is the direct product of the subgroups $SL_n(F)$ and $Z$ uses the internal direct product criterion.
 relations:
 - relation: contrasts-with
   target: grp.linear.sl-normal-in-gl

@@ -14,6 +14,25 @@ refutes: tech.build-a-semidirect-product.false-every-extension-splits
 references:
 - grp.extensions.false-every-extension-splits
 - grp.products.false-quotient-lifts-to-subgroup
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $N=C_2$ it gives that $\operatorname{Aut}(C_2)$ is trivial, so there is only the trivial action.
+- atom: grp.cosets.abelian-all-normal
+  capability: read
+  reason: Because $C_4$ is abelian, every subgroup is normal, so the quotient $G/N$ can be formed.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: It follows that every $C_2\rtimes C_2$ is $C_2\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $C_2\times C_2$ is checked componentwise to have no element of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The contradiction compares the missing element of order $4$ in $C_2\times C_2$ with the element of order $4$ in $C_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness uses the quotient $G/N$ of $C_4$ by its subgroup of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.extension_need_not_split

@@ -32,6 +32,31 @@ references:
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.lift-from-a-quotient
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The multiplication rule shows $(a,b,c)$ commutes with every element exactly when $a=b=0$, which computes the centre $Z$.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: A normal subgroup of order $p$ lies in the centre, so with $|Z|=p$ it must equal $Z$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup $K$ of order $p^2$ in $H_p$ of order $p^3$ has index $p$ by Lagrange.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Since $p$ is the smallest prime dividing the order and $[H_p:K]=p$, the subgroup $K$ is normal.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: A normal subgroup of order $p^2$ meets $Z$ non-trivially, and $|Z|=p$ forces $Z\le K$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $(a,b,c)\mapsto(a,b)$ has kernel $Z$, so the first isomorphism theorem gives $H_p/Z\cong C_p\times C_p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of $H_p$ containing $Z$ correspond to subgroups of $H_p/Z$, hence to subgroups of $\mathbb{F}_p^2$.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: The number $p+1$ of order-$p$ subgroups of $\mathbb{F}_p^2$, the lines through the origin, is quoted from the subgroups-of-order-$p^2$ proposition.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], [[tech.lift-from-a-quotient]].'

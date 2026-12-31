@@ -14,3 +14,22 @@ source:
   last: 418
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The theorem supplies the sign homomorphism $\varepsilon:S_3\to\lbrace 1,-1\rbrace$, with $\varepsilon(\tau)=-1$ for transpositions, and says it is onto $\lbrace 1,-1\rbrace$ for $n\ge 2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the map is onto, the first isomorphism theorem identifies the quotient by its kernel $A_3$ with $\lbrace\pm1\rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_3/A_3$ and the multiplication of its cosets are formed here.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The two cosets are $A_3$ itself and the set of three transpositions.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: Listing the normal subgroups of $S_3$ as $1$, $A_3$ and $S_3$ gives the stated list of quotients.
+- atom: grp.cosets.prime-order-cyclic
+  capability: recognise
+  reason: The group $\lbrace\pm1\rbrace$ has order $2$, so the theorem on groups of prime order identifies it with $C_2$.

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The question asks when the set of terms of the upper series equals the set of terms of the lower series, so the upper terms must be defined.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The question compares its terms with those of the upper series, so the definition of the lower terms is required.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (a) and (c) involve the products $C_2 \times D_4$, $D_4 \times D_4$ and $D_4 \times D_8$, so the direct-product construction must be understood.

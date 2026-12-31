@@ -23,3 +23,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_2(F)$ and its determinant-one condition for the matrix $g$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It defines the transvections whose equivalence with $\operatorname{tr} g=2$ is to be proved.
+- atom: grp.linear.transvection-properties
+  capability: read
+  reason: Lines E and F use the characterisation of transvections by rank and square.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: read
+  reason: It contains the trace and the Cayley–Hamilton identity $g^2=(\operatorname{tr} g)\,g-I$ quoted in line A.
+- atom: grp.linear.rank-nullity
+  capability: read
+  reason: Line D concludes that $N$ has rank $1$ from $N^2=0$ and $N\ne0$ in dimension $2$.

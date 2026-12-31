@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The proof speaks of conjugacy classes and their sizes, which are introduced there.
+- atom: grp.cosets.class-of-central-element
+  capability: read
+  reason: Step (2) uses that a class is a singleton exactly when its element is central, so the singleton classes make up $Z(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The symbol $C_G(a_i)$ in step (4) is the centraliser whose index is taken there.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The index notation $[G : C_G(a_i)]$ in step (4) must be understood to compare the two forms of the equation.'
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: read
+  reason: Seeing that the sum over class sizes equals the sum of the indices requires that a class size is the centraliser index stated there.

@@ -17,3 +17,28 @@ source:
 references:
 - grp.actions.quotient-acts-faithfully
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n(\mathbb{R})$ and its matrix multiplication are the object on which both the vector action and the line action are defined.
+- atom: grp.actions.action
+  capability: read
+  reason: The checks of law (A1) $Iv = v$ and law (A2) $(AB)v = A(Bv)$ verify that matrix multiplication gives an action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It supplies the map sending $A$ to $v \mapsto Av$ and the notions of kernel and faithful action used next.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The column vectors and the lines through the origin are linear subspaces, and multiplying by an invertible matrix preserves a line.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The fixed vectors of $A$ form the null space of $A-I$, which is nonzero exactly when $1$ is an eigenvalue of $A$.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: 'It identifies the null space $\lbrace v : (A-I)v=0 \rbrace$ as a subspace of $\mathbb{R}^n$.'
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The computations of $\mathrm{Fix}(A)$ and of the group-fixed vectors $X^G$ concern the two fixed-point sets named here.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: The conclusion that $GL_n(\mathbb{R})$ modulo its scalar matrices acts faithfully on the lines is this quotient step.

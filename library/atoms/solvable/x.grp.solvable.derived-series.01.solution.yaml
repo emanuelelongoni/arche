@@ -19,6 +19,28 @@ references:
 - grp.zoo.q8
 - grp.zoo.s4
 - lesson.grp.solvable.derived-subgroup
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The conclusions that $C_6$ has derived length $1$ and that $Q_8$, $A_4$ have length $2$ use the definition of derived length.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_6$ is abelian because a cyclic group is abelian.'
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: The text uses $S_3 = D_3$, identifying the symmetric group with a dihedral group.
+- atom: grp.solvable.eg-derived-series-of-dihedral-groups
+  capability: apply
+  reason: It gives derived length $2$ for $S_3 = D_3$ and for $D_4$.
+- atom: grp.solvable.eg-derived-series-of-gl2-f3
+  capability: apply
+  reason: The subgroup $Q$ of $GL_2(\mathbb{F}_3)$ is a copy of $Q_8$ and has $Q_8' = \lbrace \pm 1 \rbrace$ abelian.
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: It gives $A_4' = V_4$ and that $S_4$ has derived length $3$.
+- atom: grp.solvable.metabelian-group
+  capability: apply
+  reason: The answer applies it when saying that all groups of derived length at most $2$ are metabelian.
 annotations:
   technique_note:
   - None from the registry. Each answer is read off a computed derived series.

@@ -28,6 +28,28 @@ references:
 - grp.series.socle
 - tech.pass-through-a-characteristic-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: The commuting and trivial-intersection assertions for $M_1$, $M_2$ and $M_3$ are this theorem applied to each of the three pairs.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Minimality decides that $M_1 M_2$ cannot be minimal when it contains $M_1$ properly, and that $M_3 \le M_1$ would force $M_3 = M_1$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The conclusion is drawn by showing $m_1 \in Z(M_1)$ and then inferring that all elements of $M_1$ commute, so $M_1$ is abelian.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Accepting the quoted assertion about $Z(M_1)$ being characteristic in $M_1$ requires the defining invariance under automorphisms.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The quoted assertion obtains normality of $Z(M_1)$ in $G$ from characteristicity in the normal subgroup $M_1$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The factorizations and the product $M_1 M_2$ are read as subgroup products.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes $M_1M_2$ a normal subgroup of $G$, so the proper nontrivial normal subgroup $M_1$ inside it shows that $M_1M_2$ is not minimal as claimed in rejecting (R).
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]] (line S); [[tech.pass-through-a-characteristic-subgroup]]

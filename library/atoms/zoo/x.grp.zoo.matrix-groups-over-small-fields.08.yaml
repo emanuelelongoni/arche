@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The jumbled proof concerns subgroups of $SL_2(\mathbb{F}_3)$, and its elements $a$ and $-I$ come from that group.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: read
+  reason: Lines A and B speak of the eight elements of order $3$ and the eight elements of order $6$, whose presence is recorded in the data sheet.
+- atom: grp.cosets.index-two-contains-squares
+  capability: read
+  reason: Line C and line E rely on the fact that a subgroup of index $2$ contains every square of an element.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof distinguishes elements of order $2$, $3$ and $6$, so the definition of the order of an element is needed.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Line F quotes the Sylow count that the number of subgroups of order $3$ is $1$ or $4$, which is there to be examined before being discarded.

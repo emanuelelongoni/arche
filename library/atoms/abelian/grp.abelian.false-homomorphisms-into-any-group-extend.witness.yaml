@@ -15,3 +15,13 @@ references:
 - grp.abelian.false-every-cyclic-subgroup-is-a-factor
 - grp.abelian.homomorphisms-into-divisible-extend
 - grp.abelian.roots-of-roots-of-unity
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The cyclic groups $G = C_4 = \langle g \rangle$ and $B = C_2 = \langle b \rangle$ have the power relations used, including that every element of $C_2$ squares to $e$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroup $H = \langle g^2 \rangle$ on which $\lambda$ is given consists of the powers of $g^2$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The map $\lambda$ with $\lambda(g^2)=b$ is a homomorphism out of a cyclic group, and an extension $\chi$ must take $g^2$ to the same $b$.

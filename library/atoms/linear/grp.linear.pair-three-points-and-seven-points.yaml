@@ -30,3 +30,13 @@ references:
 - grp.linear.eg-gl2-f2-is-s3
 - grp.linear.fano-plane
 - grp.linear.sl-two-transitive-on-points
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison counts and acts with the matrix groups $GL_2(\mathbb{F}_2)$ and $GL_3(\mathbb{F}_2)$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The objects permuted are the points of $P^{n-1}(\mathbb{F}_2)$, represented here by the non-zero vectors of $\mathbb{F}_2^n$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Invertibility is tested through independent columns, separating the triples with $z \ne x + y$ from those with $z = x + y$.

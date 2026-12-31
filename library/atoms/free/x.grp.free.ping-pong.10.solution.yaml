@@ -24,6 +24,16 @@ references:
 - grp.free.ping-pong
 - tech.ask-what-the-proof-used
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.free.ping-pong
+  capability: apply
+  reason: The proof goes through statement 1 and replaces the use of a point of $B$ by the implication $\underline{w}=e\Rightarrow B\subseteq A$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Once no non-empty reduced word has value $e$, the basis criterion yields that $g,h$ are a free basis.
+- atom: grp.actions.action
+  capability: apply
+  reason: The argument uses $B=\underline{w}\cdot B$ and that $h$ acts injectively when it forces $A$ to have at most one point.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]].'

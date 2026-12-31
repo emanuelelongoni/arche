@@ -21,3 +21,13 @@ source_proof_group:
 references:
 - grp.products.point-stabiliser-normal-complement
 - grp.products.split-iff-section
+requires:
+- atom: grp.products.sn-as-semidirect.proof-point-stabiliser-misses-v4
+  capability: read
+  reason: The comparison contrasts the stabiliser proof of part 3 with the pairing-action proof, so the stabiliser proof must be read.
+- atom: grp.products.sn-as-semidirect.proof-act-on-the-three-pairings
+  capability: read
+  reason: The comparison contrasts the pairing-action proof of part 3 with the stabiliser proof, so the pairing-action proof must be read.
+- atom: grp.products.split-iff-section
+  capability: read
+  reason: The comparison says that getting the complement from the quotient is the same as a homomorphic section of $\theta$, which is this statement.

@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The question concerns the generalised quaternion group $Q_{2^n}$ with $n\ge 3$, whose generators and relations are fixed by this definition.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The requested conjugacy classes and their sizes use the notion of conjugate elements and their classes.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The last part asks for the quotient by the derived subgroup, so that subgroup must be defined.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $Q_{2^n}$ modulo its derived subgroup is read as a quotient group.

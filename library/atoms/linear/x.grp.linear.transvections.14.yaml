@@ -15,3 +15,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups in both parts are $SL_3(\mathbb F_2)$ and their elements of order $2$.
+- atom: grp.linear.order-of-sl
+  capability: state
+  reason: It gives the quoted order $168$ of $SL_3(\mathbb F_2)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (a) asks for two elements that generate $SL_3(\mathbb F_2)$ and part (b) for two that do not.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) restricts the two generating elements to have order $2$.

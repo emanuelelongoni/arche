@@ -13,3 +13,19 @@ source:
 references:
 - grp.abelian.primary-decomposition
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The entry defines the additive group of rationals modulo the integers and the Prüfer $p$-groups as the sets of its elements of $p$-power order.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The symbol $(\mathbb{Q}/\mathbb{Z})_p$ denotes the $p$-primary component of the torsion group $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part 4 applies because every element of the rationals modulo the integers has finite order, and it gives the decomposition of that group into its primary components.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The component calculations use Bézout identities such as $1=1\cdot 3+(-1)\cdot 2$ and $1=3\cdot 3+(-2)\cdot 4$.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: Part 1 gives that the class of a reduced fraction $a/b$ has order exactly $b$, so every element has finite order.

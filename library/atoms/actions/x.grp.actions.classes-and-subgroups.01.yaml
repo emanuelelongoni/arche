@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks which conjugacy classes of $D_4$ lie in $R$ or $K$ and how they split inside the subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both $R$ and $K$ are given as subgroups of index $2$, so the index notion belongs to the question.

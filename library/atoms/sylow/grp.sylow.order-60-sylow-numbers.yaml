@@ -15,6 +15,22 @@ source:
   first: 183
   last: 191
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem assumes that the group $G$ of order $60$ is simple.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 1 asserts that $G$ has no subgroup of index $2$, $3$ or $4$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts 2 and 3 concern the Sylow $5$-, $3$- and $2$-subgroups of $G$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The notation $n_5$, $n_3$ and $n_2$ refers to the numbers of Sylow subgroups and their relation to normalisers.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 3 states the orders of the normalisers of Sylow $5$-, $3$- and $2$-subgroups.
 relations:
 - relation: uses
   target: grp.sylow.order-12

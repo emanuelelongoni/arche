@@ -15,3 +15,10 @@ source:
 refutes: grp.nilpotent.false-minimal-generating-sets-same-size
 references:
 - grp.nilpotent.generators-modulo-frattini
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The first witness is the group $\mathbb{Z}/6$, so the construction of the cyclic group of residues modulo $6$ is needed.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The first witness is supposed to have minimal generating sets of different sizes, so the notion of a generating set is needed.

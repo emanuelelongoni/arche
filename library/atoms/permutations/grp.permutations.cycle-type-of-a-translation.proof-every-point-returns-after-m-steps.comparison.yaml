@@ -18,3 +18,16 @@ source_proof_group:
 - grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps
 references:
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps
+  capability: read
+  reason: The comparison explains how this proof counts before identifying the cosets and derives that $m$ divides $n$ as a by-product.
+- atom: grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets
+  capability: read
+  reason: The comparison presents this proof's cycles as right cosets of $\langle g\rangle$ and its use of Lagrange's theorem.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The comparison names the cycles as right cosets, so the reader needs the definition of a coset.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The comparison contrasts the right-coset proof's appeal to Lagrange's theorem with the returning-point proof's derivation of the cyclic case.

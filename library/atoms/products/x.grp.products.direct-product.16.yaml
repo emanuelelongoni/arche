@@ -12,3 +12,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The problem asks for $G\times K\cong H\times K$ with the same group $K$ in both products.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both $G\times K\cong H\times K$ and $G\not\cong H$ are assertions about isomorphisms of groups.

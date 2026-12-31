@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question concerns $(\mathbb{Z}/p)^\times$ for primes $p$, so the group of invertible residue classes is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for orders of elements and for elements of specified order.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: read
+  reason: It defines primitive roots and states that the units modulo a prime form a cyclic group, which the question uses.

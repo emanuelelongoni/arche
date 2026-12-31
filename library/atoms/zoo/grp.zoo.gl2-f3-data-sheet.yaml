@@ -31,3 +31,16 @@ source:
 references:
 - grp.zoo.gl2-f3
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The group $G=GL_2(\mathbb{F}_3)$ whose data are tabulated is defined there.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The entries $u$ and $a$ in the table, and the subgroup $Q$, are fixed by the definition of $SL_2(\mathbb{F}_3)$.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The table records the characteristic polynomial of each class, whose definition is given there.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The rows are conjugacy classes of elements, and the class sizes and class equation are read with that notion.

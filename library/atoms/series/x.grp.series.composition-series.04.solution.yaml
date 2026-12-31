@@ -28,6 +28,52 @@ references:
 - grp.series.false-factors-determine-the-group
 - grp.series.groups-with-given-small-factors
 - grp.series.order-from-factors
+requires:
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: If $G_{i+1}$ is finite, $G_i$ is the union of the disjoint cosets of $G_{i+1}$, which is the partition of a group into left cosets.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The estimate $|G_i| = |G_i/G_{i+1}|\,|G_{i+1}|$ uses that every coset of $G_{i+1}$ has $|G_{i+1}|$ elements.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The number $|G_i/G_{i+1}|$ is the order of the quotient group, whose elements are the cosets of $G_{i+1}$.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The conclusion that $|G|$ is the product of the orders of the factors is the order formula, whose proof the paragraph cites.
+- atom: grp.series.eg-cyclic-groups
+  capability: apply
+  reason: '$C_{12}$ has the factors $C_2, C_2, C_3$ as the example on small cyclic groups records.'
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: '$A_4$ has the factors $C_3, C_2, C_2$ as the example on $S_3$, $A_4$ and $S_4$ records.'
+- atom: x.grp.series.composition-series.03.solution
+  capability: apply
+  reason: The factors $C_2, C_3, C_2$ of $D_6$ are those found in Exercise 3(b).
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_{12}$ is abelian because it is cyclic, which separates it from the other two examples.'
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: 'The examples are told apart by invariants: $C_{12}$ is abelian, $D_6$ has an element of order $6$ while $A_4$ has none, and $S_5$ has trivial centre while $A_5 \times C_2$ has a central element of order $2$.'
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: '$A_4$ has no element of order $6$, as its element orders show.'
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: '$D_6$ has an element of order $6$, given by the rotation generator in the normal form.'
+- atom: grp.zoo.a5
+  capability: apply
+  reason: The value $60$ in $2 \cdot 60 = 120$ is the order of $A_5$.
+- atom: grp.series.eg-s5
+  capability: apply
+  reason: '$S_5 > A_5 > 1$ is a composition series as the example on $S_5$ records.'
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: The factors of $A_5 \times C_2 > A_5 \times 1 > 1$ are $C_2$ and $A_5$ because the coordinate subgroups are normal and the quotients are the other factor.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: '$S_5$ has trivial centre, which tells it apart from $A_5 \times C_2$.'
 annotations:
   technique_note:
   - None from the registry. Each part applies the order formula and looks up examples already computed.

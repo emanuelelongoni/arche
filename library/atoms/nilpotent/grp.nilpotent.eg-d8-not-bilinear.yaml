@@ -14,3 +14,13 @@ source:
   last: 399
 references:
 - grp.nilpotent.eg-two-groups-of-maximal-class
+requires:
+- atom: grp.nilpotent.eg-two-groups-of-maximal-class
+  capability: read
+  reason: The non-example takes $D_8$ of order $16$ and class $3$ and its presentation from this example.
+- atom: grp.nilpotent.class-two-identities
+  capability: state
+  reason: The identity $(xy)^n=x^ny^n[y,x]^{n(n-1)/2}$, checked for $n=2$, is stated there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: To show $[r, s]$ is not central, the example checks that it does not commute with $s$.

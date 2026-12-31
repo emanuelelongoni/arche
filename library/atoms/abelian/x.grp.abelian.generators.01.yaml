@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question speaks of $x,y,z$ generating an abelian group $G$, so generation by a set must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements $x,y,z$ are given with orders $2$, $3$ and $4$, so the notion of element order is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for every possible value of $|G|$, so the order of a group must be understood.

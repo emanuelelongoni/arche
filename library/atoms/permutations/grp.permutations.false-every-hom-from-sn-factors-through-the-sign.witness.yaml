@@ -12,3 +12,16 @@ source:
   last: 532
 refutes: grp.permutations.false-every-hom-from-sn-factors-through-the-sign
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness uses the cycle $(1 2 3)$ in $S_3$, so cycle notation is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness says the identity map on $S_3$ is a homomorphism, so the definition of a homomorphism is used.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The witness compares the signs of the identity and of $(1 2 3)$, so the sign of a permutation from this definition is used.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: To see that the identity and $(1 2 3)$ have the same sign, the reader uses that the cycle $(1 2 3)$ is even.

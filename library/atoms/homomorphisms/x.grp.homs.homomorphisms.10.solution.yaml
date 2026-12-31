@@ -21,6 +21,31 @@ references:
 - grp.homs.hom-preserves-structure
 - grp.homs.injective-iff-trivial-kernel
 - grp.permutations.sign
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The kernel, the image and the composites in parts (a) to (c) are all read from the definition of homomorphism, kernel and image.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Parts (a) and (c) use the kernel of the composite $g\\circ f$, so they need that a composite of homomorphisms is again a homomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (a) uses that the image of an element sent to the identity is again the identity, which is preservation of the identity.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Parts (a) and (c) translate injectivity of $g$ and of the composite into trivial kernels, as this criterion states.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: Part (d) requires both maps to be non-trivial and the composite to be trivial, so these names are applied.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Part (d) uses the sign map from $S_3$ and its values at a transposition and at the identity, which the sign theorem supplies.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Part (d) takes the inclusion of $A_3$ and uses that its elements are even, as the alternating group entry states.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The 3-cycles and transposition in part (d), and the statement that a 3-cycle is even, require cycle notation.
 annotations:
   technique_note:
   - None from the registry. Each part chases one element through the two maps.

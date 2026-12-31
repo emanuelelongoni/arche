@@ -29,6 +29,22 @@ references:
 - grp.permutations.commutators-in-sn
 - tech.bezout-on-exponents
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: apply
+  reason: Part 4 expresses every element of $G'$ as $[x, y]^\alpha [x, z]^\beta [y, z]^\gamma$, which is the starting form in part (a).
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: Identities 1 and 2 give the displayed formula for $[g, h]$ with exponents $a_1 b_2 - a_2 b_1$ and the other two determinants.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity gives integers $s, t$ with $s\beta' - t\alpha' = \gamma$ in the case where $\alpha'$ and $\beta'$ are coprime.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The symbol $G'$ in the question and answer denotes the derived subgroup whose elements are being represented as commutators.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The standing hypothesis that $G$ has class at most $2$ is the nilpotency class described there.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.compute-with-central-commutators]].'

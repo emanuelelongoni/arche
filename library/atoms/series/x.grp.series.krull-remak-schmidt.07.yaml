@@ -16,3 +16,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It defines the isomorphism relation asked about in both statements.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It gives the direct products that are compared in the two statements.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It identifies $D_4$ in the first comparison.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It identifies $Q_8$ in the first comparison.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines $D_6$, which occurs in the second comparison.

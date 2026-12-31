@@ -18,3 +18,22 @@ source_proof_group:
 - grp.sylow.conjugacy.proof-fixed-coset
 references:
 - grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+requires:
+- atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+  capability: read
+  reason: The comparison contrasts the proof acting on conjugates with the fixed-coset proof, so that conjugate-action proof must be known.
+- atom: grp.sylow.conjugacy.proof-fixed-coset
+  capability: read
+  reason: The comparison explains what the fixed-coset proof uses and what it avoids, so that proof must be known.
+- atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  capability: read
+  reason: The conjugate-action proof is said to need part 1 of the lemma on a $p$-subgroup that normalises a Sylow subgroup.
+- atom: grp.sylow.existence
+  capability: read
+  reason: The fixed-coset proof needs the existence of a subgroup of order $p^n$, and nothing about normalisers.
+- atom: grp.actions.p-subgroup-fixes-a-coset
+  capability: read
+  reason: The comparison identifies the fixed-coset proof as the earlier argument that a subgroup acting on cosets fixes a coset when the index is prime to $p$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The comparison states that the conjugate-action proof yields the congruence for $n_p$ and from it the order of $S$.

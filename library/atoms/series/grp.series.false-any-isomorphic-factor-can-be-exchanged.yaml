@@ -11,3 +11,13 @@ source:
   first: 656
   last: 664
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim writes $G = H \times L = K_1 \times \cdots \times K_s$ as internal direct products of subgroups, so the reader must know what a direct factor is.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The hypothesis that $H, K_1, \dots, K_s$ are indecomposable and the conclusion $G = K_j \times L$ use the notion of an indecomposable factor of a direct decomposition.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $K_j \cong H$ asks whether an isomorphic copy of one factor can replace it.

@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The lines use cycle notation and the notion of an $n$-cycle written with $1$ first.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line (B) makes an assertion about the order of an $n$-cycle, which has to be understood when deciding whether that line belongs.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Line (D) writes the entries after $\sigma(1)$ as $\sigma^2(1),\dots,\sigma^{n-1}(1)$.
+- atom: comb.tally.maps
+  capability: read
+  reason: Line (C) counts lists by choosing $a_2,a_3,\dots$, so the successive-choice count described there is being examined.

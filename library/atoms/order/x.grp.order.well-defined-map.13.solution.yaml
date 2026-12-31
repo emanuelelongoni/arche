@@ -25,6 +25,22 @@ references:
 - grp.order.false-one-sided-compatibility
 - grp.order.well-defined-operation
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The solution repeatedly treats $x^{-1}y\in H$ as an equivalence relation and uses its class of $e$.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: The solution uses that $x^{-1}y\in H$ is an equivalence relation because $H$ is a subgroup, and that $x^{-1}y\in S$ can be an equivalence relation only when $S$ is a subgroup.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The proof takes $H=[e]$ and shows that it is a subgroup, and uses that $H$ is a subgroup to verify left compatibility.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Part (c) identifies a relation compatible on both sides with a congruence, using the criterion on compatibility of an operation with an equivalence relation.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: The final step uses that the class of $e$ of a congruence on $G$ is normal and that a normal subgroup gives a congruence.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

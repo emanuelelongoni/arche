@@ -21,6 +21,22 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.permutations.cayley
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem gives the left-multiplication homomorphism of $Q_8$ into $S_8$, and the value $g\cdot 1=g$ then shows that only $g=1$ fixes every point.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit–stabiliser count converts the orbit sizes $1$, $2$ or $4$ of the action on $\lbrace 1, \dots, 7 \rbrace$ into the stabiliser orders $8$, $4$ or $2$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser of a point is the set of elements fixing it, which lets $-1$, once shown to fix every point, force $\varphi(-1)$ to be the identity permutation.
+- atom: grp.zoo.q8
+  capability: read
+  reason: This defines $Q_8$ and lists its eight distinct elements, so the seven elements other than $1$ are the only ones to be checked.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication in $Q_8$ has every element other than $1$ and $-1$ satisfying $g^2=-1$, so a subgroup larger than the identity subgroup contains $-1$.
 annotations:
   technique_note:
   - None from the registry. The solution reads the homomorphism as an action, bounds each orbit by [[grp.actions.orbit-stabiliser-finite-count]],

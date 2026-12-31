@@ -15,3 +15,22 @@ source:
 refutes: grp.sylow.false-several-sylow-5-means-simple
 references:
 - grp.sylow.order-30
+requires:
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: It builds the maps $x\mapsto ax+b$ over $\mathbb{Z}/11$ with multiplier subgroup of order $5$ as a group of order $55$, with the translations normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups of order $5$ are the Sylow $5$-subgroups of this group of order $55$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The proper normal translation subgroup shows that the group is not simple, so the definition of simple is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The count identifies the subgroups of order $5$ as the stabilisers of the eleven points, so the word stabiliser must have its pointwise meaning.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Each point stabiliser is a subgroup, which is what lets the eleven stabilisers count as subgroups of order $5$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To conclude that the group is not simple, the translation subgroup of order $11$ must be tested against the definition of normality.

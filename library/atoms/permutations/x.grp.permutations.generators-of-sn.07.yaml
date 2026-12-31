@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question counts sets of transpositions that generate $S_n$, so the meaning of a generating set is needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The ambient group is $S_n$ for $n = 3$ and $n = 4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The objects counted are transpositions, which are read as cycles.

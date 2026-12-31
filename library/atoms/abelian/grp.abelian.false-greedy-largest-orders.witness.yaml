@@ -12,3 +12,19 @@ source:
   last: 443
 refutes: grp.abelian.false-greedy-largest-orders
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness works in $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ and writes elements such as $xy$ in the product, so the construction of the direct product is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison of the largest order outside $\langle x \rangle$ with the order of $xy$ uses the order of an element.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The factors $\langle x \rangle$ and $\langle y \rangle$ have orders $4$ and $2$ from $C_4 \times C_2$, which fixes the powers of $x$ and $y$ used.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of $xy$ and $x^3 y$ and the claim that no element outside $\langle x \rangle$ has order larger than $4$ are read from the order of elements in a product.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The intersection $\langle x \rangle \cap \langle xy \rangle = \lbrace e, x^2 \rbrace$ is computed from the powers forming the cyclic subgroups.

@@ -20,3 +20,16 @@ source:
   last: 316
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The objects $(G, \iota, \pi)$ and the morphisms between extensions in the argument are the extensions and morphisms defined there.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $|G| = |N|\,|Q| = 4$ for the middle group of an extension of $C_2$ by $C_2$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The conclusion that $G$ is abelian when it has order $4$ is taken from the classification of groups of order at most $7$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The decomposition $G = \lbrace e, \iota(z), t, t\iota(z) \rbrace$ uses the two cosets of $\iota(N)$.

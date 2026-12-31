@@ -18,6 +18,19 @@ references:
 - grp.solvable.chief-factors-elementary-abelian
 - grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
 - grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.solvable.abelian-normal-subgroup-inside-normal
+  capability: apply
+  reason: It supplies a non-trivial abelian subgroup $A$ normal in $G$ inside the minimal normal subgroup $N$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimality of $N$ is what forces $A=N$ once $A$ is a non-trivial normal subgroup of $G$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It gives the finite-group refinement that $N$ is an elementary abelian $p$-group.
+- atom: grp.solvable.false-infinite-abelian-minimal-normal-is-elementary.witness
+  capability: apply
+  reason: It supplies an infinite solvable example whose minimal normal subgroup is torsion-free, so the second question has a negative answer.
 annotations:
   technique_note:
   - None from the registry. The solution applies a theorem of this sheet and the definition of minimality.

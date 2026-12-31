@@ -28,6 +28,49 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.multiply-by-a-normal-subgroup
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It makes $N$ a normal Hall subgroup of $UN$ and supplies the Hall hypotheses used throughout.
+- atom: grp.products.complement
+  capability: apply
+  reason: It gives $H\cap N=1$, makes $U$ a complement of $N$ in $UN$, and makes $UN\cap H$ another complement.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It makes $U\cap N$ a subgroup so that Lagrange's theorem applies to its order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $U\cap N=1$ because its order divides the coprime numbers $|U|$ and $|N|$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal, it makes $UN$ a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With $U\cap N=1$ it gives $|UN|=|U||N|$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It gives $UN=UN\cap NH=N(UN\cap H)$ from $N\le UN$ and $NH=G$.
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: It gives $UN/N\cong U$ for the complement $U$ of $N$ in $UN$.
+- atom: grp.solvable.schur-zassenhaus-conjugacy
+  capability: apply
+  reason: Applied in $UN$, its parts (b) and (a) conjugate $U$ with $UN\cap H$ under the respective solvability hypotheses.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: For $U=\langle g\rangle$, it identifies $|U|$ with the order of $g$, so the coprimality hypothesis applies.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes the cyclic group $\langle g\rangle$ abelian and hence solvable.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: It lets a cyclic group count as solvable and expresses the solvability hypotheses in (a) and (c).
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: From $U=x(UN\cap H)x^{-1}$ it gives $U\le xHx^{-1}$ because $UN\cap H\le H$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: From $g\in xHx^{-1}$ it gives $x^{-1}gx\in H$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.squeeze-by-coprime-divisibility]], [[tech.multiply-by-a-normal-subgroup]].'

@@ -32,6 +32,25 @@ references:
 - grp.sylow.elements-of-order-p
 - tech.count-two-ways
 - tech.count-two-ways.eg-totient-sum
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The numbers $\varphi(d)$ and $\varphi(n)$ are values of Euler's function.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof sorts the elements of $G$ by their order and lets $\psi(d)$ count those of order $d$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $x$ of order $d$ generates a cyclic subgroup with exactly $d$ elements.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of every element of $G$ divides $n$, so $n=\sum_{d\mid n}\psi(d)$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $d$ has $\varphi(d)$ generators, giving $\psi(d)=\varphi(d)$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The identity $\sum_{d\mid n}\varphi(d)=n$ makes the two sums equal and forces equality term by term.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same way.'

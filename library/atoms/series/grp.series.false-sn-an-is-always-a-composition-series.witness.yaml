@@ -12,3 +12,13 @@ source:
   last: 443
 refutes: grp.series.false-sn-an-is-always-a-composition-series
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: To see why the chain fails when $n = 4$, the reader needs the condition that the factors of a composition series are simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The witness turns on the assertion that $A_4$ is not simple, which uses the definition of a simple group.
+- atom: grp.permutations.a4-not-simple
+  capability: apply
+  reason: This corollary supplies the fact that $A_4$ is not simple, so the bottom factor is not simple.

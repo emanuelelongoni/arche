@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Each of the three rules is to be tested against the definition of an action of $G$ on the set $G$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Each part asks for the kernel of the action, which is read from its permutation representation.

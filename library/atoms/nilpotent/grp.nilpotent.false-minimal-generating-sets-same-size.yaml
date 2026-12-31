@@ -13,6 +13,10 @@ source:
 references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.false-minimal-generating-sets-same-size
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claim compares the sizes of minimal generating sets of a finite group, so the definition of a generating set is needed.
 relations:
 - relation: same-idea-as
   target: grp.pgroups.false-minimal-generating-sets-same-size

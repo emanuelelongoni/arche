@@ -19,6 +19,25 @@ references:
 - grp.solvable.feit-thompson
 - grp.solvable.schur-zassenhaus-abelian-case
 - grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is a Hall subgroup of the finite group $G$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both alternatives in the theorem assume that $N$ or $G/N$ is solvable.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion concerns complements of the normal subgroup $N$ in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ in the statement is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second alternative and the coprimality remark use the quotient $G/N$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion says that any two complements are conjugate by an element of $N$.
 relations:
 - relation: uses
   target: grp.sylow.conjugacy

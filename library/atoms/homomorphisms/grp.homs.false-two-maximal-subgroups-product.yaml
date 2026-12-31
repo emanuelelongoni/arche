@@ -12,3 +12,10 @@ source:
   last: 523
 references:
 - grp.homs.two-maximal-normal
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The assertion and its hypothesis speak of two different maximal subgroups $M$ and $N$ of $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The claim that $MN = G$ uses the product of two subgroups as the set of products of their elements.

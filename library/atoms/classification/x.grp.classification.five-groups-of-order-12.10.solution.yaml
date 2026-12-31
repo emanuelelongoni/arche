@@ -28,6 +28,28 @@ references:
 - grp.homs.inner-automorphisms
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.dic3
+  capability: apply
+  reason: The presentation $\langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \rangle$ used for the count is the definition of $\mathrm{Dic}_3$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism is determined by the images $f(a)$ and $f(b)$ of the two generators.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An automorphism preserves the orders of $a$ and $b$, so only elements of order $6$ and order $4$ can be their images.
+- atom: grp.classification.eg-dic3-data
+  capability: apply
+  reason: The elements of order $6$ and order $4$, namely $a, a^5$ and the six $a^i b$, and the centre $\lbrace e, a^3 \rbrace$, are read from this worked example.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The calculations $v^2 = a^i (b a^i b^{-1}) b^2$ and $v u v^{-1} = a^i (b a^{\varepsilon} b^{-1}) a^{-i}$ use that conjugation carries powers to powers.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The assignment $f(a) = u$, $f(b) = v$ defines a homomorphism out of the presented group by von Dyck's theorem.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The inner automorphisms are a group isomorphic to the quotient by the centre, so the count is $12 / 2 = 6$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]].'

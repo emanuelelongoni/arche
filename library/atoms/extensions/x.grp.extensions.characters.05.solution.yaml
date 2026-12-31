@@ -53,6 +53,43 @@ references:
 - tech.commute-with-an-irreducible-action
 - tech.complete-the-table-from-the-regular-character
 - x.grp.extensions.representations-and-maschke.11
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It starts the description of the centre by saying that $Z=Z(G)$ is not trivial.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof uses what it means for $z$ to lie in $Z=Z(G)$, namely that it commutes with every element of $G$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Since a non-abelian group cannot have cyclic quotient by its centre, the case $|Z|=p^2$, where $G/Z$ has prime order, is impossible.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes the quotient $G/Z$ of order $p^2$ abelian once $|Z|=p$ has been established.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The definition identifies $G'$ through commutators and gives that it lies in every normal subgroup with abelian quotient.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $Z$ has prime order, every $z\ne e$ in $Z$ generates $Z$.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: It yields $[G:G']=p^2$ linear characters once $G'=Z$ is known.
+- atom: grp.extensions.character
+  capability: apply
+  reason: The proof uses character values as traces and that a character is a class function, as in $\chi(g)=\chi(hgh^{-1})$.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Schur's lemma forces $\rho(z)$ to be a scalar because it commutes with every $\rho(g)$ on the irreducible space $V$.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: It rules out a nontrivial irreducible representation of the abelian quotient $G/Z$ by forcing $\dim V=1$.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Orthogonality gives $1=\langle\chi,\chi\rangle=\frac{1}{p^3}\sum_{z\in Z}|\chi(z)|^2$ after the vanishing outside $Z$, and hence determines the degree.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The degree-square identity makes the squares of the degrees add up to $p^3$.
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].'

@@ -11,3 +11,10 @@ source:
   first: 408
   last: 416
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim's factors $C_{m_1}$ and $C_{n_1}$ are cyclic groups, so their definition is needed to read the products.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim uses products of more than one group, so the definition of the direct product is needed to compare their isomorphism types.

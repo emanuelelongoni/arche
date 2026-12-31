@@ -37,6 +37,34 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: In (a) it shows that $\langle a,b\mid a^2,b^2,(ab)^3\rangle$ is $D_3$ of order $6$, so the bound $4$ fails.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: It identifies $\langle a\mid a^4,a^6\rangle$ with $C_2$ in (b) and $\langle a,b\mid a\rangle$ with $\mathbb{Z}$ in (e).
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: Parts (b) and (e) verify that the words $\epsilon$, $a$ and $b^k$ are normal forms for the relevant presentations.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: In (c) it identifies the presented group as $C_4 \times C_6$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements $(g,h)$ of $C_4\times C_6$ multiply componentwise, so $(g,h)^{12}=(g^{12},h^{12})=e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $4$ and $6$ divide $12$, the criterion gives $g^{12}=e$ for an element of order $4$ and $h^{12}=e$ for an element of order $6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $24$ would contain an element of order $24$, whereas every element of $C_4\times C_6$ has $12$-th power $e$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: In (d) it extends $x\mapsto\bar x$ to a homomorphism once every relator of $R$ has value $e$ in $\langle X\mid R'\rangle$.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: The elements $\bar x$ generate $\langle X\mid R'\rangle$, so the homomorphism built in (d) is onto.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], [[tech.distinguish-by-an-invariant]], [[tech.define-on-generators-and-check-relations]].'

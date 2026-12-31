@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'Parts (a) and (b) concern a homomorphism $f : S \to T$ and a homomorphism from $\mathbb{Q}$ to $\mathbb{Z}$, so the homomorphism condition is needed.'
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether $\mathbb{Z}[1/2]$ and $\mathbb{Z}[1/3]$ are isomorphic, so the notion of isomorphism must be available.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: It defines $\mathbb{Z}[1/p]$ for primes $p$, in particular the groups $\mathbb{Z}[1/2]$ and $\mathbb{Z}[1/3]$ used in part (c).

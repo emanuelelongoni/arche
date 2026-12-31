@@ -18,3 +18,22 @@ references:
 - grp.cosets.false-converse-of-lagrange
 - grp.cosets.quotient-inherits
 - grp.homs.correspondence
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A prime $p$ dividing $|G|$ gives an element $x$ of order $p$ by Cauchy's theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1 and 4 lift a subgroup $\mathcal{K}$ of $G/P$ to a subgroup $K$ of $G$ containing $P$ and give its order.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: The quotient $G/P$ remains abelian by the theorem on what passes to a quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/P$ is a group of order $|G|/p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $|G|/p$ of the quotient and the divisibility by $d/p$ are read from Lagrange's theorem.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $P$ is normal because $G$ is abelian.

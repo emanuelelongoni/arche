@@ -27,6 +27,37 @@ references:
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The proof assumes $G$ is simple and later uses the simplicity of $A_6$ to force the kernel to be trivial.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Since an abelian simple group has prime order, the simple group $G$ of order $120$ is not abelian and so the alternating embedding applies.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Simplicity excludes $n_5 = 1$, because a unique Sylow $5$-subgroup would be normal.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The Sylow theorems give that $n_5$ divides $24$ and is $1$ modulo $5$, leaving $1$ and $6$.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: It places $G$ as a subgroup $H$ of $A_6$ of index $360/120 = 3$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The kernel of the action on the three cosets is a normal subgroup of $A_6$, and simplicity of $A_6$ makes it trivial.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order $|A_6| = 360$ used in the index and final order comparison comes from the order of the alternating group.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action of $A_6$ on the three left cosets of $H$ is the transitive coset action used in the proof.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: An action on the three cosets gives a homomorphism from $A_6$ to $S_3$, so a trivial kernel embeds $A_6$ in $S_3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the index $[A_6:H]=|A_6|/|H|=360/120=3$ used for the action on the three cosets.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'

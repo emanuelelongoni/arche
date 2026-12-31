@@ -18,3 +18,19 @@ source_proof_group:
 - grp.nilpotent.grun-lemma.proof-centralise-the-derived-subgroup
 references:
 - grp.nilpotent.lower-centralises-upper
+requires:
+- atom: grp.nilpotent.grun-lemma.proof-centralise-the-derived-subgroup
+  capability: reconstruct
+  reason: This is the shorter proof whose reliance on the case $i=2$ of another theorem is being compared.
+- atom: grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
+  capability: reconstruct
+  reason: This is the proof producing a homomorphism from the commutator with an element of $Z_2$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The symbols $[a,g]$ and $[a,bc]$ in the comparison are commutators of group elements.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The condition $x \in Z_2$ refers to the second term of the upper central series.
+- atom: grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre
+  capability: apply
+  reason: Its step for $i=2$ is the conjugation and the expansion $[a,bc]=[a,c][a,b]^c$ used by the centralising proof.

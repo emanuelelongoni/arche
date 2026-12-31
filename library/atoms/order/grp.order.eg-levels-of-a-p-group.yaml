@@ -17,3 +17,10 @@ source:
 references:
 - grp.order.chain-length-bound
 - grp.order.height-and-levels
+requires:
+- atom: grp.order.chain-length-bound
+  capability: apply
+  reason: Applied to a subgroup $H$ of order $p^k$, it bounds the length of chains ending at $H$ by $k$, and the prime-power case supplies one of length $k$.
+- atom: grp.order.height-and-levels
+  capability: apply
+  reason: It identifies the levels of $\operatorname{Sub}(G)$ with the subgroups of each order $1,p,\dots,p^n$ once $h(H)=k$ for $|H|=p^k$.

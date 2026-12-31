@@ -26,3 +26,25 @@ source_proof_group:
 - grp.abelian.rank-well-defined.proof-dependence-over-q
 references:
 - grp.abelian.eg-q-has-no-basis
+requires:
+- atom: grp.abelian.rank-well-defined.proof-count-f-mod-2f
+  capability: recognise
+  reason: The counting proof compared attaches the group $F/2F$ to $F$ and counts it without choosing a basis.
+- atom: grp.abelian.rank-well-defined.proof-dependence-over-q
+  capability: recognise
+  reason: The linear-relation proof compared embeds $\mathbb{Z}^n$ in $\mathbb{Q}^n$ and uses a linear dependence among $n + 1$ vectors.
+- atom: grp.abelian.rank-well-defined
+  capability: state
+  reason: The comparison concerns two proofs of the rank theorem for a free abelian group $F$.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: The comparison contrasts the rank read from a basis with the largest size of an independent subset in a free abelian group.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The discussion of bases, independent subsets and the sizes $|H/2H| = 2^k$ and $|F/2F| = 2^n$ uses free abelian groups and their bases.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Quotients such as $H/2H$ and $F/2F$ use the subgroup $2H$ and the inclusion $2H \le 2F$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced map $H/2H \to F/2F$ is written on cosets by $h + 2H \mapsto h + 2F$, so quotient groups are used.

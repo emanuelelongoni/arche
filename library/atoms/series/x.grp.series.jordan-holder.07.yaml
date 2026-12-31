@@ -24,3 +24,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.jordan-holder
+  capability: read
+  reason: The exercise asks for a proof of the Jordan–Hölder theorem, so its assertion is the target being proved.
+- atom: grp.series.refinement
+  capability: read
+  reason: Several offered steps speak of equivalent series and of changing one series into an equivalent one.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The offered steps use maximal normal subgroups and the simplicity of the corresponding quotients.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The lines arrange a proof about two composition series $G=G_0>\cdots>G_n=1$ and $G=H_0>\cdots>H_m=1$.

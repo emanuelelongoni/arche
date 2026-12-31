@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.lattice.half-plane
+  capability: apply
+  reason: The proof uses the formula $\operatorname{Im}(\gamma z)=\frac{\operatorname{Im}z}{|cz+d|^2}$ and the description of the interior of $\mathcal F$.
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The matrix $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ has determinant $1$ and integer entries $c,d$ as an element of $SL_2(\mathbb Z)$.
+- atom: lin.rail.pair
+  capability: read
+  reason: Expanding $|cz+d|^2=c^2|z|^2+2cd\operatorname{Re}z+d^2$ uses complex pairs, conjugation and squared modulus as defined there.
 proves: geo.lattice.half-plane-unique
 parts:
 - id: idea

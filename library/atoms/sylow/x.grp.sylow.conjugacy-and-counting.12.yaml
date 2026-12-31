@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed to be normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The hypothesis is that the index $[G : N]$ is not divisible by $p$.'
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion concerns the Sylow $p$-subgroups of $G$ and of $N$.

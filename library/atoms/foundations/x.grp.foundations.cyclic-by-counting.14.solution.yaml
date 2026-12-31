@@ -36,6 +36,22 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.polynomial-root-bound
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: The remark after that entry gives the bound of $d$ complex roots for a degree-$d$ polynomial, so $X^d-1$ has at most $d$ roots in $G$ and $X^n-1$ has at most $n$ roots.
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: It converts the bound of at most $d$ solutions of $z^d=1$ into cyclicity for the finite group $G$ and for a finite subgroup $H$ of $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives that the order of each $z\in G$ divides $n$, hence $z^n=1$, and likewise for a finite subgroup of $\mathbb{R}^\times$ of order $n$.
+- atom: grp.foundations.at-most-phi-elements-of-order-d
+  capability: apply
+  reason: Part 3 applied to $\mathbb{Q}/\mathbb{Z}$ with $d=n$ gives at most one subgroup of order $n$, so a finite subgroup of order $n$ must be that set of classes.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It shows every class in $\mathbb{Q}/\mathbb{Z}$ has finite order and that the class of $1/n$ has order $n$.
 annotations:
   technique_note:
   - '[[tech.polynomial-root-bound]] in (a) and (b); [[tech.test-against-infinite-groups]] in (c).'

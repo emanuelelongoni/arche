@@ -22,3 +22,16 @@ source_proof_group:
 references:
 - grp.pgroups.maximal-normal-abelian-self-centralising
 - x.grp.pgroups.class-two-and-order-p-cubed.16
+requires:
+- atom: grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+  capability: read
+  reason: The comparison takes from the pairing proof the reduction to alternating forms and the symplectic basis obtained by splitting off a plane.
+- atom: grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup
+  capability: read
+  reason: The comparison uses the maximal-subgroup proof's count with the pairing only between $A/Z$ and $G/A$.
+- atom: grp.nilpotent.alternating-pairing
+  capability: read
+  reason: The pairing proof turns the commutator into an alternating pairing on the abelian group $G/Z$.
+- atom: lin.forms.alternating
+  capability: read
+  reason: The comparison uses this theorem's even-dimensional symplectic basis for a non-degenerate alternating bilinear form.

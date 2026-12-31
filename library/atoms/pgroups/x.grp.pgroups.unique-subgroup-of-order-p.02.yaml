@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The question is about the generalised quaternion group $Q_{32}$ and its subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks how many elements there are of each order, so the order of an element is the quantity being counted.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks what each subgroup is up to isomorphism.

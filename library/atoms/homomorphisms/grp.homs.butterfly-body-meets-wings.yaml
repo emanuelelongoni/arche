@@ -12,6 +12,16 @@ source:
   first: 200
   last: 205
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The lemma states its equalities for the subgroups $C$, $L$, $L_0$, $R$, $R_0$ and $K$ of a butterfly configuration.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The products $C L_0$, $L_0 C$, $C R_0$ and $R_0 C$ are products of sets of elements.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion is phrased as the claim that every coset of $L_0$ in $L$ and of $R_0$ in $R$ meets $C$.
 relations:
 - relation: uses
   target: grp.cosets.dedekind-law

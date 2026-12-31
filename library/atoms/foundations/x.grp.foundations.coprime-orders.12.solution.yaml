@@ -25,6 +25,16 @@ references:
 - grp.foundations.element-of-lcm-order
 - grp.foundations.exponent-and-element-orders
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The opening step takes from it that only finitely many element orders occur and that $\exp(G)$ is their least common multiple.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Because $G$ is abelian, $h$ and $x$ commute, which is exactly the hypothesis needed for the next theorem.
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: It is applied to the commuting elements $h$ and $x$ to obtain an element whose order is $\operatorname{lcm}(M,k)$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: an element of largest order is chosen, and an element whose order did not

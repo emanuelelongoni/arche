@@ -20,6 +20,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The integer $d_n$ is defined as the least common multiple of the first $n$ positive integers, so the meaning of the least common multiple is needed.
+- atom: comb.count.binomial
+  capability: read
+  reason: The formulas for $P_n(x)$ and $a_n$ use binomial coefficients, whose notation and meaning are required.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The polynomial $P_n(x)$ is defined through the $n$-th derivative of $x^n(1-x)^n$, so ordinary differentiation is used in the definition.
+- atom: ana.integral.riemann
+  capability: read
+  reason: The rational number $b_n$ is defined through the integral over $[0,1]$ of $P_n(x)/(1+x)$, which is a Riemann integral.
+- atom: nt.irrational.test
+  capability: apply
+  reason: The limit condition with $A_n$ and $B_n$ integers and a positive difference tending to zero is the approximation criterion that proves the logarithm of two irrational.
 relations:
 - relation: same-idea-as
   target: nt.approx.zeta-three-integrals

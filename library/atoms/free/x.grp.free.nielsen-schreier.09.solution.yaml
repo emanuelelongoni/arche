@@ -21,6 +21,34 @@ references:
 - grp.free.nielsen-schreier
 - grp.free.universal-property
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.nielsen-schreier
+  capability: apply
+  reason: The first step uses the Nielsen-Schreier theorem that every subgroup $H$ of a free group $F$ is free.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: A right transversal $T$ gives every element of $F$ a unique expression as $ht$ with $h \in H$ and $t \in T$, so $Y \cup T$ generates $F$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Finite index gives only finitely many cosets, so a transversal $T$ can be chosen finite.
+- atom: grp.free.rank
+  capability: apply
+  reason: A free group of finite rank has a finite basis $Y$, and the contradiction shows that the rank of $H$ is not finite.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Taking $F=F(X)$ and looking at reduced words shows that finitely many words use letters from only finitely many members of $X$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The universal property produces a homomorphism $F(X)\to C_2$ sending $x$ to the generator and every other member of $X$ to the identity.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: If the finitely many words generated $F(X)$, every element would be a product of them and their inverses, and the separating homomorphism would be trivial on the whole group.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Its preservation of products, inverses and the identity makes every displayed word, whose letters all go to the identity, go to the identity as well; $x$ maps to the generator by construction.
+- atom: grp.free.finitely-generated-group
+  capability: apply
+  reason: The separating homomorphism shows that $F$ is not finitely generated, contradicting the finite generating set $Y \cup T$.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]]: a homomorphism to $C_2$ chosen on the basis detects a missing

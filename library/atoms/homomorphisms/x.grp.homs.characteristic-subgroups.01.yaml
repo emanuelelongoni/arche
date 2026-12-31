@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The problem asks for the elements with $x^2 = e$ in $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The problem asks for the elements with $x^2 = e$ in $Q_8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_2 \times C_4$ is written $\langle a \rangle \times \langle b \rangle$ with $a$ of order $2$ and $b$ of order $4$, so cyclic groups and their generators are used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2 \times C_4 = \langle a \rangle \times \langle b \rangle$ is a direct product whose elements are pairs multiplied componentwise.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order $2$ of $a$, the order $4$ of $b$ and the equation $x^2 = e$ are read with the definition of the order of an element.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The last question asks whether the subgroup formed by these elements is characteristic.

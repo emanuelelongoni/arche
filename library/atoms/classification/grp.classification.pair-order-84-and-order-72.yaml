@@ -26,3 +26,22 @@ source:
 references:
 - grp.classification.simple-order-filters
 - grp.sylow.conjugacy
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The comparison computes $n_7$ and $n_3$ from the divisor and congruence conditions of the Sylow counting theorem.
+- atom: grp.sylow.conjugacy
+  capability: state
+  reason: The comparison uses the conjugacy of Sylow subgroups to see that some element moves a Sylow $3$-subgroup in the case $n_3=4$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The comparison makes $G$ act by conjugation on its four Sylow $3$-subgroups and obtains a homomorphism into permutations of four points.
+- atom: grp.classification.simple-order-filters
+  capability: state
+  reason: The summary uses part 1 and the bound $n \mid n_p!/2$ from this theorem on the order of a non-abelian simple group.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The comparison concludes that a non-abelian simple group must have $n_p>1$ and satisfy the divisibility tests.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The comparison concludes that the kernel $K$ of the homomorphism is a normal subgroup other than $G$.

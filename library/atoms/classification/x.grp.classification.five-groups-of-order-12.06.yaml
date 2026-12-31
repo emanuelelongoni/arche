@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The group $T$ is introduced through the elements $x$ and $y$ that generate it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assumptions speak of elements of order $3$ and of order $4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The group $A_4$ named in the problem is the alternating group on four points.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_6$ named in the problem is the dihedral group, whose generators must be known.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The requested conclusion that no two of $T$, $A_4$ and $D_6$ are isomorphic uses the definition of an isomorphism.

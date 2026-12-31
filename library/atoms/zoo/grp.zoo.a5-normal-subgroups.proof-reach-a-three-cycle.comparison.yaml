@@ -22,3 +22,10 @@ source_proof_group:
 references:
 - grp.permutations.an-simple
 - grp.zoo.psl2-f7-classes-and-simplicity
+requires:
+- atom: grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange
+  capability: read
+  reason: The comparison says this proof uses only the class sizes and divisors of $60$, and checks the possible sums such as $1+15+24=40$.
+- atom: grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle
+  capability: read
+  reason: The comparison says this proof uses the elements and a commutator to lead any non-identity element of a normal subgroup to a $3$-cycle.

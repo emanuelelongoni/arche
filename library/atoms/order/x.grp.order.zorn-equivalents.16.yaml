@@ -20,3 +20,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Parts (a), (b), (c), (e) and (f) ask about well-ordered sets, so the definition of well-ordered is needed.
+- atom: grp.foundations.poset
+  capability: read
+  reason: Part (d) uses a non-empty poset and a greatest element, while (e) uses elements other than a greatest one.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (d) quantifies over every chain of the poset, so chains in a poset must be understood.
+- atom: grp.order.supremum
+  capability: read
+  reason: Part (d) assumes that every chain in the poset has a supremum.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Part (c) asks whether a well-ordered set is order-isomorphic to a subset of $\mathbb{N}$.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: Parts (e) and (f) ask about an element that covers another, as stated for immediate successor and immediate predecessor.

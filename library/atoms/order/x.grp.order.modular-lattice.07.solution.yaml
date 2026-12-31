@@ -19,6 +19,19 @@ references:
 - grp.order.join-of-subgroups
 - grp.order.modular-lattice
 - x.grp.order.lattice.08
+requires:
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: The correction of step 3 uses that $AB$ is the join only when the two subgroups permute, and otherwise the join uses products of arbitrary length.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The solution verifies that step 2 is a correct instance of Dedekind's modular law.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The counterexample describes $\langle s\rangle\langle rs\rangle$ as a product set that is not even a subgroup.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The witness is computed in $D_4$, using the generators $s$ and $r$ and the product of the two subgroups.
 annotations:
   technique_note:
   - None from the registry. Each step is checked against the statement it cites.

@@ -19,3 +19,13 @@ source:
 references:
 - grp.foundations.totient-multiplicative
 - x.grp.foundations.group-axioms.11
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The values $\varphi(24)=8$, $\varphi(21)=12$ and the entries of the table are read with Euler's function $\varphi$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The computations $\varphi(24)=\varphi(8)\varphi(3)$ and $\varphi(2250)=\varphi(2)\varphi(9)\varphi(125)$ apply the product formula for coprime factors.
+- atom: grp.foundations.totient-sum
+  capability: state
+  reason: The sum $1+1+2+2+2+4+4+8=24$ over the divisors of $24$ is precisely the check of the totient identity at $n=24$.

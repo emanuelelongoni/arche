@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: The bound concerns the trace of a state applied to $C$.
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: The operators $A_i$ and $B_j$ are self-adjoint, so the adjoint notion is used.
+- atom: lin.spectral.positive
+  capability: apply
+  reason: The right side of the square identity is a sum of squares and hence an operator at least zero.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The conclusion about the trace uses linearity of the trace.
 proves: ana.quantum.tsirelson
 parts:
 - id: idea

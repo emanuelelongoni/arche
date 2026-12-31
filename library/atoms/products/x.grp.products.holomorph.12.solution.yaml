@@ -31,6 +31,25 @@ references:
 - grp.sylow.counting
 - grp.zoo.s4-subgroups
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem produces every group of order $n$ as a regular subgroup of $S_n$, so counting by isomorphism type covers all regular subgroups.
+- atom: grp.products.normaliser-of-regular-subgroup
+  capability: apply
+  reason: Parts 3 and 4 identify the regular copies of $T$ as one conjugacy class and give their number as $(n-1)!/|\operatorname{Aut}(T)|$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The groups of orders $4$ and $6$ are read from the classification as $C_4,V_4$ and $C_6,S_3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $C_4$ and $C_6$ the number of automorphisms used is $2$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The count for $V_4$ uses $|\operatorname{Aut}(V_4)|=6$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The count for regular copies of $S_3$ uses $|\operatorname{Aut}(S_3)|=6$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates is the index of the normaliser,

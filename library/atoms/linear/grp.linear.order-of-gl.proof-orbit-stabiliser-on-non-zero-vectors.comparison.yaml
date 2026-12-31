@@ -25,3 +25,22 @@ source_proof_group:
 - grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
 references:
 - grp.actions.eg-cube-rotations
+requires:
+- atom: grp.linear.order-of-gl.proof-count-ordered-bases
+  capability: read
+  reason: The comparison contrasts counting ordered bases with the orbit proof of the same order formula.
+- atom: grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
+  capability: read
+  reason: This is the orbit proof whose subgroup structure is compared with the column count.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The comparison discusses the stabiliser of $e_1$ and the conjugate stabilisers of other non-zero vectors.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The comparison describes the map sending a stabiliser matrix to its block $A$ as a homomorphism and identifies its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It says the kernel is normal and that the quotient is isomorphic to $GL_{n-1}(\mathbb{F}_q)$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The conclusion that the stabiliser contains a normal subgroup isomorphic to $(\mathbb{F}_q^{n-1},+)$ with quotient $GL_{n-1}(\mathbb{F}_q)$ uses the kernel and image description of a homomorphism.

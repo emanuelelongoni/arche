@@ -20,6 +20,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The failure is checked with $(1,1)\sim(0,0)$ and $(0,0)\sim(0,1)$ while $(1,1)\not\sim(0,1)$, which violates transitivity of an equivalence relation.
+- atom: set.numbers.integers-work
+  capability: read
+  reason: The comparisons involving $(1,1)$, $(0,0)$ and $(0,1)$ are carried out in the arithmetic of integers.
 refutes: set.numbers.false-zero-denominator
 parts:
 - id: the-example

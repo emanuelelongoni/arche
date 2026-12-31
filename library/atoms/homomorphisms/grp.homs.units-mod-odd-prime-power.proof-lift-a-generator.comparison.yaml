@@ -19,3 +19,16 @@ source_proof_group:
 - grp.homs.units-mod-odd-prime-power.proof-lift-a-generator
 references:
 - grp.abelian.primary-decomposition
+requires:
+- atom: grp.homs.units-mod-odd-prime-power.proof-coprime-orders
+  capability: read
+  reason: The comparison calls this the coprime-orders proof and says it splits the group into parts of orders $p-1$ and $p^{e-1}$.
+- atom: grp.homs.units-mod-odd-prime-power.proof-lift-a-generator
+  capability: read
+  reason: The comparison says this lifting proof shows that one integer which is a primitive root modulo $p^2$ remains one modulo every power of $p$.
+- atom: grp.homs.powers-near-one
+  capability: apply
+  reason: The comparison says both proofs use the lemma on powers close to $1$, the first at $1+p$ and the second at $c^{p-1}$.
+- atom: grp.homs.primitive-root
+  capability: read
+  reason: The comparison speaks of an integer being a primitive root modulo $p^2$ and modulo every power of $p$, so the definition of primitive root is needed.

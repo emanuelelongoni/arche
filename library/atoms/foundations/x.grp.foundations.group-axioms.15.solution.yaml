@@ -51,6 +51,31 @@ references:
 - grp.foundations.units-of-a-monoid
 - grp.products.crt
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The proof checks the group laws for $G_e$ and for the containing subset $S$ with identity $e$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The classes $s$ in $\mathbb{Z}/n$ and their multiplication are the objects out of which $G_e$ is built.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Congruence computations such as $es \equiv s \pmod{m}$ and equality from agreement modulo $k$ and $m$ are used throughout the proof.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The proof uses that a prime power $p^j$ dividing a product with one factor prime to $p$ divides the other, and that coprime divisors of $d$ have product dividing $d$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The exponents of primes in $e(e - 1)$ are analysed to show that $n = km$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It provides $u$ with $su \equiv 1 \pmod{m}$ when $s$ is coprime to $m$.
+- atom: grp.foundations.units-mod-n-form-a-group.proof-bezout
+  capability: apply
+  reason: The second half shows that an inverse congruence modulo $m$, such as the one displayed for $st$, forces $\gcd(s, m) = 1$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The order of $G_e$ is $\varphi(m)$ because $\varphi(m)$ counts the classes invertible modulo $m$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n = 15$, where

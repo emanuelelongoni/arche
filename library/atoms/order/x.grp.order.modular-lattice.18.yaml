@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The lattice $L$ is assumed modular and the proof is to show every element has a complement.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The parenthetical definition of atoms as the elements covering $0$ uses the covering relation.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The hypothesis says $1$ is the join of the atoms, so join and least upper bound are needed in part (a).
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (b) concerns a finite elementary abelian $p$-group $E$, whose definition is needed.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Part 4 defines a complement of $x$ as an element $y$ with $x\wedge y=0$ and $x\vee y=1$.

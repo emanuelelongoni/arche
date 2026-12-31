@@ -13,3 +13,10 @@ source:
   first: 199
   last: 209
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim counts the Sylow $p$-subgroups of $G$ and calls their number $n_p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The number $m$ counts elements of order $p$, and the claim compares the total with $n_pm$.

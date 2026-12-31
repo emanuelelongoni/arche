@@ -32,6 +32,31 @@ references:
 - tech.map-into-a-product-by-components
 - tech.recognise-a-product-from-inside
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Since $|H|$ and $|K|$ are coprime, it makes $H\cap K=\lbrace e\rbrace$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It gives that $HK$ is a normal subgroup of $G$ because $H$ and $K$ are normal.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It makes the multiplication map $H\times K\to HK$ an isomorphism from the trivial intersection and product $HK$.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: It gives that $G/N\times G/M$ and its subgroups are nilpotent, and that the direct product in part (a) is nilpotent.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It provides the quotient groups $G/N$, $G/M$ and $G/(N\cap M)$ used in the construction and conclusion.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target of $\varphi$ is the direct product $G/N\times G/M$, with componentwise multiplication.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It makes the coordinate maps with values $gN$ and $gM$ homomorphisms and identifies their kernels with $N$ and $M$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $G/(N\cap M)$ with the image of $\varphi$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a); [[tech.map-into-a-product-by-components]]

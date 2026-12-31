@@ -21,6 +21,16 @@ references:
 - grp.free.coset-enumeration
 - grp.free.normal-form-set
 - tech.check-well-definedness
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: The proof writes $v=y_1y_2\cdots y_k$ and forms the formal inverse $v^{-1}=y_k^{-1}\cdots y_1^{-1}$.
+- atom: grp.free.presentation
+  capability: apply
+  reason: The equality $\bar u\,\bar v^{-1}=e$ in $G=\langle X\mid R\rangle$ is what makes line 1 applicable to $uv^{-1}$.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Line 1 gives a chain of moves taking $uv^{-1}$ to the empty word, and those same moves may be performed inside the initial part of $uv^{-1}v$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

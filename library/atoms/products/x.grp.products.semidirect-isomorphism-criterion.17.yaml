@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Both $N \rtimes_\varphi H$ and $\operatorname{Hol}(N)=N \rtimes \operatorname{Aut}(N)$ are semidirect products.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks whether $\Phi(n,h)=(n,\varphi_h)$ is a homomorphism and asks for its kernel and image.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The acting group in the holomorph is $\operatorname{Aut}(N)$, and $\varphi$ takes values there.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (b) and (c) ask about being isomorphic to a subgroup of $\operatorname{Hol}(N)$ and about isomorphic products.

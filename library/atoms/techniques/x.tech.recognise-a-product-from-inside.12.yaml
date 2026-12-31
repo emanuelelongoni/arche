@@ -20,3 +20,19 @@ task:
   form: fill-step
 references:
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof takes the Sylow $p_i$-subgroups $P_i$ and uses their prime-power orders.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says every Sylow subgroup is normal, and the proof speaks of products of normal subgroups.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: Step 2 says that a product of normal subgroups is again a normal subgroup, giving normality of each $M_k$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Step 4 will use the product formula to turn the missing intersection statement into $|M_k| = |M_{k-1}| \cdot |P_k|$.
+- atom: grp.products.internal-product-of-many
+  capability: state
+  reason: Its condition on intersections tells the reader what the missing step must assert.

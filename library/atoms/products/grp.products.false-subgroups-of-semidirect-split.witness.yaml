@@ -12,3 +12,13 @@ source:
   last: 538
 refutes: grp.products.false-subgroups-of-semidirect-split
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The decomposition $S_3 = A_3 \rtimes \langle (1\,2) \rangle$ has to be read as an internal semidirect product with normal factor $A_3$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness works in $S_3$ with the permutations $(1\,2)$ and $(1\,3)$, so $S_3$ as the symmetric group on three points must be understood.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The intersection $K \cap A_3$ is trivial only when $A_3$ is read as the even permutations in $S_3$.

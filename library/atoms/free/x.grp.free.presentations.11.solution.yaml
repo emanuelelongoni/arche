@@ -23,6 +23,22 @@ references:
 - grp.free.normal-forms-bound-order
 - grp.free.presentation-is-largest-model
 - grp.free.word-problem
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Statement 1 says that the elements $\bar x$ generate $P$, so every element of $P$ is the value of a word in the generators and their inverses.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The description of generated elements as products of generators and their inverses explains why every element $p\in P$ is the value of some word.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Consequence (c) turns the fact that every element of $P$ is the value of a member of $W$ into the statement that $W$ is a set of normal forms.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: The converse direction uses that a set $W$ of normal forms bounds every group model by the number of its members.
+- atom: grp.free.eg-reading-presentations
+  capability: apply
+  reason: Part (b) uses that $\langle a\mid\ \rangle$ is infinite cyclic, so part (a) rules out a finite set of normal forms.
 annotations:
   technique_note:
   - None from the registry. The first half of (a) chooses one word per element and reads consequence (c)

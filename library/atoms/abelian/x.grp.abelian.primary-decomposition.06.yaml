@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim and its conclusion use the external product $G[m]\times G[n]$, so the direct product of two groups must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion $G\cong G[m]\times G[n]$ uses the notion of an isomorphism of groups.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The quoted proof concludes that $G$ is the internal direct product of $G[m]$ and $G[n]$, so the criterion for an internal direct product is being examined.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The equalities $g=g^{um+vn}=g^{um}g^{vn}$ and $(g^{vn})^m=(g^{mn})^v=e$ use the laws of integer exponents.
+- atom: nt.division.euclid
+  capability: read
+  reason: Choosing integers $u,v$ with $um+vn=1$ from the coprimality of $m$ and $n$ is Bézout's identity supplied by Euclid's algorithm.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The quoted step saying that the order of $g$ divides $\gcd(m,n)=1$ uses the order of an element and its divisibility criterion.

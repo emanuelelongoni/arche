@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{32}$, $C_{16}$, $C_3$, $C_{27}$ and $C_9$ in the list are cyclic groups, and the question asks for their subgroups of order $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_{16} \times C_2$ and $C_9 \times C_3$ in the question are direct products.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The groups $D_{16}$, $Q_{32}$ and $SD_{32}$ are named from the families of dihedral, generalised quaternion and semidihedral $2$-groups.
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The groups $M_{32}$ and $M_{27}$ are modular groups of the indicated orders.

@@ -18,3 +18,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Parts (a), (c) and (d) ask properties of the subgroup lattice of a group.
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: Part (b) asks for a distributive lattice of normal subgroups, so that lattice must be understood.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Part (c) asks for a group whose subgroup lattice is modular.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Parts (a), (b) and (d) ask whether subgroup lattices are distributive.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: Part (c) asks for two subgroups that do not permute, so the meaning of permuting subgroups is needed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (d) asks for a subgroup lattice that is not a chain, so the definition of a chain is required.

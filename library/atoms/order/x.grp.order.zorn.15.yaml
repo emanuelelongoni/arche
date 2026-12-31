@@ -18,3 +18,13 @@ task:
   form: fill-step
 references:
 - grp.order.eg-partial-functions
+requires:
+- atom: grp.order.eg-partial-functions
+  capability: read
+  reason: The claim concerns partial functions ordered by extension and their graphs, which this example defines.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claim says the family is closed under unions of chains of injective partial functions, so the meaning of a chain in an ordered family is needed.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The proof concludes that the union is an upper bound of the chain in the family, so the notion of an upper bound in a partial order is used.

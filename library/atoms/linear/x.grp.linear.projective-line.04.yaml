@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part (a) uses sharply $3$-transitive and sharply $2$-transitive actions, as defined there.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for $|G|$ and for the orders of $PGL_2(\mathbb{F}_q)$ and the affine maps.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) asks about the stabiliser of $\infty$, the elements of $PGL_2(F)$ fixing that point.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It defines $PGL_2(F)$ and its action on $P^1(F)$, including the point $\infty$ whose stabiliser is used.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (c) checks the order against the number of invertible $2\times2$ matrices, which form the group $GL_2(\mathbb{F}_q)$.

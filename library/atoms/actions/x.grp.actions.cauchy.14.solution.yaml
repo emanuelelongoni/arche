@@ -24,6 +24,25 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.order-of-power
 - tech.bezout-on-exponents
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies the element $a$ of order $p$ when $p$ divides $|G|$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It makes an element of order $p$ satisfy $a^p = e$ with $a \ne e$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives $x^n = e$ for every $x \in G$ from the fact that $|x|$ divides $n = |G|$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Euclid's algorithm with Bézout's identity produces integers $u, v$ with $up + vn = 1$ from $\gcd(p, n) = 1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents give $x^{up + vn} = (x^p)^u (x^n)^v = (x^u)^p$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: It turns surjectivity of the $p$-th power map on the finite set $G$ into injectivity.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

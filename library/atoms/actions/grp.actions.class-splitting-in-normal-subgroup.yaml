@@ -14,6 +14,31 @@ source:
   first: 164
   last: 171
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is normal in $G$, which gives $\mathrm{cl}_G(x)\subseteq N$ and makes conjugation carry classes of $N$ to classes of $N$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The notation $\mathrm{cl}_G(x)$ and $\mathrm{cl}_N(x)$ denotes the conjugacy classes of $x$ in $G$ and in $N$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_G(x)$ is the centraliser of $x$ in $G$, and $N\,C_G(x)$ is the product appearing in the index $[G:N\,C_G(x)]$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: '$N\,C_G(x)$ is the product of the two subgroups $N$ and $C_G(x)$, and the statement says it is a subgroup.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $|\Pi|$ of classes is expressed as the index $[G:N\,C_G(x)]$, and the statement compares it with $[G:N]$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: '$N\,C_G(x)$ is the stabiliser of the class $\mathrm{cl}_N(x)$ for the action $g\cdot K=gKg^{-1}$ on $\Pi$.'
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The statement asserts that $G$ acts transitively on the set $\Pi$ of classes of $N$ contained in $\mathrm{cl}_G(x)$.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Orbit and stabiliser for the transitive action on $\Pi$ give $|\Pi|=[G:N\,C_G(x)]$, and in the finite case $|\mathrm{cl}_N(x)|=|\mathrm{cl}_G(x)|/[G:N\,C_G(x)]$.
 relations:
 - relation: specialises
   target: grp.actions.normal-subgroup-orbits-equal-size

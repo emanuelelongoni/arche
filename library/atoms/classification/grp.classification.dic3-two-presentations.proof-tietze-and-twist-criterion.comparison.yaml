@@ -19,3 +19,13 @@ source_proof_group:
 - grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
 - grp.classification.dic3-two-presentations.proof-tietze-and-twist-criterion
 references: []
+requires:
+- atom: grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+  capability: read
+  reason: For Part 1 the comparison identifies this proof's two homomorphisms that undo each other, and for Part 2 its model $M$ in $S_3\times C_4$.
+- atom: grp.classification.dic3-two-presentations.proof-tietze-and-twist-criterion
+  capability: read
+  reason: The comparison identifies this proof's use of Tietze moves, of a criterion built on pairs $(i, j)$, and of the product rule for exponents.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The contrast between packaging the substitution as Tietze moves and as two homomorphisms needs the definition of Tietze moves.

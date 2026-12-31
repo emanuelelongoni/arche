@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The pair $\theta(x)=(q_1(x),q_2(x))$ lies in $G\times H$, whose elements are ordered pairs.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $q_1,q_2$ and $\psi$ are homomorphisms constrained by $q_1\circ\psi=\alpha$ and $q_2\circ\psi=\beta$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Injectivity is to be proved by applying the given property to a subgroup of $P$, so the notion of subgroup is used directly.

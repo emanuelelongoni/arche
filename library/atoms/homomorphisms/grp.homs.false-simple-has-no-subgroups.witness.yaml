@@ -14,3 +14,16 @@ refutes: grp.homs.false-simple-has-no-subgroups
 references:
 - grp.homs.simple-abelian
 - grp.permutations.a5-simple
+requires:
+- atom: grp.permutations.a5-simple
+  capability: read
+  reason: The witness starts from the simplicity of $A_5$ and its sixty elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It uses the elements $(1\,2)(3\,4)$, $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$ of orders $2$, $3$ and $5$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $2$, $3$ or $5$ generates a subgroup of that order, which gives the subgroups used to refute the claim.
+- atom: grp.permutations.a4-not-simple
+  capability: read
+  reason: The subgroup $A_4$ of $A_5$ is not simple, which refutes the assertion that every non-trivial subgroup of a simple group is simple.

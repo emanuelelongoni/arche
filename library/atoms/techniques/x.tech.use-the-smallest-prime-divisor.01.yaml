@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks when every subgroup of index 3 in a group of the stated order is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The property to be tested is that every subgroup of index 3 is a normal subgroup.

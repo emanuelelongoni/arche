@@ -50,6 +50,40 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.pin-down-a-map-by-generator-images
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the unique form $r^a s^\varepsilon$ and the product rule used to test $f_{k,j}$ and to read the centre.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It turns the condition that $r^k$ has order $n$ into $\gcd(k,n)=1$ when $f(r)$ has order $n$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that a map is fixed by $f(r)$ and $f(s)$, which is how an automorphism is forced to have the form $f_{k,j}$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The proof shows the kernel is trivial and uses this to conclude that $f_{k,j}$ is injective.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It supplies the criterion for belonging to $Z(D_n)$, which the proof checks against $s$ and $r$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Its formula gives $|\operatorname{Inn}(D_n)| = 2n$ or $n$ from the computed centre.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: It defines $\operatorname{Out}(D_n)$ as the quotient of $\operatorname{Aut}(D_n)$ by $\operatorname{Inn}(D_n)$, whose orders are divided.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It provides the count $\varphi(n)$ of choices of $k$ with $1 \le k < n$ and $\gcd(k,n)=1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It turns $\gcd(k,n)=1$ into invertibility of $k$ modulo $n$, which yields $a \equiv 0$ modulo $n$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It identifies $D_2$ with $V_4$ because $D_2$ has four elements and all non-identity elements have order $2$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(D_2)| = 6$ once $D_2\cong V_4$ is known.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]]

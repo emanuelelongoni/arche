@@ -43,6 +43,28 @@ references:
 - grp.products.retraction-gives-direct-factor
 - tech.shear-the-complement
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: Part 1 yields the normal complement $K=\{(t(h)^{-1},h):h\in H\}$ when (ii) holds.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Since $\widehat N$ and the normal complement $K$ meet in the identity, every element of $K$ commutes with every element of $\widehat N$.
+- atom: grp.products.complement
+  capability: apply
+  reason: A complement contains exactly one element of each coset of $\widehat N$, giving the unique $d(h)$ with $(d(h),h)\in K$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Comparing $(d(h),h)(n,e)$ with $(n,e)(d(h),h)$ uses the multiplication rule of $N \rtimes_\varphi H$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The conclusion $\varphi_h=c_{t(h)}$ is read with $c_x$ denoting conjugation by $x$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: To show that $t$ is a homomorphism it is necessary to verify $t(hk)=t(h)t(k)$ from the multiplication in $K$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Taking inverses in $d(hk)=d(k)d(h)$ uses $(d(k)d(h))^{-1}=d(h)^{-1}d(k)^{-1}$ to obtain $t(hk)=t(h)t(k)$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]] (through the cited theorem); [[tech.shear-the-complement]],

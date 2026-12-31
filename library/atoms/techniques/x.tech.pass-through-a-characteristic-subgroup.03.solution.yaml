@@ -20,6 +20,31 @@ references:
 - grp.zoo.d4-normality-not-transitive
 - grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
 - tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It gives the relation $rsr^{-1}=r^2s$ and the fact that $r$ commutes with $r^2$, so the moving automorphism comes from conjugation by $r$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The subgroup $K$ is a copy of $V_4$, so every permutation of its three nonidentity elements is an automorphism.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The automorphism exchanging $s$ and $r^2s$ moves the set $\{e,s\}$ to $\{e,r^2s\}$, so that subgroup is not characteristic in $K$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: This is the proposition whose hypothesis fails in step 4 and which would make step 5 a valid inference if its hypothesis held.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $rsr^{-1}=r^2s$ shows that the subgroup $\{e,s\}$ is not normal in $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Step 1 is true because $K$ is a subgroup of index $2$ in $D_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Step 3 is true because every subgroup of the abelian group $K$ is normal in $K$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The assertion in step 2 that $K$ is abelian is checked from the definition in terms of commuting elements.
 annotations:
   technique_note:
   - None from the registry. The solution exhibits an automorphism of $K$ that moves the subgroup, and

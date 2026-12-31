@@ -11,3 +11,10 @@ source:
   first: 634
   last: 642
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The claim is about $PSL_2$ over the field with $p$ elements, so the definition of the projective special linear group is needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The assertion that $PSL_2$ over every prime field is simple uses the definition of a simple group.

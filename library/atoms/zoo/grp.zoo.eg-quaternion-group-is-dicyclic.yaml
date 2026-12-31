@@ -18,3 +18,19 @@ source:
   last: 439
 references:
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: It gives the standard pair $(a, b)$ of the dicyclic group of order $8$ with $ba = a^3b$ and $a^2 = b^2$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the quaternion group and the complex matrices of Case 1 used as the concrete model.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives the multiplication relations of the quaternion group corresponding to $i^2 = j^2 = k^2 = ijk = -1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument identifies the common value $a^2 = b^2 = (ab)^2$ as the element of order $2$.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: Part 2 identifies the dicyclic group of order $8$ with $Q_8$.

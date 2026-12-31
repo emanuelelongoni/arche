@@ -24,6 +24,19 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.svd.norm
+  capability: apply
+  reason: The proof uses the operator norm inequalities for $A$, $E$ and $A^{-1}$ when it estimates a vector after multiplying by $A^{-1}$.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: The argument starts with the invertible matrix $A$ and proves that $A+E$ is also invertible.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Once the equation $(A+E)z=0$ forces $z=0$, equal finite dimension makes $A+E$ invertible.
+- atom: ana.near.norm
+  capability: read
+  reason: The estimates rely on norm properties such as the triangle inequality and homogeneity when separating the changes from the solution.
 proves: lin.numeric.nearby
 parts:
 - id: idea

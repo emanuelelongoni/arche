@@ -34,3 +34,16 @@ references:
 - grp.linear.eg-reflection-in-a-line-off-the-origin
 - grp.linear.translations-normal-in-euclidean-group
 - grp.zoo.euclidean-plane
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The entry works with isometries of the plane and with the translations $t_a$, which are defined there.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: read
+  reason: The facts that $\mathrm{Ref}(\varphi)$ fixes $u_\varphi$, negates $v_\varphi$ and has square the identity are those of reflection in its mirror line.
+- atom: grp.linear.eg-reflection-in-a-line-off-the-origin
+  capability: apply
+  reason: The formula $\rho = t_c\, \mathrm{Ref}(\varphi)\, t_{-c} = t_{2\beta v_\varphi}\, \mathrm{Ref}(\varphi)$ is taken from this worked reflection.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The equality $s\, t_a = t_{s(a)}\, s$ is the conjugation formula used to show that $\rho\, t_w=t_w\rho$.

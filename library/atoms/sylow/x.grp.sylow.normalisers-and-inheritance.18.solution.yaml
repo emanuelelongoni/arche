@@ -24,6 +24,22 @@ references:
 - grp.sylow.sylow-of-normal-subgroup
 - grp.sylow.sylow-of-quotient
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The full powers $p^a$ and $p^b$ and the hypotheses that $P \cap N$ and $PN/N$ are Sylow determine their orders.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives $|G/N|=|G|/|N|$, so the full $p$-power in $|G|$ is $p^{a+b}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange supplies the order proportionality behind $|G/N|=|G|/|N|$ and makes the quotient $P/(P \cap N)$ have order $|P|/|P \cap N|$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It supplies $PN/N \cong P/(P \cap N)$, so $|P|=|P \cap N|\,|PN/N|=p^{a+b}$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A $p$-subgroup whose order $|P|=p^{a+b}$ is the full $p$-power in $|G|$ is a Sylow $p$-subgroup of $G$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]].'

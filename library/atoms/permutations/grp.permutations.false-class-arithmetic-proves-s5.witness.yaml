@@ -19,3 +19,13 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
 - grp.permutations.normal-iff-union-of-classes
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The witness identifies the conjugacy classes of $S_5$ by their cycle types.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The classes are distinguished as transpositions, double transpositions, three-cycles and the type $3\,2$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The quoted class sizes $1,10,15,20,20,30,24$ are the numbers of permutations of the corresponding cycle types.

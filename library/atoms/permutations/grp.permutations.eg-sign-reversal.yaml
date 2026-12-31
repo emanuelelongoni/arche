@@ -18,3 +18,16 @@ source:
   last: 468
 references:
 - grp.permutations.sign-formulas
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The calculation treats every pair of positions of the reversal as an inversion to obtain $\mathrm{inv}(\omega_n)=n(n-1)/2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycles of the reversal are read off as transpositions and a fixed point, which gives $n-c(\omega_n)=\lfloor n/2\rfloor$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The example evaluates both formulas of the theorem on $\omega_n$ and compares their parities.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The final conclusion classifies $\omega_n$ as even or odd from the parity of the two values.

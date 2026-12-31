@@ -24,6 +24,25 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.series.cancellation-and-roots
+  capability: apply
+  reason: The cancellation theorem would remove the common factor from a hypothetical isomorphism and force $D_4$ to be isomorphic to $Q_8$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies the count of elements of order $2$ in $D_4$ that separates the two groups.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: The theorem identifies $D_6$ with the product of $S_3$ and $C_2$, allowing the left-hand side to be rewritten.
+- atom: grp.products.crt
+  capability: apply
+  reason: It splits the cyclic group of order $6$ as the product of the cyclic groups of orders $2$ and $3$.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Associativity up to isomorphism allows the regrouped factors to be recognised as the same threefold product.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Its formulas for the products show that $-I$ is the only element of order $2$ in $Q_8$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), after cancellation has reduced the question to $D_4$

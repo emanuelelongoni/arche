@@ -25,6 +25,43 @@ references:
 - grp.solvable.supersolvable-group
 - grp.solvable.supersolvable-subgroups-of-every-order
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The decomposition $G=\langle a\rangle\langle b\rangle$ with $\langle a\rangle=G'$ of order $m$, $\langle b\rangle$ order $n$ and $\gcd(m,n)=1$ comes from the structure theorem for Z-groups.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The subgroups $A_1=\langle a^{m/d_1}\rangle$ of order $d_1$ and $B_2$ of order $d_2$, and the chains of subgroups of $\langle a\rangle$, are supplied by the unique-subgroup theorem for cyclic groups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: A subgroup that is the only one of its order in $\langle a\rangle$ is invariant under every automorphism, which is the definition of characteristic subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $\langle a\rangle=G'$ is normal in $G$, characteristicity there makes every such subgroup normal in $G$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Writing $m=p_1p_2\cdots p_u$ as a product of primes, and correspondingly for the order of $G/G'$, uses unique factorisation of the integers.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The claim that $d_2$ divides $n$ from $d\mid mn$ and $\gcd(m,n)=1$ uses Euclid's lemma for a divisor coprime to one factor.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $A_1$ is normal in $G$, the product $A_1B_2$ is a subgroup, which is the subgroup-times-normal theorem.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|A_1B_2|=d_1d_2=d$ follows because $A_1$ and $B_2$ meet trivially, which is the product formula.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimages in $G$ of the chosen subgroups of $G/G'$ are subgroups of $G$ containing $G'$, and normality follows, using the correspondence theorem.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: That every chosen subgroup of the quotient is normal relies on the fact that every subgroup of an abelian group is normal, here $G/G'$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Each quotient $G_i/G_{i-1}$ is identified with the corresponding quotient of the chain in $G/G'$, which is the third isomorphism theorem.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: A factor of the chain in the cyclic group $G/G'$ is cyclic, by the theorem that quotients of cyclic groups are cyclic.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], in (b).'

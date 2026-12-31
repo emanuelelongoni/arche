@@ -22,6 +22,25 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.pgroups.elementary-abelian
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It identifies $C_2\times C_2\times C_2$ with the vector space $\mathbb{F}_2^3$, so its subgroups are subspaces and subgroups of order $4$ are planes.
+- atom: lin.dual.hyperplane
+  capability: apply
+  reason: It says that a nonzero linear functional has a plane as kernel and that its kernel determines it up to a scalar, hence uniquely over $\mathbb{F}_2$.
+- atom: lin.bases.free
+  capability: apply
+  reason: It makes a linear map $\mathbb{F}_2^3\to\mathbb{F}_2$ determined freely on a basis, so there are $2^3-1=7$ nonzero maps and hence $7$ planes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If $p^k$ does not divide the group order, it makes the number of subgroups of order $p^k$ equal to $0$, which also excludes $6$ and $2$ in the congruence test.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It gives the eight $3$-cycles of $A_4$, two in each subgroup of order $3$, so $A_4$ has exactly four subgroups of order $3$.
+- atom: grp.sylow.subgroups-of-prime-power-order-modulo-p
+  capability: apply
+  reason: It states that the number of subgroups of order $p^k$ in a finite group is congruent to $1$ modulo $p$ when $p^k$ divides the group order.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] in (a).'

@@ -24,6 +24,40 @@ references:
 - grp.products.cardinality-of-products
 - grp.products.false-map-out-of-product-determined-by-factors
 - grp.products.pair-binary-sequences
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: In $P$ addition is place by place, so $2x = 0$ for every $x \in P$ and $\chi_s + \chi_t$ has its $1$s on the symmetric difference.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The sum $W$ consists of the sequences of finite support, so $(1, 1, 1, \dots) \notin W$.
+- atom: grp.products.support
+  capability: apply
+  reason: The difference $(1, 1, 1, \dots)$ has infinite support, and $\chi_s + \chi_t$ has infinite support because $A_s \cap A_t$ is finite.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: In the quotient $Q$ the condition $2x = 0$ for every $x \in P$ holds for every coset, and the cosets are the elements of $Q$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The solution speaks of a coset $x + W$ and of the cosets of $W$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two cosets are equal exactly when the difference of the representatives lies in $W$, which decides (c) and gives $\chi_s + W \neq \chi_t + W$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The short route would make $P$ a countable union of countable sets, hence countable.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: The product $P$ is uncountable, so it cannot be a countable union of the countable cosets.
+- atom: grp.products.pair-binary-sequences
+  capability: apply
+  reason: The sequences of $0$s and $1$s are uncountable, and $s \mapsto \chi_s + W$ injects them into $Q$.
+- atom: set.size.same-size
+  capability: apply
+  reason: The arguments speak of $W$ countably infinite, countably many cosets, and the uncountability of $Q$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: apply
+  reason: Since $2x = 0$ for every coset and $Q$ is not trivial, the exponent of $Q$ is $2$.
 annotations:
   technique_note:
   - None from the registry. (b) compares cardinalities, either through countable unions or by sending each infinite

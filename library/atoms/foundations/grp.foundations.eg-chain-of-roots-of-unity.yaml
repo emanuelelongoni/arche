@@ -16,3 +16,16 @@ references:
 - grp.foundations.finite-subgroup-test
 - grp.foundations.union-of-chain
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.eg-roots-of-unity
+  capability: read
+  reason: The numbers $\zeta_k$ and the sets $\mu_{2^k}=\lbrace z:z^{2^k}=1\rbrace$ come from the roots of unity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It defines the order of an element, and the exponent criterion gives that an element with $z^{2^k}=1$ has order dividing $2^k$, hence a power of $2$.
+- atom: grp.foundations.union-of-chain
+  capability: apply
+  reason: The union $\mu_{2^\infty}$ of the chain of subgroups is a subgroup by the theorem on unions of chains.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The final assertion that a non-empty subset of $\mu_{2^\infty}$ closed under multiplication is a subgroup uses the general form of the finite subgroup test.

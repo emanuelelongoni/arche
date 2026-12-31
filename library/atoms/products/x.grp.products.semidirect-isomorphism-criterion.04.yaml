@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question concerns homomorphisms from $C_4$ and products by $C_{15}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The first quantity asked for is the number of homomorphisms $C_4 \to \operatorname{Aut}(C_{15})$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The codomain $\operatorname{Aut}(C_{15})$ is the automorphism group of $C_{15}$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups to be counted are semidirect products $C_{15} \rtimes C_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks how many of these groups there are up to isomorphism.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The last request is for an invariant whose values separate all the groups.

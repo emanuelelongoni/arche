@@ -46,3 +46,19 @@ source:
   first: 141
   last: 180
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The comparison is about $A_4$ and identifies its four subgroups of order $3$ and the normal subgroup $V$ of elements of order $2$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The comparison is about $D_6$ and uses its rotations and reflections and their multiplication rules.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The comparison repeatedly computes conjugates by relabelling the entries of a permutation cycle.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison decides which subgroups of $A_4$ and $D_6$ are normal by checking whether conjugation carries them to themselves.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The comparison rules out an element of order $3$ in a subgroup of order $4$ by the divisibility of element orders.

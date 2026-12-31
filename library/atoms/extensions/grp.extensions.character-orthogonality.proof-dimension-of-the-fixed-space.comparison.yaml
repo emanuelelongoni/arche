@@ -20,3 +20,19 @@ references:
 - grp.actions.orbit-counting
 - grp.extensions.character-determines-representation
 - grp.extensions.fixed-space-dimension
+requires:
+- atom: grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+  capability: read
+  reason: The comparison describes this proof's averaging operator $T\mapsto T^\natural$ and its entry-by-entry computation.
+- atom: grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space
+  capability: read
+  reason: The comparison describes this proof's use of the trace of the averaging operator to obtain the inner product.
+- atom: grp.extensions.schur-lemma
+  capability: read
+  reason: The comparison says both proofs rest on Schur's lemma.
+- atom: grp.extensions.hom-representation
+  capability: read
+  reason: The comparison speaks of the representation $\operatorname{Hom}(V,W)$ and its averaging operator.
+- atom: grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
+  capability: read
+  reason: The averaging projection $P$, which the comparison identifies with the average used in the Schur-lemma proof, is defined and shown to project onto the fixed space in this proof.

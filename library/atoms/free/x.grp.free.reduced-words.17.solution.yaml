@@ -27,6 +27,34 @@ references:
 - grp.free.confluence-lemma
 - grp.free.free-product-normal-form
 - grp.free.word-monoid
+requires:
+- atom: grp.free.rewriting-system
+  capability: apply
+  reason: The solution uses termination, irreducible words and local confluence for the system whose single rule is $a\,b\to\epsilon$.
+- atom: grp.free.confluence-lemma
+  capability: apply
+  reason: The existence of exactly one irreducible form is obtained from termination and local confluence by the confluence lemma.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proof measures a step as shortening a word by $2$ and speaks of the subword $a\,b$ and of words $b^m a^n$.
+- atom: x.grp.free.reduced-words.11.solution
+  capability: apply
+  reason: The behaviour of a step on $u$ inside the concatenation $uv$ is quoted from Exercise 11.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: The associativity of concatenation and the neutrality of $\epsilon$ make the class product associative with $[\epsilon]$ neutral.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: Part (b) concludes that the classes form a monoid once the product is shown to be well defined.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: From $[a][b]=[\epsilon]$ the proof identifies $[b]$ as a right inverse and rules out a left inverse of $[a]$, so $[a]$ is not invertible.
+- atom: grp.foundations.group
+  capability: read
+  reason: Because a monoid element has no inverse the proof concludes $M$ is not a group, while with the added rule all classes $[a^n]$ have inverses and $M$ is a group.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The final identification uses an isomorphism sending $[a^n]\mapsto n$ and $[b^n]\mapsto -n$ onto the integers.
 annotations:
   technique_note:
   - None from the registry. The solution checks the hypotheses of [[grp.free.confluence-lemma]] and computes

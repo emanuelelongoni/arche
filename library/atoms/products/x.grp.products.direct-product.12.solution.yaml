@@ -32,6 +32,31 @@ references:
 - grp.products.retraction-gives-direct-factor
 - tech.map-into-a-product-by-components
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Applying $\varepsilon_1$ to $x=\varepsilon_1(x)\varepsilon_2(x)$ uses that it carries products to products, giving $\varepsilon_1(\varepsilon_1(x))=\varepsilon_1(x)$.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The map $\theta(x)=(\varepsilon_1(x),\varepsilon_2(x))$ and the coordinate maps $\varepsilon_1(g,h)=(g,e)$, $\varepsilon_2(g,h)=(e,h)$ are homomorphisms by the universal property.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The final step $P\cong\varepsilon_1(P)\times\varepsilon_2(P)\cong G\times H$ uses part 4 to replace each factor by an isomorphic group.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: In the only-if direction the subgroups $G\times1$ and $1\times H$ are isomorphic to $G$ and $H$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The formula $\varepsilon_i'=\lambda^{-1}\circ\varepsilon_i\circ\lambda$ requires that $\lambda^{-1}$ is a homomorphism when $\lambda$ is an isomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The same formula shows $\varepsilon_i'$ is a homomorphism $P\to P$ as a composite of homomorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The computation $\lambda^{-1}(e)=e$ and the passage of $\lambda^{-1}$ through a product need that a homomorphism preserves the identity and products.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The conclusion $P\cong\varepsilon_1(P)\times\varepsilon_2(P)$ treats the bijective homomorphism $\theta$ as an isomorphism of groups.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]], [[tech.transport-structure-along-an-isomorphism]].'

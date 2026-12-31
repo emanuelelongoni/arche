@@ -16,3 +16,10 @@ source:
   last: 414
 references:
 - grp.foundations.chain-of-subgroups-cyclic
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: It identifies the subgroups of $C_{30}$ with subsets of its three prime factors and those of $C_{32}$ with the divisors in a chain.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The definition of covering gives the cube's cover relations and the single chain of orders $1,2,4,8,16,32$.

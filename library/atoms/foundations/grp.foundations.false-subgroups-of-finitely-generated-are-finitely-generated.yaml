@@ -11,3 +11,10 @@ source:
   first: 462
   last: 474
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim makes an assertion about every subgroup, so the reader needs the definition of a subgroup.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both the finitely generated group and its finitely generated subgroup in the claim are defined through finite generating sets.

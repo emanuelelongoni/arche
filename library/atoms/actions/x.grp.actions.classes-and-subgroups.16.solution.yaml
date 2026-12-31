@@ -79,6 +79,97 @@ references:
 - tech.rule-out-cyclic-central-quotient
 - x.grp.actions.class-equation.08
 - x.grp.actions.orbit-stabiliser.16
+requires:
+- atom: grp.actions.eg-unit-fraction-solutions
+  capability: apply
+  reason: This example lists the fourteen solutions of the unit-fraction equation that are then tested for divisibility.
+- atom: grp.actions.few-classes.proof-unit-fractions
+  capability: apply
+  reason: It supplies the unit-fraction equation for the centraliser orders, with $c_1=|G|$ and every $c_i$ dividing $|G|$, so the sorted tuple has largest entry $|G|$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: It makes a conjugacy class a singleton exactly for a central element, so abelian groups have one-element classes and the central entries count $|Z(G)|$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The equalities $C_G(t)=\lbrace e,t\rbrace$ and the statements about which elements commute use the definition of a centraliser.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: It gives $Z(G)\subseteq C_G(x)$ and $x\in C_G(x)\setminus Z(G)$ for a non-central $x$, so $z$ divides and is at most half of $|C_G(x)|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem supplies the divisibility tests such as $z$ divides $|C_G(x)|$ and the order bounds for subgroups and intersections.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns the order of $x$ into the size of $\langle x\rangle$, so in the $5$-centraliser case $P=\langle x\rangle=C_G(x)$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Test T1 uses that $n/z=[G:Z(G)]$ cannot be cyclic and hence cannot be prime when $G$ is not abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order is cyclic, so a prime index of the centre would force $G$ to be abelian, and a subgroup of order $p$ has every non-identity element of order $p$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup $P$ of prime order is cyclic, hence abelian, which gives $P\subseteq C_G(P)$.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: In the order $4$ abelian case, when every non-identity element has order $2$, the group is recognised as $V_4$.
+- atom: grp.actions.pair-a4-in-s4-and-v4-in-a4
+  capability: apply
+  reason: Case 1 finds the classes of $A_4$, namely $\lbrace e\rbrace$, the three double transpositions and two classes of four $3$-cycles, giving $12=1+3+4+4$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: It supplies the classes of $D_5$, namely $\lbrace e\rbrace$, $\lbrace r,r^4\rbrace$, $\lbrace r^2,r^3\rbrace$ and the five reflections.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: For the candidate with centraliser order $9$, this result makes $C_G(x)$ of order $3^2$ abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element of order $3$ in the candidate $(2,4,6,12)$, and an element of order $2$ in the centraliser $C_G(y)$ of that element.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugates have the same order, so a class containing an element of order $3$ cannot contain an element of order $2$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: It turns a subgroup that is a union of classes, such as $P$ or the kernel $M$, into a normal subgroup.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The N/C theorem embeds $G/P$ into $\mathrm{Aut}(P)$ when $P$ is normal and $C_G(P)=P$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies $\mathrm{Aut}(P)$ with the multiplicative group of $\mathbb{Z}/p$, which is abelian.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $G/P$ and $S_4/L$ are used as groups, with orders $4$ or $6$ and $2$ respectively.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Normality of $M$ makes $M$ and $Q$ permute, so the set product $MQ$ is two-sided.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Because the factors permute, $MQ=QM$ is a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula gives $|MQ|=|M||Q|/|M\cap Q|=12$, hence $MQ=G$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Conjugation gives the action of $G$ on the four subgroups $Q$ of order $3$, with kernel $M$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $M$ of the permutation homomorphism is normal, so it is a union of conjugacy classes.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: When $M=\lbrace e\rbrace$, the action embeds $G$ as a subgroup $L$ of $\mathrm{Sym}(\Omega)\cong S_4$ of order $12$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $L$ has index $2$ in $S_4$, it is normal, and its quotient has order $2$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The subgroup $L\cap A_4$ contains the identity and the eight $3$-cycles, so it has at least $9$ elements and must be all of $A_4$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The rules $x^5=e$, $t^2=e$ and $t x t^{-1}=x^{-1}$, together with the unique forms $r^i s^\epsilon$, identify the group of the candidate as $D_5$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser $N_G(Q)$ is a subgroup containing $Q$; since the kernel $M$ normalises $Q$ as well, $N_G(Q)$ contains $MQ=G$, so $Q$ is normal.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]

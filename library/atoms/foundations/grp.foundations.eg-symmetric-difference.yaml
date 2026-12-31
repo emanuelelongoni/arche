@@ -16,6 +16,19 @@ source:
   last: 349
 references:
 - grp.foundations.transport-of-structure
+requires:
+- atom: grp.foundations.abelian-group
+  capability: recognise
+  reason: The verification of associativity, neutral element, inverses and commutativity is to show that $(\mathcal{P}(S),\triangle)$ is an abelian group.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The indicator bijection carries symmetric difference to pointwise addition, and transport of structure yields every group law at once.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: In the transported addition each value lies in the additive group $\mathbb{Z}/2$ of residues modulo $2$.
+- atom: grp.products.family-product-group-laws
+  capability: apply
+  reason: Pointwise addition on all functions $S\to\mathbb{Z}/2$ makes them a group by the law for a product of groups.
 relations:
 - relation: illuminates
   target: grp.foundations.exponent-two-abelian

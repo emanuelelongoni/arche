@@ -14,6 +14,13 @@ refutes: grp.foundations.false-one-sided-inverse-is-two-sided
 references:
 - grp.foundations.inverse-in-a-monoid-unique
 - grp.foundations.invertible-element
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: read
+  reason: The witness works in the monoid of maps of $\mathbb{N}$ to itself under composition, where the identity map is the neutral element.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The witness shows $t \circ s = \mathrm{id}$ while $s \circ t \ne \mathrm{id}$, so $t$ is a left inverse of $s$ but $s$ is not invertible.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B06.lean
   declaration: Arche.Lessons.Sol.L1.B06.one_sided_inverse_false

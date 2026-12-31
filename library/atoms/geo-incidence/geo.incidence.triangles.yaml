@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: The definition of a division uses $\operatorname{conv}S$, so the reader must know how the convex hull of the point set $S$ is formed.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The definition speaks of disjoint interiors of triangles, and part (b) counts points on the boundary of $\operatorname{conv}S$, so interior and boundary are needed.
 relations:
 - relation: generalises
   target: geo.lattice-polytopes.unimodular

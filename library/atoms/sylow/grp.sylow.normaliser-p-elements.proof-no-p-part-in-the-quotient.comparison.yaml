@@ -19,3 +19,19 @@ source_proof_group:
 - grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy
 - grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient
 references: []
+requires:
+- atom: grp.sylow.normaliser-p-elements
+  capability: state
+  reason: The comparison speaks of parts 1, 3 and 4 of the lemma on the normaliser, so the statements of those parts must be at hand.
+- atom: grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy
+  capability: read
+  reason: It is one of the two proofs compared, and its use of the product formula without a quotient is described.
+- atom: grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient
+  capability: read
+  reason: It is the other proof compared, whose part 1 rests on the order of $N/S$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The absorbing proof multiplies $T$ into $S$ and needs the product formula for the resulting size.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The absorbing proof is the argument that a normal maximal $p$-subgroup contains every $p$-subgroup, applied to the group $N$.

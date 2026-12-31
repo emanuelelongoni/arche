@@ -12,6 +12,13 @@ source:
   last: 222
 refutes: tech.check-well-definedness.false-irredundant-generating-sets
 references: []
+requires:
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: It fixes the meaning of rank $1$ for the group $\mathbb{Z}$ in the statement.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It supplies the subgroups $\langle2\rangle$ and $\langle3\rangle$ and the criterion that $1=3-2$ makes $\{2,3\}$ generate.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B37.lean
   declaration: Arche.Lessons.Sol.L8.B37.irredundant_generating_sets

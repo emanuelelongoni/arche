@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion concerns $|ab|$ and $|ba|$, so the order of a group element must be understood.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The displayed proof uses powers such as $(ab)^k$ and $(ba)^{k-1}$ and their identity for positive exponents, so integer powers are needed.
+- atom: grp.foundations.generalised-associativity
+  capability: read
+  reason: Step (1) identifies $(ab)^k$ and $a(ba)^{k-1}b$ as two bracketings of the product of $2k$ factors, which is generalised associativity.
+- atom: grp.foundations.group
+  capability: read
+  reason: The proof multiplies on the left by $a^{-1}$ and on the right by $b^{-1}$ and cancels in a group, so the group axioms are used.

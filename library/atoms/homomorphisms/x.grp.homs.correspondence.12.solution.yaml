@@ -21,6 +21,22 @@ references:
 - grp.homs.correspondence
 - grp.order.subgroups-of-cyclic-as-divisors
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1, 4 and 5 turn subgroups $H$ with $N\le H$ into subgroups $H/N$ and recover normality of $H$ from normality of $H/N$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In the finite quotient $G/N$, Lagrange's theorem gives $[G/N:H/N]=n/|H/N|$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives exactly one subgroup of a cyclic group of order $n$ of each order dividing $n$, in particular of order $n/d$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It shows the cyclic quotient $G/N$ is abelian, so its subgroups can be recognised as normal through the abelian-group fact.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In an abelian group every subgroup is normal, so every subgroup of $G/N$ is normal before part 5 of the correspondence is applied.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

@@ -36,6 +36,28 @@ references:
 - grp.permutations.sign
 - tech.show-normal-as-a-kernel
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: It supplies the tree automorphisms, vertex edges and free action tested for $G_0$ and for the line example.
+- atom: grp.free.walks-in-a-tree
+  capability: apply
+  reason: Statement 2 makes adjacent vertices have distances from $v_0$ differing by exactly $1$, which underlies the parity function $c_g$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The calculation $c(gh)=c(h)+c(g)$ modulo $2$ is being recognised as the multiplicativity condition for $c$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: For the homomorphism $c$ into a group of order $2$, it makes the kernel $G_0$ have index $1$ or $2$.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: Since no element of $G_0$ other than $e$ fixes a vertex or reverses an edge, it concludes that $G_0$ is free.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: In the example the exhibited set of maps contains the generators and is closed under composition and inverses, so it is a subgroup and equals $G$.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Because $\rho_1$ has order $2$, a free group cannot contain it, so $G$ is not free.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: the parity of the distance from a base vertex. [[tech.show-normal-as-a-kernel]]

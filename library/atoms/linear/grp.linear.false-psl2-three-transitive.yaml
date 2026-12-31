@@ -11,3 +11,16 @@ source:
   first: 415
   last: 423
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The statement concerns $PSL_2(\mathbb{F}_q)$, the projective special linear group.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The projective line $P^1(\mathbb{F}_q)$ and the action of projective linear maps on it are defined there.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: This identifies $PSL_2(\mathbb{F}_q)$ with a subgroup of $PGL_2(\mathbb{F}_q)$ acting on the projective line.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The claim says that the action is $3$-transitive on the ordered triples of distinct points of the projective line.

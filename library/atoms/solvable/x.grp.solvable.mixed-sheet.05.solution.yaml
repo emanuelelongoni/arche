@@ -41,6 +41,34 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
 - x.grp.solvable.mixed-sheet.10
+requires:
+- atom: grp.solvable.burnside-paqb
+  capability: apply
+  reason: Solution A applies Burnside's theorem to the order $72=2^3\cdot 3^2$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They give $n_3 \in \lbrace 1,4\rbrace$, normality when $n_3=1$, and transitivity of conjugation on the Sylow subgroups.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Both branches finish by passing solvability from a normal subgroup and its quotient to the whole group.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: It produces the homomorphism $\varphi:G\to S_4$ obtained from permuting the four Sylow $3$-subgroups.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It turns failure of injectivity into $K=\ker\varphi \ne 1$.
+- atom: grp.homs.order-of-image-finite-codomain
+  capability: apply
+  reason: It bounds $|\varphi(G)|$ by the order of $S_4$ and rules out injectivity because $72$ does not divide $24$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Transitivity on four Sylow $3$-subgroups gives that $4$ divides $|\varphi(G)|$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $\varphi(G)$ with $G/K$ and gives $|K|=72/|\varphi(G)|$.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It makes $K$ and the subgroup $\varphi(G)$ of $S_4$ solvable, since all occurring orders are less than $60$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] and [[tech.compare-the-order-with-n-factorial]] in Solution B; [[tech.assemble-from-normal-subgroup-and-quotient]]

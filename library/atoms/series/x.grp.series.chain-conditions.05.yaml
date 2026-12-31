@@ -16,3 +16,13 @@ task:
   form: prove
 references:
 - grp.series.eg-two-generator-group-of-maps-of-q
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The phrase normal subgroup in the question is read through this definition.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max-n is the condition on normal subgroups defined there.
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: read
+  reason: It specifies the group $G = \langle a, b \rangle$ and the subgroup $A$ in which the finite set $X$ is to be found.

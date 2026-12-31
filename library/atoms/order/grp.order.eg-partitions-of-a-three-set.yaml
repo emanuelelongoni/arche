@@ -22,3 +22,19 @@ source:
   last: 360
 references:
 - grp.order.equivalence-and-partition
+requires:
+- atom: grp.order.partition
+  capability: read
+  reason: The five cuts of $\{1,2,3\}$ are partitions, and refinement compares their blocks.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The five partitions are also read as equivalence relations on the set, and inclusion of relations corresponds to refinement.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: This equivalence translates the five partitions ordered by refinement into five equivalence relations ordered by inclusion.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The subgroups of $S_3$ give the five partitions through their orbits on the three points.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: state
+  reason: The six subgroups counted are exactly the trivial subgroup, the three transposition subgroups, $A_3$ and $S_3$.

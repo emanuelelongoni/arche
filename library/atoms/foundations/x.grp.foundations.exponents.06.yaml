@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: The question takes place in the group of invertible $2 \times 2$ real matrices, and that entry supplies that group and its matrix multiplication.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The question asks for $B^n$ for every integer $n$ and for $B^{-1}$, so integer powers, including negative ones, must be understood.

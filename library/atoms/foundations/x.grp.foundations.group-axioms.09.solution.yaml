@@ -20,6 +20,22 @@ references:
 - grp.foundations.units-mod-n-form-a-group
 - grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Calling the claim false and checking the remaining lines relies on what a group requires, in particular that the operation be defined on the set.
+- atom: grp.foundations.operation
+  capability: read
+  reason: The refutation says $[2][2]=[4]=[0]$, so multiplication is not even a binary operation on the non-zero classes.
+- atom: nt.division.congruence
+  capability: read
+  reason: The comparison $[2][2]=[4]=[0]$ and the composite case $n=rs$ with $1<r,s<n$ use congruence and divisibility modulo $n$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The solution checks that the assertion in line (6), that an injective map from the finite set $N$ to itself is onto, is valid.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The statement that $n$ dividing $ab$ forces $n$ to divide $a$ or $b$ when $n$ is prime, and fails for $n=rs$, rests on Euclid's lemma.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is $4$, and it breaks

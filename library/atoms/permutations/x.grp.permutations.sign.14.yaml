@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The claim and step 1 concern $inv(\pi)$ and changes of the inversion count, so the reader needs the definition of inversions.
+- atom: grp.permutations.generators-of-sn
+  capability: read
+  reason: The notation $s_i$ for an adjacent transposition is supplied by the theorem on generating sets of $S_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim writes the transposition $(a\,b)$ in cycle notation, so the reader needs the definition of a cycle and of a transposition.

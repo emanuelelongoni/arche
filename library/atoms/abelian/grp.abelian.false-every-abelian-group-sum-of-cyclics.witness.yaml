@@ -14,3 +14,7 @@ refutes: grp.abelian.false-every-abelian-group-sum-of-cyclics
 references:
 - grp.abelian.q-not-sum-of-cyclics
 - grp.abelian.torsion-need-not-split
+requires:
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: apply
+  reason: The theorem proves that the rationals are not a direct sum of cyclic groups, so the first named group refutes the claim.

@@ -13,3 +13,10 @@ source:
 refutes: grp.solvable.false-every-simple-group-has-even-order
 references:
 - grp.solvable.solvable-simple-is-prime-order
+requires:
+- atom: grp.homs.simple-group
+  capability: recognise
+  reason: To refute the claim, the reader must see that $C_3$ is a simple group, which requires the defining condition of simplicity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that an order-$3$ group such as $C_3$ has no possible subgroup order except those of $1$ and $C_3$.

@@ -33,6 +33,40 @@ references:
 - tech.build-a-semidirect-product
 - tech.build-a-semidirect-product.eg-order-p-cubed
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The values $\operatorname{Aut}(\mathbb{Z}/25)$ and $\operatorname{Aut}(\mathbb{Z}/3)$ together with their orders $20$ and $2$ come from the automorphisms of a cyclic group.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The computation $\varphi(25)=20$ uses the totient, the number of units modulo $25$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The target group $(\mathbb{Z}/5)^2 \rtimes C_3$ is formed as a semidirect product by the matrix action of $C_3$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The trivial-action cyclic candidates are abelian and the final nontrivial action gives a non-abelian group, as the criterion for semidirect products says.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $\operatorname{Aut}((\mathbb{Z}/5)^2)$ with $GL_2(\mathbb{F}_5)$ before counting.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula gives $480$ elements for $GL_2(\mathbb{F}_5)$ as $(25-1)(25-5)=480$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $3$ divides $480$, it produces an element of order $3$ in $GL_2(\mathbb{F}_5)$.
+- atom: grp.homs.existence-of-homs-from-cyclic
+  capability: apply
+  reason: It supplies the homomorphism $b\mapsto A$ from the cyclic group $C_3$ once $A$ has order $3$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: It shows that an image element from a group of order $25$ into a group of order $2$ can only have order dividing both numbers.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that every element of a group of order $25$ has order dividing $25$, completing the argument that no group of order $25$ acts non-trivially on $\mathbb{Z}/3$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It provides the general linear group $GL_2(\mathbb{F}_5)$ and matrix notation in which the displayed $A$ and its powers are interpreted.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] to treat $\operatorname{Aut}((\mathbb{Z}/5)^2)$

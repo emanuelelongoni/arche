@@ -19,3 +19,28 @@ source_proof_group:
 - grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.actions.normal-of-smallest-prime-order-is-central
+  capability: read
+  reason: The comparison is about the two proofs that a normal subgroup of smallest prime order is central, so the theorem's claim is needed.
+- atom: grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper
+  capability: recognise
+  reason: The comparison describes the class-size proof and its use of the class equation.
+- atom: grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group
+  capability: recognise
+  reason: The comparison describes the action proof and its passage through the automorphism group.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The class-size proof is said to need only the class equation for its count of elements.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The action proof works through $\mathrm{Aut}(N)$, so the automorphism group must be understood.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The comparison states that $\mathrm{Aut}(N)$ has order $p-1$, which is the count of automorphisms of a cyclic group of prime order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: A normal subgroup $N$ of order $p$ is cyclic by the theorem on groups of prime order, which makes that automorphism count applicable.
+- atom: grp.actions.smallest-prime-index
+  capability: read
+  reason: The comparison links the action proof to the proof that a subgroup of index $p$ is normal.

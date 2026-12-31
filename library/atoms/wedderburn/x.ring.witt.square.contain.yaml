@@ -11,5 +11,12 @@ source:
 references:
 - A.xIII.2.11
 - x.ring.witt.square
+requires:
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: The centre $C$ consists exactly of the elements that commute with every element of $R$, so every element of $C$ commutes with $r$.
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: The ring centraliser of $r$ is the set of elements commuting with $r$, so it contains $r$ itself by definition.
 task:
   context: x.ring.witt.square

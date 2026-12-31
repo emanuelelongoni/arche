@@ -15,3 +15,10 @@ references:
 - grp.actions.stabiliser-of-subset-under-translation
 - grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser
 - grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The singleton containing the identity is unchanged by every conjugation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Therefore that singleton has the whole group as its stabiliser, whose order does not divide $1$.

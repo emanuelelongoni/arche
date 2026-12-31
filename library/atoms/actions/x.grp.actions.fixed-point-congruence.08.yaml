@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Line D proposes an action of $G$ on $N$, and the ordering must check that rule against the definition of an action.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line D uses that $N$ is normal to place the conjugate of an element of $N$ back in $N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Lines A, B, E and G concern $Z(G)$ and the intersection $N \cap Z(G)$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Line B identifies the fixed points of the proposed action with the elements of $N \cap Z(G)$.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Line F quotes the congruence modulo $p$ for a group of order a power of $p$ acting on $N$.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: Line G invokes Lagrange's theorem, whose wording gives divisibility of $|Z(G)|$ by no more than $p^n$, not equality with $p$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line C confuses being abelian within $N$ with commuting with every element of $G$.

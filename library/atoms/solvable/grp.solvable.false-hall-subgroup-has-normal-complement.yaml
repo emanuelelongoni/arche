@@ -11,3 +11,13 @@ source:
   first: 505
   last: 513
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim starts from an arbitrary Hall subgroup $H$ of a finite group, so the Hall order-and-index condition defines the hypothesis.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The complement $K$ is required to be normal, so the reader needs the condition defining a normal subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition $HK = G$ in the definition of a normal complement uses the product of the subgroups $H$ and $K$.

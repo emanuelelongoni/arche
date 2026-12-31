@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question is set for a finite $p$-group $G$ and its conclusion describes $A$ as a $p$-group.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The number $d=d(G)$ is used in the basis of $G/\Phi(G)$ and in the final exponent $d$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The cosets $x_i\Phi(G)$ and the quotient $G/\Phi(G)$ require the Frattini subgroup of $G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) places $A$ inside $\mathrm{Aut}(G)$ and describes its elements as automorphisms of $G$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $x_i\Phi(G)$ and the condition $y_i\in x_i\Phi(G)$ are formulated with cosets.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The images of $x_1,\dots,x_d$ are required to form a basis of $G/\Phi(G)$.
+- atom: grp.actions.action
+  capability: read
+  reason: Part (b) asks that the displayed rule make $A$ act on the set $T$.

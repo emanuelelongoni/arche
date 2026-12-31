@@ -19,6 +19,16 @@ references:
 - grp.order.zorn
 - grp.order.zorn-for-set-families
 - grp.order.zorn-for-set-families.proof-union-is-the-upper-bound
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The proof forms $Q$ with the induced order and compares $x$, $c$ and $u$ in $P$, so it uses the notions of upper bound and maximal element defined for a poset.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: A chain is defined there to be non-empty and pairwise comparable, which is why an element of $C$ can be chosen and why $C$ is a chain to which the upper-bound hypothesis on $P$ applies.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma is applied to the non-empty poset $Q$ after every chain in $Q$ has been shown to have an upper bound there.
 annotations:
   technique_note:
   - None from the registry. The solution restricts Zorn's lemma to the elements above $x$, as the proof

@@ -21,6 +21,13 @@ references:
 - grp.abelian.extend-by-one-element
 - grp.foundations.cyclic-classification
 - tech.check-well-definedness
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Line H uses that a homomorphism gives $g(k')-g(k)$ and carries multiples to $t\,g(nx)$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Line A uses that $k'-k$ lies in $K$ because $K$ is a subgroup.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

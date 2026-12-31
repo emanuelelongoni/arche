@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: All parts ask which displayed chains are chief series of the group at the top.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Parts (a) and (e) use the notation $r,s$ and the multiplication in $D_4$ and $D_6$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: Part (b) uses the subgroup $V_4$ of $S_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: Part (f) uses the subgroups $\langle i \rangle$ and $\lbrace \pm 1 \rbrace$ of $Q_8$.

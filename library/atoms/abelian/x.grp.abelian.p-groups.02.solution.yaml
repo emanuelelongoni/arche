@@ -25,6 +25,25 @@ references:
 - grp.pgroups.order-p-squared
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.count-elements-by-order
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Every group of order $p^2$ is abelian, which identifies the setting for order $49$.
+- atom: grp.abelian.order-p-squared
+  capability: apply
+  reason: The abelian group of order $49$ is isomorphic to one of $C_{49}$ and $C_7 \times C_7$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_{49}$ there is exactly one subgroup of each order dividing $49$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements $(a, b)$ of $C_7 \times C_7$ satisfy $(a, b)^7 = e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The order $7$ of the cyclic factor $C_7$ is what makes $(a, b)^7 = e$ for every pair.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Two different subgroups of order $7$ meet only in $e$ because a group of prime order has no proper nontrivial subgroup.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -27,3 +27,37 @@ references:
 - grp.cosets.lagrange
 - grp.linear.order-of-gl
 - grp.zoo.gl2-f3
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The count $(9 - 1)(9 - 3) = 48$ for $GL_2(\mathbb{F}_3)$ is the order formula for the general linear group.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The determinant homomorphism onto $\lbrace 1, -1 \rbrace$ identifies $SL_2(\mathbb{F}_3)$ as a normal subgroup of order $24$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The relation $A^2 = tA - I$ for $A \in SL_2(\mathbb{F}_3)$ comes from Cayley–Hamilton applied to $t = \operatorname{tr} A$ and $\det A = 1$.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The computation $\operatorname{tr} B = t^2 - 2$ for $B = tA - I$ and the use of $t = \operatorname{tr} A$ need linearity of the trace and the trace of $I$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The count of matrices with first row $(a, b)$, second row $(c, -a)$ uses the determinant value $-a^2 - bc$, and the determinant laws supply the formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The exclusion of order $16$ follows because Lagrange makes the order of an element divide $|SL_2(\mathbb{F}_3)| = 24$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement that a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements uses the definition of a Sylow subgroup as one of full $2$-power order.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The existence of such a subgroup of order $8$ in $SL_2(\mathbb{F}_3)$ follows from Sylow existence for the $2$-part of its order.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: To call $Q$ characteristic in $SL_2(\mathbb{F}_3)$ the argument must see that every automorphism maps it onto itself.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $SL_2(\mathbb{F}_3)$ is normal in $GL_2(\mathbb{F}_3)$, being characteristic in it gives $Q$ normal in $GL_2(\mathbb{F}_3)$.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The table shows that among the five groups of order $8$, only $Q_8$ has a single element of order $2$ and no element of order $8$.

@@ -35,6 +35,25 @@ references:
 - tech.read-the-hasse-diagram
 - x.grp.order.order-isomorphism.17
 - x.grp.order.subgroup-lattice.15
+requires:
+- atom: grp.order.finitely-many-subgroups
+  capability: apply
+  reason: In the finite cases the lattice has finitely many elements, so the group itself must be finite.
+- atom: grp.order.one-maximal-subgroup
+  capability: apply
+  reason: It makes a finite group whose subgroups form a chain cyclic of the form $C_{p^k}$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The divisor description of subgroups of cyclic groups gives the $k+1$ subgroups, the square for $C_{pq}$, and the chains for $C_{p^4}$.
+- atom: grp.order.boolean-subgroup-lattice
+  capability: apply
+  reason: It characterizes finite groups with subset-shaped subgroup lattice as cyclic of squarefree order, giving $\omega(n)=3$ in the cube case.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The five subgroups of $V_4$ form the diamond with three incomparable subgroups between bottom and top, so they do not form a pentagon.
+- atom: grp.order.subgroups-form-a-chain
+  capability: apply
+  reason: It classifies groups whose subgroups form a chain as $C_{p^k}$ or $C_{p^{\infty}}$ and describes the latter's chain of subgroups.
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: the number of elements, the atoms and the comparabilities are read

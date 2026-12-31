@@ -10,5 +10,12 @@ source:
 references:
 - A.xIII.2.10
 - x.ring.witt.centraliser-facts
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: That entry introduces the notation $Z(x)$ for the elements commuting with a chosen ring element, as used in the question.
+- atom: ring.seq.roman
+  capability: read
+  reason: The question asks for a subring, so the convention for a subset inheriting the ambient ring operations and identity is needed.
 task:
   context: x.ring.witt.centraliser-facts

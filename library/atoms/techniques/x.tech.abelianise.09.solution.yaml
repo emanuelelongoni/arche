@@ -27,6 +27,34 @@ references:
 - grp.zoo.c7-c3
 - tech.abelianise
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $C_{21}$ is cyclic it is abelian, so the answer depends only on $G^{\mathrm{ab}}$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Every homomorphism from $G$ to the abelian group $C_{21}$ factors through $G^{\mathrm{ab}}$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Sylow counting forces the number $n_7$ of Sylow $7$-subgroups to divide $3$ and be congruent to $1$ modulo $7$, hence to equal $1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: With $n_7=1$, the unique Sylow $7$-subgroup $P$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/P$ is a group of order $3$, so its structure can be read from the prime-order theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$ is cyclic and abelian, and a group of prime order has only the trivial and whole subgroups, so the non-trivial $G'$ must equal $P$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $G/P$ is abelian, the criterion gives $G'\le P$.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: With $G'=P$, the definition of the abelianisation gives $G^{\mathrm{ab}}\cong C_3$.
+- atom: grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+  capability: apply
+  reason: The counting example gives the $\gcd(3,21)=3$ homomorphisms from $C_3$ to $C_{21}$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] to find $P$; [[tech.abelianise]] for the count.'

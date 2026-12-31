@@ -19,3 +19,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The direct-factor questions and the notion of a direct decomposition depend on direct factors inside a group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second assertion assumes $N$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second assertion uses the indecomposability of the quotient $G/N$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The question asks in several places whether a group is indecomposable.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The fourth assertion speaks of a group having exactly one minimal normal subgroup.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last assertion restricts the question to indecomposable abelian groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The last assertion asks whether such an abelian group must be cyclic.

@@ -23,6 +23,10 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: mod.balance.linear
+  capability: apply
+  reason: The proof builds the linear maps $f_i(x)=u_i(x)m$ and uses the left $R$-module laws to expand $u_i(sx)m=s\,u_i(x)m$ and to obtain $t(m)=rm$.
 proves: mod.scalars.one-module
 parts:
 - id: idea

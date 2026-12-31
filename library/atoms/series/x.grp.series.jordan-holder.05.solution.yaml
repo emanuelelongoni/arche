@@ -27,6 +27,25 @@ references:
 - grp.series.groups-with-given-small-factors
 - grp.series.order-from-factors
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Parts (a) and (b) get the orders $2\cdot3=6$ and $4$ from the listed composition factors.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It gives the complete lists of groups of order $6$ and of order $4$ used in the answer.
+- atom: grp.series.eg-composition-factors-of-standard-groups
+  capability: apply
+  reason: The series $S_5>A_5>1$ and $C_2\times A_5>1\times A_5>1$ are checked as series with the indicated factors through this example.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof separates $S_5$ from $C_2\times A_5$ by showing that one has trivial centre and the other has a central element.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The central element $(t,e)$ and the factor $1\times A_5$ live in the direct product $C_2\times A_5$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation $\sigma(i\,k)\sigma^{-1}=(j\,\sigma(k))$ uses the rule that conjugation relabels the entries of a transposition.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the order of an element in (b), the centre in (c).'

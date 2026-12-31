@@ -13,3 +13,10 @@ source:
 references:
 - grp.order.algebraic-closure-operator
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The false statement concerns a closure operator and its closed sets, so their defining properties are needed to understand the assertion about a union of a chain.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The phrase a chain of closed sets uses the order-theoretic sense of chain that is defined there.

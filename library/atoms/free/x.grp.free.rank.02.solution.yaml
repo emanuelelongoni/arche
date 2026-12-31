@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.free.eg-homs-from-f2-counted
 - grp.free.homs-from-a-free-group
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The $|G|^2$ ordered pairs are treated as equally likely outcomes in a finite probability space.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Ordered pairs of elements of $G$ are the homomorphisms $F(a,b)\to G$, and the pairs that generate are the epimorphisms.
+- atom: grp.free.eg-homs-from-f2-counted
+  capability: apply
+  reason: For $S_3$, the count $18$ of $36$ is taken from the counted homomorphisms out of $F(a,b)$.
+- atom: x.grp.free.rank.01.solution
+  capability: apply
+  reason: The counts $6$ of $16$ for $V_4$ and $12$ of $16$ for $C_4$ are those obtained in Exercise 1.
 annotations:
   technique_note:
   - None from the registry. The probability is a ratio of two counts already made.

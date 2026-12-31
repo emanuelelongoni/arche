@@ -28,6 +28,46 @@ references:
 - grp.pgroups.maximal-normal-abelian-self-centralising
 - grp.pgroups.two-groups-of-maximal-class-data
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It makes $A Z(G)$ and $Z(G)\langle x\rangle$ subgroups in the preliminary fact, because $Z(G)$ is normal.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It makes $\langle x\rangle$ a subgroup, so that $Z(G)\langle x\rangle$ can be used as an abelian subgroup strictly containing $Z(G)$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It gives the meaning of $Z(G)$ used in the product $A Z(G)$ and in the inequalities $Z(G)<A<G$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: It explains the notation and condition in $C(y)=A$ in the construction of $Q_{16}$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It interprets the displayed conjugate $x^2 y$, which is not in $A$, as showing that $A$ is not normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $|A|=4$ from $2 < |A| < 8$ and $|A|=8$ from $4 < |A| < 16$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes the order-$4$ subgroup in (a) and the order-$8$ subgroup in (c) normal because their index is $2$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It supplies a non-trivial centre for the non-abelian group of order $8$.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: It bounds the centre of a non-abelian $p$-group so that $|Z(G)|=2$ when $|G|=8$.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: It supplies the generalised quaternion group $Q_{16}$ with generators $x$ and $y$ satisfying $y^2=x^4$ and $yxy^{-1}=x^{-1}$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: It converts the relation $y x y^{-1}=x^{-1}$ into the displayed formula $y x^k y^{-1}=x^{-k}$ for powers.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: It counts the elements of order $2$ in $D_8$ and shows that there are nine.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It makes the number of elements of order $2$ an invariant, so $Q_{16}$ cannot be isomorphic to $D_8$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

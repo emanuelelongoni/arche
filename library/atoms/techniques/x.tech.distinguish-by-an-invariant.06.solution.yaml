@@ -23,6 +23,13 @@ references:
 - grp.cosets.lagrange
 - grp.foundations.exponent-two-abelian
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The unknown $t$ is the number of involutions, equivalently elements of order $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: When $|G|$ is odd, the absence of an element of order $2$ follows because the order of an element divides $|G|$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

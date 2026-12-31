@@ -30,6 +30,25 @@ references:
 - tech.recognise-a-product-from-inside
 - tech.tabulate-and-guess
 - x.grp.classification.orders-2p-pq-and-p-squared.13
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The formula $(a^i b)^2 = a^i (b a^i b^{-1}) b^2$ uses that conjugating a power of $a$ gives the corresponding power of the conjugate.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The order of $a^2$ is $2n / 2 = n$, and the order of a power of $a$ determines which power is the involution $a^n$.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: For odd $n$, the subgroup $N = \langle a^2 \rangle$ is normal because it is preserved by both generators $a$ and $b$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The impossibility of $a^{2k} = a^n$ for odd $n$ comes from the criterion for equality of powers in a cyclic group of order $2n$.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: For even $n$, both $N$ and $C$ have even order and therefore contain an involution.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: Its first statement identifies the presentation $a^4=e$, $b^2=a^2$, $bab^{-1}=a^{-1}$ as $Q_8$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.recognise-a-product-from-inside]].'

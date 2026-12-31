@@ -20,3 +20,10 @@ source_proof_group:
 - grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image
 references:
 - grp.linear.sl-two-transitive-on-points
+requires:
+- atom: grp.linear.projective-groups-centreless.proof-a-scalar-multiple-of-a-unipotent-matrix
+  capability: read
+  reason: The transvection proof is followed for its algebraic reduction of commuting up to a scalar to an eigenvalue argument.
+- atom: grp.linear.projective-groups-centreless.proof-move-a-point-off-its-image
+  capability: read
+  reason: The fixed-point proof is followed for showing that a central element cannot move any point.

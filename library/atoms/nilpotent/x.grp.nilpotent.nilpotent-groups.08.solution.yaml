@@ -27,6 +27,28 @@ references:
 - grp.pgroups.cyclic-iff-one-maximal
 - tech.induct-on-nilpotency-class
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The proof is an induction on the class $c$ of the nilpotent group $G$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The proof sets $L=\gamma_c(G)$ and uses the recurrence defining the lower central series.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The proof uses $\gamma_c(G/L)=\gamma_c(G)L/L$ and the corresponding formula for the derived subgroup of $G/L$ under the quotient map.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The abelianisation of $G/L$ is identified with $G/G'$ through $(G/L)/(G'/L)\cong G/G'$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Since $G/Z(G)$ is a quotient of the cyclic group $G/L$, it is cyclic too.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient $G/Z(G)$ then forces $G$ to be abelian, contradicting class $c\ge2$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The theorem gives $S_3' = A_3$ and $S_3/S_3' \cong C_2$, which is cyclic, while $S_3' \ne \lbrace e \rbrace$ shows that $S_3$ is not cyclic.
 annotations:
   packaging:
   - Induction on the class, ending in a contradiction at the inductive step.

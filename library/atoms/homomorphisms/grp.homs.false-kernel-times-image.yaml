@@ -11,3 +11,16 @@ source:
   first: 507
   last: 515
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f$ and its kernel $\ker f$ and image $\operatorname{im} f$ are the homomorphism data in the claimed isomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The expression $\ker f \times \operatorname{im} f$ requires the kernel and image to be groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The right side $\ker f \times \operatorname{im} f$ is the external direct product of the kernel and the image.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asserts that $G$ is isomorphic to the direct product of kernel and image.

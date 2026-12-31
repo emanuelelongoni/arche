@@ -16,3 +16,13 @@ source_proof_group:
 - grp.zoo.dn-centre.proof-commute-with-both-generators
 - grp.zoo.dn-centre.proof-read-off-the-singleton-classes
 references: []
+requires:
+- atom: grp.zoo.dn-centre.proof-commute-with-both-generators
+  capability: read
+  reason: The comparison calls it Proof 1, which tests elements against the generators and covers $n = 1, 2$ as well.
+- atom: grp.zoo.dn-centre.proof-read-off-the-singleton-classes
+  capability: read
+  reason: The comparison calls it Proof 2, which uses the whole class list and reads the centre where the class equation has its $1$'s.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: It supplies the class equation whose $1$'s locate the centre in the finer picture described by the comparison.

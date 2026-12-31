@@ -10,3 +10,13 @@ source:
   first: 186
   last: 188
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The alternatives concern a cyclic group and groups with a cyclic subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis that the cyclic subgroup has index $p$ uses the index of a subgroup.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The exceptional conclusion $G\cong Q_{2^n}$ refers to the generalised quaternion group defined there.

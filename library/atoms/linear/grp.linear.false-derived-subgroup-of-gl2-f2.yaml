@@ -12,3 +12,13 @@ source:
   last: 459
 references:
 - grp.linear.sl-perfect
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim about the derived subgroup of $GL_n(F)$ uses the definition of the derived subgroup.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n(F)$ is the general linear group whose derived subgroup the claim asks about.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The claim asserts equality with $SL_n(F)$, the special linear group defined there.

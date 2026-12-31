@@ -54,3 +54,37 @@ source:
   last: 157
 references:
 - grp.nilpotent.unitriangular-nilpotent
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Both cases compute the terms $\gamma_1,\dots,\gamma_5$ of the lower central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The title says that the two groups have class $3$ and $4$, which means that $\gamma_4(D_8)$ and $\gamma_5(U)$ are the first trivial terms.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The quantities $[\gamma_1,\gamma_2]$, $[\gamma_2,\gamma_2]$ and the other brackets are commutators of subgroups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: In the $D_8$ case the equality $\gamma_2=G'=\langle r^2\rangle$ identifies the derived subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of $D_8$ by $\langle r^2 \rangle$ has order $4$, and this is how $\gamma_2 \le \langle r^2 \rangle$ is found.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The equality $\gamma_2=G'=\langle r^2\rangle$ follows because the quotient by $\langle r^2\rangle$ is abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The quotient of $D_8$ by $\langle r^2\rangle$ is abelian because it has order $4$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The conclusion $[\gamma_2,\gamma_2]=1$ in the $D_8$ case uses that the cyclic subgroup $\gamma_2=\langle r^2\rangle$ is abelian.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 uses $D_8$ with $r$ of order $8$, $s$ of order $2$ and $srs^{-1}=r^{-1}$.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: In Case 2 the identification of $\gamma_k(U)$ with matrices $1+\alpha$ whose $\alpha$ has depth at least $k$ comes from this theorem.
+- atom: grp.nilpotent.commutator-subgroup-basics.proof-generators-go-to-generators
+  capability: apply
+  reason: Its convention $[a,b]=a^{-1}b^{-1}ab$ and rule (C3) $[a,bc]=[a,c]\,[a,b]^c$ give the $D_8$ computation.

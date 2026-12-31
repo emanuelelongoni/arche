@@ -11,3 +11,13 @@ source:
   first: 373
   last: 385
 references: []
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The claim compares groups by their order statistics, so the reader needs the definition of the order statistics of a finite group.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The claim also compares class equations, so the reader needs the definition of the class equation.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the two finite groups are isomorphic, so the definition of isomorphic groups is needed.

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question compares the numbers of Sylow $p$-subgroups of $G$ and of the quotient $G/N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis makes $N$ a normal subgroup of $G$, which is needed to form the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ is the group whose number of Sylow $p$-subgroups is being compared.

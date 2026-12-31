@@ -25,6 +25,34 @@ references:
 - grp.permutations.conjugate-to-coprime-powers
 - grp.permutations.conjugate-to-inverse-in-an
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The letter $m$ is the order of $\sigma$, and the comparison $m/d=m$ uses the notion of the order of an element.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (b) uses the value $m/d$ for the order of $\sigma^k$, where $d=gcd(k,m)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) to (d) speak of permutations being conjugate, so the definition of conjugacy is used throughout.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Part (b) concludes $d=1$ because conjugate elements have the same order.
+- atom: grp.permutations.conjugate-to-coprime-powers
+  capability: apply
+  reason: When $m$ is odd, part (c) obtains the conjugacy of $\sigma$ with $\sigma^2$ from $gcd(2,m)=1$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The alternative proof in part (c) uses that squaring keeps an odd cycle a cycle and splits an even cycle $2l$ into two cycles of length $l$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Part (d) gets the commutation of $(1 2)(3 4)$ and $(1 3)(2 4)$ from the fact that both lie in the abelian group $V$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Parts (c) and (d) speak of the cycle type and of a change or agreement of cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Part (d) concludes from equal cycle type that $(1 2)(3 4)$ and $(1 3)(2 4)$ are conjugate.
 annotations:
   technique_note:
   - None from the registry. Each part applies a known statement or gives a witness.

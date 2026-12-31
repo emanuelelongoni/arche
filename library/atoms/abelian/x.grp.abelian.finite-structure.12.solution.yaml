@@ -34,6 +34,37 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The opening computation $p^r = |G[p]|$ as a product of cyclic orders $\gcd(p, n_i)$ comes from this theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The first count uses that a subgroup of order $p$ is cyclic and that each non-identity element generates it.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The index argument writes $G/M$ and $V = G/G^p$ as quotient groups, whose orders are the corresponding indices.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The index-p subgroups of $G$ are transferred to those of $V = G / G^p$ by the correspondence theorem.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The equality $|V| = |G| / |G^p| = |G[p]| = p^r$ and the vanishing of p-th powers in $V$ use the n-th power and torsion definitions.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The quotient $V$ is turned into a vector space over $\mathbb{F}_p$ with scalar multiplication $v \mapsto v^c$ by this theorem.
+- atom: lin.bases.free
+  capability: apply
+  reason: Non-zero linear maps $V \to \mathbb{F}_p$ are counted by their values on a basis, and a map with prescribed values on a basis is constructed.
+- atom: lin.dual.hyperplane
+  capability: apply
+  reason: Each codimension-one subspace $W$ is the kernel of a non-zero functional, and two such functionals with the same kernel are scalar multiples.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: A subgroup of index $p$ has codimension one, so the subspace has dimension $r - 1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $p \ne 3$ both counts vanish because subgroup order and index divide $|G| = 81$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].'

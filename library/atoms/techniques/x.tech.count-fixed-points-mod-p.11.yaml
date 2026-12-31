@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question contrasts all subgroups of order $p^k$ with the normal ones.
+- atom: grp.sylow.subgroups-of-prime-power-order-modulo-p
+  capability: read
+  reason: The problem allows the theorem that the number of subgroups of order $p^k$ is congruent to $1$ modulo $p$.

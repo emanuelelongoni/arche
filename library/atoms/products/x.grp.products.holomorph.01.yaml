@@ -19,3 +19,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The question works in $\operatorname{Hol}(\mathbb{Z}/7)$ and writes its elements as pairs $(b,a)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The letter $a$ in $(b,a)$ ranges over units modulo $7$, so the reader must know which residues these are.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) asks for the orders of $(4,6)$, $(1,2)$ and $(2,3)$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: Part (e) asks which permutation is $\Theta(2,3)$, so the reader needs the identification of $\Theta$ with a permutation of the group.

@@ -23,6 +23,25 @@ references:
 - grp.nilpotent.eg-four-groups-against-seven-conditions
 - grp.nilpotent.finite-characterisation
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.eg-abelian-is-class-one
+  capability: read
+  reason: It explains that the abelian members of the lists are nilpotent, of class at most $1$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: It splits each finite abelian group into the direct product of its Sylow subgroups.
+- atom: grp.products.cyclic-coprime-splitting
+  capability: apply
+  reason: It gives $C_{12}\cong C_4\times C_3$ and $C_{20}\cong C_4\times C_5$ in the required prime-power form.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: Its condition (g) is failed as soon as a non-commuting pair of elements of coprime orders is exhibited.
+- atom: grp.abelian.pair-c2xc6-and-a4
+  capability: read
+  reason: It gives the two products of $(1\,2)(3\,4)$ and $(1\,2\,3)$ in $A_4$ that show they do not commute.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: It supplies the relations giving $s r^2 s^{-1}=r^{-2}\ne r^2$ in $D_6$ and $D_{10}$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

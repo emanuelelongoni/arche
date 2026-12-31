@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: The product rule differentiates $G=\sum m_jq_jq_j'$.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The average of $G'$ is $\frac{G(T)-G(0)}T$ by the fundamental theorem of calculus.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Linearity of the integral rearranges the averages of $2K-kV$, $K$ and $V$ and extracts the constant $E$.
+- atom: ana.linearise.antiderivatives
+  capability: apply
+  reason: The energy $E$ is constant because $E'=0$, so two functions with the same prescribed derivative differ by a constant.
 proves: geo.mechanics.virial
 parts:
 - id: idea

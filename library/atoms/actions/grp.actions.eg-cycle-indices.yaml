@@ -15,3 +15,19 @@ source:
   last: 354
 references:
 - grp.actions.cube-colourings
+requires:
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: The polynomials $Z(C_4)$, $Z(D_4)$ and $Z(C_n)$ written in the example are instances of the cycle index of an action.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Each entry counts the $1$-cycles, $2$-cycles, $4$-cycles and other cycles of a symmetry on the set acted on.
+- atom: grp.actions.necklace-count.proof-cycles-of-a-rotation
+  capability: apply
+  reason: The formula $Z(C_n) = \frac1n \sum_{d \mid n} \varphi(d)\, a_d^{n/d}$ comes from the rotation-cycle proof of the necklace count.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The factor $\varphi(d)$ in that formula is Euler's function evaluated at the divisors of $n$.
+- atom: grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+  capability: apply
+  reason: The displayed cycle index $Z = \frac{1}{24}(a_1^6 + 6a_1^2 a_4 + 3a_1^2 a_2^2 + 8a_3^2 + 6a_2^3)$ is taken from the axis-by-axis list of cube rotations in this proof.

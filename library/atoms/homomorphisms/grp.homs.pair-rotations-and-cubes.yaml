@@ -33,3 +33,22 @@ source:
   last: 185
 references:
 - grp.homs.eg-aut-of-d4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case A works with the elements $e,r,r^3,r^2,s,rs,r^2s,r^3s$ and their orders in $D_4$, and uses $\langle r\rangle$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: 'Case B uses $S_3$, its transpositions, and $A_3=\lbrace x\in S_3 : x^3=e\rbrace$.'
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism of $D_4$ keeps the order of $r$, and in $S_3$ an automorphism preserves the equation $x^3=e$.
+- atom: grp.homs.eg-aut-of-d4
+  capability: apply
+  reason: The map $\tau$ with $\tau(r)=r$ and $\tau(s)=rs$ is shown there to be an automorphism of $D_4$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: In Case B, the conjugation $c_{(1\,3)}$ is used as an automorphism when checking that the subgroups of order $2$ can move.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The closing comparison distinguishes being carried to itself by every conjugation, which is normality, from being fixed by every automorphism.

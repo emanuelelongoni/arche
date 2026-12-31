@@ -38,3 +38,28 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.nilpotent.central-series
 - grp.nilpotent.false-upper-equals-lower
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case works with $D_4$ through its generators $r,s$ and the relation $srs^{-1}=r^{-1}$, so the definition of this group is compared.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The second case is $S_3$ acting on permutations of three points, and its symmetric-group definition fixes the composition and elements used.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Elements such as $(1\,2)$ and $(1\,2\,3)$ in the $S_3$ case are cycles whose notation and products are used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first step of the climb is the centre $Z(G)$, and the computation in $D_4$ finds it to be $\lbrace e,r^2\rbrace$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both procedures use commutators $[x,g]$ and the explicit computation of $[r,s]=r^2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The arguments pass to the quotients $D_4/\lbrace e,r^2\rbrace$ and $S_3/A_3$ to decide whether they are abelian.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The conclusion that $D_4/\lbrace e,r^2\rbrace$ has exponent $2$ uses the definition of the exponent of a group.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Every element of $D_4$ squares into $\lbrace e,r^2\rbrace$, so this theorem makes the quotient of exponent $2$ abelian.

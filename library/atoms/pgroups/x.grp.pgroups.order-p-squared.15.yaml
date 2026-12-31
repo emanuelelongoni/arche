@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts automorphisms of $C_p \times C_p$ and $C_{p^2}$ and asks how they move elements.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both $C_{p^2}$ and the factors of $C_p \times C_p$ are cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p \times C_p$ is an external direct product.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (c) asks for the orbits of the automorphisms on the elements other than the identity.

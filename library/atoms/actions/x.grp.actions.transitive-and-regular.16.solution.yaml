@@ -27,6 +27,28 @@ references:
 - grp.products.holomorph
 - grp.products.internal-semidirect-product
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (b) rewrites $(hnh^{-1})\cdot x$ as $h\cdot(n\cdot(h^{-1}\cdot x))$ using the action law.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Part (c) recognizes that the elements of $N$ carry $4$ to all four points, so $N$ is transitive.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Regularity of $N$ makes the map $n\mapsto n\cdot x$ a bijection, and part 3 identifies the regular case in (c).
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The decomposition uses $G_x$ and its intersection $N\cap G_x$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Part (b) uses that normality puts $hnh^{-1}$ back in $N$, and part (c) proves that the displayed $N$ is normal.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The proof shows $N$ is normal because the three double transpositions form a full conjugacy class in $S_4$.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: Part (c) uses the $24$ elements of $S_4$ and the stabiliser of $4$, namely all permutations of $1,2,3$.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'

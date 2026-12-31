@@ -14,3 +14,19 @@ refutes: grp.extensions.false-conjugate-complements-need-coprime
 references:
 - grp.classification.order-up-to-7
 - grp.extensions.h1-of-cyclic
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness uses $D_4$ and its elements $r$, $s$ to list the four elements outside $A$ and conjugate $\langle rs\rangle$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index $[D_4:A]=2$ is what, together with $|A|=4$, shows that $|A|$ is not prime to its index.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: An index $2$ subgroup is normal, so $A$ is an abelian normal subgroup with a complement.
+- atom: grp.products.complement
+  capability: read
+  reason: The subgroups $\langle rs\rangle$ and $\langle r^3s\rangle$ are checked to be the complements of $A$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The computation $r(rs)r^{-1}=r^3s$ shows that the two complement subgroups are conjugate.

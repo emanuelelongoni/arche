@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.primitive-root
+  capability: read
+  reason: The exercise starts with a primitive root $g$ modulo $p$ and asks which of its lifts are primitive roots modulo $p^2$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The exercise works in the unit group $(\mathbb{Z}/p^2)^\times$ and asks how its primitive roots behave.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) ask for the orders modulo $25$, $9$, $49$, $p$ and $p^2$ of the listed integers.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The quoted number $\varphi(p^2)$ counts the invertible classes and is therefore the order of the unit group.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It yields the quoted value $\varphi(p^2)=p(p-1)$ for the prime power $p^2$.

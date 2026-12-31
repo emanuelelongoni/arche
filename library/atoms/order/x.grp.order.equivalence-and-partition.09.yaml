@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question starts with a homomorphism $f$ from $G$ to $K$ and its kernel $N$, whose value is used in parts (a) and (c).
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) concludes that $N$ is a subgroup, and both parts discuss left and right cosets of $N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (b) and (c) state that the non-empty fibres are the left and then the right cosets of $N$.

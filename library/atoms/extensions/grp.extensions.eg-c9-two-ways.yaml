@@ -24,3 +24,28 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.aut-of-small-p-groups
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The example defines extensions $E_1=(C_9,\iota,\pi_1)$ and $E_2=(C_9,\iota,\pi_2)$ and tests their equivalence.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It writes an automorphism of $\mathbb{Z}/9$ as $x\mapsto ux$ with $u\in\lbrace1,2,4,5,7,8\rbrace$.
+- atom: grp.extensions.twisted-classes
+  capability: apply
+  reason: It uses the relation $E_2=E_1^{(\mathrm{id},-1)}$ and the identity isomorphism of middle groups.
+- atom: grp.extensions.count-classes-on-a-middle-group
+  capability: apply
+  reason: It applies the count of classes on a fixed middle group with $P=\operatorname{Aut}(C_3)\times\operatorname{Aut}(C_3)$ of order $4$.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: It treats automorphisms of $C_3\times C_3$ as invertible $2\times2$ matrices over $\mathbb{F}_3$ acting on column vectors.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example works with the group of invertible $2\times2$ matrices over $\mathbb{F}_3$ acting on column vectors.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The automorphisms fixing the line $K$ are upper triangular, with diagonal entries $(a,d)$ acting on $K$ and on the quotient.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The example uses the classification of groups of order $9$ as $C_9$ or $C_3 \times C_3$ to count the classes on each middle group.

@@ -18,3 +18,10 @@ source_proof_group:
 - grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels
 references:
 - grp.permutations.centraliser-of-permutation
+requires:
+- atom: grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels
+  capability: read
+  reason: The comparison says this renaming proof shows that commuting depends on whether renaming the points changes $\sigma$.
+- atom: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+  capability: read
+  reason: The comparison notes that this pointwise proof works by checking the equation at each point and gives the extra support fact.

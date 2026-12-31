@@ -16,6 +16,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.incidence.joints
+  capability: recognise
+  reason: The conclusion that the grid points are joints uses the definition of a joint as a point where three lines meet without lying in a plane.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts of $m^3$ grid points and of $L=3m^2$ lines use the product and sum rules for finite sets.
 solves: x.comb.incidence.grid-joints
 parts:
 - id: answer

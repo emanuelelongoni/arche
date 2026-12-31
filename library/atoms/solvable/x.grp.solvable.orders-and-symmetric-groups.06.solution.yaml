@@ -31,6 +31,28 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They supply the Sylow subgroups and the conditions that $n_5$ divides $8$ and is $1$ modulo $5$, $n_3$ divides $2$ and is $1$ modulo $3$, and $n_7$ divides $8$ and is $1$ modulo $7$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms the quotients $G/P$ and uses their orders $8$, $2$ and $7$ against the prime-power cases.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: It makes the normal prime-power subgroup $P$ and the prime-power quotient $G/P$ solvable in each case.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The extension clause combines the normal Sylow subgroup and its prime-power quotient to give solvability of $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces an intersection of two groups of order $7$ to have order $1$ or $7$, and rules out an element of order $7$ inside a group of order $8$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It ensures that the intersection of two subgroups of order $7$ is again a subgroup, so divisibility by Lagrange can be used.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It shows that each subgroup of order $7$ has six elements of order $7$, giving the count $8\cdot 6=48$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] for order $56$; [[tech.assemble-from-normal-subgroup-and-quotient]].'

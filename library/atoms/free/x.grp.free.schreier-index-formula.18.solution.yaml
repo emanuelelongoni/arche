@@ -21,6 +21,22 @@ references:
 - grp.actions.transitive-is-coset-action
 - grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Line (S) turns $Hp = Hq$ into $pq^{-1} \in H$.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Line (W) uses that an element of the subgroup has a reduced word read along a closed walk at the base.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Lines (Q) and (V) reduce $rq$ and compare it with $\rho(p)$.
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: The ordering argument uses reading a word along a walk and its endpoint.
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the free group in which the values of the two words are compared.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]] in line S. The rest is determinism of reading in a folded

@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The request for three pairwise incomparable elements uses the definition of incomparability in a partial order.
+- atom: grp.order.supremum
+  capability: read
+  reason: The required failure of suprema for pairs while the triple has one uses the definition of a least upper bound.

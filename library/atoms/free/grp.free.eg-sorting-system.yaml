@@ -15,3 +15,13 @@ source:
   last: 445
 references:
 - grp.free.confluence-lemma
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The argument counts places in words in $a$ and $b$ and speaks of neighbouring letters.
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The rule $ba\to ab$, termination, local confluence and irreducible forms are notions of a rewriting system.
+- atom: grp.free.confluence-lemma
+  capability: apply
+  reason: Termination and local confluence give the unique irreducible form $a^mb^n$ by the confluence lemma.

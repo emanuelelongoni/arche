@@ -22,3 +22,16 @@ source:
   last: 331
 references:
 - grp.extensions.permutation-character
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The characters $\chi_1,\dots,\chi_r$, class functions and their inner products are the notions used by the four facts.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The number $k$ counts conjugacy classes and the third formula distinguishes conjugate $g$ and $h$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The third formula contains $|C_G(g)|$ in the conjugate case.
+- atom: lin.coords.basis
+  capability: read
+  reason: Fact 1 says equivalently that the irreducible characters form a basis of the space of class functions.

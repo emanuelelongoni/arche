@@ -32,6 +32,22 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem gives $\mathbb{Z}/12\cong\mathbb{Z}/4\times\mathbb{Z}/3$ and the analogous splits for $18$ and $20$.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: Part 4 shows that the prime-power cyclic factors $4,4,2,3,9,5$ are indecomposable and that every indecomposable cyclic summand has prime-power order.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: A finite abelian group is a direct sum of cyclic groups and the prime powers occurring are uniquely determined, which forces $r=6$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Collecting $4\cdot9\cdot5=180$, $4\cdot3=12$ and $2$ produces the invariant factors and hence the three summands.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Counting elements killed by $2$ gives at most $2^k$ in a sum of $k$ cyclic groups and $2\cdot2\cdot2=8$ in $G$, so $k\ge3$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] (the prime power factors), [[tech.study-the-nth-power-map]] (counting

@@ -34,6 +34,25 @@ references:
 - grp.zoo.s4-quotient-by-v4
 - tech.frattini-argument
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: It supplies the action identities used in $(sn)\cdot x = (sns^{-1})\cdot(s\cdot x)$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It supplies the point stabiliser $G_x$, whose intersection with $N$ is trivial under regularity.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: apply
+  reason: It gives $G = NG_x$ from the transitivity of $N$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: It recognises $G$ as the internal semidirect product of $N$ by $G_x$ from $G = NG_x$ and $N \cap G_x = \lbrace e \rbrace$.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: It supplies the normal $V_4$, the point stabiliser $S_3$ and the action of $S_4$ on four points.
+- atom: grp.zoo.f20
+  capability: apply
+  reason: It gives the translations $T$ and the maps $x \mapsto cx$ in $F_{20}$ acting on $\mathbb{F}_5$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal subgroup and

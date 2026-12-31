@@ -12,6 +12,16 @@ source:
   last: 121
 references:
 - x.grp.solvable.derived-series.15
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The theorem's group $B_n(F)$ is the group of invertible upper triangular matrices defined there.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The assertion that $B_n(F)$ is solvable requires the definition of a solvable group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The bound $1+\lceil \log_2 n \rceil$ concerns the derived length, which is defined through the derived series.
 relations:
 - relation: specialises
   target: grp.linear.triangular-group-solvable

@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-even-length-cycle-is-even
 references:
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness names the cycle $(1 2)$ in $S_2$ and its length $2$, so cycle notation is used.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: To see that $(1 2)$ refutes the claim, the reader checks that it is odd, which uses the definition of odd permutations.

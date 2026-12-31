@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The quoted argument works with $a^n$, $(a')^n$ and $e^n$, and asks for the reason why $e^n=e$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The quoted proof concludes that $a$ and $a'$ commute from $aa'=e=a'a$ and then uses a power identity under that commutation.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The setting says that $a$ is invertible with inverse $a'$, so the one-sided inverse equations $aa'=e=a'a$ are available.

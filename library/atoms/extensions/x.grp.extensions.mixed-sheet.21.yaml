@@ -19,3 +19,19 @@ task:
   form: prove
 references:
 - grp.extensions.maschke
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question starts with a finite-dimensional representation and an invariant subspace over a field.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The construction of the quotient vector space $U=V/W$ and of the quotient map $q$ is used throughout the question.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Part (a) asks that a certain rule make $A$ a $G$-module, whose definition is given there.
+- atom: grp.extensions.derivation
+  capability: read
+  reason: Part (b) asks one to verify that the map $d$ is a derivation.
+- atom: grp.extensions.maschke
+  capability: reconstruct
+  reason: Part (d) compares the resulting average with the projection-averaging proof of Maschke's theorem.

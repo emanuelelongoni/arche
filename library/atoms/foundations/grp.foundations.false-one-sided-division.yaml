@@ -12,3 +12,13 @@ source:
   last: 502
 references:
 - grp.foundations.division-characterisation
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The claim assumes a non-empty semigroup and asks when it is a group.
+- atom: grp.foundations.division-characterisation
+  capability: read
+  reason: The notation $aS = S$ in the claim is the left-translation image condition on a semigroup set out in this statement.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion to be tested is that the semigroup is a group, so the group axioms must be understood.

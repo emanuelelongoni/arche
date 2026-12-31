@@ -10,5 +10,9 @@ source:
 references:
 - A.xVII.5.16
 - x.ring.witt.primitive
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The request is for a unit, so the unit condition of a division ring is what is being used.
 task:
   context: x.ring.witt.primitive

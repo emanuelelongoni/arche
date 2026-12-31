@@ -18,3 +18,25 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The quoted step names the Sylow $3$-subgroup $P$ of order $9$, so the full prime-power order of a Sylow subgroup is in use.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Step 1 obtains $n_3=1$ from the conditions that $n_3$ divides $5$ and is $1\bmod 3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: With $n_3=1$, the unique Sylow $3$-subgroup $P$ is normal.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Step 3 concludes from $P\cap Q=\lbrace e\rbrace$ and $|PQ|=45$ that $G$ is the internal direct product of $P$ and $Q$.
+- atom: grp.pgroups.order-p-squared
+  capability: read
+  reason: Step 4 uses that $P$ of order $3^2$ is abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: Step 4 uses that $Q$, whose order is the prime left from $|PQ|=45$ and $|P|=9$, is cyclic.
+- atom: grp.products.product-abelian-iff
+  capability: read
+  reason: Since $G\cong P\times Q$ with $P$ and $Q$ abelian, the product is abelian.

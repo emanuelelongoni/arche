@@ -27,6 +27,25 @@ references:
 - grp.classification.order-8
 - grp.extensions.character-table-facts
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: It identifies the fixed points of $g$ under conjugation with $C_G(g)$ and the orbits with the conjugacy classes.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It gives $k|G|=\sum_{g\in G}|C_G(g)|$ for the number $k$ of conjugacy classes.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: It shows that in an abelian group all conjugacy classes have one element, so an abelian group of order $8$ would have $8$ classes.
+- atom: grp.extensions.character-table-facts
+  capability: apply
+  reason: Fact 1 identifies $k$ with the number of irreducible characters, so $k=5$ and $|G|=8$ follow.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: After excluding abelian groups, this theorem leaves only $D_4$ and $Q_8$ of order $8$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: It records that both $D_4$ and $Q_8$ have five conjugacy classes, so each gives $5\cdot 8=40$ commuting pairs and five irreducible characters.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

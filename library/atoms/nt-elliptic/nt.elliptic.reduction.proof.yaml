@@ -31,6 +31,28 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: nt.division.exponent
+  capability: apply
+  reason: The proof introduces $v$ as the exponent of $p$ in a rational number and uses values such as $v(x)=-2s$ and $v(y)=-3s$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The rules that prime exponents add in products and cannot fall below the smaller exponent in a sum are used in $2v(y)=3v(x)$ and in $v(t_1+t_2+t_3)\ge5r$.
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: The proof uses $P_1+P_2+P_3=O$ for three points of the cubic on one line, which is this addition rule.
+- atom: nt.elliptic.group
+  capability: apply
+  reason: The argument uses finite order of a point and multiples such as $lP$, and it forms the set $E_r$ inside a group.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The conclusion that $E_r$ together with $O$ is a subgroup rests on showing closure under $P\mapsto-P$ and under addition.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The replacement of a point of finite order by a multiple $P$ of prime order $l$ uses the rule for the order of a power.
+- atom: ring.differentials.kaehler
+  capability: apply
+  reason: Differentiating $w=t^3+atw^2+bw^3$ to obtain $(1-2atw-3bw^2)dw=(3t^2+aw^2)dt$ uses the formal differential of a polynomial equation.
 proves: nt.elliptic.reduction
 parts:
 - id: idea

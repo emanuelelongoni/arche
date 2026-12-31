@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks whether $\mathbb{Z}^n/H$ is finite, so the quotient group by the subgroup $H$ must be understood.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: The phrase that $H$ has rank $n$ uses the definition of the rank of a free abelian group.

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for the orders of the terms of a derived series, so that series must be defined.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B_3(\mathbb{F}_3)$ and $B_3(\mathbb{F}_2)$ are groups of invertible upper triangular matrices.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final part asks to identify $B_3(\mathbb{F}_2)$ up to isomorphism among the groups of order $8$.
+- atom: grp.classification.order-8
+  capability: read
+  reason: The list of groups of order $8$ is the set among which $B_3(\mathbb{F}_2)$ must be identified.

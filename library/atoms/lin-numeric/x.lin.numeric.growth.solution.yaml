@@ -18,6 +18,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: The proof follows the entries through elimination, where the new entry is $a_{ij}-l\,a_{pj}$.
 solves: x.lin.numeric.growth
 parts:
 - id: answer

@@ -22,3 +22,16 @@ task:
   form: find-flaw
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The computation runs over the eight symmetries of the square and their action on the four corners.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The $16$ colourings and the fixed colourings of a symmetry are described by the colouring action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Colourings up to symmetry are identified with the orbits of $D_4$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Step 1 invokes the averaging formula for the number of orbits.

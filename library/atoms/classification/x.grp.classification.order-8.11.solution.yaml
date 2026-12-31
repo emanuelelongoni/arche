@@ -31,6 +31,34 @@ references:
 - grp.pgroups.counting-subgroups
 - tech.pair-off-with-an-involution
 - tech.tabulate-and-guess
+requires:
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The rows of counts for subgroups of order $2$, order $4$ and cyclic order $4$ are read from the invariant table.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Subgroups of order $2$ are paired with involutions, and an involution is an element equal to its inverse.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: 'The count of involutions in $S_4$ uses its cycle types: six transpositions and three products of two disjoint transpositions.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Any subgroup of order $4$ in a group of order $8$ has index $2$ and is therefore normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: A subgroup of order $4$ has a quotient of order $2$ with cosets forming a group.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: A normal subgroup of index $2$ is the kernel of the projection onto its two-element quotient.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Conversely a surjective homomorphism onto $C_2$ has kernel of index $2$ because its image has two elements.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: The non-triviality of the homomorphism group uses the existence of at least one subgroup of order $4$ in every group of order $8$.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: The step saying the order of the homomorphism group is a power of $2$ applies the dichotomy to a group in which every element has order at most $2$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.pair-off-with-an-involution]] for subgroups of

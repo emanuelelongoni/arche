@@ -23,6 +23,40 @@ references:
 - grp.cosets.index-two-normal
 - grp.products.cancellation
 - grp.products.internal-direct-product
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form of elements of $D_6$ and $D_4$ underlies the listed subgroups and the commutation with $r^3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both $H$ in $D_6$ and the order-$4$ subgroup of $D_4$ have index $2$ and are therefore normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $|HK| = |H| |K| / |H \cap K|$ gives $|HK|=12$ and the factor orders in $D_4$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The only non-identity central element of $D_4$ is $r^2$, and the centres of $S_3$, $D_5$, $D_7$ are trivial.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_4 / K$ has order $2$, which forces $g^2$ into $K$ for every $g$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Every non-trivial subgroup of $Q_8$ contains $a^2$, as the subgroup list of $Q_8$ shows.
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: The table identifies the non-abelian groups of order at most $15$ and gives the trivial centres of $S_3$, $D_5$, $D_7$ and $A_4$ and the eight elements of order $3$ in $A_4$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal subgroup of $A_4$ of order $3$, being a Sylow $3$-subgroup, would be the only one.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: In $Dic_3$ the elements $a^i b$ have order $4$, the element $a^3$ is the only involution, and $a (a^i b) a^{-1} = a^{i+2} b$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A subgroup of order $4$ that is not cyclic would need three elements of order $2$, by the classification of groups of order $4$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $a (a^i b) a^{-1} = a^{i+2} b$ lies outside the subgroup, so the definition of normality is applied here.
 annotations:
   technique_note:
   - None from the registry. The solution checks the definition of an internal direct product against what

@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The claim and step 1 start from the assumption that $a$ and $b$ commute, so the definition of commuting elements is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assumptions $|a| = 4$ and $|b| = 6$ and the conclusion about $|ab|$ use the order of an element.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The steps manipulate $a^{12}$, $b^{-k}$ and $(ab)^{12}$, so integer powers of group elements must be understood.
+- atom: grp.foundations.commuting-powers
+  capability: read
+  reason: Step 1 uses $(ab)^{12} = a^{12} b^{12}$ for commuting $a$ and $b$, which is the power rule for commuting elements.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step 3 speaks of the subgroups $\langle a \rangle$ and $\langle b \rangle$, so their meaning as generated subgroups is needed.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: Step 3 uses that $\langle a \rangle$ has $4$ elements and $\langle b \rangle$ has $6$, which is the link between element order and size of the generated cyclic subgroup.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: Steps 1 and 4 infer divisibility of exponents from $(ab)^{12} = e$ and $a^k = e$, which is the criterion linking these equations to divisibility of the order.

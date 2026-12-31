@@ -16,6 +16,13 @@ source:
   last: 191
 references:
 - grp.actions.false-congruence-for-any-group
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The false congruence is quantified over every action of $G$ on a finite set $X$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The symbol $\operatorname{Fix}_G(X)$ is the fixed set of the whole group action.
 title: The congruence for any prime divisor of the order (false)
 gist: The false claim of [[grp.actions.false-congruence-for-any-group]] as it arises when the technique is used,
   with a second witness.

@@ -25,3 +25,22 @@ source:
   last: 602
 references:
 - grp.series.eg-two-decompositions-of-d6
+requires:
+- atom: grp.series.central-automorphism
+  capability: state
+  reason: The table counts central automorphisms of the form $id+z$ and uses the theorem on when this map is an automorphism.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: For $D_4$ and $Q_8$ the proof uses that $z$ kills the derived subgroup when the centre lies there.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: state
+  reason: It supplies the centre and derived subgroup of $D_4$, showing that the centre lies in the derived subgroup.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: state
+  reason: It supplies the centre, derived subgroup and elements $i,j$ of $Q_8$ needed for its central automorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: state
+  reason: The claim that the four central automorphisms of $D_4$ and $Q_8$ are exactly the inner ones needs the theorem identifying the inner automorphisms.
+- atom: grp.series.eg-two-decompositions-of-d6
+  capability: apply
+  reason: The row for $S_3\times C_2$ is verified by the count made in this example, as the text says.

@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.homs.homomorphism
 - grp.homs.image-of-normal-subgroup
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It supplies the definitions of $\ker f$ and the product rule that make the lines about identity, products and inverses meaningful.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The order rests on reading $f^{-1}(L)$ as the preimage of $L$ and checking membership through $f(x)\in L$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It supplies the facts about the identity and inverses of a homomorphism on which the lines cited for A and D rest.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The last line E is placed last because it is the subgroup test applied to the identity, product and inverse conditions established in A, C and D.
 annotations:
   technique_note:
   - None from the registry. Each line applies the definition of a preimage and one closure property of

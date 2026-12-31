@@ -17,3 +17,16 @@ source_proof_group:
 - grp.products.holomorph-of-complete-group.proof-left-times-right
 - grp.products.holomorph-of-complete-group.proof-a-complete-normal-subgroup-splits-off
 references: []
+requires:
+- atom: grp.products.holomorph-of-complete-group.proof-left-times-right
+  capability: read
+  reason: The translation proof is one of the two proofs compared, including its explicit permutation computation and identification of $LR$.
+- atom: grp.products.holomorph-of-complete-group.proof-a-complete-normal-subgroup-splits-off
+  capability: read
+  reason: The direct-factor proof is the other proof compared, and its refusal to look inside the holomorph is the point at issue.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The comparison discusses what lies in $\operatorname{Hol}(G)$, especially a normal copy of $G$ with quotient $\operatorname{Aut}(G)$.
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: The direct-factor proof is said to apply to any group containing a complete group as a normal subgroup, so completeness must be known.

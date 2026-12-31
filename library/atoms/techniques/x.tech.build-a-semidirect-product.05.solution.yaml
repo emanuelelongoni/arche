@@ -30,6 +30,22 @@ references:
 - tech.build-a-semidirect-product
 - tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The identities $\mu_2^3=\mu_8=\mu_3$ and $\mu_2\mu_4=\mu_8$ follow from the rule for composing power automorphisms of $\mathbb{Z}/5$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It shows that $f(b)f(b^2)=\mu_3$ contradicts $f(b\cdot b^2)=f(e)=\mu_1$, so $f$ is not a homomorphism.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The associativity failure is read from the product rule $(x,h)(y,k)=(x+f(h)(y),hk)$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It forces every element of the order-$4$ group $\operatorname{Aut}(\mathbb{Z}/5)$ to have order dividing $4$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It makes $\mu_t^3=\mu_{t^3}$ being the identity force the order of $\mu_t$ to divide $3$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], the check that step 4 skipped, inside [[tech.build-a-semidirect-product]].'

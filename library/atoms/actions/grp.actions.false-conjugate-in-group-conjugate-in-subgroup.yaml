@@ -11,3 +11,13 @@ source:
   first: 482
   last: 490
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim contrasts conjugacy of two elements computed in $G$ with conjugacy computed inside the subgroup $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asserts failure even under the extra assumption that $H$ is normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The restriction that the normal subgroup has index $2$ uses the index of a subgroup.

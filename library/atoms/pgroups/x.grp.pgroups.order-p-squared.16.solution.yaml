@@ -39,6 +39,46 @@ references:
 - grp.sylow.order-pq
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes every group of prime order cyclic, in particular the Sylow $5$-subgroup in part (c).
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Groups of order $4$, $9$ or $25$ are abelian by this theorem.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It makes every group of order $15 = 3 \cdot 5$ cyclic and supplies non-abelian groups of orders such as $6$ and $21$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: From a non-abelian group of order $d$ it forms the non-abelian group $H \times C_{n/d}$ of order $n$.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: It supplies non-abelian groups of orders $8$, $27$ and in general $p^3$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (c) forms a semidirect product of order $75$ from an action of $C_3$ on $C_5 \times C_5$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: The matrix $A$ with $A^3 = I$ and $A \ne I$ acts as an automorphism of $C_5 \times C_5 = \mathbb{F}_5^2$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The proof uses Sylow $5$-subgroups and Sylow $3$-subgroups of a group of order $45$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'It obtains their numbers: the number of Sylow $5$-subgroups divides $9$ and is $1$ modulo $5$, and the number of Sylow $3$-subgroups divides $5$ and is $1$ modulo $3$.'
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once both numbers are $1$, the two Sylow subgroups are normal.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: Sylow subgroups of orders $9$ and $5$ meet only in $e$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It lets the Sylow subgroups of orders $9$ and $5$ with trivial intersection generate a subgroup of size $45$, hence all of $G$.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: It justifies calling $G$ the direct product once the two normal Sylow subgroups cover $G$ and meet only in $e$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'

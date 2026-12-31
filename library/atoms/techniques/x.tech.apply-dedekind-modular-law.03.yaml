@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question gives that $N$ is a normal subgroup of order $5$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The condition $G=NH$ uses the product of subgroups whose size the product formula controls.

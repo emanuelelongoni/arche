@@ -16,6 +16,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: nt.digits.finite
+  capability: read
+  reason: Part (a) asks for a finite continued fraction, and that entry gives the reading of a finite list of digits.
+- atom: nt.digits.matrix
+  capability: read
+  reason: The convergents $\frac{p_k}{q_k}$ asked for are the successive fractions carried by the matrix product of the digits.
 exercises:
 - atom: nt.digits.euclid
   capability: apply

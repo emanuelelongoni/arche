@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The statements use products of transpositions, $3$-cycles and cycles of length $4$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Statements (c) and (d) ask whether a product of cycles is an even permutation, whose definition is given there.

@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.morse.matching
+  capability: read
+  reason: The definition of a discrete Morse function and of an acyclic matching supplies the exception condition and the arrows.
+- atom: top.simplicial.complex
+  capability: read
+  reason: It supplies faces and cofaces, including the unique simplex $\sigma'$ with $\nu\prec\sigma'\prec\tau$.
+- atom: set.order.rankings
+  capability: apply
+  reason: When there is no closed path, the simplices can be numbered so that the number decreases along every arrow.
 proves: top.morse.forman
 parts:
 - id: idea

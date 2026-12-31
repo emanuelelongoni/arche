@@ -40,6 +40,43 @@ references:
 - grp.pgroups.burnside-basis
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Step 1 says a maximal subgroup $M$ is normal because $A$ is abelian.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1 and 2 show that $A/M$ has only $M/M$ and $A/M$ as subgroups, and part 4 gives the index equality with $A/pA$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Part 1 identifies the quotient $A/M$ with only two subgroups as cyclic of prime order, so the index $[A:M]$ is prime.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Conversely, every subgroup of prime index is maximal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $A/M$ has order $p$, every coset is killed by $p$, giving $pa$ in $M$ for every $a$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The set $pA$ is a subgroup because it is the image of the homomorphism sending $a$ to $pa$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Every element of $V=A/pA$ satisfies $pv=0$, so $V$ is a vector space over the field with $p$ elements and its subgroups are subspaces.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: When $V$ has dimension at least $2$, a basis supplies two different members $b_1$ and $b_2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The coefficient maps are onto with kernels $W_i$ having index $p$ by the first isomorphism theorem.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The computations for $\mathbb{Q}\times C_4$ and $C_2\times C_2$ use coordinates and $pA$ componentwise in the direct product.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For odd $p$, multiplication by $p$ is a bijection of $C_4$ because the power map is an automorphism exactly for exponents coprime to $4$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: For $A=\mathbb{Z}$ Step 4 produces a maximal subgroup for every prime, so the infinitude of primes gives infinitely many maximal subgroups.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: the quotient $A/pA$ is a vector space over $\mathbb{F}_p$, and

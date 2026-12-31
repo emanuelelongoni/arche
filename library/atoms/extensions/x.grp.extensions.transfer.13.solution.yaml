@@ -29,6 +29,25 @@ references:
 - grp.solvable.abelianisation-universal-property
 - grp.solvable.derived-subgroup-functorial
 - tech.abelianise
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proof writes out the factors of $V_{G,K}$ and compares them with those of $V_{H,K}$ and $V_{G,H}$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The induced map from $H/H'$ to $K/K'$ is obtained by factoring the homomorphism $V_{H,K}$ through the abelianisation, as the cited universal property allows.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The products of factors are reordered in $K/K'$ only because this quotient is abelian, which the criterion supplies.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The proof forms the products $t_i u_k$ as a new left transversal of $K$ in $G$, so the meaning of a left transversal is required.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The uniqueness of the new transversal uses that two equal cosets of $K$ can be cancelled and that cosets meeting must be equal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The ranges of $i$ and $k$ come from the finite indices in the statement, so the index notion is used to size the two transversals.
 annotations:
   technique_note:
   - '[[tech.abelianise]], to obtain $\bar V$.'

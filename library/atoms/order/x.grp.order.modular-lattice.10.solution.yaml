@@ -30,6 +30,28 @@ references:
 - grp.order.subgroups-of-cyclic-as-divisors
 - grp.permutations.normal-subgroups-of-s4
 - grp.series.jordan-holder
+requires:
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normal subgroups of $S_4$ listed by the theorem form the single chain of part (a), so its length is $3$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The identification of the subgroups of $C_{60}$ with $D(60)$ lets part (b) count chains by multiplying one prime factor at a time.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $Q_8$ gives the unique subgroup of order $2$ and the three subgroups of order $4$ above it used in part (c).
+- atom: grp.order.eg-chains-in-a4
+  capability: apply
+  reason: The example's two maximal chain lengths $3$ and $2$ in $A_4$ supply the whole of part (d).
+- atom: grp.order.modular-chain-lengths
+  capability: apply
+  reason: The theorem on equal maximal-chain lengths in modular lattices turns the two lengths in part (d) into the conclusion that $A_4$ is not modular.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The definition of covering, with no element strictly between, is what the argument uses when it checks that $d$ covers $d'$ exactly when $d/d'$ is prime.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: The multinomial count gives $4!/2! = 12$ for the orders of the factors $2,2,3,5$ in part (b).
 annotations:
   technique_note:
   - None from the registry. Each part lists covers from the known subgroups, and (b) counts orderings.

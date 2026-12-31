@@ -20,6 +20,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: The proof sends each $k$ to the point of fractional parts of its multiples, and the floor decomposition places every coordinate in $[0,1)$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: There are $N^m+1$ points placed in $N^m$ boxes, so the pigeonhole principle gives two points in one box.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: A fixed positive distance from a multiple of an irrational coordinate to the nearest integer exceeds $1/N$ for all sufficiently large $N$, so only finitely many $N$ can contain a fixed $q$.
 proves: nt.good-fractions.simultaneous
 parts:
 - id: argument

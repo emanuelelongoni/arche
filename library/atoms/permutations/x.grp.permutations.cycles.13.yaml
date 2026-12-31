@@ -17,3 +17,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The problem speaks of $3$-cycles, a transposition, a $5$-cycle and a $4$-cycle, so the definitions of cycles and cycle length are needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks that the product have order $4$, so the definition of the order of an element is needed.

@@ -20,3 +20,13 @@ source:
 references:
 - grp.actions.bracelet-count
 - grp.actions.necklace-count
+requires:
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: The necklace entries and the sample $N = (729 + 27 + 2 \cdot 9 + 2 \cdot 3)/6 = 130$ come from this count.
+- atom: grp.actions.bracelet-count
+  capability: apply
+  reason: The bracelet entries and the sample $B = 130/2 + (27 + 81)/4 = 65 + 27 = 92$ come from this count.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: For $n = 6$ the calculation assigns $\varphi = 1, 1, 2, 2$ to the divisors $1, 2, 3, 6$.

@@ -11,3 +11,10 @@ source:
   first: 393
   last: 405
 references: []
+requires:
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: It defines the number of necklaces as colourings up to rotation, the quantity the claim says is halved.
+- atom: grp.actions.bracelet-count
+  capability: read
+  reason: It supplies the dihedral action of rotations and reflections on the beads, which is what allowing reflections adds.

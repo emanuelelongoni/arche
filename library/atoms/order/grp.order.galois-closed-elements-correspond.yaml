@@ -13,6 +13,16 @@ source:
   first: 252
   last: 261
 references: []
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The claim distinguishes maps that reverse order from the order-preserving adjunction, so both order-preserving and order-reversing meanings are needed.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion says the restrictions are mutually inverse order anti-isomorphisms or order isomorphisms, so the definition of an order isomorphism is needed.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The composites $gf$ and $fg$ are identified as a closure operator and, in the second case, an interior operator, so the defining properties of closure and interior are needed.
 relations:
 - relation: specialises
   target: grp.order.galois-closure

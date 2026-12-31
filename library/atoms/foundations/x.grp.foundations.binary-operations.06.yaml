@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The question is set in a monoid $M$ with neutral element $e$, so the defining properties of a monoid are needed to handle $uu=u$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The phrases that $u$ has a left inverse or a right inverse are read from the definition of inverses in a monoid.

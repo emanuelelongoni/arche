@@ -14,3 +14,13 @@ source:
   last: 398
 references:
 - grp.linear.sl2-over-the-integers
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The example works inside $SL_2(\mathbb{Z})$ and follows Part 1 of its theorem.
+- atom: grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column
+  capability: apply
+  reason: The operations by $E_{12}(-1)$, $E_{21}(-1)$ and $E_{12}(-3)$ follow the Euclidean algorithm on the column.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Inverting $E_{21}(-1)E_{12}(1)E_{12}(-3)E_{21}(-1)E_{12}(-1)A=I$ uses the rule for the inverse of a product.

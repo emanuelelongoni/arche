@@ -43,6 +43,31 @@ references:
 - grp.solvable.hall-subgroup
 - grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives that the order of $(x,y)$ is the least common multiple of the orders of its coordinates.
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It identifies the subgroups of order $60_\pi$ with the Hall $\pi$-subgroups of $G$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It supplies the elements of $S_3$, the normal subgroup $A_3$, the transpositions and their conjugacy class.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It writes $D_5=\langle r,s\rangle$ with $r$ of order $5$ and identifies the reflections $r^ks$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For odd $n$ it makes the reflections of $D_5$ one conjugacy class, so the corresponding subgroups form one class.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The restricted projection gives $|H\cap(S_3\times1)|=|H|/|p_2(H)|$ and the analogous intersection with $1\times D_5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It bounds the projection orders by divisors of $12$ and $10$, and of $20$ and $6$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The subgroups of order $4$ are Sylow $2$-subgroups, so the theorem makes them all conjugate.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'

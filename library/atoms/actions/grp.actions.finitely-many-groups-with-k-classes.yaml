@@ -10,6 +10,19 @@ source:
   first: 204
   last: 206
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The statement bounds the order of every finite group with exactly $k$ classes, so finite groups and their orders are used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The phrase 'up to isomorphism' uses the notion of isomorphism of groups.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The condition is that a finite group have exactly $k$ conjugacy classes, so that notion is needed.
+- atom: grp.actions.unit-fraction-equation-finite
+  capability: read
+  reason: The precise bound $M_k$ is explicitly the number supplied by the lemma on the unit-fraction equation.
 relations:
 - relation: uses
   target: grp.actions.class-equation

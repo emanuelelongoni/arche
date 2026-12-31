@@ -32,3 +32,16 @@ source:
 references:
 - grp.abelian.exponent
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first case takes powers and orders inside $C_4 \times C_6$ using the coordinatewise direct product law.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second case reads the element orders and products in $S_3$, including the product $ab$ of a $3$-cycle and a transposition.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The construction of an element of order $12$ from elements of orders $4$ and $3$, and its failure in $S_3$, uses the theorem on commuting elements of coprime orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison turns on element orders, their least common multiple and the largest order occurring in the group.

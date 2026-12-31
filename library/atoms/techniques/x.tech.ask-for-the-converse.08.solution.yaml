@@ -30,6 +30,31 @@ references:
 - grp.classification.order-statistics-complete-up-to-15
 - tech.ask-for-the-converse
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves element orders and abelianness, so the two groups with equal order counts are distinguished because only one is abelian.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It defines the groups $C_4 \times C_4$ and $C_2 \times Q_8$ as pairs with componentwise multiplication.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a pair in a direct product is the least common multiple of the coordinate orders, as used for $(c, q)$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ supplies the elements whose orders enter the count in $C_2 \times Q_8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups $C_4$ and $C_2$ supply the coordinate orders in the counts at order $16$.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The structure theorem gives a primary cyclic decomposition and shows that the orders of the cyclic factors, counted with multiplicity, are unique.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: In $C_{p^a}$ there are $\varphi(p^i)$ elements of order $p^i$ for $i \le a$; adding these for $i \le \min(a, j)$ gives $p^{\min(a, j)}$ elements whose order divides $p^j$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In a cyclic group of order $n$ the solutions of $x^d = e$, for $d \mid n$, form the one subgroup of order $d$; so $C_{p^a}$ has $p^{\min(a, j)}$ elements whose order divides $p^j$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]], and [[tech.distinguish-by-an-invariant]] to show that the two groups

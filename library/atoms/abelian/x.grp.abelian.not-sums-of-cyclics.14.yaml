@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The group $G$ is built as the direct product of all $\mathbb{Z}/2^n\mathbb{Z}$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Each coordinate $x_n \in \mathbb{Z}/2^n\mathbb{Z}$ lies in the additive cyclic group of residues.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The subgroup $T(G)$ in the question is the torsion subgroup of $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The question asks whether $T(G)$ is a direct summand of $G$.

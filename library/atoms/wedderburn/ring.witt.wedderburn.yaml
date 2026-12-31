@@ -10,6 +10,13 @@ source:
 references:
 - A.p146-149.wedderburn
 - x.ring.witt
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The statement concerns a finite division ring, so the definition with a ring identity and inverses for all nonzero elements is needed.
+- atom: ring.commutative
+  capability: read
+  reason: The conclusion that a finite division ring is commutative concerns commutativity of multiplication in a ring.
 details:
   forward: The author defers the argument to VII.5.14. The announcement contributes no premise
     to that argument.

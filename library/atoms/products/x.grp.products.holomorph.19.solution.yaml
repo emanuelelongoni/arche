@@ -68,6 +68,64 @@ references:
 - tech.check-on-generators
 - tech.compare-sizes-to-force-equality
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The cyclic subgroup $C$ has index $2$, hence is normal and gives the quotient of order $2$ used for $\varepsilon$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The map $\varepsilon$ with kernel $C$ is identified with the canonical homomorphism $G\to G/C$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives that $z=r^m$ is central in $D_{2m}$.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: It gives that $z=a^m$ is central and that every element of $\mathrm{Dic}_m$ outside $C$ has order $4$ with square $z$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Characteristic means $\beta(C)=C$ for every automorphism, which is the condition used to make $\alpha$ commute with all automorphisms.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic group $C$ has only one element of order $2$, so every automorphism sends $z$ to $z$.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: The proof works inside $\operatorname{Sym}(G)$ with the left translations $\lambda(g)$ and puts $A=\lambda(c)$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: It gives $N=L\operatorname{Aut}(G)$ and the relation $\alpha\lambda(g)=\lambda(\alpha(g))\alpha$ used to compute $B^2$ and $BAB^{-1}$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Once $u\mapsto u(e)$ is a bijection from the $4m$ elements of $T$ to $G$, the orbit-stabiliser formula forces every stabiliser to have order $1$.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Order equal to the number of points plus trivial stabilisers makes the action of $T$, and hence $T$, regular.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The generators $A$ and $B$ satisfy $B^2=A^m$ and $BAB^{-1}=A^{-1}$, so $T$ is dicyclic when $G=D_{2m}$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The subgroup $T$ is recognized as the internal semidirect product $\langle A\rangle\rtimes\langle B\rangle$.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: When $G=\mathrm{Dic}_m$, the product $C_{2m}\rtimes_{-1}C_2$ is identified as the dihedral group.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: It is enough to check conjugation of the generators $A$ and $B$ of $T$ by generators $\lambda(g)$ and $\beta$ of $N$ in order to prove $T$ normal in $N$.
+- atom: grp.products.normaliser-of-regular-subgroup
+  capability: apply
+  reason: The normaliser of a regular subgroup $T$ in $\operatorname{Sym}(G)$ is isomorphic to the holomorph of $T$.
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Dicyclic groups of the same order are isomorphic, so the normaliser computed for $T$ is $\operatorname{Hol}(\mathrm{Dic}_m)$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Embeddings of the two finite holomorphs into one another force equal orders and hence make each embedding an isomorphism.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(D_4)|=8$, so $\operatorname{Hol}(D_4)$ has order $8\cdot8=64$.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(Q_8)|=24$ and shows that $\langle a\rangle$ is not characteristic in $Q_8$, so $\operatorname{Hol}(Q_8)$ has order $192$ and the symmetric embedding fails.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] (two embeddings between finite groups, one in each direction);

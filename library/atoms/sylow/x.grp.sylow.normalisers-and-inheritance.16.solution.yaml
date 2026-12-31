@@ -23,6 +23,31 @@ references:
 - grp.sylow.sylow-of-quotient
 - tech.frattini-argument
 - x.grp.sylow.normalisers-and-inheritance.20
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: In both parts $P$ has the full $p$-power order in $N$ and so is a Sylow $p$-subgroup of $N$.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: Applied to the normal subgroup $N$ and its Sylow subgroup $P$, it yields $G=N\,N_G(P)$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It gives $P \le N_G(P)$, used in $P \le N_G(P) \le N$ and in the product $N\,N_G(P)$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal, $PN$ is a subgroup of $G$ for the index computation.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'The product formula turns the index $[P : P \cap N]$ into the index $[PN : N]$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $|N|$ divides $p^n m$ and $|P \cap N|$ divides the order of $P$, so the index above is a $p$-power.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'The tower law for indices gives that $[PN : N]$ divides $[G : N]$, so $p \nmid [G:N]$ forces $PN=N$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The calculation compares the indices $[PN : N]$, $[P : P \cap N]$ and $[G : N]$.'
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

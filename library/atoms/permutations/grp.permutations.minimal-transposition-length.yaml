@@ -11,6 +11,13 @@ source:
   first: 162
   last: 164
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The terms transposition and $n$-cycle refer to cycles of permutations as defined there.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The number $c(\sigma)$ counts the cycles in the disjoint cycle decomposition.
 relations:
 - relation: same-idea-as
   target: grp.permutations.adjacent-length-is-inversions

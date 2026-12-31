@@ -15,3 +15,25 @@ source:
   last: 445
 references:
 - grp.order.basis-exists
+requires:
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The calculation $a+b\sqrt{2}=0$ shows that the pair $1,\sqrt{2}$ is linearly independent over $\mathbb{Q}$ under this definition.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The unique finite combination of elements of $B$ that defines each coefficient $c_b(x)$ uses the definition of a basis.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extending the linearly independent pair to a basis $B$ of $\mathbb{R}$ over $\mathbb{Q}$ is the application of this theorem.
+- atom: lin.bases.free
+  capability: apply
+  reason: Constructing the $\mathbb{Q}$-linear maps $c_b$ and $\sigma$ by prescribing their values on the basis $B$ uses that linear maps are freely determined on a basis.
+- atom: ana.cont.continuous
+  capability: read
+  reason: The supposition that $\sigma$ is continuous, and the conclusion that it is not, use the definition of continuity for maps of the real line.
+- atom: ana.near.sequences
+  capability: apply
+  reason: The step from continuity of $\sigma$ to the values at limits of rational sequences applies the sequence test for continuity.
+- atom: ana.line.dense
+  capability: apply
+  reason: That every real $x$ is a limit of rationals, used to pass from $\sigma(q)=q\sigma(1)$ to $\sigma(x)=x\sigma(1)$, is supplied by this density statement.

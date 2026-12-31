@@ -37,6 +37,31 @@ references:
 - grp.sylow.first-facts
 - grp.sylow.frattini-argument
 - tech.frattini-argument
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis and all three parts concern a Sylow $p$-subgroup $P$ and $p$-subgroups of subgroups of $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof sets $C=C_G(y)=\lbrace c\in G:cy=yc\rbrace$ and uses its elements in conjugating $P$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (b) says that $gPg^{-1}$ is again a Sylow $p$-subgroup, so both $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $C$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Applied to the group $C$, it supplies $c\in C$ with $c(gPg^{-1})c^{-1}=P$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The element $u=cg$ satisfies $uPu^{-1}=P$, so it lies in $N_G(P)$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (b) uses that in an abelian group every element commutes with every element, so part (a) applies to $x,y\in P$.
+- atom: grp.sylow.eg-sylow-subgroups-of-s4
+  capability: apply
+  reason: For part (c) it supplies the Sylow $2$-subgroup $P=D_a$ of $S_4$ and its normaliser $N(D_a)=D_a$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The permutations $x=(1\,3)(2\,4)$ and $y=(1\,2)(3\,4)$ have the same cycle type and so are conjugate in $S_4$.
 annotations:
   technique_note:
   - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup that contains

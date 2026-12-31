@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The group is built from the maps $x\mapsto cx+k$ of $\mathbb{F}_7$, so the field structure of $\mathbb{F}_7$ must be known.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for all normal subgroups of $G$ and their orders.
+- atom: grp.products.affine-group
+  capability: read
+  reason: The group of maps $x\mapsto cx+k$ with $c\in\mathbb{F}_7^\ast$ is an affine group of the line.

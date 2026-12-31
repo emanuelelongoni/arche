@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The task is to find every minimal normal subgroup of the listed groups, so that notion must be known.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_4$ and $D_6$ are dihedral groups, so their standard description as symmetries of a regular polygon is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the groups to be examined is the quaternion group $Q_8$, so its definition is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_6$ in the list is a cyclic group of order six, so the definition of cyclic group is required.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: For each minimal normal subgroup the question asks for the prime $p$ for which it is a vector space over $\mathbb{F}_p$.

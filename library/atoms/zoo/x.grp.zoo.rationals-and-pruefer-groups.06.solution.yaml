@@ -39,6 +39,19 @@ references:
 - grp.zoo.z
 - tech.argue-one-prime-at-a-time
 - tech.check-on-generators
+requires:
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: apply
+  reason: It defines $S_{z,M}=zS_{1,M}$ and $D_M$, which the criterion and the proof reduce the subset question to.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: apply
+  reason: The reduced denominator and the least positive integer $z$ are what turn membership in $S'$ into a condition prime by prime.
+- atom: nt.division.exponent
+  capability: apply
+  reason: The valuation $v_p(a/b)=v_p(a)-v_p(b)$ is extended to rationals and used throughout the criterion.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The test rewrites $2\mathbb{Z}=S_{2,0}$ and $\langle1/2\rangle=S_{1,M'}$, so the generated subgroup notation must be understood.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition is then

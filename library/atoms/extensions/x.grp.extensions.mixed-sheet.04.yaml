@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The question asks for the degrees of the irreducible characters of $G$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It also asks for the number of conjugacy classes of $G$, which are the classes defined for conjugate elements.

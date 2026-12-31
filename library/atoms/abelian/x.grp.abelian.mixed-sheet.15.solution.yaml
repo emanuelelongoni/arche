@@ -37,6 +37,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.identify-a-quotient-by-a-surjection
 - x.grp.abelian.not-sums-of-cyclics.12
+requires:
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: In (a), choosing $u$ with $u\cdot 2^i3^j\equiv1\pmod 5$ is the inverse congruence solved by the cited theorem.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: A non-zero class annihilated by $5$ has order dividing $5$, and since $5$ is prime its order is $5$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The classes in $\mathbb Q/A$ and the induced map $\mathbb Q/\mathbb Z\to\mathbb Q/A$ are handled through quotient groups.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The kernel $A/\mathbb Z$ consists exactly of classes whose order in $\mathbb Q/\mathbb Z$ is $2^i3^j$, and $\mathbb Q/\mathbb Z$ has an element of order $2$.
+- atom: grp.abelian.eg-q-mod-z-into-prufer-groups
+  capability: apply
+  reason: The cited decomposition of $\mathbb Q/\mathbb Z$ into all $\mathbb Z(p^\infty)$ lets the quotient by the $2$- and $3$-parts be identified with the remaining summands.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Applying the first isomorphism theorem to the projection forgetting the $2$- and $3$-components gives $G\cong\bigoplus_{p\ge5}\mathbb Z(p^\infty)$.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The layers of $\mathbb Z(p^\infty)$ show that it has $p-1$ elements of order $p$ and no elements of prime-to-$p$ order.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Part (c) rules out $G\cong\mathbb Q/\mathbb Z$ because the latter has an element of order $2$ while $G$ does not.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]] and [[tech.argue-one-prime-at-a-time]] in (b); [[tech.distinguish-by-an-invariant]]

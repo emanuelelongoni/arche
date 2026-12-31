@@ -17,3 +17,19 @@ references:
 - grp.actions.eg-cube-numbers
 - grp.actions.eg-cycle-indices
 - grp.actions.eg-graphs-on-four-vertices
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness's acting group is the Klein four-group, whose identity and three involutions match the displayed permutations.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: A colouring of four points in two colours is a map from those points to a two-colour set.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: The averages $(16 + 4 + 4 + 4)/4 = 7$ and $(16 + 8 + 8 + 4)/4 = 9$ are obtained by the orbit-counting formula for colourings.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The differing numbers of orbits of the two actions is the point of the counterexample.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle decompositions of the four permutations determine how many colourings each element fixes.

@@ -20,6 +20,22 @@ references:
 - grp.pgroups.normal-of-order-p-central
 - grp.zoo.heisenberg-p
 - lesson.grp.pgroups.normal-meets-centre
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) compares $(a, b, c)(a', b', c')$ and $(a', b', c')(a, b, c)$ to decide centrality.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Part (b) makes $Z$ normal because it is central.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) checks that $(a, b, c) \mapsto b$ is a homomorphism onto $\mathbb{F}_3$ and reads its kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes the kernel $\lbrace (a, 0, c) \rbrace$ a normal subgroup.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: Part (c) says a normal subgroup of order $3$ in a $3$-group is central and hence lies in $Z$.
 annotations:
   technique_note:
   - None from the registry. The centre is read off the product formula, normality comes from a homomorphism

@@ -17,6 +17,22 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part (a) asks which equivalence relation on $X$ is obtained by comparing the classes of $x$ and $y$ under two given equivalence relations.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The symbols $X/{\sim}$ and $X/{\approx}$ denote the sets of classes $[x]$ and $\langle x\rangle$ of the two equivalence relations.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Part (b) asks when the map $f$ into the product of the two quotient sets is surjective.
+- atom: nt.division.congruence
+  capability: read
+  reason: Part (c) takes $\sim$ and $\approx$ to be congruence modulo $m$ and modulo $n$ on $\mathbb{Z}$.
+- atom: nt.division.divides
+  capability: read
+  reason: The condition in part (c) is phrased as $m$ and $n$ having no common divisor greater than $1$.
 exercises:
 - atom: grp.order.kernel-of-a-map
   capability: apply

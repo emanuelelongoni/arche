@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: The question asks for the conjugacy classes consisting of transvections.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_2(F)$ over each of the six listed fields.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It defines conjugate elements and conjugacy classes in a group.

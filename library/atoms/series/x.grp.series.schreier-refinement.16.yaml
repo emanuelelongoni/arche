@@ -21,3 +21,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The construction takes place in the lattice of all subgroups with $P \vee Q = \langle P,Q\rangle$.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The question asks for a failed instance of the modular law and why the lattice of normal subgroups cannot exhibit it.
+- atom: grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity
+  capability: read
+  reason: The exercise runs the cell calculation of the modular-lattice proof on the two chains of $A_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The chain $b$ uses $V_4$ as a subgroup of $A_4$, and that entry identifies its elements.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The subgroups $C_3$ and $C_2$ are specified by the cycles $(1 2 3)$ and $(1 2)(3 4)$.

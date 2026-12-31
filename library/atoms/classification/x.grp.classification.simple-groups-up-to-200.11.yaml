@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The question asks for groups of order $168$ that are not simple.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (a) and (b) ask for prescribed numbers of Sylow $7$-subgroups and Sylow $3$-subgroups.

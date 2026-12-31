@@ -12,3 +12,10 @@ source:
   last: 420
 references:
 - grp.actions.cauchy
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of an element of order $2$, so the definition of order is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim asks for that element to lie in the centre, whose definition is needed.

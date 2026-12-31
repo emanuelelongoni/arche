@@ -21,6 +21,28 @@ techniques: []
 references:
 - grp.foundations.eg-orders-of-residues-mod-12
 - grp.foundations.eg-quarter-turn-and-shear
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Part (a) reads $c$ as moving each point one place on and composes $c^k$ to get the displayed cycles.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions $c^{-2} = c^{-2}(c^5) = c^3$ and $c^{23} = (c^5)^4 c^3$ use the exponent laws for powers of one element.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Negative powers such as $c^{-1}$, $3^{-2}$ and $R^{-2}$ are evaluated using the definition of integer powers.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: In part (b), $3^{-1} = 5$ and the checks modulo $7$ use the group of units modulo $7$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The reductions $25 \equiv 4$, $16 \equiv 2$ and $36 \equiv 1$ use multiplication and reduction of congruences.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: In part (c), the additive group $\mathbb{Z}/12$ gives the multiple $(-7) \cdot 5$ and the reduction $49 \equiv 1$.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Part (d) uses that the composite of rotations about the origin by two angles is rotation by their sum to compute $R^{-2}$ and $R^{20}$.
 annotations:
   technique_note:
   - None from the registry. The solution reduces each exponent modulo a power that is the identity, by the laws

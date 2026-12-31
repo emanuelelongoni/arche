@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (a), (b), (c) and (d) all speak of a composition series of a group, so the reader needs that definition.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) forms the quotient $G/N$ for a normal subgroup $N$, so the reader needs quotient groups.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (b) asks whether a group with a composition series is finitely generated, so the reader needs generating sets.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (c) speaks of a subnormal series of $G$ without repeated terms, so the reader needs subnormal series and their lengths.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (d) uses the direct product $G \times G$, so the reader needs the direct product of groups.

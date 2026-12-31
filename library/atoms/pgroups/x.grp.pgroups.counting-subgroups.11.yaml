@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis and the exceptional case are stated for a $p$-group, so that notion is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that $G$ is not cyclic uses the definition of a cyclic group.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The first assertion counts maximal subgroups of $G$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The exception is excluded when $p=2$ and $G$ is a generalised quaternion group, whose definition is needed.

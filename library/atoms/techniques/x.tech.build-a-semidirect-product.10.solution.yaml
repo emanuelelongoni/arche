@@ -28,6 +28,37 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.recognise-a-product-from-inside
 - x.tech.define-on-generators-and-check-relations.08
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem supplies the size $12$ of $G$ from the subgroup $N$ and the quotient order $2$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It produces the homomorphism $\gamma$ from conjugation of $N$ by elements of $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It identifies the kernel $K$ of $\gamma$ as the centraliser $C_G(N)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre gives $Z(N)$, the part of $N$ on which $\gamma$ is the identity.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: For $S_3$ it gives $Z(S_3)$ consisting only of $e$, so the restriction of $\gamma$ to $N$ is injective.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: It shows that $Aut(S_3)$ has exactly $6$ elements, which forces $\gamma$ to be onto.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Because $\gamma(G)$ has $6$ elements and $G$ has $12$, the first isomorphism theorem gives $K$ the size $12/6=2$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $K$, being the kernel of $\gamma$, a normal subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $N$ and $K$ meet in $e$, the product formula gives $|NK| = 6 \cdot 2 = 12$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $N$ and $K$ normal, meeting in $e$, and multiplying to $G$, it recognises $G$ as their internal direct product and hence as $S_3$ times $C_2$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.recognise-a-product-from-inside]].'

@@ -23,6 +23,25 @@ references:
 - grp.homs.inner-automorphisms
 - grp.pgroups.order-p-squared
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The proof uses that the inner automorphism group is a subgroup of the automorphism group and, when it is trivial, identifies it through the quotient by the centre to conclude that $G$ is abelian.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Every subgroup of the cyclic group formed by the automorphisms of $G$, in particular the inner automorphism group, is cyclic.
+- atom: grp.homs.inn-not-cyclic
+  capability: apply
+  reason: Since the inner automorphism group is cyclic, this theorem forces it to be trivial.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample to the converse is the abelian group $V_4$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: This theorem describes all automorphisms of $V_4$ as permutations of its three non-identity elements, showing that its automorphism group is the non-cyclic group $S_3$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, whereas $S_3$ is not, so the automorphism group of $V_4$ is not cyclic.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

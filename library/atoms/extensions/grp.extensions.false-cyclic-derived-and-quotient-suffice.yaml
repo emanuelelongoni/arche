@@ -12,3 +12,16 @@ source:
   last: 387
 references:
 - grp.extensions.z-group-converse
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis directly concerns the derived subgroup $G'$, so its definition as the commutator subgroup is needed to read the claim.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The quotient $G/G'$ is the abelianisation, and that entry supplies the quotient group and its map.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis assumes that $G'$ and $G/G'$ are cyclic, and the conclusion is that every Sylow subgroup is cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion concerns every Sylow subgroup of $G$, whose definition is needed to understand what is asserted.

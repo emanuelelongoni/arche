@@ -12,3 +12,22 @@ source:
   last: 465
 refutes: grp.pgroups.false-unique-involution-q8-or-cyclic
 references: []
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The first witness is the generalised quaternion group $Q_{16}$, one of the groups defined there.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The claim and the witness speak of the unique involution of $Q_{16}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first alternative of the false statement is that the group is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $Q_{16}$ is not abelian, this theorem excludes $Q_{16}$ from being cyclic.
+- atom: grp.zoo.q8
+  capability: read
+  reason: To see that $Q_{16}$ is not $Q_8$, its order $16$ is compared with the order of the quaternion group defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The statement that $Q_{16}$ is not $Q_8$ is understood as non-isomorphism of groups.

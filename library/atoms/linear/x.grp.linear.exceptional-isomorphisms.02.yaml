@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_3(\mathbb{F}_2)$ and the notion of its elements are defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The data $1,21,56,42,48$ counts the elements of order $1,2,3,4,7$, so the order of an element must be understood.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for the numbers of Sylow $p$-subgroups for $p=7$, $p=3$ and $p=2$.

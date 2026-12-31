@@ -14,6 +14,16 @@ refutes: grp.foundations.false-countable-group-is-finitely-generated
 references:
 - grp.foundations.eg-dyadic-rationals
 - grp.foundations.q-not-finitely-generated
+requires:
+- atom: grp.foundations.q-not-finitely-generated
+  capability: apply
+  reason: The witness uses the theorem that $(\mathbb{Q}, +)$ is not finitely generated to show that the countable group $(\mathbb{Q}, +)$ fails the claim.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The phrase that $(\mathbb{Q}, +)$ is not finitely generated uses the definition of finite generation.
+- atom: set.match.names
+  capability: apply
+  reason: The countability of $\mathbb{Q}$ is obtained by naming each rational through a pair of integers and using the criterion given there.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B02.lean
   declaration: Arche.Lessons.Sol.L1.B02.countable_not_fg_witness

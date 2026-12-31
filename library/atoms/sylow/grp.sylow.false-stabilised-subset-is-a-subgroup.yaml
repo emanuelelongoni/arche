@@ -24,6 +24,10 @@ source:
   last: 405
 references:
 - grp.sylow.existence.proof-wielandt-subsets
+requires:
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: read
+  reason: The claim is about the stabiliser of a subset under left translation, so the definition of that stabiliser and its subgroup property must be available.
 relations:
 - relation: contrasts-with
   target: grp.sylow.stabiliser-of-a-subset

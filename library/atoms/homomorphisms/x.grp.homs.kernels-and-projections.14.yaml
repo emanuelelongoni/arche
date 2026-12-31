@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement quantifies over all subgroups $A$ and $B$ of $\mathbb{Z}$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Both $f(A\cap B)$ and $f(A)\cap f(B)$ involve images of subsets under $f$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It defines the residue classes modulo $n$ that make up $\mathbb{Z}/n\mathbb{Z}$.

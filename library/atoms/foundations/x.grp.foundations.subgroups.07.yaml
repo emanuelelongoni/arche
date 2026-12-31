@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question works with $H \le G$ and asks when $a$ and its powers belong to this subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (c) concern whether the element $a$ has finite order $n$ or order finite or infinite.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The conditions $a^k \in H$, $a^j \in H$ and $a^n = e$ use the integer powers of $a$.

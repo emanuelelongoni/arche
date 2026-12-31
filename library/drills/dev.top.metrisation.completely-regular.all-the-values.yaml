@@ -1,0 +1,217 @@
+owner: dev.top.metrisation.completely-regular.all-the-values
+piles:
+- name: told-apart
+  title: Told apart
+  show: 2
+  place: after the example of the stretch and the circle
+  note: '*Points from points, or points from closed sets?* The second is more. Look for points whose values come near to the
+    values at $x$, while the points themselves stay away from $x$.'
+  items:
+  - id: dev.top.metrisation.completely-regular.all-the-values/line-as-part
+    marks:
+      purpose: recognise-embedding
+      capability: recognise
+      about:
+      - top.metrisation.completely-regular
+      needs: []
+      world: real line
+      load: 2
+      belief: Bounded functions cannot describe an unbounded space.
+    form: choice
+    many: true
+    question: With which functions as coordinates is the line homeomorphic to its image?
+    options:
+    - $\arctan x$
+    - $x^2$
+    - $\frac1{1 + x^2}$ and $\frac x{1 + x^2}$
+    - $\cos x$ and $\sin x$
+    - $e^x$
+    notes:
+    - ''
+    - Does it tell points apart?
+    - ''
+    - Does it tell points apart?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A continuous function that always increases has a continuous inverse on its image. For the pair put $x =
+      \tan \varphi$. The values are $\cos^2 \varphi$ and $\frac12 \sin 2 \varphi$. They run once around a circle without its
+      point $(0, 0)$, and only points with large $|x|$ come near to this missing point. If the two values are $u$ and $v$,
+      then $u > 0$ and $x = \frac vu$. So the inverse map is continuous.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.completely-regular.all-the-values/changed-line
+    marks:
+      purpose: changed-line
+      capability: apply
+      about:
+      - top.functions.false-points-enough
+      needs: []
+      world: real line
+      load: 1
+      belief: Every closed set can be told from a point outside it by a function.
+    form: choice
+    many: true
+    question: In the changed line the points $\frac1n$ may be taken out of open intervals. For which sets $A$ is there a continuous
+      function from this line to $[0, 1]$ that is $1$ at $0$ and $0$ on all of $A$?
+    options:
+    - all $\frac1n$ with $n \ge 1$
+    - all $\frac1n$ with $1 \le n \le 1000$
+    - all $\frac1n$ with even $n$
+    - all $x$ with $x \ge \frac12$
+    - all whole numbers except $0$
+    notes:
+    - What is the limit of $f(\frac1n)$?
+    - ''
+    - What is the limit of $f(\frac1{2n})$?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The continuous real functions are exactly those of the usual line. So such a function exists exactly if some
+      interval $(-r, r)$ contains no point of $A$. If it does, take $1 - \frac{|x|}r$ in the interval and $0$ outside. Conversely,
+      if the function is $1$ at $0$, it is positive on such an interval.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.completely-regular.all-the-values/one-to-one-interval
+    marks:
+      purpose: compact-coordinates
+      capability: recognise
+      about:
+      - top.functions.compact-coordinates
+      needs: []
+      world: real line
+      load: 1
+      belief: One must still check the inverse map.
+    form: yesno
+    question: A continuous real function on the closed interval $[0, 1]$ tells any two points apart. Is the interval homeomorphic
+      to its image?
+    answer: true
+    explanation: The interval is compact and the line is a Hausdorff space. So the function is a homeomorphism to its image.
+      For the interval one could also see it from the fact that such a function always increases or always decreases.
+    lean:
+      status: open
+      scope: To be written.
+- name: around-x
+  title: Parts of cubes
+  show: 2
+  place: after the largest compact space
+  note: '*Is the space compact, or only a part of something compact?* A part of a cube has enough functions. It is compact
+    only if it is closed in the cube.'
+  items:
+  - id: dev.top.metrisation.completely-regular.all-the-values/fewest-functions
+    marks:
+      purpose: fewest-functions
+      capability: apply
+      about:
+      - top.functions.compact-coordinates
+      needs: []
+      world: plane figures
+      load: 2
+      belief: One needs as many functions as the space has points.
+    form: numbers
+    question: How many continuous real functions does one need at least, so that they tell any two points of the space apart?
+    rows:
+    - an interval $[a, b]$ with $a < b$
+    - a circle
+    - a set of three points, each open by itself
+    - two circles that touch in one point
+    answer:
+    - '1'
+    - '2'
+    - '1'
+    - '2'
+    explanation: 'One function is needed as soon as there are two points. On a circle every *continuous* real function $f$
+      has the same value at some two opposite points: let $g(z) = f(z) - f(-z)$. Then $g(-z) = -g(z)$. So either $g(z) = 0$,
+      or $g$ has opposite signs at $z$ and $-z$ and is $0$ somewhere on the half-circle between them. The two touching circles
+      lie in the plane, so two functions are enough, and they contain a circle, so one is not.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.completely-regular.all-the-values/passes-to-parts
+    marks:
+      purpose: passes-to-subspaces
+      capability: recognise
+      about:
+      - top.metrisation.completely-regular
+      needs: []
+      world: any space
+      load: 1
+      belief: Every good property passes to subspaces.
+    form: choice
+    many: true
+    question: Which properties does every subspace of a space with this property have?
+    options:
+    - any two points have disjoint open sets around them
+    - it is compact
+    - it is completely regular
+    - it is connected
+    - its topology comes from a distance
+    notes:
+    - ''
+    - Look at an open interval in a closed one.
+    - ''
+    - Look at two points of the line.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'Open sets, functions and distances can be restricted to the part. The closed parts of a compact space are
+      compact, but other parts need not be: the open interval $(0, 1)$ is a part of $[0, 1]$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.completely-regular.all-the-values/missing-compactness
+    marks:
+      purpose: embedding-proof
+      capability: reconstruct
+      about:
+      - top.functions.compact-coordinates
+      - top.functions.false-points-enough
+      needs: []
+      world: cubes
+      load: 2
+      belief: Everything inside a compact space is compact.
+    form: fault
+    question: The functions of a family $F$ from $X$ to $[0, 1]$ are continuous and tell any two points of $X$ apart. Someone
+      proves that $X$ is a part of the cube. Which is the first line that does not follow?
+    lines:
+    - The map $e$ that sends $x$ to the list of all $f(x)$ is continuous.
+    - It is one to one, so it is a bijection from $X$ to $e(X)$.
+    - The cube is compact, so its part $e(X)$ is compact.
+    - A compact Hausdorff space and a continuous bijection are given, so $e$ is a homeomorphism.
+    answer: 2
+    explanation: A part of a compact space need not be compact. And even if $e(X)$ were compact, this would not help. The
+      theorem on continuous bijections needs that the space from which the map *starts* is compact.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.metrisation.completely-regular.all-the-values/sine-of-inverse
+    marks:
+      purpose: largest-compactification
+      capability: recognise
+      about:
+      - top.metrisation.stone-cech
+      needs: []
+      world: real line
+      load: 2
+      belief: An interval becomes compact by adding its ends, and nothing more is needed.
+    form: yesno
+    question: Let $X$ consist of all $x$ with $0 < x \le 1$. Is the closed interval $[0, 1]$ the largest compact Hausdorff
+      space in which $X$ is dense?
+    answer: false
+    explanation: The function $\sin \frac1x$ is continuous and bounded on $X$. It would extend to the largest space, but it
+      does not extend to $[0, 1]$, since it takes the values $1$ and $-1$ as near to $0$ as one likes. The largest space has
+      very many points in place of $0$. For every $s$ from $-1$ to $1$ there are points $x$ as near to $0$ as one likes with
+      $\sin \frac1x = s$. The map $x \mapsto (x, \sin \frac1x)$ extends to the largest space, and its image there is compact,
+      so it contains all the points $(0, s)$.
+    lean:
+      status: open
+      scope: To be written.

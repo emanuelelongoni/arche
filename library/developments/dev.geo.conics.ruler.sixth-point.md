@@ -129,9 +129,9 @@ The conic $y^2 = xz$ has the points $(s^2 : st : t^2)$, and the tangent there ha
 $v^2 = 4s^2t^2 = 4uw$. So the tangents are the points of the conic $v^2 = 4uw$ in the plane of lines. (One needs $1 + 1 \ne 0$.)
 :::
 
-This is so for [every real conic that is no pair of lines][^dual], and the way back works, too: the lines of such a conic of lines are the tangents of exactly one conic of points.
+This is so for [every real conic that is no pair of lines and has more than one point][^dual], and the way back works, too: the lines of such a conic of lines are the tangents of exactly one conic of points.
 
-[^dual]: Write the conic as $x^TAx = 0$ with a symmetric matrix $A$, and let it have five points, no three on one line. Then $A$ is invertible, since for a singular $A$ the real solutions are one point or one or two lines. The tangent at $x$ has the coefficients $u = Ax$, and $u^TA^{-1}u = x^TAx = 0$. Conversely let $u \ne 0$ and $u^TA^{-1}u = 0$. Then $x = A^{-1}u$ is on the conic and has the tangent $u$. So the tangents belong to the matrix $A^{-1}$. If one does this twice, one is back at $A$.
+[^dual]: Write the conic as $x^TAx = 0$ with a real symmetric matrix $A$. If $A$ were singular, the real solutions would be only one point, or one or two lines. So $A$ is invertible. (This is always so for a conic with five points, no three on one line.) The tangent at $x$ has the coefficients $u = Ax$, and $u^TA^{-1}u = x^TAx = 0$. Conversely let $u \ne 0$ and $u^TA^{-1}u = 0$. Then $x = A^{-1}u$ is on the conic and has the tangent $u$. So the tangents belong to the matrix $A^{-1}$. If one does this twice, one is back at $A$.
 
 So Pascal's theorem for the conic of the tangents is a theorem about six tangents. A hexagon with six corners on the conic becomes a hexagon with six sides on tangents. The common point of two opposite sides becomes the line through two opposite corners. That three points are on one line becomes: three lines pass through one point.
 
@@ -172,9 +172,9 @@ The ruler draws hexagons: the three points in which opposite sides meet must be 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Six points are on a conic if the opposite sides of the hexagon meet on a line. So a ruler can test it and can find new points.
-- If no three corners of a hexagon are on one line, the two products of alternate sides have nine common zeros, the six corners and the three common points of opposite sides. A combination of them can be made to break, and then the rest follows from counting zeros.
+- If no three corners of a hexagon are on one line, the two products of alternate sides have nine common zeros, the six corners and the three common points of opposite sides. If the six corners are on a smooth conic, this conic can be made a factor of a combination. If the three other points are on one line that contains no corner, this line can.
 - A theorem and its converse can be the same equation, read from two sides.
-- If one exchanges points and lines, the points of a conic become the tangents of a conic. So a theorem on points of a real conic that speaks only of points, lines and which is on which gives one on tangents for nothing.
+- If one exchanges points and lines, the points of a conic become the tangents of a conic. (The conic is real, no pair of lines, and has more than one point.) So a theorem on points of such a conic that speaks only of points, lines and which is on which gives one on tangents for nothing.
 :::
 
 ## Problems

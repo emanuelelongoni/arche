@@ -3,7 +3,7 @@
 import { KINDS, type FoundPlace } from "../../lib/search/kinds";
 import type { SearchJourney } from "../../app/way/resume";
 import { useReference } from "./Reference";
-import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, startTransition, type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fold, isSmall, stem } from "../../lib/search/words";
 import { useFound } from "./find";
 import "./search.css";
@@ -27,6 +27,28 @@ function pathsFor(journey: SearchJourney, found: FoundPlace[], query: string, ki
     return [{ ...p, ...path }];
   }).slice(0, MOST);
 }
+
+type Shown = FoundPlace & { preview?: string; steps?: number };
+/** How many answers are shown while somebody types. The others follow when the typing rests: to draw thirty takes longer than the next key. */
+const FIRST = 10;
+
+/** One answer. It is drawn again only if it says something else, and not with every letter that is typed. */
+const Row = memo(function Row({ place: p, can, is, mine, toggle }: { place: Shown; can: boolean; is: boolean; mine: boolean; toggle: (p: Shown) => Promise<void> }) {
+  return (
+    <li>
+      <a className="hit" data-leave="" href={p.preview ?? p.href}>
+        {p.name ? <span className="search__name">{p.lead && <><i>{p.lead}</i> </>}<span dangerouslySetInnerHTML={{ __html: p.name }} /></span> : <span className="search__name">{p.title}</span>}
+        {p.claim && <span className="search__says"><i>{p.before}</i> <span dangerouslySetInnerHTML={{ __html: p.claim }} /></span>}
+        {p.says && !p.claim && !p.preview && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
+        <small>{[p.kind, p.where, p.steps && `${p.steps} ${p.steps === 1 ? "step" : "steps"}`].filter(Boolean).join(" · ")}</small>
+      </a>
+      {can && <button type="button" className="search__add"
+        aria-label={is ? (mine ? `Remove ${p.title} from your journey` : `${p.title} is in your journey`) : `Add ${p.title} to your journey`}
+        disabled={is && !mine}
+        onClick={() => void toggle(p)}>{is ? "✓" : "+"}</button>}
+    </li>
+  );
+}, (a, b) => a.can === b.can && a.is === b.is && a.mine === b.mine && a.toggle === b.toggle && (a.place === b.place || JSON.stringify(a.place) === JSON.stringify(b.place)));
 
 /** Marks the words that were asked for, without touching the page: a browser that cannot do it shows them plain. */
 function mark(list: HTMLElement | null, asked: string) {
@@ -83,11 +105,18 @@ export function Search({ route, browse, close, follow }: {
   const { found, failed } = useFound(q?.trim() ? q : null, { n: MOST, kind });
   const asked = q?.trim() ?? "";
   const answer = asked ? found : null;
-  const places: (FoundPlace & { preview?: string; steps?: number })[] = useMemo(() => {
+  const places: Shown[] = useMemo(() => {
     if (!answer) return [];
     if (!planning) return answer.places;
     return journey ? pathsFor(journey, answer.places, answer.q, answer.kind) : [];
   }, [answer, journey, planning]);
+  const [drawn, draw] = useState<Shown[] | null>(null);
+  // Whoever comes back to a place in the list needs all of it at once.
+  const whole = drawn === places || backTo.current !== null;
+  useEffect(() => {
+    const rest = setTimeout(() => startTransition(() => draw(places)), 250);
+    return () => clearTimeout(rest);
+  }, [places]);
   const current = answer?.q === q && answer?.kind === kind && (!planning || !!journey);
 
   useEffect(() => {
@@ -131,7 +160,7 @@ export function Search({ route, browse, close, follow }: {
     if (!hurry.current || !current) return;
     hurry.current = false;
     links()[0]?.click();
-  }, [answer, current, places]);
+  }, [answer, current, places, whole]);
   useEffect(() => () => mark(null, ""), []);
 
   const keys = (e: KeyboardEvent) => {
@@ -227,20 +256,11 @@ export function Search({ route, browse, close, follow }: {
       </p>
       {places.length > 0 && (
         <ul id="hits" className="search__list" ref={list} aria-label="Answers" aria-busy={!current}>
-          {places.map((p) => (
-            <li key={p.href}>
-              <a className="hit" data-leave="" href={p.preview ?? p.href}>
-                {p.name ? <span className="search__name">{p.lead && <><i>{p.lead}</i> </>}<span dangerouslySetInnerHTML={{ __html: p.name }} /></span> : <span className="search__name">{p.title}</span>}
-                {p.claim && <span className="search__says"><i>Not true:</i> <span dangerouslySetInnerHTML={{ __html: p.claim }} /></span>}
-                {p.says && !p.claim && !p.preview && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
-                <small>{[p.kind, p.where, p.steps && `${p.steps} ${p.steps === 1 ? "step" : "steps"}`].filter(Boolean).join(" · ")}</small>
-              </a>
-              {journey?.canAdd(p) && <button type="button" className="search__add"
-                aria-label={journey?.included.has(p.href) ? (added.current.has(p.href) ? `Remove ${p.title} from your journey` : `${p.title} is in your journey`) : `Add ${p.title} to your journey`}
-                disabled={journey?.included.has(p.href) && !added.current.has(p.href)}
-                onClick={() => void toggle(p)}>{journey?.included.has(p.href) ? "✓" : "+"}</button>}
-            </li>
-          ))}
+          {(whole ? places : places.slice(0, FIRST)).map((p) => {
+            const can = !!journey?.canAdd(p);
+            const is = can && !!journey?.included.has(p.href);
+            return <Row key={p.href} place={p} can={can} is={is} mine={is && added.current.has(p.href)} toggle={toggle} />;
+          })}
         </ul>
       )}
       {reference}

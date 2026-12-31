@@ -3,6 +3,7 @@
 import { planningRoute, referenceRoute } from "../lib/search/kinds";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useOver } from "./over";
 import { Search } from "./study/Search";
 
@@ -28,7 +29,7 @@ function prepare() {
   ready = true;
   const again = () => void (ready = false);
   // A server that has just started reads its index for a second or two. This has it do so before the first question.
-  fetch("/api/find?warm=1").catch(again);
+  fetch("/api/find", { method: "POST" }).catch(again);
   Promise.all([import("../app/way/reference.js"), import("../app/way/resume").then((m) => m.library())]).catch(again);
 }
 
@@ -118,7 +119,7 @@ export function GoTo({ way = false, map, bare = false }: { way?: boolean; map: s
         <span>Find anything</span>
         {keys && <kbd aria-hidden="true">{keys}</kbd>}
       </a>}
-      {route && (
+      {route && createPortal(
         <div ref={veil} popover="manual" className="going-veil"
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
@@ -142,7 +143,8 @@ export function GoTo({ way = false, map, bare = false }: { way?: boolean; map: s
           </div>
           <span tabIndex={0} aria-hidden="true" onFocus={() => round(false)} />
         </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

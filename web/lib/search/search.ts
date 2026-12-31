@@ -220,16 +220,26 @@ function nearest(of: Float32Array, most: number, fits: (i: number) => boolean): 
   return some.sort((a, b) => of[b] - of[a]).slice(0, most);
 }
 
+/** How many words two rows share in the same order: "normal in characteristic" is not "characteristic in normal". */
+function inOrder(a: string[], b: string[]): number {
+  let row = new Array<number>(b.length + 1).fill(0);
+  for (const w of a) {
+    const next = [0];
+    b.forEach((v, j) => next.push(v === w ? row[j] + 1 : Math.max(row[j + 1], next[j])));
+    row = next;
+  }
+  return row[b.length];
+}
+
 /** The first `most`, with one of several false claims that say nearly the same. */
 function apart<H extends Hit>(hits: H[], most: number): H[] {
   const out: H[] = [];
-  const said: Set<string>[] = [];
+  const said: string[][] = [];
   for (const h of hits) {
     if (out.length === most) break;
     if (h.doc.kind === "refuted-claim") {
-      const mine = new Set(h.doc.called[0]?.split(" "));
-      const both = (of: Set<string>) => [...mine].filter((w) => of.has(w)).length;
-      if (said.some((s) => both(s) >= 0.75 * Math.max(s.size, mine.size))) continue;
+      const mine = h.doc.called[0]?.split(" ") ?? [];
+      if (said.some((s) => inOrder(s, mine) >= 0.75 * Math.max(s.length, mine.length))) continue;
       said.push(mine);
     }
     out.push(h);

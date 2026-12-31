@@ -6,7 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 const web = path.join(import.meta.dirname, "..", "..");
-const { falseClaim, index } = await import("../../lib/search/index.ts");
+const { falseClaim, FROM, index } = await import("../../lib/search/index.ts");
 const { search } = await import("../../lib/search/search.ts");
 const { formulasIn, partsOf, signs } = await import("../../lib/search/formula.ts");
 const { distance, stem } = await import("../../lib/search/words.ts");
@@ -91,12 +91,21 @@ test("a false claim is never shown as if it were true", () => {
   assert.deepEqual(falseClaim({ body: "**False: every group is abelian.** Why it is tempting. It is so for small ones." }), { said: "every group is abelian." });
   assert.deepEqual(falseClaim({ title: "Every subgroup is normal (false)", body: "Let $H$ be a subgroup. Then it is normal." }), { said: "Every subgroup is normal" });
   assert.deepEqual(falseClaim({ body: "**False statement (three primes).** \"Such a group is solvable.\" *Why it is tempting.* Two are enough." }), { said: "Such a group is solvable." });
+  // A label is not the claim, and the words that call it false do not stand behind "Not true:".
+  assert.deepEqual(falseClaim({ title: "Normality is not transitive", body: "*The false claim*\n\n\"Normality is transitive.\" This is [[x.y]] turned round.\n\n*Why it is tempting*\n\nIt looks so." }), { name: "Normality is not transitive", claim: "Normality is transitive." });
+  assert.deepEqual(falseClaim({ title: "Zero and monic", body: "The following claim is false. Every polynomial is monic." }), { name: "Zero and monic", claim: "Every polynomial is monic." });
+  // A beginning may be true, and says so by `cut`.
+  assert.equal(falseClaim({ title: "Orders", body: `Let $n\\ge1$. ${"One carries out a multiplication. ".repeat(12)}Then they all agree.` }).cut, true);
   // Any other name may even be the truth, so nothing is said about it.
   assert.deepEqual(falseClaim({ title: "Not every extension splits", body: "Every extension splits." }), { name: "Not every extension splits", claim: "Every extension splits." });
   const claims = index().docs.filter((d) => d.kind === "refuted-claim");
   assert.ok(claims.length > 2000);
   assert.deepEqual(claims.filter((d) => /^(?:false|refuted)\b/i.test(d.plain) || !d.plain.trim()).map((d) => d.id), []);
-  for (const d of claims) assert.ok(d.lead || d.claim || d.plain, d.id);
+  for (const d of claims) assert.ok(d.lead || d.claim, d.id);
+  // What stands behind "Not true:" is the whole claim: no label of its own, no beginning that may be true, no comment on it.
+  const said = claims.filter((d) => !d.cut && d.lead !== FROM).map((d) => [d.id, d.claim ?? d.name]);
+  assert.deepEqual(said.filter(([, s]) => /^\W*(?:the |this |a )?(?:following )?(?:false |refuted )?(?:claim|statement|assertion|implication|converse)\b(?! that)|\b(?:is|also) false\.|why it is tempting|\bneed not be normal|[…:]$/i.test(s)), []);
+  assert.deepEqual(index().docs.filter((d) => d.lead && /^\W*(?:the )?(?:false )?claim\W*$/i.test(d.plain)).map((d) => d.id), []);
 });
 
 test("whoever asks why gets theorems, and whoever asks whether may get a false claim", () => {

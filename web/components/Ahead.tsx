@@ -10,7 +10,27 @@ const SHOWS = /^\/(?:atom|read|inquiry|family|treatise|subject|arc|atlas|library
 /** Long enough for a pointer that only passes over a link. */
 const MEANT = 70;
 
-/** Fetches the page behind a link while the pointer rests on it, so that it is there at the click. */
+/**
+ * Whether Next.js opens this link without loading a new document. It leaves no mark on the element, so this looks for
+ * the handler that React keeps there. Where that ever fails, a link counts as an ordinary one, and only the head start is lost.
+ */
+function routed(a: HTMLAnchorElement): boolean {
+  const key = Object.keys(a).find((k) => k.startsWith("__reactProps$"));
+  return !!key && typeof (a as unknown as Record<string, { onClick?: unknown }>)[key]?.onClick === "function";
+}
+
+const asked = new Set<string>();
+/** Has the browser fetch a whole document. Safari and Firefox do not know this, and then nothing is fetched. */
+function wholePage(address: string) {
+  if (asked.has(address) || !HTMLScriptElement.supports?.("speculationrules")) return;
+  asked.add(address);
+  const rule = document.createElement("script");
+  rule.type = "speculationrules";
+  rule.textContent = JSON.stringify({ prefetch: [{ urls: [address], eagerness: "immediate" }] });
+  document.head.append(rule);
+}
+
+/** Fetches the page behind a link while the pointer rests on it, so that it is there at the click. A finger does not rest: it scrolls or presses. */
 export function Ahead() {
   const router = useRouter();
   useEffect(() => {
@@ -22,9 +42,10 @@ export function Ahead() {
       if (a === at) return;
       at = a as Element | null;
       clearTimeout(wait);
+      if (e.pointerType === "touch") return;
       // What opens beside the text is fetched by Sheet.tsx.
       if (!(a instanceof HTMLAnchorElement) || a.origin !== location.origin || a.pathname === location.pathname || !SHOWS.test(a.pathname) || besides(a)) return;
-      wait = window.setTimeout(() => router.prefetch(a.pathname + a.search, { kind: PrefetchKind.FULL }), e.pointerType === "mouse" ? MEANT : 0);
+      wait = window.setTimeout(() => (routed(a) ? router.prefetch(a.pathname + a.search, { kind: PrefetchKind.FULL }) : wholePage(a.pathname + a.search)), MEANT);
     };
     document.addEventListener("pointerover", over, { passive: true });
     return () => {

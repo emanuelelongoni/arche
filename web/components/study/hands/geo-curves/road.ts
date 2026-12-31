@@ -15,36 +15,52 @@ export function road(angle: (s: number) => number, to: number, steps: number): P
 export const driver = (a: number, c: number) => (s: number) => a * Math.sin(s) + c * s;
 export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
-/** The smooth closed curve through an odd number of points, made of waves, with its first two derivatives, at n places. */
-export function smooth(points: readonly P[], n = 360) {
+/** The smooth closed curve through an odd number of points, made of waves: its place, velocity and acceleration at the time t. */
+function curve(points: readonly P[]) {
   const m = points.length, K = (m - 1) / 2;
   const waves = Array.from({ length: K + 1 }, (_, k) => [0, 1].map((i) => {
     let [a, b] = [0, 0];
     points.forEach((p, j) => { a += p[i] * Math.cos((TAU * k * j) / m); b += p[i] * Math.sin((TAU * k * j) / m); });
     return k ? [(2 * a) / m, (2 * b) / m] : [a / m, 0];
   }));
-  return Array.from({ length: n }, (_, j) => {
-    const t = (TAU * j) / n, at = [[0, 0], [0, 0], [0, 0]] as [number, number][];
-    waves.forEach((w, k) => w.forEach(([a, b], i) => {
+  return (t: number) => {
+    const at = [[0, 0], [0, 0], [0, 0]] as [number, number][];
+    waves.forEach((w, k) => {
       const [c, s] = [Math.cos(k * t), Math.sin(k * t)];
-      at[0][i] += a * c + b * s; at[1][i] += k * (b * c - a * s); at[2][i] -= k * k * (a * c + b * s);
-    }));
+      w.forEach(([a, b], i) => { at[0][i] += a * c + b * s; at[1][i] += k * (b * c - a * s); at[2][i] -= k * k * (a * c + b * s); });
+    });
     return at as unknown as [P, P, P];
-  });
+  };
 }
-/** Length and turns of a closed road, and its lane at the distance d on the right. */
+export function smooth(points: readonly P[], n = 360) {
+  const at = curve(points);
+  return Array.from({ length: n }, (_, j) => at((TAU * j) / n));
+}
+/** Length and turns of a closed road, and its lane at the distance d on the right. `still`: the road stops somewhere. `tight`: a bend is too tight to be measured. */
 export function lane(points: readonly P[], d: number, n = 720) {
-  const c = smooth(points, n);
-  let [length, turn, other] = [0, 0, 0], sharp = false, still = false;
-  const line = c.map(([p, v, a]) => {
-    const speed = Math.hypot(...v);
-    if (speed < 1e-6) { still = true; return p; }
-    const k = (v[0] * a[1] - v[1] * a[0]) / speed ** 3;
-    length += (speed * TAU) / n; turn += (k * speed) / n; other += (Math.abs(1 + d * k) * speed * TAU) / n;
-    if (1 + d * k < 0) sharp = true;
-    return [p[0] + (d * v[1]) / speed, p[1] - (d * v[0]) / speed] as P;
+  const at = curve(points), c = smooth(points, n), speed = (t: number) => Math.hypot(...at(t)[1]);
+  // How fast the direction can turn is at most |acceleration| / speed. Look for its largest value also between the places, where the speed is least.
+  let fast = 0, still = false;
+  const v = c.map((x) => Math.hypot(...x[1]));
+  v.forEach((x, j) => {
+    let t = (TAU * j) / n;
+    if (x <= v[(j + n - 1) % n] && x <= v[(j + 1) % n]) {
+      let [l, r] = [t - TAU / n, t + TAU / n];
+      for (let k = 0; k < 60; k++) { const [a, b] = [l + (r - l) / 3, r - (r - l) / 3]; if (speed(a) < speed(b)) r = b; else l = a; }
+      if (speed((l + r) / 2) < x) t = (l + r) / 2;
+    }
+    const low = speed(t);
+    if (low < 1e-5) still = true; else fast = Math.max(fast, Math.hypot(...at(t)[2]) / low);
   });
-  return { middle: c.map((x) => x[0]), line, length, turns: Math.round(turn) + 0, other, sharp, still };
+  const fine = Math.max(1, Math.ceil((4 * TAU * fast) / n)), tight = !still && fine > 100;
+  let [length, turn, other] = [0, 0, 0], sharp = false;
+  if (!still && !tight) for (let j = 0; j < fine * n; j++) {
+    const [, w, a] = at((TAU * j) / (fine * n)), x = Math.hypot(...w), k = (w[0] * a[1] - w[1] * a[0]) / x ** 3, dt = TAU / (fine * n);
+    length += x * dt; turn += (k * x * dt) / TAU; other += Math.abs(1 + d * k) * x * dt;
+    if (1 + d * k < 0) sharp = true;
+  }
+  const line = c.map(([p, w], j) => (v[j] < 1e-6 ? p : [p[0] + (d * w[1]) / v[j], p[1] - (d * w[0]) / v[j]] as P));
+  return { middle: c.map((x) => x[0]), line, length, turns: Math.round(turn) + 0, other, sharp, still, tight };
 }
 
 /** An oval from its radii 2 + a cos θ + b cos(2θ − w) + e cos 3θ, over one full turn. */

@@ -93,9 +93,9 @@ $\frac12, \frac58, \frac{21}{32}$ and $\frac14, \frac5{16}, \frac{21}{64}$. In g
 [^swing]: ![swing]
   The averages over $0, \dots, N - 1$ for the positive numbers with an odd number of binary digits. Each doubling of $N$ takes one step to the right.
 
-*One can choose.* It is possible to select a value $M(f)$ for every bounded $f$ at once, so that the three rules hold and $M(f) \ge 0$ for $f \ge 0$. (Even if $f$ is positive everywhere, $M(f)$ can be zero. If $f \ge c$ for a number $c > 0$, then $M(f) \ge c$.) One takes [a limit of the averages][^ultra], where the averages that count are chosen by the axiom of choice. This way does not give a formula. In the language of sets:
+*One can choose.* It is possible to select a value $M(f)$ for every bounded $f$ at once, so that the three rules hold and $M(f) \ge 0$ for $f \ge 0$. (Even if $f$ is positive everywhere, $M(f)$ can be zero, as we shall see. If $f \ge c$ for a number $c > 0$, then $M(f) \ge c$.) One takes [a limit of the averages][^ultra], where the averages that count are chosen by the axiom of choice. Only after this choice $M$ is given by a formula. In the language of sets:
 
-[^ultra]: Choose a free ultrafilter on the positive whole numbers $N$: a family of infinite sets of numbers that contains with two sets their intersection, with a set all larger ones, and of each set either the set or its complement. Each bounded sequence has exactly one limit along it, and this is the usual limit if there is one. The averages over $0, \dots, N - 1$ and over $1, \dots, N$ differ by at most $\frac{2C}N$, so they have the same limit.
+[^ultra]: Let $S$ be an infinite set of lengths $N$. [There is an ultrafilter](/atom/top.compact.ultrafilter) on the positive whole numbers that contains $S$ and every set with a finite complement, since finitely many of these sets always have a common element. It is a family of non-empty sets that contains with two sets their intersection, with a set all larger ones, and of each set either the set or its complement. A number $L$ is the limit of the numbers $a_N$ along it, if for each $\varepsilon > 0$ the set of all $N$ with $|a_N - L| < \varepsilon$ belongs to the family. A bounded sequence stays in a closed disc, and this is compact, so it has such a limit by part (b) of the linked theorem. It has only one, because two disjoint discs would give two disjoint sets of the family. If one intersects the sets in this definition, one sees that limits can be added and multiplied by numbers. They keep $\ge 0$, and they are equal to the usual limit along $S$ if there is one. Now let $M(f)$ be the limit of the averages over $0, \dots, N - 1$. Those over $1, \dots, N$ differ from them by at most $\frac{2C}N$, so they have the same limit.
 
 :::atom grp.amenable.solvable | Groups with a mean
 On every abelian group and on every solvable group $G$ there is a mean: a function $\mu$ from all subsets of $G$ to $[0, 1]$ with $\mu(G) = 1$, $\mu(A \cup B) = \mu(A) + \mu(B)$ for disjoint $A$ and $B$, and $\mu(gA) = \mu(A)$.
@@ -111,6 +111,8 @@ Let $\mu$ be a mean on $\mathbb Z$. What is $\mu$ of a single number? Of the eve
 All single numbers have the same value $c$, for one is moved to the other. $k$ of them have together $kc \le 1$ for every $k$. So $c = 0$, and every finite set has the mean zero. The even and the odd numbers are moved to each other, and together they have the mean $1$. So each has $\frac12$.
 :::
 
+Now one sees that a function which is positive everywhere can have the mean zero. Take $f(n) = 2^{-|n|}$ and a whole number $k \ge 0$. The part of $f$ on the numbers from $-k$ to $k$ has the mean zero, and the rest lies between $0$ and $2^{-k}$. So $0 \le M(f) \le 2^{-k}$ for every $k$.
+
 *Here is the price.* All of $\mathbb Z$ is made of single numbers, each has the mean zero, and still the whole has the mean one. The mean of a union is the sum of the means for finitely many disjoint sets, and for infinitely many it need not be.
 
 ::drills means
@@ -125,12 +127,12 @@ Calculate $\rho(n)\,\pi_0\,\rho(n)^{-1}$ for $\rho(n)(x, y) = (x + ny, y)$. Wher
 $(x, y) \mapsto (x - ny, \, y) \mapsto (x - ny, \, 0) \mapsto (x - ny, \, 0)$. One entry of the matrix is $-n$. This function is *not bounded*. The mean says nothing about it.
 :::
 
-In [the picture of the first page][^slopes] each complement of the kept line is a point on a line, here the point $(t, 1)$ at the height one. The number $n$ moves $t$ to $t + n$. If one applies $1$ again and again, the point goes one step in the same direction each time. No average can hold it, for it runs away. *So it is not the size of the group that forbids the splitting. It is that something runs away.*
+In [the picture of the first page][^slopes] each complement of the kept line is a point on a line, here the point $(t, 1)$ at the height one. The number $n$ moves $t$ to $t + n$. If one applies $1$ again and again, the point goes one step in the same direction each time. So no complement is kept. *It is not the size of the group that forbids the splitting. It is that every complement is moved away and never comes back.* The entry $-n$ shows only why the averaging fails.
 
 [^slopes]: ![slopes]
   Above, two complements that a finite group exchanges, with their centre. Below, the complements that one gets by applying the number $1$ again and again, without end.
 
-If nothing runs away, the proof goes through. *Let a group that has a mean, for example $\mathbb Z$ or any solvable group, act on a real or complex space of finite dimension, and let all entries of all matrices $\rho(g)$ be bounded by one number. Then each kept subspace has a kept complement.*
+If everything stays bounded, the proof goes through. *Let a group that has a mean, for example $\mathbb Z$ or any solvable group, act on a real or complex space of finite dimension, and let all entries of all matrices $\rho(g)$ be bounded by one number. Then each kept subspace has a kept complement.*
 
 :::pause
 Which functions does one average, and why are they bounded? Why does the mean of the vectors $\rho(g)\,\pi_0\,\rho(g)^{-1}v$, which all lie in $W$, lie in $W$ again, although it is no sum?
@@ -163,10 +165,10 @@ Fill the table for yourself, before you look: for a finite group, a compact grou
 |---|---|---|---|
 | a finite group | all functions, if $\lvert G\rvert$ is not zero in the field | a sum | yes |
 | a [compact group](/atom/top.haar.mean) | continuous functions | a theorem | yes |
-| a [solvable infinite group](/atom/grp.amenable.solvable) | bounded functions | a choice | no |
+| a [solvable infinite group](/atom/grp.amenable.solvable) | bounded functions | a choice | for $\mathbb Z$ no |
 | a [continuous map of such a compact space](/atom/ana.ergodic.invariant-mean) | continuous functions, along the path of a point | a limit along chosen times | sometimes |
 
-For $\mathbb Z$ one sees that there is more than one mean. One can choose such that only the averages for $N = 2, 8, 32, \dots$ count, or such that only those for $N = 4, 16, 64, \dots$ count. The function with the binary digits then has the mean $\frac23$ or $\frac13$. That every infinite solvable group has more than one mean we only state.
+For $\mathbb Z$ one sees that there is more than one mean. One can choose $S = \lbrace 2, 8, 32, \dots \rbrace$ in the note on the limits, or $S = \lbrace 4, 16, 64, \dots \rbrace$. The function with the binary digits then has the mean $\frac23$ or $\frac13$.
 :::
 
 In the last row there is a wonderful case. If there is only one mean, the averages along *every* path have the same limit. A point that goes around a circle in steps of an irrational part of the round visits each arc as often as its length demands. (An arc is not a continuous function. But one can put it between two continuous functions that differ only near its ends and whose means are as near to each other as one likes.)
@@ -199,7 +201,7 @@ For periodic sequences the averages settle down. For sequences that wait longer 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A proof by averaging uses three things: the average is linear, the average of $1$ is $1$, and it does not notice the group. If scalar products are averaged, it must also be positive for the functions that occur.
-- For compact groups there is exactly one such mean for continuous functions. For infinite solvable groups there are means for bounded functions, but one has to choose.
+- For compact groups there is exactly one such mean for continuous functions. For infinite solvable groups there are means for bounded functions. On $\mathbb Z$ there is more than one, so one has to choose.
 - Before you average, ask whether what you average stays bounded. The whole numbers have a mean, and the shears still do not split.
 - A free group on two letters has no mean at all.
 :::

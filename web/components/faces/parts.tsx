@@ -38,6 +38,18 @@ export function onWidth(of: HTMLElement, f: () => void) {
   return () => eye.disconnect();
 }
 
+/** The same for a face that is laid out by its height too. */
+export function onSize(of: HTMLElement, f: () => void) {
+  let was = "";
+  const eye = new ResizeObserver(() => {
+    const now = `${of.clientWidth} ${of.clientHeight}`;
+    if (was && now !== was) f();
+    was = now;
+  });
+  eye.observe(of);
+  return () => eye.disconnect();
+}
+
 /** What an entry says in a sentence, and the way to it. `on`: what it rests on directly. `keys`: it was opened from the keyboard, so the keyboard goes there and comes back. */
 export function Card({ entry, on, keys, close }: { entry: Entry | null; on?: string[]; keys: boolean; close: () => void }) {
   const link = useRef<HTMLAnchorElement>(null);

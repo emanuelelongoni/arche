@@ -177,7 +177,7 @@ export const pieces = {
       const [, e, p] = near(), here = all.filter((e) => { const p = put(e.at); return p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H; }).length;
       dot(under, p, 15, "map__near"), seg(under, [at, p], "map__line");
       ring.draw();
-      say(says, `${X.many(all.length, "number")} up to size ${size}, ${here === all.length ? "all" : here} of them in this picture. Next to the ring: $${X.short(e.at)}$, a root of $${X.show(e.f)}$. Its price is ${e.f.length - 1}, and it came with size ${e.size}.`);
+      say(says, `${X.many(all.length, "number")} up to size ${size}, ${here === all.length ? "all" : here} of them in this picture. Next to the ring: $${X.short(e.at)}$, a root of $${X.show(e.f)}$. Its price is ${e.f.length - 1}. The first polynomial on the list with this root has size ${e.size}.`);
     };
     const view = () => { const [x, y] = [(at[0] - W / 2) / K, (H / 2 - at[1]) / K]; K = fit(); at = put([x, y]); at = [Math.min(W - 5, Math.max(5, at[0])), Math.min(H - 5, Math.max(5, at[1]))]; draw(); };
     const load = (v) => ((size = v), (all = X.list(size)), view());

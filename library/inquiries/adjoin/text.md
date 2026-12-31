@@ -417,7 +417,7 @@ For $n = 1$ the price is $1$. Let $n > 1$, and let the claim be true for smaller
 
 If $f$ is irreducible over $K$, the first root $a$ costs $n$. What is left are the roots of $\frac f{x - a}$, a polynomial of degree $n - 1$ over $K(a)$. They cost a divisor of $(n-1)!$. The product is a divisor of $n!$.
 
-If $f = gh$ with degrees $k$ and $l$, $k + l = n$, buy first all roots of $g$. The price is a divisor of $k!$. Then buy those of $h$ over the new field. The price is a divisor of $l!$. So the total divides $k!\,l!$, and this divides $n!$, for the quotient is the number of ways to choose $k$ things from $n$.
+If $f$ is reducible, then $f = gh$ with degrees $k$ and $l$ that are both at least $1$, and $k + l = n$. Buy first all roots of $g$. The price is a divisor of $k!$. Then buy those of $h$ over the new field. The price is a divisor of $l!$. So the total divides $k!\,l!$, and this divides $n!$, for the quotient is the number of ways to choose $k$ things from $n$.
 :::
 
 ## What the bill counts
@@ -532,11 +532,11 @@ Over $\mathbb{R}$ one purchase was enough for ever. Over $\mathbb{Q}$ one can al
 :::try everydegree
 Show that $x^n - 2$ is irreducible over $\mathbb{Q}$ for every $n \ge 1$. So why is no finite number of purchases enough?
 +++ A hint
-Let $g$ be a factor of degree $k$ with leading coefficient $1$. What is the absolute value of its constant term?
+Let $g$ be a factor of degree $k \ge 1$ with rational coefficients and with leading coefficient $1$. What is the absolute value of its constant term?
 +++ Another hint
 All complex roots of $x^n - 2$ have the absolute value $\sqrt[n]2$.
 +++ Ours
-The constant term of $g$ is, up to sign, the product of $k$ roots of $x^n - 2$. Each has the absolute value $2^{1/n}$. So $2^{k/n}$ is a rational number $\frac uv$, and $u^n = 2^kv^n$. Count the factors $2$ on both sides: on the left there is a multiple of $n$, on the right $k$ more than a multiple of $n$. So $n$ divides $k$. As $1 \le k \le n$, we have $k = n$, and the factor is everything.
+Let $g$ be a rational factor of degree $k \ge 1$ with leading coefficient $1$. The constant term of $g$ is, up to sign, the product of $k$ roots of $x^n - 2$. Each has the absolute value $2^{1/n}$. So $2^{k/n}$ is a rational number $\frac uv$, and $u^n = 2^kv^n$. Count the factors $2$ on both sides: on the left there is a multiple of $n$, on the right $k$ more than a multiple of $n$. So $n$ divides $k$. As $1 \le k \le n$, we have $k = n$, and the factor is everything.
 
 Suppose that finitely many purchases of total price $N$ bring a root of every rational polynomial that is not constant. Among them is a root of $x^{N+1} - 2$. Its price $N + 1$ would divide $N$.
 :::
@@ -564,7 +564,7 @@ Nobody can buy everything in finitely many steps. But one can write a list on wh
 :::piece map
 :::
 
-*Increase the size, and pull the ring to a number.* What stands next to $0$, and next to $1$? Later numbers come nearer and nearer to them, and each has come with a larger size.
+*Increase the size, and pull the ring to a number.* What stands next to $0$, and next to $1$? Later numbers come nearer and nearer to them, and each has come with a larger size. (For each number the picture shows an irreducible polynomial, whose degree is the price. The number may have come before with another polynomial of a smaller size. For example, the roots of $x^4 + x^3 + x^2 + x + 1$, which has the size $9$, came already with $x^5 - 1$, which has the size $7$.)
 
 :::try list
 Every number that has a price over $\mathbb{Q}$ is on this list. Show with the list that there are real numbers that have no price at all.
@@ -621,7 +621,7 @@ What counts is the price of all roots of the irreducible polynomial together. A 
 
 *Not much, if one cannot divide.* Modulo $8$ the equation $x^2 = 1$ has the four roots $1, 3, 5, 7$.
 
-*Not much, if the order of the factors matters.* There are numbers of this kind, the quaternions $a + bi + cj + dk$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$ and $ki = j = -ik$. There one can divide, and all the same:
+*Not much, if the order of the factors matters.* There are numbers of this kind, the quaternions $a + bi + cj + dk$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$ and $ki = j = -ik$. There one can divide. For $q = a + bi + cj + dk$ let $\bar q = a - bi - cj - dk$. In $q\bar q$ and in $\bar qq$ the mixed products cancel, and both are the real number $a^2 + b^2 + c^2 + d^2$. For $q \ne 0$ it is positive. If one divides $\bar q$ by it, one gets the inverse of $q$, on both sides. All the same:
 
 :::try quaternions
 Show that $x^2 + 1$ has infinitely many roots among the quaternions. Which step of "a polynomial of degree $n$ has at most $n$ roots" fails?
@@ -732,7 +732,7 @@ One can decide whether two sums of square roots of whole numbers are equal, sinc
 :::ours
 **Our answer.** The price is a degree, that of the irreducible factor whose root one takes. For $n$ one gets a world in which each number is described by $n$ numbers of the old one. If no such root is known, one makes it from a letter. And one does not learn *which* root one has, for all roots of an irreducible polynomial satisfy the same equations with coefficients in the old world. This is no weakness. Because of it a square cannot be cut into finitely many sheets of paper.
 
-One pays less if the roots know something about one another. If two prices have no common divisor greater than $1$, there is no discount. Otherwise help is possible, and then it is mutual: if both polynomials are irreducible over the same field, they fall into equally many different pieces. The price of all roots of one equation of degree $n$ divides $n!$. Over $\mathbb{Q}$, number the different roots. Then the price is the number of numberings in which all rational equations between the roots stay true. An equation that some numbering destroys is a discount.
+One pays less if the roots know something about one another. If two prices have no common divisor greater than $1$, there is no discount. Otherwise help is possible, and then it is mutual: if two polynomials are irreducible over the same field, then over the field with a root of the first one the second falls into as many different pieces as the first one does over the field with a root of the second. The price of all roots of one equation of degree $n$ divides $n!$. Over $\mathbb{Q}$, number the different roots. Then the price is the number of numberings in which all rational equations between the roots stay true. An equation that some numbering destroys is a discount.
 
 What everything costs depends on where one begins. Modulo a prime number one root of one irreducible polynomial of degree $n$ brings all roots of every irreducible polynomial of degree $n$. Over the real numbers a single root of $x^2 + 1$ pays for everything, and one proves it with roots that one has ordered without knowing where they lie. Over the rational numbers no finite price is enough. But one root of each rational polynomial that is not constant is, whichever one gets. For all roots of one equation hang on a single key, and every twin of this key opens the same door.
 :::

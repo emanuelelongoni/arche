@@ -51,7 +51,7 @@ The four lines of a frame in space all go to *themselves* only if the matrix is 
 +++
 An invertible matrix carries a basis to a basis. So every three of the images must span the space as well: *the images are a frame, too.*
 
-Let this be so. Choose vectors $v_1, v_2, v_3$ other than $0$ on the first three lines. They form a basis. A vector other than $0$ on the fourth line is $a_1v_1 + a_2v_2 + a_3v_3$, and no $a_i$ is $0$, because otherwise the fourth line would lie in one plane with two of the others. Now replace each $v_i$ by $a_iv_i$, which spans the same line. (Over the real numbers this changes the length, and for $a_i < 0$ also the direction.) Then $v_1 + v_2 + v_3$ is on the fourth line. Do the same with $w_1, w_2, w_3$ on the lines $m_1, m_2, m_3$. The matrix with $v_i \mapsto w_i$ does what we want.
+Let this be so. Choose vectors $v_1, v_2, v_3$ other than $0$ on the first three lines. They form a basis. A vector other than $0$ on the fourth line is $a_1v_1 + a_2v_2 + a_3v_3$, and no $a_i$ is $0$, because otherwise the fourth line would lie in one plane with two of the others. Now replace each $v_i$ by $a_iv_i$, which spans the same line. (Over the real numbers this multiplies the length by $|a_i|$, and it reverses the direction exactly if $a_i < 0$.) Then $v_1 + v_2 + v_3$ is on the fourth line. Do the same with $w_1, w_2, w_3$ on the lines $m_1, m_2, m_3$. The matrix with $v_i \mapsto w_i$ does what we want.
 
 If $h$ is another one, then $hv_i = \lambda_iw_i$, and $\lambda_1w_1 + \lambda_2w_2 + \lambda_3w_3$ is a multiple of $w_1 + w_2 + w_3$. So the three factors are equal, and $h$ is a multiple of the first matrix.
 :::
@@ -66,7 +66,7 @@ In the plane, $n = 2$, this speaks of *three* lines, and "every two of them span
 
 ::live grp-linear/own-lines
 
-*The same theorem tells how much one must know of [a photograph of a plane](/read/dev.geo.infinity.frames.boat-in-the-painting) to know all of it.* Four points of the plane and their images are enough if no three of the four points lie on one line. There the points of the picture are what one looks at, and nobody asks for the factor. Here we are after the matrix, and the factor is the one thing that the lines hide.
+*The same theorem tells how much one must know of [a photograph of a plane](/read/dev.geo.infinity.frames.boat-in-the-painting) to know all of it.* Let the camera not lie in the plane itself, so that the plane does not look like a line. Then four points of the plane and their images are enough if no three of the four points lie on one line. There the points of the picture are what one looks at, and nobody asks for the factor. Here we are after the matrix, and the factor is the one thing that the lines hide.
 
 ::drills frames
 
@@ -157,7 +157,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The images of the lines tell everything about an invertible matrix except a common factor.
 - One line more than a basis is enough, if every $n$ of the $n + 1$ lines span the space. The last line ties the $n$ factors together. To check this, write a vector of the last line, other than $0$, in the basis from the first $n$ lines. If a coefficient is $0$, the last line says nothing about the factor that belongs to it.
-- What commutes with a matrix keeps the set of the vectors that this matrix fixes. So one finds what commutes with everything: only the multiples of the identity.
+- A matrix that commutes with $s$ sends vectors that $s$ fixes to vectors that $s$ fixes. If it is invertible, it maps the set of these vectors onto itself. So one finds what commutes with everything: only the multiples of the identity.
 - If you compare many things and one number stays free, look for one more thing that depends on all of them.
 :::
 

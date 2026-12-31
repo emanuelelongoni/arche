@@ -4,6 +4,7 @@ import { inquiries, plan } from "../inquiries";
 import type { PlanReading } from "../plan";
 import { plainText, plainTitle } from "../render";
 import { atomTexts, hasAtom, home, loadAtom, type Atom } from "../repo";
+import { listed } from "../subjectKeys";
 import { familyTitle, subjectOfFamily } from "../subjects";
 import { arcs, subjects as subjectPages, treatises, turns, type Treatise } from "../treatises";
 import { covers } from "./order";
@@ -111,7 +112,7 @@ function related(straight: string, turned?: string): OrderIn {
     for (const r of a.relations ?? []) {
       if (r.relation !== straight && r.relation !== turned) continue;
       const [x, y] = [home(a.id), hasAtom(r.target) ? home(r.target) : null];
-      if (!x || !y || x === y) continue;
+      if (!x || !y || x === y || !listed(x.split(".")[0]) || !listed(y.split(".")[0])) continue;
       const [above, below] = r.relation === straight ? [x, y] : [y, x];
       // Often both ends say it. Where each claims to be above the other, the first stands.
       if (seen.has(`${above} ${below}`) || (turned && seen.has(`${below} ${above}`))) continue;
@@ -129,7 +130,7 @@ function isProvedBy(): ClothIn {
   for (const a of having(/^techniques:/m)) {
     const of = home(a.id);
     // Exercises on an idea are no news about it.
-    if (!of || /^(x\.)?tech\./.test(of)) continue;
+    if (!of || !listed(of.split(".")[0]) || /^(x\.)?tech\./.test(of)) continue;
     for (const t of a.techniques ?? []) if (hasAtom(t.atom)) by.set(t.atom, (by.get(t.atom) ?? new Set()).add(of));
   }
   const ideas = [...by].flatMap(([id, all]) => {

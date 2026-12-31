@@ -99,8 +99,7 @@ piles:
     - It may, with fixed ends, as $f$ is holomorphic on the whole plane.
     - ''
     answer: 2
-    explanation: The function $e^f$ is holomorphic on the plane and not constant, so its absolute value has no local maximum. One looks for a point that is highest
-      *on the path*, and moves the path until this height is as small as possible.
+    explanation: The function $e^f$ is holomorphic on the plane and not constant, so its absolute value has no local maximum. One tries to make the largest value *on the path* smaller by moving the path. If one reaches a path that satisfies the conditions of the theorem, one can calculate the leading part at its pass.
     lean:
       status: open
       scope: To be written.
@@ -182,7 +181,7 @@ piles:
     - It holds for every $r > 0$.
     - That would do no harm.
     answer: 0
-    explanation: The terms go up to $\bigl(\frac{13}3\bigr)^{20}$, more than $1500$ times $3^{20}$, and they must cancel down to $0.108 \cdot 3^{20}$. The rounding errors of the large values can be larger than this. On the circle $r = 1$ nothing cancels for $n = 20$. The number of points is another matter. With $21$ or more equally spaced points the average is exact, apart from rounding, as only the powers from $z^{-20}$ to $z^{20}$ occur.
+    explanation: The average of the *sizes* is about $2075$ times $q_{20}$, on the whole circle and also on every grid of at least $21$ equally spaced points. (The size of the twentieth power is the square of the size of the tenth, so here too only the powers from $e^{-20i\theta}$ to $e^{20i\theta}$ occur.) An error in the third digit of each value can therefore be larger than the answer. Take for example $40$ points, beginning on the positive real axis, and round each real part to three digits. Then the average is $33\,266\,500$ instead of $377\,379\,369$. On the circle $r = 1$ nothing cancels for $n = 20$. The number of points is another matter. With $21$ or more equally spaced points the average is exact, apart from rounding, as only the powers from $z^{-20}$ to $z^{20}$ occur.
     lean:
       status: open
       scope: To be written.

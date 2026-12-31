@@ -8,20 +8,20 @@ export const fractions = (n) => {
   for (let q = 2; out.length < n; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) out.push([p, q]);
   return out.slice(0, n);
 };
-/** All rows of digits of a reduced fraction p/q with 0 <= p <= q and q > 0, as functions of the place 0, 1, 2, … */
+/** All rows of digits of a reduced fraction p/q with safe integers 0 <= p <= q and q > 0, as functions of the place 0, 1, 2, … */
 export const rowsOf = ([p, q]) => {
   if (p === q) return [() => 9];
-  const known = [];
-  let rest = p;
+  const known = [], Q = BigInt(q);
+  let rest = BigInt(p); // whole numbers of any size, so that no division is rounded
   const at = (k) => {
-    while (known.length <= k) known.push(Math.floor((rest * 10) / q)), (rest = (rest * 10) % q);
+    while (known.length <= k) known.push(Number((rest * 10n) / Q)), (rest = (rest * 10n) % Q);
     return known[k];
   };
   let d = q;
   for (const f of [2, 5]) while (d % f === 0) d /= f;
   if (p === 0 || d > 1) return [at];
   let last = 0; // the place of the last digit that is not 0
-  for (let k = 0, r = p; r; k++) (r = (r * 10) % q), (last = k);
+  for (let k = 0, r = BigInt(p); r; k++) (r = (r * 10n) % Q), (last = k);
   return [at, (k) => (k < last ? at(k) : k === last ? at(k) - 1 : 9)];
 };
 /** The simplest fraction between n/d and m/e, ends included: the smallest denominator, and then the smallest numerator. */
@@ -40,7 +40,7 @@ export const firstLeft = (digits) => {
 const HALF = "70710678118654752440084436210484903928483593768847403658833986899536623923105351942519376716382078636750692311545614851246241802792536860632206074854996791570661133296375279637789997525057639103028573505477998580298513726729843100736425870932044459930477616461524215435716072541988130181399762570399484362669827316590441482031030762917619752737287514";
 export const wishes = {
   fraction: "a fraction",
-  seven: "no $7$ in it",
+  seven: "no $7$ in the written row",
   root: "its square is $\\frac12$",
   again: "the $7$ again and again",
 };
@@ -75,10 +75,13 @@ export const sets = {
   two: { name: "at most two sevens", state: (d) => (d.filter((x) => x === 7).length > 2 ? "out" : "in") },
   four: { name: "a $4$ first, or no $7$", state: (d) => (d[0] === 4 ? "never" : d.includes(7) ? "out" : "in") },
 };
+/** So many digits the picture of the boxes takes. */
+export const DEEP = 60;
 export const zoomWords = (set, d) => {
   const s = sets[set].state(d), here = d.length ? `$0.${d.join("")}$` : "The empty beginning";
   if (s === "out") return `No row of the set begins with $0.${d.join("")}$. You are out, for good.`;
   if (s === "never") return `Every row that begins with ${here} belongs to the set. From here no way leads out. So the set is not thin.`;
+  if (d.length >= DEEP) return `The picture stops at ${DEEP} digits. Go one digit back, or begin again. The row itself could go on.`;
   const ways = [...Array(10).keys()].filter((x) => sets[set].state([...d, x]) === "out").length;
   return `${here}: ${ways ? `${ways === 1 ? "one digit leads" : `${ways} digits lead`} out of the set at once.` : "no single digit leads out. Go on."}`;
 };
@@ -241,11 +244,23 @@ export const lay = (list, g, part) => {
   return [...list.slice(0, g + 1), [a + r, b - r], ...list.slice(g + 1)];
 };
 export const open = (list) => gaps(list).reduce((s, [a, b]) => s + b - a, 0);
-/** `why` tells why nothing more was laid: "narrow" or "full". */
-export const cutWords = (list, touched, why) => {
+/** A piece into every gap, as far as the picture goes: the new list, why not all gaps got one, and how many were too narrow. */
+export const layAll = (list, part) => {
+  const old = list;
+  let i = gaps(list).length - 1, thin = 0;
+  for (; i >= 0 && list.length < LIMIT; i--) {
+    const next = lay(list, i, part);
+    if (next === list) thin++;
+    list = next;
+  }
+  return { list, why: i >= 0 ? "full" : old === list ? "narrow" : thin ? "some" : "", thin };
+};
+/** `why` tells why not everything was laid: "narrow", "some" (`thin` gaps were too narrow) or "full". */
+export const cutWords = (list, touched, why, thin) => {
   const n = list.length;
   if (touched) return "This piece would touch its neighbours. Then each end of the gap would belong to two pieces.";
   if (why === "narrow") return `${n} pieces, and ${n - 1} gaps between them. What you pressed has become too narrow for this picture, but no gap is closed.`;
+  if (why === "some") return `${n} pieces, and ${n - 1} gaps between them. ${thin === 1 ? "One gap was" : `${thin} gaps were`} too narrow for this picture and got no new piece. ${thin === 1 ? "It stays" : "They stay"} open.`;
   if (why === "full") return `This picture has reached its limit of ${n} pieces. There are ${n - 1} gaps, and not all of them got a new piece.`;
   const left = open(list) * 100;
   return `${n} pieces, and ${n - 1} ${n === 2 ? "gap" : "gaps"} between them. ${left < 0.01 ? "Less than $0.01$" : `About $${left.toFixed(left < 10 ? 2 : 0)}$`} hundredths of the stick are uncovered.`;

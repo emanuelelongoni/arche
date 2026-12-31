@@ -71,7 +71,7 @@ export const pieces = {
     };
     for (let x = 0; x < 10; x++) {
       const b = el(`<button type="button" aria-label="Go on with ${x}">${x}</button>`);
-      b.addEventListener("click", () => d.length < 60 && (d.push(x), draw()));
+      b.addEventListener("click", () => d.length < X.DEEP && (d.push(x), draw()));
       grid.append(b);
     }
     const start = () => ((d = []), draw());
@@ -213,7 +213,7 @@ export const pieces = {
       if (!full) list = X.lay(list, g, part);
       keep(svg, () => draw(full ? "full" : old === list ? "narrow" : ""));
     };
-    const draw = (why) => {
+    const draw = (why, thin) => {
       svg.replaceChildren();
       S("line", { x1: 0, x2: 1000, y1: 0, y2: 0, class: "cut__rest" }, svg);
       for (const [a, b] of list) S("rect", { x: a * 1000, width: (b - a) * 1000, y: -24, height: 48, class: "cut__piece" }, svg);
@@ -226,16 +226,15 @@ export const pieces = {
         S("rect", { x: mid - w / 2, width: w, y: -50, height: 100, class: "cut__far" }, g);
         press(g, `Gap ${i + 1} of ${all.length}`, () => act(i));
       });
-      says(words, X.cutWords(list, false, why));
+      says(words, X.cutWords(list, false, why, thin));
     };
     const start = () => ((list = X.firstPieces), draw());
     const kinds = choice([[0.6, "a piece in the middle"], [0.96, "nearly the whole gap"], [1, "from end to end"]], part, (p) => (part = p));
     box.append(side(words, el('<p class="quiet">Lay into the gap that I press:</p>'), kinds, buttons([["Into every gap", () => {
       if (part === 1) return says(words, X.cutWords(list, true));
-      const old = list;
-      let i = X.gaps(list).length - 1;
-      for (; i >= 0 && list.length < X.LIMIT; i--) list = X.lay(list, i, part);
-      draw(i >= 0 ? "full" : old === list ? "narrow" : "");
+      const all = X.layAll(list, part);
+      list = all.list;
+      draw(all.why, all.thin);
     }], ["Begin again", start]]), el('<p class="quiet">The narrowest pieces and gaps cannot be seen in the picture. Count on the words.</p>')));
     start();
   },

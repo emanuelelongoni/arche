@@ -188,7 +188,7 @@ export const pieces = {
   },
 
   ball(box) {
-    const svg = picture(box, "-200 -200 400 400", "A ball with the axis of the first turn and the axes of what is left"), says = line(), rows = el('<div class="tallies" aria-live="polite"></div>');
+    const svg = picture(box, "-200 -200 400 400", "A ball with the axes of the two turns, and the axes of what is left if it is more than a millionth of a degree"), says = line(), rows = el('<div class="tallies" aria-live="polite"></div>');
     const v = { a: 25, b: 25, c: 90 }, R = 165;
     const eye = ([x, y, z]) => [R * (0.94 * x - 0.34 * y), -R * (0.94 * z + 0.12 * x + 0.32 * y)];
     const seg = (d, cls) => {

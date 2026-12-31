@@ -468,7 +468,7 @@ What is left belongs to the turns of the icosahedron. Which of these are turns b
 +++ Ours
 The sine of the angle between the axes is $\sqrt{1 - \frac15} = \frac2{\sqrt5}$. So $\sin\frac\omega4 = \sin^2 36° \cdot \frac2{\sqrt5} = \sin 18°$, and $\omega = 72°$. (The other solution between $0°$ and $360°$ does not exist, since $\frac\omega4$ is at most $90°$.)
 
-What is left is a turn that carries the icosahedron to itself. Among these the turns by $72°$ are those about axes through corners. For such a turn moves the twelve corners in rings of five and leaves the others alone. Twelve is not divisible by five, so at least two corners stay, and they lie on the axis. If its axis were that of $g$, then $h$ would carry this axis to itself, as we saw in the last task. But a turn by $72°$ carries only its own axis to itself. If its axis were that of $h$, then in the same way $g$ would carry the axis of $h$ to itself, and this is not so either.
+What is left is a turn that carries the icosahedron to itself. Among these the turns by $72°$ are those about axes through corners. For five such turns bring everything back, and five is prime. So each of the twelve corners either stays or belongs to a ring of five corners. The corners in the rings are $0$, $5$ or $10$ in number, so at least two corners stay, and they lie on the axis. If its axis were that of $g$, then $h$ would carry this axis to itself, as we saw in the last task. But a turn by $72°$ carries only its own axis to itself. If its axis were that of $h$, then in the same way $g$ would carry the axis of $h$ to itself, and this is not so either.
 
 So we have again two turns by $72°$ about two different axes through corners, $g$ and what is left, and the same can be said of them.
 :::

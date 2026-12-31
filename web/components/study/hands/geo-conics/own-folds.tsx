@@ -32,15 +32,15 @@ export default function OwnFolds() {
           <circle className="tick" cx={v.x([d, 0])} cy={v.y([d, 0])} r={6} />
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p className="big">{n} {n === 1 ? "crease" : "creases"}.</p>
+          <p className="big">{n === 1 ? "One crease." : `${n} creases, evenly spread.`}</p>
           <p>
             {n < 12
               ? "Fold more often."
               : d < 7.95
-                ? `No crease enters a region that is 8 long and ${dec(Math.sqrt(64 - d * d), 1)} wide.`
+                ? `No crease enters the ellipse that is 8 long and ${d === 0 ? "" : "about "}${dec(Math.sqrt(64 - d * d), 1)} wide. All possible creases together leave just its inside free.`
                 : d < 8.05
                   ? "The mark lies on the edge. All creases pass through the centre."
-                  : "The mark lies beside the disc. The creases leave two regions free, one around the centre and one around the mark."}
+                  : "The mark lies beside the disc. All possible creases together leave two regions free, one around the centre and one around the mark."}
           </p>
         </div>
       </div>

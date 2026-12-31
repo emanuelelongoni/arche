@@ -6,14 +6,14 @@ import { cubic as realCubic, factors, roots } from "../../components/study/hands
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
-import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, bunches, carried, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, beside, bunches, carried, crowds, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, sum as cornerSum, times as product, touching, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
 import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
+import { type Own, decimals, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, together, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -363,6 +363,8 @@ test("an equation of one's own: roots that are equal or touch in the picture kee
     const all = numbers(at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), 80);
     assert.deepEqual(all.flatMap((a) => a.text.split(", ")).sort(), ["1", "2", "3", "4"]);
     assert.equal(equal({ p, q, r }, at).length > 0, discriminant({ p, q, r }) === 0);
+    if (discriminant({ p, q, r })) assert.equal(new Set(at.map(decimals)).size, 4, `${p} ${q} ${r}`);
+    assert.equal(together(all, at).length, all.filter((a) => a.text.length > 1).reduce((n, a) => n + a.text.split(", ").length, 0));
     all.forEach((a, i) => all.slice(i + 1).forEach((b) => assert(Math.abs(a.y - b.y) >= 17 || Math.abs(a.x - b.x) >= half(a.text) + half(b.text), `${p} ${q} ${r}: ${JSON.stringify([a, b])}`)));
   }
 });
@@ -377,5 +379,33 @@ test("the images of a number: as many as its degree, and marks that overlap are 
     const places = all.map(point), groups = bunches(places, 0.3);
     assert.equal(groups.flat().length, all.length);
     groups.forEach((g, i) => groups.slice(i + 1).forEach((h) => g.forEach((a) => h.forEach((b) => assert(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.3)))));
+  }
+});
+
+test("the numbers at marks that overlap: each stands free, and its line meets only its own marks", () => {
+  const gap = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const look = (points: number[][], c: number, least: number, reach: number, name: string) => {
+    const far = Math.max(least, ...points.map((p) => Math.hypot(p[0], p[1]))), places = points.map(([x, y]) => [c + (reach * x) / far, c - (reach * y) / far]);
+    const labels = crowds(places, c);
+    const overlap = places.some((a, i) => places.some((b, k) => i < k && gap(a, b) < (i ? 5.9 : 7) + 5.9));
+    assert.equal(labels.length > 0, overlap, `${name}: overlap without a number`);
+    labels.forEach((l, i) => {
+      const at = [l.x, l.y], own = touching(places).find((b) => b.includes(l.to))!, others = places.filter((p) => !own.includes(p));
+      assert.equal(own.length, l.n);
+      assert(own.every((p) => gap(p, at) >= 14.9), `${name}: on its own marks`);
+      assert(others.every((p) => gap(p, at) >= 14.9 && beside(p, at, l.to) >= 7.9), `${name}: at another mark`);
+      assert(Math.max(Math.abs(l.x - c), Math.abs(l.y - c)) <= c - 8.9, `${name}: outside`);
+      labels.slice(i + 1).forEach((m) => assert(gap([m.x, m.y], at) >= 15.9, `${name}: two numbers`));
+    });
+  };
+  const terms = [[1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [0, 1]];
+  for (let m = 0; m < 128; m++) {
+    const z: Num = [[0, 0], [0, 0], [0, 0], [0, 0]];
+    terms.forEach(([a, b], k) => { if ((m >> k) & 1) z[a][b] = 1; });
+    look(imagesOf(z).map(point), 100, 1.2, 76, `terms ${m}`);
+  }
+  for (const p of [5, 7, 11, 13]) for (let m = 1; m < 2 ** (p - 1); m++) {
+    const s = Array.from({ length: p - 1 }, (_, k) => k + 1).filter((k) => (m >> (k - 1)) & 1);
+    look(moved(p, s).map((t) => cornerSum(p, t)), 110, 1.4, 84, `${p} corners ${s}`);
   }
 });

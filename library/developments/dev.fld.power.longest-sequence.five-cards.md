@@ -142,7 +142,7 @@ Is there always a rule that reaches $q^n-1$? We need an element $a$ in a field $
 For $n=5$ and $q=2$ one does not even have to search. The order of $a$ divides $31$. As $31$ is a prime and $a\ne1$, the order is $31$. So *every* irreducible polynomial of degree $5$ modulo $2$ gives a pack of cards. For $n=4$ the number $15$ is not a prime, and there one has to look.
 
 :::pause
-$X^5+X^2+1$ must still be shown to be irreducible modulo $2$. A factor would have degree $1$ or $2$. Finish it.
+$X^5+X^2+1$ must still be shown to be irreducible modulo $2$. If it were a product of two polynomials of smaller degree, one of the two would have degree $1$ or $2$. Finish it.
 +++
 It has the value $1$ at $0$ and at $1$, so it has no factor of degree $1$. The only irreducible polynomial of degree $2$ is $X^2+X+1$. Modulo this polynomial $X^3=1$, so $X^5=X^2$ and $X^5+X^2+1=1\ne0$. So it is no factor.
 :::
@@ -195,7 +195,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A linear rule that looks $n$ places back over a field with $q$ elements, and really uses the oldest term, repeats after at most $q^n-1$ steps.
 - If also its polynomial is irreducible, each sequence is a linear shadow of the powers of a root $a$. If it is not zero everywhere, its least period is the order of $a$.
 - So an irreducible polynomial is not enough for the longest period. The root must generate the whole group.
-- To show that a shadow hides nothing, ask whether it can vanish on all multiples of one element $z$. In a field, if $z\ne0$, these multiples are everything, and only the shadow that is zero everywhere can do it.
+- To show that a shadow does not repeat sooner than the thing, look at one element $z$. If the shadow repeats after $r$ steps, $\lambda$ vanishes on all multiples of $z=a^r-1$. In a field, if $z\ne0$, these multiples are everything, and only the shadow that is zero everywhere can do it.
 :::
 
 ## Problems

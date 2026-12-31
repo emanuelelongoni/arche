@@ -81,15 +81,15 @@ close(Math.cos(Math.PI / 5), PHI / 2), close(Math.cos((2 * Math.PI) / 5), 1 / (2
 
 // the machine
 for (const d of [8, 16, 30]) {
-  const all = X.rows(d, 46);
+  const all = X.rows(d, 61), hundred = ([a]) => a[0] === 100n && a[1] === 1n, stays = { 8: 20, 16: 32, 30: 56 }[d];
+  assert.equal(all.findIndex((r, i) => i && hundred(r) && hundred(all[i - 1])), stays), assert(all.slice(stays).every(hundred));
   all.forEach(([, [a, b]], n) => {
     const w = (k) => 4n * 5n ** BigInt(k) - 3n * 6n ** BigInt(k);
     assert.equal(a * w(n), b * w(n + 1));
   });
-  for (let n = 1; n < 45; n++) { const [a, b] = all[n][1], [c, e] = all[n + 1][1]; assert.equal(c * a, e * (11n * a - 30n * b)); }
-  close(Number(X.decimal(all[45][0], 9)), 100, 1e-6), assert(Math.abs(Number(X.decimal(all[45][1], 9)) - 6) < 0.001);
-  assert.match(X.machineWords(all, d), /at \$100\$/);
-  for (let n = 3; n <= 46; n++) words(X.machineWords(all.slice(0, n), d));
+  for (let n = 1; n < 60; n++) { const [a, b] = all[n][1], [c, e] = all[n + 1][1]; assert.equal(c * a, e * (11n * a - 30n * b)); }
+  assert(Math.abs(Number(X.decimal(all[60][1], 9)) - 6) < 0.001);
+  for (let n = 3; n <= 61; n++) assert.equal(/stays there/.test(words(X.machineWords(all.slice(0, n), d))), n > stays);
 }
 assert.equal(X.decimal(X.round([-2n, 3n], 4), 6), "−0.666700"), assert.equal(X.decimal(X.round([99999n, 1n], 3), 1), "100000.0");
 for (const u of [5, 6, 100]) close(111 - 1130 / u + 3000 / u / u, u);
@@ -124,7 +124,9 @@ for (const K of [1, 1000]) { const f = (x) => x / 2 + K * x * x, end = (x) => { 
   let x = 1, y = 1;
   for (let i = 0; i < 17; i++) x = Math.sqrt(Math.sqrt(5 * x));
   for (let i = 0; i < 9; i++) y = Math.sqrt(Math.sqrt(Math.sqrt(Math.sqrt(125 * y))));
-  close(x, 1.7099759467, 1e-10), close(y, 1.3797296615, 1e-10);
+  assert.equal(x.toFixed(10), "1.7099759466"), (x = Math.sqrt(Math.sqrt(5 * x)));
+  assert.equal(x.toFixed(10), "1.7099759467"), assert.equal(Math.cbrt(5).toFixed(10), "1.7099759467");
+  assert.equal(y.toFixed(10), "1.3797296615"), assert.equal((5 ** 0.2).toFixed(10), "1.3797296615");
   const angle = (P, k) => { const v = [1, 2].map((j) => [0, 1].map((c) => P[(k + j) % 3][c] - P[k][c])); return Math.acos((v[0][0] * v[1][0] + v[0][1] * v[1][1]) / Math.hypot(...v[0]) / Math.hypot(...v[1])); };
   const T = [[0, 0], [5, 0], [1, 3]], len = (i, j) => Math.hypot(T[i][0] - T[j][0], T[i][1] - T[j][1]), half = (len(0, 1) + len(1, 2) + len(2, 0)) / 2;
   const touch = range(3).map((k) => { const [i, j] = [(k + 1) % 3, (k + 2) % 3], t = (half - len(k, j)) / len(i, j); return [0, 1].map((c) => T[i][c] + t * (T[j][c] - T[i][c])); });

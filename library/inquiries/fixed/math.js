@@ -70,13 +70,13 @@ const spread = (P) => { const c = middle(P); return size(P.map((p) => [p[0] - c[
 export function fieldWords(first, P, n) {
   if (!n) return "Pull the friends about, and then give the signal.";
   const a = spread(first), b = spread(P);
-  return a < 1e-9 ? "All five stand at the same place." : `After ${signals(n)} the form is $${(b / a).toFixed(4)}$ times as large as at the beginning.`;
+  return a < 1e-9 ? "One cannot tell the five places apart here." : `After ${signals(n)} the form is $${(b / a).toFixed(4)}$ times as large as at the beginning.`;
 }
 export function partWords(P, n) {
   const { A, B } = split(P), [a, b] = [size(A), size(B)], w = n ? `After ${signals(n)}` : "At the beginning";
-  if (a + b < 1e-9) return "All five stand at the same place.";
-  if (a < 1e-4 * b) return `${w} the form is a slanted star. The pentagon is missing.`;
-  return `${w} the star is $${(b / a).toFixed(4)}$ times as large as the pentagon.${b < 0.01 * a ? " It is as good as gone." : ""}`;
+  if (a + b < 1e-9) return "One cannot tell the five places apart here.";
+  if (a < 1e-4 * b) return `${w} the form looks like a slanted star. The pentagon is too small to be seen.`;
+  return `${w} the star is $${(b / a).toFixed(4)}$ times as large as the pentagon.${b < 0.01 * a ? " One hardly sees it any more." : ""}`;
 }
 
 // machine: decimals with a fixed number of digits, and exact fractions, both with whole numbers of any size
@@ -114,7 +114,9 @@ export function machineWords(all, digits) {
   const first = all.findIndex((r) => far(r) > 0.5);
   if (first < 0) return `With ${digits} digits: up to the number ${n} the two agree to within one half.`;
   const v = Number(decimal(all[n][0], 6).replace("−", "-"));
-  return `With ${digits} digits: from the number ${first} on the two are more than one half apart.${Math.abs(v - 100) < 0.01 ? " Now the computer is at $100$ and stays there." : ""}`;
+  const full = (i) => all[i][0][0] === 100n && all[i][0][1] === 1n;
+  const end = full(n) && full(n - 1) ? " The computer has had exactly $100$ twice in a row, and so it stays there." : Math.abs(v - 100) < 0.01 ? " Now the computer is within $0.01$ of $100$." : "";
+  return `With ${digits} digits: the number ${first} is the first one where the two are more than one half apart.${end}`;
 }
 
 // game: rock, paper, scissors, year by year
@@ -128,7 +130,7 @@ export const near = (w, h) => { const k = h / (3 + h * (w - 1)); return 1 - k * 
 export function gameWords(way, more) {
   const n = way.length - 1, p = way[n], v = 27 * product(p), low = Math.min(...p), names = ["rock", "paper", "scissors"];
   const s = `Year ${n}: ${p.map((x, i) => `${names[i]} $${x.toFixed(3)}$`).join(", ")}.`;
-  const t = more ? ` The product is $${v < 0.0005 && v > 0 ? "0.000\\dots" : v.toFixed(4)}$ times its largest value.` : "";
+  const t = more ? ` The product is $${v < 0.0005 ? "0.000\\dots" : v.toFixed(4)}$ times its largest value.` : "";
   return s + t + (more && v > 0.99995 ? " As far as one can see, the population is in balance." : low < 0.0005 ? ` There is hardly any ${names[p.indexOf(low)]} left.` : "");
 }
 

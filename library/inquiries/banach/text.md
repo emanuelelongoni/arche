@@ -215,7 +215,7 @@ Three arrows are the witness. They do not see where the well is. Whoever moves t
 :::piece arrows
 :::
 
-*This picture begins again with the villages of the first one, wherever you have moved them. The yellow line under the picture measures the three ways along the arrows. An arrow that is too short to be seen is not drawn, but it is counted.*
+*This picture begins again with the villages of the first one, wherever you have moved them. The yellow line under the picture measures the three ways along the arrows. All three arrows are drawn in the same scale. An arrow that is too short to be seen is not drawn, but it is counted.*
 
 Do such arrows always exist? If one angle of the triangle is very wide, there is no place with three equal angles.
 
@@ -504,7 +504,7 @@ Suppose that both sides in the game of the larger number use such a lot. Work ou
 +++ A hint
 Let first the number of the other one be fixed.
 +++ Ours
-If I fix the number $y$ of the other one, my number lies above it with the chance $1$. So for each $y$ I win on average $1$, and the average of this over all $y$ is $1$. But if I fix my own number first, the other one wins each time, and the average is $-1$. The result depends on which lot one asks first, so the question who wins has no answer. With ordinary lots this [does not happen](A:ana.measure.fubini).
+If I fix the number $y$ of the other one, my number lies above it with the chance $1$. So for each $y$ I win on average $1$, and the average of this over all $y$ is $1$. But if I fix my own number first, the number of the other one lies above it with the chance $1$. So for each number of mine I win on average $-1$, and the average of this over all my numbers is $-1$. The result depends on which lot one asks first, so the question who wins has no answer. With ordinary lots this [does not happen](A:ana.measure.fubini).
 :::
 
 Such lots exist, if the chances have to add up only for finitely many cases at a time. They can do strange things. But they can also be of use.
@@ -599,7 +599,7 @@ One half is proved above. The other half is [the hard one](A:grp.amenable.means)
 
 All this becomes visible in space. Take a ball whose radius is larger than $0$. Two turns about suitable axes through its middle [have no relation](A:grp.amenable.rotations) with each other: if one makes some of these turns one after another, and never undoes a turn at once, then not all points of the ball are back in their old places. So among the turns there is a free group. This is the first step of a proof that one can cut such a ball into finitely many pieces and put them together, by turns and shifts, as [two balls of the same size](A:grp.amenable.banach-tarski). This is the theorem of Banach and Tarski. Raphael Robinson showed in 1947 that [five pieces are enough, and that four are not](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox). The volume, one would think, must be a witness against it. But not all of the pieces can have a volume. Some are too rough for it, and so the witness cannot be heard.
 
-The whole plane cannot be doubled by turns and shifts. These moves have a fair average, because [their group is built in two steps from groups in which the order does not matter](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the whole plane. About a disc this says nothing. Any number of shifted copies of a disc find room side by side in the plane, so this average gives every disc the number $0$.
+The whole plane cannot be doubled by turns and shifts. These moves have a fair average. For each of them has the form $x \mapsto Rx + t$ with a turn $R$ about $0$ and a shift by $t$. If one makes two moves one after the other, their turns $R$ are made one after the other too. The moves with the same $R$ differ only by a shift. So the group is built in two steps, from the shifts and from the turns about $0$. In each of these two groups the order does not matter, and [then there is a fair average](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the whole plane. About a disc this says nothing. Any number of shifted copies of a disc find room side by side in the plane, so this average gives every disc the number $0$.
 
 And the groups in between? One case became famous. Take all ways of stretching the line from $0$ to $1$ onto itself with finitely many kinks, where all kinks lie at fractions like $\frac38$ with a power of two below, and all slopes are powers of two. These form a group, called $F$ after Richard Thompson. It [contains no free group with two generators](https://en.wikipedia.org/wiki/Thompson_groups), so it cannot be doubled as above. Perhaps it can in another way. Does it have a fair average? Thompson himself considered this question [in 1973](https://arxiv.org/abs/2610.18360), and it stayed open for half a century. In September 2026 OpenAI announced a proof that there is none, and in October Sang-hyun Kim and Yash Lodha gave a simpler form of it [in a preprint](https://arxiv.org/abs/2610.18360). If it is right, Tarski's theorem says that $F$ can be doubled.
 
@@ -704,7 +704,7 @@ There the space consists of all endless lists of real numbers that have only zer
 :::
 
 :::found
-The wall belongs to mixing. In infinitely many dimensions even that is not enough, and one needs more, for example a closed set. If only whole things are allowed, it answers a softer question. Then one may look for witnesses of another kind, such as fractions, or squares after a multiplication. Whether one always exists must be proved for each kind anew, and for some kinds it is false.
+The wall belongs to mixing. In infinitely many dimensions even that is not enough. In a real space with a length there is a wall between a point and a closed convex set that does not contain it, and also between two convex sets without a common point if one is compact and the other closed. (None of the sets is empty.) If only whole things are allowed, it answers a softer question. Then one may look for witnesses of another kind, such as fractions, or squares after a multiplication. Whether one always exists must be proved for each kind anew, and for some kinds it is false.
 :::
 
 # Your turn

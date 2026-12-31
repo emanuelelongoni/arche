@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Before, Standing } from "../account/Standing";
 import { Copy } from "./Copy";
-import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
+import { blank, isEmpty, newId, remove, save, useAll, type Mark, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 import { hrefOf, placesOf } from "./Board";
 import { Thumb } from "./Card";
@@ -53,6 +53,30 @@ function Boards({ of, papers }: { of: Paper[]; papers: Paper[] }) {
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+/** The highlights and comments on one page, also those whose words are no longer there. */
+function Remarks({ of }: { of: Mark[] }) {
+  const [every, setEvery] = useState(false);
+  const shown = every ? of : of.slice(0, 4);
+  return (
+    <ul className="remarks">
+      {shown.map((m) => (
+        <li key={m.id}>
+          {m.anchor && <blockquote dangerouslySetInnerHTML={{ __html: wordsToHtml(m.anchor.quote) }} />}
+          {m.source.trim() && <div dangerouslySetInnerHTML={{ __html: wordsToHtml(m.source) }} />}
+          {m.hand && <HandView hand={m.hand} />}
+        </li>
+      ))}
+      {of.length > shown.length && (
+        <li>
+          <button type="button" className="rows__let" onClick={() => setEvery(true)}>
+            {of.length - shown.length} more
+          </button>
+        </li>
+      )}
     </ul>
   );
 }
@@ -105,7 +129,8 @@ export function Desk({ children }: { children?: ReactNode }) {
           <h2 className="t-h2">Pages you have written on</h2>
           <ul className="rows">
             {pages.map((p) => {
-              const quotes = [...new Set([...p.strokes, ...p.things].map((x) => x.quote).filter(Boolean))].slice(0, 3);
+              const quotes = [...new Set([...p.strokes, ...p.things.filter((t) => t.type !== "mark")].map((x) => x.quote).filter(Boolean))].slice(0, 3);
+              const marks = p.things.filter((t): t is Mark => t.type === "mark");
               return (
                 <li key={p.id}>
                   <Link href={hrefOf(p.id)}>{p.title}</Link>
@@ -118,6 +143,7 @@ export function Desk({ children }: { children?: ReactNode }) {
                       ))}
                     </small>
                   )}
+                  {marks.length > 0 && <Remarks of={marks} />}
                 </li>
               );
             })}

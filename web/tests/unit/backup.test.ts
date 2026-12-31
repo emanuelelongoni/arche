@@ -36,6 +36,17 @@ test("a file that is not a copy, or is newer, is refused", () => {
   assert.match((fromFile(JSON.stringify({ file: "arche-study", v: VERSION + 1, papers: [] })) as { fault: string }).fault, /newer/);
 });
 
+test("a mark is kept with and without an anchor, and a damaged one is not", () => {
+  const anchor = { kind: "Words", quote: "a subgroup $H$", before: "Let ", after: " be", way: "#top > p:nth-of-type(1)", heading: null };
+  const mark = (id: string, more: object = {}) => ({ id, at: "", x: 0, y: 0, type: "mark", ink: "canopy", source: "Why?", hand: null, ...more }) as Thing;
+  const good = paper("page:/a", { things: [mark("m1", { anchor }), mark("m2")] });
+  assert.deepEqual(papersOf(fromFile(toFile([good]))), [good]);
+  const bad = paper("page:/a", { things: [mark("m1", { anchor: { ...anchor, quote: 3 } }), mark("m2", { ink: "gold" }), mark("m3")] });
+  const read = fromFile(toFile([bad])) as Extract<Read, { papers: Paper[] }>;
+  assert.equal(read.lost, 2);
+  assert.deepEqual(read.papers[0].things.map((t) => t.id), ["m3"]);
+});
+
 test("damaged parts are left out and counted, and links lead nowhere but this site", () => {
   const bad = paper("page:/read/a", {
     strokes: [stroke("ok"), { ...stroke("no"), pts: [[1, null, 2]] } as unknown as Stroke],

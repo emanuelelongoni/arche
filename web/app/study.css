@@ -488,7 +488,8 @@ body {
   pointer-events: none;
   overflow: clip;
 }
-.layer__ink {
+.layer__ink,
+.layer__marks {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -806,6 +807,113 @@ body:has(.crown) .case:not(.case--shut) {
 }
 .card__acts button:hover {
   background: var(--air-3);
+}
+
+/* Highlights and comments, on words or beside them. */
+.layer__mark {
+  opacity: 0.2;
+}
+.layer__mark[data-open] {
+  opacity: 0.32;
+}
+.remark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  transform-origin: 0 0;
+}
+.remark:has(.remark__box) {
+  z-index: 4;
+}
+.remark :is(.remark__sign, .remark__act) {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.remark :is(.remark__sign, .remark__act) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.remark__sign {
+  position: relative;
+}
+.remark__sign svg {
+  fill: var(--air-2);
+}
+/* A finger needs more room than the eye. */
+.remark :is(.remark__sign, .remark__act)::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+/* A highlight without words is opened by pressing it. For the keyboard its sign is there too. */
+.remark .remark__sign[data-bare]:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.remark :is(.remark__sign, .remark__act):hover {
+  background: var(--air-3);
+}
+.remark__box {
+  position: absolute;
+  display: flex;
+  padding: 3px;
+  box-sizing: border-box;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  pointer-events: auto;
+  cursor: default;
+}
+.remark__box[data-wide] {
+  display: block;
+  width: min(340px, calc(100vw - 24px));
+  padding: 10px 12px 6px;
+  border-radius: var(--r-lg);
+  font-size: 17px;
+  line-height: 1.42;
+  scroll-margin: 84px 0 96px;
+}
+.remark__box[data-quiet] {
+  border-color: var(--rule);
+  box-shadow: none;
+}
+.remark__box .remark__act {
+  position: relative;
+}
+.remark__box .card__text {
+  max-height: 40vh;
+  overflow: auto;
+  background: none;
+}
+.remark__foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+.remark__foot span {
+  flex: 1;
+  padding-left: 2px;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+[data-writing="eraser"] .remark button {
+  cursor: pointer;
 }
 
 /* Finding a place to link to. */
@@ -1682,6 +1790,30 @@ ul.finder {
   font-size: 14.5px;
   color: var(--ink-4);
 }
+.remarks {
+  flex-basis: 100%;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.remarks li {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.42;
+}
+.page .remarks blockquote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0 0 2px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--moss);
+  color: var(--ink-3);
+}
+.remarks p {
+  margin: 0;
+}
 .rows time {
   margin-left: 0.7em;
 }
@@ -1754,6 +1886,7 @@ ul.finder {
 }
 @media print {
   .case,
+  .remark,
   .own {
     display: none;
   }

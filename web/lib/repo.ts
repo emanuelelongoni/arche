@@ -65,6 +65,8 @@ interface Store {
   paths?: Map<string, string>;
   families?: Map<string, string[]>;
   atoms: Map<string, Atom | null>;
+  /** While the pack is written: every file as it was read, since more than one step needs it. */
+  raw?: Map<string, Partial<Atom> | null>;
   links?: Links;
   pack?: Pack | null;
 }
@@ -99,12 +101,16 @@ export function writePack(): { atoms: number; bytes: number } {
   const places: PackIndex["places"] = [];
   const files = [...atomPaths()];
   // Some atoms from all over the library, so that every kind and subject lends its usual words.
-  const dictionary = Buffer.concat(files.filter((_, i) => i % Math.ceil(files.length / 24) === 0).map(([, file]) => readFileSync(file).subarray(0, 2000))).subarray(0, ASSUMED);
+  const dictionary = Buffer.concat(files.filter((_, i) => i % Math.ceil(files.length / 24) === 0).map(([id]) => Buffer.from(JSON.stringify(rawAtom(id))).subarray(0, 2000))).subarray(0, ASSUMED);
   const assumed = Buffer.concat([dictionary, Buffer.alloc(ASSUMED - dictionary.length, " ")]);
   const texts: Buffer[] = [assumed];
   let from = ASSUMED;
-  for (const [id, file] of files) {
-    const text = deflateRawSync(readFileSync(file), { level: 9, dictionary: assumed });
+  store.raw = new Map();
+  for (const [id] of files) {
+    // As JSON, which is read thirty times as fast as YAML: a page asks for a hundred atoms and more.
+    const raw = rawAtom(id);
+    store.raw.set(id, raw);
+    const text = deflateRawSync(JSON.stringify(raw), { level: 9, dictionary: assumed });
     places.push([id, from, text.length]);
     texts.push(text);
     from += text.length;
@@ -146,7 +152,26 @@ function atomText(id: string): string | null {
   return file ? readFileSync(file, "utf8") : null;
 }
 
-/** Every atom as it is written, for whoever looks through all of them and not into one. */
+/** What the file of an atom says, or null where nobody can read it. */
+function rawAtom(id: string): Partial<Atom> | null {
+  if (store.raw?.has(id)) return store.raw.get(id)!;
+  const text = atomText(id);
+  if (text === null) return null;
+  try {
+    const raw = (pack() ? JSON.parse(text) : parse(text)) as Partial<Atom> | null;
+    return raw && typeof raw === "object" ? raw : null;
+  } catch (e) {
+    console.warn(`atom ${id} could not be read:`, (e as Error).message);
+    return null;
+  }
+}
+
+/** What `npm run build` worked out for a server that has no library beside it, or null where the library is. */
+export function fromPack<T>(name: string): T | null {
+  return pack() ? (JSON.parse(readFileSync(path.join(PACK, name), "utf8")) as T) : null;
+}
+
+/** Every atom as it is written (in the pack: as JSON), for whoever looks through all of them and not into one. */
 export function* atomTexts(): Generator<[id: string, text: string]> {
   for (const id of (pack()?.places ?? atomPaths()).keys()) yield [id, atomText(id)!];
 }
@@ -157,6 +182,9 @@ const HEAD = new Set(["kind", "cluster", "title", "gist", "body", "refutes", "de
  * whoever reads all atoms would wait half a minute for them. It is not kept.
  */
 export function atomHead(id: string): Pick<Atom, "kind" | "cluster" | "title" | "gist" | "body" | "refutes" | "details" | "parts"> | null {
+  const whole = pack() || store.raw ? rawAtom(id) : undefined;
+  if (whole === null) return null;
+  if (whole) return { ...whole, kind: whole.kind ?? "atom", cluster: whole.cluster ?? "", body: whole.body ?? "" };
   const text = atomText(id);
   if (text === null) return null;
   const some = text.split(/^(?=[a-z_]+:)/m).filter((part) => HEAD.has(part.slice(0, part.indexOf(":"))));
@@ -227,18 +255,8 @@ export function linkExercises(body: string, source?: string): string {
 export function loadAtom(id: string): Atom | null {
   const known = store.atoms.get(id);
   if (known !== undefined) return known;
-  let atom: Atom | null = null;
-  const text = atomText(id);
-  if (text !== null) {
-    try {
-      const raw = parse(text) as Partial<Atom> | null;
-      if (raw && typeof raw === "object") {
-        atom = { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: linkExercises(raw.body ?? "", raw.source?.path) };
-      }
-    } catch (e) {
-      console.warn(`atom ${id} could not be read:`, (e as Error).message);
-    }
-  }
+  const raw = rawAtom(id);
+  const atom: Atom | null = raw && { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: linkExercises(raw.body ?? "", raw.source?.path) };
   store.atoms.set(id, atom);
   return atom;
 }

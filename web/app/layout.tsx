@@ -15,6 +15,7 @@ import "./viewbar.css";
 import "../../design/lights.css";
 import { LIGHT_SCRIPT } from "../lib/light";
 import { first } from "../lib/letters";
+import { Ahead } from "../components/Ahead";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";
 import { Keeper } from "../components/offline/Keeper";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <OtherStep />
         <Foot />
         <Study />
+        <Ahead />
         <Counted />
         <Keeper />
       </body>

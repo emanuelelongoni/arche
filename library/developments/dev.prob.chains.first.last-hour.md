@@ -45,7 +45,7 @@ And now the same for the hour one. Is anything different?
 The walker begins at the twelve, *beside the one*. To make the one the last hour, they must reach the two by going round the other way. This is again the gambler with one coin who wants $11$. So the chance is $q$, too.
 :::
 
-For each hour the walk [begins afresh, since only the present counts](/read/dev.prob.chains.forget.six-starts), at the moment at which the walker stands beside it for the first time. At this moment neither the hour itself nor its other neighbour has been visited. Nothing in this depends on where the twelve is. And one of the eleven hours must be the last one, so $11q = 1$.
+Take any of the eleven hours other than the twelve, and the moment at which the walker stands beside it for the first time. One can recognise this moment from the steps so far, so the walk [begins afresh there, since only the present counts](/read/dev.prob.chains.forget.six-starts). At this moment neither the hour itself nor its other neighbour has been visited. Nothing in this depends on where the twelve is. And one of the eleven hours must be the last one, so $11q = 1$.
 
 :::atom prob.chains.last-on-circle | The last place on a circle
 A fair walk on a circle with $n \ge 3$ places visits every place with certainty. Each place except the start is the last one with the same chance $\frac1{n - 1}$.
@@ -59,7 +59,7 @@ And as a present we have calculated the gambler's chance without any calculation
 
 ## One step ahead
 
-The clock helped us with its symmetry. In general there is none. Take a town with finitely many squares, in which one can get from every square to every other one, and each street can be used in both directions. In each step the walker takes one of the streets of the square where they are, each with the same chance. Two different squares are the goals, the station and the lake. What is the chance to come to the station first?
+The clock helped us with its symmetry. In general there is none. Take a town with finitely many squares, in which one can get from every square to every other one, and each street can be used in both directions. Each street joins two different squares, and no two streets join the same two. In each step the walker takes one of the streets of the square where they are, each with the same chance. Two different squares are the goals, the station and the lake. What is the chance to come to the station first?
 
 Call it $f(x)$ if the walk begins at $x$. At the station $f = 1$ and at the lake $f = 0$.
 
@@ -83,7 +83,7 @@ Let a set $A$ of goals be such that one can reach $A$ from every state of a fini
 
 Our proof with the difference shows that there is at most one such function. And there is one, the average prize. The walk comes to a goal with the chance $1$. At a goal the prize is prescribed, and everywhere else one looks one step ahead, as with the station. An average of prizes lies between the smallest and the largest one.
 
-The theorem says more than that a solution exists. *It gives the right to guess.* Whoever finds a function that satisfies all equations, also at the goals, has found the chances, however they found it.
+The theorem says more than that a solution exists. *It gives the right to guess.* Whoever finds a function that satisfies all equations, also at the goals, has found the average prize, however they found it. For the chance to come to one goal first, give this goal the prize $1$ and all others the prize $0$.
 
 :::pause
 A gambler has $k$ coins and stops as soon as they have $0$ or $N$ coins, where $N \ge 1$ and $0 \le k \le N$. In each round they win or lose one coin, each with the chance $\frac12$, independently of the other rounds. Guess the chance to reach $N$.
@@ -120,7 +120,7 @@ $h = 1 + \frac12h$, so $h = 2$. *Before the new street it was $1$.* The walker d
 The way back has become shorter, from $3$ to $2$. The way there and back took $4$ steps before and takes $4$ now. That these are equal is an accident of this small town. But there is a law behind it.
 
 :::atom prob.chains.commute | There and back
-In a connected town with $e$ streets, all of them open in both directions, a walker takes each street at a square with the same chance. Let every street be a wire with the resistance $1$. For two squares $a \ne b$ the average time from $a$ to $b$ and back is $2e$ times the electric resistance between $a$ and $b$.
+Let a connected town have $e$ streets, all of them open in both directions. Each street joins two different squares, and no two streets join the same two. A walker takes each street at a square with the same chance. Let every street be a wire with the resistance $1$. For two squares $a \ne b$ the average time from $a$ to $b$ and back is $2e$ times the electric resistance between $a$ and $b$.
 :::
 
 We do not prove it here. And [a new wire never makes a resistance larger](/atom/comb.spectra.rayleigh). *So in a connected town what cannot grow is the time for the way there and back, divided by the number of streets.* Another question is [how long a walker needs to forget where they began](/read/dev.prob.chains.slowest.last-memory).
@@ -152,7 +152,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Begin to count at the moment that matters. A walk begins afresh there, if one can recognise this moment from the walk so far, like the first visit beside an hour.
 - Outside of the goals look one step ahead: a chance is the average of the chances one step later, and a time is one more than the average. At the goals the values are known.
-- Where a harmonic function takes its largest value, it has the same value at all places that can come next. Go on like this to a goal. This is why there is only one solution, if a goal can be reached from everywhere.
+- If a harmonic function takes its largest value at a place that is not a goal, it has the same value at all places that can come next. Go on like this up to the first goal. For the difference of two solutions, and for its negative, this shows that there is only one solution, if a goal can be reached from everywhere.
 - If there is only one solution, one may guess. The proof is then to check every equation, also at the goals.
 - A walker without a map can lose time through a new street.
 :::
@@ -180,7 +180,7 @@ Let $u$ be the average number of further throws if nothing useful has come yet, 
 
 *Heads, tails:* $u = 1 + \frac12v + \frac12u$ and $v = 1 + \frac12v$, because after heads another heads does no harm. So $v = 2$ and $u = 4$.
 
-*Where does the difference come from?* After heads the next throw is right for both patterns with the chance $\frac12$. But if it is wrong for "heads, heads", it was tails, and one begins again with nothing. If it is wrong for "heads, tails", it was heads, and one is still one throw before the end.
+*Where does the difference come from?* After heads the next throw finishes "heads, heads" if it is heads, and "heads, tails" if it is tails, each with the chance $\frac12$. But if it is wrong for "heads, heads", it was tails, and one begins again with nothing. If it is wrong for "heads, tails", it was heads, and already the very next throw can finish the pattern.
 :::
 
 :::write lake proof | Guess and check
@@ -188,7 +188,7 @@ A walker moves on the squares $0, 1, \ldots, N$ of a street, with $N \ge 1$. Fro
 +++ hint
 Try $f(k) = c\,(r^k - 1)$ with a suitable number $r$.
 +++
-We need $f(k) = \frac13f(k + 1) + \frac23f(k - 1)$. For $f(k) = r^k$ this is $r = \frac13r^2 + \frac23$, or $r^2 - 3r + 2 = 0$. The solutions are $r = 1$ and $r = 2$. So every function $c\,(2^k - 1)$ satisfies the equations and is $0$ at $0$. With $f(N) = 1$ we get
+For $N = 1$ the walk begins at an end, and the values $0$ and $1$ are given. Let $N \ge 2$. We need $f(k) = \frac13f(k + 1) + \frac23f(k - 1)$ for $0 < k < N$. For $f(k) = r^k$ and $k = 1$ this is $r = \frac13r^2 + \frac23$, or $r^2 - 3r + 2 = 0$. The solutions are $r = 1$ and $r = 2$. Multiplied by $r^{k-1}$ the equation holds for every other $k$, too. So every function $c\,(2^k - 1)$ satisfies the equations and is $0$ at $0$. With $f(N) = 1$ we get
 $$f(k) = \frac{2^k - 1}{2^N - 1} .$$
-As there is only one solution, this is the chance. *On a long street it is only a little less than $\frac12$ from the square just before the end, but from the middle it is tiny.*
+As there is only one solution, this is the chance. (For $N = 1$ the formula gives $0$ and $1$ as well.) *On a long street it is only a little less than $\frac12$ from the square just before the end, but from the middle it is tiny.*
 :::

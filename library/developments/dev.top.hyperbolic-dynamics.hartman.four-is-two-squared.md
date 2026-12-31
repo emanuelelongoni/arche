@@ -34,7 +34,7 @@ The condition is $1 + 4c = mc$, so $c = \frac1{m - 4}$ for $m \ne 4$. In each st
 
 ::live top-fixed/absorb
 
-One says that there is a *resonance*: $4 = 2^2$, one eigenvalue is a product of others. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates can do it that has two continuous derivatives and an invertible derivative at $0$. So it seems that this map is really different from its linear part.
+One says that there is a *resonance*: $4 = 2^2$, an eigenvalue is a product of at least two eigenvalues. A factor may be repeated, and the eigenvalue itself may be among the factors, as in $2 = 2^2 \cdot \frac12$. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates can do it that has two continuous derivatives and an invertible derivative at $0$. So it seems that this map is really different from its linear part.
 
 But we have learned that [a continuous change of names sees much less](/read/dev.top.fixed.one-step-decides.half-and-sine) than a smooth one. It does not even see the speed. Does it see this term?
 
@@ -132,7 +132,9 @@ The dictionary is continuous. Can it be chosen so that it has derivatives? [If i
 
 But the resonance has not disappeared. In our example a change of names with an invertible derivative at $0$ can have one continuous derivative, but not two. In three dimensions even one is too many: for $(4x,\ 2y + 2xz,\ \frac z2)$, where $4 \cdot \frac12 = 2$, [no continuously differentiable change of names with an invertible derivative at $0$](/atom/top.hyperbolic-dynamics.false-smooth) makes the map linear.
 
-So there is a ladder. *Continuous* names absorb everything if the map is continuously differentiable and the matrix hyperbolic. For *smooth* names a term that keeps step can be an obstacle, as in the two examples above. It need not be one, since changes of a lower degree can change its coefficient too. And take a function of one complex variable that is holomorphic near $0$ and keeps $0$, with a multiplier $\lambda$ for which $0 < |\lambda| \ne 1$. Then no power $\lambda^k$ with $k \ge 2$ equals $\lambda$, so no term keeps step, and the best thing happens: [in a holomorphic coordinate near $0$ the map becomes exactly the multiplication by $\lambda$](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
+So there is a ladder. *Continuous* names absorb everything if the map is continuously differentiable and the matrix hyperbolic. For *smooth* names a term that keeps step can be an obstacle, as in the two examples above. But [it need not be one][^need]. And take a function of one complex variable that is holomorphic near $0$ and keeps $0$, with a multiplier $\lambda$ for which $0 < |\lambda| \ne 1$. Then no power $\lambda^k$ with $k \ge 2$ equals $\lambda$, so no term keeps step, and the best thing happens: [in a holomorphic coordinate near $0$ the map becomes exactly the multiplication by $\lambda$](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
+
+[^need]: Take $F(x, y, z) = (2x,\ 3y - x^2,\ 8z + 2xy + 2x^3)$. The term $2x^3$ keeps step with $z$, since $2^3 = 8$. Let $v = y + x^2$ and $w = z + xy$. In a step $v$ becomes $3y - x^2 + 4x^2 = 3v$, and $w$ becomes $8z + 2xy + 2x^3 + 2x\,(3y - x^2) = 8w$. So the new names $(x, v, w)$ make this step linear, and they are smooth in both directions. The change that removes the terms of degree two takes the cube away as well.
 
 ::drills resonance
 

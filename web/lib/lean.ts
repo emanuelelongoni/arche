@@ -10,6 +10,10 @@ export interface Formal {
   /** The file, from the top of the repository, and the first line of the statement in it. */
   path: string;
   line: number;
+  /** Whether it is a theorem. Otherwise it is a definition, and Lean has accepted it. */
+  proved: boolean;
+  /** What the file assumes once for several theorems, and this one among them, as it stands there. */
+  given: string;
 }
 
 const DECLARES = /^(?:@\[[^\]]*\]\s*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)\s+)*)(theorem|lemma|def|abbrev|structure|inductive|class(?:\s+inductive)?|instance|opaque)\s+([^\s:({\[⦃]+)/;
@@ -29,7 +33,7 @@ function endOf(text: string): number {
     else if (deep === 0 && text.startsWith(":=", i)) {
       if (!own) return i;
       own--;
-    } else if (deep === 0 && /^\n\s*\|/.test(text.slice(i, i + 40)) && !own) return i;
+    }
   }
   return text.length;
 }
@@ -37,7 +41,9 @@ function endOf(text: string): number {
 /** The statement of a declaration by its full name, or null where the file does not have it in so many words. */
 export function statementIn(source: string, name: string): Omit<Formal, "path"> | null {
   const lines = source.split("\n");
-  const open: string[] = [];
+  // What stands around a line: the namespaces and sections, each with what it assumes for everything in it.
+  const open: { name: string; given: string[] }[] = [{ name: "", given: [] }];
+  const once: string[] = [];
   let comment = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -47,13 +53,26 @@ export function statementIn(source: string, name: string): Omit<Formal, "path"> 
     }
     const scope = /^(namespace|section|noncomputable section|public section|mutual|end)\b\s*([^\s]*)/.exec(line);
     if (scope) {
-      if (scope[1] === "end") open.pop();
-      else open.push(scope[1] === "namespace" ? scope[2] : "");
+      if (scope[1] !== "end") open.push({ name: scope[1] === "namespace" ? scope[2] : "", given: [] });
+      else if (open.length > 1) open.pop();
+      continue;
+    }
+    if (/^(?:variable|include|omit|universe)\b/.test(line)) {
+      let to = i + 1;
+      while (to < lines.length && /^\s+\S/.test(lines[to])) to++;
+      const text = lines.slice(i, to).join("\n");
+      // With `in` at its end it holds for the next declaration only.
+      if (/\bin$/.test(text.trimEnd())) once.push(text);
+      else open.at(-1)!.given.push(text);
+      i = to - 1;
       continue;
     }
     const d = DECLARES.exec(line);
     if (!d) continue;
-    const full = d[3].startsWith("_root_.") ? d[3].slice(7) : [...open.filter(Boolean), d[3]].join(".");
+    const own = once.splice(0);
+    // Universes may stand behind the name: `theorem witness.{u}`.
+    const called = d[3].replace(/\.$/, "");
+    const full = called.startsWith("_root_.") ? called.slice(7) : [...open.map((o) => o.name).filter(Boolean), called].join(".");
     if (full !== name) continue;
     // To the next thing at the edge of the page.
     let to = i + 1;
@@ -61,13 +80,13 @@ export function statementIn(source: string, name: string): Omit<Formal, "path"> 
     const text = lines.slice(i, to).join("\n");
     const proved = d[2] === "theorem" || d[2] === "lemma";
     const shown = (proved ? text.slice(0, endOf(text)) : text.split("\n").slice(0, LINES).join("\n")).trimEnd();
-    return { statement: shown, line: i + 1 };
+    return { statement: shown, line: i + 1, proved, given: [...open.flatMap((o) => o.given), ...own].join("\n") };
   }
   return null;
 }
 
 export const FILE = path.join(PACK, "lean.br");
-export type Packed = Record<string, [path: string, line: number, statement: string]>;
+export type Packed = Record<string, Formal>;
 
 let packed: Packed | undefined;
 /** The formal statement by the name of its declaration and its file. */
@@ -78,6 +97,5 @@ export function formal(name: string, file: string): Formal | null {
     return s && { ...s, path: file };
   }
   if (!packed) packed = existsSync(FILE) ? (JSON.parse(brotliDecompressSync(readFileSync(FILE)).toString("utf8")) as Packed) : {};
-  const p = Object.hasOwn(packed, name) ? packed[name] : undefined;
-  return p ? { path: p[0], line: p[1], statement: p[2] } : null;
+  return Object.hasOwn(packed, name) ? packed[name] : null;
 }

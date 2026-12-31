@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** What Lean has checked, folded: in words, and as Lean was given it. The formal statement comes when somebody opens this. */
 export function Certificate({ name, path, at, children }: { name: string; path?: string; /** The file, for whoever wants all of it. */ at?: string; children: ReactNode }) {
-  const [formal, setFormal] = useState<{ statement: string; line: number } | null>();
+  const [formal, setFormal] = useState<{ statement: string; line: number; proved: boolean; given: string } | null>();
   const fold = useRef<HTMLDetailsElement>(null);
   const load = () => {
     if (formal !== undefined || !path || !fold.current?.open) return;
@@ -20,17 +20,25 @@ export function Certificate({ name, path, at, children }: { name: string; path?:
       {children}
       {formal && (
         <pre tabIndex={0}>
-          <code>{formal.statement}</code>
+          <code>{(formal.given && formal.given + "\n\n") + formal.statement}</code>
         </pre>
       )}
-      <p>Lean, a program that checks proofs, has checked a proof of the formal statement. Whether that statement says the same as the text here is for a reader to compare.</p>
       <p>
-        {at ? (
+        {formal && !formal.proved
+          ? "Lean, a program that checks proofs, has accepted this definition, with every proof that it contains."
+          : `Lean, a program that checks proofs, has checked a proof of ${formal ? "this statement" : "a formal statement"}.`}{" "}
+        Whether it says the same as the text here is for a reader to compare. {formal && "Names that Mathlib does not know are defined in the file, or in one that it imports."}
+      </p>
+      <p>
+        {!formal && (
+          <>
+            <code>{name}</code>{" "}
+          </>
+        )}
+        {at && (
           <a href={formal ? `${at}#L${formal.line}` : at} target="_blank" rel="noreferrer">
-            The whole file, with the proof
+            The whole file
           </a>
-        ) : (
-          <code>{name}</code>
         )}
       </p>
     </details>

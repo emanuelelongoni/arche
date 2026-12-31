@@ -2,8 +2,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
+import { parse } from "yaml";
 import { FILE, statementIn, type Packed } from "./lean";
-import { atomTexts, ROOT } from "./repo";
+import { atomTexts, listDir, ROOT, type LeanRecord } from "./repo";
 
 /** The name and the file of a certificate, as its atom writes them. */
 const RECORD = /^lean:\n((?:[ \t]+.*\n?)+)/m;
@@ -16,13 +17,17 @@ export function packLean(): { statements: number; missing: number; bytes: number
     const [file, name] = [of("path"), of("declaration")];
     if (file && name) wanted.set(file, (wanted.get(file) ?? new Set()).add(name));
   }
+  // The claims of a page that teaches have certificates of their own.
+  const pages = path.join(ROOT, "library", "pages");
+  for (const f of listDir("library", "pages").filter((f) => f.endsWith(".mathematics.yaml")))
+    for (const { lean } of parse(readFileSync(path.join(pages, f), "utf8")) as { lean?: LeanRecord }[]) if (lean?.path && lean.declaration) wanted.set(lean.path, (wanted.get(lean.path) ?? new Set()).add(lean.declaration));
   const out: Packed = {};
   let missing = 0;
   for (const [file, names] of wanted) {
     const source = existsSync(path.join(ROOT, file)) ? readFileSync(path.join(ROOT, file), "utf8") : "";
     for (const name of names) {
       const s = statementIn(source, name);
-      if (s) out[name] = [file, s.line, s.statement];
+      if (s) out[name] = { ...s, path: file };
       else missing++;
     }
   }

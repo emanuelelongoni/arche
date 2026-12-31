@@ -246,11 +246,11 @@ Before each proof stands what one needs to follow it, beyond what the statement 
 
 **False claims.** Which claim is the converse of which theorem, or a theorem with an assumption changed, stands in [library/false-claims.yaml](../library/false-claims.yaml), and every page takes it from there (`lib/false.ts`). A theorem's page shows them under *What is not true*, each below the word for what was changed; the claim's page names the theorem. A false claim is never shown without a word or a heading that says it is false.
 
-**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement as Lean was given it, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
+**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement with what its file assumes for it, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
 
 **An exercise** offers the techniques by what is wanted (*No idea how to begin?*), and never says there which one its solution uses. Those stand behind the solution.
 
-**The first question of an assessment** comes from the subject the reader named, and is one they probably can answer; from the second on, the question that tells most is asked.
+**The first question of an assessment** of one subject, or of all, comes from a subject in which the reader says they have come somewhere, first one they want to study, and is about something they probably have. Where they have begun nothing, and in other assessments, the question that tells most comes first.
 
 An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
 

@@ -49,7 +49,7 @@ export function claimPages(): Map<string, ClaimPage> {
     if (families.reduce((n, f) => n + f.others.length + f.theorems.length, 0) <= MANY) made.set(s.key, { ...page, families, parts: [] });
     else {
       made.set(s.key, { ...page, families: [], parts: families.map(({ name, title }) => ({ name, title })) });
-      for (const f of families) made.set(f.name, { name: f.name, title: f.title, of: page, families: [f], parts: [] });
+      for (const f of families) if (f.name !== s.key) made.set(f.name, { name: f.name, title: f.title, of: page, families: [f], parts: [] });
     }
   }
   return made;

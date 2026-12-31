@@ -7,7 +7,7 @@ import { hasAtom, loadAtom, readText } from "./repo";
 const PIECE = String.raw`(?:\[\[[^\]]*\]\]|\$[^$]*\$|[^.$[])`;
 /** "This is [[…]] with the hypothesis … dropped." The label beside the claim says it already. */
 const ORIGIN = new RegExp(String.raw`\s*(?:This is|This drops|It is (?:part|statement|the)\b)${PIECE}*\[\[[^\]]*\]\]${PIECE}*\.(?=\s|$)`, "g");
-const LEAD = /^(?:\*{1,2})?(?:The false claim|The claim|Claim \(refuted\)|False claim|False statement|Refuted claim|The following(?: claim| assertion| converse| implication)? is false|False(?=[.:]))(?:\s*\((?:\$[^$]*\$|[^)$])*\))?[.:]?(?:\*{1,2})?[.:]?\s*/;
+const LEAD = /^(?:\*{1,2})?(?:The false claim|The claim is that|It is claimed that|The claim|Claim \(refuted\)|False claim|False statement|Refuted claim|The following(?: claim| assertion| converse| implication)? is false|False(?=[.:]))(?:\s*\((?:\$[^$]*\$|[^)$])*\))?[.:]?(?:\*{1,2})?[.:]?\s*/;
 /** A paragraph after the claim begins with a word or two of its own, or explains. */
 const AFTER = /\n\s*\n\*{1,2}[A-Z][\s\S]*$|\s+\*{1,2}(?:Why|What|Where|Witness|When|The step|No smaller)\b[\s\S]*$/;
 
@@ -27,17 +27,20 @@ export function claimOf(body: string): string {
     // The whole claim may stand in italics, which would turn the words around a formula upright.
     s = s.replace(/^\*([^*]+)\*(?:\s*\([^)]*\)\.?)?$/, "$1");
   }
-  s = unquote(unquote(s).replace(ORIGIN, "").trim());
+  s = unquote(unquote(s.replace(ORIGIN, "").trim()).replace(ORIGIN, "").trim());
   s = s.replace(/^["“]?[a-z]/, (c) => c.toUpperCase());
   return /[.?!:]["”]?$|\$\$$/.test(s) ? s : `${s}.`;
 }
+
+/** The same by the name of its entry: in words written by hand where there are any. */
+export const claimText = (id: string): string => (turned(), words[id]) ?? claimOf(loadAtom(id)?.body ?? "");
 
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");
 const said = new Map<string, string>();
 /** The same as HTML without links, for a place that is a link. */
 export function claimHtml(id: string): string {
   let h = said.get(id);
-  if (h === undefined) said.set(id, (h = noLinks(inline(claimOf(loadAtom(id)?.body ?? "")))));
+  if (h === undefined) said.set(id, (h = noLinks(inline(claimText(id)))));
   return h;
 }
 
@@ -48,6 +51,8 @@ export interface Turn {
   /** What was changed, as Markdown: "without finiteness". */
   change: string;
 }
+/** The words for a claim that were written by hand. */
+let words: Record<string, string> = {};
 type Written = Record<string, Partial<Record<"converse" | "without", Record<string, string | null>>>>;
 
 let pairs: Map<string, Turn[]> | undefined;
@@ -55,7 +60,9 @@ let pairs: Map<string, Turn[]> | undefined;
 export function turned(): Map<string, Turn[]> {
   if (pairs) return pairs;
   pairs = new Map();
-  for (const [theorem, t] of Object.entries(parse(readText("library", "false-claims.yaml")) as Written)) {
+  const { said: byHand, ...written } = parse(readText("library", "false-claims.yaml")) as Written & { said: Record<string, string> };
+  words = byHand;
+  for (const [theorem, t] of Object.entries(written as Written)) {
     if (!hasAtom(theorem)) continue;
     const of = (x: Record<string, string | null> | undefined, converse: boolean): Turn[] => Object.entries(x ?? {}).flatMap(([claim, change]) => (hasAtom(claim) ? [{ claim, converse, change: change ?? "" }] : []));
     const l = [...of(t.converse, true), ...of(t.without, false)];

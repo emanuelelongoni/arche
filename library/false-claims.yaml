@@ -2,6 +2,33 @@
 # exchanged. A theorem may have several parts; a converse here is the converse of one of them. The words after a
 # claim say what was changed. Read by web/lib/false.ts, for the page /false and for the page of each theorem.
 
+# What a claim says, for the few whose text has a comment in the middle that a program cannot tell from the claim.
+said:
+  grp.actions.false-congruence-for-any-group: 'If a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$.'
+  fld.indets.false-exchange-always: 'Let $E$ be an extension of a field $F$, let $S \subseteq E$ and $s \in S$, and let $a \in E$ be algebraic over $F(S)$. Then $s$ is algebraic over $F\bigl((S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace\bigr)$.'
+  ring.units.false-product: 'In every ring with identity, whenever $ab$ is a unit, both $a$ and $b$ are units.'
+  ring.split.false-no-idempotents-local: 'Every commutative ring with $1\ne0$ whose only idempotents are $0$ and $1$ is a local ring.'
+  ring.quotient.false-local: 'In any unital ring, if $M$ is a maximal two-sided ideal and $k\ge1$, the quotient by $M^k$ is local.'
+  grp.homs.false-quotient-is-codomain: 'Let $f : G \to H$ be a homomorphism. Then $G/\ker f \cong H$.'
+  grp.homs.false-any-rule-on-cosets: 'Let $f : G \to H$ be a homomorphism and $N$ a normal subgroup of $G$. Then $aN \mapsto f(a)$ is a map on $G/N$, for any such $N$.'
+  grp.nilpotent.false-grun-without-perfect: 'In every group, $Z_2 = Z_1$.'
+  grp.permutations.false-conjugacy-class-size-ignores-repeats: 'A permutation with cycle lengths $k_1, \dots, k_m$ (fixed points included) has $n!/(k_1 \cdots k_m)$ conjugates.'
+  grp.pgroups.false-infinite-p-group-has-centre: 'A $p$-group, finite or infinite, has non-trivial centre when it is not trivial.'
+  grp.pgroups.false-prime-power-class-sizes: 'A finite group all of whose class sizes are prime powers has non-trivial centre.'
+  grp.pgroups.false-derived-of-order-p-extraspecial: 'A $p$-group whose derived subgroup has order $p$ is extraspecial.'
+  grp.homs.false-product-of-subgroups-is-subgroup: 'For any two subgroups $H$ and $N$ of $G$, the set $HN$ is a subgroup.'
+  grp.linear.false-all-matrices-form-a-group: 'The $n \times n$ matrices form a group under multiplication.'
+  grp.linear.false-tetrahedron-symmetry-is-a4-times-c2: 'The full symmetry group of the regular tetrahedron is $A_4 \times C_2$.'
+  grp.products.false-nonabelian-pq-always-exists: 'For any primes $p < q$ there is a non-abelian semidirect product $C_q \rtimes C_p$.'
+  grp.order.false-one-stage-is-enough: '$A \mapsto A \cup A^{-1} \cup AA$ is a closure operator on the subsets of a group.'
+  grp.extensions.false-five-lemma-without-quotient: 'A homomorphism of middle groups that is the identity on $N$ is an isomorphism.'
+  ring.crt.false-product-any-ring: 'For every ring $R$ with $1$ and all two-sided ideals $I$ and $J$ of $R$ with $I + J = R$, the ring homomorphism $R/IJ \to R/I \times R/J$, $r + IJ \mapsto (r + I,\ r + J)$, is an isomorphism.'
+  ring.euclid.false-factorisation-gcd: 'Every integral domain in which every nonzero nonunit factors into irreducibles is a gcd domain.'
+  ring.reduction.content: 'For every integer polynomial and positive prime, an irreducible reduction of the same degree implies irreducibility over the integers.'
+  ring.divisors.false-mixed: 'For every $A=[a,u,b]$ in [[ring.divisors.mixed]], $A$ is a left zero divisor exactly when $2\mid a$ or $b=0$, a right zero divisor exactly when $2\mid b$ or $a=0$, and both exactly when $ab=0$ or both integers are even.'
+  fld.unity.false-n-roots: 'For every field $F$ and every integer $n \ge 1$, the polynomial $X^n - 1$ has $n$ distinct roots in an algebraic closure of $F$.'
+  cat.order.two-way: 'Let $\preccurlyeq$ be a relation on objects $P$. If one arrow $(a, b) : a \to b$ for each $a \preccurlyeq b$, with $1_a = (a, a)$ and $(b, c) \circ (a, b) = (a, c)$, makes $P$ into a category, then $\preccurlyeq$ is a partial order.'
+
 ana.complex.cauchy-riemann:
   without:
     ana.plane.false-axes: 'without “differentiable as a map of the plane”'
@@ -146,7 +173,7 @@ fld.extensions.finite:
     fld.extensions.false-finite:
 fld.extensions.quadratic:
   without:
-    fld.extensions.false-quadratic: 'without characteristic other than $2$'
+    fld.extensions.false-quadratic: 'with characteristic $2$ allowed'
 fld.galois.primitive:
   without:
     fld.galois.false-primitive: 'without “separable”'

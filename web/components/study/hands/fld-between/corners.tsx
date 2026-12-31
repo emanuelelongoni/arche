@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Choose } from "../kit";
-import { crowds, images, lead, sum } from "./between";
+import { crowds, images, lead, spots, sum } from "./between";
 import "./between.css";
 
 const PRIMES = [5, 7, 11, 13];
@@ -15,9 +15,7 @@ export default function Corners() {
   const p = PRIMES[i];
   const all = s.length ? images(p, s) : [[]];
   const n = all.length;
-  const sums = all.map((t) => sum(p, t));
-  const far = Math.max(1.4, ...sums.map(([x, y]) => Math.hypot(x, y)));
-  const places = sums.map(([x, y]) => [C + (84 * x) / far, C - (84 * y) / far]);
+  const places = spots(all.map((t) => sum(p, t)), C, 1.4, 84);
   const close = crowds(places, C);
   const tap = (k: number) => setS(s.includes(k) ? s.filter((a) => a !== k) : [...s, k].sort((a, b) => a - b));
   const corner = (k: number) => [C + R * Math.cos((2 * Math.PI * k) / p), C - R * Math.sin((2 * Math.PI * k) / p)];
@@ -43,7 +41,7 @@ export default function Corners() {
         </svg>
         <svg viewBox="0 0 220 220" className="art" role="img" aria-label={`The sum has ${n} different image${n === 1 ? "" : "s"}${close.length ? `, and some of them lie close together: ${close.map((b) => b.n).join(", ")}` : ""}`}>
           <path d="M110 10V210M10 110H210" className="btw__axis" />
-          {places.map(([x, y], k) => <circle key={k} cx={x.toFixed(1)} cy={y.toFixed(1)} r={k ? 5 : 7} className={k ? "btw__open" : "btw__root"} />).reverse()}
+          {places.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k ? 5 : 7} className={k ? "btw__open" : "btw__root"} />).reverse()}
           {close.map((b, k) => (
             <g key={k}>
               <path d={lead(b)} className="btw__lead" />
@@ -56,7 +54,7 @@ export default function Corners() {
         <p className="big">
           {s.length ? `The sum has ${n} ${n === 1 ? "image" : "different images"}, so the degree ${n}.` : "Nothing is chosen, and the sum is 0."}
         </p>
-        {close.length > 0 && <p>Each small number says how many different images lie close together at the other end of its line.</p>}
+        {close.length > 0 && <p>Each small number counts the different images whose marks form a group at the other end of its line. In a group each mark touches or overlaps another one.</p>}
         <p>
           {n > 1 && (n < 7 || close.length > 0) ? `The sets are ${all.map((t) => `{${t.join(", ")}}`).join(", ")}. ` : ""}
           {n === 2 && <>The two sums are the roots of X² + X {m > 0 ? "−" : "+"} {Math.abs(m)}, so they are (−1 ± √{p % 4 === 1 ? p : `−${p}`})/2.</>}

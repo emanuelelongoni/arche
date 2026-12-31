@@ -193,7 +193,7 @@ piles:
     - ''
     - The factor $x$ is continuous on the whole line, and a linear equation $y'' = q(x)y$ with such a factor has solutions on the whole line.
     answer: 1
-    explanation: Rounding adds a tiny multiple of the solution $u$ with $u(0) = 0$ and $u'(0) = 1/\operatorname{Ai}(0)$. For $x > 0$ we have $u'' = xu > 0$, so $u$ grows, and a calculation gives $u(10) \approx 1.4 \cdot 10^9$. With the starting values $0.355028$ and $-0.258819$ the multiple is about $1.3 \cdot 10^{-7}$, and even the exact solution is about $185$ at $10$. Only multiples of the exact pair $\operatorname{Ai}(0)$, $\operatorname{Ai}'(0)$ belong to solutions that tend to $0$.
+    explanation: Let $u$ be the solution with $u(0) = 0$ and $u'(0) = 1/\operatorname{Ai}(0)$. The solution with the rounded values is a multiple of $\operatorname{Ai}$, with a factor very near to $1$, plus a tiny multiple of $u$. For $x > 0$ we have $u'' = xu > 0$, so $u$ grows, and a calculation gives $u(10) \approx 1.4 \cdot 10^9$. With the starting values $0.355028$ and $-0.258819$ the factor before $u$ is about $1.3 \cdot 10^{-7}$, and even the exact solution is about $185$ at $10$. Only multiples of the exact pair $\operatorname{Ai}(0)$, $\operatorname{Ai}'(0)$ belong to solutions that tend to $0$.
     lean:
       status: open
       scope: To be written.

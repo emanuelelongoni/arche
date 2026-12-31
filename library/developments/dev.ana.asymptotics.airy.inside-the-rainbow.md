@@ -68,7 +68,7 @@ For which $X$ is the cosine $0$? Compute the first such $X$ with $\bigl(\frac{9\
 $\frac23X^{3/2} - \frac\pi4 = \frac\pi2 + (k - 1)\pi$ for $k = 1, 2, \ldots$, which means $X = \bigl(\frac{3\pi(4k - 1)}8\bigr)^{2/3}$. For $k = 1$ this is $2.32$. The first zero of the true function to the left of $0$ is [at $-2.338$][^numbers]. The formula is meant for large $X$, but it is good already here.
 :::
 
-[^numbers]: This zero and the brightest place below come from a calculation. Put $\operatorname{Ai}(x) = \sum a_jx^j$ into $\operatorname{Ai}'' = x\operatorname{Ai}$, the equation of a later part. This gives $a_2 = 0$ and $a_{j + 3} = \frac{a_j}{(j + 2)(j + 3)}$, with $a_0 \approx 0.355028$ and $a_1 \approx -0.258819$. For $|x| \le 2.34$ a few terms suffice. They show that $\operatorname{Ai}'$ changes its sign between $-1.0188$ and $-1.0187$, and $\operatorname{Ai}$ between $-2.3382$ and $-2.3381$, and that there are no other such places between these and $0$.
+[^numbers]: This zero and the brightest place below come from a calculation. It stands in the last problem.
 
 ## Dark: over a pass
 
@@ -100,7 +100,7 @@ This was your guess about the brightest place. Compare:
 
 [The brightest place][^brightest] lies inside, at $x \approx -1.02$. At the border itself there is only $44$ per cent of the greatest brightness. At $x = 1$, in what the rays call shadow, there are still $6$ per cent, and at $x = 2$ less than half a per cent.
 
-[^brightest]: Let $a \approx -1.0188$ be the last place where $\operatorname{Ai}' = 0$. For $x < 0$ let $E(x) = \operatorname{Ai}(x)^2 - \frac1x\operatorname{Ai}'(x)^2$. This is at least $\operatorname{Ai}(x)^2$. From $\operatorname{Ai}'' = x\operatorname{Ai}$ one gets $E' = \frac1{x^2}\operatorname{Ai}'^2 \ge 0$. So for $x \le a$ we have $\operatorname{Ai}(x)^2 \le E(x) \le E(a) = \operatorname{Ai}(a)^2$. From $a$ to $0$ the function is positive and falls. And beyond $0$ its square falls, by the first problem below.
+[^brightest]: Let $a \approx -1.0188$ be the only place between $-2.34$ and $0$ where $\operatorname{Ai}' = 0$. (The last problem shows that there is just one.) For $x < 0$ let $E(x) = \operatorname{Ai}(x)^2 - \frac1x\operatorname{Ai}'(x)^2$. This is at least $\operatorname{Ai}(x)^2$. From $\operatorname{Ai}'' = x\operatorname{Ai}$ one gets $E' = \frac1{x^2}\operatorname{Ai}'^2 \ge 0$. So for $x \le a$ we have $\operatorname{Ai}(x)^2 \le E(x) \le E(a) = \operatorname{Ai}(a)^2$. From $a$ to $0$ the function is positive and falls. And beyond $0$ its square falls, by the first problem below.
 
 :::atom ana.asymptotics.airy | Airy's function
 For $c > 0$ and $x \in \mathbb C$ let
@@ -172,11 +172,11 @@ If $yy'$ were $\ge 0$ at some $x_0 \ge 0$, it would be positive from there on. T
 :::
 
 :::write drops proof | Large drops, narrow stripes
-Let $\lambda > 0$ and let $\theta$ be a real number. Show that $\int_{-\infty}^\infty e^{i\lambda(t^3/3 + \theta t)}\,dt = 2\pi\lambda^{-1/3}\operatorname{Ai}(\lambda^{2/3}\theta)$. In a drop $\lambda$ grows like its radius, and $\theta$ is the angle to the border, up to scale. What happens to the stripes if all drops become eight times as large? Why are the stripes hard to see if there are many drops of very different sizes?
+Let $\lambda > 0$ and let $\theta$ be a real number. Show that $\int_{-\infty}^\infty e^{i\lambda(t^3/3 + \theta t)}\,dt = 2\pi\lambda^{-1/3}\operatorname{Ai}(\lambda^{2/3}\theta)$. In a drop $\lambda$ grows like its radius, and $\theta$ is the angle to the border, up to scale. What happens to the stripes if all drops become eight times as large? Why can the stripes be hard to see if there are drops of many different sizes?
 +++ hint
 Which substitution turns $\lambda\frac{t^3}3$ into $\frac{u^3}3$?
 +++
-With $t = \lambda^{-1/3}u$ the exponent is $i\bigl(\frac{u^3}3 + \lambda^{2/3}\theta u\bigr)$, and $dt = \lambda^{-1/3}\,du$. This is the claim. A dark stripe lies where $\lambda^{2/3}\theta$ is a zero of $\operatorname{Ai}$. If $\lambda$ becomes $8$ times as large, all the angles are divided by $8^{2/3} = 4$: the stripes move close to the border and to each other. If drops of many sizes give light of about the same strength, the dark stripes of some sizes lie on the bright ones of others, and the sum has hardly any dark places. And if all drops are large, the stripes may be too fine for the eye. So stripes that one sees well suggest drops that are small and nearly equal.
+With $t = \lambda^{-1/3}u$ the exponent is $i\bigl(\frac{u^3}3 + \lambda^{2/3}\theta u\bigr)$, and $dt = \lambda^{-1/3}\,du$. This is the claim. A dark stripe lies where $\lambda^{2/3}\theta$ is a zero of $\operatorname{Ai}$. If $\lambda$ becomes $8$ times as large, all the angles are divided by $8^{2/3} = 4$: the stripes move close to the border and to each other. At a fixed angle inside the bright side the phase of the cosine grows with $\lambda$. If the sizes spread these phases over many different parts of a turn, and the drops give light of about the same strength, some are bright where others are dark, and the sum tends to have less contrast. (There are special mixtures of sizes for which many dark places still meet.) And if all drops are large, the stripes may be too fine for the eye. So stripes that one sees well suggest drops that are small and nearly equal.
 :::
 
 :::write closer proof | Closer and closer
@@ -185,4 +185,20 @@ Let $X_k = \bigl(\frac{3\pi(4k - 1)}8\bigr)^{2/3}$. Show that $\sqrt{X_k}\,(X_{k
 With $S(X) = \frac23X^{3/2}$ we have $S(X_{k + 1}) - S(X_k) = \pi$ and $S'(X) = \sqrt X$. Use the mean value theorem.
 +++
 $\pi = S(X_{k + 1}) - S(X_k) = \sqrt\xi\,(X_{k + 1} - X_k)$ for some $\xi$ between $X_k$ and $X_{k + 1}$. As $\frac{X_{k + 1}}{X_k} = \bigl(\frac{4k + 3}{4k - 1}\bigr)^{2/3} \to 1$, also $\frac{\sqrt\xi}{\sqrt{X_k}} \to 1$, and the claim follows. These are the zeros of the cosine. The zeros of $\operatorname{Ai}$ itself have the same property: by the footnote on swinging, two neighbours $-a$ and $-b$ with $a < b$ satisfy $\frac\pi{\sqrt b} \le b - a \le \frac\pi{\sqrt a}$. So the stripes become narrower towards the inside, like $\frac1{\sqrt X}$. In our model the phases of the two rays differ by $\frac43X^{3/2}$, before the two eighths of a turn, and this grows faster and faster.
+:::
+
+:::write numbers proof | Four signs
+Show that $\operatorname{Ai}'$ has exactly one zero between $-2.34$ and $0$, and that it lies between $-1.0188$ and $-1.0187$. Show the same for $\operatorname{Ai}$, with $-2.3382$ and $-2.3381$. You may use a computer for adding up.
++++ hint
+Put $\operatorname{Ai}(x) = \sum a_jx^j$ into $\operatorname{Ai}'' = x\operatorname{Ai}$. For $a_0$ and $a_1$ turn the path to the rays with the angles $\pm60$ degrees, and for "exactly one" use the angle of the note on swinging.
++++
+*The first two coefficients.* On the rays $z = re^{\pm i\pi/3}$ we have $\frac{z^3}3 = -\frac{r^3}3$. This gives
+$$a_0 = \operatorname{Ai}(0) = \frac{\sqrt3}{2\pi}\int_0^\infty e^{-r^3/3}\,dr$$
+and
+$$a_1 = \operatorname{Ai}'(0) = -\frac{\sqrt3}{2\pi}\int_0^\infty r\,e^{-r^3/3}\,dr .$$
+One may turn the path. Go along the imaginary axis to $\pm iR$ and from there straight to the right to the rays. For $z = u \pm iR$ with $0 \le u \le \frac R{\sqrt3}$ the real part of $\frac{z^3}3$ is at most $-\frac89uR^2$, so these pieces tend to $0$, also with a factor $z$. Now integrate the exponential series from $0$ to $4$ up to its term with $r^{240}$. The next term bounds the error, and the integrals of $r^je^{-r^3/3}$ beyond $4$ are at most $4^{j - 2}e^{-64/3}$ for $j = 0, 1$. The result is $a_0 = 0.3550280539$ and $a_1 = -0.2588194038$ with errors below $10^{-10}$.
+
+*The signs.* The equation gives $a_2 = 0$ and $a_{j + 3} = \frac{a_j}{(j + 2)(j + 3)}$. Take the terms up to $x^{33}$. For $|x| \le 2.34$ all later ones together are below $10^{-12}$, also after one derivative, and the errors of $a_0$ and $a_1$ are multiplied by less than $14$. At $-1.0188$ and $-1.0187$ the values of $10^6\operatorname{Ai}'$ are about $3.84$ and $-50.73$. At $-2.3382$ and $-2.3381$ those of $10^6\operatorname{Ai}$ are about $-64.92$ and $5.20$. So there is a zero in each of the two short intervals.
+
+*No others.* Let $v(s) = \operatorname{Ai}(-s)$ and $k = \sqrt{2.34}$, and follow the angle $\theta$ of $v' + ikv$. At $s = 0$ it is $\arctan\frac{ka_0}{-a_1} < 1.127$. For $0 < s \le 2.34$ its rate $k\,\frac{v'^2 + sv^2}{v'^2 + k^2v^2}$ is positive and at most $k$. So $\theta$ rises strictly and stays below $1.127 + 2.34k < 4.71 < \frac{3\pi}2$. Hence it takes the value $\frac\pi2$, where $v' = 0$, and the value $\pi$, where $v = 0$, at most once each.
 :::

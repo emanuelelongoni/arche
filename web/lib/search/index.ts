@@ -91,10 +91,11 @@ function opening(md: string, most: number): string {
 const FALSE = /^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?(?:\s*\([\s\S]*\))?(?::\s*|[.\s]*$)|\s*\(false\)\.?$/gi;
 /** Before words that are only a part of a false claim. Its beginning is often a true sentence that sets the scene. */
 export const FROM = "From a false claim:";
+/** What follows a claim about how it fails is no part of it. */
+const COMMENT = /\s+(?:It fails (?:at|even)|Two relatives, also false|Also false|This is the last inference)\b[\s\S]*$/;
 /** The claim where it is short enough to stand whole, and otherwise how it begins. */
 function claimed(body: string): { text: string; cut: boolean } {
-  // What follows a claim about how it fails is no part of it.
-  const whole = claimOf(body.replace(/^\s*\*\*([\s\S]+?)\*\*/, "")).replace(/\s+(?:It fails (?:at|even)|Two relatives, also false|Also false|This is the last inference)\b[\s\S]*$/, "");
+  const whole = claimOf(body.replace(/^\s*\*\*([\s\S]+?)\*\*/, "")).replace(COMMENT, "");
   // Another paragraph, a list or a table: more than fits into a line.
   const parts = whole.split(/\n\s*\n(?!\s*\$\$)|\n(?=\s*(?:[-|>#:]|\d+\.\s))/);
   const text = opening(parts[0], 240);
@@ -112,7 +113,7 @@ export function falseClaim(a: { title?: string; body: string }): ({ said: string
   const some = cut ? { cut } as const : {};
   const name = a.title ?? lead;
   if (!name) return { said: claim, ...some };
-  const bare = name.replace(FALSE, "").trim();
+  const bare = name.replace(FALSE, "").replace(COMMENT, "").trim();
   if (bare !== name.trim() && !bare) return { said: claim, ...some };
   // "The middle group need not be normal" is false in one setting and true in general.
   if (bare !== name.trim() && !/\bneed not\b/i.test(bare)) return { said: bare };
@@ -169,7 +170,7 @@ function* entries(): Generator<Entry> {
     const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length, ...(untrue && (a !== about ? { lead: "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length, ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
       names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };

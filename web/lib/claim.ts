@@ -1,7 +1,7 @@
 // What a false claim claims, read out of its text.
 const PIECE = String.raw`(?:\[\[[^\]]*\]\]|\$[^$]*\$|[^.$[])`;
 /** "This is [[…]] with the hypothesis … dropped." The label beside the claim says it already. */
-const ORIGIN = new RegExp(String.raw`\s*(?:This is|This drops|It is (?:part|statement|the)\b)${PIECE}*\[\[[^\]]*\]\]${PIECE}*\.(?=\s|$)`, "g");
+const ORIGIN = new RegExp(String.raw`\s*(?:This is|This drops|It is (?:part\b|statement\b|the\b|(?=\[\[)))${PIECE}*\[\[[^\]]*\]\]${PIECE}*\.(?=\s|$)`, "g");
 const LEAD = /^(?:\*{1,2})?(?:The false claim|The claim is that|It is claimed that|The claim|Claim \(refuted\)|False claim|False statement|Refuted claim|The following(?: claim| assertion| converse| implication)? is false|False(?=[.:]))(?:\s*\((?:\$[^$]*\$|[^)$])*\))?[.:]?(?:\*{1,2})?[.:]?\s*/;
 /** A paragraph after the claim begins with a word or two of its own, or explains. */
 const AFTER = /\n\s*\n\*{1,2}[A-Z][\s\S]*$|\s+\*{1,2}(?:Why|What|Where|Witness|When|The step|No smaller)\b[\s\S]*$/;

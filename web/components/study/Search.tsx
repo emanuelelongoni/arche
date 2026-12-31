@@ -5,6 +5,7 @@ import type { SearchJourney } from "../../app/way/resume";
 import { useReference } from "./Reference";
 import { memo, startTransition, type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fold, isSmall, stem } from "../../lib/search/words";
+import { flushSync } from "react-dom";
 import { useFound } from "./find";
 import "./search.css";
 
@@ -153,6 +154,7 @@ export function Search({ route, browse, close, follow }: {
     const dialog = box.current?.closest(".going");
     if (dialog) dialog.scrollTop = backTo.current;
     backTo.current = null;
+    draw(places);
   }, [current]);
   const links = () => [...(list.current?.querySelectorAll<HTMLAnchorElement>("li > a") ?? [])];
   useEffect(() => {
@@ -165,6 +167,8 @@ export function Search({ route, browse, close, follow }: {
 
   const keys = (e: KeyboardEvent) => {
     if (e.nativeEvent.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    // The arrows go through all answers, also before typing has rested.
+    if (e.key === "ArrowDown" && !whole) flushSync(() => draw(places));
     const all = links();
     const here = all.indexOf(document.activeElement as HTMLAnchorElement);
     const inBox = document.activeElement === box.current;

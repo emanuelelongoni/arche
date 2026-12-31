@@ -104,7 +104,7 @@ test("a false claim is never shown as if it were true", () => {
   for (const d of claims) assert.ok(d.lead || d.claim, d.id);
   // What stands behind "Not true:" is the whole claim: no label of its own, no beginning that may be true, no comment on it.
   const said = claims.filter((d) => !d.cut && d.lead !== FROM).map((d) => [d.id, d.claim ?? d.name]);
-  assert.deepEqual(said.filter(([, s]) => /^\W*(?:the |this |a )?(?:following )?(?:false |refuted )?(?:claim|statement|assertion|implication|converse)\b(?! that)|\b(?:is|also) false\.|why it is tempting|\bneed not be normal|[…:]$/i.test(s)), []);
+  assert.deepEqual(said.filter(([, s]) => /^\W*(?:the |this |a )?(?:following )?(?:false |refuted )?(?:claim|statement|assertion|implication|converse)\b(?! that)|\b(?:is|also) false[.:]|why it is tempting|\bneed not be normal|[…:]$/i.test(s)), []);
   assert.deepEqual(index().docs.filter((d) => d.lead && /^\W*(?:the )?(?:false )?claim\W*$/i.test(d.plain)).map((d) => d.id), []);
 });
 

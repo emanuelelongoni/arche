@@ -29,7 +29,7 @@ If `reply` says NOT DONE, the editor has changed the comment meanwhile. List aga
 
 ## What a run may change by itself
 
-The texts, drills and figures in `library/`, the pages, components, scenes and styles of the site, and the programs that draw figures. **Without the owner's yes it changes nothing else**: no rules (`AGENTS.md`, `docs/`, `.claude/`, any README or CONTRACT), no workflows, tools, build, deployment or package files, no Lean, certificates or evidence, no server code and no other code in `web/lib/`, nothing of accounts, sign-in, privacy or the editors' comments, and in no component a line that keeps what readers write. It takes no file away, and no name of a question or drill, since readers' answers are kept under these names. The plan of what is to exist, `docs/proposals/levels/`, is the owner's too. The exact list is in `tools/editorial.py`. Before each merge, on the finished branch:
+The texts, drills and figures in `library/`, the pages, components, scenes and styles of the site, and the programs that draw figures. **Without the owner's yes it changes nothing else**: no rules (`AGENTS.md`, `docs/`, `.claude/`, any README or CONTRACT), no workflows, tools, build, deployment or package files, no Lean, certificates or evidence, no server code and no other code in `web/lib/`, nothing of accounts, sign-in, privacy or the editors' comments, and in no component a line that keeps what readers write. It takes no file away, and no name of a question, drill or pile, since what readers did is kept under these names. The plan of what is to exist, `docs/proposals/levels/`, is the owner's too. The exact list is in `tools/editorial.py`. Before each merge, on the finished branch:
 
 ```sh
 git fetch origin claude/inquiry-uniform-fibres &&

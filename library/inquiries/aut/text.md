@@ -653,7 +653,7 @@ And there are other limits.
 - *Before you divide,* ask whether a renaming other than the neutral one leaves some thing as it is. If none does, dividing gives the number of shapes. If one does, it gives the total weight.
 
 :::answer 3
-Symmetries say how often the same thing is described. So one divides by them. If all $N$ forms are equally likely, as with networks and tables, a shape with $s$ symmetries has the probability $\frac g{Ns}$. With groups made of random rules one divides by $s$ to count the kernels, and for each fixed finite commutative group $A$ whose number of elements is a power of $p$ the probability goes to $\frac{c_p}s$ as the number of elements and rules grows. For this $k$ must be so large that $p^{k-1}x = 0$ for all $x$ in $A$. It may also grow.
+Symmetries say how often the same thing is described. So one divides by them. If all $N$ forms are equally likely, as with networks and tables, a shape with $s$ symmetries has the probability $\frac g{Ns}$. With groups made of random rules one divides by $s$ to count the kernels, and for each fixed finite commutative group $A$ whose number of elements is a power of $p$ the probability goes to $\frac{c_p}s$ as the number of elements and rules grows. For this it is enough that $k$ is so large that $p^{k-1}x = 0$ for all $x$ in $A$. It may also grow.
 :::
 
 # Your turn
@@ -683,7 +683,7 @@ $$\frac1{c_1} + \dots + \frac1{c_k} = \frac{|G|}{|G|} = 1 .$$
 
 A positive fraction $q$ can be written as a sum of $k$ fractions $\frac1c$ in only finitely many ways. For $k = 1$ that is clear. In general the largest of the $k$ fractions is at least $\frac qk$, so its $c$ is at most $\frac kq$. For each of these finitely many $c$ the rest $q - \frac1c$ is a sum of $k - 1$ such fractions, in finitely many ways.
 
-So for a given $k$ only finitely many numbers $c$ can occur. The element $1$ commutes with everything, so one of them is $|G|$. So $|G|$ is bounded. And there are only finitely many tables with a given number of letters. ([Edmund Landau proved this in $1903$.](A:grp.actions.finitely-many-groups-with-k-classes))
+So for a given $k$ only finitely many numbers $c$ can occur. The element $1$ commutes with everything, so one of them is $|G|$. So $|G|$ is bounded. And there are only finitely many tables with a given number of letters. Thus [only finitely many finite groups, up to isomorphism, have exactly $k$ classes](A:grp.actions.finitely-many-groups-with-k-classes).
 :::
 
 :::try polynomials
@@ -727,7 +727,7 @@ So they supposed: *for each odd prime number $p$ the $p$-part of the class group
 And what about all finite groups? Of the nearly fifty thousand million shapes of groups with at most $2000$ elements, [more than $99$ of a hundred have exactly $1024$ elements](A:grp.classification.eg-census-of-small-groups). It is believed that nearly all finite groups have a power of $2$ as the number of their elements. Nobody has proved it.
 
 :::ours
-How often does a shape occur? First count its forms. If every form is equally likely, a shape with $s$ symmetries has an $s$th part of what it would have if only the trivial one were there. So the star is rare, and the most symmetric group has the fewest tables. But each single table is as likely as any other.
+How often does a shape occur? First count its forms. If a group of $g$ renamings acts on $N$ equally likely forms, a shape with $s$ symmetries has $\frac gs$ forms, and so the probability $\frac g{Ns}$. So the star is rare, and the most symmetric group has the fewest tables. But each single table is as likely as any other.
 
 One need not see the names. A group that comes out of random numbers has never been given a name. But we know it only by the maps that lead to it, and these are repeated by its symmetries. So the same $\frac1s$ appears. The factor before it goes to $c_p$ for each fixed group, if $k$ is large enough for that group.
 

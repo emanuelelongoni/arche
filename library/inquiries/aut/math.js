@@ -90,12 +90,15 @@ export const left = (p, given) => {
 export const nameOf = (p, e) => (e.length ? e.map((x) => `ℤ/${p ** x}`).join(" × ") : "only 0");
 
 // ---- All groups together
-/** The number of symmetries of the product of all Z/p^e, for e in the list. */
+/** The number of symmetries of the product of all Z/p^e, for e in the list of positive exponents. Calculated with whole numbers, so it is exact
+ * as long as the result is a safe integer; a larger one is rounded only at the end. */
 export const symmetriesOf = (p, e) => {
-  let v = 1;
-  for (let i = 1; i <= Math.max(0, ...e); i++) v *= p ** (e.filter((x) => x >= i).length ** 2);
-  for (const i of new Set(e)) for (let j = 1; j <= e.filter((x) => x === i).length; j++) v *= 1 - p ** -j;
-  return Math.round(v);
+  const P = BigInt(p);
+  let power = 0, v = 1n;
+  for (let i = 1; i <= Math.max(0, ...e); i++) power += e.filter((x) => x >= i).length ** 2;
+  // each factor 1 - p^-j is (p^j - 1) / p^j
+  for (const i of new Set(e)) for (let j = 1; j <= e.filter((x) => x === i).length; j++) (v *= P ** BigInt(j) - 1n), (power -= j);
+  return Number(v * P ** BigInt(power));
 };
 export const partitions = (n, most = n) => (n === 0 ? [[]] : Array.from({ length: Math.min(n, most) }, (_, i) => Math.min(n, most) - i).flatMap((a) => partitions(n - a, a).map((r) => [a, ...r])));
 /** The ways to write n as a sum of m whole numbers, the largest first. */

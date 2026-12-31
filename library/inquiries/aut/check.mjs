@@ -79,7 +79,7 @@ for (const p of [2, 3]) for (const m of [1, 2, 3]) {
   assert.equal(t, gen([4]) / 2 + gen([2, 2]) / 6);
 }
 // the scales
-for (const [p, e, v] of [[2, [3], 4], [2, [2, 1], 8], [2, [1, 1, 1], 168], [3, [2], 6], [3, [1, 1], 48], [2, [], 1], [3, [2, 1], 108]]) assert.equal(X.symmetriesOf(p, e), v);
+for (const [p, e, v] of [[2, [3], 4], [2, [2, 1], 8], [2, [1, 1, 1], 168], [3, [2], 6], [3, [1, 1], 48], [2, [], 1], [3, [2, 1], 108], [3, [2, 2, 2, 1, 1], 5639552984452608]]) assert.equal(X.symmetriesOf(p, e), v);
 assert.deepEqual([X.madeOf(0, 3), X.madeOf(0, 0), X.network(1)], [[[]], [], []]);
 for (const p of [2, 3]) for (const m of [1, 2, 3]) near(X.partitions(m).reduce((s, e) => s + 1 / X.symmetriesOf(p, e), 0), X.madeOf(m, 400).reduce((s, e) => s + p ** -e.reduce((a, b) => a + b, 0), 0), 1e-4);
 // the ten shapes on the scales weigh 61/24, and the bound for the infinite product

@@ -60,7 +60,9 @@ The text of the proof never says that $F$ lies between $A$ and $C$. It only writ
 - in which order points stand on a line, and on which side of a line a point is;
 - whether three points are exactly on one line, or two lengths exactly equal.
 
-For the second kind take a triangle with the sides $7, 8, 9$. The centre of the inscribed circle seems to lie on the line through the circumcentre and the centroid. It misses this line by $\frac1{\sqrt{89}}$, which is about $0.106$, and [only a proof can say so for certain](/read/dev.geo.triangle.formula.one-odd-power).
+For the second kind take a triangle with the sides $7, 8, 9$. The centre of the inscribed circle seems to lie on the line through the circumcentre and the centroid. It misses this line by $\frac1{\sqrt{89}}$, which is about $0.106$, and only [a calculation][^miss] can say so for certain. [Another page](/read/dev.geo.triangle.formula.one-odd-power) shows that it misses the line in every triangle with three different sides.
+
+[^miss]: Let $A = (0, 0)$, $B = (9, 0)$ and $C = \left(\frac{16}3, \frac{8\sqrt5}3\right)$, so that $|BC| = 7$ and $|CA| = 8$. The circumcentre is $\left(\frac92, \frac3{\sqrt5}\right)$ and the centroid is $\left(\frac{43}9, \frac{8\sqrt5}9\right)$. Both lie on the line $26x - 5\sqrt5\,y = 102$. The centre of the inscribed circle is $\frac{7A + 8B + 9C}{24} = (5, \sqrt5)$. Its distance from the line is $\frac{|130 - 25 - 102|}{\sqrt{676 + 125}} = \frac3{\sqrt{801}} = \frac1{\sqrt{89}}$.
 
 This does not mean that one should do without drawings. One should take out of them each time what one uses, write it down as a sentence, and ask whether it holds for *all* triangles. A second drawing of a quite different triangle often does it. The cheapest test is a triangle with numbers.
 
@@ -128,9 +130,9 @@ The triangle with the sides $a = 19 + \sqrt{41}$, $b = 50$, $c = 40$ has two equ
 :::
 
 :::pause
-Somebody announces a proof of the theorem on bisectors that uses only identities between the sides, and never that something is positive. Why can you put it aside without reading it?
+Somebody announces a proof of the theorem on bisectors that uses only identities between the sides, and never that something is positive. Put $-c$ in the place of $c$ in every step. What must go wrong?
 +++
-Put $-c$ in the place of $c$ in every step. An identity stays true wherever its two sides have a meaning. If this were so for all steps, the same proof would show the theorem for exterior bisectors. But there it is false. *So each proof must at some place use a sign*, or something else that is different for the exterior angles. That can be hidden in a division: to cancel the factor $Q$ one must know that it is not $0$, and for the triangle above it becomes $0$ when $c$ is replaced by $-c$.
+An identity stays true wherever its two sides have a meaning. If this were so for all steps, the same proof would show the theorem for exterior bisectors. But there it is false. *So each proof must at some place use a sign*, or something else that is different for the exterior angles. That can be hidden in a division: to cancel the factor $Q$ one must know that it is not $0$, and for the triangle above it becomes $0$ when $c$ is replaced by $-c$.
 :::
 
 The same thing decided about the false proof at the beginning: a sum and a difference, that is, a sign.
@@ -157,7 +159,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Test a proof on one example with numbers. If the result is false there, go through the steps with the numbers, and the wrong one shows itself.
 - From a drawing one takes silently the order of points. Say it as a sentence, and ask whether it always holds.
 - If a converse has no symmetry to start with, compare the unequal cases. If "smaller" always leads to "larger", then "equal" can only come from "equal".
-- Ask of a proof where it uses a sign. If all its steps, the divisions too, keep a meaning and stay true when the signs are changed, it also proves what comes out then, and this may be false.
+- Ask of a proof where it uses a sign. Change a sign in all its steps, in the hypotheses too. If the changed hypotheses hold and every step keeps its meaning and stays valid, the changed conclusion is proved as well. If you know that this conclusion is false, look for the step that fails, for example a division by something that has become $0$.
 :::
 
 ## Problems

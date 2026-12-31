@@ -38,7 +38,7 @@ export default function OwnDrawing() {
   const says = none
     ? "The three points are on one line. This is no triangle."
     : !f
-      ? "Here AB and AC are equal. The bisector is itself the perpendicular in the middle of BC, and the proof has nothing to do."
+      ? "Here AB and AC are equal. The bisecting ray from A lies on the line that is perpendicular to BC in its middle. So there is no single point K, and the proof has nothing to do."
       : "AE and AF are equal, and EB and FC are equal.";
   const o = none ? null : circumcentre(t);
   const wide = o !== null && far(o, a) >= 60;

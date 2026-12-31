@@ -163,6 +163,17 @@ export function bends(ps: readonly P3[]) {
 export const summits = (ps: readonly P3[], e: P3) => { const h = ps.map((p) => dot(p, e)); return h.flatMap((x, i) => (x > h.at(i - 1)! && x > h[(i + 1) % h.length] ? [i] : [])); };
 /** The first k of n directions that are spread evenly over the sphere, taken in a mixed order. */
 export const direction = (k: number, n: number): P3 => { const j = (k * 7919) % n, z = 1 - (2 * j + 1) / n, r = Math.sqrt(1 - z * z), a = j * Math.PI * (3 - Math.sqrt(5)); return [r * Math.cos(a), r * Math.sin(a), z]; };
+/** Is a side of the polygon level if e is up? */
+export const isLevel = (ps: readonly P3[], e: P3) => { const h = ps.map((p) => dot(p, e)); return h.some((x, k) => Math.abs(x - h.at(k - 1)!) < 1e-6); };
+/** The mean number of summits over n directions without a level side: the first ones of `all` even directions, and then others in place of those that had to be left out. */
+export function held(ps: readonly P3[], n: number, all: number) {
+  let [sum, got] = [0, 0];
+  for (let k = 0; got < n; k++) {
+    const e = k < all ? direction(k, all) : direction(k - all, 997);
+    if (!isLevel(ps, e)) { sum += summits(ps, e).length; got++; }
+  }
+  return sum / n;
+}
 /** Three directions, the last one e, for a drawing with e upwards. */
 export function frame(a: number, b: number): [P3, P3, P3] {
   const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];

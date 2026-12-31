@@ -39,7 +39,7 @@ So the proof for the plane, which follows the angle of the direction, does not h
 
 ## The shadow on a line
 
-A shadow in a plane does not show the true angles. It may show a larger one or a smaller one. Go one step further and take the shadow on a *line*. That seems to destroy everything: on a line there are only two directions.
+A shadow in a plane need not show the true angles. It may show a larger one or a smaller one. Go one step further and take the shadow on a *line*. That seems to destroy everything: on a line there are only two directions.
 
 Choose a direction $e$ in space and call it "up". Now each corner has only its height. On the way through a corner one of two things happens. Either one goes on in the same sense, up or down, and the shadow turns by $0^\circ$. Or one comes from below and goes down again, or the other way round, and the shadow turns by $180^\circ$. (We leave out the few directions $e$ for which some side is level.)
 
@@ -93,9 +93,9 @@ Let a closed curve in space of length $L > 0$ be parametrised by arc length, wit
 
 ## What it means to undo a knot
 
-Take a closed polygon that does not meet itself. When is it knotted? Our first idea may be: it is not knotted if it can be moved to a square without passing through itself. But this is too generous. Tie a small knot into one side of a square, and let this knotted piece shrink, always in the same form, until it vanishes in a point. At each moment the way does not meet itself, and at the end the square is left. That should not count.
+Take a closed polygon that does not meet itself. When is it knotted? Our first idea may be: it is not knotted if it can be moved to a square without passing through itself. But this is too generous. Tie a small knot into one side of a square, and let this knotted piece shrink, always in the same form, and with it the share of the rope that it takes. At the end one point of the square is left of it. At each moment, also at the end, the way does not meet itself, and it has moved continuously to the square. That should not count.
 
-So one asks that *the whole space* moves, as if the rope lay in clear jelly. A closed polygon is *not knotted* if there is a continuous motion $H_t$ of the whole space, $0 \le t \le 1$, that begins with $H_0$ at rest, in which each $H_t$ is continuous and has a continuous inverse, and which carries the polygon to the border of a flat square. In this motion a knot cannot be pulled into a point, because the jelly around it cannot vanish.
+So one asks that *the whole space* moves, as if the rope lay in clear jelly. A closed polygon is *not knotted* if there is a continuous motion $H_t$ of the whole space, $0 \le t \le 1$, that begins with $H_0$ at rest, in which each $H_t$ is continuous and has a continuous inverse, and which carries the polygon to the border of a flat square. In this motion one may pull a knot as tight as one likes. But it cannot vanish in a point, because the jelly around it cannot vanish.
 
 ## One summit is not enough for a knot
 
@@ -127,11 +127,11 @@ This is the theorem of Fáry and Milnor, from 1949 and 1950. Milnor was a studen
 
 Is $720^\circ$ far too low? The polygon with the corners
 $$\begin{gathered}(3,2,2),\ (3,3,0),\ (-1,-2,-1), \\ (1,1,3),\ (3,2,-3),\ (-3,-3,-2)\end{gathered}$$
-is knotted, and its outer angles add up to about $723.7^\circ$. As three of six corners can be summits at most, the mean $\frac{723.7}{360} \approx 2.01$ says that in about 99 of 100 positions it has exactly two summits. That it cannot be undone is a different matter, for the bound says only what a knot would need. [Seen along the first axis][^axis] it gives a drawing like the following one, of the simplest knot.
+is knotted, and its outer angles add up to about $723.7^\circ$. As three of six corners can be summits at most, the mean $\frac{723.7}{360} \approx 2.01$ says that in about 99 of 100 positions it has exactly two summits. That it cannot be undone is a different matter, for the bound says only what a knot would need. [Seen along the first axis][^axis] it gives a drawing with three crossings, like the following one of a trefoil.
 
 The [drawing of a trefoil][^trefoil] has three crossings, and it consists of three arcs, since the lower rope is interrupted at each crossing. Give the arcs the numbers $0$, $1$, $2$. At each crossing the three arcs meet, and *twice the number of the upper one is the sum of the two lower ones modulo $3$*. [The number of such colourings stays the same](/atom/top.knots.colouring) if one changes the drawing by certain small moves, and by a theorem of Reidemeister these are enough for every motion in which the space around the rope moves along. A ring without crossings has only one arc, so it has $3$ colourings. The trefoil has at least $4$, these three with one number for all arcs and ours. *So nobody will ever undo it.*
 
-[^axis]: Number the sides from $1$ to $6$, beginning at the first corner. In the drawing side $4$ passes over side $2$, side $2$ over side $6$, and side $6$ over side $4$, and there are no other crossings. On the way around one meets these three in turn, twice, and goes alternately under and over. So at each crossing all three arcs meet.
+[^axis]: Number the sides from $1$ to $6$, beginning at the first corner. Look from the side where the first coordinate is large. In the drawing side $4$ passes over side $2$, side $2$ over side $6$, and side $6$ over side $4$, and there are no other crossings. (At these three places the first coordinates differ by $\frac8{31}$, $\frac23$ and $\frac{10}{17}$. From the other side one sees the mirror image, with over and under exchanged.) On the way around one meets these three in turn, twice, and goes alternately under and over. So at each crossing all three arcs meet.
 
 [^trefoil]: ![trefoil]
   A trefoil with its three arcs. At each crossing all three meet.
@@ -143,8 +143,10 @@ The [drawing of a trefoil][^trefoil] has three crossings, and it consists of thr
 :::pause
 A closed polygon has $K \ge 4\pi$. Is it knotted?
 +++
-No. Think of the plus sign, with $K = 1080^\circ$. It lies in a plane, and each ray from its middle meets it once. So one can stretch the space along these rays until it is the border of a square. *Whoever bends much need not tie a knot.* The same is true for a star with $m$ tips, and with thin tips it turns by almost $180^\circ$ at each of them. So $K$ can be as large as one likes for a simple ring.
+No. Think of the plus sign, with $K = 1080^\circ$. It lies in a plane, and each ray from its middle meets it once. So [one can stretch the space along these rays][^rays] until it is the border of a square. *Whoever bends much need not tie a knot.* The same is true for a star with $m$ tips, and with thin tips it turns by almost $180^\circ$ at each of them. So $K$ can be as large as one likes for a simple ring.
 :::
+
+[^rays]: Let the ray in the direction $u$ meet the way at the distance $r(u)$ from the middle, and the square around the middle at the distance $q(u)$. Going from the way to the directions is a continuous map that takes each direction once, on a closed and bounded set. So its inverse is continuous, too, and so is $r$. The same holds for $q$. At the time $t$, at every height, multiply the distance from the axis through the middle in the direction $u$ by $(1 - t) + t\,\frac{q(u)}{r(u)}$. These factors are continuous and lie between two positive numbers, so the maps and their inverses are continuous, also on the axis. A star with $m$ tips has its corners at the distances $1$ and $2$ by turns, in $2m$ directions with equal angles. If $m$ grows, the turn at a tip goes to $180^\circ$.
 
 :::write whole-proof proof | The mean of the summits
 Let $P$ be a closed polygon in space with the outer angles $\alpha_1, \dots, \alpha_n$ and the sum $K$. Prove without looking back that the mean number of summits over all directions is $\frac K{2\pi}$, and that $P$ has a direction with exactly one summit if $K < 4\pi$. You may use that the area of a slice of the sphere is proportional to its angle.
@@ -171,7 +173,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If a quantity is hard to handle, write it as a mean of simple counts. Then use what is known of each count.
 - If a mean is less than $2$, some value is less than $2$. For whole numbers this is much.
-- Before you prove that something cannot be done, say exactly which moves are allowed. "Pull tight" had to be excluded.
+- Before you prove that something cannot be done, say exactly which moves are allowed. Here a knot may be pulled tight, but it may not vanish in a point.
 - A bound that a knot must satisfy does not recognise a knot. The converse is a new question.
 :::
 

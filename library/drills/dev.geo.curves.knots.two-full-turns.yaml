@@ -78,9 +78,9 @@ piles:
     - ''
     - They can be larger, too. If one arrives in the direction $u$, leaves at a right angle in the direction $v$ and looks along $u + v$, the shadow turns by $180^\circ$.
     - Outer angles exist with crossings, too.
-    - It shows only $0^\circ$ or $180^\circ$. Only the mean over all directions is right.
+    - It shows only $0^\circ$ or $180^\circ$. What always gives the true angle is the mean over all directions.
     answer: 0
-    explanation: 'The mean over all plane shadows would also give the right angle, because the shadow of a plane shadow on a line in this plane is the shadow on the line itself. But one would have to add up complicated angles. On the line nothing
+    explanation: 'The mean over all plane shadows would also give the right angle. For choose a plane by chance and in it a line by chance, all directions equally likely. Then the line has a chance direction in space. The shadow of the plane shadow on this line is the shadow on the line itself. In each plane the mean over its lines is the angle of the plane shadow, by the same count with two sectors, and the mean over all lines in space is the true angle. But one would have to add up complicated angles. On the line nothing
       is left but a yes or no. This is a pattern worth remembering: replace a quantity by the mean of the simplest possible question, and answer the question
       for all cases at once.'
     lean:
@@ -148,10 +148,10 @@ piles:
   - id: dev.geo.curves.knots.two-full-turns/knots-levels
     marks: {purpose: untangle-by-levels, capability: reconstruct, about: [geo.roads.knot.proof], needs: [], world: two arms, load: 2}
     form: choice
-    question: Two arms of a polygon rise from the lowest corner to the highest one and wind around each other twenty times. Why can one untwist them, although
+    question: Two arms of a polygon without crossings rise strictly from the lowest corner to the highest one and wind around each other twenty times. Why can one untwist them, although
       a real rope would be hard to untangle?
     options:
-    - Each level holds only two points, and each level may be turned by itself.
+    - Each level strictly between the ends holds just two points, and each level may be shifted and turned by itself.
     - Because twenty is an even number
     - Because the arms may pass through each other
     - Because one may pull the arms tight
@@ -159,9 +159,9 @@ piles:
     - ''
     - The number of windings does not matter.
     - They may not. On each level the two points stay different all the time.
-    - This is not allowed, and it is not needed.
+    - One may pull, but this alone does not untwist them. And no piece may vanish in a point.
     answer: 0
-    explanation: On one level there are two points, and a turn of the level brings them into a fixed plane. Neighbouring levels are turned by almost the
+    explanation: On a level between the ends there are two different points. A shift of the level brings their middle to a fixed upright line, and then a turn brings them into a fixed upright plane. At the ends the two arms meet. Neighbouring levels are turned by almost the
       same angle, so nothing tears. Three or more points on a level need not lie on one line, and then no turn brings them all into one upright plane. This is why one summit is so much better than two.
     lean:
       status: open

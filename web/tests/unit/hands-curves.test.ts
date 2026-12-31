@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bends, bent, changes, direction, driver, ellipse, inside, lane, radius, road, roller, rolled, summits, WAYS } from "../../components/study/hands/geo-curves/road.ts";
+import { bends, bent, changes, direction, driver, ellipse, held, inside, isLevel, lane, radius, road, roller, rolled, summits, WAYS } from "../../components/study/hands/geo-curves/road.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const TAU = 2 * Math.PI;
@@ -82,5 +82,8 @@ test("lanes of the ellipse stop on the star, and the star has the length 14", ()
 test("the mean number of summits is the sum of the angles over 360°", () => {
   const K = WAYS.map(([, w]) => bends(w).reduce((s, x) => s + x, 0));
   near(K[0], 390); near(K[1], 1080); near(K[2], 723.689, 1e-3);
-  WAYS.forEach(([, w], i) => { let s = 0; for (let k = 0; k < 1000; k++) s += summits(w, direction(k, 1000)).length; near((360 * s) / 1000, K[i], 6); });
+  WAYS.forEach(([, w], i) => { let s = 0; for (let k = 0; k < 1000; k++) s += summits(w, direction(k, 1000)).length; near((360 * s) / 1000, K[i], 6); near(360 * held(w, 1000, 1000), K[i], 6); });
+  // directions with a level side do not count: the plus sign has three summits in all others
+  assert.ok(isLevel(WAYS[1][1], direction(0, 1000)));
+  for (const n of [20, 200, 1000]) assert.equal(held(WAYS[1][1], n, 1000), 3);
 });

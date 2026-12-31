@@ -68,6 +68,8 @@ So if $F$ is finite, as many invertible matrices commute with $g$ as $g$ has cyc
 
 This is [the pattern of the ordered bases](/read/dev.grp.linear.count.coin-tosses) once more: a group that moves some things to each other, each to each in exactly one way. The group has as many elements as there are things. *To count matrices, count vectors.*
 
+The tool also tells when a starting pattern $v$ is not enough. Here is the reason. The pattern $001$ and its next two images begin with $001$, with $01$ and with $1$, whatever the rule $g$ is, so they are independent. If $v, gv, g^2v$ do not span everything, some sum of one or more of them is $0$. The same sum of $1, g, g^2$ is a matrix that commutes with $g$ and sends $v$ to $0$. It is not the zero matrix, because it does not send $001$ to $0$.
+
 ::live grp-linear/own-lamps
 
 ## Only its powers?
@@ -128,7 +130,7 @@ Let $F$ be a field, and let $g$ be a $2 \times 2$ matrix over $F$ that maps no l
 If $F$ has $q$ elements, this field has $q^2$ elements. Its elements other than $0$ are the powers of one of them, and they move every vector other than $0$ to every other one in exactly one way.
 :::
 
-For the real numbers take the quarter turn $g$. It keeps no line, and $g^2 = -1$. The matrices $\alpha + \beta g$ are [the turns of the plane, combined with stretching](/read/dev.lin.invariant.lines.ten-times), and the field is the field of complex numbers. *So the complex numbers are what commutes with a quarter turn.*
+For the real numbers take the quarter turn $g$. It keeps no line, and $g^2 = -1$. The matrix $\alpha + \beta g$ sends $(x, y)$ to $(\alpha x - \beta y, \beta x + \alpha y)$, if $g$ turns to the left. This is what the multiplication by $\alpha + i\beta$ does with $x + iy$. So if $\alpha$ and $\beta$ are not both $0$, it is a turn of the plane, combined with stretching by $\sqrt{\alpha^2 + \beta^2}$, and the field is the field of complex numbers. *So the complex numbers are what commutes with a quarter turn.*
 
 The seven ticks fit in here. With the zero matrix they are a field with $8$ elements, inside the $3 \times 3$ matrices over the field with two elements.
 

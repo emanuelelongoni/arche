@@ -101,9 +101,10 @@ export const pieces = {
       under.replaceChildren();
       const { P, Q, R } = at, u = X.middleLine(P, Q), v = X.middleLine(Q, R), O = X.crossing(u, v), apart = Math.min(X.far(P, Q), X.far(Q, R), X.far(P, R)) > 12;
       poly(under, [P, Q, R, P], "tri");
-      const flat = !O || Math.hypot(O[0] - 360, O[1] - 220) > 6000;
+      const far = O && Math.hypot(O[0] - 360, O[1] - 220) > 6000, flat = !O || far;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
-      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d"), spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
+      if (apart && O && way && X.far(O, P) > 1) long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d");
+      if (apart && !flat) spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
       const name = (l, w, p, q) => {
         const d = Math.hypot(...l[1]) || 1, s = (l[1][0] * ((p[0] + q[0]) / 2 - 360) + l[1][1] * ((p[1] + q[1]) / 2 - 220)) > 0 ? 1 : -1;
         text(under, [held(l[0][0] + (s * 34 * l[1][0]) / d + 14, 14, 700), held(l[0][1] + (s * 34 * l[1][1]) / d, 24, 430)], "mid__name", w);
@@ -111,7 +112,7 @@ export const pieces = {
       if (apart) name(u, "u", P, Q), name(v, "v", Q, R), third && name(X.middleLine(P, R), "w", P, R);
       grips.forEach((g) => g.draw());
       const out = !flat && (O[0] < 0 || O[0] > 720 || O[1] < 0 || O[1] > 440) ? " O lies outside the picture." : "";
-      says.textContent = !apart ? "Two corners lie almost on each other." : flat ? "The corners lie on one line, or so nearly that the folds meet very far away, if at all." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
+      says.textContent = !apart ? "Two corners lie almost on each other." : far ? `The folds meet in a point O very far outside the picture.${way ? " The line through O and P is drawn all the same." : ""}` : flat ? "The corners lie on one line, as far as the computer can tell. So the folds are parallel and do not meet." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
     };
     for (const k of ["P", "Q", "R"]) {
       const g = grip(svg, { cls: "grip--corner", step: 12, label: () => `Corner ${k}`, at: () => at[k], to: ([x, y]) => ((at[k] = [held(x, 20, 700), held(y, 20, 420)]), draw()) });
@@ -227,7 +228,7 @@ export const pieces = {
         text(svg, [c[0], 376], "dial__name", j ? "after the renaming" : "before");
       }
       range.querySelector("input").disabled = !home;
-      says.textContent = home ? "All five are home, and so axis 6 = [0, 1, −1] stays too. The two thin axes on the left are [1, x, 0] and [1, 0, x]. The half turn about axis 6 exchanges them." : `${flips[0] < 0 && flips[1] < 0 ? "Axes 4 and 5 are" : flips[0] < 0 ? "Axis 4 is" : "Axis 5 is"} not yet at home.`;
+      says.textContent = home ? "All five are home, and so axis 6 = [0, 1, −1] stays too. The two thin axes on the left are [1, x, 0] and [1, 0, x]. The half turn about axis 6 " + (Math.abs(x) < 1e-9 ? "keeps both, for with x = 0 both are axis 1." : "exchanges them.") : `${flips[0] < 0 && flips[1] < 0 ? "Axes 4 and 5 are" : flips[0] < 0 ? "Axis 4 is" : "Axis 5 is"} not yet at home.`;
     };
     const range = slider("$x$", -3, 3, 0.1, x, (v) => ((x = v), draw()));
     box.append(side(says, buttons([2, 3].map((i) => [`Half turn about ${i}`, () => ((flips = X.ballTurn(flips, i)), draw())])), buttons([["Another renaming", () => ((flips = [[-1, 1], [1, -1], [-1, -1]][turn++ % 3]), draw())]]), range));
@@ -261,7 +262,14 @@ export const pieces = {
       says.textContent = "The rings are the foot of the perpendicular and the midpoint, carried over from the left. The dots are drawn anew on each side.";
       const d = X.far(X.see(F), X.see(C));
       if (d < 1e-9) says.textContent += " Here C lies on the line through A and B, so the foot is C itself.";
-      else if ([F, F.map(X.other)].some((p) => X.see(p).some((v, i) => Math.abs(v) > (i ? 190 : 185) / 38))) says.textContent += " The foot lies outside one of the two sheets.";
+      else {
+        const out = [F, F.map(X.other)].filter((p) => X.see(p).some((v, i) => Math.abs(v) > (i ? 190 : 185) / 38)).length;
+        if (out) says.textContent += out === 2 ? " The foot lies outside the sheet on both sides." : " The foot lies outside one of the two sheets.";
+      }
+      // a mark that falls on A, B or C is hidden under it, on both sides
+      const under = (p) => [[A, "A"], [B, "B"], [C, "C"]].filter(([q]) => X.far(X.see(p), X.see(q)) < 1e-9).map(([, w]) => w).join(" and ");
+      if (d >= 1e-9 && under(F)) says.textContent += ` The foot falls on ${under(F)} on both sides, so it is hidden there.`;
+      if (under(M)) says.textContent += ` The midpoint falls on ${under(M)} on both sides, so it is hidden there.`;
     };
     const move = (i, d) => () => {
       const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));

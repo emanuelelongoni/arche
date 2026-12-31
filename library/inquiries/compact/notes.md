@@ -30,7 +30,7 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | Claim | Atom |
 |---|---|
 | The endless branch | `comb.ramsey.konig` |
-| Compact, and closed and bounded sets | `top.compact.three-forms`, `top.finite.induction` |
+| Compact, and closed and bounded sets | `top.compact.three-forms`, `top.finite.induction`. Neither states the case of $d$ coordinates, which the text gets by cutting into $2^d$ parts |
 | The best one is there | `x.top.finite.best-answer`, part (a) |
 | Selection of forms without dents | `geo.convex-bodies.selection` |
 | The fence | `ana.fourier.isoperimetric`, `geo.integral.isoperimetric` |

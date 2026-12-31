@@ -83,7 +83,7 @@ It has brought each entry back, so *it has moved no point at all*. So it brings 
 
 This is the whole trick. The loops that bring a list back are those that move no point over $x$. They are [the kernel](/read/dev.grp.actions.coset-spaces.kernel-is-the-core) of the map from loops to shuffles, and a kernel is normal.
 
-The space of all lists may fall into pieces. *Then one takes one piece.* For the shuffles $a = (1\,2)$ and $b = (2\,3)$ of three sheets all six lists hang together. [They form a hexagon][^hexagon]. For $a = b = (1\,2\,3)$ there are two pieces with three lists each.
+The space of all lists may fall into pieces. *Then one takes one piece.* Take two rings that touch at $x$, with the loops $a$ and $b$. If $a$ shuffles three sheets by $(1\,2)$ and $b$ by $(2\,3)$, all six lists over $x$ lie in one piece. [They are the knots of a hexagon][^hexagon]. If $a$ and $b$ both shuffle by $(1\,2\,3)$, there are two pieces, and each contains three lists over $x$.
 
 [^hexagon]: ![hexagon]
   Above the three knots in a row lie six knots, the lists $123$, $213$ and so on. All knots of the hexagon are alike.

@@ -6,6 +6,7 @@ const { developments } = await import("../../lib/developments.ts");
 const { plan } = await import("../../lib/inquiries.ts");
 const { hasAtom, hasReading, loadAtom, titled } = await import("../../lib/repo.ts");
 const { md } = await import("../../lib/render.ts");
+const { key, open } = await import("../../lib/mcp/tell.ts");
 const { onSite } = await import("../../lib/subjectKeys.ts");
 const { subjects } = await import("../../lib/subjects.ts");
 
@@ -23,6 +24,14 @@ test("no atom, reading, subject or tree of the plan is there that is not on the 
   const known = new Set(plan().trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => q.id))));
   assert.ok(!known.has("before-forces"));
   for (const r of readings) for (const to of [r.needs, r.helps, r.leads].flatMap(Object.keys)) assert.ok(known.has(to.split("/")[0]), `${r.id}: ${to}`);
+});
+
+test("an assistant is given neither the exercises nor the names of what is not on the site", () => {
+  const page = "dev.phys.force.drag.four-against-one";
+  for (const id of [`${page}/whole-proof`, `${page}#final`, `${page}/one-length`, "x.phys.force.tunnel"]) assert.equal(key(id), null, id);
+  assert.ok(key("x.ana.rates.taps"));
+  assert.equal(open(page), null);
+  for (const id of ["ana.flux.work", "dev.ana.rates.swing.the-shadow-of-a-wheel"]) assert.doesNotMatch(open(id)!, /\bphys\./, id);
 });
 
 test("a link to a reading of another subject leaves its words, and does not promise it", () => {

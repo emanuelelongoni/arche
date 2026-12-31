@@ -21,7 +21,7 @@ export const courseFor = new Map([
 
 // The site is about mathematics for now (the owner, 31 December 2026). What belongs to another subject stays in the
 // repository and is not on the site: not in a list, not under its address, not in the search and not for assistants.
-// The loaders ask here (repo.ts, developments.ts, plan.ts, placed.ts), so this is the only place to change.
+// Whatever reads the library asks here (repo.ts, developments.ts, drills.ts, plan.ts and others), so this is the only place to change.
 const AWAY = ["chem", "phys"];
 /** Families of a subject that is shown, which belong to another one: these are philosophy. */
 const FAMILIES = ["logic-descriptions"];

@@ -35,7 +35,7 @@ export function useJourney(path?: string, onlySaved = false) {
       try {
         const { resume } = await import("../../app/way/resume");
         const saved = await resume(path);
-        if (run === version) set(saved ?? "unavailable");
+        if (run === version) set(saved); // Null: this build knows none of the saved goals. They are kept, and the page is as without a journey.
       } catch {
         if (run === version) set("unavailable");
       }

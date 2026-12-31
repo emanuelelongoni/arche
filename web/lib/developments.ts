@@ -249,7 +249,7 @@ export interface RawCheck {
 export function checkAsWritten(id: string): RawCheck | null {
   const at = id.lastIndexOf(".");
   // The id may come from anybody.
-  if (!/^[\w-]+(\.[\w-]+)+$/.test(id)) return null;
+  if (!/^[\w-]+(\.[\w-]+)+$/.test(id) || !onSite(id)) return null;
   const file = path.join(ROOT, DIR, id.slice(0, at), "checks", `${id.slice(at + 1)}.yaml`);
   return existsSync(file) ? (parse(readFileSync(file, "utf8")) as RawCheck) : null;
 }

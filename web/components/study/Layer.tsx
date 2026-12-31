@@ -131,7 +131,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
 
   // ── The pencil ────────────────────────────────────────────────────────────────────────────
   useEffect(() => {
-    let now: { pointer: number; stroke: Stroke; m: Matrix; x: number; y: number; t: number; far: number; pen: boolean } | null = null;
+    let now: { pointer: number; stroke: Stroke; m: Matrix; x: number; y: number; t: number; far: number; pen: boolean; sheets: ReturnType<typeof papers> } | null = null;
     let rubbing: { pointer: number; before: Marks; any: boolean } | null = null;
     let last = { t: -1e9, x: 0, y: 0 };
     let quietUntil = 0;
@@ -148,10 +148,10 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     const paint = () => {
       if (!wet.current) return;
       if (!now) return wet.current.setAttribute("d", "");
-      const { stroke: s, m } = now;
+      const { stroke: s, m, sheets } = now;
       wet.current.setAttribute("d", outline(s.pts, s.size, s.tool, false));
       wet.current.setAttribute("transform", `translate(${m.x} ${m.y}) scale(${m.k})`);
-      wet.current.classList.toggle("light-day", onPaper(s, m, papers(space)));
+      wet.current.classList.toggle("light-day", onPaper(s, m, sheets));
       wet.current.style.fill = INK[s.ink];
       wet.current.style.opacity = s.tool === "marker" ? "0.22" : "1";
     };
@@ -248,6 +248,8 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
         t: e.timeStamp,
         far: 0,
         pen,
+        // Measured once: the page does not move under a stroke.
+        sheets: papers(space),
         stroke: { id: newId(), at: a.key, quote: a.quote, tool: tool === "marker" ? "marker" : "pen", ink, size: SIZE / m.k, pts: [local(e, m)] },
       };
       paint();

@@ -43,6 +43,7 @@ test("the board of a proof and a story of the day keep their own colours at nigh
   const ink = () => page.locator("#story").evaluate((e) => [e, e.querySelector(".plate")!].map((x) => getComputedStyle(x).getPropertyValue("--ink")));
   const [story, picture] = await ink();
   expect(picture).toBe(story);
+  expect((await lum(page, "#story", "color")) - (await lum(page, "#story", "backgroundColor"))).toBeGreaterThan(0.5);
 });
 
 test("handwriting can be read at night on the page and on paper that stays light", async ({ page }) => {

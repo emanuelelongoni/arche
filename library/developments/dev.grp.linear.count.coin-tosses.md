@@ -119,7 +119,7 @@ Let $F$ be a field with $q$ elements. The share $P_n(q)$ of the invertible matri
 $$1 - \frac1q - \frac1{q^2} < P_\infty(q) < \Bigl(1 - \frac1q\Bigr)\Bigl(1 - \frac1{q^2}\Bigr) .$$
 :::
 
-For $q = 2$ the bounds are $\frac14$ and $\frac38$. The product itself, calculated for $n = 100$, is $0.2888$ to four places. *So about $29$ of a hundred matrices can be inverted.* If you take $q = 101$ in place of $2$, about $99$ of a hundred can.
+For $q = 2$ the bounds are $\frac14$ and $\frac38$. The product itself, calculated for $n = 100$, is $0.2888$ to four places. The limit is hardly smaller: all factors after the hundredth together are at least $1 - \sum_{j > 100}2^{-j} = 1 - 2^{-100}$. *So about $29$ of a hundred matrices can be inverted.* If you take $q = 101$ in place of $2$, about $99$ of a hundred can.
 
 ::live grp-linear/own-coins
 
@@ -157,7 +157,7 @@ Let $F$ be a field with $q$ elements and $n \ge 1$. For every $d \ne 0$ in $F$ t
 $$\frac{(q^n - 1)(q^n - q) \cdots (q^n - q^{n-1})}{q - 1} .$$
 :::
 
-So the determinant of a random *invertible* matrix is a fair choice among the $q - 1$ numbers. The value $0$ does not join in this.
+So if one chooses fairly among all *invertible* matrices, the determinant is a fair choice among the $q - 1$ numbers. The value $0$ does not join in this.
 
 ::drills determinants
 
@@ -214,7 +214,7 @@ For $q = 2$ it is $2 - 2^{1-n}$, and this tends to $2$. *A large square of coins
 :::
 
 :::write not-a-field proof | When not every number can be divided by
-A square matrix of whole numbers modulo $m$ can be inverted, modulo $m$, exactly if its determinant has an inverse modulo $m$. (For the field case this is familiar. In general it follows from the formula for the inverse, and you may use it.)
+A square matrix of whole numbers modulo $m$ can be inverted, modulo $m$, exactly if its determinant has an inverse modulo $m$. (For the field case this is familiar. In general, if the determinant has an inverse, the formula for the inverse matrix works. And if $AB = 1$ modulo $m$, then $\det A \cdot \det B = 1$ modulo $m$. You may use this.)
 
 (a) How many invertible $2 \times 2$ matrices are there modulo $4$? Compare them with the matrices modulo $2$.
 

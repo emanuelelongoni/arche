@@ -1,0 +1,26 @@
+id: x.prob.walks.places-alike
+kind: problem
+cluster: prob-walks
+status: draft
+title: Two walkers where all places look alike
+gist: On a graph without special places a certain return of one walker decides how often two walkers meet.
+body: |-
+  Let $G$ be an infinite connected graph in which every place has only finitely many neighbours. For any two places $a$ and $b$ let there be a map of the set of places onto itself that takes $a$ to $b$, is one-to-one, and turns neighbours into neighbours and places that are not neighbours into places that are not neighbours. A walker goes in each step to one of the neighbours, each with the same chance, independently of the past. Two independent walkers start at the same place and step at the same moments.
+
+  (a) Let $p_n(a,b)$ be the chance to come from $a$ to $b$ in $n$ steps. Show that the chance that the two walkers are together at the time $n$ is $p_{2n}(a,a)$, if $a$ is the start.
+
+  (b) Suppose that a walker almost surely returns to the start. Show that the mean number of meetings is infinite. Do not forget that a walker may also be home after an odd number of steps.
+
+  (c) Conclude that the two walkers almost surely meet infinitely often. Where does the argument need that all places look alike?
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+exercises:
+- atom: prob.walks.visits
+  capability: reconstruct
+- atom: prob.walks.comb
+  capability: explain
+cue: hinted
+difficulty:
+- idea

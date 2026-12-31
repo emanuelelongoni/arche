@@ -1,0 +1,16 @@
+id: prob.entropy.false-nearly-closed
+kind: refuted-claim
+cluster: prob-entropy
+status: draft
+title: Lists that contain almost all unions
+gist: If a few unions may be missing, it still seems that some element must lie in half of the sets.
+body: |-
+  There is a number $\varepsilon>0$ such that the following holds. Let $\mathcal F$ be a finite set of finite sets, not all of them empty, and suppose that for at least $(1-\varepsilon)|\mathcal F|^2$ of the pairs $(A,B)$ of members the union $A\cup B$ is a member too. Then some element lies in at least half of the members.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.union-closed
+  capability: read
+  reason: There all unions are on the list, and the share is smaller than one half.

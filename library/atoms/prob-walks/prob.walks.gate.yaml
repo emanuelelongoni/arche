@@ -1,0 +1,27 @@
+id: prob.walks.gate
+kind: statement
+cluster: prob-walks
+status: draft
+title: The walker on the comb, seen through a gate
+gist: The height of a walker on the comb is the distance of a fair walk on the line from a gate, and the walker moves
+  along the avenue each time the fair walk passes the gate.
+body: |-
+  The *comb* has the places $(x,y)$ with integers $x$ and $y$. Streets lead from $(x,y)$ to $(x,y+1)$ for all $x$ and $y$, and from $(x,0)$ to $(x+1,0)$ for all $x$. So all streets from east to west are closed, except those on the *avenue* $y=0$. The number $|y|$ is the *height* of the place. A walker goes in each step to one of the neighbours, each with the same chance, independently of the past.
+
+  Let $S_0,S_1,\ldots$ be a fair walk on $\mathbb Z$ with $S_0=0$, whose steps are $1$ or $-1$ with the chance $\frac12$. Between $0$ and $1$ stands a gate. Let $L_n$ be the number of times that the walk passes the gate, in either direction, in its first $n$ steps, and let
+  $$K_n=\bigl|S_n-\tfrac12\bigr|-\tfrac12 .$$
+  Let $\varepsilon_1,\varepsilon_2,\ldots$ be independent of the walk and of each other, each $1$ or $-1$ with the chance $\frac12$.
+
+  (a) Let $(X_n,Y_n)$ be the place after $n$ steps of a walker on the comb who starts at $(0,0)$. The sequence of the pairs $(X_n,|Y_n|)$ has the same law as the sequence of the pairs $(\varepsilon_1+\cdots+\varepsilon_{L_n},\,K_n)$.
+
+  (b) From whatever place a walker on the comb starts, for all integers $n\ge0$ and $h\ge0$ the chance to be at the height $h$ after $n$ steps is at most $\frac1{\sqrt{n+1}}$.
+
+  (c) For all integers $n\ge1$ and $k\ge1$ we have $P(L_n<k)\le k\sqrt{\frac kn}$.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: prob.averages.lead
+  capability: read
+  reason: Fair walks on the line, and the size of the chances for single places.

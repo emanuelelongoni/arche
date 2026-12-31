@@ -35,7 +35,7 @@ export function Field({ v, points, move, names = LETTERS, step = 1, kinds, says,
     const p: P = [snap(x, v.mid[0], rx), snap(y, v.mid[1], ry)];
     if (p[0] !== points[i][0] || p[1] !== points[i][1]) move(i, p);
   };
-  const digits = step < 1 ? 1 : 0;
+  const digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2;
   return (
     <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={says}>
       <svg x={0} y={0} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">

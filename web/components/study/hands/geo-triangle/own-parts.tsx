@@ -12,7 +12,7 @@ import "./triangle.css";
 
 const v = seen(44, [0, 0]);
 const s3 = Math.sqrt(3);
-const FIRST: [string, P[]][] = [["crooked", [[-1, 3], [-3, 0], [4, -3]]], ["the other way round", [[-1, 3], [4, -3], [-3, 0]]], ["flat", [[-3, -1.5], [0, 0], [3, 1.5]]]];
+const FIRST: [string, P[]][] = [["crooked", [[-1, 3], [-3, 0], [4, -3]]], ["the other way round", [[-1, 3], [4, -3], [-3, 0]]], ["flat", [[-3, -1.5], [0, 0], [3, 1.5]]], ["equilateral", [[0, 3], [-1.5 * s3, -1.5], [1.5 * s3, -1.5]]]];
 
 /** The reader's triangle as the sum of two equilateral ones around its centroid. */
 export default function OwnParts() {
@@ -28,8 +28,11 @@ export default function OwnParts() {
   const none = sum < 1e-9;
   const outer = [Q, mul(W, Q), mul(V, Q)].map((p) => add(g, by(-1, p)));
   const pure = Math.min(q, r) < 0.06 * Math.max(q, r);
+  const exact = Math.min(q, r) < 1e-9;
   const says = none
     ? "All three corners are one point, and both parts are gone."
+    : exact
+      ? "One part is a point. Your triangle is equilateral."
     : pure
       ? "One part has shrunk almost to a point. Your triangle is almost equilateral."
       : Math.abs(F) < 1e-9
@@ -65,7 +68,7 @@ export default function OwnParts() {
         </Field>
         <div className="duo__say" aria-live="polite">
           <Choose names={["the parts", "the arrows", "triangles on the sides"]} at={last} on={see} label="What to show" />
-          <p>{last === 2 && !none ? (F >= 0 ? "The centres of the triangles outside form the first part, turned by half a turn." : "The corners run with the clock, so these triangles stand inside. Their centres still form the first part, turned by half a turn.") : says}</p>
+          <p>{last === 2 && !none ? `Go around from a to b, to c and back to a. On the right of each side stands an equilateral triangle. ${Math.abs(F) < 1e-9 ? "The three points are on one line, so nothing is inside or outside." : F > 0 ? "Here this is outside." : "The corners run with the clock, so this is the side on which the third corner lies."} The centres form the first part, turned by half a turn.` : says}</p>
           <p>The sizes are {dec(q, 2)} (against the clock) and {dec(r, 2)} (with the clock).</p>
           <p>The sum of their squares, times 9, is {dec(9 * (q * q + r * r), 2)}. The squares of the sides add up to {dec(sum, 2)}.</p>
           <p>The area, with its sign, is {dec(F, 2)}.</p>

@@ -16,7 +16,7 @@ export default function OwnRing() {
   const x = (i: number) => 205 + ((i <= half ? i : i - n) * 380) / n, w = (k: number) => 205 + ((k - (half - 1) / 2) * 380) / half;
   return (
     <>
-      <svg viewBox="0 0 410 300" className="art ch-mid" role="img" aria-label={`Chances on ${n} places after ${t} steps, from left to right with the start in the middle: ${row.map((v) => dec(v, 3)).join(", ")}. Sizes of the waves: ${waves.map((v) => dec(v, 3)).join(", ")}`}>
+      <svg viewBox="0 0 410 300" className="art ch-mid" role="img" aria-label={`Chances on ${n} places after ${t} steps, from left to right with the start in the middle, rounded to three decimals: ${row.map((v) => dec(v, 3)).join(", ")}. The numbers by which the waves have been multiplied, with their signs, rounded to three decimals: ${waves.map((v) => dec(v, 3)).join(", ")}`}>
         {p.map((v, i) => <rect key={i} className={i ? "ch-fa" : "ch-fb"} x={(x(i) - 150 / n).toFixed(1)} width={(300 / n).toFixed(1)} y={(120 - (100 * v) / top).toFixed(1)} height={((100 * v) / top).toFixed(1)} />)}
         <path className="ch-axis" d="M10 120H400" />
         <path className="ch-axis" strokeDasharray="4 5" d={`M10 ${(120 - 100 / n / top).toFixed(1)}H400`} />

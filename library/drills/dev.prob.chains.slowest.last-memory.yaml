@@ -18,7 +18,7 @@ piles:
     - 1/16
     explanation: 'From the first room the average is $\frac34 \cdot 1 + \frac14 \cdot (-2) = \frac14$. From the second it is $\frac12 \cdot 1 + \frac12
       \cdot (-2) = -\frac12 = \frac14 \cdot (-2)$. So the number is $\frac14$, and after two steps it is $\frac1{16}$. The number is $1 - \frac14 - \frac12$.
-      In general it is $1 - a - b$ for the chances $a$ and $b$ to change. For $a + b = 1$ it is $0$, and nothing is remembered after one step. For larger
+      For any chances $a$ and $b$ to change and any prize, the *difference* between the average prizes from the two rooms is multiplied by $1 - a - b$ in each step. (The prize $1$ and $-2$ itself is multiplied by this number only if $b = 2a$, as here.) For $a + b = 1$ it is $0$, and nothing is remembered after one step. For larger
       $a + b$ it is negative, and its absolute value grows again. For $a = b = 1$ one changes always, and nothing is forgotten.'
     lean:
       status: open
@@ -39,8 +39,8 @@ piles:
     - Balance is not needed. The argument uses only that the distribution is stationary.
     answer: 0
     explanation: The average after one step is the same as before, since the distribution stays. On the other hand it is half as large. A number that is
-      equal to its half is $0$. From a known start $x$ the average after $t$ steps is $\frac1{2^t}f(x)$. This is why the difference
-      from $0$ measures what is still known of the start.
+      equal to its half is $0$. From a known start $x$ the average after $t$ steps is $\frac1{2^t}f(x)$. The difference
+      from $0$ shows the part of the memory that this prize can see. If $f(x) = 0$, this prize sees nothing, although another prize may still tell the start.
     lean:
       status: open
       scope: To be written.
@@ -151,7 +151,7 @@ piles:
     - They depend only on $P$. The inner product decides which functions are perpendicular.
     - Negative eigenvalues remain, as for the knight.
     answer: 0
-    explanation: Let a walker choose among the streets of a town with equal chances. If a street joins places $x$ and $y$ with different numbers of streets $d(x)$ and
+    explanation: Let a walker choose among the streets of a town with equal chances. Each street joins two different places, and no two streets join the same two. If a street joins places $x$ and $y$ with different numbers of streets $d(x)$ and
       $d(y)$, then $p_{xy} = \frac1{d(x)}$ and $p_{yx} = \frac1{d(y)}$ are different. The balance
       $\pi_xp_{xy} = \pi_yp_{yx}$ says that the table becomes symmetric after multiplying each row by its weight. So the right inner product is the one
       in which each place counts as much as it is visited. If all weights are positive, the theorem on symmetric operators can be used.

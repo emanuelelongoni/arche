@@ -75,7 +75,7 @@ This wave changes its sign from place to place, except at one spot. For a while 
 
 For large $n$ we have $\cos\frac\pi n \approx 1 - \frac{\pi^2}{2n^2}$. So one needs a multiple of $n^2$ steps until $\lambda^t$ is small. [And a multiple of $n^2$ is enough for all waves together][^all].
 
-[^all]: Write the chances after $t$ steps as a sum of waves. For the distance $d$ from the uniform distribution this gives $d \le \sum_{k=1}^{(n-1)/2}|\lambda_k|^t$. The numbers $|\lambda_k|$ are $\cos\frac{\pi j}n$ with $j = 1, \ldots, \frac{n-1}2$, in another order. As $\cos u \le e^{-u^2/2}$ for $0 \le u < \frac\pi2$, we get $d \le \sum_{j\ge1}e^{-\pi^2j^2t/(2n^2)}$. The right side depends only on $\frac t{n^2}$, and it is as small as one likes if this quotient is large.
+[^all]: Let the walk begin at $0$. The function that is $1$ at $0$ and $0$ elsewhere is $\frac1n\sum_{k=0}^{n-1}\cos\frac{2\pi kx}n$. The waves $k$ and $n - k$ are equal. So after $t$ steps the chance to be at $x$ is $\frac1n + \frac2n\sum_{k=1}^{(n-1)/2}\lambda_k^t\cos\frac{2\pi kx}n$. The distance $d$ from the uniform distribution is half the sum over $x$ of the absolute differences from $\frac1n$, so $d \le \sum_{k=1}^{(n-1)/2}|\lambda_k|^t$. The numbers $|\lambda_k|$ are $\cos\frac{\pi j}n$ with $j = 1, \ldots, \frac{n-1}2$, in another order. As $\cos u \le e^{-u^2/2}$ for $0 \le u < \frac\pi2$, we get for $t \ge 1$ that $d \le \sum_{j\ge1}e^{-\pi^2j^2t/(2n^2)}$. The right side depends only on $\frac t{n^2}$, and it is as small as one likes if this quotient is large.
 
 :::atom ana.finfourier.random-walk | A random walk on a ring
 On a ring with an odd number $n \ge 3$ of places let $\rho = \cos\frac\pi n$. After $t$ steps the distance $d$ from the uniform distribution satisfies $\rho^t \le 2d \le \sqrt n\,\rho^t$.
@@ -108,7 +108,7 @@ Let a chain on $n$ states be in balance with $\pi$, and let all $\pi_x$ be posit
 $$(P^k)_{xy} = \pi_y\sum_{j=1}^n\lambda_j^k\,f_j(x)f_j(y) .$$
 :::
 
-The first term of the sum is $\pi_y$. *All that the walk still knows of its start after $k$ steps stands in the other terms.* A term with $|\lambda_j| < 1$ fades at its own rate. One with $\lambda_j = 1$ stays, and one with $\lambda_j = -1$ changes its sign for ever. If all of them fade, the slowest one decides. With one state there is nothing to forget. So let $n \ge 2$, and let $\lambda$ be the largest of the numbers $|\lambda_j|$ with $j \ge 2$.
+The first term of the sum is $\pi_y$. *All that the walk still knows of its start after $k$ steps stands in the other terms.* A term with $|\lambda_j| < 1$ fades at its own rate. One with $\lambda_j = 1$ stays, and one with $\lambda_j = -1$ changes its sign for ever. If all of them fade, the largest $|\lambda_j|$ with $j \ge 2$ decides in the long run for the worst start. From a given start $x$ only the terms with $f_j(x) \ne 0$ count. With one state there is nothing to forget. So let $n \ge 2$, and let $\lambda$ be the largest of the numbers $|\lambda_j|$ with $j \ge 2$.
 
 :::atom prob.mixing.spectral | The time until it is forgotten
 Let $n \ge 2$ and $\lambda < 1$, let $\pi_{\min}$ be the smallest $\pi_x$ and $0 < \varepsilon < \frac12$. After $t \ge \frac1{1 - \lambda}\log\frac1{\varepsilon\pi_{\min}}$ steps the distance from $\pi$ is at most $\varepsilon$, for every start. And if it is at most $\varepsilon$ for every start, then $t \ge \left(\frac1{1 - \lambda} - 1\right)\log\frac1{2\varepsilon}$.
@@ -144,7 +144,7 @@ The absolute value of the right side is at most $M\sum_y|(P^t)_{xy} - \pi_y|$. S
 On $101$ places it takes $8585$ steps, and on $201$ places $34\,004$, nearly four times as many. Whoever guessed about as many steps as places has forgotten that left and right cancel. Whoever thought of a square was right. One single wave explains it: the one that changes its sign from place to place, except at one spot. The exact numbers were found by calculating all the chances step by step. This was your guess:
 :::
 
-For a ring one can write down all eigenfunctions. For most large sets nobody can. Then one has to bound the time in another way. Often it is enough to [look at two walkers at neighbouring states](/read/dev.prob.chains.sample.hundred-cells), if one can show for all such pairs that they come nearer on average.
+For a ring one can write down all eigenfunctions. For most large sets nobody can. Then one has to bound the time in another way. Often it is enough to [look at two walkers at neighbouring states](/read/dev.prob.chains.sample.hundred-cells). For this one joins pairs of states by lines, such that one can get from every state to every other one, and measures a way by its number of lines. If for every pair of neighbours one step can be connected so that their way is afterwards at most $r$ on average, with one $r < 1$ for all pairs, then all pairs come nearer.
 
 ## What to take with you
 

@@ -140,7 +140,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $r(n) = 4(d_1(n) - d_3(n))$: the divisors are counted with signs.
 :::
 
-*What comes next?* Add up the formula for all $n$ from $1$ to a large number. [On one side one counts the crossings in a disc, and this is nearly its area.](/read/dev.nt.squares.circle.three-hundred-and-sixteen)
+*What comes next?* Add up the formula for all $n$ from $1$ to a large number $N$. [On one side one counts the crossings in the disc with the radius $\sqrt N$, all except the middle, and this is nearly its area $\pi N$.](/read/dev.nt.squares.circle.three-hundred-and-sixteen)
 
 ## Problems
 

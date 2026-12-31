@@ -82,7 +82,7 @@ const rising = (s) => { const l = s.map(() => 1); s.forEach((a, i) => s.slice(0,
 { const m = 5, far = new Map([["1,2,3,4,5", 0]]); let now = [[1, 2, 3, 4, 5]]; for (let k = 1; now.length; k++) now = now.flatMap(moves).filter((t) => !far.has(String(t)) && far.set(String(t), k)); assert.equal(far.size, 120); for (const [s, d] of far) assert.equal(d, m - rising(s.split(",").map(Number))); }
 // votes
 { const run = (a, b, c) => (a > 3 || b > 2 || c > 1 || a < b || b < c ? 0 : a + b + c === 6 ? 1 : run(a + 1, b, c) + run(a, b + 1, c) + run(a, b, c + 1)); assert.equal(run(0, 0, 0), 16); }
-{ // the pairs of the proof: exchange two names before the last moment when A = B or B = C
+{ // the pairs of the proof: exchange two names up to the last moment when A = B or B = C, with the vote that led to it
   const lines = []; const go = (s, w) => { if (String(s) === "5,3,1") lines.push(w); for (const i of [0, 1, 2]) if (s[i] < [5, 3, 1][i]) go(s.map((a, j) => a + (i === j)), [...w, i]); };
   for (const b of X.orders.length ? [[2, 1, 0], [1, 2, 0], [2, 0, 1], [0, 2, 1], [1, 0, 2], [0, 1, 2]] : []) if (b[2] <= 1) go(b, [b]);
   const states = ([b, ...w]) => w.reduce((l, i) => [...l, l.at(-1).map((a, j) => a + (i === j))], [b]), flip = (c) => { const l = states(c), t = l.findLastIndex(([a, b, c]) => a === b || b === c); if (t < 0) return null; const [p, q] = l[t][0] === l[t][1] ? [0, 1] : [1, 2], f = (i) => (i === p ? q : i === q ? p : i); return [[0, 1, 2].map((i) => c[0][f(i)]), ...c.slice(1, t + 1).map(f), ...c.slice(t + 1)]; };

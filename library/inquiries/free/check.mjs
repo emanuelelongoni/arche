@@ -112,6 +112,10 @@ assert(id(X.matrix("Baaaa".repeat(6), 0.5))), assert.equal("Baaaa".repeat(6).len
   const m = Math.SQRT2 - 1; for (let n = 1; n <= 8; n++) for (const w of free(n)) assert(!id(X.matrix(w, m), 1e-9)); }
 near(-1 - Math.SQRT2, -2.414, 1e-3), near(-Math.sqrt(3) - 1, -2.73, 5e-3), near(-Math.sqrt(5) - 1, -3.23, 1e-2), near((-Math.sqrt(5) - 1) / 2, -1.61, 1e-2);
 assert.deepEqual([1, 2, 0.5, 0.7].map(X.roundsSays).map((s) => s.slice(0, 20)), ["After 6 rounds the p", "The points run away ", "The points stay on a", X.roundsSays(0.7).slice(0, 20)]);
+// the slider: each step of the buttons is a setting of the slider, also from the root of 2 less 1
+assert.equal(X.nudge(Math.SQRT2 - 1, 1), 0.4145), assert.equal(X.nudge(Math.SQRT2 - 1, -1), 0.414), assert.equal(X.nudge(0.1, -1), 0.1), assert.equal(X.nudge(2.3, 1), 2.3);
+for (let i = 0; i < 4400; i++) { const a = +(0.1 + i * 0.0005).toFixed(4), b = +(0.1 + (i + 1) * 0.0005).toFixed(4); assert.equal(X.nudge(a, 1), b), assert.equal(X.nudge(b, -1), a); }
+assert.equal(X.nearest(0.1), null), assert.equal(X.nearest(0.1, 63).rounds, 63), assert.equal(X.nearest(0.389).rounds, 16);
 assert.equal(X.nearest(1).rounds, 6), assert.equal(X.nearest(X.closing(5)).rounds, 5), assert.equal(X.nearest(1.176).rounds, 5);
 for (const m of [2, 2.3]) { const s = X.walk(m, 12).map((p) => p.map(Math.abs)); s.forEach((p, i) => { assert(Math.abs(p[0] - p[1]) > 1 - 1e-9); if (i) assert(Math.max(...p) >= Math.max(...s[i - 1]) + 1 - 1e-9); }); }
 { let [p, q] = [1n, 7n]; const l = X.walk(0.5, 30); for (let n = 1; n <= 30; n++) { assert(p % 2n !== 0n), near(l[2 * n][0], Number(p) / (2 * 4 ** (n - 1)), 1e-6); [p, q] = [q, 7n * q - 16n * p]; } }

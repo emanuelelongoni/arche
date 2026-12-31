@@ -177,7 +177,7 @@ export const pieces = {
       l.textContent = `The step is ${m === Math.SQRT2 - 1 ? "√2 − 1, about 0.4142" : +m.toFixed(4)}. The ring is the beginning, (0, 1).`;
     };
     const s = slider("The step $m$", 0.1, 2.3, 0.0005, m, (v) => ((m = v), draw())), to = (v) => () => ((m = v), (s.querySelector("input").value = v), draw());
-    box.append(side(says, l, s, buttons([["A little less", () => to(Math.max(0.1, +(m - 0.0005).toFixed(4)))()], ["A little more", () => to(Math.min(2.3, +(m + 0.0005).toFixed(4)))()], ["1", to(1)], ["2", to(2)], ["√2 − 1", to(Math.SQRT2 - 1)]])));
+    box.append(side(says, l, s, buttons([["A little less", () => to(X.nudge(m, -1))()], ["A little more", () => to(X.nudge(m, 1))()], ["1", to(1)], ["2", to(2)], ["√2 − 1", to(Math.SQRT2 - 1)]])));
     draw();
   },
 };

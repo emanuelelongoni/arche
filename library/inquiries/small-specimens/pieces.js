@@ -236,7 +236,7 @@ export const pieces = {
   },
 
   other(box) {
-    const svg = picture(box, "0 0 760 390", "The paper on the left, and on the right the same points after the change of the sign"), says = line(), where = line();
+    const svg = picture(box, "0 0 760 390", "The paper on the left, and on the right the same points after the change of the sign"), says = line(), where = line(), near = line();
     const A = [[0, 0], [0, 0]], B = [[1, 0], [-1, 1]];
     let C = [[0, 1], [2, 0]];
     const to = (k) => ([x, y]) => [k * 380 + 190 + 38 * x, 195 - 38 * y];
@@ -270,6 +270,9 @@ export const pieces = {
       const under = (p) => [[A, "A"], [B, "B"], [C, "C"]].filter(([q]) => X.far(X.see(p), X.see(q)) < 1e-9).map(([, w]) => w).join(" and ");
       if (d >= 1e-9 && under(F)) says.textContent += ` The foot falls on ${under(F)} on both sides, so it is hidden there.`;
       if (under(M)) says.textContent += ` The midpoint falls on ${under(M)} on both sides, so it is hidden there.`;
+      // a mark that only lies near A, B or C can be covered on one sheet and free on the other: on a telephone the marks of the points have the radius 21, the ring 12 and its line 3
+      const points = [[A, "A"], [B, "B"], [C, "C"]];
+      near.textContent = [d >= 1e-9 && !under(F) && X.sayCovered("foot", F, points, 35 / 38), !under(M) && X.sayCovered("midpoint", M, points, 35 / 38)].filter(Boolean).join(" ");
     };
     const move = (i, d) => () => {
       const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));
@@ -278,7 +281,7 @@ export const pieces = {
     };
     const row = (i, w) => buttons([[`${w} + 1`, move(i, [1, 0])], [`${w} − 1`, move(i, [-1, 0])], [`${w} + √2`, move(i, [0, 1])], [`${w} − √2`, move(i, [0, -1])]]);
     where.classList.add("where");
-    box.append(side(where, says, row(0, "x"), row(1, "y")));
+    box.append(side(where, says, row(0, "x"), row(1, "y"), near));
     draw();
   },
 

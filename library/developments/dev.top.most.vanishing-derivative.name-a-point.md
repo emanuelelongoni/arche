@@ -180,7 +180,15 @@ On which intervals is $f^{(n)} - f^{(n+2)} = 0$? Which functions satisfy $g'' = 
 +++
 The sets of all $x$ with $f^{(n)}(x) = f^{(n+2)}(x)$ are closed and fill the line. So every interval of positive length contains a smaller one on which $g = f^{(n)}$ satisfies $g'' = g$. There $e^{-x}(g + g')$ and $e^x(g - g')$ have the derivative $0$, so they are constant. Adding $g + g'$ and $g - g'$ we get $g(x) = ae^x + be^{-x}$ with constants $a$ and $b$, and integrating $n$ times gives $f(x) = Ae^x + Be^{-x} + p(x)$ with a polynomial $p$. So on some interval inside every interval $f$ is of this form.
 
-Whether the same holds on the whole line, with one formula, needs the second step with the bad points. It can be done as for polynomials: put $h = f - f''$. Then $h^{(n)}(x) = 0$ for some $n$ at each $x$, so $h$ is a polynomial by the theorem. Put $p = h + h'' + h^{(4)} + \cdots$. This sum ends, since $h$ is a polynomial, and $p - p'' = h$. So $g = f - p$ satisfies $g'' = g$ on the whole line, and $f = Ae^x + Be^{-x} + p$.
+*On the whole line, with one formula.* Put $h = f - f''$. At each $x$ some $h^{(n)}(x)$ is $0$. So $h$ is a polynomial by the theorem above, whose proof used Baire's theorem a second time, on the bad points. But the line alone is enough. Here is a way.
+
+Suppose that $h$ is not a polynomial on an open interval $U$, and let $n \ge 0$ be given. We look for a closed interval in $U$ on which $h^{(n)}$ is nowhere $0$, and inside which $h$ is still not a polynomial. Somewhere in $U$ we have $h^{(n)} \ne 0$, and so on an open interval too. By Baire's theorem on the line this interval contains a smaller one on which some derivative of $h$ is $0$, so that $h$ is a polynomial $P$ there. Its degree $d$ is at least $n$, since $h^{(n)}$ is not $0$. Take the largest open interval in $U$ that contains this one and on which $h = P$. It is not all of $U$, so it has an end $c$ in $U$. By continuity $h$ and $P$ have the same derivatives at $c$, and $h^{(d)}(c) \ne 0$.
+
+Beyond $c$, close to it, $h^{(n)}$ has no zeros. For if it had zeros there as close to $c$ as we like, then by Rolle's theorem, used $d - n$ times, $h^{(d)}$ would have such zeros too, and by continuity $h^{(d)}(c) = 0$. So $h^{(n)}$ is nowhere $0$ on some open interval that begins at $c$ and lies beyond it. On this interval $h$ is not a polynomial: such a polynomial would have the same derivatives at $c$ as $P$, so it would be $P$, against the choice of $c$. Then $h$ is not a polynomial either inside some closed bounded interval in it, for otherwise it would be one near each point, and so on the whole interval.
+
+Now suppose that $h$ is not a polynomial on the line. Do this for $n = 0$, then for $n = 1$ inside the closed interval that we have found, and so on. These closed bounded intervals lie in each other, so they have a common point. There no derivative of $h$ is $0$, a contradiction. So $h$ is a polynomial.
+
+Put $p = h + h'' + h^{(4)} + \cdots$. This sum ends, since $h$ is a polynomial, and $p - p'' = h$. So $g = f - p$ satisfies $g'' = g$ on the whole line, and $f = Ae^x + Be^{-x} + p$.
 :::
 
 ::problem x.top.most.disjoint

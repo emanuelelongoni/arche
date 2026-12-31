@@ -118,9 +118,9 @@ An affine map can carry the three corners to any three points that are not on on
 The centroid is an affine centre, and it is the only one.
 :::
 
-*A further map that a rule must respect can only forbid rules. It never allows a new one.* With the similarities every point is possible for a triangle with three different sides. With all affine maps exactly one rule is left.
+*A further map that a rule must respect can only forbid rules. It never allows a new one.* With the similarities every point is possible for a triangle with three different sides. If a rule must go along with all affine bijections, only the centroid is left.
 
-This also tells us something about proofs. If a whole statement speaks only of averages, of lines, and of ratios of lengths on one line, affine maps carry it along. Then it is enough to prove it for the equilateral triangle. If it speaks of right angles, or compares lengths in different directions, this way is closed, even if the point in it is the centroid. That the centroid is equally far from the corners is true in the equilateral triangle and not in all.
+This also tells us something about proofs. If a whole statement speaks only of averages, of lines, and of ratios of lengths on one line, affine bijections carry it along. Then it is enough to prove it for the equilateral triangle. With right angles, or with lengths in different directions, one must look more closely: the construction and the claim must both survive the map, though the single lengths may change. That the centroid is equally far from the corners is true in the equilateral triangle and not in all.
 
 ::drills which-rules
 
@@ -144,7 +144,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before you carry a property over by a map, ask what the property is made of, and whether the map keeps this.
 - A point that belongs to a figure is a rule for all figures of the kind, and the rule goes along with the maps that one allows.
 - A symmetry of the figure leaves such a point in its place. So the symmetries say where it can be, without any calculation.
-- If only the identity among the allowed maps carries a figure to itself, one can choose any point for it and carry the choice to all its images. For a rule on all figures one also needs a choice for the others.
+- Let the allowed maps be such that one can undo them and do one after another. If only the identity among them carries a figure to itself, one can choose any point for it and carry the choice to all its images. For a rule on all figures one also needs a choice for the others, and there the point must stay in its place under every symmetry of its figure.
 :::
 
 ## Problems

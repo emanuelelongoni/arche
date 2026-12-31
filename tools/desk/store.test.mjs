@@ -219,6 +219,7 @@ test("a pull request answers for the files that do not build, not for those that
   const names = async (error) => (await blamed(repo, pulls, error)).map((p) => p.n);
   assert.deepEqual(await names("    ./web/Live.tsx [Client Component SSR]\n    ./web/other.tsx [Server Component]\n\n./web/parts.tsx:3:1\nExport Vector doesn't exist\n"), [2]);
   assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
+  assert.deepEqual(await names("> site@0 build\n> node web/parts.tsx\n\nfile:///x/web/Live.tsx:3\nTypeError: no\n    at file:///x/web/Live.tsx:3:9\n    at file:///x/web/parts.tsx:9:1\n"), [1]);
   // The type checker runs inside `web` and leaves that out of the names.
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
 });

@@ -128,6 +128,10 @@ async function listed(repo, last) {
 export async function blamed(repo, pulls, error) {
   // Files that only lead to the error say nothing. The message may begin in the middle of a list of them.
   error = error.replace(/^.*\[(Client Component \w+|Server Component)\]$/gm, "").split(/^(Import traces?:| +at .*node_modules)/m)[0];
+  error = error.replace(/^> .*\n?/gm, ""); // npm repeats the command, which names files too
+  // What fell comes before the calls that led there, and nearly everybody changes a file somewhere below.
+  const top = error.replace(/^ +at .*\n?/gm, "");
+  if (top.trim() && top !== error) { const first = await blamed(repo, pulls, top); if (first.length) return first; }
   const found = [];
   for (const p of pulls) {
     // A pull request on top of another answers only for what it adds itself.

@@ -52,17 +52,19 @@ Since $T$ is continuous, $Tx = y$.
 
 ## Solvable, at a price
 
-Now a surprising question. Suppose we know only that every $y$ *has* a solution: $T$ is surjective. Nobody says anything about the size of the solutions. For one $y$ of length $1$ the shortest solution may have the length $5$, for another one $5000$. Is there a bound for all?
+Now a surprising question. Suppose we know only that every $y$ *has* a solution: $T$ is surjective. Nobody says anything about the size of the solutions. For one $y$ of length $1$ perhaps no solution is shorter than $5$, for another one none is shorter than $5000$. Is there a bound for all? (We call the infimum of the lengths of all solutions the *price* of $y$. There [need not be a shortest one][^infimum].)
+
+[^infimum]: On $\ell^1$ let $T(x) = \sum\frac n{n + 1}x_n$. Every solution of $T(x) = 1$ is longer than $1$, but $\frac{n + 1}n\,e_n$ is a solution with the length $1 + \frac1n$. So the price of $1$ is $1$, and no solution has this length. This is [an example that we have met before](/read/dev.ana.duality.reflexive.never-quite-one).
 
 Let us sort the right sides by their price. Let $F_n$ be the set of all $y$ in $Y$ that are *limits* of points $Tx$ with $\|x\| \le n$. Each $y$ has some solution $x$, and so it lies in $F_n$ for $n \ge \|x\|$. The countably many closed sets $F_1, F_2, F_3, \dots$ fill the whole space $Y$.
 
 :::pause baire
 Let $Y$ be complete. What does [Baire's theorem](/read/dev.top.most.baire.keep-some-room) say?
 +++
-One of the $F_n$ contains a ball. So around some point $y_0$ *all* right sides are solvable at the price $n$, up to errors as small as one likes.
+One of the $F_n$ contains a ball, let us say all $y$ with $\|y - y_0\| \le r$ for some $r > 0$. So around the point $y_0$ *all* right sides are solvable with lengths of at most $n$, up to errors as small as one likes.
 :::
 
-This ball lies somewhere. But $T$ is linear, and so [the ball can be moved to $0$][^move]: every $z$ of length at most $r$ is the difference of two points of the ball, and so it is solvable at the price $2n$, up to errors as small as one likes. Stretch it, and every $y$ is solvable at the price $\frac{2n}r\|y\|$, up to an error of $\frac12\|y\|$.
+This ball lies somewhere. But $T$ is linear, and so [the ball can be moved to $0$][^move]: every $z$ of length at most $r$ is the difference $(y_0 + z) - y_0$ of two points of the ball, and so it is solvable at the price $2n$, up to errors as small as one likes. Stretch it, and every $y$ is solvable at the price $\frac{2n}r\|y\|$, up to an error of $\frac12\|y\|$.
 
 [^move]: ![moved]
   A ball of right sides with a common price, somewhere in $Y$. The differences of its points fill a ball around $0$.
@@ -105,11 +107,11 @@ Their areas are $\frac1{n + 1}$, and their maximum is always $1$. So no $C$ sati
 
 Part (a) is the theorem for the map that does nothing. Part (b) goes further: whoever invents a new length for the continuous functions, complete and strong enough to see single points, [has not found anything new][^closed]. The maximum is the only one, up to constant factors.
 
-[^closed]: Here one needs a second theorem, on [maps whose graph is closed](/read/dev.ana.measure.closed-graph.infinite-table).
+[^closed]: Take the sum $\max|h| + \|h\|'$ as a third length. For it the space is complete too: a Cauchy sequence converges in both lengths, and the two limits agree at every $t$. Now apply (a) twice, to the sum and to each of its two parts. A second way uses the theorem on [maps whose graph is closed](/read/dev.ana.measure.closed-graph.infinite-table).
 
 ## What cannot always be solved
 
-The theorem can be read backwards. *If the price is not bounded, some right side has no solution at all.* One need not find it.
+The theorem can be read backwards. *If both spaces are complete and the price is not bounded, some right side has no solution at all.* One need not find it.
 
 Here is a famous case. Every integrable function $f$ with period $1$ has Fourier coefficients
 
@@ -118,7 +120,7 @@ $$\hat f(n) = \int_0^1f(x)\,e^{-2\pi inx}\,dx , \qquad n = 0, \pm1, \pm2, \dots$
 They tend to $0$ for $|n| \to \infty$. Is, conversely, every sequence $c_n$ that tends to $0$ the sequence of coefficients of some integrable function?
 
 :::write coefficients proof | Too dear
-Let $T$ map $f$ to the sequence of its coefficients, from the integrable functions with $\int_0^1|f|$ as length to the null sequences with $\max|c_n|$ as length. Both spaces are complete. Suppose that $T$ is surjective.
+Let $T$ map $f$ to the sequence of its coefficients, from the integrable functions with period $1$ and with $\int_0^1|f|$ as length to the null sequences of complex numbers $c_n$, $n = 0, \pm1, \pm2, \dots$, with $\max|c_n|$ as length. (Functions that differ only on a set of length $0$ count as the same. They have the same coefficients.) Both spaces are complete, and $T$ is linear and bounded, since $|\hat f(n)| \le \int_0^1|f|$. Suppose that $T$ is surjective.
 
 1. Let $c$ be the sequence with $c_n = 1$ for $|n| \le N$ and $0$ for all others. What does the theorem say about it?
 2. Let $P(x) = \sum a_ne^{2\pi inx}$ be a finite sum. Compute $\int_0^1f(x)P(-x)\,dx$ for the $f$ from the first part. What does it have to do with the partial sums of $P$?
@@ -149,7 +151,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If one can solve up to an error of one half at a bounded price, one can solve exactly at twice the price. One asks again about the error. This needs a complete space of solutions.
 - If a continuous linear map between complete spaces reaches everything, the price is bounded. Baire's theorem finds one ball with a common price, and linearity moves it to $0$.
 - Two complete norms of which one bounds the other are equivalent.
-- If the price is not bounded, something cannot be solved.
+- Let a continuous linear map between complete spaces be given. If there is no bound for the prices of the right sides of length $1$ that can be solved, then some other right side cannot be solved.
 :::
 
 ## Problems
@@ -171,8 +173,10 @@ Which map from the pairs $(u, w)$ to $X$ is bijective?
 +++
 The pairs $(u, w)$ with the length $\|u\| + \|w\|$ form a complete space, since $U$ and $W$ are closed in a complete space. The map $(u, w) \mapsto u + w$ is linear, bounded and bijective. So its inverse is bounded: $\|u\| + \|w\| \le C\|u + w\|$.
 
-If vectors $u$ and $-w$ of length $1$ could come as close to each other as one likes, $\|u + w\|$ would be small and $\|u\| = 1$. So the two subspaces keep a positive angle. In infinite dimension this is not obvious, and for two closed subspaces that together do not give the whole space it can fail.
+If vectors $u$ and $-w$ of length $1$ could come as close to each other as one likes, $\|u + w\|$ would be small and $\|u\| = 1$. So the two subspaces keep a positive angle. In infinite dimension this is not obvious, and for two closed subspaces that together do not give the whole space [it can fail][^graph].
 :::
+
+[^graph]: Take the pairs $(x, y)$ of sequences in $\ell^2$. Let $U$ be the set of the pairs $(x, 0)$ and $W$ the set of the pairs $(x, y)$ with $y_n = \frac{x_n}n$ for all $n$. Both are closed, and they have only $0$ in common. The pair $(0, y)$ with $y_n = \frac1n$ is no sum $u + w$, since for it $w$ would need $x_n = 1$ for all $n$. The vectors $(e_n, 0)$ of $U$ and $(e_n, \frac1ne_n)$ of $W$ have the distance $\frac1n$, and their lengths tend to $1$.
 
 :::write meagre proof | All or almost nothing
 Let $X$ and $Y$ be complete and $T : X \to Y$ bounded and linear, but not surjective. Show that the image $T(X)$ is a countable union of sets whose closures contain no ball.

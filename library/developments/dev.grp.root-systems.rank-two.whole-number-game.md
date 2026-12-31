@@ -92,7 +92,7 @@ $$pq = \frac{4(\alpha,\beta)^2}{|\alpha|^2|\beta|^2} = 4\cos^2\theta ,$$
 and the quotient is $\frac qp = \frac{(\beta,\beta)}{(\alpha,\alpha)}$.
 :::
 
-*If the arrows are not orthogonal, each of the two numbers depends on the lengths, but their product depends only on the angle.* At a right angle both are $0$ for all lengths. As the arrows are not on one line, $\cos^2\theta < 1$, so $pq < 4$. Here the four cases come back, now for a reason that one can see:
+*If the arrows are not orthogonal, each of the two numbers depends on the lengths, but their product depends only on the angle.* At a right angle both are $0$ for all lengths. As the arrows are not on one line, $\cos^2\theta < 1$, so $pq < 4$. Now suppose that $p$ and $q$ are both whole numbers. Then $pq$ is $0$, $1$, $2$ or $3$, and if $0 < p \le q$, only the pairs $(1,1)$, $(1,2)$ and $(1,3)$ are possible. So the four cases come back, now for a reason that one can see:
 
 | $pq$ | $\theta$ if $p,q \ge 0$ | angle of the mirrors | $\frac{\lvert\beta\rvert^2}{\lvert\alpha\rvert^2}$ for $0 \le p \le q$ |
 |---|---|---|---|
@@ -184,7 +184,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Take two arrows that are not on one line. Their reflections, written in the coordinates of these arrows, are two steps with numbers $p$ and $q$. The product $pq = 4\cos^2\theta$ does not depend on the lengths.
 - If $p$ and $q$ are whole for two such arrows, only $pq = 0, 1, 2, 3$ is possible. So the mirrors form $90^\circ$, $60^\circ$, $45^\circ$ or $30^\circ$.
-- A root system is a finite set of arrows different from $0$ that spans the space and that its own reflections keep, with whole numbers, and with only two opposite arrows on each of its lines. In the plane there are four, up to isomorphism.
+- A root system in a Euclidean space of positive dimension is a finite set of arrows different from $0$ that spans the space and that its own reflections keep. All the numbers in these reflections are whole, and on each of its lines there are only two opposite arrows. In the plane there are four, up to isomorphism.
 - A table of whole numbers for the walls of one room determines the root system up to isomorphism.
 :::
 

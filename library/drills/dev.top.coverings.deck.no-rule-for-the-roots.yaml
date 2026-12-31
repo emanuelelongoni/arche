@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the section on how to find all symmetries
   note: '*Write down what each loop does with the sheets.* Then look for the shuffles that can be exchanged with all of them.
-    One value determines the rest.'
+    If the space above is connected, one value determines a symmetry.'
   items:
   - id: dev.top.coverings.deck.no-rule-for-the-roots/count-symmetries
     marks:
@@ -49,8 +49,8 @@ piles:
     form: yesno
     question: The space above is in one piece, and a symmetry leaves one point in its place. Must it be the identity?
     answer: true
-    explanation: The symmetry and the identity are both lifts of the covering map, and they agree at one point. So they are
-      equal.
+    explanation: The symmetry and the identity are both lifts of the covering map on a connected space, and they agree at
+      one point. So they are equal.
     lean:
       status: open
       scope: To be written.
@@ -77,8 +77,8 @@ piles:
   title: Normal or not?
   show: 2
   place: after the section on a quick way
-  note: '*Does each loop that brings one sheet back bring all sheets back?* That is the test. Two sheets, or loops that commute,
-    save the work.'
+  note: '*Does each loop that brings one sheet back bring all sheets back?* That is the test. If the space above is path connected,
+    two sheets or a commutative group of loops below save the work.'
   items:
   - id: dev.top.coverings.deck.no-rule-for-the-roots/which-normal
     marks:
@@ -127,8 +127,8 @@ piles:
       load: 2
       belief: A loop is a symmetry of the sheets.
     form: fault
-    question: Someone shows that all sheets are alike if the space above is in one piece. Which is the first line that does
-      not follow?
+    question: For a covering with a path connected space above and a path connected and locally path connected space below
+      someone shows that all sheets are alike. Which is the first line that does not follow?
     lines:
     - For two points $e$ and $e'$ over $x$ a path leads from $e$ to $e'$.
     - Its shadow $g$ is a loop at $x$, and the lift of $g$ from $e$ ends at $e'$.

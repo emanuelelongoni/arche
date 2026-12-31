@@ -1,0 +1,31 @@
+.ripples .old {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.4;
+}
+.ripples .new {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ripples__fan {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-bottom: 10px;
+}
+.ripples__ring {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.ripples__ring:active {
+  cursor: grabbing;
+}
+.ripples__measured {
+  font-feature-settings: "lnum";
+}

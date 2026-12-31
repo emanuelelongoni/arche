@@ -1,0 +1,17 @@
+id: geo.ripples.no-smooth
+kind: statement
+cluster: geo-ripples
+status: draft
+title: No smooth ring is flat
+gist: Three continuous derivatives are enough to forbid a flat ring in space, because a closed surface bends somewhere
+  like a sphere.
+body: Let $F$ be a ring map without crossings that has continuous partial derivatives up to the third order. Then
+  $F$ does not keep lengths.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know what it means that a ring keeps lengths.

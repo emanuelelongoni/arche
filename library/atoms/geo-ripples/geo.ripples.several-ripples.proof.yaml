@@ -1,0 +1,46 @@
+id: geo.ripples.several-ripples.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by one direction after the other
+gist: Apply the lemma on one set of ripples again and again, each time with a part of the error.
+body: |-
+  *The argument*
+
+  *Step 1.* The maps. Let $F_0=F$, and for $i=1,\ldots,n$ let $F_i$ be the map that [[geo.ripples.ripple]] gives for the smooth immersed ring map $F_{i-1}$, for $p_i$ and $\rho_i$, and with $\frac\varepsilon n$ in the place of $\varepsilon$. Each $F_i$ is again a smooth immersed ring map, so one can go on. Let $\tilde F=F_n$.
+
+  *Step 2.* The bounds add up. We have $\tilde F-F=\sum_i(F_i-F_{i-1})$, and likewise for the derivatives and for the matrices of lengths. In each of the three sums the errors are at most $n\cdot\frac\varepsilon n=\varepsilon$ together. $\blacksquare$
+
+  *Remarks*
+
+  The number of the ripples in the direction $p_i$ is chosen when $F_{i-1}$ is known. It must be large compared with everything that $F_{i-1}$ does, its older ripples included. So the numbers of ripples grow quickly.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.several-ripples
+requires:
+- atom: geo.ripples.ripple
+  capability: apply
+  reason: Add the ripples in one direction.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The maps
+  output: There are smooth immersed ring maps $F_0=F,F_1,\ldots,F_n$, each made from the last by one set of ripples.
+- id: s2
+  title: Add up
+  output: For $\tilde F=F_n$ the bounds (a), (b) and (c) hold.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F$ is smooth and immersed
+  used_in:
+  - s1
+- hypothesis: $\rho_i>0$
+  used_in:
+  - s1

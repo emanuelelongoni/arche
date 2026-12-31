@@ -1,0 +1,53 @@
+id: geo.ripples.flat-ring.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by a small tyre
+gist: A small round tyre is too short in every direction, so it can be moved to a flat ring.
+body: |-
+  *The argument*
+
+  *Step 1.* A small tyre is too short. We may suppose that $\varepsilon\le\frac1{10}$. Let $a=\frac\varepsilon6$ and
+  $$F_0(u,v)=\begin{pmatrix}(2a+a\cos2\pi v)\cos2\pi u\\(2a+a\cos2\pi v)\sin2\pi u\\a\sin2\pi v\end{pmatrix}.$$
+  This is a smooth ring map with $|F_0|\le3a=\frac\varepsilon2$. It is without crossings: the third coordinate and the distance from the axis, $2a+a\cos2\pi v>0$, give $v$ up to a whole number, and then the first two coordinates give $u$ up to a whole number. Its matrix of lengths is
+  $$g_{F_0}=\begin{pmatrix}4\pi^2(2a+a\cos2\pi v)^2&0\\0&4\pi^2a^2\end{pmatrix}.$$
+  The entries on the diagonal are positive and at most $4\pi^2(3a)^2=\pi^2\varepsilon^2<1$. So $F_0$ is immersed, and $I-g_{F_0}$ is positive definite.
+
+  *Step 2.* The flat ring. By [[geo.ripples.prescribed]] with $h=I$ there is a ring map $F$ without crossings with $g_F=I$ and $|F-F_0|\le\frac\varepsilon2$. So $|F|\le\varepsilon$. By [[geo.ripples.lengths]] it keeps the length of each continuously differentiable curve. $\blacksquare$
+
+  *Remarks*
+
+  For this tyre $\|(I-g_{F_0})-I\|\le\pi^2\varepsilon^2<\frac14$. So the three directions of [[geo.ripples.three-directions]] are enough in every step, if one takes $\eta$ small enough, and [[geo.ripples.many-directions]] is not needed.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references:
+- geo.ripples.three-directions
+- geo.ripples.many-directions
+proves: geo.ripples.flat-ring
+requires:
+- atom: geo.ripples.prescribed
+  capability: apply
+  reason: Move the small tyre to a ring with the lengths of the plane.
+- atom: geo.ripples.lengths
+  capability: apply
+  reason: Pass from the matrix of lengths to curves.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A small tyre
+  output: The round tyre $F_0$ in the ball of radius $\frac\varepsilon2$ is a smooth immersed ring map without crossings,
+    and $I-g_{F_0}$ is positive definite.
+- id: s2
+  title: The flat ring
+  output: There is a ring map $F$ without crossings with $g_F=I$ and $|F|\le\varepsilon$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\varepsilon>0$
+  used_in:
+  - s1

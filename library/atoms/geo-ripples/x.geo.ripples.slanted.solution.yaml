@@ -1,0 +1,56 @@
+id: x.geo.ripples.slanted.solution
+kind: solution
+cluster: geo-ripples
+status: draft
+title: Slant the lengths and not the square
+gist: Keep the square and prescribe the lengths of the parallelogram.
+body: |-
+  *The answer*
+
+  Let $B$ be the matrix with the columns $b_1,b_2$. Take a ring map $F$ without crossings with $g_F=B^{\mathsf T}B$, and let $G(y)=F(B^{-1}y)$.
+
+  *The argument*
+
+  *Step 1.* There is such an $F$. The matrix $h=B^{\mathsf T}B$ is constant, symmetric and positive definite, since $w^{\mathsf T}hw=|Bw|^2>0$ for $w\ne0$. Let $\mu>0$ be the least value of $|Bw|^2$ for $|w|=1$. For $a>0$ the round tyre
+  $$F_0(u,v)=\begin{pmatrix}(2a+a\cos2\pi v)\cos2\pi u\\(2a+a\cos2\pi v)\sin2\pi u\\a\sin2\pi v\end{pmatrix}$$
+  is a smooth immersed ring map without crossings, and $w^{\mathsf T}g_{F_0}w\le36\pi^2a^2|w|^2$. Choose $a$ with $36\pi^2a^2<\mu$. Then $h-g_{F_0}$ is positive definite, and [[geo.ripples.prescribed]] gives $F$.
+
+  *Step 2.* $G$ has the property (a). We have $G(y)=G(y')$ if and only if $B^{-1}(y-y')\in\mathbb Z^2$, that is, if and only if $y-y'\in B\mathbb Z^2=\Lambda$.
+
+  *Step 3.* $G$ has the property (b). By the chain rule $DG(y)w=DF(B^{-1}y)B^{-1}w$. So
+  $$|DG(y)w|^2=(B^{-1}w)^{\mathsf T}B^{\mathsf T}B\,B^{-1}w=|w|^2.$$
+  Hence $|(G\circ c)'(t)|=|c'(t)|$ for each curve $c$, and the lengths are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+solves: x.geo.ripples.slanted
+requires:
+- atom: geo.ripples.prescribed
+  capability: apply
+  reason: Get a ring over the square with the lengths of the parallelogram.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Prescribe the lengths
+  output: There is a ring map $F$ without crossings with $g_F=B^{\mathsf T}B$.
+- id: s2
+  title: Periods
+  output: $G$ has the property (a).
+  after:
+  - s1
+- id: s3
+  title: Lengths
+  output: $G$ has the property (b).
+  after:
+  - s1
+hypotheses:
+- hypothesis: $b_1,b_2$ are a basis
+  used_in:
+  - s1
+  - s2
+  - s3

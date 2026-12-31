@@ -1,0 +1,98 @@
+id: geo.ripples.swing.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by pairing and by one estimate of the cosine
+gist: The mean decreases because each contribution does, and the bound follows since the cosine falls at least as
+  fast as a parabola.
+body: |-
+  *The idea*
+
+  A vector of length $r$ whose direction swings evenly to the left and to the right by at most $\alpha$ has a mean that points straight ahead and has the length $r\,C(\alpha)$. We look for the width at which this length is $1$. The estimate matters most when $r$ is near $1$: then the swing is small as well.
+
+  *The argument*
+
+  *Step 1.* $C$ has derivatives of all orders and is strictly decreasing on $[0,\pi]$, and $C(0)=1$. The function $\cos(\alpha\cos2\pi s)$ has continuous derivatives of all orders with respect to $\alpha$, so by [[ana.exchange.parameter]], applied again and again, one may differentiate under the integral. In particular
+  $$C'(\alpha)=-\int_0^1\cos(2\pi s)\,\sin(\alpha\cos2\pi s)\,ds.$$
+  Let $0<\alpha\le\pi$. The numbers $y=\cos2\pi s$ and $\sin(\alpha y)$ never have opposite signs, because $|\alpha y|\le\pi$. So the product is never negative, and it is $0$ only at finitely many $s\in[0,1]$. Hence $C'(\alpha)<0$.
+
+  *Step 2.* $C(\pi)<0$. By symmetry $C(\pi)=4\int_0^{1/4}\cos(\pi\cos2\pi s)\,ds$. Put $y=\cos2\pi s$, so that $s=S(y)=\frac1{2\pi}\arccos y$ runs from $\frac14$ to $0$ as $y$ runs from $0$ to $1$. For $0\le y\le\frac12$ the points $y$ and $1-y$ give the values $\cos\pi y$ and $\cos\pi(1-y)=-\cos\pi y$. The absolute value of the derivative of $S$ is $\frac1{2\pi\sqrt{1-y^2}}$ for $y<1$, which increases with $y$. So for $0<\eta<\frac12$
+  $$\int_\eta^{1-\eta}\frac{\cos\pi y}{2\pi\sqrt{1-y^2}}\,dy=\int_\eta^{1/2}\frac{\cos\pi y}{2\pi}\Bigl(\frac1{\sqrt{1-y^2}}-\frac1{\sqrt{1-(1-y)^2}}\Bigr)dy,$$
+  and the function under the last integral is negative for $\eta\le y<\frac12$. So the right side is negative and decreases as $\eta$ decreases. The left side is the integral of $\cos(\pi\cos2\pi s)$ from $S(1-\eta)$ to $S(\eta)$, and it tends to $\frac14C(\pi)$ as $\eta\to0$. Hence $C(\pi)<0$.
+
+  *Step 3.* Part (b) holds. For $r>1$ the number $\frac1r$ lies strictly between $C(\pi)$ and $C(0)$. By Steps 1 and 2 and the intermediate value theorem there is exactly one $\alpha\in(0,\pi)$ with $C(\alpha)=\frac1r$. By [[ana.deriv.inverse]] the inverse function of $C$ on $(0,\pi)$ is differentiable, and its derivative at $C(\alpha)$ is $\frac1{C'(\alpha)}$. So $A$ is differentiable, and
+  $$A'(r)=-\frac1{r^2\,C'(A(r))}.$$
+  If $A$ has derivatives up to some order, then so has the right side, and $A$ has one derivative more. So $A$ has derivatives of all orders.
+
+  *Step 4.* The mean of $r\,e^{i\theta}$ is $1$. Its real part is $r\,C(A(r))=1$. Its imaginary part is $r\int_0^1\sin(A(r)\cos2\pi s)\,ds=0$, since $\cos2\pi(s+\frac12)=-\cos2\pi s$ and the contributions of $s$ and $s+\frac12$ cancel.
+
+  *Step 5.* For $\alpha=A(r)$ we have $\alpha^2\le\pi^2\bigl(1-\frac1r\bigr)$. For $0\le x\le\pi$ we have $\sin\frac x2\ge\frac x\pi$, since the sine is concave on $[0,\frac\pi2]$. Hence $1-\cos x=2\sin^2\frac x2\ge\frac{2x^2}{\pi^2}$ for $|x|\le\pi$. Put $x=\alpha\cos2\pi s$ and integrate. As $\int_0^1\cos^2(2\pi s)\,ds=\frac12$, we get $1-\frac1r=1-C(\alpha)\ge\frac{\alpha^2}{\pi^2}$.
+
+  *Step 6.* The estimate in (c) holds. For real $\theta$
+  $$|r\,e^{i\theta}-1|^2=(r-1)^2+2r(1-\cos\theta)\le(r-1)^2+r\theta^2.$$
+  For $\theta=\theta(s)$ we have $r\theta^2\le r\alpha^2\le\pi^2(r-1)$ by Step 5. As $r>1$, we have $(r-1)^2\le r^2-1$ and $r-1\le\frac12(r^2-1)$. So the sum is at most $\bigl(1+\frac{\pi^2}2\bigr)(r^2-1)\le6(r^2-1)$. $\blacksquare$
+
+  *Remarks*
+
+  $C$ is known as the Bessel function $J_0$, and $C(\pi)=-0.304\ldots$. Nothing about Bessel functions is used here.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.swing
+requires:
+- atom: ana.exchange.parameter
+  capability: apply
+  reason: Differentiate the mean with respect to the width of the swing.
+- atom: ana.deriv.inverse
+  capability: apply
+  reason: Differentiate the width as a function of the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The mean decreases
+  output: $C$ has derivatives of all orders and is strictly decreasing on $[0,\pi]$, and $C(0)=1$.
+- id: s2
+  title: At the width $\pi$
+  output: $C(\pi)<0$.
+- id: s3
+  title: The width as a function
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The mean points ahead
+  output: The mean of $r\,e^{i\theta}$ is $1$.
+  after:
+  - s3
+- id: s5
+  title: A bound for the width
+  output: $A(r)^2\le\pi^2(1-\frac1r)$.
+  after:
+  - s3
+- id: s6
+  title: A bound for the jump
+  output: $|r\,e^{i\theta(s)}-1|^2\le6(r^2-1)$ for all $s$.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $r>1$
+  used_in:
+  - s3
+  - s4
+  - s5
+  - s6
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The points $y$ and $1-y$ give opposite values of the cosine, and the one nearer to $1$ has the larger
+    weight.
+  distance: 2
+  span:
+  - s2

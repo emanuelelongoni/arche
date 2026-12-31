@@ -1,0 +1,22 @@
+id: geo.ripples.several-ripples
+kind: statement
+cluster: geo-ripples
+status: draft
+title: Ripples upon ripples
+gist: Ripples in several directions, one after the other, add up what each of them gives.
+body: |-
+  Let $F$ be a smooth immersed ring map. Let $p_1,\ldots,p_n\in\mathbb Z^2$ be different from $0$, and let $\rho_1,\ldots,\rho_n:\mathbb R^2\to(0,\infty)$ be smooth with $\rho_i(x+z)=\rho_i(x)$ for $z\in\mathbb Z^2$. For every $\varepsilon>0$ there is a smooth immersed ring map $\tilde F$ such that at every point
+
+  (a) $|\tilde F-F|\le\varepsilon$,
+
+  (b) $\bigl\|g_{\tilde F}-g_F-\sum_i\rho_i\,p_ip_i^{\mathsf T}\bigr\|\le\varepsilon$, and
+
+  (c) $\|D\tilde F-DF\|\le3\sum_i\sqrt{\rho_i}\,|p_i|+\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know ring maps and their matrix of lengths.

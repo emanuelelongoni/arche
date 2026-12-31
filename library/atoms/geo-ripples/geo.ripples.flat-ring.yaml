@@ -1,0 +1,26 @@
+id: geo.ripples.flat-ring
+kind: statement
+cluster: geo-ripples
+status: draft
+title: There is a flat ring in space
+gist: A square sheet can be made into a ring in space without a change of any length, with a tangent plane everywhere,
+  and in a ball as small as one likes.
+body: |-
+  For every $\varepsilon>0$ there is a ring map $F$ without crossings that keeps lengths and for which $|F(x)|\le\varepsilon$ for all $x\in\mathbb R^2$.
+
+  So the square with side $1$ and with opposite sides glued can be put into a ball of radius $\varepsilon$ without a change of the length of any continuously differentiable curve. The surface has a tangent plane at every point, and this plane turns without jumps.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know ring maps and what it means to keep lengths.
+- atom: geo.ripples.lengths
+  capability: read
+  reason: Know that the matrix of lengths decides about all curves.
+relations:
+- relation: contrasts-with
+  target: geo.ripples.no-smooth
+  reason: With three continuous derivatives there is no flat ring.

@@ -466,6 +466,13 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Square
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Carry
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing1.Coefficients
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing1.Tyre
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing1.Uniform
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing1.Wire
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Computations
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Counterexample
+import Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Swing
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
@@ -1143,6 +1150,10 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
+import Arche.Lessons.Astra.GeoRipplesQFlatRing1.Lengths
+import Arche.Lessons.Astra.GeoRipplesQFlatRing1.NoCrossing
+import Arche.Lessons.Astra.GeoRipplesQFlatRing2.NoSmooth
+import Arche.Lessons.Astra.GeoRipplesQFlatRing3.ThreeDirections
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
@@ -1623,4 +1634,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

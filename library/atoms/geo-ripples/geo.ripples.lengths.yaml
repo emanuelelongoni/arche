@@ -1,0 +1,23 @@
+id: geo.ripples.lengths
+kind: statement
+cluster: geo-ripples
+status: draft
+title: A small matrix knows all lengths
+gist: A ring gives every curve its prescribed length exactly if its matrix of lengths is the prescribed one at each
+  point.
+body: |-
+  Let $h$ be a continuous function that assigns to each $x\in\mathbb R^2$ a positive definite symmetric matrix $h(x)$, with $h(x+z)=h(x)$ for $z\in\mathbb Z^2$, and let $F$ be a ring map. The following are equivalent:
+
+  (a) $g_F(x)=h(x)$ for every $x\in\mathbb R^2$.
+
+  (b) For every continuously differentiable curve $c:[a,b]\to\mathbb R^2$ the curve $F\circ c$ in space has the length $\int_a^b\sqrt{c'(t)^{\mathsf T}\,h(c(t))\,c'(t)}\,dt$.
+
+  In particular, $F$ keeps lengths if and only if $F\circ c$ always has the same length as $c$. The length of a continuously differentiable curve $\gamma:[a,b]\to\mathbb R^n$ is $\int_a^b|\gamma'(t)|\,dt$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know the matrix of lengths of a ring map.

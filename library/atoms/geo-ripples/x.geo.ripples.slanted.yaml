@@ -1,0 +1,26 @@
+id: x.geo.ripples.slanted
+kind: problem
+cluster: geo-ripples
+status: draft
+title: A ring from a slanted sheet
+gist: Glue the opposite sides of any parallelogram and ask for a ring in space with the same lengths.
+body: |-
+  Let $b_1,b_2$ be a basis of $\mathbb R^2$, and let $\Lambda=\{z_1b_1+z_2b_2:z_1,z_2\in\mathbb Z\}$. Show that there is a continuously differentiable map $G:\mathbb R^2\to\mathbb R^3$ such that
+
+  (a) $G(y)=G(y')$ if and only if $y-y'\in\Lambda$, and
+
+  (b) for every continuously differentiable curve $c$ in the plane $G\circ c$ has the same length as $c$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.prescribed
+  capability: read
+  reason: Know which rings with prescribed lengths exist.
+exercises:
+- atom: geo.ripples.prescribed
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

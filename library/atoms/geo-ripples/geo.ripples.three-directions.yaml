@@ -1,0 +1,17 @@
+id: geo.ripples.three-directions
+kind: statement
+cluster: geo-ripples
+status: draft
+title: Three directions for what is missing
+gist: Every symmetric two by two matrix near the identity is a sum of positive multiples of three fixed squares.
+body: |-
+  Let $p_1=\binom10$, $p_2=\binom12$ and $p_3=\binom1{-2}$. For every real symmetric matrix $A=\begin{pmatrix}a&b\\b&d\end{pmatrix}$ there is exactly one way to write
+  $$A=\lambda_1\,p_1p_1^{\mathsf T}+\lambda_2\,p_2p_2^{\mathsf T}+\lambda_3\,p_3p_3^{\mathsf T}$$
+  with real numbers, namely with
+  $$\lambda_1=a-\frac d4,\qquad\lambda_2=\frac d8+\frac b4,\qquad\lambda_3=\frac d8-\frac b4.$$
+  If $|a-1|$, $|b|$ and $|d-1|$ are at most $\frac14$, then $\lambda_1,\lambda_2,\lambda_3$ are positive. For $A=I$ they are $\frac34,\frac18,\frac18$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires: []

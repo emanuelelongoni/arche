@@ -1,0 +1,18 @@
+id: geo.ripples.many-directions
+kind: statement
+cluster: geo-ripples
+status: draft
+title: Finitely many directions are enough
+gist: For a compact set of positive definite matrices one can fix finitely many whole vectors whose squares build
+  all of them, with positive coefficients that change smoothly.
+body: |-
+  Let $K$ be a non-empty compact set of positive definite symmetric $2\times2$ matrices. There are $p_1,\ldots,p_n\in\mathbb Z^2$, all different from $0$, an open set $U$ of symmetric matrices with $K\subseteq U$, and smooth functions $\lambda_1,\ldots,\lambda_n:U\to(0,\infty)$ such that
+  $$A=\sum_{i=1}^n\lambda_i(A)\,p_ip_i^{\mathsf T}\qquad\text{for all }A\in U.$$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.definite-minors
+  capability: read
+  reason: Know positive definite matrices.

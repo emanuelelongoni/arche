@@ -22,7 +22,7 @@
 - id: m4
   place: '"Islands of numberings", the two cubics'
   claim: >-
-    Let the roots of f be different in a splitting field L over K, of degree n. Call two numberings of the roots equivalent if the same polynomials in n letters over K vanish at both lists. Each class has |Aut(L/K)| =
+    Let f in K[X] have degree n at least 1 and n different roots in its splitting field L over K. Call two numberings of the roots equivalent if the same polynomials in n letters over K vanish at both lists. Each class has |Aut(L/K)| =
     [L:K] elements. For X^3-2 over Q there is one class, for X^3-3X+1 there are two, given by x_2 = x_1^2-2 and by x_3 = x_1^2-2.
     Reason for the two: f(X^2-2) = f(X)(X^3-3X-1), and X to X^2-2 is a 3-cycle on the roots. f is irreducible, so each choice of the image of x_1 gives an automorphism of Q(x_1), which keeps the cycle.
   lean: {status: open, scope: To be written.}
@@ -54,7 +54,8 @@
   claim: >-
     The splitting fields over Q of X^3-2, X^3-3X+1, X^3-X, X^4-2, X^4+1 and X^4-X-1 have the degrees 6, 3, 1, 8, 4 and 24. On the numberings of the roots of X^3-3X+1, X^3-X, X^4-2, X^4+1 respectively the equations
     x_2 = x_1^2-2; x_1 = -1 and x_2 = 0; x_1+x_3 = 0; x_2 = x_1^3 and x_3 = -x_1 are true exactly on one class of numberings that satisfy the same rational equations.
-    Reason for the degree 24: modulo 2 the quartic X^4-X-1 has no root and is not divisible by X^2+X+1, so it is irreducible. It has two real roots a, b and a conjugate pair c, d. Put u = ab, v = cd, s = a+b. Then uv = -1,
+    Reason for the degree 24: modulo 2 the quartic X^4-X-1 has no root and is not divisible by X^2+X+1, so it is irreducible. The derivative 4X^3-1 of
+    f = X^4-X-1 changes its sign exactly once, from negative to positive, f(0) = -1, and f tends to infinity at both ends. So f has exactly two real roots a, b, and the other two are a conjugate pair c, d, not real. Put u = ab, v = cd, s = a+b. Then uv = -1,
     u+v = s^2 and s(v-u) = 1, so y = u+v is real with y^3+4y-1 = 0, which is irreducible. So the real field Q(a,b,y) has a degree divisible by 4 and by 3, and a root that is not real at least doubles it. The degree is at
     most 4! = 24, so it is 24, and all permutations of the roots are automorphisms.
   lean: {status: open, scope: To be written.}

@@ -15,6 +15,7 @@ export default function Stairs() {
   const m = SIZES[i];
   const all = strands(a, m, 3);
   const now = Math.min(j, all.length - 1);
+  const step = (all[now][1].k - all[now][0].k + m) % m;
   // Turned a little, so that points at the front and at the back never fall on one another.
   const turn = (k: number) => (2 * Math.PI * k) / m + Math.PI / 36;
   const at = ({ h, k }: { h: number; k: number }) => {
@@ -38,7 +39,8 @@ export default function Stairs() {
         <div className="duo__say" aria-live="polite">
           <p>Up to whole numbers the height over <i>k</i> is the turn to which <i>k</i> goes. The thick line begins at the height 0 over <i>k</i> = {all[now][0].k} and always repeats the same step, one that climbs as little as possible.</p>
           <p>On the left stand the heights. Round the lowest ring stand the <i>k</i>, without those at the back.</p>
-          <p className="big">{a === 0 ? "One climbs straight up and never comes over another k." : <>Each step climbs <Frac n={all.length} d={m} />.</>}</p>
+          <p className="big">{a === 0 ? "One climbs straight up and never comes over another k." : <>Each step adds {step} to <i>k</i>, counted modulo {m}, and climbs <Frac n={all.length} d={m} />.</>}</p>
+          {a > 0 && <p>In the drawing the line can pass over a point before it reaches it, or after. The step says in which order the points come.</p>}
           <p>On each floor one meets {m / all.length} of the {m} points.</p>
           {all.length > 1 && <p><button type="button" className="btn" onClick={() => follow((now + 1) % all.length)}>Begin at another point at the height 0</button></p>}
         </div>

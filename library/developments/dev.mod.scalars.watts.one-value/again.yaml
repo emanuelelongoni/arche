@@ -1,0 +1,21 @@
+- part: What well-behaved means
+  ask: A construction on abelian groups has the value $\mathbb{Z}/6$ at the integers. Which properties force its value at
+    $\mathbb{Z}/4$?
+  say: It respects identities, composites and sums of maps, so it sends multiplication by $4$ to multiplication by $4$.
+    And it keeps cokernels, so its value at $\mathbb{Z}/4$ is $\mathbb{Z}/6$ modulo the multiples of $4$, a group with two
+    elements. For groups such as $\mathbb{Q}$ one asks in addition that it keeps all direct sums.
+- part: Everything is known
+  ask: How does one prove that such a construction $F$ is a tensor product?
+  say: An element $m$ of a module over a ring $R$ with $1$ is a linear map $R \to M$, and $F$ makes from it a homomorphism
+    $F(R) \to F(M)$. This gives a map $F(R) \otimes_R M \to F(M)$. It is an isomorphism for the ring, so for direct sums
+    of copies of the ring, and by generators and relations for every module.
+- part: Where the action matters
+  ask: Is the group $F(R)$ enough to know $F$?
+  say: Over the integers it is, for they act on a group in one way only. Over other rings one needs the action of $R$ on
+    $F(R)$. Over $K[t]$ the constructions $M/tM$ and $M/(t - 1)M$ both have the value $K$ at the ring, but $t$ acts on it
+    as $0$ and as $1$, and they are different.
+- part: Two near misses
+  ask: How does each of the two near misses fail?
+  say: The elements that $2$ kills do not keep the cokernel of $\mathbb{Z} \xrightarrow{2} \mathbb{Z}$, although on every
+    finite abelian group there are as many of them as elements of $M/2M$. The sequences of elements of $M$ keep cokernels
+    but not infinite direct sums, and for $\mathbb{Q}$ the sequence $1, \frac12, \frac13, \dots$ is missed.

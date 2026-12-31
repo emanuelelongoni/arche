@@ -1,0 +1,25 @@
+.sorted {
+  display: grid;
+  grid-template-columns: repeat(var(--m), minmax(0, 1fr));
+  gap: 3px;
+  max-width: calc(var(--m) * 78px);
+  margin-bottom: 10px;
+  font-size: min(1em, calc(330px / var(--m) / 1.9));
+}
+.sorted > span {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--air-2) 55%, transparent);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.sorted > [data-row] {
+  color: var(--ink);
+  background: var(--air-2);
+}
+.sorted > [data-goal] {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2.5px var(--canopy);
+}

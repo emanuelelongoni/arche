@@ -1,0 +1,22 @@
+- part: One question for each module
+  ask: A rule gives a map on every module over a ring with $1$ and agrees with all linear maps. How does one find out what
+    it is?
+  say: Ask the ring what becomes of $1$, and call the answer $r$. For each element $m$ of a module there is a linear map
+    from the ring that sends $1$ to $m$. It carries $r$ to $rm$, so the rule is multiplication by $r$. That its maps respect
+    sums need not be assumed.
+- part: Fewer modules
+  ask: The rule is given only on the finite abelian groups. What can one still say about it?
+  say: The integers cannot be asked any more, but each clock $\mathbb{Z}/n$ with $n \ge 1$ can. If $n$ kills $a$, the rule
+    sends $a$ to $r_na$, where $r_n$ is its answer for $1$ on this clock. If $n$ divides $m$, then $r_m$ has the remainder
+    $r_n$, and every family with this property gives a rule.
+- part: The integer that is not there
+  ask: Why is $0! + 1! + 2! + \cdots$ not the same as one integer on all finite abelian groups?
+  say: On the clock with $m!$ hours the sum stops before $m!$, at a number $s_m$ that is at most half of $m!$ once $m \ge
+    4$. An integer that is small compared with $m!$ and does the same must be equal to $s_m$. For the next clock it would
+    have to be equal to $s_m + m!$ as well.
+- part: What the rules make together
+  ask: Which larger rings does one find if one asks only some of the modules?
+  say: All finite abelian groups give the families of remainders, one for each clock, that fit together. The finite abelian
+    groups whose order is a power of a prime number $p$ give the $p$-adic integers. For complex spaces of finite dimension
+    with an operator $T$, the rule $v \mapsto e^Tv$ is a polynomial in $T$ on each space, but no single polynomial does
+    it on all of them.

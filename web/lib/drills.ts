@@ -16,7 +16,7 @@ export interface RawDrill {
   explanation: string;
   options?: string[];
   lines?: string[];
-  /** For the form `tool`. */
+  /** For the form `tool`, whose choices may also stand once at the top of the file. */
   tools?: string[];
   notes?: string[];
   many?: boolean;
@@ -43,10 +43,10 @@ function read() {
   const drills = new Map<string, RawDrill>();
   for (const f of existsSync(DIR) ? listDir("library/drills") : []) {
     if (!f.endsWith(".yaml") || f === "background.yaml") continue;
-    const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; piles?: RawPile[] };
+    const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; tools?: string[]; piles?: RawPile[] };
     for (const p of file.piles ?? []) {
       piles.set(`${file.owner}#${p.name}`, p);
-      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, i as RawDrill);
+      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, (i.form === "tool" && !i.tools ? { ...i, tools: file.tools } : i) as RawDrill);
     }
   }
   return (g.__archeDrills = { piles, drills });

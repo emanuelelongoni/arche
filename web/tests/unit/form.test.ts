@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { formOf, withNotes, wordsOf } from "../../lib/form.ts";
 
 type Example = { name: string; source: string; items: string[]; faults: [number, string][] };
-const examples: Example[] = JSON.parse(readFileSync(path.join(import.meta.dirname, "../../../tests/fixtures/form.json"), "utf8"));
+const examples: Example[] = JSON.parse(readFileSync(path.join(import.meta.dirname, "../../../tests/fixtures/form/examples.json"), "utf8"));
 
 for (const { name, source, items, faults } of examples)
   test(name, () => {

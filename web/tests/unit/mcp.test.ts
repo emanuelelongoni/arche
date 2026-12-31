@@ -66,7 +66,7 @@ test("an exercise is given without its answer, and the key with it", async () =>
 test("a reading is told in words, and says where its answers are", async () => {
   const id = "dev.grp.cosets.product-formula.size";
   const text = (await ask(open, "read", { id })).text;
-  assert.doesNotMatch(text, /^:::?\w|^\+\+\+|\[\^/m);
+  assert.doesNotMatch(text, /^:::?\w|^\+\+\+|\[\^|!\[[^\]]*\](?!\()/m);
   assert.match(text, /QUESTION TO STOP AT/);
   assert.match(text, /Note in the margin, at “/);
   // Every exercise is named, and what stands behind the name can be fetched.

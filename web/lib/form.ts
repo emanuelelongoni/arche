@@ -2,7 +2,7 @@
 // (lib/developments.ts), an assistant (lib/mcp/tell.ts), the reviewer (lib/review/exercise.ts) and the search.
 // Nothing here is HTML, and nothing is looked up: an item holds what the writer wrote, in Markdown.
 // The marks are explained in library/developments/README.md. tools/form.py knows them too, for the checks before
-// a merge, and tests/fixtures/form.json holds examples that both must read alike.
+// a merge, and tests/fixtures/form/examples.json holds examples that both must read alike.
 
 export type Size = "line" | "short" | "proof";
 export type Item =
@@ -54,6 +54,9 @@ const WORLDS = /^::worlds\s+(statement|proof)\s*$/;
 const PLACE = /^::(neighbours|techniques)\s*$/;
 /** `:::live <name>`, `:::figure <name>`, `:::aloud`, `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
 const BOX = /^:::(atom|pause|note|write|recall|claim|live|figure|aloud)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
+/** What opens a part of a box. `+++ another hint` stands in one text, and is taken for a part of the answer. */
+const PART = /^\+\+\+(?: hint| another hint)?$/;
+const opensPart = (kind: string, l: string) => (kind === "write" ? PART.test(l) : (kind === "pause" || kind === "claim") && l === "+++");
 const NAMELESS = new Set(["pause", "note", "aloud"]);
 const NOTE = /^\[\^([\w-]+)\]:\s*([\s\S]*?)(?=\n\s*\n(?! {2})|(?![\s\S]))/gm;
 const CUE = /\[((?:\$[^$]*\$|[^\]$[])+)\]\[\^([\w-]+)\]/g;
@@ -138,6 +141,7 @@ export function formOf(source: string): Form {
       const body: string[] = [];
       while (++i < lines.length && lines[i].trim() !== ":::") {
         if (lines[i].startsWith("::")) faults.push({ line: at[i], says: `${lines[i].trim()} stands inside the box of line ${at[from]}, which is not closed before it` });
+        if (lines[i].startsWith("+++") && !opensPart(box[1], lines[i])) faults.push({ line: at[i], says: `“${lines[i]}” opens no part of the box of line ${at[from]}` });
         body.push(lines[i]);
       }
       if (i >= lines.length) faults.push({ line: at[from], says: `${l.trim()} is never closed by a line :::` });

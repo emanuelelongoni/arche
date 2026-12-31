@@ -186,6 +186,47 @@
     "faults": []
   },
   {
+    "name": "parts of a box written wrongly",
+    "source": ":::pause\nWhy?\n+++ \nSo.\n:::\n:::write a short\nWhy?\n+++hint\nA.\n+++ Hint\nB.\n+++ hint\nC.\n+++\nD.\n:::\n:::note\nWords.\n+++\nMore.\n:::\n",
+    "items": [
+      "pause",
+      "write a",
+      "note"
+    ],
+    "faults": [
+      [
+        3,
+        "“+++ ” opens no part of the box of line 1"
+      ],
+      [
+        8,
+        "“+++hint” opens no part of the box of line 6"
+      ],
+      [
+        10,
+        "“+++ Hint” opens no part of the box of line 6"
+      ],
+      [
+        19,
+        "“+++” opens no part of the box of line 17"
+      ]
+    ]
+  },
+  {
+    "name": "a name has plain letters only",
+    "source": "::live é\n[^é]: note\n",
+    "items": [
+      "unknown",
+      "prose"
+    ],
+    "faults": [
+      [
+        1,
+        "::live é is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
     "name": "a mark in the middle of a line is text",
     "source": "See ::atom grp.a here.\n  ::atom grp.b\n",
     "items": [

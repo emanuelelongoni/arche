@@ -98,7 +98,8 @@ export function exercise(id: string): Exercise | null {
   if (more !== undefined) return null;
   if (name && /^from-memory(~\d+)?$/.test(name)) {
     const found = fromMemory(page);
-    return found && { id, ...found };
+    // A page may also have an exercise of that name.
+    if (found) return { id, ...found };
   }
   const problem = name === undefined ? loadAtom(id) : null;
   const found =

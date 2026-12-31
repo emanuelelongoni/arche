@@ -13,6 +13,8 @@ import { acrossSubjects, isSentence, occurrences } from "../techniques";
 export const SITE = "https://www.arche.academy";
 const DRAFT = "Status: draft. The owner of Archē has not accepted it yet.";
 
+/** Links that lead out of a conversation too. */
+const afar = (s: string) => s.replace(/\]\(\/(?=[a-z])/g, `](${SITE}/`);
 const REF = /\[\[([\w.-]+)(?:\|([^\]]+))?\]\]/g;
 /** What an atom is called: its title, or its first words. */
 export function nameOf(id: string): string {
@@ -53,7 +55,7 @@ const YOURS = "(Here the page shows the reader's own answer again";
 function reading(source: string, page: string): string {
   const { items, notes } = formOf(source);
   const pictures = (t: string) => t.replace(/^!\[[^\]]*\]\s*$/gm, "(A picture stands here on the page.)");
-  const words = (t: string) => pictures(withNotes(t, notes, (note, phrase) => `(Note in the margin${phrase ? `, at “${phrase}”` : ""}: ${note.trim()})`)).trim();
+  const words = (t: string) => pictures(withNotes(t, notes, (note, phrase) => `(Note in the margin${phrase ? `, at “${phrase}”` : ""}: ${pictures(note).trim()})`)).trim();
   const title = (i: Item) => (i.type === "write" ? i.title || i.name : "");
   const say = (i: Item): string => {
     switch (i.type) {
@@ -96,7 +98,7 @@ function reading(source: string, page: string): string {
         return `(An exercise with a fixed answer stands here on the page. ${HELP(`${page}.${i.name}`)})`;
       case "drills": {
         const pile = pileAsWritten(`${page}#${i.name}`);
-        return pile ? `(EXERCISES with fixed answers stand here on the page: ${pile.title}. Before you help with one, call answer_key with ${page}#${i.name}. It gives the questions and their answers.)` : "";
+        return pile ? `(EXERCISES with fixed answers stand here on the page: ${pile.title}. Before you help with one, call answer_key with ${page}#${i.name}. It gives the questions and their answers.${pile.note ? ` In the margin beside them: ${pictures(pile.note).trim()}` : ""})` : "";
       }
       case "atom":
       case "problem": {
@@ -107,7 +109,7 @@ function reading(source: string, page: string): string {
         return "";
     }
   };
-  return items.map(say).filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n").replace(/\]\(\/(?=[a-z])/g, `](${SITE}/`);
+  return afar(items.map(say).filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n"));
 }
 
 export function open(id: string): string | null {
@@ -159,8 +161,11 @@ const items = (title: string, l: string[]) => (l.length ? `${title}\n${l.map((x)
 /** An exercise with everything that the library says of it. It holds the answer. */
 export function key(id: string): string | null {
   const x = exercise(id);
-  if (!x) return fixed(id)?.replace(REF, (_, i: string, w?: string) => w ?? nameOf(i)) ?? null;
-  return [
+  if (!x) {
+    const said = fixed(id);
+    return said && afar(said.replace(REF, (_, i: string, w?: string) => w ?? nameOf(i)));
+  }
+  return afar([
     `Exercise ${id}\n${x.question}`,
     x.hints?.length ? items("Hints that the page offers, one after the other:", x.hints) : "",
     x.answer ? `One good answer from the library. Any other correct route is as good.\n${x.answer}` : "The library has no answer to this exercise.",
@@ -169,5 +174,5 @@ export function key(id: string): string | null {
     x.rubric ? items("Mistakes that are likely here:", x.rubric.mistakes) : "",
   ]
     .filter(Boolean)
-    .join("\n\n");
+    .join("\n\n"));
 }

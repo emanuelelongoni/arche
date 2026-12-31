@@ -149,7 +149,7 @@ piles:
 - name: units
   title: What depends on the units
   show: 2
-  note: '*The entries outside of the diagonal depend on the units, the growth number does not.*'
+  note: '*The positive entries outside of the diagonal depend on the units, the growth number does not.*'
   items:
   - id: dev.lin.positive.economy.steel-for-steel/units-change
     marks:
@@ -195,7 +195,7 @@ piles:
     - ''
     - It adds different goods.
     - It is multiplied by the quotient of two units.
-    - Any positive entry outside of the diagonal can be made the greatest one.
+    - Any positive entry $a_{ij}$ outside of the diagonal can be made the greatest one. Take $d_i = t$, $d_j = \frac1t$ and $1$ for all others. Then it is multiplied by $t^2$, and every other entry by $t$ at most, if $t \ge 1$.
     answer: 0
     explanation: In new units $a_{ij}$ becomes $\frac{d_i}{d_j}a_{ij}$. Along a round trip all $d$ cancel. So the products along round trips do not depend
       on the units, and also the characteristic polynomial does not, because it is made of such products. Before one gives a number a meaning, one should

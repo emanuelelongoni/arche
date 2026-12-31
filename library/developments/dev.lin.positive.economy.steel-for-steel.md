@@ -107,10 +107,10 @@ Now to the guess. In our table the column of steel has the sum $0.7$, and the co
 :::pause
 Now the column of steel has the sum $6.1$. Has the economy become impossible?
 +++
-Of course not. The sum adds tonnes of steel to sacks of coal, and *by itself it does not decide the question*. The entries outside of the diagonal depend on the units.
+Of course not. The sum adds tonnes of steel to sacks of coal, and *by itself it does not decide the question*. The two entries outside of the diagonal depend on the units. (An entry $0$ stays $0$ in all units.)
 :::
 
-If the good $i$ is measured in new units, the matrix $A$ becomes $DAD^{-1}$ with a diagonal matrix $D$. [Its eigenvalues are the same.](/read/dev.lin.invariant.field.quarter-turn) So the growth number does not depend on the units, but in general a sum of a column does.
+If the good $i$ is measured in new units, the matrix $A$ becomes $DAD^{-1}$ with a diagonal matrix $D$. [Its eigenvalues are the same.](/read/dev.lin.invariant.field.quarter-turn) So the growth number does not depend on the units. The sum of a column does, exactly if the column has a positive entry outside of the diagonal.
 
 Still, the sums can prove something. Count every good by its value in money. *If the prices are $p_1, \ldots, p_n$, the good $j$ uses up goods with the value $(pA)_j$ for one unit, and one unit is sold for $p_j$.* If $pA < p$ for some positive prices, every good is worth more than what it uses up. This is the plan of the theorem for the transposed matrix, and the eigenvalues of the transposed matrix are the same. So then every demand can be met. For $p = (1, \ldots, 1)$ the condition says that *all* sums of the columns are less than one. If this is so in any units, every demand can be met.
 
@@ -150,7 +150,7 @@ Finally $As = Ad + A^2d + \cdots = s - d$.
 :::
 
 :::recall guess
-The sentence is wrong. A sum of a column depends on the units. If a good uses up any other good, one can make its sum as large as one likes. But a grain of truth is in it. An economy can meet every demand exactly if there are *some* units, for example the prices of the goods, in which every sum of a column is less than one. This was your guess:
+The sentence is wrong. If a good uses up any other good, the sum of its column depends on the units, and one can make it as large as one likes. But a grain of truth is in it. An economy can meet every demand exactly if there are *some* units, for example the prices of the goods, in which every sum of a column is less than one. This was your guess:
 :::
 
 ## What to take with you
@@ -158,9 +158,9 @@ The sentence is wrong. A sum of a column depends on the units. If a good uses up
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If an economy can meet every demand, its endless chain of needs has a finite sum, as a geometric series does. One equation gives the sum.
+- If an economy can meet every demand, the rounds of needs of each good are at most the terms of a geometric series with a ratio below $1$. So the endless chain has a finite sum, and one equation gives it.
 - One plan that leaves something of everything proves that all demands can be met.
-- Ask of every number whether it survives a change of units.
+- Ask of every number how it changes with the units, and compare with $1$ only what does not change.
 - What is a quantity for the column is a price for the row.
 :::
 

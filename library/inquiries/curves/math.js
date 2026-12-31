@@ -85,7 +85,13 @@ export const sayPull = (z, t) => {
   return `${t ? `Time ${say(t, 2)}. ` : ""}Area ${say(A)}, coast ${say(L)}. The surplus $L^2 - 4\\pi A$ is ${say(s)}${t ? "" : `, and all is over at the time ${say(A / TAU)} at the latest`}.`;
 };
 
-export const nearest = (y, z) => { let best = [Infinity]; for (const p of y) for (const q of z) { const d = far(p, q); if (d < best[0]) best = [d, p, q]; } return best; };
+/** The two nearest places of two closed polygons without a common point: one of them is always a corner. */
+export const nearest = (y, z) => {
+  let best = [Infinity];
+  const look = (from, to, swap) => { for (const p of from) for (let j = 0; j < to.length; j++) { const a = to[j], b = to[(j + 1) % to.length], u = [b[0] - a[0], b[1] - a[1]], t = Math.min(1, Math.max(0, ((p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2 || 1))), q = [a[0] + t * u[0], a[1] + t * u[1]], d = far(p, q); if (d < best[0]) best = swap ? [d, q, p] : [d, p, q]; } };
+  look(y, z, false), look(z, y, true);
+  return best;
+};
 export const crossing = (y, z) => { const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return y.some((p, i) => { const q = y[(i + 1) % y.length]; return z.some((r, j) => { const s = z[(j + 1) % z.length]; return side(p, q, r) * side(p, q, s) < 0 && side(r, s, p) * side(r, s, q) < 0; }); }); };
 export const lake = (n) => polar((t) => 2.1 + 0.3 * Math.cos(3 * t) + 0.12 * Math.sin(7 * t), n);
 export const LAKE = lake(200);
@@ -105,11 +111,12 @@ export const sayRipples = (n, R) => `The radius is ${say(R)}, and the picture is
 export const SHAPES = [["disc", polar(() => 1, 200)], ["oval", range(200).map((k) => [1.7 * Math.cos((TAU * k) / 200), 0.8 * Math.sin((TAU * k) / 200)])], ["track", (() => { const o = []; for (let k = 0; k <= 60; k++) { const t = -Math.PI / 2 + (Math.PI * k) / 60; o.push([1 + 0.7 * Math.cos(t), 0.7 * Math.sin(t)]); } for (let k = 0; k <= 60; k++) { const t = Math.PI / 2 + (Math.PI * k) / 60; o.push([-1 + 0.7 * Math.cos(t), 0.7 * Math.sin(t)]); } return o; })()]];
 /** The largest disc inside and the smallest one around, for the three shapes. */
 export const DISCS = { disc: [1, 1], oval: [0.8, 1.7], track: [0.7, 1.7] };
-/** In how many points the circle meets the coast. */
+/** In how many points the circle meets the coast. A place where it only touches counts once. */
 export const hits = (z, c, r) => z.reduce((n, p, i) => {
   const q = z[(i + 1) % z.length], [ux, uy] = [q[0] - p[0], q[1] - p[1]], [vx, vy] = [p[0] - c[0], p[1] - c[1]];
   const a = ux * ux + uy * uy, b = ux * vx + uy * vy, d = b * b - a * (vx * vx + vy * vy - r * r);
-  if (a === 0 || d <= 0) return n;
+  if (a === 0 || d < -1e-12 * a) return n;
+  if (d <= 1e-12 * a) { const t = -b / a; return n + (t >= 0 && t < 1 ? 1 : 0); }
   return n + [(-b - Math.sqrt(d)) / a, (-b + Math.sqrt(d)) / a].filter((t) => t >= 0 && t < 1).length;
 }, 0);
 export const inside = (z, [x, y]) => z.reduce((o, p, i) => { const q = z[(i + 1) % z.length]; return p[1] > y !== q[1] > y && x < p[0] + ((y - p[1]) * (q[0] - p[0])) / (q[1] - p[1]) ? !o : o; }, false);
@@ -157,8 +164,8 @@ export function loops(z) {
   let i = 1;
   while (i < h && z[i][1] * z[i + 1][1] > 0) i++;
   if (i >= h - 1) return null;
-  const j = n - i;
-  return [[...z.slice(j), ...z.slice(0, i + 1)], z.slice(i + 1, j)];
+  const j = n - i, [p, q] = [z[i], z[i + 1]], x = [p[0] - (p[1] * (q[0] - p[0])) / (q[1] - p[1] || 1), 0];
+  return [[x, ...z.slice(j), ...z.slice(0, i + 1)], [x, ...z.slice(i + 1, j)]];
 }
 /** The life of such a line up to the moment at which its small loop is nearly gone. */
 export function crossedLife(z, n = 50) {
@@ -172,7 +179,7 @@ export function crossedLife(z, n = 50) {
   }
   return range(n + 1).map((k) => all[Math.round((k * (all.length - 1)) / n)]);
 }
-export const sayLoop = (name, [t, z]) => { const l = loops(z), [a, b] = l.map((p) => Math.abs(area(p))).sort((x, y) => y - x); return name === "eight" ? `Time ${say(t)}. The loops have the areas ${say(a)} and ${say(b)}. Difference: ${say(a - b)}.` : `Time ${say(t)}. The small loop has the area ${say(b)}. The piece between it and the outer line has the area ${say(a - b)}.`; };
+export const sayLoop = (name, [t, z]) => { const l = loops(z), [a, b] = l.map((p) => Math.abs(area(p))).sort((x, y) => y - x); return name === "eight" ? `Time ${say(t)}. The loops have the areas ${say(a)} and ${say(b)}, up to small errors of the calculation. By the rule their difference does not change. It is about ${say(a - b, 1)}.` : `Time ${say(t)}. The small loop has the area ${say(b)}. The piece between it and the outer line has the area ${say(a - b)}.`; };
 
 /** At `n` places of the coast, the first of them at a tip: the place, and where its speed would bring it in a short time. */
 export function speeds(z, n) {

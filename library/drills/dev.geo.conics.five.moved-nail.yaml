@@ -74,7 +74,7 @@ piles:
     - ''
     - Find $\lambda$ from $\frac14 + \frac49 + 4\lambda = 1$.
     - This needs $\lambda = \pm\frac16$ exactly.
-    - In this family only $xy = 0$ is of this kind.
+    - Two crossing lines through the four nails are the two axes, $xy = 0$. Is this one of the curves with a number $\lambda$?
     answer: 0
     explanation: $4\lambda = \frac{11}{36}$, so $\lambda = \frac{11}{144} < \frac{24}{144}$.
     lean:
@@ -83,7 +83,7 @@ piles:
 - name: lines-through-a-point
   title: Stand on a point
   show: 3
-  note: '*One zero is known.* Divide it out. The rest has degree one.'
+  note: '*One zero is known.* If the conic is no pair of lines, divide it out. The rest has at most degree one.'
   items:
   - id: dev.geo.conics.five.moved-nail/second-point
     marks: {purpose: divide-out-the-known-zero, capability: apply, about: [geo.projective.conic-parametrised], needs: [], world: a circle, load: 1}
@@ -108,7 +108,7 @@ piles:
     - the number of the solutions
     answer:
     - 8
-    explanation: 'The conic contains $(1 : 0 : 1)$, so it has $7 + 1 = 8$ points, and none of them is at infinity.'
+    explanation: 'The conic contains $(1 : 0 : 1)$, and the derivative $2x$ is not $0$ there. So the lines through this point give $7 + 1 = 8$ points, and none of them is at infinity.'
     lean:
       status: open
       scope: To be written.
@@ -128,7 +128,8 @@ piles:
     - Which line through this point does so?
     - Put in the slope $1$.
     answer: 0
-    explanation: The method carries over from a field to a conic only if the first point has coordinates in this field.
+    explanation: The method carries over from a field to a conic only if the first point has coordinates in this field. Here no point has. From $X^2 + Y^2 = 3Z^2$ with integers it follows that $3$ divides $X$ and $Y$, and
+      then $Z$. So one could divide by $3$ again and again.
     lean:
       status: open
       scope: To be written.

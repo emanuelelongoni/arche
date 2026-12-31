@@ -31,6 +31,14 @@ test("the ball keeps its number, and a path from any point of the edge with four
   }
 });
 
+test("the pieces of a hyperbola end at the edge of the picture", () => {
+  for (const p of [[0.5, 0.5], [1, 2], [-1, 3.5]] as P[]) {
+    for (const c of pieces(mixed(p)!, 8, 7)) {
+      for (const [x, y] of [c[0], c[c.length - 1]]) assert.ok(8 - Math.abs(x) < 1e-3 || 7 - Math.abs(y) < 1e-3 || Math.abs(y) < 1e-9, `${x}, ${y}`);
+    }
+  }
+});
+
 test("the fifth nail gives an ellipse at (3, 1) and a hyperbola at (1, 2)", () => {
   near(mixed([3, 1])!, 47 / 432);
   near(mixed([1, 2])!, 71 / 288);

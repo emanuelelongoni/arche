@@ -38,8 +38,8 @@ export default function Saddle() {
         </svg>
         <Said tall="13em">
           <p className="big">{end ? `Thrown ${end.up ? "up" : "down"}.` : "Still undecided."}</p>
-          <p>{end ? `After ${end.n === 1 ? "1 step" : `${end.n} steps`} this is certain, for the point is no longer between −x² and 0.` : "No side is certain after sixty steps."} The start is (1, {dec(y, 4)}).</p>
-          <p>{end && end.n < 5 ? "Look for a start with which the decision comes later." : "Each further step before the decision fixes the start twice as exactly."}</p>
+          <p>{end ? `After ${end.n === 1 ? "1 step" : `${end.n} steps`} this is certain, for the point has reached or crossed the border of the strip between −x² and 0. From y = 0 the next step leads above the strip, and from y = −x² below it.` : "No side is certain after sixty steps."} The start is (1, {dec(y, 4)}).</p>
+          <p>{end && end.n < 5 ? "Look for a start with which the decision comes later." : "Each further step without a decision makes the interval of the possible starts eight times as short."}</p>
         </Said>
       </div>
     </>

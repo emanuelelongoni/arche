@@ -81,7 +81,7 @@ export function treeTools({ R, topics, S, has }) {
       const said = s.read.length ? `<span class="sr">, ${s.read.filter(has).length} of ${s.read.length} read</span>` : "";
       return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${titles[k]}"
         ${kinds[k] === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
-        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.over).toFixed(1)}px;width:${M.cell.toFixed(1)}px;padding-top:${M.over + 5}px${s.fruit && s.for ? `;color:${colour(s)}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${said}${marks}</button>`;
+        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.over).toFixed(1)}px;width:${M.cell.toFixed(1)}px;padding-top:${M.over + 5}px${s.fruit && s.for ? `;--own:${colour(s)}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${said}${marks}</button>`;
     });
     return `<div class="tree" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
   }

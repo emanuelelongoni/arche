@@ -25,7 +25,7 @@ const pole = (x, y, h, cloth) =>
 const flag = (x, y, h, colour, left) =>
   pole(x, y, h, `<path class="cloth${left ? " cloth--left" : ""}" d="M${f(x)} ${f(y - h)}q${left ? "-12 -3 -27 7q14 5 27 9" : "16 -4 36 8q-18 7 -36 11"}z" fill="${colour}" stroke="${PAPER}" stroke-width="1.6"/>`);
 const cloud = (x, y, w) =>
-  `<g fill="#fff" opacity=".85"><rect x="${f(x - w)}" y="${f(y)}" width="${f(w * 2)}" height="${f(w * 0.26)}" rx="${f(w * 0.13)}"/><rect x="${f(x - w * 0.6)}" y="${f(y - w * 0.2)}" width="${f(w)}" height="${f(w * 0.4)}" rx="${f(w * 0.2)}"/><rect x="${f(x - w * 0.1)}" y="${f(y - w * 0.34)}" width="${f(w * 0.6)}" height="${f(w * 0.5)}" rx="${f(w * 0.25)}"/></g>`;
+  `<g class="cloud" opacity=".85"><rect x="${f(x - w)}" y="${f(y)}" width="${f(w * 2)}" height="${f(w * 0.26)}" rx="${f(w * 0.13)}"/><rect x="${f(x - w * 0.6)}" y="${f(y - w * 0.2)}" width="${f(w)}" height="${f(w * 0.4)}" rx="${f(w * 0.2)}"/><rect x="${f(x - w * 0.1)}" y="${f(y - w * 0.34)}" width="${f(w * 0.6)}" height="${f(w * 0.5)}" rx="${f(w * 0.25)}"/></g>`;
 
 /**
  * stages: [{ leaves: ["has" | "now" | ""], done, now, size: length of the name, goal: colour of its flag or null }].
@@ -128,5 +128,10 @@ export function climb(stages, needs, { width: W, compact = false, summit = false
     g += `<g class="grown" data-i="${i}">${t}</g>`;
   });
   if (summit) g += flag(cx, edge(top, cx) - row * 0.46 + 10, 58, "#1b3a2b");
+  // The light of the hour lies over the mountain like a glass. The names are not under it.
+  const rim = [];
+  for (let x = -10; x <= W + 10; x += slim ? 12 : 20)
+    rim.push(`${x} ${f(Math.min(...Array.from({ length: top + 1 }, (_, l) => edge(l, x) - row * 0.46 - 4 + Math.sin(x / 57 + l * 3) * 6 + 13)))}`);
+  g += `<path class="wash" d="M${rim.join("L")}L${W + 10} ${H}L-10 ${H}Z"/>`;
   return { width: W, height: Math.round(H), svg: g, at, cell, over: 70 };
 }

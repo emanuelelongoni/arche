@@ -24,7 +24,7 @@ for (const width of [390, 1440]) {
       return (window as Window & { namesOnLand?: Labels }).namesOnLand!;
     });
     await page.goto("/way");
-    const canvas = page.locator("#demo canvas");
+    const canvas = page.locator("#demo canvas[role]");
     await expect(canvas).toBeVisible();
     await canvas.scrollIntoViewIfNeeded();
     await page.evaluate(() => document.fonts.ready);

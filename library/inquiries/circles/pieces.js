@@ -78,7 +78,7 @@ export const pieces = {
   room(box) {
     const svg = picture(box, "-330 -215 660 250", "The half plane with the rooms between three mirrors"), says = line();
     const START = [[0.311, 0.013], [-0.633, 0.012], [0.654, 0.009], [-1.363, 0.033], [0.674, 0.014]];
-    let round = 0, z = START[0], steps = 0;
+    let round = 0, z = START[0], steps = 0, trail = [{ z }];
     const at = plane(165, -82.5, 15), web = S("g", {}, svg);
     S("path", { d: `M${at([0, 1.4])}L${at([0, 0])}A82.5 82.5 0 0 1 ${at([1, 0])}L${at([1, 1.4])}Z`, class: "rm-room" }, web);
     for (const shift of [-2, -1, 0, 1, 2]) for (const [p, q, r, s] of X.walls(0.02)) S("path", { d: half(at, p / q + shift, r / s + shift), class: "rm-hair" }, web);
@@ -86,17 +86,18 @@ export const pieces = {
     S("path", { d: half(at, 0, 1), class: "rm-mirror rm-open" }, web);
     seg(web, at([-1.5, 0]), at([2.5, 0]), "rm-edge");
     const track = S("g", {}, svg);
-    const hand = grip(svg, { cls: "raisin", step: 4, label: () => `The point, at ${z.map((x) => X.say(x)).join(", ")}`, at: () => at(z), to: (p) => { const v = at.back(p); if (v[1] > 0.006 && v[1] < 1.36 && v[0] > -1.48 && v[0] < 2.48) (z = v), (steps = 0), track.replaceChildren(), show("Moved. "); } });
+    const hand = grip(svg, { cls: "raisin", step: 4, label: () => `The point, at ${z.map((x) => X.say(x)).join(", ")}`, at: () => at(z), to: (p) => { const v = at.back(p); if (v[1] > 0.006 && v[1] < 1.36 && v[0] > -1.48 && v[0] < 2.48) (z = v), (steps = 0), (trail = [{ z }]), track.replaceChildren(), show("Moved. "); } });
     const show = (last = "") => (hand.draw(), say(says, X.sayRoom(z, steps, last)));
     const go = (k) => {
-      const v = X.reflect(X.THREE[k], z);
       if (X.behind(z) < 0) return show("There is nothing more to do. ");
+      trail = X.go(trail, k);
+      const v = trail.at(-1).z;
       const up = ["It went down. ", "The height stayed. ", "It went up. "][X.rise(k, z) + 1];
       seg(track, at(z), at(v), "rm-way");
       dot(track, at(z), 5, "rm-image");
       (z = v), steps++, show(up + (v[0] < -1.5 || v[0] > 2.5 || v[1] > 1.39 ? "It is outside of the picture now. " : ""));
     };
-    box.append(says, buttons([["Left line", () => go(0)], ["Right line", () => go(1)], ["Circle", () => go(2)], ["Another point", () => ((round = (round + 1) % START.length), (z = START[round]), (steps = 0), track.replaceChildren(), show())]]));
+    box.append(says, buttons([["Left line", () => go(0)], ["Right line", () => go(1)], ["Circle", () => go(2)], ["Another point", () => ((round = (round + 1) % START.length), (z = START[round]), (steps = 0), (trail = [{ z }]), track.replaceChildren(), show())]]));
     show();
   },
 

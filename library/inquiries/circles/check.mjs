@@ -73,6 +73,12 @@ for (const D of [2.2, 2.7, 3, 4.5]) {
   for (let i = 0; i < 20; i++) { const w = rnd(0, 6.283), u = [Math.cos(w), Math.sin(w)]; near(X.potential(D, l, u), 1); near(X.potential(D, l, [D - u[0], u[1]]), 1); }
 }
 assert(Math.abs(X.total(X.charges(3, 10)) - X.limit(3)) < 1e-4);
+assert.equal(X.limit(2), Math.LN2);
+assert.throws(() => X.limit(Math.SQRT2), RangeError);
+for (const D of [2.1, 3, 5]) { // the powers in the charges
+  const l = (D + Math.sqrt(D * D - 4)) / 2;
+  X.charges(D, 12).forEach(([, q], k) => near((Math.abs(q) * (l ** (k + 1) - l ** (-k - 1))) / (l - 1 / l), 1));
+}
 assert(Math.abs(X.total(X.charges(2, 10)) - Math.LN2) > 0.04);
 { // crossing at right angles: three charges
   const D = Math.SQRT2, l = X.charges(D, 2);
@@ -116,7 +122,26 @@ assert.equal(X.rise(2, [0.5, 0.5]), 0);
 assert.equal(X.rise(2, [0.5, 0.50001]), -1);
 assert.equal(X.rise(0, [0.3, 0.2]), 0);
 
+{ // there and back: the same mirrors in the other order lead to the very first point
+  const first = [0.311, 0.013];
+  let way = [{ z: first }];
+  for (let i = 0; i < 14; i++) for (const k of [1, 0, 2]) (assert(X.behind(way.at(-1).z) >= 0), (way = X.go(way, k)));
+  assert.equal(way.length, 43);
+  for (let i = 0; i < 14; i++) for (const k of [2, 0, 1]) way = X.go(way, k);
+  assert.deepEqual(way, [{ z: first }]);
+}
+
 // Addresses.
+// Fractions: the last digit is at least 2, and the last run is one letter shorter.
+assert.deepEqual(X.euclid(13, 31), [2, 2, 1, 1, 2]);
+for (let q = 2; q < 60; q++) for (let p = 1; p < q; p++) {
+  if (X.euclid(p, q).reduceRight((x, a) => [x[1], a * x[1] + x[0]], [0, 1])[1] !== q) continue; // not in lowest terms
+  const a = X.euclid(p, q), { word, at: i } = X.address(p / q, 200);
+  assert(a.at(-1) >= 2);
+  assert.deepEqual(X.corner(i), [p, q]);
+  const rule = a.map((n, k) => (k % 2 ? "R" : "L").repeat(n - (k ? 0 : 1))).join("");
+  assert.equal(word, rule.slice(0, -1));
+}
 for (const [p, q, r, s] of X.walls(0.0005)) {
   assert.equal(q * r - p * s, 1);
   // the room above and the room below are images in the wall: the corner of the upper one goes to the mediant
@@ -202,6 +227,8 @@ for (let q = 2; q <= 5000; q++) {
 // The sentences of the pieces.
 assert.match(X.sayWedge(100, 30, 1), /are 3 raisins/);
 assert.match(X.sayTwo(2, [1, 1], 0), /touch/);
+assert.match(X.sayTwo(2.04, [1.2, 1.1], 40), /is less than 0\.00000005 away/);
+assert.doesNotMatch(X.small(5.0001e-8), /0\.0000000$/);
 assert.match(X.sayTwo(1.5, [1, 1.3], 5), /82\.8°/);
 assert.match(X.sayDust(3, 1), /There are 3 discs/);
 console.log("circles: all numbers agree");

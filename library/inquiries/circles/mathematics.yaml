@@ -31,7 +31,7 @@
     scope: To be written.
 - id: balls
   place: Try two_balls and try recurrence
-  claim: 'Let two balls of radius $1$ have centres at the distance $D > 2$, and let $x_0 = 0$, $q_0 = 1$, $x_{k+1} = \frac1{D - x_k}$, $q_{k+1} = -\frac{q_k}{D - x_k}$. Put the charges $q_k$ by turns in the two balls, once beginning in each ball, always at the distance $x_k$ from the centre of the ball on the segment towards the other centre. The potential of all charges is $1$ on both spheres, harmonic outside the balls, with the limit $0$ at infinity, and it is the only such function. Moreover $x_k \le \frac1{D-1}$ for $k \ge 1$ and $|q_k| \le (D-1)^{-k}$, and $s_k = \frac1{|q_k|}$ satisfies $s_{k+1} = Ds_k - s_{k-1}$ with $s_0 = 1$ and $s_1 = D$.'
+  claim: 'Let two balls of radius $1$ have centres at the distance $D > 2$, and let $x_0 = 0$, $q_0 = 1$, $x_{k+1} = \frac1{D - x_k}$, $q_{k+1} = -\frac{q_k}{D - x_k}$. Put the charges $q_k$ by turns in the two balls, once beginning in each ball, always at the distance $x_k$ from the centre of the ball on the segment towards the other centre. The potential of all charges is continuous on the closed region outside the open balls, $1$ on both spheres, harmonic outside the closed balls, with the limit $0$ at infinity, and it is the only function with these four properties. Moreover $x_k \le \frac1{D-1}$ for $k \ge 1$ and $|q_k| \le (D-1)^{-k}$, and $s_k = \frac1{|q_k|}$ satisfies $s_{k+1} = Ds_k - s_{k-1}$ with $s_0 = 1$ and $s_1 = D$.'
   lean:
     status: open
     scope: To be written.
@@ -67,13 +67,13 @@
     scope: To be written.
 - id: mediant
   place: Try mediant and try smallest
-  claim: 'If a wall of the images in three-touching lies over the interval from $\frac pq$ to $\frac rs$ (lowest terms, $q, s \ge 1$), then $qr - ps = 1$, and the image below it has the corners $\frac pq$, $\frac{p+r}{q+s}$, $\frac rs$. Every rational number is a corner. If $\frac pq < \frac uv < \frac rs$ with $qr - ps = 1$, then $v \ge q + s$.'
+  claim: 'If a wall of the images in three-touching lies over the interval from $\frac pq$ to $\frac rs$ (lowest terms, $q, s \ge 1$), then $qr - ps = 1$, and the image below it has the corners $\frac pq$, $\frac{p+r}{q+s}$, $\frac rs$. Every rational number is a corner. If $\frac pq < \frac uv < \frac rs$ with whole numerators, whole denominators $q, v, s \ge 1$ and $qr - ps = 1$, then $v \ge q + s$.'
   lean:
     status: open
     scope: To be written.
 - id: address
   place: The law The address
-  claim: 'Let $0 < x < 1$ be irrational with the partial quotients $a_1, a_2, \dots$. Going down through the walls above $x$ and writing $L$ or $R$ as $x$ lies left or right of the mediant one gets $L^{a_1 - 1}R^{a_2}L^{a_3}R^{a_4}\cdots$. The reflections in $\operatorname{Re}z = 0$ and $\operatorname{Re}z = 1$ carry $x$ with $n < x < n + 1$ to $x - n$ for even $n$ and to $n + 1 - x$ for odd $n$, and the addresses of $y$ and $1 - y$ differ by exchanging $L$ and $R$.'
+  claim: 'Let $0 < x < 1$ be irrational with the partial quotients $a_1, a_2, \dots$. Going down through the walls above $x$ and writing $L$ or $R$ as $x$ lies left or right of the mediant one gets $L^{a_1 - 1}R^{a_2}L^{a_3}R^{a_4}\cdots$. The reflections in $\operatorname{Re}z = 0$ and $\operatorname{Re}z = 1$ carry $x$ with $n < x < n + 1$ to $x - n$ for even $n$ and to $n + 1 - x$ for odd $n$, and the addresses of $y$ and $1 - y$ differ by exchanging $L$ and $R$. For a rational $x$ with the partial quotients $a_1, \dots, a_m$, $a_m \ge 2$, the word is the same rule up to $a_m$ without its last letter, and then $x$ is the mediant.'
   lean:
     status: open
     scope: To be written.
@@ -127,7 +127,7 @@
     scope: To be written.
 - id: bad-angle
   place: Try bad_angle
-  claim: 'Let two mirrors of a room cross at the angle $\frac pq \cdot 180^\circ$ in lowest terms with $p \ge 2$. Let the room near the corner be the open region of this angle between them. Then there are points of the room, as close to the corner as one likes, that lie on no image of the two mirrors under the two reflections and have another image under these in the room.'
+  claim: 'Let two mirrors of a room with finitely many mirrors cross at the angle $\frac pq \cdot 180^\circ$ in lowest terms with $p \ge 2$. Let the room near the corner be the open region of this angle between them. Then there are points of the room, as close to the corner as one likes, that lie on no image of any of the mirrors of the room under words in all their reflections and have another image under the two reflections in the room.'
   lean:
     status: open
     scope: To be written.

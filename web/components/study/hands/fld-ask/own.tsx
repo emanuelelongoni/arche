@@ -139,8 +139,8 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
         {points.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={6} className="btw__root" />)}
         {labels.map(({ text, x, y }) => <text key={text} x={x} y={y} textAnchor="middle" className="ask__no">{text}</text>)}
       </svg>
-      {close.length > 0 && <p>Some roots lie close together in the picture. About: {list(close.map(({ n, value }) => <><i>α</i><sub>{n}</sub> = {value}</>))}.</p>}
-      {show === "sums" && equal(f, at).map((s) => <p key={s}>{s}</p>)}
+      {close.length > 0 && <p>All roots are different, but some lie close together in the picture. About: {list(close.map(({ n, value }) => <><i>α</i><sub>{n}</sub> = {value}</>))}.</p>}
+      {equal(f, at).map((s) => <p key={s}>{s}</p>)}
       <div aria-live="polite">
         {bad ? (
           <p>{split ? <>This one is reducible: ({<Poly c={split[0]} />})({<Poly c={split[1]} />}). Take another.</> : "Two roots are equal. Take another."}</p>

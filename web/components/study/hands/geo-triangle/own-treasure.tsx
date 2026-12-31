@@ -65,7 +65,7 @@ export default function OwnTreasure() {
         </Field>
         <div className="duo__say" aria-live="polite">
           <p>{says}</p>
-          <p>The gallows can be pulled anywhere in the dashed frame.</p>
+          <p>The gallows move in steps of one half within the dashed frame.</p>
         </div>
       </div>
     </>

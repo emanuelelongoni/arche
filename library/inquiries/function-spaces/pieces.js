@@ -71,7 +71,7 @@ export const pieces = {
       });
       dark.setAttribute("d", d);
     };
-    const hand = grip(svg, { label: () => `Person at ${Math.round(100 * pos[0])} percent, dog at ${Math.round(100 * pos[1])} percent of the way`, cls: "leash__hand", step: 6, at: () => sq(pos), to: ([x, y]) => {
+    const hand = grip(svg, { label: () => `Person ${X.shareWords(pos[0])}, dog ${X.shareWords(pos[1])}`, cls: "leash__hand", step: 6, at: () => sq(pos), to: ([x, y]) => {
       const goal = [(x - 44) / Q, (306 - y) / Q];
       // In several short pulls, so that the trail shows the way.
       for (let k = 0; k < 12; k++) {
@@ -218,11 +218,11 @@ export const pieces = {
       return c.querySelector("b");
     });
     const draw = () => {
-      const f = X.families[name], z = X.screwAt(v), times = name === "clock" ? X.range(201).map((k) => k / 20) : [0, z, 2 * z, 10], g = f.gap(z, time);
+      const f = X.families[name], z = X.screwAt(v), times = f.times(z), g = f.gap(z, time);
       curve.setAttribute("d", join(times.map((t) => at([t, f.gap(z, t)]))));
       mark.setAttribute("d", join([at([time, 0]), at([time, 2])]));
       move(end, at([time, g]));
-      [g, f.upTo(z, 10), f.ever()].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
+      [g, f.upTo(z, 10), f.ever(z)].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
       says.textContent = `The screw stands at z = ${z}. Your time is ${time.toFixed(1)}.`;
     };
     box.append(side(cards, says, slider("Screw, towards 0", 0, 3, 0.05, v, (x) => ((v = x), draw())), slider("Your time", 0, 10, 0.1, time, (x) => ((time = x), draw())), choice(Object.entries(X.families).map(([k, f]) => [k, f.name]), name, (n) => ((name = n), draw()))));

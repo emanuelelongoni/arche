@@ -56,7 +56,7 @@ Two walkers on a straight road are never more than $\varepsilon$ apart, for a ve
 +++ A hint
 For (d) think of somebody who nearly reaches the greatest number twice.
 +++ Ours
-(a), (b) and (c) differ by at most $\varepsilon$. For (b): when the first one is at their greatest number, the second one is at most $\varepsilon$ below it. So the second one's greatest value is at least the first one's minus $\varepsilon$, and the same holds the other way round.
+(a), (b) and (c) differ by at most $\varepsilon$. For (b): when the first one is at their greatest number, the second one is at most $\varepsilon$ below it. So the second one's greatest value is at least the first one's minus $\varepsilon$, and the same holds the other way round. For (c): the difference of the mean positions is the mean of the differences, and each of these lies between $-\varepsilon$ and $\varepsilon$.
 
 (d) need not agree. Let both go to the place $1$ early and once more late. The first one goes a little beyond it the first time, by $\varepsilon$, and the second one the second time.
 
@@ -68,7 +68,7 @@ For (d) think of somebody who nearly reaches the greatest number twice.
 :::try stairs
 Climb from the lower left corner of a square with the side $1$ to the upper right one by a staircase with $n$ equal steps. How long is the staircase? Where does it go when $n$ grows?
 +++ Ours
-All steps together go $1$ to the right and $1$ up. So the length is $2$ for every $n$. Now walk along both of them evenly, in the time $1$. At the times $\frac kn$ both are at the same corner. In between both are in the same small square with the side $\frac1n$, one on two of its sides and the other on its diagonal, and they are never farther apart than $\frac1n$. So for the first judge the staircases come to the diagonal as close as one likes. But the diagonal has the length $\sqrt2$, about $1.41$. *The length has made a jump in the limit, downwards.*
+All steps together go $1$ to the right and $1$ up. So the length is $2$ for every $n$. Now walk along both of them evenly, in the time $1$. At the times $\frac kn$ both are at the same corner. In between look at the time $s$ after the beginning of a step, and let the step go first to the right. On the staircase one is twice as fast in the direction in which one goes just then. So up to $s = \frac1{2n}$ one is there ahead by $s$ to the right and behind by $s$ upwards, and afterwards both differences are $\frac1n - s$. Hence the two are never farther apart than $\frac{\sqrt2}{2n}$, and this is less than $\frac1n$. So for the first judge the staircases come to the diagonal as close as one likes. But the diagonal has the length $\sqrt2$, about $1.41$. *The length has made a jump in the limit, downwards.*
 :::
 
 Could it also jump upwards? Can a line of the length $2$ be the limit of lines of the length $\sqrt2$?
@@ -80,7 +80,7 @@ A first answer, however rough. **When are two movements close?** Which of the ju
 # On a leash
 @ Must they be in step?
 
-You sign your name twice. The two lines on the paper are nearly the same. But the second time you hesitated before the last letter. At the time $0.8$ the second pen was still resting there, and the first one was already far along this letter. So the greatest gap is large. The first judge says that the two signatures have little in common.
+You sign your name twice. The two lines on the paper are nearly the same. But the second time you hesitated before the last letter. At the time $0.8$ the second pen was still resting there, and the first one was already two centimetres away from this place. So the greatest gap is at least two centimetres. The first judge says that the two signatures have little in common.
 
 This judge should be given a dog.
 
@@ -98,7 +98,7 @@ Where is the person when the dog is at $2$, and where when it is at $1$ on the w
 +++ Ours
 *At least $\frac12$.* When the dog turns at $2$, the person is at some place $x \ge 2 - L$, where $L$ is the length of the leash. Later the dog turns at $1$. There the person is at some place $x' \le 1 + L$. As the person never goes back, $x' \ge x$. So $1 + L \ge 2 - L$, that is $L \ge \frac12$.
 
-*And $\frac12$ is enough.* Both go to $1.5$ together. There the person waits while the dog runs to $2$, back to $1$ and again to $1.5$. Then they go on together.
+*And $\frac12$ is enough.* Put a mark on the road at each half unit. Both go from mark to mark, and at each mark the one who comes first waits for the other. So they are always between the same two neighbouring marks, even if one of them rests on the way. At the mark $1.5$ the person waits while the dog runs to $2$, back to $1$ and again to $1.5$. During this time the dog is at most $\frac12$ away. Then they go on from mark to mark.
 
 So it is not enough to compare which places are visited. The order counts, and only the speed does not.
 :::
@@ -135,7 +135,7 @@ There are infinitely many ways to walk. How many answers do you need?
 :::piece report
 :::
 
-*The thin line is her walk, and the coloured line is what you report.* Up to the time $\frac18$ the report stays at $0$. Then in each eighth of an hour it goes up or down as fast as is allowed. Keep the error at most $\frac18$ until the end. If you choose wrongly, you may notice it only later.
+*The thin line is her walk, and the coloured line is what you report.* Up to the time $\frac18$ the report stays at $0$. Then in each eighth of an hour it goes up or down as fast as is allowed. Keep the error at most $\frac18$ until the end. If it becomes greater, take the last answer back and give the other one. As long as the error is at most $\frac18$, you can still come to the end.
 
 :::try enough
 Show that $n - 1$ answers are always enough. Which question do you answer each time?
@@ -312,7 +312,7 @@ Let $s(t)$ be the length of $w$ up to the time $t$. Show that $s$ makes no jumps
 +++ A hint
 Measure at finitely many times, so well that only $\varepsilon$ is missing in the whole length. How much can be missing on a short piece?
 +++ Ours
-If one cuts the time at some moment, the lengths of the two parts add up to $\ell$, for one may always measure at this moment too, and the sum only grows by it. Let $\varepsilon > 0$, and choose finitely many times at which the measured sum is greater than $\ell - \varepsilon$. Let $t$ be any time, and $u$ a time so near to it that none of the chosen times lies strictly between them. Measure at $t$ and $u$ as well. In all at most $\varepsilon$ is missing, and so at most $\varepsilon$ on the piece from $t$ to $u$. Hence $|s(t) - s(u)| \le |w(t) - w(u)| + \varepsilon$. If $u$ tends to $t$, the right side comes as close to $\varepsilon$ as one likes. So $s$ makes no jump, and it takes every value from $0$ to $\ell$.
+If one cuts the time at some moment, the lengths of the two parts add up to $\ell$, for one may always measure at this moment too, and the sum only grows by it. So $\ell$ is at most the sum of the two lengths. And measurements of the two parts, put together, are a measurement of the whole, so the two lengths together are at most $\ell$. Let $\varepsilon > 0$, and choose finitely many times at which the measured sum is greater than $\ell - \varepsilon$. Let $t$ be any time, and $u$ a time so near to it that none of the chosen times lies strictly between them. Measure at $t$ and $u$ as well. In all at most $\varepsilon$ is missing, and so at most $\varepsilon$ on the piece from $t$ to $u$. Hence $|s(t) - s(u)| \le |w(t) - w(u)| + \varepsilon$. If $u$ tends to $t$, the right side comes as close to $\varepsilon$ as one likes. So $s$ makes no jump, and it takes every value from $0$ to $\ell$.
 
 If $s(t) = s(u)$, no length lies between these times, so $w(t) = w(u)$. So we may say: *after the length $s$ one is at the place $v(s)$.* The straight distance of $v(s)$ and $v(s')$ is at most $|s - s'|$. The even walk is at $v(\ell t)$ at the time $t$.
 :::
@@ -497,7 +497,7 @@ Here are two families of movements to try this on.
 :::piece screw
 :::
 
-*Turn the screw towards $0$.* The line shows the gap between the movement for $z$ and the movement for $0$, at each time up to $10$. Which of the three numbers tend to $0$?
+*Turn the screw towards $0$.* The line shows the gap between the movement for $z$ and the movement for $0$ at the times up to $10$. It is drawn with short straight pieces. Which of the three numbers tend to $0$?
 
 :::try meanings
 Three people say what it is to mean that $w_z$ tends to $w_0$. The first one: at each single time the gap tends to $0$. The second one: the gap for all time tends to $0$, measured by the least number that no gap exceeds, or infinite if there is none. The third one: for each $T$ the greatest gap up to the time $T$ tends to $0$. Which of the two families changes without a jump at $z = 0$, by our agreement? And who of the three judges both families rightly?
@@ -567,7 +567,7 @@ For which spaces of times there is a right meaning, and for which there is none.
 What the right meaning is good for if places are glued together, and what goes wrong with holes in time.
 :::
 
-*Where it becomes too expensive.* Finitely many reports are enough for walks. But how many?
+*Where it becomes too expensive.* For walks of one hour that start at $0$ and are never faster than $1$, finitely many reports were enough. But how many does one need for other sets of functions?
 
 :::try bumps
 Instead of the time take $d$ numbers from $0$ to $1$, for example the two coordinates on a map. Look at all functions of them that have values between $-1$ and $1$ and are nowhere steeper than $1$: if no coordinate changes by more than $s$, the value does not change by more than $s$. We want to know each of them with an error of at most $\frac1{20}$. Show that for $d = 2$ one needs at least $2^{81}$ reports, and for $d = 10$ more than three thousand million answers yes or no.
@@ -581,7 +581,7 @@ Divide the region into $9^d$ equal cells with the side $\frac19$. On each cell p
 So there are $2^{9^d}$ functions. Two different ones differ at the middle of some cell, by $\frac1{18} + \frac1{18} = \frac19$. This is more than $\frac2{20}$. So no two of them can share a report. For $d = 2$ one needs at least $2^{81}$ reports. For $d = 10$ one needs at least $9^{10} = 3\,486\,784\,401$ answers yes or no.
 :::
 
-So whoever wants to learn an unknown quantity that depends on ten numbers, and knows about it only that it is not steep, has a hopeless task, although there are finitely many possibilities up to the error. *Crowding is a promise without a date.*
+So whoever wants to learn an unknown quantity that depends on ten numbers, and knows about it only that its values lie between two given bounds and that it is not steep, has a hopeless task. Yet finitely many reports are enough: one notes rounded values at the points of a fine grid. *Crowding is a promise without a date.*
 
 # Your turn
 @ What would you take as an attempt?
@@ -667,5 +667,5 @@ Two movements are close if at no moment of a long time they are far apart. For m
 
 This is a choice, but not an arbitrary one. If "it changes without a jump" is to mean for a whole movement that its place depends continuously on the time and on what we change, there is only this one meaning. Whoever wants something else from the word gets something else. For two lines that are drawn from one end to the other, where only the pace does not matter, it is the leash.
 
-What makes the greatest gap so useful is that there are few movements. Look at the time from $0$ to $1$, or at another stretch of time with two ends. If nobody is faster than a common bound, and all stay in a compact room in the plane or in space, then up to a small error there are only finitely many movements, and each endless list of attempts has a part that comes to a limit. For movements without an end choose such a part for the time from $0$ to $1$, from it a further part for the time from $0$ to $2$, and so on, and take one member of each. This list comes to a limit during each bounded time. The limit keeps every bound for the distance between the places at two given times. It need not keep the direction or the exact speed, and it may be shorter. So one must look each time whether the limit still does what one wanted. If it does, one has found something that nobody has to write down: a best way out, or a movement that obeys at each moment.
+What makes the greatest gap so useful is that there are few movements. Look at the time from $0$ to $1$, or at another stretch of time with two ends. If nobody is faster than a common bound, and all stay in a compact room in the plane or in space, then up to a small error there are only finitely many movements, and each endless list of attempts has a part that comes to a limit. For movements without an end choose such a part for the time from $0$ to $1$, from it a further part for the time from $0$ to $2$, and so on. Now take the first member of the first part, the second member of the second part, and so on. From its $m$th member on, this list is a part of the $m$th part, so it comes to a limit during the time from $0$ to $m$. The limits for different $m$ agree where both are defined. The limit keeps every bound for the distance between the places at two given times. It need not keep the direction or the exact speed, and it may be shorter. So one must look each time whether the limit still does what one wanted. If it does, one has found something that nobody has to write down: a best way out, or a movement that obeys at each moment.
 :::

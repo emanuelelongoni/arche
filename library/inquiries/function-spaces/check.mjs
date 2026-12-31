@@ -159,6 +159,43 @@ for (const [k, f] of Object.entries(X.families)) for (const z of [1, 0.3, 0.02, 
   gaps.forEach((g, i) => close(g, f.gap(z, times[i]), 1e-9));
   close(Math.max(...gaps), f.upTo(z, T), 1e-3);
 }
+for (const f of Object.values(X.families)) assert.deepEqual([f.gap(0, 0), f.gap(0, 3), f.upTo(0, 10), f.ever(0)], [0, 0, 0, 0]);
+assert(X.families.clock.times(1).some((t) => t > 6 && X.families.clock.gap(1, t) < 1e-12) && X.families.clock.times(1).some((t) => X.families.clock.gap(1, t) === 2));
+for (let v = 0; v <= 3; v += 0.05) for (const f of Object.values(X.families)) {
+  const times = f.times(X.screwAt(v));
+  assert(times.every((t, i) => t >= 0 && t <= 10 && (!i || t >= times[i - 1])));
+}
+// a line without length, and one that begins with a corner said twice
+close(X.shortest({ person: [[0, 0], [0, 0]], dog: [[3, 0], [3, 0]] }), 3);
+assert.deepEqual([0, 0.5, 1].map((s) => X.along([[1, 1], [1, 1], [3, 1], [3, 1]], s)), [[1, 1], [2, 1], [3, 1]]);
+assert(!/percent|at the end/.test(X.shareWords(0.996)) && X.shareWords(1) === "at the end of the way");
+// a very narrow channel, and one in which nobody gets on
+assert.equal(X.fewest({ half: 1 / 200, mid: () => 0 }), 100), assert.equal(X.fewest({ half: 1 / 400, mid: () => 0 }), Infinity);
+// a tiny walk has the same shape as a large one
+{
+  const P = [[-0.4, 0], [0.4, 0], [2, 0.5], [0, 1], [-2, 0.4]], Q = P.map((p) => p.map((v) => 0.5 + 1.1e-9 * v));
+  close(X.narrowest(P).width, 1), close(X.needed(Q), X.needed(P), 1e-5), assert(X.forestWords(Q).includes("6.626"));
+}
+// opposite hands: not a day too early, and no 2.000 before
+assert(!X.clockWords(1, 21599, 1).includes("opposite") && X.clockWords(1, 21600, 1).includes("opposite") && X.clockWords(10 ** 1.25, 10 ** 3.08, 0.5).includes("just under 2,"));
+for (let a = 0; a <= 278; a++) for (let b = 0; b <= 160; b++) {
+  const r = 10 ** (b * 0.05 - 6), T = 10 ** (a * 0.02), said = X.clockWords(r, T, 0.1);
+  assert(said.includes("have been opposite") === X.opposite(r, T) && (X.opposite(r, T) || !/ 2\.0+,/.test(said)), said);
+}
+// the staircase and the diagonal, walked evenly
+for (const n of [1, 2, 7]) {
+  const stairs = range(n).flatMap((i) => [[i / n, i / n], [(i + 1) / n, i / n]]).concat([[1, 1]]), most = Math.max(...range(28001).map((k) => ((p, t) => Math.hypot(p[0] - t, p[1] - t))(X.along(stairs, k / 28000), k / 28000)));
+  close(most, Math.SQRT2 / (2 * n), 1e-9);
+}
+// a report that is good so far can always be finished, and one of the two next answers is good
+X.walks.forEach((w) => {
+  const good = (a) => X.errorOf(w, a) <= 0.125 + 1e-9;
+  let now = [[]];
+  for (let k = 0; k < 7; k++) {
+    now.forEach((a) => assert(good([...a, true]) || good([...a, false])));
+    now = now.flatMap((a) => [[...a, true], [...a, false]]).filter(good);
+  }
+});
 // roots; the peak of the best imitation
 for (let k = 0; k < 2000; k++) {
   const s = rnd(), t = rnd(), c = rnd() / 50;

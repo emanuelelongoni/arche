@@ -47,7 +47,7 @@ export default function Absorb() {
               </span>
             )}
           </p>
-          <p>{M === 4 ? "With the factor 4 no multiple helps. The term keeps step." : same && Math.abs(C) === 2 ? "This is the greatest multiple on the scale. Now take the factor 4 itself. Can any multiple work?" : same ? "Now move the factor nearer to 4. How large must the multiple be there?" : "Look for the multiple with which the two agree."}</p>
+          <p>{M === 4 ? "With the factor 4 no multiple helps. The term keeps step." : same && Math.abs(C) === 2 ? "This multiple has the largest absolute value on the scale. Now take the factor 4 itself. Can any multiple work?" : same ? "Now move the factor nearer to 4. How large must the multiple be there?" : "Look for the multiple with which the two agree."}</p>
         </Said>
       </div>
     </>

@@ -17,7 +17,7 @@ export default function Edge() {
   return (
     <>
       <p>
-        The bell curve is cut off at <i>x</i> = <Scrub value={at} min={5} max={80} px={8} label="The edge, in tenths" show={(v) => dec(v / 10, 1)} on={setAt} />. We see only what lies to the right of it, with its height at the edge as 1 and the length 1/<i>x</i> as the unit.
+        The bell curve is cut off at <i>x</i> = <Scrub value={at} min={5} max={80} px={8} label="The edge" show={(v) => dec(v / 10, 1)} on={setAt} />. We see only what lies to the right of it, with its height at the edge as 1 and the length 1/<i>x</i> as the unit.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 330" className="art art--square" role="img" aria-label={`The bell curve beyond ${dec(x, 1)} in the unit 1/x, and the curve of e to the minus s`}>

@@ -31,3 +31,5 @@ try {
 } catch (e) {
   console.warn(`WARNING: the search will go by words and formulas alone, because the model for meaning could not be had. ${e}`);
 }
+const { catalogue } = await import("../app/way/catalogue.js");
+writeFileSync("public/way-data.json", JSON.stringify(catalogue()));

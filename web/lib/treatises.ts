@@ -31,6 +31,8 @@ export interface Treatise {
   sections: Section[];
   /** What a reader must know. No page shows it: it is for what recommends pages. */
   needs: string;
+  /** Links explicitly cited in the author’s statement of prerequisites. */
+  readings: string[];
 }
 
 const DIR = path.join(ROOT, "library/treatises");
@@ -167,5 +169,6 @@ function read(dir: string, name: string): Treatise {
     opening: first,
     sections,
     needs: md(meta.needs.trim()),
+    readings: [...meta.needs.matchAll(/\]\(R:([^)]+)\)/g)].map((m) => m[1]),
   };
 }

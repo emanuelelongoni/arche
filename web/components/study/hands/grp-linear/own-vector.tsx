@@ -14,7 +14,7 @@ const GIVEN: { name: string; g: Mat }[] = [
   { name: "a slide", g: [1, 1, 0, 1] },
   { name: "twice the identity", g: [2, 0, 0, 2] },
 ];
-const S = 38;
+const S = 39;
 const [W, H] = [460, 420];
 const R = 3;
 const at = ([x, y]: Vec) => `${W / 2 + x * S} ${H / 2 - y * S}`;

@@ -119,6 +119,15 @@ def test_what_a_run_may_change_by_itself():
     # Readers' answers are kept under these names.
     assert why("library/developments/a.md", before=b":::write guess line | A", after=b":::write gess line | A") and why("library/drills/a.yaml", before=b"  - id: d.one\n", after=b"")
     assert not why("library/developments/a.md", before=b":::write guess line | A", after=b":::write guess line | B\n:::write more line | C")
+    for old, new in ((b":::try corner", b":::try korner"), (b":::answer 0", b":::answer 1"), (b":::write a line", b":::try a")):
+        assert why("library/inquiries/a/text.md", before=old, after=new), old
+    drills = b"owner: a.b\npiles:\n- name: rows\n  items:\n  - id: 'a.b/one'\n"
+    assert not why("library/drills/a.yaml", before=drills, after=drills.replace(b"'", b""))
+    for old, new in ((b"a.b\n", b"a.c\n"), (b"rows", b"lines"), (b"one", b"two")):
+        assert why("library/drills/a.yaml", before=drills, after=drills.replace(old, new)), old
+    # A link to a reading keeps nothing.
+    assert not why("library/pages/a.yaml", before=b"reading:\n  - id: dev.one\n", after=b"reading: []\n")
+    assert why(tsx, after=b'cp.execSync("ls")') and why(tsx, after=b'exec("ls")')
     for line in (b"import os", b"import importlib", b"from http.client import *", b"import subprocess"):
         assert why("tools/reading_figures_x.py", after=line), line
 
@@ -126,6 +135,9 @@ def test_what_a_run_may_change_by_itself():
 def test_the_lines_to_look_at():
     after = "old http://x\n++ a\nnew\u2028https://elsewhere.example\n\x0cfetch (1)\n![x](//elsewhere.example/x)\nstatus: verified".encode()
     assert len(editorial.to_look_at("library/x.md", "M", b"old http://x", after)) == 4
+    swapped = editorial.to_look_at("library/inquiries/a/text.md", "M", b":::try a\nOne\n:::try b\nTwo", b":::try b\nOne\n:::try a\nTwo")
+    assert len(swapped) == 1 and "another order" in swapped[0]
+    assert editorial.to_look_at("library/inquiries/a/text.md", "M", b":::try a\n:::try b", b":::try a\n:::try c\n:::try b") == []
     assert editorial.to_look_at("library/x.md", "A", b"", b"a\0b") == ["not a text"]
     for path, kind, after in (("web/tests/x.ts", "A", b""), ("web/tests/x.ts", "M", b""), ("tools/drill_figures.py", "M", b""), ("web/scenes/x.js", "M", b""), ("web/components/Drill.tsx", "M", b"localStorage"), ("library/x.svg", "M", b"<g onclick='a'/>")):
         assert editorial.to_look_at(path, kind, b"", after), path

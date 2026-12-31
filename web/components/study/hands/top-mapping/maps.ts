@@ -24,8 +24,13 @@ export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: numbe
   { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
-/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, the values at the two ends and the extrema between them are equal to a height or differ from it by more than 1e-7. */
+/** Less by more than 1e-13, so that the rounding of the machine at an equality does not count as less. A test checks for the settings of the tool, with times from −1 to 1 in steps of 1/200, places from −4 to 4 and heights from −3 to 3 in steps of 1/10, that a value at an end is equal to a height up to 1e-15 or differs from it by more than 1e-7. */
 const less = (p: number, q: number) => q - p > 1e-13;
+/** The whole numbers n for which first + n · step lies between from and to. */
+const steps = (first: number, step: number, from: number, to: number) => {
+  const n = Math.ceil((from - first) / step);
+  return Array.from({ length: Math.max(0, Math.floor((to - first) / step) - n + 1) }, (_, k) => n + k);
+};
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const film = FILMS[i];
@@ -36,11 +41,11 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const f = film.at(t);
   // The greatest and the least value are taken at an end, or at one of the places in the list below.
   const places = [a, b];
-  for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
+  for (const p of i === 2 ? [t, -t] : i === 1 ? steps(Math.PI / 2 - 3 * t, Math.PI, a, b).map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
   return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
-/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
+/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. For the settings of the tool, with places and heights in steps of 1/10: the ends are machine numbers, and cuts closer than 1e-10 count as one. */
 export function granted(i: number, wish: Wish) {
   const { a, b, c, d, line } = wish;
   // Between two neighbours in this list the answer cannot change: at its times a height is met at an end of the places, or the spot enters or leaves them.
@@ -49,7 +54,7 @@ export function granted(i: number, wish: Wish) {
     for (const p of [a, b])
       for (const v of [c, d]) {
         if (i === 0 && p) cuts.push(v / p);
-        if (i === 1 && Math.abs(v) <= 1) for (let n = -3; n <= 3; n++) cuts.push((Math.asin(v) + 2 * Math.PI * n - p) / 3, (Math.PI - Math.asin(v) + 2 * Math.PI * n - p) / 3);
+        if (i === 1 && Math.abs(v) <= 1) for (const u of [Math.asin(v), Math.PI - Math.asin(v)]) for (const n of steps(u, 2 * Math.PI, p - 3, p + 3)) cuts.push((u + 2 * Math.PI * n - p) / 3);
         if (i === 2 && p) {
           cuts.push(p, -p);
           if (v && Math.abs(v) <= 1) cuts.push((p * (1 + Math.sqrt(1 - v * v))) / v, (p * (1 - Math.sqrt(1 - v * v))) / v);
@@ -97,28 +102,30 @@ export const FAMILIES: { name: string; f: (k: number, x: number) => number; most
   { name: "sin(2ʲ π x)", f: (k, x) => Math.sin(2 ** (k - 1) * Math.PI * x), most: 9 },
   { name: "√(x + 1/k)", f: (k, x) => Math.sqrt(x + 1 / k), most: 60 },
 ];
-/** The places from 0 to 1 at which the kth function of a family has the value v. */
+/** Heights that differ by at most this much count as equal. At the settings of the tool two different heights are much farther apart, and the rounding of the machine is smaller. The tests check both. */
+export const SAME = 1e-13;
+/** The places from 0 to 1 at which the kth function of a family has the value v. A value outside the range of the function has no such place. The ends 0 and 1 are tested by the value there, and only the places strictly between them come from the inverse. */
 function places(i: number, k: number, v: number): number[] {
-  const found: number[] = [];
-  // A place or a sine that leaves its range by the rounding of the machine only is put back to the end.
-  const put = (y: number) => {
-    if (y > -1e-12 && y < 1 + 1e-12) found.push(Math.min(1, Math.max(0, y)));
+  const { f } = FAMILIES[i];
+  const found = [0, 1].filter((y) => Math.abs(f(k, y) - v) <= SAME);
+  const inside = (y: number) => {
+    if (y > 0 && y < 1) found.push(y);
   };
-  const waves = (s: number, w: number) => {
-    if (Math.abs(s) > 1 + 1e-12) return;
-    const a = Math.asin(Math.min(1, Math.max(-1, s)));
+  const waves = (height: number, w: number) => {
+    if (Math.abs(v) > height + SAME) return;
+    const a = Math.asin(Math.min(1, Math.max(-1, v / height)));
     for (let n = -1; 2 * Math.PI * n <= w + Math.PI; n++) {
-      put((a + 2 * Math.PI * n) / w);
-      put((Math.PI - a + 2 * Math.PI * n) / w);
+      inside((a + 2 * Math.PI * n) / w);
+      inside((Math.PI - a + 2 * Math.PI * n) / w);
     }
   };
-  if (i === 0 && v > -1e-12) put(Math.max(v, 0) ** (1 / k));
-  if (i === 1) waves(k * v, k);
-  if (i === 2) waves(v, 2 ** (k - 1) * Math.PI);
-  if (i === 3 && v > -1e-12) put(v * v - 1 / k);
+  if (i === 0 && v > 0) inside(v ** (1 / k));
+  if (i === 1) waves(1 / k, k);
+  if (i === 2) waves(1, 2 ** (k - 1) * Math.PI);
+  if (i === 3 && v > 0) inside(v * v - 1 / k);
   return found;
 }
-/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and heights closer than SAME count as equal. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
 export function margin(i: number, n: number, x: number, e: number) {
   let best = Infinity;
   for (let k = 1; k <= n; k++) {

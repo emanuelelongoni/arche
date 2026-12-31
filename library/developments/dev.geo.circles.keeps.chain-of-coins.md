@@ -41,7 +41,7 @@ Pull the circle until it goes through the centre of the inversion. What becomes 
 +++
 The image becomes larger and larger, and in the end it is a straight line. It has to be so: the circle contains $c$, and so its image contains $\infty$.
 
-The small ring is the image of the centre. It stays at a finite place, at the distance $\frac{r^2}s$ from $c$, if $s$ is the radius of the circle. The line crosses the way from $c$ to the ring in its middle, at the distance $\frac{r^2}{2s}$. A line has no centre at all, and as long as the image is a circle, the ring is not its centre, except when both circles have the centre $c$ and the ring has gone to $\infty$. *An inversion does not know what a centre is.* This is the trap on this page.
+The small ring is the image of the centre. It stays at a finite place, at the distance $\frac{r^2}s$ from $c$, if $s$ is the radius of the circle. The line crosses the way from $c$ to the ring in its middle, at the distance $\frac{r^2}{2s}$. A line has no centre at all, and as long as the image is a circle, the ring is not its centre. (If the circle has the centre $c$, its image has this centre, too, and the ring has gone to $\infty$.) *An inversion does not know what a centre is.* This is the trap on this page.
 :::
 
 ## One equation for circles and lines
@@ -108,7 +108,9 @@ The large circle cuts the middle line at the distances $0$ and $2$, the left hal
 The first two go through the centre, so they become lines. By symmetry these are perpendicular to the middle line, at the distances $\frac12$ and $1$. The right half goes to the circle with the diameter from $\frac12$ to $1$. *It stands between two parallel walls and touches both.* Its radius is $\frac14$ and its centre is at the distance $\frac34$.
 :::
 
-Each circle of the chain touches the large circle, the left half and the one before. So its image touches both walls and the coin before. Between two walls only one size of circle fits, and next to a coin there are two places, one above and one below. The first circle of the chain lies in the upper gap. As the centre of the inversion is on the middle line, points above this line stay above it. So the first new coin stands on the image of the right half. From then on the lower place is taken by the coin before the last, and the next coin goes on top. *All images are equal coins of radius $\frac14$, one on top of the other.*
+Each circle of the chain touches the large circle, the left half and the one before. So its image touches both walls and the coin before. [It is not a line.][^no-line] Between two walls only one size of circle fits, and next to a coin there are two places, one above and one below. The first circle of the chain lies in the upper gap. As the centre of the inversion is on the middle line, points above this line stay above it. So the first new coin stands on the image of the right half. From then on the lower place is taken by the coin before the last, and the next coin goes on top. *All images are equal coins of radius $\frac14$, one on top of the other.*
+
+[^no-line]: A line that touches both walls is parallel to them, since then its only common point with each of them is $\infty$. The only lines in this direction that touch the coin before are the two walls. And the image is neither of them, because the circle is different from the two fixed ones.
 
 ::live geo-circles/own-chain
 
@@ -144,7 +146,7 @@ The circles and the lines are the figures $\alpha|z|^2 - 2\operatorname{Re}(\bar
 
 The circle with the centre $a$ and the radius $s$ has $\alpha = 1$, $w = a$, $\gamma = |a|^2 - s^2$. Its image has the centre $\frac a\gamma$ and the radius $\frac{\sqrt{|a|^2 - \gamma}}{|\gamma|} = \frac s{|\gamma|}$.
 
-For the chain put the point of contact of the large circle and the left half at $0$. The inversion in the unit circle turns these two into the lines $\operatorname{Re}z = \frac12$ and $\operatorname{Re}z = 1$, and the right half into the coin with the centre $\frac34$ and the radius $\frac14$. The images of the others touch both lines, so they have the radius $\frac14$ too, and each touches the one before. The first is above the middle line, because the inversion keeps the sign of the height, and each further one is not the one before the last. So the centres are $\frac34 + \frac n2i$. Here $\gamma = \frac9{16} + \frac{n^2}4 - \frac1{16} = \frac{n^2 + 2}4$, and the radius is $\frac14 : \gamma = \frac1{n^2 + 2}$.
+For the chain put the point of contact of the large circle and the left half at $0$. The inversion in the unit circle turns these two into the lines $\operatorname{Re}z = \frac12$ and $\operatorname{Re}z = 1$, and the right half into the coin with the centre $\frac34$ and the radius $\frac14$. The images of the others touch both lines and the coin before. They are not lines themselves: such a line would be parallel to the two walls and touch the coin before, so it would be one of the walls. So they are circles with the radius $\frac14$, too. The first is above the middle line, because the inversion keeps the sign of the height, and each further one is not the one before the last. So the centres are $\frac34 + \frac n2i$. Here $\gamma = \frac9{16} + \frac{n^2}4 - \frac1{16} = \frac{n^2 + 2}4$, and the radius is $\frac14 : \gamma = \frac1{n^2 + 2}$.
 :::
 
 :::recall guess
@@ -167,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write knife proof | The shoemaker's knife
-Cut a circle and two smaller ones in it along their common diameter. The region between the three half circles was called a shoemaker's knife, *arbelos*, by the Greeks. Let $0 < p < 1$. In a circle with a diameter of length $1$ lie two circles that touch each other and the large one, with the diameters $p$ and $1 - p$ on the same line. A chain begins with the second circle, which gets the number $0$. The circle with the number $1$ lies in the upper gap and touches all three. Each further circle touches the large one, the first one and the one before, and it is not the one before the last.
+Cut a circle and two smaller ones in it along their common diameter. The region between the three half circles was called a shoemaker's knife, *arbelos*, by the Greeks. Let $0 < p < 1$. Divide a diameter of length $1$ of a large circle into two pieces of the lengths $p$ and $1 - p$. They are the diameters of two circles, which touch each other from outside and the large one from inside. A chain begins with the second circle, which gets the number $0$. The circle with the number $1$ lies in the upper gap and touches all three. Each further circle touches the large one, the first one and the one before, and it is not the one before the last.
 
 (a) Show that the centre of the circle with the number $n$ is $n$ of its own diameters above the line, whatever $p$ is.
 
@@ -175,7 +177,7 @@ Cut a circle and two smaller ones in it along their common diameter. The region 
 +++ hint
 Put the point where the large circle and the first one touch at $0$, and use the inversion in the unit circle.
 +++
-(a) The large circle becomes the wall $\operatorname{Re}z = 1$, the first one the wall $\operatorname{Re}z = \frac1p$. The coins between them have the radius $s = \frac12\bigl(\frac1p - 1\bigr)$. The coin with the number $0$ has its centre on the middle line, the next one is above it, and no coin is the one before the last. So they are stacked upwards, and that with the number $n$ has its centre at the height $2ns$. Going back multiplies the radius and the height by the same positive number, as $0$ is outside of the coins. So the height is still $2n$ times the radius. Pappus of Alexandria knew this about 1700 years ago, and he had no inversions.
+(a) The large circle becomes the wall $\operatorname{Re}z = 1$, the first one the wall $\operatorname{Re}z = \frac1p$. The images of the others touch both walls and the one before. As in the chain above none of them is a line, so they are coins with the radius $s = \frac12\bigl(\frac1p - 1\bigr)$. The coin with the number $0$ has its centre on the middle line, the next one is above it, and no coin is the one before the last. So they are stacked upwards, and that with the number $n$ has its centre at the height $2ns$. Going back multiplies the radius and the height by the same positive number, as $0$ is outside of the coins. So the height is still $2n$ times the radius. Pappus of Alexandria knew this about 1700 years ago, and he had no inversions.
 
 (b) For $p = \frac23$ the walls are at $1$ and $\frac32$, so $s = \frac14$ and the centres are $\frac54 + \frac n2i$. The factor is $1 : \bigl(\frac{25}{16} + \frac{n^2}4 - \frac1{16}\bigr) = \frac4{n^2 + 6}$, and the radius is $\frac1{n^2 + 6}$. These are $\frac16, \frac17, \frac1{10}, \frac1{15}, \dots$ Again they are one over whole numbers.
 :::
@@ -195,7 +197,7 @@ Put the point where the large circle and the first one touch at $0$, and use the
 
 (c) Exactly if $b'$ lies on the segment from $a'$ to $c'$. Then $a, b, c$ lie on the image of a line. So $a, b, c, d$ are on one circle or line $K$. Let $K$ be a line together with $\infty$, or a circle. The inversion with the centre $d$ carries $K$ without $d$ to a line, one to one and continuously in both directions, where the image of $\infty$ is $d$ itself. If one takes $b$ and $d$ out of $K$, two pieces are left. They go to the two sides of $b'$ on this line. So $b'$ lies between $a'$ and $c'$ exactly if $a$ and $c$ lie on different pieces.
 
-*Equality holds exactly if all four points lie on one circle or line and $b$ and $d$ separate $a$ and $c$ on it.* On a line this means that exactly one of $b$, $d$ lies between $a$ and $c$, for the way over $\infty$ joins the two ends of the line. For a circle this is Ptolemy's theorem: *in a quadrilateral with its corners on a circle the product of the diagonals is the sum of the products of opposite sides.*
+*Equality holds exactly if all four points lie on one circle or line and $b$ and $d$ separate $a$ and $c$ on it.* On a line this means that exactly one of $b$, $d$ lies between $a$ and $c$, for the way over $\infty$ joins the two ends of the line. For a circle this is Ptolemy's theorem: *if four points on a circle are joined in their order around it, the product of the diagonals is the sum of the products of opposite sides.*
 :::
 
 :::write rods proof | Seven rods that draw a line

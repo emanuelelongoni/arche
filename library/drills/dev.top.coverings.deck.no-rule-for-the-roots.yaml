@@ -30,8 +30,12 @@ piles:
     - '1'
     - '4'
     - '2'
-    explanation: In the third case $b$ is $a$ done twice, so all powers of $a$ can be exchanged with both. In the last case
-      the sheets stand in a row $1, 2, 3, 4$, and only turning the row round, $(1\,4)(2\,3)$, is left beside the identity.
+    explanation: In the first three cases $a$ leads from sheet $1$ to every sheet. So a shuffle that can be exchanged with
+      $a$ is known from the image of $1$, and it is a power of $a$. In the first case all three powers will do. In the second
+      case the shuffle can also be exchanged with $b = (1\,2)$. As $3$ is the only sheet that $b$ leaves in its place, the
+      shuffle must leave $3$ in its place too, and the only such power of $a$ is the identity. In the third case $b$ is $a$
+      done twice, so all four powers will do. In the last case $b$ leaves just $1$ and $4$ in their places. So a symmetry
+      takes $1$ to $1$ or to $4$, and this value determines it. Both occur, for the identity and for $(1\,4)(2\,3)$.
     lean:
       status: open
       scope: To be written.

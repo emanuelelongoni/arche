@@ -28,11 +28,11 @@ export default function Scale() {
   const steps = p.slice(1).map((x, k) => ({ from: p[k], to: x, h: (k + 1) / 2 ** n }));
   return (
     <>
-      <p>Each round puts one new line in every gap. The steps show how much is known of the heights so far, and the thin line shows nearly what comes out in the end, drawn after ten rounds. The sea A ends a little to the left of the first line. Pull the first new line: all later ones divide their gaps in the same way.</p>
+      <p>Each round puts one new line in every gap. The steps show how much is known of the heights so far, and the thin line joins the places of the lines after ten rounds. Near an end of the way it can be so steep that one cannot tell the lines apart on the screen, although no two of them are the same. The sea A ends a little to the left of the first line. Pull the first new line: all later ones divide their gaps in the same way.</p>
       <Choose names={ROUNDS.map((r) => (r === 1 ? "1 round" : `${r} rounds`))} at={at} on={choose} label="How many rounds" />
       <svg ref={svg} viewBox="0 0 640 340" className="art scale" role="group" aria-label="Contour lines from above, and the mountain from the side">
         <path className="guide" d={`M40 ${Y(0)}H600M40 ${Y(1)}H600`} />
-        <path className="true" d={touch ? `M40 ${Y(0)}H${X(q) - 5}M${X(q)} ${Y(1)}H600` : `M40 ${Y(0)}L${fine.map((x, k) => `${X(x).toFixed(4)} ${Y(k / 1024).toFixed(2)}`).join("L")}H600`} />
+        <path className="true" d={touch ? `M40 ${Y(0)}H${X(q) - 5}M${X(q)} ${Y(1)}H600` : `M40 ${Y(0)}L${fine.map((x, k) => `${X(x)} ${Y(k / 1024).toFixed(2)}`).join("L")}H600`} />
         {steps.map((s, i) => (s.to > s.from ? <path key={i} className="step" d={`M${X(s.from)} ${Y(s.h)}H${X(s.to)}`} /> : null))}
         {touch && <circle className="open" cx={X(q)} cy={Y(0)} r={5} />}
         {touch && <circle className="full" cx={X(q)} cy={Y(1)} r={5} />}
@@ -57,7 +57,7 @@ export default function Scale() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">{touch ? "The lines touch. There is a cliff: at one point the height is 1, and just to its left it is 0." : `The heights are known up to 1/${2 ** n}.`}</p>
-        <p>{touch ? "The sets are still nested, but at one point many lines lie on top of each other." : `The middle of the way has a height from ${mid - 1}/${2 ** n} to ${mid}/${2 ** n}.`}</p>
+        <p>{touch ? "The sets are still nested, but at one point many lines lie on top of each other." : `Halfway between the first line and the last one the height is from ${mid - 1}/${2 ** n} to ${mid}/${2 ** n}.`}</p>
       </div>
     </>
   );

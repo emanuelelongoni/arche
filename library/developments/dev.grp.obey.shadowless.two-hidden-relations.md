@@ -28,7 +28,7 @@ In the first word the exponents of $a$ add up to $3 + 1 = 4$, those of $b$ to $-
 :::pause
 Write down both equations. How many solutions are there? Do you have to calculate one in order to know that the group is infinite?
 +++
-The equations are $4x - y + 5z = 0$ and $x + 6y - 2z = 0$. There are three unknowns and only two equations, and the right sides are zero. So [there is a solution in fractions that is not zero](/read/dev.lin.systems.how-many-solutions). Multiplied by a common denominator it consists of whole numbers. One need not calculate it, but here is one: $x = -28$, $y = 13$, $z = 25$.
+The equations are $4x - y + 5z = 0$ and $x + 6y - 2z = 0$. There are three unknowns and only two equations, and the right sides are zero. So [there is a solution in fractions that is not zero](/read/dev.lin.systems.how-many-solutions). Multiplied by a common denominator it consists of whole numbers. One need not calculate it, but here is one: $x = -28$, $y = 13$, $z = 25$. All its integer multiples are solutions too, so there are infinitely many. (There are no others in integers. For $x = 2z - 6y$ turns the first equation into $13z = 25y$.)
 :::
 
 So there is a homomorphism to $\mathbb Z$ that does not send everything to $0$. Its image is a subgroup of $\mathbb Z$ that contains a number $k \ne 0$ and all its multiples, and so it is infinite. An infinite image cannot come from a finite group. *The relations themselves were not important. It was enough to count them.*
@@ -42,7 +42,7 @@ So a finite group needs at least as many relators as letters, however cleverly o
 :::pause no
 Does it follow that a group with as many relators as letters is finite?
 +++
-No. The [trace of the commutator](/read/dev.grp.obey.three-orders.one-number) showed that $\langle a, b \mid a^2, \; b^3, \; (ab)^7 \rangle$ is infinite, with three relators for two letters. A shorter example is $\langle a, b \mid a, \; a^2 \rangle$. The second relator is a consequence of the first, so nothing is demanded of $b$. Many relators prove nothing. Only few of them prove something.
+No. The [trace of the commutator](/read/dev.grp.obey.three-orders.one-number) showed that $\langle a, b \mid a^2, \; b^3, \; (ab)^7 \rangle$ is infinite, with three relators for two letters. A shorter example is $\langle a, b \mid a, \; a^2 \rangle$. The second relator is a consequence of the first, so nothing is demanded of $b$. So the number of relators alone does not decide, if there are at least as many as letters. $\langle a, b \mid a, \; b \rangle$ has two relators as well, and it has only one element.
 :::
 
 ## The shadow
@@ -69,6 +69,8 @@ Let $G$ be given by letters $x_1, \dots, x_k$ and relators. Homomorphisms from $
 :::
 
 For two letters and two relators the shadow has as many elements as the parallelogram has units of area, if this area is not $0$. If it is $0$, the shadow is infinite. The same holds for $n$ letters and $n$ relators with the absolute value of the determinant.
+
+Why? Let $L$ be the set of all sums of integer multiples of the $n$ rows of exponent sums. In $\mathbb Z^n$ let points that differ by an element of $L$ be the same. This group $\mathbb Z^n / L$ is the shadow. For the letters and the $n$ unit vectors obey the same rules, so there are homomorphisms in both directions, and they undo each other. And [the number of elements of $\mathbb Z^n / L$ is the absolute value of the determinant](/atom/grp.abelian.index-is-determinant), if this is not $0$, and otherwise it is infinite.
 
 ::live grp-presentations/shadow
 
@@ -111,12 +113,24 @@ Let $G = \langle a, b \mid (ab)^2 = a^3 = b^5 \rangle$. Every homomorphism from 
 :::pause
 We need a model in which $a^3 = b^5 = (ab)^2$ is not $e$. In [an earlier search](/read/dev.grp.obey.three-orders.one-number) matrices came up whose powers were $1$ *or $-1$*, and we had to look away from the sign. Can the sign now be of use?
 +++
-Yes. There are matrices $A$, $B$ with the determinant $1$ and the traces $2\cos\frac\pi3$, $2\cos\frac\pi5$ such that $AB$ has the trace $2\cos\frac\pi2 = 0$. A matrix with the determinant $1$ and the trace $2\cos\frac\pi n$ has the $n$th power $-1$. So $A^3 = B^5 = (AB)^2 = -1$. The three words are equal, and they are not the unit matrix. So $z \ne e$.
+Yes. There are matrices $A$, $B$ with the determinant $1$ and the traces $2\cos\frac\pi3$, $2\cos\frac\pi5$ such that $AB$ has the trace $2\cos\frac\pi2 = 0$. A complex matrix with two rows, the determinant $1$ and the trace $2\cos\frac\pi n$ with an integer $n \ge 2$ has the $n$th power $-1$. For its eigenvalues $e^{i\pi/n}$ and $e^{-i\pi/n}$ are different, so it is similar to the diagonal matrix with these two numbers. So $A^3 = B^5 = (AB)^2 = -1$. The three words are equal, and they are not the unit matrix. So $z \ne e$.
 :::
 
-As $z = a^3 = b^5$ is a power of $a$ and a power of $b$, it commutes with both and so with all elements. If one adds the relation $z = e$, one gets the group with the orders $3, 5, 2$, which has [exactly $60$ elements](/read/dev.grp.obey.three-orders.one-number). So $G$ is larger than $60$. How large it is, a [table of cosets](/read/dev.grp.presentations.table.twelve-rows) tells. A machine finds $120$ elements, so $z$ has the order two. The group is called the *binary icosahedral group*. A group without a shadow is also called *perfect*.
+As $z = a^3 = b^5$ is a power of $a$ and a power of $b$, it commutes with both and so with all elements. If one adds the relation $z = e$, one gets the group with the orders $3, 5, 2$, which has [exactly $60$ elements](/read/dev.grp.obey.three-orders.one-number). So $G$ is larger than $60$.
 
-This group is famous. Henri Poincaré constructed a space without a boundary, of dimension three, that looks like the sphere if one counts only with the shadow of its group of loops. But this group of loops is our $G$. The space is called the *Poincaré homology sphere*. So the shadow alone cannot recognise the sphere.
+:::pause
+How large is $G$? Let $H$ be the subgroup of the powers of $a$. It contains $z$. Choose one element $t$ in each right coset of $H$. For $g$ in $G$ write $tg = h_t t'$ with $h_t$ in $H$ and a chosen $t'$, and multiply all the $h_t$. What does this product say about $z$?
++++
+Let $V(g)$ be the product. Multiplication by $g$ only permutes the cosets, and $H$ is commutative. So $V(gg') = V(g)V(g')$, and $V$ is a homomorphism to a commutative group. As $G$ has no shadow, $V(g) = e$ for all $g$.
+
+Now take $g = z$. Since $tz = zt$, each $h_t$ is $z$. So $V(z) = z^m$, where $m$ is the number of the cosets, and $z^m = e$. If one divides by the powers of $z$, there remain $60$ elements, and $a$ has the order $3$ there. So $m = 20$. The same works with the powers of $b$, with $m = 12$. So $z^{20} = z^{12} = e$, and $z^4 = e$. With the powers of $ab$ one gets $m = 30$, and so $z^2 = e$. As $z \ne e$, *$z$ has the order two, and $G$ has $120$ elements.*
+:::
+
+The group is called the *binary icosahedral group*. A group without a shadow is also called *perfect*.
+
+This group is famous. Henri Poincaré constructed a space without a boundary, of dimension three, that looks like the sphere if one counts only with the shadow of its group of loops. But this group of loops [is our $G$][^space]. The space is called the *Poincaré homology sphere*. So the shadow alone cannot recognise the sphere.
+
+[^space]: The quaternions of length $1$ form the sphere $S^3$. Each of them gives a rotation of space, and exactly $q$ and $-q$ give the same one. Over the $60$ rotations of an icosahedron lie $120$ quaternions, a group $\Gamma$. Let $a$ and $b$ be rotations of the orders $3$ and $5$ that generate the $60$, with a half turn $ab$. Choose quaternions over them with the signs for which the third and the fifth power are $-1$. The square of their product is $-1$ too, since it lies over a half turn. So the relations of $G$ hold. The two generate $\Gamma$, for they generate all $60$ rotations and also $-1$. So $G$ has $\Gamma$ as an image, and both have $120$ elements. Multiplication by elements of $\Gamma$ from the left moves $S^3$ and leaves no point in its place, except for $1$. If one counts points as the same that are moved into each other, one gets Poincaré's space. In $S^3$ every loop can be pulled together, so [the group of loops of the new space](/read/dev.top.sheets.rotations.belt) is $\Gamma$, that is, $G$.
 
 ::drills hidden
 
@@ -177,5 +191,5 @@ A group whose number of elements is a power of a prime number $p$ has, if it is 
 +++
 If $G$ were commutative, it would be its own shadow, and so trivial. But it has more than one element.
 
-Suppose $G$ has $p^k$ elements with $k \ge 1$. Then $G$ has a normal subgroup $N$ of index $p$. The quotient $G/N$ has $p$ elements, so it is cyclic and commutative. The homomorphism $G \to G/N$ does not send everything to $e$. But then the shadow is not trivial, since every homomorphism to a commutative group passes through it.
+Suppose $G$ has $p^k$ elements with $k \ge 1$. Let $N$ be a subgroup different from $G$ that is as large as possible. In a group with $p^k$ elements [such a subgroup is normal and has the index $p$](/atom/grp.pgroups.maximal-subgroups). The quotient $G/N$ has $p$ elements, so it is cyclic and commutative. The homomorphism $G \to G/N$ does not send everything to $e$. But then the shadow is not trivial, since every homomorphism to a commutative group passes through it.
 :::

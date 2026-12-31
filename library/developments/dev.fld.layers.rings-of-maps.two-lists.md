@@ -185,7 +185,7 @@ For $x\in L$ we have $D(x^p)=px^{p-1}D(x)=0$, so $L^p\subseteq M$, and $[L:M]$ i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Not every space of derivations comes from a field. With $D$ and $E$ it must contain $D^p$ and $DE-ED$. If $[L:K]$ is finite and $L^p\subseteq K$, this is enough for a subspace over $L$.
+- Not every space of derivations comes from a field. With $D$ and $E$ it must contain $D^p$ and $DE-ED$. Let $L$ be a finite extension of $K$ in characteristic $p>0$ with $L^p\subseteq K$. Then this is enough for a subspace over $L$ of the derivations of $L$ *over $K$*: it belongs to a field between $K$ and $L$.
 - Automorphisms and derivations generate rings of maps, together with the multiplications.
 - A ring of additive maps that contains all multiplications and has a *finite* dimension $r$ over $L$ belongs to exactly one subfield $M$, and $[L:M]=r$. This is the common core.
 - In the proof a dual basis is chosen, and each of its values turns out to be a constant.

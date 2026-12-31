@@ -21,7 +21,7 @@ test("a runner just behind the gate goes far before coming home", async ({ page 
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("for good after 19 steps");
   await plate.getByRole("button", { name: "Take five" }).click();
-  await expect(plate).toContainText("After 5 steps: 0.073");
+  await expect(plate).toContainText("After 5 steps: about 0.073");
 });
 
 test("enough weight puts the image into the box", async ({ page }) => {

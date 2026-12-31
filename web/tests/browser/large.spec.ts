@@ -51,7 +51,7 @@ test("four times as many guests, about twice as many watching", async ({ page })
 
 test("without a standstill the walk comes back", async ({ page }) => {
   const plate = await plateOf(page, "stationary-phase.thirteen-metres");
-  await expect(plate).toContainText("The formula gives 0.886.");
+  await expect(plate).toContainText("The leading part of the formula has the size 0.886.");
   await plate.getByRole("button", { name: "t", exact: true }).click();
   await press(page, plate.getByRole("slider", { name: "The large number" }), "ArrowRight", 46);
   await expect(plate).toContainText("From start to end: 0.000");
@@ -59,11 +59,11 @@ test("without a standstill the walk comes back", async ({ page }) => {
 
 test("who turns by the compass escapes", async ({ page }) => {
   const plate = await plateOf(page, "van-der-corput.wheel-to-the-left");
-  const rate = plate.getByRole("slider", { name: "How strongly the rate changes" });
+  const rate = plate.getByRole("slider", { name: "The rate of turning when heading west, rounded" });
   await press(page, rate, "ArrowRight", 5);
-  await expect(plate).toContainText("Now 4.19 from the start");
-  await plate.getByRole("button", { name: "only ever faster" }).click();
-  await expect(plate).toContainText("and never further than 1.55");
+  await expect(plate).toContainText("Now about 4.19 from the start");
+  await plate.getByRole("button", { name: "at a rate that never falls" }).click();
+  await expect(plate).toContainText("The largest distance on the way was about 1.55.");
 });
 
 test("on the right circle hardly anything cancels", async ({ page }) => {

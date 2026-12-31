@@ -49,7 +49,7 @@ Down to one circle and up to the other: together this is the piece of a line of 
 :::
 
 [^space]: ![space]
-  The two circles of contact on the cone. Each line of the cone has a piece of the same length between them, and the edge of the cut divides this piece into the two distances.
+  The two circles of contact on the cone, at the distances $1$ and $9$ from the tip. Each line of the cone has a piece of the same length between them, and the edge of the cut divides this piece into the two distances.
 
 *This is the secret.* If the sum is greater than the distance of the two points, the set of *all* points of the plane with this sum is an ellipse. We have shown that the cut lies on this ellipse. We still have to show that it is the whole ellipse. Then the rest is easy. The reflection that exchanges the two points keeps the sum. So it carries the ellipse to itself, and the ellipse has the same shape at both ends. Germinal Pierre Dandelin found this proof in 1822, and the two balls are called *Dandelin spheres*.
 
@@ -133,7 +133,7 @@ For an ellipse or a hyperbola the quotient $\frac ca$ is called the *eccentricit
 
 ## A steeper plane
 
-Turn the plane further. The upper end of the cut runs away, and the large ball grows. When the plane is parallel to exactly one line of the cone, there is no large ball any more. If it is steeper still, the plane cuts the other half of the cone, too, and there is a second ball again, but in the other half.
+Keep the plane at the distance $\frac94$ from the tip, as in the drawing that you can turn, and let its tilt grow towards $45^\circ$. The upper end of the cut runs away, and the large ball grows beyond all bounds. When the plane is parallel to exactly one line of the cone, there is no large ball any more. If it is steeper still, the plane cuts the other half of the cone, too, and there is a second ball again, but in the other half.
 
 :::atom geo.conics.dandelin-parabola | Parallel to exactly one line of the cone
 If $\langle m, n\rangle = \sin\alpha$, there is exactly one ball inside the cone that touches the cone in a circle and also touches the plane. Let $F$ be its point of contact with the plane, and $\ell$ the line in which the plane meets the plane of the circle of contact. This line is called the *directrix* of the cut. The cut consists of all points of the plane with the same distance from $F$ and from $\ell$.

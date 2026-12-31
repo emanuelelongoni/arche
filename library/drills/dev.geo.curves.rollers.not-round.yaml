@@ -1,0 +1,204 @@
+owner: dev.geo.curves.rollers.not-round
+piles:
+- name: width
+  title: Only the width
+  show: 2
+  note: '*Two parallel lines that touch from both sides:* their distance is the width in this direction.'
+  items:
+  - id: dev.geo.curves.rollers.not-round/width-square
+    marks: {purpose: measure-the-width, capability: apply, about: [geo.curves.barbier], needs: [], world: a square, load: 1}
+    form: numbers
+    question: How large are the smallest and the largest width of a square with sides of length $1$? Give the squares of both numbers.
+    rows:
+    - smallest, squared
+    - largest, squared
+    answer:
+    - 1
+    - 2
+    explanation: Between lines parallel to a side the width is $1$. Between lines perpendicular to a diagonal it is the diagonal, $\sqrt2$. In general the width is $\lvert\cos t\rvert + \lvert\sin t\rvert$, where the sides are turned by $t$,
+      and its square $1 + \lvert\sin2t\rvert$ lies between $1$ and $2$. So a square
+      is a bad roller, and the board would go up and down by $\sqrt2 - 1 \approx 0.41$. The width in a direction is not measured through the middle of the shape, but between
+      touching lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/width-axle
+    marks: {purpose: separate-two-needs, capability: recognise, about: [geo.roads.own-lane], needs: [], world: a cart, load: 1, belief: A shape of constant
+        width can be used as a wheel}
+    form: choice
+    question: A convex roller of constant width is not round. Why does a board run level on it, but not a cart with such wheels on fixed axles?
+    options:
+    - The axle sits at a fixed point of the wheel, and no point of such a wheel has the same height all the time.
+    - The wheels would not roll at all
+    - The width of the wheel changes under load
+    - The board does not run level either
+    notes:
+    - ''
+    - They do roll, as the board shows.
+    - This is not a question of the load.
+    - It does, because the width is constant.
+    answer: 0
+    explanation: The board touches the roller from above, so its height is the width. The axle is a point inside. Its height is the distance to the floor
+      line, and this is constant only if all touching lines have the same distance $r$ from it. Then the shape is the disc with the radius $r$ around this point. For no point of it is farther away than $r$, and each touching line touches it at a point that is not farther away than $r$, so at the one where this line touches the circle. So the whole circle belongs to the shape, and with it the disc. Two uses, two conditions, and only
+      one shape satisfies both.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/width-arc
+    marks: {purpose: measure-the-width, capability: reconstruct, about: [geo.curves.barbier], needs: [], world: a Reuleaux triangle, load: 1}
+    form: choice
+    question: A Reuleaux triangle is built on a triangle with straight sides of length $1$. Two parallel lines touch it, one of them at an arc, not at its end. Why is their distance $1$?
+    options:
+    - The other line goes through the opposite corner, the centre of this arc.
+    - Because the height of the triangle with the straight sides is $1$
+    - Because both lines touch arcs, and these are equal
+    - Because the shape is symmetric
+    notes:
+    - ''
+    - This height is $\frac{\sqrt3}2$.
+    - When one line touches an arc inside, the other one is at a corner.
+    - A square is even more symmetric, and its width is not constant.
+    answer: 0
+    explanation: A line that touches a circle is perpendicular to the radius at the point of contact. The radius starts in the opposite corner and has the
+      length $1$. So the parallel line through this corner is at the distance $1$, and the shape lies between the two lines. The corner is a centre and
+      at the same time a point of the shape.
+    lean:
+      status: open
+      scope: To be written.
+- name: waves
+  title: Which waves are allowed?
+  show: 2
+  note: '*Compare opposite places.* Odd waves change their sign there.'
+  items:
+  - id: dev.geo.curves.rollers.not-round/waves-width
+    marks: {purpose: add-opposite-radii, capability: apply, about: [geo.roads.own-lane], needs: [], world: a smooth roller, load: 1}
+    form: numbers
+    question: A roller has the radius $\varrho = 3 + \sin3\theta - \frac12\cos5\theta$. What is its width? What is its length divided by $\pi$?
+    rows:
+    - the width
+    - the length over $\pi$
+    answer:
+    - 6
+    - 6
+    explanation: Opposite radii are $3 + w$ and $3 - w$ with the same $w$, because both waves are odd. So the sum is $6$ everywhere, and this is the width.
+      The length is $\pi$ times the width. One is tempted to say $3$, because $\varrho$ is about $3$. But $\varrho$ is a radius, and the width goes from
+      side to side.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/waves-which
+    marks: {purpose: add-opposite-radii, capability: recognise, about: [geo.roads.own-lane], needs: [], world: four radii, load: 2}
+    form: choice
+    question: Which radius gives a closed road of constant width?
+    options:
+    - $2 + \frac12\sin3\theta + \frac13\cos7\theta$
+    - $2 + \frac12\cos2\theta$
+    - $2 + \frac12\cos\theta$
+    - $2 + \frac12\cos3\theta + \frac13\cos4\theta$
+    notes:
+    - ''
+    - The second wave is the same at opposite places, so the sum is not constant.
+    - The sum of opposite radii is constant, but the road does not close.
+    - One even wave is enough to spoil it.
+    answer: 0
+    explanation: 'One needs three things: the radius is positive, there is no first wave, and there is no even wave. The trap is the second wrong answer.
+      It passes the test for the width, because the first wave is odd. But this test is meant for closed roads only, and one has to check first that the
+      road closes.'
+    lean:
+      status: open
+      scope: To be written.
+- name: length
+  title: The length
+  show: 2
+  note: '*Constant width times $\pi$*, whatever else the shape is.'
+  items:
+  - id: dev.geo.curves.rollers.not-round/length-coin
+    marks: {purpose: use-barbier, capability: apply, about: [geo.curves.barbier], needs: [], world: a coin with seven arcs, load: 1}
+    form: numbers
+    question: A coin has the constant width $28$ millimetres. Its border joins the corners of a regular polygon with seven corners by seven equal arcs, each around the opposite corner. How long is its border, divided by $\pi$? How long is each of the seven equal
+      arcs, divided by $\pi$?
+    rows:
+    - the border over $\pi$
+    - one arc over $\pi$
+    answer:
+    - 28
+    - 4
+    explanation: 'By Barbier''s theorem the border is $28\pi$ long, so each arc has $4\pi$. One can check it. Each arc has the radius $28$. From the opposite corner one sees a side of the regular polygon
+      under half the angle $\frac{2\pi}7$ at the centre, so the angle of the arc is $\frac\pi7$. The shape really has the same width in all directions: on the seven arcs the direction turns by $\pi$ in all, so by symmetry it turns by $\frac\pi7$ at each corner, too. Arcs and corners take turns, so half a turn, seven such steps, leads from an arc to the opposite corner. This is the centre of the arc, and the two touching lines are $28$ apart. No radius of a round coin is needed. The theorem saves the calculation with the corners, which would need the angles of a polygon
+      with seven sides.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/length-round
+    marks: {purpose: know-what-a-test-shows, capability: explain, about: [geo.curves.barbier], needs: [], world: a pipe and a calliper, load: 1}
+    form: yesno
+    question: A convex pipe has the same width in all directions. Does a band of the length $\pi$ times the width fit around it exactly?
+    answer: true
+    explanation: This is Barbier's theorem, and it holds whether the pipe is round or not. So neither the calliper nor the band finds out whether the pipe
+      is round. For this one has to ask whether there is a point inside that has the same distance from all touching lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/length-backwards
+    marks: {purpose: read-the-lane, capability: reconstruct, about: [geo.roads.own-lane], needs: [], world: a road that is its own lane, load: 2}
+    form: choice
+    question: In the proof the integral of $1 - w_0\kappa$ over the road is $-L$ and not $L$. Why?
+    options:
+    - At each $\theta$ the lane has the opposite direction to the road, so each piece counts negative.
+    - Because the road is driven to the right
+    - Because the lane is shorter than the road
+    - Because of a sign convention that one could change
+    notes:
+    - ''
+    - The road is driven to the left, with $\kappa > 0$.
+    - It is the same road, so it has the same length.
+    - The sign follows from the opposite direction half a turn later.
+    answer: 0
+    explanation: 'The lane at the distance $w_0$ is $\gamma(\theta + \pi)$, half a turn ahead on the same road, and there the direction is the opposite one. So the factor $1 - w_0\kappa$ is
+      negative: the radius is always smaller than the width. The integral adds lengths with their sign. If one forgets this and writes $L$, one gets $w_0
+      = 0$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: six
+  title: More vertices
+  show: 2
+  note: '*Only the slow waves count.* If a continuous slope is not $0$ everywhere and lacks the constant and the first $n$ waves, it changes its sign at least $2n + 2$ times.'
+  items:
+  - id: dev.geo.curves.rollers.not-round/six-count
+    marks: {purpose: count-with-missing-waves, capability: apply, about: [geo.roads.six-vertices], needs: [], world: a slope without slow waves, load: 2}
+    form: numbers
+    question: A continuous slope with the period $2\pi$ is not $0$ everywhere and lacks the constant and the waves up to the number $n$. Then it changes its sign at least $2n + 2$ times in a round.
+      Take ovals that are no circles and whose radius has a continuous derivative, the slope. How many changes of its sign does this promise for each of them, and how many if the width is constant?
+    rows:
+    - oval
+    - oval of constant width
+    answer:
+    - 4
+    - 6
+    explanation: For an oval the constant and the first wave are missing, so $n = 1$. For a roller the second wave is missing, too, so $n = 2$. All other
+      even waves are missing as well, but the third one is allowed, and it stops the count. The roller with the third wave shows that six is the best possible
+      number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.rollers.not-round/six-triangle
+    marks: {purpose: read-a-corner, capability: explain, about: [geo.roads.six-vertices], needs: [], world: a Reuleaux triangle, load: 2}
+    form: choice
+    question: A Reuleaux triangle of width $1$ has three arcs and three corners. While the direction makes one full turn, draw its radius over the direction, with $1$ on an arc and by agreement $0$ for all directions that a corner covers. Which jumps does this graph make in one turn?
+    options:
+    - Three up and three down
+    - Three in all, one at each corner
+    - None, because all arcs have the same radius
+    - One up and one down
+    notes:
+    - ''
+    - At each corner there are two jumps, one down and one up.
+    - The radius is the same on all arcs, but between two arcs there is a corner with the value $0$.
+    - There are three corners, and between them lie three arcs.
+    answer: 0
+    explanation: Three pieces with the value $1$ take turns with three pieces with the value $0$. If one rounds off the corners a little, one gets three large arcs of radius $1 + r$ and three small ones of radius $r$. They alternate.
+      So the radius goes up three times and down three times. This is a picture and not a case of the theorem, but it shows where the six places come from.
+    lean:
+      status: open
+      scope: To be written.

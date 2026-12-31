@@ -18,8 +18,9 @@ piles:
       load: 1
       belief: Infinitely many steps forward get past every number.
     form: numbers
-    question: Each number $t$ with $1 \le t < 2$ gets a stretch of the length $\frac{2 - t}2$ to both sides. A walker starts
-      at $1$ and always goes forward to the end of the stretch of the place where they stand.
+    question: Each number $t$ with $1 \le t < 2$ gets a stretch that reaches from $t$ to both sides, on each side as far as
+      the distance $\frac{2 - t}2$. A walker starts at $1$ and always goes forward to the end of the stretch of the place
+      where they stand.
     rows:
     - The place after three steps, as a fraction
     - The least upper bound of all places reached
@@ -339,9 +340,9 @@ piles:
     answer: false
     explanation: Let $f(0) = 0$ and $f(x) = \sin \frac1x$ for $x > 0$. On an interval that contains $0$ and another point
       it takes all values from $-1$ to $1$. For if $\sin \theta = u$, then $f$ has the value $u$ at $\frac1{\theta + 2 \pi
-      n}$, and for large $n$ this number lies in the interval. On an interval without $0$ the function is continuous, so it
-      skips no value there either. But it is not continuous at $0$, since it takes the value $1$ as near to $0$ as one likes,
-      and $f(0) = 0$. So the theorem on images cannot be turned round.
+      n}$, and for large $n$ this number lies in the interval. On an interval without $0$ the function is continuous, so there
+      too it takes every value between any two values that it has on this interval. But it is not continuous at $0$, since
+      it takes the value $1$ as near to $0$ as one likes, and $f(0) = 0$. So the theorem on images cannot be turned round.
     lean:
       status: open
       scope: To be written.

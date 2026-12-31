@@ -127,7 +127,7 @@ Let $R$ be the field that the square roots generate over $K$. The cube of a squa
 
 The exchange works for vectors, for elements over the $p$th powers, and once more for [*free parameters*][^free]. In all these cases all bases have the same number of elements. This number is the dimension of the space, the $n$ of this page, and the number of parameters. One can study [the exchange itself][^matroid] and forget what the elements are.
 
-[^free]: Fix a field $K$. Elements $x_1,\dots,x_r$ of a larger field are free parameters over $K$ if they satisfy *together* no polynomial equation over $K$ except $0=0$. So $t$ and $t^2$ are not. In the exchange one says "algebraic over the field" in the place of "in the field": if $y$ is algebraic over $K(T\cup\{x\})$ but not over $K(T)$, then $x$ is algebraic over $K(T\cup\{y\})$. A basis is a largest family of free parameters. [The exchange](/atom/fld.indets.exchange)
+[^free]: Fix a field $K$. Elements $x_1,\dots,x_r$ of a larger field are free parameters over $K$ if they satisfy *together* no polynomial equation over $K$ except $0=0$. So $t$ and $t^2$ are not. In the exchange one says "algebraic over the field" in the place of "in the field": if $y$ is algebraic over $K(T\cup\{x\})$ but not over $K(T)$, then $x$ is algebraic over $K(T\cup\{y\})$. A basis is a family of free parameters to which one can add no further element. This says that the larger field is algebraic over the field that $K$ and the family generate. (Such a [transcendence basis](/atom/fld.transcendental.system) may be infinite: a set is free if each finite part of it is.) [All bases have the same size](/atom/fld.transcendental.basis), and the reason is [the exchange](/atom/fld.indets.exchange).
 
 [^matroid]: A finite set with a notion of independence is called a *matroid* if the empty set is independent, each part of an independent set is independent, and this holds: if $I$ and $J$ are independent and $J$ has more elements, one can add some element of $J$ that is not in $I$ to $I$, and the result is independent.
 
@@ -152,7 +152,7 @@ By multiplying the degrees we get $p^m=[L:K]\le p^r$. So $r\ge m$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In characteristic $p$ a finite extension $L\ne K$ needs as many generators as it has independent infinitely small directions, and at least one.
+- In characteristic $p$ a finite extension $L\ne K$ needs as many generators as it has independent infinitely small directions, if there are any. If there is none, it needs one generator.
 - The number of directions is $n$ with $[L:KL^p]=p^n$. It does not depend on a list of generators. For $L\ne K$ one needs $\max(1,n)$ generators.
 - Independence over the $p$th powers behaves as for vectors, because a step of a prime degree leaves no room between.
 - If $n\ge1$, the separable part can be hidden in one of the other generators, and it costs nothing. If $n=0$, everything is separable, and one generator is enough.

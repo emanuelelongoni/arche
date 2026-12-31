@@ -20,7 +20,7 @@ Opened on 30 December 2026.
 
 ## On trust
 
-In the main line the theorem of divergence, for bounded regions with a piecewise smooth surface (the atom `ana.forms.divergence` has it for a ball). Linked to atoms that prove them: Bézout's identity (`ring.gcd.pid-bezout`) and the fundamental theorem of algebra (`ana.complex.fundamental-algebra`). Told as history: Thompson's group, the five pieces of Robinson, the question about short proofs. The hard half of Tarski's theorem, the balls and the plane are links to atoms that have proofs.
+In the main line the theorem of divergence, for bounded regions with a piecewise smooth surface (the atom `ana.forms.divergence` has it for a ball). Linked to atoms that prove them: Bézout's identity (`ring.gcd.pid-bezout`) and the fundamental theorem of algebra (`ana.complex.fundamental-algebra`). Told as history: Thompson's group, the five pieces of Robinson, the question about short proofs. The hard half of Tarski's theorem, the balls and the theorem on solvable groups are links to atoms that have proofs. The text applies the last one to the moves of the plane.
 
 ## Theorems
 
@@ -35,7 +35,8 @@ Statements of the atoms were read and compared. Their certificates were not look
 | Smallest disc | near `geo.helly.smallest-ball`, part (b); the text proves the half it needs |
 | Limits of lots, and of averages over long stretches | `ana.duality.alaoglu`, part (b) for continuous functions on a road, part (a) for bounded functions on the whole numbers |
 | A group without fair average can be doubled | `grp.amenable.means`. There the pieces give exactly two copies, here they cover twice. By `grp.amenable.equidecomposable` this is the same |
-| Free turns, two balls, the plane | `grp.amenable.rotations`, `grp.amenable.banach-tarski`, `grp.amenable.solvable` |
+| Free turns, two balls | `grp.amenable.rotations`, `grp.amenable.banach-tarski` |
+| Solvable groups have a fair average | `grp.amenable.solvable`. That the moves of the plane form such a group is shown in the text |
 | The free group is not amenable (proved in the text) | `grp.geometric.free-not-amenable` |
 | Motzkin's polynomial (proved in the text) | `x.logic.real.motzkin`, there with another factor |
 | Artin | `logic.real.seventeen` |

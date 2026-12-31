@@ -10,7 +10,8 @@ const clip = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /** Three villages and a well. With `arrows` the ways are measured along the arrows of the best place. */
 const village = (box, arrows) => {
-  const svg = picture(box, "0 0 700 480", "Three villages and a well"), words = line(), U = 80, LONGEST = 3 * Math.hypot(650, 390); // three pipes across the whole field
+  // the arrows are 62 long and need a margin, and the bars stand below them
+  const svg = picture(box, arrows ? "-45 -45 790 585" : "0 0 700 480", "Three villages and a well"), low = arrows ? 500 : 448, words = line(), U = 80, LONGEST = 3 * Math.hypot(650, 390); // three pipes across the whole field
   let A = [[90, 380], [360, 60], [620, 330]], P = [520, 200];
   const back = S("g", {}, svg), front = S("g", { class: "towns__front" }, svg), stay = ([x, y]) => [Math.round(clip(x, 25, 675)), Math.round(clip(y, 25, 415))];
   const homes = A.map((_, i) => grip(svg, { label: () => `Village ${i + 1}`, cls: "towns__home", step: 10, at: () => A[i], to: (p) => ((A[i] = stay(p)), draw()) }));
@@ -20,9 +21,9 @@ const village = (box, arrows) => {
     const e = arrows ? X.best(A).arrows : null;
     for (const a of A) S("path", { d: path([P, a]), class: "towns__pipe" }, back);
     const bar = (y, l, cls) => S("path", { d: `M20 ${y}H${20 + 660 * Math.min(1, l / LONGEST)}`, class: cls }, back);
-    bar(448, X.total(P, A), "towns__sum");
+    bar(low, X.total(P, A), "towns__sum");
     if (e) {
-      bar(468, X.shadow(A, e), "towns__sum towns__sum--arrows");
+      bar(low + 20, X.shadow(A, e), "towns__sum towns__sum--arrows");
       for (const d of e) if (Math.hypot(...d) > 0.02) {
         const [x, y] = [P[0] + 62 * d[0], P[1] + 62 * d[1]], n = [-d[1], d[0]];
         S("path", { d: `${path([P, [x, y]])}M${x - 12 * d[0] + 7 * n[0]} ${y - 12 * d[1] + 7 * n[1]}L${x} ${y}L${x - 12 * d[0] - 7 * n[0]} ${y - 12 * d[1] - 7 * n[1]}`, class: "towns__arrow" }, front);

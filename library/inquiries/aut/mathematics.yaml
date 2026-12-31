@@ -37,7 +37,7 @@
   lean: {status: open, scope: To be written.}
 - id: shapes
   place: 'Try shapes'
-  claim: 'If a finite group with $g$ elements acts on a finite set with $N$ elements, the number of orbits is $\frac Ng$ times the average order of a stabiliser. The number of graphs with $n$ vertices up to isomorphism, divided by $2^{n(n-1)/2}/n!$, goes to $1$.'
+  claim: 'If a finite group with $g$ elements acts on a finite set with $N \ge 1$ elements, the number of orbits is $\frac Ng$ times the average order of a stabiliser. The number of graphs with $n$ vertices up to isomorphism, divided by $2^{n(n-1)/2}/n!$, goes to $1$.'
   lean: {status: open, scope: To be written.}
 - id: shapes-ten
   place: 'After try shapes'
@@ -53,7 +53,7 @@
   lean: {status: open, scope: To be written.}
 - id: eight-letters
   place: 'After try vector'
-  claim: 'The five groups with eight elements $\mathbb Z/8$, $\mathbb Z/4 \times \mathbb Z/2$, $D_4$, $Q_8$, $(\mathbb Z/2)^3$ have $4, 8, 8, 24, 168$ automorphisms, and there are $22\,080$ group tables on eight letters.'
+  claim: 'The five groups with eight elements $\mathbb Z/8$, $\mathbb Z/4 \times \mathbb Z/2$, $D_4$, $Q_8$, $(\mathbb Z/2)^3$ have $4, 8, 8, 24, 168$ automorphisms, and there are $22\,080$ group tables on eight letters. For each prime $p$ the group $\mathbb Z/p^2 \times \mathbb Z/p$ has $(p^3 - p^2)(p^2 - p)$ automorphisms.'
   lean: {status: open, scope: To be written.}
 - id: inside
   place: 'Try inside'
@@ -73,11 +73,11 @@
   lean: {status: open, scope: To be written.}
 - id: one-rule
   place: 'Try onerule'
-  claim: 'For a random element $r$ of $\mathbb Z/p^k$ and $j < k$ the quotient by the multiples of $r$ is $\mathbb Z/p^j$ with probability $p^{-j}(1 - p^{-1})$, and it is $\mathbb Z/p^k$ with probability $p^{-k}$.'
+  claim: 'For a uniform random element $r$ of $\mathbb Z/p^k$ and $j < k$ the quotient by the multiples of $r$ is $\mathbb Z/p^j$ with probability $p^{-j}(1 - p^{-1})$, and it is $\mathbb Z/p^k$ with probability $p^{-k}$.'
   lean: {status: open, scope: To be written.}
 - id: basis
   place: 'Try basis'
-  claim: 'For $n \ge m$ random elements of $(\mathbb Z/p)^m$ generate it, $n$ in number, with probability $\prod_{i=n-m+1}^{n}(1 - p^{-i})$.'
+  claim: 'Let $n \ge m$. Then $n$ independent uniform elements of $(\mathbb Z/p)^m$ generate it with probability $\prod_{i=n-m+1}^{n}(1 - p^{-i})$.'
   lean: {status: open, scope: To be written.}
 - id: mod-p
   place: 'Try modp'
@@ -93,7 +93,7 @@
   lean: {status: open, scope: To be written.}
 - id: moment
   place: 'Try moment'
-  claim: 'Let $B$ be a finite commutative group with $p^kB = 0$. The expected number of surjective homomorphisms from the random quotient of $(\mathbb Z/p^k)^n$ onto $B$ is the probability that $n$ random elements generate $B$, and it goes to $1$. The probability that there is one at all is at most $\frac1{|\mathrm{Aut} B|}$.'
+  claim: 'Let $B$ be a finite commutative group with $p^kB = 0$. The expected number of surjective homomorphisms from the random quotient of $(\mathbb Z/p^k)^n$ onto $B$ is the probability that $n$ independent uniform elements generate $B$. For fixed $B$ it goes to $1$ as $n$ grows. The probability that there is one at all is at most $\frac1{|\mathrm{Aut} B|}$.'
   lean: {status: open, scope: To be written.}
 - id: triangle
   place: 'Try triangle'
@@ -101,7 +101,7 @@
   lean: {status: open, scope: To be written.}
 - id: strange-formula
   place: 'Try strange, the law "A strange formula"'
-  claim: 'For a prime $p$ and $m \ge 0$ the sum of $\frac1{|\mathrm{Aut} A|}$ over the commutative groups $A$ with $p^m$ elements is the sum of $\frac1{|B|}$ over the finite commutative $p$-groups $B$ with exactly $m$ cyclic factors, both up to isomorphism.'
+  claim: 'For a prime $p$ and $m \ge 0$ the sum of $\frac1{|\mathrm{Aut} A|}$ over the commutative groups $A$ with $p^m$ elements is the sum of $\frac1{|B|}$ over the finite commutative $p$-groups $B$ with exactly $m$ nontrivial cyclic factors, both up to isomorphism.'
   lean: {status: open, scope: To be written.}
 - id: product
   place: 'Try product, before the law "By chance"'
@@ -109,7 +109,7 @@
   lean: {status: open, scope: To be written.}
 - id: growing
   place: 'Try grow'
-  claim: 'If each new vertex is joined to one of the older ones, each equally likely, the tree with five vertices is a star with probability $\frac1{12}$, a chain with $\frac13$ and a fork with $\frac7{12}$.'
+  claim: 'If each new vertex is joined to one of the older ones, each equally likely given the tree so far, the tree with five vertices is a star with probability $\frac1{12}$, a chain with $\frac13$ and a fork with $\frac7{12}$.'
   lean: {status: open, scope: To be written.}
 - id: trees-of-six
   place: 'Try sixtowns'
@@ -129,7 +129,7 @@
   lean: {status: open, scope: To be written.}
 - id: uses
   place: 'Try uses'
-  claim: 'There are $34\,650$ rearrangements of the letters of MISSISSIPPI, $105$ ways to divide eight people into four pairs, and $\frac{n!}{k!\,(n-k)!}$ sets of $k$ elements in a set of $n$ elements.'
+  claim: 'There are $34\,650$ rearrangements of the letters of MISSISSIPPI, $105$ ways to divide eight people into four pairs, and $\frac{n!}{k!\,(n-k)!}$ sets of $k$ elements in a set of $n$ elements if $0 \le k \le n$.'
   lean: {status: open, scope: To be written.}
 - id: motions
   place: 'Try motions'

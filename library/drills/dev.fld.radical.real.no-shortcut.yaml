@@ -34,7 +34,7 @@ piles:
     - 2
     - 3
     explanation: For a square root the other root is $-b$. For cube roots and fifth roots of numbers that are no cubes or
-      fifth powers the others are not real. $\sqrt[4]9=\sqrt3$ is a square root in disguise.
+      fifth powers the others are not real. But $\sqrt[5]{32}=2$ is rational, so the last extension is trivial, and it is Galois. $\sqrt[4]9=\sqrt3$ is a square root in disguise.
     lean:
       scope: To be written.
       status: open
@@ -60,8 +60,7 @@ piles:
     - 1
     - 2
     - 6
-    explanation: A real root sign of prime order does all or nothing. $\sqrt[7]{128}=2$. $\sqrt[6]8=\sqrt2$. $\sqrt[6]2$ contains
-      $\sqrt2$ and $\sqrt[3]2$, so its degree is divisible by $2$ and $3$.
+    explanation: A real root sign of prime order does all or nothing. $\sqrt[7]{128}=2$. $\sqrt[6]8=\sqrt2$. For $t=\sqrt[6]2$ the field $\mathbb Q(t)$ contains $t^3=\sqrt2$ and $t^2=\sqrt[3]2$. So the degree is divisible by $2$ and $3$, and as $t^6=2$ it is at most $6$.
     lean:
       scope: To be written.
       status: open
@@ -157,7 +156,7 @@ piles:
     - 2
     - 3
     explanation: Its field has a degree that is divisible by $3$. So neither square roots nor other real root signs reach
-      it. A fold solves each cubic equation, and complex root signs do too.
+      it. Folding finds a root. None of the three roots is $0$, and for each of them there is a crease with this root as its slope. The formula with complex cube roots gives them too.
     lean:
       scope: To be written.
       status: open

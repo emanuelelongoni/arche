@@ -63,7 +63,7 @@ export default function Machine() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>
-          The words do {all.length === 1 ? "only one thing" : `${all.length} different things`} with the three states. The shortest words for them:
+          The words do {all.length === 1 ? "only one thing" : `${all.length} different things`} with the three states. Each is a map of the states. One shortest word for each map:
         </p>
         <div className="gs-list">
           {run.slice(0, 27).map((e) => (
@@ -72,7 +72,7 @@ export default function Machine() {
             </span>
           ))}
         </div>
-        <p className="big">{round.length ? "None of the laws holds." : `x^(n+1) = x^n holds for all n ≥ ${from}.`}</p>
+        <p className="big">{round.length ? "In the monoid of these maps none of the laws holds." : `In the monoid of these maps x^(n+1) = x^n holds for all n ≥ ${from}.`}</p>
         <p>
           {round.length
             ? `The powers of ${word(round[0].word)} go round a cycle with ${round[0].cycle} members, for ever.`

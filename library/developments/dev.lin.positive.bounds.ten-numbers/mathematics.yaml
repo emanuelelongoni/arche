@@ -5,10 +5,17 @@
   lean:
     status: open
     scope: To be written.
+- id: below
+  place: '"One inequality for all years"'
+  claim: If A has only positive entries, x is positive, q >= 0 and A x >= q x, then for every column z >= 0 other than 0 there is c > 0 with A^(k+1) z >=
+    c q^k x for all k >= 0.
+  lean:
+    status: open
+    scope: To be written.
 - id: three
   place: '"Every guess is a proof"'
   claim: For the matrix with the rows (1, 4, 1), (2, 1, 3), (1, 2, 2) the guesses (1, 1, 1), (6, 6, 5) and (35, 33, 28) give the bounds 5 and 6, 5.5 and
-    35/6, and 39/7 and 17/3.
+    35/6, and 39/7 and 17/3. The Perron number lies between 5.6208 and 5.6209.
   lean:
     status: open
     scope: To be written.
@@ -20,7 +27,14 @@
     scope: To be written.
 - id: raised
   place: The problem "What a raised entry gives"
-  claim: If the entry (i, j) of an irreducible A is raised by e > 0, then rho' - rho = e u_i v'_j/(u v'), with uA = rho u and A'v' = rho' v'.
+  claim: If the entry (i, j) of an irreducible A is raised by e > 0, then rho' - rho = e u_i v'_j/(u v'), for every row u and column v' with positive entries, uA = rho u and A'v' = rho' v'.
+  lean:
+    status: open
+    scope: To be written.
+- id: equal-entries
+  place: The problem "What a raised entry gives"
+  claim: Let n >= 2 and let all entries of an n x n matrix be a > 0. If the entry (i, j) is raised by e > 0, the Perron number grows by more than e/n for i = j
+    and by less than e/n for i other than j.
   lean:
     status: open
     scope: To be written.

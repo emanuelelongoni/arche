@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* In (a) the elements in question form the ideal $(5,X)$, and $X$ kills it. Every element of $R$ is $c+dX$ with $c\in\mathbb Z$ and $d\in\{0,1,2,3,4\}$, in exactly one way. We have $(c+dX)X=cX$, and this is $0$ if and only if $5$ divides $c$. So all $c+dX$ with $5\mid c$ are killed by $X\ne0$. If $5$ does not divide $c$ and $(c+dX)(c'+d'X)=0$, then $cc'=0$, so $c'=0$. Then $cd'X=0$, so $5$ divides $cd'$, hence $d'$, and $c'+d'X=0$.
 
-  *Step 2.* In (b) let $R$ be the set of all polynomials in the operators $T_i$ with coefficients in $K$, as operators on $V$. It is a commutative ring, and it has finite dimension over $K$. Its ideals are subspaces, so climbs stop and $R$ is Noetherian. The space $V$ is a finitely generated $R$-module. Let $I$ be the ideal that the $T_i$ generate. Each element of $I$ is a finite sum $\sum_iS_iT_i$ with $S_i\in R$. As all these operators commute, each $S_iT_i$ is nilpotent, and so is the sum. A nilpotent operator $S$ on $V\neq0$ kills a vector other than $0$. For if $S$ were injective, so would be all its powers. So $I$ consists of zero divisors on $V$. By part (c) of [[ring.depth.associated]] there is $v\ne0$ with $Iv=0$.
+  *Step 2.* An operator $T$ is *nilpotent* if $T^n=0$ for some $n\ge1$. In (b) let $R$ be the set of all polynomials in the operators $T_i$ with coefficients in $K$, as operators on $V$. It is a commutative ring, and it has finite dimension over $K$. Its ideals are subspaces, so climbs stop and $R$ is Noetherian. The space $V$ is a finitely generated $R$-module. Let $I$ be the ideal that the $T_i$ generate. Each element of $I$ is a finite sum $\sum_iS_iT_i$ with $S_i\in R$. Let $T_i^{n_i}=0$ for the finitely many $i$ that occur, and let $m=1+\sum_i(n_i-1)$. As all these operators commute, the $m$-th power of the sum is a sum of products in which for some $i$ the factor $S_iT_i$ occurs at least $n_i$ times. Each of them is $0$. So every element of $I$ is nilpotent. A nilpotent operator $S$ on $V\neq0$ kills a vector other than $0$. For if $S$ were injective, so would be all its powers. So $I$ consists of zero divisors on $V$. By part (c) of [[ring.depth.associated]] there is $v\ne0$ with $Iv=0$.
 
   *Step 3.* In (c) take $V=K^2$ with $T_1=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $T_2=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. The first kills only the multiples of $e_1$, and the second only those of $e_2$. $\blacksquare$
 source:
@@ -26,9 +26,6 @@ requires:
 - atom: ring.depth.associated
   capability: apply
   reason: Part (c) gives the common partner.
-- atom: ring.crt.nilpotent
-  capability: read
-  reason: Nilpotent elements.
 parts:
 - id: answer
   title: The answer

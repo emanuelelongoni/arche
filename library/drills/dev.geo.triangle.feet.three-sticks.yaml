@@ -58,7 +58,8 @@ piles:
     - the area
     answer:
     - 6.4
-    explanation: $\frac{100 - 36}{400} \cdot 40 = 6.4$. The factor is $\frac{R^2 - |OP|^2}{4R^2}$. For the circumcentre it is $\frac14$, as for the triangle
+    explanation: $\frac{100 - 36}{400} \cdot 40 = 6.4$. The factor is $\frac{R^2 - |OP|^2}{4R^2}$ for a point inside the circumcircle. (Outside one takes the absolute
+      value.) For the circumcentre it is $\frac14$, as for the triangle
       of the middles. Whoever forgets the $4$ gets $25.6$.
     lean:
       status: open
@@ -100,7 +101,7 @@ piles:
       belief: The line of the feet turns as fast as the point.}
     form: choice
     question: A point $p$ of the circumcircle walks on by $60^\circ$ against the clock. What does the line of its three feet do? (Remember that its direction
-      is given by the quotient $\frac{abc}p$ of the arrow $e - d$ and its mirror image.)
+      is given by any difference of two feet that is not $0$, since its quotient with its mirror image is $\frac{abc}p$.)
     options:
     - It turns by $30^\circ$ with the clock.
     - It turns by $30^\circ$ against the clock.
@@ -141,19 +142,20 @@ piles:
     marks: {purpose: choose-the-inequality, capability: explain, about: [geo.triangles.erdos-mordell], needs: [], world: two inequalities, load: 2}
     form: choice
     question: Let $x, y, z$ be the distances of an inner point $P$ from the sides $a, b, c$. Both $a|PA| \ge by + cz$ and $a|PA| \ge cy + bz$ are true.
-      Why does only the second one lead to $|PA| + |PB| + |PC| \ge 2(x + y + z)$?
+      Divide by $a$, and add the two inequalities like it for $B$ and $C$. For which of the two does each of $x, y, z$ get a factor of at least $2$ in every
+      triangle?
     options:
-    - After dividing by the sides and adding, the factor of $x$ is $\frac cb + \frac bc$, a number and its inverse.
-    - The first one is not true if the angle at $A$ is obtuse.
-    - The second one is always sharper.
-    - The first one uses areas, and areas do not say anything on lengths.
+    - Only for the second one. There the factor of $x$ is $\frac cb + \frac bc$, a number and its inverse.
+    - Only for the second one, because it is always sharper.
+    - For both. In the first one the factor of $x$ is $\frac ab + \frac ac$, and this is at least $2$, too.
+    - For none of them.
     notes:
     - ''
-    - It is true for every triangle.
     - Which one is sharper depends on $y$ and $z$.
-    - They do, but not enough here.
+    - Try $a = 1$ and $b = c = 2$.
+    - What is the least value of $t + \frac1t$ for $t > 0$?
     answer: 0
-    explanation: 'The first one gives $\frac ab + \frac ac$ as the factor of $x$, and this can be smaller than $2$. The second one is not sharper in general.
+    explanation: 'The first one gives $\frac ab + \frac ac$ as the factor of $x$, and for $a = 1$, $b = c = 2$ this is $1$. The second one is not sharper in general.
       It only fits better: a number and its inverse have at least the sum $2$. To see which of two true inequalities helps, one has to look at the end of
       the proof first.'
     lean:

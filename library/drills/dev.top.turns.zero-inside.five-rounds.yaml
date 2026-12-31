@@ -4,8 +4,7 @@ piles:
   title: Look at the rim
   show: 2
   place: after the fundamental theorem
-  note: '*Which term is the longest on the circle?* It decides about the turns. If the turns are not zero, there is a zero
-    inside. If they are zero, one knows nothing.'
+  note: '*Is one term longer than all the others together, everywhere on the circle?* Then it decides about the turns. If the turns are not zero, there is a zero inside. If they are zero, this alone does not decide, for maps that are only continuous, whether there is a zero inside.'
   items:
   - id: dev.top.turns.zero-inside.five-rounds/dominant-term
     marks:
@@ -85,8 +84,7 @@ piles:
     question: $F$ is continuous on the closed disc, not $0$ on the rim, and makes no turns there. Is it certain that $F$ has
       no zero in the disc?
     answer: false
-    explanation: Take $F(z) = |z|^2 - \frac14$, or $F(z) = z \, \overline{z}$, which is $0$ at $0$ and $1$ on the rim. No
-      turns means only that there is *another* map without zeros that agrees with $F$ on the rim.
+    explanation: Take $F(z) = |z|^2 - \frac14$, or $F(z) = z \, \overline{z}$, which is $0$ at $0$ and $1$ on the rim. No turns means only that there is *another* map without zeros that agrees with $F$ on the rim. For then the angle $\theta(z)$ of $F(z)$ in full turns is a continuous function on the rim. Choose $a > 0$ different from $F(0)$, and for $|z| = 1$ and $0 \le r \le 1$ let $G(rz) = \bigl( (1 - r) a + r |F(z)| \bigr) e^{2 \pi i r \theta(z)}$. This is never $0$, it is $F(z)$ for $r = 1$, and it tends to $a$ at the centre.
     lean:
       status: open
       scope: To be written.
@@ -126,7 +124,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: Square and half disc are homeomorphic to the closed disc, and the property is kept under homeomorphisms.
+    explanation: Take a closed disc that contains the square $Q$ and has the same centre, and choose the axes of the coordinates parallel to the sides of $Q$. Let $P$ move each coordinate that is too large or too small to the nearest number that the square allows. This is a continuous map from the disc to $Q$ that leaves $Q$ fixed. If $f$ maps $Q$ to itself, then $f \circ P$ has a fixed point by Brouwer's theorem. It lies in $Q$, so it is a fixed point of $f$. For the upper half disc let $P$ replace $y$ by $0$ where $y$ is negative.
       For the interval compare $f(x)$ with $x$ at both ends.
     lean:
       status: open

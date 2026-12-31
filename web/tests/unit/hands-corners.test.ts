@@ -21,7 +21,9 @@ check("laws of fields and of the six pairs", () => {
 });
 
 check("what cannot be read is said in words", () => {
-  for (const s of ["x", "x = = y", "x + y = y x", "(x = y", "x^ = e", "x = ", "a = b", "x = x)", "x^(2 = x", "x^( = x"]) assert.equal(typeof read(s, false), "string", s);
+  for (const s of ["x", "x = = y", "x + y = y x", "(x = y", "x^ = e", "x = ", "a = b", "x = x)", "x^(2 = x", "x^( = x", "x^1001 = e", "x^-1001 = e", "x^2^3 = e"]) assert.equal(typeof read(s, false), "string", s);
+  for (const s of ["1000 = 0", "x^1000 = 0", "x^(1000) = x", "x^2^3 = x^6", "x * = x"]) assert.equal(typeof read(s, true), "string", s);
+  for (const s of ["x·-1 = -x", "x*-1 = -x", "x · y = y*x", "x·(-1) = -x", "(x^2)^3 = x^6", "x·-y z = -(x y z)"]) assert.deepEqual(holds(s, true), [true, true, true], s);
   assert.deepEqual(value(law("x^-3 = x").left, quaternions, { x: [1, 0] }), [1, 0]);
 });
 

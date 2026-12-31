@@ -15,27 +15,29 @@ Now take the space of all sequences $x = (x_1, x_2, x_3, \dots)$ of real numbers
 
 So [infinitely many balls of radius $1$][^room] fit into one ball of radius $2.5$.
 
-[^ell]: This space is called $\ell^2$. The sum of two such sequences belongs to it again, since $(a + b)^2 \le 2a^2 + 2b^2$. That it is complete is a known fact, which we quote.
+[^ell]: This space is called $\ell^2$. The sum of two such sequences belongs to it again, since $(a + b)^2 \le 2a^2 + 2b^2$. For these lengths $|x + y| \le |x| + |y|$: for the first $N$ coordinates this is known from $\mathbb R^N$, and then one lets $N$ grow. That it is complete is a known fact, which we quote.
 
 [^room]: ![axes]
   Three of the axes, and three of the centres. Each new axis has room for one more ball.
 
 :::write guess line | What is the difference?
-The large ball is bounded, and it contains its boundary. In our space such a ball is compact, and here it is not. What is missing? Guess in one line.
+Let the large ball be closed, that is, take all points at a distance of at most $2.5$ from the middle. It is bounded, and it contains its boundary. In our space such a ball is compact, and here it is not. What is missing? Guess in one line.
 :::
 
 ## Closed and bounded
 
 At school one learns that on the line the closed bounded sets are the good ones: every sequence in such a set has a subsequence that converges to a point of the set. Try this with the centres of the opening. Each single coordinate of the $n$-th centre is $0$ as soon as $n$ is large. So the only possible limit is the point $0$. But all centres have the distance $\sqrt2$ from $0$. Any two of them keep their distance $2$, and so no subsequence even comes close to itself.
 
+The set of the centres is closed all the same. If a sequence of centres converges, with repetitions or not, then late members are closer to each other than $2$. So from some place on they are all the same centre, and this is the limit.
+
 :::atom top.compact.false-bounded-closed | Not true in general
 "In a complete metric space every closed and bounded subset is compact." The centres form a closed and bounded set in the space of sequences, and it is not compact.
 :::
 
-What *bounded* says is too weak. It says that the set lies in one large ball. It does not say how much room there is inside for points that stay apart.
+What *bounded* says is too weak. It says that one finite bound holds for all distances between points of the set. If the set is not empty, this means that it lies in one large ball. It does not say how much room there is inside for points that stay apart.
 
 :::pause
-Let $\varepsilon > 0$, and suppose that a set $X$ is a union of finitely many balls of radius $\varepsilon$, say of $k$ balls. How many points can one choose in $X$ such that any two of them have a distance of at least $2 \varepsilon$?
+Let $\varepsilon > 0$, and suppose that a set $X$ is a union of finitely many open balls of radius $\varepsilon$, say of $k$ balls. How many points can one choose in $X$ such that any two of them have a distance of at least $2 \varepsilon$?
 +++
 At most $k$. Two points in the same open ball of radius $\varepsilon$ have a distance less than $2 \varepsilon$. So there is at most one of the points in each ball.
 :::
@@ -77,10 +79,10 @@ Where do they go? The centres of $B_n$ and $B_{n+1}$ are closer than $2^{-n} + 2
 :::pause
 Where did we use that the space is totally bounded, and where that it is complete? Which of the two would you miss for the fractions between $0$ and $1$?
 +++
-Finitely many balls of each radius are needed in order that one of them is bad. Completeness gives the point to which the bad balls shrink. For the fractions the bad balls may shrink to $\frac1{\sqrt2}$, and there is no such point.
+Finitely many balls of each radius are needed in order that one of them is bad. Completeness gives the point to which the bad balls shrink. For the fractions this point can be missing. Let $a = \frac1{\sqrt2}$, and let $U_j$ consist of all fractions in the interval that are farther than $\frac1j$ from $a$. The sets $U_1, U_2, U_3, \dots$ are open and cover the fractions, since $a$ is not a fraction. Finitely many of them always leave out all fractions very near to $a$. So a ball is bad for this covering as soon as it contains fractions as near to $a$ as one likes. For each $n$ take a fraction closer than $2^{-n-1}$ to $a$ as the centre of a ball of radius $2^{-n}$. These balls are bad, each meets the one before, and their centres tend to $a$, which is not in the space.
 :::
 
-**In $\mathbb R^n$.** A bounded set in $\mathbb R^n$ lies in a cube, and a cube is a union of finitely many cubes with edges as short as one likes. So bounded sets are totally bounded there. A subset of $\mathbb R^n$ is complete [exactly if it is closed](/read/dev.ana.near.nested.nowhere-to-meet). So the rule from school holds in every finite dimension: *a subset of $\mathbb R^n$ is compact if and only if it is closed and bounded.*
+**In $\mathbb R^n$.** For $n = 0$ the space has one point only, and all its subsets are compact, closed and bounded. Let $n \ge 1$. A bounded set in $\mathbb R^n$ lies in a cube, and a cube is a union of finitely many cubes with edges as short as one likes. Let the edges be shorter than $\frac{\varepsilon}{\sqrt n}$, so that two points of the same small cube are closer than $\varepsilon$. Choose one point of the set in each small cube that contains one. The balls of radius $\varepsilon$ around these points cover the set. So bounded sets are totally bounded there. Conversely, a union of finitely many balls of radius $1$ is bounded. A subset of $\mathbb R^n$ is complete [exactly if it is closed](/read/dev.ana.near.nested.nowhere-to-meet). So the rule from school holds in every finite dimension: *a subset of $\mathbb R^n$ is compact if and only if it is closed and bounded.*
 
 ::drills compact-or-not
 
@@ -92,11 +94,11 @@ In $\ell^2$ the axes are the trouble. So let us make a box that is thinner and t
 Is $Q$ compact as soon as the edges $a_n$ tend to $0$? Guess, and think of the edges $1, \frac1{\sqrt2}, \frac1{\sqrt3}, \frac1{\sqrt4}, \dots$
 :::
 
-To cover $Q$ by finitely many balls of radius $\varepsilon$, one would like to look at the first $N$ coordinates only. These form a box in $\mathbb R^N$, and there finitely many points are enough. The others we would like to neglect. What do we neglect if we replace all coordinates after the $N$-th by $0$? The point moves by $\sqrt{x_{N+1}^2 + x_{N+2}^2 + \dots}$, and in the worst case this is $\sqrt{a_{N+1}^2 + a_{N+2}^2 + \dots}$. So it is not enough that each late edge is short. *They have to be short all together.*
+To cover $Q$ by finitely many balls of radius $\varepsilon$, one would like to look at the first $N$ coordinates only. These form a box in $\mathbb R^N$, and there finitely many points are enough. The others we would like to neglect. What do we neglect if we replace all coordinates after the $N$-th by $0$? The point moves by $\sqrt{x_{N+1}^2 + x_{N+2}^2 + \dots}$. This is at most $\sqrt{a_{N+1}^2 + a_{N+2}^2 + \dots}$, and if the sum is finite, one point of $Q$ moves so far. If the sum is infinite, there are points of $Q$ that move as far as one likes. So it is not enough that each late edge is short. *They have to be short all together.*
 
 ::live top-compact/edges
 
-If the sum $a_1^2 + a_2^2 + \dots$ is finite, one can choose $N$ such that the rest is less than $\frac\varepsilon2$, and a net for the radius $\frac\varepsilon2$ in the first $N$ coordinates does the rest. So $Q$ is totally bounded. It is closed in $\ell^2$, hence complete, and so it is compact. If the sum is infinite, $Q$ contains the points $(a_1, \dots, a_N, 0, 0, \dots)$, and their lengths grow beyond all bounds. Then $Q$ is not even bounded.
+If the sum $a_1^2 + a_2^2 + \dots$ is finite, one can choose $N$ such that $a_{N+1}^2 + a_{N+2}^2 + \dots$ is less than $\frac{\varepsilon^2}4$. Then no point of $Q$ moves by $\frac\varepsilon2$ or more. Take a finite net for the radius $\frac\varepsilon2$ in the box of the first $N$ coordinates, and continue its points by zeros. They form a net for the radius $\varepsilon$ in $Q$. So $Q$ is totally bounded. It is closed in $\ell^2$, hence complete, and so it is compact. If the sum is infinite, $Q$ contains the points $(a_1, \dots, a_N, 0, 0, \dots)$, and their lengths grow beyond all bounds. Then $Q$ is not even bounded.
 
 :::atom top.finite.box | Boxes with infinitely many edges
 The box of all $x \in \ell^2$ with $0 \le x_n \le a_n$ for all $n$ is compact if and only if the sum of all $a_n^2$ is finite.
@@ -134,7 +136,7 @@ For (a) recall that in finite dimension [all lengths have the same limits](/read
 :::pause
 Three centres are given for the unit ball of the plane, and balls of radius $\frac12$ around them are said to cover it. What does the argument say about this? And can it be true?
 +++
-Nothing against it: three vectors may span the plane. But it cannot be true. Three discs of radius $\frac12$ have together at most $\frac34$ of the area of the unit disc. In dimension $n$ one needs at least $2^n$ such balls. This makes it plausible that no finite number is enough in infinite dimension.
+Nothing against it: three vectors may span the plane. But it cannot be true. Three discs of radius $\frac12$ have together at most $\frac34$ of the area of the unit disc. In dimension $n$ one needs at least $2^n$ such balls. For in coordinates the closed unit ball contains a small ball of the usual kind and lies in a large one, since all lengths have the same limits. So its volume $V$ is positive and finite. A ball of radius $\frac12$ has at most the volume $2^{-n} V$. If $k$ of them cover the unit ball, then $V \le k \, 2^{-n} V$, and so $k \ge 2^n$. This makes it plausible that no finite number is enough in infinite dimension.
 :::
 
 :::recall guess
@@ -149,7 +151,7 @@ No limit point is missing, for the ball is complete. What is missing is a finite
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - For a space with a distance, compact means: every sequence has a convergent subsequence. It also means: nothing is missing, and for every radius finitely many balls are enough.
-- To be bounded says little. In a space with infinitely many directions infinitely many points of a ball can keep apart.
+- To be bounded says little. In a space of vectors with a length and of infinite dimension, there are infinitely many points of the unit ball at distances of at least $\frac12$ from each other.
 - In $\mathbb R^n$ the compact sets are those that are closed and bounded.
 - To prove that a set is totally bounded, replace each point by a near one that depends on finitely many choices. What is neglected must be small all together.
 - The unit ball is compact only in finite dimension. A net for the radius $\frac12$ covers its own errors.
@@ -160,9 +162,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write memory proof | From memory
 Prove that a complete and totally bounded metric space is compact. Then say what each of the two assumptions is for.
 +++ hint
-Suppose that a covering has no finite part that covers. On which small balls is this still true?
+Suppose that a covering by open sets has no finite part that covers. On which small balls is this still true?
 +++
-Let a family of open sets cover $X$, and suppose that no finite part covers $X$. Call a set bad if no finite part covers it. $X$ is a union of finitely many balls of radius $1$, so one of them is bad: $B_0$. If $B_n$ is a bad ball of radius $2^{-n}$, then the finitely many balls of radius $2^{-n-1}$ that cover $X$ and meet $B_n$ cover $B_n$, and so one of them is bad: $B_{n+1}$. Here total boundedness is used. The centres have distances less than $2^{-n} + 2^{-n-1}$, so they form a Cauchy sequence, and it has a limit $x$. Here completeness is used. Some $U$ of the family contains a ball around $x$, and so it contains $B_n$ for a large $n$. Then $B_n$ is not bad.
+Let a family of open sets cover $X$, and suppose that no finite part covers $X$. Call a set bad if no finite part covers it. $X$ is a union of finitely many balls of radius $1$, so one of them is bad: $B_0$. If $B_n$ is a bad ball of radius $2^{-n}$, choose finitely many balls of radius $2^{-n-1}$ that cover $X$, and keep those that meet $B_n$. They cover $B_n$, so one of them is bad: $B_{n+1}$. Here total boundedness is used. The centres have distances less than $2^{-n} + 2^{-n-1}$, so they form a Cauchy sequence, and it has a limit $x$. Here completeness is used. Some $U$ of the family contains a ball around $x$, and so it contains $B_n$ for a large $n$. Then $B_n$ is not bad.
 :::
 
 :::write isometry proof | A copy of the space inside itself
@@ -178,7 +180,7 @@ For the numbers $x \ge 0$ the map $f(x) = x + 1$ keeps all distances and misses 
 :::
 
 :::write eigenvector proof | A largest value gives an eigenvector
-Let $A$ be a real symmetric $n \times n$ matrix, $n \ge 1$. For vectors $x$ of length $1$ let $q(x) = x \cdot Ax$.
+Let $A$ be a real symmetric $n \times n$ matrix, $n \ge 1$. Lengths in this problem are the usual ones, $|x| = \sqrt{x \cdot x}$. For vectors $x$ of length $1$ let $q(x) = x \cdot Ax$.
 
 (a) Why does $q$ have a largest value on the vectors of length $1$?
 
@@ -202,7 +204,7 @@ For which exponents $s > 0$ is the box with the edges $1, 2^{-s}, 3^{-s}, 4^{-s}
 +++ hint
 When is the sum of all $n^{-2s}$ finite?
 +++
-The sum of all $n^{-2s}$ is finite exactly for $2s > 1$. So the box is compact exactly for $s > \frac12$.
+Take the numbers $n$ with $2^k \le n < 2^{k+1}$ together. There are $2^k$ of them, and each $n^{-2s}$ lies between $2^{-2s(k+1)}$ and $2^{-2sk}$. So their sum lies between $2^{-2s} q^k$ and $q^k$ with $q = 2^{1 - 2s}$. The sum of all $q^k$ is finite exactly for $q < 1$, that is, for $2s > 1$. So the box is compact exactly for $s > \frac12$.
 
-Let $s > \frac12$. Choose $N$ such that the sum of all $n^{-2s}$ with $n > N$ is less than $\frac{\varepsilon^2}4$. Choose a whole number $m$ with $\frac{\sqrt N}{m} < \frac\varepsilon2$. For $n \le N$ take on the interval $[0, n^{-s}]$ all points $\frac jm$ with whole $j \ge 0$ that belong to it. Every $x_n$ in the interval has such a point below it at a distance less than $\frac1m$. All combinations of these, continued by zeros, are finitely many points of the box. For $x$ in the box choose the combination $p$ just below it. Then $|x - p|^2 < \frac N{m^2} + \frac{\varepsilon^2}4 < \frac{\varepsilon^2}2$. So $|x - p| < \varepsilon$.
+Let $s > \frac12$. Choose $N$ such that the sum of all $n^{-2s}$ with $n > N$ is less than $\frac{\varepsilon^2}4$. Choose a positive whole number $m$ with $\frac{\sqrt N}{m} < \frac\varepsilon2$. For $n \le N$ take on the interval $[0, n^{-s}]$ all points $\frac jm$ with whole $j \ge 0$ that belong to it. For every $x_n$ in the interval let $p_n$ be the greatest of these points with $p_n \le x_n$. Then $x_n - p_n < \frac1m$. All combinations of these, continued by zeros, are finitely many points of the box. For $x$ in the box let $p$ be the combination of these $p_n$. Then $|x - p|^2 < \frac N{m^2} + \frac{\varepsilon^2}4 < \frac{\varepsilon^2}2$. So $|x - p| < \varepsilon$.
 :::

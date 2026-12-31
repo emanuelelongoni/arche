@@ -23,6 +23,7 @@ export default function Rows() {
   const both = shared(a, b, c, d);
   const [i, j] = bad ? [0, 0] : [meets(m, e, a, b), meets(m, e, c, d)];
   const row = [0, 1, 2, 3, i - 1, i, j - 1, j].filter((k) => k >= 0);
+  const colour = (x: number) => (x >= a && (x - a) % b === 0 ? "is-a" : x >= c && (x - c) % d === 0 ? "is-b" : "");
   const ks = [...new Set(row)].sort((p, q) => p - q);
   return (
     <>
@@ -36,7 +37,7 @@ export default function Rows() {
             <p className="big">
               {bad[0]} may not choose {bad[1]}.
             </p>
-            <p>Both are divisible by {gcd(bad[0], bad[1])}. Pull one of them.</p>
+            <p>Both are divisible by {gcd(bad[0], bad[1])}. {bad[0] === m && bad[1] === e && gcd(a, b) === 1 && gcd(c, d) === 1 ? "Choose a last step that has no common factor greater than 1 with either of the first two steps. The step 1 always works." : "Pull one of them."}</p>
           </>
         ) : both ? (
           <>
@@ -52,7 +53,7 @@ export default function Rows() {
               {ks.map((k, n) => (
                 <span key={k}>
                   {n > 0 && k > ks[n - 1] + 1 && <i>… </i>}
-                  <b className={k === i ? "is-a" : k === j ? "is-b" : ""}>{m + k * e}</b>{" "}
+                  <b className={colour(m + k * e)}>{m + k * e}</b>{" "}
                 </span>
               ))}
               <i>…</i>

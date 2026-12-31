@@ -4,8 +4,8 @@ piles:
   title: One point more
   show: 2
   place: after the remark on spaces that are compact already
-  note: '*Think of the picture without the point.* Which closed and bounded figure loses one point and becomes the given space?
-    All ends of the space have to come together in this point.'
+  note: '*Think of the picture without the point.* Which compact Hausdorff space becomes the given space if one takes one
+    point away? All ends of the space have to come together in this point.'
   items:
   - id: dev.top.finite.new-point.over-the-top/which-hausdorff
     marks:
@@ -37,8 +37,10 @@ piles:
     - 2
     - 3
     explanation: Every point must have a compact set around it. In the plane without a line, and in $[0, 1)$, take small closed
-      discs or intervals. In the third space each point is a compact neighbourhood of itself. Among the fractions, and in
-      infinitely many dimensions, no point has a compact neighbourhood.
+      discs or intervals. In the third space each point is a compact neighbourhood of itself. Among the fractions no point
+      has a compact neighbourhood. In the last space a neighbourhood of $x$ contains, for some $r > 0$, all the points that
+      one gets from $x$ by adding $r$ to one coordinate. They have the distance $r \sqrt2$ from each other. So a ball of radius
+      $\frac r2$ contains at most one of them, and finitely many such balls do not cover the neighbourhood.
     lean:
       status: open
       scope: To be written.
@@ -61,7 +63,7 @@ piles:
     - a circle and a closed disc
     - a closed interval and a sphere
     notes:
-    - How many points do these have more than the open ones?
+    - Take one point away from a closed interval. Does an open interval remain?
     - ''
     - The boundary of a disc has many points.
     - The interval has two ends.
@@ -238,7 +240,9 @@ piles:
     - -3/5
     - '5'
     explanation: One gets $\frac{4 - 1}{4 + 1}$ and $\frac{\frac14 - 1}{\frac14 + 1}$. For the third, $13 (|z|^2 - 1) = 12
-      (|z|^2 + 1)$ gives $|z|^2 = 25$. A point and its mirror image in the unit circle lie at opposite heights.
+      (|z|^2 + 1)$ gives $|z|^2 = 25$. For $z \ne 0$ the point $\frac z{|z|^2}$, the mirror image of $z$ in the unit circle,
+      has the distance $\frac1{|z|}$ from the middle. So the points of the sphere that belong to these two lie at opposite
+      heights.
     lean:
       status: open
       scope: To be written.

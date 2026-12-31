@@ -27,9 +27,9 @@ export default function Bearings() {
   const G = (s: number, a: number) => `${(L + W * s).toFixed(1)} ${(Y0 - H * a).toFixed(1)}`;
   return (
     <>
-      <p>A boat goes around the lighthouse. At equal times the keeper notes the direction, and then adds the short angles from note to note.</p>
+      <p>A boat goes around the lighthouse. The keeper notes the direction at the start, at the end, and between them at equal intervals, and then adds the short angles from note to note.</p>
       <Choose names={VOYAGES.map((x) => x.name)} at={v} on={setV} label="The voyage" />
-      <Choose names={NOTES.map((x) => `${x} notes`)} at={n} on={setN} label="How many notes" />
+      <Choose names={NOTES.map((x) => `${x + 1} notes`)} at={n} on={setN} label="How many notes" />
       <svg viewBox="0 0 640 340" className="art bearings" role="img" aria-label="The voyage with its notes, and the angle as a function of the time">
         <path className="way" d={`M${S.map((s) => at(s).map((c) => c.toFixed(1)).join(" ")).join("L")}`} />
         <path className="notes" d={`M${times.map((s) => at(s).map((c) => c.toFixed(1)).join(" ")).join("L")}`} />
@@ -64,7 +64,7 @@ export default function Bearings() {
             : Math.round(end) !== truth
               ? "Between two notes the boat has made more than half a turn, and the notes do not show it."
               : known.some((g, k) => Math.abs(g - angle(times[k])) > 1e-6)
-                ? "The number is right, but only by chance. Between two notes the boat took the longer way round."
+                ? "The number is right, but the first and the last short angle are not. Each of them misses a whole turn, in opposite directions, and the two errors cancel."
                 : "The short angles are the true ones here."}
         </p>
       </div>

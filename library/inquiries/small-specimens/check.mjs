@@ -27,7 +27,7 @@ const line = (p, a) => X.mirror(p, [Math.cos(a), Math.sin(a)]), glide = (g) => g
     }
     if (ok) fits.push(kind.join());
   }
-  assert(fits.includes(X.box.map((b) => b.kind).join()));
+  assert.deepEqual(fits, [X.box.map((b) => b.kind).join()]);
   console.log("  ways to sort the box:", fits.length);
 }
 
@@ -42,13 +42,14 @@ for (let k = 0; k < 500; k++) {
   same(mul(line(O, a), line(O, b), line(O, c)), line(O, a - b + c));
   const w = mul(line(P, a), line(Q, a), line(R, a));
   assert(glide(w)); same(mul(w, w), X.none);
-  // the middle lines, and the bisectors of the angles
+  // the middle lines of the sides, and the third fold as the product of three; the bisectors of the angles are not tested
   const u = X.middleLine(P, Q), v = X.middleLine(Q, R), M = X.crossing(u, v);
   near(X.far(M, P), X.far(M, R), 1e-5 * (1 + X.far(M, P)));
   if (X.far(M, P) < 50) same(mul(X.mirror(...v), X.mirror(...u), X.mirror(M, [P[0] - M[0], P[1] - M[1]])), X.mirror(...X.middleLine(P, R)));
   // three points
   same(mul(X.point(P), X.point(Q), X.point(R)), X.point([P[0] - Q[0] + R[0], P[1] - Q[1] + R[1]]));
   // five midpoints, four midpoints
+  assert.equal(X.beside([164, 200], [156, 200]), "8 units to the left of"), assert.equal(X.beside([0, 0], [8, -1]), "8 units to the right of and 1 unit above");
   const five = [pt(), pt(), pt(), pt(), pt()], C = X.mid(P, X.round(P, five).at(-1));
   near(X.far(C, X.round(C, five).at(-1)), 0);
   const four = [P, Q, R, [P[0] - Q[0] + R[0], P[1] - Q[1] + R[1]]];
@@ -70,6 +71,11 @@ for (let k = 0; k < 500; k++) {
   near(f[0], g[0], 1e-5 * (1 + Math.abs(g[0]))); near(f[1], g[1], 1e-5 * (1 + Math.abs(g[1])));
 }
 near((X.R2 - 1) * (2 - X.R2), 3 * X.R2 - 4);
+{ // a mark that may be covered: the midpoint of B = (1, −1 + √2) and C = (1, 2 − √2) on the left, and nothing of the kind on the right
+  const B = [[1, 0], [-1, 1]], C = [[1, 0], [2, -1]], pts = [[B, "B"], [C, "C"]];
+  assert.equal(X.sayCovered("midpoint", X.half(B, C), pts, 35 / 38), "On the left the midpoint lies very near B and C and may be covered. It is at (1, 0.5).");
+  assert.equal(X.place([-1 / 3, 0]), "about (−0.33, 0)");
+}
 assert.equal(X.say([0, -1]), "−√2"); assert.equal(X.say([-1, 2]), "−1 + 2√2"); assert.equal(X.say([0, 0]), "0");
 
 // the paper with fractions: a pair at the same distance is reached by a reflection with fractions, here (3,4) and (5,0)
@@ -87,8 +93,8 @@ for (let k = 0; k < 50; k++) { const p = pt(), a = 3 * rnd(), d = 360 * rnd(), q
 for (const x of [-2, 0.5, 2]) for (const u of [-1.5, 1]) near([1, x, 1].reduce((s, v, i) => s + v * [1, u, -1 - x * u][i], 0), 0);
 // the angle shown by the piece is a number at every setting, 0 for equal axes and 90 only for perpendicular ones
 for (let x = -2; x <= 2; x += 0.5) for (let u = -2; u <= 2; u += 0.5) for (let y = -5; y <= 3; y += 0.25) { const t = X.axesAngle([1, x, 1], [1, u, y]); assert(t >= 0 && t <= 90); if (x === u && y === 1) near(t, 0, 1e-5); else assert(t > 0.5); assert.equal(Math.abs(t - 90) < 1e-9, 1 + x * u + y === 0); }
-// the ball piece: from each start the half turns lead home, and the sixth axis exchanges the two thin ones
-for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([1, 2, 3].some((i) => X.ballHome(X.ballTurn(f, i))));
+// the ball piece: from each start at most two half turns about axes 2 and 3 lead home, and the sixth axis exchanges the two thin ones
+for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([2, 3].some((i) => X.ballHome(X.ballTurn(f, i)) || [2, 3].some((j) => X.ballHome(X.ballTurn(X.ballTurn(f, i), j)))));
 for (const x of [-3, 0.4, 2]) X.halfTurn([0, 1, -1])([1, x, 0]).forEach((v, i) => near(-v, [1, 0, x][i]));
 
 // the pentagon

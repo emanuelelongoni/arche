@@ -11,7 +11,8 @@ import "../geo-conics/conics.css";
 import "./triangle.css";
 
 const RULES: [string, (t: T) => P][] = [["centroid", centroid], ["circumcentre", circumcentre], ["orthocentre", orthocentre], ["incentre", incentre]];
-const v = seen(68, [0, 0]);
+/** With 53 the circumcircle and the four centres stay in the picture for all positions of the two dials. */
+const v = seen(53, [0, 0]);
 const START: T = [unit(90), unit(210), unit(330)];
 
 /** An equilateral triangle that is stretched: the image of its centre, and the centre of its image. */

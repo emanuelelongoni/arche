@@ -52,7 +52,7 @@ export const pieces = {
 
   merge(box) {
     const svg = picture(box, "0 0 720 120", "A row of signs with gaps between them"), says = line(), log = el('<p class="log" aria-live="polite"></p>');
-    const first = [2, 2, 0, 1, 0, 0], words = { sum: "x + y, without multiples of 3", large: "the larger one", beats: "the one that beats the other: 1 beats 0, 2 beats 1, and 0 beats 2" };
+    const first = [2, 2, 0, 1, 0, 0], words = { sum: "x + y, without multiples of 3", large: "the larger one, and for two equal signs the same sign", beats: "for two equal signs the same sign, and otherwise the one that beats the other: 1 beats 0, 2 beats 1, and 0 beats 2" };
     let table = "sum", row = [...first], seen = [];
     const draw = () => {
       svg.replaceChildren();
@@ -91,7 +91,7 @@ export const pieces = {
       });
       if (!high.length && falls && games.at(-1)?.done !== count) games.push({ done: count, falls, end: sand.join("") });
       says.textContent = high.length ? `${times(falls, "fall")} so far. ${high.length === 1 ? "One square is" : `${high.length} squares are`} too high.` : `The sand is at rest after ${times(falls, "fall")}. The small numbers say how often each square fell.`;
-      log.textContent = games.length ? `Finished: ${games.slice(-6).map((g) => times(g.falls, "fall")).join(", ")}. ${games.length > 1 ? (games.every((g) => g.end === games[0].end && g.done.join() === games[0].done.join()) ? "The sand lay the same each time, and each square fell equally often." : "The sand did not lie the same each time.") : ""}` : "Nothing is at rest yet.";
+      log.textContent = games.length ? `Finished: ${games.slice(-6).map((g) => times(g.falls, "fall")).join(", ")}. ${games.length > 1 ? (games.every((g) => g.end === games[0].end && g.done.join() === games[0].done.join()) ? "The sand lay the same each time, and each square fell as often as in the other games." : "The sand did not lie the same each time.") : ""}` : "Nothing is at rest yet.";
     };
     const drop = (i) => ((sand = X.fall(sand, n, i)), falls++, (count = count.map((c, j) => c + (i === j))), keep(svg, draw));
     const any = (pick) => () => {

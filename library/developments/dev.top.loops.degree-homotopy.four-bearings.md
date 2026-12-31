@@ -25,7 +25,7 @@ Two rules are all that we need. *Directions multiply as angles add:* $e(s) \, e(
 
 [^circle]: Angles grow counterclockwise here, as usual in mathematics. A compass and the hands of a clock turn the other way.
 
-If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. This changes continuously with the time, for the boat never is at $0$. So a voyage that takes the time from $0$ to $1$ gives a continuous map $\alpha$ from $[0, 1]$ to the circle.
+If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. The boat does not jump, so $z$ changes continuously with the time. It is never at $0$, so its direction changes continuously too. So a voyage that takes the time from $0$ to $1$ gives a continuous map $\alpha$ from $[0, 1]$ to the circle.
 
 ## What is the angle along the way?
 
@@ -33,18 +33,18 @@ If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. This chan
 If you have read [why a certain integral takes only whole numbers as values](/read/dev.ana.complex.winding.never-a-half), you have already followed an angle along a wire. New here is the question *how many notes* are enough.
 :::
 
-"From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* It may have gone $240^\circ$ in the time between two notes, or $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
+"From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* Between two notes the angle may have changed by $-240^\circ$, or by $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
 
 The question who is right has a meaning only if we say what the angle *along the way* is. It should be a continuous function $\tilde\alpha$ of the time with real values, such that at each time $e(\tilde\alpha(s)) = \alpha(s)$. At the end of the voyage we then read off how much it has grown.
 
 *There is at most one such function, if its first value is given.* For the difference of two of them has only whole numbers as values. It is continuous, so [it is constant](/read/dev.top.connected.intervals.nobody-at-a-border), and at the beginning it is $0$.
 
-*And there is one.* This has to be proved. One cannot choose the angle for all places of the sea at once, but we choose it for all *times*.
+*And there is one.* This has to be proved. One cannot choose the angle for all *places* of the sea at once in a continuous way. For suppose that $A(z)$ is such a choice. Then $A(e(s))$ and $A(1) + s$ are both continuous angles along one round, with the same first value. So they are equal, and at the time $1$, when the boat is at $1$ again, this gives $A(1) = A(1) + 1$. But we can choose the angle for all *times*.
 
 If $z \ne -1$ is a direction, there is exactly one angle strictly between $-\frac12$ and $\frac12$ for it. Call it [the short angle][^half] $\ell(z)$. It depends continuously on $z$, as long as $z$ stays away from $-1$.
 
 [^half]: ![short]
-  The short angle. For $z = u + iv$ it is $\frac1\pi \arctan \frac v{1 + u}$, because the angle at $-1$ is half of the angle at $0$. At $-1$ itself there would be two candidates.
+  The short angle. For $z = u + iv$ it is $\frac1\pi \arctan \frac v{1 + u}$, because the angle at $-1$ is half of the angle at $0$. At $-1$ itself there is none between $-\frac12$ and $\frac12$, and if one allowed the ends, there would be two.
 
 Now $\alpha$ is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all). So there is a number $N$ such that during each stretch of time of the length $\frac1N$ the direction moves by less than $2$, the diameter of the circle. *In so short a time it cannot reach the opposite direction.* Cut the time into $N$ such stretches. During the first one let
 $$\tilde\alpha(s) = \tilde\alpha(0) + \ell \Bigl( \frac{\alpha(s)}{\alpha(0)} \Bigr).$$
@@ -88,14 +88,14 @@ The second part is easy to see. Between the first two notes let the boat hurry o
 ::live top-loops/bearings
 
 :::pause
-A boat is never faster than $v$ and never nearer to the lighthouse than $r$. How often must one look, so that the short angles are the true ones? Why is it not enough to know $v$?
+A boat is never faster than $v$ and never nearer to the lighthouse than $r$, with $v > 0$ and $r > 0$. Give a bound for the time between two notes that makes sure that the short angles are the true ones. Why is it not enough to know $v$?
 +++
-Push every place of the way [straight in to the circle of radius][^push] $r$. This makes no way longer. To come from a direction to the opposite one, the pushed boat must go at least half of this circle, $\pi r$. This takes at least the time $\frac{\pi r}v$. So notes at intervals shorter than $\frac{\pi r}v$ are enough. If only $v$ is known, the boat might be very near to the lighthouse, and there a slow boat goes round quickly.
+Push every place of the way [straight in to the circle of radius][^push] $r$. This makes no way longer. To come from a direction to the opposite one, the pushed boat must go at least half of this circle, $\pi r$. This takes at least the time $\frac{\pi r}v$. So notes at intervals shorter than $\frac{\pi r}v$ are enough. (A boat with $v = 0$ rests, and any notes will do.) If only $v > 0$ is known, the boat might be very near to the lighthouse, and there a slow boat goes round quickly.
 :::
 
-[^push]: Each point outside a disc is moved to the nearest point of the disc. This brings any two points nearer to each other, or leaves their distance as it is.
+[^push]: Each point outside a disc is moved to the nearest point of the disc. This does not make the distance of any two points greater. For let $u$ and $w$ be their directions and $a, b \ge r$ their distances from the lighthouse. Then $|au - bw|^2 = (a - b)^2 + ab \, |u - w|^2 \ge r^2 |u - w|^2 = |ru - rw|^2$. The length of a way is measured by polygons with corners on it, so it does not grow either.
 
-So for *all* voyages no number of notes is enough, but for each *single* voyage some number is.
+So no finite list of notes is enough for *all* voyages. But for each *single* voyage there is a length such that notes at all shorter intervals give the true number of turns. The number of notes alone promises nothing. Take a voyage of an hour on which the direction from the lighthouse to the boat turns counterclockwise at a constant rate, one turn in the hour. All notes except the last may be taken in the first minute, in which the direction makes at most $\frac1{60}$ of a turn. The last note shows the first direction again, so the last short angle cancels all the others, and the sum is $0$ and not $1$.
 
 :::recall guess
 This was your guess about more notes. Which of the two sentences did you have in mind?
@@ -134,7 +134,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The angle along a path is a continuous function of time. One finds it in steps so short that the direction has no time to reach the opposite one.
 - After a round trip the angle has grown by a whole number, the number of turns.
-- Notes are enough if from each note up to and including the next one the direction is never opposite to that note. For a single voyage some number of notes is enough, for all voyages none.
+- Notes are enough if from each note up to and including the next one the direction is never opposite to that note. For each single voyage this holds as soon as the notes are close enough together. No finite list of times is enough for all voyages.
 - During a deformation the number of turns does not change, because it is a whole number and continuous.
 - Two maps of the circle can be deformed into each other exactly if they turn equally often.
 :::
@@ -148,7 +148,7 @@ At 0 o'clock the hour hand and the minute hand both point to the 12. In 12 hours
 
 (b) Now two children move the hands for 12 hours, forwards and backwards, but continuously. At the beginning and at the end both hands point to the 12. In all, the hour hand has made one round forwards and the minute hand twelve. Show that the hands have pointed in the same direction at 11 different times at least, the end not counted.
 
-(c) To the clock of (a) add a second hand, which also points to the 12 at 0 o'clock and makes 720 rounds in 12 hours. When do all three hands point in the same direction?
+(c) To the clock of (a) add a second hand, which also points to the 12 at 0 o'clock and makes 720 rounds in 12 hours with a constant speed, in the usual sense. When do all three hands point in the same direction?
 +++ hint
 Look at the difference of the two angles. At which values do the hands meet?
 +++
@@ -161,11 +161,13 @@ Let the time run from $0$ to $1$ in the 12 hours, and count angles in the sense 
 (c) By (a) we need $s = \frac k{11}$ with a whole number $k$ from $0$ to $11$. The second hand has the angle $720 s$. It agrees with the hour hand if $719 s = \frac{719 k}{11}$ is a whole number. As $719 = 65 \cdot 11 + 4$ and $11$ is prime, $11$ must divide $k$. So the three hands meet only at 0 o'clock and at 12 o'clock.
 :::
 
-The solution of (b) has shown more than was asked.
+The idea of (b) works for any two maps of the circle.
 
 :::atom top.turns.coincidences | Meetings
 If $f$ and $g$ are continuous maps of the circle to itself, there are at least $|\deg f - \deg g|$ points $z$ with $f(z) = g(z)$.
 :::
+
+For exchange the maps if necessary, so that $d = \deg f - \deg g \ge 0$. Follow the angles of $f(e(s))$ and of $g(e(s))$. Their difference is continuous and goes from some number $a$ to $a + d$. There are $d$ integers $k$ with $a \le k < a + d$, and the difference takes each of them at a time before $1$. These times are different, so the points $e(s)$ are different, and at each of them the two maps agree.
 
 :::write memory proof | From memory
 Let $\alpha$ be a continuous map from $[0, 1]$ to the circle, and $e(x) = \alpha(0)$. Prove that there is exactly one continuous real function $\tilde\alpha$ with $\tilde\alpha(0) = x$ and $e(\tilde\alpha(s)) = \alpha(s)$ for all $s$. You may use uniform continuity, and the function $\ell$ that gives each $z \ne -1$ of the circle its angle between $-\frac12$ and $\frac12$ continuously.

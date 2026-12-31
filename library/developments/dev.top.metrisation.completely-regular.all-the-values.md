@@ -28,13 +28,13 @@ Let $f$ be a continuous real function on the changed line, and let $\varepsilon 
 
 Now look at one of the points $\frac1n$ with $\frac1n < \delta$. As near to it as one likes there are points of the interval that are *not* missing. At these $f$ is nearer than $\varepsilon$ to $f(0)$. And $f$ is continuous at $\frac1n$. So $f(\frac1n)$ differs from $f(0)$ by at most $\varepsilon$.
 
-So $f(\frac1n)$ tends to $f(0)$ after all, and *$f$ is continuous in the old sense*. The two lines have exactly the same continuous functions. They tell any two points apart, for $f(x) = x$ is one of them. And yet they claim that $\frac1n$ tends to $0$, which is not true in the changed line.
+So $f(\frac1n)$ tends to $f(0)$ after all, and *$f$ is continuous in the old sense*. The two lines have exactly the same continuous real functions. They tell any two points apart, for $f(x) = x$ is one of them. (With values in $[0, 1]$ the smaller of the numbers $1$ and $|x - p|$ tells $p$ from any other point.) And yet they claim that $\frac1n$ tends to $0$, which is not true in the changed line.
 
 :::atom top.functions.false-points-enough | Not true
 "If the continuous functions tell any two points of a space apart, the space is a part of a product of intervals, with the values as coordinates."
 :::
 
-So we have to ask for more. The points $\frac1n$ form a set $A$ that is closed in the changed line, and $0$ does not belong to it. *No function tells $0$ from the closed set $A$.*
+So we have to ask for more. The points $\frac1n$ form a set $A$ that is closed in the changed line, and $0$ does not belong to it. *No continuous real function is $1$ at $0$ and $0$ on all of $A$*, since $f(\frac1n)$ tends to $f(0)$.
 
 ## Points and closed sets
 
@@ -46,7 +46,7 @@ A space is called *completely regular* if its points are closed and if for every
 
 Let $F$ be a family of continuous functions from $X$ to $[0, 1]$. The *cube* $[0, 1]^F$ has one direction for each function of $F$, and the map
 $$e(x) = \text{the list of all values } f(x), \text{ for } f \in F$$
-sends $X$ into this cube. **If the points of $X$ are closed and $F$ tells every point from every closed set not containing it, then $e$ is a homeomorphism from $X$ to its image.** We say that $X$ is a part of the cube.
+sends $X$ into this cube. (Real functions with other values can be used in the same way. Then real numbers are the coordinates, and a product of lines takes the place of the cube.) **If the points of $X$ are closed and $F$ tells every point from every closed set not containing it, then $e$ is a homeomorphism from $X$ to its image.** We say that $X$ is a part of the cube.
 
 *It is continuous*, because each coordinate is one of the functions.
 
@@ -79,23 +79,23 @@ On the circle itself the two functions $\cos t$ and $\sin t$ are enough, though 
 Let $X$ be compact, and let $F$ be a family of continuous functions from $X$ to $[0, 1]$ that tells any two points apart. Then the map $e$ from $X$ to the cube is a homeomorphism to its image, and the image is closed.
 :::
 
-The map $e$ is a continuous bijection from a compact space to a Hausdorff space, since cubes are Hausdorff spaces. Such a map [is a homeomorphism for free](/read/dev.top.finite.new-point.over-the-top). *Compactness gives what otherwise the closed sets had to give.*
+The map $e$ is a continuous bijection from the compact space $X$ to its image $e(X)$. The image is a Hausdorff space, since cubes are Hausdorff spaces. Such a map [is a homeomorphism for free](/read/dev.top.finite.new-point.over-the-top). And the image is compact, so it is closed in the cube. *Compactness gives what otherwise the closed sets had to give.*
 
 :::pause
 How many functions does one need for a closed disc, and how many for a set of a thousand separate points?
 +++
-For the disc two are enough, the two coordinates. For the thousand points one function is enough: give them a thousand different values. The number of functions that one needs is not the number of points.
+For a disc with a positive radius two are enough, the two coordinates. One is not enough, for it would tell all points of the boundary circle apart, and the last problem below shows that this is impossible. For the thousand points one function is enough: give them a thousand different values. The number of points alone does not decide it. The stretch $0 \le t < 2 \pi$ and the circle have equally many points, for $t \mapsto (\cos t, \sin t)$ is a bijection. To tell the points of the stretch apart the one function $t$ is enough, and the circle needs two.
 :::
 
 ## The spaces that live in cubes
 
-Which spaces are parts of cubes? A completely regular space is one, with all functions as coordinates. Conversely, [a cube is compact](/read/dev.top.compact.tychonoff.shoes-and-socks), whatever the number of its directions, and it is a Hausdorff space. So it is completely regular, and all its parts are too. We have found:
+Which spaces are parts of cubes? A completely regular space is one, with all continuous functions to $[0, 1]$ as coordinates. Conversely, [a cube is compact](/read/dev.top.compact.tychonoff.shoes-and-socks), whatever the number of its directions, and it is a Hausdorff space. So it is completely regular, and all its parts are too. We have found:
 
 **A space is completely regular if and only if it is a part of a cube, and if and only if it is a part of some compact Hausdorff space.**
 
 :::note
 ![ladder]
-How well can one tell things apart in a space whose points are closed? Each step asks for more than the one below. Below the first step with functions there are spaces on which every continuous function is constant.
+How well can one tell things apart in a space whose points are closed? The functions are continuous, with values in $[0, 1]$, and they are $1$ on the first thing and $0$ on the second. Each step asks for more than the one below. Below the first step with functions there are Hausdorff spaces with many points on which every continuous real function is constant.
 :::
 
 The property passes to subspaces and to products of any number of spaces. This is more than one can say of normal spaces: [a product of two normal spaces need not be normal](/atom/top.metrisation.false-product).
@@ -108,13 +108,13 @@ Let $X$ be completely regular, take *all* continuous functions to $[0, 1]$ as co
 Every continuous map from $X$ to a compact Hausdorff space $K$ extends in exactly one way to a continuous map from $\beta X$ to $K$. In particular every bounded continuous real function on $X$ extends to $\beta X$.
 :::
 
-*For a function $f$ from $X$ to $[0, 1]$* there is nothing to do. It is one of the coordinates, and a coordinate is defined on the whole cube.
+*For a continuous function $f$ from $X$ to $[0, 1]$* there is nothing to do. It is one of the coordinates, and a coordinate is defined on the whole cube.
 
-*For a map $h$ from $X$ to $K$* think of $K$ as a part of its own cube, with all functions $g$ on $K$ as coordinates. We need the coordinate $g(h(x))$ for each $g$. But $g \circ h$ is a function on $X$, so it is a coordinate of $\beta X$. All these coordinates together give a continuous map from $\beta X$ to the cube of $K$. It sends the dense part $X$ into the closed set $K$. So it sends [all of $\beta X$ into $K$][^closed].
+*For a continuous map $h$ from $X$ to $K$* think of $K$ as a part of its own cube, with all continuous functions $g$ from $K$ to $[0, 1]$ as coordinates. We need the coordinate $g(h(x))$ for each $g$. But $g \circ h$ is a continuous function from $X$ to $[0, 1]$, so it is a coordinate of $\beta X$. All these coordinates together give a continuous map from $\beta X$ to the cube of $K$. It sends the dense part $X$ into the closed set $K$. So it sends [all of $\beta X$ into $K$][^closed].
 
 [^closed]: The points that are sent into $K$ form a closed set, and it contains $X$. There is only one extension, because two continuous maps to a Hausdorff space that agree on a dense part are equal.
 
-For the numbers $1, 2, 3, \dots$, each open by itself, $\beta X$ is [the space of all ultrafilters](/read/dev.top.finite.standing-still.every-question-answered). Every other compact Hausdorff space in which $X$ is dense is an image of $\beta X$. In this sense it is the largest. And its points can be found in the ring of the bounded continuous functions on $X$ alone. [How?](/read/dev.top.functions.ring-knows-space.eight-solutions)
+For the numbers $1, 2, 3, \dots$, each open by itself, $\beta X$ is [the space of all ultrafilters](/read/dev.top.finite.standing-still.every-question-answered). In general let $Z$ be any compact Hausdorff space that contains $X$ as a dense part. Extend the inclusion of $X$ in $Z$ to $\beta X$. The image is compact, so it is closed in $Z$, and it contains the dense part $X$. So it is all of $Z$. *Every such space is an image of $\beta X$, under a map that fixes the points of $X$.* In this sense $\beta X$ is the largest. And its points can be found in the ring of the bounded continuous functions on $X$ alone. [How?](/read/dev.top.functions.ring-knows-space.eight-solutions)
 
 :::recall guess
 There is no such function. The changed line has more open sets, but it has the same continuous real functions as the usual line.
@@ -127,11 +127,11 @@ There is no such function. The changed line has more open sets, but it has the s
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Values of continuous functions are coordinates. They put a space into a cube with one direction for each function.
-- To get the topology back, functions must tell points from closed sets. To tell points from points is enough if the space is compact.
-- The changed line has the same functions as the usual one. So its functions cannot know it.
-- The spaces with enough functions are exactly the parts of cubes, or of compact Hausdorff spaces.
-- With all functions as coordinates, the closure is the largest compact Hausdorff space around the given one, and every bounded function extends to it.
+- Values of continuous functions to $[0, 1]$ are coordinates. Every family of such functions gives a continuous map into a cube with one direction for each function. For a completely regular space and all such functions this map is a homeomorphism to its image.
+- To get the topology back it is enough that the coordinates tell every point from every closed set without it, if points are closed. If the space is compact, it is enough that they tell points from points.
+- The changed line has the same continuous real functions as the usual one. So these functions cannot know it.
+- The completely regular spaces (their points are closed, and they have enough functions) are exactly the parts of cubes, or of compact Hausdorff spaces.
+- With all continuous functions to $[0, 1]$ as coordinates, the closure of a completely regular space is the largest compact Hausdorff space around it, and every bounded continuous real function extends to it.
 :::
 
 ## Problems
@@ -171,7 +171,7 @@ Now let $X$ be compact, and let $F$ tell points apart. Then $e$ is continuous an
 
 (b) Let $X$ be compact, and let $f_1, \dots, f_n$ be continuous real functions on $X$ that tell any two points apart. Show that $X$ is homeomorphic to a closed and bounded part of $\mathbb R^n$.
 
-(c) The surface of a ball is a part of space. Show that one function is not enough for it. (Two are not enough either. This is a harder theorem.)
+(c) The surface of a ball is a part of space. Show that one function is not enough for it. (Two are not enough either. This is a [harder theorem](/atom/top.loops.borsuk-ulam).)
 +++ hint
 For (a), look at $g(z) = f(z) - f(-z)$ at $z$ and at $-z$.
 +++
@@ -179,5 +179,5 @@ For (a), look at $g(z) = f(z) - f(-z)$ at $z$ and at $-z$.
 
 (b) The map $x \mapsto (f_1(x), \dots, f_n(x))$ is continuous and one to one, from a compact space to a Hausdorff space. So it is a homeomorphism to its image. The image is compact, so it is closed and bounded.
 
-(c) The surface contains a circle, for example the equator. A function that tells all points of the surface apart would do so on this circle, against (a).
+(c) The surface contains a circle, for example the equator. A continuous function that tells all points of the surface apart would do so on this circle, against (a). For two functions the equator is no help, since two coordinates do tell its points apart. The theorem of Borsuk and Ulam says even more than we need: two continuous real functions on the surface always take the same pair of values at some two opposite points.
 :::

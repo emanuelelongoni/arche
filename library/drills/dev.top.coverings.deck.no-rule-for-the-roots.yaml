@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the section on how to find all symmetries
   note: '*Write down what each loop does with the sheets.* Then look for the shuffles that can be exchanged with all of them.
-    One value determines the rest.'
+    If the space above is connected, one value determines a symmetry.'
   items:
   - id: dev.top.coverings.deck.no-rule-for-the-roots/count-symmetries
     marks:
@@ -30,8 +30,12 @@ piles:
     - '1'
     - '4'
     - '2'
-    explanation: In the third case $b$ is $a$ done twice, so all powers of $a$ can be exchanged with both. In the last case
-      the sheets stand in a row $1, 2, 3, 4$, and only turning the row round, $(1\,4)(2\,3)$, is left beside the identity.
+    explanation: In the first three cases $a$ leads from sheet $1$ to every sheet. So a shuffle that can be exchanged with
+      $a$ is known from the image of $1$, and it is a power of $a$. In the first case all three powers will do. In the second
+      case the shuffle can also be exchanged with $b = (1\,2)$. As $3$ is the only sheet that $b$ leaves in its place, the
+      shuffle must leave $3$ in its place too, and the only such power of $a$ is the identity. In the third case $b$ is $a$
+      done twice, so all four powers will do. In the last case $b$ leaves just $1$ and $4$ in their places. So a symmetry
+      takes $1$ to $1$ or to $4$, and this value determines it. Both occur, for the identity and for $(1\,4)(2\,3)$.
     lean:
       status: open
       scope: To be written.
@@ -49,8 +53,8 @@ piles:
     form: yesno
     question: The space above is in one piece, and a symmetry leaves one point in its place. Must it be the identity?
     answer: true
-    explanation: The symmetry and the identity are both lifts of the covering map, and they agree at one point. So they are
-      equal.
+    explanation: The symmetry and the identity are both lifts of the covering map on a connected space, and they agree at
+      one point. So they are equal.
     lean:
       status: open
       scope: To be written.
@@ -77,8 +81,9 @@ piles:
   title: Normal or not?
   show: 2
   place: after the section on a quick way
-  note: '*Does each loop that brings one sheet back bring all sheets back?* That is the test. Two sheets, or loops that commute,
-    save the work.'
+  note: '*Does each loop that brings one sheet back bring all sheets back?* That is the test, if the space above is path connected
+    and not empty and the one below is path connected and locally path connected. For such spaces two sheets or a commutative
+    group of loops below save the work.'
   items:
   - id: dev.top.coverings.deck.no-rule-for-the-roots/which-normal
     marks:
@@ -92,8 +97,8 @@ piles:
       belief: A covering in one piece with finitely many sheets is normal.
     form: choice
     many: true
-    question: The spaces above are in one piece, and those below are path connected and locally path connected. Which coverings
-      are certainly normal?
+    question: The spaces above are in one piece and not empty, and those below are path connected and locally path connected.
+      Which coverings are certainly normal?
     options:
     - a covering with two sheets
     - a covering of a torus
@@ -111,7 +116,9 @@ piles:
     - 1
     - 3
     explanation: 'Index two, commuting loops, and the subgroup with one element: these are normal. The roots of the cubic
-      give three sheets that are not alike.'
+      give three sheets that are not alike. Over the two touching rings let $a$ exchange the sheets $1$ and $2$, and $b$ the
+      sheets $2$ and $3$. This leads from each sheet to each other, but only the identity can be exchanged with both. So this
+      covering with three sheets is not normal.'
     lean:
       status: open
       scope: To be written.
@@ -127,8 +134,8 @@ piles:
       load: 2
       belief: A loop is a symmetry of the sheets.
     form: fault
-    question: Someone shows that all sheets are alike if the space above is in one piece. Which is the first line that does
-      not follow?
+    question: For a covering with a path connected space above and a path connected and locally path connected space below
+      someone shows that all sheets are alike. Which is the first line that does not follow?
     lines:
     - For two points $e$ and $e'$ over $x$ a path leads from $e$ to $e'$.
     - Its shadow $g$ is a loop at $x$, and the lift of $g$ from $e$ ends at $e'$.

@@ -4,16 +4,16 @@
   question: |-
     Take a real closed road or path without crossings from a map: a running track, a road around a lake, the wall of an old town.
 
-    1. Choose at least fifteen points on it and read off their coordinates. Compute the outer angles of this polygon, with their signs, and their sum.
+    1. Choose at least fifteen points on it, in the order in which one passes them, and read off their coordinates. Check that the polygon through them has no crossings, and take more points if it has. Compute the outer angles of this polygon, with their signs, and their sum.
     2. Estimate from your numbers where the road bends most, and how large the radius is there. Repeat it with twice as many points. Which of your results stay, and which change?
-    3. How much longer is a lane at the distance of $3$ metres outside? Compute it from your coordinates, and compare it with $6\pi$ metres.
+    3. How much longer is a lane at the distance of $3$ metres outside? Say first how you fill in the road between your points, which lane you mean, and what you do where it meets itself. Then estimate its length for this road, and compare the difference with $6\pi$ metres.
     4. For which distances does this comparison fail on your road, and why?
   good:
     - "The points and the scale of the map are given, so that somebody else can check the calculation."
-    - "It is said which result is exact for every polygon and which is only an estimate for the road."
+    - "It is said which result is exact for every polygon without crossings and which is only an estimate for the road, and what the points cannot show, such as a narrow bend between two of them."
     - "The estimate of the radius comes with a reason why it can be wrong, and the second calculation is used to judge this."
     - "In 4. the lane is compared with the sharpest bend to its side, and also with places where two parts of the road come close to each other."
-  note: "A polygon has no curvature. A usual estimate at a corner is the outer angle divided by the mean length of its two sides. Small errors in the coordinates disturb it a lot if the points are close together. So more points need not give a better result."
+  note: "The straight sides of a polygon have the curvature $0$, and at its corners the curvature is not defined. A usual estimate at a corner is the outer angle divided by the mean length of its two sides. Small errors in the coordinates disturb it a lot if the points are close together. So more points need not give a better result."
   why: Curvature is defined by derivatives, and a map gives only points. The sum of all turns is safe against small errors, and the single bend is not. It is worth having seen this with your own numbers.
 - id: a-roller-of-your-own
   title: A roller of your own
@@ -38,12 +38,12 @@
 
     1. Write down the coordinates of the corners of a knotted polygon with at least six corners, not the one from the reading. Explain with a drawing with crossings why it is knotted.
     2. Compute its total turn. Improve it by moving corners. How small do you get?
-    3. Choose one direction and count the summits. Then choose many directions by chance and compute the mean number of summits. Compare it with 2.
+    3. Choose one direction in which no side is level and count the summits. Then choose many directions by chance, evenly over the sphere, leave out those with a level side, and compute the mean number of summits. Compare it with 2.
     4. Prove that no knotted polygon has the total turn $4\pi$ exactly, or say where your attempt gets stuck.
   good:
     - "The polygon has no crossings in space, and this has been checked, at least with a program."
     - "The argument for the knot names an invariant or a theorem, and does not only say that one cannot untie it."
     - "The comparison in 3. gives the number of directions and a rough size of the error by chance."
     - "In 4. it is clear what is proved and what is only believed."
-  note: "The total turn is $2\\pi$ times the mean number of summits, and with only one summit there is no knot. So with exactly $4\\pi$ almost every direction would have to show exactly two summits. Look for directions close to a corner that show more."
+  note: "The total turn is $2\\pi$ times the mean number of summits, and with only one summit in a direction without a level side there is no knot. So with exactly $4\\pi$ almost every direction would have to show exactly two summits. Look for directions close to a corner that show more."
   why: The bound is a theorem about all knots, and a good example is a search. The two together show how sharp a theorem is.

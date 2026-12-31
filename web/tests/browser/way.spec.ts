@@ -163,6 +163,26 @@ test("long combined journeys and phone journeys default to the tree and can swit
   await expect(page.locator(".tree")).toBeVisible();
 });
 
+test("the tree shows a long line only for the stage that is pointed at or chosen", async ({ page }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const tree = page.locator("#pane .tree");
+  const far = tree.locator(".ways .far").first();
+  await expect(far).toHaveCSS("opacity", "0");
+  const stage = tree.locator(`[data-k="${(await far.getAttribute("data-e"))!.split("-")[1]}"]`);
+  await stage.hover();
+  await expect(far).toHaveCount(1);
+  await expect.poll(() => tree.locator(".far.shows").count()).toBeGreaterThan(0);
+  await expect(tree.locator(".far.shows").first()).toHaveCSS("opacity", "1");
+  await page.mouse.move(5, 5);
+  await expect(tree.locator(".shows")).toHaveCount(0);
+  await stage.click();
+  await expect(tree.locator(".far.lit").first()).toHaveCSS("opacity", "1");
+  // No name is cut off on its card.
+  expect(await tree.locator(".stage").evaluateAll((l) => l.filter((e) => e.scrollHeight > e.clientHeight + 1).length)).toBe(0);
+});
+
 test("Close Reference returns to the opener, including from the alphabetical index", async ({ page }) => {
   await page.goto("/way");
   const open = page.getByRole("link", { name: "Find a journey" });

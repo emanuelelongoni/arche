@@ -1,5 +1,5 @@
 import { Way } from "./way.js";
-import { nodeTitle, treeTools, watchTitles } from "./tree.js";
+import { nodeTitle, treeTools, watchTitles, watchWays } from "./tree.js";
 import { Plan } from "./plan.js";
 import { Ref } from "./ref.js";
 import { KINDS } from "./reference.js";
@@ -41,6 +41,7 @@ export function mountWay(root) {
   let S, topics, has, keep, restore, goal, planOf, plan;
   let left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
   const titles = watchTitles(root, signal);
+  watchWays(root, signal);
   function mark(indices, value) {
     const at = Date.now();
     say((s) => {
@@ -452,7 +453,7 @@ export function mountWay(root) {
       placeTree(pane, o);
     }
   }
-  /** The mountain, and beside or beneath it the texts of the stage that was chosen. */
+  /** The poset, and beside or beneath it the texts of the stage that was chosen. */
   function placeTree(pane, o) {
     if (!o.stages[chosen]) return;
     pane.insertAdjacentHTML("afterend", stage(o, chosen));
@@ -471,10 +472,14 @@ export function mountWay(root) {
       up = new Set();
     const down = (j) => o.needs[j].forEach((i) => (on.add(`${i}-${j}`), down(i)));
     down(k);
-    on.forEach((e) => $(`[data-e="${e}"]`)?.classList.add("lit"));
+    on.forEach((e) => {
+      const way = $(`[data-e="${e}"]`);
+      way?.classList.add("lit");
+      way?.parentNode.append(way);
+    });
     const keepS = new Set([k, ...[...on].flatMap((e) => e.split("-").map(Number))]);
     $$(".stage").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.k)));
-    $$(".grown").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.i)));
+    $(".tree")?.classList.add("chosen");
   }
 
   /** The same journey from the first stage to the goal, with a rail for each line that is still open. */

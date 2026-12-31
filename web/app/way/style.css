@@ -1756,14 +1756,10 @@ main > section.scene,
 .under .lanes {
   margin-bottom: 18px;
 }
-/* The mountain. Its sky begins above the summit, and it is as wide as the window. */
+/* The poset: cards on the page itself, joined by lines that grow thinner towards the goal. */
 .view,
 main > section.view {
   padding: 0;
-  background: linear-gradient(var(--scene-sky), var(--scene-low) 260px, var(--scene-shore) 700px);
-}
-.view:has(.rails, .strands) {
-  background: none;
 }
 .under + .view {
   margin-top: 40px;
@@ -1791,59 +1787,78 @@ main > section.view {
 .tree {
   position: relative;
   margin: 0 auto;
-  overflow: hidden;
 }
 .tree > svg {
   position: absolute;
   inset: 0;
 }
-.tree .cloud {
-  fill: var(--scene-cloud);
+.rise-foot {
+  stop-color: color-mix(in oklab, var(--canopy) 68%, var(--air));
 }
-.tree .wash {
-  fill: var(--scene-wash);
-  mix-blend-mode: multiply;
-  pointer-events: none;
+.rise-top {
+  stop-color: color-mix(in oklab, var(--moss) 62%, var(--air));
 }
-.tree .ways path {
+.ways circle {
+  fill: color-mix(in oklab, var(--moss) 80%, var(--air));
+  transition: opacity 0.2s;
+}
+.ways path {
+  fill: var(--rise);
+  transition: opacity 0.2s;
+}
+.ways .gap {
   fill: none;
-  stroke-linecap: round;
+  stroke: var(--air);
 }
-.tree .ways .far {
-  opacity: 0.3;
+.ways .has {
+  fill: var(--read);
 }
-.tree .ways path.lit {
-  stroke: #ffcf7d;
-  stroke-width: 6;
+.ways .far {
+  opacity: 0;
+}
+/* With a stage chosen, or under the pointer, only its own way stands out, and all of it is seen. */
+:is(.tree.chosen, .tree.shown) .ways :is(path, circle) {
+  opacity: 0.16;
+}
+:is(.tree.chosen, .tree.shown) .ways :is(.far, .gap) {
+  opacity: 0;
+}
+.tree .ways :is(.lit, .shows):not(.has) {
+  fill: var(--canopy);
+}
+.tree .ways.ways :is(.lit, .shows) {
   opacity: 1;
 }
 .stage {
   position: absolute;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   margin: 0;
-  padding: 0 0 6px;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  color: color-mix(in oklab, var(--own, var(--scene-ink)) var(--scene-own), var(--scene-ink));
+  padding: 8px 9px;
+  border: 1.3px solid color-mix(in oklab, var(--moss) 62%, var(--air-2));
+  border-radius: 15px;
+  background: var(--air-2);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 7%, transparent), 0 7px 18px -8px color-mix(in srgb, var(--shade) 20%, transparent);
+  color: var(--ink);
   text-align: center;
-  line-height: 1.06;
-  -webkit-text-stroke: 5px var(--scene-halo);
-  paint-order: stroke;
-  transition: opacity 0.25s;
+  line-height: 1.1;
+  transition: opacity 0.2s, border-color 0.2s, translate 0.2s;
 }
 .stage b {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  padding: 3px 3px 4px;
-  margin: -3px -3px 0;
+  padding-bottom: 1px;
   font-weight: 400;
   font-style: italic;
   font-size: 17px;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  hyphens: auto;
 }
 .stage small,
 .pocket-stage a span small,
@@ -1854,33 +1869,55 @@ main > section.view {
   text-transform: capitalize;
   color: inherit;
 }
-.stage.now b {
-  color: var(--fruit-ink);
+.stage .leaves {
+  justify-content: center;
+  gap: 2px 3px;
+}
+.stage svg.leaf {
+  width: 7px;
+  height: 11px;
+}
+.stage .dots2 {
+  margin: 0;
+}
+.stage:hover {
+  border-color: var(--canopy);
+}
+.stage.part {
+  border-color: color-mix(in srgb, var(--read) 50%, var(--air-2));
+}
+.stage.has {
+  border-color: var(--read);
+  background: color-mix(in srgb, var(--read-soft) 50%, var(--air-2));
+}
+.stage.now {
+  border: 2px solid var(--read);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--read) 20%, transparent), 0 10px 26px -8px color-mix(in srgb, var(--read) 50%, transparent);
+}
+/* A goal hangs at the top as a ripe fruit, in its own colour. */
+.stage.goal {
+  border: 2px solid var(--own);
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--own) 17%, var(--air-2));
 }
 .stage.goal b {
   font-size: 19px;
 }
-.stage:hover b,
-.stage[aria-pressed="true"] b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+.stage[aria-pressed="true"] {
+  outline: 2px solid var(--canopy);
+  outline-offset: 4px;
 }
-.stage .dots2 {
-  margin-top: 3px;
+/* A card stays opaque, or the lines behind it would run through its name. */
+.stage.dim {
+  border-color: color-mix(in oklab, var(--moss) 22%, var(--air-2));
+  box-shadow: none;
 }
-.grown {
-  transition: opacity 0.25s;
-}
-.dim {
-  opacity: 0.24;
+.stage.dim > * {
+  opacity: 0.36;
 }
 .cloth {
   transform-box: fill-box;
   transform-origin: left;
-}
-.cloth--left {
-  transform-origin: right;
 }
 @media (prefers-reduced-motion: no-preference) {
   .cloth {
@@ -1892,7 +1929,7 @@ main > section.view {
     }
   }
 }
-/* The texts of a stage, over the mountain. */
+/* The texts of a stage, over the poset. */
 .sheet-over {
   position: fixed;
   z-index: 7;
@@ -1975,14 +2012,14 @@ main > section.view {
     left: max(28px, calc((100vw - 1240px) / 2));
   }
 }
-/* The same mountain beside a text, in a window of its own. */
+/* The same poset beside a text, in a window of its own. */
 .pocket .tree-pane {
   flex: 1;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   border-radius: 14px;
-  background: linear-gradient(var(--scene-sky), var(--scene-shore) 400px);
+  background: var(--air);
 }
 .pocket .stage {
   scroll-margin: 12px;
@@ -1990,10 +2027,6 @@ main > section.view {
 .pocket .stage b {
   font-size: 16px;
   hyphens: auto;
-}
-.pocket .stage.here b {
-  text-decoration: underline 2px;
-  text-underline-offset: 3px;
 }
 #held small {
   display: block;

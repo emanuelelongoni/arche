@@ -1,5 +1,5 @@
 import { Way } from "./way.js";
-import { climb } from "./climb.js";
+import { poset, width } from "./poset.js";
 
 // The landscape previews, the planner and the reader's account use the same
 // stages, layout, colours and progress. Only the space for the drawing differs.
@@ -34,7 +34,7 @@ export function treeTools({ R, topics, S, has }) {
   function tree(o, { small, chosen, room = 390, compact = false } = {}) {
     const nx = next(o),
       kinds = o.stages.map((s) => state(s, nx));
-    if (!small) return mountain(o, { nx, kinds, chosen, room, compact });
+    if (!small) return cards(o, { nx, kinds, chosen, room, compact });
     const L = Way.layout(o.needs, { w: 16, h: 16, gap: 20, row: 38 });
     const held = o.stages.map((_, k) => {
       let c = 0;
@@ -60,31 +60,48 @@ export function treeTools({ R, topics, S, has }) {
     });
     return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="${compact ? "group" : "img"}" aria-label="${o.stages.length} stages"><g class="lines">${line}</g>${buds.join("")}</svg>`;
   }
-  /** The stages as chapters on a mountain. Each is a button over its tree and its name. */
-  function mountain(o, { nx, kinds, chosen, room, compact }) {
-    const colour = (s) => (s.for ? css(ink(s.for[0])) : "#1b3a2b");
+  /** The stages as cards. A leaf is a text, and it is golden once it has been read. */
+  function cards(o, { nx, kinds, chosen, room, compact }) {
     const titles = o.stages.map((s) => nodeTitle(name(s)));
-    const M = climb(
+    const W = Math.max(compact ? 240 : 280, Math.floor(room));
+    const M = poset(
       o.stages.map((s, k) => ({
-        leaves: s.read.map((i) => (has(i) ? "has" : i === nx ? "now" : "")),
+        lines: lines(name(s), width(W) - 22),
+        leaves: s.read.length,
+        more: (s.kind ? 1 : 0) + (s.for && !s.fruit ? 1 : 0),
         done: kinds[k] === "has",
         now: kinds[k] === "now",
-        size: titles[k].length,
-        goal: s.fruit ? colour(s) : null,
       })),
       o.needs,
-      { width: Math.max(compact ? 240 : 280, Math.floor(room)), compact, summit: !o.stages.some((s) => s.fruit) },
+      { width: W, compact },
     );
     const nodes = o.stages.map((s, k) => {
       const [x, y] = M.at[k];
       const marks = s.for && !s.fruit ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : "";
-      const said = s.read.length ? `<span class="sr">, ${s.read.filter(has).length} of ${s.read.length} read</span>` : "";
       return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${titles[k]}"
         ${kinds[k] === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
-        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.over).toFixed(1)}px;width:${M.cell.toFixed(1)}px;padding-top:${M.over + 5}px${s.fruit && s.for ? `;--own:${colour(s)}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${said}${marks}</button>`;
+        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.tall[k] / 2).toFixed(1)}px;width:${M.cell}px;height:${M.tall[k]}px${s.fruit && s.for ? `;--own:${css(ink(s.for[0]))}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${s.read.length ? leaves(s.read, nx) : ""}${marks}</button>`;
     });
     return `<div class="tree" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
   }
+  /** How many lines a name takes on a card. The names are measured, so that no card is too high or too low. */
+  const pen = document.createElement("canvas").getContext("2d");
+  pen.font = `italic 400 17px ${getComputedStyle(document.body).fontFamily}`;
+  const lines = (html, wide) => {
+    const box = document.createElement("span");
+    box.innerHTML = html;
+    box.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
+    let n = 1,
+      x = 0;
+    for (const word of box.textContent.trim().split(/\s+/)) {
+      const w = pen.measureText(word).width * 1.02;
+      if (x && x + 4 + w > wide) (n++, (x = w));
+      else x += (x ? 4 : 0) + w;
+      // A word that is too long is broken by the browser.
+      if (x > wide) (n++, (x -= wide));
+    }
+    return Math.min(4, n);
+  };
   const name = (s) => s.h + (s.part ? `, part ${s.part}` : "");
 
   /** All goals in one tree: each stage once, with the colours of the goals that it serves. */
@@ -138,6 +155,37 @@ export function nodeTitle(html) {
   box.innerHTML = html;
   box.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
   return box.textContent.trim().replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+}
+
+/** Under the pointer or the keyboard, a stage shows everything that it rests on. */
+export function watchWays(root, signal) {
+  let on = null;
+  const clear = () => {
+    on?.closest(".tree")?.classList.remove("shown");
+    on?.closest(".tree")?.querySelectorAll(".shows").forEach((el) => el.classList.remove("shows"));
+    on = null;
+  };
+  const over = (e) => {
+    const stage = e.target.closest?.(".tree .stage");
+    if (stage === on || (e.pointerType && e.pointerType !== "mouse") || (e.type === "focusin" && !stage?.matches(":focus-visible"))) return;
+    clear();
+    const tree = stage?.closest(".tree");
+    if (!tree || tree.classList.contains("chosen")) return;
+    on = stage;
+    const ways = [...tree.querySelectorAll("[data-e]")].map((el) => [el, ...el.dataset.e.split("-")]),
+      seen = new Set();
+    const down = (k) => {
+      if (seen.has(k)) return;
+      seen.add(k);
+      for (const [el, from, to] of ways) if (to === k) (el.classList.add("shows"), el.parentNode.append(el), down(from));
+    };
+    down(stage.dataset.k);
+    if (seen.size > 1) tree.classList.add("shown");
+  };
+  root.addEventListener("pointerover", over, { signal });
+  root.addEventListener("pointerleave", clear, { signal });
+  root.addEventListener("focusin", over, { signal });
+  root.addEventListener("focusout", clear, { signal });
 }
 
 /** The label must sit outside the scrolling tree, including on the very top row. */

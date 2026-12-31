@@ -1,5 +1,5 @@
 import { surface } from "./surface.js";
-import { centreTree, treeTools, watchTitles } from "./tree.js";
+import { centreTree, treeTools, watchTitles, watchWays } from "./tree.js";
 
 /** A window on the current journey, without replacing the open text. */
 export function mountPanel(host, D, journey, signal) {
@@ -14,6 +14,7 @@ export function mountPanel(host, D, journey, signal) {
   const [pane, tools, details] = root.children;
   const toggle = tools.querySelector("button");
   const titles = watchTitles(root, signal);
+  watchWays(root, signal);
   const here = location.pathname;
   const href = (i) => R[i].href;
   const isHere = (i) => href(i) === here || href(i) === here + location.hash;

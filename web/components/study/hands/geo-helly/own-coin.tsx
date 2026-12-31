@@ -19,6 +19,9 @@ export default function OwnCoin() {
   const [p, set] = useState(GIVEN[0].p);
   const { c, r, by, t } = smallest(p);
   const mean: P = [0, 1].map((k) => p.reduce((a, q) => a + q[k], 0) / p.length) as unknown as P;
+  const at = (i: number, k: number) => p[i][0] === p[k][0] && p[i][1] === p[k][1];
+  /** Crumbs at the same place as one that is named, which could be named in its stead. */
+  const twins = by.flatMap((i) => p.flatMap((_, k) => (k !== i && at(i, k) ? [k] : [])));
   const same = Math.hypot(mean[0] - c[0], mean[1] - c[1]) < 1e-9;
   const d = Math.max(...p.flatMap((a) => p.map((b) => Math.hypot(a[0] - b[0], a[1] - b[1]))));
   return (
@@ -30,7 +33,8 @@ export default function OwnCoin() {
           v={v}
           points={p}
           move={(i, q) => set(p.map((x, k) => (k === i ? q : x)))}
-          kinds={p.map((_, i) => (by.includes(i) ? "a" : "b"))}
+          kinds={p.map((_, i) => (by.some((k) => at(i, k)) ? "a" : "b"))}
+          marks={p.map((_, i) => (p.findIndex((_, k) => at(i, k)) === i ? p.flatMap((_, k) => (at(i, k) ? [LETTERS[k]] : [])).join("") : ""))}
           says={`The smallest disc has a radius of about ${dec(r)} and is held by ${by.map((i) => LETTERS[i]).join(", ")}`}
           over={
             <>
@@ -45,6 +49,7 @@ export default function OwnCoin() {
         </Field>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as CSSProperties}>
           <p className="big">{by.length === 1 ? "All crumbs lie on one heap." : `Held by ${by.map((i) => LETTERS[i]).join(by.length > 2 ? ", " : " and ")}. The radius is about ${dec(r)}.`}</p>
+          {by.length > 1 && twins.length > 0 && <p>Some crumbs lie at the same place as one of these. Each of them could be named in its stead.</p>}
           {same && <p>Here the mean and the centre are the same point.</p>}
           {by.length > 1 && (
             <>

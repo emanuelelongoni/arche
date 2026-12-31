@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Scrub } from "../kit";
-import { Said, graph } from "../ana-shared/plot";
+import { Said, graph, round } from "../ana-shared/plot";
 import { dec } from "../numbers";
 import { beyond } from "./near";
 
@@ -25,8 +25,8 @@ export default function Edge() {
           <path className="rl-wash" d={`${graph(f, X, Y, 0, 5.2, 120)}V290H40Z`} />
           <path className="rl-a" d={graph(f, X, Y, 0, 5.2, 120)} />
           <path className="rl-b" d={graph((s) => Math.exp(-s), X, Y, 0, 5.2, 120)} strokeDasharray="8 7" />
-          <path className="rl-dash" d={`M${X(mean)} 290V${Y(f(mean))}`} />
-          <circle className="rl-dot" cx={X(mean)} cy={290} r="6" />
+          <path className="rl-dash" d={`M${round(X(mean))} 290V${round(Y(f(mean)))}`} />
+          <circle className="rl-dot" cx={round(X(mean))} cy={290} r="6" />
         </svg>
         <Said tall="14em">
           <p className="big">

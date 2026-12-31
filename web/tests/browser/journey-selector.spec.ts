@@ -31,6 +31,7 @@ for (const width of [390, 1440]) {
     await expect(preview(page).locator(".bar")).toContainText("0 of " + count);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     expect(await tree(page).count()).toBeGreaterThan(8);
+    await preview(page).getByRole("button", { name: "The way up" }).click();
     await expect(preview(page).locator(".stage.now")).toBeInViewport();
     await preview(page).getByRole("button", { name: "Back to results" }).click();
     await expect(box).toHaveValue("Analysis");

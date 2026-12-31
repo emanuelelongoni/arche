@@ -14,7 +14,8 @@ for (const width of [390, 1440]) {
       const names: Labels = {};
       Object.assign(window, { namesOnLand: names });
       CanvasRenderingContext2D.prototype.fillText = function (name, x, y, ...rest) {
-        if (this.canvas.closest(".wood")) names[name] = { x, y, width: this.measureText(name).width };
+        // The names stand on a layer of their own, which is laid on the land.
+        names[name] = { x, y, width: this.measureText(name).width };
         draw.call(this, name, x, y, ...rest);
       };
     });

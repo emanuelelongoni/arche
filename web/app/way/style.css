@@ -142,15 +142,15 @@ figcaption span {
   height: min(400px, 54vh);
   margin: 10px 0;
 }
-.lines path {
+.mini .lines path {
   fill: none;
   stroke: #b9c9a9;
   stroke-linecap: round;
 }
-.lines path.has {
+.mini .lines path.has {
   stroke: var(--canopy);
 }
-.lines path.lit {
+.mini .lines path.lit {
   stroke: var(--fruit);
 }
 .leaf {
@@ -426,18 +426,6 @@ ol {
 .next small {
   color: var(--fruit-ink);
 }
-.journey {
-  background: linear-gradient(#eef4e5, var(--air));
-  padding-bottom: 20px;
-}
-.journey header {
-  display: grid;
-  gap: 12px;
-  padding: 0 6px;
-}
-.journey h1 {
-  font-size: clamp(36px, 4vw, 46px);
-}
 .bar {
   font-size: 16px;
   color: var(--ink-3);
@@ -456,27 +444,8 @@ ol {
   height: 100%;
   background: var(--canopy);
 }
-.cols {
-  display: grid;
-  grid-template-columns: minmax(330px, 34%) minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-}
-aside {
-  position: sticky;
-  top: 84px;
-  max-height: calc(100vh - 100px);
-  overflow: auto;
-  display: grid;
-  gap: 18px;
-}
 .about {
   padding: 4px 6px;
-}
-.close-stage {
-  float: right;
-  font-size: 15px;
-  padding: 2px 6px 6px 10px;
 }
 .about h2 {
   font-size: 24px;
@@ -540,94 +509,21 @@ svg.leaf {
 .inquiry {
   font-size: 16px;
 }
-.shape {
-  text-align: right;
-  margin-bottom: 6px;
-}
 .pane {
   overflow-x: auto;
   padding: 6px 4px 30px;
 }
-.tree {
-  position: relative;
-  margin: 0 auto;
-}
-.tree svg.lines {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-.stage {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #fff;
-  border: 1.3px solid #c4d2b6;
-  border-radius: 13px;
-  padding: 7px 9px;
-  text-align: center;
-}
 math {
   font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
 }
-.stage b {
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.15;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.stage small, .pocket-stage a span small, .reads a small {
+.pocket-stage a span small,
+.reads a small {
   display: block;
   font-size: 14px;
   line-height: 1.15;
   text-transform: capitalize;
   color: inherit;
   opacity: 0.88;
-}
-.stage:has(small) b {
-  -webkit-line-clamp: 2;
-}
-.stage .leaves {
-  justify-content: center;
-  gap: 2px;
-}
-.stage svg.leaf {
-  width: 7px;
-  height: 12px;
-}
-.stage:hover {
-  border-color: var(--canopy);
-}
-.stage.has {
-  background: var(--soft);
-  border-color: var(--moss);
-}
-.stage.now {
-  border: 2px solid var(--fruit);
-  box-shadow: 0 0 0 5px rgba(219, 138, 42, 0.14);
-}
-.stage.goal {
-  background: var(--fruit);
-  border-color: var(--fruit);
-  color: #241300;
-}
-.stage.goal b {
-  font-style: italic;
-  font-size: 17px;
-}
-.stage.dim {
-  opacity: 0.38;
-}
-.stage[aria-pressed="true"] {
-  outline: 2px solid var(--canopy);
-  outline-offset: 3px;
-  opacity: 1;
 }
 .rails li {
   position: relative;
@@ -758,9 +654,6 @@ math {
   margin: 0 auto;
   padding: 44px 20px;
 }
-.crumbs {
-  font-size: 16px;
-}
 .sheet {
   margin: 28px 0;
   padding: 46px 30px;
@@ -827,14 +720,6 @@ details > summary {
   .mini {
     height: 270px;
   }
-  .cols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  aside {
-    position: static;
-    max-height: none;
-  }
   .bar span {
     width: 100%;
   }
@@ -872,178 +757,6 @@ details > summary {
 }
 .rails > li > button > span {
   flex: none;
-}
-
-.hero--wood {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-  gap: 36px;
-  padding-right: max(20px, calc((100vw - 1480px) / 2)) !important;
-  align-items: start;
-}
-.hero--wood > div {
-  padding-top: min(5vh, 44px);
-}
-.wood,
-.way {
-  position: relative;
-  height: min(76vh, 760px);
-  min-height: 420px;
-}
-.wood canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 16px;
-  cursor: grab;
-  touch-action: pan-y;
-  font-family: inherit;
-}
-.wood canvas:active {
-  cursor: grabbing;
-}
-.wood-top {
-  position: absolute;
-  inset: auto 64px 6px 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 14px;
-  pointer-events: none;
-}
-.wood-top > * {
-  pointer-events: auto;
-}
-.where {
-  font-size: 16px;
-  color: var(--ink-3);
-  background: rgba(250, 252, 247, 0.86);
-  border-radius: 12px;
-  padding: 3px 9px;
-}
-.where .link {
-  padding: 4px 0;
-}
-.icon {
-  border: 1px solid var(--rule);
-  background: #fff;
-  border-radius: 99px;
-  padding: 7px 14px;
-  font-size: 16px;
-  min-height: 40px;
-  white-space: nowrap;
-}
-.icon:hover {
-  background: var(--soft);
-}
-.wood-zoom {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  display: grid;
-  gap: 6px;
-}
-.wood-zoom .icon {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  font-size: 22px;
-}
-.way {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
-}
-.hero .way .mini-a {
-  flex: 1;
-  width: 100%;
-  padding: 0;
-}
-.way .mini {
-  height: 100%;
-  margin: 0;
-  max-height: 420px;
-}
-.way > .link {
-  align-self: start;
-}
-.way p .link {
-  padding: 9px 12px;
-}
-.way figcaption small,
-.way figcaption b,
-.way figcaption span {
-  display: block;
-}
-.way figcaption b {
-  font-size: 30px;
-  margin: 2px 0;
-}
-.way figcaption {
-  padding: 10px 0;
-}
-.way-root.wide {
-  overflow: hidden;
-}
-.wide .wood {
-  position: fixed;
-  inset: 0;
-  height: auto;
-  z-index: 20;
-  background: linear-gradient(#eef4e5, var(--air));
-}
-.wide .wood canvas {
-  touch-action: none;
-  border-radius: 0;
-}
-@media (max-width: 859px) {
-  .hero--wood {
-    grid-template-columns: minmax(0, 1fr);
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-  }
-  .hero--wood > div {
-    padding-top: 0;
-  }
-  .wood {
-    height: min(52vh, 416px);
-    min-height: 340px;
-    margin: 0 -14px;
-  }
-  .way {
-    height: auto;
-    min-height: 0;
-  }
-  .way .mini {
-    height: 240px;
-  }
-  .wood-top {
-    inset: auto 60px 6px 6px;
-  }
-}
-.hero .way p a {
-  display: inline-block;
-  padding: 9px 20px;
-  border-radius: 99px;
-}
-.wood {
-  height: min(70vh, 740px);
-}
-.wood canvas {
-  background: linear-gradient(#eef4e5, #fafcf7);
-}
-.wood-top {
-  inset: auto 8px 8px 8px;
-}
-.wood-zoom {
-  display: none;
-}
-.crumb b {
-  font-weight: 400;
-  font-style: italic;
-}
-.wide .wood canvas {
-  background: none;
 }
 .dot {
   display: inline-block;
@@ -1275,19 +988,6 @@ details > summary {
   border-radius: 50%;
 }
 @media (max-width: 859px) {
-  .wood {
-    height: min(74vh, 600px);
-    margin: 0 -20px;
-  }
-  .wood canvas {
-    border-radius: 0;
-  }
-  .wide .wood {
-    margin: 0;
-  }
-  .cols > * {
-    order: 0;
-  }
   #tray {
     bottom: max(12px, env(safe-area-inset-bottom));
     flex-direction: column;
@@ -1321,34 +1021,6 @@ details > summary {
 }
 .for .dot {
   margin-right: 7px;
-}
-.wood-top .icon {
-  flex: none;
-}
-@media (max-width: 859px) {
-  .where {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .where .crumb {
-    display: flex;
-    min-width: 0;
-  }
-  .where:has(.crumb) .crumb b,
-  .crumb .sl,
-  .crumb .link:not(:nth-last-of-type(1)) {
-    display: none;
-  }
-  .crumb .link:nth-last-of-type(1) {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .crumb .link:nth-last-of-type(1)::before {
-    content: "Back to ";
-  }
 }
 
 .shelf {
@@ -1623,9 +1295,6 @@ details > summary {
   .shelf select {
     padding: 9px 14px;
   }
-  .crumbs {
-    line-height: 1.6;
-  }
 }
 @media (max-width: 859px) {
   .tries {
@@ -1647,13 +1316,6 @@ details > summary {
     margin: 0;
     min-height: 44px;
   }
-  .hero--wood {
-    gap: 4px;
-  }
-  .hero--wood .lead {
-    font-size: 18px;
-    margin: 0.5em 0;
-  }
   .shelf .shape {
     flex-wrap: nowrap;
   }
@@ -1668,87 +1330,12 @@ details > summary {
     white-space: nowrap;
   }
 }
-.wood canvas {
-  background: none;
-}
-.way p .link {
-  padding: 9px 12px;
-}
-.way p .btn {
-  margin: 4px 2px;
-}
-.tree-pane {
-  border-radius: 18px;
-  border: 1px solid var(--rule);
-  background: linear-gradient(160deg, #fafcf7a8, #eef4e5);
-  max-height: min(68dvh, 720px);
-  overflow: auto;
-}
-.view .shape {
-  scroll-margin-top: 82px;
-}
-.view .shape[role="group"] {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.view .hint {
-  color: var(--ink-3);
-  font-size: 16px;
-  text-align: left;
-  margin-right: auto;
-}
-.view .lanes {
-  margin-top: 28px;
-}
 @media (max-width: 859px) {
-  .journey {
-    padding-top: 20px;
-  }
-  .journey header {
-    gap: 6px;
-  }
-  .journey:not(.several) aside {
-    display: contents;
-  }
-  .journey:not(.preview) .others,
-  .journey .missing {
-    order: 2;
-  }
-  .journey:not(.preview) .next {
-    padding: 16px 18px 10px;
-  }
-  .journey:not(.preview) .next h2 {
-    font-size: 25px;
-  }
   .next .actions {
     margin-top: 10px;
   }
   .next .actions + details {
     margin-top: 12px;
-  }
-  .journey .cols {
-    gap: 14px;
-  }
-  .journey .bar {
-    font-size: 15px;
-  }
-  .view .hint {
-    font-size: 15px;
-    line-height: 1.25;
-  }
-  .tree-pane {
-    max-height: clamp(238px, 31dvh, 360px);
-  }
-  .preview .tree-pane {
-    max-height: clamp(250px, 49dvh, 500px);
-  }
-  .preview .view:has(.about) .tree-pane {
-    max-height: clamp(238px, 31dvh, 360px);
-  }
-  .view > .about {
-    max-height: 32dvh;
-    overflow: auto;
   }
 }
 
@@ -1769,7 +1356,6 @@ details > summary {
   flex: 1;
   max-height: none;
   min-height: 0;
-  padding: 14px 6px;
   border-radius: 14px;
   overscroll-behavior: contain;
 }
@@ -1916,5 +1502,574 @@ details > summary {
   .reference .plus {
     width: 44px;
     height: 44px;
+  }
+}
+
+/* The country behind a page. It fills the section, and what the page says stands before it. */
+main > section.scene,
+.journey > section.scene {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  overflow: hidden;
+  background: #cfe6dc;
+}
+.scene .wood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+}
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  font-family: inherit;
+}
+.scene canvas:focus-visible {
+  outline-offset: -4px;
+}
+.scene {
+  pointer-events: none;
+}
+.scene :is(.wood, .card, .on > *) {
+  pointer-events: auto;
+}
+/* On a narrow window the page stands above the land or below it. */
+.scene .on {
+  padding: 22px 20px 0;
+}
+.scene--find .on {
+  margin-bottom: 58svh;
+}
+.scene #held:not([hidden]) {
+  margin: 0 12px 12px;
+}
+@media (max-width: 859px) {
+  .journey > section.scene,
+  main > section.scene.journey {
+    padding-top: 50svh;
+  }
+}
+.journey .on {
+  padding: 0 12px 12px;
+}
+.scene.deep :is(.on, #held) {
+  visibility: hidden;
+}
+.scene h1 {
+  font-size: clamp(34px, 9.4vw, 54px);
+}
+.scene .lead {
+  color: var(--ink);
+  margin: 0.5em 0 0.8em;
+  font-size: 19px;
+}
+.scene[data-sun="night"] .on > :not(.card, .ask),
+.scene[data-sun="night"] .tries > span {
+  color: #faf3da;
+}
+.scene .ask {
+  margin: 0;
+}
+.scene .tries button {
+  color: var(--ink);
+}
+.card {
+  position: relative;
+  background: #fdfef9;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 14px 34px rgb(20 50 40 / 0.22);
+}
+.card h1 {
+  font-size: clamp(27px, 7vw, 36px);
+}
+#held h2 {
+  font-size: clamp(26px, 7vw, 34px);
+  padding-right: 34px;
+}
+#held p {
+  margin: 8px 0 0;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+}
+.close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font: 26px/1 var(--font-body, serif);
+}
+/* Where one is, once one has come nearer. */
+.where {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: auto;
+  padding: 5px 6px 5px 4px;
+  border-radius: 99px;
+  background: #fdfef9;
+  box-shadow: 0 8px 24px rgb(20 50 40 / 0.2);
+  line-height: 1.15;
+}
+.where:empty {
+  display: none;
+}
+.where > * {
+  flex: none;
+}
+.where .crumb {
+  flex: 0 1 auto;
+  padding-right: 8px;
+}
+.crumb b {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 19px;
+}
+.crumb .link {
+  padding: 4px 0;
+}
+.where .quiet {
+  flex: 0 1 auto;
+  padding-right: 14px;
+}
+.where .up {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 22px;
+}
+.where .btn {
+  padding: 10px 18px;
+  font-size: 17px;
+}
+.sun {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  padding: 2px;
+  border-radius: 99px;
+  background: rgb(253 254 249 / 0.86);
+}
+.sun button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.sun i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.sun [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.scene--find .sun {
+  top: auto;
+  bottom: 10px;
+}
+.scene.deep .sun,
+.scene:has(#held:not([hidden])) .sun {
+  display: none;
+}
+/* The next step stands on the card without a frame of its own. */
+.card .next {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-top: 12px;
+}
+.card .next h2 {
+  font-size: clamp(23px, 6vw, 29px);
+}
+.card .others {
+  padding: 0;
+  margin-top: 4px;
+}
+.card .missing {
+  padding: 8px 0 0;
+}
+.under .lanes {
+  margin-bottom: 18px;
+}
+/* The mountain. Its sky begins above the summit, and it is as wide as the window. */
+.view,
+main > section.view {
+  padding: 0;
+  background: linear-gradient(#cfe5e6, #eaf3ea 260px, #f7f3df 700px);
+}
+.view:has(.rails, .strands) {
+  background: none;
+}
+.under + .view {
+  margin-top: 40px;
+}
+.view .shape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 18px 20px 0;
+}
+.view .hint {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 16px;
+}
+.view .pane:not(.tree-pane) {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+.tree {
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.tree > svg {
+  position: absolute;
+  inset: 0;
+}
+.tree .ways path {
+  fill: none;
+  stroke-linecap: round;
+}
+.tree .ways .far {
+  opacity: 0.3;
+}
+.tree .ways path.lit {
+  stroke: #ffcf7d;
+  stroke-width: 6;
+  opacity: 1;
+}
+.stage {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #15281e;
+  text-align: center;
+  line-height: 1.06;
+  -webkit-text-stroke: 5px rgb(253 253 240 / 0.84);
+  paint-order: stroke;
+  transition: opacity 0.25s;
+}
+.stage b {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 3px 3px 4px;
+  margin: -3px -3px 0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.stage small,
+.pocket-stage a span small,
+.reads a small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.15;
+  text-transform: capitalize;
+  color: inherit;
+}
+.stage.now b {
+  color: var(--fruit-ink);
+}
+.stage.goal b {
+  font-size: 19px;
+}
+.stage:hover b,
+.stage[aria-pressed="true"] b {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.stage .dots2 {
+  margin-top: 3px;
+}
+.grown {
+  transition: opacity 0.25s;
+}
+.dim {
+  opacity: 0.24;
+}
+.cloth {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+.cloth--left {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloth {
+    animation: wave 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes wave {
+    to {
+      transform: skewY(5deg) scaleX(0.93);
+    }
+  }
+}
+/* The texts of a stage, over the mountain. */
+.sheet-over {
+  position: fixed;
+  z-index: 7;
+  inset: auto 0 0;
+  max-height: 52dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: #fdfef9;
+  box-shadow: 0 -10px 40px rgb(20 50 40 / 0.24);
+}
+.sheet-over h2 {
+  padding-right: 40px;
+  font-size: 28px;
+}
+.sheet-over:focus {
+  outline: 0;
+}
+.reads .leaf.has {
+  fill: #dd8420;
+  stroke: #dd8420;
+}
+/* What has been read is gold everywhere. */
+.leaf.has {
+  fill: #dd8420;
+  stroke: #c06f14;
+}
+.leaf.now {
+  fill: #ffe9bd;
+  stroke: #dd8420;
+}
+.mini .lines path.has {
+  stroke: #dd8420;
+}
+.has > .knot {
+  background: #dd8420;
+  border-color: #dd8420;
+}
+.now > .knot {
+  background: #ffe9bd;
+  border-color: #dd8420;
+}
+.rails > li > svg path.has {
+  stroke: #dd8420;
+}
+.bar i {
+  background: #dd8420;
+}
+@media (min-width: 860px), (min-width: 600px) and (max-height: 500px) {
+  main > section.scene,
+  .journey > section.scene {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    grid-template-columns: clamp(280px, 34vw, 440px);
+    min-height: max(600px, calc(100svh - 64px));
+    padding: 28px 0 28px max(28px, calc((100vw - 1240px) / 2));
+  }
+  .scene .on,
+  .scene--find .on,
+  .scene #held:not([hidden]) {
+    margin: 0;
+    padding: 0;
+  }
+  .scene #held:not([hidden]) {
+    padding: 18px 20px;
+  }
+  .scene:has(#held:not([hidden])) :is(.lead, .wander) {
+    display: none;
+  }
+  .scene--find .sun {
+    top: 10px;
+    bottom: auto;
+  }
+  .scene:has(#held:not([hidden])) .sun {
+    display: flex;
+  }
+  .sheet-over {
+    inset: auto max(28px, calc((100vw - 1240px) / 2)) 28px auto;
+    width: 400px;
+    max-height: 72dvh;
+    border-radius: 20px;
+  }
+  .sheet-over--left {
+    right: auto;
+    left: max(28px, calc((100vw - 1240px) / 2));
+  }
+}
+/* The same mountain beside a text, in a window of its own. */
+.pocket .tree-pane {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: linear-gradient(#cfe5e6, #f7f3df 400px);
+}
+.pocket .stage {
+  scroll-margin: 12px;
+}
+.pocket .stage b {
+  font-size: 16px;
+  hyphens: auto;
+}
+.pocket .stage.here b {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+#held small {
+  display: block;
+  padding-right: 40px;
+  line-height: 1.25;
+}
+.scene .wander {
+  color: var(--ink);
+}
+.pane.tree-pane {
+  padding: 0;
+  overflow: hidden;
+}
+/* The account's own country, and what lies below it. */
+.scene--yours .on {
+  padding: 22px 20px 0;
+  margin-bottom: 56svh;
+}
+.scene--yours .sun {
+  top: auto;
+  bottom: 10px;
+}
+.scene--yours h2 {
+  font-size: clamp(38px, 10.4vw, 60px);
+}
+.scene--yours .on p {
+  margin: 8px 0 0;
+}
+section.scene--yours {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #cfe6dc;
+}
+.own {
+  display: grid;
+  gap: 36px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 20px 8px;
+}
+.own h3 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+.own a {
+  text-decoration: none;
+}
+.own a:hover > :first-child,
+.own__papers a:hover,
+.own p a {
+  text-decoration: underline;
+  text-decoration-color: var(--moss);
+}
+.own__ways a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 8px 0 12px;
+  font-size: 21px;
+  font-style: italic;
+}
+.own__ways small {
+  font-style: normal;
+}
+.own__ways svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 30px;
+  border-bottom: 2px solid #a9c08c;
+}
+.own__words {
+  display: grid;
+  gap: 18px;
+}
+.own__words a {
+  display: block;
+}
+.own__words div {
+  max-height: 7.8em;
+  overflow: hidden;
+  font-size: 19px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.own__words small {
+  font-style: italic;
+}
+.own__papers a {
+  display: block;
+  padding: 9px 0;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (min-width: 860px), (min-width: 600px) and (max-height: 500px) {
+  section.scene--yours {
+    display: grid;
+    align-content: center;
+    grid-template-columns: min(34vw, 440px);
+    min-height: max(320px, min(74svh, 760px));
+    padding: 28px 0 28px max(28px, calc((100vw - 1240px) / 2));
+  }
+  .scene--yours .sun {
+    top: 10px;
+    bottom: auto;
+  }
+  .scene--yours .on {
+    margin: 0;
+    padding: 0;
+  }
+  .own {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 56px;
+    padding: 44px 28px 8px;
   }
 }

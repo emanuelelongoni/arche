@@ -2,6 +2,7 @@ import { courseFor } from "../../lib/subjectKeys";
 import { Way } from "./way.js";
 import { makeJourney } from "./journey.js";
 import { answers, said, say } from "../../lib/study/next";
+import { EVERYTHING } from "../../lib/study/way";
 import { data } from "../../components/study/readings";
 
 // Share the catalogue between the planner, the account panel and the text controls.
@@ -101,7 +102,11 @@ export async function searchJourney() {
           ids.add(id);
           if (!g) (s.places ??= {})[href] = { title, kind };
         }
-        const [first, ...also] = ids;
+        ids.delete(EVERYTHING);
+        // The first one leads the journey, so it has to be one that this build knows. What was just added is.
+        const first = [...ids].find((x) => (x === id && !remove) || j.valid(x));
+        ids.delete(first);
+        const also = [...ids];
         s.goal = first ?? null;
         s.journey = s.goal;
         s.also = also;

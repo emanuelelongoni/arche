@@ -93,13 +93,23 @@ const Way = {};
     return S.map((_, k) => [...up[k]].filter((j) => ![...up[k]].some((x) => x !== j && all[x].has(j))));
   };
   /** Places for the stages: the goal on top, what needs nothing at the foot. Lines run through free places. */
-  Way.layout = (needs, { w, h, gap, row }) => {
+  Way.layout = (needs, { w, h, gap, row, most, thin = 12 }) => {
     const n = needs.length,
       lv = [];
     needs.forEach((l, k) => (lv[k] = l.length ? 1 + Math.max(...l.map((j) => lv[j])) : 0));
+    if (most) {
+      // At most so many beside one another: whoever comes later in the order stands higher.
+      const on = [];
+      needs.forEach((l, k) => {
+        let y = l.length ? 1 + Math.max(...l.map((j) => lv[j])) : 0;
+        while ((on[y] ?? 0) >= most) y++;
+        lv[k] = y;
+        on[y] = (on[y] ?? 0) + 1;
+      });
+    }
     // A stage that nothing below it holds goes up to where it is wanted, so that lines stay short.
     const over = needs.map((_, k) => needs.flatMap((l, i) => (l.includes(k) ? [i] : [])));
-    for (let k = n - 1; k >= 0; k--)
+    if (!most) for (let k = n - 1; k >= 0; k--)
       if (!needs[k].length && over[k].length) lv[k] = Math.max(0, Math.min(...over[k].map((i) => lv[i])) - 1);
     const top = Math.max(...lv),
       N = needs.map((_, k) => ({ k, lv: lv[k], w, up: [], dn: [], x: 0 }));
@@ -110,7 +120,7 @@ const Way = {};
       l.forEach((j) => {
         const via = [N[j]];
         for (let y = lv[j] + 1; y < lv[k]; y++) {
-          const v = { lv: y, w: 12, up: [], dn: [], x: 0 };
+          const v = { lv: y, w: thin, up: [], dn: [], x: 0 };
           rows[y].push(v);
           via.push(v);
         }
@@ -180,6 +190,7 @@ const Way = {};
     return {
       width: hi - lo,
       height: top * row + h,
+      lv,
       at: N.map((v) => [v.x, v.y]),
       lines: lines.map(({ from, to, via }) => ({ from, to, pts: via.map((v) => [v.x, v.y]) })),
     };

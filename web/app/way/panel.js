@@ -30,7 +30,7 @@ export function mountPanel(host, D, journey, signal) {
   tabStop(first);
   const position = () => {
     if (diagram.hidden) return;
-    if (details.hidden) tools.hidden = diagram.offsetWidth + 12 < pane.clientWidth && diagram.offsetHeight + 64 < pane.clientHeight;
+    if (details.hidden) tools.hidden = diagram.offsetWidth <= pane.clientWidth && diagram.offsetHeight + 64 < pane.clientHeight;
     // On small phones the open text can be low in the list. Keep it
     // within reach through rotation without scrolling the page underneath.
     const current = details.querySelector('a[aria-current="page"]');

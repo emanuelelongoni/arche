@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 A lump of clay can be rolled out to a thread, as thin as you like. Its volume stays the same.
 
-In mechanics one describes bodies by their places $q_1,q_2,\dots$ and their momenta $p_1,p_2,\dots$. For particles in the usual coordinates the momentum is the mass times the velocity in this direction, with its sign. A state is a point with the coordinates $(q,p)$. If one does not know the state exactly, one has a cloud of possible states, for example a ball. As time goes on, each state moves, and the cloud is deformed. With friction it may shrink to a point. But we look at motions without friction, as Hamilton described them. For them one of the first theorems says that the volume of the cloud stays the same.
+In mechanics one describes bodies by their places $q_1,q_2,\dots$ and their momenta $p_1,p_2,\dots$. If the forces only depend on the places and come from a potential, the momentum in a direction of the usual coordinates is the mass times the velocity in this direction, with its sign. (In a magnetic field the momentum that belongs to the place is a different one.) A state is a point with the coordinates $(q,p)$. If one does not know the state exactly, one has a cloud of possible states, for example a ball. As time goes on, each state moves, and the cloud is deformed. With friction it may shrink to a point. But we look at motions without friction, as Hamilton described them, in places and the momenta that belong to them. For them one of the first theorems says that the volume of the cloud stays the same.
 
 :::write guess line
 So can one, by clever forces of this kind, deform the cloud such that both $q_1$ and $p_1$ become almost certain? This would mean to press a ball into a thin tube around the space of the other coordinates. Guess.
@@ -112,7 +112,7 @@ Let $A$ be symplectic. The shadow of the image of a ball of radius $r$ on the pl
 :::
 
 :::recall guess
-One cannot, not even with a symplectic matrix that mixes everything. If a ball of radius $r$ is mapped into the tube $q_1^2+p_1^2\le R^2$, its shadow lies in a disc of radius $R$. So $\pi r^2\le\pi R^2$, and $r\le R$.
+One cannot, not even with a symplectic matrix that mixes everything. If a ball of radius $r$ is mapped into the tube $q_1^2+p_1^2\le R^2$ with the radius $R\ge0$, its shadow lies in a disc of radius $R$. So $\pi r^2\le\pi R^2$, and $r\le R$.
 :::
 
 But for $n\ge2$ the ball *can* be pressed into the tube $q_1^2+q_2^2\le\varepsilon^2$. The two places can both become almost certain, if one pays with the momenta. [The picture][^shadows] shows the matrix that halves both places and doubles both momenta. *The shape of the tube is not what counts. It counts whether the thin directions are partners.*
@@ -144,7 +144,7 @@ So if the powers $A,A^2,A^3,\dots$ stay bounded, all eigenvalues have the absolu
 
 The last sentence has a meaning for planets and for beams of particles. A motion that is repeated again and again, for example one turn in a ring, is called *stable* here if the powers of its matrix stay bounded. *And nothing can shrink on and on without something else growing.* For let $x\ne0$ and $A^kx\to0$. Choose a $y$ with $\omega(x,y)=1$. Then $1=|\omega(A^kx,A^ky)|\le|A^kx|\,|A^ky|$, so $|A^ky|$ grows beyond every bound.
 
-In a stable ring the beam may become thinner for some turns, but again and again it comes as close to its first width as you like. For among the bounded powers there is a sequence $A^{n_1},A^{n_2},\dots$ with $n_{j+1}>n_j$ that converges. Its limit has the determinant $1$, so it is invertible, and therefore $A^{n_{j+1}-n_j}=A^{n_{j+1}}(A^{n_j})^{-1}$ converges to the identity.
+In a stable ring a beam may become thinner for some turns. But if its states form a bounded set, its width comes as close to the first width as you like, again and again, after as many turns as you like. For among the bounded powers there is a sequence $A^{n_1},A^{n_2},\dots$ with $n_{j+1}>n_j$ that converges. Its limit has the determinant $1$, so it is invertible. Let $k_j=n_{2j}-n_j$. This is at least $j$, and $A^{k_j}=A^{n_{2j}}(A^{n_j})^{-1}$ converges to the identity. If all states of the beam satisfy $|x|\le M$, then each state $A^{k_j}x$ has at most the distance $M\,\|A^{k_j}-1\|$ from $x$, where $\|B\|$ is the largest length $|Bx|$ for $|x|\le1$. So the width in any direction changes by at most twice this number.
 
 :::write quadruple proof | Four at a time
 Let $A$ be a real symplectic matrix with four rows, and let $\lambda$ be an eigenvalue that is neither real nor of the absolute value $1$. Find all eigenvalues. Show that the characteristic polynomial of any symplectic matrix with four rows has the form $x^4-sx^3+tx^2-sx+1$.

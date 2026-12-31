@@ -85,7 +85,7 @@ In a space of finite dimension neither exists, because each step changes the dim
 
 *For vector spaces up and down are the same.* And now for the ring. If every way down in $R$ ends, or if every way up ends, then the same is true in each layer. For the subspaces of a layer $L/M_kL$ come from the ideals between $M_kL$ and $L$, so a way in the layer is a way in $R$. Hence each layer has a finite dimension $d_k$.
 
-Take a chain of different ideals in $R$. An ideal $J$ leaves in each layer a subspace, what of $J$ can be seen there. If $J$ grows, no subspace becomes smaller. And [at least one becomes larger][^somewhere]. So a chain of ideals has at most $d_1 + \cdots + d_n$ steps. And there is one with so many: go down in each layer one dimension at a time.
+Take a chain of different ideals in $R$. An ideal $J$ leaves in each layer a subspace, what of $J$ can be seen there. If $J$ grows, no subspace becomes smaller. And [at least one becomes larger][^somewhere]. So a chain of ideals has at most $d_1 + \cdots + d_n$ steps. And there is one with so many. Take the layers one after the other, from the top. In the layer $L/M_kL$ go down from the whole space to $0$ through subspaces, each one dimension smaller than the one before. They come from ideals between $L$ and $M_kL$. This gives $d_k$ steps that end at $M_kL$, and there the next layer begins.
 
 [^somewhere]: *A step shows somewhere.* Let $J \subseteq J'$ leave the same in every layer, and let $x$ be in $J'$. In the top layer $x$ looks like some $y$ in $J$. So $x - y$ lies one layer deeper, and in $J'$. Go on. At the bottom $x$ is a sum of elements of $J$.
 

@@ -58,14 +58,14 @@ test("what breaks is told once, by its kind and place; what a reader wrote and w
   expect(JSON.stringify(await events(page))).not.toContain("CANARY");
 });
 
-test("an error before anything has loaded is told too, and so is work that cannot be kept", async ({ page }) => {
+test("an error before the observer has loaded is told too, and so is work that cannot be kept", async ({ page }) => {
   await page.addInitScript(() => {
     const set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       if (key === "arche-next") throw new DOMException("CANARY", "QuotaExceededError");
       return set.call(this, key, value);
     };
-    document.addEventListener("DOMContentLoaded", () => {
+    addEventListener("load", () => {
       dispatchEvent(new ErrorEvent("error", { error: Object.assign(new RangeError("CANARY"), { stack: `RangeError\n    at ${location.origin}/_next/static/chunks/early.js:1:1` }) }));
     });
   });

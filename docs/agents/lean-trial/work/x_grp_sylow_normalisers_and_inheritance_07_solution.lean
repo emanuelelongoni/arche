@@ -14,23 +14,22 @@ lemma sylow_normalizer_self {G : Type*} [Group G] [Finite G] {p : ℕ} [Fact p.P
 lemma sylow_normalizer_eq_top_of_normal {G : Type*} [Group G] [Finite G] {p : ℕ}
     [Fact p.Prime] (P : Sylow p G) (hM : (normalizer (P : Set G)).Normal) :
     normalizer (P : Set G) = ⊤ := by
-  have hself := sylow_normalizer_self P
-  have hNG : normalizer (normalizer (P : Set G)) = ⊤ :=
-    (normalizer_eq_top_iff).2 hM
-  exact hself.symm.trans hNG
+  rw [← sylow_normalizer_self P]
+  exact (normalizer_eq_top_iff (H := normalizer (P : Set G))).mpr hM
 
 /-- If `N_G(P)` is normal then every element of `G` normalises `P`, so `P` is normal. -/
 lemma sylow_normal_of_normalizer_normal {G : Type*} [Group G] [Finite G] {p : ℕ}
     [Fact p.Prime] (P : Sylow p G) (hM : (normalizer (P : Set G)).Normal) :
-    (P : Subgroup G).Normal := by
-  have htop := sylow_normalizer_eq_top_of_normal P hM
-  exact (normalizer_eq_top_iff).1 htop
+    (P : Subgroup G).Normal :=
+  (normalizer_eq_top_iff (H := (P : Subgroup G))).mp
+    (sylow_normalizer_eq_top_of_normal P hM)
 
 /-- Conversely, if `P` is normal then `N_G(P) = G`, which is normal. -/
 lemma sylow_normalizer_normal_of_normal {G : Type*} [Group G] [Finite G] {p : ℕ}
     [Fact p.Prime] (P : Sylow p G) (hP : (P : Subgroup G).Normal) :
     (normalizer (P : Set G)).Normal := by
-  have htop : normalizer (P : Set G) = ⊤ := (normalizer_eq_top_iff).2 hP
+  have htop : normalizer (P : Set G) = ⊤ :=
+    (normalizer_eq_top_iff (H := (P : Subgroup G))).mpr hP
   rw [htop]
   infer_instance
 

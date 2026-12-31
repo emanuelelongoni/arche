@@ -29,12 +29,12 @@ export default function Film() {
   const top = f(t, peak);
   return (
     <>
-      <p>Run the clip back towards the time 0, and watch your pixel.</p>
+      <p>Run the clip back towards the time 0, and watch your pixel. Each block of the strip is as bright as the brightest point in it. The marked point on the graph and the number below belong to your exact pixel.</p>
       <Choose names={["the spot keeps its light", "the spot fades (brightness multiplied by √x)"]} at={fades} on={choose} label="The clip" />
       <svg ref={svg} viewBox="0 0 640 370" className="art maps" role="group" aria-label="A strip of pixels and the graph of its brightness">
         {Array.from({ length: N }, (_, k) => {
           const from = k / N;
-          // The brightest place of the pixel, so that the spot is seen also when it is narrower than a pixel.
+          // The brightest place of the block, so that the spot is seen also when it is narrower than a block.
           const p = clamp(peak, from, from + 1 / N);
           return (
             <g key={k}>

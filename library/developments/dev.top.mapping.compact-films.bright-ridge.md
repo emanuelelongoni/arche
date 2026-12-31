@@ -20,7 +20,7 @@ and at the time $0$ the whole strip is dark. Run the clip back to $0$ and watch 
 But at each time $t$ between $0$ and $1$ the pixel $x = t$ is fully bright. The bright spot runs to the left edge, and it never fades. Let us call this a *flash*. Does the picture go dark?
 
 :::write guess line | A form for each pixel
-Somebody else has a clip that is dark at the time $0$. You want to know whether, from some time back to $0$, the *whole* strip is darker than $\frac12$. Each pixel fills in a form, and you may read only finitely many of the forms. What must the form ask?
+Somebody else has a clip that is dark at the time $0$. You want to know whether, from some time back to $0$, the *whole* strip is darker than $\frac12$. Each pixel fills in a form, and you may read only finitely many of the forms. What could the form ask?
 :::
 
 ## Each pixel by itself
@@ -36,9 +36,9 @@ The first idea is to ask each pixel for its own life.
 Let $X$, $Y$, $Z$ be topological spaces. The set $C(X, Y)$ of all continuous maps from $X$ to $Y$ is a part of the product $Y^X$ of copies of $Y$, one for each place. Give it the topology of this part. A basic neighbourhood of $f$ asks only that the values at finitely many chosen places lie near the values of $f$ there. Then a family $z \mapsto f_z$ is continuous if and only if for each fixed $x$ the function $z \mapsto f_z(x)$ is continuous.
 :::
 
-So "each pixel changes continuously" is a respectable meaning, with a [topology of its own](/read/dev.top.built.product-map.all-coordinates). This is *convergence place by place*, or pointwise convergence. By this meaning our clip goes dark. *It does not see the flash*. Each basic neighbourhood looks at finitely many places. The bright spot has soon passed all of them except the place $0$, which is always dark.
+So "each pixel changes continuously" is a respectable meaning, with a [topology of its own](/read/dev.top.built.product-map.all-coordinates). This is *convergence place by place*, or pointwise convergence. By this meaning our clip goes dark. *It does not see the flash*. Each basic neighbourhood looks at finitely many places. At each of them the brightness tends to $0$, and at the place $0$ it is always $0$. So for all small enough times the picture passes the test.
 
-Now let us try to do better with the forms. Ask each pixel: "Up to which time are you darker than $\frac12$?" The pixel $x > 0$ answers: for all $t < (2 - \sqrt3) \, x$, which is about $0.27 \, x$. The pixel $0$ answers: for ever. Each answer is a good one. But there is no time that serves for all pixels, for [the answers come as near to $0$ as one likes][^compact].
+Now let us try to do better with the forms. Ask each pixel: "Up to which time are you darker than $\frac12$?" The pixel $x > 0$ is darker than $\frac12$ if $t^2 - 4tx + x^2 > 0$, that is, if $(t - 2x)^2 > 3x^2$. So it is dark for $t < (2 - \sqrt3) \, x$ and again for $t > (2 + \sqrt3) \, x$. It answers with the first of these, the one that reaches back to the time $0$: for all $t < (2 - \sqrt3) \, x$, which is about $0.27 \, x$. The pixel $0$ answers: for ever. Each answer is a good one. But there is no time that serves for all pixels, for [the answers come as near to $0$ as one likes][^compact].
 
 [^compact]: The strip is a compact space. This alone does not help, because the forms contain nothing to which it could be applied.
 
@@ -56,7 +56,7 @@ This is [the tube lemma](/read/dev.top.tube.projection.light-from-above).
 In our clip the pixel $0$ has no answer. Whatever neighbours and whatever time it writes down, the bright spot will pass through these neighbours during this time.
 
 :::recall guess
-The form has to ask for a rectangle: a time *together with* the neighbours for whom it also serves. A time for the pixel alone says nothing about any other pixel, so finitely many such forms say nothing about the rest.
+One way is to ask for a rectangle: a time *together with* the neighbours for whom it also serves. If these neighbours form an open set around the pixel, compactness finds the finitely many forms. A time for the pixel alone says nothing about any other pixel, so finitely many such forms say nothing about the rest.
 :::
 
 What does it mean that each pixel has an answer, for each *positive* brightness in the place of $\frac12$? It means that the brightness $f_t(x)$ is continuous at the points $(x, 0)$ *as a function of both variables together*. This is the condition that we have been looking for.
@@ -90,7 +90,7 @@ To show that a family is *not* a film, one need not know the greatest difference
 :::pause yes
 Now let the pixel $x$ have the brightness $\sqrt x \cdot \frac{2tx}{t^2 + x^2}$ for $t > 0$, and let the strip be dark at the time $0$. Again a spot runs to the left edge. Is this family a film?
 +++
-Yes. At the place $x = t$ the brightness is now $\sqrt t$, and it fades. (The brightest place is now a little further to the right, at $x = \sqrt3 \, t$ as long as this is at most $1$, and it fades too.) The brightness at $(x, t)$ is at most $\sqrt x$, so near $(0, 0)$ it is small because of the first factor. Near a point $(a, 0)$ with $a > 0$ we have $x > \frac a2$, and the second factor is at most $\frac{2t}x \le \frac{4t}a$. So there it is small because of the second. At the points with $t > 0$ the formula is continuous. *A spot that runs is not yet a flash.* It is one if its height does not tend to $0$.
+Yes. At the place $x = t$ the brightness is now $\sqrt t$, and it fades. (The brightest place is now a little further to the right. For a fixed $t > 0$ the derivative with respect to $x > 0$ is $\frac{t \sqrt x \, (3t^2 - x^2)}{(t^2 + x^2)^2}$. So the brightness grows up to $x = \sqrt3 \, t$ and falls after it, and the brightest place is the smaller of $\sqrt3 \, t$ and $1$. The brightness there is at most the square root of this number, so it fades too.) The brightness at $(x, t)$ is at most $\sqrt x$, so near $(0, 0)$ it is small because of the first factor. Near a point $(a, 0)$ with $a > 0$ we have $x > \frac a2$, and the second factor is at most $\frac{2t}x \le \frac{4t}a$. So there it is small because of the second. At the points with $t > 0$ the formula is continuous. *A spot that runs is not yet a flash.* It is one if its height does not tend to $0$.
 :::
 
 *Parameters need not be times.* Let $Z$ consist of the numbers $1, 2, 3, \dots$ and one new point $\infty$. Let each number be open by itself. Let the open sets around $\infty$ be all sets that contain $\infty$ and all but finitely many of the numbers. A family over $Z$ is a sequence $f_1, f_2, \dots$ with one more map $f_\infty$. It is continuous for $D$ if and only if the greatest difference between $f_n$ and $f_\infty$ tends to $0$. This is [uniform convergence](/read/dev.ana.exchange.limits.syrup-and-water). So uniform convergence of continuous functions on a compact space is not a new idea beside continuity. *It is the continuity of a film at a last picture.*

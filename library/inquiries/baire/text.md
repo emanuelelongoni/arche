@@ -12,6 +12,8 @@ Let us write a number together. It begins with $0.$, and then we write its digit
 
 You have a wish for it. Perhaps you want it to be a fraction. I want to spoil your wish, whatever it is.
 
+Wishes about digits are about the row that we write, even if the same number has a second row. ($0.7999\dots$ and $0.8000\dots$ are the same number, and only one of the two rows has a $7$ in it.)
+
 It looks fair. Each of us has infinitely many turns, nobody has the last word, and you may write a million digits at a time.
 
 :::piece pen
@@ -22,7 +24,7 @@ It looks fair. Each of us has infinitely many turns, nobody has the last word, a
 :::try observe
 Which of the four wishes can I spoil, and which not? Is there a moment at which it is decided?
 +++ Ours
-- "No $7$ in it" is lost at my first turn at the latest. If you have not written a $7$ yourself, I write one, and it stands there for ever.
+- "No $7$ in the written row" is lost at my first turn at the latest. If you have not written a $7$ yourself, I write one, and it stands there for ever.
 - The number that begins with $0.7071$ and whose square is $\frac12$ is lost at my first turn at the latest as well. If all your digits are right, I write one that is not.
 - "A fraction" is not lost at any single turn. After each turn there are still infinitely many fractions that begin like this. And yet it seems to be lost in the end.
 - "The $7$ comes again and again" cannot be spoiled. I may write what I like. At your next turn you write a $7$.
@@ -49,9 +51,9 @@ Look at what I did *not* do. I never thought about the whole number. At each tur
 The plan did not use anything about fractions except that they fit on a list. Take the numbers that solve an equation such as $x^5 - 3x + 1 = 0$, with integers as coefficients that are not all $0$. They [fit on a list too](A:nt.approx.transcendental-count). So I can also prevent the number from solving any such equation. It has been much harder to show this for a number that one knows, for $\pi$ for instance.
 
 :::try alone
-Suppose that you always write a single $5$. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
+Suppose that you always write a single $5$. The list has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
 +++ Ours
-Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given: it has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. Your digits are given, and my digits follow from a rule. At my first four turns the first fractions that can still come out are $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
+Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. At my first four turns the first fractions that can still come out are $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
 
 So the plan is more than a proof that there are numbers which are not fractions. It is a recipe for one, although the number will never have a name of its own.
 :::
@@ -85,7 +87,7 @@ A first answer, however rough. **Two people write one number together. Who decid
 
 Let us go back to the old rules and find out what the spoiled wishes have in common. A wish is a set of rows: all the rows with which you would be content.
 
-The simplest case was "no $7$ in it". Whatever has been written, I can go on in such a way that the wish is lost for ever. Let us give this a name. A set of rows is *thin* if every beginning can be continued to a longer beginning with which no row of the set begins.
+The simplest case was "no $7$ in the written row". Whatever has been written, I can go on in such a way that the wish is lost for ever. Let us give this a name. A set of rows is *thin* if every beginning can be continued to a longer beginning with which no row of the set begins.
 
 :::piece zoom
 :::
@@ -142,7 +144,7 @@ A set $F$ of numbers is *closed* if every number outside $F$ has an interval aro
 
 (The number can be chosen away from the two ends of the interval. For if everything between the ends belonged to $F$, the ends would belong to it too, since $F$ is closed.)
 
-So my plan works against a list of such sets as well. Nothing in it needs the line. Let us say it for any world with distances. A *ball* consists of all points of the world whose distance from some centre is less than some radius $r > 0$. A set is *closed* if around every point outside it there is a ball that is free of the set.
+So my plan works against a list of such sets as well. Nothing in it needs the line. Let us say it for any world with distances. The distance of two points is the same in both directions, it is $0$ if the two points are the same and positive if they are not, and a way through a third point is never shorter: $d(x, z) \le d(x, y) + d(y, z)$. A *ball* consists of all points of the world whose distance from some centre is less than some radius $r > 0$. A set is *closed* if around every point outside it there is a ball that is free of the set.
 
 The world must keep one promise.
 
@@ -165,7 +167,7 @@ If one chooses only a point outside $F_1$, then a point outside $F_2$ near to it
 +++ Another hint
 Each new ball lies in the one before and is free of the next set, together with its rim. How small should it be, so that the centres crowd together?
 +++ Ours
-Let $B_0$ be the given ball. Suppose that $B_{n-1}$ has been chosen. It is not contained in $F_n$, so it has a point $x_n$ outside $F_n$. As $F_n$ is closed, all points within some distance $r$ of $x_n$ are outside $F_n$ and also in $B_{n-1}$. Let $r_n$ be a number less than $r$ and at most $\frac1{2^n}$, and let $B_n$ be the ball round $x_n$ with the radius $r_n$. Then every point whose distance from $x_n$ is at most $r_n$ lies in $B_{n-1}$ and outside $F_n$.
+Let $B_0$ be the given ball. Suppose that $B_{n-1}$ has been chosen. It is not contained in $F_n$, so it has a point $x_n$ outside $F_n$. As $F_n$ is closed, there is an $r > 0$ such that all points closer than $r$ to $x_n$ are outside $F_n$. Take $r$ also at most as large as the radius of $B_{n-1}$ minus the distance of $x_n$ from the centre of $B_{n-1}$. Then all these points are in $B_{n-1}$ too, because a way through $x_n$ is never shorter. Let $r_n$ be a number less than $r$ and at most $\frac1{2^n}$, and let $B_n$ be the ball round $x_n$ with the radius $r_n$. Then every point whose distance from $x_n$ is at most $r_n$ lies in $B_{n-1}$ and outside $F_n$.
 
 All later centres lie in $B_n$. So any two of the centres $x_n, x_{n+1}, \dots$ are closer than $\frac2{2^n}$, and the centres crowd together. As the world is complete, they tend to a point $x$. The distances from $x_n$ to the later centres are less than $r_n$, so the distance from $x_n$ to $x$ is at most $r_n$. Hence $x$ is outside $F_n$, for every $n$, and it lies in $B_0$.
 :::
@@ -181,7 +183,7 @@ The same theorem at a slower pace, in the plane, with a set that surprises every
 
 I can spoil small wishes. Perhaps I can spoil others as well, with a cleverer plan. The plans so far were simple: they went through a list. A plan can be anything. It may look at all the digits that stand there and answer in the most complicated way.
 
-But let us be exact. A *plan* for me is a rule that says for each beginning which digits I write next. For a beginning $q$ let $q^*$ be the longer beginning that stands there after my answer. So $q^*$ is $q$ and then what the plan writes.
+But let us be exact. A *plan* for me is a rule that says for each beginning with at least one digit which digits I write next, at least one and finitely many. (You begin, so I never answer the empty beginning.) For such a beginning $q$ let $q^*$ be the longer beginning that stands there after my answer. So $q^*$ is $q$ and then what the plan writes.
 
 (The plan against a list $T_1, T_2, \dots$ of thin sets can be put into this form. If $k$ digits stand there, I continue so that the row leaves $T_1$, then so that it leaves $T_2$, and so on up to $T_k$. The number of digits grows, so each set has its turn.)
 
@@ -340,7 +342,7 @@ Let $N$ be larger than all numbers in $U$ and $W$, and let $z$ be the sum of $2^
 
 For the primes one needs a prime that leaves prescribed remainders: when divided by each $u$ in $U$ the remainder $1$, which is that of a square, when divided by each $w$ in $W$ one that no square leaves, and $1$ when divided by $4$. For each $w$ there is such a remainder. The numbers $a$ and $w - a$ have squares with the same remainder, so the $w - 1$ remainders other than $0$ have at most $\frac{w-1}2$ squares. As $4$ and the different odd primes have no common factors, [these wishes can be put together](A:grp.products.crt-congruences) to one remainder for the product of all these numbers. This remainder is odd and is not divisible by any of the primes, so it has no common factor with the product. And then [Dirichlet's theorem](A:nt.analytic.dirichlet) says that infinitely many primes leave this remainder. So there is one outside $U$ and $W$, and the primes are obliging too. Digits and primes make the same drawing!
 
-In 1937 Wilhelm Ackermann had [a relative of the drawing with the digits](https://en.wikipedia.org/wiki/Rado_graph). Paul Erdős and Alfréd Rényi found in 1963 that chance produces the same drawing: throw a coin for each pair of points, and with probability $1$ the result is obliging.
+In 1937 Wilhelm Ackermann had [a relative of the drawing with the digits](https://en.wikipedia.org/wiki/Rado_graph). Paul Erdős and Alfréd Rényi found in 1963 that chance produces the same drawing: take infinitely many points that fit on a list, throw a fair coin for each pair of them, each throw independent of the others, and join the pair if it shows heads. With probability $1$ the result is obliging.
 
 # One series for everything
 @ What can be forced if there are too many wishes for a list?
@@ -349,7 +351,7 @@ So far there was a turn for each demand. The fractions, the finite rows, the pai
 
 Now we write a row of real numbers $a_1, a_2, a_3, \dots$ in turns, each time finitely many. We read it as a series
 $$a_1x + a_2x^2 + a_3x^3 + \cdots$$
-and look at its sums $s_n(x) = a_1x + \dots + a_nx^n$ on the interval from $0$ to $1$. The well-known series of the sine is made for one function. The curves of its sums come closer and closer to the sine, and to nothing else. I want something different. I want the sums to come close to *every* continuous function on the interval that is $0$ at $0$. Close to the sine at one time, then close to a zigzag, then close to the outline of a mountain, and to each of them again and again, closer each time.
+and look at its sums $s_n(x) = a_1x + \dots + a_nx^n$ on the interval from $0$ to $1$. The well-known series of the sine is made for one function. On our interval its sum up to the power $x^n$ differs from the sine by at most $\frac1{(n+1)!}$, [by Taylor's theorem](A:ana.deriv.taylor), because all derivatives of the sine lie between $-1$ and $1$. So the curves of its sums come closer and closer to the sine on the whole interval, and to nothing else. I want something different. I want the sums to come close to *every* continuous function on the interval that is $0$ at $0$. Close to the sine at one time, then close to a zigzag, then close to the outline of a mountain, and to each of them again and again, closer each time.
 
 There is only one series. And curves do not fit on a list.
 
@@ -389,7 +391,7 @@ Michael Fekete found such a series, and [Julius Pál reported it in 1914](https:
 The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because the error can be shared. For the error $\varepsilon$ take $k$ with $\frac2k < \varepsilon$. A polynomial on the list is within $\frac1k$ of the curve, and a sum of the series is within $\frac1k$ of the polynomial.
 
 :::read R:dev.top.most.one-bound.hair-wide-targets | Targets as narrow as a hair stand on an endless road. Can equal strides hit infinitely many of them?
-Here a small change of the stride is the room. Many strides hit one target far away, and some of these hit the next one.
+Here a small change of the stride is the room. A whole interval of strides hits a target far away. Inside this interval one can choose a smaller one whose strides also hit some later target, if that is far enough away.
 :::
 
 :::try nowhere
@@ -411,7 +413,7 @@ Let $c_1, c_2, \dots$ be the given coefficients. Write the numbers $a_n$ in bloc
 Here the two writers have become one person who plays both parts, and both have won. So each series, however tame, is made of two that come near to every continuous curve on $[0, 1]$ which begins at $0$.
 
 :::read R:dev.ana.second-proofs.nowhere.one-more-wish | Can a continuous function have no derivative anywhere?
-Another thing that nobody can draw and that is easy to force: a curve that has no direction at any point. There a turn adds a zigzag that is finer than all before.
+Another thing that nobody can draw and that is easy to force: a continuous function that has no finite derivative at any point. There a turn adds a zigzag that is finer than all before.
 :::
 
 # Cut the stick
@@ -494,7 +496,7 @@ This is [a theorem of Wacław Sierpiński from 1918](https://www.cambridge.org/c
 
 And it did so where one would expect it least, on a dust. *When you know what is harmless, look at the rest, and begin again in the rest as in a world of its own.*
 
-:::read R:dev.top.most.vanishing-derivative.name-a-point | For each point some derivative is zero. Is one of them zero everywhere?
+:::read R:dev.top.most.vanishing-derivative.name-a-point | A function on the line has derivatives of every order, and at each point one of them is zero. Is one of them zero everywhere?
 The same walk into the dust, with a function in place of the stick. At its end stands a polynomial.
 :::
 
@@ -514,7 +516,7 @@ Let the digits be thrown with a fair die that has ten sides, each throw independ
 :::try share
 Now let this be your wish: "the share of the sevens tends to $\frac1{10}$". Show that I can spoil it. What does this say about the word *small*?
 +++ Ours
-At each turn I write sevens until more than half of all the digits are sevens. So the share is above $\frac12$ again and again, and it does not tend to $\frac1{10}$. By our theorem the rows that you wish for form a small set. And yet a row that is thrown with the die belongs to this set with probability $1$.
+At each turn I write at least one seven, and I go on with sevens until more than half of all the digits are sevens. So the share is above $\frac12$ again and again, and it does not tend to $\frac1{10}$. By our theorem the rows that you wish for form a small set. And yet a row that is thrown with the die belongs to this set with probability $1$.
 :::
 
 So *small* does not mean *rare*. Chance asks how often a thing happens. The game asks whether one can still get there. A set can be nearly everything for the one and nearly nothing for the other. Sometimes they agree: the die too writes every finite row at some time, with probability $1$. But one must ask each time.
@@ -571,7 +573,7 @@ Take for each row $x$ the set that contains only $x$. It is thin, and together t
 
 And between the two? Are there collections of thin sets that are larger than a list and smaller than the collection of all rows, and can such a collection fill everything? This question has a strange fate. The usual axioms of mathematics, if they do not contradict themselves, do not decide whether there is any size in between. Kurt Gödel showed that [one may assume that there is none](A:logic.sets.constructible-gch), and Paul Cohen that [one may assume that there is one](A:logic.forcing.not-ch). Cohen's method of 1963 is a relative of our game: a new object is written in finite steps, and each demand is dealt with at one of them.
 
-If there is no size in between, the question has no object: a smaller collection is a list, and it does not fill everything. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size](A:logic.forcing.baire), made of closed sets without an interval, fills the line, and not even a piece of it. The same is then true for thin sets of rows. For add to the numbers of a thin set all numbers that have some of them as near as you like. This gives a closed set, and it contains no interval: in each interval there is that of a beginning, and in this one that of a longer beginning $p$ with which no row of the thin set begins. Inside the interval of $p$, its ends left out, all rows of a number begin with $p$, so there is no number of the thin set. Now some number between $0$ and $1$ lies in none of these closed sets, and its rows lie in none of the thin sets. So under each of these two assumptions the smaller collections fail. We have not shown that this must be so under others.
+If there is no size in between, the question has no object: a smaller collection is a list, and it does not fill everything. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size](A:logic.forcing.baire), made of closed sets without an interval, fills the line, and not even a piece of it. The same is then true for thin sets of rows. For add to the numbers of a thin set all numbers that have some of them as near as you like. This gives a closed set of numbers from $0$ to $1$, and it contains no interval. For an interval in it would lie between $0$ and $1$, so it would contain the interval of some beginning, and in this one that of a longer beginning $p$ with which no row of the thin set begins. Inside the interval of $p$, its ends left out, all rows of a number begin with $p$, so there is no number of the thin set. Now some number between $0$ and $1$ lies in none of these closed sets, and its rows lie in none of the thin sets. So under each of these two assumptions the smaller collections fail. We have not shown that this must be so under others.
 
 ## A given number
 
@@ -580,7 +582,7 @@ The most important limit is the simplest one. I can write a number in which ever
 :::try wrong
 Somebody says: "Most numbers contain my telephone number. So $\pi$ probably does." Somebody else says: "Most numbers contain my telephone number. So there is one that does, does not begin with $0.3$, and is no root of a polynomial with integer coefficients that are not all $0$." Which of the two has a proof?
 +++ Ours
-The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them. The first has a good guess about $\pi$, and nothing more. From "most" one learns that something exists. One learns nothing about a thing that one already has.
+The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them. The first has a good guess about $\pi$, and nothing more. From "most" one learns that something exists. If one knows only that most numbers have a property, one does not know whether a given number such as $\pi$ has it.
 :::
 
 # Your turn
@@ -640,7 +642,7 @@ At the same turn I see to it that the number $n$ has a red and a blue arrow that
 
 ## Still open
 
-**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For most numbers that one meets](https://arxiv.org/abs/2403.16761) this is not known for any digit that one names. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
+**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For $\pi$](https://arxiv.org/abs/2403.16761) this is open for every digit that one names, and for $\sqrt2$ too. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
 
 **How many are too many?** Can a collection of thin sets that is smaller than the collection of all rows fill everything? This is left open here, not by mathematics as a whole. We have seen two assumptions under which the answer is no. What other axioms say about it is studied in set theory. And whether one *should* add one of these axioms to the usual ones is a question that no proof from the usual axioms can settle.
 
@@ -655,7 +657,7 @@ What can be forced may be very precise. With rings, with lines or with points in
 
 Two things are needed: a turn for each demand, and a world in which what is written step by step is there at the end. In a complete world a list of closed sets that contain no ball never fills a ball. When nobody plays, this is what remains. If a list of closed sets does fill a complete world that is not empty, one of them contains a ball. And one can look for this ball in every closed part of the world that is not empty, even in a dust.
 
-One learns in this way that things exist, and often how to calculate one. About a thing that is there already one learns nothing.
+One learns in this way that things exist, and often how to calculate one. But that most things have a property does not tell whether a given one has it.
 :::
 
 :::found

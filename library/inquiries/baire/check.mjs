@@ -14,6 +14,19 @@ for (const f of X.fractions(300)) for (const r of X.rowsOf(f)) {
 }
 assert.equal(X.rowsOf([1, 2]).length, 2);
 assert.equal(X.rowsOf([5, 12]).length, 1);
+assert.equal(X.rowsOf([9007199254740990, 9007199254740991])[0](0), 9);
+// the boxes: at the last place the words say that the picture stops
+assert.match(X.zoomWords("two", Array(X.DEEP).fill(0)), /stops/);
+// the stick: six narrow cuts at the left, then a piece into every gap: two gaps are too narrow, and the words say so
+{
+  let l = X.firstPieces;
+  for (let i = 0; i < 6; i++) l = X.lay(l, 0, 0.96);
+  assert.equal(l.length, 8);
+  const all = X.layAll(l, 0.96);
+  assert.deepEqual([all.list.length, all.why, all.thin], [13, "some", 2]);
+  assert.match(X.cutWords(all.list, false, all.why, all.thin), /2 gaps were too narrow/);
+  assert.equal(X.layAll(X.firstPieces, 0.6).why, "");
+}
 // the first fraction that is left is the first one on the list with a row that begins like this
 const LIST = X.fractions(3000), ROWS = LIST.map(X.rowsOf);
 for (let g = 0; g < 400; g++) {

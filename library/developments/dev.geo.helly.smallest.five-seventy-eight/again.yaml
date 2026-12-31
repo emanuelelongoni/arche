@@ -10,8 +10,8 @@
     of the distances is more than $R$.
 - part: How far the crumbs can spread
   ask: How does one get a bound for the radius from the distances between the points?
-  say: 'Write the centre as an average, with positive weights $t_j$, of $k$ points at the edge. Use the identity at each of them: $2R^2 \le (1 - t_j)d^2$. Add these. This gives $R^2 \le (\frac12 - \frac1{2k})d^2$
+  say: 'Let the cloud be compact and not empty. (Otherwise take its closure, which has the same smallest ball.) Write the centre as an average, with positive weights $t_j$, of $k$ points at the edge. Use the identity at each of them: $2R^2 \le (1 - t_j)d^2$. Add these. This gives $R^2 \le (\frac12 - \frac1{2k})d^2$
     with $k \le n + 1$. So $R < \frac d{\sqrt2}$ in every dimension if $d > 0$, and $R = 0$ if $d = 0$.'
 - part: The coin and the mean
-  ask: Finitely many points are given. Which place has the smallest greatest distance to all of them, and which the smallest mean of the squares of the distances?
+  ask: Finitely many points are given, at least one. Which place has the smallest greatest distance to all of them, and which the smallest mean of the squares of the distances?
   say: The first is the centre of the smallest ball, and only the points at its edge matter. The second is the mean, and every point counts the same.

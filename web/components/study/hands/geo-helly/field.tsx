@@ -26,8 +26,8 @@ export const view = (s: number, mid: P = [0, 0]) => ({
 export type View = ReturnType<typeof view>;
 export const LETTERS = "abcdefghi";
 
-/** A drawing with points that the reader moves, in steps of `step`. `digits`: the decimals that are read out, if `move` puts the points between the steps. */
-export function Field({ v, points, move, names = LETTERS, step = 1, digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2, kinds, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; step?: number; digits?: number; kinds?: ("a" | "b")[]; says: string; children?: ReactNode; over?: ReactNode }) {
+/** A drawing with points that the reader moves, in steps of `step`. `marks`: what stands beside the points, if it is not their names. `digits`: the decimals that are read out, if `move` puts the points between the steps. */
+export function Field({ v, points, move, names = LETTERS, marks, step = 1, digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2, kinds, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; marks?: readonly string[]; step?: number; digits?: number; kinds?: ("a" | "b")[]; says: string; children?: ReactNode; over?: ReactNode }) {
   const svg = useRef<SVGSVGElement>(null);
   const [rx, ry] = [(W / 2 - 16) / v.s, (H / 2 - 16) / v.s].map((r) => Math.floor(r / step) * step);
   const put = (i: number, x: number, y: number) => {
@@ -59,7 +59,7 @@ export function Field({ v, points, move, names = LETTERS, step = 1, digits = Num
       <g aria-hidden="true">
         {points.map((p, i) => (
           <text key={i} className="mark" x={v.x(p) + 13} y={v.y(p) - 11}>
-            {names[i]}
+            {marks ? marks[i] : names[i]}
           </text>
         ))}
         {over}

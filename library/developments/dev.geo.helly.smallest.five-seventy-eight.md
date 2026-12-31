@@ -36,7 +36,7 @@ The coin with the centre $(0, 0)$ and the radius $5$ covers all three. No coin c
 [^flat]: ![flat]
   The same three points: an arc of the large circle, and the small disc that is held by two of them.
 
-What does "around" mean? That there is no direction in which a small step brings the centre nearer to all of them. We can say it with weights: *the centre is an average of the points at the edge.*
+What does "around" mean for finitely many crumbs? That there is no direction in which a small step brings the centre nearer to all of them. We can say it with weights: *the centre is an average of the points at the edge.*
 
 ## One identity
 
@@ -84,7 +84,7 @@ For a crumb at the edge the square of the distance changes from $R^2$ to $R^2 - 
 The other crumbs were nearer than $R$, and a small step does not bring them to the edge. There are finitely many crumbs, so one $\varepsilon$ is small enough for all. Then all distances are less than $R$, and the coin can be made smaller.
 :::
 
-If the set is infinite but compact, the same idea works with a little more care. [The full proof](/atom/geo.helly.smallest-ball.proof) needs that the hull of a compact set is compact.
+If the set is infinite but compact, the same idea works with a little more care. [The full proof](/atom/geo.helly.smallest-ball.proof) needs that the hull of a compact set is compact. If a cloud is bounded but not closed, take its closure, that is, add all limits of its points. A closed ball contains the cloud exactly if it contains the closure. So the smallest ball is the same, but the points that hold it may be such limits and not crumbs.
 
 [^hull]: Each point of the hull is an average of $n + 1$ points of $S$. So the hull is the image of a compact set, the lists of $n + 1$ weights and $n + 1$ points, under a continuous map.
 
@@ -102,7 +102,7 @@ And why are $n + 1$ points enough? The centre is an average of the points at the
 
 ## How far the crumbs can spread
 
-Now the coin with the radius $5.78$. Let there be finitely many crumbs, and let no two of them have a distance greater than $d$. Let $R$ be the radius of the smallest coin and $c$ its centre. Choose crumbs $s_1, \dots, s_k$ at its edge, as few as possible, such that $c = \sum t_is_i$ with weights $t_i > 0$ that have the sum $1$. In $\mathbb{R}^n$ we have $k \le n + 1$. In the identity we may choose the place $x$. *Look at the cloud from one of its own points.*
+Now the coin with the radius $5.78$. Let there be finitely many crumbs, at least one, and let no two of them have a distance greater than $d$. Let $R$ be the radius of the smallest coin and $c$ its centre. Choose crumbs $s_1, \dots, s_k$ at its edge, as few as possible, such that $c = \sum t_is_i$ with weights $t_i > 0$ that have the sum $1$. In $\mathbb{R}^n$ we have $k \le n + 1$. In the identity we may choose the place $x$. *Look at the cloud from one of its own points.*
 
 :::pause
 Put $x = s_1$ in the identity. The left side has a term that is $0$. What do you get for $R^2$?
@@ -141,7 +141,7 @@ If $S$ consists of $n + 1$ points with all distances equal to $d$, no smaller ba
 
 ## The coin and the mean
 
-There are $1000$ crumbs. $999$ of them lie on one heap, and one lies $2$ cm away from it.
+Take $1000$ crumbs. $999$ of them lie on one heap, and one lies $2$ cm away from it.
 
 :::pause
 Where is the centre of the smallest coin? Where is the mean of all thousand places? Which of the two would you call the middle?
@@ -188,7 +188,7 @@ The radius $7$ is nearly enough. The exact bound tends to $\frac{10}{\sqrt2} \ap
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If something is smallest, one cannot improve it in any direction. Here the converse is true as well. It means that the points at the edge lie around the centre, and this can be written with weights.
+- If something is smallest, one cannot improve it in any direction. Here the converse is true as well. For a cloud that is compact and not empty it means that the points at the edge lie around the centre, and this can be written with weights.
 - The mean of the squares of the distances from $x$ is the one from the average $c$ plus $|x - c|^2$. Multiply out, and the mixed terms vanish.
 - An identity that holds for all places may be used at the most convenient one, or at several of them, and then one adds.
 - The smallest greatest distance and the smallest mean of the squares are different aims. They can lead to different middles, as for the heap, but they need not: for two crumbs both give the point halfway.
@@ -211,7 +211,7 @@ Use the identity with the points that hold the smallest ball.
 
 $$|x - c|^2 + R^2 = \sum t_i|x - s_i|^2 \le r^2 .$$
 
-(b) $|x - c|^2 \le 102.01 - 100 = 2.01$, so the distance is less than $1.42$. The radius is $1\%$ too large, but the centre may be $14\%$ of the radius away. *If the size comes near to the best one, the place does so, too, but much more slowly.* In some directions the greatest distance changes very little. For two crumbs with the distance $20$, a shift by $h$ perpendicular to their segment changes it only from $10$ to $\sqrt{100 + h^2}$. There equality holds in (a).
+(b) $|x - c|^2 \le 102.01 - 100 = 2.01$, so the distance is less than $1.42$. The radius is $1\%$ too large, but the centre may be $14\%$ of the radius away. *If the size comes near to the best one, the place does so, too. But the error of the place can be much larger than the error of the size.* It depends on the direction, and in some directions the greatest distance changes very little. For two crumbs with the distance $20$, a shift by $h$ perpendicular to their segment changes it only from $10$ to $\sqrt{100 + h^2}$. There equality holds in (a).
 :::
 
 :::write farthest-crumb proof | Always towards the farthest crumb

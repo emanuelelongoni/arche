@@ -19,7 +19,7 @@ export default function Reason() {
   const [a, b] = picked;
   /** Why a result is not written down, or "" if it is. */
   const refuse = (p: Poly) =>
-    rows.length >= 12 ? "There is room for twelve lines only." : !Object.keys(p).length ? "The result is 0. This says nothing, so it is not written down." : degree(p) > 9 ? "The result has a degree above 9. There is no room for it here." : Object.values(p).some((c) => Math.abs(c) >= 1000) ? "The result has a coefficient of 1000 or more. There is no room for it here." : "";
+    rows.length >= 12 ? "There is room for twelve lines only." : !Object.keys(p).length ? "The result is 0. This says nothing, so it is not written down." : degree(p) > 9 ? "The result has a degree above 9. There is no room for it here." : Object.values(p).some((c) => Math.abs(c) >= 1000) ? "The result has a coefficient of 1000 or more, or of −1000 or less. There is no room for it here." : "";
   const make = (p: Poly, from: string) => {
     const no = refuse(p);
     tell(no);

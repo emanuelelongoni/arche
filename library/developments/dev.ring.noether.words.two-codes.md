@@ -75,7 +75,7 @@ The two rows are never equal, since the determinant is $1$. So for a word that i
 Send $a$ to $A$ and $b$ to $B$, and a word to the product of the matrices of its letters. Then different words have different matrices. For every finite alphabet there is a map from its words to the $2 \times 2$ matrices with integer entries, which sends different words to different matrices and putting words together to multiplying matrices.
 :::
 
-[More letters](/atom/ring.climb.words-as-matrices.proof) can be written with two: use $b, ab, aab, \dots$ for them. Each piece ends with its only $b$, so nothing is lost.
+[More letters](/atom/ring.climb.words-as-matrices.proof) can be written with two: use $b, ab, aab, \dots$ for them. Each piece ends with its only $b$, so nothing is lost. To find the first of the original letters read up to the first $b$ and count the $a$ before it.
 
 ::drills matrices
 
@@ -101,7 +101,7 @@ The words in $S$ give infinitely many polynomial equations in $16$ unknowns with
 Let $S$ be any set of words over a finite alphabet. There is a finite part $T$ of $S$ such that any two codes that agree on all words in $T$ agree on all words in $S$.
 :::
 
-No rule for the set $S$ was used, only that its words are written with finitely many letters. The words of the codes may use any alphabet. Andrzej Ehrenfeucht had conjectured this. It was open for years, although it speaks only of letters. In 1985 Michael Albert and John Lawrence proved it, and independently [Victor Guba][^guba].
+No rule for the set $S$ was used, only that one finite alphabet contains all letters of all its words. The words of the codes may use any alphabet. Andrzej Ehrenfeucht had conjectured this. It was open for years, although it speaks only of letters. In 1985 Michael Albert and John Lawrence proved it, and independently [Victor Guba][^guba].
 
 [^guba]: Guba's paper appeared in 1986. That integer polynomials have this power had been known since 1890. What was missing was the thought of using it for words.
 
@@ -141,8 +141,8 @@ There is always a finite test. If your reason spoke about the words in the set, 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To use a theorem about equations, turn the objects into points and the question into equations.
-- Words can be matrices without loss, if one chooses the two matrices well. For a word that is not empty the larger row then shows the first letter.
-- Two codes agree on a word if four polynomials are $0$ at a point. So for words over a finite alphabet finitely many say as much as infinitely many.
+- Words can be matrices without loss, if one chooses the two matrices well. For a word in $a$ and $b$ that is not empty the larger row then shows the first letter.
+- Two codes agree on a word exactly if the four polynomials of this word are $0$ at the point that stands for the two codes. So for words over a finite alphabet finitely many say as much as infinitely many.
 - The proof needs no rule for the set of words. The theorem on equations says that finitely many of them are enough, and not which, so the proof does not find the test.
 :::
 

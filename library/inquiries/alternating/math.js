@@ -166,7 +166,7 @@ export const sayUses = (uses) => (typeof uses === "bigint" ? `${uses} uses, half
 /** Whether the picture shows the axis of a turn that is left. Below a millionth of a degree it is not drawn. */
 export const drawn = (r) => !!r.axis && r.angle > 1e-6;
 /** What the ball says about axes that are missing in the picture. */
-export const sayMissing = (list) => (list.slice(1).some((r) => !r.nothing && !drawn(r)) ? " For turns by a millionth of a degree or less no axis is drawn, although they are not nothing." : "");
+export const sayMissing = (list) => (list.slice(1).some((r) => !r.nothing && !drawn(r)) ? " For turns by a millionth of a degree or less no axis is drawn. Whether such a turn is exactly nothing, the picture does not say." : "");
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {
   const end = list.at(-1).angle, k = list.length - 1, after = `After ${many(k, "time").replace(/^\d+/, word(k))}`;

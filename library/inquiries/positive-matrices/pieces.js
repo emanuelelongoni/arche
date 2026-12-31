@@ -127,8 +127,8 @@ export const pieces = {
     const g = S("g", {}, svg);
     const show = () => {
       g.replaceChildren();
-      for (let j = 1; j <= k; j++) { const [a, b] = X.between(j).map(x), y = -110 + 38 * (j - 1); S("rect", { x: a - 1.5, y, width: b - a + 3, height: 24, rx: 2, class: j === k ? "pm-bar pm-bar--on" : "pm-bar" }, g); text(g, b + 14, y + 17, String(2 * j), "pm-name"); }
-      say(says, X.saySheet(k) + (k === most ? " This is the last step here." : ""));
+      for (let j = 1; j <= k; j++) { const [a, b] = X.between(j).map(x), y = -108 + 38 * (j - 1), mid = (a + b) / 2; S("rect", { x: a, y, width: b - a, height: 24, class: j === k ? "pm-bar pm-bar--on" : "pm-bar" }, g); if (b - a < 4) S("path", { d: `M${mid - 5} ${y - 10}h10l-5 9z`, class: "pm-tip" }, g); text(g, b + 14, y + 17, String(2 * j), "pm-name"); }
+      say(says, X.saySheet(k) + (X.between(k).map(x).reduce((a, b) => b - a) < 4 ? " A small triangle points to an interval that is too narrow to be seen well." : "") + (k === most ? " This is the last step here." : ""));
     };
     const row = buttons([["Wider by two", () => (k < most && k++, show())], ["Begin again", () => ((k = 1), show())]]);
     box.append(says, row);

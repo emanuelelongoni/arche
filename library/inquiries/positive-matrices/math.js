@@ -1,5 +1,7 @@
 // The mathematics of the pieces, without a page.
 export const say = (x, d = 3) => (Number.isInteger(x) && d === 0 ? String(x) : x.toFixed(d)).replace("-", "−");
+/** A number with d places, and "about" before it if it is rounded. */
+export const about = (x, d) => `${Math.abs(x - +x.toFixed(d)) < 1e-12 ? "" : "about "}$${say(x, d)}$`;
 export const whole = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
 export const log2 = Math.log2, PHI = (1 + Math.sqrt(5)) / 2;
 /** Chances that look like chance and are the same each time. */
@@ -43,7 +45,7 @@ export function sayRule(off) {
   const list = `For $4$, $5$, $6$, $10$ and $20$ signs there are ${c.slice(0, 4).map((x) => `$${whole(x)}$`).join(", ")} and $${whole(c[4])}$ rows. `;
   if (!l) return `${f}${list}**No round trip is left, so the rows come to an end.**`;
   if (Math.abs(l - 1) < 1e-9) return `${f}${list}The growth is $1$, so the freedom is $0$ bits for each sign.`;
-  return `${f}${list}The growth is ${Math.abs(l - 2) < 1e-9 ? "$2$" : `$${say(l, 4)}$`}, so each sign carries $${say(log2(l), 3)}$ bits.`;
+  return `${f}${list}The growth is ${Math.abs(l - 2) < 1e-9 ? "$2$" : about(l, 4)}, so each sign carries ${about(log2(l), 3)} bits.`;
 }
 
 // Two bits on three signs.
@@ -75,7 +77,7 @@ export function sayDisc(bits, signs, scratched) {
 const s2 = (p) => (p > 0 ? p * log2(1 / p) : 0);
 export const surprise = (p) => (s2(p) + s2(1 - p)) / (1 + p);
 export function coinRow(p, n, seed = 11) { const r = dice(seed), row = []; for (let i = 0; i < n; i++) row.push(row[i - 1] ? (r(), 0) : +(r() < p)); return row; }
-export const sayCoin = (p) => `After a $0$ the coin gives a $1$ with the chance $${say(p, 2)}$. In the long run ${say((100 * p) / (1 + p), 1)} percent of the signs are ones, and the mean surprise is $${say(surprise(p), 4)}$ bits for each sign. The ceiling is $${say(log2(PHI), 4)}$.`;
+export const sayCoin = (p) => `After a $0$ the coin gives a $1$ with the chance $${say(p, 2)}$. In the long run ${about((100 * p) / (1 + p), 1)} percent of the signs are ones, and the mean surprise is ${about(surprise(p), 6)} bits for each sign. The ceiling is ${about(log2(PHI), 6)}. The slider goes in steps of $0.01$, so it only comes near to the best coin.`;
 
 // One of all allowed rows, each with the same chance.
 export const RULES = { apart: [3, 6, 7], late: [1], both: [0, 7] };
@@ -91,7 +93,7 @@ export function ones(off, n) {
   const all = fwd.at(-1).reduce((s, x) => s + x, 0), at = (k, bit) => [0, 1, 2, 3].reduce((s, q) => s + ((q >> bit) & 1 ? fwd[k][q] * bwd[n - 2 - k][q] : 0), 0) / all;
   return [at(0, 1), ...Array.from({ length: n - 1 }, (_, k) => at(k, 0))];
 }
-export const sayMiddle = (off, n, i) => `There are $${whole(count(off, n))}$ allowed rows. In ${say(100 * ones(off, n)[i - 1], 2)} percent of them there is a one at the place ${i}.`;
+export const sayMiddle = (off, n, i) => `There are $${whole(count(off, n))}$ allowed rows. In ${about(100 * ones(off, n)[i - 1], 2)} percent of them there is a one at the place ${i}.`;
 
 // Prices: a pair of ones has the weight t.
 export const rho = (t) => (1 + t + Math.sqrt((1 - t) ** 2 + 4)) / 2;
@@ -103,7 +105,7 @@ export function priced(t) {
 export function pricedRow(t, n, seed = 5) { const { p } = priced(t), r = dice(seed), row = []; for (let i = 0; i < n; i++) row.push(+(r() < p[row[i - 1] ?? 0])); return row; }
 export function sayPrice(t) {
   const w = priced(t);
-  return `${t === 0 ? "A pair of ones is forbidden." : t === 1 ? "A pair of ones costs nothing." : t < 1 ? `Each pair of ones has the weight $${say(t, 3)}$, so it costs $${say(-log2(t), 2)}$ bits.` : `Each pair of ones has the weight $${say(t, 3)}$, so it is rewarded with $${say(log2(t), 2)}$ bits.`} The growth is $${say(rho(t), 3)}$. In the rows of the best writer there is a pair at ${say(100 * w.pairs, 1)} percent of the places, and each sign has the mean surprise $${say(w.surprise, 3)}$.`;
+  return `${t === 0 ? "A pair of ones is forbidden." : t === 1 ? "A pair of ones costs nothing." : t < 1 ? `Each pair of ones has the weight $${say(t, 3)}$, so it costs ${about(-log2(t), 2)} bits.` : `Each pair of ones has the weight $${say(t, 3)}$, so it is rewarded with ${about(log2(t), 2)} bits.`} The growth is ${about(rho(t), 3)}. In the rows of the best writer there is a pair at ${about(100 * w.pairs, 3)} percent of the places, and each sign has the mean surprise ${about(w.surprise, 3)}.`;
 }
 
 // Two kinds of brackets.

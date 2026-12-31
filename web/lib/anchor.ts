@@ -23,6 +23,8 @@ const NAMES = [[".drill, .pause, .pile, fieldset, form", "Question"], ["figure, 
 const APART = /^(p|li|ul|ol|dl|dt|dd|div|h[1-6]|section|article|aside|header|footer|main|nav|figure|figcaption|table|thead|tbody|tr|td|th|blockquote|details|summary|form|fieldset|legend|button|br|hr)$/;
 /** What the reader put on the page, and what is not text. */
 const NOT_TEXT = "style, script, noscript, template, .katex-error, [data-study]";
+/** A note in the margin stands within the passage it belongs to, but is no part of what that passage says. */
+export const ASIDE = ".aside";
 const SPACE = /[\s\u200b]/;
 
 const clip = (s: string, most: number) => (s.length > most ? `${s.slice(0, most).trimEnd()}…` : s);
@@ -56,10 +58,11 @@ function flatten(raw: string, spaced: boolean): { text: string; from: number[] }
   return { text, from };
 }
 
-/** Everything an element says, formulas as they were typed. */
+/** Everything an element says, formulas as they were typed, and the notes in its margin after all the rest. */
 export function read(root: Element): Flat {
   let text = "";
   const pieces: Piece[] = [];
+  const asides: Element[] = [];
   const spaced = () => !text || text.endsWith(" ");
   const add = (node: Piece["node"], more: string, was: boolean) => {
     if (more) pieces.push({ node, at: text.length, end: (text += more).length, spaced: was });
@@ -77,11 +80,17 @@ export function read(root: Element): Flat {
         const was = spaced();
         // Most pieces have no run of spaces, and this is done for whole pages.
         add(x, was || /[\s\u200b]{2}|[^\S ]|\u200b/.test(x.data) ? flatten(x.data, was).text : x.data, was);
-      } else if (x instanceof Element && !x.matches(NOT_TEXT)) walk(x);
+      } else if (!(x instanceof Element) || x.matches(NOT_TEXT)) continue;
+      else if (x.matches(ASIDE)) asides.push(x);
+      else walk(x);
     }
     if (apart && !spaced()) text += " ";
   };
   walk(root);
+  for (const x of asides) {
+    if (!spaced()) text += " ";
+    walk(x);
+  }
   return { text, pieces };
 }
 
@@ -144,7 +153,10 @@ export function anchorOf(range: Range): Anchor | null {
   if (range.collapsed || !el || el.closest(NOT_TEXT)) return null;
   const home = el.closest(PARTS) ?? el;
   const flat = read(home);
-  const touched = flat.pieces.filter((p) => range.intersectsNode(p.node));
+  // What goes over a note in the margin does not take it along, unless it begins there.
+  const asideOf = (n: Node) => (n instanceof Element ? n : n.parentElement)?.closest(ASIDE) ?? null;
+  const begins = asideOf(range.startContainer);
+  const touched = flat.pieces.filter((p) => range.intersectsNode(p.node) && asideOf(p.node) === begins);
   let [from, to] = [Infinity, -1];
   for (const p of touched) {
     let [a, b] = [p.at, p.end];

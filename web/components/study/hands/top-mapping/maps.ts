@@ -24,7 +24,7 @@ export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: numbe
   { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
-/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, two different numbers that are compared here differ by more than 1e-7. */
+/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, the values at the two ends and the extrema between them are equal to a height or differ from it by more than 1e-7. */
 const less = (p: number, q: number) => q - p > 1e-13;
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
@@ -34,14 +34,13 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
     return c < lo && hi < d;
   }
   const f = film.at(t);
+  // The greatest and the least value are taken at an end, or at one of the places in the list below.
   const places = [a, b];
-  for (let k = 1; k < 80; k++) places.push(a + ((b - a) * k) / 80);
-  // The places at which the pictures can have their greatest and least values.
   for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
   return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
-/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
+/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. For the settings of the tool, with places and heights in steps of 1/10: the ends are machine numbers, and cuts closer than 1e-10 count as one. */
 export function granted(i: number, wish: Wish) {
   const { a, b, c, d, line } = wish;
   // Between two neighbours in this list the answer cannot change: at its times a height is met at an end of the places, or the spot enters or leaves them.
@@ -119,7 +118,7 @@ function places(i: number, k: number, v: number): number[] {
   if (i === 3 && v > -1e-12) put(v * v - 1 / k);
   return found;
 }
-/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and a place closer than 1e-12 to an end of the interval counts as the end. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
 export function margin(i: number, n: number, x: number, e: number) {
   let best = Infinity;
   for (let k = 1; k <= n; k++) {

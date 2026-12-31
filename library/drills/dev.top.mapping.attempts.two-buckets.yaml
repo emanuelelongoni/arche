@@ -122,8 +122,9 @@ piles:
   title: Methods and their limits
   show: 2
   place: after Peano's theorem
-  note: '*Which hypotheses are there?* In $\mathbb R^n$ a continuous law gives a solution for a short time, and a law with
-    a bound $L$ gives only one. That the ball is compact is what this proof uses for the subsequence.'
+  note: '*Which hypotheses are there?* In $\mathbb R^n$ a continuous law gives a solution for a short time, and there is only
+    one if the speeds at two places always differ by at most $L$ times the distance. That the ball is compact is what this
+    proof uses for the subsequence.'
   items:
   - id: dev.top.mapping.attempts.two-buckets/polygon-by-hand
     marks:
@@ -146,11 +147,12 @@ piles:
     - 1/4
     - 8/27
     - 81/256
-    explanation: In each step the height is multiplied by $1 - \frac1k$. So the last value is $\left( 1 - \frac1k \right)^k$.
-      These numbers tend to $\frac1e \approx 0.368$, slowly. The theorem says that they converge to the solution. For the
-      polygons stay in $[0, 1]$, so the speed is at most $1$, and within a step the height and with it the speed change by
-      at most $\frac1k$. So the errors are at most $\frac1k$, and there is only one solution. How fast the values converge
-      the theorem does not say.
+    explanation: 'In each step the height is multiplied by $1 - \frac1k$. So the last value is $\left( 1 - \frac1k \right)^k$.
+      These numbers tend to $\frac1e \approx 0.368$, slowly. The theorem says more: the polygons converge uniformly to the
+      solution, the function $e^{-t}$. At the time $1$ this gives the limit $\frac1e$ of the numbers above. For the polygons
+      stay in $[0, 1]$, so the speed is at most $1$, and within a step the height and with it the speed change by at most
+      $\frac1k$. So the errors are at most $\frac1k$, and there is only one solution. How fast the polygons converge the theorem
+      does not say.'
     lean:
       status: open
       scope: To be written.

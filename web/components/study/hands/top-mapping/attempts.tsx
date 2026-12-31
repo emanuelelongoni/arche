@@ -44,7 +44,7 @@ export default function Attempts() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">{out ? `With ${k} ${k === 1 ? "step" : "steps"} the polygon is at most ${dec(Math.ceil(apart(k) * 1000 - 1e-9) / 1000, 3)} away from the thin line.` : `Attempt ${k} begins at ${even ? dec(1 / k ** 2, 4) : "0"}. At the time 1 it stands at ${even ? dec((1 + 1 / k) ** 2, 3) : "0"}.`}</p>
-        <p>{out ? "The thin line is the solution." : "The thin lines are solutions that begin at the height 0."}{even && !out ? " The two numbers are rounded." : ""}{out && k < 4 ? ` This polygon ends at the height ${dec(pts[k], 2)}, below the picture.` : !out && k === 2 ? " This attempt leaves the picture at the top." : ""}</p>
+        <p>{out ? "The thin line is the solution." : "The thin lines are solutions that begin at the height 0."}{even && !out ? " The two numbers are rounded." : ""}{out && k < 4 ? ` This polygon ends at about the height ${dec(pts[k], 2)}, below the picture.` : !out && k === 2 ? " This attempt leaves the picture at the top." : ""}</p>
       </div>
     </>
   );

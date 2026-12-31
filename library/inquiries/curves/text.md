@@ -8,7 +8,7 @@ form: chapters
 # Two islands
 @ Which one is gone first?
 
-The sea gnaws at an island. It does so by a simple rule. Where the coast bends sharply around the land, at a cape, the land is lost quickly. Where it bends only a little, slowly. A straight beach stays where it is. And in a bay, where the coast bends the other way, the sea throws up sand and the land grows.
+The sea gnaws at an island. It does so by a simple rule. Where the coast bends sharply around the land, at a cape, the land is lost quickly. Where it bends only a little, slowly. A beach has no speed as long as it is straight. And in a bay, where the coast bends the other way, the sea throws up sand and the land grows.
 
 Now take two islands with the same area. One is round. The other is a star with five long capes, and its coast is more than twice as long.
 
@@ -34,7 +34,7 @@ An island has the shape of a running track: two straight beaches of length $a$, 
 +++ A hint
 In a short time $h$ a piece of coast of length $\ell$ with the speed $v$ loses a strip. How large is it?
 +++ Ours
-A piece of length $\ell$ that moves with the speed $v$ takes about $\ell v h$ from the island in a short time $h$. The beaches rest. The two half circles have together the length $2\pi r$ and the speed $\frac1r$. So the area falls with the speed $2\pi r \cdot \frac1r = 2\pi$. *Neither $a$ nor $r$ is in the result.*
+A piece of length $\ell$ that moves with the speed $v$ takes about $\ell v h$ from the island in a short time $h$. The beaches have the speed $0$ at this moment. The two half circles have together the length $2\pi r$ and the speed $\frac1r$. So the area falls with the speed $2\pi r \cdot \frac1r = 2\pi$. (At the four places where a beach meets a half circle the bend jumps. Single places have no length, so they do not count here. In the next moment they are smoothed out, and the ends of the beaches begin to bend.) *Neither $a$ nor $r$ is in the result.*
 :::
 
 Again $2\pi$. A chance?
@@ -46,7 +46,7 @@ How long is the arc, and what is its speed?
 +++ Another hint
 Walk once around the island. By how much do you turn in all, if turns to the right are counted negative?
 +++ Ours
-The arc has the length $r|\alpha|$ and the speed $\frac1r$ at a cape and $-\frac1r$ in a bay. So this corner takes $\alpha$ from the area in each unit of time, with its sign, and the radius cancels. A bay gives back its angle. Together the loss is the sum of all turns, where those in the bays count negative. Whoever walks once around an island has turned by one full turn, $2\pi$. *So the area falls with the speed $2\pi$, for a star as for a disc.*
+The arc has the length $r|\alpha|$ and the speed $\frac1r$ at a cape and $-\frac1r$ in a bay. So this corner takes $\alpha$ from the area in each unit of time, with its sign, and the radius cancels. A bay gives back its angle. The straight beaches have the speed $0$ at this moment, and the places where they meet the arcs have no length. Together the loss is the sum of all turns, where those in the bays count negative. Whoever walks once around an island has turned by one full turn, $2\pi$. *So the area falls with the speed $2\pi$, for a star as for a disc.*
 :::
 
 What is true for corners is true for every smooth coast. As $\kappa$ says how fast the direction turns on each unit of length, the loss in a unit of time is $\int\kappa\,ds$, the sum of all turns, and [a closed line without crossings makes exactly one full turn](A:geo.curves.rotation-index).
@@ -217,7 +217,7 @@ One bound comes from the disc and one from the area.
 By the disc it lives at most for the time $\frac12$. By the area at most $\frac A{2\pi}$, and the area is at most half of $\pi$ if the water covers at least half of the disc, so then the time is at most $\frac14$. *In this time the whole spiral must have unwound.*
 :::
 
-And one coast with itself? The trick with the nearest places does not work at once, because each place has neighbours on the same coast as near as one likes. In 1998 Gerhard Huisken found what to look at. Take two places of the coast with the straight distance $d$, and let $\ell$ be the way between them along the coast. On a circle of the same length $L$ two such places would have the distance $\frac L\pi\sin\frac{\pi\ell}L$. He compared $d$ with this number. The quotient is $1$ for every pair on a circle, and it is small where a coast nearly touches itself. *He proved that the smallest quotient never falls.* The proof looks at the worst pair, as we did, with second derivatives. One finds it in the [lectures of Robert Haslhofer](https://arxiv.org/abs/2604.01981), Section 5.
+And one coast with itself? The trick with the nearest places does not work at once, because each place has neighbours on the same coast as near as one likes. In 1998 Gerhard Huisken found what to look at. Take two places of the coast with the straight distance $d$, and let $\ell$ be the way between them along the coast. On a circle of the same length $L$ two such places would have the distance $\frac L\pi\sin\frac{\pi\ell}L$. He compared $d$ with this number. The quotient is $1$ for every pair on a circle, and it is small where a coast nearly touches itself. If two places of a smooth coast come together, it tends to $1$, everywhere equally well, because the direction of the coast changes continuously. So with the value $1$ for two equal places it is a continuous function of the pair, and positive if the coast does not cross itself. The pairs of places form a closed and bounded set, so there is a smallest quotient, and it is positive. *He proved that the smallest quotient never falls.* The proof looks at the worst pair, as we did, with second derivatives. One finds it in the [lectures of Robert Haslhofer](https://arxiv.org/abs/2604.01981), Section 5.
 
 So a coast never touches itself. But does the motion go on at all? For some time it does, from every smooth coast, and there is only one way on. It can stop only if somewhere the bend grows beyond all bounds (both are in Section 2 of the same lectures). With this, and with much more work, one comes to the end of the story, which was first reached in another way. In 1986 Michael Gage and Richard Hamilton proved it for convex islands, and in 1987 Matthew Grayson for all of them.
 
@@ -234,7 +234,7 @@ Two coasts never meet, because the nearest places run in step. So a circle can b
 # A shape on its way
 @ How does a long cape retreat?
 
-A long cape with parallel shores gets shorter from its tip. Straight shores rest. How fast does the tip run, and which shape does it take? After a while one may expect that the shape stays and only moves.
+A long cape with parallel shores gets shorter from its tip. Where its shores are straight, their speed is $0$. How fast does the tip run, and which shape does it take? After a while one may expect that the shape stays and only moves.
 
 :::try reaper
 Look for a coast that is a graph $y = f(x)$ and that our rule moves upwards with the speed $1$ without any change. The land lies above it. Let $\theta(x)$ be the angle of its direction, so $f' = \tan\theta$. Find $\theta$ and then $f$.
@@ -256,7 +256,7 @@ Enlarge the whole picture by the factor $\lambda$. How do speeds change if the r
 If all lengths are multiplied by $\lambda$, the curvature is divided by $\lambda$, and so are the speeds. For the width $w$ we need $\lambda = \frac w\pi$. So the speed is $\frac\pi w$. *A cape half as wide retreats twice as fast.* In a unit of time a piece of the length $\frac\pi w$ and the width $w$ is lost, so the area $\pi$, for every width.
 :::
 
-This is half of $2\pi$, and one sees why: at the tip the direction makes only half a turn. A long narrow island has two such tips, and together they need the whole $2\pi$.
+This is half of $2\pi$, and one sees why: at the tip the direction makes only half a turn. A long narrow island has two ends. If both look nearly like this curve, each of them takes about $\pi$, and together this is the $2\pi$.
 
 :::piece cape
 :::
@@ -272,12 +272,12 @@ Huisken's quotient is $d$ divided by $\frac L\pi\sin\frac{\pi\ell}L$, where $\el
 +++ Ours
 Two places at the height $h$ have a distance less than $\pi$, and the way between them goes down and up again, so $\ell > 2h$. So $\frac d\ell < \frac\pi{2h}$.
 
-For $\ell \le \frac L2$ we have $\frac L\pi\sin\frac{\pi\ell}L \ge \frac{2\ell}\pi$, because the sine lies above its chord up to the right angle. So the quotient is at most $\frac{\pi d}{2\ell}$. An enlargement changes it nowhere, since all lengths grow by the same factor. If the coast looked more and more like a reaper, it would have pairs of places with quotients as close to $0$ as one likes. (Under the glass the whole coast gets longer beyond all bounds, for it looks like a longer and longer piece of the reaper. So the way over the tip is in the end the shorter one.) But the smallest quotient is positive at the beginning, and it never falls. *So the reaper is excluded.* What is left is a closed coast that becomes round under the glass. Such a coast shrinks to a point, so its area is used up, and it did not break before its end.
+For $\ell \le \frac L2$ we have $\frac L\pi\sin\frac{\pi\ell}L \ge \frac{2\ell}\pi$, because the sine lies above its chord up to the right angle. So the quotient is at most $\frac{\pi d}{2\ell}$. An enlargement changes it nowhere, since all lengths grow by the same factor. If the coast looked more and more like a reaper, it would have pairs of places with quotients as close to $0$ as one likes. (Under the glass the whole coast gets longer beyond all bounds, for it looks like a longer and longer piece of the reaper. So the way over the tip is in the end the shorter one.) But the smallest quotient is positive at the beginning, as we have seen, and it never falls. *So the reaper is excluded.* What is left is a closed coast that becomes round under the glass. Such a coast shrinks to a point, so its area is used up, and it did not break before its end.
 :::
 
 This is the proof of the great theorem in Haslhofer's lectures, Section 6, up to the part with the magnifying glass, which is the hard one.
 
-Does an island exist that consists of two reapers, one from each side? Since the rule is not linear, one cannot simply add two solutions. All the more surprising is the next one.
+Does an island exist that looks more and more like two reapers, one from each side, the further one goes back in time? Since the rule is not linear, one cannot simply add two solutions. All the more surprising is the next one.
 
 :::try paperclip
 Show that the closed curve
@@ -293,7 +293,7 @@ If a place of the curve moves outwards with the speed $v$, then $F$ stays $0$ al
 For the curvature we have $F_{xx} = e^{-t}\cos x = \cosh y$ on the curve, $F_{yy} = \cosh y$ and $F_{xy} = 0$. So the numerator is $\cosh y\,(F_y^2 + F_x^2)$, and $\kappa = \frac{\cosh y}{|\nabla F|}$. *So $v = -\kappa$, and this is the rule.* (The gradient $(e^{-t}\sin x, \sinh y)$ is $0$ only for $x = y = 0$, and this point is not on the curve for $t < 0$.)
 :::
 
-At the time $t = 0$ the curve is only the point $(0, 0)$. And long before, for $t = -20$, it is an island nearly as wide as $\pi$ and about $41$ units long, with a reaper at each end. It is called the paperclip.
+At the time $t = 0$ the curve is only the point $(0, 0)$. And long before, for $t = -20$, it is an island nearly as wide as $\pi$ and about $41$ units long, and each end looks nearly like a reaper. (If one shifts the lowest point to $(0, 0)$ and goes back in time without end, this end tends to the reaper $y = -\ln\cos x$. For $\operatorname{arcosh}z - \ln2z$ goes to $0$ for large $z$.) It is called the paperclip.
 
 :::piece clip
 :::
@@ -319,11 +319,11 @@ How far is the reaper $y = -\ln\cos x$ from its lowest line $y = 0$?
 +++ Ours
 For large $\tau$ the rounded end looks near its tip more and more like a reaper. Between the reaper and the line through its lowest point lies the area $\int_{-\pi/2}^{\pi/2}-\ln\cos x\,dx$. There are two ends, so this should be $\pi\ln2$, and this is its true value. 
 
-This can be made a proof. On the whole strip $|x| < \frac\pi2$ let $g_\tau(x) = \operatorname{arcosh}\bigl(\max(1, e^\tau\cos x)\bigr) - \tau$. By the last task its integral is $\pi\tau - \pi\tau = 0$. For $z \ge 1$ we have $\ln z \le \operatorname{arcosh}z \le \ln2z$, and so $\ln\cos x \le g_\tau(x) \le \ln2$ everywhere. These bounds do not depend on $\tau$ and have finite integrals. For $\tau \to \infty$ the functions $g_\tau$ tend to $\ln2 + \ln\cos x$, so the integral of this limit is $0$, too.
+This can be made a proof. On the whole strip $|x| < \frac\pi2$ let $g_\tau(x) = \operatorname{arcosh}\bigl(\max(1, e^\tau\cos x)\bigr) - \tau$. By the last task its integral is $\pi\tau - \pi\tau = 0$. For $z \ge 1$ we have $\ln z \le \operatorname{arcosh}z \le \ln2z$, and so $\ln\cos x \le g_\tau(x) \le \ln2$ everywhere. These bounds do not depend on $\tau$. The lower one has a finite integral: put $u = \frac\pi2 - |x|$. The sine lies above its chord, so $\cos x = \sin u \ge \frac{2u}\pi$ and $0 \le -\ln\cos x \le -\ln\frac{2u}\pi$. And the integral of $\ln u$ from $0$ is finite, because $u\ln u - u$ goes to $0$ with $u$. For $\tau \to \infty$ the functions $g_\tau$ tend to $\ln2 + \ln\cos x$. By the theorem on dominated convergence the integral of this limit is the limit of the integrals, so it is $0$, too.
 :::
 
 :::found
-There are islands whose whole life one can write down. The narrowest cape decides nothing about the time: it retreats faster, and it has less to lose.
+There are islands whose whole life one can write down. The time to the end depends on the area alone. Of two capes that have the form of a reaper the narrower one retreats faster, but both lose the same area in each unit of time.
 :::
 
 # Rounder
@@ -372,13 +372,13 @@ Is it always true?
 :::try unrounder
 Two round islands of radius $1$ are joined by a straight tongue of land of the length $\ell$ and the width $\frac1\ell$. Where its shores meet the two coasts, the four corners are rounded by arcs of radius $\frac14$, each of which turns by less than a right angle. Show that $\frac{L^2}A$ grows at first, if $\ell$ is large.
 +++ A hint
-How large can $\int\kappa^2\,ds$ be? On an arc of radius $r$ that turns by the angle $\alpha$ it is $\frac\alpha r$.
+How large can $\int\kappa^2\,ds$ be? On an arc of radius $r$ that turns by the angle $\alpha$ it is $\frac{|\alpha|}r$, also in a bay.
 +++ Another hint
 The whole island has less area than $8$.
 +++ Ours
 On the straight shores $\kappa = 0$. The two round coasts give at most $2 \cdot 2\pi = 4\pi$, and the four arcs less than $4 \cdot \frac\pi2 \cdot 4 = 8\pi$. So $\int\kappa^2\,ds < 12\pi$, however long the tongue is.
 
-The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4 \ge 12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length falls at a speed below $12\pi$, however long it is. So for a large $\ell$ it loses only a tiny share of its length, for nearly the whole coast is straight and rests. (If one wants a smooth coast, one rounds off the jumps of the bend a little. The inequality is strict, so it stays true.)
+The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4 \ge 12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length falls at a speed below $12\pi$, however long it is. So for a large $\ell$ it loses only a tiny share of its length, for nearly the whole coast is straight and has the speed $0$ at first. (If one wants a smooth coast, one rounds off the jumps of the bend a little. The inequality is strict, so it stays true.)
 :::
 
 :::piece tongue
@@ -398,7 +398,7 @@ Describe a meeting by two numbers: the place $s$ on the coast, and the angle $\v
 +++ Another hint
 The centre is $c = \gamma(s) + r(\cos\varphi, \sin\varphi)$. How much area do small steps in $s$ and $\varphi$ cover?
 +++ Ours
-A step $ds$ moves $c$ by $ds$ in the direction $T$ of the coast. A step $d\varphi$ moves it by $r\,d\varphi$ at a right angle to the direction $\varphi$. The two steps span a parallelogram of the area $r|\cos\beta|\,ds\,d\varphi$, where $\beta$ is the angle between the direction $\varphi$ and $T$. (If the ring crosses the coast at a right angle to it, that is for $\varphi$ in the direction $\pm T$, the parallelogram is a rectangle.) Each centre $c$ is covered as often as the ring meets the coast, so $n(c)$ times. So the integral is $\int_0^L\int_0^{2\pi}r|\cos\beta|\,d\varphi\,ds = 4rL$, because the integral of $|\cos|$ over a full turn is $4$.
+A step $ds$ moves $c$ by $ds$ in the direction $T$ of the coast. A step $d\varphi$ moves it by $r\,d\varphi$ at a right angle to the direction $\varphi$. The two steps span a parallelogram of the area $r|\cos\beta|\,ds\,d\varphi$, where $\beta$ is the angle between the direction $\varphi$ and $T$. (If the ring crosses the coast at a right angle to it, that is for $\varphi$ in the direction $\pm T$, the parallelogram is a rectangle.) Each centre $c$ is covered as often as the ring meets the coast, so $n(c)$ times, because each meeting belongs to one pair $(s, \varphi)$. For a map that is not one to one the usual rule for new variables becomes the *area formula*, which we quote: the integral of the factor $r|\cos\beta|$ over all pairs is the integral over the plane of the number of pairs that go to $c$. (Pairs with the factor $0$ do no harm. Their images have together the area $0$.) So the integral is $\int_0^L\int_0^{2\pi}r|\cos\beta|\,d\varphi\,ds = 4rL$, because the integral of $|\cos|$ over a full turn is $4$.
 :::
 
 :::try two_hits
@@ -500,7 +500,7 @@ In such a net the area of a cell with $n$ walls changes with the speed $\frac\pi
 
 *Neither the size of the bubble counts nor its shape, but only the number of its walls.* A tiny bubble with seven walls grows, and a huge one with five shrinks. And our island is the case $n = 0$, without a single corner: it loses $2\pi$.
 
-John von Neumann said this in 1952 about foam. There the walls do not follow our rule: they are arcs of circles, and the air goes through a wall the faster, the more the wall is bent, because the pressure is higher on its inner side. So the wall itself obeys another law, and yet the balance for a cell is the same sum. In 1956 Mullins found it for the grains in a metal.
+John von Neumann said this in 1952 about foam. There the walls do not follow our rule: they are arcs of circles, and air goes slowly through them. In the ideal model the amount that goes through a piece of wall in a unit of time is its length times the difference of the pressures on its two sides, up to a fixed factor. And this difference is the curvature, again up to a fixed factor. So the wall itself obeys another law. But in suitable units of time a cell loses the sum of $\kappa\,ds$ over its walls here, too, and this is the same balance. In 1956 Mullins found it for the grains in a metal.
 
 :::piece cell
 :::
@@ -555,7 +555,7 @@ Walk around one loop from the crossing point back to it. At the crossing there i
 +++ Another hint
 What happens to $A_1 - A_2$?
 +++ Ours
-One loop is a closed line without crossings, with one corner of the inner angle $\varphi$, where one turns by $\pi - \varphi$. With this corner the full turn is $2\pi$, as for the cells. So for the smooth part $\int\kappa\,ds = 2\pi - (\pi - \varphi) = \pi + \varphi$. Both loops have the same angle, because it lies between the same two lines. So both areas fall with the same speed $\pi + \varphi$, and $A_1 - A_2$ does not change.
+One loop is a closed line without crossings, with one corner of the inner angle $\varphi$, where one turns by $\pi - \varphi$. With this corner the full turn is $2\pi$, as for the cells. So for the smooth part $\int\kappa\,ds = 2\pi - (\pi - \varphi) = \pi + \varphi$. Both loops have the same angle, because it lies between the same two lines. So at each moment both areas fall with the same speed $\pi + \varphi$, and $A_1 - A_2$ does not change. (The angle $\varphi$ itself changes in time, unlike the $120^\circ$ of a foam. So the speed is not constant.)
 
 The speed is more than $\pi$. So the smooth motion with its one crossing ends before the time $\frac{A_2}\pi$, for otherwise the smaller loop would lose more than it has. As long as it lasts, the larger loop has an area greater than $A_1 - A_2 > 0$. *So the line does not shrink to a point.*
 :::
@@ -563,7 +563,7 @@ The speed is more than $\pi$. So the smooth motion with its one crossing ends be
 :::piece loop
 :::
 
-What one sees here we do not prove: the small loop is pulled together at one place, there the curvature grows beyond all bounds while the rest of the line is still large, and a sharp tip is left. The second line has its small loop inside the large one. There the inner angles at the crossing are $\varphi$ for the inner loop and $2\pi - \varphi$ for the outer one. So the inner loop loses $\pi + \varphi$ and the outer one $3\pi - \varphi$ in each unit of time, and the difference does not stay the same.
+What one sees here we do not prove: the small loop is pulled together at one place, there the curvature grows beyond all bounds while the rest of the line is still large, and a sharp tip is left. The second line has its small loop inside the large one. There the inner angles at the crossing are $\varphi$ for the inner loop and $2\pi - \varphi$ for the outer one. So at each moment the inner loop loses area with the speed $\pi + \varphi$ and the outer one with $3\pi - \varphi$, and the difference does not stay the same.
 
 ## On a globe
 
@@ -591,7 +591,7 @@ A ball of radius $R$ shrinks with the speed $\frac1R + \frac1R$, and a cylinder 
 For the ball $(R^2)' = -4$, so it lives for the time $\frac{R^2}4$. For the cylinder $(r^2)' = -2$, so it lives for the time $\frac{r^2}2$. If $\frac{r^2}2$ is much smaller than $\frac{R^2}4$, one expects that the handle is gone while the balls are still large. *Then the dumbbell tears into two.* (This is an expectation and no proof, as the handle has ends. Grayson proved in 1989 that such dumbbells exist.)
 :::
 
-So in space even a surface without crossings can tear before its end. In the plane a neck cannot tear, by the great theorem. One sees it at the neck, too: where its shores are straight, they rest, and where they bulge towards each other, they run apart. In space the neck is also bent around itself, and this bend grows without bound when it gets thin.
+So in space even a surface without crossings can tear before its end. In the plane a neck cannot tear, by the great theorem. One sees it at the neck, too: where its shores are straight, they have no speed at that moment, and where they bulge towards each other, they run apart. In space the neck is also bent around itself, and this bend grows without bound when it gets thin.
 
 ## Backwards
 

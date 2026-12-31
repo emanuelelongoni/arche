@@ -59,7 +59,7 @@ export function worksOf({ subjects, inquiries, readings }) {
         if (j !== undefined) work.after.push(j);
       }
     }
-    booksOf.set(b.plan || b.href, i);
+    booksOf.set(b.kind === "treatise" ? b.plan : b.href, i);
   }
 
   for (const tree of plan().trees) {

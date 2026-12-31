@@ -60,3 +60,23 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.wood [data-show="subject-analysis"]')).toBeVisible();
   });
 }
+
+test("a pointer on the land before it is first drawn breaks nothing", async ({ page }) => {
+  const thrown: string[] = [];
+  page.on("pageerror", (e) => thrown.push(e.message));
+  // Nothing is drawn until the test says so.
+  await page.addInitScript(() => {
+    const draw = window.requestAnimationFrame.bind(window);
+    const waiting: FrameRequestCallback[] = [];
+    window.requestAnimationFrame = (f) => -waiting.push(f);
+    Object.assign(window, { drawNow: () => ((window.requestAnimationFrame = draw), waiting.splice(0).forEach((f) => draw(f))) });
+  });
+  await page.goto("/way");
+  const canvas = page.locator("#demo canvas[role]");
+  await expect(canvas).toBeAttached();
+  const move = () => canvas.dispatchEvent("pointermove", { pointerType: "mouse", pointerId: 7, clientX: 300, clientY: 300, bubbles: true });
+  await move();
+  await page.evaluate(() => (window as any).drawNow());
+  await move();
+  expect(thrown).toEqual([]);
+});

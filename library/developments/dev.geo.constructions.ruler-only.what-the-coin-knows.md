@@ -26,7 +26,7 @@ What does the coin know that the ruler does not? Guess.
 How can one show that something *cannot* be done, if there are so many ways to try? Think of somebody who has a drawing and claims that it gives the midpoint. Take [a photograph of the sheet][^photo], from the side.
 
 [^photo]: ![photo]
-  On the left a segment with its midpoint and a drawing around it. On the right a photograph of the same sheet. All lines are still lines, and they meet in the same points. But the middle is no longer in the middle.
+  On the left a segment with its midpoint and a drawing around it. On the right a photograph of the same sheet. Each line is still a line. Where two lines met on the sheet, their pictures meet in the picture of that point, and lines that were parallel may meet now. But the middle is no longer in the middle.
 
 In the picture each line is a line again. Where two lines met, their pictures meet. So the photograph looks like a drawing with the ruler for the points $A'$ and $B'$, with the same steps. If only the steps counted, the result would have to be the midpoint of $A'B'$. But the photograph shows the picture of the midpoint of $AB$, and in general [this is another point][^crossratio].
 
@@ -35,9 +35,9 @@ In the picture each line is a line again. Where two lines met, their pictures me
 This is the idea. A ruler cannot know whether it is drawing on the table or in a picture of the table. It is not yet a proof. A recipe may ask for a free point in a certain region, and in the photograph the region may look different. The proof below takes care of the free choices.
 
 :::pause no
-"But I may choose a clever point at the beginning, perhaps exactly the right one." Does the argument still hold?
+"But I may choose a clever point at the beginning, perhaps exactly the right one." If *one* allowed choice leads to the midpoint, is the recipe then a construction?
 +++
-If one chooses a point, one must say what the choice is allowed to be. A recipe says "choose any point outside the line". It must work for *every* such choice, since a ruler cannot say more about the point. If one happens to choose the midpoint, this is luck and no construction.
+No. If one chooses a point, one must say what the choice is allowed to be. A recipe says "choose any point outside the line". It must work for *every* such choice, since a ruler cannot say more about the point. If one happens to choose the midpoint, this is luck and no construction.
 :::
 
 ## An opponent makes the choices
@@ -145,10 +145,10 @@ Let a circle be drawn, with its centre marked. Then every point that one can fin
 
 So after one stroke one can throw the compass away. One cannot *draw* the other circles any more, but one finds every point in which they would meet.
 
-:::pause yes
-Two statements stand side by side: with a circle *and* its centre the ruler can do everything, and with *only* a circle, without any mark, it cannot even find the centre. Could one repair this with a second circle that lies apart from the first, again without a centre?
+:::pause no
+Two statements stand side by side. With a circle *and* its centre the ruler finds every point that ruler and compass find from the marks. With *only* a circle, without any mark, it cannot even find the centre. Now let two circles be drawn, without a common point and with different centres, and let nothing be marked. Can the ruler *always* find the centres?
 +++
-Not always. There are pairs of circles, without a common point and with different centres, for which it still fails. To show this one needs more than a camera that moves the centres: again one needs a set for the opponent. For two circles that cross in two points, or that have the same centre, the centres can be found, if one may also mark the points in which the circles cross. This we only report here. A. Akopyan and R. Fedorov treat it in "Two circles and only a straightedge".
+No. There are such pairs for which it fails. To show this one needs more than a camera that moves the centres: again one needs a set for the opponent. It is different for two circles that cross in two points, or that have the same centre: there the centres can be found, if one may also mark the points in which the circles cross. This we only report here. A. Akopyan and R. Fedorov treat it in "Two circles and only a straightedge".
 :::
 
 And the other tool alone? The compass without a ruler finds [every point that both together find][^compass]. This is a theorem of Mohr and Mascheroni, and its proof belongs to another story.
@@ -162,7 +162,7 @@ This was your guess about the coin. Compare it with the word "midpoint".
 :::
 
 :::write whole-proof proof | No midpoint, with nothing in front of you
-Let $A\ne B$. Prove that the midpoint of $AB$ cannot be constructed with a ruler. You may use: if a set $M$ contains $A$ and $B$, has points in every non-empty open region and contains the common point of any two different lines that meet and that each pass through two of its points, then every point that can be constructed from $A$ and $B$ lies in $M$.
+Let $A\ne B$. Only these two points are given, and no line or circle is drawn. Prove that the midpoint of $AB$ cannot be constructed with a ruler. You may use: if a set $M$ contains $A$ and $B$, has points in every non-empty open region and contains the common point of any two different lines that meet and that each pass through two of its points, then every point that can be constructed from $A$ and $B$ lies in $M$.
 +++ hint
 Distort the rational points, with the weights $1,\sqrt2,1$ at $A$, $B$ and a third point $C$.
 +++
@@ -185,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A ruler sees only which points lie on which lines. A photograph keeps this, but in general it does not keep midpoints. This is the idea. The proof must also deal with the free choices.
 - To show that a tool cannot do something, find a set that it cannot leave, and let an opponent make all the free choices in it.
 - A segment with its midpoint, or a parallel to it, shows the ruler one point at infinity. A circle with its centre shows one in every direction.
-- With the five marks $(0,0)$, $(\pm1,0)$ and $(0,\pm1)$ the ruler can calculate. With one circle and its centre it can also take square roots, and then it does everything that ruler and compass do.
+- With the five marks $(0,0)$, $(\pm1,0)$ and $(0,\pm1)$ the ruler can calculate. With one circle and its centre it can also take square roots, and then it finds every point that ruler and compass find from the marks.
 - "Choose any point" is a promise that the recipe works for every choice.
 :::
 
@@ -216,7 +216,7 @@ The parallel through $G$ can be drawn, since the figure of the text gives the mi
 :::
 
 :::write two-marks proof | Two marks are nothing
-(a) Only $A$ and $B$ are marked, and $q$ is a point other than $A$ and $B$. Show that $q$ cannot be constructed with a ruler.
+(a) Only two different points $A$ and $B$ are given, and no line or circle is drawn. Let $q$ be a point other than $A$ and $B$. Show that $q$ cannot be constructed with a ruler.
 
 (b) The four corners of a parallelogram are marked. Show that the midpoints of its sides can be constructed.
 

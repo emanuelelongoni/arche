@@ -93,7 +93,7 @@ At $\cos 180^\circ + \sin 180^\circ \, n = -1$. *After one full turn the path ab
 
 ::live top-coverings/belt
 
-The theorem proves the word *never*: a belt with one full twist cannot be made straight while the directions at its ends are kept. For two twists it gives a deformation of the directions along the belt. *That a real belt can follow it in space, one sees by trying.*
+The theorem proves the word *never*: a belt with one full twist cannot be made straight while the directions at its ends are kept. For two twists it gives a deformation of the directions, place by place along the belt. The picture shows only these directions. It does not tell how the middle of a real belt moves through space. *That a real belt can be made straight, one sees by trying.*
 
 :::recall guess
 This was your guess. The double twist is not smaller. But it is a closed path one floor higher up, and the single twist is only half of one.
@@ -118,7 +118,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If every point has a neighbourhood that all motions except the identity move off itself, the space lies evenly over the space of its orbits.
 - That no motion except the identity has a fixed point is not always enough for this, if there are infinitely many motions.
-- If this holds, the space above is simply connected and $e$ is a point of it, the group of loops below at the orbit of $e$ is isomorphic to the group of motions.
+- Let every point have such a neighbourhood, as in the first line, let the space above be simply connected, and let $e$ be a point of it. Then the group of loops below at the orbit of $e$ is isomorphic to the group of motions.
 - The rotations of space have two sheets of quaternions above them. A full turn leads from the one sheet to the other.
 - So a full turn cannot be deformed to rest with fixed ends, and two full turns can.
 :::

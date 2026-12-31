@@ -79,7 +79,7 @@ Now the plane without two points. For each loop count the turns around the one p
 :::pause
 Let $g$ be the partner of $f$. What do we know about $g_* \circ f_*$, and why is this alone not enough to conclude that $f_*$ is an isomorphism?
 +++
-$g \circ f$ is homotopic to the identity. So $g_* \circ f_*$ is a change of the base point, and this is bijective. It follows that $f_*$ is injective and $g_*$ is surjective. Now look at $f_* \circ g_*$, with $f_*$ at the point $g(f(a))$. It is bijective too, so $g_*$ is also injective. Then $g_*$ is bijective, and so is the first $f_*$.
+$g \circ f$ is homotopic to the identity. So $g_* \circ f_*$ is a change of the base point, and this is bijective. It follows that $f_*$ is injective and $g_*$ is surjective. More does not follow. For example, let $f$ put a single point into the circle, and let $g$ send the whole circle to this point. Then $g \circ f$ is the identity, but $f_*$ does not reach the loops with a number of turns other than $0$. For a homotopy equivalence we also know the other order. So look at $f_* \circ g_*$, with $f_*$ at the point $g(f(a))$. It is bijective too, so $g_*$ is also injective. Then $g_*$ is bijective, and so is the first $f_*$.
 :::
 
 ## Both strips have the same group
@@ -179,7 +179,7 @@ Think of the letters A, B, C, D, E, I, O, P, T, X, Y as figures made of thin lin
 +++ hint
 Which strokes can be pulled in?
 +++
-(a) Strokes with a free end can be pulled in. C, E, I, T, X and Y can be pulled to a point, so the group has one element. A, D, O and P can be pulled to a circle, so the group is that of the whole numbers. B can be pulled to two circles that touch, a figure eight, and the group of this is not commutative. If the two circles of your B have a line in common, let $q$ be the map that makes this line a single point. Its values form a figure eight. Send each of the two loops of the figure eight back to B: along the outer line that belongs to it, and home along the common line. Followed by $q$ this is the same loop with a pause at the end, so it is homotopic to the loop. Hence $q_*$ reaches every element of the group of the figure eight. If the group of B were commutative, that of the figure eight would be too.
+(a) Strokes with a free end can be pulled in. C, E, I, T, X and Y can be pulled to a point, so the group has one element. A, D, O and P can be pulled to a circle, so the group is that of the whole numbers. The two loops of B may meet in a single point. Then they form a figure eight, and its group is not commutative. If the two loops of your B have a line in common, let $q$ be the map that makes this line a single point. Its values form a figure eight. Send each of the two loops of the figure eight back to B: along the outer line that belongs to it, and home along the common line. Followed by $q$ this is the same loop with a pause at the end, so it is homotopic to the loop. Hence $q_*$ reaches every element of the group of the figure eight. If the group of B were commutative, that of the figure eight would be too.
 
 (b) C and T both have the trivial group. If one takes away the point of T where the three strokes meet, three pieces are left. Taking away a point of C leaves at most two pieces. A homeomorphism would send the one point to a point with the same number of pieces. In the same way O and P are different: every point can be taken out of O and one piece remains, but not of P.
 

@@ -88,7 +88,7 @@ On both sides one looks at *a set on which a group acts*.
 For coverings it is the set of points over $x$, and the loops act on it. A loop $g$ sends the point $e$ over $x$ to the end of the lift of $g$ that begins at $e$, and one writes $e \cdot g$ for this end. Loops that are homotopic with a fixed base point do the same, so the group of the loops at $x$ acts, the *fundamental group*. This action is called the *monodromy* of the covering. We know that, over a path connected and locally path connected space, [a covering in one piece is determined by a subgroup](/read/dev.top.coverings.classification.twelve-ways), up to conjugation. Now we allow several pieces, and we also look at the maps between coverings.
 
 :::atom top.coverings.equivalence | Coverings are sets with an action of the loops
-Let $X$ be path connected and locally path connected, and let every point have a neighbourhood whose loops can be pulled to a point in $X$. Let $G$ be the group of loops at $x$.
+Let $X$ be path connected and locally path connected, and let every point have a neighbourhood whose loops can be pulled to a point in $X$. Let $x$ be a point of $X$, and let $G$ be the group of loops at $x$.
 
 (a) To each covering belongs the set of the points over $x$ with the action of $G$. This is an equivalence between the category of the coverings of $X$ and that of the sets with an action of $G$ from the right.
 
@@ -145,7 +145,7 @@ Let $K = \mathbb R$ and $L = \mathbb C$. Which algebra belongs to a set of three
 $\mathbb R \times \mathbb C$. The point that stays is the homomorphism $(s, t) \mapsto s$. The other two are $(s, t) \mapsto t$ and $(s, t) \mapsto \overline t$. The dimension is $1 + 2 = 3$.
 :::
 
-Now compare. "In one piece" on the one side is "a field" on the other. "Number of sheets" is "dimension". If there is one orbit, "normal" is "normal" too. On both sides it means that the subgroup $H$ of those elements that leave one point in its place is normal. For the fields one sees it so: the subgroup of the field $\sigma(L^H)$ is $\sigma H \sigma^{-1}$. By the theorem on fields in between, all these fields are equal exactly if all these subgroups are.
+Now compare. "In one piece" on the one side is "a field" on the other. "Number of sheets" is "dimension". If there is one orbit, "normal" is "normal" too. On both sides it means that the subgroup $H$ of those elements that leave one point in its place is normal. For the fields one sees it so: the subgroup of the field $\sigma(L^H)$ is $\sigma H \sigma^{-1}$. By the theorem on fields in between, all these fields are equal exactly if all these subgroups are. And [each embedding](/atom/fld.embeddings.extend) of $M = L^H$ over $K$ into an algebraic closure of $L$ can be continued to $L$. There it leads to $L$ itself, since $L/K$ is Galois. So the fields $\sigma(M)$ are all the images of $M$ under such embeddings, and that they are all equal means that [$M/K$ is normal](/atom/fld.embeddings.normal).
 
 Mind the directions: *for spaces the arrows keep their direction, and for algebras they turn round.* A homomorphism from $A$ to $B$ makes out of each homomorphism from $B$ to $L$ one from $A$ to $L$.
 
@@ -162,7 +162,7 @@ An automorphism of $F$ over $\mathbb C(z)$ multiplies each $z^{1/n}$ by an $n$-t
 +++
 The choices only have to fit together. For $z^{1/2}, z^{1/4}, z^{1/8}, \dots$ there are two possibilities at each step, once the step before is chosen. So for these roots alone there are uncountably many ways to choose.
 
-Each of them belongs to an automorphism of $F$. Let $z^{1/2^r}$ be multiplied by $e^{2\pi i k_r/2^r}$. For $n = 2^r m$ with $m$ odd there is, modulo $n$, exactly one $k$ with $k \equiv k_r$ modulo $2^r$ and $k \equiv 0$ modulo $m$. Multiply $z^{1/n}$ by $e^{2\pi ik/n}$. This is an automorphism of $\mathbb C(z^{1/n})$, and for different $n$ they agree where both are defined.
+Each of them belongs to an automorphism of $F$. Let $z^{1/2^r}$ be multiplied by $e^{2\pi i k_r/2^r}$. For $n = 2^r m$ with $m$ odd there is, modulo $n$, exactly one $k$ with $k \equiv k_r$ modulo $2^r$ and $k \equiv 0$ modulo $m$. Multiply $z^{1/n}$ by $e^{2\pi ik/n}$. This is an automorphism of $\mathbb C(z^{1/n})$. If $n$ divides $N$, the number $k$ for $N$ is equal to the one for $n$ modulo $n$, for it satisfies the same two conditions. As $z^{1/n}$ is a power of $z^{1/N}$, the automorphism for $N$ continues the one for $n$. Any two of the fields $\mathbb C(z^{1/n})$ lie in a third one, for a common multiple, and $F$ is the union of all. So together they give one map of $F$, and the opposite choices give its inverse.
 
 *So there are uncountably many automorphisms*, and $\mathbb Z$ is countable. Each finite step alone looks like some number of rounds. But for all steps together there need not be one integer.
 :::
@@ -175,15 +175,15 @@ Why is the logarithm not a root of any polynomial, except the zero polynomial, w
 Suppose that it is a root of one. Multiply by the denominators. Then there is a polynomial $P(z, T) \ne 0$ in two variables with $P(e^t, t) = 0$ for all $t$. Choose a number $z_0 \ne 0$ at which not all coefficients of $P$ are zero. *All infinitely many $t$ with $e^t = z_0$ are roots of the one polynomial $P(z_0, T)$*, and it is not zero. This is impossible.
 :::
 
-More is true: *no algebraic extension of $\mathbb C(z)$ can play the part of this covering.* Its points over one place are infinitely many, but they can be counted, like the integers. For an extension one would count the ways to embed it over $\mathbb C(z)$ into an algebraic closure. For a finite extension there are finitely many. An infinite one contains finite extensions $K_1 \subset K_2 \subset \dots$, each larger than the one before. Each embedding of $K_i$ can be continued to $K_{i+1}$ in at least two ways, so one gets uncountably many.
+More is true: *no algebraic extension of $\mathbb C(z)$ can play the part of this covering.* Its points over one place are infinitely many, but they can be counted, like the integers. For an extension one would count the ways to embed it over $\mathbb C(z)$ into an algebraic closure. For a finite extension there are finitely many. An infinite one contains finite extensions $K_1 \subset K_2 \subset \dots$, each larger than the one before. Each embedding of $K_i$ into an algebraic closure $\Omega$ of the extension can be continued to $K_{i+1}$ in $[K_{i+1} : K_i] \ge 2$ ways. So the union of all $K_i$ has uncountably many embeddings into $\Omega$. [Each of them can be continued](/atom/fld.infinite-galois.layers) to an automorphism of $\Omega$, and so it gives an embedding of the whole extension.
 
 So the likeness is between finite coverings and finite extensions. Here too one has to be careful. $\mathbb C(z, \sqrt{z - 1})$ is a finite extension, but its two roots are exchanged on a small round about $1$. One says that it *branches* at $1$. So it belongs to no covering of the plane without $0$. And a finite covering in several pieces belongs not to one field but to a product of fields, one for each piece.
 
 Which parts of all this are theorems?
 
-- Coverings are sets with an action of the loops. This is proved for a path connected and locally path connected space in which every point has a neighbourhood whose loops can be pulled to a point in the space.
+- Coverings are sets with an action of the loops. This is proved for a path connected and locally path connected space with a chosen point $x$, if every point has a neighbourhood whose loops can be pulled to a point in the space.
 - Split algebras are finite sets with an action of the Galois group. This is proved.
-- *Directly* between the two sides there is a theorem for the plane, or the sphere, without finitely many points: nonempty finite coverings in one piece belong to the finite extensions of $\mathbb C(w)$ that branch at most at the missing points. It rests on [a hard theorem of Riemann](/atom/fld.parameter.riemann-existence), which we only quote. For our six rows we have checked it by hand.
+- *Directly* between the two sides there is a theorem for the sphere without finitely many points: nonempty finite coverings in one piece belong to the finite extensions of $\mathbb C(w)$ that branch at most at the missing points. For the plane without finitely many points one counts $\infty$ among the missing points. The equation $w = u^2$, for example, branches at $0$ and at $\infty$. It rests on [a hard theorem of Riemann](/atom/fld.parameter.riemann-existence), which we only quote. For our six rows we have checked it by hand.
 - A net of wires, taken alone, comes without a field of functions. Sometimes one can borrow one: the net of two touching rings has the same coverings as the plane without two points, because the plane without two points can be pulled together to it.
 
 :::recall guess
@@ -195,7 +195,7 @@ Each list has six entries, if one counts the largest and the smallest. Did you f
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To know a covering it is enough to know the points over one place, as a set on which the loops act. This holds for path connected and locally path connected spaces where every point has a neighbourhood whose loops can be pulled to a point in the space.
+- Choose a point $x$ of a space. To know a covering it is enough to know the points over $x$, as a set on which the loops at $x$ act. This holds for path connected and locally path connected spaces where every point has a neighbourhood whose loops can be pulled to a point in the space.
 - To know a split algebra it is enough to know its homomorphisms to the large field, as a set on which the Galois group acts.
 - In one piece, or a field, means one orbit. Such a set is a set of cosets, up to isomorphism, and conjugate subgroups give isomorphic actions.
 - For $w = u^3 + \frac1{u^3}$ there are six fields and six spaces, one for each subgroup, with equal degrees.

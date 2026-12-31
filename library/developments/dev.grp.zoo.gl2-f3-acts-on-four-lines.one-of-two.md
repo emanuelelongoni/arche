@@ -122,7 +122,7 @@ A quick look at the elements of order two tells three relatives apart.
 | turns of the tetrahedron and a sign, $A_4 \times C_2$ | $7$ | $8$ |
 | matrices of determinant one, $SL_2(\mathbb F_3)$ | $1$ | $8$ |
 
-The last $8$ comes from the eight cycles of three in $A_4$. Over each of them lies one matrix of order three and one of order six, and both have the determinant $1$. The eight elements of order three form $\frac82 = 4$ subgroups.
+The last $8$ comes from the eight cycles of three in $A_4$. Over each of them lies one matrix of order three and one of order six, and both have the determinant $1$. The eight elements of order three fall into the $\frac82 = 4$ pairs $\lbrace g, g^{-1} \rbrace$. Each pair together with $I$ is a subgroup with three elements, and there are no others.
 
 :::write one-involution proof | Only one
 Show that $-I$ is the only element of order two in $SL_2(\mathbb F_3)$.

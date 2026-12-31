@@ -16,7 +16,7 @@ $$6x^2 + 1 = 5x .$$
 Modulo $4$ the number $3$ is a solution, for $55$ and $15$ leave the same remainder. Modulo $5$ it is $3$ again, modulo $6$ it is $5$, and modulo $100$ it is $63$. You may name any modulus, and there is a solution. No modulus forbids this equation.
 
 :::write guess line
-Is there an integer behind all these solutions? Look for it.
+Is there one single integer $x$ with $6x^2 + 1 \equiv 5x \pmod m$ for every $m \ge 1$? Look for it.
 :::
 
 It would be tempting to say: for every $m$ there is a solution $x_m$, so all of them come from one $x$. But school algebra finds the solutions in a minute. The equation says
@@ -143,11 +143,11 @@ It has [two proofs of its own](/atom/mod.pid.solve-integers). What we take from 
 ::drills systems
 
 :::recall guess
-There is no integer. There are two fractions, and each prime power sees at least one of them.
+There is no single integer that solves it modulo every $m$. There are two fractions, and each prime power sees at least one of them.
 :::
 
 :::write whole-proof proof | One modulus, with nothing in front of you
-Let $a_1, \dots, a_k$ be integers, not all $0$, with greatest common divisor $g$. Prove: if $a_1x_1 + \cdots + a_kx_k \equiv c \pmod g$ has a solution, then $a_1x_1 + \cdots + a_kx_k = c$ has one in integers. You may use that a set of integers that contains $0$ and with two numbers their sum and their difference consists of the multiples of one number $d \ge 0$.
+Let $c$ be an integer, and let $a_1, \dots, a_k$ be integers, not all $0$, with greatest common divisor $g$. Prove: if $a_1x_1 + \cdots + a_kx_k \equiv c \pmod g$ has a solution, then $a_1x_1 + \cdots + a_kx_k = c$ has one in integers. You may use that a set of integers that contains $0$ and with two numbers their sum and their difference consists of the multiples of one number $d \ge 0$.
 +++ hint
 What is the left side modulo $g$?
 +++ hint
@@ -166,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - "For every $m$ there is an $x$" is not "there is an $x$ for every $m$". The solutions for different moduli may have nothing to do with each other.
 - Remainders do not see signs, and they do not see denominators that have an inverse.
 - To solve something modulo $m$, write $m$ as a product of powers of different primes. Solve it modulo each of these powers, not only modulo the primes, and paste the results with the Chinese remainder theorem.
-- For one linear equation whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system one asks all moduli.
+- For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system one asks all moduli.
 :::
 
 ## Problems
@@ -190,7 +190,7 @@ Let $f = (x^2 - 2)(x^2 - 3)(x^2 - 6)$.
 :::
 
 :::write determinant-modulus proof | One modulus for a square system
-Let $a, b, c, d$ be integers with $D = ad - bc \ne 0$, and consider the system
+Let $a, b, c, d, r, s$ be integers with $D = ad - bc \ne 0$, and consider the system
 
 $$ax + by = r, \qquad cx + dy = s .$$
 

@@ -86,6 +86,19 @@ assert(X.fits([...")]("]) && X.fits([..."([])"]) && !X.fits([..."(]"]) && !X.fit
   assert.equal(X.fib(12), 377); near(X.strip(12) ** (1 / 12), 1.512, 1e-3); assert(X.strip(12) ** (1 / 12) <= 1.512);
   const [a, b] = X.millionths(3); assert(a >= 1503040n && b <= 1503520n); near(L(K), 0.588, 1e-3);
   near(X.strip(2) , 1 + Math.SQRT2);
+  // The widths 15 and 16: a positive column v of whole numbers encloses the growth between the least and the greatest (Tv)_i / v_i.
+  const ends = (m, ring) => {
+    const s = Array.from({ length: 2 ** m }, (_, x) => x).filter((x) => !(x & (x >> 1)) && !(ring && x & 1 && x >> (m - 1))), next = s.map((x) => s.flatMap((y, j) => (x & y ? [] : [j])));
+    let v = s.map(() => 1);
+    for (let q = 0; q < 120; q++) { const w = next.map((l, i) => l.reduce((a, j) => a + v[j], v[i])), r = Math.max(...w); v = w.map((x) => x / r); }
+    const z = v.map((x) => BigInt(Math.round(x * 1e14))), w = next.map((l) => l.reduce((a, j) => a + z[j], 0n));
+    assert(z.every((x) => x > 0n));
+    let lo = 0, hi = 0;
+    w.forEach((x, i) => { if (x * z[lo] < w[lo] * z[i]) lo = i; if (x * z[hi] > w[hi] * z[i]) hi = i; });
+    return [[w[lo], z[lo]], [w[hi], z[hi]]];
+  };
+  const M = 10n ** 6n, [[p, q]] = ends(16), [, [r, t]] = ends(15), [, [x, y]] = ends(16, true);
+  assert(p * t * M > 1503048n * q * r); assert(x * M ** 16n < 1503049n ** 16n * y);
 }
 // The problems.
 for (let n = 1; n < 9; n++) { const w = all(n, 3); assert.equal(w.filter((s) => !/2[01]/.test(s)).length, 2 ** (n + 1) - 1); assert.equal(w.filter((s) => !/2[01]|22/.test(s)).length, 2 ** n + 2 ** (n - 1)); }

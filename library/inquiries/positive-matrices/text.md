@@ -105,10 +105,10 @@ All blocks with "$10$" are forbidden, so from three signs on the rows are $0\ldo
 
 The reason can be seen in the arrows. Suppose that one can leave a place and come back to it for the first time on two different ways, with $k$ and with $l$ arrows. Then $l$ rounds of the first kind and $k$ rounds of the second kind are both $kl$ arrows long, and they are different. So in $mkl$ steps one has at least $2^m$ possibilities, and $\rho \ge 2^{1/(kl)} > 1$.
 
-Now suppose that there is no such place. Put two places into one group if one can come from each to the other. A walk that leaves a group never returns to it. Inside a group each place has only one arrow that stays in the group, because two of them could be completed to two different ways back. So a walk is known if one knows where it begins, which arrows it takes from one group to the next, and at which steps. With $s$ places it changes its group at most $s - 1$ times. So for $n$ steps there are at most $C(n + 1)^s$ possibilities with a fixed $C$, and the growth is not larger than $1$. It is $1$ if there is a round trip at all. Without any the rows come to an end.
+Now suppose that there is no such place. Put two places into one group if one can come from each to the other. A walk that leaves a group never returns to it. Inside a group each place has at most one arrow that stays in the group, because two of them could be completed to two different ways back. (A single place without an arrow to itself has none.) So a walk is known if one knows where it begins, which arrows it takes from one group to the next, and at which steps. With $s$ places it changes its group at most $s - 1$ times. So for $n$ steps there are at most $C(n + 1)^s$ possibilities with a fixed $C$, and the growth is not larger than $1$. It is $1$ if there is a round trip at all. Without any the rows come to an end.
 :::
 
-*So freedom needs a crossroads to which one can return.* (If the places are not all connected, each group of connected places has its own eigenvalue, and if there is a round trip at all, the largest one, $r$, is the growth. For a walk changes its group at most $s - 1$ times, and in $k$ steps inside one group there are at most $C r^k$ ways. So there are at most $C'(n + 1)^s r^n$ walks, and whoever stays in the best group has nearly as many.)
+*So freedom needs a crossroads to which one can return.* (If the places are not all connected, each group of connected places has its own eigenvalue, and if there is a round trip at all, the largest one, $r$, is the growth. For a walk changes its group at most $s - 1$ times, and in $k$ steps inside one group there are at most $C r^k$ ways. So there are at most $C'(n + 1)^s r^n$ walks. Those that stay in a group with the eigenvalue $r$ are at least $c\,r^n$ with a fixed $c > 0$. The $n$-th roots of both bounds tend to $r$.)
 
 Let all places be connected again. This gives another way to find the number, without a table. Look only at the ways that lead from a place back to itself for the first time. In our rule these are, seen from the place "last sign $0$", the way $0$ with one sign and the way $10$ with two signs. Every row that ends with $0$ is laid from these two bricks. (The place must be chosen well. From "last sign $1$" there are infinitely many first ways back: $01$, $001$, $0001$ and so on.)
 
@@ -134,7 +134,7 @@ $$\lambda^{-l_1} + \lambda^{-l_2} + \cdots + \lambda^{-l_k} = 1 .$$
 Claude Shannon wrote down this equation in [1948](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), for the telegraph. There a dot takes $2$ units of time, a dash $4$, the space between letters $3$ and the space between words $6$, and no two spaces may follow each other. So the bricks are a dot, a dash, and each of the two spaces together with the dot or the dash after it. Their lengths are $2$, $4$, $5$, $7$, $8$ and $10$. The equation gives $0.539$ bits for each unit of time. *This is what a telegraph can carry, and no skill of the operator will change it.*
 
 :::found
-A rule with a finite memory is a table without negative entries. If the places are connected, its largest eigenvalue is the growth. And if the rows are laid from finitely many bricks, one equation gives the same number without a table.
+A rule with a finite memory is a table without negative entries. If the places are connected, its largest eigenvalue is the growth. And if the rows are laid from finitely many bricks in exactly one way, under the conditions of the law, one equation gives the same number without a table.
 :::
 
 # Room on a disc
@@ -166,7 +166,7 @@ If a word begins with $1$ and a word ends with $1$, they must not be neighbours.
 With $3k$ signs there are $a(3k - 1)$ words of each kind. This number grows like $\varphi^{3k}$ up to a factor, and $\varphi^3 \approx 4.236$ is larger than $4$. So at last it is larger than $4^k$. One has to wait: $3 < 4$, $13 < 16$, $55 < 64$, $233 < 256$, $987 < 1024$. For $k = 6$ we have $4181 > 4096$. *A dictionary with $4096$ words of $18$ signs does it.*
 :::
 
-This works for every rule and every speed below its freedom, if there is a fixed number $B$ such that allowed words, as many as one likes, can always be joined by $B$ signs between each two. Then the $a(n)$ words of the length $n$ carry $\log_2a(n)$ bits, rounded down, on $n + B$ signs, and for large $n$ this comes as near to the freedom as one likes. But who wants to look up $4096$ words? There is a better way, and it begins with a table of whole numbers.
+In this way one gets at least any given speed below the freedom, for every rule with a fixed number $B$ such that allowed words, as many as one likes, can always be joined by $B$ signs between each two. Then the $a(n)$ words of the length $n$ carry $\log_2a(n)$ bits, rounded down, on $n + B$ signs, and for large $n$ this comes as near to the freedom as one likes. But who wants to look up $4096$ words? There is a better way, and it begins with a table of whole numbers.
 
 A step now consists of three signs. The places are again "last sign $0$" and "last sign $1$". From the first place five words are possible: $000$, $010$, $100$ lead back to it, $001$ and $101$ lead to the second place. From the second place only three words are possible: $000$ and $010$ lead to the first place, $001$ to itself. *So at the first place there is one way too many, and at the second one is missing.* We need four at each place. Can the rich place help the poor one? In the long run one can go on from the first place in about $\varphi \approx 1.6$ times as many ways as from the second. In small whole numbers this is about $2$ to $1$.
 
@@ -223,7 +223,7 @@ You have counted rows, found an eigenvalue and written bits on a disc. **How muc
 :::
 
 :::found
-The freedom is not only a number for the count of rows. It says how much one can write in long rows: every speed below it, and none above. A machine with two places comes near, with $0.667$ of $0.694$ bits. Where does the small rest go?
+The freedom is not only a number for the count of rows. It says how much one can write in long rows: at least any given speed below it, and none above. A machine with two places comes near, with $0.667$ of $0.694$ bits. Where does the small rest go?
 :::
 
 # An unfair coin
@@ -266,9 +266,9 @@ The share of the places where the coin is tossed is $1 - s$, and now $s = p(1 - 
 +++ Another hint
 Instead of a derivative you can guess: which coin gives the same chance to all rows with the same number of signs and the same end? Compare the chance of $00$ with the chance of $10$.
 +++ Ours
-From $s = p(1 - s)$ we get $1 - s = \frac1{1 + p}$, and this times the surprise of one toss is $h(p)$.
+From $s = p(1 - s)$ we get $1 - s = \frac1{1 + p}$, and this times the *mean* surprise of one toss is $h(p)$.
 
-We begin after a $0$ and compare two ways to a $0$ with two signs. $00$ has the chance $(1 - p)^2$, and $10$ has the chance $p \cdot 1$. They are equal if $(1 - p)^2 = p$. With $r = 1 - p$ this is $r^2 + r = 1$, so $r = \frac1\varphi$ and $p = \frac1{\varphi^2} \approx 0.382$. For this coin each $0$ after a $0$ has the chance $\varphi^{-1}$, and each pair $10$ the chance $\varphi^{-2}$. So every row with $n$ signs from $0$ to $0$ has the chance $\varphi^{-n}$, a factor $\varphi^{-1}$ for each sign. Its surprise is $n\log_2\varphi$. So $h(p) = \log_2\varphi$. This is the ceiling.
+We begin after a $0$ and compare two ways to a $0$ with two signs. $00$ has the chance $(1 - p)^2$, and $10$ has the chance $p \cdot 1$. They are equal if $(1 - p)^2 = p$. With $r = 1 - p$ this is $r^2 + r = 1$, so $r = \frac1\varphi$ and $p = \frac1{\varphi^2} \approx 0.382$. For this coin each $0$ after a $0$ has the chance $\varphi^{-1}$, and each pair $10$ the chance $\varphi^{-2}$. So every row with $n$ signs that ends with $0$ has the chance $\varphi^{-n}$, a factor $\varphi^{-1}$ for each sign. If a row ends with $1$, the $n - 1$ signs before have the chance $\varphi^{-(n - 1)}$, and the $1$ has the chance $\varphi^{-2}$. Together this is $\varphi^{-(n + 1)}$. So the surprise of every row is $n$ or $n + 1$ times $\log_2\varphi$. Divided by $n$ it tends to $\log_2\varphi$, and so does its mean. So $h(p) = \log_2\varphi$. This is the ceiling.
 
 No other coin reaches it. For any $p$ we have, again by $\ln y \le y - 1$, that $p\log_2\frac1p + (1 - p)\log_2\frac1{1 - p}$ is at most $p\log_2\varphi^2 + (1 - p)\log_2\varphi = (1 + p)\log_2\varphi$, with equality only for $p = \varphi^{-2}$. Divide by $1 + p$.
 :::
@@ -320,7 +320,7 @@ $$\sum_jq_{ij}\ln\frac{p_{ij}}{q_{ij}} \le \sum_j(p_{ij} - q_{ij}) \le 0 .$$
 So the mean surprise of $q$ is at most $\log_2\rho$. If it is equal, then $q_{ij} = p_{ij}$ for all $i$ with $q_i > 0$ and all $j$. As $p_{ij} > 0$ along every arrow, from such an $i$ one gets with positive shares to every place that can be reached. These are all places.
 :::
 
-A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same. The best chances are the same, too: give each block that ends at the place $i$ the number $v_i$. The blocks that may follow it have together the sum $\sum_ja_{ij}v_j = \rho v_i$, so this is the kept column of the larger table. And one can still come from every block to every other one: go to the place where the new block begins, and then along it. *So among all writers who look back at a fixed number of signs, and who keep the same chances and shares all along the row, there is only one freest.*
+Now let the rule be given by a finite list of blocks. A writer may also remember more than the place, say the last $k$ signs. Then take as places the allowed blocks of $k$ signs, with $k$ large enough for the rule. The table is larger, but the rows are the same, so the growth is the same. The best chances are the same, too: give each block that ends at the place $i$ the number $v_i$. The blocks that may follow it have together the sum $\sum_ja_{ij}v_j = \rho v_i$, so this is the kept column of the larger table. And one can still come from every block to every other one: go to the place where the new block begins, and then along it. *So for such a rule, among all writers who look back at a fixed number of signs, and who keep the same chances and shares all along the row, there is only one freest.*
 
 Already Shannon's paper of 1948 has these chances (its Theorem 8). Now take the $17\,711$ rows with twenty signs once more, and draw one of them, *each with the same chance*. Nobody writes it from the left to the right. It is there at once.
 
@@ -344,7 +344,7 @@ Counting, writing, being surprised: three ways to the same number, and one write
 :::
 
 :::found
-The freest writer decides by one kept vector, the future of each place. How often they are at a place is told by both, the past times the future. If a rule has finitely many places and all are connected, there is only one such writer among those who look back at a fixed number of signs and keep their chances and shares.
+The freest writer decides by one kept vector, the future of each place. How often they are at a place is told by both, the past times the future. If a rule is given by a finite list of blocks and its places are connected, there is only one such writer among those who look back at a fixed number of signs and keep their chances and shares.
 :::
 
 # Prices
@@ -376,7 +376,7 @@ In a row of $n$ signs without a rule on average a quarter of the $n - 1$ neighbo
 +++ A hint
 Each of these rows has at least the weight $t^{n/10}$.
 +++ Another hint
-Use the piece to find the $t$ for which a tenth of the best writer's steps are pairs.
+Use the piece to find roughly the $t$ for which a tenth of the best writer's steps are pairs.
 +++ Ours
 Let there be $N$ such rows. Their weights together are at least $N\,t^{n/10}$, and all weights together are at most $C\rho(t)^n$ with a fixed $C$. So $N \le C\bigl(\rho(t)\,t^{-1/10}\bigr)^n$.
 
@@ -389,7 +389,7 @@ From the formula for $\rho$ one sees $0 < \rho' < 1$ and $\rho > t$. So $\rho$ g
 One bit says whether this happens. If not, the row is one of our $N$ rows, otherwise it is one of at most $2^n$. So by the task on the ceiling the mean surprise of the whole row is at most $1 + \log_2N + \delta n$. By the law it is at least $(n - 1)\bigl(\log_2\rho(t) - \alpha\log_2t\bigr)$, from the $n - 1$ steps. Divide by $n$ and let $n$ grow. The growth of $N$ is at least $\rho(t)\,t^{-\alpha(t)}$. Now let $t$ tend to $t_*$.
 :::
 
-So a price is a handle: one turns it until the mean is what one wants. In physics $t$ is $e^{-E/T}$, with the energy $E$ of a pair and the temperature $T$, and the best writer is what nature does. A row of small magnets, of which each one feels only its neighbours, is such a writer.
+So a price is a handle: one turns it until the mean is what one wants. In physics $t$ is $e^{-E/T}$, where a pair costs the additional energy $E$ and the temperature $T$ is measured in units of energy. In a long row in thermal equilibrium the best writer describes what one finds far from the ends. A row of small magnets, of which each one feels only its neighbours, is of this kind.
 
 :::try no_jump
 Show that such a row never changes suddenly. If the weights $m_{ij}$ of the arrows are changed smoothly and stay positive, then $\rho$ changes smoothly, also $u$ and $v$ if each is chosen with the sum $1$, and so do all chances and shares. (Where there is no arrow, the weight stays $0$.)
@@ -410,7 +410,7 @@ A prohibition is an infinite price. The same table, the same number and the same
 # Brackets
 @ What if the memory has no end?
 
-As long as the places were connected, no price made a jump and no rule had two freest writers. But there were always finitely many places. Now take four signs: two kinds of brackets, ( and ), [ and ]. The rule is the one that every calculation obeys. *A closing bracket must fit the last bracket that is still open.* So ([]) is allowed, and (] and ([]] are not. Our rows are pieces from the middle of a long text. So at the beginning there may be closing brackets whose partner is not seen, and at the end some brackets may still be open: )](( is allowed.
+As long as the places were connected, no price made a jump, and for a finite list of blocks there was only one freest writer among those who look back at a fixed number of signs and keep their chances and shares. But there were always finitely many places. Now take four signs: two kinds of brackets, ( and ), [ and ]. The rule is the one that every calculation obeys. *A closing bracket must fit the last bracket that is still open.* So ([]) is allowed, and (] and ([]] are not. Our rows are pieces from the middle of a long text. So at the beginning there may be closing brackets whose partner is not seen, and at the end some brackets may still be open: )](( is allowed.
 
 :::try no_machine
 Why is a machine with finitely many places not enough for this rule?
@@ -455,13 +455,13 @@ What happens to an allowed row if one reads it in a mirror?
 +++ Ours
 Each decision has the surprise $\log_2 3$, and the coin only adds something. So the mean surprise of a row of $n$ signs is at least $n\log_2 3$, and it is at most $\log_2a(n) \le n\log_2 3 + \log_2(n + 1)$. Divide by $n$.
 
-The decisions do not depend on each other, and each one opens a bracket with the chance $\frac23$. Let $S_n$ be the number of opening brackets among the first $n$ signs minus the number of closing ones. Its mean change in one step is $\frac23 - \frac13 = \frac13$, so [with the chance $1$](A:prob.averages.bounded) $\frac{S_n}n$ tends to $\frac13$. Then from some sign on $S_n$ stays above every bound. Among the first $n$ signs there are about $\frac23n$ opening brackets, and later the difference never falls much below $\frac13n$. So about $\frac13n$ of them are never closed: *in the long run every second one.* The second writer does the same from the right to the left, with the closing brackets. A mirror makes an allowed row into an allowed one. This writer has the same surprise, but two thirds of their signs are *closing* brackets. *Both are as free as the rule permits. And if one guesses the writer of a long text by the more frequent kind of sign, the chance to be right tends to $1$.*
+The decisions do not depend on each other, and each one opens a bracket with the chance $\frac23$. Let $S_n$ be the number of opening brackets among the first $n$ signs minus the number of closing ones. Its mean change in one step is $\frac23 - \frac13 = \frac13$, so [with the chance $1$](A:prob.averages.bounded) $\frac{S_n}n$ tends to $\frac13$. So for each bound there is a sign from which on $S_n$ stays above it. Among the first $n$ signs there are about $\frac23n$ opening brackets. How many of them are never closed? Let $m_n$ be the least of the numbers $S_0, \ldots, S_n$ and $I_n$ the least of $S_n, S_{n+1}, \ldots$ Only a closing bracket without a partner brings the difference to a new least value. So after $n$ signs $S_n - m_n$ brackets are open, and $I_n - m_n$ of them stay open for ever, if this is not negative. From some sign on $m_n$ does not change any more. And $\frac{I_n}n$ tends to $\frac13$: for every $\varepsilon > 0$ and all large $n$ we have $S_m \ge (\frac13 - \varepsilon)m$ for all $m \ge n$, so $(\frac13 - \varepsilon)n \le I_n \le S_n$. So about $\frac13n$ of the opening brackets are never closed: *in the long run every second one.* The second writer does the same from the right to the left, with the closing brackets. A mirror makes an allowed row into an allowed one. This writer has the same surprise, but two thirds of their signs are *closing* brackets. *Both are as free as the rule permits. And if one guesses the writer of a long text by the more frequent kind of sign, the chance to be right tends to $1$.*
 :::
 
 :::piece brackets
 :::
 
-Are there more? One must say which writers count. Whoever changes only the first sign has another way to write and is as free in the long run. So count only those whose rows look the same from every sign on: each block has the same chance at every place. Our two are of this kind, if we imagine that the text has been going on for ever. Then for the first writer infinitely many brackets are open before the row, and we do not know their kinds: each is round or square with the chance $\frac12$, independently of the others. A closing bracket shows one of these kinds, an opening one adds a kind that is again a fair choice, and so nothing changes from sign to sign. What we see is just the row with the fair coin.
+Are there more? One must say which writers count. Whoever first writes a ) and then goes on like the writer from the left has another way to write. This is allowed, since a closing bracket at the beginning needs no partner, and in the long run they are as free. So count only those whose rows look the same from every sign on: each block has the same chance at every place. Our two are of this kind, if we imagine that the text has been going on for ever. Then for the first writer infinitely many brackets are open before the row, and we do not know their kinds: each is round or square with the chance $\frac12$, independently of the others. A closing bracket shows one of these kinds, an opening one adds a kind that is again a fair choice, and so nothing changes from sign to sign. What we see is just the row with the fair coin.
 
 Wolfgang Krieger showed in 1974 that among these writers there are exactly two that are as free as possible and not a mixture of others. (That he did is [reported here](https://arxiv.org/abs/2310.18855).) For a rule with a finite list of blocks and connected places there is only one. We have proved this for writers who look back at a fixed number of signs, and [it is true for all whose rows look the same from every sign on](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/nonuniqueness-of-measures-of-maximal-entropy-for-subshifts-of-finite-type/DC241B7D4FC7CCFCF6DEEAB3EB798359), as William Parry showed in 1964. So the proof must break down here. It needs a number $v_i$ for the future of each place, and one kept vector for infinitely many places is not certain at all. Here there are two ways to be free: to begin much and to finish little, or the other way round.
 
@@ -508,24 +508,24 @@ The same tubes can be read along their length: $2q$ squares around, $m$ squares 
 :::piece sheet
 :::
 
-Look at how fast it goes. A tube of the circumference $6$ and strips with the widths $5$ and $6$ already enclose $\kappa$ between $1.50304$ and $1.50352$. *Bounds from both sides, as [every positive guess gives them](R:dev.lin.positive.bounds.ten-numbers), only that the guesses are now sheets.* The number itself is $\kappa = 1.503048\ldots$ So a square carries $0.588$ bits. A formula for it is not known. If one draws a diagonal in each square, all in the same direction, and forbids neighbours along it, too, one gets a board of hexagons, and for this Rodney Baxter found the exact value $1.395486\ldots$ [in 1980](https://en.wikipedia.org/wiki/Hard_hexagon_model).
+Look at how fast it goes. A tube of the circumference $6$ and strips with the widths $5$ and $6$ already enclose $\kappa$ between $1.50304$ and $1.50352$. *Bounds from both sides, as [every positive guess gives them](R:dev.lin.positive.bounds.ten-numbers), only that the guesses are now sheets.* The number itself is $\kappa = 1.503048\ldots$ So a square carries $0.588$ bits. A formula for it is not known. If one draws a diagonal in each square, all in the same direction, and forbids neighbours along it, too, each square has six neighbours, like a cell on a board of hexagons. For this Rodney Baxter found the exact value, about $1.395486$, [in 1980](https://en.wikipedia.org/wiki/Hard_hexagon_model).
 
 And here the ground gives way in two places.
 
 *The first one: a sheet can freeze.* Give each one the weight $z > 0$ and fill the whole plane by chance, such that everywhere the same local rule holds: whatever stands in all other squares, a square with four empty neighbours gets a $1$ with the chance $\frac z{1 + z}$, and every other square gets $0$. If $z$ is large, there want to be many ones. They stand most densely on a chessboard, and there are two of these, with the ones on the black squares or on the white ones. In a row this would have no consequence, since a single gap leads from one pattern to the other. In a sheet a whole border has to be paid for. [For magnets this is a short calculation by Rudolf Peierls](A:prob.ising.peierls). It is proved that for $z < 2.538$ only one law of chance for the whole plane obeys the local rule, and [for $z > 5.3506$ there is more than one](https://arxiv.org/abs/1611.01115). Then the squares at a far edge decide on which colour most of the ones stand here. By calculations the change happens near $3.796$.
 
-*The second one: there is no method that decides.* For a row it is easy to see whether a rule leaves anything at all.
+*The second one: there is no method that decides.* For rows and a finite list of blocks it is easy to see whether the rule leaves rows of every length.
 
 :::try row_decides
-A rule for rows has $s$ places. Show that it allows rows of every length as soon as it allows a walk with $s$ steps.
+A rule for rows is given by a finite list of blocks and has $s$ places. Show that it allows rows of every length as soon as it allows a walk with $s$ steps.
 +++ Ours
 A walk with $s$ steps visits $s + 1$ places, so it visits one of them twice. Between the two visits it has gone round. This round trip can be repeated for ever.
 :::
 
-For sheets one can give a rule in the same way, by a finite list of small pieces that must not occur. But Robert Berger proved [in 1966](https://en.wikipedia.org/wiki/Wang_tile): there is no method that tells for every such list whether one can fill the whole plane. There are lists with which one can fill the plane, but never in a pattern that repeats itself, so there is nothing like the round trip to look for. And [Michael Hochman and Tom Meyerovitch](https://arxiv.org/abs/math/0703206) found which numbers occur as the freedom of a sheet, if one may choose any finite number of signs and any such list that leaves something: exactly those numbers from $0$ on that a machine can approach from above. For some of them no machine can ever say how close it is.
+For sheets one can give a rule in the same way, by a finite list of small pieces that must not occur. But Robert Berger proved [in 1966](https://en.wikipedia.org/wiki/Wang_tile): there is no method that tells for every such list whether one can fill the whole plane. There are lists with which one can fill the plane, but never in a pattern that repeats itself, so there is nothing like the round trip to look for. And [Michael Hochman and Tom Meyerovitch](https://arxiv.org/abs/math/0703206) found which numbers occur as the freedom of a sheet, if one may choose any finite number of signs and any such list that leaves something: exactly those numbers from $0$ on that a machine can approach from above. For some of them no machine can do more: there is none that gives, for every accuracy that one asks for, a number that is surely so close.
 
 :::found
-A row has one neighbour on each side, and so the past can be put into one vector. A sheet has a border that grows with it. The number stays, but formula, uniqueness and certainty can all be lost.
+If a rule for rows is a finite list of blocks, finitely many places hold all that one must remember. For a finite list for sheets one must remember a border, and it grows with the sheet. The number stays, but formula, uniqueness and certainty can all be lost.
 :::
 
 ## Four problems
@@ -539,7 +539,7 @@ The table is $\begin{pmatrix}1 & 1 & 0\\ 1 & 1 & 1\\ 0 & 1 & 1\end{pmatrix}$. Fo
 :::
 
 :::try even_ones
-Now ones may only stand in groups of even length: between two zeros there are $0$, $2$, $4$, ... of them. Show that no finite list of blocks describes this rule. Find its growth all the same. How does it differ from the brackets?
+Now the number of ones between a zero and the next zero must be even: $0$, $2$, $4$, ... Before the first zero, after the last one and in a row without any zero the number of ones is free. Show that no finite list of blocks describes this rule. Find its growth all the same. How does it differ from the brackets?
 +++ A hint
 If all blocks of the list have at most $m$ signs, look at a long odd group of ones between two zeros.
 +++ Another hint
@@ -547,7 +547,7 @@ Which bricks are there?
 +++ Ours
 Suppose that there is such a list, with blocks of at most $m$ signs. Take an odd group of more than $m$ ones between two zeros. Every piece with at most $m$ signs of it also occurs in a row with a longer even group. So no block of the list stands in it, although the row is forbidden.
 
-Still the rows are laid from the bricks $0$ and $11$, with the lengths $1$ and $2$. Only before the first zero and after the last one there can be a single $1$ more, because there the number of ones is free. So the growth is again $\varphi$. *The list is infinite, but there is little to remember: whether there was a zero already, and if so, whether the number of ones since the last zero is even or odd.* Only if it is even, a zero may follow. For the brackets no finite memory is enough. What counts is not the length of the list but the number of places. ([When finitely many places are enough](A:top.symbolic.sofic) can be read from the different ways to go on.)
+Still the rows are laid from the bricks $0$ and $11$, with the lengths $1$ and $2$. Only before the first zero and after the last one there can be a single $1$ more, because there the number of ones is free. So the growth is again $\varphi$. *The list is infinite, but there is little to remember: whether there was a zero already, and if so, whether the number of ones since the last zero is even or odd.* Before the first zero every sign may follow. After it a zero may follow only if this number is even. But a fixed number of last signs does not always show the place: if they are all ones, one must know where the group began. For the brackets no finite memory is enough. What counts is not the length of the list but the number of places. ([When finitely many places are enough](A:top.symbolic.sofic) can be read from the different ways to go on.)
 :::
 
 :::try dearest
@@ -559,17 +559,17 @@ For $000$ take as bricks a $1$ with the zeros after it. For $001$: what can foll
 +++ Ours
 Without $000$ the bricks are $1$, $10$ and $100$, so $\frac1\lambda + \frac1{\lambda^2} + \frac1{\lambda^3} = 1$ and $\lambda \approx 1.839$. Without $001$ only zeros can follow after two zeros. Before that the row is laid from $1$ and $01$. These bricks alone give the growth $\varphi$. The zeros at the end may have any length, but that changes nothing: there are at most $b(n) + b(n - 1) + \cdots + b(0) \le \varphi^n + \varphi^{n - 1} + \cdots + 1$ rows, and this is less than a fixed multiple of $\varphi^n$. So $\lambda = \varphi \approx 1.618$. For $010$ take the table with the four places $00$, $01$, $10$ and $11$. Its eigenvalues satisfy $x(x^3 - 2x^2 + x - 1) = 0$, and the largest one is $\lambda \approx 1.755$.
 
-*So $000$ costs the least and $001$ the most.* All blocks are equally frequent, but $000$ can overlap with itself: in $00000$ it stands three times. The block $001$ cannot begin again one or two places later. So one may expect that $000$ comes more often in clumps, and that more rows are left without any. This only makes the difference plausible. What proves it are the numbers above.
+*So $000$ and $111$ cost the least, $001$, $011$, $100$ and $110$ the most, and $010$ and $101$ lie between.* All blocks are equally frequent, but $000$ can overlap with itself: in $00000$ it stands three times. The block $001$ cannot begin again one or two places later. So one may expect that $000$ comes more often in clumps, and that more rows are left without any. This only makes the difference plausible. What proves it are the numbers above.
 :::
 
 :::try for_nothing
-Can one forbid a block that does occur in allowed rows, and lose no freedom?
+A block occurs in allowed rows of any length, as long as one likes. Can one forbid it and lose no freedom?
 +++ A hint
 [If one can come from every place to every other one, a smaller entry in the table makes $\rho$ smaller.](A:lin.positive.monotone) (Also the smaller table must be connected in this way.) What if one cannot?
 +++ Ours
 Yes, if the places are not all connected. Take the signs $0$, $1$ and $2$. After $2$ only $2$ may follow, and otherwise everything is allowed. So the rows are any row of $0$ and $1$ and then twos. The growth is $2$. (There are $2^n + 2^{n - 1} + \cdots + 1$ rows.) If we forbid $22$, a $2$ can only stand at the end. There are $2^n + 2^{n - 1}$ rows, and the growth is still $2$.
 
-If all places are connected and the list of blocks is finite, it is impossible. Take as places all allowed blocks of a fixed length that is large enough for the list and for the new block. They are still connected. Let $A$ be their table. The new prohibition removes at least one arrow, and the table $B$ that is left may no longer be connected. So look at $C = \frac12(A + B)$ in between. It has the same arrows as $A$, but at least one has a smaller weight. By the law in the hint $\rho(C) < \rho(A)$. And no entry of $B$ is larger than the one of $C$, so $B$ leaves at most the growth $\rho(C)$. *Where one can always return, every further prohibition costs something.*
+If all places are connected and the list of blocks is finite, it is impossible. Take a number $N$ such that no block of the list has more than $N + 1$ signs and the new block has not more either. Let the places be the allowed blocks of $N$ signs, and let each allowed block of $N + 1$ signs be an arrow, from its first $N$ signs to its last $N$. The places are still connected. Let $A$ be their table. The new block stands in a long allowed row, so it also stands in an allowed block of $N + 1$ signs. The new prohibition removes this arrow at least, and the table $B$ that is left may no longer be connected. So look at $C = \frac12(A + B)$ in between. It has the same arrows as $A$, but at least one has a smaller weight. By the law in the hint $\rho(C) < \rho(A)$. And no entry of $B$ is larger than the one of $C$, so $B$ leaves at most the growth $\rho(C)$, or no long rows at all. *Where one can always return, it costs something to forbid what occurs in long rows.* (A block that occurs only in short rows costs nothing. Forbid $011$, $110$, $111$ and $0000$. Then $11$ is still an allowed row, but no longer row contains it.)
 :::
 
 ## Still open
@@ -585,11 +585,11 @@ You have a row, a disc, an unfair coin, a price, two kinds of brackets and a she
 :::ours
 A rule that allows rows of every length leaves one number. The $n$-th root of the number of rows tends to $\lambda$, and $\log_2\lambda$ says how many free signs one of its signs is worth in the long run. We have met this number in three ways. Whoever numbers the allowed rows of a large length and sends one of them comes as near to it as one likes, and nobody can send more. In the long run no writer can surprise us more. And whoever draws one of the allowed rows of a length, each with the same chance, surprises us with at least $\log_2\lambda$ bits for each sign. If prohibitions are softened to prices, the same number becomes the best that one can get if one weighs surprise against cost.
 
-If the memory is finite, all of this stands in one table without negative entries: the number is its largest eigenvalue. If one can also come from everywhere to everywhere, there is exactly one freest writer whose rows look the same from every sign on. They decide by the ways that lead on, and where they are how often is the ways that lead here times the ways that lead on. And all of this changes smoothly with the prices, as long as they are finite and the arrows stay.
+If the memory is finite, all of this stands in one table without negative entries: the number is its largest eigenvalue. If the rule is a finite list of blocks and one can also come from everywhere to everywhere, there is exactly one freest writer whose rows look the same from every sign on. They decide by the kept column $v$, and their share at each place is $u_iv_i$, up to a common factor, with the kept row $u$. If the lengths of all round trips have no common divisor, these two numbers say in which proportion long ways lead to the place and on from it. And all of this changes smoothly with the prices, as long as they are finite and the arrows stay.
 
-If the memory has no end, the number remains, since a row can still be cut. But the rest may go. Brackets have two freest writers of this kind that are not mixtures. For a sheet with rewards one local rule can allow more than one law of chance. For the sheet without neighbouring ones the number has no formula that anybody knows, and no method decides for every rule for sheets whether it leaves anything at all.
+If the memory has no end, the number remains, since a row can still be cut. But the rest may go. Brackets have two freest writers of this kind that are not mixtures. For a sheet with rewards one local rule can allow more than one law of chance. For the sheet without neighbouring ones the number has no formula that anybody knows, and no method decides for every finite list for sheets whether it leaves a filled plane at all.
 :::
 
 :::found
-Whoever is free thinks of the choices that come after this one. For this a fair coin is not enough. One needs a number for the future of each place, and a table without negative entries has a positive one for each, if one can come from every place to every other one.
+Whoever is free thinks of the choices that come after this one. For our first rule a fair coin was not enough. In general one needs a number for the future of each place, and equal chances are best only where these numbers are equal. For a finite memory one takes them from the table, and a table without negative entries has a positive number for each place, if one can come from every place to every other one.
 :::

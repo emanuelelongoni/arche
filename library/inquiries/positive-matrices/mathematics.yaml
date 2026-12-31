@@ -22,8 +22,8 @@
     scope: To be written.
 - id: brick-ends
   place: '"What must one remember?", after the law of the bricks'
-  claim: If every row of bricks is allowed, different rows of bricks give different rows, and every allowed row is a row of bricks with at most B more signs
-    at each end, then the number a(n) of allowed rows has the same growth as b(n).
+  claim: Take finitely many bricks, at least one, whose positive lengths l_i have the greatest common divisor 1. If every row of bricks is allowed, different rows of bricks give different rows, and every allowed row is a row of bricks with at most B more signs
+    at each end, then the n-th roots of the number a(n) of allowed rows and of b(n) tend to the same number x, and the sum of x^(-l_i) is 1.
   lean:
     status: open
     scope: To be written.
@@ -36,8 +36,8 @@
     scope: To be written.
 - id: joined-words
   place: '"Can one really use the freedom?", after try dictionary'
-  claim: If allowed words, as many as one likes, can always be joined by exactly B signs between each two, then every rate below log2(lambda) is reached by a
-    dictionary of words of one length.
+  claim: If allowed words, as many as one likes, can always be joined by exactly B signs between each two, then for every R < log2(lambda) there is a
+    dictionary of words of one length that carries, with the joining signs, at least R bits for each sign.
   lean:
     status: open
     scope: To be written.
@@ -142,7 +142,7 @@
     scope: To be written.
 - id: even
   place: try even_ones
-  claim: The rule that groups of ones between zeros have even length is given by no finite list of blocks, and its growth is the golden ratio.
+  claim: The rule that between a zero and the next one there is an even number of ones, with nothing said about the ones at the ends, is given by no finite list of blocks, and its growth is the golden ratio.
   lean:
     status: open
     scope: To be written.
@@ -187,8 +187,8 @@
     scope: To be written.
 - id: for-nothing
   place: try for_nothing
-  claim: If a rule is given by a finite list of blocks, its places are connected and one forbids a further block that occurs in allowed rows, the growth
-    becomes smaller. For places that are not connected this can fail.
+  claim: If a rule is given by a finite list of blocks, its places are connected and one forbids a further block that occurs in arbitrarily long allowed rows, the growth
+    becomes smaller, or no long rows are left. For places that are not connected this can fail.
   lean:
     status: open
     scope: To be written.

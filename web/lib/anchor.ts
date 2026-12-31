@@ -218,14 +218,37 @@ type Around = Pick<Anchor, "quote" | "before" | "after">;
 const LONG = 30;
 const BESIDE = 12;
 
-/** Of the places where these very words stand, the one with most of the same neighbours, and how many characters of them are the same. */
-function equal(text: string, { quote, before, after }: Around): { at: [number, number]; alike: number } | null {
+/** How much of what stood on one side of a passage is there still: what follows on without a change, or, if a word was changed, the words that stayed when they are most of them. */
+function kept(now: string, was: string, before: boolean): number {
+  const on = before ? common(back(now), back(was)) : common(now, was);
+  const parts = was.split(" ").filter(Boolean);
+  const there = new Set(now.split(" "));
+  const stayed = [...new Set(parts)].filter((w) => there.has(w));
+  return parts.length > 3 && stayed.length * 2 > parts.length ? Math.max(on, stayed.join(" ").length) : on;
+}
+const sides = ({ before, after }: Around) => [before, after].map((s) => s.trim().length);
+/** What `equal` counts where nothing has changed. */
+const all = (a: Around) => a.before.length + a.after.length + sides(a).filter((n) => !n).length * BESIDE;
+
+/**
+ * Of the places in a part of the page where these very words stand, the one with most of the same around it, and how
+ * much that is. To begin or end the part, as they did, counts too. Where there was nothing else in it to speak of, few
+ * words must be all of it again.
+ */
+function equal(text: string, a: Around): { at: [number, number]; alike: number } | null {
+  const { quote, before, after } = a;
   if (!quote) return null;
+  const [left, right] = sides(a);
+  const [first, last] = [text.length - text.trimStart().length, text.trimEnd().length];
   let best: [number, number] | null = null;
-  let most = quote.length >= LONG ? -1 : Math.min(BESIDE, before.length + after.length) - 1;
+  let most = -1;
   for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
-    const alike = common(back(text.slice(Math.max(0, i - before.length), i)), back(before)) + common(text.slice(i + quote.length, i + quote.length + after.length), after);
-    if (alike > most) [most, best] = [alike, [i, i + quote.length]];
+    const to = i + quote.length;
+    const beside = kept(text.slice(Math.max(0, i - AROUND), i), before, true) + kept(text.slice(to, to + AROUND), after, false);
+    const [begins, ends] = [!left && i <= first, !right && to >= last];
+    if (quote.length < LONG && (left + right < BESIDE ? beside < left + right || !((left || begins) && (right || ends)) : beside < BESIDE)) continue;
+    const alike = beside + (begins ? BESIDE : 0) + (ends ? BESIDE : 0);
+    if (alike > most) [most, best] = [alike, [i, to]];
   }
   return best && { at: best, alike: most };
 }
@@ -239,8 +262,23 @@ function changed(text: string, { quote, before, after }: Around): [number, numbe
   const now = to - from;
   return now > 0 && now < quote.length * 2 + 20 && now > quote.length / 2 - 20 && text.slice(from, to).trim() ? [from, to] : null;
 }
-/** Where the passage stands in a text now. Of several equal ones the one with the same neighbours; if its own words were changed, what now stands between those neighbours; null rather than a guess. */
+/** Where the passage stands now in the text of one part, such as a paragraph. Of several equal ones the one with the same neighbours; if its own words were changed, what now stands between those neighbours; null rather than a guess. */
 export const locate = (text: string, a: Around): [number, number] | null => equal(text, a)?.at ?? changed(text, a);
+
+/** The parts of the page that hold these words, each the smallest. */
+function partsWith(quote: string, root: Element, flat: (el: Element) => Flat): Set<Element> {
+  const { text, pieces } = flat(root);
+  const parts = new Set<Element>();
+  let n = 0;
+  for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
+    while (n < pieces.length - 1 && pieces[n].end <= i) n++;
+    const { node } = pieces[n];
+    let x = (node instanceof Element ? node : node.parentElement)?.closest(PARTS) ?? null;
+    while (x && x !== root && root.contains(x) && !flat(x).text.includes(quote)) x = x.parentElement?.closest(PARTS) ?? null;
+    parts.add(x && root.contains(x) ? x : root);
+  }
+  return parts;
+}
 
 /**
  * The passage or part on the page as it is now, or null. To find several, give the same `known` each time, so that the
@@ -256,14 +294,22 @@ export function find(anchor: Anchor, root: Element = document.body, known: Map<E
   }
   if (el && !root.contains(el)) el = null;
   if (anchor.kind === "Words") {
-    // The place it had is only where to look first: a paragraph put in above moves every place below it. The whole page is
-    // read if anything beside the words is different there.
+    // The place it had is only where to look first: a paragraph put in above moves every place below it. The other parts
+    // of the page are looked at if anything around the words is different there.
     const home = el && el !== root ? el : null;
     const near = home && equal(flat(home).text, anchor);
-    if (near && near.alike === anchor.before.length + anchor.after.length) return rangeIn(flat(home), ...near.at);
-    const far = equal(flat(root).text, anchor);
-    if (near && near.alike >= (far?.alike ?? 0)) return rangeIn(flat(home), ...near.at);
-    if (far) return rangeIn(flat(root), ...far.at);
+    if (near && near.alike >= all(anchor)) return rangeIn(flat(home), ...near.at);
+    // A heading is a heading still, and not the line about it in the contents.
+    const kind = home?.localName ?? anchor.way.match(/([a-z0-9]+):nth[^>]*$/)?.[1];
+    const alone = anchor.quote.length < LONG && sides(anchor)[0] + sides(anchor)[1] < BESIDE;
+    let [best, most] = [near && { home: home!, at: near.at }, near ? near.alike + 1 : -1];
+    for (const x of partsWith(anchor.quote, root, flat)) {
+      if (x === home || (alone && x.localName !== kind)) continue;
+      const got = equal(flat(x).text, anchor);
+      const alike = got ? got.alike + (x.localName === kind ? 1 : 0) : -1;
+      if (got && alike > most) [best, most] = [{ home: x, at: got.at }, alike];
+    }
+    if (best) return rangeIn(flat(best.home), ...best.at);
     for (const part of home ? [home, root] : [root]) {
       const at = changed(flat(part).text, anchor);
       if (at) return rangeIn(flat(part), ...at);

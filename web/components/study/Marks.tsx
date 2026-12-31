@@ -22,8 +22,8 @@ export interface Marking {
   leave(): void;
   /** A comment that belongs to no words. */
   put(x: number, y: number): void;
-  /** The mark on the words at a point, the latest of several. */
-  at(x: number, y: number): Mark | null;
+  /** The mark on the words at a point, the latest of several, or of those without a comment. */
+  at(x: number, y: number, bare?: boolean): Mark | null;
   /** The page has another shape now. */
   place(): void;
 }
@@ -77,12 +77,16 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
   /** A comment just begun. It is kept once something is in it, so one left empty leaves nothing behind, not even a step to undo. */
   const [draft, setDraft] = useState<Mark | null>(null);
   const marks = useMemo(() => (draft && !stored.some((m) => m.id === draft.id) ? [...stored, draft] : stored), [stored, draft]);
+  // From then on it is a mark like the others, and gone when it is taken away.
+  useEffect(() => {
+    if (draft && stored.some((m) => m.id === draft.id)) setDraft(null);
+  }, [stored, draft]);
   /** The highlight just made: for a moment it offers to let go of the words again. */
   const [made, setMade] = useState<string | null>(null);
   const wet = useRef<SVGPathElement>(null);
   const live = useRef<{ from: Range; to: Range } | null>(null);
-  const now = useRef({ marks, stored, ink, open, spots });
-  now.current = { marks, stored, ink, open, spots };
+  const now = useRef({ marks, stored, draft, ink, open, spots });
+  now.current = { marks, stored, draft, ink, open, spots };
   const found = useRef(new Map<string, { range: Range | null; says: string; turn: number }>());
   /** What the hand drew, as long as the page is open: to let go of the words gives it back. */
   const drawn = useRef(new Map<string, Stroke>());
@@ -97,8 +101,18 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
     },
     [space],
   );
+  /** A comment on no words, until it is kept and the layer places it with everything else. */
+  const stand = useCallback(
+    (m: Mark, el: HTMLElement | null) => {
+      const at = el && !m.anchor && m === now.current.draft && space.matrix(m.at);
+      if (at) el.style.transform = `translate(${at.x + m.x * at.k}px, ${at.y + m.y * at.k}px) scale(${at.k})`;
+    },
+    [space],
+  );
   /** Finds the words again where the page has changed, and measures where they stand. */
   const place = useCallback(() => {
+    const { draft: begun } = now.current;
+    if (begun && !begun.anchor) stand(begun, layer()?.querySelector<HTMLElement>(`[data-mark="${begun.id}"]`) ?? null);
     const some = now.current.marks.filter((m) => m.anchor);
     const turn = space.turn?.() ?? 0;
     const known = new Map();
@@ -132,7 +146,7 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
       next.set(m.id, { bars, light: night && !!holder.closest(".plate, .fig, .light-day"), x: right, y });
     }
     setSpots((was) => (JSON.stringify([...was]) === JSON.stringify([...next]) ? was : next));
-  }, [host, onLayer, space]);
+  }, [host, layer, onLayer, space, stand]);
   // The first time the page may still have to be laid out, and that is not to be asked for in the middle of other work.
   const laid = useRef(false);
   useLayoutEffect(() => {
@@ -148,9 +162,9 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
   }, [marks, place]);
 
   const at = useCallback(
-    (x: number, y: number): Mark | null => {
+    (x: number, y: number, bare = false): Mark | null => {
       const [u, v] = space.toLayer(x, y);
-      const hit = (m: Mark) => now.current.spots.get(m.id)?.bars.some((b) => u >= b.x - 3 && u <= b.x + b.w + 3 && v >= b.y - 2 && v <= b.y + b.h + 2);
+      const hit = (m: Mark) => !(bare && isWritten(m)) && now.current.spots.get(m.id)?.bars.some((b) => u >= b.x - 3 && u <= b.x + b.w + 3 && v >= b.y - 2 && v <= b.y + b.h + 2);
       return now.current.marks.findLast(hit) ?? null;
     },
     [space],
@@ -229,11 +243,6 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
     [alter, space],
   );
 
-  /** What belongs to no words, until the layer places it with everything else. */
-  const stand = (m: Mark, el: HTMLElement | null) => {
-    const at = el && m === draft && space.matrix(m.at);
-    if (at) el.style.transform = `translate(${at.x + m.x * at.k}px, ${at.y + m.y * at.k}px) scale(${at.k})`;
-  };
   const show = (range: Range | null) => {
     if (!wet.current) return;
     wet.current.setAttribute("d", range ? pathOf(onLayer(barsOf(range))) : "");

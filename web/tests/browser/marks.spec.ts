@@ -207,6 +207,17 @@ test("marks are on the reader's other devices, and nobody else gets them", async
   await expect(other.locator(".remark")).toHaveCount(0);
 });
 
+test("to let go of the words of a comment just written leaves the comment alone", async ({ page }) => {
+  await page.goto(READING);
+  await tool(page, COMMENT);
+  await over(page, passage(page), 200);
+  await page.getByRole("dialog", { name: "Your comment" }).locator(".cm-content").pressSequentially("Hello");
+  await page.getByRole("button", { name: LOOSEN }).click();
+  await expect(marks(page)).toHaveCount(0);
+  await expect(page.locator(".remark")).toHaveCount(1);
+  await expect(drawn(page)).toHaveCount(1);
+});
+
 /** Changes the first mark as it is stored. */
 const rewrite = (page: Page, how: "way" | "words") =>
   page.evaluate(async (how) => {
@@ -215,7 +226,8 @@ const rewrite = (page: Page, how: "way" | "words") =>
     const papers = db.transaction("papers", "readwrite").objectStore("papers");
     const p = (await done(papers.getAll())).find((x) => x.id.startsWith("page:"));
     const a = p.things[0].anchor;
-    if (how === "way") a.way = a.way.replace(/nth-of-type\((\d+)\)(?!.*nth-of-type)/, (_: string, n: string) => `nth-of-type(${+n + 1})`);
+    if (a.way.startsWith("#part-")) a.way = "#part-1";
+    else if (how === "way") a.way = a.way.replace(/nth-of-type\((\d+)\)(?!.*nth-of-type)/, (_: string, n: string) => `nth-of-type(${+n + 1})`);
     else Object.assign(a, { quote: "the", before: "words that were taken out, ", after: " like all that followed" });
     await done(papers.put(p));
     db.close();
@@ -277,4 +289,17 @@ test("with the case shut a tap of the pencil is a click, after the highlighter t
     for (const type of ["pointerdown", "pointerup"]) on.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 9, pointerType: "pen", clientX: x, clientY: y }));
   }, { x: b.x + 60, y: b.y + 14 });
   await expect(page.getByRole("button", { name: LOOSEN })).toBeVisible();
+});
+
+test("a heading stays a heading, and is not looked for in the contents", async ({ page }) => {
+  await page.goto(READING);
+  await tool(page, /^Highlighter/);
+  const heading = page.locator("main h2#part-2, main #part-2 h2").first();
+  await over(page, heading, (await heading.boundingBox())!.width - 24);
+  await expect(marks(page)).toHaveCount(1);
+  const place = await marks(page).getAttribute("d");
+  await page.waitForTimeout(400);
+  await rewrite(page, "way");
+  await page.reload();
+  await expect(marks(page)).toHaveAttribute("d", place!);
 });

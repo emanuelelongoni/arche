@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { INK, outline } from "../../lib/study/ink";
 import type { Matrix, Space } from "../../lib/study/space";
-import { isWritten, merge } from "../../lib/study/backup";
+import { merge } from "../../lib/study/backup";
 import { blank, newId, save, usePaper, type Mark, type Pt, type Stroke, type Thing } from "../../lib/study/store";
 import { pencilUsed, tools, useTools } from "../../lib/study/tool";
 import { Finder } from "./Finder";
@@ -163,9 +163,9 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     const rub = (e: PointerEvent) => {
       const p = latest.current;
       if (!p || !rubbing) return;
-      const mark = marking.current?.at(e.clientX, e.clientY);
+      const mark = marking.current?.at(e.clientX, e.clientY, true);
       // A highlight goes like ink. A comment does not go because the eraser passed over the words it is on.
-      if (mark && !isWritten(mark) && p.things.some((t) => t.id === mark.id)) {
+      if (mark && p.things.some((t) => t.id === mark.id)) {
         rubbing.any = true;
         alter((q) => ({ things: q.things.filter((t) => t.id !== mark.id) }), false);
       }

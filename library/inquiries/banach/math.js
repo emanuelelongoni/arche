@@ -87,14 +87,30 @@ export const total = (P, A) => A.reduce((s, a) => s + len(sub(a, P)), 0);
 export function best(A) {
   for (let k = 0; k < A.length; k++) {
     const e = A.map((a) => unit(sub(a, A[k]))), s = e.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]), same = A.filter((a) => len(sub(a, A[k])) < 1e-9).length;
-    if (len(s) <= same + 1e-9) return { at: A[k], arrows: A.map((a, i) => (len(sub(a, A[k])) < 1e-9 ? [-s[0] / same, -s[1] / same] : e[i])) };
+    if (len(s) <= same + 1e-9) return { at: A[k], arrows: balanced(A.map((a, i) => (len(sub(a, A[k])) < 1e-9 ? [-s[0] / same, -s[1] / same] : e[i]))) };
   }
   let P = [0, 1].map((i) => A.reduce((s, a) => s + a[i], 0) / A.length);
   for (let n = 0; n < 4000; n++) {
     const w = A.map((a) => 1 / Math.max(1e-12, len(sub(a, P)))), W = w.reduce((x, y) => x + y, 0);
     P = [0, 1].map((i) => A.reduce((s, a, k) => s + w[k] * a[i], 0) / W);
   }
-  return { at: P, arrows: A.map((a) => unit(sub(a, P))) };
+  // then Newton's method, until the arrows cancel
+  const pull = (Q) => A.reduce((s, a) => { const u = unit(sub(a, Q)); return [s[0] + u[0], s[1] + u[1]]; }, [0, 0]);
+  for (let n = 0, g = pull(P); n < 60 && len(g) > 1e-13; n++) {
+    let xx = 0, xy = 0, yy = 0;
+    for (const a of A) { const d = sub(a, P), l = len(d), [x, y] = unit(d); (xx += (y * y) / l), (xy -= (x * y) / l), (yy += (x * x) / l); }
+    const D = xx * yy - xy * xy, step = [(yy * g[0] - xy * g[1]) / D, (xx * g[1] - xy * g[0]) / D];
+    let t = 1, Q, h;
+    do { (Q = [P[0] + t * step[0], P[1] + t * step[1]]), (h = pull(Q)), (t /= 2); } while (!(len(h) < len(g)) && t > 1e-9);
+    if (!(len(h) < len(g))) break;
+    (P = Q), (g = h);
+  }
+  return { at: P, arrows: balanced(A.map((a) => unit(sub(a, P)))) };
+}
+/** The arrows with the sum 0 and no length above 1, so that they never show more than the pipes. */
+function balanced(e) {
+  const s = e.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]), f = e.map((v) => [v[0] - s[0] / e.length, v[1] - s[1] / e.length]), m = Math.max(1, ...f.map(len));
+  return f.map((v) => [v[0] / m, v[1] / m]);
 }
 export const along = (P, A, arrows) => A.reduce((s, a, i) => s + dot(arrows[i], sub(a, P)), 0);
 export const townWords = (P, A, arrows) => {
@@ -140,7 +156,7 @@ export function roadWords(kind, n) {
   const { first, value } = plans(kind, n);
   if (kind === "larger") return `Numbers from $1$ to $${n}$ are allowed. Both write $${n}$, the last one, and the value is $0$. If more numbers are allowed, both needles move on to the right.`;
   if (kind === "distance") return `$${n}$ places are allowed. The treasure is at one of the two ends, each with the chance $\\frac12$. The other side digs in the middle. The value is $0.5$.`;
-  return `$${n}$ places are allowed. Both sides use all places, and both have the same plan: $${show(100 * first[0], 1)}$ per cent at each end, $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is $${show(value, 3)}$.`;
+  return `$${n}$ places are allowed. Both sides use all places, and both have the same plan: about $${show(100 * first[0], 1)}$ per cent at each end, and about $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is about $${show(value, 3)}$.`;
 }
 
 // tree: words in a, A = a⁻¹, b, B = b⁻¹

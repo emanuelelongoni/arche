@@ -35,8 +35,8 @@ export default function OwnDrive() {
         </Sheet>
         <div className="duo__say" aria-live="polite">
           <p>The record is {dec(a, 2)} cos s{k ? ` + ${k}/12` : ""}. In one period the direction turns by {k}/12 of a full turn.</p>
-          {a === 0 && k > 0 ? <p>The record is constant, and the road is a circle{k === 12 ? "" : `. It closes after ${dec(12 / k, 2)} periods`}.</p>
-            : turns ? <p>{n % q === 0 ? `Home after ${q} periods.` : `Not home yet. The place, the direction and the record are as at the start after ${q} periods.`}</p>
+          {a === 0 && k > 0 ? <p>The record is constant, and the road is a circle{k === 12 ? "" : `. It closes for the first time after ${12 / gcd(k, 12)}${gcd(k, 12) === k ? "" : `/${k / gcd(k, 12)}`} periods`}.</p>
+            : turns ? <p>{n % q === 0 ? `Home after ${q} periods.` : `At the end of period ${n} the driver is not at home. After every ${q} periods the place, the direction and the record are as at the start.`}</p>
             : shift < 0.02 ? <p>Here the shift is almost 0, only {dec(shift, 3)}. Somewhere very near to this strength the driver comes home after each period.</p>
             : <p>So each period only shifts the road, by {dec(shift, 2)}. The driver runs away.</p>}
         </div>

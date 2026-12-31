@@ -12,7 +12,7 @@ const X = (x: number) => CX + UX * x;
 const Y = (y: number) => CY - UY * y;
 const STEPS = 200;
 
-/** A film of functions on the line, one wish, and the times at which the picture grants it. */
+/** A family of functions on the line, one wish, and the times at which the picture grants it. */
 export default function Wishes() {
   const [film, setFilm] = useState(0);
   const [line, setLine] = useState(0);
@@ -36,6 +36,13 @@ export default function Wishes() {
   // A run that is too short to be seen beside its hollow ends gets a stroke above the line, and its bounds are said in words.
   const short = runs.filter(([p, q]) => place(q) - place(p) < 10);
   const long = runs.filter(([p, q]) => place(q) - place(p) >= 10);
+  const span = ([p, q]: [number, number]) => {
+    const [from, to] = [grants(film, p, wish), grants(film, q, wish)];
+    if (from && to) return `from about ${dec(p, 5)} to about ${dec(q, 5)}, both included`;
+    if (from) return `from ${dec(p, 5)}, which is included, to about ${dec(q, 5)}, which is not`;
+    if (to) return `above about ${dec(p, 5)}, up to and including ${dec(q, 5)}`;
+    return `strictly between about ${dec(p, 5)} and ${dec(q, 5)}`;
+  };
   const ends = [...new Set(long.flat())].filter((p) => !grants(film, p, wish));
   return (
     <>
@@ -77,7 +84,7 @@ export default function Wishes() {
         <p className="big">At the time {dec(t, 3)} the picture {now ? "grants the wish" : "does not grant the wish"}.</p>
         <p>
           {runs.length ? (long.length ? "The thick bars show the times that grant it, without the hollow ends. " : "") : edge ? "Of the times from −1 to 1 only the time 0 grants it. " : "At no time from −1 to 1 is this wish granted."}
-          {short.length > 0 && `A stroke above the line stands for times too close together to draw, strictly between about ${short.map(([p, q]) => `${dec(p, 5)} and ${dec(q, 5)}`).join(", and between about ")}. `}
+          {short.length > 0 && `A stroke above the line stands for times too close together to draw, ${short.map(span).join(", and another one for times ")}. `}
           {edge ? `The dot at 0 has no neighbours ${before ? "after it" : after ? "before it" : "on either side"}: just ${before ? "after" : after ? "before" : "before and just after"} the time 0 the wish is not granted.` : runs.length ? "Around each time that grants it there are others." : ""}
         </p>
       </div>

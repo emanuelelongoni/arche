@@ -24,8 +24,13 @@ export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: numbe
   { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
-/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, the values at the two ends and the extrema between them are equal to a height or differ from it by more than 1e-7. */
+/** Less by more than 1e-13, so that the rounding of the machine at an equality does not count as less. A test checks for the settings of the tool, with times from −1 to 1 in steps of 1/200, places from −4 to 4 and heights from −3 to 3 in steps of 1/10, that a value at an end is equal to a height up to 1e-15 or differs from it by more than 1e-7. */
 const less = (p: number, q: number) => q - p > 1e-13;
+/** The whole numbers n for which first + n · step lies between from and to. */
+const steps = (first: number, step: number, from: number, to: number) => {
+  const n = Math.ceil((from - first) / step);
+  return Array.from({ length: Math.max(0, Math.floor((to - first) / step) - n + 1) }, (_, k) => n + k);
+};
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const film = FILMS[i];
@@ -36,7 +41,7 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const f = film.at(t);
   // The greatest and the least value are taken at an end, or at one of the places in the list below.
   const places = [a, b];
-  for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
+  for (const p of i === 2 ? [t, -t] : i === 1 ? steps(Math.PI / 2 - 3 * t, Math.PI, a, b).map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
   return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
@@ -49,7 +54,7 @@ export function granted(i: number, wish: Wish) {
     for (const p of [a, b])
       for (const v of [c, d]) {
         if (i === 0 && p) cuts.push(v / p);
-        if (i === 1 && Math.abs(v) <= 1) for (let n = -3; n <= 3; n++) cuts.push((Math.asin(v) + 2 * Math.PI * n - p) / 3, (Math.PI - Math.asin(v) + 2 * Math.PI * n - p) / 3);
+        if (i === 1 && Math.abs(v) <= 1) for (const u of [Math.asin(v), Math.PI - Math.asin(v)]) for (const n of steps(u, 2 * Math.PI, p - 3, p + 3)) cuts.push((u + 2 * Math.PI * n - p) / 3);
         if (i === 2 && p) {
           cuts.push(p, -p);
           if (v && Math.abs(v) <= 1) cuts.push((p * (1 + Math.sqrt(1 - v * v))) / v, (p * (1 - Math.sqrt(1 - v * v))) / v);

@@ -55,6 +55,39 @@ test("the times that grant a wish are found for the settings of the tool", () =>
   }
 });
 
+test("the wave is judged rightly far from 0 too", () => {
+  const wish = (a: number, b: number, c: number, d: number) => ({ a, b, c, d, line: false });
+  assert.ok(!grants(1, -1, wish(-8.5, -7.5, -1, 0.9)));
+  const w = wish(24, 24, -2, 0.9);
+  const { runs } = granted(1, w);
+  assert.ok(!runs.some(([p, q]) => p < 0.9 && 0.9 < q));
+  for (const b of [w, wish(-8.5, -7.5, -1.5, 0.9), wish(-31, -30.2, -0.7, 1.2), wish(100, 101, -0.5, 1.5)]) {
+    const { runs } = granted(1, b);
+    for (let j = -500; j < 500; j++) {
+      const t = j / 500 + 0.000123;
+      if (runs.some(([p, q]) => Math.abs(p - t) < 1e-6 || Math.abs(q - t) < 1e-6)) continue;
+      // Against a fine list of places.
+      const seen = Array.from({ length: 401 }, (_, k) => Math.sin(b.a + ((b.b - b.a) * k) / 400 + 3 * t));
+      if (seen.some((v) => Math.abs(v - b.c) < 1e-5 || Math.abs(v - b.d) < 1e-5)) continue;
+      const good = seen.every((v) => b.c < v && v < b.d);
+      assert.equal(grants(1, t, b), good, JSON.stringify([t, b]));
+      assert.equal(runs.some(([p, q]) => p < t && t < q), good, JSON.stringify([t, b]));
+    }
+  }
+});
+
+test("at the settings of the tool a value at an end is equal to a height or clearly different from it", () => {
+  FILMS.forEach(({ at }, i) => {
+    for (let j = -200; j <= 200; j++)
+      for (let p = -40; p <= 40; p++) {
+        const v = at(j / 200)(p / 10);
+        const c = Math.round(10 * v) / 10;
+        const d = Math.abs(v - c);
+        assert.ok(Math.abs(c) > 3 || d < 1e-15 || d > 1e-7, `${i} ${j} ${p} ${d}`);
+      }
+  });
+});
+
 test("a height that is met exactly does not grant the wish", () => {
   const wish = (a: number, b: number, c: number, d: number) => ({ a, b, c, d, line: false });
   assert.ok(!grants(0, 0.7, wish(1, 3, -1, 2.1)));

@@ -9,9 +9,10 @@ This rule says what goes into the `requires` field of an atom. It holds for new 
 | Kind | List what the reader needs to |
 |---|---|
 | Definition, statement, technique, refuted claim | understand the definition or the claim. |
-| Example, witness | follow the example and see that it does what is claimed. |
+| Example | follow the example and see that it does what is claimed. |
+| Witness | see that the first object named refutes the claim. Further witnesses, why none is smaller, and where the tempting argument fails count as remarks. |
 | Proof, solution | follow every step. |
-| Problem | understand the question. What a solution uses goes on the solution. |
+| Problem | understand the question, with every result or argument that its text quotes for the reader to examine. What a solution uses goes on the solution. |
 | Comparison | follow what is said about the things compared. If the field `compares` is missing, the entries compared are listed too. |
 | Explanation | follow the explanation. |
 | Object, construction, representation | understand how it is built. Facts that a data sheet only tabulates, with a pointer to where they are shown, do not count. |
@@ -22,11 +23,12 @@ Leave out what serves only a closing remark, a comparison with something else, a
 
 - *In a definition* an argument counts only if the definition makes no sense without it. A formula or a consequence derived there does not count.
 - *In a statement or a false claim* the argument belongs to its proof or witness, if that is an entry of its own. If it is not, and the body gives the argument, list what the argument uses, with `apply`. If the argument is given nowhere, list what the claim needs and say so in the pull request.
+- A fact that such an argument states without deriving it is listed if an entry shows it. In a false claim with several witnesses in its body, only the first counts.
 - An entry headed "Definition and theorem" follows the second case for its claims.
 
 ## What is assumed and never listed
 
-- Sets, subsets, unions, intersections, pairs, finite lists, families as a notation; maps, composition, injective, surjective, bijective, inverse map; "for all", "there is", proof by contradiction and induction.
+- Sets, subsets, unions, intersections, pairs, finite lists, families as a notation; maps, composition, injective, surjective, bijective, inverse map; "for all", "there is", proof by contradiction, induction, and that a non-empty set of natural numbers has a least element.
 - Finite sets and their number of elements, $n!$, finite sums and products.
 - Integers, rationals and reals with their arithmetic and order; divisibility, division with remainder, primes, greatest common divisor, $a \equiv b \pmod n$ as a notation, and the integers with their addition as a group.
 
@@ -37,7 +39,7 @@ The exception is an entry that belongs to the introduction of these things: the 
 ## How to write a link
 
 1. **Direct use only.** If the entry works with a notion's content (a condition, an operation or a value that the reader must unfold here), list it, even if another prerequisite on the list rests on it. If a notion only names the setting ("let $G$ be a group"), list it only if no other prerequisite on the list rests on it. Do not list what is needed only to understand another prerequisite.
-2. **The entry that defines or proves it.** A definition or statement is better than an example if both define the notion. Not an entry that merely mentions it, and never a problem or its solution if a statement says the same.
+2. **The entry that defines or proves it.** A definition or statement is better than an example if both define the notion. Not an entry that merely mentions it, and never a problem or its solution if a statement says the same. If several entries fit, take the one that the body names, then the more general one. If no entry fits, list nothing for it and name the gap in the pull request.
 3. **The weakest capability that suffices**, one of the seven: `read` for a term that must be understood, `state` if its exact wording matters, `recognise` if the reader must see that something is a case of it, `apply` if a result is used as a step, then `select`, `reconstruct`, `explain`. A definition, a statement or a problem nearly always needs `read`, and a proof or solution often `apply`.
 4. **A reason a reader can use.** One sentence that says what the prerequisite does in this entry. It is shown on the site, so mathematics is written in LaTeX, as in the body. No line numbers, no "above" or "part of the proof", and no sentence that would fit any entry.
 5. **A mention goes elsewhere.** Neighbours, contrasts and consequences go in `relations` or `references`. A claim that turned out false is never a prerequisite.

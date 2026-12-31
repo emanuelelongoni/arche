@@ -22,7 +22,7 @@ The proof that small turns commute is the usual one after Frobenius and Bieberba
 
 ## On trust
 
-Nothing in the main line. Reported without proof, and said so: the results of Ore and his successors, Dixon and Babai, Diaconis, Graham and Kantor (that the two riffles make *all* shuffles that respect the partners), Jordan on blocks (an atom), that there is no room in space for the even shuffles of six things (an atom), and the section "Still open".
+Nothing in the main line. Reported without proof, and said so: the results of Ore and his successors, Dixon and Babai, Diaconis, Graham and Kantor (that the two riffles make *all* shuffles that respect the partners), Jordan on blocks (an atom), the list of the finite groups of turns of space (an atom), from which it follows that there is no room for the even shuffles of six things, and the section "Still open".
 
 ## Theorems
 
@@ -43,4 +43,4 @@ The readings of the same inquiry have the hundred cards, the parcel in a circle,
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the rings that cross once for all sizes from 2 to 7; the bound of three times the overlap for 4000 pairs; the way to a ring of three for every shuffle of five, six and seven things; two full rings for every even shuffle of up to seven things and for 200 packs of 52 cards; the riffles and their count; the common fixed place for up to five things; the 140 repetitions; small times small for 3000 pairs of turns; the formula for the angle, that less is left up to $60°$, on a grid of angles; the smallest share for eight cards; the hotel; the uses that the machine counts; the table, the cube, and the slides. It proves none of the general statements.
+`check.mjs` tests by numbers: the rings that cross once for all sizes from 2 to 7; the bound of three times the overlap for 4000 pairs; the way to a ring of three, by the prescribed choices, for every shuffle of five, six or seven things that moves something; two full rings for every even shuffle of up to seven things and for 200 packs of 52 cards; the riffles and their count; the common fixed place for up to five things; the 140 repetitions; small times small for 3000 pairs of turns; the formula for the angle, that less is left up to $60°$, on a grid of angles; the smallest share for eight cards; the hotel; the uses that the machine counts; the table, the cube, and the slides. It proves none of the general statements.

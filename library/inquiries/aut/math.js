@@ -3,6 +3,7 @@
 // ---- Networks of towns
 /** A network of n towns that hangs together with n - 1 roads, each equally likely (the code of Prüfer). */
 export const network = (n, rnd = Math.random) => {
+  if (n === 1) return [];
   const code = Array.from({ length: n - 2 }, () => Math.floor(rnd() * n)), left = Array(n).fill(1), roads = [];
   code.forEach((c) => left[c]++);
   for (const c of code) { const leaf = left.indexOf(1); roads.push([leaf, c]); left[leaf]--; left[c]--; }
@@ -89,18 +90,22 @@ export const left = (p, given) => {
 export const nameOf = (p, e) => (e.length ? e.map((x) => `ℤ/${p ** x}`).join(" × ") : "only 0");
 
 // ---- All groups together
-/** The number of symmetries of the product of all Z/p^e, for e in the list. */
+/** The number of symmetries of the product of all Z/p^e, for e in the list of positive exponents. Calculated with whole numbers, so it is exact
+ * as long as the result is a safe integer; a larger one is rounded only at the end. */
 export const symmetriesOf = (p, e) => {
-  let v = 1;
-  for (let i = 1; i <= Math.max(0, ...e); i++) v *= p ** (e.filter((x) => x >= i).length ** 2);
-  for (const i of new Set(e)) for (let j = 1; j <= e.filter((x) => x === i).length; j++) v *= 1 - p ** -j;
-  return Math.round(v);
+  const P = BigInt(p);
+  let power = 0, v = 1n;
+  for (let i = 1; i <= Math.max(0, ...e); i++) power += e.filter((x) => x >= i).length ** 2;
+  // each factor 1 - p^-j is (p^j - 1) / p^j
+  for (const i of new Set(e)) for (let j = 1; j <= e.filter((x) => x === i).length; j++) (v *= P ** BigInt(j) - 1n), (power -= j);
+  return Number(v * P ** BigInt(power));
 };
 export const partitions = (n, most = n) => (n === 0 ? [[]] : Array.from({ length: Math.min(n, most) }, (_, i) => Math.min(n, most) - i).flatMap((a) => partitions(n - a, a).map((r) => [a, ...r])));
 /** The ways to write n as a sum of m whole numbers, the largest first. */
 const pieces = (n, m, most = n) => (m === 0 ? (n === 0 ? [[]] : []) : Array.from({ length: Math.max(0, Math.min(n - m + 1, most)) }, (_, i) => Math.min(n - m + 1, most) - i).flatMap((a) => pieces(n - a, m - 1, a).map((r) => [a, ...r])));
 /** The first k groups made of m cyclic pieces, the smallest first. */
 export const madeOf = (m, k) => {
+  if (m === 0) return [[]].slice(0, k);
   const out = [];
   for (let n = m; out.length < k; n++) out.push(...pieces(n, m));
   return out.slice(0, k);

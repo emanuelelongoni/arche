@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Four people sit at the corners of a square table. They are called $0, 1, 2, 3$, as they follow one another. The table can be turned and reflected in eight ways, and each way sends the four people to new places. Somebody writes down the eight permutations:
+Four people sit at the corners of a square table. They are called $0, 1, 2, 3$, as they follow one another. The table can be turned and reflected in eight ways, and each way permutes the four places. Some of the people, or all, may stay where they are. Somebody writes down the eight permutations:
 
 $$\begin{aligned} &e,\quad (0\,1\,2\,3),\quad (0\,2)(1\,3),\quad (0\,3\,2\,1), \\ &(1\,3),\quad (0\,2),\quad (0\,1)(2\,3),\quad (0\,3)(1\,2) . \end{aligned}$$
 
@@ -31,7 +31,7 @@ Exchange the names of two neighbours, $0$ and $1$. What becomes of $(0\,2)$?
 It becomes $(1\,2)$. This is not on the list. So this way does not give the same list.
 :::
 
-If $\pi$ is itself one of the eight, then $\pi g \pi^{-1}$ is a product of three elements of the group, so it is on the list. That gives eight ways that work. Are there more? The first motion of the list, $(0\,1\,2\,3)$, must become a motion of order four, that is, $(0\,1\,2\,3)$ or $(0\,3\,2\,1)$. So $\pi(0), \pi(1), \pi(2), \pi(3)$ follow one another round the table, in one direction or the other. There are only eight ways to do this. So the answer is eight, and these are the motions themselves.
+If $\pi$ is itself one of the eight, then $\pi g \pi^{-1}$ is a product of three elements of the group, so it is on the list. That gives eight ways that work. Are there more? The quarter turn $(0\,1\,2\,3)$ must become a motion of order four, that is, $(0\,1\,2\,3)$ or $(0\,3\,2\,1)$. So $\pi(0), \pi(1), \pi(2), \pi(3)$ follow one another round the table, in one direction or the other. There are only eight ways to do this. So the answer is eight, and these are the motions themselves.
 
 :::atom grp.portrait.relabelling | Relabellings
 Let $G$ be a group of permutations of a set $X$. A *relabelling* is a permutation $\pi$ of $X$ with $\pi G \pi^{-1} = G$. It gives the automorphism $g \mapsto \pi g \pi^{-1}$ of $G$. An automorphism of $G$ is called *visible* on $X$ if it comes from a relabelling in this way.
@@ -61,11 +61,11 @@ No. The group of the square on the four corners has eight automorphisms, and onl
 
 So we have found an obstacle. For a point $x$ let $G_x$ be the group of all $g$ that leave $x$ alone, [its stabiliser](/read/dev.grp.actions.orbit-map.fibres-are-cosets). If $\pi$ is a relabelling, then $\pi g \pi^{-1}$ leaves $\pi(x)$ alone exactly if $g$ leaves $x$ alone. So the automorphism carries $G_x$ to $G_{\pi(x)}$. *A visible automorphism carries stabilisers of points to stabilisers of points.*
 
-In the square, $G_0 = \lbrace e, (1\,3) \rbrace$. The invisible automorphism carries it to $\lbrace e, (0\,1)(2\,3) \rbrace$, and this is the stabiliser of nobody.
+In the square, $G_0 = \lbrace e, (1\,3) \rbrace$. One of the four invisible automorphisms leaves the quarter turn $(0\,1\,2\,3)$ alone and carries $(1\,3)$ to $(0\,1)(2\,3)$. So it carries $G_0$ to $\lbrace e, (0\,1)(2\,3) \rbrace$, and this is the stabiliser of nobody.
 
 ## There is no other obstacle
 
-It is remarkable that nothing else can go wrong. Let $G$ be [transitive](/read/dev.grp.actions.coset-action.every-transitive-action), that is, let it carry every point to every other. Let $\alpha$ be an automorphism, and suppose that for a single point $x$ the group $\alpha(G_x)$ is again the stabiliser of a point, say of $y$. We want to find the new names.
+It is remarkable that nothing else can go wrong. Let $G$ be [transitive](/read/dev.grp.actions.coset-action.every-transitive-action), that is, let there be at least one point, and let $G$ carry every point to every other. Let $\alpha$ be an automorphism, and suppose that for a single point $x$ the group $\alpha(G_x)$ is again the stabiliser of a point, say of $y$. We want to find the new names.
 
 First $x$ gets the name $y$. Then everything is forced. Every other point is $g(x)$ for some $g$. The motion $g$ is called $\alpha(g)$ in the new language. So the point to which $g$ carries $x$ must get the name of the point to which $\alpha(g)$ carries $y$:
 
@@ -110,9 +110,9 @@ Eight ways. And none of them exchanges the two kinds of reflections, because one
 
 ## The same question elsewhere
 
-**All permutations of $n$ things.** Let $G$ be the group of all permutations of $n$ points. Every permutation of the points is a relabelling, and gives a conjugation. So here "visible" means the same as "conjugation". By the theorem an automorphism of this group is a conjugation exactly if it carries the stabiliser of a point to the stabiliser of a point. [For every $n$ except $6$ all automorphisms do this](/atom/grp.permutations.aut-of-sn), and for $n = 6$ there are some that do not.
+**All permutations of $n$ things.** Let $n \ge 1$, and let $G$ be the group of all permutations of $n$ points. Every permutation of the points is a relabelling, and gives a conjugation. So here "visible" means the same as "conjugation". By the theorem an automorphism of this group is a conjugation exactly if it carries the stabiliser of a point to the stabiliser of a point. [For every $n$ except $6$ all automorphisms do this](/atom/grp.permutations.aut-of-sn), and for $n = 6$ there are some that do not.
 
-**Roots of equations.** The symmetries of a field permute the roots of an irreducible equation. There too a map is known as soon as one root has its image, and there too one must ask whether the rule gives every root only one name. [The argument is similar](/atom/fld.galois.correspondence), though it is another theorem: there a field is given, and here a symmetry of the group.
+**Roots of equations.** Let $f$ be an irreducible polynomial over a field $K$, and let $a$ be a root of it in a larger field. The elements of $K(a)$ are the values $p(a)$ of polynomials $p$ over $K$. We look for a map from $K(a)$ to a field $L$ that contains $K$. It is to respect sums and products and to leave every element of $K$ alone. As soon as $a$ has its image $b$, everything is forced, for $p(a)$ must go to $p(b)$. And $b$ must again be a root of $f$. There too one must ask whether an element can get two images. If $p(a) = q(a)$, then $f$ divides $p - q$, so $p(b) = q(b)$. [So every root of $f$ in $L$ gives exactly one such map](/atom/fld.embeddings.one-root).
 
 :::write whole-proof proof | The criterion from memory
 Let $G$ be a transitive group of permutations of $X$, let $\alpha$ be an automorphism of $G$, and let $x$ and $y$ be points with $\alpha(G_x) = G_y$. Show that there is a permutation $\pi$ of $X$ with $\pi(x) = y$ and $\pi g \pi^{-1} = \alpha(g)$ for all $g$ in $G$.
@@ -133,7 +133,7 @@ Let $h$ be in $G$ and let $z = g(x)$ be any point. Then $\pi(h(z)) = \pi(hg(x)) 
 ## What to take with you
 
 - A symmetry of a group keeps what can be said with products. What the group does with points is another matter.
-- To find a map that respects a group, choose the image of one point and let the group do the rest. Then check that no point gets two names.
+- To make an automorphism $\alpha$ of a transitive group visible, give one point $x$ a new name $y$ and let the group do the rest: $g(x)$ gets the name $\alpha(g)(y)$. No point gets two names exactly if $\alpha(G_x)$ is contained in $G_y$. For a relabelling the two must be equal, so that no two points get the same name either.
 - "Well defined" and "injective" are often the same calculation, read in two directions.
 - If something cannot be seen on some points, take others. A group can always be seen completely on itself.
 
@@ -150,7 +150,7 @@ The town $\lbrace 3,4 \rbrace$ has the neighbours $\lbrace 1,2 \rbrace$, $\lbrac
 
 There is a road from $\lbrace 1,5 \rbrace$ to $\lbrace 2,4 \rbrace$ and none to $\lbrace 1,4 \rbrace$. So if $\pi$ exchanges $\lbrace 1,5 \rbrace$ and $\lbrace 2,5 \rbrace$, the image of $\lbrace 2,4 \rbrace$ must be a neighbour of $\lbrace 2,5 \rbrace$, so it is $\lbrace 1,4 \rbrace$. In the same way with $3$ in place of $4$. So either all three pairs of towns are exchanged or none. If none is, $\pi$ is the identity. If all are, $\pi$ is the exchange of $1$ and $2$.
 
-Now let $\pi$ carry roads to roads. It carries $\lbrace 1,2 \rbrace$ to some town $\lbrace a,b \rbrace$, and some $\sigma$ in $S_5$ does the same. Then $\sigma^{-1}\pi$ leaves $\lbrace 1,2 \rbrace$ alone and permutes its three neighbours. The permutations of $3,4,5$ permute the three pairs of these numbers in all six ways. So for some $\tau$ in $S_5$ the permutation $\tau^{-1}\sigma^{-1}\pi$ leaves the town and its three neighbours alone. By the first part it comes from $S_5$, and so does $\pi$.
+Now let $\pi$ carry roads to roads. It carries $\lbrace 1,2 \rbrace$ to some town $\lbrace a,b \rbrace$, and some $\sigma$ in $S_5$ does the same. Then $\sigma^{-1}\pi$ leaves $\lbrace 1,2 \rbrace$ alone and permutes its three neighbours. The permutations of $3,4,5$ permute the three pairs of these numbers in all six ways. So for some $\tau$ in $S_5$ the permutation $\tau^{-1}\sigma^{-1}\pi$ leaves the town and its three neighbours alone. By the first part it comes from $S_5$, and so does $\pi$. It comes from only one permutation of the numbers. For if $i, j, k$ are different, the image of $i$ is the only number that the towns $\pi(\lbrace i,j \rbrace)$ and $\pi(\lbrace i,k \rbrace)$ have in common.
 :::
 
 ::problem x.grp.portrait.left-and-right

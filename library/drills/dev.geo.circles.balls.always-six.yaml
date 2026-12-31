@@ -1,0 +1,227 @@
+owner: dev.geo.circles.balls.always-six
+piles:
+- name: vectors
+  title: Balls as vectors
+  show: 2
+  note: '*One coordinate more, and otherwise the same.*'
+  items:
+  - id: dev.geo.circles.balls.always-six/vectors-dimension
+    marks: {purpose: count-dimensions, capability: recognise, about: [geo.circles.six-balls.proof], needs: [], world: the space of balls, load: 1}
+    form: numbers
+    question: The vectors of balls in $\mathbb R^3$ lie in the vector space of all $(k, w, m)$. What is its dimension? And what is the dimension of the subspace
+      of all vectors that are perpendicular to those of three balls that touch each other from outside?
+    rows:
+    - all $(k, w, m)$
+    - perpendicular to three
+    answer:
+    - 5
+    - 2
+    explanation: $k$ and $m$ are one number each, and $w$ has three coordinates. Three independent conditions take away three dimensions. In the plane one
+      had $4 - 3 = 1$, a line with two vectors of the length $2$. Here it is a plane with a whole circle of them. That is the only difference between the
+      two stories.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/vectors-ball
+    marks: {purpose: write-as-a-vector, capability: apply, about: [geo.circles.six-balls.proof], needs: [], world: a ball, load: 1}
+    form: numbers
+    question: A ball has the centre $(1, 2, 2)$ and the radius $1$. Find the entries $k$ and $m$ of its vector.
+    rows:
+    - $k$
+    - $m$
+    answer:
+    - 1
+    - 8
+    explanation: '$k = \frac1s = 1$ and $m = \frac{|a|^2 - s^2}s = 9 - 1 = 8$. The middle entry is $(1, 2, 2)$ itself. Check: $|w|^2 - km = 9 - 8 = 1$.
+      Here $0$ lies outside of the ball, at the distance $3$ from the centre. So the smallest and the largest distance of the ball from $0$ are $3 - 1$ and $3 + 1$. As the radius is $1$, $m$ is their product, $2 \cdot 4$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/vectors-touch
+    marks: {purpose: read-a-product, capability: recognise, about: [geo.inversion.touching], needs: [], world: two balls, load: 1}
+    form: choice
+    question: Two balls have vectors with $\langle v, v'\rangle = -1$ and positive first entries. What follows?
+    options:
+    - They touch from outside.
+    - They touch, and one contains the other.
+    - They cross at a right angle.
+    - They lie apart without touching.
+    notes:
+    - ''
+    - Then the product is $1$.
+    - Then the product is $0$.
+    - Then the product is less than $-1$.
+    answer: 0
+    explanation: The product is $\frac{s^2 + s'^2 - \delta^2}{2ss'}$. It is $-1$ exactly for $\delta = s + s'$. The proof with vectors uses only this equation.
+      It never asks where the centres are, and that is why the sizes of the three balls can disappear from the argument.
+    lean:
+      status: open
+      scope: To be written.
+- name: count
+  title: Always six
+  show: 2
+  note: '*From one ball to the next the vector turns by $60^\circ$.*'
+  items:
+  - id: dev.geo.circles.balls.always-six/count-seven
+    marks: {purpose: use-the-theorem, capability: recognise, about: [geo.circles.six-balls], needs: [], world: three balls of very different size, load: 1}
+    form: yesno
+    question: Three balls with the radii $1$, $10$ and $100$ touch each other. Can a ring of different balls, in which each touches all three and its two neighbours from
+      outside, have seven balls?
+    answer: false
+    explanation: The angle between the vectors of neighbours is $60^\circ$, whatever the three sizes are. So a ring has six balls. For beads between two
+      circles the number does change with the sizes, and that makes the question tempting. There the angle depends on the two circles, and here it does
+      not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/count-angle
+    marks: {purpose: use-the-angle, capability: apply, about: [geo.circles.six-balls.proof], needs: [], world: balls in a ring, load: 1}
+    form: choice
+    question: Two balls of a ring have exactly one ball between them. What is the angle between their vectors $t$ in the plane $P$?
+    options:
+    - $120^\circ$
+    - $60^\circ$
+    - $180^\circ$
+    - It depends on the sizes.
+    notes:
+    - ''
+    - This is the angle for two neighbours.
+    - This is the angle for opposite balls.
+    - Only the position of the hexagon depends on them.
+    answer: 0
+    explanation: From ball to ball one turns by $60^\circ$ in the same direction. So after two steps it is $120^\circ$, and the product of the two vectors
+      is $4\cos120^\circ = -2$. For the balls themselves this gives $-3 - 2 = -5$. So $d^2 - (r + s)^2 = 8rs > 0$ for their radii $r$, $s$ and the distance $d$ of their centres, and they do not touch.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/count-infinity
+    marks: {purpose: send-to-infinity, capability: explain, about: [geo.circles.six-balls], needs: [], world: two walls, load: 2}
+    form: choice
+    question: One sends the point where two of the three balls touch to infinity. Why are the third ball and the balls of the ring then all equally large?
+    options:
+    - Each of them touches two parallel walls.
+    - An inversion keeps the sizes of balls.
+    - They all touch each other.
+    - They were equally large before.
+    notes:
+    - ''
+    - It changes almost all of them.
+    - Opposite balls of the ring do not touch.
+    - In the example the radii go from $\frac1{24}$ to $\frac14$.
+    answer: 0
+    explanation: The surfaces of the two balls through the centre of the inversion become planes, and as they had no other common point, the planes are parallel. Whatever
+      touches both walls and lies between them has half their distance as its radius. Then the question is only how many equal coins fit around an equal
+      one.
+    lean:
+      status: open
+      scope: To be written.
+- name: radii
+  title: Sizes in the ring
+  show: 2
+  note: '*The middle one of three neighbours is the sum of the outer two*, if one measures from $S$.'
+  items:
+  - id: dev.geo.circles.balls.always-six/radii-opposite
+    marks: {purpose: use-opposite-balls, capability: apply, about: [geo.circles.six-balls], needs: [], world: the ring of the text, load: 1}
+    form: numbers
+    question: Three balls have the curvatures $\frac12$, $\frac12$ and $4$ and touch each other from outside. One ball of the ring around them has the curvature $7$. What is the
+      curvature of the opposite one?
+    rows:
+    - the opposite ball
+    answer:
+    - 3
+    explanation: Opposite balls have together $2(\frac12 + \frac12 + 4) = 10$. So it is $10 - 7 = 3$. One need not know the other four. The reason is that opposite
+      balls belong to $t$ and $-t$, and in the sum the vector $t$ cancels, as the root did in the plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/radii-next
+    marks: {purpose: go-around, capability: apply, about: [geo.circles.six-balls.proof], needs: [], world: first entries, load: 2}
+    form: numbers
+    question: Measured from $S$, two neighbours in a ring have $x_0 = 4$ and $x_1 = 7$. Find $x_2$ and $x_3$.
+    rows:
+    - $x_2$
+    - $x_3$
+    answer:
+    - 3
+    - -4
+    explanation: For neighbours in a regular hexagon $t_1 = t_0 + t_2$. So $x_2 = x_1 - x_0 = 3$ and $x_3 = x_2 - x_1 = -4$. The last one is $-x_0$, as
+      it must be for opposite balls. Whoever goes on evenly and takes $10$ for $x_2$ forgets that the vectors go around a circle and not along a line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/radii-example
+    marks: {purpose: go-around, capability: apply, about: [geo.circles.eg-six-balls], needs: [], world: the ring of the text, load: 1}
+    form: numbers
+    question: The ring of the text belongs to the curvatures $1, 1, 12$, and two neighbours in it have $24$ and $19$. Which curvatures are opposite to these
+      two?
+    rows:
+    - opposite to $24$
+    - opposite to $19$
+    answer:
+    - 4
+    - 9
+    explanation: The sum of opposite curvatures is $2(1 + 1 + 12) = 28$. So $28 - 24 = 4$ and $28 - 19 = 9$. In the order around the ring one has $24, 19,
+      9, 4, 9, 19$. The smallest ball lies between the small third ball and the point where the two large ones touch, and the largest one on the other side
+      of the third ball.
+    lean:
+      status: open
+      scope: To be written.
+- name: exists
+  title: Is there a ring?
+  show: 2
+  note: '*A ball needs a positive first entry.*'
+  items:
+  - id: dev.geo.circles.balls.always-six/exists-equal
+    marks: {purpose: see-the-exception, capability: explain, about: [geo.circles.ring-exists], needs: [], world: three equal balls, load: 2}
+    form: choice
+    question: Why is there no ring of six balls around three equal balls that touch each other?
+    options:
+    - For every beginning at least one of the six vectors does not belong to a ball that touches from outside.
+    - Then the ring has only five balls.
+    - Then no ball touches all three.
+    - Then the six balls overlap.
+    notes:
+    - ''
+    - Whenever a ring closes, it has six.
+    - Many do, above and below the triangle.
+    - If the first entries are positive, neighbours touch from outside, and balls two or three places apart are separate, since their products are $-5$ and $-7$.
+    answer: 0
+    explanation: The six vectors always exist, for all three sizes. But a vector is a ball outside of the others only if its first entry is positive. For
+      three equal balls at least one of the six is always a plane or a ball that contains the three. So the theorem "always six" and the sentence "there is
+      a ring" are different things.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/exists-almost
+    marks: {purpose: use-the-criterion, capability: recognise, about: [geo.circles.ring-exists], needs: [], world: almost equal balls, load: 1}
+    form: yesno
+    question: Three balls with the radii $1$, $1$ and $0.9$ touch each other. Is there a ring of six balls around them, each touching all three and its
+      two neighbours from outside?
+    answer: true
+    explanation: The only exception is three balls of exactly the same size. If they differ a little, there is a ring, but one has to choose the first ball
+      well, and two opposite pairs contain very large balls. For almost equal sizes these are almost planes. At equality two of the six become planes, and
+      the ring is gone.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.balls.always-six/exists-zero
+    marks: {purpose: read-a-vector, capability: recognise, about: [geo.circles.ring-exists], needs: [], world: a first entry 0, load: 1}
+    form: choice
+    question: One of the six vectors has the first entry $0$. What does it describe?
+    options:
+    - A plane that touches the three balls
+    - A ball of radius $0$
+    - Nothing
+    - A ball that contains the three
+    notes:
+    - ''
+    - A small radius means a large first entry.
+    - A figure belongs to it, only it is not a ball.
+    - This has a negative first entry.
+    answer: 0
+    explanation: For $(0, w, m)$ we have $|w| = 1$, and the products $-1$ say $w \cdot a_i = \frac m2 - s_i$ for the centres $a_i$ and the radii $s_i$. So the
+      plane $w \cdot z = \frac m2$ touches the three balls. If the first entry is negative, one stands on the other side of the surface, and the ball contains the three. So on the way from a ball outside to a ball around them one
+      passes a plane.
+    lean:
+      status: open
+      scope: To be written.

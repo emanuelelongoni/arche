@@ -81,7 +81,7 @@ Each join doubles the number of switches and makes the list four times as long. 
 For five switches take the plan for eight, and let three of the eight be copies of the first switch. In general let $2^k$ be the smallest power of two with $2^k \ge n$. Then $2^k < 2n$, so $4^k < 4n^2$.
 :::
 
-There are shorter lists. For four switches $14$ steps are enough. Let the switches stand for $x = (2\,3)(4\,5)$, $b = (1\,3\,2)$, $c = (1\,4\,5)$ and $d = (1\,3\,4)$, and take the product $\bigl[x[b, c]x^{-1},\, d\bigr]$. If all are on, then $[b, c] = (1\,3\,4)$, and $x$ turns it into $(1\,2\,5)$, and the result is $(1\,2\,3)$. If $x$ is off, one has the commutator of $d$ with itself. In all other cases an entry of a commutator is $e$. How short a list can be is not a question for us here.
+There are shorter lists. For four switches $14$ steps are enough. Let the switches stand for $x = (2\,3)(4\,5)$, $b = (1\,3\,2)$, $c = (1\,4\,5)$ and $d = (1\,3\,4)$, and take the product $\bigl[x[b, c]x^{-1},\, d\bigr]$. If all are on, then $[b, c] = (1\,3\,4)$, and $x$ turns it into $(1\,2\,5)$, and the result is $(1\,2\,3)$. If only $x$ is off, one has the commutator of $d$ with itself, which is $e$. If $b$ or $c$ is off, then $[b, c] = e$, so the first entry of the outer commutator is $e$. If $d$ is off, its second entry is $e$. How short a list can be is not a question for us here.
 
 ::drills lists
 
@@ -149,6 +149,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $\alpha\beta\alpha^{-1}\beta^{-1}$ is $e$ as soon as $\alpha$ or $\beta$ is $e$. If they do not commute, it is $e$ only then. So it says “and”.
 - Plans can be joined like single steps. This needs values that do not commute, again and again.
 - With five letters it goes on for ever, because a cycle of three is a commutator of two such cycles.
-- For $n$ switches fewer than $4n^2$ steps are enough. Joining halves does not give the shortest list.
+- For $n$ switches fewer than $4n^2$ steps are enough. Joining halves need not give the shortest list. For four switches it gives $16$ steps, and $14$ are enough.
 - In a commutative group it is impossible for two switches, because one equation ties the four results together.
 :::

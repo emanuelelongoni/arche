@@ -95,8 +95,8 @@ export default function ThreePeople() {
         )}
         {world === "field" && (
           <>
-            <p className="big">Nothing stops them.</p>
-            <p>Whoever is in the way can be walked around. So any arrangement can become any other.</p>
+            <p className="big">In the plane nothing stops them.</p>
+            <p>There a point can be walked around, so any arrangement can become any other. On this field the three take up space. Near an edge you may have to move somebody else out of the way first.</p>
           </>
         )}
         {world !== "field" && (

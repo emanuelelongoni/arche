@@ -3,8 +3,8 @@ piles:
 - name: row
   title: One row, many paths
   show: 2
-  note: '*Look at the distance only.* In an endless row of independent dice, and if the one who is behind always moves, only the distance decides what can
-    happen next.'
+  note: '*Look at the distance only.* In an endless row of independent dice of the same kind, let the one who is behind always move. Then the chances for the next distance depend only on
+    the distance now.'
   items:
   - id: dev.prob.chains.forget.six-starts/coins
     marks: {purpose: find-the-chance, capability: apply, about: [prob.mixing.dice-row], needs: [], world: a row of coins, load: 1}
@@ -133,9 +133,9 @@ piles:
     answer:
     - 1/32
     - 10
-    explanation: Let both walkers toss a common fair coin and go to $a$ for heads. For tails a walker at $x$ goes to $y$ with the chance $2p_{xy}$, and to $a$ with
+    explanation: Let both walkers toss a common fair coin and go to $a$ for heads. For tails a walker at $x$ goes to $y \ne a$ with the chance $2p_{xy}$, and to $a$ with
       the chance $2p_{xa} - 1$. So each one alone follows the chain. Once they have met, they stay together. They are still apart after $t$ steps only if tails came each time, so with
-      the chance $2^{-t}$ at most. This is $\frac1{32}$ for $t = 5$, and $2^{-10} = \frac1{1024}$. The number of states does not matter. If the
+      the chance $2^{-t}$ at most. This is $\frac1{32}$ for $t = 5$, and $2^{-10} = \frac1{1024}$. The number of states does not matter. And the bound can be reached. Let there be two states, let nobody leave $a$, and let one stay at $b$ or go to $a$ with equal chances. Then the chances to be at $b$ after $t$ steps are $2^{-t}$ and $0$. If the
       two moved independently, we would only know that both go to $a$ at the same time with a chance of at least $\frac14$, and the bound would be worse.
     lean:
       status: open
@@ -152,7 +152,7 @@ piles:
     notes:
     - ''
     - After the meeting they are as dependent as possible.
-    - They have met, and this says nothing about their starts. The place of a single walker can still tell something about its start.
+    - That they have met by a certain time can even tell something about their starts. It guarantees only that these two walks agree from now on. The chances at a fixed time can still be different for the two starts.
     - The argument has no error. The bound holds for every $t$.
     answer: 0
     explanation: We only want to compare two numbers, the chances for one start and for the other one. For this each walker must be a true copy of the chain.

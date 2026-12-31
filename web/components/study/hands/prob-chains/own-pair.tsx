@@ -15,7 +15,7 @@ export default function OwnPair() {
   const [t, wait] = useState(1);
   const [a, first] = useState(0);
   const [b, second] = useState(1);
-  const next = NETS[k][1], p = walk(next), d = (x: number) => (x < 1e-12 ? "0" : x < 0.00005 ? "positive, but less than 0.00005" : `about ${dec(x, 4)}`), u = after(p, point(4, a), t), v = after(p, point(4, b), t);
+  const next = NETS[k][1], p = walk(next), d = (x: number) => (x === 0 ? "0" : x < 0.00005 ? "positive, but less than 0.00005" : `about ${dec(x, 4)}`), u = after(p, point(4, a), t), v = after(p, point(4, b), t);
   let meet = 0;
   while (meet < 40 && !after(p, point(4, a), meet).some((x, i) => x > 0 && after(p, point(4, b), meet)[i] > 0)) meet++;
   return (

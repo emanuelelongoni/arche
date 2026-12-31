@@ -8,7 +8,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Throw a hundred dice and lay them in a row, just as they fell. Now choose one of the first six in secret and read it. If it shows $4$, go on by four dice and read that one. Go on by as many dice as it shows, and so on, until the next step would lead out of the row. Then you stop on some die.
+Throw a hundred dice and lay them in a row, just as they fell. Now choose one of the first six in secret, without looking at the numbers, and read it. If it shows $4$, go on by four dice and read that one. Go on by as many dice as it shows, and so on, until the next step would lead out of the row. Then you stop on some die.
 
 The dice were thrown only once, and they lie still. Six people can choose six different beginnings.
 
@@ -22,7 +22,7 @@ How likely is it that all six end on the same die? Write down a chance in percen
 
 ## The one who is behind
 
-The dice are fair and independent of each other. First let the row go on for ever, so that nobody has to stop. Take two of the six walkers. They stand at different places, at most five dice apart. Which one of them moves first makes no difference, since the dice lie still. So we make a rule that helps us: *as long as they are apart, the one who is behind moves.*
+The dice are fair and independent of each other. The starts are chosen without looking at the dice, and we uncover each number only when it is read. First let the row go on for ever, so that nobody has to stop. Take two of the six walkers. They stand at different places, at most five dice apart. The dice lie still, so the path of each walker through the row is fixed, whichever of them we follow first. Only the number of moves until they are together depends on the order. So we make a rule that helps us: *as long as they are apart, the one who is behind moves.*
 
 :::pause
 The walker who is behind is $g$ places behind the other one, with $1 \le g \le 5$. What is the chance that they are together after this one move?
@@ -82,7 +82,7 @@ We say that a chain *forgets its start* if for every place $z$ and any two start
 Must a chain forget? If there are two parts, and one can never get out of either of them, then surely not. But suppose that one can get from every place to every place. Such a chain is called *irreducible*. It seems that nothing can prevent this walk from forgetting.
 
 :::pause no
-A knight jumps about on an empty chessboard, each possible move with the same chance. A knight can reach every square from every square: a neighbouring square takes three moves, for example $(0, 0) \to (1, 2) \to (3, 1) \to (1, 0)$, and on the board there is always room for this way or for a turned or mirrored one. Does this walk forget its start?
+A knight jumps about on an empty chessboard, each possible move with the same chance. A knight can reach every square from every square: two squares with a common side are joined by three moves, for example $(0, 0) \to (1, 2) \to (3, 1) \to (1, 0)$. This needs a piece of four by three squares. On the board there is always room for it, if one turns or mirrors the way and perhaps runs through it from the other end. Does this walk forget its start?
 +++
 No. A knight changes the colour of its square in every move. If it stands on a white square after $1000$ moves, it began on a white one. Two knights that begin on squares of different colours are never on the same square *at the same time*, however long they jump.
 :::
@@ -160,7 +160,7 @@ Why do they settle at all, and do not only become equal? The chances after $s + 
 What does this distribution say about the walk? [Where the walker is in the long run](/read/dev.prob.chains.share.knight-in-the-corner) is the next question, and it has an answer for the knight, too.
 
 :::recall guess
-With a hundred dice all six end on the same die in more than $99.9$ percent of all rows, and a longer row makes it still more certain: paths that have met stay together, and a further die at the end can let two different ends run into one. Whoever thought of six different ends has looked at the choice, which stays different, and not at the paths, which run into one. From a common place nobody can see where they came from. With other positive numbers on the dice it is still true that paths stay together once they have met. But how likely a meeting is depends on the numbers. This was your guess:
+With a hundred dice all six end on the same die in more than $99.9$ percent of all rows, and a longer row makes it still more certain: paths that have met stay together, and a further die at the end can make all six agree that did not agree before. (Let a row of $n \ge 6$ dice show $n - 1$ twos and then a one. Some of the six end on the die $n - 1$ and the others on the die $n$. One more die, whatever it shows, brings all of them to the die $n + 1$.) Whoever thought of six different ends has looked at the choice, which stays different, and not at the paths, which run into one. From a common place nobody can see where they came from. With other positive numbers on the dice it is still true that paths stay together once they have met. But how likely a meeting is depends on the numbers. This was your guess:
 :::
 
 ## What to take with you
@@ -172,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The two may do together whatever they like, as long as each one alone follows the rule. Then the chances at the time $t$ differ at most by the chance that the two are apart at this time.
 - If they also stay together after they have met, this is the chance that they have not yet met.
 - "One can get everywhere" is not enough. Two walkers must be able to be at one place at the same time.
-- If in each block of steps something succeeds with a chance of at least $\varepsilon$, whatever happened before, then the chance that it never succeeds is $0$, and it falls at least geometrically.
+- If in each block of steps something succeeds with a chance of at least $\varepsilon$, whatever happened before, and $\varepsilon > 0$ is the same for all blocks, then the chance that it has not succeeded in the first $j$ blocks is at most $(1 - \varepsilon)^j$. So the chance that it never succeeds is $0$.
 :::
 
 ## Problems
@@ -200,7 +200,9 @@ Kruskal's count is done with $52$ cards in random order. An ace counts $1$, a ja
 +++ hint
 For (b), how far apart can the two be after a move?
 +++
-(a) Let the walker behind move. Then the two are always at most $9$ apart, as (b) shows, so a card that counts $10$ never leads to a meeting in this move. A king that counts $5$ does so if the distance is $5$. Also the steps are smaller on average, so on average more cards are read before the row ends. This makes it plausible that the trick succeeds more often, but it is no proof: there are single decks in which it works with $10$ and fails with $5$.
+(a) Let the walker behind move. Then the two are always at most $9$ apart, as (b) shows, so a card that counts $10$ never leads to a meeting in this move. A king that counts $5$ does so if the distance is $5$. Also more cards are read on average before the row ends. For follow one walker. Each card that is read is a random one of those not yet read. So we may use the same sequence of cards for both rules. With kings that count $5$ the walker is after each number of cards at most as far as with kings that count $10$, and sometimes one card more fits into the row.
+
+This makes it plausible that the trick succeeds more often, but it is no proof. There are single decks in which it works with $10$ and fails with $5$. Let two people begin at the places $1$ and $2$. Put a king at $1$, nines at $2$, $43$ and $46$, tens at $6$, $16$, $26$ and $36$, and eights at $11$, $19$, $27$ and $35$. If the king counts $10$, both come to $11$. If it counts $5$, the first one ends at $46$ and the second one at $52$.
 
 (b) The one who is behind moves by at least $1$ and at most $10$ places. So if they were at most $9$ apart before, they are at most $9$ apart after the move. If the distance is $g$, with $1 \le g \le 9$, the card must have the value $g$, and this has a chance of at least $\varepsilon$. As in the row of dice nobody has moved from this card before, so it is independent of the past.
 

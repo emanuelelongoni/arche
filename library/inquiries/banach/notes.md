@@ -16,7 +16,7 @@ Opened on 30 December 2026.
 | Averages of continuous functions on a road are distributions of chances | [Riesz, Markov and Kakutani](https://en.wikipedia.org/wiki/Riesz%E2%80%93Markov%E2%80%93Kakutani_representation_theorem). No atom of the library states it. The text needs it only for the name "lot" |
 | Motzkin 1967, Artin 1927 | [Hilbert's seventeenth problem](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem) |
 | Conway 1961 | [Conway's Soldiers](https://en.wikipedia.org/wiki/Conway%27s_Soldiers) |
-| Whether "no" always has a short proof that is quickly checked is open, and most expect that it has not. For finitely many linear inequalities with whole coefficients and unknowns 0 or 1 this is the question NP = coNP | [Co-NP](https://en.wikipedia.org/wiki/Co-NP) |
+| Whether "no" always has a short proof that is quickly checked is open, and most expect that it has not. For finitely many linear inequalities whose coefficients and bounds are whole numbers of any sign, written in digits, and with unknowns 0 or 1, this is the question NP = coNP. (A clause of a formula says that the values of its literals have at least the sum 1.) | [Co-NP](https://en.wikipedia.org/wiki/Co-NP) |
 
 ## On trust
 

@@ -94,9 +94,11 @@ const FALSE = /^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?(?:\
 export const FROM = "From a false claim:";
 /** What follows a claim about how it fails is no part of it. */
 const COMMENT = /\s+(?:It fails (?:at|even)|Two relatives, also false|Also false|This is the last inference)\b[\s\S]*$/;
+/** "*Claim.*" before the claim is a label and no part of it. */
+const LABEL = /^\s*\*?Claim[.:]\*?\s+/;
 /** The claim where it is short enough to stand whole, and otherwise how it begins. */
 function claimed(body: string, hand?: string): { text: string; cut: boolean } {
-  const whole = hand ?? claimOf(body.replace(/^\s*\*\*([\s\S]+?)\*\*/, "")).replace(COMMENT, "");
+  const whole = hand ?? claimOf(body.replace(/^\s*\*\*([\s\S]+?)\*\*/, "")).replace(LABEL, "").replace(COMMENT, "");
   // Another paragraph, a list or a table: more than fits into a line.
   const parts = whole.split(/\n\s*\n(?!\s*\$\$)|\n(?=\s*(?:[-|>#:]|\d+\.\s))/);
   const text = opening(parts[0], 240);

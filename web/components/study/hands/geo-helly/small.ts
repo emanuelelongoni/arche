@@ -51,14 +51,14 @@ export function smallest(p: readonly P[]): Disc {
 export function worst(c: P, p: readonly P[]): { n: number; u: P } {
   let best = { n: p.length + 1, u: [1, 0] as P, gap: 0 };
   const turn = 2 * Math.PI;
-  const at = p.filter((q) => dist2(q, c) > EPS).flatMap((q) => [1, -1].map((s) => (Math.atan2(q[1] - c[1], q[0] - c[0]) + (s * Math.PI) / 2 + turn) % turn));
+  const at = p.filter((q) => dist2(q, c) > 0).flatMap((q) => [1, -1].map((s) => (Math.atan2(q[1] - c[1], q[0] - c[0]) + (s * Math.PI) / 2 + turn) % turn));
   at.sort((a, b) => a - b);
   if (!at.length) at.push(0);
   at.forEach((a, i) => {
     const gap = (at[i + 1] ?? at[0] + turn) - a;
     if (gap < EPS) return;
     const u: P = [Math.cos(a + gap / 2), Math.sin(a + gap / 2)];
-    const n = p.filter((x) => (x[0] - c[0]) * u[0] + (x[1] - c[1]) * u[1] >= -EPS).length;
+    const n = p.filter((x) => (x[0] - c[0]) * u[0] + (x[1] - c[1]) * u[1] >= -EPS * Math.hypot(x[0] - c[0], x[1] - c[1])).length;
     if (n < best.n || (n === best.n && gap > best.gap + EPS)) best = { n, u, gap };
   });
   return { n: best.n, u: best.u };

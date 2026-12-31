@@ -42,6 +42,8 @@ interface Piece {
 export interface Flat {
   text: string;
   pieces: Piece[];
+  /** Where the notes in its margin begin, which follow all the rest. */
+  notes: number;
 }
 
 /** The text of a node with runs of spaces read as one, and for each character of it the place in the node. */
@@ -87,12 +89,21 @@ export function read(root: Element): Flat {
     if (apart && !spaced()) text += " ";
   };
   walk(root);
+  const notes = text.length;
   for (const x of asides) {
     if (!spaced()) text += " ";
     walk(x);
   }
-  return { text, pieces };
+  return { text, pieces, notes };
 }
+/** What a part says itself. A note is a part of its own, since it stands in the paragraph or, on a narrow page, below it. */
+const own = ({ text, notes }: Flat) => text.slice(0, notes);
+const noteOf = (n: Node) => (n instanceof Element ? n : n.parentElement)?.closest(ASIDE) ?? null;
+/** Each note is on the page twice, once for a page with a margin and once for one without, and the style shows one. */
+export const isHidden = (n: Node) => {
+  const note = noteOf(n);
+  return !!note && getComputedStyle(note).display === "none";
+};
 
 /** What an element says, with its formulas as they were typed. */
 export const words = (el: Element) => read(el).text.trim();
@@ -151,12 +162,12 @@ export function anchorOf(range: Range): Anchor | null {
   const inner = common instanceof Element ? common : common.parentElement;
   const el = inner?.closest(".katex")?.parentElement ?? inner;
   if (range.collapsed || !el || el.closest(NOT_TEXT)) return null;
-  const home = el.closest(PARTS) ?? el;
-  const flat = read(home);
   // What goes over a note in the margin does not take it along, unless it begins there.
-  const asideOf = (n: Node) => (n instanceof Element ? n : n.parentElement)?.closest(ASIDE) ?? null;
-  const begins = asideOf(range.startContainer);
-  const touched = flat.pieces.filter((p) => range.intersectsNode(p.node) && asideOf(p.node) === begins);
+  const begins = noteOf(range.startContainer);
+  const home = begins ?? el.closest(PARTS) ?? el;
+  const flat = read(home);
+  const text = own(flat);
+  const touched = flat.pieces.filter((p) => range.intersectsNode(p.node) && noteOf(p.node) === begins);
   let [from, to] = [Infinity, -1];
   for (const p of touched) {
     let [a, b] = [p.at, p.end];
@@ -171,14 +182,14 @@ export function anchorOf(range: Range): Anchor | null {
     }
     if (a < b) [from, to] = [Math.min(from, a), Math.max(to, b)];
   }
-  while (from < to && flat.text[from] === " ") from++;
-  while (to > from && flat.text[to - 1] === " ") to--;
+  while (from < to && text[from] === " ") from++;
+  while (to > from && text[to - 1] === " ") to--;
   if (from >= to) return null;
   return {
     kind: "Words",
-    quote: flat.text.slice(from, to),
-    before: flat.text.slice(Math.max(0, from - AROUND), from),
-    after: flat.text.slice(to, to + AROUND),
+    quote: text.slice(from, to),
+    before: text.slice(Math.max(0, from - AROUND), from),
+    after: text.slice(to, to + AROUND),
     way: way(home),
     heading: headingOf(range.startContainer),
   };
@@ -266,18 +277,21 @@ function changed(text: string, { quote, before, after }: Around): [number, numbe
 export const locate = (text: string, a: Around): [number, number] | null => equal(text, a)?.at ?? changed(text, a);
 
 /** The parts of the page that hold these words, each the smallest. */
-function partsWith(quote: string, root: Element, flat: (el: Element) => Flat): Set<Element> {
+function* partsWith(quote: string, root: Element, flat: (el: Element) => Flat): Generator<Element> {
   const { text, pieces } = flat(root);
   const parts = new Set<Element>();
   let n = 0;
   for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
     while (n < pieces.length - 1 && pieces[n].end <= i) n++;
     const { node } = pieces[n];
-    let x = (node instanceof Element ? node : node.parentElement)?.closest(PARTS) ?? null;
-    while (x && x !== root && root.contains(x) && !flat(x).text.includes(quote)) x = x.parentElement?.closest(PARTS) ?? null;
-    parts.add(x && root.contains(x) ? x : root);
+    const note = noteOf(node);
+    let x: Element | null = note ?? (node instanceof Element ? node : node.parentElement)?.closest(PARTS) ?? null;
+    while (!note && x && x !== root && root.contains(x) && !own(flat(x)).includes(quote)) x = x.parentElement?.closest(PARTS) ?? null;
+    if (!x || !root.contains(x)) x = root;
+    if (parts.has(x)) continue;
+    parts.add(x);
+    if (!isHidden(x)) yield x;
   }
-  return parts;
 }
 
 /**
@@ -296,22 +310,25 @@ export function find(anchor: Anchor, root: Element = document.body, known: Map<E
   if (anchor.kind === "Words") {
     // The place it had is only where to look first: a paragraph put in above moves every place below it. The other parts
     // of the page are looked at if anything around the words is different there.
-    const home = el && el !== root ? el : null;
-    const near = home && equal(flat(home).text, anchor);
-    if (near && near.alike >= all(anchor)) return rangeIn(flat(home), ...near.at);
+    const home = el && el !== root && !isHidden(el) ? el : null;
+    const near = home && equal(own(flat(home)), anchor);
+    const full = all(anchor);
+    if (near && near.alike >= full) return rangeIn(flat(home), ...near.at);
     // A heading is a heading still, and not the line about it in the contents.
-    const kind = home?.localName ?? anchor.way.match(/([a-z0-9]+):nth[^>]*$/)?.[1];
+    const kind = el?.localName ?? anchor.way.match(/([a-z0-9]+):nth[^>]*$/)?.[1];
+    const isKind = (x: Element) => (kind ? x.localName === kind : anchor.heading === anchor.quote && /^h\d$/.test(x.localName));
     const alone = anchor.quote.length < LONG && sides(anchor)[0] + sides(anchor)[1] < BESIDE;
     let [best, most] = [near && { home: home!, at: near.at }, near ? near.alike + 1 : -1];
     for (const x of partsWith(anchor.quote, root, flat)) {
-      if (x === home || (alone && x.localName !== kind)) continue;
-      const got = equal(flat(x).text, anchor);
-      const alike = got ? got.alike + (x.localName === kind ? 1 : 0) : -1;
+      if (x === home || (alone && !isKind(x))) continue;
+      const got = equal(own(flat(x)), anchor);
+      const alike = got ? got.alike + (isKind(x) ? 1 : 0) : -1;
       if (got && alike > most) [best, most] = [{ home: x, at: got.at }, alike];
+      if (alike > full) break;
     }
     if (best) return rangeIn(flat(best.home), ...best.at);
     for (const part of home ? [home, root] : [root]) {
-      const at = changed(flat(part).text, anchor);
+      const at = changed(own(flat(part)), anchor);
       if (at) return rangeIn(flat(part), ...at);
     }
     return null;

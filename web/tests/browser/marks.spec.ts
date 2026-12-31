@@ -303,3 +303,36 @@ test("a heading stays a heading, and is not looked for in the contents", async (
   await page.reload();
   await expect(marks(page)).toHaveAttribute("d", place!);
 });
+
+test("words in a margin note are marked where the note is shown, on a wide page and on a narrow one", async ({ page }) => {
+  const [wide, narrow] = [{ width: 1500, height: 900 }, { width: 390, height: 844 }];
+  const sign = page.getByRole("button", { name: /^Your highlight/ });
+  /** The mark lies on the note that is shown. */
+  const onNote = (n: number) =>
+    expect
+      .poll(async () => {
+        const [b, on] = [await marks(page).first().boundingBox(), await page.locator(".aside:visible").nth(n).boundingBox()];
+        return !!b && !!on && b.x >= on.x - 4 && b.x + b.width <= on.x + on.width + 4 && b.y >= on.y - 4 && b.y + b.height <= on.y + on.height + 8;
+      })
+      .toBe(true);
+  for (const [first, then] of [[narrow, wide], [wide, narrow]]) {
+    await page.setViewportSize(first);
+    await page.goto(READING);
+    await tool(page, /^Highlighter/);
+    const note = page.locator(".aside:visible").first();
+    await over(page, note.locator(".aside__p").first(), 70, 0);
+    await expect(sign).toHaveCount(1);
+    await onNote(0);
+    await page.setViewportSize(then);
+    await onNote(0);
+    await page.reload();
+    await onNote(0);
+    await page.setViewportSize(first);
+    await tool(page, /^Eraser/);
+    await onNote(0);
+    const b = (await marks(page).first().boundingBox())!;
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await expect(sign).toHaveCount(0);
+    await page.getByRole("button", { name: "Done writing" }).click();
+  }
+});

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { anchorOf, find, type Anchor } from "../../lib/anchor";
+import { anchorOf, find, isHidden, type Anchor } from "../../lib/anchor";
 import { isWritten } from "../../lib/study/backup";
 import { lightNow } from "../../lib/light";
 import { INK } from "../../lib/study/ink";
@@ -122,7 +122,8 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
     const main = host.querySelector("main") ?? host;
     for (const m of some) {
       let f = found.current.get(m.id);
-      if (!f || (f.turn !== turn && (!f.range || f.range.toString() !== f.says))) {
+      // On a page of another width a note in the margin may be shown at its other place.
+      if (!f || (f.range && isHidden(f.range.startContainer)) || (f.turn !== turn && (!f.range || f.range.toString() !== f.says))) {
         const at = find(m.anchor!, main, known);
         const range = at instanceof Range ? at : null;
         f = { range, says: range?.toString() ?? "", turn };

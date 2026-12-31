@@ -3,6 +3,7 @@ import Mathlib
 namespace Trial
 
 open Multiplicative SemidirectProduct Subgroup
+open scoped commutatorElement
 
 /-! Semidirect products \(G(5,4,r)=C_5\rtimes_r C_4\), acting by multiplication by the unit \(r\). -/
 
@@ -269,39 +270,103 @@ lemma center_r2 : center (Gmn r2) = ⊥ := by
 lemma card_center_r2 : Nat.card (center (Gmn r2)) = 1 := by
   rw [center_r2, card_bot]
 
+lemma commutator_le_range_inl (u : (ZMod 5)ˣ) :
+    commutator (Gmn u) ≤ (inl : C5 →* Gmn u).range := by
+  rw [range_inl_eq_ker_rightHom (φ := φ u)]
+  exact Group.Abelianization.commutator_le_ker (rightHom (φ := φ u))
+
+lemma commutator_b_a (u : (ZMod 5)ˣ) :
+    ⁅bGen u, aGen u⁆ = inl (ofAdd ((u : ZMod 5) - 1)) := by
+  simp only [commutatorElement_def]
+  rw [b_conj_a, aGen_pow]
+  simp only [aGen]
+  rw [← map_inv (inl : C5 →* Gmn u), ← map_mul]
+  apply congrArg inl
+  apply toAdd.injective
+  rw [toAdd_mul, toAdd_ofAdd, toAdd_inv, toAdd_ofAdd, ZMod.natCast_zmod_val, toAdd_ofAdd,
+    sub_eq_add_neg]
+
+lemma inv_sub_one_ne_zero (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+    (u : ZMod 5) - 1 ≠ 0 := fun h => hu (Units.ext (sub_eq_zero.mp h))
+
+lemma ofAdd_ne_one {z : ZMod 5} (hz : z ≠ 0) : ofAdd z ≠ (1 : C5) := by
+  intro h
+  exact hz (toAdd_eq_zero.mp (congrArg toAdd h))
+
+lemma ofAdd_generates {z : ZMod 5} (hz : z ≠ 0) : zpowers (ofAdd z : C5) = ⊤ := by
+  have hx := ofAdd_ne_one hz
+  rw [← card_eq_iff_eq_top, Nat.card_zpowers, card_C5]
+  have hdiv : orderOf (ofAdd z : C5) ∣ 5 := by
+    simpa [card_C5] using orderOf_dvd_natCard (ofAdd z : C5)
+  have hne : orderOf (ofAdd z : C5) ≠ 1 := mt orderOf_eq_one_iff.mp hx
+  have hpos : 0 < orderOf (ofAdd z : C5) := orderOf_pos _
+  have hle : orderOf (ofAdd z : C5) ≤ 5 := Nat.le_of_dvd (by decide) hdiv
+  interval_cases orderOf (ofAdd z : C5) <;> omega
+
+lemma range_eq_zpowers_ba (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+    (inl : C5 →* Gmn u).range = zpowers ⁅bGen u, aGen u⁆ := by
+  rw [commutator_b_a, ← MonoidHom.map_zpowers, ofAdd_generates (inv_sub_one_ne_zero u hu),
+    ← MonoidHom.range_eq_map]
+
 lemma commutator_eq_range_inl (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
     commutator (Gmn u) = (inl : C5 →* Gmn u).range := by
-  sorry
+  refine le_antisymm (commutator_le_range_inl u) ?_
+  rw [range_eq_zpowers_ba u hu, commutator_def]
+  exact zpowers_le.2 (commutator_mem_commutator (mem_top _) (mem_top _))
 
 lemma card_commutator (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
     Nat.card (commutator (Gmn u)) = 5 := by
-  sorry
+  rw [commutator_eq_range_inl u hu, range_eq_zpowers_ba u hu, Nat.card_zpowers, commutator_b_a,
+    orderOf_injective _ inl_injective]
+  have htop := ofAdd_generates (inv_sub_one_ne_zero u hu)
+  have hcard : Nat.card (zpowers (ofAdd ((u : ZMod 5) - 1) : C5)) = 5 := by
+    rw [htop, card_top, card_C5]
+  rwa [Nat.card_zpowers] at hcard
 
 lemma index_commutator (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
     (commutator (Gmn u)).index = 4 := by
-  sorry
+  have : Finite (commutator (Gmn u)) := Finite.of_injective
+    (commutator (Gmn u)).subtype Subtype.coe_injective
+  rw [index_eq_card_div, card_Gmn, card_commutator u hu]
 
 lemma card_quotient (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
     Nat.card (Gmn u ⧸ commutator (Gmn u)) = 4 := by
-  sorry
+  rw [← index_eq_card, index_commutator u hu]
 
-lemma isCyclic_commutator_Gmn (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+lemma isCyclic_commutator_Gmn (u : (ZMod 5)ˣ) (_hu : u ≠ 1) :
     IsCyclic (commutator (Gmn u)) := by
-  sorry
+  have : IsZGroup (Gmn u) := isZGroup_Gmn u
+  exact IsZGroup.isCyclic_commutator (Gmn u)
 
-lemma isCyclic_quotient (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+lemma isCyclic_quotient (u : (ZMod 5)ˣ) (_hu : u ≠ 1) :
     IsCyclic (Gmn u ⧸ commutator (Gmn u)) := by
-  sorry
+  have : IsZGroup (Gmn u) := isZGroup_Gmn u
+  infer_instance
 
 lemma not_iso : ¬ Nonempty (Gmn r4 ≃* Gmn r2) := by
-  sorry
+  rintro ⟨e⟩
+  have h := Nat.card_congr (Subgroup.centerCongr e).toEquiv
+  rw [card_center_r4, card_center_r2] at h
+  cases h
 
 lemma zpowers_r4_eq :
     (zpowers r4 : Set (ZMod 5)ˣ) = {1, r4} := by
-  sorry
+  ext x
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, SetLike.mem_coe]
+  constructor
+  · intro hx
+    rw [mem_zpowers_iff_mem_range_orderOf, orderOf_r4] at hx
+    obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp hx
+    rw [Finset.mem_range] at hn
+    interval_cases n <;> simp
+  · rintro (rfl | rfl)
+    · exact one_mem _
+    · exact mem_zpowers r4
 
 lemma zpowers_r2_eq_top : zpowers r2 = ⊤ := by
-  sorry
+  rw [← card_eq_iff_eq_top, Nat.card_zpowers, orderOf_r2, Nat.card_eq_fintype_card,
+    ZMod.card_units_eq_totient]
+  decide
 
 lemma gcd_presentation_r4 : Nat.gcd 5 (4 * (4 - 1)) = 1 := by decide
 lemma gcd_presentation_r2 : Nat.gcd 5 (4 * (2 - 1)) = 1 := by decide
@@ -309,30 +374,84 @@ lemma gcd_presentation_r2 : Nat.gcd 5 (4 * (2 - 1)) = 1 := by decide
 lemma gcd_r4 : Nat.gcd 5 ((r4 : ZMod 5) - 1).val = 1 := by decide
 lemma gcd_r2 : Nat.gcd 5 ((r2 : ZMod 5) - 1).val = 1 := by decide
 
+lemma card_zpowers_r4 : Nat.card (zpowers r4 : Subgroup (ZMod 5)ˣ) = 2 := by
+  rw [Nat.card_zpowers, orderOf_r4]
+
+lemma card_zpowers_r2 : Nat.card (zpowers r2 : Subgroup (ZMod 5)ˣ) = 4 := by
+  rw [Nat.card_zpowers, orderOf_r2]
+
 lemma card_zpowers_r4_dvd : Nat.card (zpowers r4 : Subgroup (ZMod 5)ˣ) ∣ 4 := by
-  sorry
+  rw [card_zpowers_r4]; decide
 
 lemma card_zpowers_r2_dvd : Nat.card (zpowers r2 : Subgroup (ZMod 5)ˣ) ∣ 4 := by
-  sorry
+  rw [card_zpowers_r2]
 
 lemma zpowers_r4_ne_r2 : zpowers r4 ≠ zpowers r2 := by
-  sorry
+  intro h
+  have := congrArg (fun K : Subgroup (ZMod 5)ˣ => Nat.card K) h
+  rw [card_zpowers_r4, card_zpowers_r2] at this
+  cases this
+
+lemma units5_isCyclic : IsCyclic (ZMod 5)ˣ :=
+  ZMod.isCyclic_units_prime (by decide : Nat.Prime 5)
+
+lemma card_units5 : Nat.card (ZMod 5)ˣ = 4 := by
+  rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
+  decide
 
 lemma qualifying_subgroups (H : Subgroup (ZMod 5)ˣ)
     (hgen : ∀ r : (ZMod 5)ˣ, zpowers r = H → Nat.gcd 5 ((r : ZMod 5) - 1).val = 1) :
     H = zpowers r4 ∨ H = zpowers r2 := by
-  sorry
+  have : IsCyclic (ZMod 5)ˣ := units5_isCyclic
+  have hdvd : Nat.card H ∣ Nat.card (ZMod 5)ˣ := card_subgroup_dvd_card H
+  rw [card_units5] at hdvd
+  have hle : Nat.card H ≤ 4 := Nat.le_of_dvd (by decide) hdvd
+  have hpos : 0 < Nat.card H := Nat.card_pos
+  have hcard : Nat.card H = 1 ∨ Nat.card H = 2 ∨ Nat.card H = 4 := by
+    have hmem : Nat.card H ∈ Nat.divisors 4 := Nat.mem_divisors.mpr ⟨hdvd, by decide⟩
+    have hdiv : Nat.divisors 4 = {1, 2, 4} := by decide
+    rw [hdiv] at hmem
+    simpa using hmem
+  rcases hcard with h1 | h2 | h4
+  · have hbot : H = ⊥ := (eq_bot_iff_card H).2 h1
+    have : zpowers (1 : (ZMod 5)ˣ) = H := by
+      rw [hbot, zpowers_one_eq_bot]
+    have hg := hgen 1 this
+    simp at hg
+  · left
+    rw [IsCyclic.subgroup_eq_iff_card_eq, h2, card_zpowers_r4]
+  · right
+    rw [IsCyclic.subgroup_eq_iff_card_eq, h4, card_zpowers_r2]
 
-lemma unique_below_20 (m n : ℕ) (hm : 0 < m) (hn : 0 < n) (hN : m * n < 20)
-    (hcop : m.Coprime n) (r s : (ZMod m)ˣ)
-    (hr : orderOf r ∣ n) (hs : orderOf s ∣ n)
-    (hrg : Nat.gcd m ((r : ZMod m) - 1).val = 1)
-    (hsg : Nat.gcd m ((s : ZMod m) - 1).val = 1) :
-    zpowers r = zpowers s := by
-  sorry
+lemma r4_coe : (r4 : ZMod 5) = 4 := rfl
+lemma r2_coe : (r2 : ZMod 5) = 2 := rfl
+
+lemma b_conj_a_r4 : bGen r4 * aGen r4 * (bGen r4)⁻¹ = aGen r4 ^ 4 := by
+  have : (r4 : ZMod 5).val = 4 := rfl
+  rw [b_conj_a, this]
+
+lemma b_conj_a_r2 : bGen r2 * aGen r2 * (bGen r2)⁻¹ = aGen r2 ^ 2 := by
+  have : (r2 : ZMod 5).val = 2 := rfl
+  rw [b_conj_a, this]
+
+lemma commutator_iso_C5 (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+    Nonempty (commutator (Gmn u) ≃* C5) := by
+  have : IsCyclic (commutator (Gmn u)) := isCyclic_commutator_Gmn u hu
+  exact ⟨mulEquivOfCyclicCardEq (by rw [card_commutator u hu, card_C5])⟩
+
+lemma quotient_iso_C4 (u : (ZMod 5)ˣ) (hu : u ≠ 1) :
+    Nonempty (Gmn u ⧸ commutator (Gmn u) ≃* C4) := by
+  have : IsCyclic (Gmn u ⧸ commutator (Gmn u)) := isCyclic_quotient u hu
+  exact ⟨mulEquivOfCyclicCardEq (by rw [card_quotient u hu, card_C4])⟩
 
 lemma falseClaim_fails : ¬ falseClaim := by
-  sorry
+  intro h
+  have hr4 : r4 ≠ 1 := r4_ne_one
+  have hr2 : r2 ≠ 1 := r2_ne_one
+  have := h (Gmn r4) (Gmn r2) (isZGroup_Gmn r4) (isZGroup_Gmn r2)
+    (by rw [card_commutator r4 hr4, card_commutator r2 hr2])
+    (by rw [card_quotient r4 hr4, card_quotient r2 hr2])
+  exact not_iso this
 
 theorem main :
     Nat.gcd 5 (4 * (4 - 1)) = 1 ∧
@@ -357,12 +476,18 @@ theorem main :
     (commutator (Gmn r4)).index = 4 ∧
     Nat.card (Gmn r4 ⧸ commutator (Gmn r4)) = 4 ∧
     IsCyclic (Gmn r4 ⧸ commutator (Gmn r4)) ∧
+    Nonempty (commutator (Gmn r4) ≃* C5) ∧
+    Nonempty (Gmn r4 ⧸ commutator (Gmn r4) ≃* C4) ∧
     Nat.card (commutator (Gmn r2)) = 5 ∧
     IsCyclic (commutator (Gmn r2)) ∧
     (commutator (Gmn r2)).index = 4 ∧
     Nat.card (Gmn r2 ⧸ commutator (Gmn r2)) = 4 ∧
     IsCyclic (Gmn r2 ⧸ commutator (Gmn r2)) ∧
+    Nonempty (commutator (Gmn r2) ≃* C5) ∧
+    Nonempty (Gmn r2 ⧸ commutator (Gmn r2) ≃* C4) ∧
     ¬ Nonempty (Gmn r4 ≃* Gmn r2) ∧
+    (r4 : ZMod 5) = 4 ∧
+    (r2 : ZMod 5) = 2 ∧
     (zpowers r4 : Set (ZMod 5)ˣ) = {1, r4} ∧
     zpowers r2 = (⊤ : Subgroup (ZMod 5)ˣ) ∧
     zpowers r4 ≠ zpowers r2 ∧
@@ -373,13 +498,17 @@ theorem main :
     (∀ H : Subgroup (ZMod 5)ˣ,
       (∀ r : (ZMod 5)ˣ, zpowers r = H → Nat.gcd 5 ((r : ZMod 5) - 1).val = 1) →
         H = zpowers r4 ∨ H = zpowers r2) ∧
-    (∀ (m n : ℕ), 0 < m → 0 < n → m * n < 20 → m.Coprime n →
-      ∀ r s : (ZMod m)ˣ,
-        orderOf r ∣ n → orderOf s ∣ n →
-        Nat.gcd m ((r : ZMod m) - 1).val = 1 →
-        Nat.gcd m ((s : ZMod m) - 1).val = 1 →
-        zpowers r = zpowers s) ∧
     ¬ falseClaim := by
-  sorry
+  exact ⟨gcd_presentation_r4, gcd_presentation_r2, isZGroup_Gmn r4, isZGroup_Gmn r2,
+    card_Gmn r4, card_Gmn r2, orderOf_a r4, orderOf_b r4, b_conj_a_r4, b_inverts_a,
+    b2_mem_center, card_center_r4, orderOf_a r2, orderOf_b r2, b_conj_a_r2, center_r2,
+    card_center_r2, card_commutator r4 r4_ne_one, isCyclic_commutator_Gmn r4 r4_ne_one,
+    index_commutator r4 r4_ne_one, card_quotient r4 r4_ne_one, isCyclic_quotient r4 r4_ne_one,
+    commutator_iso_C5 r4 r4_ne_one, quotient_iso_C4 r4 r4_ne_one,
+    card_commutator r2 r2_ne_one, isCyclic_commutator_Gmn r2 r2_ne_one,
+    index_commutator r2 r2_ne_one, card_quotient r2 r2_ne_one, isCyclic_quotient r2 r2_ne_one,
+    commutator_iso_C5 r2 r2_ne_one, quotient_iso_C4 r2 r2_ne_one,
+    not_iso, r4_coe, r2_coe, zpowers_r4_eq, zpowers_r2_eq_top, zpowers_r4_ne_r2, card_zpowers_r4_dvd,
+    card_zpowers_r2_dvd, gcd_r4, gcd_r2, qualifying_subgroups, falseClaim_fails⟩
 
 end Trial

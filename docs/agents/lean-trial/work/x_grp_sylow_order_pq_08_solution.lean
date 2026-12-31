@@ -1,6 +1,7 @@
 import Mathlib
 
 set_option maxRecDepth 2048
+set_option maxHeartbeats 800000
 
 namespace Trial
 
@@ -48,7 +49,7 @@ lemma autMul_mul (u v : (ZMod 7)ˣ) : autMul (u * v) = autMul u * autMul v := by
   ext x
   simp [autMul_apply, MulAut.mul_apply, toAdd_ofAdd, Units.val_mul, mul_assoc]
 
-lemma pow_mod_of_pow_eq_one {G : Type*} [Group G] {x : G} {n : ℕ}
+lemma pow_mod_of_pow_eq_one {M : Type*} [Monoid M] {x : M} {n : ℕ}
     (hx : x ^ n = 1) (k : ℕ) : x ^ (k % n) = x ^ k := by
   conv_rhs => rw [← Nat.mod_add_div k n]
   rw [pow_add, pow_mul, hx, one_pow, mul_one]
@@ -166,37 +167,31 @@ lemma b_conj_a : b * a * b⁻¹ = a ^ 2 := by
   unfold a b
   rw [← map_inv, ← inl_aut, φ2_apply, ← map_pow, ← ofAdd_nsmul]
   congr 1
-  decide
 
 lemma d_conj_c : d * c * d⁻¹ = c ^ 4 := by
   unfold c d
   rw [← map_inv, ← inl_aut, φ4_apply, ← map_pow, ← ofAdd_nsmul]
   congr 1
-  decide
 
 lemma a_ne_one : a ≠ 1 := by
   intro h
   have hL := congrArg SemidirectProduct.left h
   simp [a] at hL
-  exact (by decide : (1 : ZMod 7) ≠ 0) (ofAdd_eq_one.mp hL)
 
 lemma b_ne_one : b ≠ 1 := by
   intro h
   have hR := congrArg SemidirectProduct.right h
   simp [b] at hR
-  exact (by decide : (1 : ZMod 3) ≠ 0) (ofAdd_eq_one.mp hR)
 
 lemma c_ne_one : c ≠ 1 := by
   intro h
   have hL := congrArg SemidirectProduct.left h
   simp [c] at hL
-  exact (by decide : (1 : ZMod 7) ≠ 0) (ofAdd_eq_one.mp hL)
 
 lemma d_ne_one : d ≠ 1 := by
   intro h
   have hR := congrArg SemidirectProduct.right h
   simp [d] at hR
-  exact (by decide : (1 : ZMod 3) ≠ 0) (ofAdd_eq_one.mp hR)
 
 lemma orderOf_a : orderOf a = 7 := orderOf_eq_prime a_pow_seven a_ne_one
 lemma orderOf_b : orderOf b = 3 := orderOf_eq_prime b_pow_three b_ne_one
@@ -207,34 +202,42 @@ lemma ofAdd_nat_fin_inj {n : ℕ} [NeZero n] (i j : Fin n)
     (h : (ofAdd (i.val : ZMod n) : Multiplicative (ZMod n)) = ofAdd (j.val : ZMod n)) :
     i = j := by
   have hij : (i.val : ZMod n) = (j.val : ZMod n) := Multiplicative.ofAdd.injective h
-  have := congrArg ZMod.val hij
-  simpa [ZMod.val_natCast_of_lt i.isLt, ZMod.val_natCast_of_lt j.isLt] using this
+  exact Fin.ext <| by
+    simpa [ZMod.val_natCast_of_lt i.isLt, ZMod.val_natCast_of_lt j.isLt] using congrArg ZMod.val hij
 
 lemma unique_nf_G2 (x : G2) : ∃! p : Fin 7 × Fin 3, x = a ^ (p.1 : ℕ) * b ^ (p.2 : ℕ) := by
   refine ⟨⟨⟨x.left.toAdd.val, ZMod.val_lt _⟩, ⟨x.right.toAdd.val, ZMod.val_lt _⟩⟩, ?_, ?_⟩
-  · rw [a_mul_b]
-    simp [ZMod.natCast_zmod_val]
+  · change x = a ^ x.left.toAdd.val * b ^ x.right.toAdd.val
+    rw [a_mul_b, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, ofAdd_toAdd, ofAdd_toAdd]
   · intro p hp
-    rw [a_mul_b] at hp
-    have hL := congrArg SemidirectProduct.left hp
-    have hR := congrArg SemidirectProduct.right hp
-    simp at hL hR
-    ext
-    · exact ofAdd_nat_fin_inj _ _ hL
-    · exact ofAdd_nat_fin_inj _ _ hR
+    have hx : x = ⟨ofAdd (p.1.val : ZMod 7), ofAdd (p.2.val : ZMod 3)⟩ := by
+      rwa [a_mul_b] at hp
+    apply Prod.ext
+    · apply Fin.ext
+      have hL := congrArg (fun y : C7 => y.toAdd.val) (congrArg SemidirectProduct.left hx)
+      simp [ZMod.val_natCast_of_lt p.1.isLt] at hL
+      exact hL.symm
+    · apply Fin.ext
+      have hR := congrArg (fun y : C3 => y.toAdd.val) (congrArg SemidirectProduct.right hx)
+      simp [ZMod.val_natCast_of_lt p.2.isLt] at hR
+      exact hR.symm
 
 lemma unique_nf_G4 (x : G4) : ∃! p : Fin 7 × Fin 3, x = c ^ (p.1 : ℕ) * d ^ (p.2 : ℕ) := by
   refine ⟨⟨⟨x.left.toAdd.val, ZMod.val_lt _⟩, ⟨x.right.toAdd.val, ZMod.val_lt _⟩⟩, ?_, ?_⟩
-  · rw [c_mul_d]
-    simp [ZMod.natCast_zmod_val]
+  · change x = c ^ x.left.toAdd.val * d ^ x.right.toAdd.val
+    rw [c_mul_d, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, ofAdd_toAdd, ofAdd_toAdd]
   · intro p hp
-    rw [c_mul_d] at hp
-    have hL := congrArg SemidirectProduct.left hp
-    have hR := congrArg SemidirectProduct.right hp
-    simp at hL hR
-    ext
-    · exact ofAdd_nat_fin_inj _ _ hL
-    · exact ofAdd_nat_fin_inj _ _ hR
+    have hx : x = ⟨ofAdd (p.1.val : ZMod 7), ofAdd (p.2.val : ZMod 3)⟩ := by
+      rwa [c_mul_d] at hp
+    apply Prod.ext
+    · apply Fin.ext
+      have hL := congrArg (fun y : C7 => y.toAdd.val) (congrArg SemidirectProduct.left hx)
+      simp [ZMod.val_natCast_of_lt p.1.isLt] at hL
+      exact hL.symm
+    · apply Fin.ext
+      have hR := congrArg (fun y : C3 => y.toAdd.val) (congrArg SemidirectProduct.right hx)
+      simp [ZMod.val_natCast_of_lt p.2.isLt] at hR
+      exact hR.symm
 
 lemma mem_zpowers_a_iff (x : G2) : x ∈ zpowers a ↔ x.right = 1 := by
   constructor
@@ -279,93 +282,85 @@ lemma geom_sum_units {k : ZMod 7} (hk3 : k ^ 3 = 1) (hk1 : k ≠ 1) : 1 + k + k 
   | inr h =>
     exact h
 
+lemma C3_val_eq_one_or_two {g : C3} (hg : g ≠ 1) :
+    g.toAdd.val = 1 ∨ g.toAdd.val = 2 := by
+  have hlt : g.toAdd.val < 3 := ZMod.val_lt _
+  have hpos : g.toAdd.val ≠ 0 := by
+    intro h0
+    apply hg
+    apply toAdd_eq_zero.mp
+    rw [← ZMod.natCast_zmod_val g.toAdd, h0, Nat.cast_zero]
+  omega
+
 lemma two_pow_val_ne_one {g : C3} (hg : g ≠ 1) : (2 : ZMod 7) ^ g.toAdd.val ≠ 1 := by
-  have hval : g.toAdd.val = 1 ∨ g.toAdd.val = 2 := by
-    have hv := g.toAdd.val_lt
-    have hpos : g.toAdd.val ≠ 0 := by
-      intro h0
-      apply hg
-      have : g.toAdd = 0 := by
-        rw [← ZMod.natCast_zmod_val g.toAdd, h0, Nat.cast_zero]
-      simpa [← ofAdd_toAdd, ofAdd_eq_one] using this
-    interval_cases g.toAdd.val <;> simp_all
-  cases hval with
-  | inl h => simp [h]
-  | inr h =>
-    simp [h]
-    decide
+  rcases C3_val_eq_one_or_two hg with h | h
+  · rw [h]; decide
+  · rw [h]; decide
 
 lemma four_pow_val_ne_one {g : C3} (hg : g ≠ 1) : (4 : ZMod 7) ^ g.toAdd.val ≠ 1 := by
-  have hval : g.toAdd.val = 1 ∨ g.toAdd.val = 2 := by
-    have hv := g.toAdd.val_lt
-    have hpos : g.toAdd.val ≠ 0 := by
-      intro h0
-      apply hg
-      have : g.toAdd = 0 := by
-        rw [← ZMod.natCast_zmod_val g.toAdd, h0, Nat.cast_zero]
-      simpa [← ofAdd_toAdd, ofAdd_eq_one] using this
-    interval_cases g.toAdd.val <;> simp_all
-  cases hval with
-  | inl h =>
-    simp [h]
-    decide
-  | inr h =>
-    simp [h]
-    decide
+  rcases C3_val_eq_one_or_two hg with h | h
+  · rw [h]; decide
+  · rw [h]; decide
 
 lemma G2_cube (n : C7) (g : C3) :
     (⟨n, g⟩ : G2) ^ 3 = ⟨n * φ2 g n * φ2 (g ^ 2) n, g ^ 3⟩ := by
   have h2 : (⟨n, g⟩ : G2) ^ 2 = ⟨n * φ2 g n, g * g⟩ := by
     rw [pow_two, mul_def]
-  rw [pow_succ, h2, mul_def, pow_two]
-  simp [mul_assoc]
+  apply SemidirectProduct.ext
+  · rw [pow_succ, h2, mul_left]
+    simp [mul_assoc, pow_two]
+  · rw [pow_succ, h2, mul_right]
+    change (g * g) * g = g ^ 3
+    rw [← pow_two, ← pow_succ]
 
 lemma G4_cube (n : C7) (g : C3) :
     (⟨n, g⟩ : G4) ^ 3 = ⟨n * φ4 g n * φ4 (g ^ 2) n, g ^ 3⟩ := by
   have h2 : (⟨n, g⟩ : G4) ^ 2 = ⟨n * φ4 g n, g * g⟩ := by
     rw [pow_two, mul_def]
-  rw [pow_succ, h2, mul_def, pow_two]
-  simp [mul_assoc]
+  apply SemidirectProduct.ext
+  · rw [pow_succ, h2, mul_left]
+    simp [mul_assoc, pow_two]
+  · rw [pow_succ, h2, mul_right]
+    change (g * g) * g = g ^ 3
+    rw [← pow_two, ← pow_succ]
+
+lemma val_sq (g : C3) : (g ^ 2).toAdd.val = (2 * g.toAdd.val) % 3 := by
+  rw [toAdd_pow, nsmul_eq_mul]
+  change ((2 : ZMod 3) * g.toAdd).val = _
+  rw [ZMod.val_mul]
+  rfl
 
 lemma G2_left_cube_eq_one (n : C7) (g : C3) (hg : g ≠ 1) :
     n * φ2 g n * φ2 (g ^ 2) n = 1 := by
-  set k := (2 : ZMod 7) ^ g.toAdd.val
+  set k := (2 : ZMod 7) ^ g.toAdd.val with hk
   have hk3 : k ^ 3 = 1 := by
-    simp [k, ← pow_mul, mul_comm 3, pow_mul, two_pow_three_ZMod7]
+    rw [hk, ← pow_mul, mul_comm g.toAdd.val, pow_mul, two_pow_three_ZMod7, one_pow]
   have hk1 : k ≠ 1 := two_pow_val_ne_one hg
   have hsum : 1 + k + k ^ 2 = 0 := geom_sum_units hk3 hk1
-  have hg2 : (g ^ 2).toAdd.val = (2 * g.toAdd.val) % 3 := by
-    rw [toAdd_pow, nsmul_eq_mul, Nat.cast_ofNat, ZMod.val_mul]
-    simp
-    rfl
   have hφg : φ2 g n = ofAdd (k * n.toAdd) := by
-    simp [φ2_apply, k]
+    rw [φ2_apply, hk]
   have hφg2 : φ2 (g ^ 2) n = ofAdd (k ^ 2 * n.toAdd) := by
-    rw [φ2_apply, hg2, pow_mod_of_pow_eq_one two_pow_three_ZMod7, pow_mul]
-    simp [k, pow_two]
-  rw [hφg, hφg2, ← ofAdd_add, ← ofAdd_add, ofAdd_eq_one]
+    rw [φ2_apply, val_sq, pow_mod_of_pow_eq_one two_pow_three_ZMod7, pow_mul, pow_right_comm, hk]
+  rw [hφg, hφg2, ← ofAdd_toAdd n, ← ofAdd_add, ← ofAdd_add, ofAdd_eq_one]
+  simp
   have : n.toAdd + k * n.toAdd + k ^ 2 * n.toAdd = (1 + k + k ^ 2) * n.toAdd := by ring
-  simp [this, hsum]
+  rw [this, hsum, zero_mul]
 
 lemma G4_left_cube_eq_one (n : C7) (g : C3) (hg : g ≠ 1) :
     n * φ4 g n * φ4 (g ^ 2) n = 1 := by
-  set k := (4 : ZMod 7) ^ g.toAdd.val
+  set k := (4 : ZMod 7) ^ g.toAdd.val with hk
   have hk3 : k ^ 3 = 1 := by
-    simp [k, ← pow_mul, mul_comm 3, pow_mul, four_pow_three_ZMod7]
+    rw [hk, ← pow_mul, mul_comm g.toAdd.val, pow_mul, four_pow_three_ZMod7, one_pow]
   have hk1 : k ≠ 1 := four_pow_val_ne_one hg
   have hsum : 1 + k + k ^ 2 = 0 := geom_sum_units hk3 hk1
-  have hg2 : (g ^ 2).toAdd.val = (2 * g.toAdd.val) % 3 := by
-    rw [toAdd_pow, nsmul_eq_mul, Nat.cast_ofNat, ZMod.val_mul]
-    simp
-    rfl
   have hφg : φ4 g n = ofAdd (k * n.toAdd) := by
-    simp [φ4_apply, k]
+    rw [φ4_apply, hk]
   have hφg2 : φ4 (g ^ 2) n = ofAdd (k ^ 2 * n.toAdd) := by
-    rw [φ4_apply, hg2, pow_mod_of_pow_eq_one four_pow_three_ZMod7, pow_mul]
-    simp [k, pow_two]
-  rw [hφg, hφg2, ← ofAdd_add, ← ofAdd_add, ofAdd_eq_one]
+    rw [φ4_apply, val_sq, pow_mod_of_pow_eq_one four_pow_three_ZMod7, pow_mul, pow_right_comm, hk]
+  rw [hφg, hφg2, ← ofAdd_toAdd n, ← ofAdd_add, ← ofAdd_add, ofAdd_eq_one]
+  simp
   have : n.toAdd + k * n.toAdd + k ^ 2 * n.toAdd = (1 + k + k ^ 2) * n.toAdd := by ring
-  simp [this, hsum]
+  rw [this, hsum, zero_mul]
 
 lemma orderOf_G2_of_right_ne_one {x : G2} (hx : x.right ≠ 1) : orderOf x = 3 := by
   have hcube : x ^ 3 = 1 := by
@@ -410,9 +405,9 @@ lemma unique_order7_G2 (H : Subgroup G2) : Nat.card H = 7 ↔ H = zpowers a := b
         have hxdiv : orderOf x ∣ Nat.card H := H.orderOf_dvd_natCard hx
         rw [hx3, hH] at hxdiv
         exact absurd hxdiv (by decide)
-    exact eq_of_le_of_card_ge hle (by simp [hH, card_zpowers_a])
+    exact eq_of_le_of_card_ge hle (by rw [hH, card_zpowers_a])
   · intro h
-    simp [h, card_zpowers_a]
+    rw [h, card_zpowers_a]
 
 lemma unique_order7_G4 (H : Subgroup G4) : Nat.card H = 7 ↔ H = zpowers c := by
   constructor
@@ -425,9 +420,9 @@ lemma unique_order7_G4 (H : Subgroup G4) : Nat.card H = 7 ↔ H = zpowers c := b
         have hxdiv : orderOf x ∣ Nat.card H := H.orderOf_dvd_natCard hx
         rw [hx3, hH] at hxdiv
         exact absurd hxdiv (by decide)
-    exact eq_of_le_of_card_ge hle (by simp [hH, card_zpowers_c])
+    exact eq_of_le_of_card_ge hle (by rw [hH, card_zpowers_c])
   · intro h
-    simp [h, card_zpowers_c]
+    rw [h, card_zpowers_c]
 
 lemma zpowers_c_orders {x : G4} (hx : x ∈ zpowers c) : orderOf x = 1 ∨ orderOf x = 7 := by
   have hdvd : orderOf x ∣ 7 := by
@@ -453,8 +448,9 @@ lemma iso_a_generator (f : G2 ≃* G4) : ∃ i : ℕ, ¬ 7 ∣ i ∧ f a = c ^ i
       rwa [c_mul_d] at hp
     have hR := congrArg SemidirectProduct.right heq
     simp only [hr] at hR
-    have hfin := ofAdd_nat_fin_inj p.2 (0 : Fin 3) (by simpa using hR)
-    simpa using congrArg Fin.val hfin
+    have h0 : (p.2.val : ZMod 3) = 0 := ofAdd_eq_one.mp hR.symm
+    have hval := congrArg ZMod.val h0
+    simpa [ZMod.val_natCast_of_lt p.2.isLt] using hval
   refine ⟨p.1, ?_, ?_⟩
   · intro hdiv
     have hp1 : (p.1 : ℕ) = 0 := Nat.eq_zero_of_dvd_of_lt hdiv p.1.isLt
@@ -473,7 +469,7 @@ lemma iso_b_normal_form (f : G2 ≃* G4) :
     intro h0
     have hbmem : f b ∈ zpowers c := by
       rw [hp, h0, pow_zero, mul_one]
-      exact mem_zpowers (c ^ (p.1 : ℕ))
+      exact npow_mem_zpowers c _
     have hord : orderOf (f b) = 1 ∨ orderOf (f b) = 7 := zpowers_c_orders hbmem
     have : orderOf (f b) = 3 := by
       rw [MulEquiv.orderOf_eq, orderOf_b]
@@ -489,7 +485,9 @@ lemma step3_hom (f : G2 →* G4) {i : ℕ} (hi : f a = c ^ i) :
     f b * c ^ i * (f b)⁻¹ = c ^ (2 * i) := by
   have hrel := congrArg f b_conj_a
   simp [map_mul, map_inv, map_pow, hi] at hrel
-  simpa [pow_mul] using hrel
+  rw [hrel, pow_two, ← pow_add]
+  congr 1
+  omega
 
 lemma conj_comp (m j : ℕ) (x : G4) :
     (c ^ m * d ^ j) * x * (c ^ m * d ^ j)⁻¹ =
@@ -499,18 +497,15 @@ lemma conj_comp (m j : ℕ) (x : G4) :
 lemma φ4_ofAdd_pow (j : ℕ) (x : C7) :
     φ4 (ofAdd (j : ZMod 3)) x = ofAdd ((4 : ZMod 7) ^ j * x.toAdd) := by
   rw [φ4_apply]
-  simp [pow_mod_of_pow_eq_one four_pow_three_ZMod7, ZMod.val_natCast]
+  simp only [toAdd_ofAdd, ZMod.val_natCast]
+  rw [pow_mod_of_pow_eq_one four_pow_three_ZMod7]
 
 lemma conj_d_pow_c_pow (j i : ℕ) :
     d ^ j * c ^ i * (d ^ j)⁻¹ = c ^ (4 ^ j * i) := by
   have h := inl_aut (φ := φ4) (ofAdd (j : ZMod 3)) (ofAdd (i : ZMod 7))
-  rw [d_pow, c_pow, map_inv]
-  have hφ : φ4 (ofAdd (j : ZMod 3)) (ofAdd (i : ZMod 7)) =
-      ofAdd ((4 ^ j * i : ℕ) : ZMod 7) := by
-    rw [φ4_ofAdd_pow]
-    simp [Nat.cast_mul, Nat.cast_pow]
-  rw [← h, hφ, c_pow]
-  simp [Nat.cast_mul, Nat.cast_pow]
+  rw [d_pow, c_pow, ← map_inv, ← h, φ4_ofAdd_pow, toAdd_ofAdd, c_pow]
+  congr 1
+  norm_cast
 
 lemma conj_c_fixes (m i : ℕ) : c ^ m * c ^ i * (c ^ m)⁻¹ = c ^ i := by
   calc
@@ -573,11 +568,7 @@ lemma d2_sq_eq_d : (d ^ 2) ^ 2 = d := by
 lemma φ2_eq_φ4_sq (g : C3) : φ2 g = φ4 (g ^ 2) := by
   apply MulEquiv.ext
   intro x
-  have hval : (g ^ 2).toAdd.val = (2 * g.toAdd.val) % 3 := by
-    rw [toAdd_pow, nsmul_eq_mul, Nat.cast_ofNat, ZMod.val_mul]
-    simp
-    rfl
-  rw [φ2_apply, φ4_apply, hval, pow_mod_of_pow_eq_one four_pow_three_ZMod7, pow_mul,
+  rw [φ2_apply, φ4_apply, val_sq, pow_mod_of_pow_eq_one four_pow_three_ZMod7, pow_mul,
     four_pow_two_ZMod7]
 
 def sqC3 : C3 ≃* C3 where
@@ -587,19 +578,28 @@ def sqC3 : C3 ≃* C3 where
   right_inv := C3_pow_four
   map_mul' x y := mul_pow x y 2
 
+lemma φ2_congr_sq (g : C3) :
+    (φ2 g).trans (MulEquiv.refl C7) = (MulEquiv.refl C7).trans (φ4 (sqC3 g)) := by
+  apply MulEquiv.ext
+  intro x
+  simp only [MulEquiv.trans_apply, MulEquiv.refl_apply]
+  rw [show sqC3 g = g ^ 2 from rfl, φ2_eq_φ4_sq]
+
 def iso : G2 ≃* G4 :=
-  SemidirectProduct.congr (MulEquiv.refl C7) sqC3 (fun g => by
-    change (φ2 g).trans (MulEquiv.refl C7) = (MulEquiv.refl C7).trans (φ4 (g ^ 2))
-    simp [φ2_eq_φ4_sq g, sqC3])
+  SemidirectProduct.congr (MulEquiv.refl C7) sqC3 φ2_congr_sq
 
 lemma iso_a : iso a = c := by
-  simp [iso, a, c, SemidirectProduct.congr_apply]
+  apply SemidirectProduct.ext
+  · rfl
+  · simp [iso, a, c, sqC3]
 
 lemma iso_b : iso b = d ^ 2 := by
-  have h : iso b = ⟨1, (ofAdd 1 : C3) ^ 2⟩ := by
-    simp [iso, b, SemidirectProduct.congr_apply, sqC3]
-  rw [h, d_pow, pow_two, mk_eq_inl_mul_inr]
-  simp [d, map_mul, ofAdd_add]
+  rw [d_pow]
+  apply SemidirectProduct.ext
+  · rfl
+  · change (ofAdd 1 : C3) ^ 2 = ofAdd (2 : ZMod 3)
+    rw [pow_two, ← ofAdd_add]
+    rfl
 
 lemma step5_from_eq {i : ℕ} (h : c ^ (4 * i) = c ^ (2 * i)) : c ^ (2 * i) = 1 := by
   have : 4 * i = 2 * i + 2 * i := by omega

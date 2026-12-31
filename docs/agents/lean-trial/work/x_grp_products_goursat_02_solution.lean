@@ -229,13 +229,18 @@ theorem main :
         {1, (σ, (1 : C2)), (σ ^ 2, 1), (1, aC), (σ, aC), (σ ^ 2, aC)}) ∧
     M = (alternatingGroup (Fin 3)).prod (⊤ : Subgroup C2) ∧
     Commute xGen yGen ∧
+    xGen ^ 3 = 1 ∧
+    yGen ^ 2 = 1 ∧
     (∀ i j : ℕ, xGen ^ i * yGen ^ j = (σ ^ i, aC ^ j)) ∧
     M = zpowers gGen ∧
     orderOf gGen = 6 ∧
     IsCyclic M ∧
     Nat.card M = 6 := by
-  refine ⟨?_, M_eq_P, commute_gens, ?_, M_eq_zpowers, orderOf_gGen, isCyclic_M, card_M⟩
+  refine ⟨?_, M_eq_P, commute_gens, ?_, ?_, ?_, M_eq_zpowers, orderOf_gGen, isCyclic_M, card_M⟩
   · rw [M_eq_P, P_carrier]
+  · have h : σ ^ 3 = 1 := by simpa [orderOf_σ] using pow_orderOf_eq_one σ
+    simp [xGen, h]
+  · simp [yGen, aC_sq]
   · intro i j
     simp [xGen, yGen]
 

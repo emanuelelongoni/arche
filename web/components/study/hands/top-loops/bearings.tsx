@@ -64,7 +64,7 @@ export default function Bearings() {
             : Math.round(end) !== truth
               ? "Between two notes the boat has made more than half a turn, and the notes do not show it."
               : known.some((g, k) => Math.abs(g - angle(times[k])) > 1e-6)
-                ? "The number is right, but only by chance. Between two notes the boat took the longer way round."
+                ? "The number is right, but the first and the last short angle are not. Each of them misses a whole turn, in opposite directions, and the two errors cancel."
                 : "The short angles are the true ones here."}
         </p>
       </div>

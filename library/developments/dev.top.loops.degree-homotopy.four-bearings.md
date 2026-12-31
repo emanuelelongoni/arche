@@ -33,7 +33,7 @@ If the boat is at $z$ at some moment, its direction is $\frac z{|z|}$. The boat 
 If you have read [why a certain integral takes only whole numbers as values](/read/dev.ana.complex.winding.never-a-half), you have already followed an angle along a wire. New here is the question *how many notes* are enough.
 :::
 
-"From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* It may have gone $240^\circ$ in the time between two notes, or $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
+"From each note to the next the boat took the shorter way round." With this rule the first keeper is right. *But what if the boat is fast?* Between two notes the angle may have changed by $-240^\circ$, or by $480^\circ$. The rule does not follow from the notes. It is a guess about the boat.
 
 The question who is right has a meaning only if we say what the angle *along the way* is. It should be a continuous function $\tilde\alpha$ of the time with real values, such that at each time $e(\tilde\alpha(s)) = \alpha(s)$. At the end of the voyage we then read off how much it has grown.
 
@@ -88,14 +88,14 @@ The second part is easy to see. Between the first two notes let the boat hurry o
 ::live top-loops/bearings
 
 :::pause
-A boat is never faster than $v$ and never nearer to the lighthouse than $r$, with $v > 0$ and $r > 0$. How often must one look, so that the short angles are the true ones? Why is it not enough to know $v$?
+A boat is never faster than $v$ and never nearer to the lighthouse than $r$, with $v > 0$ and $r > 0$. Give a bound for the time between two notes that makes sure that the short angles are the true ones. Why is it not enough to know $v$?
 +++
 Push every place of the way [straight in to the circle of radius][^push] $r$. This makes no way longer. To come from a direction to the opposite one, the pushed boat must go at least half of this circle, $\pi r$. This takes at least the time $\frac{\pi r}v$. So notes at intervals shorter than $\frac{\pi r}v$ are enough. (A boat with $v = 0$ rests, and any notes will do.) If only $v > 0$ is known, the boat might be very near to the lighthouse, and there a slow boat goes round quickly.
 :::
 
 [^push]: Each point outside a disc is moved to the nearest point of the disc. This does not make the distance of any two points greater. For let $u$ and $w$ be their directions and $a, b \ge r$ their distances from the lighthouse. Then $|au - bw|^2 = (a - b)^2 + ab \, |u - w|^2 \ge r^2 |u - w|^2 = |ru - rw|^2$. The length of a way is measured by polygons with corners on it, so it does not grow either.
 
-So no finite list of notes is enough for *all* voyages. But for each *single* voyage there is a length such that notes at all shorter intervals give the true number of turns. The number of notes alone promises nothing, for they may all be taken in the first minute.
+So no finite list of notes is enough for *all* voyages. But for each *single* voyage there is a length such that notes at all shorter intervals give the true number of turns. The number of notes alone promises nothing. On a voyage of an hour, all notes except the last may be taken in the first minute. If the boat goes once around with a constant speed, the last short angle then cancels all the others, and the sum is $0$ and not $1$.
 
 :::recall guess
 This was your guess about more notes. Which of the two sentences did you have in mind?

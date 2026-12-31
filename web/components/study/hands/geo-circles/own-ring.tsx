@@ -32,7 +32,9 @@ export default function OwnRing() {
   const lo = [0, 1].map((j) => Math.min(...good.map((x) => x.c[j] - 1 / x.k), j ? 0 : Math.min(...cuts.map((x) => x.x - x.r))));
   const hi = [0, 1].map((j) => Math.max(...good.map((x) => x.c[j] + 1 / x.k), j ? 0 : Math.max(...cuts.map((x) => x.x + x.r))));
   const v = seen(Math.min(400 / (hi[0] - lo[0]), 360 / (hi[1] - lo[1])), [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2]);
-  const more = planes.length > 0 || balls.some((x) => [0, 1].some((j) => x.c[j] - 1 / Math.abs(x.k) < lo[j] - 1e-6 || x.c[j] + 1 / Math.abs(x.k) > hi[j] + 1e-6));
+  // Does a circle go beyond the picture, which is 440 wide and 400 high?
+  const cut = (c: P, r: number) => v.x(c) - r * v.s < -0.5 || v.x(c) + r * v.s > 440.5 || v.y(c) - r * v.s < -0.5 || v.y(c) + r * v.s > 400.5;
+  const more = balls.some((x) => cut(x.c, 1 / Math.abs(x.k))) || cuts.some((x) => cut([x.x, 0], x.r));
   const s = 150 / Math.max(R.S, R.amplitude);
   const h = seen(s);
   const tips = R.rows.map((x): P => [R.amplitude * Math.cos(x.t), R.amplitude * Math.sin(x.t)]);
@@ -56,9 +58,10 @@ export default function OwnRing() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>The curvatures of the six, rounded: {R.rows.map((x) => dec(x.k, 2)).join(", ")}. Opposite ones have the sum {dec(2 * R.S, 0)}. A positive one belongs to a ball outside of the three, 0 to a plane, and a negative one to a ball that contains the three.</p>
-        {more && <p>The picture is a close-up. The largest balls, and the planes if there are any, go beyond its edge.</p>}
+        {more && <p>The picture is a close-up. Some of the balls go beyond its edge.</p>}
+        {planes.length > 0 && <p>{planes.length === 1 ? "The plane is drawn as a line." : "The two planes are drawn as lines."}</p>}
         <p>{bad ? `${bad === 1 ? "One of the six is" : `${bad} of the six are`} no ball outside of the three. Its vector reaches the dashed line or goes beyond it.` : "All six are balls, and the ring is closed."}</p>
-        {i === 3 && <p>Turn as you like. For three equal balls this happens for every starting direction.</p>}
+        {i === 3 && <p>Turn as you like. For three equal balls at least one of the six always fails: either one is a ball that contains the three, or two are planes.</p>}
       </div>
     </>
   );

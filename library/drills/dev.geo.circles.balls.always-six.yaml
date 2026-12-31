@@ -17,7 +17,7 @@ piles:
     - 5
     - 2
     explanation: $k$ and $m$ are one number each, and $w$ has three coordinates. Three independent conditions take away three dimensions. In the plane one
-      had $4 - 3 = 1$, a line with two vectors of a given length. Here it is a plane with a whole circle of them. That is the only difference between the
+      had $4 - 3 = 1$, a line with two vectors of the length $2$. Here it is a plane with a whole circle of them. That is the only difference between the
       two stories.
     lean:
       status: open
@@ -33,7 +33,7 @@ piles:
     - 1
     - 8
     explanation: '$k = \frac1s = 1$ and $m = \frac{|a|^2 - s^2}s = 9 - 1 = 8$. The middle entry is $(1, 2, 2)$ itself. Check: $|w|^2 - km = 9 - 8 = 1$.
-      Here the radius is $1$, and so $m$ is the product of the smallest and the largest distance of the ball from $0$, here $2 \cdot 4$.'
+      Here $0$ lies outside of the ball, at the distance $3$ from the centre. So the smallest and the largest distance of the ball from $0$ are $3 - 1$ and $3 + 1$. As the radius is $1$, $m$ is their product, $2 \cdot 4$.'
     lean:
       status: open
       scope: To be written.
@@ -184,7 +184,7 @@ piles:
     - ''
     - Whenever a ring closes, it has six.
     - Many do, above and below the triangle.
-    - Neighbours touch, and balls two or three places apart have the products $-5$ and $-7$, so they are separate.
+    - If the first entries are positive, neighbours touch from outside, and balls two or three places apart are separate, since their products are $-5$ and $-7$.
     answer: 0
     explanation: The six vectors always exist, for all three sizes. But a vector is a ball outside of the others only if its first entry is positive. For
       three equal balls at least one of the six is always a plane or a ball that contains the three. So the theorem "always six" and the sentence "there is

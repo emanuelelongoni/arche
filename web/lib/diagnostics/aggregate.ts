@@ -46,11 +46,6 @@ export interface Snapshot {
   dropped: number;
 }
 
-/** Reserved boundary for a future decision. No implementation, connection or flush path. */
-export interface Transport {
-  send(summary: Snapshot): Promise<void>;
-}
-
 export function aggregate(build: typeof builds[number]) {
   const cells = new Map<string, Cell>();
   let dropped = 0;

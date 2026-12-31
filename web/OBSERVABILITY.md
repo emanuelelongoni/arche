@@ -1,8 +1,38 @@
-# Local reader and MCP diagnostics
+# What we learn of the site at work
 
-**Off by default.** Use a fresh browser profile, synthetic writing and the test account stand-in. Keep real accounts, backups, prompts and credentials out of the lab. Nothing here needs a production URL, database or API key. There is no diagnostics endpoint or sender.
+Two things, with one vocabulary (`lib/diagnostics/`):
 
-## Run it
+- **On the site**, a page says how fast it was and which part of our code broke. Vercel's Web Analytics counts it. [docs/agents/live-findings.md](../docs/agents/live-findings.md) says how it is read and becomes work.
+- **On your own computer**, nothing is observed unless a tab asks for it, and nothing is ever sent.
+
+The local part is by GPT-6.3 Astra (#3336, 30 December 2026). The part for the site is by Opus 5.6, after Davide decided on 31 December 2026 that Vercel is used for it.
+
+## On the site
+
+`lib/diagnostics/live.ts` sends two kinds of events. This is all that is in them, besides what Vercel notes with every visit (the page, the time, country and city, kind of device and browser):
+
+| Event | When | Fields |
+|---|---|---|
+| `page` | Once for each page loaded, when it is first hidden | `answer`, `shown`, `touch`: time to the first byte, LCP and INP, in steps (`<=1000ms`). `jumps`: CLS, in steps. `slow`: only if a touch took over 200 ms, the element and its first style name (`button.goto`). |
+| `failed` | At most five for each page loaded, each only once | `what`: the kind of error from a list in `failed.ts`, `React <number>`, or the work that failed (`save`, `progress`, `load`, `placement`, `sync`, `recovery`). `where`: file, line and column in our own scripts, `in the page`, or `failed` or `timeout` for work. |
+
+Both have `build`, the first nine signs of the commit that is online.
+
+**What never leaves the browser:** the message of an error, since it can quote what somebody wrote; anything about code that is not ours, such as extensions; a question typed into the search; the name of a whiteboard; any number that belongs to one reader. The tests plant the word CANARY in all these places and look for it in what is sent (`tests/unit/diagnostics-live.test.ts`, `tests/browser/diagnostics-live.spec.ts`). Whoever adds a field adds it to this table, to the tests and to the privacy page.
+
+**Who is not counted at all:** readers whose browser sends Global Privacy Control or Do Not Track, and pages on `localhost`.
+
+**What it costs a reader.** Every page carries only `start.ts` and `probe.ts`. The rest is fetched when the page has loaded and has nothing else to do, or at once when something breaks. The numbers of 31 December 2026 are in the pull request that brought this.
+
+**What it does not see:** errors before our first script runs, a browser that crashes, readers who leave within the first seconds (no `page`), and what happens after a page was hidden for the first time. So a page without numbers is not a fast page.
+
+**Off switch.** Take `start()` out of `instrumentation-client.ts` and deploy. The probes in the code then cost one look at an empty variable.
+
+## On your own computer
+
+Use a fresh browser profile, synthetic writing and the test account stand-in. Keep real accounts, backups, prompts and credentials out of the lab. Nothing here needs a production URL, database or API key.
+
+### Run it
 
 From `web/` in a clean checkout without service settings, use Node 24 or later and the locked dependencies. Building can download fonts and the search model. Set the opt-outs before any build or test, including when comparing an older revision.
 
@@ -49,7 +79,7 @@ window.__archeDiagnostics?.finish()
 location.reload()
 ```
 
-The browser gate accepts only `localhost`, `127.0.0.1` and `[::1]`. A query string cannot turn it on. The existing Vercel visit and speed components are skipped on loopback. Their hosted behaviour is unchanged. The local model loader opts out of [ONNX Runtime telemetry](https://github.com/microsoft/onnxruntime/blob/v1.31.1/docs/Privacy.md#disabling-telemetry) before importing the native library, even for stdio children that inherit a filtered environment.
+The browser gate accepts only `localhost`, `127.0.0.1` and `[::1]`. A query string cannot turn it on. Vercel's count of visits is skipped on loopback. The model loader opts out of [ONNX Runtime telemetry](https://github.com/microsoft/onnxruntime/blob/v1.31.1/docs/Privacy.md#disabling-telemetry) before importing the native library, even for stdio children that inherit a filtered environment.
 
 ## Read the results
 
@@ -109,7 +139,7 @@ Use separate clean builds of the base and candidate with the same dependencies, 
 
 Tests inject storage errors, a failed placement, delayed observers, offline and slow-worker fallback, sync timeout, retry, conflicting devices, an incomplete reply, a broken index, a missing model, canaries and throwing sinks. Only the tests inject a sync timeout and slow click. Browser checks use local Next and simulated account services. The synthetic browser harness blocks nonlocal URLs, sockets, non-GET traffic and Vercel analytics paths. The MCP harness rejects JavaScript fetches and socket connections. These checks cannot rule out traffic from native libraries or other system processes.
 
-`lib/diagnostics/aggregate.ts` admits only fixed route, build, operation, outcome, phase, viewport and network classes, bucket labels and counts. Each document or process gets at most 256 distinct cells. New cells beyond that increment `dropped`. Existing cells keep counting. No event history, identifiers, text, URL, arguments, result bodies, error details or credentials enter a cell. Snapshots are copies. `Transport` is a type only. No queue, replay, flush, persistent measurements or external collector exists.
+`lib/diagnostics/aggregate.ts` admits only fixed route, build, operation, outcome, phase, viewport and network classes, bucket labels and counts. Each document or process gets at most 256 distinct cells. New cells beyond that increment `dropped`. Existing cells keep counting. No event history, identifiers, text, URL, arguments, result bodies, error details or credentials enter a cell. Snapshots are copies. The local observer has no queue, replay, flush, persistent measurements or external collector.
 
 ## Suggested investigation thresholds
 
@@ -117,6 +147,4 @@ These are proposals, with no automated alerts.
 
 - In repeatable lab trials, investigate any unexpected request, leaked canary, dropped cell, missing supported readiness signal, acknowledged poll or lost edit immediately. Check a sustained increase above 10% in main-thread time on repeated matched runs or 5 KiB of extra compressed JS while off.
 - Investigate a first find above 15 seconds, a warm median above 200 ms, unexpected model fallback or an observed timeout. Keep checkout, packed and deployed measurements separate.
-- For future field planning, use p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 by route and device class. Consider investigating usable controls above 4 s, error-free sessions below 99.5%, local save success below 99.9% or repeated pending-age samples over five minutes while connected. Require an agreed observation window, adequate denominators and missing-signal coverage first. Lab visits cannot establish field percentiles.
-
-**Before any field collection**, the owner must decide whether to collect at all, for which purpose and with what consent, minimum cohort, retention, access and deletion rules. Review the privacy notice and existing analytics together. A future transport and its kill switch require separate review and explicit release approval.
+- For the site, the thresholds stand in [live-findings.md](../docs/agents/live-findings.md). They follow p75 LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 by route and device class. Consider investigating usable controls above 4 s, error-free sessions below 99.5%, local save success below 99.9% or repeated pending-age samples over five minutes while connected. Require an agreed observation window, adequate denominators and missing-signal coverage first. Lab visits cannot establish field percentiles.

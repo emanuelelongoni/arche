@@ -31,10 +31,10 @@ export default function OwnRounds() {
     left.length === 0
       ? "Only one point is left, the mean of the corners."
       : left.length > 1
-        ? `The parts ${left.join(", ")} are left.`
+        ? `Besides the mean the parts ${left.join(", ")} are left.`
         : left[0] === 1 || left[0] === N - 1
-          ? `Only the part ${left[0]} is left. The polygon is regular and runs ${left[0] === 1 ? "against" : "with"} the clock.`
-          : `Only the part ${left[0]} is left. ${N === 4 ? "It goes forwards and backwards between two points." : "It is a regular star with five points."}`;
+          ? `Besides the mean only the part ${left[0]} is left. The polygon is regular and runs ${left[0] === 1 ? "against" : "with"} the clock.`
+          : `Besides the mean only the part ${left[0]} is left. ${N === 4 ? "It goes forwards and backwards between two points." : "It is a regular star with five points."}`;
   const label = (k: number) => (2 * k === N ? "middles" : `${(360 * k) / N}°`);
   return (
     <>

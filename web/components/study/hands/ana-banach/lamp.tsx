@@ -24,7 +24,7 @@ export default function Lamp() {
       </p>
       <Choose names={LAMPS.map((l) => l[0])} at={which} on={setWhich} label="The lamp" />
       {which === 2 && (
-        <p>
+        <p className="hands__acts">
           {own.map((v, i) => (
             <button key={i} type="button" className="drill__link" aria-pressed={v === 1} aria-label={`Second ${i + 1}`} onClick={() => setOwn(own.map((w, j) => (j === i ? 1 - w : w)))}>
               {v ? "on" : "off"}
@@ -48,11 +48,11 @@ export default function Lamp() {
         <Said tall="14em">
           <p className="big">In the window it is on for {Math.round(seen * length)} of {length} seconds. This is {exact(seen) ? "" : "about "}{dec(100 * seen, 1)} per cent.</p>
           <p>
-            Move the window of this length along the first four thousand seconds. Then it is on for at least {Math.round(low * length)} and at most {Math.round(high * length)} of {length} seconds. This is {exact(low) ? "" : "about "}{dec(100 * low, 1)} and {exact(high) ? "" : "about "}{dec(100 * high, 1)} per cent.
+            You can move the window to the first 193 places. The computer has tried the first 4096 places. In these windows it is on for at least {Math.round(low * length)} and at most {Math.round(high * length)} of {length} seconds. This is {exact(low) ? "" : "about "}{dec(100 * low, 1)} and {exact(high) ? "" : "about "}{dec(100 * high, 1)} per cent.
           </p>
           <p>{high - low < 1e-9 ? "All windows of this length see the same share. So the promises leave no choice." : which === 1 ? "Does a longer window bring the two numbers nearer to each other?" : "Which lengths of the window make the two numbers equal?"}</p>
-          <p>
-            <Act on={() => setLength(Math.min(64, 2 * length))} off={length > 63}>
+          <p className="hands__acts">
+            <Act on={() => setLength(2 * length)} off={length > 32}>
               Twice as long
             </Act>
           </p>

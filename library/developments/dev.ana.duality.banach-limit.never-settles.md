@@ -85,7 +85,7 @@ Let $z = x - Sx$. What is the average of $z$ over a window of length $n$? What f
 Almost everything cancels: $z_m + \dots + z_{m + n - 1} = x_m - x_{m + n}$. This is at most $2\sup|x|$ in size, and divided by $n$ it goes to $0$. So $p(z) = 0$, and in the same way $p(-z) = 0$. Now $L(z) \le 0$ and $-L(z) \le 0$, so $L(z) = 0$ and $L(x) = L(Sx)$.
 :::
 
-So the fair rules are exactly the linear functions below $p$. [Which values they can have at a given $x$](/read/dev.ana.measure.hahn-banach.price-of-a-pear), is told by the theorem of Hahn and Banach, if one begins with the subspace $\{0\}$: exactly the numbers from $-p(-x)$ to $p(x)$. Each of them is the value of at least one rule, and rules that agree at this $x$ can still differ at another sequence.
+So the fair rules are exactly the linear functions below $p$. [Which values they can have at a given $x$](/read/dev.ana.measure.hahn-banach.price-of-a-pear), is told by the theorem of Hahn and Banach, if one begins with the subspace $\{0\}$: exactly the numbers from $-p(-x)$ to $p(x)$. Each of them is the value of at least one rule. A single sequence does not tell the rules apart: all of them agree on the lamp that is on every other second, and yet some give $0$ and others $1$ to the lamp whose times double.
 
 :::atom ana.duality.almost-convergent | What all Banach limits agree on
 A *Banach limit* is a linear $L : \ell^\infty \to \mathbb R$ on the bounded real sequences with $L(1, 1, \dots) = 1$, with $L(x) \ge 0$ if all $x_n \ge 0$, and with $L(x_2, x_3, \dots) = L(x_1, x_2, \dots)$. With $p$ as above:

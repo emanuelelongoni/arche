@@ -1,0 +1,30 @@
+id: geo.quotient-surfaces.balance
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: Twice each order is the sum of its neighbours, plus the crossings
+gist: The orders of an invariant along the lines balance on the net, except where the curve on which the invariant is
+  zero comes in.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ with more than one element. Let $\pi:X\to\mathbb C^2/G$ be the resolution in [[geo.quotient-surfaces.three-chains]] if $G$ contains $-e$, and otherwise the one in [[geo.quotient-surfaces.chain]]. Let $F\ne0$ be a polynomial that does not change under $G$, and let $v_E$ be its order along the line $E$.
+
+  At a point $q$ of a line $E$ divide $F\circ\pi$ by the powers $a^{v}$ of local equations $a=0$ of the lines through $q$, where $v$ is the order along the line. The quotient is not $0$ everywhere on $E$. The order of its zero at $q$, as a function on $E$, is called the *contact* of the curve $F=0$ with $E$ at $q$. Let $s_E$ be the sum of the contacts at all points of $E$. Then for each line $E$
+  $$2v_E=\sum_{E'\text{ crosses }E}v_{E'}+s_E .$$
+
+  In particular $2v_E\ge\sum v_{E'}$, and equality holds if and only if the curve $F=0$, continued to the lines, does not meet $E$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: read
+  reason: Know the lines, how they cross, and the orders along them.
+- atom: geo.quotient-surfaces.chain
+  capability: read
+  reason: Know the charts of a chain.
+relations:
+- relation: illuminates
+  target: grp.root-systems.extended
+  reason: Positive numbers with this property and no curve would make a balanced graph, and the curve supplies the missing
+    knot.

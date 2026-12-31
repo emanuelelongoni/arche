@@ -1,0 +1,28 @@
+id: geo.quotient-surfaces.equation
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: The orbits form a surface in space with one singular point
+gist: Three invariants turn the set of the orbits into the solutions of one equation, and the only bad point is the orbit
+  of zero.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ with more than one element, and let $A,B,C$ and $R$ be as in [[geo.quotient-surfaces.three-invariants]]. Let $S=\{(a,b,c)\in\mathbb C^3:R(a,b,c)=0\}$.
+
+  (a) The map $v\mapsto(A(v),B(v),C(v))$ gives a homeomorphism $\Phi:\mathbb C^2/G\to S$.
+
+  (b) The three partial derivatives of $R$ are all $0$ at the point $0$ of $S$, and at no other point of $S$. So $S\setminus\{0\}$ is a complex surface, with two of the three coordinates as a chart near each point.
+
+  (c) Outside $0$ the map $\Phi$ is holomorphic in both directions.
+
+  So a resolution of $\mathbb C^2/G$ is a resolution of the surface $R=0$, whose only singular point is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.three-invariants
+  capability: read
+  reason: Know the three invariants and their equation.
+- atom: geo.quotient-surfaces.orbit-surface
+  capability: read
+  reason: Know the complex surface of the orbits different from 0.

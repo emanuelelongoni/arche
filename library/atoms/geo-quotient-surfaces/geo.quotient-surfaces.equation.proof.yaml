@@ -1,0 +1,92 @@
+id: geo.quotient-surfaces.equation.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Invariants that see points and directions
+gist: Averaging over the group makes an invariant with any prescribed derivative at a point, so three generators
+  see every direction.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $\Phi$ is a bijection to $S$. It is well defined, because $A,B,C$ do not change under $G$ and $R(A,B,C)=0$. If $v$ and $w$ lie in different orbits, some invariant polynomial has different values at $v$ and $w$, by [[ring.invariants.separate]]. It is a polynomial in $A,B,C$, so $\Phi(v)\ne\Phi(w)$. Now let $(a,b,c)\in S$, and let $K=\mathbb C[x,y]^G$. By [[geo.quotient-surfaces.three-invariants]] there is a homomorphism of rings $K\to\mathbb C$ that is the identity on $\mathbb C$ and sends $A,B,C$ to $a,b,c$. Its kernel $P$ is a maximal ideal. Each $f\in\mathbb C[x,y]$ is a zero of the monic polynomial $\prod_{g\in G}(T-gf)$, whose coefficients are in $K$. So $\mathbb C[x,y]$ is integral over $K$. By [[ring.comm.going-up]] there is a maximal ideal $M$ of $\mathbb C[x,y]$ with $M\cap K=P$. By [[ring.comm.weak-nullstellensatz]] it consists of the polynomials that are $0$ at some point $v$. So $A-a$, $B-b$ and $C-c$ are $0$ at $v$.
+
+  *Step 2.* Part (a) holds. The map $\Phi$ is continuous. By Step 1 the forms $A,B,C$ have no common zero except $0$. So on the unit sphere $\max(|A|,|B|,|C|)$ has a smallest value $\mu>0$. The three degrees are positive, so for $|v|\ge1$ this maximum is at least $\mu|v|$. So preimages of bounded sets are bounded. A continuous bijection with this property between closed sets, or between a closed set and the space of the orbits, is a homeomorphism, because its restriction to each compact set is one.
+
+  *Step 3.* Part (b) holds. For $AB-C^m$ the derivatives are $b$, $a$ and $-mc^{m-1}$, with $m\ge2$. They are all $0$ only at $0$. In the other rows the derivative $2a$ gives $a=0$. For $(2,2,n)$ the others are $2bc$ and $b^2+(n+1)c^n$. If $c=0$, then $b=0$, and if $b=0$, then $c=0$. For $(2,3,3)$ and $(2,3,5)$ they are $3b^2$ and a multiple of a power of $c$. For $(2,3,4)$ they are $3b^2+c^3$ and $3bc^2$. If the second is $0$, then $b=0$ or $c=0$, and then the first is $0$ only if both $b$ and $c$ are. So they are all $0$ only at $0$, and there they are. By the implicit function theorem [[ana.contract.implicit-function]] near every other point of $S$ one coordinate is a continuously differentiable function of the other two. Its derivative is given by the formula in that theorem, and it is complex linear. So the function is holomorphic.
+
+  *Step 4.* For $v\ne0$ the derivatives of $A,B,C$ at $v$ span the space of all linear maps $\mathbb C^2\to\mathbb C$. Let $\ell$ be such a map. The points $gv$ with $g\in G$ are different from each other. So there is a polynomial $h$ with $h(v)=0$ and derivative $\ell$ at $v$, that is $0$ at each $gv$ with $g\ne e$ and has the derivative $0$ there. For instance, let $u$ be the product of the squares $\ell_g^2$, where $\ell_g$ is a polynomial of degree $1$ with $\ell_g(gv)=0$ and $\ell_g(v)=1$ for $g\ne e$, and let $h(w)=u(w)\,\ell(w-v)$. The sum $H=\sum_{g\in G}gh$ is invariant. As $(gh)(w)=h(g^{-1}w)$, the derivative of $gh$ at $v$ is $0$ for $g\ne e$. So $H$ has the derivative $\ell$ at $v$. As $H$ is a polynomial in $A,B,C$, the chain rule shows that $\ell$ is a combination of the derivatives of $A,B,C$.
+
+  *Step 5.* Part (c) holds. Near $v\ne0$ the map $\Phi$ is given by $(A,B,C)$, composed with a chart of $S\setminus\{0\}$ that consists of two of the coordinates. By Step 4 the derivative of $(A,B,C)$ at $v$ is injective, and its image is the tangent plane of $S$, on which these two coordinates are a chart. So the derivative of the composed map is invertible. By [[ana.contract.inverse-function]] this map has a continuously differentiable inverse near $\Phi(v)$. Its derivative is the inverse of a complex linear map, so it is complex linear, and the inverse map is holomorphic. By (a) it is the inverse of $\Phi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.equation
+requires:
+- atom: geo.quotient-surfaces.three-invariants
+  capability: apply
+  reason: The ring of invariants has three generators and one relation.
+- atom: ring.invariants.separate
+  capability: apply
+  reason: Different orbits have different values.
+- atom: ring.comm.going-up
+  capability: apply
+  reason: Each maximal ideal of the invariants lies under one of the polynomials.
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: A maximal ideal of polynomials belongs to a point.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Find charts of the surface.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the map near a point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Points
+  output: The map $\Phi$ is a bijection to $S$.
+- id: s2
+  title: Continuity of the inverse
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: One singular point
+  output: Part (b) holds.
+- id: s4
+  title: Directions
+  output: For $v\ne0$ the derivatives of $A,B,C$ at $v$ span the space of all linear maps $\mathbb C^2\to\mathbb
+    C$.
+- id: s5
+  title: Holomorphic both ways
+  output: Part (c) holds.
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s1
+  - s4
+  note: Products and sums over the group are formed.
+- hypothesis: $G\subseteq SU(2)$ has more than one element
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: It gives the list of equations, and that the points $gv$ are different for $v\ne0$.
+techniques:
+- atom: tech.average-over-the-group
+  citation: Step 4
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/Equation.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Equation.certificate
+  scope: From the free action off zero and invariant presentation with one of the listed equations, identifies fibres
+    with orbits, proves a homeomorphism by integrality and properness, isolates the singularity, and constructs
+    holomorphic charts and inverse lifts by derivative interpolation and local inversion.

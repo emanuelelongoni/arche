@@ -67,7 +67,7 @@ piles:
     - How many remainders are possible?
     answer: 1
     explanation: 'The remainder $0$ does not occur, since the division never ends: $97$ divides no power of $10$. So there are at most $96$ different remainders,
-      and $t + p \le 96$. The count gives only this bound. That $p$ is really $96$ is true, but for this one must show that the division visits all $96$ remainders. For $\frac1{37} = 0.027027\dots$ the same count gives $p \le 36$, and the block has three digits.'
+      and $t + p \le 96$. The count gives only this bound. That $p$ is really $96$ is true, but it needs a calculation. Square again and again and take remainders: $10^2, 10^4, 10^8, 10^{16}, 10^{32}$ have the remainders $3, 9, 81, 62, 61$. So $10^{48}$ has the remainder of $61 \cdot 62 = 3782$, which is one less than $39 \cdot 97$, and $10^{96}$ has the remainder $1$. Hence $p$ divides $96$. Every smaller divisor of $96$ divides $48$ or $32$, and neither $10^{48}$ nor $10^{32}$ has the remainder $1$. So $p = 96$. For $\frac1{37} = 0.027027\dots$ the same count gives $p \le 36$, and the block has three digits.'
     lean:
       status: open
       scope: To be written.

@@ -32,7 +32,23 @@ export default function Division() {
             if (i === t + p - 1 && p === 1) return <circle key={i} className="rl-b" cx={x} cy={y - 34} r={24} />;
             const d = Math.hypot(u - x, v - y) || 1;
             const cut = small ? dot : 21;
-            return d > 2 * cut && <path key={i} className={i < t ? "rl-a" : "rl-b"} d={`M${round(x + ((u - x) / d) * cut)} ${round(y + ((v - y) / d) * cut)}L${round(u - ((u - x) / d) * cut)} ${round(v - ((v - y) / d) * cut)}`} />;
+            const [ex, ey] = [(u - x) / d, (v - y) / d];
+            const cls = i < t ? "rl-a" : "rl-b";
+            // An arrow with its head. The two steps of a cycle of 2 bend to different sides, so that both can be seen.
+            if (!small) {
+              const bend = i >= t && p === 2 ? 40 : 0;
+              const [cx, cy] = [(x + u) / 2 - ey * bend, (y + v) / 2 + ex * bend];
+              const e = Math.hypot(u - cx, v - cy);
+              const [fx, fy] = [(u - cx) / e, (v - cy) / e];
+              const [hx, hy] = [u - fx * cut, v - fy * cut];
+              return (
+                <g key={i}>
+                  <path className={cls} d={`M${round(x + ((cx - x) / e) * cut)} ${round(y + ((cy - y) / e) * cut)}Q${round(cx)} ${round(cy)} ${round(hx)} ${round(hy)}`} />
+                  <path className={cls} d={`M${round(hx - 9 * fx - 5 * fy)} ${round(hy - 9 * fy + 5 * fx)}L${round(hx)} ${round(hy)}L${round(hx - 9 * fx + 5 * fy)} ${round(hy - 9 * fy - 5 * fx)}`} />
+                </g>
+              );
+            }
+            return d > 2 * cut && <path key={i} className={cls} d={`M${round(x + ex * cut)} ${round(y + ey * cut)}L${round(u - ex * cut)} ${round(v - ey * cut)}`} />;
           })}
           {at.map(([x, y], i) => (small ? <circle key={i} className={i < t ? "rl-dot--a" : "rl-dot--b"} cx={round(x)} cy={round(y)} r={Number(dot.toFixed(2))} /> : <text key={i} x={round(x)} y={round(y + 6)} textAnchor="middle">{all[i]}</text>))}
         </svg>

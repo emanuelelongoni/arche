@@ -99,8 +99,8 @@ piles:
   title: What the equation knows
   show: 2
   place: after the pause on a rational value
-  note: '*First ask what the permutations of the letters do to a polynomial.* If they leave it alone, its value at the roots is known. If they only change the order of
-    a list of polynomials, one knows an equation for the values, with one factor for each entry of the list. A quotient needs one more look: its denominator must not be $0$.'
+  note: '*First ask what the permutations of the letters do to a polynomial.* The equations here have the leading coefficient $1$, and the roots are complex, each listed as often as it comes. If the permutations leave it alone, its value at the roots is known. If they only change the order of
+    a list of polynomials, one knows an equation for the values, with one factor for each entry of the list. A quotient needs one more look: the value of its denominator must not be $0$.'
   items:
   - id: dev.fld.equation.symmetric.whole-sums/reciprocals
     marks:
@@ -159,13 +159,13 @@ piles:
       load: 2
       belief: The equation for a value has the degree of the original equation.
     form: numbers
-    question: An equation of degree $4$ has the roots $\alpha_1,\dots,\alpha_4$. Let $g$ be the product of all $y-\alpha_i\alpha_j$ with $i<j$. Its
-      coefficients can be calculated from those of the equation. Which degree has $g$?
+    question: Let $f=(x-\alpha_1)(x-\alpha_2)(x-\alpha_3)(x-\alpha_4)$ with complex numbers $\alpha_i$. Let $g$ be the product of all $y-\alpha_i\alpha_j$ with $i<j$. Its
+      coefficients can be calculated from those of $f$. Which degree has $g$?
     rows:
     - degree
     answer:
     - 6
-    explanation: There are $\binom42=6$ pairs of indices, and each gives one factor, even if some of the products $\alpha_i\alpha_j$ are equal. It is tempting to answer $4$, the degree of the given equation. But
+    explanation: There are $\binom42=6$ pairs of indices, and each gives one factor, even if some of the products $\alpha_i\alpha_j$ are equal. It is tempting to answer $4$, the degree of $f$. But
       the permutations exchange the six pairs, so all six belong to one list.
     lean:
       status: open
@@ -180,7 +180,7 @@ piles:
       load: 3
       belief: A multiple of p by a number that is not known to be whole shows divisibility.
     form: fault
-    question: Let $a,b$ be the roots of $x^2-x-1$. Somebody wants to show that $5$ divides $a^4+b^4-(a+b)^4$. Which line contains the mistake?
+    question: Let $a,b$ be the complex roots of $x^2-x-1$. Somebody wants to show that $5$ divides $a^4+b^4-(a+b)^4$ in $\mathbb{Z}$. Which line contains the mistake?
     lines:
     - $a^4+b^4-(a+b)^4=-(4a^3b+6a^2b^2+4ab^3)$
     - This is $5\cdot g$ with $g=-\frac15(4a^3b+6a^2b^2+4ab^3)$.

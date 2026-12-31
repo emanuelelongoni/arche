@@ -69,7 +69,7 @@ test("at night a picture stands on the dark page, and its dark points are darker
 test("a picture whose words call something black lies on a light sheet", async ({
   page,
 }) => {
-  await at(page, 23, "/read/dev.ring.factoring.one-edge.a-tilted-line");
+  await at(page, 23, "/read/dev.grp.actions.orbit-counting.colourings");
   const black = '[data-said~="shade"].fig';
   expect(
     (await lum(page, black, "backgroundColor")) -

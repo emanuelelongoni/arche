@@ -61,7 +61,7 @@ piles:
     - ''
     - The *lengths* of the errors have a limit anyway, since they fall. Completeness of $Y$ does not make it $0$.
     answer: 1
-    explanation: The shares may tend to $1$. If the $k$th question leaves the share $1 - 2^{-k}$ of the error, then more than a quarter of the task remains after all questions. For the first two shares give $\frac12 \cdot \frac34 = \frac38$. The product of all later ones is at least $1 - \frac18 - \frac1{16} - \dots = \frac34$, since $(1 - a)(1 - b) \ge 1 - a - b$ for $a, b \ge 0$. So at least $\frac38 \cdot \frac34 = \frac9{32}$ remains.
+    explanation: The shares may tend to $1$. If the $k$th question leaves the share $1 - 2^{-k}$ of the error, then more than a quarter of the task remains after all questions. For the first two shares give $\frac12 \cdot \frac34 = \frac38$. The product of all later ones is at least $1 - \frac18 - \frac1{16} - \dots = \frac34$, since $(1 - a)(1 - b) \ge 1 - a - b$ for $a, b \ge 0$. So at least $\frac38 \cdot \frac34 = \frac9{32}$ remains. There is such a machine. On the line let $T(x) = x$, begin with $r_0 = 1$, and let $r_k = (1 - 2^{-k})r_{k - 1}$. Asked about $r_{k - 1}$, the machine answers $2^{-k}r_{k - 1}$, and asked about any other $y \ne 0$ it answers $y$. The $r_k$ fall, so they are all different, and the rule is clear.
     lean:
       status: open
       scope: To be written.
@@ -69,7 +69,7 @@ piles:
   title: Baire, then halving
   show: 2
   place: after the question where completeness is used
-  note: '*First one ball with a common price. Then exact solutions.*'
+  note: '*First one ball that is solved at a common price up to small errors. Then exact solutions.*'
   items:
   - id: dev.ana.measure.open-mapping.half-and-half-again/closure
     marks:
@@ -147,7 +147,7 @@ piles:
     notes:
     - ''
     - All $y_n$ were supposed to have solutions.
-    - Injective or not, the price is the infimum of the lengths of all solutions.
+    - On $\ell^2$ let $T$ divide the $j$th entry by $j$. This map is bounded and injective, and $ne_n$, of the length $n$, is the only solution for $e_n$.
     answer: 0
     explanation: If $T$ were surjective, one $C$ would do for all $y$ of length $1$. So some $y$ is not reached. Every single $y_n$ has a solution, and
       the $y$ that has none is named by nobody.
@@ -165,8 +165,7 @@ piles:
       load: 2
       belief: Integration reaches every continuous function.
     form: choice
-    question: Let $T$ map a continuous $h$ on $[0, 1]$ to $H(t) = \int_0^th$, into the continuous functions $H$ with $H(0) = 0$, both with the maximum as
-      length. Is $T$ surjective, and how does the price show it?
+    question: Let $T$ map a continuous $h$ on $[0, 1]$ to $H(t) = \int_0^th$, into the continuous functions $H$ with $H(0) = 0$, both with the maximum of the absolute value as length. Is $T$ surjective, and how does the price show it?
     options:
     - Surjective, since every $H$ can be differentiated.
     - Surjective, with the price $1$.
@@ -176,8 +175,7 @@ piles:
     - Compute the cause of $\sin nt$.
     - ''
     answer: 2
-    explanation: 'Fast oscillations are cheap as results and dear as causes: for $H(t) = \sin nt$ the cause is $h(t) = n\cos nt$, with the maximum $n$.
-      So some continuous $H$ has no continuous derivative, which we know anyway.'
+    explanation: 'Fast oscillations are cheap as results and dear as causes: for $H(t) = \sin nt$ with $n \ge 2$ the length is $1$, and the only cause is the derivative $h(t) = n\cos nt$, of the length $n$. Both spaces are complete, since a uniform limit of functions with $H(0) = 0$ has this property too, and $T$ is bounded, since $\max|H| \le \max|h|$. If $T$ were surjective, one $C$ would bound all these lengths. So some continuous $H$ with $H(0) = 0$ has no continuous derivative, which we know anyway.'
     lean:
       status: open
       scope: To be written.

@@ -25,7 +25,7 @@ How wrong may the answers of such a machine be? Suppose that it multiplies by so
 ::live ana-banach/again
 
 :::recall guess
-After one question $1 - 3c$ is missing, after two questions $(1 - 3c)^2$. So the procedure works for all $c$ between $0$ and $\frac23$. It does not matter whether the answers are too small or too large, as long as each time a fixed share of the task gets done.
+Each question multiplies what is missing by $1 - 3c$, so after $k$ questions $(1 - 3c)^k$ is missing. This tends to $0$ if and only if $|1 - 3c| < 1$, that is, $0 < c < \frac23$. For $c = 0$ always $1$ is missing, for $c = \frac23$ in turn $1$ and $-1$, and for $c < 0$ or $c > \frac23$ more and more in size. It does not matter whether the answers are too small or too large, as long as each time a fixed share of the task gets done.
 :::
 
 ## Rough answers are enough
@@ -56,7 +56,7 @@ Now a surprising question. Suppose we know only that every $y$ *has* a solution:
 
 [^infimum]: On $\ell^1$ let $T(x) = \sum\frac n{n + 1}x_n$. Every solution of $T(x) = 1$ is longer than $1$, but $\frac{n + 1}n\,e_n$ is a solution with the length $1 + \frac1n$. So the price of $1$ is $1$, and no solution has this length. This is [an example that we have met before](/read/dev.ana.duality.reflexive.never-quite-one).
 
-Let us sort the right sides by their price. Let $F_n$ be the set of all $y$ in $Y$ that are *limits* of points $Tx$ with $\|x\| \le n$. Each $y$ has some solution $x$, and so it lies in $F_n$ for $n \ge \|x\|$. The countably many closed sets $F_1, F_2, F_3, \dots$ fill the whole space $Y$.
+Let us sort the right sides by what *nearly* right solutions cost. Let $F_n$ be the set of all $y$ in $Y$ that are *limits* of points $Tx$ with $\|x\| \le n$. Each $y$ has some solution $x$, and so it lies in $F_n$ for $n \ge \|x\|$. The countably many closed sets $F_1, F_2, F_3, \dots$ fill the whole space $Y$.
 
 :::pause baire
 Let $Y$ be complete. What does [Baire's theorem](/read/dev.top.most.baire.keep-some-room) say?
@@ -67,15 +67,15 @@ One of the $F_n$ contains a ball, let us say all $y$ with $\|y - y_0\| \le r$ fo
 This ball lies somewhere. But $T$ is linear, and so [the ball can be moved to $0$][^move]: every $z$ of length at most $r$ is the difference $(y_0 + z) - y_0$ of two points of the ball, and so it is solvable at the price $2n$, up to errors as small as one likes. Stretch it, and every $y$ is solvable at the price $\frac{2n}r\|y\|$, up to an error of $\frac12\|y\|$.
 
 [^move]: ![moved]
-  A ball of right sides with a common price, somewhere in $Y$. The differences of its points fill a ball around $0$.
+  A ball of right sides, somewhere in $Y$, that all have solutions of a length of at most $n$, up to errors as small as one likes. The differences of its points fill a ball around $0$.
 
-This is the machine with rough answers. *The rest is halving.*
+This is the machine with rough answers. *The rest is halving.* Only this last step, in a complete $X$, gives exact solutions and a bound for the price itself.
 
 :::atom ana.measure.open-mapping | The open mapping theorem
 Let $X$ and $Y$ be complete normed spaces and $T : X \to Y$ linear, continuous and surjective. Then there is $C$ such that every $y \in Y$ is $Tx$ for some $x$ with $\|x\| \le C\|y\|$. So $T$ maps open sets to open sets. If $T$ is bijective, the inverse map is continuous.
 :::
 
-It is worth reading this once more. *If an equation $Tx = y$ can always be solved, then it can always be solved at a bounded price.* For a bijective $T$: if there is always exactly one solution, small changes of $y$ change it only a little.
+It is worth reading this once more. *If the equation $Tx = y$ can be solved for every $y$, then there is one $C$ such that every $y$ has a solution with $\|x\| \le C\|y\|$.* For a bijective $T$: if there is always exactly one solution, small changes of $y$ change it only a little.
 
 :::pause where
 The completeness of $X$ and that of $Y$ were used at different places. Where?
@@ -111,7 +111,7 @@ Part (a) is the theorem for the map that does nothing. Part (b) goes further: wh
 
 ## What cannot always be solved
 
-The theorem can be read backwards. *If both spaces are complete and the price is not bounded, some right side has no solution at all.* One need not find it.
+The theorem can be read backwards. *Let a bounded linear map between complete spaces be given. If there is no bound for the prices of the right sides of length $1$ that can be solved, then some right side has no solution at all.* One need not find it.
 
 Here is a famous case. Every integrable function $f$ with period $1$ has Fourier coefficients
 
@@ -149,7 +149,7 @@ That partial sums can be so large is the reason why [some Fourier series diverge
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If one can solve up to an error of one half at a bounded price, one can solve exactly at twice the price. One asks again about the error. This needs a complete space of solutions.
-- If a continuous linear map between complete spaces reaches everything, the price is bounded. Baire's theorem finds one ball with a common price, and linearity moves it to $0$.
+- If a continuous linear map between complete spaces reaches everything, there is one $C$ such that the price of every $y$ is at most $C\|y\|$. Baire's theorem finds one ball that can be solved at a common price up to small errors, linearity moves it to $0$, and halving makes the solutions exact.
 - Two complete norms of which one bounds the other are equivalent.
 - Let a continuous linear map between complete spaces be given. If there is no bound for the prices of the right sides of length $1$ that can be solved, then some other right side cannot be solved.
 :::

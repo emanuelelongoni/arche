@@ -95,7 +95,7 @@ Push every place of the way [straight in to the circle of radius][^push] $r$. Th
 
 [^push]: Each point outside a disc is moved to the nearest point of the disc. This does not make the distance of any two points greater. For let $u$ and $w$ be their directions and $a, b \ge r$ their distances from the lighthouse. Then $|au - bw|^2 = (a - b)^2 + ab \, |u - w|^2 \ge r^2 |u - w|^2 = |ru - rw|^2$. The length of a way is measured by polygons with corners on it, so it does not grow either.
 
-So no finite list of notes is enough for *all* voyages. But for each *single* voyage there is a length such that notes at all shorter intervals give the true number of turns. The number of notes alone promises nothing. On a voyage of an hour, all notes except the last may be taken in the first minute. If the boat goes once around with a constant speed, the last short angle then cancels all the others, and the sum is $0$ and not $1$.
+So no finite list of notes is enough for *all* voyages. But for each *single* voyage there is a length such that notes at all shorter intervals give the true number of turns. The number of notes alone promises nothing. Take a voyage of an hour on which the direction from the lighthouse to the boat turns counterclockwise at a constant rate, one turn in the hour. All notes except the last may be taken in the first minute, in which the direction makes at most $\frac1{60}$ of a turn. The last note shows the first direction again, so the last short angle cancels all the others, and the sum is $0$ and not $1$.
 
 :::recall guess
 This was your guess about more notes. Which of the two sentences did you have in mind?

@@ -142,7 +142,7 @@ For $x^3-7x+5$ the field is $\mathbb{Q}(\sqrt{697})$. For $x^3-2$ we have $D=-10
 
 ## With four roots it is not enough
 
-Does a square discriminant tell the whole group in every degree? It says that all symmetries are even. For three roots, irreducible and even leaves only one possibility. For four roots it leaves [two][^two].
+Does a square discriminant tell the whole group in every degree? If the roots are different and the characteristic is not $2$, it says that all symmetries are even. For three roots, irreducible and even leaves only one possibility. For four roots it leaves [two][^two].
 
 :::atom fld.inverse-galois.false-discriminant | A square discriminant gives all even permutations?
 "If an irreducible polynomial of degree $n\ge2$ over $\mathbb{Q}$ with leading coefficient $1$ has a square as its discriminant, then its group consists of all even permutations of the roots." This is false.
@@ -201,7 +201,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Let the roots be different and the characteristic of $K$ not $2$. Then $D$ is a square in $K$ exactly if all symmetries of the equation over $K$ are even.
 - Under these conditions this decides everything for an irreducible cubic: three symmetries and a formula, or six and none.
 - The answer depends on the field $K$. For a real cubic with different roots the same question over $\mathbb{R}$ asks whether all roots are real.
-- Already for four roots a square discriminant does not determine the group.
+- Already for four roots a square discriminant does not determine the group, not even for an irreducible polynomial.
 :::
 
 ## Problems

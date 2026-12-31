@@ -14,7 +14,7 @@ Toss a fair coin for ever, each time independently of all the others, and write 
 
 Now play a game with the same sequences. We write one together, in turns, and at each turn one may write as many results as one likes, but only finitely many. I want the share of heads to have no limit. You want it to have one.
 
-You begin with $1000$ results, as you please. I go on with $99\,000$ heads. Now at least $99$ of every $100$ results are heads. It is your turn.
+You begin with $1000$ results, as you please. I go on with $99\,000$ heads. Of the $100\,000$ results written so far at least $99\,000$ are heads, so their share is at least $\frac{99}{100}$. It is your turn.
 
 :::write guess line
 Can you still win? What would you write?
@@ -22,7 +22,7 @@ Can you still win? What would you write?
 
 You may bring the share back to $\frac12$, and then write heads and tails in turn for a million results. It is $\frac12$ again after each pair, and hardly leaves it in between. That will not help you. When my turn comes, I write tails until the share is below $\frac1{100}$. The next time heads until it is above $\frac{99}{100}$, then tails again. However long your part was, mine can be longer. You see the share return to $\frac12$ again and again, and you never see it stay.
 
-In the tool you begin with $500$ heads and $500$ tails, and I stop as soon as the share is exactly $\frac{99}{100}$ or $\frac1{100}$. One more result of the same kind would bring it above or below.
+In the tool you begin with $500$ heads and $500$ tails. In exact arithmetic each of my turns ends when the share is $\frac{99}{100}$ or $\frac1{100}$, and one more result of the same kind would take it past that bound. Very large counts are only approximate in the tool.
 
 ::live top-most/coin-game
 

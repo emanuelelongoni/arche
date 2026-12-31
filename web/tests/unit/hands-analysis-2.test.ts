@@ -6,7 +6,7 @@ import { LARGEST, ONE, STRAIGHT, SUM, add, apply, best, det, edge, exp, inverse,
 import { FNS, at, long, seen, twoParts } from "../../components/study/hands/ana-complex/steps.ts";
 import { speedAt, steady, sums, way } from "../../components/study/hands/ana-integral/speed.ts";
 import { PROFILES, areaOf, edgeOf, onCircle, peakArea, peaks, sumOf } from "../../components/study/hands/ana-integral/areas.ts";
-import { areas, block, limit, over, pieces as roofPieces, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
+import { X, Y, areas, block, drawn, limit, over, pieces as roofPieces, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
 import { GROWING, layers, mixed, sorted, total, under } from "../../components/study/hands/ana-measure/coins.ts";
 import { MACHINE, border, doorAt, future, kept as keptBy, kinds, longest, nearly, pushed, ruler, shutAfter, slowest } from "../../components/study/hands/ana-ode/laws.ts";
 import { law, looks } from "../../components/study/hands/ana-ode/logs.ts";
@@ -259,6 +259,26 @@ test("the drawn roof is the lowest one over all steps", () => {
         });
       }
   assert.ok(roofPieces({ a: 0, b: -2, goes: true }, 11, 7).some((o) => o.from === 8 && o.to === 8 + 1 / 64 && o.height === 1));
+});
+
+test("no block is drawn above or beside the drawn roof", () => {
+  for (const a of [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2])
+    for (const b of [-2, -1.5, -1, -0.5, 0, 0.5, 1])
+      for (const goes of [false, true]) {
+        const k = { a, b, goes };
+        const top = roofPieces(k, 11, 7).map((o) => ({ from: X(o.from), to: X(o.to), y: Y(o.height) }));
+        for (let n = 1; n <= 40; n++) {
+          const [o, s] = [block(k, n), drawn(block(k, n))];
+          near(s.x, 40 + 60 * Math.min(11, o.from), 1e-3);
+          near(s.x + s.width, 40 + 60 * Math.min(11, o.to), 2e-3, `${a} ${b} ${goes} ${n}`);
+          // Where a level piece of the roof and the block share more than a border, the block is not higher.
+          for (const p of top) if (Math.min(p.to, s.x + s.width) - Math.max(p.from, s.x) > 1e-6) assert.ok(s.y >= p.y - 1e-6, `${a} ${b} ${goes} ${n}`);
+        }
+      }
+  // Two blocks that are thinner than a line of the picture.
+  const right = (k: Parameters<typeof block>[0], n: number) => drawn(block(k, n)).x + drawn(block(k, n)).width;
+  near(right({ a: 0.5, b: -2, goes: false }, 25), 40.096, 1e-9);
+  near(right({ a: 0, b: -2, goes: true }, 8), 520.938, 1e-9);
 });
 
 test("the door stays within the bound from the time that is told, and not earlier", () => {

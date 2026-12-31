@@ -7,6 +7,12 @@ export interface Block {
   goes: boolean;
 }
 export const block = ({ a, b, goes }: Block, n: number) => ({ from: goes ? n : 0, to: (goes ? n : 0) + n ** b, height: n ** a });
+// Places in the picture. It ends at the height 5.6; what is higher leaves it at the top.
+const fine = (v: number) => Math.round(v * 1000) / 1000;
+export const X = (x: number) => fine(40 + Math.min(11, x) * 60);
+export const Y = (y: number) => fine(270 - Math.min(7, y) * 48);
+/** The block as it is drawn: exactly as wide as it is, however thin, so that it never stands out of the roof. */
+export const drawn = (o: { from: number; to: number; height: number }) => ({ x: X(o.from), y: Y(o.height), width: fine(X(o.to) - X(o.from)), height: fine(270 - Y(o.height)) });
 /** The place x lies under the block. The right end is left out, and the left end too if it is 0. */
 export const over = (k: Block, n: number, x: number) => {
   const { from, to } = block(k, n);

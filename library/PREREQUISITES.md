@@ -16,7 +16,13 @@ This rule says what goes into the `requires` field of an atom. It holds for new 
 | Explanation | follow the explanation. |
 | Object, construction, representation | understand how it is built. Facts that a data sheet only tabulates, with a pointer to where they are shown, do not count. |
 
-Leave out what serves only a closing remark, a comparison with something else, a special case, an extension, an illustration or a pointer to another entry. A case or a convention that belongs to the definition itself is part of it. An argument inside a definition or statement counts only if the definition makes no sense without it. If a statement has its proof in an entry of its own, or a false claim its witness, what these need goes there. If there is no such entry and the body gives the argument itself, list what the argument uses, with `apply`. If the argument is given nowhere, list what the claim needs and say so in the pull request.
+Leave out what serves only a closing remark, a comparison with something else, a special case, an extension, an illustration or a pointer to another entry. A case or a convention that belongs to the definition itself is part of it.
+
+**Arguments in the body.**
+
+- *In a definition* an argument counts only if the definition makes no sense without it. A formula or a consequence derived there does not count.
+- *In a statement or a false claim* the argument belongs to its proof or witness, if that is an entry of its own. If it is not, and the body gives the argument, list what the argument uses, with `apply`. If the argument is given nowhere, list what the claim needs and say so in the pull request.
+- An entry headed "Definition and theorem" follows the second case for its claims.
 
 ## What is assumed and never listed
 
@@ -30,13 +36,13 @@ The exception is an entry that belongs to the introduction of these things: the 
 
 ## How to write a link
 
-1. **Direct use only.** List a notion if the entry works with its content: a condition, an operation or a value that the reader must unfold here. Do not list what is needed only to understand another prerequisite, and do not list a notion that only names the setting ("let $G$ be a group") if another prerequisite on the list already rests on it. The test is always the same: having read the others on the list, would the reader still be stuck?
+1. **Direct use only.** If the entry works with a notion's content (a condition, an operation or a value that the reader must unfold here), list it, even if another prerequisite on the list rests on it. If a notion only names the setting ("let $G$ be a group"), list it only if no other prerequisite on the list rests on it. Do not list what is needed only to understand another prerequisite.
 2. **The entry that defines or proves it.** A definition or statement is better than an example if both define the notion. Not an entry that merely mentions it, and never a problem or its solution if a statement says the same.
 3. **The weakest capability that suffices**, one of the seven: `read` for a term that must be understood, `state` if its exact wording matters, `recognise` if the reader must see that something is a case of it, `apply` if a result is used as a step, then `select`, `reconstruct`, `explain`. A definition, a statement or a problem nearly always needs `read`, and a proof or solution often `apply`.
 4. **A reason a reader can use.** One sentence that says what the prerequisite does in this entry. It is shown on the site, so mathematics is written in LaTeX, as in the body. No line numbers, no "above" or "part of the proof", and no sentence that would fit any entry.
 5. **A mention goes elsewhere.** Neighbours, contrasts and consequences go in `relations` or `references`. A claim that turned out false is never a prerequisite.
 6. **Not what the entry is already tied to.** A proof is tied to its statement by `proves`, a solution to its problem by `solves`, a witness to its claim by `refutes`, a comparison to its proofs by `compares`. Do not repeat that entry in `requires`, nor what is needed only to understand it. If a step of a proof or solution uses a definition or a result from there, that one is listed, with `apply`, even if the statement or problem lists it too.
-7. **No circles, also through proofs.** A statement needs at least one of its proofs, with all that this proof uses. If every proof of $A$ uses $B$, then $B$ must not require $A$, neither directly nor through other entries and their proofs. List the definitions that both share, and put $A$ in `relations` or `references`. The validator sees only circles made of `requires`. So run `python3 tools/shape.py` before and after: the first number marked `grounded`, of entries not reached if a statement needs any one proof, must not rise.
+7. **No circles, also through proofs.** A statement needs at least one of its proofs, with all that this proof uses. If every proof of $A$ uses $B$, then $B$ must not require $A$, neither directly nor through other entries and their proofs. List the definitions that both share, and put $A$ in `relations` or `references`. The validator sees only circles made of `requires`. So run `python3 tools/shape.py` before and after: the first number marked `grounded`, of entries not reached if a statement needs any one proof, must not rise. If it does, find the circle and open it. It may rise only by entries that rest on one that was not reached before. Name those in the pull request.
 
 Most definitions and statements have one to four prerequisites, and a proof has two to six. More than eight is a sign that remarks or indirect needs were listed.
 

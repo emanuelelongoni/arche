@@ -236,7 +236,7 @@ test("node titles appear over a preview and the full tree without selecting a st
 });
 
 test("the land has the light of the reader's hour and no buttons for it", async ({ page }) => {
-  // Four corners of the land, as numbers from dark to light.
+  // The sea in the corner at the bottom left, from dark to light.
   const bright = () =>
     page.locator("#demo .ground").evaluate((c: HTMLCanvasElement) => {
       const d = c.getContext("2d")!.getImageData(0, c.height - 20, 40, 10).data;

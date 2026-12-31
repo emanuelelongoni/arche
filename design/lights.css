@@ -11,7 +11,7 @@
    .light-day   a sheet of paper with inks of its own, which stays as it is by day
    .plate, .fig a picture or an exercise. At night it is a sheet of paper under a lamp, not a dark picture: many texts
                 say "the dark points" or "the shaded square", and that has to stay true.
-   Printed pages are always day.
+   Text and figures are always printed as by day.
    ========================================================================= */
 
 @media screen {
@@ -146,6 +146,7 @@
     --other: #f0a05a;
     --other-soft: #5c3d1c;
     --shade: #000;
+    /* For the sheet of the search. */
     --veil: rgba(4, 10, 14, 0.62);
     --cast: rgba(0, 0, 0, 0.6);
     --scene-sky: #14263a;
@@ -162,7 +163,7 @@
     --read-soft: #5a4218;
   }
 
-  [data-light="night"] :is(.plate, .fig):not(.light-day *) {
+  [data-light="night"] :is(.plate, .fig):not(.light-day, .light-day *) {
     color-scheme: light;
     color: var(--ink);
     --air: #ece6d4;
@@ -176,7 +177,7 @@
     --rule-strong: rgba(33, 51, 40, 0.3);
   }
   /* A figure that does not lie on a plate brings its paper with it, without taking more room. */
-  [data-light="night"] :is(.plate, .fig):not(.light-day *):where(.fig:not(.plate *)) {
+  [data-light="night"] :is(.plate, .fig):not(.light-day, .light-day *):where(.fig:not(.plate *)) {
     background: var(--field);
     border-radius: 2px;
     box-shadow: 0 -4px 0 8px var(--field);

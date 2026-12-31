@@ -57,6 +57,10 @@
 body:has(.inq__page) {
   background: #fff;
 }
+/* What stands below the chapter belongs to the site and takes its light. */
+html:is([data-light="morning"], [data-light="evening"], [data-light="night"]) body:has(.inq__page) {
+  background: var(--air);
+}
 .inq__page summary::marker {
   color: var(--you);
 }

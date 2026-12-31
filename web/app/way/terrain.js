@@ -633,9 +633,11 @@ export class Terrain {
       this.to = (X, Y) => [X - g[0] + box[0], Y - g[1] + box[1]];
       this.lamps = [];
       this.flag = null;
-      const n = this.spots.length;
+      const spots = this.spots;
+      this.spots = [];
       this.tree(t, b, k, j, g, 1, own, w0);
-      this.spots.length = n;
+      c.spots = this.spots.map((s) => ({ ...s, x: s.x - box[0], y: s.y - box[1], foot: [s.foot[0] - box[0], s.foot[1] - box[1]] }));
+      this.spots = spots;
       c.lamps = this.lamps.map(([X, Y, R]) => [X - box[0], Y - box[1], R]);
       c.flag = this.flag && [this.flag[0] - box[0], this.flag[1] - box[1]];
       [this.cx, this.to, this.lamps, this.flag] = [cx, to, lamps, flag];
@@ -645,6 +647,7 @@ export class Terrain {
     this.cx.drawImage(c, x - box[0], y - box[1], c.width / d, c.height / d);
     this.cx.globalAlpha = 1;
     c.lamps.forEach(([X, Y, R]) => this.lamps.push([X + x, Y + y, R]));
+    c.spots.forEach((s) => this.spots.push({ ...s, x: s.x + x, y: s.y + y, foot: [s.foot[0] + x, s.foot[1] + y] }));
     if (c.flag) this.flag = [c.flag[0] + x, c.flag[1] + y];
   }
   light() {
@@ -838,7 +841,7 @@ export class Terrain {
     return P;
   }
   /** What rests on what, as footpaths. They are quiet, and the same for one journey or for ten: those between chapters of
-   * the journeys are a little clearer, those already walked are gold, and one way stands out, the one ahead of the reader. */
+   * the journeys are a little clearer, those already walked are gold, and the next two stretches ahead of the reader stand out. */
   trails(o) {
     const { cx } = this,
       wide = clampTo(this.unit * this.L.reach * 0.02, 1, 2) * (1 + 0.5 * smooth(this.deep)),

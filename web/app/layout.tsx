@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Caveat, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -43,7 +43,6 @@ export const metadata: Metadata = {
   description: "An open mathematical library for long-term study.",
   ...(SEARCH_ENGINES_MAY_LIST ? {} : { robots: { index: false } }),
 };
-export const viewport: Viewport = { themeColor: "#FAFCF7" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   first();

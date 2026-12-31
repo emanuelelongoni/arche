@@ -6,7 +6,7 @@ const at = async (page: Page, hour: number, path: string) => {
   await page.goto(path);
 };
 /** How light a colour is, 0 to 1. */
-const lum = (page: Page, selector: string, what: "color" | "backgroundColor") =>
+const lum = (page: Page, selector: string, what: "color" | "backgroundColor" | "fill") =>
   page.locator(selector).first().evaluate((e, what) => {
     const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
     c.fillStyle = getComputedStyle(e)[what as "color"];
@@ -28,9 +28,41 @@ for (const [hour, light] of [[7, "morning"], [12, "day"], [18, "evening"], [2, "
 
 test("a picture is paper with dark ink at night too, as its caption says", async ({ page }) => {
   await at(page, 23, READING);
-  expect(await lum(page, ".plate", "backgroundColor")).toBeGreaterThan(0.7);
-  expect(await lum(page, ".plate", "color")).toBeLessThan(0.3);
   expect(await lum(page, ".fig:not(.plate *)", "backgroundColor")).toBeGreaterThan(0.7);
+  await page.goto("/read/dev.ana.contract.banach.repeating-a-step");
+  expect(await lum(page, ".plate:not(.bench)", "backgroundColor")).toBeGreaterThan(0.7);
+  expect(await lum(page, ".plate:not(.bench)", "color")).toBeLessThan(0.3);
+});
+
+test("the board of a proof and a story of the day keep their own colours at night", async ({ page }) => {
+  await at(page, 23, "/read/dev.ana.contract.banach.repeating-a-step");
+  expect((await lum(page, ".bench", "color")) - (await lum(page, ".bench", "backgroundColor"))).toBeGreaterThan(0.6);
+  // The story of this day is told on a dark ground.
+  await page.goto("/day/2026-12-27");
+  await page.getByRole("button", { name: "Read the story" }).or(page.getByRole("link", { name: "Read the story" })).first().click();
+  const ink = () => page.locator("#story").evaluate((e) => [e, e.querySelector(".plate")!].map((x) => getComputedStyle(x).getPropertyValue("--ink")));
+  const [story, picture] = await ink();
+  expect(picture).toBe(story);
+});
+
+test("handwriting can be read at night on the page and on paper that stays light", async ({ page }) => {
+  const write = async (x: number, y: number) => {
+    const cdp = await page.context().newCDPSession(page);
+    for (let i = 0; i <= 12; i++)
+      await cdp.send("Input.dispatchMouseEvent", { type: i === 0 ? "mousePressed" : i === 12 ? "mouseReleased" : "mouseMoved", x: x + 5 * i, y, button: "left", buttons: i === 12 ? 0 : 1, pointerType: "pen", force: 0.5, clickCount: 1 });
+  };
+  await at(page, 23, READING);
+  await expect(page.locator(".case")).toBeVisible();
+  const box = (await page.locator("h1").first().boundingBox())!;
+  await write(box.x + 40, box.y + 20);
+  await expect(page.locator(".layer__ink g path")).toHaveCount(1);
+  expect(await lum(page, ".layer__ink g path", "fill")).toBeGreaterThan(0.7);
+  await page.goto("/inquiry/coverings/1");
+  await expect(page.locator(".case")).toBeVisible();
+  const head = (await page.locator("h1").first().boundingBox())!;
+  await write(head.x + 40, head.y + 20);
+  await expect(page.locator(".layer__ink g path")).toHaveCount(1);
+  expect(await lum(page, ".layer__ink g path", "fill")).toBeLessThan(0.3);
 });
 
 test("a printed page is day, and paper with inks of its own stays paper", async ({ page }) => {

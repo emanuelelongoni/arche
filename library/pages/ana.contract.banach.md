@@ -16,7 +16,7 @@ says: |-
 needs: 'What a [distance](/atom/top.base.metric) is, and limits of sequences. A space is *complete* if every sequence whose terms crowd together, a *Cauchy sequence*, converges in it. The real line is complete, and so is each of its closed parts. One example uses the slope of the cosine.'
 techniques:
   - name: Write the equation as a step
-    says: 'To solve an equation, bring it to the form $x = T(x)$. There are many ways to do so. Look for one that shrinks distances, on a closed part of a complete space, not empty, that $T$ does not leave. What you learn then holds for this part: there is one solution in it, and there may be others outside.'
+    says: 'To solve an equation, bring it to the form $x = T(x)$. There are many ways to do so. Look for a contraction, on a closed part of a complete space, not empty, that $T$ does not leave. It is not enough that $T$ brings any two different points of the part closer. One factor $q$ with $0 \le q < 1$ must serve for all pairs. What you learn then holds for this part: there is one solution in it, and there may be others outside.'
   - name: Judge a point by how far it moves
     says: 'If $y$ lies in the part of the space on which $T$ is a contraction, and moves only by $\varepsilon$, it is within $\frac{\varepsilon}{1 - q}$ of the solution. It does not matter who found $y$, or how.'
   - name: Let the uniqueness work
@@ -86,9 +86,9 @@ The same happens in places where nobody would think of a map.
 | the numbers from $1$ to $2$ | $x \mapsto \tfrac12\left(x + \tfrac2x\right)$ | $\tfrac12$ | $\sqrt2$ |
 | the continuous functions on the interval from $0$ to $\tfrac12$; the distance is the largest gap between the graphs ([complete](/atom/ana.contract.sup-norm)) | $f \mapsto 1 + \int_0^t f(s)\,ds$ | $\tfrac12$ | $e^t$ |
 | the lists of $n \ge 1$ numbers; the distance is the largest absolute difference in one place | $x \mapsto Bx + b$, where the absolute values in each row of $B$ add up to at most $q < 1$ | $q$ | the solution of $x = Bx + b$ |
-| the ways to share one unit of attention among $n \ge 1$ web pages, each with a link to one of them; the distance is the sum of all absolute differences | of the attention for each page, the part $0.85$ goes on along its links, always in the same proportions, and the part $0.15$ is shared equally among all $n$ pages | $0.85$ | the importance of each page |
+| the ways to share one unit of attention among $n \ge 1$ web pages; each has a link, and all links lead to pages of the list; the distance is the sum of all absolute differences | of the attention for each page, the part $0.85$ goes on along its links, always in the same proportions, and the part $0.15$ is shared equally among all $n$ pages | $0.85$ | the importance of each page |
 
-The last line is the idea [with which Google began](https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf). That there are such weights, that there is only one choice of them, and that one can compute it by repeating the step: all this is one theorem. It speaks of the shares, not of the way of a single reader, who never comes to rest. (In the paper each page gets $0.15$ and not $\frac{0.15}n$. Then the weights add up to $n$ and not to $1$.)
+The last line is the idea [with which Google began](https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf). That there are such weights, that there is only one choice of them, and that one can compute it by repeating the step: all this is one theorem. It says that the shares settle down. It says nothing about the way of a single reader. (The formula in the paper gives each page $0.15$ and not $\frac{0.15}n$. For pages and links as in our table, the weights that solve it add up to $n$. The sentence after the formula says that they add up to $1$. For that one has to divide them by $n$, and then they are the shares in our table.)
 
 ::drills step
 

@@ -85,7 +85,7 @@ def two_lists():
     for x, top, how in ((66, "automorphisms", "σ"), (190, "derivations", "D")):
         out += [text(x, 18, top), path("l", (x, 30), (x, 62)), path("l", (x - 5, 55), (x, 62), (x + 5, 55)), text(x + 16, 51, how, "i")]
     out += ['<rect class="wash" x="20" y="68" width="216" height="40" rx="12"/>', text(128, 93, "rings of maps, with all multiplications", size=12.5)]
-    out += [path("l", (128, 116), (128, 148)), path("l", (123, 141), (128, 148), (133, 141)), text(128, 168, "fields below"), text(128, 186, "degree = dimension", size=12.5)]
+    out += [path("l", (128, 116), (128, 148)), path("l", (123, 141), (128, 148), (133, 141)), text(128, 168, "fields below"), text(128, 186, "degree = dimension, if finite", size=12.5)]
     save(me, "columns", 196, out)
 
 

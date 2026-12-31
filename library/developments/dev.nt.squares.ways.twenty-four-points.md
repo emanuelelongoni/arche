@@ -21,9 +21,9 @@ How can two ways to write a number as a *sum* know how to write it as a *product
 
 We count carefully. A *way* is a pair $(x, y)$ of integers with $x^2 + y^2 = n$, and order and signs count. So $5$ has the eight ways $(\pm1, \pm2)$, $(\pm2, \pm1)$. The number $21$ has none, and $325$ has $24$.
 
-## A prime has one way
+## A prime has at most one way
 
-Up to order and signs, we mean. Suppose somebody has two ways for a prime, $p = a^2 + b^2 = c^2 + d^2$. [The rule for products](/read/dev.nt.squares.descent.times-one-hundred-and-thirty) can be used with both signs:
+Up to order and signs, we mean. (The prime $3$ has none.) Suppose somebody has two ways for a prime, $p = a^2 + b^2 = c^2 + d^2$. [The rule for products](/read/dev.nt.squares.descent.times-one-hundred-and-thirty) can be used with both signs:
 
 $$\begin{aligned}p^2 &= (ac + bd)^2 + (ad - bc)^2\\
 &= (ac - bd)^2 + (ad + bc)^2 .\end{aligned}$$
@@ -38,7 +38,7 @@ So $p$ divides one of the two factors. By changing the sign of $d$ we may suppos
 
 If it is $\pm p$, then $ac + bd = 0$, and if it is $0$, then $ad = bc$. The numbers $a$ and $b$ have no common factor, since its square would divide $p$. So in the second case $a$ divides $c$, say $c = ta$, and then $d = tb$, and $t^2 = 1$. In the first case one gets in the same way $c = tb$ and $d = -ta$ with $t = \pm1$. *So the second way is the first one, up to order and signs.*
 
-:::atom nt.squares.unique | A prime has one way only
+:::atom nt.squares.unique | A prime has at most one way
 Let $p$ be a prime and $p = a^2 + b^2 = c^2 + d^2$ with integers. Then $(c, d)$ is one of the pairs $(\pm a, \pm b)$, $(\pm b, \pm a)$.
 :::
 
@@ -48,7 +48,9 @@ Turn this round. If a number has two ways that differ in more than order and sig
 
 $$(ad - bc)(ad + bc) = n(a^2 - c^2)$$
 
-is still divisible by $n$. But now $n$ need not divide one of the two factors. Then a part of $n$ is in the one and a part in the other. The largest common divisor of $n$ and $ad - bc$ finds it.
+is still divisible by $n$. But now $n$ divides neither of the two factors. For by the rule for products, $n^2 = (ac + bd)^2 + (ad - bc)^2$. So $ad - bc$ lies between $-n$ and $n$. If it were $0$ or $\pm n$, the two ways would be the same up to order and signs. (If it is $0$, the points $(a, b)$ and $(c, d)$ lie on one line through the centre, and they are equally far from it. If it is $\pm n$, then $ac + bd = 0$, and one turns one of them by a quarter turn.) The same holds for $ad + bc$: change the sign of $d$.
+
+So a part of $n$ is in the one factor and a part in the other. *The largest common divisor of $n$ and $ad - bc$ is neither $1$ nor $n$.* It is not $n$, since $n$ does not divide $ad - bc$. And if it were $1$, then $n$ would divide $ad + bc$.
 
 :::pause
 Take $1000009 = 3^2 + 1000^2 = 235^2 + 972^2$. Calculate $ad - bc$ and find the largest common divisor with $1000009$.
@@ -63,7 +65,7 @@ $$\begin{aligned}1000009 &= 4 \cdot 232084 + 71673,\\
 So $3413$ divides $1000009$, and $1000009 = 293 \cdot 3413$.
 :::
 
-It is not hard to see [that this always works](/atom/x.nt.squares.two-representations) for an odd number, if one lets the odd squares stand first in both ways. Euler factored numbers like this.
+For an odd number one can also see [from even and odd alone](/atom/x.nt.squares.two-representations) that $ad - bc$ and $ad + bc$ are not $\pm n$, if one lets the odd squares stand first in both ways. Euler factored numbers like this.
 
 ::drills two
 
@@ -81,7 +83,7 @@ How many factors $2 + i$ can $z$ have? And how many factors $2 - i$ does it have
 $z$ and $\bar z$ have together two factors $2 + i$ and two factors $2 - i$. If $z$ has $s$ factors $2 + i$, then $\bar z$ has $s$ factors $2 - i$. So $z$ has $2 - s$ of those. There are three choices, $s = 0, 1, 2$. At $13$ there are two.
 :::
 
-One more choice is a factor $1, i, -1$ or $-i$. This turns $z$ by a quarter turn. Altogether there are $4 \cdot 3 \cdot 2 = 24$ ways, and [they lie on a circle][^circle].
+One more choice is a factor $1, i, -1$ or $-i$. This turns $z$ by no, one, two or three quarter turns. Altogether there are $4 \cdot 3 \cdot 2 = 24$ ways, and [they lie on a circle][^circle].
 
 [^circle]: ![circle]
   The $24$ crossings of the squared paper on the circle with the radius $\sqrt{325}$. The three shades belong to the three choices at $5$.
@@ -117,7 +119,7 @@ For $n \ge 1$ let $r(n)$ be the number of pairs $(x, y)$ of integers with $x^2 +
 $$r(n) = 4\bigl(d_1(n) - d_3(n)\bigr) .$$
 :::
 
-So the difference is never negative, and this is not clear from its definition. The formula is named after Carl Gustav Jacob Jacobi, who proved it quite differently, [with products of infinitely many factors](/atom/nt.q-series.two-squares.proof).
+So the difference is never negative, and this is not clear from its definition. The formula is named after Carl Gustav Jacob Jacobi. There is a quite different proof, [with products of infinitely many factors](/atom/nt.q-series.two-squares.proof). It is due to Michael Hirschhorn.
 
 :::recall guess
 This was your guess:
@@ -133,12 +135,12 @@ Many divisors alone are of no use: $1155 = 3 \cdot 5 \cdot 7 \cdot 11$ has $16$ 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A prime is a sum of two squares in at most one way, up to order and signs.
-- Two really different ways for an odd number give a factor.
-- For $p \equiv 1$ modulo $4$, which occurs $a$ times, there are $a + 1$ choices. A quarter turn gives the factor $4$.
+- Two ways that differ in more than order and signs give a proper factor of the number.
+- For a prime $p \equiv 1$ modulo $4$, which occurs $a$ times, there are $a + 1$ choices. The factors $1, i, -1, -i$ give the $4$ in the formula.
 - $r(n) = 4(d_1(n) - d_3(n))$: the divisors are counted with signs.
 :::
 
-*What comes next?* Add up the formula over all $n$ up to a large number. [On one side one gets the area of a disc.](/read/dev.nt.squares.circle.three-hundred-and-sixteen)
+*What comes next?* Add up the formula for all $n$ from $1$ to a large number $N$. [On one side one counts the crossings in the disc with the radius $\sqrt N$, all except the middle, and this is nearly its area $\pi N$.](/read/dev.nt.squares.circle.three-hundred-and-sixteen)
 
 ## Problems
 
@@ -149,7 +151,7 @@ For (a) one prime is enough. For (b) look at all products $\prod (a_p + 1) = 6$.
 +++
 (a) $5^{k-1}$ has the $k$ divisors $1, 5, \dots, 5^{k-1}$, all of them $1$ modulo $4$. So $r = 4k$.
 
-(b) We need $\prod(a_p + 1) = 6$. So either one prime occurs five times, and $n \ge 5^5 = 3125$, or one occurs twice and another one once. The smallest possibility is then $5^2 \cdot 13 = 325$, since $5 \cdot 13^2 = 845$ and all other choices are larger. Factors $2$ and squares of primes that are $3$ modulo $4$ make $n$ only larger. So it is $325$.
+(b) We need $\prod(a_p + 1) = 6$. So either one prime occurs five times, and $n \ge 5^5 = 3125$, or one occurs twice and another one once. Let these two be $p < q$. Then $pq^2 > p^2q \ge 5^2 \cdot 13 = 325$, since $5$ and $13$ are the two smallest primes that are $1$ modulo $4$. Factors $2$ and squares of primes that are $3$ modulo $4$ make $n$ only larger. So it is $325$.
 :::
 
 :::write visible-points proof | Ways without a common factor

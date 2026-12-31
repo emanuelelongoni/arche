@@ -46,6 +46,12 @@ same(X.groups.map((g) => g.names.length), [6, 6, 4, 8]);
 // six values
 for (const c of range(343).map((i) => range(3).map((j) => (Math.floor(i / 7 ** j) % 7) - 3))) { const s = X.sizes(X.classes(X.sixValues(c), X.close)); assert(new Set(s).size === 1 && [1, 2, 3, 6].includes(s.length)); }
 same([[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1]].map((c) => X.sizes(X.classes(X.sixValues(c), X.close)).length), [1, 2, 3, 6]);
+// six values: no dot covers another one, and each count stands next to its own dot and apart from all others
+for (const c of range(343).map((i) => range(3).map((j) => (Math.floor(i / 7 ** j) % 7) - 3))) {
+  const v = X.sixValues(c), k = X.classes(v, X.close), u = 175 / Math.max(3, ...v.map((p) => Math.hypot(...p))), p = X.sizes(k).map((_, i) => v[k.indexOf(i)].map((x) => u * x)), { r, at, beside } = X.marks(p), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  assert(r > 5);
+  p.forEach((a, i) => p.forEach((b, j) => { if (i !== j) { assert(gap(a, b) >= 2 * r); if (beside) assert(gap(at[i], b) > r + 8 && gap(at[i], at[j]) > 15 && gap(at[i], a) < gap(at[i], b), `${c}: ${gap(at[i], b) - r} ${gap(at[i], at[j])}`); } }));
+}
 // roots: which h divide them
 for (const e of X.equations) for (const z of X.roots(e.f)) assert(Math.hypot(...X.at(e.f, z)) < 1e-6);
 const ways = (e, n) => range(41).map((i) => i - 20).filter((w) => X.sizes(X.grouped(e.f, n, w)).length < e.f.length - 1);

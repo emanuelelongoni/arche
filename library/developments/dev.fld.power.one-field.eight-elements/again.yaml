@@ -6,13 +6,12 @@
   ask: Which equation do all elements of a field with $q$ elements satisfy, and why?
   say: $x^q=x$. The $q-1$ elements other than $0$ form a group, so $x^{q-1}=1$ for them. So the field is the set of all $q$ roots of $X^q-X$.
 - part: From the equation back to the field
-  ask: The solutions of $x^3=x$ modulo $5$ do not form a field. Why do the solutions of $x^q=x$ in a field with $p\cdot1=0$ form one, if $q$ is a power
-    of $p$? Why are there $q$ of them in a field where $X^q-X$ splits?
-  say: There $(x+y)^q=x^q+y^q$, so sums of solutions are solutions. The derivative of $X^q-X$ is $-1$, so no root occurs twice.
+  ask: The solutions of $x^3=x$ modulo $5$ do not form a field. Let $p$ be a prime and $q=p^n$ with $n\ge1$. Why do the solutions of $x^q=x$ in a field of characteristic $p$ form one? Why are there $q$ of them in a field where $X^q-X$ splits?
+  say: In characteristic $p$ we have $(x+y)^q=x^q+y^q$ and $(xy)^q=x^qy^q$. So sums and products of solutions are solutions, and so are $0$, $1$, negatives, and inverses of solutions other than $0$. The derivative of $X^q-X$ is $-1$, so no root occurs twice.
 - part: Why there is only one
-  ask: Why are two fields with the same finite number $q=p^n$ of elements isomorphic?
+  ask: Let $p$ be a prime, $n\ge1$ and $q=p^n$. Why are any two fields with $q$ elements isomorphic?
   say: Each of them is a splitting field of $X^q-X$ over its smallest subfield, which has $p$ elements. Two splitting fields of the same polynomial are
-    isomorphic, but usually in more than one way.
+    isomorphic. For $n=1$ there is one isomorphism. For $n>1$ there are several, since $x\mapsto x^p$ is an isomorphism of the field with itself and not the identity.
 - part: What the two ways can do
   ask: Why is there an irreducible polynomial of every degree $n\ge1$ modulo a prime $p$?
   say: There is a field with $p^n$ elements, and its nonzero elements are the powers of one element $c$. So $c$ generates the field, and its minimal polynomial

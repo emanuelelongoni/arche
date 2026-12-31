@@ -4,7 +4,7 @@ piles:
   title: Find the degree, then judge
   show: 2
   place: after the three old problems
-  note: '*First the equation, then the degree.* An equation of degree $3$ says nothing as long as it may have a rational root. And a degree that is a power
+  note: '*First the equation, then the degree.* If one only knows that a number is a root of some rational polynomial of degree $3$, one cannot yet judge, for the polynomial may have a rational root. And a degree that is a power
     of $2$ gives no permission. It only withholds an objection.'
   items:
   - id: dev.fld.draw.required.out-of-reach/hidden-rational
@@ -28,7 +28,7 @@ piles:
     - ''
     - The formula for $z$ contains one square root.
     answer: 1
-    explanation: $X^3-2X^2-2X+3=(X-1)(X^2-X-3)$. So $z$ has degree $2$. An equation is not yet the minimal polynomial.
+    explanation: $X^3-2X^2-2X+3=(X-1)(X^2-X-3)$. So $z$ has degree $2$. It can be drawn, because one square root, one sum and one halving give $\frac{1+\sqrt{13}}2$. An equation is not yet the minimal polynomial.
     lean:
       status: open
   - id: dev.fld.draw.required.out-of-reach/which-lengths
@@ -91,7 +91,7 @@ piles:
   title: Angles and their thirds
   show: 2
   place: after the protractor
-  note: '*An angle and its third satisfy a cubic equation.* Sometimes the equation falls apart, and then the third can be drawn. The question is never whether
+  note: '*For $u=2\cos\alpha$ the number $2\cos\frac\alpha3$ is a root of $X^3-3X-u$.* If this polynomial falls apart over $\mathbb{Q}(u)$, the third can be drawn from the angle $\alpha$. The question is never whether
     an angle is "nice".'
   items:
   - id: dev.fld.draw.required.out-of-reach/thirds
@@ -146,7 +146,7 @@ piles:
     - No pencil is so exact.
     - So the theorem that $20°$ cannot be drawn is refuted.
     answer: 3
-    explanation: The first three sentences may all be true. Halving angles often enough gives such drawings. The theorem speaks about the exact angle.
+    explanation: The first three sentences may all be true. If one begins with $0°$ and in each round adds $60°$ and halves twice, the error after $18$ rounds is $20°/4^{18}$, less than $10^{-9}$ degrees. The theorem speaks about the exact angle.
     lean:
       status: open
   - id: dev.fld.draw.required.out-of-reach/seventh
@@ -160,8 +160,8 @@ piles:
       load: 3
       belief: A third of an angle that cannot be drawn cannot be drawn from it either.
     form: numbers
-    question: An angle $\alpha=\frac{360°}{11}$ is given on paper. Its third is $\frac\alpha3=x\cdot120°+y\cdot\alpha$ with whole numbers. Find the pair
-      with $0\le x\le2$.
+    question: An angle $\alpha=\frac{360°}{11}$ is given on paper. Its third is $\frac\alpha3=x\cdot120°+y\cdot\alpha$ with integers $x,y$, which may be negative. Find the pair
+      with $0\le x\le2$ for which both sides are equal as numbers of degrees, without leaving out full turns.
     rows:
     - $x$
     - $y$

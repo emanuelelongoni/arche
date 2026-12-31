@@ -4,7 +4,7 @@ piles:
   title: Maps instead of remainders
   show: 2
   place: after the proof with letters
-  note: '*Roots have no remainders, but their ring has maps.* There are as many as symmetries, if the roots stay different.'
+  note: '*A root need not have one natural image in characteristic $p$, but the ring of the roots has maps.* There are as many as symmetries, if the roots stay different.'
   items:
   - id: dev.fld.equation.prime-shows-element.two-discs/sqrt-two
     marks:
@@ -39,7 +39,7 @@ piles:
       load: 2
       belief: Every way to pair the roots comes from a map.
     form: choice
-    question: The group of $x^3-7x+7$ over $\mathbb{Q}$ has three elements. Let $p\ne7$ be a prime and $\Omega$ algebraically closed of characteristic $p$. How many
+    question: Let $a,b,c$ be the three complex roots of $x^3-7x+7$. The group of this polynomial over $\mathbb{Q}$ has three elements. Let $p\ne7$ be a prime and $\Omega$ algebraically closed of characteristic $p$. How many
       ring homomorphisms from $\mathbb{Z}[a,b,c]$ to $\Omega$ are there?
     options:
     - $1$
@@ -122,7 +122,8 @@ piles:
       load: 2
       belief: Every pattern of degrees occurs for some prime.
     form: choice
-    question: The group of an irreducible quartic consists of the $12$ even permutations. Which degrees of factors cannot occur modulo a prime without multiple roots?
+    question: Let $f$ be a polynomial of degree $4$ with whole coefficients and leading coefficient $1$, irreducible over $\mathbb{Q}$, whose group over $\mathbb{Q}$ consists of the $12$ even permutations. Which
+      degrees of the irreducible factors cannot occur modulo a prime for which $f$ has no multiple root?
     options:
     - $1,3$
     - $2,2$
@@ -134,7 +135,7 @@ piles:
     - ''
     - The identity has this pattern.
     answer: 2
-    explanation: An exchange of two points is odd. A cycle of length four is odd as well, so the polynomial is never irreducible modulo a prime.
+    explanation: An exchange of two points is odd. A cycle of length four is odd as well, so $f$ is never irreducible modulo such a prime.
     lean:
       status: open
   - id: dev.fld.equation.prime-shows-element.two-discs/same-place
@@ -158,8 +159,8 @@ piles:
     - This would be so if they moved disjoint sets.
     - ''
     answer: 2
-    explanation: Another map $\varphi$ gives a conjugate symmetry. So the primes know the symmetries only up to conjugation. For $(x^3-x-1)(x-2)(x-3)$, for example,
-      there is no symmetry with the pattern $2,3$.
+    explanation: Another map $\varphi$ gives a conjugate symmetry. So the primes know the symmetries only up to conjugation. For example take $(x^3-x-1)(x-2)(x-3)$. Modulo $2$
+      the cubic has no root, so the pattern is $1,1,3$. Modulo $7$ the cubic is $(x+2)(x^2-2x+3)$, and the pattern is $1,1,1,2$. But every symmetry fixes the rational roots $2$ and $3$, so none has the pattern $2,3$. Now take $(x^3-x+7)(x^2+x+4)$. Modulo $2$ it is $(x^3+x+1)\,x\,(x+1)$, with the pattern $1,1,3$. Modulo $7$ it is $x(x-1)(x+1)(x^2+x+4)$, with the pattern $1,1,1,2$, since $x^2+x+4$ has the discriminant $-15$, which is $6$ modulo $7$ and not a square there. Here the two symmetries move disjoint sets of roots.
     lean:
       status: open
   - id: dev.fld.equation.prime-shows-element.two-discs/irreducible-from-patterns
@@ -181,10 +182,9 @@ piles:
     - Nothing.
     notes:
     - ''
-    - A factor over $\mathbb{Q}$ would give factors modulo every prime. The converse is false.
+    - That a polynomial factors modulo these two primes does not make it reducible over $\mathbb{Q}$. A factor over $\mathbb{Q}$ with leading coefficient $1$ would have to keep its degree modulo both.
     - Compare which degrees a factor could have.
     answer: 0
-    explanation: A factor over $\mathbb{Q}$ can be taken with whole coefficients. By the first prime it would have the degree $1$ or $4$, and by the second $2$ or
-      $3$.
+    explanation: If it were reducible, it would have a factor over $\mathbb{Q}$ with leading coefficient $1$ and a degree from $1$ to $4$. By the lemma of Gauss this factor has whole coefficients, so it keeps its degree modulo both primes. By the first prime the degree would be $1$ or $4$, and by the second $2$ or $3$.
     lean:
       status: open

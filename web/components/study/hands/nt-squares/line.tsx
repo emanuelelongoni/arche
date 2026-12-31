@@ -29,7 +29,6 @@ export default function Line() {
   const touches = hit && hit.to.x === now.x && hit.to.y === now.y && hit.to.t === now.t;
   const p = xy(now);
   const q = hit && xy(hit.to);
-  const gap = to && (now.x / now.t - to[0]) ** 2 + (now.y / now.t - to[1]) ** 2;
   return (
     <>
       <Choose names={CASES.map((v) => `x² + y² = ${v.n}`)} at={c} on={begin} label="The circle" />
@@ -39,7 +38,7 @@ export default function Line() {
             <path key={v} d={`M${v * u} -118V118M-118 ${v * u}H118`} className="sq__net" />
           ))}
           <circle r={Math.sqrt(n) * u} className="sq__ring" />
-          {q && <path d={`M${p[0]} ${p[1]}L${q[0]} ${q[1]}M${p[0]} ${p[1]}L${to![0] * u} ${-to![1] * u}`} className="sq__ray" />}
+          {q && <path d={`M${p[0]} ${p[1]}L${q[0]} ${q[1]}M${p[0]} ${p[1]}L${to![0] * u} ${-to![1] * u}`} className="sq__ray" pointerEvents="none" />}
           {GRID.flatMap((a) =>
             GRID.map((b) => (
               <g key={`${a} ${b}`} role="button" tabIndex={Math.abs(a * a + b * b - n) <= n ? 0 : -1} aria-label={`Crossing (${a}, ${b})`} className="sq__key" onClick={() => setTo([a, b])} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setTo([a, b]))}>
@@ -48,16 +47,16 @@ export default function Line() {
               </g>
             )),
           )}
-          {q && <circle cx={q[0]} cy={q[1]} r={6} className="sq__end" />}
-          <circle cx={p[0]} cy={p[1]} r={6} className="sq__now" />
+          {q && <circle cx={q[0]} cy={q[1]} r={6} className="sq__end" pointerEvents="none" />}
+          <circle cx={p[0]} cy={p[1]} r={6} className="sq__now" pointerEvents="none" />
         </svg>
         <div className="duo__say" style={{ "--say": "15em" } as React.CSSProperties}>
           <p>
-            You are at {say(now)}. {now.t === 1 ? `Both are integers: ${n} = ${Math.abs(now.x)}² + ${Math.abs(now.y)}².` : "Touch a crossing. The line through it leads to a second point."}
+            You are at {say(now)}. {now.t === 1 ? `Both are integers: ${n} = ${Math.abs(now.x)}² + ${Math.abs(now.y)}².` : "Touch a crossing and look where the line through it leads."}
           </p>
           <p aria-live="polite">
             {same && "You stand on this crossing. Choose another one."}
-            {hit && `The square of the distance to (${to!.join(", ").replaceAll("-", "−")}) is ${gap!.toFixed(3)}. ${touches ? "This line only touches the circle, and there is no second point. Choose another crossing." : `The new denominator divides ${hit.next}. The second point is ${say(hit.to)}.`}`}
+            {hit && `The square of the distance to (${to!.join(", ").replaceAll("-", "−")}) is ${part(hit.next, now.t)}, ${hit.next < now.t ? "less than 1" : hit.next === now.t ? "exactly 1" : "more than 1"}. ${touches ? "This line only touches the circle, and there is no second point. Choose another crossing." : `The new denominator divides ${hit.next}. The second point is ${say(hit.to)}.`}`}
           </p>
           <p>
             Lines so far: {path.length - 1}

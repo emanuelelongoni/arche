@@ -27,7 +27,8 @@ piles:
     - 2
     - 5
     - 8
-    explanation: 'In a product the numbers of the diagonals add, so depth $i$ and depth $j$ give depth at least $i + j$. More cannot be said: if $x$ has
+    explanation: 'Let $x = 1 + A$ and $y = 1 + B$, of depth at least $i$ and $j$. In $AB$ and in $BA$ the numbers of the diagonals add, and $[x, y] = 1 + (AB
+      - BA)(yx)^{-1}$. So the depth is at least $i + j$. More cannot be said if $i + j$ is less than the number of the rows: if $x$ has
       a single $1$ in row $1$ and column $1 + i$, and $y$ one in row $1 + i$ and column $1 + i + j$, then $[x, y]$ has a $1$ on the diagonal with the number
       $i + j$.'
     lean:
@@ -52,9 +53,9 @@ piles:
     - only on the diagonal with the number $2$
     notes:
     - ''
-    - Take $x$ with a $1$ in row $1$, column $3$, and $y$ with a $1$ in row $3$, column $6$.
+    - Let $x$ have above the diagonal only one $1$, in row $1$ and column $3$, and let $y$ have only one, in row $3$ and column $6$. Then $[x, y]$ has a $1$ in the corner.
     - $2 + 3 = 5$, and there is only one place on the diagonal with the number $5$.
-    - Commutators sink deeper than both entries.
+    - The depth is at least $5$. So the diagonal with the number $2$ is zero.
     answer: 0
     explanation: The depth is at least $5$. With six rows the diagonal with the number $5$ is the last one, and it has a single place, the corner. If the
       sum had been $6$, the matrices would have commuted.
@@ -64,7 +65,7 @@ piles:
   title: Three in a circle
   show: 2
   place: before "Depths add in every group"
-  note: '*Two of three.* The lemma never says anything from one alone.'
+  note: '*Two of three.* In general one alone is not enough. Sometimes the two that one has to check are the same subgroup. If $H = K$, then $[[K, L], H]$ and $[[L, H], K]$ are equal, so one check is enough for $[[H, K], L]$.'
   items:
   - id: dev.grp.nilpotent.depths.first-diagonal/two-of-three
     marks:
@@ -85,9 +86,9 @@ piles:
     - $[H, [K, L]] = \{e\}$
     notes:
     - ''
-    - In the group of a triangle take $K = L = \{e, s\}$ with a reflection $s$ and the turns for $H$. Then $[K, L] = \{e\}$, but $[H, K] = H$ does not commute
+    - In the group of an equilateral triangle take $K = L = \{e, s\}$ with a reflection $s$ and the turns for $H$. Then $[K, L] = \{e\}$, but $[H, K] = H$ does not commute
       with $s$.
-    - Equal is not enough. Both must be trivial.
+    - Equal is not enough. For $H = K = L = S_3$ all three are the group of the three turns, and this is not trivial.
     - This is the same as $[[K, L], H] = \{e\}$, only one of the two.
     answer: 0
     explanation: The question is whether $[[H, K], L] = \{e\}$. The lemma needs the other two ways to nest the three subgroups in a circle.
@@ -112,7 +113,7 @@ piles:
     - By definition $[[\gamma_2, G], G] = [\gamma_3, G] = \gamma_4$.
     - So $[\gamma_2, \gamma_2] \subseteq \gamma_4$.
     answer: 1
-    explanation: 'The result is true, but the brackets have been moved. For the turns and reflections of a triangle this gives something false. With the
+    explanation: 'The result is true, but the brackets have been moved. For the turns and reflections of an equilateral triangle this gives something false. With the
       lemma one gets an inclusion: $[[G, G], \gamma_2]$ lies in the product of $[[G, \gamma_2], G]$ and $[[\gamma_2, G], G]$, and both are $\gamma_4$. When
       a bracket moves, look for the third term.'
     lean:
@@ -121,7 +122,7 @@ piles:
   title: How many rounds?
   show: 2
   place: before "What to take with you"
-  note: '*In pairs* the depth doubles.'
+  note: '*In pairs* the bound for the depth doubles.'
   items:
   - id: dev.grp.nilpotent.depths.first-diagonal/pairs
     marks:
@@ -172,12 +173,13 @@ piles:
     notes:
     - ''
     - ''
-    - It is at most $3$. For the symmetries of a polygon with $32$ corners it is $2$.
-    - $[\gamma_2, \gamma_2]$ lies in $\gamma_4$, and $\gamma_4$ is not trivial.
+    - It is at most $3$. For the symmetries of the regular polygon with $32$ corners it is $2$.
+    - For the regular polygon with $32$ corners it is, but not for the triangular matrices with six rows, ones on the diagonal and entries modulo $2$.
     answer:
     - 0
     - 1
-    explanation: 'Class $5$ means $\gamma_6 = \{e\}$. Depths add: $2 + 4 = 6$ and $3 + 3 = 6$. But $2 + 2 = 4$ is not enough. For triangular matrices with
-      six rows $\gamma_2$ is not commutative.'
+    explanation: 'Class $5$ means $\gamma_5 \ne \{e\}$ and $\gamma_6 = \{e\}$. Depths add: $2 + 4 = 6$ and $3 + 3 = 6$. But $2 + 2 = 4$ is not enough. The
+      triangular matrices with six rows, ones on the diagonal and entries modulo $2$ have class $5$. Let $T_{ab}$ have one more $1$, in row $a$ and column $b$.
+      Then $T_{13} = [T_{12}, T_{23}]$ and $T_{35} = [T_{34}, T_{45}]$ lie in $\gamma_2$, and $[T_{13}, T_{35}] = T_{15}$ is not the identity.'
     lean:
       status: open

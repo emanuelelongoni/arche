@@ -222,9 +222,10 @@ export class Terrain {
     this.cx = this.sheet.getContext("2d");
     this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.gone = new AbortController();
-    this.see = new ResizeObserver(() => this.size());
+    // It also reports once at the start, when nothing has changed yet.
+    this.see = new ResizeObserver(() => (canvas.clientWidth !== this.w || canvas.clientHeight !== this.h) && this.size());
     this.see.observe(canvas);
-    document.fonts.ready.then(() => {
+    if (document.fonts.status !== "loaded") document.fonts.ready.then(() => {
       if (!this.gone.signal.aborted) {
         this.nameLayout = null;
         this.stir();
@@ -246,7 +247,7 @@ export class Terrain {
       this.air();
     });
     this.eye.observe(canvas);
-    this.size();
+    this.size(true);
   }
   destroy() {
     this.gone.abort();
@@ -311,7 +312,8 @@ export class Terrain {
     this.unit = u;
     this.base = { x: ((x0 + x1) / 2) * u - (inn.l - inn.r) / 2, y: ((y0 + y1) / 2) * u + (low - 14 - inn.t + inn.b) / 2 };
   }
-  size() {
+  /** At first the drawing waits for the next frame, so that what is shown on the land is drawn with it. */
+  size(first) {
     const d = Math.min(2, devicePixelRatio || 1),
       c = this.canvas;
     this.w = c.clientWidth;
@@ -323,8 +325,9 @@ export class Terrain {
     }
     this.dense = d;
     cancelAnimationFrame(this.frame);
+    this.frame = 0;
     if (this.w) this.arrange();
-    this.draw();
+    first ? this.stir() : this.draw();
   }
   stir() {
     this.frame ||= requestAnimationFrame(() => this.draw());

@@ -51,7 +51,7 @@ export default function Shadow() {
   return (
     <>
       <p>
-        The word goes one square to the right for <i>a</i> and one up for <i>b</i>. If the order of the letters no longer matters, only its end counts. Choose a relator and change it. A word can have up to 14 letters, and its end must lie on the paper.
+        The word goes one square to the right for <i>a</i> and one up for <i>b</i>. If the order of the letters no longer matters, only its end counts. Choose a relator and change it. Each word can have up to 14 letters. Its end must stay within 10 squares to the left or right of the beginning and within 6 squares above or below it, even when the squares are drawn smaller.
       </p>
       <Choose names={w.map((s, i) => <span key={i}><i>{show(s)}</i></span>)} at={at} on={setAt} label="The relator that you change" />
       <svg viewBox="0 0 640 390" className="art rules" role="img" aria-label={`The relators end at (${u.join(", ")}) and (${v.join(", ")}). The marked points are the elements that become e.`}>

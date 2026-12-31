@@ -107,6 +107,7 @@ The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they s
 
 The strokes are what is kept. What a model reads in them is a proposal beside them, which the reader checks line by line; why it is so is in [docs/proposals/handwriting](../docs/proposals/handwriting/README.md). Whoever has reviews has this too.
 
+- `lib/anchor.ts` names a passage of a page and finds it again, for the reader's marks and for what editors say. A formula is quoted as its TeX, and a note in the margin is no part of the passage around it. `lib/study/lines.ts` measures the lines that words stand on. The marks and the field for a comment are fetched when they are needed (`components/study/parts.tsx`), so a page without marks carries neither.
 - `components/study/Pad.tsx` is the paper: pencil, eraser, room between lines, undo. An undo takes back one's own step and leaves what another device wrote meanwhile.
 - `lib/handwriting/lines.ts` sorts the strokes into rows and ties each line that was read to the names of its strokes. A line stays as the reader left it for as long as its strokes stay. Any new or missing stroke makes the reading out of date.
 - `lib/handwriting/page.ts` draws the rows with numbers in the margin, in the browser. The model names the rows of each line, so nothing depends on it finding places in a picture.

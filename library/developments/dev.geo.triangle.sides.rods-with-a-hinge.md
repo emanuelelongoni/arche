@@ -86,7 +86,7 @@ Not every three positive numbers are the sides of a triangle. With $1$, $1$ and 
 
 $$D = (a + b + c)(-a + b + c)(a - b + c)(a + b - c) .$$
 
-In a triangle this is $16F^2$, so it is positive. Is the converse true? Heron's formula cannot tell, since it begins with "Let a triangle be given". And there is a reason to be careful. *A product of four factors is also positive if two of them are negative.*
+In a triangle this is $16F^2$, so it is positive. Is the converse true? Heron's formula cannot tell, since it begins with "Let a triangle be given". And there is a reason to be careful. *A product of four factors is also positive if two of them are negative and the other two positive.*
 
 :::pause
 Can two of the three factors $-a + b + c$, $a - b + c$, $a + b - c$ be negative at the same time, if $a, b, c > 0$?
@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a triangle is known up to moves, everything that moves respect is a function of its sides. Then one may ask for the formula.
 - The scalar product and the determinant of two arrows are two views of one thing. The sum of their squares is known, so each gives the other up to its sign. For given lengths, the other sign of the scalar product gives the second opening of the hinge with the same area, if the angle is not right. The other sign of the determinant gives the mirror image.
 - If an answer cannot depend on a choice, look for a form in which the choice is not seen.
-- A formula that is proved for all triangles says nothing about three numbers that are not known to come from one. The converse needs a construction.
+- Heron's formula shows that three numbers with $16F^2 \le 0$ do not come from a triangle. It does not show that three numbers with a positive value do. The converse needs a construction.
 :::
 
 ## Problems
@@ -196,5 +196,5 @@ Two numbers are known, up to their order, if one knows their sum and their produ
 
 (b) Let $s$, $F$ and $c$ be known. Put $x = s - a$ and $y = s - b$. Then $x + y = 2s - a - b = c$, and $xy = \frac{F^2}{s(s - c)}$, where $s - c > 0$. So the sum and the product of $x$ and $y$ are known, and $x, y$ are the two solutions of the quadratic equation $T^2 - cT + \frac{F^2}{s(s - c)} = 0$, or both are its only solution. With them $a = s - x$ and $b = s - y$ are known up to their order.
 
-(c) Look for two triples of positive whole numbers with the same sum and the same product, as $6, 6, 1$ and $9, 2, 2$. They must differ in more than the order. The sum is $s$, and $s$ times the product is $F^2$. The sides are the sums of two of the numbers, and any three positive numbers give a triangle in this way, since each sum of two is smaller than the two other sums together. Different triples give different triangles, because the numbers are $s$ minus the sides. If one multiplies both triples by the same whole number, one gets a new pair.
+(c) Look for two triples of positive whole numbers with the same sum and the same product, as $6, 6, 1$ and $9, 2, 2$. They must differ in more than the order. The sum is $s$, and $s$ times the product is $F^2$. The sides are the sums of two of the numbers, and any three positive numbers give a triangle in this way, since each sum of two is smaller than the two other sums together. Different triples give different triangles, because the numbers are $s$ minus the sides. If one multiplies both triples by the same whole number $k \ge 2$, one gets a new pair, with $k$ times the perimeter and $k^2$ times the area.
 :::

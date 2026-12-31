@@ -91,7 +91,7 @@ export default function Jump() {
             )}
             {done && (
               <p>
-                You have multiplied by <Word w={[...done].reverse().join("")} />.{back && !home && !one && done.length > 7 ? " If the entries grow, you go the wrong way." : ""}
+                You have multiplied by <Word w={[...done].reverse().join("")} />.{back && !home && !one && done.length > 7 ? " If an entry grows in absolute value, you are moving away from the identity." : ""}
               </p>
             )}
           </div>

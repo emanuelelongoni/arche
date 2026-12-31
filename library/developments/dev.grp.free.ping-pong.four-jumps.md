@@ -40,7 +40,7 @@ This is a variant of [the algorithm of Euclid](/atom/nt.division.euclid). Only e
 
 ## Where is the point?
 
-At each step the entry with the larger absolute value told which letter came last. *Can it lie?*
+At each step we compared the two absolute values and concluded whether the reduced word begins with a power of $a$ or with one of $b$. This is the block that was applied last. *Can the comparison lie?*
 
 Mark [two parts][^cones] of the plane,
 $$A = \{(x,y) : |x| > |y|\}, \qquad B = \{(x,y) : |x| < |y|\} .$$
@@ -110,7 +110,7 @@ Let a group act on a set, and let $A$ and $B$ be two subsets that are not empty 
 
 This is called the [*ping-pong lemma*][^klein]. The whole art is to find the two parts.
 
-[^klein]: *Often there is a part for each letter and one for each inverse*, four in all. If $a$ carries everything outside one of its parts into its other one, one needs to test only $a$ and not its powers. This is [another form of the theorem](/atom/grp.free.ping-pong-on-generators).
+[^klein]: *Often there is a part for each letter and one for each inverse*, say $A^+, A^-, B^+, B^-$. No two of the four may have a common point, and some point has to lie outside all four. If $a$ carries everything outside $A^-$ into $A^+$, and $b$ everything outside $B^-$ into $B^+$, this is enough. One need not test the powers. This is [another form of the theorem](/atom/grp.free.ping-pong-on-generators).
 
 The condition has to hold for *all* powers with an exponent other than $0$, also for the negative ones. It would be nice if one could test only $a$, $a^{-1}$, $b$, $b^{-1}$.
 
@@ -128,7 +128,7 @@ Check that $a$ and $a^{-1}$ carry positive numbers to negative ones, and that $a
 If $z > 0$, then $-\frac1{z+1} < 0$. Solving $w = -\frac{1}{z+1}$ for $z$ gives $a^{-1}(w) = -\frac{1+w}{w}$, and this is negative for $w > 0$. Next $a(a(z)) = -\frac{1}{1 - \frac1{z+1}} = -\frac{z+1}{z}$, and this is $a^{-1}(z)$. So $a^2 = a^{-1}$ and $a^3$ is the identity.
 :::
 
-The point may stay in $A$ after $a\,a$ or come back to $B$. Of that the four conditions say nothing.
+Here $a\,a$ still carries $B$ into $A$, but $a\,a\,a$ does not. In general the four conditions do not say where a point of $B$ is after $a\,a$. It can be in $A$, in $B$ or in neither of them.
 
 ::drills play
 
@@ -138,7 +138,7 @@ The point may stay in $A$ after $a\,a$ or come back to $B$. Of that the four con
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that $a$ and $b$ obey no relation, find two parts $A$ and $B$ that are not empty and have no common point. If every $a^n$ with $n \ne 0$ carries all of $B$ into $A$, and every $b^n$ with $n \ne 0$ all of $A$ into $B$, then every reduced word that is not empty moves some point.
-- For the matrices with the number $2$ the two sides are $|x| > |y|$ and $|x| < |y|$. The entry of the first column with the larger absolute value tells the last block. So one can read the reduced word from the matrix, and the power of $a$ at its end from the second column.
+- For the matrices with the number $2$ the two sides are $|x| > |y|$ and $|x| < |y|$. As long as the lower entry of the first column is not $0$, comparing the absolute values tells whether the reduced word begins with a power of $a$ or of $b$. The two entries with their signs tell which power. At $(1,0)$ one reads what is left, a power of $a$, from the second column.
 - With $1$ in place of $2$ there is a relation. Not to commute and to have infinite order is not enough.
 - For these two parts all powers with an exponent other than $0$ must be tested, not only the letters.
 :::

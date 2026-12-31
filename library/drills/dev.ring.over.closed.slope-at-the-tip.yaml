@@ -1,0 +1,248 @@
+owner: dev.ring.over.closed.slope-at-the-tip
+piles:
+- name: slope
+  title: Which fractions?
+  show: 2
+  place: before "Two branches"
+  note: '*Try the square, the cube, and so on.*'
+  items:
+  - id: dev.ring.over.closed.slope-at-the-tip/integral-fractions
+    marks:
+      purpose: integral-fraction
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: any field
+      load: 2
+      belief: A fraction is never integral.
+    form: choice
+    many: true
+    question: On the curve $y^2=x^3$, which fractions are integral over the ring $A=K[s^2,s^3]$ of the curve, with $x=s^2$ and $y=s^3$?
+    options:
+    - $\frac yx$
+    - $\frac{x^2}y$
+    - $\frac1x$
+    - $\frac y{x^2}$
+    notes:
+    - ''
+    - ''
+    - It is $\frac1{s^2}$. Multiply a monic equation of degree $n$ by $s^{2n}$ and put $s=0$.
+    - It is $\frac1s$. Multiply a monic equation of degree $n$ by $s^n$ and put $s=0$.
+    answer:
+    - 0
+    - 1
+    explanation: With $x=s^2$ and $y=s^3$ they are $s$, $s$, $s^{-2}$ and $s^{-1}$. The first two satisfy $T^2-x=0$. A monic
+      equation for one of the others would give $1=0$ for $s=0$, if one multiplies it by a power of $s$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/in-terms-of-s
+    marks:
+      purpose: rewrite-with-parameter
+      capability: apply
+      about:
+      - ring.over.two-powers
+      needs: []
+      world: any field
+      load: 1
+      belief: Every power of $s$ is a polynomial in $x$ and $y$.
+    form: numbers
+    question: Let $x=s^2$ and $y=s^3$. Find $j\in\{0,1\}$ and $i$ with $s^n=x^iy^j$. What is $i$?
+    rows:
+    - $n=7$
+    - $n=8$
+    - $n=11$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: $7=4+3$, $8=8+0$, $11=8+3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/why-not-factorial
+    marks:
+      purpose: closed-and-factorisation
+      capability: explain
+      about:
+      - ring.comm.ufd-closed
+      needs: []
+      world: any field
+      load: 2
+      belief: Every ring without zero divisors has unique factorisation.
+    form: choice
+    question: The ring of the curve $y^2=x^3$ is not integrally closed. What follows at once?
+    options:
+    - It has no unique factorisation.
+    - It has zero divisors.
+    - It is not Noetherian.
+    notes:
+    - ''
+    - It lies in $K[s]$, which has none.
+    - By Hilbert's basis theorem $K[X,Y]$ is Noetherian, and so is every ring that one gets from it by putting something equal to $0$.
+    answer: 0
+    explanation: A ring with unique factorisation is integrally closed. And $x^3=y^2$ shows two factorisations, for neither $x=s^2$ nor $y=s^3$
+      can be split further in this ring, where no element has the degree $1$ in $s$.
+    lean:
+      scope: To be written.
+      status: open
+- name: branches
+  title: One line, two points
+  show: 2
+  place: before "The closure"
+  note: '*Compare the values at the places that are glued.*'
+  items:
+  - id: dev.ring.over.closed.slope-at-the-tip/belongs-to-node
+    marks:
+      purpose: gluing-condition
+      capability: apply
+      about:
+      - x.ring.over.node
+      needs: []
+      world: the rational numbers
+      load: 2
+      belief: Every polynomial in $t$ belongs to the curve.
+    form: choice
+    many: true
+    question: Which polynomials in $t$ are polynomials in $x=t^2-1$ and $y=t^3-t$ over $\mathbb Q$?
+    options:
+    - $t^2$
+    - $t^3$
+    - $t^5-t$
+    - $t^4+t$
+    notes:
+    - ''
+    - At $1$ it is $1$, at $-1$ it is $-1$.
+    - ''
+    - The values are $2$ and $0$.
+    answer:
+    - 0
+    - 2
+    explanation: The condition is $p(1)=p(-1)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/intersection-with-lines
+    marks:
+      purpose: third-point
+      capability: apply
+      about:
+      - x.ring.over.node
+      needs: []
+      world: the rational numbers
+      load: 2
+      belief: A line through the double point meets the curve in three other points.
+    form: numbers
+    question: A line through $(0,0)$ with the given slope meets $y^2=x^2(x+1)$ in one more point. What is its $x$?
+    rows:
+    - slope $2$
+    - slope $3$
+    - slope $\frac12$, and give $4x$
+    answer:
+    - 3
+    - 8
+    - -3
+    explanation: '$x=t^2-1$: $3$, $8$, and $-\frac34$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/make-tip
+    marks:
+      purpose: gluing-condition-for-a-tip
+      capability: explain
+      about:
+      - ring.comm.false-closed
+      needs: []
+      world: any field
+      load: 3
+      belief: A tip needs two conditions.
+    form: choice
+    question: Which condition describes the polynomials $p(s)$ that are polynomials in $s^2$ and $s^3$?
+    options:
+    - $p(0)=0$
+    - $p'(0)=0$
+    - $p(1)=p(-1)$
+    notes:
+    - The constant $1$ belongs to the ring.
+    - ''
+    - If $1+1\ne0$, then $s^3$ does not satisfy it. If $1+1=0$, then $1=-1$, and every polynomial satisfies it, also $s$.
+    answer: 1
+    explanation: The coefficient of $s$ has to be $0$, and nothing else.
+    lean:
+      scope: To be written.
+      status: open
+- name: coins
+  title: What is missing?
+  show: 2
+  place: before "What to take with you"
+  note: '*Count amounts that cannot be paid.*'
+  items:
+  - id: dev.ring.over.closed.slope-at-the-tip/count-missing
+    marks:
+      purpose: count-gaps
+      capability: apply
+      about:
+      - ring.over.two-powers
+      needs: []
+      world: any field
+      load: 2
+      belief: Only finitely many cases can be counted by hand.
+    form: numbers
+    question: How many powers of $s$ do not lie in $K[s^a,s^b]$?
+    rows:
+    - $a=2$, $b=7$
+    - $a=3$, $b=4$
+    - $a=5$, $b=7$
+    - $a=1$, $b=9$
+    answer:
+    - 3
+    - 3
+    - 12
+    - 0
+    explanation: '$\frac{(a-1)(b-1)}2$: $\frac{1\cdot6}2$, $\frac{2\cdot3}2$, $\frac{4\cdot6}2$, $0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/largest-missing
+    marks:
+      purpose: largest-gap
+      capability: apply
+      about:
+      - ring.over.two-powers
+      needs: []
+      world: any field
+      load: 2
+      belief: The largest missing power is $s^{ab}$.
+    form: numbers
+    question: What is the largest $n$ such that $s^n$ does not lie in $K[s^a,s^b]$?
+    rows:
+    - $a=2$, $b=7$
+    - $a=3$, $b=4$
+    - $a=4$, $b=9$
+    answer:
+    - 5
+    - 5
+    - 23
+    explanation: '$ab-a-b$: $14-9$, $12-7$, $36-13$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.closed.slope-at-the-tip/common-factor
+    marks:
+      purpose: coprime-needed
+      capability: apply
+      about:
+      - ring.over.two-powers
+      needs: []
+      world: the rational numbers
+      load: 2
+      belief: From $s^4$ and $s^6$ one gets $s$ as a fraction.
+    form: yesno
+    question: Is $s$ a fraction of polynomials in $s^4$ and $s^6$?
+    answer: false
+    explanation: All polynomials in $s^4$ and $s^6$ are polynomials in $s^2$. If $s=\frac{P(s^2)}{Q(s^2)}$ with $Q\ne0$, then $s\,Q(s^2)=P(s^2)$. On the left
+      there are only odd powers of $s$, and not all are $0$. On the right there are only even ones. This is impossible.
+    lean:
+      scope: To be written.
+      status: open

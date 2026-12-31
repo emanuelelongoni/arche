@@ -22,7 +22,7 @@ export default function Airy() {
   return (
     <>
       <p>
-        The place is <i>x</i> = <Scrub value={at} min={-80} max={40} px={6} label="The place, in tenths" show={(v) => dec(v / 10, 1)} on={setAt} />. On the left there is light, on the right shadow.
+        The place is <i>x</i> = <Scrub value={at} min={-80} max={40} px={6} label="The place" show={(v) => dec(v / 10, 1)} on={setAt} />. On the left there is light, on the right shadow.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`Above, Airy's function with the value ${dec(value, 3)} at the place. Below, the phase, with ${x < 0 ? "two stationary points" : x > 0 ? "no stationary point" : "one stationary point"}.`}>

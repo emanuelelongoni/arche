@@ -23,7 +23,7 @@ test("the bright lamp takes the lead with the eighth copy", async ({ page }) => 
 test("far out the average lies nearly one unit beyond the edge", async ({ page }) => {
   const plate = await plateOf(page, "edge.just-past-the-border");
   await expect(plate).toContainText("The average lies 0.525 units beyond the edge.");
-  await press(page, plate.getByRole("slider", { name: "The edge, in tenths" }), "ArrowRight", 70);
+  await press(page, plate.getByRole("slider", { name: "The edge" }), "ArrowRight", 70);
   await expect(plate).toContainText("The average lies 0.971 units beyond the edge.");
 });
 
@@ -75,7 +75,7 @@ test("on the right circle hardly anything cancels", async ({ page }) => {
 test("the two places of standstill meet at the border", async ({ page }) => {
   const plate = await plateOf(page, "airy.inside-the-rainbow");
   await expect(plate).toContainText("It stands still at two places");
-  await press(page, plate.getByRole("slider", { name: "The place, in tenths" }), "ArrowRight", 30);
+  await press(page, plate.getByRole("slider", { name: "The place" }), "ArrowRight", 30);
   await expect(plate).toContainText("Ai(0.0) = 0.3550");
   await expect(plate).toContainText("The two places have met.");
 });

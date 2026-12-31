@@ -31,7 +31,7 @@ export default function Waiting() {
     <>
       <Choose names={ROWS.map((r) => r.name)} at={at} on={setAt} label="A sequence of functions" />
       <p>
-        Allow an error of <Scrub value={e} min={1} max={50} px={10} label="The error in hundredths" show={(v) => dec(v / 100)} on={setE} />, and pull the point.
+        Allow an error of <Scrub value={e} min={1} max={50} px={10} label="The error" show={(v) => dec(v / 100)} on={setE} />, and pull the point.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 440" className="art art--square" role="group" aria-label={`${N ? `The function of the stage ${N}, the first that is good enough at the point ${dec(x)}` : `The function of the stage ${MOST}, which is not yet good enough at the point ${dec(x)}`}, and below it how long each point has to wait, as far as this is at most ${MOST} stages`}>

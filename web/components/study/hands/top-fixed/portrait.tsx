@@ -44,7 +44,7 @@ export default function Portrait() {
   return (
     <>
       <p>
-        The trace is <Scrub value={t} min={-30} max={30} px={6} label="The trace, in tenths" show={(v) => dec(v / 10, 1)} on={setT} /> and the determinant <Scrub value={d} min={-20} max={30} px={6} label="The determinant, in tenths" show={(v) => dec(v / 10, 1)} on={setD} />.
+        The trace is <Scrub value={t} min={-30} max={30} px={6} label="The trace" show={(v) => dec(v / 10, 1)} on={setT} /> and the determinant <Scrub value={d} min={-20} max={30} px={6} label="The determinant" show={(v) => dec(v / 10, 1)} on={setD} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`Motions near the resting point: ${SAYS[f][0]}`}>

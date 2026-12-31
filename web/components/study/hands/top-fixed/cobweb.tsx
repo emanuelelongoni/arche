@@ -24,7 +24,7 @@ export default function Cobweb() {
   return (
     <>
       <p>
-        The step takes <i>x</i> to <Scrub value={a} min={10} max={220} px={4} label="The factor before the cosine, in hundredths" show={(v) => dec(v / 100)} on={setA} /> · cos <i>x</i>. Start at <Scrub value={s} min={-100} max={200} px={3} label="The start, in hundredths" show={(v) => dec(v / 100)} on={(v) => (setS(v), setN(0))} />.
+        The step takes <i>x</i> to <Scrub value={a} min={10} max={220} px={4} label="The factor before the cosine" show={(v) => dec(v / 100)} on={setA} /> · cos <i>x</i>. Start at <Scrub value={s} min={-100} max={200} px={3} label="The start" show={(v) => dec(v / 100)} on={(v) => (setS(v), setN(0))} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The curve meets the diagonal at about ${dec(p, 3)}, with a slope of about ${dec(slope, 3)}`}>

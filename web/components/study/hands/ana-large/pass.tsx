@@ -20,7 +20,7 @@ export default function Pass() {
   return (
     <>
       <p>
-        The radius of the circle is <Scrub value={at} min={-15} max={15} px={14} label="The radius, in tenths of a doubling" show={(v) => dec(2 ** (v / 10))} on={setAt} />, and there are <Scrub value={n} min={1} max={30} px={14} label="The number of steps" on={setN} /> steps. All values are divided by 3 to the power {n}.
+        The radius of the circle is <Scrub value={at} min={-15} max={15} px={14} label="The radius" show={(v) => dec(2 ** (v / 10))} on={setAt} />, and there are <Scrub value={n} min={1} max={30} px={14} label="The number of steps" on={setN} /> steps. All values are divided by 3 to the power {n}.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 360" className="art art--square" role="img" aria-label={`The values on the circle. The largest is ${nice(top)}, the average ${dec(mean, 4)}.`}>

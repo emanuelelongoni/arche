@@ -88,7 +88,7 @@ The given triangle has the same angles. So it is similar to the one that we have
 In a triangle draw at each corner the two rays that divide its angle into three equal parts. The three points in which the two rays beside each side meet are the corners of an equilateral triangle.
 :::
 
-This is the idea of John Conway's proof. *One may begin with the end if what one builds is, up to similarity, everything that there is.* Here it works because the angles determine a triangle up to similarity. This works also if the three sides are given: they determine the angles, one begins with an inner side of length $1$, and at the end one enlarges the whole figure until its sides have the given lengths.
+This is the idea of John Conway's proof. *One may begin with the end if the claim passes from a figure to every similar one, and if what one builds is, up to similarity, everything that there is.* Here it works because a similarity keeps thirds of angles and equal lengths, and because the angles determine a triangle up to similarity. This works also if the three sides are given: they determine the angles, one begins with an inner side of length $1$, and at the end one multiplies all lengths by the ratio of a given side to the side that has been built in its place.
 
 ::drills end
 

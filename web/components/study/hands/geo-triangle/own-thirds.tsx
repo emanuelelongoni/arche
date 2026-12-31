@@ -37,7 +37,7 @@ export default function OwnThirds() {
             <p>Move the corners. What changes, and what does not?</p>
           </>
         ) : (
-          <p>The three corners are on one line, so they do not form a triangle. Move one of them to see the rays.</p>
+          <p>The three corners are on one line, so they do not form a triangle. Move the corners to three different places that are not on one line, and the rays appear.</p>
         )}
       </div>
     </div>

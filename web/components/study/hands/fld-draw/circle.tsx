@@ -48,7 +48,7 @@ export default function Circle() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">{eq(s, q)}</p>
           <p>
-            {roots.length === 2 ? `The circle meets the axis at ${near(roots[0])} and ${near(roots[1])}.` : roots.length === 1 ? `The circle touches the axis at ${near(roots[0])}.` : s === 0 && q === 1 ? "The two ends are the same point." : "The circle misses the axis. There is no real solution."}
+            {roots.length === 2 ? `The circle meets the axis at ${near(roots[0])} and ${near(roots[1])}.` : roots.length === 1 ? `The circle touches the axis at ${near(roots[0])}.` : s === 0 && q === 1 ? "The two ends are the same point, and the circle is only this point. It misses the axis." : "The circle misses the axis. There is no real solution."}
           </p>
           <p>
             The end of the diameter is ({signed(s)}, {signed(q)})

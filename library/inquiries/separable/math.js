@@ -17,7 +17,7 @@ export const at = (f, x, p) => f.reduceRight((s, c) => mod(s * x + c, p), 0);
 /** A polynomial for a formula. */
 export const written = (f, z = "x") => trim(f).map((c, i) => [c, i]).filter(([c]) => c).reverse().map(([c, i]) => `${c > 1 || !i ? c : ""}${i ? z : ""}${i > 1 ? `^{${i}}` : ""}`).join(" + ") || "0";
 
-/** x³ + bx + c modulo p: its double root, or undefined. */
+/** x³ + bx + c modulo p: its multiple root (double or triple), or undefined if it has none. */
 export const tip = (b, c, p) => range(p).find((r) => mod(b + 3 * r * r, p) === 0 && mod(c - 2 * r ** 3, p) === 0);
 
 /** (x² + a)³ − (x³ + bx + c)², the coefficients from x⁴ down to 1. */

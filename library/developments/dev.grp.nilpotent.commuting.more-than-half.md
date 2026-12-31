@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Choose two elements of a finite group at random. The same one may come twice. The chance that they commute is called the *commuting probability* of the group, or its commutativity degree. In the group of the symmetries of a square it is $\frac58$, in the group of the symmetries of a triangle $\frac12$.
+Choose two elements of a finite group at random, one after the other and independently, each time with the same chance for every element. The same one may come twice. The chance that they commute is called the *commuting probability* of the group, or its commutativity degree. In the group of the symmetries of a square it is $\frac58$, in the group of the symmetries of an equilateral triangle $\frac12$. (All polygons in this reading are regular.)
 
 Here is a third group. Its elements are the triples $(a, b, c)$, where $a$ and $b$ are pairs of bits and $c$ is one bit. One multiplies them by
 
@@ -27,9 +27,11 @@ The quickest way to a chance is [to count classes](/read/dev.grp.actions.orbit-c
 
 ::live grp-nilpotent/share
 
-For a direct product [the chances are multiplied][^mult]. So $\frac58 \cdot \frac58 = \frac{25}{64}$ is already less than one half, and with a commutative factor nothing changes. For a polygon with $n$ corners the chance is about $\frac14$ if $n$ is large. If you go through *all* groups with at most $100$ elements, you find above one half only three numbers: $1$, $\frac58$ and $\frac{17}{32}$.
+For a direct product [the chances are multiplied][^mult]. So $\frac58 \cdot \frac58 = \frac{25}{64}$ is already less than one half, and with a commutative factor nothing changes. For a polygon with $n$ corners the chance is [about $\frac14$ if $n$ is large][^poly]. If you go through *all* groups with at most $100$ elements, you find above one half only three numbers: $1$, $\frac58$ and $\frac{17}{32}$.
 
 [^mult]: Two pairs $(g, h)$ and $(g', h')$ commute exactly if $g$ commutes with $g'$ and $h$ with $h'$. For random elements these are independent.
+
+[^poly]: Each turn is conjugate only to itself and its inverse. The reflections form one class if $n$ is odd, and two if $n$ is even. For let $r$ be the turn through one corner and $s$ a reflection, and number the reflections $r^is$ by $i$ modulo $n$. Conjugating with $r$ carries $i$ to $i + 2$, and conjugating with $s$ carries $i$ to $-i$. The elements $r$ and $s$ generate the group. So for odd $n$ one gets from $0$ to each number, and for even $n$ exactly to the even ones, and from $1$ to the odd ones. So there are $\frac{n+3}2$ classes for odd $n \ge 3$ and $\frac{n+6}2$ for even $n \ge 4$. One divides this by $2n$.
 
 :::recall guess
 Compare with what you found:
@@ -56,7 +58,7 @@ So such elements are very rare. It is tempting to stop here and say that the row
 
 ## A product of two good ones
 
-Here one needs an idea. Suppose that $u$ has $m(u) \ge 3$. We write $u = x \cdot x^{-1}u$, and choose $x$ so that both factors are good, that is, $m(x) = 2$ and $m(x^{-1}u) = 2$. What can go wrong? Either $m(x) \ne 2$, and $x$ lies in $Z$ or in one of the $t$ cosets. Or $m(x^{-1}u) \ne 2$. These are again [at most $t + 1$ cosets of elements $x$][^four]. Together at most $2t \le 4$ cosets are bad.
+Here one needs an idea. Suppose that $u$ has $m(u) \ge 3$. We write $u = x \cdot x^{-1}u$. For this fixed $u$ we call $x$, and its coset $xZ$, *good* if both factors have two conjugates, that is, if $m(x) = 2$ and $m(x^{-1}u) = 2$. What can go wrong? Either $m(x) \ne 2$, and $x$ lies in $Z$ or in one of the $t$ cosets. Or $m(x^{-1}u) \ne 2$. These are again [at most $t + 1$ cosets of elements $x$][^four]. Together at most $2t \le 4$ cosets are bad.
 
 And there are more than four cosets. For $C(u)$ contains $Z$ and also $u$, which is not in $Z$. So $C(u)$ has at least two cosets of $Z$, and $n \ge 3 \cdot 2 = 6$. *So there is a good $x$.*
 
@@ -114,7 +116,9 @@ It remains to find out which $n$, the number of cosets of the centre, is possibl
 Let $G$ be a finite group in which the commutators generate a subgroup $\{e, t\}$ with two elements. Then the centre has $4^s$ cosets for some $s \ge 1$, and $d = \frac12(1 + 4^{-s})$. Every $s \ge 1$ occurs.
 :::
 
-Why a power of $4$? Take two elements $x, y$ that do not commute. Let $D$ consist of all elements that commute with both. Then $G$ has four cosets of $D$, for an element $g$ is described by [the two values $[x, g]$ and $[y, g]$][^values], and all four combinations occur.
+Here we do not suppose that $d > \frac12$, but what we need is true again. Conjugating takes commutators to commutators and $e$ to $e$, so it takes $t$ to $t$. So all commutators commute with everything, and we are in class two. For $x \notin Z$ the map $g \mapsto [x, g]$ is a homomorphism onto $\{e, t\}$, and $C(x)$ is its kernel. So the row of $x$ is half full, and the formula for $d$ holds.
+
+Why a power of $4$? Take two elements $x, y$ that do not commute. Let $D$ consist of all elements that commute with both. Then $G$ has four cosets of $D$. For two elements $g$ lie in the same coset of $D$ exactly if they have [the same two values $[x, g]$ and $[y, g]$][^values], and all four combinations occur.
 
 [^values]: $g \mapsto ([x, g], [y, g])$ is a homomorphism to $\{e, t\} \times \{e, t\}$, because we are in class two, and $D$ is its kernel. The image of $x$ is $(e, t)$ and that of $y$ is $(t, e)$. So everything is reached, and $G$ is generated by $D$, $x$ and $y$.
 
@@ -126,7 +130,9 @@ An element of the centre of $G$ lies in $D$ and commutes with all of $D$. The ot
 So the number of cosets of $Z$ in $G$ is $4$ times the number of cosets of $Z$ in $D$, and $Z$ is the centre of $D$. In $D$ one does the same again, as long as two elements do not commute. Each time a factor $4$ is split off, and at the end the group is commutative, and the factor is $1$.
 :::
 
-The groups at the beginning show that each $s$ occurs: take lists $a$ and $b$ of $s$ bits, and add $a_1b'_1 + \cdots + a_sb'_s$ in the last entry. For $s = 1$ this is the group of the square, for $s = 2$ it is the group with $32$ elements.
+The groups at the beginning show that each $s$ occurs: take lists $a$ and $b$ of $s$ bits, and add $a_1b'_1 + \cdots + a_sb'_s$ in the last entry. For $s = 1$ [this is the group of the square][^one], for $s = 2$ it is the group with $32$ elements.
+
+[^one]: The elements $(1, 0, 0)$ and $(0, 1, 0)$ have order $2$. Their product is $(1, 1, 1)$, and its square is $(0, 0, 1)$. So the product has order $4$, and the two elements behave like two reflections of the square whose product is a quarter turn. They generate all eight triples.
 
 :::atom grp.quiet.more-than-half | More than half
 Let more than half of all pairs of a finite group commute. Then $d = 1$, or $d = \frac12(1 + 4^{-s})$ with a whole number $s \ge 1$. So the group is nilpotent of class at most $2$.

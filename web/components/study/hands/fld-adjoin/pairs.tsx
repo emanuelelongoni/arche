@@ -65,7 +65,7 @@ export default function Pairs() {
               : p.length === 1
                 ? gcd(m, n) === 1
                   ? `It could not be otherwise: ${m} and ${n} have no common divisor except 1.`
-                  : `The common divisor ${gcd(m, n)} of the degrees would have allowed help.`
+                  : `The common divisor ${gcd(m, n)} of the degrees does not exclude help, but there is none.`
                 : `Count the ones in the whole table: ${m} rows with ${p[0].row} each, or ${n} columns with ${p[0].column} each.`}
           </p>
         </div>

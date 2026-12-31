@@ -23,7 +23,9 @@ $$A^4-2A^3-5A^2+10A-5=0 .$$
 
 [^crossing]: If the crossing divides the width in the ratio $t:(1-t)$, seen from the foot of the long ladder, then its height is $tA$, and also $(1-t)B$. Both are $1$. So $t=\frac1A$ and $1-t=\frac1B$.
 
-Its solution is $A=2.7357\ldots$, and the alley is $1.2311\ldots$ metres wide. Now take ruler and compass and *draw* the width, exactly. The equation has the degree $4$, and so has [the number $A$][^irreducible]. That is a power of $2$. So [the test with degrees][^test] has no objection.
+The height $A$ is greater than $1$, and there is [only one such solution][^only], $A=2.7357\ldots$ So the alley is $1.2311\ldots$ metres wide. Now take ruler and compass and *draw* the width, exactly. The equation has the degree $4$, and so has [the number $A$][^irreducible]. That is a power of $2$. So [the test with degrees][^test] has no objection.
+
+[^only]: For $A>1$ we have $B=\frac A{A-1}$, and the equation says $A^2-\left(\frac A{A-1}\right)^2=5$. For $A>1$ the left side increases. At $2.735723$ it is below $5$, and at $2.735724$ it is above $5$.
 
 [^test]: [Which lengths are out of reach?](/read/dev.fld.draw.required.out-of-reach)
 
@@ -83,7 +85,7 @@ The alley has a width, and everybody can measure it. But no ruler and compass ca
 "Every real number whose degree over $\mathbb{Q}$ is a power of $2$ can be drawn." This is false. The height $A$ of the ladder has degree $4$ and cannot be drawn.
 :::
 
-The same calculation with letters gives a test for all equations of degree $4$. There it also turns out what $\theta$ is. If $x_1,x_2$ are the roots of the first factor and $x_3,x_4$ those of the second, then $q=x_1x_2$ and $s=x_3x_4$. So $\theta=x_1x_2+x_3x_4$. There are three ways to put four roots into two pairs, and so [the equation for $\theta$ has degree $3$][^pairs].
+The same calculation with letters gives a test for all equations of degree $4$ with rational coefficients. (One first divides by the leading coefficient.) There it also turns out what $\theta$ is. If $x_1,x_2$ are the roots of the first factor and $x_3,x_4$ those of the second, then $q=x_1x_2$ and $s=x_3x_4$. So $\theta=x_1x_2+x_3x_4$. There are three ways to put four roots into two pairs, and so [the equation for $\theta$ has degree $3$][^pairs].
 
 [^pairs]: ![pairs]
   Four roots and the three ways to form pairs. Each of them belongs to a root of the cubic.
@@ -97,7 +99,9 @@ $$g=Y^3-bY^2+(ac-4d)Y-(a^2d-4bd+c^2).$$
 (b) If $g$ has no rational root, no irrational real root of $f$ can be drawn.
 :::
 
-Part (b) we have just seen. In part (a) the rational number $\theta$ helps to find everything: $q$ and $s$ are the roots of $T^2-\theta T+d$, and $p$ and $r$ are the roots of $T^2-aT+(b-\theta)$. Then two quadratic equations are left. These are square roots, but some of them may be roots of *negative* numbers. That real roots can nevertheless be drawn needs a word, and we come to it below.
+Part (b) we have just seen. In part (a) the rational number $\theta$ [comes from one of the three ways to form pairs][^every]. It helps to find everything: $q$ and $s$ are the roots of $T^2-\theta T+d$, and $p$ and $r$ are the roots of $T^2-aT+(b-\theta)$. There are two ways to match them, and one takes a way with $ps+qr=c$. Then two quadratic equations are left. These are square roots, but some of them may be roots of *negative* numbers. That real roots can nevertheless be drawn needs a word, and we come to it below.
+
+[^every]: Take four letters for the roots. The calculation shows that each of the three sums $x_ix_j+x_kx_l$ is a root of $g$. With letters the three sums are different. So $g$ is the product of the three factors $Y-(x_ix_j+x_kx_l)$. This stays true if one inserts numbers for the letters, also if some of them are equal. So $g$ has no other roots than these sums.
 
 ::live fld-draw/quartic
 
@@ -119,12 +123,14 @@ That is what Galois theory offers. But it needs a field that contains, with one 
 
 [^correspondence]: The larger the field, the smaller the group that fixes it. [The correspondence of Galois](/atom/fld.galois.correspondence)
 
-For $z=\sqrt[4]2$ the group $G$ has $8$ elements, and $H$ has $2$. One subgroup of order $4$ [lies between them][^ladder]. For $z=A$ the group $G$ has $24$ elements, all permutations of the four roots. $H$ has $6$ elements, all permutations of the other three. And between them there is nothing.
+For $z=\sqrt[4]2$ the group $G$ has $8$ elements, and $H$ has $2$. One subgroup of order $4$ [lies between them][^ladder]. For $z=A$ the group $G$ has [$24$ elements][^all], all permutations of the four roots. $H$ has $6$ elements, all permutations of the other three. And between them there is nothing.
+
+[^all]: We have $|G|=4\cdot|H|$, since $A$ has degree $4$. The field $N$ contains the roots of $Y^3+5Y^2+20$, for they are sums of products of roots. This polynomial is irreducible, so $3$ divides $|G|$ and therefore $|H|$. It has only one real root, since its values at the two points $-\frac{10}3$ and $0$ with derivative $0$ are both positive. So $N$ is not real, and complex conjugation is a symmetry of order $2$ that fixes $A$. So $2$ divides $|H|$ too. But $H$ permutes the other three roots, and only the identity leaves all of them in place. So $|H|=6$.
 
 [^ladder]: ![lattice]
   From the group of a number down to the group that fixes the number. On the left there is a stop half way, on the right there is none. The numbers are the orders.
 
-When is there always a stop? The answer lies in the *order of $G$*, not in the degree of $z$.
+When can one go all the way from $\mathbb{Q}$ to $\mathbb{Q}(z)$ in steps of degree $2$? The answer lies in the *order of $G$*, not in the degree of $z$.
 
 :::atom fld.reach.galois-criterion | All roots together decide
 Let $z$ be a real algebraic number, and let $N\subseteq\mathbb{C}$ be the field that all complex roots of its minimal polynomial generate. Then $z$ can be drawn with ruler and compass if and only if $[N:\mathbb{Q}]$ is a power of $2$.
@@ -132,7 +138,9 @@ Let $z$ be a real algebraic number, and let $N\subseteq\mathbb{C}$ be the field 
 In this case there is a tower of steps of degree $2$ from $\mathbb{Q}$ to $\mathbb{Q}(z)$, inside $\mathbb{Q}(z)$.
 :::
 
-One direction resembles what we know. If $z$ can be drawn, it lies in a tower with square roots. One makes the tower larger. With each root $\sqrt a$ one also adjoins the square roots of all the images of $a$ under the symmetries. These are square roots again, so the degree stays a power of $2$. And now the field contains with $z$ all other roots, so it contains $N$.
+One direction resembles what we know. If $z$ can be drawn, it lies in a tower with square roots. One makes the tower larger, floor by floor, so that each floor $P$ contains with every number [all the other roots][^larger] of its minimal polynomial. If the old tower goes on with $\sqrt a$, one adjoins to $P$ the square roots of all the images of $a$ under the symmetries of $P$. These are square roots again, so the degree stays a power of $2$. And at the end the field contains with $z$ all other roots, so it contains $N$.
+
+[^larger]: One begins with $P=\mathbb{Q}$. Let $P$ have this property, and let $P'$ be the field after one floor. Take a map of $P'$ into $\mathbb{C}$ that respects sums and products and keeps $1$. It sends $P$ to itself, so on $P$ it is a symmetry. So it permutes the images of $a$, and each of their square roots goes to a square root of an image. So it sends $P'$ to itself, and $P'$ has the property too. [The proof in full](/atom/fld.reach.galois-criterion.proof)
 
 The other direction is the beautiful one. Let the order of $G$ be a power of $2$. We need a tower of *real* fields.
 
@@ -142,18 +150,18 @@ The first idea: choose a chain of subgroups from $G$ down to the trivial group, 
 The field $N$ need not be real. For $\sqrt[4]2$ it contains $i$. In such a chain a field like $\mathbb{Q}(i)$ may be the first step. Then one has a tower to $z$ that is not a tower of real fields, and the criterion for drawings does not speak about it.
 :::
 
-The repair is as short as it is clever. One does not go down to the trivial group but only to $H$. In a group whose order is a power of $2$, each subgroup $H\ne G$ lies [in a subgroup of index $2$][^pgroup]. Call it $G_1$. If $H\ne G_1$, then the same holds in $G_1$, and so on:
+The repair is as short as it is clever. One goes down only as far as $H$, and stops there. (If $z$ is rational, then $H=G$ and there is nothing to do. For $z=\sqrt2$ the group $H$ is itself the trivial one.) In a group whose order is a power of $2$, each subgroup $H\ne G$ lies [in a subgroup of index $2$][^pgroup]. Call it $G_1$. If $H\ne G_1$, then the same holds in $G_1$, and so on:
 
 $$G\supset G_1\supset G_2\supset\dots\supset H .$$
 
-[^pgroup]: A proper subgroup lies in a maximal one, and in a group whose order is a power of a prime $p$ a maximal subgroup has index $p$. [Maximal subgroups of $p$-groups](/atom/grp.pgroups.maximal-subgroups)
+[^pgroup]: In a finite group a proper subgroup lies in a maximal one, and in a finite group whose order is a power of a prime $p$ a maximal subgroup has index $p$. [Maximal subgroups of $p$-groups](/atom/grp.pgroups.maximal-subgroups)
 
 To this belongs a chain of fields from $\mathbb{Q}$ to the field that $H$ fixes, and this is $\mathbb{Q}(z)$. All of them lie in $\mathbb{Q}(z)$, and $z$ is a real number. So they are all real, without any effort.
 
 :::pause
-Read this again, and answer: does a drawing ever *need* a detour outside $\mathbb{Q}(z)$?
+Read this again, and answer: does a *tower* for $z$ ever need a field outside $\mathbb{Q}(z)$?
 +++
-No. If $z$ can be drawn in any way, then $[N:\mathbb{Q}]$ is a power of $2$. Then there is a tower inside $\mathbb{Q}(z)$. So all the square roots that one takes can be chosen in the field of the number itself. The detours were possible, but they never helped.
+No. If $z$ can be drawn in any way, then $[N:\mathbb{Q}]$ is a power of $2$. Then there is a tower inside $\mathbb{Q}(z)$. So all the square roots that one takes can be chosen in the field of the number itself. (This speaks about the numbers that one calculates. The points that one marks on the way, for example to halve a segment, may have other coordinates.)
 :::
 
 This also settles the open point in the test for degree $4$. If $\theta$ is rational, all four roots come from square roots, perhaps of negative numbers. So $N$ lies in a field whose degree is a power of $2$, and $[N:\mathbb{Q}]$ is a power of $2$ as well. And then each real root of $f$ can be drawn.
@@ -181,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - No: a number of degree $4$ need not be drawable. The two ladders are an example.
 - To exclude all drawings, also the ones with detours, look at the last field before the number appears.
-- For an equation of degree $4$ one looks for a rational root of a cubic. Its roots are the sums $x_1x_2+x_3x_4$.
+- For an equation of degree $4$ with rational coefficients and leading coefficient $1$ one looks for a rational root of a cubic. If there is one, all real solutions can be drawn, and if not, no irrational one. The roots of the cubic are the sums $x_1x_2+x_3x_4$.
 - What decides is the field of *all* roots of the minimal polynomial. Its degree must be a power of $2$.
 - Then the square roots can be found inside the field of the number, because one climbs from the subgroup that fixes it.
 :::
@@ -217,7 +225,7 @@ Let $u$ and $v$ be rational, $v>0$ not a square of a rational number, and $u+\sq
 
 (c) Find $[N:\mathbb{Q}]$ for $z=\sqrt{2+\sqrt2}$ and for $z=\sqrt{1+\sqrt2}$.
 +++ hint
-The other roots are $-z$ and $\pm z'$ with $z'^2=u-\sqrt v$. What is $zz'$?
+The roots of $(X^2-u)^2-v$ are $\pm z$ and $\pm z'$ with $z'^2=u-\sqrt v$. (This need not be the minimal polynomial of $z$.) What is $zz'$?
 +++
 (a) $z$ comes from two real square roots, so it can be drawn. It is a root of $(X^2-u)^2-v$, and all roots of this polynomial are $\pm z$ and $\pm z'$ with $z'^2=u-\sqrt v$. So $N\subseteq\mathbb{Q}(\sqrt v)(z)(z')$, and each of these three steps has degree $1$ or $2$. So $[N:\mathbb{Q}]$ divides $8$.
 

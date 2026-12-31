@@ -4,7 +4,7 @@ piles:
   title: How many rounds?
   show: 2
   place: before "Counting from below"
-  note: '*The class is the number of rounds* that is enough for every choice.'
+  note: '*The class is the smallest number of rounds* that is enough for every beginning and every choice.'
   items:
   - id: dev.grp.nilpotent.two-series.eight-lamps/classes
     marks:
@@ -63,7 +63,7 @@ piles:
     - 0
     - 3
     explanation: $D_4$ has class $2$ and $C_3$ class $1$, so the product has class $2$. $32$ is a power of $2$. In $D_6$ and in $S_4$ there is a subgroup
-      like the symmetries of a triangle, and there the game never ends. It is tempting to say yes for $S_4$, because pairing commutators with commutators
+      like the symmetries of an equilateral triangle. There one can go on for ever, if one begins with a turn of order $3$ and takes the same reflection each time. It is tempting to say yes for $S_4$, because pairing commutators with commutators
       does end there. Here one entry is new in each round.
     lean:
       status: open
@@ -85,7 +85,7 @@ piles:
     - So there is a $k$ with $\gamma_{k+1} = \gamma_k$.
     - So $\gamma_k = \{e\}$, and $G$ is nilpotent.
     answer: 3
-    explanation: The series stops, but it may stop above $\{e\}$. For the symmetries of a triangle it stops at the three turns. When you meet a descending
+    explanation: The first line is right, because each $\gamma_i$ is normal. The series stops, but it may stop above $\{e\}$. For the symmetries of a triangle it stops at the three turns. When you meet a descending
       chain in a finite group, ask at which subgroup it stops, and not whether it stops.
     lean:
       status: open
@@ -184,7 +184,7 @@ piles:
   title: Is it nilpotent?
   show: 2
   place: before "What to take with you"
-  note: '*A central part does no harm.* Any other normal subgroup may be moved from outside.'
+  note: '*A central part does no harm.* If a normal subgroup is not central, conjugation moves some of its elements.'
   items:
   - id: dev.grp.nilpotent.two-series.eight-lamps/which-facts
     marks:
@@ -216,8 +216,9 @@ piles:
     - 0
     - 1
     - 3
-    explanation: $81 = 3^4$. In the second case the class is at most $2$. In the third case $G$ need not be nilpotent, although it is solvable. The difference
-      between the second and the third is whether elements from outside can move $N$. In a subgroup one plays with fewer elements.
+    explanation: $81 = 3^4$. In the second case the class is at most $2$. In the third case $G$ need not be nilpotent, although it is solvable. Conjugation
+      fixes each element of the centre. In the third case it may move elements inside $N$, and then the game may have no end. Whoever plays in a subgroup plays
+      in the whole group too, so the same number of rounds is enough.
     lean:
       status: open
   - id: dev.grp.nilpotent.two-series.eight-lamps/class-by-quotient
@@ -243,7 +244,7 @@ piles:
     - Each element of $Z$ was gone after one round.
     - $\gamma_3$ is not the centre.
     answer: 0
-    explanation: 'Dividing by the centre takes away the last step from below: $5 - 1 = 4$. In $G/\gamma_3$ all commutators with two rounds are trivial,
+    explanation: 'Dividing by the centre $Z_1$ takes away the first step from below: $5 - 1 = 4$. In $G/\gamma_3$ all commutators with two rounds are trivial,
       so the class is at most $2$. If it were smaller, $\gamma_2 = \gamma_3$, and then the series would have stopped above $\{e\}$.'
     lean:
       status: open

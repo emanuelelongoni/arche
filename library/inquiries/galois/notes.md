@@ -18,7 +18,7 @@ The proof of the main theorem is put together here from known parts: subalgebras
 
 ## On trust
 
-Nothing in the main line. Reported without proof: the groups that occur over the rational numbers, the theorem of Stone and Weierstrass (linked), fields in between for infinite extensions (linked), all 24 permutations for $x^4 + 8x - 12$ (linked), all 120 for $x^5 - x - 1$ (linked), one element for finite fields (linked).
+Nothing in the main line. Reported without proof: the groups that occur over the rational numbers, the theorem of Stone and Weierstrass (linked), the correspondence for infinite extensions (linked: `fld.infinite-galois.krull`, and an example in `fld.infinite-galois.false-index`), all 24 permutations for $x^4 + 8x - 12$ (linked), all 120 for $x^5 - x - 1$ (linked), one element for finite fields (linked).
 
 ## Theorems
 
@@ -39,4 +39,4 @@ The readings of the inquiry prove the correspondence with the shortest solution 
 
 ## Checked, and not
 
-`check.mjs` tests the pieces and the numbers in the text, counts all worlds modulo 2 and 3 on three places by force, all partitions that the four groups respect, and the 76 chords. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and every piece was used at both widths and brought to its goal once. One Opus 5.6 session that did not write the page has reviewed it; the sections "From the other side" and "A helper from outside" go back to its report. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody outside this work has reviewed the mathematics.
+`check.mjs` tests the pieces and the numbers in the text (the ten sums only by numbers, their proof is in "Try tensums"), counts all worlds modulo 2 and 3 on three places by force, all partitions that the four groups respect, and the 76 chords. All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and every piece was used at both widths and brought to its goal once. One Opus 5.6 session that did not write the page has reviewed it; the sections "From the other side" and "A helper from outside" go back to its report. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody outside this work has reviewed the mathematics.

@@ -118,7 +118,9 @@ export const pieces = {
       const v = X.sixValues(c), k = X.classes(v, X.close), n = X.sizes(k), u = 175 / Math.max(3, ...v.map((p) => Math.hypot(...p)));
       svg.replaceChildren();
       seg(svg, [[-196, 0], [196, 0]], "values__axis"), seg(svg, [[0, -196], [0, 196]], "values__axis");
-      n.forEach((m, i) => { const [x, y] = v[k.indexOf(i)]; dot(svg, [u * x, -u * y], 17, "values__dot"), text(svg, [u * x, 6 - u * y], "values__num", m); });
+      const points = n.map((_, i) => v[k.indexOf(i)]).map(([x, y]) => [u * x, -u * y]), { r, at, beside } = X.marks(points);
+      points.forEach((p) => dot(svg, p, r, "values__dot"));
+      n.forEach((m, i) => text(svg, [at[i][0], at[i][1] + 6], `values__num${beside ? " values__num--beside" : ""}`, m));
       say(it, terms([[c[0], "\\sqrt[3]2"], [c[1], "\\omega\\sqrt[3]2"], [c[2], "\\omega"]]));
       say(says, X.saysSix(v));
     };

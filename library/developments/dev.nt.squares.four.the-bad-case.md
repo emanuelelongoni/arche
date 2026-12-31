@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-$7 = 4 + 1 + 1 + 1$, and three squares are not enough for it. $15$, $23$, $28$ and $31$ need four squares too. Look for a number that needs five. Nobody has ever found one.
+$7 = 4 + 1 + 1 + 1$, and three squares are not enough for it. $15$, $23$, $28$ and $31$ need four squares too, as we shall see at the end. Look for a positive integer that needs five. Nobody has ever found one.
 
 :::write guess line
 Will somebody find one, one day, perhaps with a million digits? What would you have to show, so that nobody needs to look any more?
@@ -19,7 +19,7 @@ For two squares [we came down from a multiple of a prime to the prime itself](/r
 
 ## A beginning for every prime
 
-$31$ is $3$ modulo $4$. So $-1$ is not a square modulo $31$, and no number $a^2 + 1$ is divisible by $31$. But
+$31$ is a prime and $3$ modulo $4$. [If such a prime divides $x^2 + y^2$, it divides both $x$ and $y$](/read/dev.nt.squares.which.three-comes-twice). So it does not divide $a^2 + 1^2$, for any integer $a$. In other words, $-1$ is not a square modulo $31$. But
 
 $$4^2 + 13^2 + 1^2 = 186 = 6 \cdot 31 .$$
 
@@ -31,7 +31,7 @@ How many different remainders do the squares $0^2, 1^2, 2^2, \dots, 15^2$ have m
 If $a^2 \equiv c^2$, then $31$ divides $(a - c)(a + c)$. For different numbers between $0$ and $15$ this cannot be, since $a + c \le 29$. So there are $16$ different remainders. The numbers $-1 - b^2$ have $16$ different ones too, for the same reason.
 :::
 
-Together these are $32$ remainders, and there are only $31$. *So one of them occurs in both lists:* $a^2 \equiv -1 - b^2$. Here $31$ can be replaced by any odd prime $p$: there are $\frac{p+1}2$ remainders in each list, together $p + 1$. [The same count solves many equations modulo $p$.](/read/dev.nt.quadratic.formulas.every-second-number)
+Together these are $32$ remainders, and there are only $31$. *So one of them occurs in both lists:* $a^2 \equiv -1 - b^2$. Here $31$ can be replaced by any odd prime $p$: there are $\frac{p+1}2$ remainders in each list, together $p + 1$. For $p = 2$ there is a pair too, since $-1 \equiv 1^2 + 0^2$. So the answer is: for every prime. [The same count solves many equations modulo $p$.](/read/dev.nt.quadratic.formulas.every-second-number)
 
 :::atom nt.counting-squares.minus-one | Minus one is a sum of two squares modulo a prime
 Let $p$ be an odd prime. There are integers $a, b$ with $|a|, |b| < \frac p2$ and an integer $m$ with $1 \le m < p$ such that $a^2 + b^2 + 1 = mp$.
@@ -53,7 +53,7 @@ Let $u = a_1 + a_2 i$ and $v = a_3 + a_4 i$. What is the determinant? Multiply t
 The determinant is $a_1^2 + a_2^2 + a_3^2 + a_4^2$. The product of the matrices for $(u, v)$ and $(s, t)$ has the first column $us - \bar vt$ and $vs + \bar ut$, and the second column has the shape that belongs to it: $-u\bar t - \bar v\bar s$ and $-v\bar t + \bar u\bar s$. So the product is of the same kind. Determinants multiply. So *the product of two sums of four squares is a sum of four squares.*
 :::
 
-If one writes it out, there are four sums with four products each.
+If one writes it out, there are four sums with four products each. We take $s = b_1 + b_2i$ and $t = b_3 + b_4i$, and we multiply in the other order, with the matrix for $(s, t)$ on the left. This does not change the product of the determinants. The first column is then $su - \bar tv = z_1 + z_2i$ and $tu + \bar sv = z_3 + z_4i$, with the following numbers.
 
 :::atom nt.squares.euler-four | Products of sums of four squares
 For all integers
@@ -67,7 +67,7 @@ Euler found this rule in $1748$, long before there were matrices. Because of it,
 
 ## One step
 
-Let $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$. As before take the smallest remainders $u_1, \dots, u_4$ of the four numbers modulo $m$. The sum of their squares is a multiple of $m$, say $mm'$. Now use the rule with
+Let $p$ be an odd prime and $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$ with $1 \le m < p$. If $m = 1$, we have reached our goal and stop. So let $m > 1$. As before take the smallest remainders $u_1, \dots, u_4$ of the four numbers modulo $m$. The sum of their squares is a multiple of $m$, say $mm'$. Now use the rule with
 
 $$\begin{aligned}(a_1, a_2, a_3, a_4) &= (x_1, x_2, x_3, x_4),\\
 (b_1, b_2, b_3, b_4) &= (u_1, -u_2, -u_3, -u_4) .\end{aligned}$$
@@ -86,21 +86,21 @@ So $m^2$ can be cancelled, and $m'p$ is a sum of four squares. *But is $m'$ smal
 
 ## The bad case
 
-For two squares the new multiple was at most $\frac m2$. Now there are four remainders, each at most $\frac m2$ in size. So
+We go back to the *smallest* remainders. For two squares the new multiple was at most $\frac m2$. Now there are four remainders, each at most $\frac m2$ in size. So
 
 $$u_1^2 + u_2^2 + u_3^2 + u_4^2 \le 4 \cdot \frac{m^2}4 = m^2,$$
 
 and we only get $m' \le m$. It could be that nothing is gained. Many would turn away here. But let us look closely at the case $m' = m$. Then all four remainders are as large as possible, $\pm\frac m2$. So each $x_j$ is $\frac m2$ times an *odd* number.
 
 :::pause
-Check this. Then think of the squares of odd numbers modulo $4$, and show that $m^2$ divides $mp$. Why can this not be, if $1 < m < p$?
+Check this. Then think of the squares of odd numbers modulo $4$, and show that $m^2$ divides $mp$. Why can this not be, if $p$ is a prime and $1 < m < p$?
 +++
-Then each $u_j$ must be as large as possible, $\pm\frac m2$. So $m$ is even, and each $x_j$ is $\frac m2$ plus a multiple of $m$. This is $\frac m2$ times an *odd* number. The square of an odd number is $1$ modulo $4$, so four of them add up to a multiple of $4$. So $x_1^2 + \dots + x_4^2$ is $\frac{m^2}4$ times a multiple of $4$, that is, a multiple of $m^2$. Then $m^2$ divides $mp$ and $m$ divides $p$, against $1 < m < p$.
+Then each $u_j$ must be as large as possible, $\pm\frac m2$. So $m$ is even, and each $x_j$ is $\frac m2$ plus a multiple of $m$. This is $\frac m2$ times an *odd* number. The square of an odd number is $1$ modulo $4$, so four of them add up to a multiple of $4$. So $x_1^2 + \dots + x_4^2$ is $\frac{m^2}4$ times a multiple of $4$, that is, a multiple of $m^2$. Then $m^2$ divides $mp$ and $m$ divides $p$. A prime $p$ has no divisor $m$ with $1 < m < p$.
 :::
 
-*So the bad case does not occur, because four odd squares add up to a multiple of $4$.* The other end, $m' = 0$, is excluded as before: then $m$ would divide all $x_j$, and again $m^2$ would divide $mp$. So $1 \le m' < m$, and the steps lead down to $1$. For odd primes the theorem is proved. Besides, $2 = 1 + 1 + 0 + 0$, and $0$ and $1$ are squares themselves. With the rule for products one reaches every number.
+*So the bad case does not occur, because four odd squares add up to a multiple of $4$.* The other end, $m' = 0$, is excluded as before: then $m$ would divide all $x_j$, and again $m^2$ would divide $mp$. So $1 \le m' < m$, and the steps lead down to $1$. For odd primes the theorem is proved. Besides, $2 = 1 + 1 + 0 + 0$, and $0$ and $1$ are squares themselves. With the rule for products one reaches every integer $n \ge 0$.
 
-:::atom nt.squares.four-squares | Every number is a sum of four squares
+:::atom nt.squares.four-squares | Every integer from 0 on is a sum of four squares
 For every integer $n \ge 0$ there are integers $x_1, x_2, x_3, x_4$ with
 $$n = x_1^2 + x_2^2 + x_3^2 + x_4^2 .$$
 :::
@@ -112,7 +112,7 @@ This was your answer:
 Joseph-Louis Lagrange proved the theorem in $1770$. Older proofs often treat even $m$ by a step of their own. As we have seen, this is not necessary. The multiples for $773$ and for $79$ [stand side by side here][^two].
 
 [^two]: ![two]
-  Left the way down for $773$ with two squares: $130, 25, 5, 1$. Right the way for $79$ with four squares: from $6^2 + 11^2 + 1^2 + 0^2 = 2 \cdot 79$ one step leads to $1$. The lengths are drawn on a logarithmic scale.
+  Left the way down for $773$ with two squares: $130, 25, 5, 1$. Right the way for $79$ with four squares: from $6^2 + 11^2 + 1^2 + 0^2 = 2 \cdot 79$ one step leads to $1$. Each of the two columns has a logarithmic scale of its own. So compare only lengths in the same column.
 
 ::drills bad
 
@@ -122,20 +122,20 @@ Joseph-Louis Lagrange proved the theorem in $1770$. Older proofs often treat eve
 Every natural number is a sum of three squares of integers.
 :::
 
-This is false. The squares up to $7$ are $0, 1, 4$, and no three of them add up to $7$. [Which numbers need the fourth square?](/read/dev.nt.squares.three.a-line-through-a-sphere)
+This is false. The squares up to $7$ are $0, 1, 4$, and no three of them add up to $7$. The squares modulo $8$ are $0, 1, 4$ too, and three of them never give $7$ modulo $8$. So $15$, $23$ and $31$ fail as well. And if $x^2 + y^2 + z^2 = 28$, then $x$, $y$ and $z$ are all even, because the squares of odd numbers are $1$ modulo $4$ and those of even numbers $0$. So $\left(\frac x2\right)^2 + \left(\frac y2\right)^2 + \left(\frac z2\right)^2 = 7$, and this cannot be. [Which numbers need the fourth square?](/read/dev.nt.squares.three.a-line-through-a-sphere)
 
-And why four, and not three, in the rule for products? [Such rules exist only in the dimensions $1, 2, 4$ and $8$](/atom/geo.quaternions.composition). This is a much deeper theorem.
+And why four, and not three, in the rule for products? We want a rule for $n \ge 1$ squares like the one above, for all real numbers $a_i$ and $b_k$: each $z_j$ is a sum of products $a_ib_k$ with fixed real numbers before them. [Among the integers $n \ge 1$ such rules exist only for $n = 1, 2, 4$ and $8$](/atom/geo.quaternions.composition). This is a much deeper theorem.
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Modulo an odd prime $-1$ is always a sum of two squares, because two lists of $\frac{p+1}2$ remainders cannot avoid each other.
+- Modulo an odd prime $-1$ is always a sum of two squares, because two lists of $\frac{p+1}2$ *different* remainders each cannot avoid each other.
 - Sums of four squares can be multiplied. The rule comes from matrices with complex entries.
 - The descent works as for two squares, but the estimate allows $m' = m$.
-- Look at the bad case. Four odd squares add up to a multiple of $4$, and so it cannot occur.
-- So every number is a sum of four squares: first the odd primes, then with $2 = 1 + 1$ all products.
+- Look at the bad case. Four odd squares add up to a multiple of $4$. So $m$ would divide the prime $p$, although $1 < m < p$, and this cannot be.
+- So every integer $n \ge 0$ is a sum of four squares: first the odd primes, then with $2 = 1 + 1$ all products, and besides $0$ and $1$.
 :::
 
 *What comes next?* [How many ways are there with four squares?](/read/dev.nt.squares.four-ways.eight-times) And [what do four squares have to do with the middles of cells?](/read/dev.nt.squares.halves.one-single-point)

@@ -49,19 +49,20 @@ def diagonals():
 
 def coprime_box():
     me = "dev.grp.nilpotent.finite.orders-that-multiply"
-    ex, ey, ez, o = (52, 0), (0, -44), (30, -20), (40, 156)
+    # The places of C2 x C3 x C5: five to the right, three upwards, two into the depth.
+    ex, ey, ez, o = (38, 0), (0, -44), (30, -20), (36, 156)
     at = lambda i, j, k: tuple(o[t] + i * ex[t] + j * ey[t] + k * ez[t] for t in (0, 1))
     out = []
-    for i in range(3):
+    for i in range(5):
         for j in range(3):
             out.append(path("h", at(i, j, 0), at(i, j, 1)))
     for k in (1, 0):
         for j in range(3):
-            out.append(path("h" if k else "l", at(0, j, k), at(2, j, k)))
-        for i in range(3):
+            out.append(path("h" if k else "l", at(0, j, k), at(4, j, k)))
+        for i in range(5):
             out.append(path("h" if k else "l", at(i, 0, k), at(i, 2, k)))
-        out += [dot("c" if k else "a", *at(i, j, k), 4) for i in range(3) for j in range(3)]
-    out += [text(92, 182, "p"), text(18, 116, "q"), text(178, 158, "r")]
+        out += [dot("c" if k else "a", *at(i, j, k), 4) for i in range(5) for j in range(3)]
+    out += [text(112, 182, "5"), text(16, 118, "3"), text(212, 162, "2")]
     save(me, "box", 190, out)
 
 

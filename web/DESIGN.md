@@ -26,6 +26,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/false/<name>` | The false claims of a subject, or of a family where a subject has too many for one page: first those paired with a theorem, then the rest. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
+| `/editorial` | For editors only: what they have said on the pages of the site, and who they are. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |

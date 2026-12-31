@@ -102,7 +102,7 @@ export const pieces = {
         if (e > 1) seg(svg, [[x - 34, y + 20], [x + 34, y - 20]], "places__glide");
         dot(svg, [x, y], 17, "places__dot"), text(svg, [x, y + 6], "places__num", e);
       }
-      say(says, `$x^{${n}} - t$ modulo ${p}: ${X.many(m, "different root")}, each ${e === 1 ? "once" : `${e} times`}. ${m > 1 ? "In an algebraically closed field a root can jump to the others." : "There is nowhere to jump."} ${e > 1 ? "And it can glide." : "It cannot glide."}`);
+      say(says, `$x^{${n}} - t$ modulo ${p}: ${X.many(m, "different root")}, each ${e === 1 ? "once" : `${e} times`}. Let $K = \\mathbb{F}_{${p}}(t)$ stand still, and adjoin one root $a$. ${m > 1 ? "An embedding of $K(a)$ into an algebraically closed field that contains $K$ can send $a$ to each of the other roots: it can jump." : "There is nowhere to jump."} ${e > 1 ? "In $K(a)$ itself a derivation can give $a$ any slope: it can glide." : "It cannot glide."}`);
     };
     box.append(side(slider("The number $n$", 2, 12, 1, n, (v) => ((n = v), draw())), choice([2, 3, 5].map((q) => [q, `Modulo ${q}`]), p, (q) => ((p = q), draw())), says));
     draw();

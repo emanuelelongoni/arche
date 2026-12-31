@@ -408,18 +408,20 @@ If $p = 2$, then $x^2 + 1 = (x+1)^2$. Let $y = (x+1)^kv$, where $x + 1$ does not
 
 Over the real numbers $e^{\arctan x}$ is a solution of this equation. The primes modulo which it has a solution other than $0$ among the fractions are just the odd primes that are [sums of two squares](A:ring.gauss.fermat). What has a function on the real line to do with this? More than one thinks.
 
-A function $y$ is called *algebraic* if it satisfies a polynomial equation whose coefficients are fractions in $x$ with rational coefficients, not all of them $0$. The function $\sqrt x$ is one. Is $e^x$ one?
+A function $y$ is called *algebraic* if it satisfies a polynomial equation whose coefficients are fractions in $x$ with rational coefficients, not all of them $0$. We look at a function on an interval where it is defined. The function $\sqrt x$ for $x > 0$ is one. Is $e^x$ one?
 
 :::try algebraic
-Let $a$ be a fraction in $x$ with rational coefficients, and let $y \ne 0$ be an algebraic function with $y' = ay$. Show that $y' = ay$ has a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions.
+Let $a$ be a fraction in $x$ with rational coefficients, and let $y \ne 0$ be an algebraic function with $y' = ay$ on an open interval in which no denominator of $a$ is $0$. Show that $y' = ay$ has a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions.
 +++ A hint
 Let $f$ be the minimal polynomial of $y$ over $\mathbb{Q}(x)$. All its roots satisfy the same differential equation. What does the product of the roots satisfy?
 +++ Another hint
 Let $c$ be this product and $d$ the number of roots. Then $c$ is in $\mathbb{Q}(x)$ and $c' = da\,c$. If the prime $p$ does not divide $d$, one can divide by $d$ modulo $p$.
 +++ Ours
+First we need a field that contains $y$. On the interval $y$ is a constant times $e^A$, where $A' = a$. So $y$ is one of the functions on the interval that are given by a power series near each point. If the product of two such functions is $0$, then one of them is $0$. So the quotients of such functions form a field. It contains $\mathbb{Q}(x)$ and $y$. In this field $y$ has a minimal polynomial $f$ over $\mathbb{Q}(x)$, and $f$ is irreducible.
+
 Let $d$ be the degree of $f$, and let $y_1 = y, y_2, \dots, y_d$ be its roots in a larger field. As $f' \ne 0$, there is by the law of the three cases exactly one derivation on each field $\mathbb{Q}(x, y_i)$ that continues the usual one, and $Dy_i = -\frac{f^D(y_i)}{f'(y_i)}$ is the same formula for all $i$. The equation $-\frac{f^D(y)}{f'(y)} = ay$ says that $f^D(y) + ay\,f'(y) = 0$. So $f$ divides the polynomial $f^D(z) + az\,f'(z)$, and this vanishes at all $y_i$. So $Dy_i = ay_i$ for all $i$. (In the field that all the roots generate one adjoins one root after the other, and $D$ is continued in one way only.)
 
-So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$, and it is not $0$.
+So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$. It is not $0$, for otherwise the irreducible $f$ would be $z$, and $y$ would be $0$.
 
 Multiply $c$ by a rational number such that $c = \frac uv$, where $u$ and $v$ have whole coefficients, and in neither of them all coefficients have a common divisor greater than $1$. Then modulo each prime $u$ and $v$ are not $0$. Let $p$ be a prime that does not divide $d$ and modulo which $a$ makes sense, that is, no denominator becomes $0$. Then $c' = da\,c$ also holds modulo $p$. Let $m$ be a whole number with $md = 1$ modulo $p$. For $Y = c^m$ we have
 $$\frac{Y'}Y = m\,\frac{c'}c = mda = a .$$
@@ -602,7 +604,7 @@ Take a system $Y' = AY$ for $n$ unknown functions, where the entries of the squa
 :::ours
 **Our answer.** It means that nothing moves *in the first order*. Whether this is the same as standing still depends on where one is.
 
-For a function on an interval of the real line it is the same, and so it is for fractions over the rational numbers. Where $p$ ones are $0$, all fractions in $x^p$ have the derivative $0$. They play the part of the constants, and over them $K(x)$ has only the dimension $p$. This is why one can decide modulo $p$ whether $y' = ay$ has a solution other than $0$ among the fractions, by differentiating $p$ times.
+For a function on an interval of the real line it is the same, and so it is for fractions over the rational numbers. Where $p$ ones are $0$, all fractions in $x^p$ have the derivative $0$. They play the part of the constants, and over them $K(x)$ has only the dimension $p$. This is why one can decide modulo $p$ whether $y' = ay$ has a solution other than $0$ among the fractions: one begins with $u = 1$ and replaces $u$ by $u' - au$, $p$ times. There is such a solution exactly if the result is $0$.
 
 At a root it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
 

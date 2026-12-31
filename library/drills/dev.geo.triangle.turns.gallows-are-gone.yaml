@@ -1,0 +1,124 @@
+owner: dev.geo.triangle.turns.gallows-are-gone
+piles:
+- name: products
+  title: One turn after another
+  show: 3
+  note: '*Add the angles first.* The sum says whether exactly one point stays in its place. If the angles add up to full turns, follow one point: either all points stay, or none.'
+  items:
+  - id: dev.geo.triangle.turns.gallows-are-gone/which-product
+    marks: {purpose: classify-a-product, capability: recognise, about: [geo.shapes.three-turns], needs: [], world: turns of the plane, load: 1}
+    form: choice
+    question: One turns the plane by $100^\circ$ about a point, then by $140^\circ$ about another one, then by $120^\circ$ about a third one, always against
+      the clock. What is the result for certain?
+    options:
+    - a shift, perhaps by $0$
+    - a turn about a fourth point
+    - the identity
+    - a reflection
+    notes:
+    - ''
+    - By which angle would it turn?
+    - This needs one more condition.
+    - Do turns change the orientation?
+    answer: 0
+    explanation: The angles add up to $360^\circ$, so no arrow is turned. The result is a shift. It is the identity only if some point comes home. Because
+      the angles fit, one likes to say "the identity". This is one more condition on the three centres. If one moves a single centre, the shift appears.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.turns.gallows-are-gone/two-quarter-turns
+    marks: {purpose: find-the-centre, capability: apply, about: [geo.shapes.three-turns], needs: [], world: two quarter turns, load: 2}
+    form: numbers
+    question: First turn by $90^\circ$ against the clock about $(0, 0)$, then by $90^\circ$ against the clock about $(4, 0)$. The result is a half turn.
+      Find its centre.
+    rows:
+    - the first coordinate
+    - the second coordinate
+    answer:
+    - 2
+    - -2
+    explanation: The first turn carries $(x, y)$ to $(-y, x)$, the second carries $(u, v)$ to $(4 - v, u - 4)$. Together $(x, y)$ goes to $(4 - x, -y -
+      4)$. The fixed point is $(2, -2)$. It forms a triangle with the angles $45^\circ, 45^\circ, 90^\circ$ with the two centres.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.turns.gallows-are-gone/angles-from-turns
+    marks: {purpose: read-the-triangle, capability: apply, about: [geo.shapes.three-turns], needs: [], world: three turns that cancel, load: 1, belief: The
+        triangle has the angles of the turns.}
+    form: numbers
+    question: Turns by $80^\circ$, $120^\circ$ and $160^\circ$ against the clock about three different points cancel. What is the largest angle of the triangle
+      of the three points, in degrees?
+    rows:
+    - the largest angle
+    answer:
+    - 80
+    explanation: 'The angles are half the angles of the turns: $40^\circ$, $60^\circ$ and $80^\circ$. The three turns have the sum $360^\circ$, and the
+      angles of a triangle have the sum $180^\circ$. This alone shows that $160^\circ$, $120^\circ$, $80^\circ$ cannot be the angles.'
+    lean:
+      status: open
+      scope: To be written.
+- name: tips
+  title: Which tips are allowed?
+  show: 2
+  note: '*Three tips, one full turn.* Try the sum before you try the drawing.'
+  items:
+  - id: dev.geo.triangle.turns.gallows-are-gone/choose-third-tip
+    marks: {purpose: complete-to-a-full-turn, capability: apply, about: [geo.shapes.on-the-sides], needs: [], world: isosceles triangles on the sides, load: 1}
+    form: numbers
+    question: On two sides of a triangle stand, outside, isosceles triangles with the angles $60^\circ$ and $150^\circ$ at the tips. Which angle at the
+      tip of a third one, outside on the third side, completes a full turn? Which is then the smallest angle of the triangle of the three tips? (In degrees.)
+    rows:
+    - the angle at the third tip
+    - the smallest angle of the triangle of the tips
+    answer:
+    - 150
+    - 30
+    explanation: $60 + 150 + 150 = 360$. The triangle of the tips has the angles $30^\circ$, $75^\circ$, $75^\circ$. One might want the three angles to
+      add up to $180^\circ$, as in a triangle. But they are angles of turns, and the turns cancel if they make a full turn. Only the triangle of the tips gets the halves.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.turns.gallows-are-gone/square-and-middle
+    marks: {purpose: complete-to-a-full-turn, capability: recognise, about: [geo.shapes.on-the-sides, x.geo.shapes.treasure], needs: [], world: squares
+        on the sides, load: 2}
+    form: choice
+    question: Squares stand outside on the sides $AB$ and $AC$ of a triangle, with the centres $R$ and $Q$. Let $M$ be the middle of $BC$. What is always
+      true?
+    options:
+    - $|MR| = |MQ|$, and the angle at $M$ is right.
+    - The triangle $MRQ$ is equilateral.
+    - $|MR| = |MQ|$, but the angle at $M$ depends on the triangle.
+    - Nothing, because three squares are needed.
+    notes:
+    - ''
+    - Half the angles at the tips are $45^\circ$, $45^\circ$ and $90^\circ$.
+    - The angles of the triangle of the tips are known.
+    - With three squares the angles do not add up to a full turn.
+    answer: 0
+    explanation: 'The angles at the tips $R$, $Q$ and $M$ are $90^\circ$, $90^\circ$ and $180^\circ$. So the triangle of the tips has the angles $45^\circ$,
+      $45^\circ$, $90^\circ$. One thinks that a third square is missing. The middle $M$ takes its place: it is the tip of a flat isosceles triangle on $BC$.
+      $90 + 90 + 180 = 360$ is all that is needed.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.turns.gallows-are-gone/why-unknown-drops
+    marks: {purpose: see-why-it-drops-out, capability: explain, about: [geo.shapes.three-turns], needs: [], world: the treasure, load: 2}
+    form: choice
+    question: In the riddle of the treasure one does not know the gallows. Why is this no loss?
+    options:
+    - The product of the three turns is the identity, and this determines the third centre from the two others.
+    - The gallows are the middle between the trees.
+    - One can compute the gallows from the treasure.
+    - The stakes do not depend on the gallows.
+    notes:
+    - ''
+    - Nobody said this.
+    - Every point could have been the gallows.
+    - They do move with the gallows. Only their middle does not.
+    answer: 0
+    explanation: The half turn about the treasure is the inverse of the product of the two quarter turns about the trees. The stakes do depend on the gallows,
+      and so does the way that one walks. The treasure does not, for it is
+      the centre of the half turn. The gallows show only that some point comes home, and any place would show it.
+    lean:
+      status: open
+      scope: To be written.

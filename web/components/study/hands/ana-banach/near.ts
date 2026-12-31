@@ -25,7 +25,7 @@ const low = ({ n, d }: Plan): Plan => {
   return { n: n.map((v) => v / g), d: d / g };
 };
 export const whole = (force: number[]): Plan => ({ n: force.map(BigInt), d: 1n });
-/** A fraction as an ordinary number, whatever the size of its two parts. */
+/** A fraction as an ordinary number, however long its two parts are. It is meant for values up to some thousands, and what is below 1e-18 is cut off. */
 export const near = (a: bigint, b: bigint) => Number((a * 10n ** 18n) / b) / 1e18;
 /** The velocity and the place at the end, as fractions over the given number below. */
 export const drive = ({ n, d }: Plan) => {
@@ -39,6 +39,10 @@ export const arrive = ({ n, d }: Plan): Plan => {
   const lack = 200n * d - n.reduce((s, w, i) => s + w * BigInt(9 - 2 * i), 0n);
   return low({ n: n.map((w, i) => 330n * w - 33n * sum + lack * BigInt(9 - 2 * i)), d: 330n * d });
 };
+/** The picture shows forces up to so many newton. */
+export const MOST = 1000;
+/** Whether a plan goes beyond that. */
+export const beyond = ({ n, d }: Plan) => n.some((w) => (w < 0n ? -w : w) > BigInt(MOST) * d);
 /** The plan with the force of one piece set to so many halves of a newton. */
 export const put = ({ n, d }: Plan, at: number, halves: number): Plan => low({ n: n.map((w, i) => (i === at ? BigInt(halves) * d : 2n * w)), d: 2n * d });
 

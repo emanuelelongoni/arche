@@ -58,7 +58,7 @@ The best line is the one with the smallest integral on the right. [This is a pro
 [^near]: ![near]
   The function $1 - t$ and the constant $\frac12$. The area between them is $\frac14$. For a constant $c$ from $0$ to $1$ the two triangles have the area $\frac12\bigl(c^2 + (1 - c)^2\bigr) = \frac14 + \bigl(c - \frac12\bigr)^2$, and for every other $c$ the area is $\bigl|c - \frac12\bigr| \ge \frac12$. So only $c = \frac12$ gives $\frac14$.
 
-And now look at the plan $w$ from the side of this second problem. Divide it by its strength, $f = \frac14w$, and use it as a measurement of functions: $f(g) = \int_0^1g(t)\,\tfrac14w(t)\,dt$. It never shows more than the area under $|g|$, it shows $0$ for all constants, and it shows $\frac14$ for $1 - t$. A measurement of this kind proves that *no* constant comes nearer than $\frac14$:
+And now look at the best plan from the side of this second problem. Let $w$ be this plan, $4$ in the first half and $-4$ in the second. Divide it by its strength $4$, and use it as a measurement of functions: $f(g) = \int_0^1g(t)\,\tfrac14w(t)\,dt$. It never shows more than the area under $|g|$, it shows $0$ for all constants, and it shows $\frac14$ for $1 - t$. A measurement of this kind proves that *no* constant comes nearer than $\frac14$:
 
 $$\tfrac14 = f(1 - t) = f(1 - t - c) \le \int_0^1|1 - t - c|\,dt .$$
 
@@ -147,7 +147,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write start proof | Without stopping
-The cart may now arrive with any velocity. Only the way counts: $\int_0^1(1 - t)w(t)\,dt = 1$. How strong must the motor be, and what is the best plan? And how strong must it be if the cart shall only stand still at the end, and has two seconds for its metre?
+The cart may now arrive with any velocity. Only the way counts: $\int_0^1(1 - t)w(t)\,dt = 1$. How strong must the motor be, and what is the best plan? And how strong must it be if the cart has two seconds for its metre, and stands still at the beginning and at the end?
 +++ hint
 In the second part let the time run from $0$ to $2$. Which factor takes the place of $\frac12 - t$?
 +++

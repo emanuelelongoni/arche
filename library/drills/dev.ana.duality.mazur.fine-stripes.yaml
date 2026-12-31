@@ -54,12 +54,11 @@ piles:
     - For every instrument there is a day from which on it reports nearly grey.
     - The points of the wall become grey.
     notes:
-    - For each day some instrument can.
+    - For each day some instrument can tell them apart, for example $f_n - \frac12$.
     - ''
     - They are always black or white.
     answer: 1
-    explanation: First the instrument is fixed, then one waits long enough. If the day is fixed first, there is an instrument with stripes just as fine
-      that tells the wall from grey. This order of the choices is the whole difference between the two kinds of convergence.
+    explanation: First the instrument is fixed, then one waits long enough. If the day is fixed first, there is an instrument with stripes just as fine that tells the wall from grey. For convergence in norm one day must serve all instruments $f$ with $\|f\| \le 1$ at once, for each error that one allows. For weak convergence the day may depend on the instrument.
     lean:
       status: open
       scope: To be written.
@@ -67,7 +66,7 @@ piles:
   title: What can get lost
   show: 2
   place: after the three ways to disappear
-  note: '*Lengths can shrink in the limit. They never grow.*'
+  note: '*The length of the limit is at most the liminf of the lengths. It can be less.*'
   items:
   - id: dev.ana.duality.mazur.fine-stripes/limit-length
     marks:
@@ -80,7 +79,7 @@ piles:
       load: 1
       belief: The length is continuous for weak limits.
     form: choice
-    question: All $x_n$ have the length $3$ and converge weakly to $x$. What can $\|x\|$ be?
+    question: Vectors $x_n$ of $\ell^2$, all of the length $3$, converge weakly to $x$. Which values of $\|x\|$ are possible?
     options:
     - Only $3$
     - Only $0$
@@ -92,7 +91,7 @@ piles:
     - ''
     - An honest measurement shows the full length of $x$.
     answer: 2
-    explanation: It is at most $3$. In $\ell^2$ take $x_n = ae_1 + \sqrt{9 - a^2}\,e_n$ with $n \ge 2$ and $0 \le a \le 3$. The limit is $ae_1$. So every
+    explanation: It is at most $3$. Now take $x_n = ae_1 + \sqrt{9 - a^2}\,e_n$ with $n \ge 2$ and $0 \le a \le 3$. The limit is $ae_1$. So every
       length from $0$ to $3$ occurs.
     lean:
       status: open
@@ -126,18 +125,17 @@ piles:
       load: 1
       belief: A function that stays at one place does not disappear.
     form: choice
-    question: On the interval from $0$ to $1$ let $h_n = \sqrt n$ between $\frac12$ and $\frac12 + \frac1n$, and $0$ elsewhere. How does the length disappear?
+    question: On the interval from $0$ to $1$ let $h_n = \sqrt n$ between $\frac12$ and $\frac12 + \frac1n$, and $0$ elsewhere, for $n \ge 2$. How does the length disappear?
     options:
     - By oscillating
     - By concentrating
     - By running away
     notes:
-    - It never changes its sign.
+    - For each $n$ it is a single step on one interval.
     - ''
     - It stays near $\frac12$.
     answer: 1
-    explanation: The function gets higher and narrower at one place. Its square has the integral $1$ for every $n$, but the piece on which it lives has
-      a length that goes to $0$. A measurement $\int gh_n$ with $g$ in $L^2$ sees less and less.
+    explanation: The function gets higher and narrower at one place. Its square has the integral $1$ for every $n \ge 2$, but the piece on which it lives has a length that goes to $0$. The square of a measurement $\int gh_n$ with $g$ in $L^2$ is at most the integral of $g^2$ over this piece, and so the measurements tend to $0$.
     lean:
       status: open
       scope: To be written.
@@ -217,8 +215,7 @@ piles:
     - Some averages do converge in norm.
     - ''
     answer: 2
-    explanation: The theorem promises that *some* averages do, with weights that one has to choose. In a Hilbert space a subsequence can be found for which
-      the plain averages converge. In other spaces even this can fail.
+    explanation: The theorem promises that *some* averages do, with weights that one has to choose. For the plain averages it can go wrong. In $\ell^2$ let $e_1$ come twice, then $e_2$ four times, then $e_3$ eight times, and so on. This converges weakly to $0$. But at the end of the $e_j$ the entry $j$ of the average is $\frac{2^j}{2 + 4 + \dots + 2^j} > \frac12$.
     lean:
       status: open
       scope: To be written.

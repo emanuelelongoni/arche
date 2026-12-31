@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LAMPS, against, arrive, diagonal, drive, entry, honest, left, piled, sums, trades, white, windows } from "../../components/study/hands/ana-banach/near.ts";
+import { LAMPS, MOST, against, arrive, beyond, diagonal, drive, entry, honest, left, near, piled, put, sums, trades, white, whole, windows } from "../../components/study/hands/ana-banach/near.ts";
 
 const close = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 
@@ -15,16 +15,51 @@ test("the honest prices are those at which no basket earns", () => {
     }
 });
 
-test("the cart arrives after the correction, and never with less than four newton", () => {
-  close(drive([4, 4, 4, 4, 4, -4, -4, -4, -4, -4])[10].x, 1);
+test("the cart arrives exactly after the correction, and never with less than four newton", () => {
+  const text = whole([4, 4, 4, 4, 4, -4, -4, -4, -4, -4]);
+  assert.ok(drive(text).there);
+  assert.deepEqual(arrive(text), text);
   let seed = 7;
-  const next = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 18 - 9;
+  const next = () => ((seed = (seed * 16807) % 2147483647) % 37) - 18;
   for (let k = 0; k < 200; k++) {
-    const plan = arrive(Array.from({ length: 10 }, next));
-    const end = drive(plan)[10];
-    close(end.x, 1, 1e-9), close(end.v, 0, 1e-9);
-    assert.ok(Math.max(...plan.map(Math.abs)) >= 4 - 1e-9);
+    let start = whole(Array(10).fill(0));
+    for (let i = 0; i < 10; i++) start = put(start, i, next());
+    const plan = arrive(start);
+    assert.ok(drive(plan).there);
+    assert.ok(plan.n.some((w) => (w < 0n ? -w : w) >= 4n * plan.d));
+    // the forces as ordinary numbers, one tenth of a second after the other
+    let [x, v] = [0, 0];
+    for (const w of plan.n) (x += v / 10 + near(w, plan.d) / 200), (v += near(w, plan.d) / 10);
+    close(x, 1), close(v, 0);
   }
+});
+
+test("a plan very near to that of the text is not taken for it", () => {
+  const four = (i: number) => (i < 5 ? 8 : -8);
+  let plan = put(whole([4, 4, 4, 4, 4, -4, -4, -4, -4, -4]), 1, 9);
+  for (const keep of [7, 1, 7, 1]) {
+    plan = arrive(plan);
+    for (let i = 0; i < 10; i++) if (i !== keep) plan = put(plan, i, four(i));
+  }
+  assert.ok(Math.abs(near(plan.n[1], plan.d) - 4) < 1e-9);
+  assert.ok(!drive(plan).there);
+  assert.ok(drive(arrive(plan)).there);
+});
+
+test("the plan stops growing before the picture's numbers fail", () => {
+  let plan = whole([9, -9, -9, -9, -9, -9, -9, 9, 9, 9]);
+  let presses = 0;
+  for (; presses < 200 && !beyond(arrive(plan)); presses++) {
+    plan = arrive(plan);
+    const top = Math.max(9, ...plan.n.map((w) => Math.abs(near(w, plan.d))));
+    assert.ok(top <= MOST);
+    const half = Math.floor(2 * top);
+    for (let i = 1; i < 10; i++) {
+      plan = put(plan, i, i < 7 ? -half : half);
+      assert.equal(near(plan.n[i], plan.d), (i < 7 ? -half : half) / 2);
+    }
+  }
+  assert.ok(presses > 0 && presses < 200);
 });
 
 test("windows on the lamps", () => {

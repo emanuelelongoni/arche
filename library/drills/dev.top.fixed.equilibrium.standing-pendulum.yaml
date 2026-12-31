@@ -29,7 +29,7 @@ piles:
     - ''
     - What does $e^{-3t}$ do?
     answer: 2
-    explanation: For the map $|-3| > 1$, so $0$ is not stable. For the flow the real part $-3$ is negative, and after one unit of time the map $e^A$ has
+    explanation: For an eigenvector $v$ we have $A^kv = (-3)^kv$. However short $v$ is, this grows beyond every bound, so $0$ does not attract for the map. For the flow the only real part $-3$ is negative, so $0$ attracts, and after one unit of time the map $e^A$ has
       the eigenvalue $e^{-3} \approx 0.05$.
     lean:
       status: open
@@ -77,8 +77,7 @@ piles:
     - ''
     - Each $\varphi_t$ is continuous.
     answer: 1
-    explanation: The gaps get longer and longer. For each single gap there is an $\eta$, but there need not be one for all gaps, because the times $s_k$
-      need not have a convergent subsequence.
+    explanation: The gaps get longer and longer. For each single gap there is an $\eta$, but the proof gives none for all gaps, because the times $s_k$ need not have a convergent subsequence. And there need not be one. For the flow $\varphi_t(y) = e^ty$ a gap of the length $L$ asks for $\eta \le \varepsilon e^{-L}$.
     lean:
       status: open
       scope: To be written.
@@ -112,7 +111,7 @@ piles:
     - Is $3 - 1$ positive?
     answer:
     - 1
-    explanation: The derivative is $3x^2 - 1$. It is $2$ at $\pm1$ and $-1$ at $0$. In one dimension the matrix is a number, and its sign decides.
+    explanation: The derivative is $3x^2 - 1$. It is $2$ at $\pm1$ and $-1$ at $0$. None of these numbers is $0$, so their signs decide. One sees it also in the signs of $x(x - 1)(x + 1)$. On both sides of $0$ the motion goes towards $0$, and on both sides of $1$ and of $-1$ it goes away from this point.
     lean:
       status: open
       scope: To be written.
@@ -130,7 +129,7 @@ piles:
     form: yesno
     question: For the laws $x' = x^3$ and $x' = -x^3$ the derivative at $0$ is $0$. Do the solutions near $0$ behave in the same way?
     answer: false
-    explanation: For $-x^3$ they come in, for $x^3$ they go away. The largest real part is $0$, and here the derivative does not decide.
+    explanation: From a start $x_0 \ne 0$ the solution for $-x^3$ is $\frac{x_0}{\sqrt{1 + 2x_0^2t}}$ and tends to $0$. For $x^3$ it is $\frac{x_0}{\sqrt{1 - 2x_0^2t}}$ and its absolute value grows beyond every bound as $t$ approaches $\frac1{2x_0^2}$. The largest real part is $0$, and here the derivative does not decide.
     lean:
       status: open
       scope: To be written.
@@ -155,8 +154,7 @@ piles:
     - What is the sign of the determinant?
     - ''
     answer: 2
-    explanation: The matrix is $\begin{pmatrix}0&1\\1&-100\end{pmatrix}$ with the determinant $-1$. So one eigenvalue is still positive, about $0.01$. The
-      fall begins very slowly, but it begins.
+    explanation: The matrix is $\begin{pmatrix}0&1\\1&-100\end{pmatrix}$ with the determinant $-1$. So one eigenvalue is still positive, $\sqrt{2501} - 50 \approx 0.01$. In the linear law the part of the deviation that belongs to it still grows if it is not $0$ at the start, though very slowly.
     lean:
       status: open
       scope: To be written.
@@ -189,7 +187,7 @@ piles:
     - Compare $T^2$ with $4\Delta$.
     - What is the sign of the determinant?
     answer: 0
-    explanation: $T = -2$, $\Delta = -3 + 5 = 2$ and $T^2 - 4\Delta = -4 < 0$. So the solutions turn and come in.
+    explanation: $T = -2$, $\Delta = -3 + 5 = 2$ and $T^2 - 4\Delta = -4 < 0$. So every solution except the constant $0$ turns round $0$ for ever and tends to it.
     lean:
       status: open
       scope: To be written.
@@ -240,8 +238,7 @@ piles:
     - It needs only inequalities.
     - ''
     answer: 2
-    explanation: A centre needs $T = 0$ exactly, and the smallest change of the trace makes it a focus. $\Delta < 0$, or $\Delta > 0$ with $T < 0$, survives
-      if the change is small enough. This is why one distrusts a centre in a model.
+    explanation: A centre needs $T = 0$ exactly, and the smallest change of the trace makes it a focus. A saddle needs $\Delta < 0$, and a focus that comes in needs $T < 0$ and $T^2 < 4\Delta$. Trace and determinant depend continuously on the entries, so these inequalities survive if the change is small enough. This is why one distrusts a centre in a model.
     lean:
       status: open
       scope: To be written.

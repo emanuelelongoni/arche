@@ -112,9 +112,11 @@ piles:
       same convergent sequences. Is the line compact with this distance?'
     answer: false
     explanation: The numbers $1, 2, 3, \dots$ have distances of at least $\frac12$ from each other. So no subsequence converges.
-      The line is now bounded, and it is still complete. For $\frac{t}{1 + t}$ grows with $t$. So a distance is less than
-      $\frac{r}{1 + r}$ in the new sense exactly if it is less than $r$ in the old one, and the Cauchy sequences are the same
-      too. But whether a space is compact depends only on its open sets, and these have not changed.
+      The new distance satisfies the triangle inequality, for if $a, b \ge 0$, then $\frac{a + b}{1 + a + b} = \frac{a}{1
+      + a + b} + \frac{b}{1 + a + b} \le \frac{a}{1 + a} + \frac{b}{1 + b}$, and larger numbers $t$ give larger values of
+      $\frac{t}{1 + t}$. The line is now bounded, and it is still complete. For $\frac{t}{1 + t}$ grows with $t$. So a distance
+      is less than $\frac{r}{1 + r}$ in the new sense exactly if it is less than $r$ in the old one, and the Cauchy sequences
+      are the same too. But whether a space is compact depends only on its open sets, and these have not changed.
     lean:
       status: open
       scope: To be written.

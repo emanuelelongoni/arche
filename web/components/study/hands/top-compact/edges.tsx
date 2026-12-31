@@ -54,7 +54,7 @@ export default function Edges() {
           <>
             <p className="big">{lost < eps / 2 ? `${N} coordinates are enough.` : "More is dropped than our half of ε."}</p>
             <p>
-              Together the dropped edges have the length {dec(lost, 3)}, and our half is ε/2 = {dec(eps / 2, 2)}.{lost < eps / 2 && N > need && ` ${need} would do as well.`} In the first coordinates finitely many points are enough.
+              {lost < 0.0005 ? "The dropped edges together have a positive length of less than 0.0005" : `Together the dropped edges have a length of about ${dec(lost, 3)}`}, and our half is ε/2 = {dec(eps / 2, 2)}.{lost < eps / 2 && N > need && ` ${need} would do as well.`} In the first coordinates finitely many points are enough.
             </p>
           </>
         )}

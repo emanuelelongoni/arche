@@ -63,7 +63,7 @@ export default function Machine() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>
-          The words do {all.length === 1 ? "only one thing" : `${all.length} different things`} with the three states. Each is a map of the states. The shortest words for them:
+          The words do {all.length === 1 ? "only one thing" : `${all.length} different things`} with the three states. Each is a map of the states. One shortest word for each map:
         </p>
         <div className="gs-list">
           {run.slice(0, 27).map((e) => (

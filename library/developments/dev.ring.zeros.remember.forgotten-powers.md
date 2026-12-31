@@ -92,7 +92,7 @@ So one can translate. A point is a maximal ideal. The empty set is the ideal tha
 :::pause
 What belongs to the union of two solution sets, and what to their intersection? Test it with the parabola $y=x^2$ and the line $y=0$.
 +++
-To the union belongs the intersection of the two ideals. For a polynomial is $0$ on the union exactly if it is $0$ on both sets. For the parabola and the line these are the common multiples of $y-x^2$ and $y$. Both are prime, and they differ not only by a number. So their common multiples are the multiples of the product $y\,(y-x^2)$.
+To the union belongs the intersection $J_1\cap J_2$ of the two ideals. For each zero of $J_1$ or of $J_2$ is one of $J_1\cap J_2$. And at a point outside both sets some $f_1\in J_1$ and some $f_2\in J_2$ are not $0$. Then $f_1f_2$ lies in $J_1\cap J_2$ and is not $0$ there either. If both ideals are radical, so is $J_1\cap J_2$. For the parabola and the line these are the common multiples of $y-x^2$ and $y$. Both are prime, and they differ not only by a number. So their common multiples are the multiples of the product $y\,(y-x^2)$.
 
 To the intersection of the sets belongs the sum of the ideals, *and then the radical*. For the common zeros of the sum are exactly the points that lie in both sets. The sum of $(y-x^2)$ and $(y)$ is $(y,x^2)$. The common point is $(0,0)$ with the ideal $(y,x)$.
 :::
@@ -195,7 +195,7 @@ Let $n\ge1$, and let $A$ be an $n$ by $n$ matrix over an algebraically closed fi
 +++ hint
 What are the eigenvalues of $A$?
 +++
-1. If $Av=\lambda v$ with $v\ne0$, then $\lambda^mv=A^mv=0$, so $\lambda=0$. All roots of the characteristic polynomial are $0$, so it is $X^n$.
+1. If $Av=\lambda v$ with $v\ne0$, then $\lambda^mv=A^mv=0$, so $\lambda=0$. All roots of the characteristic polynomial are $0$, so it is $X^n$. This holds over every field $K$: over an algebraic closure of $K$ the matrix has the same characteristic polynomial.
 
 2. A power of each of these coefficients is a combination of the $n^2$ equations. The proof gives a power that depends on the reason in the trick, and this reason was not calculated.
 

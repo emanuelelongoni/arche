@@ -261,7 +261,7 @@ For $\sigma(m) = \tau(m)$ for all $m$ in $M$ says that $\sigma^{-1}\tau$ leaves 
 # Nothing is lost
 @ Can two fields have the same look-alikes?
 
-Every field in between has its partition. It could be that two different fields have the same one. It could also be that an allowed partition belongs to no field. With the lamps neither could happen, but there the pictures were free. Numbers are more rigid.
+Every field in between has its partition. It could be that two different fields have the same one. It could also be that an allowed partition belongs to no field. With the lamps neither could happen, but there the pictures were free. With more than one place the pictures of numbers are not: the number at the identity determines all the others.
 
 The way to the answer is to let the constants from $L$ in once more. Let $M$ be a field between $K$ and $L$, and let $H$ be the group of the elements of $G$ that leave $M$ unchanged.
 
@@ -340,7 +340,7 @@ So one number is enough. If $K$ is infinite, almost any will do: all numbers of 
 
 ## From the other side
 
-Likeness spreads from the left: with $\sigma$ and $\tau$ also $\rho\sigma$ and $\rho\tau$ look alike. On the clock of the twelve notes left and right were the same. Here they are not. Does likeness spread from the right too, from $\sigma$ and $\tau$ to $\sigma\rho$ and $\tau\rho$?
+Likeness spreads from the left: with $\sigma$ and $\tau$ also $\rho\sigma$ and $\rho\tau$ look alike. On the clock of the twelve notes left and right were the same, and so they are in every abelian group. In the triangle $rs$ and $sr$ are different. Does likeness spread from the right too, from $\sigma$ and $\tau$ to $\sigma\rho$ and $\tau\rho$?
 
 :::piece sides
 :::
@@ -640,7 +640,7 @@ The theorem begins with a group of symmetries and finds the fields. Turn the que
 
 What may look alike depends on who moves the places. If nobody does, every partition is possible. If a group moves them and the world contains every shifted picture too, likeness spreads. If the places are the elements of a finite group itself, moved from the left, only the classes $\sigma H$ of its subgroups remain.
 
-Let $G$ be a finite group of automorphisms of a field $L$, and $K$ the field that it leaves unchanged. The picture of a number $a$ in $L$ shows all $\sigma(a)$ with $\sigma$ in $G$. It is not a free picture. But let $M$ be a field between $K$ and $L$. With numbers from $L$ as constants the pictures of the numbers in $M$ become a full world, and its dimension is $[M:K]$. So $M$ is known when one knows its look-alikes, and each subgroup of $G$ belongs to one such field. For an irreducible polynomial $f$ of degree $n$ over $K$ with $n$ different roots and a root $a$ it means: there is a polynomial $h$ over $K$ such that the degree of $h(a)$ over $K$ lies strictly between $1$ and $n$, exactly if the symmetries over $K$ respect a partition of the roots into classes that are neither single roots nor everything.
+Let $G$ be a finite group of automorphisms of a field $L$, and $K$ the field that it leaves unchanged. The picture of a number $a$ in $L$ shows all $\sigma(a)$ with $\sigma$ in $G$. If $G$ has more than one element, it is not a free picture, for the number at the identity determines all the others. But let $M$ be a field between $K$ and $L$. With numbers from $L$ as constants the pictures of the numbers in $M$ become a full world, and its dimension is $[M:K]$. So $M$ is known when one knows its look-alikes, and each subgroup of $G$ belongs to one such field. For an irreducible polynomial $f$ of degree $n$ over $K$ with $n$ different roots and a root $a$ it means: there is a polynomial $h$ over $K$ such that the degree of $h(a)$ over $K$ lies strictly between $1$ and $n$, exactly if the symmetries over $K$ respect a partition of the roots into classes that are neither single roots nor everything.
 
 If the places form a compact space and the pictures are continuous functions with real values, a world that also contains its uniform limits has every continuous function that is constant on its classes. With complex values one also allows conjugates. If there are too few places, as for the $p$th root of $t$ modulo $p$, then the pictures no longer show everything that is there.
 :::

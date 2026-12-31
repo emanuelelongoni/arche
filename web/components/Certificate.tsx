@@ -2,6 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+/** What Lean takes from the lines on variables: not all of it. */
+const counting = ({ given, proved }: { given: string; proved: boolean }) =>
+  !/^variable\b/m.test(given)
+    ? ""
+    : proved
+      ? "The lines above the statement come from the file and may serve other theorems too. An assumption in round or curly brackets counts here only if the statement mentions its name, or if an “include” line names it and no later “omit” line takes it back. One in square brackets counts whenever everything it speaks of occurs here, unless an “omit” line names it. "
+      : "The lines above the definition come from the file and may serve others too. Of what they name or assume, the definition has only what it uses. ";
+
 /** What Lean has checked, folded: in words, and as Lean was given it. The formal statement comes when somebody opens this. */
 export function Certificate({ name, path, at, children }: { name: string; path?: string; /** The file, for whoever wants all of it. */ at?: string; children: ReactNode }) {
   const [formal, setFormal] = useState<{ statement: string; line: number; proved: boolean; given: string } | null>();
@@ -25,7 +33,7 @@ export function Certificate({ name, path, at, children }: { name: string; path?:
       )}
       <p>
         Lean, a program that checks proofs, {!formal ? "has accepted the formal text behind this" : formal.proved ? "has checked a proof of this statement" : "has accepted this definition, with every proof that it contains"}. Whether it says the same as the text here is for a reader to compare.{" "}
-        {formal?.given && "The lines above it stand in the file for several theorems: of the assumptions with a name in them, it has only those that it mentions or that include lists. "}
+        {formal && counting(formal)}
         {formal && "Names that Mathlib does not know are defined in the file, or in one that it imports."}
       </p>
       <p>

@@ -12,7 +12,7 @@ export interface Formal {
   line: number;
   /** Whether it is a theorem. Otherwise it is a definition, and Lean has accepted it. */
   proved: boolean;
-  /** The lines on variables in force where it stands. Of a named assumption in them it has only what it mentions or `include` names. */
+  /** The `universe`, `variable`, `include` and `omit` lines in force where it stands. Not all of them count for it: Certificate.tsx says which. */
   given: string;
 }
 

@@ -1,0 +1,166 @@
+owner: dev.geo.constructions.seventeen.which-corners-belong-together
+piles:
+- name: families
+  title: Who belongs to whom?
+  show: 2
+  place: after the sum of the four neighbours
+  note: '*Multiply, do not turn.* Let the number $p$ of corners be an odd prime. Start with a corner other than $0$ and multiply its number again and again by the same number, which must not be a multiple of $p$. Stop when you are back at the first corner or at its mirror image. If the way led through $d$ mirror pairs, the
+    sum of their numbers $c_k$ has the degree $\frac{p-1}{2d}$.'
+  items:
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/follow-the-corner
+    marks:
+      purpose: image-of-a-corner
+      capability: apply
+      about:
+      - geo.constructions.seventeen
+      needs: []
+      world: roots of unity
+      load: 1
+      belief: A symmetry adds the same number to each corner.
+    form: numbers
+    question: A symmetry of the field of the $17$ corners sends the corner $1$ to the corner $5$. Where does it send the corners $4$ and $10$?
+    rows:
+    - corner $4$
+    - corner $10$
+    answer:
+    - 3
+    - 16
+    explanation: 'It multiplies by $5$: $4\cdot5=20=3$ and $10\cdot5=50=16$ modulo $17$.'
+    lean:
+      status: open
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/thirteen-family
+    marks:
+      purpose: find-a-period
+      capability: apply
+      about:
+      - geo.constructions.seventeen
+      needs: []
+      world: roots of unity
+      load: 2
+      belief: Powers of 2 always form a family.
+    form: choice
+    question: Let $c_k=2\cos\frac{k\cdot360°}{13}$. For which of these triples $i,j,k$ does $c_i+c_j+c_k$ satisfy a quadratic equation with rational coefficients?
+    options:
+    - $1,2,4$
+    - $1,3,4$
+    - $1,2,3$
+    - $1,5,6$
+    notes:
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,4,5$ and $3,6,1$. So the sum has at least three images.'
+    - ''
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,4,6$ and $3,6,4$. So the sum has at least three images.'
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,3,1$ and $3,2,5$. So the sum has at least three images.'
+    answer: 1
+    explanation: Multiplying by $3$ gives $1\to3\to9=-4\to-12=1$. So $1,3,4$ belong together, and the only other image is $2,5,6$. The sum has two images, so it has degree $2$. The numbers $c_1,\dots,c_6$ are linearly independent over $\mathbb{Q}$, so different triples have different sums. A number with three images has at least degree $3$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/counted-product
+    marks:
+      purpose: product-of-periods
+      capability: apply
+      about:
+      - geo.constructions.seventeen
+      needs: []
+      world: roots of unity
+      load: 3
+      belief: The product of the two sums is always -4.
+    form: numbers
+    question: In the polygon with $29$ corners multiplying by $4$ again and again splits the $14$ mirror pairs into two families of seven. Let $A$ and $B$ be the sums of the numbers
+      $2\cos\frac{k\cdot360°}{29}$ over them. Find $A+B$ and $AB$.
+    rows:
+    - $A+B$
+    - $AB$
+    answer:
+    - -1
+    - -7
+    explanation: Multiplying by $2$ exchanges the two families and leads through all $14$ mirror pairs. The product consists of $2\cdot49=98$ terms $2\cos\frac{k\cdot360°}{29}$, so each of the $14$ different ones occurs equally often, that is, $7$ times. Their sum is $-1$. Therefore $AB=7(A+B)=-7$,
+      and $A,B=\frac{-1\pm\sqrt{29}}2$.
+    lean:
+      status: open
+- name: polygons
+  title: Can it be drawn?
+  show: 2
+  place: after the theorem on polygons
+  note: '*Factor the number of corners.* Powers of $2$ are free. Each odd prime must be one of the special ones, and it may occur only once.'
+  items:
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/which-n
+    marks:
+      purpose: decide-polygon
+      capability: apply
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: A product of allowed primes is always allowed.
+    form: choice
+    many: true
+    question: Which of these regular polygons can be drawn with ruler and compass?
+    options:
+    - $24$ corners
+    - $25$ corners
+    - $34$ corners
+    - $50$ corners
+    - $51$ corners
+    - $60$ corners
+    notes:
+    - ''
+    - $25=5^2$.
+    - ''
+    - $50=2\cdot5^2$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    - 5
+    explanation: $24=2^3\cdot3$, $34=2\cdot17$, $51=3\cdot17$ and $60=2^2\cdot3\cdot5$ are allowed. In $25$ and $50$ the prime $5$ occurs twice.
+    lean:
+      status: open
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/combine
+    marks:
+      purpose: combine-polygons
+      capability: apply
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: To get kl corners one divides the angle of k corners into l parts.
+    form: numbers
+    question: Polygons with $3$ and with $17$ corners are drawn. One wants $\frac1{51}=u\cdot\frac13+v\cdot\frac1{17}$ of a full turn, with integers
+      $u,v$, which may be negative, and $0<u<3$. Find $u$ and $v$.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - 2
+    - -11
+    explanation: $1=17u+3v$. For $u=1$ we would need $3v=-16$. For $u=2$ we get $v=-11$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.seventeen.which-corners-belong-together/p-minus-one
+    marks:
+      purpose: why-square-fails
+      capability: explain
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: Nine corners fail because 9 is not a prime.
+    form: choice
+    question: Why can the polygon with $9$ corners not be drawn, although the triangle can?
+    options:
+    - Because $9$ is not a prime.
+    - Because $2\cos40°$ has degree $3$ over $\mathbb{Q}$.
+    - Because $9$ is odd.
+    notes:
+    - $15$ is not a prime either.
+    - ''
+    - $5$ is odd too.
+    answer: 1
+    explanation: $\zeta$ has the degree $3\cdot2=6$ for $9$ corners, so the cosine has degree $3$. This is not a power of $2$.
+    lean:
+      status: open

@@ -357,16 +357,23 @@ function Pins({ comments, press }: { comments: Comment[]; press: () => void }) {
     if (!host || !comments.some((c) => c.spot)) return;
     const found = new Map<Element, Range | Element | null>();
     let frame = 0;
+    let read = new Map<Element, Flat>();
     const place = () => {
       frame = 0;
       const pins = [...host.children] as HTMLElement[];
-      const read = new Map<Element, Flat>();
+      // On a long page many comments take a while to find, so a few at a time.
+      const start = performance.now();
+      let left = false;
       const spots = pins.map((pin) => {
         const spot = comments.find((c) => c.id === pin.dataset.of)!.spot!;
         let at = found.get(pin);
-        if (at === undefined || (at && !elementOf(at)?.isConnected)) found.set(pin, (at = find(spot, document.body, read)));
+        const lost = at === undefined || (at && !elementOf(at)?.isConnected);
+        if (lost && performance.now() - start > 8) return (left = true), null;
+        if (lost) found.set(pin, (at = find(spot, document.body, read)));
         return at && boxOf(at);
       });
+      if (left) soon();
+      else read = new Map();
       const [from, wide] = [host.getBoundingClientRect(), document.documentElement.clientWidth];
       // Read first, then written, so that the page is placed once and not once for each pin.
       pins.forEach((pin, i) => {

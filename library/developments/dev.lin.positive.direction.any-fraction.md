@@ -76,7 +76,7 @@ This is the reason why the beginning does not matter. *A matrix with positive en
 
 ## What remains
 
-So far the ratios of two columns come together, and the columns become nearly proportional. But where do their directions go? There is a trick: *compare the column with its own next step.* Let $x_k = A^kx_0$, and let $m_k$ and $M_k$ be the least and the greatest ratio of $x_{k+1}$ to $x_k$.
+So far the ratios of two columns come together, and the columns become nearly proportional. But where do their directions go? Let $A$ now be a square matrix with positive entries, always the same one, and let the beginning $x_0$ be a positive column. There is a trick: *compare the column with its own next step.* Let $x_k = A^kx_0$, and let $m_k$ and $M_k$ be the least and the greatest ratio of $x_{k+1}$ to $x_k$.
 
 :::pause
 For $17, 3$ the ratios are at first $\frac{23}{17} \approx 1.353$ and $\frac{20}3 \approx 6.667$, then $2.739$ and $2.150$, then $2.365$ and $2.465$. What must happen, and what does the limit mean?
@@ -148,7 +148,7 @@ As $\sigma(u) + \sigma(w) = (M - m)\,\sigma(y)$, it is $\bigl(1 - \frac\alpha\be
 :::
 
 :::recall guess
-The *direction* forgets the beginning completely, for every matrix with positive entries, because ratios are averaged in each step. The number $\sqrt2$ is the only positive one that this rule leaves alone. But the *size* does not forget: after many steps $17, 3$ leaves larger numbers than $1, 1$. [What the size remembers](/read/dev.lin.positive.bounds.ten-numbers) is one single number. And a rule with zeros or with negative entries may remember everything. This was your guess:
+If one begins with a positive column and applies the same square matrix with positive entries again and again, the *direction* forgets the beginning completely, because ratios are averaged in each step. The number $\sqrt2$ is the only positive one that this rule leaves alone. But the *size* does not forget: after many steps $17, 3$ leaves larger numbers than $1, 1$. [What the size remembers](/read/dev.lin.positive.bounds.ten-numbers) is one single number. And a rule with zeros or with negative entries may remember everything. This was your guess:
 :::
 
 ## What to take with you
@@ -169,9 +169,9 @@ And if some entries are zero? A population of beetles shows [how much can go wro
 :::write root proof | Other roots
 Let $N > 1$ be a whole number. The rule is now $\frac pq \mapsto \frac{p + Nq}{p + q}$.
 
-(a) Let $t = \frac pq > 0$, let $t'$ be the next fraction, and $s = \sqrt N$. Show that $t' - s = -\frac{s - 1}{t + 1}\,(t - s)$.
+(a) Let $p$ and $q$ be positive whole numbers, $t = \frac pq$, let $t'$ be the next fraction, and $s = \sqrt N$. Show that $t' - s = -\frac{s - 1}{t + 1}\,(t - s)$.
 
-(b) Conclude that $t$ tends to $\sqrt N$ from every positive beginning, and that the fractions lie by turns below and above it, unless the beginning is $\sqrt N$ itself.
+(b) Conclude that $t$ tends to $\sqrt N$ from every such beginning, and that the fractions lie by turns below and above it, unless the beginning is $\sqrt N$ itself.
 
 (c) Is this a good way to calculate $\sqrt{100}$? What does the second eigenvalue say?
 +++ hint
@@ -179,7 +179,7 @@ In (b) one step may make the error larger, because $s - 1$ may be large. Take tw
 +++
 (a) $t' - s = \frac{t + s^2 - s(t + 1)}{t + 1} = \frac{t(1 - s) - s(1 - s)}{t + 1} = \frac{(1 - s)(t - s)}{t + 1}$.
 
-(b) Apply (a) twice. As $(t + 1)(t' + 1) = (t + N) + (t + 1)$, this gives $t'' - s = \frac{(s - 1)^2}{2t + N + 1}\,(t - s)$. The factor is less than $\frac{(s - 1)^2}{N + 1}$, and this is less than $1$, because $(s - 1)^2 = N + 1 - 2s$. So after every two steps the error is at most this constant times the old one, and it tends to $0$. (One can also use the matrix $\begin{pmatrix}1 & N\\ 1 & 1\end{pmatrix}$. Its entries are positive, so all directions tend to the one that is kept, and for it $t^2 = N$.) As $s > 1$, the factor in (a) is negative, so $t - s$ changes its sign in each step (and stays $0$ if it is $0$, which needs $\sqrt N$ to be rational).
+(b) Apply (a) twice. As $(t + 1)(t' + 1) = (t + N) + (t + 1)$, this gives $t'' - s = \frac{(s - 1)^2}{2t + N + 1}\,(t - s)$. The factor is less than $\frac{(s - 1)^2}{N + 1}$, and this is less than $1$, because $(s - 1)^2 = N + 1 - 2s$. So after every two steps the error is at most this constant times the old one, and it tends to $0$. (One can also use the matrix $\begin{pmatrix}1 & N\\ 1 & 1\end{pmatrix}$. Its entries are positive, so all positive directions tend to the positive one that is kept, and for it $t^2 = N$.) As $s > 1$, the factor in (a) is negative, so $t - s$ changes its sign in each step (and stays $0$ if it is $0$, which needs $\sqrt N$ to be rational).
 
 (c) No. The eigenvalues are $1 + 10$ and $1 - 10$. Near the limit the error is multiplied by $-\frac9{11} \approx -0.82$ in each step. One needs about twelve steps for one more decimal. For $N = 2$ the factor $-0.17$ gives three decimals in four steps. [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) is much faster near the limit, for every $N$. There the step $t \mapsto \frac12\bigl(t + \frac Nt\bigr)$ leaves the error $\frac{(t - s)^2}{2t}$, about the square of the old one.
 :::

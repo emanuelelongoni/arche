@@ -76,9 +76,9 @@ After enough copies one per cent of height beats any fixed width. The width coun
 We take a function $e^{\lambda\varphi(t)}$ and let $\lambda$ grow. Here $\lambda$ may be any positive real number, not only a whole number. Copying is the case $\varphi = \ln b$ and $\lambda = n$, where $b > 0$. Black places give no light at all. Another factor $g(t)$, which does not know of $\lambda$, may stand beside it.
 
 :::pause second
-On a closed interval let $\varphi$ have its largest value only at the inner point $c$. Let it be twice continuously differentiable near $c$, with $\varphi''(c) < 0$, and let $g(c) \ne 0$. What does $\varphi$ look like near $c$, up to second order? What is then the width of the bell, and what should come out?
+On a closed interval let $\varphi$ and $g$ be continuous, and let $\varphi$ have its largest value only at the inner point $c$. Let $\varphi$ be twice continuously differentiable near $c$, with $\varphi''(c) < 0$, and let $g(c) \ne 0$. What does $\varphi$ look like near $c$, up to second order? What is then the width of the bell, and what should come out?
 +++
-At a largest value inside the interval the slope is $0$. So $\varphi(t) \approx \varphi(c) - \frac\kappa2(t - c)^2$ with $\kappa = |\varphi''(c)|$. The exponential function has fallen to $\frac1e$ of its height at the distance $\sqrt{\frac2{\lambda\kappa}}$ from $c$. If only the neighbourhood of $c$ counts, the integral should be about
+At a largest value inside the interval the slope is $0$. So $\varphi(t) \approx \varphi(c) - \frac\kappa2(t - c)^2$ with $\kappa = |\varphi''(c)|$. With this approximation the exponential function has fallen to $\frac1e$ of its height at the distance $\sqrt{\frac2{\lambda\kappa}}$ from $c$. If only the neighbourhood of $c$ counts, where $g$ is nearly $g(c)$, the integral should be about
 $$g(c)\,e^{\lambda\varphi(c)}\int_{-\infty}^\infty e^{-\lambda\kappa(t - c)^2/2}\,dt = g(c)\,e^{\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda\kappa}} .$$
 :::
 
@@ -130,7 +130,7 @@ $$n! = n^{n + 1}\int_0^\infty e^{n(\ln t - t)}\,dt .$$
 Now $\varphi(t) = \ln t - t$ has the slope $\frac1t - 1$, and its highest point is $t = 1$, for every $n$. There $\varphi = -1$ and $\varphi'' = -1$.
 :::
 
-So Laplace's method gives $n! \sim n^{n + 1}e^{-n}\sqrt{\frac{2\pi}n} = \sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$, which is Stirling's formula. [With a pack of cards][^cards] it takes a whole page to find out which number stands under the root. Here it is the area under a bell. One thing is missing: the interval is not bounded, and at its other end $0$ the function $\ln t - t$ is not defined. That is a problem for you, further down.
+So Laplace's method gives $n! \sim n^{n + 1}e^{-n}\sqrt{\frac{2\pi}n} = \sqrt{2\pi n}\,\bigl(\frac ne\bigr)^n$, which is Stirling's formula. [With a pack of cards][^cards] it takes a whole page to find out which number stands under the root. Here a bell has the area $\sqrt{2\pi}$, and so the number is $2\pi$. One thing is missing: the interval is not bounded, and at its other end $0$ the function $\ln t - t$ is not defined. That is a problem for you, further down.
 
 The change $x = nt$ brought the running top to rest. [It is not always so easy](/read/dev.ana.asymptotics.involutions.who-is-watching): sometimes one has to run beside it.
 
@@ -142,8 +142,8 @@ The change $x = nt$ brought the running top to rest. [It is not always so easy](
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a large power, or in $e^{\lambda\varphi}$, the neighbourhood of a single highest point wins, if everything outside it stays clearly lower and a factor $g$ is not $0$ there. Height beats width.
-- Enlarge it by $\sqrt\lambda$. If $\varphi''(c) < 0$, one sees a bell, and the bell has a known area.
-- If $g(c) \ne 0$, the size is value times height times width: $g(c)$ times $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
+- Let this highest point $c$ lie inside the interval, with $\varphi''(c) < 0$. Enlarge by $\sqrt\lambda$. One sees a bell, and the bell has a known area.
+- If also $g$ is continuous and $g(c) \ne 0$, the size is value times height times width: $g(c)$ times $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
 - Two things have to be shown: that nothing counts outside, and that inside one bound serves for all $\lambda$.
 :::
 

@@ -37,7 +37,7 @@ export default function Waiting() {
         <svg ref={svg} viewBox="0 0 460 440" className="art art--square" role="group" aria-label={`${N ? `The function of the stage ${N}, the first that is good enough at the point ${dec(x)}` : `The function of the stage ${MOST}, which is not yet good enough at the point ${dec(x)}`}, and below it how long each point has to wait, as far as this is at most ${MOST} stages`}>
           <rect className="rl-field" x={L} y={30} width={R - L} height={160} />
           <path className="rl-pale" d={graph((t) => row.f(1, t), X, Y, 0, 1, 200)} />
-          <path className="rl-a" d={graph((t) => row.f(n, t), X, Y, 0, 1, 1200)} />
+          <path className="rl-a" d={graph((t) => row.f(n, t), X, Y, 0, 1, at === 1 ? 2 * n : 1200)} />
           <text x={L + 4} y={22} className="rl-left">
             stage {n}
           </text>

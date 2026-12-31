@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Scrub, kept, signed } from "../kit";
 import { GROUPS, PERMUTATIONS, PRIMES, pattern } from "./ask";
-import { FAR, FIRST, type Own, discriminant, equal, factors, numbers, resolvent, roots, size, sums, symmetries, which } from "./quartic";
+import { FAR, FIRST, type Own, discriminant, equal, factors, numbers, resolvent, roots, size, sums, symmetries, together, which } from "./quartic";
 import { wholeRoots } from "../fld-draw/draw";
 import "./ask.css";
 import "../fld-between/between.css";
@@ -123,6 +123,8 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
   const far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
   const px = ([x, y]: number[]) => [170 + (62 * x) / far, 80 - (62 * y) / far];
   const points = at.map(px);
+  const labels = numbers(points, 80);
+  const close = D ? together(labels, at) : [];
   const Say = SHOW[show];
   const bad = show !== "sums" && (D === 0 || split);
   return (
@@ -134,8 +136,9 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
         <path d="M8 80H332" className="btw__axis" />
         <path d="M170 8V152" className="btw__axis" />
         {points.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={6} className="btw__root" />)}
-        {numbers(points, 80).map(({ text, x, y }) => <text key={text} x={x} y={y} textAnchor="middle" className="ask__no">{text}</text>)}
+        {labels.map(({ text, x, y }) => <text key={text} x={x} y={y} textAnchor="middle" className="ask__no">{text}</text>)}
       </svg>
+      {close.length > 0 && <p>Some roots lie close together in the picture. About: {list(close.map(({ n, value }) => <><i>α</i><sub>{n}</sub> = {value}</>))}.</p>}
       {show === "sums" && equal(f, at).map((s) => <p key={s}>{s}</p>)}
       <div aria-live="polite">
         {bad ? (

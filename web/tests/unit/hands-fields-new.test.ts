@@ -13,7 +13,7 @@ import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
+import { type Own, decimals, discriminant, equal, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, together, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -363,6 +363,8 @@ test("an equation of one's own: roots that are equal or touch in the picture kee
     const all = numbers(at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), 80);
     assert.deepEqual(all.flatMap((a) => a.text.split(", ")).sort(), ["1", "2", "3", "4"]);
     assert.equal(equal({ p, q, r }, at).length > 0, discriminant({ p, q, r }) === 0);
+    if (discriminant({ p, q, r })) assert.equal(new Set(at.map(decimals)).size, 4, `${p} ${q} ${r}`);
+    assert.equal(together(all, at).length, all.filter((a) => a.text.length > 1).reduce((n, a) => n + a.text.split(", ").length, 0));
     all.forEach((a, i) => all.slice(i + 1).forEach((b) => assert(Math.abs(a.y - b.y) >= 17 || Math.abs(a.x - b.x) >= half(a.text) + half(b.text), `${p} ${q} ${r}: ${JSON.stringify([a, b])}`)));
   }
 });

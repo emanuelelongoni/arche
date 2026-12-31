@@ -1,0 +1,169 @@
+owner: dev.fld.galois.artin.six-numbers
+piles:
+- name: degree
+  title: How far down?
+  show: 2
+  place: after the theorem of Artin
+  note: '*The order of the group is the degree over the fixed field.* To find the field, look for one fixed function $u$ and for an equation of the right
+    degree for $x$ over the field of $u$.'
+  items:
+  - id: dev.fld.galois.artin.six-numbers/which-field
+    marks:
+      purpose: fixed-field-by-degree
+      capability: apply
+      about:
+      - fld.galois.artin
+      needs: []
+      world: rational functions
+      load: 2
+      belief: The field of any fixed function is the fixed field.
+    form: choice
+    question: The substitution $\sigma\colon x\mapsto\frac1x$ in $\mathbb{Q}(x)$ fixes $u=x+\frac1x$ and $v=x^2+\frac1{x^2}$. Which field is the fixed field?
+    options:
+    - $\mathbb{Q}(u)$
+    - $\mathbb{Q}(v)$
+    - Both, since $\mathbb{Q}(u)=\mathbb{Q}(v)$.
+    - Neither.
+    notes:
+    - ''
+    - Over $\mathbb{Q}(v)$ the variable $x$ has the degree $4$.
+    - $v=u^2-2$, but $u$ is no rational function of $v$.
+    - ''
+    answer: 0
+    explanation: $x$ is a root of $T^2-uT+1$, so the degree over $\mathbb{Q}(u)$ is at most $2$. By the theorem it is $2$ over the fixed field. The function
+      $v$ is also fixed by $x\mapsto-x$, so its field is too small.
+    lean:
+      status: open
+  - id: dev.fld.galois.artin.six-numbers/orders
+    marks:
+      purpose: degree-from-group
+      capability: apply
+      about:
+      - fld.galois.artin
+      needs: []
+      world: rational functions
+      load: 1
+      belief: The degree over the fixed field depends on the field.
+    form: numbers
+    question: What is the degree of $\mathbb{C}(x,y)$ over the field of all functions that the given substitutions leave alone?
+    rows:
+    - $(x,y)\mapsto(y,x)$
+    - $(x,y)\mapsto(ix,y)$
+    - $(x,y)\mapsto(-x,y)$ and $(x,y)\mapsto(x,-y)$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: 'The groups have $2$, $4$ and $4$ elements. In the second case the fourth power of $x\mapsto ix$ is the identity, and its square is $x\mapsto-x$, which is not the identity. So the order is $4$. It does not matter that
+      the field of functions is infinite over $\mathbb{C}$, or how the fixed functions look. Only the number of elements of the group counts, and not the
+      number of the substitutions that are given: in the second case one substitution generates four, and in the third case two do.'
+    lean:
+      status: open
+  - id: dev.fld.galois.artin.six-numbers/no-more
+    marks:
+      purpose: no-further-automorphism
+      capability: explain
+      about:
+      - fld.galois.artin
+      needs: []
+      world: automorphisms
+      load: 2
+      belief: A fixed field may be fixed by more automorphisms than the group.
+    form: fault
+    question: Let $G$ be a finite group of automorphisms of $L$, $K=L^G$, and $\tau$ an automorphism of $L$ that fixes $K$. Which line contains the mistake?
+    lines:
+    - $[L:K]=|G|$.
+    - An extension of degree $n$ has at most $n$ automorphisms over the small field.
+    - If $\tau\notin G$, the elements of $G$ and $\tau$ are $|G|+1$ automorphisms over $K$.
+    - So $\tau$ may lie outside $G$, if $L$ is infinite.
+    answer: 3
+    explanation: The first three lines show that $\tau$ lies in $G$. Whether $L$ is infinite does not matter. What matters is that $G$ is finite.
+    lean:
+      status: open
+- name: sums
+  title: Add up over the group
+  show: 2
+  place: after the theorem on orbit sums
+  note: '*An orbit sum is always fixed, but it may be $0$ or a constant.* Try several elements. For a basis of $L$ over the fixed field $L^G$ at least one sum is not $0$.'
+  items:
+  - id: dev.fld.galois.artin.six-numbers/sum-values
+    marks:
+      purpose: compute-orbit-sum
+      capability: apply
+      about:
+      - fld.between.orbit-sum
+      needs: []
+      world: number fields
+      load: 1
+      belief: The orbit sum of a number is the sum of its different images.
+    form: numbers
+    question: Let $G$ be the group of the four automorphisms of $\mathbb{Q}(\sqrt2,\sqrt3)$. Find the orbit sums.
+    rows:
+    - $T(1)$
+    - $T(\sqrt2+\sqrt3)$
+    - $T\left((1+\sqrt2)^2\right)$
+    answer:
+    - 4
+    - 0
+    - 12
+    explanation: 'One counts each element once for each automorphism. $(1+\sqrt2)^2=3+2\sqrt2$, and the root cancels: $4\cdot3=12$. For the first sum the
+      answer $1$ is tempting, because $1$ has only one image. But the sum runs over the automorphisms, and an image that occurs four times is counted four
+      times.'
+    lean:
+      status: open
+  - id: dev.fld.galois.artin.six-numbers/when-one-suffices
+    marks:
+      purpose: trace-of-one
+      capability: explain
+      about:
+      - fld.between.orbit-sum
+      needs: []
+      world: characteristic p
+      load: 2
+      belief: The orbit sum of 1 is never zero.
+    form: choice
+    many: true
+    question: In which cases is $T(1)=0$?
+    options:
+    - $G$ has $3$ elements and $L$ contains $\mathbb{F}_3$.
+    - $G$ has $4$ elements and $L=\mathbb{F}_{16}$.
+    - $G$ has $2$ elements and $L=\mathbb{F}_9$.
+    - $G$ has $6$ elements and $L=\mathbb{Q}(x)$.
+    notes:
+    - ''
+    - ''
+    - $T(1)=2\neq0$ modulo $3$.
+    - $T(1)=6$.
+    answer:
+    - 0
+    - 1
+    explanation: $T(1)=|G|\cdot1$. This is $0$ exactly if the characteristic divides the order of the group. Even then some other element has an orbit sum
+      different from $0$.
+    lean:
+      status: open
+  - id: dev.fld.galois.artin.six-numbers/reach-a-constant
+    marks:
+      purpose: solve-for-orbit-sum
+      capability: apply
+      about:
+      - fld.between.orbit-sum
+      needs: []
+      world: finite fields
+      load: 3
+      belief: One has to search for an element with a prescribed orbit sum anew each time.
+    form: choice
+    question: In $L$ one has found an element $a$ with $T(a)=c\neq0$. Which element certainly has the orbit sum $k$, for a given $k$ in the fixed field?
+    options:
+    - $ka$
+    - $\frac{k}{c}\,a$
+    - $a+k-c$
+    - $\frac ka$
+    notes:
+    - $T(ka)=kc$.
+    - ''
+    - $T(a+k-c)=c+|G|(k-c)$.
+    - There is no such rule for quotients. If $G$ is trivial on $\mathbb{F}_5$, then $T(a)=a$. For $a=2$ and $k=1$ the sum $T(\frac ka)$ is $3$ and not $1$.
+    answer: 1
+    explanation: $\frac kc$ is fixed, so $T\left(\frac kca\right)=\frac kcT(a)=k$.
+    lean:
+      status: open

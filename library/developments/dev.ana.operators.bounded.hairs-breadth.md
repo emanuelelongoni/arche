@@ -19,7 +19,7 @@ By how much can each of the three numbers change? Answer in one line for each in
 The height changes by a hair's breadth at most, and so does the area, because the interval has the length $1$. But [the slope can be anything][^hair]. Whoever adds $\tfrac{x^n}{n}$ to a curve raises it nowhere by more than $\tfrac1n$, and yet the slope at $x = 1$ grows by $1$. Add a thousand times as much with a very large $n$, and the slope grows by $1000$, still within a hair's breadth.
 
 [^hair]: ![hair]
-  Two curves that are close to each other everywhere. At the right end the light one is flat, and the dark one is steep.
+  Two curves that are close to each other everywhere. At the right end the faint one is flat, and the strong one is steep.
 
 This is strange, for the three instruments have much in common. If two curves are added, the numbers are added. If a curve is made three times as high, the numbers become three times as large. They are *linear maps*. In school every linear map $y = ax$ is continuous. Here is one that is not.
 
@@ -153,7 +153,7 @@ A linear map $f$ from $V$ to the numbers is called a *functional*. One equation 
 And for the slope? The solutions are the curves that end flat. Take your curve, whatever slope it has at the end. [Is there a curve within a hair's breadth that ends flat?][^flat]
 
 [^flat]: ![flat]
-  A light curve, and a dark one close to it, which is flat at the right end.
+  A faint curve, and a strong one close to it, which is flat at the right end.
 
 :::pause
 Find such a curve. Then do the same for every functional that has no factor.

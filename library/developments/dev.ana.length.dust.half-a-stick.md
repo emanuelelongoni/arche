@@ -187,7 +187,7 @@ of the stick.
 For the whole stick this is one half. For the next two it is $\frac23$, then $\frac45$, then $\frac89$. The smaller the stick, the more of it is dust. Follow the sticks that contain one grain, step after step: the gaps nearly disappear! [They are still there][^share], but the part of the stick that they take up goes to $0$. Something like this is true for every measurable set $A$. For almost every point $x$ of $A$, the part of the interval from $x - r$ to $x + r$ that belongs to $A$ goes to $1$ when $r$ goes to $0$. This is [another story][^near].
 
 [^share]: ![share]
-  A stick after $0$, $1$, $2$ and $3$ steps, each drawn equally long. The dark part shows how much of its length is dust.
+  A stick after $0$, $1$, $2$ and $3$ steps, each drawn equally long. The left part of each stick shows how much of its length is dust.
 
 [^near]: [The theorem](/atom/ana.lebesgue.differentiation) speaks of sets that one gets from intervals step by step. Every measurable set differs from such a set only by a [set of length $0$](/atom/ana.lebesgue.existence).
 

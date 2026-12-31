@@ -63,7 +63,7 @@ Conversely, take a combination that is not zero. Among the nonzero rows that rea
 :::
 
 [^stairs]: ![stairs]
-  A reduced matrix with three pivots. Shaded places may hold any numbers, empty ones hold $0$. The dark line is the *staircase*: each row begins further to the right than the row above it. In a combination without the first row, everything before the second pivot is $0$.
+  A reduced matrix with three pivots. Shaded places may hold any numbers, empty ones hold $0$. The strong line is the *staircase*: each row begins further to the right than the row above it. In a combination without the first row, everything before the second pivot is $0$.
 
 So the pivot columns can be seen in the row space alone. Two reduced matrices with the same row space have the same pivot columns.
 
@@ -141,7 +141,7 @@ Every matrix over a field is row equivalent to exactly one reduced matrix.
 There is at least one, because elimination comes to an end. There is at most one, because all matrices of a class have the same row space, and this decides the reduced matrix. Over the field with two elements we can [see all classes][^classes] of matrices with two rows and two columns.
 
 [^classes]: ![classes]
-  The $16$ matrices with entries $0$ and $1$. A dark square is a $1$. Each line is a class, and its first matrix is the reduced one.
+  The $16$ matrices with entries $0$ and $1$. A filled square is a $1$. Each line is a class, and its first matrix is the reduced one.
 
 :::pause
 Which of these three matrices with rational entries can be turned into one another by row operations?

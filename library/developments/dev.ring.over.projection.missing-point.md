@@ -12,7 +12,7 @@ mathematics-changed: yes
 Take the curve $xy=1$ and move each of its points straight up or down until it meets the horizontal axis. [We call this its shadow][^hyper], as if light fell along these lines. The point $(x,\frac1x)$ has the shadow $x$. So the shadow covers the whole line, except for one point: over $x=0$ there is nothing.
 
 [^hyper]: ![hyper]
-  The light falls parallel to the vertical axis. Every point of the line is a shadow, except $0$.
+  The rays fall parallel to the vertical axis. Every point of the line is a shadow, except $0$.
 
 :::write guess line
 Turn the lamp a little, so that the light falls at a slant. How many points of the line are no shadow now, if complex points count too? Guess.
@@ -168,7 +168,7 @@ What have the bad directions in common? Take a curve $f=0$ of degree $n$ and ins
 [^horizontal]: $F(1,0)$ is the coefficient of $x^n$. If it is $0$, then $F(c,1)$ has at most the degree $n-1$ in $c$, so at most $n-1$ numbers $c$ are bad.
 
 [^asymptotes]: ![asymptotes]
-  The arms of the hyperbola go to infinity along the two axes. If the light falls along one of them, take the shadow on the other one. The shadow of the far end of an arm comes nearer and nearer to one point, and this point is missing.
+  The arms of the hyperbola go to infinity along the two axes. If the rays fall along one of them, take the shadow on the other one. The shadow of the far end of an arm comes nearer and nearer to one point, and this point is missing.
 
 Turning the lamp is a method, not a trick for one curve. [It works in all dimensions](/read/dev.ring.zeros.turn.free-coordinates).
 

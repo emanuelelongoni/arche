@@ -98,7 +98,7 @@ Take any point $p$ of the line, and a walker who wants to go from the left of $p
 A *walk* in a space $X$ from $q$ to $r$ is a continuous map $w$ from the interval $[0, 1]$ to $X$ with $w(0) = q$ and $w(1) = r$. Let us call a point $p$ of $X$ [a *gate*][^gates] if there are two other points $q$ and $r$ such that every walk from $q$ to $r$ passes through $p$. (The word is ours, for this page. If no walk leads from $q$ to $r$ at all, this counts as true.)
 
 [^gates]: ![gates]
-  The line, and the interval together with its two ends. Black points are gates. The two white points belong to the interval too, but they are not gates.
+  The line, and the interval together with its two ends. Full points are gates. The two hollow points belong to the interval too, but they are not gates.
 
 A homeomorphism $f$ carries a walk $w$ to the walk $t \mapsto f(w(t))$, and its inverse carries it back. So it carries gates to gates, and points that are not gates to points that are not.
 

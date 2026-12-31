@@ -90,7 +90,7 @@ that this is the least number with two factorisations, and that they have hidden
 $$2 \cdot 3 \cdot 13 \cdot 17 \qquad\text{and also}\qquad 5 \cdot (\dots) .$$
 
 [^strip]: ![strip]
-  The whole rectangle has $11 \cdot 221$ squares, and that should be a multiple of $5$. The shaded strip has $5 \cdot 221$. So the light part, $6 \cdot 221$, should be a multiple of $5$ too.
+  The whole rectangle has $11 \cdot 221$ squares, and that should be a multiple of $5$. The shaded strip has $5 \cdot 221$. So the lower part, $6 \cdot 221$, should be a multiple of $5$ too.
 
 But the smaller number has only one factorisation. It is $2 \cdot 3 \cdot 13 \cdot 17$, and there is no $5$ in it. The claim was false.
 

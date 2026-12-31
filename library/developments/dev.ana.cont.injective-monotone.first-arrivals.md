@@ -52,7 +52,7 @@ $$f(x_0 - \varepsilon) < t_0 < f(x_0 + \varepsilon) .$$
 These two values are barriers. If a value $t$ lies between them, then $f^{-1}(t)$ lies between $x_0 - \varepsilon$ and $x_0 + \varepsilon$, since $f$ keeps the order. And the barriers are not at $t_0$. Each has a positive distance from it, and the smaller distance is our $\delta$. If $x_0 - \varepsilon$ is not in $I$, then all points of $I$ to the left of $x_0$ are [closer to it than $\varepsilon$][^interval] anyway, and no barrier is needed on this side.
 
 [^barriers]: ![barriers]
-  A function with a jump. Values between the two barriers, in the pale band, come only from points close to $x_0$. The jump does no harm: there are just no values in it.
+  A function with a jump. Values between the two barriers, in the shaded band, come only from points close to $x_0$. The jump does no harm: there are just no values in it.
 
 [^interval]: Here we use that $I$ is an interval. If a point of $I$ were to the left of $x_0 - \varepsilon$, then $x_0 - \varepsilon$ would lie between two points of $I$, and would belong to $I$ as well.
 

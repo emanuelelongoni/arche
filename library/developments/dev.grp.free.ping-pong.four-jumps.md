@@ -47,7 +47,7 @@ $$A = \{(x,y) : |x| > |y|\}, \qquad B = \{(x,y) : |x| < |y|\} .$$
 They have no common point. The points with $|x| = |y|$ belong to neither.
 
 [^cones]: ![cones]
-  $A$ is the dark part, left and right. The point $(1,0)$ jumps with $b^{-1}$, $a$, $b$, $a$. Its distance from the middle is drawn too small.
+  $A$ is the shaded part, left and right. The point $(1,0)$ jumps with $b^{-1}$, $a$, $b$, $a$. Its distance from the middle is drawn too small.
 
 :::write jump proof | Every power jumps over
 Let $n \neq 0$ be an integer, positive or negative. Show that $a^n$ carries every point of $B$ into $A$, and $b^n$ every point of $A$ into $B$.

@@ -107,7 +107,7 @@ This is false. Take $f(x) = \frac1x$. The numbers $\frac1n$ and $\frac1{n+1}$ ar
 Let us see how [the tolerance shrinks][^shrink]. For $\varepsilon = 1$ the largest $\delta$ that is good at the point $x$ is $\frac{x^2}{1 + x}$. It is positive at every point. But it goes to $0$ with $x$.
 
 [^shrink]: ![shrink]
-  The graph of $\frac1x$. The light strips on the axis show how far one may go from $x$ until the value has changed by $1$. For $x = 1$, $\frac12$ and $\frac14$ this is $\frac12$, $\frac16$ and $\frac1{20}$, to the left.
+  The graph of $\frac1x$. The thick strips on the axis show how far one may go from $x$ until the value has changed by $1$. For $x = 1$, $\frac12$ and $\frac14$ this is $\frac12$, $\frac16$ and $\frac1{20}$, to the left.
 
 And on $[a, b]$, with its ends? Here is a first attempt at a proof.
 
@@ -126,7 +126,7 @@ But *finitely many* positive numbers do have a smallest one. So can we do with f
 Now we have finitely many points $x_1, \dots, x_k$, with their tolerances. Take two points $y$ and $z$ close to each other. Then $y$ lies in one of the intervals, around some $x_i$. And $z$? It is close to $y$, but it may lie [just outside of this interval][^half]. The remedy is to be careful from the beginning, and to cover with intervals of *half* the size.
 
 [^half]: ![half]
-  The dark interval around $x_i$ is half as wide as the light one, on which every value differs from $f(x_i)$ by less than $\tfrac\varepsilon2$. If $y$ is in the dark one and $z$ is not farther from $y$ than half the light radius, then $z$ is in the light one.
+  The inner interval around $x_i$ is half as wide as the outer one, on which every value differs from $f(x_i)$ by less than $\tfrac\varepsilon2$. If $y$ is in the inner one and $z$ is not farther from $y$ than half the outer radius, then $z$ is in the outer one.
 
 *Proof.* Let $\varepsilon > 0$. Since $f$ is continuous at $x$, there is $\delta_x > 0$ such that $|f(y) - f(x)| < \frac\varepsilon2$ for all $y$ in $[a, b]$ with $|y - x| < 2\delta_x$. Finitely many of the intervals from $x - \delta_x$ to $x + \delta_x$ cover $[a, b]$, say those around $x_1, \dots, x_k$. Let $\delta$ be the smallest of their numbers $\delta_{x_i}$.
 

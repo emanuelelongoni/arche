@@ -63,12 +63,12 @@ So $a$ and $b$ matter [only up to squares][^classes]. Then there are few cases. 
 [^classes]: We say that two numbers other than $0$ are in the same class if their quotient is a square. Which $p$-adic numbers are squares can be read [from the exponent of $p$ and the last digits](/atom/nt.padic.squares).
 
 [^tables]: ![tables]
-  The symbols at $3$, above, and at $2$, below. Each row belongs to an $a$, and each column to a $b$. A cell is dark if the equation fails for this pair.
+  The symbols at $3$, above, and at $2$, below. Each row belongs to an $a$, and each column to a $b$. A cell is strongly shaded if the equation fails for this pair.
 
 :::pause
-Look at the rows of the two tables. What do you notice about the number of dark cells?
+Look at the rows of the two tables. What do you notice about the number of strongly shaded cells?
 +++
-The first row has none. There $a = 1$ is a square. In every other row *exactly one half* of the cells are dark: two of four, and four of eight.
+The first row has none. There $a = 1$ is a square. In every other row *exactly one half* of the cells are strongly shaded: two of four, and four of eight.
 :::
 
 In both tables, if $a$ is not a square, the equation fails for one half of the classes of $b$. Whoever sees one half everywhere will ask for a [subgroup of index two](/read/dev.grp.cosets.index-two.one-other-coset).

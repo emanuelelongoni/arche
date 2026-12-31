@@ -115,7 +115,7 @@ So [who touches whom][^pre] is inclusion, read backwards. The set $\lbrace P \rb
 In $\operatorname{Spec} \mathbb{Z}$ the points $(p)$ are closed. The point $(0)$ is not. Its closure is the whole space, so it is [spread over all of it][^stripe].
 
 [^stripe]: ![stripe]
-  The space of the primes of $\mathbb{Z}$. The pale stripe is the one point $(0)$, which every other point touches.
+  The space of the primes of $\mathbb{Z}$. The shaded stripe is the one point $(0)$, which every other point touches.
 
 :::atom ring.spec.eg-integers | The closed sets of the primes of $\mathbb{Z}$
 The closed sets of $\operatorname{Spec} \mathbb{Z}$ are the whole space and all finite sets of points $(p)$, where $p$ is a prime number.

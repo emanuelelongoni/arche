@@ -76,7 +76,7 @@ It says that $\max(r, \min(s, t)) = \min(\max(r, s), \max(r, t))$. In this $s$ a
 :::
 
 [^heights]: ![heights]
-  For each prime one compares three heights. On the left $r$ is the largest of the three, in the middle it lies between $s$ and $t$, on the right it is the smallest. The dark line shows the height of both sides.
+  For each prime one compares three heights. On the left $r$ is the largest of the three, in the middle it lies between $s$ and $t$, on the right it is the smallest. The thick line shows the height of both sides.
 
 A positive integer is known if one knows its exponent for each prime. So the law holds for these three subgroups. If one of the three is $\lbrace 0 \rbrace$, both sides are easily seen to be equal. So the law holds in $\mathbb{Z}$. It also holds in the group of residues modulo $n$. There the subgroups correspond to the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and intersections and joins correspond as well. So the law holds in *every cyclic group*.
 

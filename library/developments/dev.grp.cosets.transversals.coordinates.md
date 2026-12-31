@@ -110,7 +110,7 @@ $$(1\,2\,3\,4) = (1\,4)(1\,3)(1\,2) .$$
 There are $4 \cdot 3 \cdot 2 = 24$ such products, as many as there are permutations. And we have learned on the way that a permutation of four things needs at most three transpositions. To find them we put $4$ right first, then $3$, then $2$. So this is a way to [sort][^sort].
 
 [^sort]: ![sort]
-  Four choices, then three, then two. The dark path is $(1\,2\,3\,4)$.
+  Four choices, then three, then two. The strong path is $(1\,2\,3\,4)$.
 
 ::drills three-factors
 

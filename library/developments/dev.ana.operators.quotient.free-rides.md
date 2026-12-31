@@ -13,7 +13,7 @@ In a town trams run through every street that goes from south-west to north-east
 On the map it is $\sqrt{10}$. But nobody walks this way. You take the tram to $(2, 1)$, and from there [you walk][^walk]. That is $\sqrt5$. Or can it be done with less? And how far is it if you may walk only along the grid, north, south, east and west?
 
 [^walk]: ![walk]
-  The dark line is the tram through the market. The pale lines are other trams. Round the house (green) a circle grows until it touches the line, and there you get off (ring). Below the same for walks along the grid: all points on the edge of the slanted square cost the same.
+  The long strong line is the tram through the market. The faint lines are other trams. Round the house a circle grows until it touches the line, and there you get off (ring). Below the same for walks along the grid: all points on the edge of the slanted square cost the same.
 
 :::write guess line
 And now suppose that the town has not two dimensions but infinitely many, and that very many rides are free. Can it happen that no ride leads from one place to another, and that still you get there with as little walking as you like? Guess in one line.

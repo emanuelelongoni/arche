@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useOver } from "./over";
 
 /** Whether a link opens beside the text. */
@@ -44,6 +45,7 @@ export function Sheet() {
     let wait = 0;
     const over = (e: PointerEvent) => {
       clearTimeout(wait);
+      if (e.pointerType === "touch") return;
       const a = (e.target as Element).closest?.("a");
       if (a && besides(a)) wait = window.setTimeout(() => void pageOf(a.getAttribute("href")!), 70);
     };
@@ -74,7 +76,7 @@ export function Sheet() {
   const close = useCallback(() => (setTrail([]), setHtml("")), []);
   const round = useOver(!!at, veil, box, close);
   if (!at) return null;
-  return (
+  return createPortal(
     <div ref={veil} popover="manual" className="sheet-veil" onClick={(e) => e.target === e.currentTarget && close()}>
       <div ref={box} role="dialog" aria-modal="true" aria-label="The full statement" className="sheet" tabIndex={-1}>
       <span tabIndex={0} aria-hidden="true" onFocus={() => round(true)} />
@@ -96,6 +98,7 @@ export function Sheet() {
       </div>
       <span tabIndex={0} aria-hidden="true" onFocus={() => round(false)} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

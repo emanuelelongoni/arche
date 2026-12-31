@@ -96,3 +96,45 @@ test("says of a false claim that it is not true, before one reads it", async ({ 
   await expect(split).toContainText("A false claim");
   await expect(split.locator(".search__name")).not.toContainText("Not true");
 });
+
+test("an atom beside the text keeps the keys and the wheel to itself", async ({ page }) => {
+  await page.goto("/atom/grp.cosets.lagrange");
+  const sheet = page.locator(".sheet");
+  const link = page.locator('.page a[href^="/atom/"]:not([data-leave])').locator("visible=true").first();
+  await expect(async () => {
+    await link.click();
+    await expect(sheet).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await expect(sheet.locator(".sheet__body")).not.toBeEmpty();
+  const top = await page.evaluate(() => scrollY);
+  const inside = () => sheet.evaluate((el) => el.contains(document.activeElement));
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("End");
+  await page.keyboard.press("Shift+Tab");
+  expect(await inside()).toBe(true);
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("Tab");
+  expect(await inside()).toBe(true);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => scrollY)).toBe(top);
+  // A formula that is too wide moves sideways, also where the sheet itself has nothing to scroll.
+  await sheet.locator(".sheet__body").evaluate((el) => (el.innerHTML = '<div id="wide" style="overflow-x:auto"><div style="width:3000px;height:60px"></div></div>'));
+  await page.locator("#wide").hover({ position: { x: 100, y: 30 } });
+  await page.mouse.wheel(200, 0);
+  await expect.poll(() => page.locator("#wide").evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+});
+
+test("the search covers the window also where a browser knows no popovers", async ({ page }) => {
+  await page.addInitScript(() => delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover);
+  await page.goto("/atom/grp.cosets.lagrange");
+  // Such a browser does not hide what it has not opened.
+  await page.addStyleTag({ content: "[popover] { display: block }" });
+  await expect(async () => {
+    if (!(await page.locator(".going-veil").count())) await page.keyboard.press("Control+k");
+    await expect(page.locator(".going-veil")).toHaveCount(1, { timeout: 500 });
+  }).toPass();
+  const seen = await page.locator(".going-veil").evaluate((el) => el.getBoundingClientRect().height);
+  expect(seen).toBe(page.viewportSize()!.height);
+});

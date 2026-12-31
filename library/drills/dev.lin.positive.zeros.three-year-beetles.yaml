@@ -189,7 +189,7 @@ piles:
     answer: 0
     explanation: After an even number of jumps the knight is on the colour of its first square. So all round trips have even lengths. A jump and
       the same jump back make a round trip of the length $2$, so the period is $2$. The board is a clock with two hours, white and black. The eigenvalue $-1$
-      belongs to it. For let $d_i$ be the number of jumps from the square $i$. The numbers $d_i$ are kept by a jump, because each neighbour $j$ of $i$ sends $\frac{d_j}{d_j} = 1$ to $i$, and there are $d_i$ neighbours. With a plus on one colour and a minus on the other, each neighbour sends the opposite sign, and $d_i$ becomes $-d_i$. If the knight also
+      belongs to it. For let $d_i$ be the number of jumps from the square $i$. The numbers $d_i$ are kept by a jump, because each neighbour $j$ of $i$ sends $\frac{d_j}{d_j} = 1$ to $i$, and there are $d_i$ neighbours. Now give the square $i$ the sign $s_i = 1$ on one colour and $s_i = -1$ on the other, and begin with the numbers $s_id_i$. Each neighbour $j$ of $i$ sends $\frac{s_jd_j}{d_j} = s_j = -s_i$ to $i$. So the number at $i$ becomes $-s_id_i$, and the eigenvalue is $-1$. If the knight also
       rests in each step with a fixed chance between $0$ and $1$, the start is forgotten.
     lean: *id001
   - id: dev.lin.positive.zeros.three-year-beetles/clock-wait

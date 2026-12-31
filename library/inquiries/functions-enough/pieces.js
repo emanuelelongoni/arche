@@ -64,7 +64,7 @@ export const pieces = {
 
   photo(box) {
     const svg = picture(box, "-200 -175 400 350", "A photograph of a network of bridges"), says = line();
-    let name = "five", turn = 20, tip = 15;
+    let name = "five", turn = 20, tip = 16;
     const draw = () => {
       svg.replaceChildren();
       const N = X.networks[name], flat = X.photograph(N.towns, (turn * Math.PI) / 180, (tip * Math.PI) / 180), at = (p) => [p[0] * 125, -p[1] * 125];

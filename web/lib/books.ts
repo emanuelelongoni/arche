@@ -9,8 +9,8 @@ export function* books() {
   for (const [kind, texts] of [["treatise", treatises()], ["subject", subjects()], ["arc", arcs()], ["atlas", turns()]] as const) {
     for (const t of texts.values()) {
       const tree = trees.find((s) => s.id === t.tree);
-      const turn = atlas.find((a) => a.id === t.name);
-      const questions = kind === "arc" ? across.find((a) => a.id === t.name)!.steps.map(([q]) => q)
+      const turn = atlas.find((a) => a.id === t.plan);
+      const questions = kind === "arc" ? across.find((a) => a.id === t.plan)!.steps.map(([q]) => q)
         : kind === "atlas" ? [turn!.root, ...turn!.through]
         : tree!.treatises.filter((b) => kind === "subject" || b.id === t.plan).flatMap((b) => b.inquiries.map((q) => q.id));
       yield {

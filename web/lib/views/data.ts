@@ -58,10 +58,10 @@ function isMadeOf(): OrderIn {
     put(`${dir} ${t.name}`, { id: `/${dir}/${t.name}`, title: plainText(t.title), note: plainText(t.question), subject, floor, href: `/${dir}/${t.name}` }, [...below, ...linked(t)]);
   const place = (id: string) => subjects.findIndex((s) => s.id === id);
   for (const t of turns().values()) {
-    const turn = plan().turns.find((u) => u.id === t.name);
+    const turn = plan().turns.find((u) => u.id === t.plan);
     page(t, 0, "atlas", -1, turn ? [turn.root, ...turn.through].map((q) => `q ${q}`) : []);
   }
-  for (const t of arcs().values()) page(t, 1, "arc", -1, plan().arcs.find((a) => a.id === t.name)?.steps.map(([q]) => `q ${q}`) ?? []);
+  for (const t of arcs().values()) page(t, 1, "arc", -1, plan().arcs.find((a) => a.id === t.plan)?.steps.map(([q]) => `q ${q}`) ?? []);
   for (const t of subjectPages().values()) page(t, 2, "subject", place(t.name), [...treatises().values()].filter((x) => x.tree === t.name).map((x) => `treatise ${x.name}`));
   for (const t of treatises().values())
     page(t, 3, "treatise", place(t.tree), plan().trees.flatMap((x) => x.treatises).find((s) => s.id === t.plan)?.inquiries.map((q) => `q ${q.id}`) ?? []);

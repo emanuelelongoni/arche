@@ -37,12 +37,12 @@ The usual square root is continuous on the plane without the numbers $\le 0$. Wh
 When is $\frac{z - 2}{z + 2} = r$ with a real $r \le 0$? Then $z = 2 \, \frac{1 + r}{1 - r}$. This is real. And $z + 2 = \frac{4}{1 - r} > 0$ and $2 - z = \frac{-4r}{1 - r} \ge 0$, so $-2 < z \le 2$. So outside the segment the quotient is never one of the forbidden numbers. The square of the formula is $(z + 2)^2 \, \frac{z - 2}{z + 2} = z^2 - 4$.
 :::
 
-Now bend the segment into [a zigzag][^zigzag] from $-2$ to $2$. Parts of the old segment now belong to the plane again. If one crosses them, the formula jumps to the other sign. Nobody has another one at hand. Is there still a root?
+Now bend the segment into [a zigzag][^zigzag] from $-2$ to $2$. Parts of the old segment now belong to the plane again. If one crosses them, the formula jumps to the other sign. Is there still a root?
 
 [^zigzag]: ![zigzag]
   Another cut from $-2$ to $2$. The plane without it is in one piece.
 
-To find out we have to talk about *all* loops at once.
+We answer this by looking at *all* loops at once. This also works for a curved cut.
 
 ## A loop shuffles the points above it
 
@@ -74,7 +74,7 @@ For (c) a path above from $e$ to $e'$ has a shadow, and this is a loop that lead
 
 ## When can a map be lifted?
 
-A square root of $f$ is a lift. For let $f$ be a function without zeros on a space $Y$, and let $p(u) = u^2$. A continuous $g$ with $g^2 = f$ is exactly a lift of $f$ over $p$. So we ask in general: *when does a map $f$ from $Y$ to $X$ have a lift to $E$?*
+A square root of $f$ is a lift. For let $f$ be a continuous complex function without zeros on a space $Y$, and let $p(u) = u^2$. A continuous $g$ with $g^2 = f$ is exactly a lift of $f$ over $p$. So we ask in general: *when does a continuous map $f$ from $Y$ to $X$ have a lift to $E$?*
 
 Let us try. Prescribe the value $e$ at one place $y$, over $f(y)$. Let any two points of $Y$ be joined by a path. To find the value at another place $z$, walk from $y$ to $z$. The image of this walk under $f$ is a path below. Lift it from $e$, and take the end as the value at $z$.
 

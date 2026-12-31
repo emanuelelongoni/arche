@@ -21,7 +21,7 @@ Four points have six differences. Which expression in these differences could te
 
 ## Three points are never a problem
 
-On a circle or a line everything is hard to see, but there is one line that a number recognises at once. It is the real line: $z$ lies on it exactly if $z$ is real. So we would like to move the figure until the circle in question is the real line.
+On a circle or a line everything is hard to see, but there is one line that a number recognises at once. It is the real line: a point $z \ne \infty$ lies on it exactly if $z$ is real. (And $\infty$ lies on it, as on every line.) So we would like to move the figure until the circle in question is the real line.
 
 The maps that we use are the *fractional linear maps*, which are also called *Möbius transformations*,
 
@@ -73,7 +73,7 @@ Try it. For $0, 4, 3 + 3i, 2i$
 
 $$\frac{(2i - 4)(3 + 3i)}{2i\,(-1 + 3i)} = \frac{-18 - 6i}{-6 - 2i} = 3 .$$
 
-This is real, and we have not looked for a centre. For the other four points one gets $\frac{2(47 - i)}{65}$. This is not real, so they lie neither on a line *nor on a circle*. The slopes did not say this second thing.
+This is real, and we have not looked for a centre. For the other four points one gets $\frac{2(47 - i)}{65}$. This is not real, so they lie neither on a line *nor on a circle*. Here the slopes say the same: from $0$ to $1 + 2i$ and to $2 + 4i$ the slope is $2$ both times, and to $4 + 7i$ it is $\frac74$. So three of the points are on one line, no circle contains them, and the fourth is not on this line. But if no three points are on one line, the slopes do not tell at once whether there is a circle, and the cross ratio does.
 
 :::pause
 We have fixed an order of the four points. What if somebody takes them in another order?
@@ -146,7 +146,7 @@ The theorem speaks of eight different points. Let no mark be a corner. Then $m$ 
 The circles at $a$ and $b$ can also touch in $f$, and there is no second common point. This happens for the marks $(3, 0)$, $(5, 1)$ and $(0, 1)$, where the circles at $(0, 0)$ and $(6, 0)$ touch in $(3, 0)$. *Then the third circle goes through $f$.*
 
 :::pause
-Why? Stretch the circle at $a$ from the point $f$ until it is the circle at $b$ (with a negative factor, if they touch from outside). Where do $a$ and $e$ go?
+Why? Stretch the circle at $a$ from the point $f$ until it is the circle at $b$ (with a negative factor, if they touch from outside). This is possible: the mirror at the line of the two centres carries both circles to themselves, so it keeps their only common point $f$. So $f$ lies on this line, and the stretching from $f$ that carries the one centre to the other carries the one radius to the other, too. Where do $a$ and $e$ go?
 +++
 The point $a$ goes to the second point of the line $ab$ on the new circle, and this is $b$. Let $e$ go to $e'$. Then $e'$ lies on the line $fe$ and on the circle at $b$, and $be'$ is parallel to $ae$. It is not $d$, because $ae$ and $bd$ meet in $c$ and are not parallel.
 
@@ -213,7 +213,7 @@ Three of the lines form a triangle, and the fourth one makes a mark on each side
 +++
 Let $abc$ be the triangle of the first three lines, and let the fourth line meet $bc$, $ca$, $ab$ in $d$, $e$, $f$. These are six different points. The four triangles are $abc$, $aef$, $bfd$ and $cde$.
 
-The circles through $a, e, f$ and through $b, f, d$ have the point $f$ in common. They do not touch there: else a stretching from $f$ would carry the first circle to the second, and it would carry $a$ to $b$ and $e$ to $d$, because these are the second points on the lines through $f$. Then $ae$ and $bd$ would be parallel, but they meet in $c$. So there is a second common point $m$.
+The circles through $a, e, f$ and through $b, f, d$ have the point $f$ in common. They do not touch there: else, as we have seen above, a stretching from $f$ would carry the first circle to the second, and it would carry $a$ to $b$ and $e$ to $d$, because these are the second points on the lines through $f$. Then $ae$ and $bd$ would be parallel, but they meet in $c$. So there is a second common point $m$.
 
 The point $m$ is not one of the six. If, for example, $m = a$, then the second circle would contain the points $f$, $b$ and $a$ of one line. If $m = e$, it would contain $f$, $d$, $e$ of one line. In the same way for $b$ and $d$. And if $m = c$, then the first circle would contain $a$, $e$, $c$ of one line.
 

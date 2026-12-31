@@ -126,7 +126,7 @@ Let $\alpha_1, \dots, \alpha_m$ be real numbers, and let $q \ge 1$ be a whole nu
 
 (a) Show that there is a whole number $n$ with $1 \le n \le q^m$ such that each of the numbers $n \alpha_1, \dots, n \alpha_m$ differs from an integer by less than $\frac1q$.
 
-(b) A room has three clocks, each with one hand. They go round in $1$ hour, in $\sqrt2$ hours and in $\sqrt3$ hours. All hands stand at the top. Show that within the next $10000$ hours there is a time, at least one hour later, at which all three are less than $\frac1{100}$ of a round away from the top again.
+(b) A room has three clocks, each with one hand. Each hand turns with a constant speed, and they go round in $1$ hour, in $\sqrt2$ hours and in $\sqrt3$ hours. All hands stand at the top. Show that within the next $10000$ hours there is a time, at least one hour later, at which all three are less than $\frac1{100}$ of a round away from the top again.
 +++ hint
 Cut the cube of all lists of $m$ numbers from $0$ up to but without $1$ into $q^m$ small cubes.
 +++ hint

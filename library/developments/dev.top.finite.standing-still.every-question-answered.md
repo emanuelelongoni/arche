@@ -51,7 +51,7 @@ It does not matter which list of things we use in place of $1, 2, 3, \dots$ Take
 [^tends]: ![approach]
   Two sequences of fractions with different limits. From some place on they are separate.
 
-**If every bounded sequence extends to $Y$, there are at least as many new points as real numbers.** In particular no list contains them all. This is only a lower bound. In fact there are still more new points, as many as there are *sets* of real numbers. We do not prove this here.
+**If every bounded sequence extends to $Y$, there are at least as many new points as real numbers.** In particular no list contains them all. This is only a lower bound, and how many new points there are exactly we leave open here.
 
 ::drills how-many-points
 
@@ -156,7 +156,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If every bounded sequence is to extend, there must be at least as many new points as real numbers. For there are so many infinite sets of which any two hardly meet.
 - A new point after all splitting is a decision about every set, so an ultrafilter. The space of all ultrafilters is compact, and every map to a compact Hausdorff space extends to it, by limits.
-- Every other space of this kind arises from it by gluing new points. If all are glued to one, one gets the smallest.
+- Every other space of this kind arises from it by gluing new points. If the set is infinite and all new points are glued to one, one gets the smallest. A finite set is compact already and has no new points.
 - In the largest space, the space of all ultrafilters, a sequence converges only if it finally stands still.
 :::
 

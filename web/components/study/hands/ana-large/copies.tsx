@@ -26,7 +26,7 @@ export default function Copies() {
   return (
     <>
       <p>
-        The second lamp is <Scrub value={wide} min={2} max={20} px={16} label="How many times as wide the second lamp is" on={setWide} /> times as wide as the first and has the brightness <Scrub value={dim} min={1} max={100} px={8} label="How much darker the second lamp is, in thousandths" show={(v) => dec(1 - v / 1000, 3)} on={setDim} /> in its middle. Number of copies made: <Scrub value={k} min={0} max={14} px={20} label="The number of copies" on={setK} />.
+        The second lamp is <Scrub value={wide} min={2} max={20} px={16} label="How many times as wide the second lamp is" on={setWide} /> times as wide as the first and has the brightness <Scrub value={dim} min={1} max={100} px={8} label="The brightness of the second lamp in its middle" show={(v) => dec(1 - v / 1000, 3)} on={setDim} /> in its middle. Number of copies made: <Scrub value={k} min={0} max={14} px={20} label="The number of copies" on={setK} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 345" className="art art--square" role="img" aria-label={`The brightness along the two strips after ${k} copies, side by side. The first lamp gives ${percent} per cent of the light.`}>

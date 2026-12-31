@@ -169,7 +169,7 @@ Find the cubic with the roots $\beta_1,\beta_2,\beta_3$ for your equation. Does 
 +++
 The sum of the $\beta_i$ is $s_2=p$. The sum of the products of pairs is $s_1s_3-4s_4=-4r$. The product is $s_3^2+s_1^2s_4-4s_2s_4=q^2-4pr$. So the cubic is $y^3-py^2-4ry+(4pr-q^2)$. If $q=0$, then $p$ is a root. If the last coefficient is $0$, then $0$ is a root, and one divides by $y$ and goes on with what is left. Otherwise a rational root is a whole number that divides the last coefficient, since $p$, $q$ and $r$ are whole.
 
-Now let the four roots of your equation be different. Then the three values are different too. If none of them is rational, the cubic is irreducible, and some symmetry carries each pairing to each other one. If exactly one is rational, every symmetry keeps its pairing, and some symmetry exchanges the other two. If all three are rational, every symmetry keeps all three pairings. For this your equation need not be irreducible: for $x^4-2x$ the cubic is $y^3-4$.
+Now let the four roots of your equation be different. Then the three values are different too. If none of them is rational, the cubic is irreducible, and for any two pairings there is a symmetry that carries the first to the second. If exactly one is rational, every symmetry keeps its pairing, and some symmetry exchanges the other two. If all three are rational, every symmetry keeps all three pairings. For this your equation need not be irreducible: for $x^4-2x$ the cubic is $y^3-4$.
 :::
 
 ::live fld-ask/own show=three

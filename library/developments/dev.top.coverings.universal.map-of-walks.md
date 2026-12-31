@@ -20,7 +20,7 @@ Which places of the map are the same, and which are different? Give a rule that 
 
 ## Counting is not enough
 
-A first rule, for walks that cross the border of the screen only finitely often and never in a corner: count how often one has left the screen on the right, less the number of times on the left. In the same way count top and bottom. A place of the map is a place of the game together with these two numbers. For the game this is right. The map is the plane, laid out with screens, and the two numbers say in which screen one is. (For a walk that crosses the border infinitely often, follow it in the plane and look in which screen it ends.) It is [the covering of the torus by the plane](/read/dev.top.sheets.rotations.belt).
+A first rule, for walks that begin and end inside the screen, meet its border only finitely often, cross it each time and never pass a corner: count how often one has left the screen on the right, less the number of times on the left. In the same way count top and bottom. A place of the map is a place of the game together with these two numbers. For the game this is right. The map is the plane, laid out with screens, and the two numbers say in which screen one is. (For any other walk follow it in the plane and look in which screen it ends. There a screen consists of the points $(x, y)$ with $i \le x < i + 1$ and $j \le y < j + 1$, for integers $i$ and $j$, so each point belongs to exactly one.) It is [the covering of the torus by the plane](/read/dev.top.sheets.rotations.belt).
 
 Now two ring roads that touch at the place $x$. Let $a$ be one round on the first road, and $b$ one on the second.
 
@@ -36,7 +36,7 @@ So these two counts do not tell the places of the map apart. *Let the place reme
 
 Fix a place $x_0$. We define: **a point of the map is a class $[\gamma]$ of walks that begin at $x_0$**. Two walks count as one if they have the same end and can be deformed into each other with fixed ends. The place of the game that belongs to $[\gamma]$ is the end of $\gamma$.
 
-Which points of the map are neighbours? Those whose walks differ only by a small step at the end. Let $U$ be a small open set around the end of $\gamma$ in which any two points are joined by a path. The neighbourhood of $[\gamma]$ over $U$ consists of all classes $[\gamma \cdot \eta]$ with a walk $\eta$ in $U$. It is [a copy of $U$][^copy].
+Which points of the map are neighbours? Those whose walks differ only by a small step at the end. Let $U$ be a small open set around the end of $\gamma$ in which any two points are joined by a path. The neighbourhood of $[\gamma]$ over $U$ consists of all classes $[\gamma \cdot \eta]$ with a walk $\eta$ in $U$. We want it to be [a copy of $U$][^copy].
 
 [^copy]: ![copy]
   A small neighbourhood of a place, and above it its copies, one for each way of getting there.
@@ -44,7 +44,7 @@ Which points of the map are neighbours? Those whose walks differ only by a small
 :::pause
 For this it must not matter which small walk $\eta$ in $U$ one takes to a given place of $U$. What does one have to require of $U$?
 +++
-Every place of $U$ can be reached, since the points of $U$ are joined by paths in $U$. Two walks $\eta$ and $\eta'$ in $U$ with the same end give the same class exactly if the loop "out along $\eta$ and back along $\eta'$" can be pulled to a point. So this holds for all places of $U$ exactly if *every loop in $U$ can be pulled to a point*. It is enough that this can be done in the whole space.
+Every place of $U$ can be reached, since the points of $U$ are joined by paths in $U$. Two walks $\eta$ and $\eta'$ in $U$ with the same end give the same class exactly if the loop "out along $\eta$ and back along $\eta'$" can be pulled to a point. So this holds for all places of $U$ exactly if *every loop in $U$ can be pulled to a point*. It is enough that this can be done in the whole space. In a locally path connected space whose points all have such a neighbourhood, there are arbitrarily small open sets $U$ of this kind around each point. The neighbourhoods over them say which sets of the map are open, and each of them is then a copy of its $U$.
 :::
 
 :::atom top.coverings.universal | The unfolded space
@@ -70,7 +70,7 @@ It begins at the class of standing still, and it ends at $[\gamma]$. If it is cl
 
 This is the whole proof that $\tilde X$ is simply connected. Its points are joined by paths, for the way along $\gamma$ leads to $[\gamma]$.
 
-For the two ring roads the map looks as follows. *At each crossing four roads go off*: forwards and backwards along $a$, and forwards and backwards along $b$. If one never turns back at once, one never comes to an old crossing. So a way without such turns that is not standing still never closes. Every closed way along the roads can be shortened, turn by turn, to standing still. It is a tree, and [why this is so](/read/dev.top.coverings.graph-free.spider-on-a-cube) is another story.
+For the two ring roads the map looks as follows. *At each crossing four roads go off*: forwards and backwards along $a$, and forwards and backwards along $b$. Take ways that consist of finitely many whole rounds. If one never turns back at once, one never comes to an old crossing. So such a way without turns back never closes, unless it is empty. And every closed way of this kind can be shortened, turn by turn, to standing still. The map is a tree, and [why this is so](/read/dev.top.coverings.graph-free.spider-on-a-cube) is another story.
 
 ::drills map-of-walks
 

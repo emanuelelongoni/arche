@@ -56,7 +56,7 @@ export default function RingRoads() {
         <p className="big">
           {walk.length === 0 ? "You are at the beginning." : `Rounds on a: ${dec(p, 0)}, on b: ${dec(q, 0)}. The place is ${home ? "the beginning" : at.map((l) => NAME[l]).join(" ")}.`}
         </p>
-        <p>{walk.length === 0 ? "Try a, b, a⁻¹, b⁻¹." : home ? "The whole walk can be pulled together." : counts ? "The counts say that you are back. The map says that you are not." : "Counts alone would not tell which way you came."}</p>
+        <p>{walk.length === 0 ? "Try a, b, a⁻¹, b⁻¹." : home ? "The whole walk can be pulled together." : counts ? "The counts say that you are back. The map says that you are not." : "On the full map different crossings can have the same counts."}</p>
       </div>
     </>
   );

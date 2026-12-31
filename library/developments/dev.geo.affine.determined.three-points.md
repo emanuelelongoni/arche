@@ -118,7 +118,7 @@ It is. [An affine map has a *linear part* $L$][^linear], with $f(P + v) = f(P) +
 The linear part belongs to $f$ alone. The shift in general does not: unless $f$ is itself a shift, it depends on $O$. [Turn the plane by a quarter][^quarter] about a point $C$. Seen from $C$ this is a turn without a shift. Seen from another point $O$, it is a turn about $O$ and then a shift by $f(O) - O$, which is not zero. Both descriptions are right.
 
 [^quarter]: ![quarter]
-  The same quarter turn, seen from $C$ and from $O$. The pale flag has only been turned about $O$. The arrow then shifts it.
+  The same quarter turn, seen from $C$ and from $O$. The faint flag has only been turned about $O$. The arrow then shifts it.
 
 This gives an idea. If one looks from a point that $f$ does not move, the shift disappears. Is there always such a point?
 

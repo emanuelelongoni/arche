@@ -193,7 +193,7 @@ Here $\mathbb{Q}(1 + w)$ is the same as $\mathbb{Q}(w)$, since $1$ is rational. 
 If $b$ is another root of the same $f$, the field $F(b)$ is isomorphic to [the same quotient][^roots]. So $F(a)$ and $F(b)$ are isomorphic, by a map that sends $a$ to $b$ and leaves $F$ as it is. Every equation with coefficients in $F$ that holds for $a$ holds for $b$ too.
 
 [^roots]: ![roots]
-  Go up from $F(a)$, against the arrow, and then down to $F(b)$. This sends $a$ to $b$, and it is the pale arrow.
+  Go up from $F(a)$, against the arrow, and then down to $F(b)$. This sends $a$ to $b$, and it is the faint arrow.
 
 So there is no answer to the question about $i$ and $-i$. Exchange them everywhere, that is, send $s + ti$ to $s - ti$ for all real $s$ and $t$. All sums and products are respected, and the real numbers stay where they are. No equation with real coefficients notices the difference.
 

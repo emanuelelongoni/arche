@@ -43,7 +43,7 @@ There are no integers $p$ and $q \ge 1$ with $p^2 = 2 q^2$.
 So the second list knows exactly where it wants to go, and there is nobody there. [How can one say][^zoom] that it "knows where it wants to go" without naming the place? By looking only at the members of the list: *they come close to each other.*
 
 [^zoom]: ![zoom]
-  Three strips, each ten times as fine as the one above it. The first goes from $1$ to $2$. The dark piece of a strip is the next strip. Every further decimal place says which piece.
+  Three strips, each ten times as fine as the one above it. The first goes from $1$ to $2$. The thick piece of a strip is the next strip. Every further decimal place says which piece.
 
 > A sequence $x_1, x_2, x_3, \dots$ of fractions *settles* if for every fraction $\varepsilon > 0$ there is a place $N$ from which on any two members differ by less than $\varepsilon$: $\;|x_m - x_n| < \varepsilon$ for all $m, n \ge N$.
 

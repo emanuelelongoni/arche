@@ -74,7 +74,7 @@ The sign has two fibres on $S_3$. One is the kernel $\lbrace e, (1\,2\,3), (1\,3
 The kernel is only one of the fibres. But it knows all the others, for they are [its translates][^fibres]. It does not say which elements of the group of values are reached. It says which elements of $G$ are sent to the same place. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal. The first reason takes one element of the kernel and calculates a conjugate. The second conjugates nothing. It describes one set, the elements with the same value as $a$, in two ways.
 
 [^fibres]: ![fibres]
-  The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the dark column.
+  The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the left column.
 
 ::drills one-fibre
 

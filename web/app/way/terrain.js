@@ -212,6 +212,9 @@ export class Terrain {
       hour: hooks.hour ?? "day",
       laid: 0,
       hands: new Map(),
+      // Empty until the first drawing: a pointer can be on the land before that.
+      named: [],
+      spots: [],
       frame: 0,
       over: null,
       lit: null,
@@ -1477,7 +1480,7 @@ export class Terrain {
       "keydown",
       (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
-        const l = [...(this.named ?? [])].sort((a, b) => (this.level ? a[0][1] - b[0][1] : a[0][0] - b[0][0])),
+        const l = [...this.named].sort((a, b) => (this.level ? a[0][1] - b[0][1] : a[0][0] - b[0][0])),
           i = l.findIndex(([, p]) => String(p) === String(this.over));
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           if (l.length) this.point(l[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + l.length) % l.length][1]);

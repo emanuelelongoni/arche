@@ -50,7 +50,7 @@ The first two take $2{:}54 + 1{:}54 = 4{:}48$. The one that begins at $\tfrac14$
 There is no kilometre of five minutes. [Every kilometre][^pattern] of the race is faster than the average kilometre! How can that be? The race is longer than two kilometres, and shorter than three. Two windows leave half a kilometre over, and this one is slow.
 
 [^pattern]: ![pattern]
-  Slow halves are dark, fast halves are light. A window of one kilometre always contains one half of each kind in all.
+  Slow halves take $2{:}54$, fast halves $1{:}54$. A window of one kilometre always contains one half of each kind in all.
 
 So what was different with three kilometres? There the windows, laid side by side, filled the way without a rest. That gave a window with exactly the average, or one above and one below. The slide is the same on both days. On the second day there is nothing to slide from, because no window is above.
 
@@ -181,7 +181,7 @@ Let $f$ be a function on the real line such that for all $a < b$ every number be
 This is false. Let $f(0) = 0$, and for $x \ne 0$ let $f(x) = \sin\frac1x$. On the way to $0$ this wave goes up and down between $-1$ and $1$, [faster and faster][^wave], infinitely often. Every interval that contains $0$ and is longer than a point contains whole waves, and so all values from $-1$ to $1$. On the other intervals the function is continuous. Nothing is skipped. But as close to $0$ as you like the value is $1$ again and again, while $f(0) = 0$. For $\varepsilon = \frac12$ there is no good $\delta$.
 
 [^wave]: ![wave]
-  The wave near $0$. In the pale band it cannot be drawn any more. The wave has the height $1$ at the points $\frac{1}{2\pi n + \pi/2}$ with $n = 0, 1, 2, \dots$, and these come as close to $0$ as one likes.
+  The wave near $0$. In the shaded band it cannot be drawn any more. The wave has the height $1$ at the points $\frac{1}{2\pi n + \pi/2}$ with $n = 0, 1, 2, \dots$, and these come as close to $0$ as one likes.
 
 ## From memory
 

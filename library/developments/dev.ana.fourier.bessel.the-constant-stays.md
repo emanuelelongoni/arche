@@ -17,7 +17,7 @@ Now we allow more. We may use a constant and a multiple of $x^2$. The best choic
 Try something else instead of $x^2$. We may use a constant and a multiple of $\cos\pi x$. The best choice has the constant $\frac15$. It has not moved.
 
 [^stays]: ![stays]
-  The curve $x^4$ (thin) with its two best approximations: with $x^2$ (red), and with $\cos\pi x$ (dark). The dotted line has the height $\frac15$.
+  The curve $x^4$ (thin) with its two best approximations: with $x^2$ (red), and with $\cos\pi x$ (flat at the ends). The dotted line has the height $\frac15$.
 
 :::write guess line
 What has $\cos\pi x$ that $x^2$ lacks? Make a guess. It has to do with the constant function $1$.
@@ -127,7 +127,7 @@ Look at what (b) says. The best number in front of $e_n$ is $\hat f(n)$, and in 
 ::live ana-fourier/best
 
 [^shadows]: ![shadows]
-  A function (dark) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$. The last ones are small, but none of the nine is $0$.
+  A function (with corners) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$. The last ones are small, but none of the nine is $0$.
 
 :::note
 *Best in the mean, and not at each point.* Take $f(x) = \cos4\pi x + \cos6\pi x$. At $x = \frac12$ its value is $1 - 1 = 0$. The partial sum $S_1f = 0$ is exactly right there, and $S_2f = \cos4\pi x$ is wrong by $1$. The mean square of the error has fallen from $1$ to $\frac12$ all the same.

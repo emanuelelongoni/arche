@@ -17,28 +17,34 @@ export const honest = (apple: number): [number, number] => {
   return [Math.max(0, ...ends.map((e) => e[0])), Math.min(...ends.map((e) => e[1]))];
 };
 
-/** The cart: mass 1, one second, a force that is constant on each of equally long pieces. */
-export const drive = (force: number[]) => {
-  const h = 1 / force.length;
-  let [x, v] = [0, 0];
-  const way = [{ x, v }];
-  for (const w of force) {
-    x += v * h + (w * h * h) / 2;
-    v += w * h;
-    way.push({ x, v });
-  }
-  return way;
+/** The cart: mass 1, one second, ten equal pieces, and on each a constant force n[i]/d. All fractions are exact, so "it arrives" is no question of rounding. */
+export type Plan = { n: bigint[]; d: bigint };
+const low = ({ n, d }: Plan): Plan => {
+  let g = d;
+  for (const v of n) for (let a = v < 0n ? -v : v; a; ) [g, a] = [a, g % a];
+  return { n: n.map((v) => v / g), d: d / g };
+};
+export const whole = (force: number[]): Plan => ({ n: force.map(BigInt), d: 1n });
+/** A fraction as an ordinary number, however long its two parts are. It is meant for values up to some thousands, and what is below 1e-18 is cut off. */
+export const near = (a: bigint, b: bigint) => Number((a * 10n ** 18n) / b) / 1e18;
+/** The velocity and the place at the end, as fractions over the given number below. */
+export const drive = ({ n, d }: Plan) => {
+  const v = n.reduce((s, w) => s + w, 0n) * 20n;
+  const x = n.reduce((s, w, i) => s + w * BigInt(19 - 2 * i), 0n);
+  return { x, v, below: 200n * d, there: v === 0n && x === 200n * d };
 };
 /** The smallest change, in the sense of squares, after which the cart stands still at one metre: add a line. */
-export const arrive = (force: number[]) => {
-  const n = force.length;
-  const end = drive(force)[n];
-  const lever = force.map((_, i) => 1 / 2 - (i + 0.5) / n);
-  const long = lever.reduce((s, l) => s + (l * l) / n, 0);
-  // The mean of the force must be 0, and its mean against 1/2 - t must be 1.
-  const task = 1 - (end.x - end.v / 2);
-  return force.map((w, i) => w - end.v + (task / long) * lever[i]);
+export const arrive = ({ n, d }: Plan): Plan => {
+  const sum = n.reduce((s, w) => s + w, 0n);
+  const lack = 200n * d - n.reduce((s, w, i) => s + w * BigInt(9 - 2 * i), 0n);
+  return low({ n: n.map((w, i) => 330n * w - 33n * sum + lack * BigInt(9 - 2 * i)), d: 330n * d });
 };
+/** The picture shows forces up to so many newton. */
+export const MOST = 1000;
+/** Whether a plan goes beyond that. */
+export const beyond = ({ n, d }: Plan) => n.some((w) => (w < 0n ? -w : w) > BigInt(MOST) * d);
+/** The plan with the force of one piece set to so many halves of a newton. */
+export const put = ({ n, d }: Plan, at: number, halves: number): Plan => low({ n: n.map((w, i) => (i === at ? BigInt(halves) * d : 2n * w)), d: 2n * d });
 
 /** The lamps, from the second 0 on; 1 is on. */
 export const LAMPS: [string, (n: number, own: number[]) => number][] = [

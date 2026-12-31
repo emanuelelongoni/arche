@@ -11,9 +11,11 @@ assumes: [dev.geo.conics.light.forty-folds]
 
 A billiard table has the shape of an ellipse, $8$ long and $6$ wide. A ball lies at the end $(0, 3)$ of the short axis. It rolls without friction, and the edge reflects it like light.
 
-Kick it towards the point $(3, 0)$. However long it runs, a region in the middle stays free, and the ball runs around it. Kick it towards $(2, 0)$ instead. Now there is nothing in the middle around which the ball runs. On each way from edge to edge it crosses one and the same piece of the long axis.
+Kick it towards the point $(3, 0)$. However long it runs, a region in the middle stays free, and the ball runs around it. Kick it towards $(2, 0)$ instead. Now the ball does not run around the middle: already [at the first bounce][^sense] it begins to turn the other way about it. On each way from edge to edge it crosses one and the same piece of the long axis.
 
 *Where is the border between the two cases?*
+
+[^sense]: The ball runs in the direction $(2, -3)$ and meets the edge at $(\frac{16}5, -\frac95)$. There the normal has the direction $(1, -1)$, so the ball leaves in the direction $(-3, 2)$. The centre lies to the right of the first way and to the left of the second.
 
 ::live geo-conics/own-table
 
@@ -228,7 +230,11 @@ Let $B > 0 > B'$ be the two zeros. By (b) the normals $n_B$ and $n_{B'}$ are per
 
 (c) At a wall one of the two parts of the direction $(p, q)$ changes its sign. So the ball does not forget $|p|$ and $|q|$: *there are at most four directions in all.*
 
-Whether a region stays free depends on the path. A closed path leaves a region free, since it consists of finitely many segments. But for almost all directions no region stays free. To see this, unfold the table instead of the path: reflect the table in its side whenever the ball comes to it. Then the ball runs straight in a plane that is tiled with copies of the table. If the sides are $A$ and $B$ and $\frac{pB}{qA}$ is irrational, the path comes as near to each point of the table as one likes. The quotient is rational for only countably many slopes. (The first is quoted. It rests on the fact that the multiples of an irrational number come near to every number, up to whole numbers.)
+Whether a region stays free depends on the path. To see this, unfold the table instead of the path: reflect the table in its side whenever the ball comes to it. Then the ball runs straight in a plane that is tiled with copies of the table. Let the sides be $A$ and $B$.
 
-*On the ellipse the ball remembers a curve, and in the rectangle only how fast it runs along each of the two sides.*
+*If $\frac{|p|B}{|q|A} = \frac mn$ with whole numbers $m, n \ge 1$,* then after the time $\frac{2mA}{|p|} = \frac{2nB}{|q|}$ the ball in the plane has gone $2m$ sides $A$ along and $2n$ sides $B$ up or down. Two reflections in parallel sides make a shift by twice the side. So on the table the ball is back at its place, with its direction. The path is closed, it consists of finitely many segments, and so it leaves regions free. In the square with the side $1$, for example, the ball from $(0, \frac13)$ in the direction $(1, 1)$ is back after four bounces.
+
+*If the quotient is irrational,* the path comes as near to each point of the table as one likes, and no region stays free. This is so for almost all directions, since the quotient is rational for only countably many slopes. (That the path comes near to each point is quoted. It rests on the fact that the multiples of an irrational number come near to every number, up to whole numbers.)
+
+*On the ellipse the ball keeps the product of its signed distances from the foci, and in the rectangle how fast it runs along each of the two sides.*
 :::

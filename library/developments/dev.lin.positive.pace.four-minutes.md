@@ -87,7 +87,7 @@ $$\max_j(b_{ij} + x_j) = \mu + x_i \quad\text{for all } i ,$$
 and no other number in place of $\mu$ has such $x_i$.
 :::
 
-So no average over all trips counts, only the slowest round. It is enough to look at the *simple* round trips, which visit no station twice before they come back. Every other one can be cut into simple ones, and its mean is an average of their means. The simple ones here have the means $2$ and $3$ for the circle lines, and $\frac{3 + 5}2 = 4$ for the way there and back.
+So no average over all trips counts, only the slowest round. It is enough to look at the *simple* round trips, which visit no station twice before they come back. Every other one can be cut into simple ones. If these have $k_1, k_2, \ldots$ trips and the means $m_1, m_2, \ldots$, the mean of the whole is $\frac{k_1m_1 + k_2m_2 + \cdots}{k_1 + k_2 + \cdots}$, and this is at most the greatest $m_r$. The simple ones here have the means $2$ and $3$ for the circle lines, and $\frac{3 + 5}2 = 4$ for the way there and back.
 
 ::drills rounds
 
@@ -117,9 +117,9 @@ Compare with a primitive matrix without negative entries, for beginnings that ar
 | the direction forgets the beginning | yes | not always |
 | a larger entry makes the growth larger | always | only if a round with this trip then has a mean above the old pace |
 
-The first line says more than the theorem. [The pace $\mu$ is what every beginning has in the long run][^pace], on average.
+The first line says more than the theorem. If trains leave as soon as the last one has come, [the pace $\mu$ is what every beginning has in the long run][^pace], on average.
 
-[^pace]: Let $T(x)$ be the next departures after $x$, and let $v$ be an even timetable, $T(v) = v + \mu$. Choose numbers $a$ and $b$ with $v + a \le x \le v + b$ at every station. The rule $T$ keeps inequalities, and a common shift stays a common shift. So $v + a + k\mu \le T^k(x) \le v + b + k\mu$. Divide by $k$. At every station the average time of a step tends to $\mu$.
+[^pace]: Let $T(x)$ be the column with the entries $\max_j(b_{ij} + x_j)$, the next departures after $x$ if nobody is held back, and let $v$ be an even timetable, $T(v) = v + \mu$. Choose numbers $a$ and $b$ with $v + a \le x \le v + b$ at every station. The rule $T$ keeps inequalities, and a common shift stays a common shift. So $v + a + k\mu \le T^k(x) \le v + b + k\mu$. Divide by $k$. At every station the average time of a step tends to $\mu$. As a statement on numbers this holds for all real $x_i$. For real trains the departures must also follow one another in time. If $T(x) > x$ at every station, this stays so, because then every term in every maximum becomes larger from step to step.
 
 Our stations show how the beginning can stay alive. All four trips exist, so nothing corresponds to a zero. But whoever begins with $(0, 0)$ will have the steps $5, 3, 5, 3, \ldots$ for ever. The start is never forgotten.
 
@@ -165,7 +165,7 @@ Trains can leave every $4$ minutes, at A one minute after B. The slowest round t
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If everybody waits for the last one, plus becomes maximum, and a product becomes a sum.
-- A system in which all wait for each other has in the long run the pace of its slowest round.
+- If all wait for each other and leave as soon as the last one has come, the system has in the long run the pace of its slowest round. With longer waiting it can only be slower.
 - A round shows what is impossible, and a timetable shows what is possible.
 - A proof without a minus sign can often be carried over to a world without a minus sign.
 :::
@@ -178,24 +178,25 @@ The book *Max Plus at Work* by Heidergott, Olsder and van der Woude treats the t
 Let there be finitely many stations, at least one, and a way of at least one trip from every station to every station, also to itself. Let $\mu$ be the greatest mean time of a round trip. For any real numbers $x_i$ let $d_i = \max_j(b_{ij} + x_j) - x_i$. (If the $x_i$ are departures, this is the time until the last train comes to $i$. It is negative if this train comes before $x_i$.) Show that
 $$\min_i d_i \le \mu \le \max_i d_i .$$
 +++ hint
-For the right side use one round trip. For the left side start at any station and always go back to the one for which the train had to wait.
+For the right side use one round trip. For the left side start at any station $i$ and always go back to a station $j$ for which $b_{ij} + x_j$ is greatest, even if this is less than $x_i$.
 +++
 *Right side.* Let $P = \max_id_i$. Then $x_i + P \ge b_{ij} + x_j$ for all trips. As in the proof above, $P$ is at least the mean of every round trip, so $P \ge \mu$.
 
-*Left side.* Let $m = \min_id_i$. For each $i$ choose a station $j$ with $b_{ij} + x_j = x_i + d_i \ge x_i + m$. So from each station we go back to one for which it had to wait. As there are finitely many stations, we come to one that we have seen before, and this gives a round trip. Add up the inequalities $b_{ij} + x_j \ge x_i + m$ along it. The $x$ cancel, and its mean is at least $m$. So $\mu \ge m$.
+*Left side.* Let $m = \min_id_i$. For each $i$ choose a station $j$ with $b_{ij} + x_j = x_i + d_i \ge x_i + m$. So from each station $i$ we go back to a station $j$ that gives the maximum. As there are finitely many stations, we come to one that we have seen before, and this gives a round trip. Add up the inequalities $b_{ij} + x_j \ge x_i + m$ along it. The $x$ cancel, and its mean is at least $m$. So $\mu \ge m$.
 :::
 
 :::write more-trains proof | More trains
-On the trip from $j$ to $i$ there are now $n_{ij} \ge 1$ trains, one behind the other. So the departure number $k$ at $i$ waits for the train that left $j$ with the departure number $k - n_{ij}$.
+On the trip from $j$ to $i$ there are now $n_{ij} \ge 1$ trains, one behind the other. The trains have been running for a long time already. So the departures have the numbers $k = \ldots, -1, 0, 1, \ldots$, all whole numbers, and the departure number $k$ at $i$ waits for the train that left $j$ with the departure number $k - n_{ij}$.
 
-(a) Let a timetable have one departure every $P$ minutes. Show that for every round trip
-$$P \ge \frac{\text{total time of the round}}{\text{number of trains on the round}} .$$
+(a) Let a timetable have one departure every $P$ minutes, at $i$ at the times $x_i + kP$ for all whole numbers $k$. Show that for every round trip
+$$P \ge \frac{\text{total time of the round}}{\text{sum of the } n_{ij} \text{ over its trips}} .$$
+If a round uses a trip several times, its time and its $n_{ij}$ are counted each time.
 
 (b) In our example put a second train on the trip from B to A. Find a timetable with the best pace.
 +++ hint
 In (a) the inequality for a trip is now $x_i + n_{ij}P \ge x_j + b_{ij}$.
 +++
-(a) The train that is awaited left $j$ at the time $x_j + (k - n_{ij})P$. It arrives $b_{ij}$ minutes later, and this must not be after $x_i + kP$. This is the inequality of the hint. Add it up along the round. The $x$ cancel, and $P$ times the number of trains is at least the total time.
+(a) The train that is awaited left $j$ at the time $x_j + (k - n_{ij})P$. It arrives $b_{ij}$ minutes later, and this must not be after $x_i + kP$. This is the inequality of the hint. Add it up along the round. The $x$ cancel, and $P$ times the sum of the $n_{ij}$ is at least the total time.
 
 (b) The way between the stations now has $8$ minutes for three trains, that is $\frac83$. The round at B has $3$ minutes for one train. So $P \ge 3$. Take $P = 3$. We need $x_B + 3 \ge x_A + 3$ and $x_A + 6 \ge x_B + 5$, and the circle lines need $2 \le 3$ and $3 \le 3$. So $x_A = x_B = 0$ is possible. *Every three minutes both stations have a departure at the same time.* At A the trains are then held back for one minute. With $x_A = 0$ and $x_B = 1$ all of them leave as soon as the last one has come.
 :::

@@ -26,8 +26,9 @@ piles:
     - 8
     - 8
     explanation: $0,1,1,2,0,2,2,1$ and then $0,1$ again. So the period is $8=3^2-1$. These are the numbers of Fibonacci modulo $3$. The term $0$ returns
-      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. Only a pair of neighbours decides how the sequence goes
-      on.
+      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. One term that comes back is not enough. A pair of neighbours that comes back is, because
+      the rule calculates all later terms from it. No rule has a longer period, whatever $c$ and $d$ are, also for $d=0$. In one least period of a periodic sequence all pairs of neighbours are different.
+      If the pair $0,0$ occurs, the sequence is zero everywhere and has the period $1$. Otherwise there are only $3^2-1=8$ pairs.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/oldest-term-missing
@@ -110,7 +111,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: $7$, $31$ and $127$ are primes. The order of a root $a\ne1$ divides this prime, so it is the prime itself. The two polynomials for $4$ and $6$ are irreducible, because their roots have the orders $5$ and $9$. A proper factor would have an irreducible factor of degree at most $2$ or $3$, and the order of its root would divide $1$, $3$ or $7$.
+    explanation: $7$, $31$ and $127$ are primes. The order of a root $a\ne1$ divides this prime, so it is the prime itself. The two polynomials for $4$ and $6$ are irreducible, because their roots have the orders $5$ and $9$. If one of them were a product of two polynomials of smaller degree, it would have an irreducible factor of degree at most $2$ for the quartic and at most $3$ for the other. The order of a root of this factor would divide $1$, $3$ or $7$.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/shadow-shorter

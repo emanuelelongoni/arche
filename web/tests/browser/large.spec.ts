@@ -46,7 +46,7 @@ test("four times as many guests, about twice as many watching", async ({ page })
   const plate = await plateOf(page, "involutions.who-is-watching");
   await expect(plate).toContainText("On the average 4.05 people watch.");
   await press(page, plate.getByRole("slider", { name: "The number of guests" }), "ArrowRight", 60);
-  await expect(plate).toContainText("√80 = 8.94");
+  await expect(plate).toContainText("√80 ≈ 8.94");
 });
 
 test("without a standstill the walk comes back", async ({ page }) => {

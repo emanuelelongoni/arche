@@ -16,7 +16,7 @@ test("a comment is taken with nothing in it that does not belong there", () => {
 
 test("what is not a comment is refused", () => {
   const good = { id, page: "/read/x", title: "T", words: "Why?", spot };
-  for (const bad of [{ id: "1" }, { page: "//elsewhere.example" }, { page: "https://x" }, { page: "/a?b" }, { words: " " }, { words: "x".repeat(10_001) }, { words: "\0" }, { page: "/a\u001b[2J" }, { page: "/a\ud835" }, { title: 3 }, { spot: "x" }, { spot: { ...spot, quote: 3 } }, { spot: { ...spot, way: "x".repeat(2000) } }])
+  for (const bad of [{ id: "1" }, { page: "//elsewhere.example" }, { page: "https://x" }, { page: "/a?b" }, { words: " " }, { words: "x".repeat(10_001) }, { words: "\0" }, { page: "/a\u001b[2J" }, { page: "/a\ud835" }, { title: 3 }, { spot: "x" }, { spot: { kind: "Words" } }, { spot: { ...spot, quote: " \n" } }, { spot: { ...spot, quote: 3 } }, { spot: { ...spot, way: "x".repeat(2000) } }])
     assert.equal(readComment({ ...good, ...bad }), null, JSON.stringify(bad).slice(0, 60));
   assert.equal(readComment(null), null);
   assert.equal(isPage("/atom/grp.x"), true);

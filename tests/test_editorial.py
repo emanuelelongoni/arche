@@ -115,6 +115,10 @@ def test_what_a_run_may_change_by_itself():
     assert not why(tsx, before=b"localStorage.setItem(\nold", after=b"localStorage.setItem(\nThis process is called a fibre.")
     for line in (b'process["env"]', b"process.env.X", b'import { readFileSync } from "fs"', b'"use server"', b'import { headers } from "next/headers"', b'execSync("env")', b"await import(name)"):
         assert why("web/app/about/page.tsx", after=line) and why("web/tests/browser/x.spec.ts", kind="A", after=line), line
+    assert not why(tsx, after=b"This is a long process.\nconst m = re.exec(s);")
+    # Readers' answers are kept under these names.
+    assert why("library/developments/a.md", before=b":::write guess line | A", after=b":::write gess line | A") and why("library/drills/a.yaml", before=b"  - id: d.one\n", after=b"")
+    assert not why("library/developments/a.md", before=b":::write guess line | A", after=b":::write guess line | B\n:::write more line | C")
     for line in (b"import os", b"import importlib", b"from http.client import *", b"import subprocess"):
         assert why("tools/reading_figures_x.py", after=line), line
 

@@ -46,12 +46,15 @@ MAY_NOT = re.compile(r"""(?:.*/)?(?:readme|contract|agents|claude)\.md | (?:.*/)
     | web/(?:app|components)/(?:account|connect|editorial|offline|privacy)/.* | web/components/study/[^/]+\.tsx?""", re.VERBOSE | re.IGNORECASE)
 CODE = re.compile(r"\.(?:[jt]sx?|py|css|svg)$")
 # In code, no line that comes or goes may reach for the machine or the server's settings.
-MACHINE = re.compile(r"""server-only|use\ server|next/headers|\bprocess\s*[.\[?]|globalThis|\brequire\s*\(|child_process|["'](?:node:[\w/]+|fs|fs/promises|os|net|http|https|vm|module)["']
-    |\beval\b|new\ Function|import\s*\(\s*[^"'\s]|\bimport\ os\b|\bfrom\ os\b|\bos\.\w+\s*[(\[]|os\.environ|importlib|__import__|subprocess|\bsocket\b|urllib|http\.client|\bexec\w*\s*\(""", re.VERBOSE)
+MACHINE = re.compile(r"""server-only|use\ server|next/headers|\bprocess\s*(?:\?\.|\.\w|\[)|globalThis|\brequire\s*\(|child_process|["'](?:node:[\w/]+|fs|fs/promises|os|net|http|https|vm|module)["']
+    |\beval\b|new\ Function|import\s*\(\s*[^"'\s]|\bimport\ os\b|\bfrom\ os\b|\bos\.\w+\s*[(\[]|os\.environ|importlib|__import__|subprocess|\bsocket\b|urllib|http\.client|(?<!\.)\bexec\w*\s*\(""", re.VERBOSE)
 # Nor may one touch what readers write, or accounts.
 KEEPS = re.compile(r"localStorage|sessionStorage|indexedDB|/study/|/account/|/api/")
 # What whoever compares old and new has to look at. Finding nothing proves nothing.
-LOOK = re.compile(r"https?:|[\"'(]//|\bfetch\b|import\(|dangerouslySetInnerHTML|<script|<iframe|\bon\w+=[\"'{]|document\.cookie|@import|url\(|^\s*status:", re.IGNORECASE)
+LOOK = re.compile(r"(?:https?|wss?):|sendBeacon|WebSocket|[\"'(]//|\bfetch\b|import\(|dangerouslySetInnerHTML|<script|<iframe|\bon\w+=[\"'{]|document\.cookie|@import|url\(|^\s*status:", re.IGNORECASE)
+
+# Names under which readers' answers are kept: a question to answer in writing, and a drill.
+ANSWERS = re.compile(r"^\s*:::write\s+(\S+)|^\s*(?:-\s*)?\{?\s*id:\s*([^\s,}]+)", re.MULTILINE)
 
 
 def seen_file():
@@ -149,6 +152,10 @@ def judge(path, kind, mode_before, mode, before, after):
         return "taken away"
     if mode != "100644" and mode != mode_before or mode not in ("100644", "100755"):
         return "not an ordinary file"
+    if re.match(r"library/(?!atoms/).+\.(?:md|ya?ml)$", path):
+        named = [{a or b for a, b in ANSWERS.findall(x.decode("utf-8", "replace"))} for x in (before, after)]
+        if gone := named[0] - named[1]:
+            return f"readers' answers are kept under a name that is gone: {one(', '.join(sorted(gone)))[:120]}"
     if CODE.search(path):
         for line in set(lines(before)) ^ set(lines(after)):
             if MACHINE.search(line) or not path.startswith("web/tests/") and KEEPS.search(line):

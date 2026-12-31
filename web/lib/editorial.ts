@@ -62,6 +62,8 @@ export function readComment(sent: unknown): Pick<Comment, "id" | "page" | "title
     if (x !== null && !text(x, most)) return null;
     clean[name] = x && (LINES.has(name) ? plain(x) : line(x));
   }
+  // Nothing can be looked for on the page without its words.
+  if (clean.kind === "Words" && !clean.quote?.trim()) return null;
   return { ...said, spot: clean as unknown as Spot };
 }
 

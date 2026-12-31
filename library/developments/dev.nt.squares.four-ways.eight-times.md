@@ -31,7 +31,7 @@ Odd squares are $1$ modulo $4$ and even ones $0$. So the number of odd ones is d
 
 So in a sum with the value $2^{100}$ all four numbers are even. Halve them. This is a sum with the value $2^{98}$, and nothing is lost. Again all are even. One can go on until the value is $4$. *So $2^{100}$ has as many ways as $4$, and these are $24$.* Factors $2$ hardly matter.
 
-This is how one could find out what is wrong with $4$ and $8$: with more factors $2$ the sum of the divisors grows, but the number of ways does not.
+This is how one could find out what is wrong with $4$ and $8$: from $2$ on, each further factor $2$ makes the sum of the divisors larger, but the number of ways stays the same. For by halving one always comes back to $2$ or to $4$, and both have $24$ ways. (Only the first factor $2$ matters: $1$ has $8$ ways.)
 
 ## Doubling
 
@@ -47,7 +47,7 @@ Which quadruples for $2n$ does one get in this way? Look at the parity of the en
 The first two entries are both even or both odd, and the last two as well. If a quadruple for $2n$ has this property, one finds $a = \frac{x + y}2$, $b = \frac{x - y}2$ and so on, in one way only.
 :::
 
-Let $n = u$ be odd. The sum $2u$ is $2$ modulo $4$. So exactly two of the four entries are odd. They stand either together in one half, that is, in the places $1, 2$ or $3, 4$, or not. [There are three ways to join four places in two pairs][^pairs], and the odd ones and the even ones form such a division into pairs. For each of the three there are equally many quadruples, because one can change the places. So
+Let $n = u$ be odd and positive. The sum $2u$ is $2$ modulo $4$. So exactly two of the four entries are odd. They stand either together in one half, that is, in the places $1, 2$ or $3, 4$, or not. [There are three ways to join four places in two pairs][^pairs], and the odd ones and the even ones form such a division into pairs. For each of the three there are equally many quadruples, because one can change the places. So
 
 $$r_4(2u) = 3\, r_4(u) .$$
 
@@ -155,7 +155,7 @@ In general one divides $x + 2lt$ by $2l$. Since $0 < x < 2l$, the quotient is $t
 
 ::live nt-squares/partners
 
-The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. The map that sends each solution to its partner is called a *sign-reversing involution*: done twice it leads back, and it changes the sign. In the same way for $d < e$. *What is left are the solutions with $d = e$, and these count the divisors.*
+The condition $x < 2l$, which looked like a nuisance, is just what makes $x$ a *remainder*. So the solutions with $d > e$ come [in pairs with opposite signs][^seven], and their sum is $0$. The map that sends each solution to its partner is called a *sign-reversing involution*: done twice it leads back, and it changes the sign. In the same way for $d < e$. *What is left are the solutions with $d = e$, and their number is $\sigma(u)$, the sum of the divisors.*
 
 [^seven]: ![seven]
   The ten solutions $(k, l, x, e)$ with $d > e$ for $u = 7$. Above those with the sign $+$, below those with $-$.
@@ -181,7 +181,7 @@ $$r_4(n) = 8\sum_{d \mid n,\ 4 \nmid d} d .$$
 This was your guess:
 :::
 
-$4$ and $8$ have divisors that are multiples of $4$, and these must not be counted. Since $1$ is always a divisor, $r_4(n)$ is at least $8$. So [every number is a sum of four squares](/read/dev.nt.squares.four.the-bad-case), and this has been proved once more.
+$4$ and $8$ have divisors that are multiples of $4$, and these must not be counted. Since $1$ is always a divisor, $r_4(n)$ is at least $8$ for each $n \ge 1$. And $0 = 0^2 + 0^2 + 0^2 + 0^2$. So [every integer $n \ge 0$ is a sum of four squares](/read/dev.nt.squares.four.the-bad-case), and this has been proved once more.
 
 Jacobi found the theorem around $1829$ with [products of infinitely many factors](/atom/nt.modforms.four-squares.proof). The proof by partners is due in its idea to Peter Gustav Lejeune Dirichlet and Joseph Liouville. *Its trick is worth keeping:* if an exchange leaves the set, divide with remainder first.
 
@@ -190,10 +190,10 @@ Jacobi found the theorem around $1829$ with [products of infinitely many factors
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a sum of four squares is divisible by $8$, all four numbers are even. So factors $2$ hardly matter.
-- $r_4(u) = 8N(u)$ for odd $u$, by counting $4u$ in two ways.
+- If a sum of four squares is divisible by $8$, all four numbers are even. So from the second factor $2$ on nothing changes.
+- $r_4(u) = 8N(u)$ for positive odd $u$, by counting $4u$ in two ways.
 - Two squares and two squares give a sum with signs over $xd + ye = 2u$.
-- The solutions with $d = e$ count the divisors. All others cancel in pairs.
+- There are as many solutions with $d = e$ as the *sum* of the divisors of $u$ says. All others cancel in pairs.
 - The partner is found by exchanging, after a division with remainder.
 :::
 
@@ -206,7 +206,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 (a) For odd $n$ no divisor is a multiple of $4$, so $r_4(n) = 8\sigma(n)$. As $n \ge 2$, the divisors $1$ and $n$ are different, so $\sigma(n) \ge n + 1$.
 
-(b) Equality holds exactly if there are no other divisors, that is, if $n$ is an odd prime. *So counting quadruples can tell whether an odd number is prime.*
+(b) Equality holds exactly if there are no other divisors, that is, if $n$ is an odd prime. *So counting quadruples can tell whether an odd number from $3$ on is prime.*
 :::
 
 :::write partners-nine proof | Two partners

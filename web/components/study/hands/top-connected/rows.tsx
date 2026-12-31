@@ -37,7 +37,7 @@ export default function Rows() {
             <p className="big">
               {bad[0]} may not choose {bad[1]}.
             </p>
-            <p>Both are divisible by {gcd(bad[0], bad[1])}. {bad[0] === m && bad[1] === e && gcd(a, b) === 1 && gcd(c, d) === 1 ? "Change the last step, or one of the first two steps." : "Pull one of them."}</p>
+            <p>Both are divisible by {gcd(bad[0], bad[1])}. {bad[0] === m && bad[1] === e && gcd(a, b) === 1 && gcd(c, d) === 1 ? "Choose a last step that has no common factor greater than 1 with either of the first two steps. The step 1 always works." : "Pull one of them."}</p>
           </>
         ) : both ? (
           <>

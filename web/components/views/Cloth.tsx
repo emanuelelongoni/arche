@@ -59,7 +59,7 @@ function Woven({ data }: { data: ClothIn }) {
   }, [at]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (e.key !== "Escape" || document.querySelector("dialog[open], .going-veil, .sheet-veil")) return;
       if (typed) setTyped("");
       else keep(null, only);
     };

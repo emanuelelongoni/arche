@@ -11,6 +11,10 @@ const { packMeaning } = await import("../lib/search/pack-meaning.ts");
 
 rmSync(PACK, { recursive: true, force: true });
 const { atoms, bytes } = writePack();
+const { packedReadings, READINGS } = await import("../lib/developments.ts");
+const { DRILLS, packedDrills } = await import("../lib/drills.ts");
+writeFileSync(path.join(PACK, READINGS), JSON.stringify(packedReadings()));
+writeFileSync(path.join(PACK, DRILLS), JSON.stringify(packedDrills()));
 const plan = JSON.stringify(readPlan(ROOT));
 writeFileSync(path.join(PACK, "plan.json"), plan);
 const { countFacts, WELCOME } = await import("../lib/welcome.ts");

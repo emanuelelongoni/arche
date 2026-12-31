@@ -29,7 +29,7 @@ The plan: *send the first point to the second, and let the loops do the rest.* L
 :::pause
 To one point $f$ many loops lead. When does the plan give the same answer for all of them?
 +++
-Let $g$ and $h$ both lead from $e$ to $f$. Then "$g$, and $h$ back" brings $e$ back. If this loop brings $e'$ back too, $g$ and $h$ lead from $e'$ to the same point, and the answer is the same. So the plan gives one answer for each $f$ exactly if *each loop that brings $e$ back also brings $e'$ back.* A symmetry must also have an inverse. So for a symmetry the reverse is needed too: each loop that brings $e'$ back must bring $e$ back.
+Let $g$ and $h$ both lead from $e$ to $f$. Then "$g$, and $h$ back" brings $e$ back. If this loop brings $e'$ back too, $g$ and $h$ lead from $e'$ to the same point, and the answer is the same. So the plan gives one answer for each $f$ that a loop from $e$ reaches, if *each loop that brings $e$ back also brings $e'$ back.* This is also needed, for such a loop and the loop that stands still both lead from $e$ to $e$. In our covering a loop leads from $e$ to every $f$. A symmetry must also have an inverse. So for a symmetry the reverse is needed too: each loop that brings $e'$ back must bring $e$ back.
 :::
 
 With two sheets nothing can go wrong. If one sheet comes back, so does the other. With three sheets this need not be so.
@@ -55,7 +55,7 @@ Let $z$ walk on a small circle around $2$.
 :::pause
 How often does $12 - 3z^2$ turn around $0$ meanwhile? What follows?
 +++
-The factor $z - 2$ makes one turn, and $z + 2$ makes none. So the product makes *one turn*. A function with a continuous square root on this circle [must make an even number of turns](/read/dev.top.coverings.criterion.two-impossible-roots). So there is no such root.
+The factor $z - 2$ makes one turn, and $z + 2$ makes none. So the product makes *one turn*. On this circle it has no zero. A function without zeros that has a continuous square root there [must make an even number of turns](/read/dev.top.coverings.criterion.two-impossible-roots). So there is no such root.
 :::
 
 So there are two proofs that no rule exists. *The first looks at the loops of $w$, and it needs no formula. The second looks at a walk of $z$, and it needs the formula, but it finds a short closed walk on which the rule breaks.* At each single place there is no obstacle: near it one can choose the root without a jump.
@@ -63,7 +63,7 @@ So there are two proofs that no rule exists. *The first looks at the loops of $w
 ::proofs no-rule
 
 :::note
-*Did $z^2 - 4$ not have a root?* It has one outside the segment from $-2$ to $2$. There $z$ can go only around both points at once, and this gives two turns. Here only single points are missing, so $z$ may go around $2$ alone.
+*Did $z^2 - 4$ not have a root?* It has one outside the segment from $-2$ to $2$. There a closed walk of $z$ goes around both points equally often, say $k$ times, for the number of turns does not change if the point moves along the segment. So $z^2 - 4$ makes $2k$ turns, an even number. Here only single points are missing, so $z$ may go around $2$ alone.
 :::
 
 :::recall guess
@@ -123,12 +123,12 @@ So only a small calculation is left. For two touching rings with the loops $a$ a
 ## A quick way to normal coverings
 
 :::pause
-Let the space above be path connected. Why is every covering with two sheets normal? Why is every covering of a torus normal?
+Let the space above be path connected and not empty, and let the space below be path connected and locally path connected. Why is every covering with two sheets normal? Why is every covering of a torus normal?
 +++
 A subgroup of index two [is always normal](/read/dev.grp.cosets.index-two.one-other-coset). The loops of a torus commute, so every subgroup is normal.
 :::
 
-The unfolded space belongs to the subgroup with one element. This is normal. *So the symmetries of the unfolded space form the whole group of loops of $X$.* For the line over the circle these are the shifts by whole numbers. And for a covering by [a space of orbits](/read/dev.top.sheets.rotations.belt) the group that moves the space gives the symmetries, if the space above is connected.
+If $X$ has an unfolded space, it belongs to the subgroup with one element. This is normal. *So the symmetries of the unfolded space form a group that is isomorphic to the group of loops of $X$.* For the line over the circle these are the shifts by whole numbers. And if a group moves a connected space and gives a covering of [the space of its orbits](/read/dev.top.sheets.rotations.belt), its motions are all the symmetries. For a symmetry sends $e$ to a point $ge$ of the same orbit, so it agrees everywhere with the motion $g$.
 
 ::drills normal-or-not
 
@@ -139,7 +139,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A symmetry carries each point to a point over the same place. If the space above is in one piece, one value determines it.
 - A symmetry can carry one point over $x$ to another only if the same loops bring both back. For path connected and locally path connected spaces this is also enough.
-- Let the space above be path connected, and the one below path connected and locally path connected. Then over $x$ the symmetries are exactly the shuffles that can be exchanged with all loops.
+- Let the space above be path connected and not empty, and the one below path connected and locally path connected. Then over $x$ the symmetries are exactly the shuffles that can be exchanged with all loops.
 - For such spaces all sheets are alike exactly if the subgroup is normal. With two sheets, or if the group of loops of $X$ is commutative, this is always so.
 - The three roots of $z^3 - 3z = w$ are not alike. No continuous rule makes another root out of a root.
 :::

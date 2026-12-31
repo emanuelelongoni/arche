@@ -21,7 +21,7 @@ export const Q = {
   inv: (a) => Q.of(a[1], a[0]),
   zero: (a) => a[0] === 0n,
 };
-/** Numbers on the clock p, for a prime p so small that (p - 1)² is an exact JavaScript number. */
+/** Numbers on the clock p, for a prime p with (p - 1)² ≤ 2⁵³ - 1, so that every product of two remainders is exact. */
 export const clock = (p) => {
   const of = (n) => ((n % p) + p) % p;
   const pow = (a, e) => (e ? (e % 2 ? (a * pow(a, e - 1)) % p : pow((a * a) % p, e / 2)) : 1);

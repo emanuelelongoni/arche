@@ -31,8 +31,8 @@ A crossing $(x, y)$ lies in the disc if $x^2 + y^2 \le 100$. Leave out the centr
 Add up $\sum_{d \mid n}\chi(d)$ for $n = 1, \dots, 100$. How often does the divisor $d = 3$ occur? And a general $d$?
 +++
 $3$ divides the $33$ numbers $3, 6, \dots, 99$. So $\chi(3) = -1$ is added $33$ times. In general $d$ divides $\left\lfloor\frac{100}d\right\rfloor$ of the numbers. So the sum is
-$$100 - 33 + 20 - 14 + \cdots,$$
-and this is the first calculation.
+$$100 - 33 + 20 - 14 + \cdots = 79 .$$
+This is the first calculation before the last step, and $4 \cdot 79 = 316$.
 :::
 
 So it is no accident. For each integer $N \ge 1$
@@ -62,10 +62,10 @@ $$|N(r) - \pi r^2| \le \sqrt2\,\pi r + \frac\pi2 .$$
 
 For $r \ge \frac{\sqrt2}2$ this is what we have just seen, with the brackets multiplied out. For a smaller $r$ the upper bound holds for the same reason. The lower bound $\pi r^2 - \sqrt2\,\pi r - \frac\pi2$ is negative then, and $N(r)$ is not.
 
-This goes back to Carl Friedrich Gauss. The error is at most of the size of [the edge][^disc], and the area grows like its square. So $N(R)$ divided by $R^2$ goes to $\pi$. For large discs the error is in truth much smaller than the edge. How small it really is, is a famous open question, the *Gauss circle problem*.
+This goes back to Carl Friedrich Gauss. For $R \ge 1$ the error is at most as large as the length $2\pi R$ of [the edge][^disc], and the area grows like the square of this length. So $N(R)$ divided by $R^2$ goes to $\pi$. For large discs the error is in truth much smaller than the edge: Wacław Sierpiński proved in $1906$ that it is at most a constant times $R^{2/3}$. We do not show this here. How small the error really is, is a famous open question, the *Gauss circle problem*.
 
 [^disc]: ![disc]
-  Unit squares around the crossings of a disc. Only at the edge does the figure differ from the disc.
+  Unit squares around the crossings of a disc. The figure differs from the disc only at places that are at most $\frac{\sqrt2}2$ away from the circle.
 
 ::drills area
 
@@ -80,7 +80,7 @@ If one simply leaves out the rounding, this is $L = 1 - \frac13 + \frac15 - \fra
 :::pause
 Look first only at the odd $d \le N$. Each single rounding costs less than $1$. Is this enough? Take $N = 2500$. How many roundings are there?
 +++
-There are $1250$ odd numbers up to $2500$. The sizes of the errors add up to about $523$. Compared with $2500$ this is not little. And it does not get better for larger $N$: if $d$ is odd and $\frac N2 < d \le \frac{2N}3$, the quotient $\frac Nd$ lies between $\frac32$ and $2$, so at least $\frac12$ is lost. There are at least $\frac N{12} - 1$ such $d$. So the sizes add up to at least $\frac N{24} - \frac12$, a fixed share of $N$. If one looks only at the sizes, the sum of the errors might not be small.
+There are $1250$ odd numbers up to $2500$. The sizes of the errors add up to about $523$. Compared with $2500$ this is not little. And for larger $N$ the share does not go to $0$: if $d$ is odd and $\frac N2 < d \le \frac{2N}3$, the quotient $\frac Nd$ lies between $\frac32$ and $2$, so at least $\frac12$ is lost. There are at least $\frac N{12} - 1$ such $d$. So the sizes add up to at least $\frac N{24} - \frac12$, and for $N \ge 24$ this is at least $\frac N{48}$. If one looks only at the sizes, the sum of the errors might not be small.
 
 (And in $L$ there are also the $d$ that are larger than $N$. We shall deal with them separately.)
 :::
@@ -96,9 +96,9 @@ is at most $c_1$, as the second line shows, and at least $0$, as the third line 
 A sum that goes on for ever need not have a value at all, for example $1 - 1 + 1 - 1 + \cdots$. But if the sizes go to $0$, the sums of the first terms come together to one value, because from any place on every finite piece of what follows is in size at most as large as its first term. The value too lies between $0$ and the first term. So $L$ has a value. The rule holds for the rounded numbers as well, since they do not grow either, and from some place on they are $0$.
 
 :::pause
-Cut the sum at $d = \sqrt N$. How many terms stand before the cut? How large is the first term behind it?
+Cut the sum behind the last odd $d \le \sqrt N$. Find a bound for the number of terms before the cut, and a bound for the size of the first term behind it.
 +++
-Before the cut there are at most $\frac{\sqrt N + 1}2$ odd numbers. Behind it $d > \sqrt N$, so $\left\lfloor\frac Nd\right\rfloor \le \frac Nd < \sqrt N$.
+There are $\left\lfloor\frac{\sqrt N + 1}2\right\rfloor$ odd numbers $d$ with $1 \le d \le \sqrt N$, so at most $\frac{\sqrt N + 1}2$. Behind the cut $d > \sqrt N$, so $\left\lfloor\frac Nd\right\rfloor \le \frac Nd < \sqrt N$.
 :::
 
 So before the cut we make at most $\frac{\sqrt N + 1}2$ errors, each less than $1$. Behind the cut we do not compare term by term, for the errors themselves need not become smaller and smaller. We use the rule twice: the rest of the rounded sum is at most $\sqrt N$ in size, and the rest of $N \cdot L$, with all $d > \sqrt N$, too. Together
@@ -136,7 +136,7 @@ As a way to calculate $\pi$ this is bad. After a hundred terms four times the su
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To add up over all divisors of all numbers up to $N$, take each $d$ and count its multiples.
-- The crossings in a disc are counted by its area, up to an error like the length of the edge.
+- The crossings in a disc with the radius $R \ge 1$ are counted by its area, up to an error that is at most as large as the length of the edge.
 - If the signs change in turn and the sizes do not grow, a finite sum lies between $0$ and its first term. If the sizes also go to $0$, the sum that goes on for ever has a value, and this value lies between $0$ and the first term too.
 - Cut at $\sqrt N$: few terms in front, a small rest behind.
 - So $1 - \frac13 + \frac15 - \frac17 + \cdots = \frac\pi4$, because one set has been counted twice.

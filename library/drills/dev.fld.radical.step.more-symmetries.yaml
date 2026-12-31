@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: An $n$th root gives $n$ symmetries.
     form: numbers
-    question: How many symmetries has the second field over the first? Here $\omega$ is a cube root of $1$, not $1$.
+    question: Each row names a field over a base. How many symmetries of the field fix every number of the base? Here $\omega$ is a cube root of $1$, not $1$.
     rows:
     - $\mathbb Q(\sqrt[3]2)$ over $\mathbb Q$
     - $\mathbb Q(\omega,\sqrt[3]2)$ over $\mathbb Q(\omega)$
@@ -52,8 +52,7 @@ piles:
     - So $\sigma(\tau(a))=\eta\,\varepsilon a$, and in the same way $\tau(\sigma(a))=\varepsilon\eta a$.
     - So $\sigma\tau(a)=\tau\sigma(a)$.
     answer: 2
-    explanation: Over $\mathbb Q$ a symmetry may exchange $\omega$ and $\omega^2$. The base has to contain the roots of $1$.
-      Indeed the group of $L$ over $\mathbb Q$ is that of all permutations of three roots.
+    explanation: The third line uses $\sigma(\eta)=\eta$. But over $\mathbb Q$ a symmetry may exchange $\omega$ and $\omega^2$. Let $\tau$ fix $\omega$ and send $a$ to $\omega a$, and let $\sigma$ be the complex conjugation. Then $\eta=\omega$ and $\sigma(\eta)=\omega^2$. Indeed the group of $L$ over $\mathbb Q$ is that of all permutations of three roots.
     lean:
       scope: To be written.
       status: open
@@ -104,7 +103,7 @@ piles:
       belief: The sum is never $0$.
     form: choice
     many: true
-    question: In $\mathbb Q(\omega)(\sqrt[3]2)$ let $\sigma(\sqrt[3]2)=\omega\sqrt[3]2$. For which $b$ is $b+\omega^2\sigma(b)+\omega\sigma^2(b)$
+    question: Let $\sigma$ be the symmetry of $\mathbb Q(\omega,\sqrt[3]2)$ that fixes $\omega$ and sends $\sqrt[3]2$ to $\omega\sqrt[3]2$. For which $b$ is $b+\omega^2\sigma(b)+\omega\sigma^2(b)$
       equal to $0$?
     options:
     - $b=1$
@@ -127,7 +126,7 @@ piles:
   title: The same field?
   show: 2
   place: after "Which numbers under the root sign?"
-  note: '*Factors that are $n$th powers do not count*, and powers of $a$ may replace $a$.'
+  note: '*Factors that are $n$th powers do not count*, and $a^r$ may replace $a$ if $r$ and $n$ are coprime.'
   items:
   - id: dev.fld.radical.step.more-symmetries/same-cube-root-field
     marks:
@@ -141,7 +140,7 @@ piles:
       belief: Different numbers under the root sign give different fields.
     form: choice
     many: true
-    question: Let $\omega$ lie in the base. Which cube roots generate the same field over it as $\sqrt[3]2$?
+    question: The base is $\mathbb Q(\omega)$. Which cube roots generate the same field over it as $\sqrt[3]2$?
     options:
     - $\sqrt[3]4$
     - $\sqrt[3]6$
@@ -149,15 +148,14 @@ piles:
     - $\sqrt[3]{-2}$
     notes:
     - ''
-    - The factor $3$ is no cube and no power of $2$.
+    - Suppose it lay in that field. By which number would $\sigma$ multiply it?
     - ''
     - ''
     answer:
     - 0
     - 2
     - 3
-    explanation: $\sqrt[3]4=\sqrt[3]2^{\,2}$ and $\sqrt[3]{54}=3\sqrt[3]2$ and $\sqrt[3]{-2}=-\sqrt[3]2$. For $\sqrt[3]6$
-      a symmetry over the base may fix $\sqrt[3]2$ and move $\sqrt[3]3$.
+    explanation: $\sqrt[3]4=\sqrt[3]2^{\,2}$ and $\sqrt[3]{54}=3\sqrt[3]2$ and $\sqrt[3]{-2}=-\sqrt[3]2$. Suppose that $\sqrt[3]6$ lay in the field. Then $\sigma$ would multiply it by $1$, $\omega$ or $\omega^2$, so it would be $e$, $e\sqrt[3]2$ or $e\sqrt[3]4$ with $e$ in the base. So $e^3$ would be $6$, $3$ or $\frac32$. But the cube roots of these numbers have degree $3$ over $\mathbb Q$, and the base has degree $2$.
     lean:
       scope: To be written.
       status: open

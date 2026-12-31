@@ -46,7 +46,7 @@ export default function Weights() {
         </tbody>
       </table>
       <p className="big">{c[k] === 0 ? "The sum is 0. This number has no part here. Give it one." : k === 0 ? "The sum lies in the base. σ leaves it alone." : `The sum is ${signed(3 * c[k])} · ${NAMES[k]}. σ multiplies it by ${W[k]}.`}</p>
-      <p>In each column of the other two parts the weights 1, ω, ω² meet, and their sum is 0.</p>
+      <p>In each of the other two columns the weight of a row is multiplied by the factor that comes from the symmetry. This gives 1, ω, ω² in some order, and their sum is 0.</p>
     </>
   );
 }

@@ -7,7 +7,7 @@ import { perron, ratios, shares, times } from "./positive";
 import "./positive.css";
 
 const START = [[1, 4, 1], [2, 1, 3], [1, 2, 2]];
-const show = (v: number) => dec(v, Number.isInteger(v) ? 0 : 2);
+const show = (v: number) => (Number.isInteger(v * 2) ? dec(v, Number.isInteger(v) ? 0 : 1) : `≈${dec(v, 2)}`);
 const down = (v: number) => dec(Math.floor(v * 100 + 1e-7) / 100, 2);
 const up = (v: number) => dec(Math.ceil(v * 100 - 1e-7) / 100, 2);
 /** A table with positive entries and a guess: the three ratios enclose the growth. */
@@ -19,7 +19,7 @@ export default function OwnGuess() {
   const step = () => { const s = shares(times(m, x)); const big = Math.max(...s); guess(s.map((v) => (v / big) * 10)); };
   return (
     <>
-      <p>On the left is a table of growth, on the right your guess. Pull all numbers.</p>
+      <p>On the left is a table of growth, on the right your guess. Pull all numbers. After a step the guess is shown rounded to two decimals, with the sign ≈. The ratios and the bounds are calculated from the numbers that are not rounded.</p>
       <div className="table-of" style={{ "--n": 5 } as CSSProperties}>
         {m.flatMap((row, i) => [
           ...row.map((a, j) => <Scrub key={`${i}${j}`} value={a} min={1} max={9} label={`row ${i + 1}, column ${j + 1}`} on={(v) => set(m.map((q, k) => (k === i ? q.map((b, l) => (l === j ? v : b)) : q)))} />),

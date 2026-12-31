@@ -101,7 +101,7 @@ $uy = ux - (ux)(uv) = 0$. This stays so, because $uAy = \rho\,uy = 0$. The colum
 Let $A$ be primitive, and let $u$ and $v$ be the positive row and column with $uA = \rho u$, $Av = \rho v$ and $uv = 1$. Then $\rho^{-k}A^k$ tends to the matrix $vu$. So for every column $x$ the columns $\rho^{-k}A^kx$ tend to $(ux)\,v$.
 :::
 
-*After division by $\rho^k$ only one number is left of the whole beginning, $ux$.* Everything else belongs to the matrix: the growth $\rho$ and the shares $v$.
+*After division by $\rho^k$ only one number is left of the whole beginning, $ux$.* Everything else belongs to the matrix: the growth $\rho$ and the proportions, which are those of $v$. If the beginning is not $0$ and has no negative entries, the share of the coordinate $i$ in the whole tends to $\frac{v_i}{v_1 + \cdots + v_n}$.
 
 :::pause
 The rule $\frac pq \mapsto \frac{p + 2q}{p + q}$ has the matrix $\begin{pmatrix}1 & 2\\ 1 & 1\end{pmatrix}$. One person begins with $17, 3$, and another with $5, 12$. The first one has the larger sum. Who has the larger numbers in the end?
@@ -144,7 +144,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A certificate can be easy to check even if it was hard to find.
 - Matrices without negative entries keep inequalities. So one inequality holds for all times.
-- If the matrix is primitive, the column $v$ says which shares the system has in the end. The row $u$ says what each part is worth for its size.
+- If the matrix is primitive, the column $v$ says in which proportions the parts of the system stand in the end. The row $u$ says what each part is worth for its size.
 - A bound is best if somebody can reach it from the other side as well.
 :::
 
@@ -165,7 +165,7 @@ Calculate $uA'v'$ in two ways.
 +++
 (a) We have $uA'v' = \rho'\,uv'$. On the other hand $A'v' = Av' + \varepsilon v'_j e_i$, where $e_i$ is a column of the unit matrix. So $uA'v' = \rho\,uv' + \varepsilon\,u_iv'_j$. Compare, and divide by $uv' > 0$.
 
-(b) The quotient is $u_iv'_j$, and it tends to $u_iv_j$. So choose a row $i$ with the greatest $u_i$ and a column $j$ with the greatest $v_j$. If there is only one such entry, it gives the greatest gain for all small $\varepsilon$. If there are several, the gains can still differ a little: if all entries of the table are equal, a raise on the diagonal gives more than one outside of it. *Take from the account that is largest in the long run, and give to the one that is worth most for the future.*
+(b) The quotient is $u_iv'_j$, and it tends to $u_iv_j$. So choose a row $i$ with the greatest $u_i$ and a column $j$ with the greatest $v_j$. If there is only one such entry, it gives the greatest gain for all small $\varepsilon$. If there are several, the gains can still differ a little. For example, let all $n^2$ entries be equal to $a > 0$, with $n \ge 2$. Then the limit is the same for all entries. But let the sum of the $v'_l$ be $1$ now. The rows of $A'v' = \rho'v'$ add up to $\rho' = na + \varepsilon v'_j$. Every coordinate of $v'$ except $v'_i$ is $\frac a{\rho'} < \frac1n$, so $v'_i > \frac1n$. So the gain $\varepsilon v'_j$ is greater than $\frac\varepsilon n$ on the diagonal, where $j = i$, and less outside of it. *Take from the account that is largest in the long run, and give to the one that is worth most for the future.*
 :::
 
 :::write scaling proof | Better bounds from the sums of the rows
@@ -197,5 +197,5 @@ In (b) use the row $u$, or the argument with $A^kz \le C\,q^{k/2}x$.
 
 (b) Multiply by the positive row $u$: $\rho^2\,ux = uA^2x \le q\,ux$. So $\rho^2 \le q$.
 
-(c) $Ax = \left(6, \frac12, \frac13\right)$, so $M(x) = 6$. For the beetles $A^3 = I$, so $A^3x = x$. In the same way as in (b), $\rho^3\,ux = uA^3x = ux$, and $\rho = 1$. *One single step can look very uneven. For these beetles a full round brings every column back, because $A^3 = I$.* A clock alone does not do this: in general a full round multiplies the coordinates by different numbers.
+(c) $Ax = \left(6, \frac12, \frac13\right)$, so $M(x) = 6$. For the beetles $A^3 = I$, so $A^3x = x$. In the same way as in (b), $\rho^3\,ux = uA^3x = ux$, and $\rho = 1$. *One single step can look very uneven. For these beetles a full round brings every column back, because $A^3 = I$.* A clock alone does not do this. The matrix with the rows $(0, 0, 1)$, $(0, 0, 2)$ and $(1, 1, 0)$ has the period $2$, and two steps take $(1, 1, 1)$ to $(2, 4, 3)$.
 :::

@@ -89,6 +89,16 @@ export function numbers(points: number[][], axis: number) {
   }
 }
 
+const three = (x: number) => Math.abs(x).toFixed(3);
+/** A root with three decimals, such as 0.577 + 0.021i. */
+export const decimals = ([x, y]: C) => {
+  const re = `${x <= -0.0005 ? "−" : ""}${three(x)}`;
+  return Math.abs(y) < 0.0005 ? re : `${re} ${y < 0 ? "−" : "+"} ${three(y)}i`;
+};
+/** The roots whose numbers stand together at one place of the picture, each with its value. */
+export const together = (labels: { text: string }[], at: C[]) =>
+  labels.filter(({ text }) => text.includes(",")).flatMap(({ text }) => text.split(", ").map((n) => ({ n: +n, value: decimals(at[+n - 1]) })));
+
 /** The permutations s of the four roots in the group: the symmetry carries the root i to the root s[i]. */
 export function symmetries(f: Own, at: C[]) {
   const g = which(f);

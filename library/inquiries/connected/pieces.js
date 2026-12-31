@@ -55,7 +55,7 @@ function drive(box, square) {
   const low = el(`<div class="wagons__low${square ? " wagons__low--two" : ""}"></div>`);
   low.append(side(...bars, says, buttons([["From the beginning", again]])));
   if (square) {
-    const pairs = picture(low, "-30 -30 260 262", "The square of all pairs of places: the grey pairs are forbidden for the wagons, and the way of the friends runs through them from corner to corner"), M = 50, cell = 200 / M;
+    const pairs = picture(low, "-30 -30 260 262", "The square of all pairs of places. Grey shows roughly which pairs are forbidden for the wagons, and the way of the friends runs through the grey from corner to corner"), M = 50, cell = 200 / M;
     for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) if (X.gap(X.at(0, (i + 0.5) / M), X.at(1, (j + 0.5) / M)) < 2 * X.load) S("rect", { x: i * cell, y: 200 - (j + 1) * cell, width: cell + 0.3, height: cell + 0.3, class: "wagons__bad" }, pairs);
     S("rect", { x: 0, y: 0, width: 200, height: 200, class: "wagons__square" }, pairs);
     text(pairs, [100, 226], "wagons__side", "first road");
@@ -150,7 +150,7 @@ export const pieces = {
       });
       grips.forEach((g) => g.draw());
       frame.classList.toggle("there", near);
-      says.textContent = near ? "The frame lies almost exactly on its mirror image." : been ? "You have been at the mirror image. Take other sticks." : "Pull C and D. If one of them is stuck, pull the other.";
+      says.textContent = near ? "The frame lies almost exactly on its mirror image." : been ? "You have been close to the mirror image. Take other sticks." : "Pull C and D. If one of them is stuck, pull the other.";
     };
     const take = (k) => {
       f = X.frames[k];
@@ -299,7 +299,7 @@ export const pieces = {
     const svg = picture(box, "-215 -215 430 430", "A lamp, a circle around it, and a path that winds towards the circle"), says = line();
     let turns = 1, lens = false;
     const ground = S("g", {}, svg), K = 100;
-    // in the lens: the point of the circle in the east, forty times larger
+    // in the lens: the point of the circle in the east, 32 times larger
     const at = ([x, y]) => (lens ? [(x - 1.06) * 40 * K * 0.8, -y * 40 * K * 0.8] : [x * K, -y * K]);
     const sheet = () => {
       ground.replaceChildren();
@@ -355,8 +355,8 @@ export const pieces = {
       }
       three.setAttribute("d", list.length ? `M${list[0].map((i) => q[i].map(f1).join(" ")).join("L")}Z` : "");
       dots.forEach((g, i) => gone.includes(i) || g.setAttribute("transform", `translate(${q[i].map(f1).join(" ")})`));
-      bars.forEach((b, k) => ((b.querySelector("input").value = v[k]), (b.querySelector("output").textContent = v[k].toFixed(3))));
-      says.textContent = gone.length ? `The point ${gone[0] + 1} has run away to infinity. So this is no picture of thirteen points.` : X.tableWords(list) + (list.length ? ` ${list.length === 1 ? "It" : "One of them"} belongs to the points ${list[0].map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1")}.` : "");
+      bars.forEach((b, k) => ((b.querySelector("input").value = v[k]), (b.querySelector("output").textContent = X.share(v[k]))));
+      says.textContent = (gone.length ? `The point ${gone[0] + 1} has run away to infinity. So this is no picture of thirteen points.` : X.tableWords(list) + (list.length ? ` ${list.length === 1 ? "It" : "One of them"} belongs to the points ${list[0].map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1")}.` : "")) + X.unseen(q, gone, [-20, -25, 660, 560]);
     };
     bars.forEach((b) => b.append(el("<output></output>")));
     box.append(side(...bars, says, buttons([["First picture", () => ((v = [...X.one]), draw())], ["Second picture", () => ((v = [...X.two]), draw())]])));

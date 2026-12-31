@@ -153,6 +153,16 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
   assert.deepEqual([...X.lost(X.thirteen(...X.one)), ...X.lost(X.thirteen(...X.two))], []);
 }
 
+// what the drawing of the thirteen points cannot show is said
+{
+  const corners = [[20, 510], [620, 510], [278, 15]], view = [-20, -25, 660, 560];
+  const say = (...v) => { const p = X.thirteen(...v); return X.unseen(p.map((w) => [0, 1].map((k) => w.reduce((s, x, i) => s + (x * X.unit[i] * corners[i][k]) / X.total(w), 0))), X.lost(p), view); };
+  assert.equal(say(...X.one) + say(...X.two), "");
+  assert.equal(say(0.1, 0.1, 0.6), " The points 11 and 13 lie outside this drawing. Some points coincide, or nearly: 7 with 10.");
+  assert.equal(say(0.5, 0.2, 0.4), " Some points coincide, or nearly: 3 with 13 and 5 with 11.");
+  assert.deepEqual([1 / 4, 1 / 3, 5 / 12, 7 / 12, 0.333].map(X.share), ["0.250", "1/3 ≈ 0.333", "5/12 ≈ 0.417", "7/12 ≈ 0.583", "0.333"]);
+}
+
 // painting: only the square without a line and the two discs can be painted without a seam
 for (const [name, set] of Object.entries(X.sets)) {
   const h = set.cells.length, w = set.cells[0].length, colour = set.cells.map((r) => r.map(() => 0)), todo = [];

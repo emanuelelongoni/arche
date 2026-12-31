@@ -201,6 +201,19 @@ export const table = (p) => {
 export const one = [1 / 4, 7 / 12, 1 / 3], two = [7 / 12, 5 / 12, 1 / 3];
 const first13 = table(thirteen(...one));
 export const changed = (p) => table(p).flatMap((x, i) => (x === first13[i] ? [] : [all[i]]));
+/** A number of a slider in words: the shares of the two given pictures are exact, all others have three decimals. */
+export const share = (x) => {
+  const name = [["1/3", 1 / 3], ["5/12", 5 / 12], ["7/12", 7 / 12]].find(([, y]) => x === y)?.[0];
+  return (name ? `${name} ≈ ` : "") + x.toFixed(3);
+};
+const listed = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+/** Which points one cannot see in the drawing, because they lie outside the view [x, y, width, height] or on another point. `gone` are those without a place. */
+export const unseen = (q, gone, [x, y, w, h]) => {
+  const there = q.map((p, i) => [p, i]).filter(([, i]) => !gone.includes(i));
+  const out = there.filter(([p]) => p[0] < x || p[0] > x + w || p[1] < y || p[1] > y + h).map(([, i]) => i + 1);
+  const pairs = there.flatMap(([p, i]) => there.filter(([r, j]) => j > i && far(p, r) < 14).map(([, j]) => `${i + 1} with ${j + 1}`));
+  return (out.length ? ` ${out.length === 1 ? "The point" : "The points"} ${listed(out)} ${out.length === 1 ? "lies" : "lie"} outside this drawing.` : "") + (pairs.length ? ` Some points coincide, or nearly: ${listed(pairs)}.` : "");
+};
 export const onLine = all.filter((_, i) => first13[i] === 0);
 export const tableWords = (list) => {
   if (!list.length) return "None of the 286 entries has changed.";

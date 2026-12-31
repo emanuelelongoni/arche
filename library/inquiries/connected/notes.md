@@ -24,7 +24,7 @@ The proof of the condition for four sticks by the two doors, the task on the tan
 
 ## On trust
 
-Nothing in the main line except Brouwer's theorem and the fundamental theorem of algebra, which are linked, and the sentence that sets described by polynomials have ways near each point, which no proof uses. The reports on few points, on Mnëv, on chains and trees and the section "Still open" are without proof.
+Nothing in the main line except Brouwer's theorem and the fundamental theorem of algebra, which are linked, and the theorem that sets described by polynomials have ways near each point. The section "The same table" uses it to conclude that there must be a difference if there is no way. The proof for the thirteen points gives the difference itself and does not use it. That there is no formula with radicals for the degree five is linked and not proved. The reports on few points, on Mnëv, on chains and trees and the section "Two further questions" are without proof, except for what is said there about the circle of the moth.
 
 ## Theorems
 

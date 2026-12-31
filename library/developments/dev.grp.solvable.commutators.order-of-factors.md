@@ -110,7 +110,7 @@ $A_4/V$ has three elements. An element $x$ of it satisfies $x^3 = e$, so its ima
 
 ## A set that is almost a subgroup
 
-The set of the commutators contains $e$. With an element it contains its inverse and all its conjugates. In all groups that we have met it is even a subgroup.
+The set of the commutators contains $e$. With an element it contains its inverse and all its conjugates. In all groups that we have met it is even a subgroup, [also in $S_5$][^sfive].
 
 :::atom grp.solvable.false-derived-subgroup-is-set-of-commutators | Is every element of $G'$ a commutator?
 Let $G$ be a group. Then every element of $G'$ is of the form $aba^{-1}b^{-1}$.
@@ -123,6 +123,8 @@ A group in which one can see it [is made from vectors](/atom/grp.solvable.false-
 $$(u, A)(v, B) = (u + v,\; A + B + C),$$
 
 where $C$ has the entry $u_iv_j$ for $i < j$. In the other order $v_iu_j$ stands there instead. So the commutator of the two is $(0, D)$ with the entries $u_iv_j + v_iu_j$. All sums of such tables belong to $G'$, and these are all $64$ tables, for with two different unit vectors $D$ has a single $1$, in any place one likes. *Now count.* If $u$ and $v$ span a plane, $D$ depends only on this plane, for $u + v$ and $v$ give the same $D$. Otherwise $D = 0$. There are $35$ planes in the space with $16$ vectors, since $15 \cdot 14$ pairs belong to them and $3 \cdot 2$ to each. So at most $36$ of the $64$ elements are commutators. (It is exactly $36$, for different planes give different $D$. To see this, let $M$ be the table with the entry $u_iv_j + v_iu_j$ for *all* $i, j$. It is known from $D$, for it is symmetric and has $0$ on the diagonal. And it sends a vector $x$ to $(v \cdot x)u + (u \cdot x)v$. If $u$ and $v$ are independent, the two numbers $v \cdot x$ and $u \cdot x$ take all four pairs of values, so the values of $M$ fill the plane.)
+
+[^sfive]: Every commutator in $S_5$ is even. An even rearrangement that is not $e$ is a cycle of three letters, a cycle of five, or a product of two exchanges without a common letter. In the first two cases put the letters round a regular triangle or pentagon, and let $r$ be the cycle, a rotation by one corner. In the third case put the four letters round a square such that the rearrangement is the half turn $r^2$, with $r$ the quarter turn. Let $s$ be a reflection. As $srs^{-1} = r^{-1}$, we get $[s, r^k] = r^{-2k}$. For three letters $[s, r] = r^{-2} = r$, for five letters $[s, r^2] = r^{-4} = r$, and for the square $[s, r] = r^{-2} = r^2$. So every even rearrangement is a single commutator. The other groups that we have met have fewer than $96$ elements.
 
 [^ninetysix]: This is found with a computer, which counts the commutators in each group of a list of all groups with at most $96$ elements. Such a list is part of the program GAP. A group with $96$ elements in which one needs a product consists of the triples $(q, v, t)$ with $q$ in the quaternion group, $v$ in a group $\{0, a, b, c\}$ in which $x + x = 0$ for each $x$, and $t$ modulo $3$. Here $t = 1$ acts on the others by $i \to j \to k \to i$ and $a \to b \to c \to a$. Its $G'$ has $32$ elements, and $29$ of them are commutators.
 

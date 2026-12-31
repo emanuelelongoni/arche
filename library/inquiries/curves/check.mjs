@@ -75,7 +75,7 @@ for (const [p, q] of [[1, 1], [2, 1], [5, 1]]) {
   near(integral((t) => ((p * q) / v(t)) * ((p * q) / v(t) ** 3) * v(t), 0, TAU), l);
 }
 
-// Cells: the inner angle is 120 degrees, and the walls keep the law at every moment.
+// Cells: the inner angle is 120 degrees, and the area follows the law. The arcs are only scaled: single walls need not move at the speed of their bend.
 for (let n = 2; n <= 10; n++) {
   const z = X.cellPath(n, 1, 400), k = 400, a = z[k], u = [z[k + 1][0] - a[0], z[k + 1][1] - a[1]], v = [z[k - 1][0] - a[0], z[k - 1][1] - a[1]];
   near(Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)) / PI, 2 / 3, 1e-2);
@@ -91,8 +91,11 @@ for (const l of [2, 10, 48, 100, 1000]) {
   const { z, L, A, K } = X.tongue(l);
   near(length(z), L, 0.02);
   assert(A < 8 && K < 12 * PI && (l < 48 || (L > 2 * l && (PI * L) / A > K)));
+  assert(area(z) > 0 && Math.abs(A - area(z)) < 0.01);
   words.push(X.sayTongue(l));
 }
+near(X.tongue(48).A, 7.32080873);
+assert(/is 33\.5, .* is 46\.4\./.test(X.sayTongue(48)));
 // Lines with a crossing: the difference of the loops stays, each loses between π and 2π.
 {
   const l = X.crossedLife(X.EIGHT), of = (z) => X.loops(z).map((p) => Math.abs(area(p))), [a, b] = of(X.EIGHT);
@@ -113,6 +116,8 @@ near((50 ** 2 + 1 ** 2) / 2, 1250.5);
 near(X.nearest([[0, 0], [4, 0], [4, 1], [0, 1]], [[2, 1.5], [3, 3], [1, 3]])[0], 0.5);
 assert.deepEqual(X.nearest([[2, 1.5], [3, 3], [1, 3]], [[0, 0], [4, 0], [4, 1], [0, 1]])[2], [2, 1]);
 assert.equal(X.hits(X.SHAPES[2][1], [0, 0], 0.7), 2);
+assert.equal(X.hits(X.SHAPES[2][1], [0, 0], 1.7), 2);
+assert.equal(X.hits(X.SHAPES[0][1], [1.2, 0], 0.2), 1);
 { const [a, b] = X.loops(X.EIGHT).map((p) => Math.abs(area(p))); near(Math.abs(a - b), 1.5 * 1.2435 * 0.32 * PI, 1e-3); }
 for (const [t, z] of X.crossedLife(X.EIGHT)) assert(/It is about 1\.9\./.test(X.sayLoop("eight", [t, z])));
 for (const T of [1, 5]) for (const x of [0, 1, 1.5, 1.57]) { const g = Math.acosh(Math.max(1, Math.exp(T) * Math.cos(x))) - T; assert(g <= Math.LN2 + 1e-12 && g >= Math.log(Math.cos(x)) - 1e-12); }
@@ -120,6 +125,18 @@ for (const T of [1, 5]) for (const x of [0, 1, 1.5, 1.57]) { const g = Math.acos
 // Every sentence that a piece can say.
 for (const f of [0, 0.3, 0.98]) words.push(X.sayIslands(f, X.STAR));
 for (const t of [0, 0.2]) words.push(X.sayPull(X.STAR, t));
+for (const r of [0.3, 1.2, 1.95]) { // a disc has the numbers of the circle
+  const z = X.even(X.handed(X.range(10).map(() => r)));
+  near(Math.max(...z.map((p) => Math.abs(X.far(p, [0, 0]) - r))), 0, 1e-3);
+  words.push(X.sayPull(z, 0, r), X.sayPull(z, 0.02, r));
+  assert(X.sayPull(z, 0, r).includes("is 0.00,"));
+}
+assert(X.sayPull(X.DISC, 0, 0.3).endsWith("0.045."));
+{ // between two hands the radius stays between their values, and it leaves each hand without a bend
+  const z = X.handed([1.95, 0.3, 0.3, 1.95, 1, 1, 1, 1, 1, 1], 10000).map((p) => X.far(p, [0, 0]));
+  assert(Math.min(...z) >= 0.3 - 1e-12 && Math.max(...z) <= 1.95 + 1e-12);
+  for (let i = 1; i < 9999; i++) assert(Math.abs(z[i + 1] - 2 * z[i] + z[i - 1]) < 1.65 * 6 * 1e-6);
+}
 for (const w of [0.4, 1, 3]) for (const t of [0, 0.7]) words.push(X.sayCape(w, t));
 for (const n of [1, 2, 3, 5, 8]) for (const R of [1, 0.9, 0.5, 0.3]) words.push(X.sayRipples(n, R));
 for (const [s] of X.SHAPES) for (const r of [0.2, 1, 2]) words.push(X.sayRings(s, r, []), X.sayRings(s, r, [0, 2, 4]), X.sayThrows([]), X.sayThrows([2, 1]));

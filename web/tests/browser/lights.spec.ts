@@ -37,8 +37,8 @@ test("a picture is paper with dark ink at night too, as its caption says", async
 test("the board of a proof and a story of the day keep their own colours at night", async ({ page }) => {
   await at(page, 23, "/read/dev.ana.contract.banach.repeating-a-step");
   expect((await lum(page, ".bench", "color")) - (await lum(page, ".bench", "backgroundColor"))).toBeGreaterThan(0.6);
-  // The story of this day is told on a dark ground.
-  await page.goto("/day/2026-12-27");
+  // The story of this day has pictures on a dark red ground.
+  await page.goto("/day/2026-12-30");
   await page.getByRole("button", { name: "Read the story" }).or(page.getByRole("link", { name: "Read the story" })).first().click();
   const ink = () => page.locator("#story").evaluate((e) => [e, e.querySelector(".plate")!].map((x) => getComputedStyle(x).getPropertyValue("--ink")));
   const [story, picture] = await ink();

@@ -13,8 +13,8 @@ The local part is by GPT-6.3 Astra (#3336, 30 December 2026). The part for the s
 
 | Event | When | Fields |
 |---|---|---|
-| `page` | Once for each page loaded from the server, when it is first hidden | `from`: the kind of page that was loaded, from a list in `live.ts` (`read`, `atom`, `home`). `answer`, `shown`: its time to the first byte and its LCP, in steps (`<=1000ms`). `touch`, `jumps`: INP and CLS, in steps, over that page and all that the reader went on to without loading anew. `slow`: only if a touch took over 200 ms, the element and its first style name (`button.goto`). |
-| `failed` | At most five for each page loaded, each only once | `what`: the kind of error from a list in `failed.ts`, `React <number>`, or the work that failed (`save`, `progress`, `load`, `placement`, `sync`, `recovery`). `sync` is told only when the account was not reached three times in a row, or refused something. `where`: file, line and column in our own scripts, `in the page`, or `failed`, `timeout` or `refused` for work. |
+| `page` | Once for each page loaded from the server, when it is first hidden | `from`: the kind of page that was loaded, from a list in `live.ts` (`read`, `atom`, `home`). `answer`, `shown`: its time to the first byte and its LCP, in steps (`<=1000ms`). `touch`, `jumps`: INP and CLS, in steps, over that page and all that the reader went on to without loading anew. `slow`: only if a touch took over 200 ms, the element and its first style name (`button.goto`), also if an extension put it there. |
+| `failed` | At most five for each page loaded, each only once | `what`: the kind of error from a list in `failed.ts`, `React <number>`, or the work that failed (`save`, `progress`, `load`, `placement`, `sync`, `recovery`). `sync` is told only when the account was not reached three times in a row on one page, or refused something. `where`: file, line and column in our own scripts, `in the page`, or `failed`, `timeout` or `refused` for work. |
 
 Both have `build`, the first nine signs of the commit that is online.
 

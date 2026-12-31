@@ -14,7 +14,7 @@ const MOST = 5;
 /** So many times in a row the account was not reached. Once is a train in a tunnel. */
 const AWAY = 3;
 /** The kinds of pages, by the first part of the address. */
-const PAGES = ["about", "account", "arc", "atlas", "atom", "board", "connect", "crown", "day", "desk", "drill", "false", "family", "find", "guide", "inquiry", "library", "map", "mistake", "next", "plan", "privacy", "read", "reports", "subject", "techniques", "treatise", "views", "way"];
+const PAGES = ["about", "account", "arc", "atlas", "atom", "board", "connect", "crown", "day", "desk", "drill", "false", "family", "find", "guide", "inquiry", "library", "map", "mistake", "next", "offline", "plan", "privacy", "read", "reports", "subject", "techniques", "treatise", "views", "way"];
 let cleaned = false;
 
 export function kind(path: string): string {
@@ -58,7 +58,7 @@ export function watch(early: Early) {
   let away = 0;
   attach(({ operation, outcome }) => {
     if (operation === "sync") {
-      if (outcome === "ok" || outcome === "recovered" || outcome === "unknown") away = 0;
+      if (["ok", "recovered", "unknown", "refused", "cancelled"].includes(outcome)) away = 0;
       // The account did not take it, and will not the next time either.
       if (outcome === "refused") fail("sync", "refused");
       if ((outcome === "failed" || outcome === "timeout") && navigator.onLine && ++away >= AWAY) fail("sync", outcome);

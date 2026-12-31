@@ -15,7 +15,7 @@ export function failed(thrown: unknown, origin: string): Failed | null {
     // Chrome writes the message above the places, and a message can name a place of its own.
     const said = typeof message === "string" && message ? stack.indexOf(message) : -1;
     const below = said < 0 ? stack : stack.slice(said + (message as string).length);
-    const places = /^\s+at /m.test(stack) ? (below.match(/^\s+at .*$/gm) ?? []).join("\n") : stack;
+    const places = /^[ \t]+at /m.test(stack) ? (below.match(/^[ \t]+at .*$/gm) ?? []).join("\n") : stack.startsWith(`${String(name)}: `) ? below : stack;
     // The first place decides: an extension can also call what is ours, and be called by it.
     const at = /(?:[a-z][a-z-]*:\/\/|user-script:)[^\s()]*/i.exec(places)?.[0];
     if (!at?.startsWith(`${origin}/`)) return null;

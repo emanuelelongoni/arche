@@ -25,6 +25,9 @@ test("the place comes from the browser and never from the message", () => {
   assert.deepEqual(failed(thrown("Error", url, OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
   assert.deepEqual(failed(thrown("Error", `${url}\n    at g (${HERE}/_next/static/CANARY.js:1:1)`, OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
   assert.deepEqual(failed(thrown("Error", "see https://elsewhere.example/a.js:1:2", OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
+  assert.equal(failed(thrown("Error", url), HERE), null);
+  // Very many lines take no time.
+  assert.deepEqual(failed(thrown("Error", "\n".repeat(200_000), OURS), HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
   // The message was changed after the error was made.
   assert.deepEqual(failed({ ...thrown("Error", url, OURS), message: "other" }, HERE), { what: "Error", where: "chunks/0a~b_c.js:1:234" });
 });

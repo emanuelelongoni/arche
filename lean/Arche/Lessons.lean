@@ -1852,6 +1852,7 @@ import Arche.Lessons.Index.C21
 import Arche.Lessons.Index.C22
 import Arche.Lessons.Index.C23
 import Arche.Lessons.Index.C24
+import Arche.Lessons.Index.DigitPairs
 import Arche.Lessons.Index.F01
 import Arche.Lessons.Index.F02
 import Arche.Lessons.Index.F03

@@ -47,7 +47,7 @@ have a solution in integers? We try one modulus after the other.
 | $x$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $3$ |
 | $y$ | $1$ | $1$ | $1$ | $4$ | $5$ | $2$ | $5$ | $7$ | $3$ |
 
-There is always a solution, for example $2^5 = 32 \equiv 4 \pmod 7$. Perhaps these numbers are too small. A large modulus keeps more of a number, so it should know more. Take $1000$, which keeps the last three digits. But $761^2 + 4 = 579125$, and $125^5$ also ends in $125$. So $1000$ says nothing.
+There is always a solution, for example $2^5 = 32 \equiv 4 \pmod 7$. Perhaps these numbers are too small. A large modulus keeps more of a number, so it should know more. Take $1000$, which keeps the last three digits. But $761^2 + 4 = 579125$, and $125^5$ also ends in $125$. So $1000$ does not forbid the equation. (It only restricts $x$ and $y$.)
 
 :::write guess line
 Which modulus would you try next, and why?
@@ -87,14 +87,14 @@ Let $p$ be a prime, let $n \ge 1$, and let $d = \gcd(n, p - 1)$. Let $c$ be a cl
 [^fibres]: *Each value equally often.* On the classes other than $0$ the map $x \mapsto x^n$ is a homomorphism $f$ of groups. We have $f(x) = f(a)$ exactly if $f(a^{-1}x) = 1$. So the elements with the value $f(a)$ form [a coset of the kernel](/atom/grp.homs.fibres-of-homomorphism), and there are as many of them as elements in the kernel.
 
 :::pause
-We have shown that $c = g^t$ is an $n$-th power exactly if $d$ divides $t$. But to find $t$ one would have to know $g$. How does (a) avoid this?
+We have shown that $c = g^t$ is an $n$-th power exactly if $d$ divides $t$. But in general $t$ depends on which $g$ we choose. How does (a) test whether $d$ divides $t$ without choosing a $g$?
 +++
 $c^{(p-1)/d} = g^{t(p-1)/d}$. This is $1$ exactly if $p - 1$ divides $t \cdot \frac{p-1}d$, and that means that $\frac td$ is an integer. So one power of $c$ tells whether $d$ divides $t$, and $g$ is no longer needed. For squares modulo an odd prime we have $d = 2$, and one takes the power $\frac{p-1}2$. Modulo $2$ the only class other than $0$ is $1$, and it is a square.
 :::
 
 ::drills count
 
-So among the classes other than $0$ the share of the $n$-th powers is $\frac1d$. It does not depend on the size of $p$, only on what $n$ and $p - 1$ have in common. If $\gcd(n, p - 1) = 1$, every class is an $n$-th power, and $x^n$ takes all values. A small share makes a modulus worth trying. Whether it forbids the equation depends on whether the two sides have a value in common. For fifth powers the first prime with $5 \mid p - 1$ is $11$.
+So among the classes other than $0$ the share of the $n$-th powers is $\frac1d$. It does not depend on the size of $p$, only on what $n$ and $p - 1$ have in common. If $\gcd(n, p - 1) = 1$, every class is an $n$-th power, and $x^n$ takes all values. A small share makes a modulus worth trying. In our equation $y$ stands only on the left and $x$ only on the right. So the modulus forbids the equation exactly if the two sides have no value in common. (If the same unknown stands on both sides, a common value is not enough: modulo $3$ both sides of $x^2 = x^2 + 1$ take the value $1$, but never for the same $x$.) For fifth powers the first prime with $5 \mid p - 1$ is $11$.
 
 Modulo $11$ the fifth powers are $0, 1, -1$. If $y^5 = x^2 + 4$, then $x^2 = y^5 - 4$ is one of $7, 8, 6$. [But the squares are][^meet] $0, 1, 3, 4, 5, 9$. So the equation has no solution modulo $11$, and none in integers.
 
@@ -137,7 +137,7 @@ For polynomials with integer coefficients in $k \ge 1$ variables let $N(m)$ be t
 
 So one never has to try $33$ or $1000$. [Prime powers are enough][^powers].
 
-[^powers]: *But not primes.* Modulo $3$ every class is a sum of three cubes, and $9$ sees that $32$ is not, but $3$ does not. Modulo $2$ every number is a sum of two squares, and $4$ sees that $3$ is not, but $2$ does not.
+[^powers]: *But not primes.* Modulo $3$ every class is a sum of three cubes, and $9$ sees that $32$ is not, but $3$ does not. Modulo $2$ every number is a sum of two squares, and $4$ sees that $3$ is not, but $2$ does not. And no other prime helps: $x^2 + y^2 = 3$ has a solution modulo every prime. For an odd prime $p$ the squares fill $\frac{p+1}2$ classes, and so do the numbers $3 - y^2$. Together that is more than $p$, so the two sets meet.
 
 ::drills pieces
 
@@ -159,7 +159,7 @@ Let $n \ge 2$, and let $q = 2n + 1$ be a prime. If $x, y, z$ are integers with $
 
 This does not decide whether there are solutions with $x, y, z \ne 0$. It says something about every solution, before one is known. [A modulus can know something without forbidding anything.][^fermat]
 
-[^fermat]: *It cannot go on for ever.* One would like infinitely many primes $p$ whose remainders alone show that $p$ divides one of the three numbers. Then some number would be $0$. But for each exponent there are [only finitely many such primes](/atom/comb.ramsey.fermat). For $n = 5$ the ones below $500$ are $2, 11, 41, 71$ and $101$. A computer finds them quickly: if $p$ divides none of $x, y, z$, one can divide by $z^5$. So for each $p$ one lists the fifth powers other than $0$ and looks for two of them with the sum $1$.
+[^fermat]: *It cannot go on for ever.* One would like infinitely many primes $p$ whose remainders alone show that $p$ divides one of the three numbers. Then some number would be $0$. But for each exponent there are [only finitely many such primes](/atom/comb.ramsey.fermat). For $n = 5$ the ones below $500$ are $2, 11, 41, 71$ and $101$. A computer finds them quickly: if $p$ divides none of $x, y, z$, one can divide by $z^5$. So for each $p$ one lists the fifth powers other than $0$ and looks for two of them with the sum $1$. The same one may be taken twice, as in $2 + 2 \equiv 1$ modulo $3$.
 
 ::drills signs
 
@@ -181,7 +181,7 @@ The $n$-th powers other than $0$ are the $g^t$ with $0 \le t \le p - 2$ and $d \
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - One modulus without a solution is a proof that there is no solution. That one modulus has a solution does not in general show that there is one in integers.
-- A modulus is worth trying if the powers in the equation take only a small share of its classes. Whether it forbids the equation depends on whether the two sides have a value in common. For $n$-th powers try primes $p$ for which $p - 1$ is a small multiple of $n$, and powers of the primes that divide $n$.
+- A modulus is worth trying if the powers in the equation take only a small share of its classes. If the two sides have no value in common, it forbids the equation. If they have one and share no unknown, there is a solution for this modulus. For $n$-th powers try primes $p$ for which $p - 1$ is a small multiple of $n$, and powers of the primes that divide $n$.
 - Modulo a prime, treat the class $0$ by itself, and write the others as powers of one class $g$. Then taking a power multiplies the exponent, and $x^n = c$ with $c \ne 0$ becomes a linear congruence.
 - Prime powers are enough. What $m$ and $m'$ allow, $mm'$ allows, if they are coprime.
 - A modulus that forbids nothing may still say something about every solution.

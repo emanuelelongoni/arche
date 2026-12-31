@@ -89,9 +89,9 @@ is a product of two circles of three. The second runs, backwards, through $x(a)$
   One circle is the renaming $g$, the other is its image $xgx^{-1}$. In $w$ the second one is run through against its arrows, from $b = x(a)$ to $x(c)$, to $x(b)$ and back to $b$. The point $b$ lies on both.
 
 :::pause
-Could $w$ be $e$ after all? Then the renaming would have been unnoticed, $xgx^{-1} = g$. Where do the two sides send $b$? How must $c$ be chosen, so that this cannot happen?
+Could $w$ be $e$ after all? Then the renaming would have been unnoticed, $xgx^{-1} = g$. Where do the two sides send $b$? How must one choose $c$ so that the two sides send $b$ to different points?
 +++
-$g$ sends $b$ to $c$. And $xgx^{-1}$ sends $b = x(a)$ to $x(b)$. So it is enough to choose $c \ne x(b)$. Together with $c \ne a$ and $c \ne b$ this excludes at most three points. If there are at least four, there is such a $c$.
+$g$ sends $b$ to $c$. And $xgx^{-1}$ sends $b = x(a)$ to $x(b)$. So we need $c \ne x(b)$. Together with $c \ne a$ and $c \ne b$ this excludes at most three points. If there are at least four, there is such a $c$, and then $w \ne e$.
 :::
 
 So two uses of $x$ give an even permutation $w \ne e$ that lives on five points. And there are not many of these. [It is a circle of three, or a double exchange, or a circle of five.][^even-five] In the first case we have what we wanted. For the other two we undo $w$ once more.
@@ -185,7 +185,7 @@ With three points there are only $e$ and two circles, a group of order $3$. It h
 
 ::drills four-points
 
-So four points are an exception. From $S_4$ one can go down in steps, to $A_4$, to $V$ and to $\lbrace e \rbrace$, and each group divided by the next is commutative. From five points on one gets stuck at $A_n$, because [every circle of three is a commutator of two circles of three][^perfect]. If one divides $A_n$ by a normal subgroup and the result is commutative, then all commutators become $e$, and with them all of $A_n$. For an equation over a field of characteristic $0$ this decides [whether it can be solved by roots](/atom/fld.galois.radicals): it can exactly if one can go down like this from its Galois group to $\lbrace e \rbrace$.
+So four points are an exception. From $S_4$ one can go down in steps, to $A_4$, to $V$ and to $\lbrace e \rbrace$, and each group divided by the next is commutative. From five points on one gets stuck at $A_n$, because [every circle of three is a commutator of two circles of three][^perfect]. If one divides $A_n$ by a normal subgroup and the result is commutative, then all commutators become $e$, and with them all of $A_n$. For a polynomial in one variable that is not constant, over a field of characteristic $0$, this decides [whether all its zeros can be written with roots](/atom/fld.galois.radicals): they can exactly if one can go down like this from its Galois group to $\lbrace e \rbrace$.
 
 [^perfect]: For example $(1\,2\,4)$ is $ghg^{-1}h^{-1}$ with $g = (1\,2\,3)$ and $h = (1\,4\,5)$. The two circles that one needs for it can be written in the same way, and so on without end. See [[grp.solvable.an-perfect]].
 

@@ -19,7 +19,7 @@ Its determinant is $64$.
 Change the numbers and watch the determinant. It is always a square. How does one get a root from the six numbers, with the sign $+$ or $-$? Try tables with many zeros first.
 :::
 
-For [odd size](/read/dev.lin.skew.even.stakes) the determinant of such an alternating matrix is $0$. For even size the terms of a permutation and its inverse are equal, so they do not cancel each other, and the determinant need not be $0$. Its values seem to have a secret.
+For [odd size](/read/dev.lin.skew.even.stakes) the determinant of such an alternating matrix is $0$. For even size a permutation and its inverse give equal terms, and the determinant need not be $0$. Its values seem to have a secret.
 
 ## A square of some number
 
@@ -130,7 +130,7 @@ And if $A$ is not invertible? Then take independent letters $a_{ij}$ above the d
 3. So $(\operatorname{Pf}A)^2=\det A$ holds for the letters. This is an equation between two polynomials with whole coefficients.
 4. In such an equation one may put in the elements of any commutative ring, also those of a matrix that is not invertible.
 
-*The highest power of $\omega$ has the volume $n!\operatorname{Pf}A$, and $\operatorname{Pf}A$ is a root of the determinant.* If $n!\ne0$ in the field, one gets the Pfaffian from this volume by a division. The determinant does not know the sign of the root, and the Pfaffian does. For $B$ take the exchange of two rows together with the exchange of the same columns. The determinant stays the same, and the Pfaffian is multiplied by $-1$.
+*The highest power of $\omega$ has the volume $n!\operatorname{Pf}A$, and $\operatorname{Pf}A$ is a root of the determinant.* If $n!\ne0$ in the field, one gets the Pfaffian from this volume by a division. In general the determinant alone does not decide the sign of the root. For $B$ take the exchange of two rows together with the exchange of the same columns. The determinant stays the same, and the Pfaffian is multiplied by $-1$. Only if $2=0$ in the field do the two signs agree, and then the determinant has one root only.
 
 ::drills volume
 

@@ -1,4 +1,8 @@
-/** The first `count` places x below a, from the right, at which sin(1/x) = y. For a below 10⁻⁶ the turns would no longer be told apart safely, so such an a is refused. */
+/**
+ * Of the places x > 0 at which sin(1/x) = y, the `count` rightmost ones whose computed value is below a, from the right.
+ * Rounding can leave out a place that lies just below a. We ask for a >= 1e-6 to be on the safe side: for an extremely
+ * small a the number of the turn becomes so large that adding one no longer changes it.
+ */
 export const places = (y: number, a: number, count: number) => {
   if (!(a >= 1e-6 && Math.abs(y) <= 1)) throw new RangeError("places needs a >= 1e-6 and -1 <= y <= 1");
   const base = Math.asin(y);

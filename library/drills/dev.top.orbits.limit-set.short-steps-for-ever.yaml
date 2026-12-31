@@ -1,0 +1,167 @@
+owner: dev.top.orbits.limit-set.short-steps-for-ever
+piles:
+- name: find
+  title: Find the end
+  show: 2
+  place: after the examples of limit sets
+  note: '*Late times only.* Leave out the beginning and ask to which places the orbit still returns.'
+  items:
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/alternating
+    marks:
+      purpose: limit-set-of-an-orbit
+      capability: apply
+      about:
+      - top.orbits.limit-set
+      needs: []
+      world: line
+      load: 1
+      belief: If the orbit jumps from side to side, it has two limit points.
+    form: numbers
+    question: On the line let $T(x) = 1 - x$, and start at $5$. How many points has the limit set? And how many for the step $1 - \frac x2$ and the same
+      start?
+    rows:
+    - $1 - x$
+    - $1 - \frac x2$
+    answer:
+    - 2
+    - 1
+    explanation: The first step exchanges $5$ and $-4$, and both are visited again and again. The second halves the distance to the fixed point $\frac23$
+      in each step, so the orbit converges to it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/growing-visits
+    marks:
+      purpose: what-is-an-orbit
+      capability: explain
+      about:
+      - top.orbits.system
+      needs: []
+      world: line
+      load: 1
+      belief: Every sequence is an orbit.
+    form: choice
+    question: 'Somebody writes down $0, 1, 0, 2, 0, 3, 0, 4, \dots$ and says: this is the orbit of $0$ under some step $T$ on the line. Can this be, and why?'
+    options:
+    - Yes, and its limit set is $\{0\}$.
+    - Yes, and its limit set is empty, since the orbit is unbounded.
+    - No, because $0$ would have to go to $1$ the first time and to $2$ the second time.
+    notes:
+    - What is $T(0)$?
+    - Is it an orbit at all?
+    - ''
+    answer: 2
+    explanation: After $0$ comes $T(0)$, and this is always the same number. So a sequence in which $0$ is followed first by $1$ and later by $2$ is no
+      orbit. The sequence comes back to $0$ again and again, and to no other place, but it belongs to no step.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/visited-or-not
+    marks:
+      purpose: limit-set-and-orbit
+      capability: recognise
+      about:
+      - top.orbits.limit-set
+      needs: []
+      world: spaces
+      load: 1
+      belief: Limit points have to be visited.
+    form: choice
+    question: Which of these can happen for an orbit in a compact space?
+    many: true
+    options:
+    - No point of the limit set is ever visited.
+    - Every point of the limit set is visited.
+    - The limit set is empty.
+    - The start belongs to the limit set.
+    notes:
+    - ''
+    - ''
+    - Take a convergent subsequence.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For $1 - x^2$ the orbit of $0.5$ never visits $0$ or $1$. On a cycle all points are visited. In a compact space a limit set is never empty.
+      And a point can start in its own limit set, as each periodic point does.
+    lean:
+      status: open
+      scope: To be written.
+- name: basics
+  title: What must be true?
+  show: 2
+  place: after the theorem on limit sets
+  note: '*Continuity carries over, compactness makes sure that there is something.* Ask for each claim which of the two it needs.'
+  items:
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/which-sets
+    marks:
+      purpose: possible-limit-sets
+      capability: recognise
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: interval
+      load: 2
+      belief: Every set with a fixed point is possible.
+    form: choice
+    question: Let $T(x) = 4x(1 - x)$ on the interval from $0$ to $1$. Which of these sets cannot be the limit set of a point?
+    many: true
+    options:
+    - $\{0, 1\}$
+    - $\{0\}$
+    - all points with $0 < x < 1$
+    - $\{\frac34\}$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: $\{0\}$ is the limit set of $0$, and $\{\frac34\}$ that of $\frac34$, since $T(\frac34) = \frac34$. The set $\{0, 1\}$ is mapped to $\{0\}$,
+      not onto itself. The set of all points from $0$ to $1$ without the ends is not closed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/without-compact
+    marks:
+      purpose: where-compactness-enters
+      capability: explain
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: plane
+      load: 3
+      belief: Continuity alone gives that the limit set is mapped onto itself.
+    form: yesno
+    question: A continuous step on a metric space has an orbit whose limit set is not empty. The space need not be compact. Must the step map the limit
+      set onto itself?
+    answer: false
+    explanation: In the plane take the points $(j, 0)$ for $j = 0, 1, 2, \dots$ and the points $(j, \frac1k)$ for all whole numbers $k \ge 1$ and $0 \le j \le 2k$. The step
+      goes one place to the right, and from the last point of a row, $(2k, \frac1k)$, to the first point $(0, \frac1{k+1})$ of the next row. It is continuous on this set. For each point with a positive height has a neighbourhood without other points. And points that tend to $(j, 0)$ have the first coordinate $j$ from some place on, and those of them that lie higher have $k \to \infty$, so $j < 2k$ in the end, and they go to $(j + 1, \frac1k)$. So the images tend to $(j + 1, 0)$. The orbit of $(0, 1)$ walks through every row of positive height and never visits the bottom row. Each $j$ occurs in all late rows, and the heights tend to $0$. So its limit set consists of the points $(j, 0)$. But $(0, 0)$ is not the image of a limit
+      point. One step before the orbit comes near to it, it is far to the right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.orbits.limit-set.short-steps-for-ever/converging-orbit
+    marks:
+      purpose: limits-are-fixed
+      capability: apply
+      about:
+      - top.orbits.limit-set-basics
+      needs: []
+      world: interval
+      load: 1
+      belief: One needs a formula for the orbit.
+    form: numbers
+    question: The step $T(x) = \frac{x + 6}{x + 2}$ maps the interval from $1$ to $3$ to itself, and all orbits there converge. To which number?
+    rows:
+    - limit
+    answer:
+    - 2
+    explanation: The limit satisfies $x(x + 2) = x + 6$, so $x^2 + x - 6 = 0$ and $x = 2$ or $x = -3$. Only $2$ lies in the interval.
+    lean:
+      status: open
+      scope: To be written.

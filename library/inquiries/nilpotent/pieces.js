@@ -99,7 +99,7 @@ export const pieces = {
     const draw = () => {
       say(word, w ? `$${X.shown(w)}$` : "The empty word"), say(says, X.saysDepth(w));
       const d = X.depth(w, 6);
-      say(low, d ? `$1 ${X.lowest(w, d).replace(/^(?!-)/, "+").split(" ").slice(0, 6).join(" ")}${X.lowest(w, d).split(" ").length > 6 ? " + \\cdots" : ""} + \\cdots$` : "$1$");
+      say(low, d ? `$1 ${X.lowest(w, d).replace(/^(?!-)/, "+")} + \\cdots$` : "$1$");
     };
     const add = (c) => () => { if (w.length < 16 || X.reduce(w + c).length < w.length) (w = X.reduce(w + c)), draw(); };
     box.append(side(word, says, low, buttons([["$a$", add("a")], ["$b$", add("b")], ["$a^{-1}$", add("A")], ["$b^{-1}$", add("B")]]), buttons([["Take the last one away", () => ((w = w.slice(0, -1)), draw())], ["Begin again", () => ((w = ""), draw())]])));

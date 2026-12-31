@@ -16,14 +16,15 @@ test("what is needed everywhere, only read, or has no name is not what a problem
     facts(
       {
         "x.one": atom("problem"),
-        "x.one.solution": atom("solution", { rare: "apply", common: "apply", told: "read", bare: "apply", word: "apply" }, { solves: "x.one" }),
+        "x.one.solution": atom("solution", { rare: "apply", common: "apply", told: "read", against: "compare", bare: "apply", word: "apply" }, { solves: "x.one" }),
         rare: atom("statement"),
         common: atom("statement"),
         told: atom("statement"),
+        against: atom("statement"),
         bare: atom("statement", {}, { named: false }),
         word: atom("definition"),
       },
-      { rare: 4, common: 1200, told: 4, bare: 4, word: 4 },
+      { rare: 4, common: 1200, told: 4, against: 4, bare: 4, word: 4 },
     ),
   );
   assert.deepEqual([...got], [["x.one", ["rare"]]]);

@@ -4,7 +4,7 @@ import path from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { parse } from "yaml";
 import { onSite } from "./subjectKeys.ts";
-import { practised, type Facts } from "./practises";
+import { practised, type Facts } from "./practises.ts";
 
 /** The checkout this app stands in. Set ARCHE_ROOT when `web/` is run from elsewhere. */
 export const ROOT = process.env.ARCHE_ROOT ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..");

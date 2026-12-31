@@ -99,7 +99,7 @@ export function usesOf(id: string): { id: string; kind: string }[] {
   return out.sort((p, q) => Number(isUntitled(p.id)) - Number(isUntitled(q.id)) || p.id.localeCompare(q.id));
 }
 
-/** Exercises: first those written for the statement, then those that name it, then those whose solution calls on it; the easier first. */
+/** Exercises: first those written for the statement, then those that train it (lib/practises.ts), then those that name it, then those whose solution calls on it; the easier first. */
 export function problemsOf(id: string): { id: string; html: string }[] {
   const rank = (p: string) => {
     const a = loadAtom(p);

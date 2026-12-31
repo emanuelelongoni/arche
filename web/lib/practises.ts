@@ -9,6 +9,8 @@ export interface Facts {
 
 /** Below this an entry is often used only in passing. With it the first name was right for 34 of 40 problems read by Opus 5.6 (1 January 2027). */
 const ENOUGH = 3.4;
+/** What a solution only reads, compares or states is not trained by it: it may even say that the theorem does not apply. */
+const AT_WORK = new Set(["apply", "adapt", "compute", "select", "reconstruct"]);
 const LESSONS = new Set(["statement", "construction", "technique"]);
 
 /** The lesson for which a problem was written: x.grp.cosets.lagrange.01 belongs to grp.cosets.lagrange. */
@@ -28,7 +30,7 @@ export function practised({ atoms, needed }: Facts): Map<string, string[]> {
     for (const s of solutions.get(p) ?? [])
       for (const [t, capability] of atoms.get(s)!.uses) {
         const b = atoms.get(t);
-        if (b?.kind !== "statement" || !b.named || capability === "read") continue;
+        if (b?.kind !== "statement" || !b.named || !AT_WORK.has(capability)) continue;
         // The rarer it is needed, the more it says that this problem needs it.
         weight.set(t, Math.log(3000 / needed.get(t)!) / 2 + (b.cluster === a.cluster ? 1.2 : 0) + (a.uses.has(t) ? 1 : 0) + (t === lesson ? 4 : 0));
       }

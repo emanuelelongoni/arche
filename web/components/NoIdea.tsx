@@ -4,7 +4,7 @@ import { AtomRows } from "./Atom";
 
 /**
  * For whoever does not know how to begin: the techniques by what is wanted. It does not say which one the solution uses.
- * Whoever asks once more is told the theorems on which the solution leans most.
+ * Whoever asks once more is told one or two theorems that a solution applies.
  */
 export function NoIdea({ helps = [] }: { helps?: string[] }) {
   return (
@@ -23,7 +23,7 @@ export function NoIdea({ helps = [] }: { helps?: string[] }) {
       {helps.length > 0 && (
         <details className="noidea__more">
           <summary>Still no idea? See what helps</summary>
-          <p>{helps.length > 1 ? "The solution uses these. Where could they come in?" : "The solution uses this. Where could it come in?"}</p>
+          <p>{helps.length > 1 ? "These can help. Where could they come in?" : "This can help. Where could it come in?"}</p>
           <AtomRows ids={helps} />
         </details>
       )}

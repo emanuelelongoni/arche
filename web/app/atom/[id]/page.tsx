@@ -185,9 +185,10 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   // What the solution does, under names that serve elsewhere. It stands behind the solution, since it would give it away.
   const used = [...new Set(near.solutions.flatMap((s) => (loadAtom(s)?.techniques ?? []).flatMap((t) => (t && hasAtom(t.atom) ? [t.atom] : []))))].slice(0, 4);
-  // What a problem trains. Named behind the solution, and before it only to whoever asks for a second hint.
+  // What a problem trains. Named behind the solution, and before it only to whoever asks for a second hint:
+  // there not the statement that the exercise itself asks for, and none that the solution does not apply.
   const trains = near.practises.filter((t) => hasAtom(t) && !used.includes(t));
-  const helps = trains.filter((t) => loadAtom(t)?.kind === "statement" && near.solutions.some((s) => loadAtom(s)?.requires?.some((r) => r?.atom === t)));
+  const helps = trains.filter((t) => loadAtom(t)?.kind === "statement" && id !== `x.${t}` && near.solutions.some((s) => loadAtom(s)?.requires?.some((r) => r?.atom === t && r.capability === "apply")));
   const technique = a.kind === "technique";
   const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
   const smaller = (a.components ?? []).filter(hasAtom);

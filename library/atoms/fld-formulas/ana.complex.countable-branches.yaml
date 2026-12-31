@@ -1,0 +1,23 @@
+id: ana.complex.countable-branches
+kind: statement
+cluster: fld-formulas
+status: draft
+title: Countably many functions grow out of one
+gist: Wherever one carries a holomorphic function along paths, only countably many functions on discs with rational
+  data arise, and all their zeros together form a countable set.
+body: |-
+  (Poincaré, Volterra) Let $D\subseteq\mathbb C$ be an open disc and $f$ a holomorphic function on $D$. A *branch* of $f$ is a pair $(E,h)$ of an open disc $E$ and a holomorphic function $h$ on $E$ for which there is a path $\gamma:[0,1]\to\mathbb C$ with $\gamma(0)\in D$ and $\gamma(1)\in E$ such that $f$ has an analytic continuation along $\gamma$ whose result agrees with $h$ near $\gamma(1)$.
+
+  (a) There are only countably many branches $(E,h)$ of $f$ for which the centre of $E$ has rational coordinates and the radius of $E$ is rational.
+
+  (b) If $f$ is not the function $0$, then no branch of $f$ is $0$, and the set of all zeros of all branches of $f$ is countable.
+
+  Countable includes finite and empty.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.continuation
+  capability: read
+  reason: Know the continuation of a function along a path and its result.

@@ -1,0 +1,22 @@
+id: fld.formula.continues
+kind: statement
+cluster: fld-formulas
+status: draft
+title: A formula can be carried along almost every path
+gist: For each formula there is a countable set of places, and along every path that avoids them all the functions
+  of the formula can be continued.
+body: |-
+  Let $u_1,\ldots,u_N$ be a formula on an open disc $D$. There is a countable set $A\subset\mathbb C$ with the following property. Let $\gamma$ be a path in $\mathbb C\setminus A$ that begins in $D$. Then all functions $u_i$ have an analytic continuation along $\gamma$, and near each point of the path the continued functions are again a formula, with the same steps: a sum stays the sum of the same two functions, an $m$th root stays an $m$th root of the same function, and so on.
+
+  We say that $A$ is a set of *places to avoid* for the formula.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.formula
+  capability: read
+  reason: Know the seven kinds of steps.
+- atom: ana.complex.continuation
+  capability: read
+  reason: Know the continuation of a function along a path.

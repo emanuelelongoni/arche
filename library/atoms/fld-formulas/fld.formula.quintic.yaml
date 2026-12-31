@@ -1,0 +1,34 @@
+id: fld.formula.quintic
+kind: statement
+cluster: fld-formulas
+status: draft
+title: No formula solves the equations of degree five
+gist: For each formula with roots, logarithms, exponentials and sines, the equations of degree five or more that
+  it solves form a thin set, however the roots and logarithms are chosen.
+body: |-
+  Let $n\ge5$, and for $a=(a_1,\ldots,a_n)\in\mathbb C^n$ let
+  $$f_a=x^n+a_1x^{n-1}+\cdots+a_n.$$
+  Take a formula in the letters $a_1,\ldots,a_n$ with the four operations, entire functions, roots and logarithms [[fld.formula.values]]. The set of all $a\in\mathbb C^n$ for which at least one value of the formula at $a$ is a root of $f_a$ is thin [[ana.several-complex.thin]].
+
+  In particular there is no nonempty open set of complex coefficients, and none of real coefficients, such that for each $a$ in it the formula has a root of $f_a$ among its values.
+
+  The formula may contain any complex numbers as constants, and it may contain exponentials, sines, cosines and all other holomorphic functions $\mathbb C\to\mathbb C$.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.values
+  capability: read
+  reason: Know the values of a formula.
+- atom: ana.several-complex.thin
+  capability: read
+  reason: Know that a thin set contains no region.
+relations:
+- relation: generalises
+  target: fld.parameter.abel-ruffini
+  reason: There only radicals are allowed, and the coefficients are letters.
+- relation: contrasts-with
+  target: fld.parameter.no-formula
+  reason: There all continuous functions are allowed, but no logarithm and no division by something that is $0$
+    somewhere, and every choice of the signs has to give a root.

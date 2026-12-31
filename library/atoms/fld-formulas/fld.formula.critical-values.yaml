@@ -1,0 +1,33 @@
+id: fld.formula.critical-values
+kind: statement
+cluster: fld-formulas
+status: draft
+title: Most polynomials have no inverse in a formula
+gist: If the critical values of a polynomial are all different, loops of the value cause every permutation of the
+  solutions, and from degree five on no formula solves the equation.
+body: |-
+  Let $n\ge2$, and let $p\in\mathbb C[x]$ have degree $n$. A *critical value* of $p$ is a value $p(c)$ at a zero $c$ of $p'$. Suppose that $p$ has $n-1$ different critical values, which is the largest possible number.
+
+  (a) If $t$ runs through loops that avoid the critical values, the $n$ solutions $x$ of $p(x)=t$ undergo every permutation.
+
+  (b) If $n\ge5$, there is no disc $D$ and no formula $u_1,\ldots,u_N$ on $D$, in the sense of [[fld.formula.formula]], with $p(u_N(t))=t$ on $D$.
+
+  (c) The polynomial $p=nx-x^n$ has $n-1$ different critical values. So for $n\ge5$ no root of
+  $$x^n-nx+t=0$$
+  is given, on any disc of numbers $t$, by a formula with roots, logarithms, entire functions and integrals.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.formula
+  capability: read
+  reason: Know the steps of a formula.
+- atom: fld.formula.monodromy-group
+  capability: read
+  reason: Know the permutations that loops cause.
+relations:
+- relation: generalises
+  target: fld.parameter.star
+  reason: The family there is one polynomial with different critical values, and its loops can be drawn. Here every
+    such polynomial is treated.

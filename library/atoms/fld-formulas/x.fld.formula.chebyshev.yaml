@@ -1,0 +1,33 @@
+id: x.fld.formula.chebyshev
+kind: problem
+cluster: fld-formulas
+status: draft
+title: An equation of degree five with a formula
+gist: One polynomial of degree five can be undone with a square root and a fifth root; find what it lacks.
+body: |-
+  Let $p(x)=16x^5-20x^3+5x$. For all $v\ne0$ one has
+  $$p\Bigl(\tfrac12\bigl(v+\tfrac1v\bigr)\Bigr)=\tfrac12\bigl(v^5+\tfrac1{v^5}\bigr),$$
+  so that $p(\cos\theta)=\cos5\theta$.
+
+  (a) Find a formula with one square root and one fifth root that gives a solution of $p(x)=t$.
+
+  (b) Why is this no contradiction to [[fld.formula.critical-values]]? Find the critical values of $p$.
+
+  (c) What does a loop once round $1$ on a small circle do to the five solutions, and what does a loop once round $-1$ do? Show that the group of all permutations that arise has ten elements.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.critical-values
+  capability: read
+  reason: Know the theorem on polynomials with different critical values.
+exercises:
+- atom: fld.formula.critical-values
+  capability: apply
+- atom: fld.formula.critical-values.proof
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea
+- length

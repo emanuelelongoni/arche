@@ -1,0 +1,54 @@
+id: fld.formula.formula
+kind: definition
+cluster: fld-formulas
+status: draft
+title: A formula in one variable
+gist: A finite list of functions, each made from earlier ones by calculating, by an entire function, or by a choice
+  of a root, a logarithm or an integral.
+body: |-
+  Let $D\subseteq\mathbb C$ be an open disc. A *formula* on $D$ is a finite list $u_1,\ldots,u_N$ of holomorphic functions on $D$ in which each $u_i$ is one of the following, with $j,k<i$:
+
+  - (a) a constant, or the variable $t$;
+  - (b) $u_j+u_k$, $u_j-u_k$ or $u_j\cdot u_k$;
+  - (c) $u_j/u_k$, where $u_k$ has no zero in $D$;
+  - (d) $\varphi(u_j)$ with a holomorphic function $\varphi:\mathbb C\to\mathbb C$, for example $e^{u_j}$, $\sin u_j$ or $\cos u_j$;
+  - (e) a root of $u_j$, that is, $u_i^m=u_j$ for a whole number $m\ge1$;
+  - (f) a logarithm of $u_j$, that is, $e^{u_i}=u_j$;
+  - (g) an integral of $u_j$, that is, $u_i'=u_j$.
+
+  The formula *gives* its last function $u_N$. If $D'\subseteq D$ is a smaller disc, the same functions on $D'$ are a formula on $D'$.
+
+  *What the list contains*
+
+  The other functions of a pocket calculator are included. The tangent is $\frac{\sin}{\cos}$, a power $u^v$ is $e^{v\log u}$, and
+  $$\arctan u=\frac1{2i}\log\frac{1+iu}{1-iu},\qquad \arcsin u=-i\log\bigl(iu+\sqrt{1-u^2}\bigr),$$
+  each with a choice of the logarithm and of the square root. By (g) also $\int e^{-t^2}dt$, $\int\frac{dt}{\log t}$ and $\int\frac{dt}{\sqrt{1-t^4}}$ are given by formulas, although the first of them has no expression without an integral [[fld.liouville.eg-gaussian]].
+
+  *What a choice is*
+
+  In (e), (f) and (g) the function $u_j$ does not determine $u_i$. If $u_j$ is not the function $0$, there are on a small enough disc $m$ roots, which differ by factors $\omega$ with $\omega^m=1$, infinitely many logarithms, which differ by whole multiples of $2\pi i$, and infinitely many integrals, which differ by constants. A formula has made one choice at each such step. A function on a small disc is meant, not a function on the whole plane.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know holomorphic functions.
+- atom: ana.conformal.star
+  capability: recognise
+  reason: On a disc a function without zeros has roots and logarithms.
+relations:
+- relation: contrasts-with
+  target: fld.liouville.elementary
+  reason: There the functions form a field that is closed under derivatives; here a formula is a list of steps,
+    and integrals and all entire functions are allowed.
+- relation: contrasts-with
+  target: fld.parameter.no-formula
+  reason: There the functions are only continuous and the only choices are root signs; here the functions are holomorphic,
+    and logarithms and integrals are allowed.
+parts:
+- id: list
+  title: What the list contains
+- id: choice
+  title: What a choice is

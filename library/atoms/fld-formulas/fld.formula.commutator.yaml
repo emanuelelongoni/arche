@@ -1,0 +1,27 @@
+id: fld.formula.commutator
+kind: statement
+cluster: fld-formulas
+status: draft
+title: A commutator of loops brings one more step home
+gist: If two loops change nothing in the first functions of a formula, their commutator changes nothing in the next
+  one either.
+body: |-
+  Let $u_1,\ldots,u_N$ be a formula on a disc $D$, let $A$ be a set of places to avoid as in [[fld.formula.continues]], and let $t_0\in D\setminus A$. All loops here are loops in $\mathbb C\setminus A$ that begin and end in $t_0$. We write $\alpha\beta$ for $\alpha$ followed by $\beta$, and $\bar\alpha$ for $\alpha$ backwards. A loop $\gamma$ *brings $u_i$ home* if the continuation of $u_i$ along $\gamma$ ends with $u_i$ itself, near $t_0$.
+
+  (a) If $\alpha$ and $\beta$ bring $u_1,\ldots,u_i$ home, so do $\alpha\beta$ and $\bar\alpha$.
+
+  (b) If $\alpha$ brings $u_1,\ldots,u_{i-1}$ home and $u_i$ is not a root, a logarithm or an integral, then $\alpha$ brings $u_i$ home too.
+
+  (c) If $\alpha$ and $\beta$ bring $u_1,\ldots,u_{i-1}$ home, then $\alpha\beta\bar\alpha\bar\beta$ brings $u_1,\ldots,u_i$ home.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.continues
+  capability: read
+  reason: Know the set of places to avoid, and that the steps of a formula are kept along a path.
+relations:
+- relation: generalises
+  target: fld.parameter.layers.proof
+  reason: There only root signs return along commutators; here logarithms and integrals do too.

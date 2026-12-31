@@ -1,0 +1,45 @@
+id: fld.formula.monodromy-group
+kind: definition
+cluster: fld-formulas
+status: draft
+title: The monodromy group of an equation with a parameter
+gist: The permutations of the roots that arise when the parameter runs through loops around the finitely many bad
+  points.
+body: |-
+  Let $F=x^n+c_1x^{n-1}+\cdots+c_n$ with $n\ge1$ and rational functions $c_1,\ldots,c_n\in\mathbb C(t)$, and suppose that the discriminant of $F$ is not the rational function $0$ [[ring.roots.discriminant]]. For example, this holds if $F$ is irreducible in $\mathbb C(t)[x]$. Let $S\subset\mathbb C$ be the finite set of all poles of the $c_i$ and all zeros of the discriminant, and let $U=\mathbb C\setminus S$. For $t\in U$ the polynomial $F_t\in\mathbb C[x]$ has $n$ different roots.
+
+  The pairs $(t,x)$ with $t\in U$ and $F_t(x)=0$ form a covering of $U$ with $n$ sheets, and near each point of $U$ the $n$ roots are holomorphic functions of $t$. So each root can be followed along each path in $U$ in exactly one continuous way, and this is the continuation of the holomorphic function.
+
+  Let $t_0\in U$. Each loop in $U$ at $t_0$ carries the roots of $F_{t_0}$ to roots of $F_{t_0}$. The permutations that arise in this way form a group, since one can run through two loops one after the other and through one loop backwards. This is the *monodromy group* of $F$. Homotopic loops give the same permutation [[top.coverings.homotopy-lifting]]. If one takes another point $t_1\in U$, a path in $U$ from $t_0$ to $t_1$ carries the roots of $F_{t_0}$ to those of $F_{t_1}$, and the one group to the other.
+
+  *Why the roots are holomorphic*
+
+  Let $x_0$ be a root of $F_{t_1}$ with $t_1\in U$. It is simple. Let $K$ be a closed disc around $x_0$ that contains no other root of $F_{t_1}$. For $t$ near $t_1$ the polynomial $F_t$ has no zero on the boundary circle, and by [[ana.complex.argument]] it has exactly one zero in $K$, because the number of zeros depends continuously on $t$ and is a whole number. By [[ana.complex.residue]] this zero is
+  $$x(t)=\frac1{2\pi i}\int_{\partial K}x\,\frac{\partial_xF_t(x)}{F_t(x)}\,dx ,$$
+  and this is a holomorphic function of $t$. With disjoint discs around the $n$ roots one sees that near $t_1$ the set of pairs consists of $n$ separate graphs.
+
+  *Examples*
+
+  For $x^n-t$ the set $S$ is $\{0\}$ if $n\ge2$, and a loop once round $0$ multiplies every root by the same number $e^{2\pi i/n}$, or its inverse. The group is cyclic of order $n$. For $x^n-nx+t$ with $n\ge2$ the group consists of all permutations of the $n$ roots [[fld.parameter.star]].
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.discriminant
+  capability: read
+  reason: Recognise a multiple root from the coefficients.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Follow a root along a path, and compare homotopic loops.
+- atom: ana.complex.argument
+  capability: apply
+  reason: Count the zeros in a disc.
+- atom: ana.complex.residue
+  capability: apply
+  reason: Write a simple zero as an integral.
+parts:
+- id: holomorphic
+  title: Why the roots are holomorphic
+- id: examples
+  title: Examples

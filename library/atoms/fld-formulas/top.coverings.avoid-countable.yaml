@@ -1,0 +1,23 @@
+id: top.coverings.avoid-countable
+kind: statement
+cluster: fld-formulas
+status: draft
+title: A path can avoid a countable set without leaving its way
+gist: In an open set of the plane every path can be deformed a little, with its ends fixed, so that it meets no
+  point of a given countable set.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let $A\subseteq\mathbb C$ be countable, and let $\gamma:[0,1]\to U$ be a path whose ends $a$ and $b$ do not lie in $A$. Then $\gamma$ is homotopic in $U$, with fixed ends, to a path in $U\setminus A$ that consists of finitely many segments. The case $a=b$ is allowed, so the statement holds for loops.
+
+  The set $A$ need not be closed, and it may be dense in the plane. Then $U\setminus A$ contains no disc, and still each loop in $U$ has a copy in $U\setminus A$.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know what homotopic paths with fixed ends are.
+relations:
+- relation: generalises
+  target: top.connected.countable-holes
+  reason: There two points are joined by some path that avoids the set; here the path stays near a given one.

@@ -1,0 +1,30 @@
+id: fld.formula.single
+kind: statement
+cluster: fld-formulas
+status: draft
+title: Single equations that no formula solves
+gist: There are equations of degree five with real coefficients no root of which can be written from the coefficients
+  and the rational numbers with roots, exponentials and logarithms.
+body: |-
+  Let $n\ge5$, let $Q\subset\mathbb C$ be a countable set of numbers and $\Phi$ a countable set of holomorphic functions $\mathbb C\to\mathbb C$. There is a thin set $T\subset\mathbb C^n$ [[ana.several-complex.thin]] such that for every $a\in\mathbb C^n\setminus T$ no root of
+  $$x^n+a_1x^{n-1}+\cdots+a_n$$
+  is a value at $a$ of any formula in $a_1,\ldots,a_n$ [[fld.formula.values]] whose constants lie in $Q$ and whose functions in (d) lie in $\Phi$.
+
+  In particular, let $Q=\mathbb Q$ and let $\Phi$ contain only the exponential function. Then near every list of real numbers there are real numbers $a_1,\ldots,a_n$ such that no root of the equation can be written with $a_1,\ldots,a_n$, rational numbers, the four operations, roots, exponentials and logarithms. Sines and cosines, $i$, $\pi$ and $e$ are included, since
+  $$i=\sqrt{-1},\quad \pi=\frac{\log(-1)}i,\quad e=e^1,\quad\sin u=\frac{e^{iu}-e^{-iu}}{2i},$$
+  with a suitable choice of the logarithm.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.quintic
+  capability: read
+  reason: Know the theorem for one formula.
+- atom: ana.several-complex.thin
+  capability: read
+  reason: Know that near every real point there are real points outside a thin set.
+relations:
+- relation: contrasts-with
+  target: fld.galois.quintic
+  reason: There one equation with rational coefficients is named, and only radicals are excluded.

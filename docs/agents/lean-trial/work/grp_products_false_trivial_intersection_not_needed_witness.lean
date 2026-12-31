@@ -209,6 +209,9 @@ lemma card_NH :
   have := finite_H
   exact card_mul_formula N H
 
+lemma card_N_mul_H : Nat.card N * Nat.card H = 16 := by
+  rw [card_N, card_H]
+
 lemma card_NH_num : Nat.card N * Nat.card H / Nat.card ↥(N ⊓ H) = 8 := by
   rw [card_N, card_H, card_inf]
 
@@ -242,6 +245,13 @@ lemma μ_pairs_ne : (⟨i2N, 1⟩ : N ⋊[φ] H) ≠ ⟨1, j2H⟩ := by
   have : (i2N : Q8) = 1 := by
     simpa using congrArg (fun p : N ⋊[φ] H => (p.left : Q8)) h
   exact one_ne_i2 this.symm
+
+lemma μ_same_image : μ ⟨i2N, 1⟩ = μ ⟨1, j2H⟩ :=
+  μ_i2_one.trans μ_one_j2.symm
+
+lemma μ_not_injective : ¬ Function.Injective μ := by
+  intro hinj
+  exact μ_pairs_ne (hinj μ_same_image)
 
 lemma μ_surjective : Function.Surjective μ := by
   intro g
@@ -333,6 +343,7 @@ theorem main :
     (N ⊓ H : Set Q8) = {1, iQ ^ 2} ∧
     Nat.card ↥(N ⊓ H) = 2 ∧
     Nat.card (↑N * ↑H : Set Q8) = Nat.card N * Nat.card H / Nat.card ↥(N ⊓ H) ∧
+    Nat.card N * Nat.card H = 16 ∧
     Nat.card N * Nat.card H / Nat.card ↥(N ⊓ H) = 8 ∧
     (↑N * ↑H : Set Q8) = Set.univ ∧
     Nat.card (N ⋊[φ] H) = 16 ∧
@@ -340,7 +351,9 @@ theorem main :
     (∀ p : N ⋊[φ] H, μ p = (p.left : Q8) * (p.right : Q8)) ∧
     μ ⟨i2N, 1⟩ = iQ ^ 2 ∧
     μ ⟨1, j2H⟩ = iQ ^ 2 ∧
+    μ ⟨i2N, 1⟩ = μ ⟨1, j2H⟩ ∧
     (⟨i2N, 1⟩ : N ⋊[φ] H) ≠ ⟨1, j2H⟩ ∧
+    ¬ Function.Injective μ ∧
     Function.Surjective μ ∧
     (∀ p : N ⋊[φ] H,
       p ∈ μ.ker ↔ ∃ x : ↥(N ⊓ H),
@@ -352,8 +365,9 @@ theorem main :
         (N' : Set G) * (H' : Set G) = Set.univ →
         Nonempty (G ≃* N' ⋊[MulAut.conjNormal.comp H'.subtype] H') :=
   ⟨order_i, order_j, card_N, card_H, index_N, N_normal, i_sq, j_sq, i_sq_eq_j_sq, inf_eq, card_inf,
-    card_NH, card_NH_num, NH_univ, card_semidirect, not_iso, μ_apply, μ_i2_one, μ_one_j2,
-    μ_pairs_ne, μ_surjective, mem_ker_μ, ⟨quotientIso⟩, ⟨kerCopy.symm⟩, card_ker,
+    card_NH, card_N_mul_H, card_NH_num, NH_univ,
+    card_semidirect, not_iso, μ_apply, μ_i2_one, μ_one_j2, μ_same_image, μ_pairs_ne,
+    μ_not_injective, μ_surjective, mem_ker_μ, ⟨quotientIso⟩, ⟨kerCopy.symm⟩, card_ker,
     false_claim_fails⟩
 
 end Trial

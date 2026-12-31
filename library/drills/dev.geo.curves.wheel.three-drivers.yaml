@@ -26,8 +26,8 @@ piles:
     marks: {purpose: compare-bends, capability: recognise, about: [geo.curves.curvature], needs: [], world: two circles, load: 1, belief: A larger circle
         has a larger curvature}
     form: choice
-    question: Two cars drive on circles to the left, the first one with the radius $10$ and the second one with the radius $30$. Which one has to turn the
-      wheel farther?
+    question: Two cars drive on circles to the left, the first one with the radius $10$ and the second one with the radius $30$. Both drive the same length
+      of road, and one adds up all the turning on the way, full turns too. For which car is the sum greater, and how many times?
     options:
     - The first one, three times as far
     - The second one, three times as far
@@ -40,18 +40,18 @@ piles:
     - The curvature belongs to the road. It says how far the direction turns per length and not per time.
     answer: 0
     explanation: 'The curvature is $\frac1r$, so $\frac1{10}$ against $\frac1{30}$. After the same length the first car has turned three times as far. One
-      mixes this up easily if one thinks of the whole circle: a full turn takes longer on the larger one, and this is exactly why its bend is gentler.'
+      mixes this up easily if one thinks of the whole circle: a full turn needs three times as much road on the larger one, and this is exactly why its bend is gentler.'
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.curves.wheel.three-drivers/record-zero
     marks: {purpose: read-the-curvature, capability: recognise, about: [geo.curves.curvature], needs: [], world: a road with an inflection, load: 1}
     form: yesno
-    question: At one moment the curvature is $0$. Is the road then straight for a little while?
+    question: At one moment the curvature is $0$. Must the road then be straight for a little while?
     answer: false
-    explanation: The curvature of $\kappa(s) = s$ is $0$ only at $s = 0$. There the wheel passes through its middle position, from a bend to the right into
-      a bend to the left. The road is straight on a piece only if the curvature is $0$ on the whole piece. A single value of a derivative says nothing about
-      a whole interval.
+    explanation: No. On a road with the record $\kappa(s) = s - 1$ for $0 \le s \le 2$ the curvature is $0$ only at $s = 1$. There the wheel passes through its middle position, from a bend to the right into
+      a bend to the left. The road is straight on a piece only if the curvature is $0$ on the whole piece. A derivative that is $0$ at one place need
+      not be $0$ on an interval.
     lean:
       status: open
       scope: To be written.
@@ -63,7 +63,7 @@ piles:
   - id: dev.geo.curves.wheel.three-drivers/back-angle
     marks: {purpose: add-up-the-record, capability: apply, about: [geo.curves.curvature], needs: [], world: a record that grows, load: 1}
     form: numbers
-    question: A road begins in the direction $1$ and has the record $\kappa(s) = 2s$. Which angle has its direction at $s = 3$? At which length $s$ has
+    question: A road begins in the direction $1$ and has the record $\kappa(s) = 2s$. By which angle, in radians and with full turns counted, has its direction turned at $s = 3$? At which length $s$ has
       the direction made exactly one full turn? Give $s^2$ divided by $\pi$.
     rows:
     - the angle at $s = 3$
@@ -72,7 +72,7 @@ piles:
     - 9
     - 2
     explanation: The angle is the integral of the record, $\theta(s) = s^2$. So it is $9$ at $s = 3$. A full turn is reached for $s^2 = 2\pi$. Whoever multiplies
-      the record by the length gets $2s \cdot s = 18$. This would be right only if the wheel had stood at its last position all the time.
+      the record by the length gets $2s \cdot s = 18$. This takes the last value $6$ of the record for the whole length, but its average is only $3$.
     lean:
       status: open
       scope: To be written.
@@ -90,7 +90,7 @@ piles:
     - ''
     - Move the first road until start and direction agree. Then the record decides.
     - A mirror changes the sign of the record.
-    - Parallel roads at a distance have different curvatures, unless they are straight.
+    - Two straight roads have the same record, and they can be perpendicular.
     answer: 0
     explanation: There is a motion that carries the first start with its direction to the second one. It does not change the record. So the moved road and
       the second road have the same record, start and direction, and they are one road. The start decides only where the road lies, and the record decides
@@ -106,12 +106,12 @@ piles:
     - Where the road began and in which direction
     - Whether the road crosses itself
     - How far the end is from the start
-    - Whether the road is closed
+    - By which angle the direction has turned in all
     notes:
     - ''
     - A motion does not change this. One can draw the road and look.
     - Motions keep distances, so this follows from the record.
-    - Draw it from any start. It closes or it does not, and a motion does not change that.
+    - This is the integral of the record.
     answer: 0
     explanation: 'Everything that a motion of the plane leaves unchanged can be read from the record: distances, crossings, the area of a closed road. What
       is lost is only the place and the first direction. This is a good test in general. Ask which changes of a figure the data cannot see, and what these
@@ -128,7 +128,7 @@ piles:
     marks: {purpose: count-the-periods, capability: apply, about: [geo.roads.periodic], needs: [], world: a record with period 10, load: 1}
     form: numbers
     question: A record is not constant, its smallest period is $10$, and in one period the direction turns by $135^\circ$. After how many periods is the
-      driver home? How long is the way?
+      driver home for the first time? How long is the way until then?
     rows:
     - the number of periods
     - the length
@@ -190,7 +190,8 @@ piles:
     answer:
     - 3
     - 10
-    explanation: $1 + h^2 = 10$ gives $h = 3$. The circle with the curvature $\frac1{10}$ has the radius $10$. So a steep screw line around a thin pole
+    explanation: The speed is $\sqrt{1 + h^2}$, so $T = \frac1{\sqrt{1 + h^2}}(-\sin t, \cos t, h)$, and its derivative by the length is $\frac1{1 + h^2}(-\cos t, -\sin t,
+      0)$. This gives the curvature. Now $1 + h^2 = 10$ gives $h = 3$. The circle with the curvature $\frac1{10}$ has the radius $10$. So a steep screw line around a thin pole
       bends as gently as a large circle, although its shadow from above is a circle of radius $1$. The shadow does not show how much of the way goes upwards.
     lean:
       status: open
@@ -208,7 +209,7 @@ piles:
     - ''
     - Then they could be moved onto each other, and a right-handed screw does not fit into a left-handed thread.
     - Then this one would lie in a plane.
-    - It is defined wherever the curvature is not $0$, and here it never is.
+    - On both screw lines the curvature is never $0$ and all derivatives exist, so the torsion is defined everywhere.
     answer: 0
     explanation: In space a mirror image does not change the curvature, because this is the length of a vector. But the direction $T \times N$ is defined
       with a rule for right and left, and a mirror breaks this rule. So the torsion changes its sign. The sign that the curvature has lost in space comes

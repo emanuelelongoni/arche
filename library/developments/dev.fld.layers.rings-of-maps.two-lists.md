@@ -12,7 +12,7 @@ assumes:
   - {atom: fld.galois.correspondence, capability: recall}
 ---
 
-We calculate modulo $2$ with two variables $x$ and $y$. Let $L$ be the field of the rational functions in $x$ and $y$, and $K$ the field of those in $x^2$ and $y^2$. The square of every element of $L$ lies in $K$. So there are no symmetries over $K$. But there are [derivations][^derivations], and one knows a derivation if one knows where it sends $x$ and $y$.
+We calculate modulo $2$ with two variables $x$ and $y$. Let $L$ be the field of the rational functions in $x$ and $y$, and $K$ the field of those in $x^2$ and $y^2$. The square of every element of $L$ lies in $K$. So the only symmetry of $L$ over $K$ is the identity: an automorphism that fixes $a^2$ fixes $a$. But there are [derivations][^derivations], and one knows a derivation if one knows where it sends $x$ and $y$.
 
 [^derivations]: Maps that are linear over $K$ and satisfy the product rule. The elements of $L$ move by an infinitely small amount. [What can move when there is only one embedding?](/read/dev.fld.layers.no-derivations.a-step-without-length)
 
@@ -43,9 +43,9 @@ In characteristic $p$ it is the $p$-fold composition $D^p$ that is a derivation 
 [^leibniz]: $D^p(ab)=\sum_k\binom pkD^k(a)D^{p-k}(b)$, and the binomial coefficients for $0<k<p$ are divisible by $p$.
 
 :::pause
-Check that $DE-ED$ satisfies the product rule, though $DE$ does not.
+Show that $DE-ED$ always satisfies the product rule. Then take $D$ and $E$ from the opening, and show that $DE$ need not satisfy it: calculate $DE(xy)$.
 +++
-$DE(ab)=DE(a)b+E(a)D(b)+D(a)E(b)+aDE(b)$. The two terms in the middle do not change if one exchanges $D$ and $E$. So they vanish in the difference.
+$DE(ab)=DE(a)b+E(a)D(b)+D(a)E(b)+aDE(b)$. The two terms in the middle do not change if one exchanges $D$ and $E$. So they vanish in the difference. For the $D$ and $E$ from the opening $E(xy)=y+x^3$, so $DE(xy)=x+3x^2=x+x^2$. But $DE(x)=D(1)=0$ and $DE(y)=D(x^2)=0$, so the product rule would give $0$.
 :::
 
 ::live fld-layers/line
@@ -54,7 +54,7 @@ $DE(ab)=DE(a)b+E(a)D(b)+D(a)E(b)+aDE(b)$. The two terms in the middle do not cha
 
 ## Rings of maps
 
-What a field in between leaves alone is closed under more than we thought. Let us collect *everything* that one can make from the derivations in $\mathfrak g$: sums, compositions, and compositions with the multiplications $\ell_a\colon y\mapsto ay$ by elements $a\in L$. All these are additive maps from $L$ to $L$. They form a ring $A$.
+What a field in between leaves alone is closed under more than we thought. Let us take the derivations in $\mathfrak g$ and also all multiplications $\ell_a\colon y\mapsto ay$ by elements $a\in L$. From these we collect *everything* that one can make by sums and compositions. The multiplications alone belong to it too, so for $\mathfrak g=0$ they are all that we get. All these are additive maps from $L$ to $L$. They form a ring $A$.
 
 The same can be done with a group $G$ of automorphisms: take all sums $\sum c_\sigma\sigma$ with $c_\sigma\in L$. This is a ring as well, because $(c\,\sigma)\circ(d\,\tau)=c\,\sigma(d)\,\sigma\tau$.
 
@@ -85,7 +85,9 @@ is a subfield of $L$ with $[L:M]=r$, and $A$ consists of all maps that are linea
 
 ## Every value is a constant
 
-The proof takes half a page, and its second step is a small surprise.
+The proof takes less than a page, and its third step is a small surprise.
+
+*Before we begin: $M$ is a field.* The maps $T$ are additive, so sums and negatives of elements of $M$ lie in $M$. From the equation in the definition one also reads off $1\in M$, and $T(mm'y)=mT(m'y)=mm'T(y)$. And for $m\ne0$ in $M$ we have $m\,T(m^{-1}y)=T(mm^{-1}y)=T(y)$, so $T(m^{-1}y)=m^{-1}T(y)$.
 
 *First, a dual basis.* Let $F_1,\dots,F_r$ be a basis of $A$ over $L$. Think of a table with $r$ rows and one column $(F_1(x),\dots,F_r(x))$ for each $x\in L$. The rows are linearly independent over $L$.
 
@@ -111,7 +113,9 @@ At $x_k$ it is $T(w\cdot E_i(x_k))$. This is $T(w)$ for $k=i$, and $0$ otherwise
 
 *So we have a basis of $L$ over $M$.* The identity lies in $A$. So for it the formula reads $y=\sum_kE_k(y)\,x_k$ with coefficients $E_k(y)\in M$. So the $x_k$ span $L$ over $M$. And if $\sum m_kx_k=0$ with $m_k\in M$, one applies $E_i$ and gets $m_i=0$. So $[L:M]=r$.
 
-*At last the ring.* All maps in $A$ are linear over $M$. The space of all linear maps over $M$ has the dimension $r$ over $L$ as well, since such a map is known by its values at $x_1,\dots,x_r$. So $A$ is all of it.
+*Then the ring.* All maps in $A$ are linear over $M$. The space of all linear maps over $M$ has the dimension $r$ over $L$ as well, since such a map is known by its values at $x_1,\dots,x_r$, and these can be prescribed. So $A$ is all of it.
+
+*At last the way back.* Let us start with a subfield $F$ such that $[L:F]=n$ is finite. Let $A$ be the ring of all maps that are linear over $F$. For the same reason it has the dimension $n$ over $L$. The field $M$ that belongs to it contains $F$, and $[L:M]=n=[L:F]$. So $M=F$, and we are back where we started.
 
 ::drills rings
 
@@ -119,19 +123,19 @@ At $x_k$ it is $T(w\cdot E_i(x_k))$. This is $T(w)$ for $k=i$, and $0$ otherwise
 
 Let $G$ be a finite group of automorphisms of $L$. The ring $A$ of all $\sum c_\sigma\sigma$ is generated by the $\sigma\in G$ as a vector space over $L$. They are [linearly independent][^dedekind]. So $r=|G|$. The field $M$ is the fixed field $L^G$. So $[L:L^G]=|G|$. And if $\tau$ is any automorphism that fixes $L^G$, then $\tau$ is linear over $M$, so $\tau\in A$, so $\tau$ is a combination of the $\sigma$. By the independence it is one of them.
 
-[^dedekind]: [What does a group of automorphisms fix?](/read/dev.fld.galois.artin.six-numbers) There the theorem is proved with a shortest solution.
+[^dedekind]: [What does a group of automorphisms fix?](/read/dev.fld.galois.artin.six-numbers) There a shortest solution gives the bound from above. [The proof by equations](/atom/fld.galois.artin.proof-by-equations) takes the bound from below from the independence of the automorphisms.
 
 :::pause
-Where has the shortest solution gone, which was the heart of the other proof?
+Compare with the [proof by equations](/atom/fld.galois.artin.proof-by-equations). There the bound from above needs a shortest solution, and the bound from below needs the independence of the automorphisms. One can prove this independence with a shortest relation. Which of the two is still needed here?
 +++
-It is still there, but only in the independence of the automorphisms. The bound from above, for which one needed it a second time, now comes from the dual basis.
+Only the independence, with its shortest relation. In place of the shortest solution for the bound from above we now have the dual basis.
 :::
 
 ::proofs shortest-or-ring
 
 ## The same for derivations
 
-Let now $K\subseteq L$ with $L^p\subseteq K$ and $[L:K]$ finite. Take a line $LD$ with a derivation $D\ne0$ such that $D^p\in LD$.
+Let now $L$ be a field of characteristic $p>0$, and $K$ a subfield with $L^p\subseteq K$ and $[L:K]$ finite. Take a line $LD$ with a derivation $D\ne0$ of $L$ *over $K$* such that $D^p\in LD$.
 
 :::pause
 Which maps are needed to span the ring $A$ that $D$ and all multiplications generate? Use $D\circ\ell_a=a\,D+D(a)$.
@@ -139,9 +143,9 @@ Which maps are needed to span the ring $A$ that $D$ and all multiplications gene
 With this rule one moves all multiplications to the left. So $A$ is spanned by $1,D,D^2,D^3,\dots$ And $D^p=cD$ for some $c\in L$. So $D^p$ and all higher powers can be expressed by $1,D,\dots,D^{p-1}$. So the dimension $r$ is at most $p$.
 :::
 
-By the theorem $[L:M]=r\le p$, where $M$ is the field of the elements that $D$ sends to $0$. It is not $L$, as $D\ne0$. And since $L^p\subseteq M$, the degree is a power of $p$. So $[L:M]=p$, and the derivations of $L$ over $M$ form a space of the dimension $1$. So this space is $LD$. *The line comes from a field.*
+By the theorem $[L:M]=r\le p$, where $M$ is the field of the elements that $D$ sends to $0$. It contains $K$. It is not $L$, as $D\ne0$. And since $L^p\subseteq M$, the degree is a power of $p$. So $[L:M]=p$, and the derivations of $L$ over $M$ form a space of the dimension $1$. So this space is $LD$. *The line comes from a field.*
 
-For larger spaces one needs also the commutators, so that one can put a product of derivations into a fixed order. Otherwise nothing is new.
+In larger spaces one has to put a product of derivations into a fixed order. For this one uses $ED=DE+(ED-DE)$, and so the space must contain the commutators. In characteristic $2$ this is no separate condition: there $DE-ED=(D+E)^2-D^2-E^2$, so a subspace that contains all squares contains the commutators too. Otherwise nothing is new.
 
 :::atom fld.inseparable.jacobson | Jacobson's correspondence
 Let $L$ be a field of characteristic $p>0$, and $K$ a subfield with $L^p\subseteq K$ and $[L:K]$ finite. The fields $M$ between $K$ and $L$ correspond to the subspaces $\mathfrak g$ over $L$ of the derivations of $L$ over $K$ that contain with $D$ and $E$ also $DE-ED$ and $D^p$. To $M$ belong the derivations of $L$ over $M$, and to $\mathfrak g$ the elements that all $D\in\mathfrak g$ send to $0$. The larger the field, the smaller the space, and
@@ -154,7 +158,7 @@ Compare the two correspondences. What corresponds to the group, to its order, an
 The space $\mathfrak g$, the number $p^{\dim\mathfrak g}$, and the condition that $\mathfrak g$ is a subspace that contains $DE-ED$ and $D^p$. In both cases the condition says that the ring $A$ is not larger than it has to be: its dimension is $|H|$ in the one case and $p^{\dim\mathfrak g}$ in the other.
 :::
 
-Neither correspondence is a case of the other. For a separable extension there are no derivations, and here there are no automorphisms. But both are cases of the theorem on rings. What remains special each time is to *recognise which rings occur*.
+Neither correspondence is a case of the other. For a finite separable extension $L/K$ the only derivation over $K$ is $0$, and here the only automorphism over $K$ is the identity. But both are cases of the theorem on rings. What remains special each time is to *recognise which rings occur*.
 
 [Something similar][^flows] is known from geometry. In space a field of directions, in each point a plane, need not be tangent to surfaces. The condition for it is about $DE-ED$, too. But there is no $D^p$ there, and no degree.
 
@@ -165,7 +169,7 @@ This was your guess about $D$ and $E$. What does applying twice have to do with 
 :::
 
 :::write whole-proof proof | A line that comes from a field, with nothing in front of you
-Let $L$ be a field of characteristic $p$, and let $D\ne0$ be a derivation of $L$ with $D^p=cD$ for some $c\in L$. Let $M$ be the field of all $m\in L$ with $D(m)=0$. Prove that $[L:M]=p$. You may use the theorem on rings of maps, and that a field $M$ with $L^p\subseteq M\subseteq L$ has as $[L:M]$ a power of $p$ if this is finite.
+Let $L$ be a field of characteristic $p>0$, and let $D\ne0$ be a derivation of $L$ with $D^p=cD$ for some $c\in L$. Let $M$ be the field of all $m\in L$ with $D(m)=0$. Prove that $[L:M]=p$. You may use the theorem on rings of maps, and that a field $M$ with $L^p\subseteq M\subseteq L$ has as $[L:M]$ a power of $p$ if this is finite.
 +++ hint
 Which ring do $D$ and the multiplications generate? Find a small set that spans it.
 +++
@@ -181,9 +185,9 @@ For $x\in L$ we have $D(x^p)=px^{p-1}D(x)=0$, so $L^p\subseteq M$, and $[L:M]$ i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Not every space of derivations comes from a field. With $D$ and $E$ it must contain $D^p$ and $DE-ED$.
+- Not every space of derivations comes from a field. With $D$ and $E$ it must contain $D^p$ and $DE-ED$. Let $L$ be a finite extension of $K$ in characteristic $p>0$ with $L^p\subseteq K$. Then this is enough for a subspace over $L$ of the derivations of $L$ *over $K$*: it belongs to a field between $K$ and $L$.
 - Automorphisms and derivations generate rings of maps, together with the multiplications.
-- Such a ring of dimension $r$ belongs to exactly one subfield $M$, and $[L:M]=r$. This is the common core.
+- A ring of additive maps that contains all multiplications and has a *finite* dimension $r$ over $L$ belongs to exactly one subfield $M$, and $[L:M]=r$. This is the common core.
 - In the proof a dual basis is chosen, and each of its values turns out to be a constant.
 - If two theorems look alike, search for the object that both produce.
 :::

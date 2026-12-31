@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Take four matrices $a, b, c, d$ with four rows, with ones on the diagonal and zeros below it. Above the diagonal you may put any whole numbers. Now form commutators, with $[a, b] = aba^{-1}b^{-1}$, in two ways. *In pairs*: first $[a, b]$ and $[c, d]$, then the commutator of these two. *One by one*: first $[a, b]$, then the commutator of this with $c$, then of that with $d$.
+Take four matrices $a, b, c, d$ with four rows, with ones on the diagonal and zeros below it. Above the diagonal you may put any integers, negative ones too. Now form commutators, with $[a, b] = aba^{-1}b^{-1}$, in two ways. *In pairs*: first $[a, b]$ and $[c, d]$, then the commutator of these two. *One by one*: first $[a, b]$, then the commutator of this with $c$, then of that with $d$.
 
 ::live grp-nilpotent/depth
 
@@ -24,7 +24,7 @@ Now take matrices with *eight* rows. After how many rounds is one surely at the 
 Write a matrix of this kind as $1 + A$. The diagonals above the main one get the numbers $1, 2, 3, \dots$ We say that $1 + A$ has [*depth* at least $i$][^diag] if the diagonals of $A$ with numbers less than $i$ are all zero. So every matrix of our kind has depth at least $1$. With $n$ rows there are only $n - 1$ diagonals above the main one, so depth at least $n$ means that the matrix is $1$.
 
 [^diag]: ![diagonals]
-  An entry in row $r$ and column $s$ stands on the diagonal with the number $s - r$. White places are zero.
+  An entry in row $r$ and column $s$ stands on the diagonal with the number $s - r$. The coloured places show these numbers. On the main diagonal there are ones, and the empty places below it are zero.
 
 :::pause
 Let the diagonals of $A$ with numbers less than $i$ and those of $B$ with numbers less than $j$ be zero. Which diagonals of $AB$ are surely zero?
@@ -36,17 +36,19 @@ Now let $x = 1 + A$ and $y = 1 + B$. Then $xy - yx = AB - BA$. So
 
 $$[x, y] = xy(yx)^{-1} = 1 + (AB - BA)(yx)^{-1} .$$
 
-The factor $(yx)^{-1}$ is again of our kind, and [multiplying by it brings nothing up][^up]. So $[x, y]$ has depth at least $i + j$. *Depths add.*
+The factor $(yx)^{-1}$ [is again of our kind][^inverse], and [multiplying by it brings nothing up][^up]. So $[x, y]$ has depth at least $i + j$. *Depths add.*
 
-[^up]: It is $1 + C$, and $(AB - BA)(1 + C) = (AB - BA) + (AB - BA)C$. By the pause the second summand lies even deeper than the first.
+[^inverse]: Let there be $n$ rows, and let $yx = 1 + D$. Only places above the main diagonal of $D$ can be different from zero. By the pause $D^n = 0$. So $1 - D + D^2 - \dots \pm D^{n-1}$ is the inverse, and its entries are integers.
 
-This explains everything about the matrices. In pairs both entries have the same depth, so it *doubles* in each round: at least $2, 4, 8, \dots$ One by one a matrix of depth $1$ is added each time, so it grows only *by one*: at least $2, 3, 4, \dots$
+[^up]: It is $1 + C$, and $(AB - BA)(1 + C) = (AB - BA) + (AB - BA)C$. In the first summand the diagonals with numbers less than $i + j$ are zero. By the pause, in the second one those with numbers less than $i + j + 1$ are zero.
+
+This explains what we saw. We follow a number that the depth surely reaches. In pairs we know the same for both entries, so this bound *doubles* in each round: $2, 4, 8, \dots$ One by one we only know of the new matrix that its depth is at least $1$, so the bound grows *by one*: $2, 3, 4, \dots$ The depth itself may be larger, and a commutator may already be $1$.
 
 :::recall guess
 These were your two numbers:
 :::
 
-With eight rows the depth has to reach $8$. In pairs this takes three rounds, one by one seven. And seven are needed. If $e_k$ has a single $1$ above the diagonal, in row $k$ and column $k + 1$, then $[e_1, e_2]$ has its single entry in row $1$ and column $3$, the next commutator with $e_3$ in row $1$ and column $4$, and after six rounds [there is still an entry in the corner][^corner].
+With eight rows the depth has to reach $8$. In pairs three rounds are enough, one by one seven. And these numbers are needed. If $e_k$ has a single $1$ above the diagonal, in row $k$ and column $k + 1$, then $[e_1, e_2]$ has its single entry in row $1$ and column $3$, the next commutator with $e_3$ in row $1$ and column $4$, and after six rounds [there is still an entry in the corner][^corner]. In pairs $[e_1, e_2]$ has its entry in row $1$ and column $3$, and $[e_3, e_4]$ in row $3$ and column $5$. So after two rounds $[[e_1, e_2], [e_3, e_4]]$ still has an entry in row $1$ and column $5$.
 
 [^corner]: So the group of these matrices has class $n - 1$ for $n$ rows. The class says [how many rounds are always enough](/read/dev.grp.nilpotent.two-series.eight-lamps).
 
@@ -54,7 +56,7 @@ With eight rows the depth has to reach $8$. In pairs this takes three rounds, on
 
 ## Does this hold in every group?
 
-In any group $G$ let us measure depth with the lower central series: $\gamma_1 = G$ and $\gamma_{i+1} = [\gamma_i, G]$. An element of $\gamma_i$ has depth at least $i$. By definition a commutator with any element of $G$ sinks by one. *But what if both entries have already sunk?* Let $a, b, c, d$ be elements of any group. Is $[[a, b], [c, d]]$ in $\gamma_4$? It is a commutator of an element of $\gamma_2$ with an element of $G$, so at first we only know that it is in $\gamma_3$.
+In any group $G$ let us measure depth with the lower central series: $\gamma_1 = G$ and $\gamma_{i+1} = [\gamma_i, G]$. An element of $\gamma_i$ has depth at least $i$. By definition a commutator of an element of $\gamma_i$ with any element of $G$ lies in $\gamma_{i+1}$. *But what if both entries have already sunk?* Let $a, b, c, d$ be elements of any group. Is $[[a, b], [c, d]]$ in $\gamma_4$? It is a commutator of an element of $\gamma_2$ with an element of $G$, so at first we only know that it is in $\gamma_3$.
 
 It would be easy if one could move brackets, as in a product: $[[a,b],[c,d]]$ would become $[[[a,b],c],d]$.
 
@@ -62,7 +64,7 @@ It would be easy if one could move brackets, as in a product: $[[a,b],[c,d]]$ wo
 For subgroups $H, K, L$ of a group, $[[H, K], L] = [H, [K, L]]$.
 :::
 
-This is false. In the group of the symmetries of a triangle let $H = K = \{e, s\}$ with a reflection $s$, and let $L$ be the group of the three turns. Then $[H, K] = \{e\}$, and so the left side is $\{e\}$. But $[K, L] = L$, and $[H, L] = L$. So the right side is $L$.
+This is false. In the group of the symmetries of an equilateral triangle let $H = K = \{e, s\}$ with a reflection $s$, and let $L$ be the group of the three turns. Then $[H, K] = \{e\}$, and so the left side is $\{e\}$. But $[K, L] = L$, and $[H, L] = L$. So the right side is $L$.
 
 ## A law with three terms
 
@@ -79,7 +81,7 @@ $$\begin{aligned} & y \cdot y^{-1}xyx^{-1} \cdot z \cdot xy^{-1}x^{-1}y \cdot z^
 
 with $u = xyx^{-1}zx$ and $v = yzy^{-1}xy$.
 
-[^other-books]: Other books write $[a, b] = a^{-1}b^{-1}ab$ and put the exponents in other places. It is the same law, read from right to left. No subgroup $[H, K]$ depends on this choice.
+[^other-books]: Other books write $[a, b] = a^{-1}b^{-1}ab$ and put the exponents in other places. Write $[a, b]_r$ for this one, and $a^b = b^{-1}ab$. There the law is $[[x, y^{-1}]_r, z]_r^{\,y} \cdot [[y, z^{-1}]_r, x]_r^{\,z} \cdot [[z, x^{-1}]_r, y]_r^{\,x} = e$. Put $x^{-1}, y^{-1}, z^{-1}$ in the places of $x, y, z$, and it becomes ours, factor by factor. No subgroup $[H, K]$ depends on this choice.
 
 :::pause
 Replace $x$ by $y$, $y$ by $z$ and $z$ by $x$. What becomes of $u$? What does this say about the three factors?
@@ -106,7 +108,7 @@ Let $h \in H$, $k \in K$, $l \in L$. Put $x = h$, $y = k$, $z = l$. The first fa
 So each $k \in K$ commutes with all $[h^{-1}, l]$. These elements generate $[H, L]$, since $h^{-1}$ runs through all of $H$. The elements that commute with $k$ form a subgroup, so $k$ commutes with all of $[H, L] = [L, H]$.
 :::
 
-If $H, K, L$ are normal, one may take for $N$ [the product of two of the three subgroups][^prod]. Then the lemma says: *each of the three lies in the product of the other two.*
+Let $H, K, L$ be normal, and let $A = [[H, K], L]$, $B = [[K, L], H]$ and $C = [[L, H], K]$. For $N$ one may take [the product $BC$][^prod]. Then the lemma says that $A$ lies in $BC$. In the same way $B$ lies in $CA$, and $C$ in $AB$.
 
 [^prod]: For normal subgroups $H, K$ the subgroup $[H, K]$ is normal too, because conjugation takes commutators to commutators. And the product of two normal subgroups is a normal subgroup.
 
@@ -128,21 +130,23 @@ The first is $[[G, \gamma_i], \gamma_j]$. Here $[G, \gamma_i] = \gamma_{i+1}$, a
 So both lie in $\gamma_{i+j+1}$. By the lemma the third way lies there too, and this is $[[\gamma_j, G], \gamma_i] = [\gamma_{j+1}, \gamma_i]$. For $j = 1$ the statement is the definition of $\gamma_{i+1}$. So it holds for all $j$.
 :::
 
-So $[[a, b], [c, d]]$ lies in $\gamma_4$, in every group. Now compare the two games. In pairs one plays in the derived series $G^{(0)} = G$, $G^{(k+1)} = [G^{(k)}, G^{(k)}]$, and there the depth doubles in each round.
+So $[[a, b], [c, d]]$ lies in $\gamma_4$, in every group. Now compare the two games. In pairs one plays in the derived series $G^{(0)} = G$, $G^{(k+1)} = [G^{(k)}, G^{(k)}]$, and there the bound for the depth doubles in each round: from $G^{(k)} \subseteq \gamma_{2^k}$ it follows that $G^{(k+1)} \subseteq [\gamma_{2^k}, \gamma_{2^k}] \subseteq \gamma_{2^{k+1}}$.
 
 :::atom grp.nilpotent.derived-length-bound | Pairs are fast
 For every group $G$ and $k \ge 0$: $G^{(k)} \subseteq \gamma_{2^k}$. So a nilpotent group of class $c \ge 1$ is solvable, and its derived length is at most $\lfloor \log_2 c \rfloor + 1$.
 :::
 
-After $k$ rounds one is in $\gamma_{2^k}$. As soon as $2^k > c$, nothing is left there. For class $1$ one round is enough, for $2$ and $3$ two rounds, for $4$ to $7$ three rounds. *A group whose class is a million is finished after twenty rounds in pairs.* In the other direction nothing can be said: [there are solvable groups that are not nilpotent][^s3], and groups of derived length $2$ with any class $c \ge 2$, such as the symmetries of a polygon with $2^c$ corners.
+After $k$ rounds one is in $\gamma_{2^k}$. As soon as $2^k > c$, nothing is left there. For class $1$ one round is enough, for $2$ and $3$ two rounds, for $4$ to $7$ three rounds. *A group whose class is a million is finished after twenty rounds in pairs.* In the other direction there is no such bound. [There are solvable groups that are not nilpotent][^s3]. And there are nilpotent groups of derived length $2$ with any class $c \ge 2$, such as the group of the symmetries of the regular polygon with $2^c$ corners.
 
-[^s3]: The symmetries of a triangle. In pairs they need two rounds, one by one there is no end.
+[^s3]: The symmetries of an equilateral triangle. In pairs they need two rounds, one by one there is no end.
 
 :::atom grp.nilpotent.false-series-commutator-equality | Exactly?
 For every group $[\gamma_i, \gamma_j] = \gamma_{i+j}$.
 :::
 
-This is false. "Depth at least" is all that one gets. For the polygon with $16$ corners $\gamma_2$ consists of turns, and turns commute. So $[\gamma_2, \gamma_2] = \{e\}$. But $\gamma_4$ still has two elements. For the triangular matrices with entries in a field [there is equality](/atom/grp.nilpotent.unitriangular-nilpotent), and this makes it easy to believe the false sentence.
+This is false. "Depth at least" is all that one gets. In the group of the symmetries of the regular polygon with $16$ corners $\gamma_2$ consists of turns, and turns commute. So $[\gamma_2, \gamma_2] = \{e\}$. But $\gamma_4$ still has two elements. For the triangular matrices with ones on the diagonal and entries in a field [there is equality][^equal], and this makes it easy to believe the false sentence.
+
+[^equal]: Let $E_{ab}$ have a single $1$, in row $a$ and column $b$. [One can show](/atom/grp.nilpotent.unitriangular-nilpotent) that $\gamma_k$ consists of the matrices of depth at least $k$, and that the matrices $1 + tE_{ab}$ with $b - a \ge k$ generate it. For $b - a \ge i + j$ the matrix $1 + tE_{ab}$ is the commutator of $1 + tE_{a,a+i}$, which lies in $\gamma_i$, and $1 + E_{a+i,b}$, which lies in $\gamma_j$.
 
 ::drills rounds
 
@@ -164,7 +168,7 @@ The first factor is $[\gamma_{i+1}, \gamma_j] \subseteq \gamma_{i+1+j}$ by the a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Depths add: $[\gamma_i, \gamma_j] \subseteq \gamma_{i+j}$. For triangular matrices one sees it on the diagonals.
-- In pairs the depth doubles, one by one it grows by one. So a group of class $c \ge 1$ needs at most $\lfloor \log_2 c \rfloor + 1$ rounds in pairs.
+- In pairs the bound for the depth doubles, one by one it grows by one. The depth itself may be larger. So a group of class $c \ge 1$ needs at most $\lfloor \log_2 c \rfloor + 1$ rounds in pairs.
 - Brackets of commutators cannot be moved. In place of this there is a law with three terms, the identity of Hall and Witt.
 - If two of the three subgroups $[[H,K],L]$, $[[K,L],H]$, $[[L,H],K]$ lie in a normal subgroup, so does the third.
 :::

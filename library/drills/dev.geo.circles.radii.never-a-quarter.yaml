@@ -8,10 +8,11 @@ piles:
   - id: dev.geo.circles.radii.never-a-quarter/fourth-root
     marks: {purpose: find-both-places, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: three curvatures, load: 1}
     form: numbers
-    question: Three circles touch each other and have the curvatures $2$, $3$ and $6$. Which curvatures do the two circles have that touch all three?
+    question: Three circles, each outside of the others, touch each other in three different points. They have the curvatures $2$, $3$ and $6$. Which
+      curvatures do the two circles have that touch all three? (The curvature of a circle that contains the three gets a minus sign.)
     rows:
-    - the larger
-    - the smaller
+    - the larger number
+    - the smaller number
     answer:
     - 23
     - -1
@@ -24,7 +25,7 @@ piles:
     marks: {purpose: exchange-a-circle, capability: apply, about: [geo.circles.fourth-circle], needs: [], world: four curvatures, load: 1}
     form: numbers
     question: In the figure circles with the curvatures $-1, 2, 2, 3$ touch each other. Which curvature has the circle that takes the place of one $2$?
-      And four others have $2, 2, 3, 15$. Which one takes the place of a $2$ there?
+      Now exchange the circle with $-1$ instead. This gives four circles with $2, 2, 3, 15$. Which one takes the place of a $2$ there?
     rows:
     - in place of a $2$ in $-1, 2, 2, 3$
     - in place of a $2$ in $2, 2, 3, 15$
@@ -49,7 +50,7 @@ piles:
     - ''
     - A third parallel line would not touch the circle.
     - There are two places, left and right.
-    - Between the walls only the radius $1$ fits, and then the place is fixed.
+    - A circle that touches both walls has the radius $1$, and one that also touches the first circle has its centre at the distance $2$ from the first centre. That leaves one place on each side.
     answer: 0
     explanation: The curvatures are $0, 0, 1$, and $k_\pm = 1 \pm 2\sqrt0 = 1$. Both places have the same curvature, but they are two different circles.
       The formula gives the sizes and not the places. The three points of contact are different, because the two lines touch at $\infty$.
@@ -78,7 +79,7 @@ piles:
     answer: 0
     explanation: The allowed remainders after division by $12$ are $2$, $3$, $6$ and $11$, and $102 = 8 \cdot 12 + 6$. One can also look at $4$ and at $3$
       one after the other. $100$ and $101$ fail for the $4$, and $103$ leaves the remainder $3$ there but fails for the $3$. That $102$ is allowed does
-      not yet prove that it occurs.
+      not yet prove that it occurs. But it does, since the chain with the curvatures $n^2 + 2$ is a part of the figure, and $102 = 10^2 + 2$.
     lean:
       status: open
       scope: To be written.
@@ -95,8 +96,8 @@ piles:
     notes:
     - ''
     - It only says what the remainders of the curvatures are.
-    - Curvatures grow from step to step, so only finitely many circles have a curvature up to $78$, and one can look at all of them.
-    - It is known that no other divisor gives a further condition here.
+    - The small circles do not overlap and lie in the large one, so only finitely many have a radius of at least $\frac1{78}$, and one can look at all of them.
+    - That $78$ is missing does not mean that a remainder excludes it. The theorem gives no reason of this kind.
     answer: 0
     explanation: 'The theorem has one direction: a curvature has one of the four remainders. The other direction would be a much stronger claim. For the
       first few dozen numbers it looks true, and with $78$ it fails for the first time. A pattern in a table is a reason to ask and not a proof.'

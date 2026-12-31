@@ -68,8 +68,8 @@ test("each question splits the new points, unless late numbers agree", async ({ 
 test("the time says the place", async ({ page }) => {
   await open(page, read("compact.peano-curve.yes-and-no"));
   const plate = page.locator(".plate").first();
-  await expect(plate).toContainText("x = 0.000, y = 1.000");
+  await expect(plate).toContainText("x ≈ 0.000, y ≈ 1.000");
   await plate.getByRole("slider", { name: "The time" }).focus();
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
-  await expect(plate).toContainText("x = 0.500, y = 1.000");
+  await expect(plate).toContainText("x ≈ 0.500, y ≈ 1.000");
 });

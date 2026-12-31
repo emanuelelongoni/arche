@@ -27,7 +27,7 @@ Take $\frac{3z + 1}{3 - z}$ and begin with $0$:
 
 $$0 \to \tfrac13 \to \tfrac34 \to \tfrac{13}9 \to \tfrac{24}7 \to -\tfrac{79}3 \to \cdots$$
 
-The fractions become longer. This looks as if $0$ never came back. But a table that is not finished proves nothing. *We need something that one can see on the map itself.*
+The fractions become longer. This looks as if $0$ never came back. But these values only show that it has not come back yet. *We need something that one can see on the map itself.*
 
 :::pause
 In the last reading we found the thing that turns by looking for the points that stay. What are the fixed points of $\frac{3z + 1}{3 - z}$? What would you do with them?
@@ -37,7 +37,7 @@ $3z + 1 = 3z - z^2$ gives $z = \pm i$. Send one of them to $0$ and the other to 
 
 ## The simple form
 
-Let $f$ be a fractional linear map, not the identity. A fixed point is a solution of an equation of degree two, or it is $\infty$. So there are one or two of them. (With three it would be the identity.)
+Let $f$ be a fractional linear map, not the identity. How many fixed points does it have? For $f(z) = \frac{az + b}{cz + d}$ the fixed points other than $\infty$ are the solutions of $cz^2 + (d - a)z - b = 0$. If $c \ne 0$, there are one or two, and $\infty$ is not fixed. If $c = 0$, then $\infty$ is fixed, and the equation has one solution for $a \ne d$ and none for $a = d$, because then $b \ne 0$. *So there are always one or two fixed points.*
 
 *Two fixed points.* Let $T$ be a fractional linear map that carries them to $0$ and $\infty$. Then $T \circ f \circ T^{-1}$ leaves $0$ and $\infty$ in their places, so it is $u \mapsto \kappa u$ with $\kappa \ne 0, 1$. It is the same map, written in the coordinate $u = T(z)$.
 
@@ -52,17 +52,17 @@ If $\alpha \ne 1$, then $\frac\beta{1 - \alpha}$ is a second fixed point. So $\a
 If there are two fixed points, then after $n$ steps the map is $u \mapsto \kappa^nu$. It is the identity exactly if $\kappa^n = 1$.
 
 :::pause
-Suppose that only one point $z$, which is not fixed, is home after $n$ steps. What about all the others?
+Suppose that we know of one point $z$, which is not fixed, that it is home after $n$ steps. What follows for all the others?
 +++
 In the coordinate $u$ we have $\kappa^nu = u$ with $u \ne 0, \infty$. So $\kappa^n = 1$, and *all* points are home. So one point is enough, if it is not a fixed point.
 :::
 
 This is the theorem about [rings of beads](/read/dev.geo.circles.beads.four-in-a-ring) in another form. There a turn, seen in other coordinates, carries each bead to the next, and if one bead comes home, all do.
 
-[The picture shows the ways of the points in the three cases.][^ways] The usual names are: *elliptic* for $|\kappa| = 1$, *loxodromic* for other $\kappa$ (also *hyperbolic* if $\kappa$ is positive), and *parabolic* for one fixed point.
+[The picture shows examples of the three cases.][^ways] The usual names are: *elliptic* for $|\kappa| = 1$, *loxodromic* for other $\kappa$ (also *hyperbolic* if $\kappa$ is positive), and *parabolic* for one fixed point.
 
 [^ways]: ![ways]
-  For $|\kappa| = 1$ one goes around the two fixed points. For other $\kappa$ one goes from one to the other. With one fixed point all ways touch in it.
+  The thick dots are the fixed points. The curves show where the other points go. On the left $|\kappa| = 1$, and each of them stays on a circle around a fixed point, or on the line between these circles. In the middle $\kappa$ is positive and not $1$, and each goes on an arc from one fixed point towards the other, or on the line through both. (For other $\kappa$ with $|\kappa| \ne 1$ it also turns on its way.) On the right there is one fixed point, and the others go on circles that touch each other there, or on their common tangent.
 
 ::drills simple
 
@@ -78,12 +78,16 @@ The trace and the determinant stay. With the factor $s$ the trace is multiplied 
 For $u \mapsto \kappa u$ the matrix has the entries $\kappa, 0, 0, 1$, and $\tau = \frac{(\kappa + 1)^2}\kappa = \kappa + \frac1\kappa + 2$.
 :::
 
-So $\kappa + \frac1\kappa = \tau - 2$. The number $\kappa$ and its inverse are the two solutions of a quadratic equation. (Which of the two one gets depends on which fixed point goes to $0$.) For a shift $\tau = 4$.
+So $\kappa + \frac1\kappa = \tau - 2$. The number $\kappa$ and its inverse are the solutions of the quadratic equation $x^2 - (\tau - 2)x + 1 = 0$. So $\tau$ gives $\kappa$ or $\frac1\kappa$, and it cannot tell which. (If one exchanges the two fixed points, $\kappa$ becomes $\frac1\kappa$. For $\kappa = -1$ the two are equal.) For a shift $\tau = 4$.
 
 :::pause
-Let $\kappa = \cos\theta + i\sin\theta$ with $\theta = \frac{360^\circ \cdot q}n$. What is $\tau$?
+Let $\kappa = \cos\theta + i\sin\theta$ with any angle $\theta$. What is $\tau$? And if one knows that $\tau = 2 + 2\cos\theta$ is not $4$, what is $\kappa$? When is the map home for the first time, if $\theta = \frac{360^\circ \cdot q}n$ in lowest terms?
 +++
 $\kappa + \frac1\kappa = 2\cos\theta$. So $\tau = 2 + 2\cos\theta = 4\cos^2\frac\theta2$.
+
+Conversely let $\tau = 2 + 2\cos\theta \ne 4$. Then the map is no shift, and the solutions of the quadratic equation are $\cos\theta \pm i\sin\theta$. So $\kappa$ is one of these two.
+
+After $j$ steps it has turned by $j\theta = 360^\circ \cdot \frac{jq}n$ or by $-j\theta$. Both are multiples of the full turn exactly if $n$ divides $jq$, and so exactly if $n$ divides $j$. *The first time is $j = n$.*
 :::
 
 For $\frac{2z + 1}{1 - z}$ the trace is $3$ and the determinant $3$. So $\tau = 3$ and $2\cos\theta = 1$. *It turns by $60^\circ$ around two points* that are not opposite on our globe. That is why it came home after six steps, although it was not a turn of this sphere. It is one of another sphere.
@@ -111,7 +115,7 @@ Why must $c$ then be a whole number? Which ones are possible?
 +++
 Let $c = \frac uv$ in lowest terms and multiply the equation by $v^n$. All terms except $u^n$ contain a factor $v$. So $v$ divides $u^n$, and $v = \pm1$.
 
-And $c = 2\cos\theta$ lies between $-2$ and $2$. So $c$ is $-2$, $-1$, $0$, $1$ or $2$, and $\theta$ is $180^\circ$, $120^\circ$, $90^\circ$, $60^\circ$ or $0^\circ$.
+And $c = 2\cos\theta$ lies between $-2$ and $2$. So $c$ is $-2$, $-1$, $0$, $1$ or $2$, and $\theta$ is $180^\circ$, $120^\circ$, $90^\circ$, $60^\circ$ or $0^\circ$, up to the sign and multiples of $360^\circ$.
 :::
 
 The last case is $\kappa = 1$, which we have excluded. The others need $2$, $3$, $4$ and $6$ steps.
@@ -126,7 +130,7 @@ Let $f$ be a fractional linear map other than the identity, with the matrix $M$ 
 
 So there is no formula with five steps. And for $\frac{3z + 1}{3 - z}$ we have $c = \frac85$. This is not a whole number, and $0$ never comes home.
 
-For a turn that carries a pattern of the plane to itself [the same numbers appear](/read/dev.grp.reflections.crystal.five-arrows), and for almost the same reason: twice a cosine must be a whole number.
+For a turn, other than the identity, that carries a lattice in the plane to itself [the same numbers appear](/read/dev.grp.reflections.crystal.five-arrows), and for almost the same reason: twice a cosine must be a whole number.
 
 ::drills five
 
@@ -154,7 +158,7 @@ If one allows $\sqrt5$, there is a formula with five steps. With $\Phi = \frac{1
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To understand what a map does if one repeats it, look at it from its fixed points.
-- Look for a number that does not depend on the coordinates and not on the factor of the matrix. It tells $\kappa$ without any change of coordinates.
+- Look for a number that does not depend on the coordinates and not on the factor of the matrix. It tells $\kappa$ or $\frac1\kappa$ without any change of coordinates.
 - A rational number that solves an equation with whole coefficients and leading coefficient $1$ is whole. If one also knows that it is small, only few cases are left.
 - One can prove that something never comes home without following it.
 :::
@@ -164,7 +168,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write rings proof | Rings with rational measures
 A ring has the radius $R$, the coin in it the radius $r$, and the centres are $\delta$ apart, all rational. The coin does not touch the ring. Suppose that a chain of beads closes. Show that it closes for the first time after $3$, $4$ or $6$ beads and one round.
 +++ hint
-A chain closes after $n$ beads and $q$ rounds if $\cos\frac{2\pi q}n = \frac{3 - g}{1 + g}$, with [the number $g$ of the two circles](/read/dev.geo.circles.number.six-beads-twice).
+For whole numbers with $0 < q < \frac n2$ a chain closes after $n$ beads and $q$ rounds exactly if $\cos\frac{2\pi q}n = \frac{3 - g}{1 + g}$, with [the number $g$ of the two circles](/read/dev.geo.circles.number.six-beads-twice).
 +++
 $g = \frac{R^2 + r^2 - \delta^2}{2Rr}$ is rational, and $g > 1$. Put $\alpha = \frac{\pi q}n$. Then $\tan^2\alpha = \frac{g - 1}2$ and $\cos2\alpha = \frac{1 - \tan^2\alpha}{1 + \tan^2\alpha} = \frac{3 - g}{1 + g}$. So $c = 2\cos2\alpha$ is rational, and with $\kappa = \cos2\alpha + i\sin2\alpha$ we have $\kappa^n = 1$. So $c$ is one of $-2, -1, 0, 1, 2$. Here $0 < 2\alpha < 180^\circ$, so $c = 2$ and $c = -2$ are excluded. What remains is $2\alpha = 120^\circ$, $90^\circ$ or $60^\circ$, that is $3$, $4$ or $6$ beads and one round, with $g = 7$, $3$ or $\frac53$.
 :::

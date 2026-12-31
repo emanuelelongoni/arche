@@ -49,7 +49,7 @@ So $|T| = \sqrt{a^2 + b^2}$, and this is $5$ for our table. Read the calculation
 
 ## Why the path closes
 
-[The path has a number that it never forgets](/read/dev.geo.conics.table.never-forgets). All its lines touch one ellipse with the same foci, a *confocal* ellipse. Which one is it for our rhombus?
+[The path has a number that it never forgets](/read/dev.geo.conics.table.never-forgets). If this number $k$ is positive, all its lines touch one ellipse with the same foci, a *confocal* ellipse. Which one is it for our rhombus?
 
 :::pause
 Find the ellipse with the foci $(\pm\sqrt7, 0)$ that touches the line through $(4, 0)$ and $(0, 3)$.
@@ -59,7 +59,7 @@ The line is $3x + 4y = 12$, so $u = \frac35$, $v = \frac45$, $w = \frac{12}5$. T
 
 These are $\frac{b^2}5$ and $\frac{a^2}5$. The rectangle has the sides $x = \pm3.2$ and $y = \pm1.8$, and it touches the same ellipse. Is there a connection between touching this small ellipse and the circle of radius $5$?
 
-Let a chord of the table have the ends $P$ and $Q$, and let the tangents at $P$ and $Q$ meet in $T = (t_1, t_2)$. The point $P = (x_0, y_0)$ is on the line $\frac{t_1x}{a^2} + \frac{t_2y}{b^2} = 1$, because $T$ is on the tangent $\frac{x_0x}{a^2} + \frac{y_0y}{b^2} = 1$. This is the same equation, read in two ways. The same is true for $Q$. *So the line of the chord is $\frac{t_1x}{a^2} + \frac{t_2y}{b^2} = 1$.*
+Let a chord of the table have the ends $P$ and $Q$, and let the tangents at $P$ and $Q$ meet in $T = (t_1, t_2)$. (If they are parallel, then $Q = -P$. Such a chord passes through the centre, so it does not touch the small ellipse, and we can leave it out.) The point $P = (x_0, y_0)$ is on the line $\frac{t_1x}{a^2} + \frac{t_2y}{b^2} = 1$, because $T$ is on the tangent $\frac{x_0x}{a^2} + \frac{y_0y}{b^2} = 1$. This is the same equation, read in two ways. The same is true for $Q$. *So the line of the chord is $\frac{t_1x}{a^2} + \frac{t_2y}{b^2} = 1$.*
 
 :::pause
 A line $ux + vy = w$ with $w \ne 0$ touches the ellipse with the half axes $\alpha$ and $\beta$ exactly if $\alpha^2u^2 + \beta^2v^2 = w^2$. When does our chord touch the ellipse with the half axes $\frac{a^2}s$ and $\frac{b^2}s$, where $s = \sqrt{a^2 + b^2}$?
@@ -67,13 +67,17 @@ A line $ux + vy = w$ with $w \ne 0$ touches the ellipse with the half axes $\alp
 Here $u = \frac{t_1}{a^2}$, $v = \frac{t_2}{b^2}$ and $w = 1$. The condition is $\frac{a^4}{s^2} \cdot \frac{t_1^2}{a^4} + \frac{b^4}{s^2} \cdot \frac{t_2^2}{b^4} = 1$, and this says $t_1^2 + t_2^2 = s^2$.
 :::
 
-So everything fits together. If a line of the path touches the small ellipse, the tangents at its two ends meet on the circle, so they are perpendicular. And the next line of the path touches the small ellipse, too. So the tangents at the bounces are perpendicular, one after the other.
+So everything fits together. The small ellipse has the same foci as the table, because $\frac{a^4 - b^4}{s^2} = a^2 - b^2$. A line that touches it has $k = \frac{b^4}{s^2} > 0$, and the next line of the path has the same $k$. If a line of the path touches the small ellipse, the tangents at its two ends meet on the circle, so they are perpendicular. And the next line of the path touches the small ellipse, too. So the tangents at the bounces are perpendicular, one after the other.
 
 :::pause
 Conclude that the fifth bounce is the first. What do you know about the first tangent and the third one?
 +++
 Both are perpendicular to the second one, so they are parallel. An ellipse has only two tangents in each direction, and they touch it at $P$ and at $-P$. So the third bounce is at $P_0$ or at $-P_0$. It cannot be at $P_0$: then the ball would go back on the line on which it came, so it would hit the second tangent at a right angle. Its line would be parallel to the first tangent and contain $P_0$, so it would be the first tangent, and this has no other point of the ellipse. So the third bounce is at $-P_0$, the fourth at $-P_1$ and the fifth at $P_0$.
 :::
+
+The path is a parallelogram with the centre of the table as its middle. But [only the rhombus and the rectangle][^both] are symmetric in both axes.
+
+[^both]: Let a path of this kind on our table be symmetric in both axes. If one bounce is at an end of an axis, the next tangent is perpendicular to the first one, so the four bounces are the ends of the axes. Otherwise they are the points $(\pm x, \pm y)$ with $x, y > 0$, and the ball turns by a right angle in each. So the normal at $(x, y)$ has the slope $1$, and $\frac x{16} = \frac y9$. This gives $(3.2, \, 1.8)$.
 
 :::atom geo.table.box | Four bounces in a box
 Let $S$ be the ellipse with the half axes $a > b > 0$, let $s = \sqrt{a^2 + b^2}$, and let $D$ be the ellipse with the half axes $\frac{a^2}s$ and $\frac{b^2}s$ on the same axes.
@@ -87,7 +91,7 @@ Let $S$ be the ellipse with the half axes $a > b > 0$, let $s = \sqrt{a^2 + b^2}
 
 ## Twenty
 
-We still owe the length. The ball runs in the ellipse. But for the reflection only the tangents count. *So we may forget the ellipse and let the ball run between the four walls of the rectangle.*
+We still owe the length. The ball runs in the ellipse. But for the reflection only the tangents count. And the whole ellipse lies inside the rectangle, so the walls of the rectangle are not in the way between two bounces. *So we may forget the ellipse and let the ball run between the four walls of the rectangle.*
 
 :::pause
 A ball runs in a rectangle with the sides $2p$ and $2q$. At each wall one part of its direction changes the sign. On its closed path it touches each wall once. How far does it go in all in the direction of the first side? How far in the direction of the second? How long is the way?
@@ -136,7 +140,7 @@ What does not change is the rectangle's diagonal: the tangents at the four bounc
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If symmetry is not enough, look at the things with which the motion is made. Here these are the tangents.
-- One may replace a curved wall by its tangents, if only the bounces count.
+- For a bounce only the tangent at this point counts. Here the ellipse lies inside its four tangents, so they can take the place of the edge for the whole path.
 - A length was found from its two parts, without a single corner of the path.
 - Adding the equations for a direction and for the perpendicular one makes the direction disappear.
 :::

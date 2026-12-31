@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-With two and with four squares it is enough to know the primes, since one can multiply. With three squares this fails at once: $3 = 1 + 1 + 1$ and $5 = 4 + 1 + 0$ are sums of three squares, and $15$ is not. The first numbers that fail are
+Sums of two squares can be multiplied, and sums of four squares too. So for four squares it was enough to look at the primes. (For two squares one needs a little more, because there are primes that fail, and still $9 = 3^2 + 0^2$ is such a sum.) With three squares one cannot multiply: $3 = 1 + 1 + 1$ and $5 = 4 + 1 + 0$ are sums of three squares, and $15$ is not. The first numbers that fail are
 
 $$7,\ 15,\ 23,\ 28,\ 31,\ 39,\ 47,\ 55,\ 60 .$$
 
@@ -35,9 +35,9 @@ So $8b + 7$ is never a sum of three squares. And if $4n = x^2 + y^2 + z^2$, then
 For integers $a, b \ge 0$ the number $4^a(8b + 7)$ is not a sum of three squares of integers.
 :::
 
-Does every other number succeed? The tables say so. But how can one prove it? Primes do not help, since there is no rule for products. Not even with fractions: such a rule with fractional coefficients would write $15 = 3 \cdot 5$ as a sum of three squares of fractions, and we shall see that this is impossible. [With real numbers it is impossible too][^odd].
+Does every other positive integer succeed? The tables say so. But how can one prove it? We cannot take sums for the primes and multiply them, since there is no rule for products. Not even with fractions: such a rule with fractional coefficients would write $15 = 3 \cdot 5$ as a sum of three squares of fractions, and we shall see that this is impossible. [Real coefficients do not help either][^odd].
 
-[^odd]: [In an odd dimension from $3$ on there is no bilinear rule for products of sums of squares](/atom/nt.counting-squares.no-odd-rule).
+[^odd]: We mean a rule like that for two or four squares: each new number is a sum of products of an old number from the first sum and one from the second, with fixed real numbers before them. Such a rule is called *bilinear*. [For an odd number of squares from $3$ on there is none](/atom/nt.counting-squares.no-odd-rule).
 
 ::drills eight
 
@@ -68,7 +68,7 @@ The denominator has fallen from $17$ to $5$. The nearest integer point is now $(
 
 ## Why the denominator falls
 
-Let $x$ be a point with $x \cdot x = n$, whose coordinates are fractions with the common denominator $t$. Let $y$ be an integer point, $y \ne x$. We calculate the second point once in general. On the line the points are $y + s(x - y)$. Such a point lies on the sphere if $|y + s(x - y)|^2 = n$, that is,
+Let $n$ be an integer and $x$ a point with $x \cdot x = n$, whose coordinates are fractions with the common denominator $t$. Let $y$ be an integer point, $y \ne x$. We calculate the second point once in general. On the line the points are $y + s(x - y)$. Such a point lies on the sphere if $|y + s(x - y)|^2 = n$, that is,
 
 $$s^2|x - y|^2 + 2s\, y \cdot (x - y) + (y \cdot y - n) = 0 .$$
 
@@ -77,12 +77,12 @@ The solution $s = 1$ gives $x$. So the other one is $s' = \dfrac{y \cdot y - n}{
 :::pause
 Let $t' = t|x - y|^2$. Show that $t'$ is an integer. Then write the second point with the denominator $t'$.
 +++
-$t|x - y|^2 = tn - 2(tx) \cdot y + t(y \cdot y)$, and $tx$ has integer coordinates. So $t'$ is an integer. The second point is
+As $x \cdot x = n$, we have $t|x - y|^2 = tn - 2(tx) \cdot y + t(y \cdot y)$, and $n$ and the coordinates of $tx$ are integers. So $t'$ is an integer. The second point is
 $$y + s'(x - y) = y + \frac{(y \cdot y - n)(tx - ty)}{t'} .$$
 The numerator has integer coordinates.
 :::
 
-*So one can take as new denominator the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
+*So one can take as new denominator the old one times the square of the distance to the integer point.* For $\frac{61}{17}$ this is $17 \cdot \frac5{17} = 5$. If $x$ itself has integer coordinates, we are done. If not, and if the distance is less than $1$, the denominator falls. And how far is it at most to the nearest integer point? Each coordinate can be brought to a distance of at most $\frac12$. So the square of the distance is at most $\frac14, \frac24, \frac34$ for one, two and three coordinates. *This is always less than $1$.* Since denominators cannot fall for ever, one ends with $1$.
 
 :::atom nt.counting-squares.fractions-to-integers | From fractions to integers
 Let $k \in \{1, 2, 3\}$. If an integer is a sum of $k$ squares of fractions, it is a sum of $k$ squares of integers.
@@ -106,7 +106,7 @@ The estimate failed, and not the line. If all four coordinates are halves of odd
 
 ## Three parts make a theorem
 
-Now we have to find three *fractions*. For this there is a strong tool: the theorem of Hasse and Minkowski. [An equation of this kind has a solution in fractions, if it fails neither at a prime nor among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). (It *fails at* a prime $p$ if it has no solution other than zero in the $p$-adic numbers.) There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
+Now we have to find three *fractions*. For this there is a strong tool: the theorem of Hasse and Minkowski. We use it for $x^2 + y^2 + z^2 = nw^2$ with a positive integer $n$. [This equation has a solution in fractions, not all of them zero, if it fails neither at a prime nor among the real numbers](/read/dev.nt.quadratic.hasse-minkowski.one-new-prime). (It *fails at* a prime $p$ if it has no solution in the $p$-adic numbers but the one with four zeros, and in the same way among the real numbers.) In such a solution $w$ is not $0$, since otherwise $x = y = z = 0$ too. So one can divide by $w^2$, and $n$ is a sum of three squares of fractions. There it is a problem with a solution that a positive integer $n$ is a sum of three squares of fractions exactly if it is not of the form $4^a(8b + 7)$. We use this result here, without proving it again.
 
 :::pause
 Put the parts together. And why do the numbers $4^a(8b + 7)$ fail even with fractions?
@@ -124,7 +124,7 @@ A positive integer is a sum of three squares of integers if and only if it does 
 This was your rule:
 :::
 
-Adrien-Marie Legendre and Carl Friedrich Gauss proved this around $1800$. From $8b + 7$ one can take away a square $1$, and $8b + 6$ is allowed. So the theorem on four squares follows again. But [four squares have a much simpler proof](/read/dev.nt.squares.four.the-bad-case).
+Adrien-Marie Legendre and Carl Friedrich Gauss proved this around $1800$. From $4^a(8b + 7)$ one can take away the square $4^a$, and $4^a(8b + 6)$ is allowed. So the theorem on four squares follows again. But [four squares have a much simpler proof](/read/dev.nt.squares.four.the-bad-case).
 
 ::drills three
 
@@ -150,10 +150,10 @@ In July $1796$ Gauss wrote in his diary: "EUREKA! num $= \Delta + \Delta + \Delt
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Three squares are never $7$ modulo $8$. If their sum is divisible by $4$, all three numbers are even.
-- A line through a fractional point of the sphere and an integer point meets the sphere again in a fractional point.
+- A line through a fractional point of the sphere and an integer point meets the sphere again in a fractional point, or it only touches the sphere.
 - As new denominator one can take the old one times the square of the distance. In dimensions up to $3$ the nearest integer point is closer than $1$.
 - So for two and three squares it is enough to find fractions.
-- Exactly the numbers $4^a(8b + 7)$ need a fourth square.
+- Exactly the numbers $4^a(8b + 7)$ with integers $a, b \ge 0$ need a fourth square.
 :::
 
 *What comes next?* [With four squares one can even say how many ways there are.](/read/dev.nt.squares.four-ways.eight-times)

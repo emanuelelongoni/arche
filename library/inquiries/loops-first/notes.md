@@ -24,7 +24,7 @@ Opened on 30 December 2026. The works of the persons named were not opened thems
 
 ## On trust
 
-That a closed line without crossings goes round each dot at most once, that a deformation of polygons between the nails can be replaced by steps across small triangles, that the three moves are enough, that an endless periodic line without double points cuts the plane into an upper and a lower part, that exactly those words can be pulled together that the rules of the discs make empty, the theorems of Smale, Perelman, Novikov, Boone, Haken and Higman, and what is said to be known about the two rules at the end.
+That a closed line that does not meet itself goes round each dot at most once, that a deformation of polygons between the nails can be replaced by steps across small triangles, that the three moves are enough, Wirtinger's theorem on the threads round a rope, that an endless periodic line without double points cuts the plane into an upper and a lower part, that every closed line in a space of rings and discs can be deformed onto the rings, and that two words give the same line, up to deformation with the beginning held, exactly if the rules of the discs carry one into the other, the theorems of Smale, Perelman, Novikov, Boone, Haken and Higman, and what is said to be known about the two rules at the end.
 
 ## Theorems
 

@@ -19,7 +19,7 @@ export default function Circle() {
   const terms = Array.from({ length: (at + 1) / 2 }, (_, i) => 2 * i + 1);
   return (
     <div className="duo">
-      <svg viewBox="-125 -125 250 250" className="art sq__small" role="img" aria-label={`The ${crossings(r)} crossings in a disc with the radius ${r}`}>
+      <svg viewBox="-125 -125 250 250" className="art sq__small" role="img" aria-label={`The ${crossings(r)} crossings besides the centre in a disc with the radius ${r}`}>
         <circle r={r * u} className="sq__disc" />
         <path d={dots} className="sq__dots" style={{ strokeWidth: Math.max(2.6, u * 0.34) }} />
         <path d="M-4 0H4M0 -4V4" className="sq__ring" />
@@ -37,7 +37,7 @@ export default function Circle() {
         </p>
         <p aria-live="polite">
           Four times this is <b>{shown}</b>
-          {shown === crossings(r) ? ", the number of crossings." : `, ${Math.abs(shown - crossings(r))} too ${shown > crossings(r) ? "many" : "few"}.`} The area is {(Math.PI * n).toFixed(1)}.
+          {shown === crossings(r) ? ", the number of crossings besides the centre." : `, ${Math.abs(shown - crossings(r))} too ${shown > crossings(r) ? "many" : "few"}.`} The area is about {(Math.PI * n).toFixed(1)}.
         </p>
       </div>
     </div>

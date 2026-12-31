@@ -7,7 +7,7 @@
     scope: To be written.
 - id: collector
   place: '"How long does the red card need?"'
-  claim: The mean of T is n(1 + 1/2 + ... + 1/n), for n = 52 between 235.9 and 236.0. After 445 moves P(T > k) < 0.01.
+  claim: T has the same distribution as the number of independent uniform draws from n pictures until each has occurred. The mean of T is n(1 + 1/2 + ... + 1/n), for n = 52 between 235.9 and 236.0. It is at least n log n and at most n log n + n. After 445 moves P(T > k) < 0.01.
   lean:
     status: open
     scope: To be written.
@@ -23,10 +23,24 @@
   lean:
     status: open
     scope: To be written.
+- id: cutoff
+  place: '"And before that?"'
+  claim: For every epsilon in (0, 1) there is a c such that for all large n the distance is more than 1 - epsilon after at most n log n - cn moves and less
+    than epsilon after at least n log n + cn moves.
+  lean:
+    status: open
+    scope: To be written.
 - id: to-the-top
   place: The problem "From anywhere to the top"
-  claim: If a uniformly chosen card is put on top in each move, the order at the first time at which every card has been chosen is uniform, given the value
+  claim: If in each move a card is chosen uniformly, independently of all earlier choices, and put on top, the order at the first time at which every card has been chosen is uniform, given the value
     of this time.
+  lean:
+    status: open
+    scope: To be written.
+- id: riffle
+  place: '"And before that?"'
+  claim: In the model of Gilbert, Shannon and Reeds the distance for 52 cards is about 0.334 after 7 shuffles, more than 0.01 after 12 and less than 0.01
+    after 13.
   lean:
     status: open
     scope: To be written.

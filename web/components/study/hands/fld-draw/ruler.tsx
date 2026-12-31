@@ -17,7 +17,7 @@ const photo = ([x, y]: P): P => {
   return [60 + (1.35 * (x - 60)) / w, 250 + ((y - 250) * 1.05) / w];
 };
 
-/** Four lines with a ruler halve a segment if a parallel is given. The same drawing in a photograph does not. */
+/** Five lines with a ruler halve a segment if a parallel is given. The same drawing in a photograph does not. */
 export default function Ruler() {
   const [s, setS] = useState<P>([170, 60]);
   const [seen, setSeen] = useState(0);
@@ -38,9 +38,9 @@ export default function Ruler() {
   return (
     <>
       <Choose names={["The table", "A photograph of it"]} at={seen} on={setSeen} label="What you look at" />
-      <p>{seen ? "Every line is a line, and the same lines meet in the same points." : "The line above is parallel to AB. Drag the free point S, or move it with the arrow keys."}</p>
+      <p>{seen ? "Every line is still a line. Where two lines met on the table, their pictures meet in the picture of that point. Parallel lines may meet now." : "The line above is parallel to AB. Drag the free point S, or move it with the arrow keys."}</p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 360 290" className="art" role="group" aria-label="A segment, a second line and four lines of a ruler">
+        <svg ref={svg} viewBox="0 0 360 290" className="art" role="group" aria-label="A segment, a second line and five lines of a ruler">
           <path d={d(A, B)} className="drw__crease" />
           <path d={d([40, 150], [320, 150])} className="drw__crease" />
           {[d(s, A), d(s, B), d(A, f), d(B, e), d(s, m)].map((k, i) => (
@@ -58,7 +58,7 @@ export default function Ruler() {
           {seen ? <circle cx={look(s)[0]} cy={look(s)[1]} r={5} className="drw__open" /> : <Grip svg={svg} x={s[0]} y={s[1]} now={Math.round(s[0])} kind="a" label="The free point S" move={go} nudge={(k, up) => (up ? go(s[0], s[1] - 6 * k) : go(s[0] + 6 * k, s[1]))} />}
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
-          <p className="big">{seen ? `The marked point divides AB in the ratio ${share.toFixed(2)} to ${(1 - share).toFixed(2)}.` : "The marked point is the midpoint of AB."}</p>
+          <p className="big">{seen ? `The marked point divides the segment in the picture about in the ratio ${share.toFixed(2)} to ${(1 - share).toFixed(2)}.` : "The marked point is the midpoint of AB."}</p>
           <p>{seen ? "A ruler cannot know whether it draws on the table or on the photograph." : "Wherever S stands, the last line meets AB at the same place."}</p>
         </div>
       </div>

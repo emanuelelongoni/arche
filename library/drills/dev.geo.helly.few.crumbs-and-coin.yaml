@@ -3,7 +3,7 @@ piles:
 - name: slide
   title: Sliding and splitting
   show: 3
-  note: '*Look at the signs.* A relation with the sum zero has a positive and a negative side. The two sides are the two groups.'
+  note: '*Look at the signs.* Take a relation whose coefficients have the sum zero and are not all zero. Then both signs occur. The points with a positive coefficient are one group, and all others are the other one.'
   items:
   - id: dev.geo.helly.few.crumbs-and-coin/split-of-four
     marks: {purpose: split-a-relation, capability: apply, about: [geo.convex.radon], needs: [], world: points of the plane, load: 1, belief: Two groups
@@ -69,8 +69,8 @@ piles:
   - id: dev.geo.helly.few.crumbs-and-coin/how-many-are-needed
     marks: {purpose: count-the-dimension, capability: recognise, about: [geo.helly.two-ways], needs: [], world: spaces of any dimension, load: 1}
     form: choice
-    question: A colour is mixed from ten given paints. A colour is described by three numbers, the shares of red, green and blue light, and mixing averages
-      these numbers. What is the smallest number of the ten paints that is always enough for the same colour?
+    question: A colour is mixed from ten given paints. A colour is described by three numbers between $0$ and $1$, the strengths of its red, green and blue light. Each of the three can be
+      chosen freely, so colours can also be brighter or darker. In this model mixing averages these numbers, with weights that are not negative. What is the smallest number of the ten paints that is always enough for the same colour?
     options:
     - $4$
     - $3$
@@ -83,14 +83,15 @@ piles:
     - Slide along a relation.
     answer: 0
     explanation: The colours are points of $\mathbb{R}^3$, and mixtures are averages with weights that are not negative. So $3 + 1 = 4$ paints are enough.
-      A colour in the middle of four paints that do not lie in one plane really needs all four.
+      Fewer are not always enough. Let one paint be $(1, 0, 0)$, one $(0, 1, 0)$, one $(0, 0, 1)$ and the other seven $(0, 0, 0)$. For the colour
+      $\left(\frac14, \frac14, \frac14\right)$ each of the first three must have the weight $\frac14$, and the last quarter must come from a fourth paint.
     lean:
       status: open
       scope: To be written.
 - name: helly
   title: How many at a time?
   show: 3
-  note: '*What is being looked for?* Ask how many numbers describe it. One more than this is the number to test. Then ask whether the sets are convex, and, if there are infinitely many, whether they are compact.'
+  note: '*What is being looked for?* Ask how many numbers describe it. If there are $n$ of them, groups of at most $n + 1$ are enough under the hypotheses of the theorem, and for some shapes smaller ones are. Then ask whether the sets are convex, and, if there are infinitely many, whether they are compact.'
   items:
   - id: dev.geo.helly.few.crumbs-and-coin/which-may-be-tested
     marks: {purpose: check-the-hypotheses, capability: recognise, about: [geo.convex.helly], needs: [], world: sets in the plane, load: 2, belief: Helly's
@@ -116,8 +117,9 @@ piles:
     - 3
     explanation: Triangles, discs and half-planes are convex. For finitely many of them nothing else is needed, and the sets need not be closed. The discs
       of the third family are compact, and besides they have the given point in common. A circle is not convex. Take four points that do not lie on one
-      circle, no three of them on a line, and the four circles through three of them each. Any three of these circles have one of the points in common,
-      and all four have none. The half-planes $x \ge k$ have no common point at all.
+      circle, no three of them on a line, and the four circles through three of them each. Any three of these circles have one of the points in common.
+      But all four have none. Let the points be $A, B, C, D$. The circles through $A, B, C$ and through $A, B, D$ are different and meet in $A$ and $B$,
+      so nowhere else. The circle through $B, C, D$ does not contain $A$, and the one through $A, C, D$ does not contain $B$. The half-planes $x \ge k$ have no common point at all.
     lean:
       status: open
       scope: To be written.
@@ -134,7 +136,7 @@ piles:
     notes:
     - ''
     - How many at a time must one test on a line?
-    - Two guests who overlap a little are enough to refute this.
+    - Let $25$ guests stay from one to three o'clock, and the others from two to four.
     - The time is a line, not a plane.
     answer: 0
     explanation: 'The stays are intervals on the line of time, and $n = 1$. So two at a time are enough. One can also see it directly: at the moment when
@@ -151,11 +153,11 @@ piles:
     lines:
     - For each $i$ there is a point $x_i$ that lies in the three sets other than $C_i$.
     - So $C_1$ contains $x_2, x_3, x_4$, and therefore every average of these three with weights that are not negative.
-    - The middle of $x_1, x_2, x_3, x_4$ is an average of $x_2, x_3, x_4$, after a slide along a relation.
+    - After a slide along a relation the middle of $x_1, x_2, x_3, x_4$ is an average of $x_2, x_3, x_4$ with weights that are not negative.
     - In the same way the middle lies in the other three sets.
     answer: 2
-    explanation: Sliding removes *some* point, and one cannot choose which one. If $x_1$ is a corner of the hull that lies far away, the middle cannot be
-      written without it. For $(0,0), (4,0), (0,4), (1,1)$ the middle has the first coordinate $\frac54$, and without $(4,0)$ one gets at most $1$.
+    explanation: Sliding removes *some* point, and one cannot choose which one. It need not remove $x_1$. For $x_1 = (4,0)$, $x_2 = (0,0)$, $x_3 = (0,4)$, $x_4 = (1,1)$ the middle has the first coordinate $\frac54$, and each average without $x_1$, with weights that are not negative, has
+      at most $1$.
     lean:
       status: open
       scope: To be written.
@@ -163,7 +165,7 @@ piles:
     marks: {purpose: count-the-dimension, capability: apply, about: [geo.helly.coin], needs: [], world: a photograph, load: 2}
     form: choice
     question: A square frame is to contain all twenty bright points of a photograph. The sides of the frame are parallel to the edges of the picture. It
-      has a fixed size and may only be shifted. What is the smallest number of points that it is always enough to test at a time?
+      has a fixed size and may only be shifted. What is the smallest number of points that it is always enough to test at a time, for this shape?
     options:
     - $2$
     - $3$
@@ -171,12 +173,12 @@ piles:
     - $20$
     notes:
     - ''
-    - This is right for any convex shape. What is special about this one?
+    - This is enough for any convex shape that is only shifted. What is special about this one?
     - One of the four sides could be tested on its own, but look at one direction at a time.
     - Convexity saves most of the work.
     answer: 0
     explanation: 'The place of the frame has two coordinates, and each is asked for separately: the frame covers a point if both of its coordinates lie
-      in certain intervals. On a line two at a time are enough. So if any two of the points fit in the frame, then all do.'
+      in certain intervals. On a line two at a time are enough. So if any two of the points fit in the frame, then all do. To test one point at a time is not enough. A single point always fits, but two of the twenty points may be farther apart from left to right than the side of the frame.'
     lean:
       status: open
       scope: To be written.

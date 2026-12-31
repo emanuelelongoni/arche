@@ -4,8 +4,9 @@ piles:
   title: Which parameters are good?
   show: 2
   place: after the first attempt with sequences
-  note: '*Follow a solution to the limit.* Let the good parameters tend to a limit and watch what the solutions do. If they
-    stay in some bounded closed part, nothing can go wrong. If they run away, look closer.'
+  note: '*Follow a solution to the limit.* Let the good parameters tend to a limit and watch what the solutions do. For a
+    closed condition in the plane nothing can go wrong if they stay in a bounded interval, because a subsequence then tends
+    to a solution at the limit. If they run away, look closer.'
   items:
   - id: dev.top.tube.projection.light-from-above/closed-shadows
     marks:
@@ -37,9 +38,10 @@ piles:
     - 0
     - 2
     - 3
-    explanation: The good parameters are $a \ge 0$, $a > 0$, $a \le \frac14$, $-1 \le a \le 1$, and $a > 0$. In three cases
-      the set is closed though the unknown is not bounded. So a compact unknown is enough, but for a single condition it is
-      not necessary.
+    explanation: The good parameters are $a \ge 0$, $a > 0$, $a \le \frac14$, $-1 \le a \le 1$, and $a > 0$. For the third
+      equation let first $a \ne 0$. Then it is quadratic and has a real solution exactly if $1 - 4a \ge 0$. For $a = 0$ it
+      says $x + 1 = 0$ and has the solution $-1$. In three cases the set is closed though the unknown is not bounded. So a
+      compact unknown is enough, but for a single condition it is not necessary.
     lean:
       status: open
       scope: To be written.
@@ -65,8 +67,9 @@ piles:
     - 1/4
     - '4'
     - 1/4
-    explanation: In the first three the end of the allowed interval gives the end of the shadow. In the last one $a = -\frac{1
-      + x}{x^2}$, and this is largest at $x = -2$. There it is $\frac14$.
+    explanation: In the first three the end of the allowed interval gives the end of the shadow. In the last one $x = 0$ is
+      no solution, and $a = -\frac{1 + x}{x^2}$. With $y = \frac1x$ this is $-y - y^2 = \frac14 - (y + \frac12)^2$. So $a$
+      is never greater than $\frac14$, and it is $\frac14$ for $y = -\frac12$, that is, at $x = -2$.
     lean:
       status: open
       scope: To be written.
@@ -114,7 +117,8 @@ piles:
   show: 2
   place: after the pause on the polynomial
   note: '*How much room is there above?* At each point of the line over the parameter there is some room to both sides. A
-    tube needs a smallest one. If the unknown is compact, it can always be had.'
+    tube needs one positive width that is not greater than any of these rooms. If the unknown is compact, there always is
+    one.'
   items:
   - id: dev.top.tube.projection.light-from-above/widest-tube
     marks:
@@ -232,8 +236,9 @@ piles:
     answer:
     - 1
     - 3
-    explanation: The second family has the common point $0$, and so has the fourth, since $\sin 0 = 0$. In the first the points
-      run away, in the third the point $0$ is missing in all sets, and in the last $\sqrt2$ is missing in the space.
+    explanation: The second family has the common point $0$, and so has the fourth, since $\sin 0 = 0$. In the first no number
+      is greater than all $n$. In the third a number $x > 0$ is not in the set for $n > \frac1x$, and the other numbers are
+      in no set. In the last a common point would have $x^2 = 2$, and there is no such fraction.
     lean:
       status: open
       scope: To be written.

@@ -40,7 +40,7 @@ Put the corner between the sides $a$ and $b$ at $0$, and let $u$ and $v$ be the 
 
 $$\langle u, v\rangle = u_1v_1 + u_2v_2, \qquad \det(u, v) = u_1v_2 - u_2v_1 .$$
 
-*The first one is a matter of lengths.* If one multiplies out $|u - v|^2$, one finds $c^2 = a^2 + b^2 - 2\langle u, v\rangle$. *The second one is the area:* $|\det(u, v)|$ is the area of the parallelogram on $u$ and $v$, so it is $2F$, if $F$ is the area of the triangle.
+*The first one is a matter of lengths.* If one multiplies out $|u - v|^2$, one finds $c^2 = a^2 + b^2 - 2\langle u, v\rangle$. *The second one is a matter of area.* The vector $n = \frac1a(-u_2, u_1)$ has the length $1$ and is perpendicular to $u$. So the height of the triangle over the side $u$ is $|\langle n, v\rangle| = \frac{|\det(u, v)|}a$. If $F$ is the area of the triangle, then $2F = |\det(u, v)|$.
 
 :::pause
 We know the first number and want the second. Compute the sum of their squares.
@@ -86,7 +86,7 @@ Not every three positive numbers are the sides of a triangle. With $1$, $1$ and 
 
 $$D = (a + b + c)(-a + b + c)(a - b + c)(a + b - c) .$$
 
-In a triangle this is $16F^2$, so it is positive. Is the converse true? Heron's formula cannot tell, since it begins with "Let a triangle be given". And there is a reason to be careful. *A product of four factors is also positive if two of them are negative.*
+In a triangle this is $16F^2$, so it is positive. Is the converse true? Heron's formula cannot tell, since it begins with "Let a triangle be given". And there is a reason to be careful. *A product of four factors is also positive if two of them are negative and the other two positive.*
 
 :::pause
 Can two of the three factors $-a + b + c$, $a - b + c$, $a + b - c$ be negative at the same time, if $a, b, c > 0$?
@@ -99,7 +99,7 @@ So if $D > 0$, then all three factors are positive. This says that each of the t
 :::pause
 Put $A = (0, 0)$ and $B = (c, 0)$. Where must $C = (p, q)$ be, if $|AC| = b$ and $|BC| = a$? Where do you need $D > 0$?
 +++
-From $p^2 + q^2 = b^2$ and $(p - c)^2 + q^2 = a^2$ one gets $p = \frac{b^2 + c^2 - a^2}{2c}$ by subtraction. Then $q^2 = b^2 - p^2 = \frac{4b^2c^2 - (b^2 + c^2 - a^2)^2}{4c^2}$. The numerator is $D$, by the same two factorisations as before. So $q = \frac{\sqrt D}{2c}$ is a number exactly if $D \ge 0$, and the three points are not on one line exactly if $D > 0$.
+From $p^2 + q^2 = b^2$ and $(p - c)^2 + q^2 = a^2$ one gets $p = \frac{b^2 + c^2 - a^2}{2c}$ by subtraction. Then $q^2 = b^2 - p^2 = \frac{4b^2c^2 - (b^2 + c^2 - a^2)^2}{4c^2}$. The numerator is $D$, by the same two factorisations as before. So there is such a real number $q$ exactly if $D \ge 0$, namely $q = \frac{\sqrt D}{2c}$ or $q = -\frac{\sqrt D}{2c}$. With these $p$ and $q$ both equations hold. The three points are not on one line exactly if $D > 0$, and then there are two places for $C$, above and below the line $AB$. For the construction one of them is enough.
 :::
 
 :::atom geo.shapes.from-sides | One product decides
@@ -124,7 +124,7 @@ What is the sum of the three factors in brackets? How large can their product be
 The sum is $3p - 2(a + b + c) = p$. The [geometric mean][^means] of positive numbers is at most their arithmetic mean, with equality only if all are equal. So the product is at most $\left(\frac p3\right)^3$.
 :::
 
-[^means]: For three positive numbers: $\sqrt[3]{xyz} \le \frac{x + y + z}3$.
+[^means]: Write the three positive numbers as $r^3$, $t^3$, $w^3$. Then $r^3 + t^3 + w^3 - 3rtw = \frac12(r + t + w)\bigl((r - t)^2 + (t - w)^2 + (w - r)^2\bigr) \ge 0$. So $rtw$ is at most the arithmetic mean, and it is equal only for $r = t = w$.
 
 So $16F^2 \le \frac{p^4}{27}$, and
 
@@ -141,12 +141,12 @@ D &= 2xy + 2yz + 2zx - x^2 - y^2 - z^2 \\
 &= (x + y + z)^2 - 2(x^2 + y^2 + z^2) .
 \end{aligned}$$
 
-Take $(x, y, z)$ as a point of space. Its distance from $0$ has the square $x^2 + y^2 + z^2$, and $x + y + z$ is $\sqrt3$ times the length of its shadow on the line $x = y = z$. So $D > 0$ says that the arrow from $0$ to the point is less than $\sqrt{\frac32}$ times as long as its shadow. [This is a round double cone][^cone] around the line $x = y = z$. We take the half with $x + y + z > 0$. All points inside it have three positive coordinates. For $D = 4xy - (x + y - z)^2$, so $D > 0$ needs $xy > 0$, and in the same way $yz > 0$ and $zx > 0$. So all three have the same sign, and as their sum is positive, all are positive.
+Take $(x, y, z)$ as a point of space, and allow for a moment all real coordinates. Its distance from $0$ has the square $x^2 + y^2 + z^2$, and $|x + y + z|$ is $\sqrt3$ times the length of its shadow on the line $x = y = z$. So $D > 0$ says that the arrow from $0$ to the point is less than $\sqrt{\frac32}$ times as long as its shadow. [This is a round double cone][^cone] around the line $x = y = z$. We take the half with $x + y + z > 0$. All points inside it have three positive coordinates. For $D = 4xy - (x + y - z)^2$, so $D > 0$ needs $xy > 0$, and in the same way $yz > 0$ and $zx > 0$. So all three have the same sign, and as their sum is positive, all are positive.
 
 [^cone]: ![cone]
-  The cone, seen from the side. The axis belongs to the equilateral triangles and the boundary to three points on one line.
+  The cone, seen from the side. The points of the axis other than $0$ belong to the equilateral triangles. The points of the boundary with positive coordinates belong to three different points on one line. If a coordinate is $0$, some of the three points coincide.
 
-*The squares of the sides of all triangles fill the inside of a round cone.* On the axis are the equilateral triangles. Three linear inequalities have become one of degree two, and the corners of the region have disappeared. What the direction around the axis means is not yet clear.
+*The squares of the sides of all triangles fill the inside of a round cone.* On the axis are the equilateral triangles. Three linear inequalities have become one of degree two (with $x + y + z > 0$), and the region has no edges any more. Only the tip at $0$ is left. What the direction around the axis means is not yet clear.
 
 :::write whole-proof proof | Heron's formula, from memory
 A triangle has the sides $a$, $b$, $c$ and the area $F$. Show without looking back that $16F^2 = (a + b + c)(a + b - c)(c + a - b)(c - a + b)$.
@@ -172,9 +172,9 @@ The sides do not lie, but [a drawing of a triangle may](/read/dev.geo.triangle.d
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If a triangle is known up to moves, everything that moves respect is a function of its sides. Then one may ask for the formula.
-- The scalar product and the determinant of two arrows are two views of one thing. The sum of their squares is known, so each gives the other up to its sign. The lost sign is the second opening of the hinge.
+- The scalar product and the determinant of two arrows are two views of one thing. The sum of their squares is known, so each gives the other up to its sign. For given lengths, the other sign of the scalar product gives the second opening of the hinge with the same area, if the angle is not right. The other sign of the determinant gives the mirror image.
 - If an answer cannot depend on a choice, look for a form in which the choice is not seen.
-- A formula that is proved for all triangles says nothing about three numbers that are not known to come from one. The converse needs a construction.
+- Heron's formula shows that three numbers with $16F^2 \le 0$ do not come from a triangle. It does not show that three numbers with a positive value do. The converse needs a construction.
 :::
 
 ## Problems
@@ -194,7 +194,7 @@ Two numbers are known, up to their order, if one knows their sum and their produ
 +++
 (a) Both perimeters are $26$, so $s = 13$. The first area has the square $13 \cdot 6 \cdot 6 \cdot 1$, the second $13 \cdot 9 \cdot 2 \cdot 2$. Both are $13 \cdot 36$, so both triangles have the area $6\sqrt{13}$. *Perimeter and area do not know the triangle.*
 
-(b) Let $s$, $F$ and $c$ be known. Put $x = s - a$ and $y = s - b$. Then $x + y = 2s - a - b = c$, and $xy = \frac{F^2}{s(s - c)}$, where $s - c > 0$. So the sum and the product of $x$ and $y$ are known, and $x, y$ are the two solutions of one quadratic equation. With them $a = s - x$ and $b = s - y$ are known up to their order.
+(b) Let $s$, $F$ and $c$ be known. Put $x = s - a$ and $y = s - b$. Then $x + y = 2s - a - b = c$, and $xy = \frac{F^2}{s(s - c)}$, where $s - c > 0$. So the sum and the product of $x$ and $y$ are known, and $x, y$ are the two solutions of the quadratic equation $T^2 - cT + \frac{F^2}{s(s - c)} = 0$, or both are its only solution. With them $a = s - x$ and $b = s - y$ are known up to their order.
 
-(c) Look for two triples of positive numbers with the same sum and the same product, as $6, 6, 1$ and $9, 2, 2$. The sum is $s$, and $s$ times the product is $F^2$. The sides are the sums of two of the numbers, and any three positive numbers give a triangle in this way, since each sum of two is smaller than the two other sums together.
+(c) Look for two triples of positive whole numbers with the same sum and the same product, as $6, 6, 1$ and $9, 2, 2$. They must differ in more than the order. The sum is $s$, and $s$ times the product is $F^2$. The sides are the sums of two of the numbers, and any three positive numbers give a triangle in this way, since each sum of two is smaller than the two other sums together. Different triples give different triangles, because the numbers are $s$ minus the sides. If one multiplies both triples by the same whole number $k \ge 2$, one gets a new pair, with $k$ times the perimeter and $k^2$ times the area.
 :::

@@ -20,8 +20,11 @@ lemma conj_pow_ten {a b : G} (h : b * a * b⁻¹ = a ^ 10) :
   | k + 1 => by
     have hassoc : b ^ (k + 1) * a * (b ^ (k + 1))⁻¹ =
         b * (b ^ k * a * (b ^ k)⁻¹) * b⁻¹ := by
-      rw [pow_succ', pow_succ', mul_inv_rev]
-      simp [mul_assoc]
+      calc
+        b ^ (k + 1) * a * (b ^ (k + 1))⁻¹
+            = (b * b ^ k) * a * (b * b ^ k)⁻¹ := by rw [pow_succ']
+        _ = (b * b ^ k) * a * ((b ^ k)⁻¹ * b⁻¹) := by rw [mul_inv_rev]
+        _ = b * (b ^ k * a * (b ^ k)⁻¹) * b⁻¹ := by simp [mul_assoc]
     have hp := map_pow (MulAut.conj b) a (10 ^ k)
     rw [MulAut.conj_apply, MulAut.conj_apply] at hp
     rw [hassoc, conj_pow_ten h k, hp, h, ← pow_mul, ← pow_succ']
@@ -91,40 +94,42 @@ lemma decimals_repeat_iff (n : ℕ) :
     DecimalsRepeatAfter (1 / 7) n ↔ 7 ∣ 10 ^ n - 1 := by
   have h7 : (7 : ℚ) ≠ 0 := by norm_num
   have hpow : 1 ≤ 10 ^ n := Nat.one_le_pow n 10 (by norm_num)
-  have hsplit : (10 : ℚ) ^ n * (1 / 7) - 1 / 7 = ((10 : ℚ) ^ n - 1) / 7 := by
+  have hcast : ((10 ^ n - 1 : ℕ) : ℚ) = (10 : ℚ) ^ n - 1 := by
+    rw [Nat.cast_sub hpow, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+  have hsplit : (10 : ℚ) ^ n * (1 / 7) - 1 / 7 = ((10 ^ n - 1 : ℕ) : ℚ) / 7 := by
+    rw [hcast]
     field_simp
   constructor
   · rintro ⟨z, hz⟩
     rw [hsplit] at hz
-    have : (10 : ℚ) ^ n - 1 = 7 * (z : ℚ) := (eq_mul_of_div_eq_right h7 hz)
-    have hZ : ((10 ^ n - 1 : ℕ) : ℤ) = 7 * z := by
-      rw [Nat.cast_sub hpow, Nat.cast_pow] at this
-      exact_mod_cast this
-    exact Int.ofNat_dvd.mpr ⟨z, hZ.symm⟩
-  · intro h
-    obtain ⟨k, hk⟩ := h
+    have hQ : ((10 ^ n - 1 : ℕ) : ℚ) = z * 7 := (div_eq_iff h7).mp hz
+    have hZ : ((10 ^ n - 1 : ℕ) : ℤ) = z * 7 := by exact_mod_cast hQ
+    exact Int.natCast_dvd_natCast.mp ⟨z, by rw [hZ, mul_comm]; norm_cast⟩
+  · intro ⟨k, hk⟩
     refine ⟨k, ?_⟩
     rw [hsplit, hk]
-    simp [Nat.cast_mul]
+    push_cast
+    field_simp
 
 lemma inv_eq_pow {a : G} {n : ℕ} (ha : a ^ n = 1) (hn : 1 ≤ n) : a⁻¹ = a ^ (n - 1) := by
   apply inv_eq_of_mul_eq_one_right
-  rw [← pow_succ, Nat.sub_add_cancel hn, ha]
+  rw [← pow_succ', Nat.sub_add_cancel hn, ha]
 
-/-- Every element of `⟨a, b⟩` is some `a^i * b^j`. -/
 lemma mem_closure_pair_pow {a b : G} {n : ℕ} (ha : a ^ 7 = 1) (hb : b ^ n = 1)
     (h : b * a * b⁻¹ = a ^ 10) (hn : 1 ≤ n)
     {x : G} (hx : x ∈ Subgroup.closure ({a, b} : Set G)) :
     ∃ i j : ℕ, x = a ^ i * b ^ j := by
   induction hx using Subgroup.closure_induction'' with
   | mem y hy =>
-    rcases hy with (rfl | rfl | _)
+    rcases (Set.mem_insert_iff.mp hy) with (rfl | hy)
     · exact ⟨1, 0, by simp⟩
-    · exact ⟨0, 1, by simp⟩
+    · rw [Set.mem_singleton_iff] at hy; subst hy
+      exact ⟨0, 1, by simp⟩
   | inv_mem y hy =>
-    rcases hy with (rfl | rfl | _)
+    rcases (Set.mem_insert_iff.mp hy) with (rfl | hy)
     · exact ⟨6, 0, by simp [inv_eq_pow ha (by norm_num)]⟩
-    · exact ⟨0, n - 1, by simp [inv_eq_pow hb hn]⟩
+    · rw [Set.mem_singleton_iff] at hy; subst hy
+      exact ⟨0, n - 1, by simp [inv_eq_pow hb hn]⟩
   | one => exact ⟨0, 0, by simp⟩
   | mul y z _ _ hy hz =>
     obtain ⟨i, j, rfl⟩ := hy
@@ -137,24 +142,28 @@ lemma mem_closure_pair_pow {a b : G} {n : ℕ} (ha : a ^ 7 = 1) (hb : b ^ n = 1)
       _ = a ^ i * a ^ (i' * 10 ^ j) * (b ^ j * b ^ j') := by simp [mul_assoc]
       _ = a ^ (i + i' * 10 ^ j) * b ^ (j + j') := by rw [pow_add, pow_add]
 
+lemma mem_closure_generators {a b : G} :
+    a ∈ Subgroup.closure ({a, b} : Set G) ∧ b ∈ Subgroup.closure ({a, b} : Set G) := by
+  constructor
+  · exact Subgroup.subset_closure (Set.mem_insert _ _)
+  · exact Subgroup.subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+
 lemma card_closure_le {a b : G} {n : ℕ} (ha : a ^ 7 = 1) (hb : b ^ n = 1)
     (h : b * a * b⁻¹ = a ^ 10) (hn : 1 ≤ n) {d : ℕ} (hd : a ^ d = 1) (hdpos : 1 ≤ d) :
     Nat.card (Subgroup.closure ({a, b} : Set G)) ≤ d * n := by
   let f : Fin d × Fin n → Subgroup.closure ({a, b} : Set G) := fun p =>
-    ⟨a ^ p.1.val * b ^ p.2.val, by
-      apply mul_mem <;> exact pow_mem (Subgroup.subset_closure (by aesop)) _⟩
+    ⟨a ^ p.1.val * b ^ p.2.val, mul_mem
+      (pow_mem mem_closure_generators.1 _) (pow_mem mem_closure_generators.2 _)⟩
   have hf : Function.Surjective f := by
     intro ⟨x, hx⟩
     obtain ⟨i, j, rfl⟩ := mem_closure_pair_pow ha hb h hn hx
     refine ⟨(⟨i % d, Nat.mod_lt _ (by omega)⟩, ⟨j % n, Nat.mod_lt _ (by omega)⟩), ?_⟩
     ext
     simp [f, pow_eq_pow_mod i hd, pow_eq_pow_mod j hb]
-  have : Finite (Subgroup.closure ({a, b} : Set G)) :=
-    Finite.of_surjective f hf
-  simpa [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin] using
-    Fintype.card_le_of_surjective f hf
+  have : Finite (Subgroup.closure ({a, b} : Set G)) := Finite.of_surjective f hf
+  have hcard := Nat.card_le_card_of_surjective f hf
+  simpa [Nat.card_prod, Nat.card_fin] using hcard
 
--- Affine model on remainders modulo 7: x ↦ x + 1 and x ↦ 10x.
 def shift : Equiv.Perm (ZMod 7) where
   toFun x := x + 1
   invFun x := x - 1
@@ -171,19 +180,20 @@ lemma shift_pow (k : ℕ) (x : ZMod 7) : (shift ^ k) x = x + k := by
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ, Equiv.Perm.mul_apply, shift_apply, ih]
-    ring
+    rw [pow_succ', Equiv.Perm.mul_apply, shift_apply, ih, Nat.cast_succ]
+    abel
 
 lemma scale_pow (k : ℕ) (x : ZMod 7) : (scale ^ k) x = (10 : ZMod 7) ^ k * x := by
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ, Equiv.Perm.mul_apply, scale_apply, ih]
+    rw [pow_succ', Equiv.Perm.mul_apply, scale_apply, ih]
     ring
 
 lemma shift_pow_seven : shift ^ 7 = 1 := by
   ext x
-  simp [shift_pow]
+  rw [shift_pow, ZMod.natCast_self, add_zero]
+  rfl
 
 lemma scale_pow_six : scale ^ 6 = 1 := by
   ext x
@@ -195,7 +205,8 @@ lemma scale_inv_apply (x : ZMod 7) : scale⁻¹ x = (10 : ZMod 7)⁻¹ * x := by
   calc
     10 * scale⁻¹ x = scale (scale⁻¹ x) := (scale_apply _).symm
     _ = x := Equiv.apply_symm_apply _ _
-    _ = 10 * ((10 : ZMod 7)⁻¹ * x) := by rw [← mul_assoc, mul_inv_cancel₀ (by decide), one_mul]
+    _ = 10 * ((10 : ZMod 7)⁻¹ * x) := by
+        rw [← mul_assoc, mul_inv_cancel₀ (by decide), one_mul]
 
 lemma conj_scale_shift : scale * shift * scale⁻¹ = shift ^ 10 := by
   ext x
@@ -204,7 +215,9 @@ lemma conj_scale_shift : scale * shift * scale⁻¹ = shift ^ 10 := by
       simp [Equiv.Perm.mul_apply]
     _ = 10 * ((10 : ZMod 7)⁻¹ * x + 1) := by
       simp [scale_apply, shift_apply, scale_inv_apply]
-    _ = x + 10 := by ring
+    _ = 10 * ((10 : ZMod 7)⁻¹ * x) + 10 := by simp [mul_add]
+    _ = x + 10 := by
+      rw [← mul_assoc, mul_inv_cancel₀ (by decide), one_mul]
     _ = (shift ^ 10) x := by simp [shift_pow]
 
 lemma orderOf_shift : orderOf shift = 7 := by
@@ -228,7 +241,7 @@ lemma affine_inj {i i' : ZMod 7} {j j' : ℕ} (hj : j < 6) (hj' : j' < 6)
   have h10 : (10 : ZMod 7) ^ j = (10 : ZMod 7) ^ j' := by
     simpa using h1
   have hfin : IsOfFinOrder (10 : ZMod 7) :=
-    isOfFinOrder_iff_orderOf_pos.2 (by rw [orderOf_ten_zmod]; norm_num)
+    orderOf_pos_iff.1 (by rw [orderOf_ten_zmod]; norm_num)
   have : j ≡ j' [MOD 6] := by
     rw [← orderOf_ten_zmod]
     exact hfin.pow_eq_pow_iff_modEq.1 h10
@@ -237,9 +250,6 @@ lemma affine_inj {i i' : ZMod 7} {j j' : ℕ} (hj : j < 6) (hj' : j' < 6)
   exact ⟨hi, this⟩
 
 lemma gcd_seven_9999 : Nat.gcd 7 (10 ^ 4 - 1) = 1 := by
-  norm_num
-
-lemma gcd_seven_999999 : Nat.gcd 7 (10 ^ 6 - 1) = 7 := by
   norm_num
 
 lemma not_seven_dvd_9999 : ¬ 7 ∣ 9999 := by
@@ -255,9 +265,130 @@ lemma least_n {a b : G} {n : ℕ} (hn : 1 ≤ n) (ha : a ^ 7 = 1) (hb : b ^ n = 
     (h : b * a * b⁻¹ = a ^ 10) (hord : orderOf a = 7) : 6 ≤ n := by
   have hdvd := orderOf_dvd_gcd ha hb h
   rw [hord] at hdvd
-  have : 7 ∣ 10 ^ n - 1 := Nat.dvd_trans (Nat.gcd_dvd_right 7 _) hdvd
+  have : 7 ∣ 10 ^ n - 1 := Nat.dvd_trans hdvd (Nat.gcd_dvd_right 7 _)
   have : 6 ∣ n := seven_dvd_ten_pow_sub_one_iff.1 this
   exact Nat.le_of_dvd hn this
+
+lemma ofAdd_pow_val {n : ℕ} [NeZero n] (x : Multiplicative (ZMod n)) :
+    (Multiplicative.ofAdd (1 : ZMod n)) ^ (Multiplicative.toAdd x).val = x := by
+  apply Equiv.injective (Multiplicative.toAdd : Multiplicative (ZMod n) ≃ ZMod n)
+  simp [toAdd_pow, nsmul_eq_mul, toAdd_ofAdd, ZMod.natCast_val]
+
+lemma zpowers_ofAdd_one_eq_top (n : ℕ) [NeZero n] :
+    Subgroup.zpowers (Multiplicative.ofAdd (1 : ZMod n)) = ⊤ := by
+  rw [Subgroup.eq_top_iff']
+  intro x
+  rw [Subgroup.mem_zpowers_iff]
+  refine ⟨(Multiplicative.toAdd x).val, ?_⟩
+  rw [zpow_natCast, ofAdd_pow_val]
+
+abbrev Aff : Type := ↥(Subgroup.closure ({shift, scale} : Set (Equiv.Perm (ZMod 7))))
+
+lemma shift_mem_closure : shift ∈ Subgroup.closure ({shift, scale} : Set (Equiv.Perm (ZMod 7))) :=
+  mem_closure_generators.1
+
+lemma scale_mem_closure : scale ∈ Subgroup.closure ({shift, scale} : Set (Equiv.Perm (ZMod 7))) :=
+  mem_closure_generators.2
+
+lemma affine_to_closure_inj :
+    Function.Injective fun p : Fin 7 × Fin 6 =>
+      (⟨shift ^ p.1.val * scale ^ p.2.val,
+        mul_mem (pow_mem shift_mem_closure _) (pow_mem scale_mem_closure _)⟩ : Aff) := by
+  intro p q h
+  have heq : shift ^ p.1.val * scale ^ p.2.val = shift ^ q.1.val * scale ^ q.2.val :=
+    Subtype.ext_iff.mp h
+  have hij := affine_inj (i := (p.1 : ZMod 7)) (i' := (q.1 : ZMod 7)) p.2.isLt q.2.isLt heq
+  exact Prod.ext hij.1 (Fin.ext hij.2)
+
+lemma affine_to_closure_surj :
+    Function.Surjective fun p : Fin 7 × Fin 6 =>
+      (⟨shift ^ p.1.val * scale ^ p.2.val,
+        mul_mem (pow_mem shift_mem_closure _) (pow_mem scale_mem_closure _)⟩ : Aff) := by
+  intro ⟨x, hx⟩
+  obtain ⟨i, j, rfl⟩ := mem_closure_pair_pow shift_pow_seven scale_pow_six conj_scale_shift
+    (by norm_num) hx
+  refine ⟨(⟨i % 7, Nat.mod_lt _ (by omega)⟩, ⟨j % 6, Nat.mod_lt _ (by omega)⟩), ?_⟩
+  ext
+  simp [pow_eq_pow_mod i shift_pow_seven, pow_eq_pow_mod j scale_pow_six]
+
+lemma card_aff : Nat.card Aff = 42 := by
+  let f : Fin 7 × Fin 6 → Aff := fun p =>
+    ⟨shift ^ p.1.val * scale ^ p.2.val,
+      mul_mem (pow_mem shift_mem_closure _) (pow_mem scale_mem_closure _)⟩
+  have hcard : Nat.card (Fin 7 × Fin 6) = Nat.card Aff :=
+    Nat.card_congr (Equiv.ofBijective f ⟨affine_to_closure_inj, affine_to_closure_surj⟩)
+  have : Nat.card (Fin 7 × Fin 6) = 42 := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
+  omega
+
+lemma aff_generated :
+    Subgroup.closure ({(⟨shift, shift_mem_closure⟩ : Aff),
+      ⟨scale, scale_mem_closure⟩} : Set Aff) = ⊤ := by
+  rw [eq_top_iff]
+  intro x _
+  obtain ⟨i, j, hij⟩ := mem_closure_pair_pow shift_pow_seven scale_pow_six conj_scale_shift
+    (by norm_num) x.property
+  have : x = (⟨shift, shift_mem_closure⟩ : Aff) ^ i *
+      (⟨scale, scale_mem_closure⟩ : Aff) ^ j := by
+    ext
+    simp [hij]
+  rw [this]
+  exact mul_mem (pow_mem (Subgroup.subset_closure (Set.mem_insert _ _)) _)
+    (pow_mem (Subgroup.subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))) _)
+
+lemma exists_n_six :
+    ∃ (G : Type) (_ : Group G) (a b : G),
+      a ^ 7 = 1 ∧ b ^ 6 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧ orderOf a = 7 :=
+  ⟨Equiv.Perm (ZMod 7), inferInstance, shift, scale,
+    shift_pow_seven, scale_pow_six, conj_scale_shift, orderOf_shift⟩
+
+lemma exists_group_42 :
+    ∃ (G : Type) (_ : Group G) (a b : G),
+      a ^ 7 = 1 ∧ b ^ 6 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧
+      Subgroup.closure ({a, b} : Set G) = ⊤ ∧ Nat.card G = 42 := by
+  refine ⟨Aff, inferInstance, ⟨shift, shift_mem_closure⟩, ⟨scale, scale_mem_closure⟩, ?_⟩
+  refine ⟨?pow7, ?pow6, ?conj, aff_generated, card_aff⟩
+  · apply Subtype.ext
+    rw [Subgroup.coe_pow, Subgroup.coe_mk, shift_pow_seven, Subgroup.coe_one]
+  · apply Subtype.ext
+    rw [Subgroup.coe_pow, Subgroup.coe_mk, scale_pow_six, Subgroup.coe_one]
+  · apply Subtype.ext
+    rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow,
+      Subgroup.coe_mk, Subgroup.coe_mk]
+    exact conj_scale_shift
+
+lemma exists_group_4 :
+    ∃ (G : Type) (_ : Group G) (a b : G),
+      a ^ 7 = 1 ∧ b ^ 4 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧
+      Subgroup.closure ({a, b} : Set G) = ⊤ ∧ Nat.card G = 4 := by
+  let b : Multiplicative (ZMod 4) := Multiplicative.ofAdd 1
+  refine ⟨Multiplicative (ZMod 4), inferInstance, 1, b, ?_⟩
+  have hb : b ^ 4 = 1 := by
+    dsimp [b]
+    rw [← ofAdd_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_self, ofAdd_zero]
+  have htop : Subgroup.closure ({(1 : Multiplicative (ZMod 4)), b} : Set _) = ⊤ := by
+    rw [Subgroup.closure_insert_one, ← Subgroup.zpowers_eq_closure]
+    exact zpowers_ofAdd_one_eq_top 4
+  refine ⟨by simp, hb, by simp, htop, ?_⟩
+  rw [Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card]
+
+lemma one_div_seven_eq : (1 : ℚ) / 7 = (142857 : ℚ) / 999999 := by
+  norm_num
+
+lemma digits_one_seventh :
+    (List.range' 1 6).map (fun k => (10 ^ k / 7) % 10) = [1, 4, 2, 8, 5, 7] := by
+  decide
+
+lemma decimals_not_repeat_before {k : ℕ} (hk1 : 1 ≤ k) (hk2 : k < 6) :
+    ¬ DecimalsRepeatAfter (1 / 7) k := by
+  intro h
+  have : 7 ∣ 10 ^ k - 1 := (decimals_repeat_iff k).1 h
+  have : 6 ∣ k := seven_dvd_ten_pow_sub_one_iff.1 this
+  have : 6 ≤ k := Nat.le_of_dvd hk1 this
+  omega
+
+lemma decimals_repeat_six : DecimalsRepeatAfter (1 / 7) 6 :=
+  (decimals_repeat_iff 6).2 (seven_dvd_ten_pow_sub_one_iff.2 (by decide))
 
 theorem main :
     ((1 : ℚ) / 7 = (142857 : ℚ) / 999999) ∧
@@ -268,12 +399,12 @@ theorem main :
     (∀ n : ℕ, 7 ∣ 10 ^ n - 1 ↔ 6 ∣ n) ∧
     (∀ {G : Type*} [Group G] (a b : G) (n : ℕ),
       1 ≤ n → a ^ 7 = 1 → b ^ n = 1 → b * a * b⁻¹ = a ^ 10 → orderOf a = 7 → 6 ≤ n) ∧
-    (∃ (G : Type*) (_ : Group G) (a b : G),
+    (∃ (G : Type) (_ : Group G) (a b : G),
       a ^ 7 = 1 ∧ b ^ 6 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧ orderOf a = 7) ∧
     (∀ {G : Type*} [Group G] (a b : G),
       a ^ 7 = 1 → b ^ 6 = 1 → b * a * b⁻¹ = a ^ 10 →
       Nat.card (Subgroup.closure ({a, b} : Set G)) ≤ 42) ∧
-    (∃ (G : Type*) (_ : Group G) (a b : G),
+    (∃ (G : Type) (_ : Group G) (a b : G),
       a ^ 7 = 1 ∧ b ^ 6 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧
       Subgroup.closure ({a, b} : Set G) = ⊤ ∧ Nat.card G = 42) ∧
     (¬ 7 ∣ 9999) ∧
@@ -282,9 +413,21 @@ theorem main :
     (∀ {G : Type*} [Group G] (a b : G),
       a ^ 7 = 1 → b ^ 4 = 1 → b * a * b⁻¹ = a ^ 10 →
       Nat.card (Subgroup.closure ({a, b} : Set G)) ≤ 4) ∧
-    (∃ (G : Type*) (_ : Group G) (a b : G),
+    (∃ (G : Type) (_ : Group G) (a b : G),
       a ^ 7 = 1 ∧ b ^ 4 = 1 ∧ b * a * b⁻¹ = a ^ 10 ∧
       Subgroup.closure ({a, b} : Set G) = ⊤ ∧ Nat.card G = 4) := by
-  sorry
+  refine ⟨one_div_seven_eq, digits_one_seventh, ?_, decimals_repeat_six,
+    decimals_repeat_iff, fun n => seven_dvd_ten_pow_sub_one_iff,
+    ?least, exists_n_six, ?le42, exists_group_42, not_seven_dvd_9999,
+    ?aone, ?le4, exists_group_4⟩
+  · intro k hk1 hk2; exact decimals_not_repeat_before hk1 hk2
+  · intro G _ a b n hn ha hb h hord; exact least_n hn ha hb h hord
+  · intro G _ a b ha hb h
+    simpa using card_closure_le ha hb h (by norm_num) ha (by norm_num)
+  · intro G _ a b ha hb h; exact a_eq_one_of_n_four ha hb h
+  · intro G _ a b ha hb h
+    have : a = 1 := a_eq_one_of_n_four ha hb h
+    have hd : a ^ 1 = 1 := by simp [this]
+    simpa using card_closure_le ha hb h (by norm_num) hd (by norm_num)
 
 end Trial

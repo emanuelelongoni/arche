@@ -41,7 +41,8 @@ export default function Chords() {
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 400" className="art art--square" role="group" aria-label={`The sum of the zigzags, the chord over the interval left after ${n} halvings, and below the slopes of all chords so far`}>
-          <rect className="rl-wash" x={round(X(a))} y={30} width={round(Math.max(1.5, X(b) - X(a)))} height={206} />
+          <rect className="rl-wash" x={X(a)} y={30} width={X(b) - X(a)} height={206} />
+          {n > 7 && <path className="rl-thin" d={`M${round(X((a + b) / 2))} 30V236`} />}
           <path className="rl-pale" d={curve} />
           <path className="axis" d={`M${L} 236H${R}`} />
           <path className="rl-b" d={`M${round(X(a))} ${round(Y(T(a)))}L${round(X(b))} ${round(Y(T(b)))}`} />
@@ -59,7 +60,7 @@ export default function Chords() {
           <p>{tail ? "From some place on all digits are 0, and the slopes grow without end." : "Each slope differs by 1 from the one before, so they never settle."}</p>
         </Said>
       </div>
-      <p className="lab">Below, the slopes after 0, 1, 2, … halvings. Their scale is chosen so that the first thirty fit.</p>
+      <p className="lab">Below, the slopes after 0, 1, 2, … halvings. Their scale is chosen so that the first thirty fit.{n > 7 && " The interval is now too narrow to be seen well. The thin upright line shows where it is."}</p>
     </>
   );
 }

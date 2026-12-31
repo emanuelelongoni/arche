@@ -4,7 +4,7 @@ piles:
   title: Walks of slopes
   show: 2
   place: after the argument with both ends
-  note: '*Each digit is a step.* The slope of a chord can be read off from the binary digits of the point. Then ask why one looks at chords over intervals
+  note: '*Each digit is a step.* Begin between two neighbouring integers and halve, always keeping the half that contains the point, and the right one if the point is in the middle. The slope of the chord over it can be read off from the binary digits of the point. Then ask why one looks at chords over intervals
     that contain the point.'
   items:
   - id: dev.ana.second-proofs.nowhere.one-more-wish/digits-to-slopes
@@ -106,15 +106,15 @@ piles:
       load: 1
       belief: A steep function must leave a narrow ribbon.
     form: numbers
-    question: A polynomial $p$ on $[0, 1]$ has slopes between $-3$ and $3$. Let $s(u)$ be the distance from $u$ to the nearest integer and $g(x) = p(x) + \frac1{10}s(Kx)$ with a whole number $K \ge 1$. Over a straight piece of the zigzag each chord of $g$ has a slope of absolute value at least $\frac K{10} - 3$. What is the least $K$ for which this bound is greater than $5$? And how far apart are $g$ and $p$ at most?
+    question: A polynomial $p$ on $[0, 1]$ has slopes between $-3$ and $3$. Let $s(u)$ be the distance from $u$ to the nearest integer and $g(x) = p(x) + \frac1{10}s(Kx)$ with a whole number $K \ge 1$. Over a straight piece of the zigzag each chord of $g$ has a slope of absolute value at least $\frac K{10} - 3$. What is the least $K$ for which this bound is greater than $5$? And what is the greatest value of $|g(x) - p(x)|$ on $[0, 1]$?
     rows:
     - The least $K$
-    - The gap between $g$ and $p$ is at most
+    - The greatest value of $|g(x) - p(x)|$
     answer:
     - 81
     - 1/20
     explanation: The pieces of $\frac1{10}s(Kx)$ have the slopes $\pm\frac K{10}$. We need $\frac K{10} - 3 > 5$, that is, $K > 80$. And $s$ is at most
-      $\frac12$, so the gap is at most $\frac1{20}$, whatever $K$ is. Steepness costs no height.
+      $\frac12$, so the gap is at most $\frac1{20}$, whatever $K$ is, and it is $\frac1{20}$ at $x = \frac1{2K}$. Steepness costs no height.
     lean:
       status: open
       scope: To be written.
@@ -180,7 +180,7 @@ piles:
     question: Do most continuous functions $f$ on $[0, 1]$ have $f(x) \ne 0$ for all *fractions* $x$ at once?
     answer: true
     explanation: For a single $x$ the functions with $f(x) = 0$ form a closed set, and it contains no ribbon, since one can add a small constant. The fractions
-      can be put on a list. So together these sets are meagre. Many of these functions have zeros, but only at other numbers.
+      can be put on a list. So together these sets are meagre. So most functions are not $0$ at any fraction. They may have zeros at other numbers. Every function closer than $\frac12$ to $x - \frac12$ has a zero, and most of these have their zeros only at numbers that are not fractions.
     lean:
       status: open
       scope: To be written.

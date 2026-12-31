@@ -148,7 +148,7 @@ So the answer is: exactly if the two rods in the direction $y$ do not have the s
 :::
 
 :::try fourparallel
-Can four of the six rods run in the same direction?
+Can six rods hold the block if four of them run in the same direction?
 +++ Ours
 No. The four edges in the direction $x$ give equations for the three numbers $t_1, \omega_2, \omega_3$ only. So at most three of these four equations are independent. The two other rods give two more. So at most five of the six equations are independent, and some motion is left.
 :::
@@ -410,7 +410,7 @@ The velocity at $(x,y,z)$ is $t + \omega \times (x,y,z)$, which is
 $$\begin{aligned} \bigl(\;&qz - \tfrac{q-p}2 y,\\ &p + \tfrac{q-p}2 x - pz,\\ &q - p + py - qx\;\bigr) . \end{aligned}$$
 On the first rod, $y = z = 0$, the first coordinate is $0$. On the second one, $x = 0$ and $z = 1$, the second coordinate is $p - p = 0$. On the third one, $x = y = 1$, the last coordinate is $q - p + p - q = 0$. At $(1,0,\frac12)$ the first coordinate is $\frac q2$ and the second one is $p + \frac{q-p}2 - \frac p2 = \frac q2$. They are equal, so the product with $(1,-1,0)$ is $0$. The four rods leave no other motions: their equations determine $t_1$, $t_2$, $t_3$ and $\omega_3$ one after the other, as soon as $\omega_1 = p$ and $\omega_2 = q$ are chosen.
 
-$\omega \cdot t = pq + \frac{(q-p)^2}2 = \frac{p^2 + q^2}2$. This is positive unless $p = q = 0$. So $h > 0$. *Whatever the block does, it screws in the same sense*, the sense of an ordinary screw. Seen in a mirror, the four rods would only allow screws of the other sense. For let $Q$ be the reflection in a plane through $0$. It turns the sense of a cross product round, $Q(\omega \times x) = -(Q\omega) \times (Qx)$. So the mirror image of the motion $(\omega, t)$ is $(-Q\omega,\; Qt)$, and its $h$ is $-h$. If the mirror stands elsewhere, everything is shifted as well, and a shift does not change $h$.
+$\omega \cdot t = pq + \frac{(q-p)^2}2 = \frac{p^2 + q^2}2$. This is positive unless $p = q = 0$. So $h > 0$. *Whatever the block does, it screws in the same sense*, the sense of an ordinary screw. Seen in a mirror, the four rods would only allow screws of the other sense. For let $Q$ be the reflection in a plane through $0$. It turns the sense of a cross product round, $Q(\omega \times x) = -(Q\omega) \times (Qx)$. So the mirror image of the motion $(\omega, t)$ is $(-Q\omega,\; Qt)$, and its $h$ is $-h$. If the mirror stands elsewhere, the whole picture is moved by some vector $b$ as well. A field $t' + \omega' \times x$ then becomes $t' + \omega' \times (x - b)$. The new term $-\omega' \times b$ is perpendicular to $\omega'$, so $\omega' \cdot t'$ and $h$ stay the same.
 :::
 
 :::found
@@ -422,12 +422,12 @@ Four independent rods leave two independent motions. One equation of degree two 
 
 Five independent rods leave one motion, up to a factor. Then the last rod is easy to judge. It must not allow this motion. If the rod ends at the point $a$ of the block, look at the velocity $v(a)$ of the motion that is left. *The sixth rod is wasted exactly if it stands perpendicular to $v(a)$, or if $v(a) = 0$.*
 
-Suppose that a screw about an upright axis is left, with $h = 1$ and $\omega$ of length $1$. At the distance $r$ from the axis a point goes sideways with the speed $r$, and up with the speed $1$.
+Suppose that a screw about an upright axis is left, with $h = 1$. Of its multiples we take the one for which $\omega$ has the length $1$ and points up. At the distance $r$ from the axis a point goes sideways with the speed $r$, and up with the speed $1$.
 
 :::piece useless
 :::
 
-*Choose a distance from the axis. Then find the slope at which a rod is wasted.* We look horizontally towards the axis, and the rod lies in the plane of the picture.
+*Choose a distance from the axis. Then find the slope at which a rod is wasted.* We look horizontally towards the axis, and the point is in front of it, so it goes to the right. The rod lies in the plane of the picture.
 
 :::try slopes
 Which slope is wasted at the distance $r$? What are all wasted rods at one point, also those that do not lie in the plane of the picture? What happens for points on the axis, and for points far away?
@@ -439,11 +439,11 @@ In space all wasted rods at the point $a$ form the plane through $a$ perpendicul
 
 So through every point of space there is a whole plane full of wasted lines, one for each direction in the plane. For a turn it is the plane that contains the point and the axis, and on the axis itself every line is wasted. For a real screw, go away from the axis along a horizontal ray. At the beginning the plane is horizontal. Then it turns about the ray, more and more towards the upright, and never gets there.
 
-If the last rod is nearly wasted, the block is held in the sense of our definition. But the equations nearly allow a motion, and a small error in the last rod can make a large difference. Let the first five rods keep their lengths, and let the last one become longer with the speed $e$. If $n$ is the vector of length $1$ along this rod, from the fixed end to $a$, then the block moves with $\frac e{n \cdot v(a)}$ times the motion that the first five leave. This is large if $n \cdot v(a)$ is small. A good sixth rod stands along $v(a)$, at a point where $v(a)$ is long.
+If the last rod is nearly wasted, the block is held in the sense of our definition. But the equations nearly allow a motion, and a small error in the last rod can make a large difference. Let the first five rods keep their lengths, and let the last one become longer with the speed $e$. If $n$ is the vector of length $1$ along this rod, from the fixed end to $a$, then the block moves with $\frac e{n \cdot v(a)}$ times the motion that the first five leave. Choose the multiple of this motion whose largest speed on the block is $1$. Then the largest speed that results is $\frac{|e|}{|n \cdot v(a)|}$. So a small $n \cdot v(a)$ turns a small error into a large effect. A good sixth rod stands along $v(a)$, at a point where $v(a)$ is long.
 
 ## The other side of the same six rows
 
-Until now rods forbade motions. One can also ask what they can carry. A force $F$ that acts at the point $a$ pushes a block and tries to turn it. The turning effect is measured by the vector $a \times F$, the **moment** of the force. For a given force $F$ its length is $|F|$ times the distance of the line of the force from $0$. For a stiff body two sets of forces have the same effect if their sums and the sums of their moments agree. If a rod pushes or pulls the block with the force $f\,d$ at the point $a$, then its effect has six numbers: the force $f\,d$ and its moment $f\,(a \times d)$. These are again the numbers of the rod, times $f$.
+Until now rods forbade motions. One can also ask what they can carry. A force $F$ that acts at the point $a$ pushes a block and tries to turn it. The turning effect is measured by the vector $a \times F$, the **moment** of the force. If $F \ne 0$, the line through $a$ in the direction $F$ is the line of the force, and the length of the moment is $|F|$ times the distance of this line from $0$. If $F = 0$, the moment is $0$. For a stiff body two sets of forces have the same effect if their sums and the sums of their moments agree. If a rod pushes or pulls the block with the force $f\,d$ at the point $a$, then its effect has six numbers: the force $f\,d$ and its moment $f\,(a \times d)$. These are again the numbers of the rod, times $f$.
 
 A load on the block, whatever it consists of, has a total force $F$ and a total moment $M$. The rods carry it if one can choose numbers $f_1, \dots, f_n$ such that
 $$\sum_i f_i\,(d_i,\; a_i \times d_i) = -(F, M) .$$
@@ -467,11 +467,11 @@ A heavy square board rests on four upright legs, one at each corner, and nothing
 +++ A hint
 Let the legs push with $f_1, f_2, f_3, f_4$, in order round the table. Find a choice that is not $0$ and has no effect at all.
 +++ Ours
-No. Let two opposite legs push up with the force $1$, and let the two others pull down with the force $1$. The total force is $0$. The moments cancel too, because the two pairs have the same middle point. So $(1,-1,1,-1)$ has no effect. If $f_1, \dots, f_4$ carry the weight, so do $f_1 + s$, $f_2 - s$, $f_3 + s$, $f_4 - s$. As long as $s$ is so small that no leg has to pull, all these choices are possible. So the equations do not decide. What really happens depends on how much each leg and the floor give way.
+No. Let two opposite legs push up with the force $1$, and let the two others pull down with the force $1$. The total force is $0$. The moments cancel too, because the two pairs have the same middle point. So $(1,-1,1,-1)$ has no effect. If $f_1, \dots, f_4$ carry the board with the weight, so do $f_1 + s$, $f_2 - s$, $f_3 + s$, $f_4 - s$. If all four are positive, they stay positive for every small $s$, and all these choices are possible. So the equations do not decide. What really happens depends on how much each leg and the floor give way.
 
-Can all four legs push? If the weight stands exactly over the middle, each leg can carry a quarter. If it stands near the middle, at the place $(x, y)$ of a square with the side $1$, then the shares $(1-x)(1-y)$, $x(1-y)$, $xy$, $(1-x)y$ of the weight carry it, and all are positive.
+Can all four legs push? Let $p$ be the point of the floor under the common centre of mass of board and weight. If the board is the same everywhere, $p$ is near the middle, as the weight is. If $p = (x, y)$ in a square with the side $1$, then the shares $(1-x)(1-y)$, $x(1-y)$, $xy$, $(1-x)y$ of the total weight carry it, and all are positive if $p$ lies inside the square. For the middle each share is a quarter.
 
-With three legs, not in one line, the forces are determined. An upright leg at $(x_i, y_i)$ has the row $(0,0,1,\; y_i, -x_i, 0)$, and the determinant of the three rows $(1, y_i, -x_i)$ is, up to the sign, twice the area of the triangle. So the three rows are independent, and a weight is a combination of them in one way only. No leg has to pull exactly if the weight stands over the triangle. For the square the same shows that three of the four rows are independent, so there is no other choice without effect than the multiples of $(1,-1,1,-1)$.
+With three legs, not in one line, the forces are determined. An upright leg at $(x_i, y_i)$ has the row $(0,0,1,\; y_i, -x_i, 0)$, and the determinant of the three rows $(1, y_i, -x_i)$ is, up to the sign, twice the area of the triangle. So the three rows are independent, and a load that pushes straight down is a combination of them in one way only. When does no leg have to pull? Let $c_1, c_2, c_3$ be the feet and $p$ the point under the common centre of mass. Divide the three equations by the total weight, and call the shares $\lambda_i$. They say $\sum \lambda_i = 1$ and $\sum \lambda_i c_i = p$. So shares that are all at least $0$ exist exactly if $p$ lies in the triangle, edges included. For the part that the added weight alone causes, put its own place for $p$. For the square the same shows that three of the four rows are independent, so there is no other choice without effect than the multiples of $(1,-1,1,-1)$.
 :::
 
 Exactly six, no more and no less, is a rule of people who build measuring instruments. William Thomson, who became Lord Kelvin, and James Clerk Maxwell described [supports with six points of contact](https://en.wikipedia.org/wiki/Kinematic_coupling) around 1870. One can take the instrument off and put it back, and it stands in the same place.
@@ -507,7 +507,7 @@ So six equations have become one number for each corner. Now $c_1, c_2, c_3$ mus
 :::try threepoints
 Let $B_1, B_2, B_3$ not lie in one line, and let $v_1, v_2, v_3$ be vectors with $(v_i - v_j) \cdot (B_i - B_j) = 0$ for each pair. Show that there is exactly one motion $(\omega, t)$ that gives $B_i$ the velocity $v_i$.
 +++ A hint
-Compare dimensions. The triples $(v_1, v_2, v_3)$ form a space of dimension $9$.
+Compare dimensions. Without the three conditions, all triples $(v_1, v_2, v_3)$ of vectors form a space of dimension $9$.
 +++ Another hint
 Why can a motion give all three corners the velocity $0$ only if it is $0$? Why are the three conditions independent?
 +++ Ours
@@ -616,7 +616,7 @@ Now let the second positions come closer and closer. Then each $m_i$ tends to $a
 Suppose that the rods allow a velocity. Must the thing be able to move? Look at the plate again, with three rods that all point to its middle.
 
 :::try orderly
-The pins on the plate lie at the distance $r$ from its middle, at equal angles. The outer ends lie at the distance $s > r$, on the same three rays. The rods allow a turn about the middle. Show that the plate has no other position with the same lengths, neither near nor far.
+Take three rays from the middle of the plate, $120$ degrees apart. On each of them lies a pin at the distance $r$ from the middle and an outer end at the distance $s$, with $0 < r < s$. The rods allow a turn about the middle. Show that the plate has no other position with the same lengths, neither near nor far.
 +++ A hint
 Let the plate turn by the angle $\theta$ and shift by $t$. Add up the *squares* of the three lengths.
 +++ Another hint
@@ -652,7 +652,7 @@ $$l^2 + 2r^2(1 - \cos\theta) - 2rl\sin\theta .$$
 For a small $\theta$ the length is about $l - r\theta$. So the rods become longer if the plate turns to the right, by about $r|\theta|$. With this $|\theta|$ is about $\frac{0.01}{10} = 0.001$, or $0.06$ degrees.
 :::
 
-*That is what the first instant knows.* If a thing is held in our sense, small errors have small effects near its place, in proportion to the error. (We do not prove this.) If it is not, an error of the size $\varepsilon$ may have an effect of the size $\sqrt\varepsilon$, which is much larger, or the thing really moves. Three parallel rods of the same length that go away to the same side are an example of the last case: the plate swings on them like a seat, and all lengths stay the same.
+*That is what the first instant knows.* If a thing is held in our sense, small errors have small effects near its place, at most in proportion to the error. The middle points show it. Let the rod number $i$ of the length $L_i$ become longer by $e_i$, which may be negative, and let the thing go to a position near the first one. Then $u_i \cdot (m_i - b_i) = L_i e_i + \frac{e_i^2}2$ instead of $0$. Choose six independent rods, or three for the plate. Near the first position their rows, taken at the middle points, are nearly the original ones. So they are still independent, and the inverse of their table stays bounded. So the numbers $\omega$ and $t$ with $u = t + \omega \times m$, and with them all shifts $u$ of points of the thing, are at most a constant times the largest $|e_i|$. If the thing is not held, an error of the size $\varepsilon$ may have an effect of the size $\sqrt\varepsilon$, which is much larger, or the thing really moves. Three parallel rods of the same length that go away to the same side are an example of the last case: the plate swings on them like a seat, and all lengths stay the same.
 
 ## Four problems
 
@@ -711,7 +711,7 @@ A block has six ways to move, and each rod takes away at most one. So one needs 
 
 What can escape? If some line meets the line of each rod or is parallel to it, the block can turn about it. If all rods are perpendicular to one direction, it can be shifted. This one can see. But there is a third way, the screw, and it needs no such line. Then one has to calculate, or to find a better picture, as for the platform, where four planes with a common point or a common direction betray the danger.
 
-A turn, a rod and a force are written with the same six numbers, because each of them has a line. This is why one table answers two questions: what can still move, and what can be carried.
+A turn, a rod and a force that is not $0$ are written with the same six numbers, because each of them has a line. This is why one table answers two questions: what can still move, and what can be carried.
 
 And one should not trust order. Three rods that all point to the middle, six rods that are all alike, a platform after a quarter turn look well made, and none of these things is held.
 :::

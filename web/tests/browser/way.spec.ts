@@ -235,14 +235,30 @@ test("node titles appear over a preview and the full tree without selecting a st
   await expect(stage).toBeFocused();
 });
 
-test("the light that was chosen stays, and the land is walked with the keyboard", async ({ page }) => {
+test("the land has the light of the reader's hour and no buttons for it", async ({ page }) => {
+  // Four corners of the land, as numbers from dark to light.
+  const bright = () =>
+    page.locator("#demo .ground").evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext("2d")!.getImageData(0, c.height - 20, 40, 10).data;
+      return d[0] + d[1] + d[2];
+    });
+  await page.clock.install({ time: new Date(2026, 11, 31, 20, 59, 30) });
   await page.goto("/way");
-  const night = page.getByRole("group", { name: "Light" }).getByRole("button", { name: "Night" });
-  await night.click();
-  await expect(night).toHaveAttribute("aria-pressed", "true");
-  await page.reload();
-  await expect(night).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#demo canvas").focus();
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-light", "evening");
+  await expect(page.locator("#demo .ground")).toBeVisible();
+  await expect(page.getByRole("group", { name: "Light" })).toHaveCount(0);
+  await page.clock.runFor(3000);
+  const evening = await bright();
+  await page.clock.runFor(60_000);
+  await expect(html).toHaveAttribute("data-light", "night");
+  await page.clock.runFor(3000);
+  expect(await bright()).toBeLessThan(evening * 0.8);
+});
+
+test("the land is walked with the keyboard", async ({ page }) => {
+  await page.goto("/way");
+  await page.locator("#demo canvas[role]").focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page.locator(".where .crumb b")).not.toBeEmpty();

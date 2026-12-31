@@ -12,6 +12,8 @@ import "./study.css";
 import "./hands.css";
 import "./goto.css";
 import "./viewbar.css";
+import "../../design/lights.css";
+import { LIGHT_SCRIPT } from "../lib/light";
 import { first } from "../lib/letters";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";
@@ -47,6 +49,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   first();
   return (
     <html lang="en-GB" suppressHydrationWarning className={`${macron.variable} ${mono.variable} ${hand.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
+      </head>
       <body>
         {children}
         <OtherStep />

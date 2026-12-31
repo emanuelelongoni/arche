@@ -36,6 +36,15 @@
   --wash: color-mix(in srgb, var(--you) 8%, #fff);
   color: var(--ink);
 }
+/* The contents stand on a page of the site and take its light. Only the colour of the inquiry is its own. */
+.page .inq--home {
+  --ink: inherit;
+  --quiet: var(--ink-3);
+  --rule: var(--rule-strong);
+}
+[data-light="night"] .page .inq--home :is(.inq__ask, .inq__chapters) {
+  --you: var(--canopy);
+}
 .inq:not(.inq--home) {
   /* The site's own parts on the page, such as the field for an answer, take the colours of the inquiry. */
   --air: #fff;

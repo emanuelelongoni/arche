@@ -1,29 +1,18 @@
 // The country behind a page: the terrain fills it, and what the page says stands before it.
 import { Terrain, plant } from "./terrain.js";
+import { lightNow, onLight } from "../../lib/light";
 
-const KEY = "arche-light";
-const LIGHTS = [
-  ["morning", "Morning", "#ffdca8"],
-  ["day", "Day", "#86c0bd"],
-  ["evening", "Evening", "#e79a86"],
-  ["night", "Night", "#1e3a52"],
-];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-let hour = null,
-  planted = null;
-/** The light somebody chose last in this browser. */
-const light = () => {
-  if (hour) return hour;
-  try {
-    hour = localStorage.getItem(KEY);
-  } catch {}
-  return (hour = LIGHTS.some(([l]) => l === hour) ? hour : "day");
-};
+let planted = null;
+/** Clouds and the pennant are pictures of their own, which the browser moves without drawing anything again. */
+const CLOUD = `<path class="under" d="M40 74h108a13 13 0 0 1 0 26H40a13 13 0 0 1 0-26z"/><path d="M26 34h34a18 18 0 0 1 30-14h20a20 20 0 0 1 20 16h34a12 12 0 0 1 8 22H22a12 12 0 0 1 4-24z"/>`;
+const sky = () => `<div class="sky" aria-hidden="true">${[1, 2, 3, 4].map(() => `<svg viewBox="0 0 190 104">${CLOUD}</svg>`).join("")}</div>`;
+const PENNANT = `<svg class="pennant" viewBox="-4 -4 36 48" aria-hidden="true" hidden><path d="M2 40V2" class="pole pole--edge"/><path d="M2 40V2" class="pole"/><path class="cloth" d="M2 2q10-2 26 9q-15 3-26 10z"/></svg>`;
 
 export const COUNTRY = "The whole library as a country of mountains. What stands higher rests on more. A tree is a chapter, a bough a reading, a leaf a definition or a theorem. Up and down choose a name, Enter goes there, minus goes back.";
 /** The markup of the country. It lies behind everything else in its section, which has the class scene. */
 export const country = (label = COUNTRY) =>
-  `<figure id="demo" class="wood"><canvas tabindex="0" role="application" aria-label="${label}"></canvas><div class="where" aria-live="polite"></div><div class="sun" role="group" aria-label="Light">${LIGHTS.map(([l, name, colour]) => `<button type="button" data-sun="${l}" aria-label="${name}" aria-pressed="${l === light()}"><i style="background:${colour}"></i></button>`).join("")}</div></figure>`;
+  `<figure id="demo" class="wood"><canvas tabindex="0" role="application" aria-label="${label}"></canvas>${sky()}<div class="where" aria-live="polite"></div>${PENNANT}</figure>`;
 
 /** Forgets what is planted, for a page that has fetched the library anew. */
 export const clear = () => ((planted = null), (Terrain.last = null));
@@ -34,7 +23,7 @@ export const home = () => Terrain.last && (Terrain.last.path = []);
  * gives the button that leads to a goal, or nothing. */
 export function mountScene(section, D, { before = [], way, ...hooks }, signal) {
   const canvas = section.querySelector("canvas");
-  section.dataset.sun = light();
+  const pennant = section.querySelector(".pennant");
   /** The room that is left: beside what stands before the land on a wide window, above or below it on a narrow one. */
   let foot = 0;
   const beside = () => getComputedStyle(section).display === "grid";
@@ -82,29 +71,17 @@ export function mountScene(section, D, { before = [], way, ...hooks }, signal) {
   );
   const G = new Terrain(canvas, D, (planted ??= plant(D)), {
     ...hooks,
-    hour: light(),
+    hour: lightNow(),
     room,
     keep: () => (foot > 20 ? [[0, canvas.clientHeight - foot, canvas.clientWidth, canvas.clientHeight]] : []),
-    moved: (path) => {
+    moved: (path, flag) => {
+      pennant.toggleAttribute("hidden", !flag);
+      if (flag) pennant.style.cssText = `height:${(flag.size * 1.2).toFixed(1)}px;transform:translate(${(flag.x - flag.size * 0.15).toFixed(1)}px,${(flag.y - flag.size * 1.1).toFixed(1)}px)`;
       section.classList.toggle("deep", path.length > 0);
       say(path);
     },
   });
-  section.querySelector(".sun").addEventListener(
-    "click",
-    (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      hour = b.dataset.sun;
-      try {
-        localStorage.setItem(KEY, hour);
-      } catch {}
-      section.dataset.sun = hour;
-      section.querySelectorAll("[data-sun]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      G.setHour(hour);
-    },
-    { signal },
-  );
+  onLight((l) => G.setHour(l), signal);
   return G;
 }
 /** The place of an entry or a reading in the country. */

@@ -6,7 +6,9 @@
    ========================================================================= */
 
 
-:root {
+:root,
+.light-now,
+.light-day {
   /* ── Air (surfaces) ──────────────────────────────────────────────────── */
   --air:              #FAFCF7;
   --air-2:            #FFFFFF;
@@ -74,6 +76,21 @@
   --glass-shadow:     0 1px 0 rgba(33,51,40,0.04), 0 24px 48px -36px rgba(33,51,40,0.16);
   --glass-blur:       blur(18px) saturate(1.04);
   --daylight:         linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 320px);
+
+  /* ── The painted country (way finder, map, account) ──────────────────── */
+  --scene-sky:        #CFE5E6;
+  --scene-low:        #EAF3EA;
+  --scene-shore:      #F7F3DF;
+  --scene-sea:        #CFE6DC;
+  --scene-wash:       #FFFFFF; /* laid over the picture by multiplying */
+  --scene-cloud:      #FFFFFC;
+  --scene-ink:        #15281E;
+  --scene-own:        100%; /* how much of the colour of a goal its name has */
+  --scene-halo:       rgb(253 253 240 / 0.84);
+  --read:             #DD8420; /* what has been read is gold */
+  --read-edge:        #C06F14;
+  --read-soft:        #FFE9BD;
+  --shade:            #14322A; /* the colour of a shadow */
 
   /* ── Typography (Newsreader and JetBrains Mono are not bundled; load them or fall back) ────── */
   --font-display: "Newsreader", "STIX Two Text", Georgia, serif;

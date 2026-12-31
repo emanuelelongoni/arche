@@ -1,0 +1,171 @@
+/* =========================================================================
+   The four lights of the site. Morning, day, evening and night take the place
+   of a light and a dark mode. The hour on the reader's clock chooses, and
+   nobody has to: web/lib/light.ts writes it on <html data-light="…">.
+
+   Day is tokens.css itself. The other three are only here, and they only give
+   the tokens other values, so a rule that names its colours by token is right
+   in all four. Never write a fixed colour for a surface or for text.
+
+   .light-now   an element that takes the light of the hour, whatever colours stand around it
+   .light-day   a sheet of paper with inks of its own, which stays as it is by day
+   Printed pages are always day.
+   ========================================================================= */
+
+@media screen {
+  html[data-light="morning"],
+  [data-light="morning"] .light-now {
+    --air: #fdf8ee;
+    --air-2: #fffefa;
+    --air-3: #f6eedc;
+    --air-4: #ebdfc4;
+    --vellum: #f9efd8;
+    --moss-soft: #e4e8c8;
+    --canopy-tint: #e6e8c8;
+    --k-math-soft: #e6e8c8;
+    --ok-soft: #e6e8c8;
+    --glass-fill: rgba(255, 254, 250, 0.62);
+    --daylight: linear-gradient(180deg, rgba(255, 226, 168, 0.34) 0%, rgba(255, 226, 168, 0) 420px);
+    --scene-sky: #fdf3e2;
+    --scene-low: #f2f2dd;
+    --scene-shore: #f9f0d4;
+    --scene-sea: #d3e6d6;
+    --scene-wash: #fff6e8;
+    --scene-cloud: #fffcf5;
+  }
+
+  html[data-light="evening"],
+  [data-light="evening"] .light-now {
+    --air: #f8ebdf;
+    --air-2: #fff8f0;
+    --air-3: #f1ddcd;
+    --air-4: #e5c9b5;
+    --vellum: #f6e0c8;
+    --ink: #2a1c22;
+    --ink-2: #38272d;
+    --ink-3: #644c50;
+    --ink-4: #80676c;
+    --ink-5: #b9a2a2;
+    --sign: #3d2733;
+    --fruit: #cf6d22;
+    --moss: #92985f;
+    --moss-soft: #e6dfba;
+    --sage: #66744a;
+    --canopy: #56633a;
+    --canopy-deep: #3c4527;
+    --canopy-tint: #e8dfbc;
+    --canopy-fg: #fff8f0;
+    --k-math-soft: #e8dfbc;
+    --ok-soft: #e8dfbc;
+    --miss-soft: #f4d0c4;
+    --rule: rgba(66, 36, 44, 0.12);
+    --rule-strong: rgba(66, 36, 44, 0.25);
+    --rule-soft: rgba(66, 36, 44, 0.07);
+    --mastery-unseen: #eedfce;
+    --glass-fill: rgba(255, 248, 240, 0.62);
+    --glass-fill-warm: rgba(248, 235, 223, 0.72);
+    --glass-stroke: rgba(66, 36, 44, 0.12);
+    --daylight: linear-gradient(180deg, rgba(246, 176, 138, 0.3) 0%, rgba(246, 176, 138, 0) 420px);
+    --other: #a5580f;
+    --sun: #a8721c;
+    --k-physics: #456480;
+    --sun-soft: #f8dfb8;
+    --field: #f3e6cf;
+    --scene-sky: #ffe2c4;
+    --scene-low: #fad6c4;
+    --scene-shore: #f7e4cc;
+    --scene-sea: #e2dce6;
+    --scene-wash: #ffdac4;
+    --scene-cloud: #ffe8d6;
+    --scene-ink: #331d27;
+    --scene-own: 72%;
+    --scene-halo: rgb(255 243 228 / 0.84);
+  }
+
+  html[data-light="night"],
+  [data-light="night"] .light-now {
+    color-scheme: dark;
+    --air: #101d25;
+    --air-2: #182933;
+    --air-3: #1d313b;
+    --air-4: #2a434e;
+    --vellum: #232c2a;
+    --ink: #f1efe0;
+    --ink-2: #e2e2d3;
+    --ink-3: #aebcb2;
+    --ink-4: #8b9d96;
+    --ink-5: #5e736f;
+    --sign: #dbe8c6;
+    --fruit: #f0a548;
+    --moss: #87a873;
+    --moss-soft: #2f4839;
+    --sage: #9cba8c;
+    --canopy: #a6c890;
+    --canopy-deep: #c2dcac;
+    --canopy-tint: #2c4638;
+    --canopy-fg: #10201a;
+    --evergreen: #c2dcac;
+    --k-math: #a6c890;
+    --k-math-soft: #2c4638;
+    --k-physics: #93b7d6;
+    --k-physics-soft: #21394b;
+    --k-chemistry: #dcb457;
+    --k-chemistry-soft: #423818;
+    --k-history: #d59d7c;
+    --k-history-soft: #46301f;
+    --k-literature: #b9a2d8;
+    --k-literature-soft: #352c4a;
+    --k-philosophy: #a9bbbe;
+    --k-philosophy-soft: #2b3b40;
+    --k-theology: #dbb06a;
+    --k-theology-soft: #42351c;
+    --rule: rgba(226, 238, 222, 0.13);
+    --rule-strong: rgba(226, 238, 222, 0.28);
+    --rule-soft: rgba(226, 238, 222, 0.07);
+    --mastery-unseen: #22353c;
+    --mastery-learning: #45613f;
+    --mastery-practising: #7a9c66;
+    --mastery-mastered: #c2dcac;
+    --ok: #c2dcac;
+    --ok-soft: #2c4638;
+    --miss: #f3a28c;
+    --miss-soft: #4a2a25;
+    --glass-fill: rgba(24, 41, 51, 0.7);
+    --glass-fill-warm: rgba(16, 29, 37, 0.78);
+    --glass-stroke: rgba(226, 238, 222, 0.13);
+    --glass-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 24px 48px -36px rgba(0, 0, 0, 0.7);
+    --daylight: linear-gradient(180deg, rgba(40, 74, 100, 0.4) 0%, rgba(40, 74, 100, 0) 420px);
+    --redpen: #ff8f80;
+    --sun: #e6b659;
+    --sun-soft: #3d3419;
+    --leaf-warm: #c3cc6e;
+    --leaf-cool: #76bbaa;
+    --field: #1b3038;
+    --other: #f0a05a;
+    --other-soft: #5c3d1c;
+    --shade: #000;
+    --veil: rgba(4, 10, 14, 0.62);
+    --cast: rgba(0, 0, 0, 0.6);
+    --scene-sky: #14263a;
+    --scene-low: #1e3a4e;
+    --scene-shore: #2b4652;
+    --scene-sea: #1a3040;
+    --scene-wash: #4a6a8a;
+    --scene-own: 34%;
+    --scene-cloud: #5c7a98;
+    --scene-ink: #faf3da;
+    --scene-halo: rgb(14 34 48 / 0.84);
+    --read: #ef9d3c;
+    --read-edge: #ffc56b;
+    --read-soft: #5a4218;
+  }
+}
+
+/* The sky is the first thing that says what time it is. */
+.light-now {
+  color: var(--ink);
+}
+.light-day {
+  color-scheme: light;
+  color: var(--ink);
+}

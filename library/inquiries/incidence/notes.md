@@ -12,7 +12,7 @@ Looked up on 29 and 30 December 2026. "Search" means that only the summary of a 
 | Melchior 1940; Sylvester 1893, the question asked again in 1943, Gallai 1944; that Melchior was noticed later | J. Lenchner, R. Sengupta, [In search of Melchior's ordinary points](https://arxiv.org/abs/2608.24656), introduction. The conjecture for all $n$ is called open there, in 2026 |
 | Moulton 1902 | [Moulton plane](https://en.wikipedia.org/wiki/Moulton_plane) |
 | Some point lies on at least $\frac n3 + 1$ lines, 2017 | Z. Han, [A note on weak Dirac conjecture](https://arxiv.org/abs/1701.06266), abstract |
-| The like in every dimension, October 2026 | M. Kroeker, B. Lund, [Ordinary lines, point degrees, and matroid density](https://arxiv.org/abs/2610.21415), abstract: $n + 1 - \frac{2n}{d+1}$ in dimension $d$, also over the complex numbers |
+| The like in every dimension, October 2026 | M. Kroeker, B. Lund, [Ordinary lines, point degrees, and matroid density](https://arxiv.org/abs/2610.21415), abstract: $n + 1 - \frac{2n}{d+1}$ for points that span a space of dimension $d$, also over the complex numbers |
 | Families of bent lines, none with more than $\frac{4n}9$ crossings | B. Lund, G. Purdy, J. Smith, [A pseudoline counterexample to the strong Dirac conjecture](https://arxiv.org/abs/1202.3110), abstract |
 | Székely's way to the theorem of Szemerédi and Trotter | common knowledge; the proof is that of the atom |
 | Jamison; Brouwer and Schrijver; planes with about $\frac43q$ points | M. De Boeck, G. Van de Voorde, [A new lower bound for the size of an affine blocking set](https://arxiv.org/abs/1804.09511), introduction, which names De Beule, Héger, Szőnyi and Van de Voorde for the last |

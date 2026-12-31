@@ -74,7 +74,7 @@ assert.deepEqual(X.tally(xs6), { 2: 3, 3: 6 });
 assert(xs6.every((x) => Math.abs(x.at[0]) < 11.5 && Math.abs(x.at[1]) < 7.5));
 assert.notDeepEqual(X.tally(X.crossings(X.lineStarts)), { 2: 3, 3: 6 });
 const cells = (ls) => {
-  // the pieces, counted by their signs at points beside each crossing and far away
+  // the pieces, counted by the different lists of signs on a small circle around each crossing. In these two pictures every piece has a corner
   const f = ls.map(([[a, b], [c, d]]) => (x, y) => (d - b) * (x - a) - (c - a) * (y - b)), seen = new Set(), look = (x, y) => seen.add(f.map((g) => (g(x, y) > 0 ? 1 : 0)).join(""));
   for (const x of X.crossings(ls)) for (let k = 0; k < 720; k++) look(x.at[0] + 1e-4 * Math.cos((k + 0.5) * Math.PI / 360), x.at[1] + 1e-4 * Math.sin((k + 0.5) * Math.PI / 360));
   return seen.size;

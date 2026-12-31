@@ -513,7 +513,7 @@ So the rule holds. Now lay the coins of Pappus with these lines.
 :::piece bent
 :::
 
-*Pull the six coins on the two long lines*, and change between straight and broken lines. The three other coins are always laid on the crossings. The line through two of them is drawn, and the piece says how far the third is away from it.
+*Pull the six coins on the two long lines*, and change between straight and broken lines. The three other coins are laid on the crossings, wherever they exist. If all three exist, the line through $L$ and $N$ is drawn, and the piece says how far $M$ is away from it. Otherwise it says that two lines are parallel.
 
 With straight lines the three coins are in a row, wherever you pull, if only the three crossings exist. With broken lines they need not be. Leave the six coins where they are at the beginning and change to broken lines. Then eight rows are there, and the ninth is missing. If all nine coins lie on one side of the axis, the ninth row is there again, for on one side the lines are straight.
 
@@ -533,10 +533,10 @@ This picture cannot be pulled straight. Every single line of it can, and every p
 
 So the paper knows two different things. It knows *shores*: what a line separates and what lies between. This is common to straight and bent lines. And it knows *numbers*, with $cd = dc$ and with squares that are not negative. This one sees only with straight lines. The seventh row of seven coins is forbidden twice, once by each. The ninth row of Pappus comes only from the numbers.
 
-Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Zeye Han proved in 2017 that some coin lies on at least $\frac n3 + 1$ of them, and in October 2026 Matthew Kroeker and Ben Lund proved the like in every dimension, also over the complex numbers. It is conjectured that there is a fixed number $C$ such that some coin always lies on at least $\frac n2 - C$ of them. (This is called the *strong Dirac conjecture*.) On the second sheet this says that one of $n$ lines, not all through one point, has at least $\frac n2 - C$ crossings on it. For bent lines, which are called *pseudolines* in the literature, this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
+Where exactly is the border? This is subtle. Among $n$ coins that are not all on one line there is always one that lies on many of the lines. For straight lines Zeye Han proved in 2017 that some coin lies on at least $\frac n3 + 1$ of them, and in October 2026 Matthew Kroeker and Ben Lund proved the like for coins that span a space of any dimension, also over the complex numbers. (What counts is the dimension of the space that the coins span, and not that of the space in which they lie.) It is conjectured that there is a fixed number $C$ such that some coin always lies on at least $\frac n2 - C$ of them. (This is called the *strong Dirac conjecture*.) On the second sheet this says that one of $n$ lines, not all through one point, has at least $\frac n2 - C$ crossings on it. For bent lines, which are called *pseudolines* in the literature, this is false. Lund, George Purdy and Justin Smith found families of $n$ bent lines in 2012 in which no line has more than $\frac{4n}9$ crossings. So if the conjecture is true, its proof must use that the lines are straight.
 
 :::answer 2
-The paper knows that a line has two shores. From this alone it follows for coins that are not all on one line that some lines contain exactly two of them, and that two colours are not enough. Bent lines have shores too. That lines are straight is something else, and this is said by numbers. **Does all this still matter when there are very many coins?**
+The paper knows that a line has two shores. From this alone it follows for lines that do not all go through one point that some crossings belong to exactly two of them, and that two colours are not enough. On the second sheet coins become such lines, and so the same holds for coins. Bent lines have shores too, and for their crossings it is still true. That lines are straight is something else, and this is said by numbers. **Does all this still matter when there are very many coins?**
 :::
 
 :::found
@@ -671,7 +671,7 @@ Mark all $5$ points of one line. Each line that is not parallel to it is hit. Th
 
 Can eight points do it? On this small board a count decides. Suppose that eight marked points hit all lines. If all five points of a line were marked, only three marks would be left for the four lines parallel to it. If just four points of a line were marked, five other lines would go through its fifth point, and there would be only four marks to hit them. So no line has more than three marks. Now take five parallel lines. They share the eight marks, and each gets one, two or three. The most pairs of marks on a common line arise from $3, 2, 1, 1, 1$, and these are $3 + 1 = 4$. There are six directions, so at most $24$ pairs of marks have a line. But eight marks make $28$ pairs, and each pair has a line.
 
-So nine is best modulo $5$. Is $2p - 1$ best for every prime number $p$? The rule that two points have one line, and that lines are parallel or cross, is not strong enough for this, as we shall see. We need the numbers.
+So nine is best modulo $5$. Is $2p - 1$ best for every prime number $p$? We shall prove it for the plane of remainders, and the proof needs the numbers. If one only knows the rule that two points have one line, and that lines are parallel or cross, there is no such bound for all sizes of planes, as we shall see.
 
 ## A polynomial that is nearly always zero
 
@@ -715,13 +715,13 @@ So the nine points are only one case of many. Robert Jamison, and Andries Brouwe
 
 Where did we use more than the rule? At the very beginning. We wrote each line that does not go through $0$ as $ax + by = 1$, and the factor $sa + tb - 1$ says that a point lies on it. This needs a plane whose points are pairs of numbers and whose lines have equations of the first degree. With the rule alone there are names for points and lines, but no polynomial.
 
-And here it really makes a difference. There are finite planes that obey the rule, with exactly one parallel through each point outside a line, and that have no numbers behind them. In some of them fewer points are enough. Jan De Beule, Tamás Héger, Tamás Szőnyi and Geertrui Van de Voorde found planes with $q$ points on each line in which about $\frac43 q$ points hit every line, instead of $2q - 1$. So the theorem is no consequence of the rule. It is something that the numbers know, and it needs no shores, no order and no paper.
+And here it really makes a difference. There are finite planes that obey the rule, with exactly one parallel through each point outside a line, and that have no numbers behind them. In some of them fewer points are enough. Jan De Beule, Tamás Héger, Tamás Szőnyi and Geertrui Van de Voorde found planes with $q$ points on each line in which about $\frac43 q$ points hit every line, instead of $2q - 1$. These numbers $q$ need not be primes. So the rule alone does not give the bound $2q - 1$ for every plane with $q$ points on each line. For the planes of remainders it is something that the numbers know, and it needs no shores, no order and no paper.
 
 The theorem of Pappus holds in the small plane, too, with the same calculation as on paper.
 
 $$\begin{array}{l|ccc}&\text{small}&\text{bent}&\text{paper}\\\hline n\text{ points, }n\text{ lines}&\text{yes}&\text{yes}&\text{yes}\\\text{Melchior}&\text{no}&\text{yes}&\text{yes}\\\text{one colour}&\text{no}&\text{yes}&\text{yes}\\\text{Beck}&\text{no}&\text{yes}&\text{yes}\\\text{Pappus}&\text{yes}&\text{no}&\text{yes}\end{array}$$
 
-A *no* says that the theorem fails in some of these planes. *One colour* is the theorem on two colours. The first row says that there are at least as many lines as points. The points are never all on one line in the first three rows. In the column *bent* each two points shall have a line of the family, as in the plane of Moulton. The $2p - 1$ points are not in the table, because on paper no finite number of points hits every line.
+A *no* says that the theorem fails in some of these planes. *One colour* is the theorem on two colours. The first row says that there are at least as many lines as points. The points are never all on one line in the first three rows. In the column *bent* the rows of Melchior and of one colour speak of crossings: each two bent lines cross exactly once, and they do not all go through one point. The two rows on the number of lines speak of coins, each two of which have a line of the family, and each two lines have at most one common point, as in the plane of Moulton. The $2p - 1$ points are not in the table, because on paper no finite number of points hits every line.
 
 :::answer 3
 There are three sources. The rule that two points have one line gives a little, everywhere. Shores give the missing rows, the colours and the many lines, also when the lines are bent. Numbers give Pappus and the $2p - 1$ points, also when there are no shores. **Are there more sources than these three?**
@@ -813,7 +813,7 @@ The rule alone still has its own secrets. Take a finite plane with $q$ points on
 :::ours
 A sheet of paper knows more about points and lines than the rule that two points have one line.
 
-It knows *shores*. A line cuts it in two, and lines cut it into fields with corners. So if the coins are not all on one line, some lines contain exactly two of them, and two colours are not enough. And very many coins have very many lines, unless a fixed part of them lies on one. All this remains true if the lines are bent, as long as each two cross once at most and each two coins have a line.
+It knows *shores*. A line cuts it in two, and lines cut it into fields with corners. So if the coins are not all on one line, some lines contain exactly two of them, and two colours are not enough. And very many coins have very many lines, unless a fixed part of them lies on one. Much of this remains true if the lines are bent. If each two cross exactly once and they do not all go through one point, some crossings belong to exactly two of them, and two colours are not enough for the lines. And if each two cross once at most and each two coins have a line, very many coins still have very many lines.
 
 It knows *numbers*. Each drawing asks for equations, and for coins that do not fall together and are not in a row by accident. The paper has just the drawings for which the real numbers can do both. So the ninth row of Pappus comes by itself. Bent lines know nothing of it. The small planes do, which have numbers without shores, and they have theorems of their own.
 

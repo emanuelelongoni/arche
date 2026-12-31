@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-How far is the middle of a cell from its corners? For a unit square it is $\frac{\sqrt2}2 = 0.707$. For a cube it is $\frac{\sqrt3}2 = 0.866$. In four dimensions it is
+How far is the middle of a cell from its corners? For a unit square it is $\frac{\sqrt2}2 \approx 0.707$. For a unit cube it is $\frac{\sqrt3}2 \approx 0.866$. In four dimensions it is
 
 $$\sqrt{\tfrac14 + \tfrac14 + \tfrac14 + \tfrac14} = 1 .$$
 
@@ -19,7 +19,7 @@ Why should it matter that this is exactly $1$ and not $0.99$? Think of a place w
 
 ## Dividing by going to the nearest point
 
-In the plane there are [the numbers $x + yi$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). To divide $\alpha$ by $\beta$ with a remainder, one takes the grid point $q$ that is nearest to $\frac\alpha\beta$. The remainder is $\alpha - q\beta$, and it is smaller than $\beta$, because the nearest grid point is closer than $1$. From this follow one generator for each ideal, unique factorisation, and in the end the theorem on two squares.
+In the plane there are [the numbers $x + yi$](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). To divide $\alpha$ by $\beta \ne 0$ with a remainder, one takes a grid point $q$ that is as near as possible to $\frac\alpha\beta$. (There may be up to four of them. Take any one.) The remainder is $\alpha - q\beta$, and it is smaller than $\beta$, because a nearest grid point is closer than $1$. From this follow one generator for each ideal, unique factorisation, and in the end the theorem on two squares.
 
 In four dimensions there is a multiplication too.
 
@@ -71,7 +71,7 @@ Calculate $h^2$. Why is it important that a product of two elements of $\mathcal
 +++
 $(i + j + k)^2 = -3$, since the mixed products cancel. So $h^2 = \frac14\bigl(1 + 2(i + j + k) - 3\bigr) = \frac12(-1 + i + j + k) = h - 1$.
 
-If products led out of $\mathcal H$, we would have no ring, and one could not speak of divisors. We have $ih = \frac12(i - 1 + k - j)$ and $hi = \frac12(i - 1 - k + j)$, and both lie in $\mathcal H$. In the same way one sees it for $j$ and $k$. With $h^2 = h - 1$ and the distributive law it follows for all products.
+We want to take remainders $\alpha - q\delta$ and left multiples $\lambda\delta$, and they must lie in $\mathcal H$ again. So products must not lead out of $\mathcal H$. We have $ih = \frac12(i - 1 + k - j)$ and $hi = \frac12(i - 1 - k + j)$, and both lie in $\mathcal H$. In the same way one sees it for $j$ and $k$. With $h^2 = h - 1$ and the distributive law it follows for all products.
 :::
 
 From $h^2 = h - 1$ one gets $h^3 = h^2 - h = -1$. So $h^6 = 1$. The number of elements of the norm $1$ grows from $8$ to $24$: to $\pm1, \pm i, \pm j, \pm k$ come the $16$ elements $\frac12(\pm1 \pm i \pm j \pm k)$.
@@ -101,7 +101,7 @@ For our ideal $J$ above the new generator would be $1 + i + j + k = 2h$, and sin
 
 ## The primes fall apart
 
-Let $p$ be an odd prime. [There are integers $a, b$ such that $p$ divides $1 + a^2 + b^2$](/read/dev.nt.squares.four.the-bad-case). Let $\alpha = 1 + ai + bj$. So $p$ divides $N(\alpha) = \alpha\bar\alpha$. If $p$ behaved like a prime number here, it should divide $\alpha$ or $\bar\alpha$. But $\frac\alpha p$ has the coordinate $\frac1p$, and this is neither an integer nor half an odd number. So $p$ should fall apart. To see how, look at the left ideal of all $\lambda p + \mu\alpha$ with $\lambda, \mu \in \mathcal H$. It has one generator $\delta$.
+Let $p$ be an odd prime. [There are integers $a, b$ such that $p$ divides $1 + a^2 + b^2$](/read/dev.nt.squares.four.the-bad-case). Let $\alpha = 1 + ai + bj$. So $p$ divides $N(\alpha) = \alpha\bar\alpha$. Among the integers a prime that divides a product divides one of the factors. Here $p$ divides $\alpha\bar\alpha$, but neither $\alpha$ nor $\bar\alpha$: both $\frac\alpha p$ and $\frac{\bar\alpha}p$ have the coordinate $\frac1p$, and this is neither an integer nor half an odd number. This lets us hope that $p$ falls apart. To see how, look at the left ideal of all $\lambda p + \mu\alpha$ with $\lambda, \mu \in \mathcal H$. It has one generator $\delta$.
 
 :::pause
 Write $p = \gamma\delta$. So $N(\gamma)N(\delta) = p^2$. Exclude $N(\delta) = p^2$ and $N(\delta) = 1$. For the second: what is the norm of $\lambda p + \mu\alpha$ modulo $p$?
@@ -121,7 +121,7 @@ $$\delta\bar\varepsilon = \beta \cdot 2\bar\varepsilon + 1 .$$
 Here $2\bar\varepsilon$ has integer coordinates. So $\delta\bar\varepsilon$ lies in $\Lambda$, and its norm is $p$.
 :::
 
-:::atom nt.squares.four-squares | Every number is a sum of four squares
+:::atom nt.squares.four-squares | Every integer from 0 on is a sum of four squares
 For every integer $n \ge 0$ there are integers with $n = x_1^2 + x_2^2 + x_3^2 + x_4^2$.
 :::
 
@@ -140,11 +140,11 @@ With $0.99$ the remainder would always be smaller than the divisor, and the whol
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- One divides with remainder by going to the nearest grid point. It has to be closer than $1$.
-- In four dimensions the middle of a cell is at distance $1$ exactly. So for integer coordinates there is a left ideal without a single generator.
+- One divides with remainder by going to a nearest grid point. It has to be closer than $1$.
+- In four dimensions the middle of a cell is at distance $1$ exactly. So with integer coordinates this division does not always work. And there really is a left ideal without a single generator: it has $8$ classes, and $8$ is no square.
 - Admit the middles as new numbers. Then the division works.
 - For each odd prime $p$ there are integers $a, b$ such that $p$ divides $1 + a^2 + b^2$. It does not divide $1 + ai + bj$. So it falls apart, $p = \delta\bar\delta$.
-- A unit with halves turns halves into integers.
+- If $\delta$ has halves, multiply it by $\bar\varepsilon$, with a well-chosen $\varepsilon = \frac12(\pm1 \pm i \pm j \pm k)$. Then the halves disappear.
 :::
 
 *What comes next?* The $24$ elements of the norm $1$ form a group. Like [the eight elements $\pm1, \pm i, \pm j, \pm k$](/read/dev.grp.portrait.quaternion-four-dimensions.follow-minus-one) it lives in four dimensions.
@@ -166,7 +166,7 @@ Write $5 = \delta\bar\delta$ with a $\delta \in \mathcal H$ whose coordinates ar
 +++ hint
 Four odd squares with the sum $20$.
 +++
-$20 = 9 + 9 + 1 + 1$, so take $\delta = \frac12(3 + 3i + j + k)$. For $\varepsilon$ we need even differences: $\frac32 - \left(-\frac12\right) = 2$ and $\frac12 - \frac12 = 0$. So $\varepsilon = \frac12(-1 - i + j + k)$ and $\delta - \varepsilon = 2 + 2i$, that is, $\beta = 1 + i$.
+$20 = 9 + 9 + 1 + 1$, so take $\delta = \frac12(3 + 3i + j + k)$. For $\varepsilon$ it is enough that all differences are even: $\frac32 - \left(-\frac12\right) = 2$ and $\frac12 - \frac12 = 0$. So $\varepsilon = \frac12(-1 - i + j + k)$ and $\delta - \varepsilon = 2 + 2i$, that is, $\beta = 1 + i$.
 
 $\delta\bar\varepsilon = \beta \cdot 2\bar\varepsilon + 1 = (1 + i)(-1 + i - j - k) + 1$. Here $(1 + i)(-1 + i - j - k) = -1 + i - j - k - i - 1 - k + j = -2 - 2k$. So $\delta\bar\varepsilon = -1 - 2k$, with the norm $1 + 4 = 5$.
 :::

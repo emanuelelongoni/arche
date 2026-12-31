@@ -112,7 +112,7 @@ Multiply a relation with finitely many terms by all denominators. And how many p
 +++
 Let $\sum_{j=1}^m\frac{\lambda_j}{s-c_j}=0$ with different $c_j$ and $\lambda_j\ne0$. Multiply by all $s-c_j$. This gives $q(s)=0$ with $q(X)=\sum_j\lambda_j\prod_{i\ne j}(X-c_i)$. And $q\ne0$, since $q(c_1)=\lambda_1\prod_{i\ne1}(c_1-c_i)\ne0$. As $q\ne0$ and $q(s)=0$, the polynomial $q$ is not constant. Over $\mathbb C$ it is a product of a constant and linear factors, so $s$ would be one of its roots in $\mathbb C$. This is a contradiction.
 
-So there are as many independent elements as complex numbers, more than can be listed. But $L$ is spanned by the products of powers of $a_1,\dots,a_n$, and these can be written in a list.
+So there are as many independent elements as complex numbers, more than can be listed. But $L$ is spanned by the products of powers of $a_1,\dots,a_n$, and these can be written in a list. The first $r$ products of the list span a space of dimension at most $r$, so at most $r$ of our fractions lie in it. Each fraction uses only finitely many products, so it lies in one of these spaces. So all the fractions $\frac1{s-c}$ could be written in a list too, first those in the space for $r=1$, then the new ones for $r=2$, and so on. But they cannot, for there is one for each complex number.
 :::
 
 ::drills points
@@ -158,7 +158,7 @@ In 1 suppose there is none. The algebraic numbers form an algebraically closed f
 +++ hint
 In 2 use that no point is missing above the maximal ideal of $\mathbb Z[\frac1N]$ that $p$ generates.
 +++
-1. The algebraic numbers form a field, for finitely many of them generate a field of finite dimension over $\mathbb Q$. This field is algebraically closed. For take a polynomial that is not constant, with algebraic coefficients, and let $z$ be a complex root. The coefficients lie in a field $E$ of finite dimension over $\mathbb Q$. Then $E(z)$ has finite dimension over $E$, and so over $\mathbb Q$. So $z$ is algebraic.
+1. Finitely many algebraic numbers generate a field of finite dimension over $\mathbb Q$, and all its elements are algebraic. So all algebraic numbers together form a field $\overline{\mathbb Q}$ in $\mathbb C$. We show that $\overline{\mathbb Q}$ is algebraically closed. Take a polynomial that is not constant, with algebraic coefficients, and let $z$ be a complex root. The coefficients lie in a field $E$ of finite dimension over $\mathbb Q$. Then $E(z)$ has finite dimension over $E$, and so over $\mathbb Q$. So $z$ is algebraic.
 
    If there were no solution in algebraic numbers, there would be a reason with algebraic numbers as coefficients. It would also exclude a solution in $\mathbb C$.
 

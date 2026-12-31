@@ -16,7 +16,7 @@ Editors comment on the live site ("Editors" in [web/README.md](../../web/README.
 ## A run
 
 1. `python3 tools/editorial.py list`. If nothing waits, write one line into the log and stop. A comment marked `TAKEN, NOT ANSWERED` was left by an earlier run if the log names it: finish it. If the log does not name it, an editor copied it for another session by hand: leave it.
-2. **Opus sorts all of them**, those on one text together. Findings of the monitoring come in the same shape and are sorted by the same rules.
+2. **Opus sorts all of them**, those on one text together. Findings of the monitoring ([live-findings.md](live-findings.md)) come in the same shape and are sorted by the same rules.
 3. `python3 tools/editorial.py take <id> …` for what this run will do. Log it at once.
 4. Find each passage in the newest source, not in the version that the editor saw. If it has been corrected since, say so and settle the comment.
 5. **Work out whether the comment is right before you change anything.** If the text is right, answer with the reason and leave the comment open, so that the editor can insist: the same words kept once more come back as `ANSWERED OR OPENED AGAIN`, with what was said before.

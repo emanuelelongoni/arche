@@ -165,11 +165,13 @@ export const sayUses = (uses) => (typeof uses === "bigint" ? `${uses} uses, half
 
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {
-  const end = list.at(-1).angle;
+  const end = list.at(-1).angle, k = list.length - 1, after = `After ${many(k, "time").replace(/^\d+/, word(k))}`;
   if (list.some((r) => r.nothing)) return "Now nothing is left.";
-  if (end < 0.1) return "After five times less than 0.1° is left.";
-  return `After five times ${showAngle(end)} are left.`;
+  if (end < 0.1) return `${after} less than 0.1° is left.`;
+  return `${after} ${showAngle(end)} are left.`;
 }
+/** An angle that the reader has set: a rounded value is marked as such. */
+export const showInput = (d) => (d > 0 && d < 0.1 ? "less than 0.1°" : `${+d.toFixed(2) === d ? "" : "about "}${+d.toFixed(2)}°`);
 export const showAngle = (d, nothing) => (nothing ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
 
 /** What the machine says about what is left. */

@@ -181,8 +181,10 @@ piles:
     - 0
     - 2
     explanation: By von Dyck's theorem it is an image of the infinite group $T(2, 4, 5)$, and an infinite group can have finite
-      images. By Lagrange's theorem the number of elements is divisible by $4$ and by $5$. For example $(1\,2)$ and $(2\,3\,4\,5)$
-      generate $S_5$ with $120$ elements, and their product has the order $5$.
+      images. By Lagrange's theorem the number of elements is divisible by $4$ and by $5$. It need not be $20$. Take $a =
+      (1\,2)$ and $b = (2\,3\,4\,5)$. If the right factor acts first, $ab = (1\,2\,3\,4\,5)$. Conjugating $a$ by the powers
+      of $ab$ gives $(2\,3)$, $(3\,4)$ and $(4\,5)$, and every permutation can be put together from exchanges of neighbours.
+      So $a$ and $b$ generate $S_5$ with $120$ elements.
     lean:
       status: open
       scope: To be written.

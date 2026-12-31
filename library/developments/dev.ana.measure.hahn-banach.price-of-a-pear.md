@@ -121,7 +121,7 @@ If the space has a finite basis, a finite number of steps is enough. If there is
 
 [^big]: To every set of whole numbers belongs a sequence of zeros and ones, and any two of these have the distance $1$. There are more of them than a sequence can hold, so no sequence of vectors comes near to all. And if a sequence spanned a dense part, its finite combinations with fractions as factors, which again form a sequence, would come near to all.
 
-Then one step after another does not come to an end, and one has to argue in one stroke. Look at *all* honest extensions of $f$, to all possible subspaces that contain $U$. Some of them continue others. Suppose that we have one, $(W, g)$, that cannot be continued any more. Then $W$ is the whole space. For if some $v$ were missing, our one step would continue $g$ to $W + \mathbb Rv$.
+There even a whole sequence of steps does not reach a dense part. One could go on after it, with more steps than fit into a sequence. We rather deal with all directions in one stroke. Look at *all* honest extensions of $f$, to all possible subspaces that contain $U$. Some of them continue others. Suppose that we have one, $(W, g)$, that cannot be continued any more. Then $W$ is the whole space. For if some $v$ were missing, our one step would continue $g$ to $W + \mathbb Rv$.
 
 So everything hangs on the existence of an extension that cannot be continued. This is what [Zorn's lemma][^zorn] gives.
 

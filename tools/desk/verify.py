@@ -169,6 +169,15 @@ def when(url):
     return int(found[1]) if found else 0
 
 
+def reads(read):
+    """{(text, wording): the review in the ledger that read it}. A wording that kept the mathematics of an earlier one has
+    the review of that one: the comment that says so is no review."""
+    done = {}
+    for r in read:  # in the order of the ledger: what is the same as something stands after it
+        done[r["unit"], r["text"]] = done.get((r["unit"], r["was"])) if "was" in r else r["url"]
+    return done
+
+
 def judge(rows, sha, seen, done, ever, latest):
     """Where Astra's review of each text stands. settled: this wording. known: Astra found faults in this very wording. talk:
     there are corrections that Astra has not seen. older: an earlier wording was read. never: no record. A text may have been
@@ -227,7 +236,7 @@ def main(out, online="origin/online", then=astra.AHEAD):
     now, later = (have[sha] for sha in shas)
 
     read, _, _ = astra.ledger()
-    done, ever = {(r["unit"], r["text"]): r["url"] for r in read}, {r["unit"]: r["url"] for r in read}
+    done, ever = reads(read), {r["unit"]: r["url"] for r in read}
     latest = {u: c for c in astra_work.board() if c["kind"] == "review" for u in c["units"]}
     seen = single.reviews(out.parent / "single.json")
     judge(now["rows"], now["sha"], seen, done, ever, latest)

@@ -118,7 +118,7 @@ def title_of(path, name):
 
 here, online, ahead = astra.Tree(git("rev-parse", "HEAD").strip()), astra.Tree(ONLINE), astra.Tree(astra.AHEAD)
 claims, (read, _) = astra_work.board(), astra.records()
-done = {(r["unit"], r["text"]): r["url"] for r in read}
+done = verify.reads(read)
 latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
 alone = {u: found for found in single.reviews(out.parent / "single.json").values() for u in found["marks"]}  # on pull requests of one text
 present = {u: here.fingerprint(u) for u in here.units()}
@@ -146,13 +146,15 @@ refs = {p[end]["ref"] for p in pulls.values() for end in ("head", "base")}
 if refs:
     git("fetch", "-q", "origin", *[f"+refs/heads/{r}:refs/remotes/origin/{r}" for r in sorted(refs)])
 gathered = set(git("rev-list", "HEAD", "--not", astra.AHEAD).split())
-for n, p in sorted(pulls.items(), key=lambda x: (x[1]["head"]["sha"] in gathered, not x[1]["draft"], x[0])):  # those left out first, then as in prepare.mjs
+for n, p in sorted(pulls.items(), key=lambda x: (not x[1]["draft"], x[0])):  # as in prepare.mjs
     head = f"origin/{p['head']['ref']}"
     base = git("merge-base", head, f"origin/{p['base']['ref']}").strip()
+    if gathered.isdisjoint(git("rev-list", f"{base}..{head}").split()):
+        continue  # it was left out, so nothing of it is in the shown wording
     for row in git("diff", "--no-renames", "--name-status", base, head).splitlines():
         how, f = row.split("\t", 1)
         if how == "A":
-            held.setdefault(f, n)
+            held[f] = n
         touched[f] = n
         if p["draft"]:
             unready.add(f)

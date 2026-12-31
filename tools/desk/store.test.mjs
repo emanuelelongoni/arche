@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
-import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead, together } from "./prepare.mjs";
+import { barred, blamed, checkout, fromGit, joined, mergeOptions, onceEach, oneByOne, oneHead, together } from "./prepare.mjs";
 import { dated, numbers, register } from "./gaps.mjs";
 import { once, shared, whole } from "./imports.mjs";
 import { both, closed, lines } from "./rules.mjs";
@@ -341,7 +341,7 @@ test("what is still to verify: matters, faults that are not online, and what the
   s.put("matters", "preprint", { texts: [text.id], say: "Reports a preprint." });
   s.put("matters", "tools", { texts: [text.id], elsewhere: true, reviews: { [text.id]: "one" } });
   assert.deepEqual([see({ astra: "known" }).gaps, see({}).state], [["matter"], "proofs"]);
-  s.put("wishes", "matter.preprint", { wish: "settled", title: "A", at });
+  s.put("wishes", "matter.preprint", { wish: "settled", title: "A", at, about: "Reports a preprint." });
   assert.deepEqual(see({ astra: "known" }).gaps, []);
   s.put("wishes", text.id, { wish: "first", title: "A", at });
   assert.equal(see({ open: 1 }).wish.wish, "first");
@@ -411,6 +411,25 @@ test("in shared code the working branch counts, then the newest pull request; wh
   lost.length = 0;
   assert.equal(await join2(), head);
   assert.deepEqual(lost, told, "also when the merges are remembered");
+  lost.length = 0;
+  put("web/components/study/objects.tsx", ""); git("commit", "-qm", "2"); // the older way reads this list
+  const site = `${repo}-site`;
+  git("worktree", "add", "-q", "--detach", site, "base");
+  await oneByOne(site, checkout(site), ["draft", "later"], options, () => {}, (b, files) => lost.push([b, files]));
+  for (const f of ["web/lib/a.ts", "web/lib/kept.ts"]) assert.equal(git("-C", site, "show", `HEAD:${f}`), show(f), "an older git gives the same");
+  assert.equal(git("-C", site, "ls-files", "web/lib/gone.ts"), "");
+  assert.deepEqual(lost, told);
+});
+
+test("a pull request on top of another corrects what that one adds to shared code", async () => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-stack-")), git = (...a) => execFileSync("git", ["-C", repo, "-c", "user.name=x", "-c", "user.email=x@y", ...a], { encoding: "utf8" }).trim();
+  const put = (t) => { mkdirSync(join(repo, "web/lib"), { recursive: true }); writeFileSync(join(repo, "web/lib/a.ts"), t); git("add", "-A"); git("commit", "-qm", "x"); };
+  git("init", "-q", "-b", "base"); put("const a = 0;\n");
+  git("checkout", "-q", "-b", "below"); put("const a = 0;\nconst f = 1;\n");
+  git("checkout", "-q", "-b", "above"); put("const a = 0;\nconst f = 2;\n");
+  const lost = [], head = await together(repo, "base", ["below", "above"], mergeOptions(join(repo, ".git", "unions"), true), { lost: (b) => lost.push(b) });
+  assert.equal(git("show", `${head}:web/lib/a.ts`), "const a = 0;\nconst f = 2;");
+  assert.deepEqual(lost, []);
 });
 
 test("faults that are elsewhere are forgiven for the review that was looked at, and for no later one", () => {

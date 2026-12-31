@@ -328,7 +328,7 @@ const deeds = {
   /** What is still to verify: these texts first, or this matter is settled. `wish: null` takes it back. */
   wish({ items, wish, words = "" }) {
     if (![null, "first", "settled"].includes(wish)) throw new Refused("There is no such wish.");
-    for (const { id, title } of items) wish === null && !store.all("wishes")[id]?.handed ? store.drop("wishes", id) : store.put("wishes", id, { wish: wish ?? "dropped", title: String(title), words: String(words).trim(), at: stamp() });
+    for (const { id, title } of items) wish === null && !store.all("wishes")[id]?.handed ? store.drop("wishes", id) : store.put("wishes", id, { wish: wish ?? "dropped", ...(id.startsWith("matter.") && { about: store.all("matters")[id.slice(7)]?.say }), title: String(title), words: String(words).trim(), at: stamp() });
   },
   answer({ id, words = "", choice = null, done = false }) {
     if (!store.all("tasks")[id]) throw new Refused("This assignment is not at the desk any more.");
@@ -346,8 +346,6 @@ const deeds = {
     const some = ["tasks", "replies", "board", "matters"].flatMap((kind) => Object.entries(sent[kind] ?? {}).map(([id, value]) => [kind, id, value]));
     if (!some.length) throw new Refused("There are no assignments, replies, dates or matters in this file.");
     if (!some.every(([kind, id]) => sane(kind, id))) throw new Refused("This file holds names the desk cannot keep.");
-    // A matter that says something new is open again, also where one of that name was settled.
-    for (const [kind, id, value] of some) if (kind === "matters" && value?.say !== store.all(kind)[id]?.say) store.drop("wishes", `matter.${id}`);
     for (const [kind, id, value] of some) value === null ? store.drop(kind, id) : store.put(kind, id, value);
     return { brought: some.length };
   },

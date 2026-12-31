@@ -1,7 +1,8 @@
 // Joins two versions of a module, for git: `node imports.mjs <base> <ours> <theirs> <path>`; the result replaces <ours>.
 //
 // Where both change the same lines, one side counts: the newer pull request, as everywhere at the desk. But the code that
-// the whole site shares is first fitted to the working branch (DESK_FIRST), and there the working branch counts: many pull
+// the whole site shares is first fitted to the working branch (DESK_FIRST) if that has changed the file since the pull
+// request left it (DESK_FORK), and there the working branch counts: many pull
 // requests are older, and their old lines would break the site for all texts. A file where a pull request lost lines in
 // this way is noted in DESK_LOST, and Review names it.
 //
@@ -71,7 +72,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   try {
     const mine = read(ours), other = read(theirs), merged = first && shared(path) ? git("show", `${first}:${path}`) : { status: 1 };
     let from = base, newer = theirs;
-    if (merged.status === 0) {
+    if (merged.status === 0 && git("show", `${process.env.DESK_FORK}:${path}`).stdout !== merged.stdout) {
       [from, newer] = ["first", "newer"].map((name) => join(folder, name));
       writeFileSync(from, merged.stdout);
       writeFileSync(newer, merged.stdout);

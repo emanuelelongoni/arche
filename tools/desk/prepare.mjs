@@ -156,6 +156,21 @@ const remembered = (file) => { try { return JSON.parse(readFileSync(file, "utf8"
 /** Can this git merge without a checkout, and take their side? git 2.43 is the first that can. */
 const inObjects = (repo) => run("git", ["-C", repo, "merge-tree", "--write-tree", "-X", "theirs", "HEAD", "HEAD"]).then(() => true, () => false);
 
+/** What the driver for modules has to know (imports.mjs): the working branch, where this branch left it, and where to note what gave way. */
+const fitting = async (git, first, theirs, gone) => ({ DESK_FIRST: first, DESK_FORK: await git(["merge-base", first, theirs]).catch(() => ""), DESK_LOST: gone });
+
+/** Which side counts of the files that git could not join, from its rows `mode blob stage<tab>path`, and every shared file where the branch gave way. */
+function leftOver(rows, gone) {
+  const files = new Map(), stages = new Map(), less = new Set(readFileSync(gone, "utf8").split("\n").filter(Boolean));
+  for (const row of rows) { const [, mode, blob, stage, path] = row.match(/^(\d+) (\w+) (\d)\t([^]*)$/); stages.set(path, { ...stages.get(path), [stage]: [mode, blob, path] }); }
+  for (const [path, at] of stages) {
+    const stays = shared(path) && at[1] && !(at[2] && at[3]);
+    if (stays) less.add(path);
+    files.set(path, at[stays ? 2 : 3] ?? [null, null, path]);
+  }
+  return { files, less };
+}
+
 /**
  * Merges the branches among git's objects, without touching a file, and returns the last commit. With three hundred
  * branches that takes seconds where a checkout takes minutes. Style sheets, lists of checks and the list of scenes grow
@@ -195,17 +210,11 @@ export async function together(repo, first, branches, options, { known = null, t
       const step = `${head} ${theirs}`;
       tell(i + 1);
       writeFileSync(gone, "");
-      const merged = await exec("git", ["-C", repo, ...options, "merge-tree", "--write-tree", "-z", "--no-messages", "-X", "theirs", head, theirs], { maxBuffer: 1 << 28, env: { ...process.env, DESK_FIRST: start, DESK_LOST: gone } }).catch((e) => { if (e.code !== 1) throw e; return e; });
+      const merged = await exec("git", ["-C", repo, ...options, "merge-tree", "--write-tree", "-z", "--no-messages", "-X", "theirs", head, theirs], { maxBuffer: 1 << 28, env: { ...process.env, ...(await fitting(git, start, theirs, gone)) } }).catch((e) => { if (e.code !== 1) throw e; return e; });
       const [found, ...left] = merged.stdout.split("\0").filter(Boolean);
       let tree = found;
       // What is left is a file deleted on one side or added on both. The newer side counts, but of what the site shares, the one that is there.
-      const files = new Map(), stages = new Map(), less = new Set(readFileSync(gone, "utf8").split("\n").filter(Boolean));
-      for (const row of left) { const [, mode, blob, stage, path] = row.match(/^(\d+) (\w+) (\d)\t([^]*)$/); stages.set(path, { ...stages.get(path), [stage]: [mode, blob, path] }); }
-      for (const [path, at] of stages) {
-        const stays = shared(path) && at[1] && !(at[2] && at[3]);
-        if (stays) less.add(path);
-        files.set(path, at[stays ? 2 : 3] ?? [null, null, path]);
-      }
+      const { files, less } = leftOver(left, gone);
       if (files.size) tree = await exchange(tree, [...files.values()]);
       const blob = (of) => git(["rev-parse", "-q", "--verify", `${of}:${LIST}`]).catch(() => null), [was, is] = await Promise.all([blob(head), blob(tree)]);
       if (was && is && was !== is) {
@@ -227,19 +236,34 @@ export async function together(repo, first, branches, options, { known = null, t
   }
 }
 
+/** git in a checkout, under the desk's own name. `with` takes an environment first. */
+export function checkout(site) {
+  const call = (env, ...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { env });
+  return Object.assign((...args) => call(process.env, ...args), { with: call });
+}
+
 /** Merges the branches in the checkout itself, one after another. It takes minutes, and only an older git needs it. */
-async function oneByOne(site, there, branches, options, tell) {
+export async function oneByOne(site, there, branches, options, tell, lost = () => {}) {
+  const git = (args) => there(...args), gone = `${site}.lost`, first = await there("rev-parse", "HEAD");
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
+    writeFileSync(gone, "");
+    const theirs = await there("rev-parse", `${branch}^{commit}`), env = { ...process.env, ...(await fitting(git, first, theirs, gone)) };
+    let rows = [];
     try {
-      await there(...options, "merge", "-q", "--no-edit", "-X", "theirs", branch);
+      await there.with(env, ...options, "merge", "-q", "--no-edit", "-X", "theirs", branch);
     } catch (e) {
-      // What is left is a file deleted on one side or added on both: the newer side counts.
-      const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);
-      if (!files.length) throw e;
-      for (const f of files) await there("checkout", "--theirs", "--", f).then(() => there("add", "--", f), () => there("rm", "-q", "--cached", "--", f));
-      await there("commit", "-q", "--no-edit");
+      rows = (await there("ls-files", "-u", "-z")).split("\0").filter(Boolean);
+      if (!rows.length) throw e;
     }
+    const { files, less } = leftOver(rows, gone);
+    for (const [mode, blob, path] of files.values()) {
+      if (!blob) { await there("rm", "-q", "-f", "--ignore-unmatch", "--", path); continue; }
+      await there("update-index", "--add", "--cacheinfo", `${mode},${blob},${path}`);
+      await there("checkout", "--", path);
+    }
+    if (rows.length) await there("commit", "-q", "--no-edit");
+    if (less.size) lost(branch, [...less].sort());
     const list = "web/components/study/objects.tsx", before = await there("show", `HEAD^1:${list}`).catch(() => "");
     const whole = joined(readFileSync(join(site, list), "utf8"), before);
     if (whole !== readFileSync(join(site, list), "utf8")) {
@@ -252,7 +276,7 @@ async function oneByOne(site, there, branches, options, tell) {
 /** The checkout, brought up to date with these pull requests. It returns those that lost lines in the site's shared code, with the files. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
 export async function gather(repo, site, pulls, tell, made = null) {
   const git = (...args) => run("git", ["-C", repo, ...args]);
-  const there = (...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args]);
+  const there = checkout(site);
   tell("Fetching what was written");
   const branches = made ? made.heads : ["main", ...pulls.map((p) => p.branch)].map((b) => `origin/${b}`), first = made?.root ?? `origin/${BASE}`;
   if (!made) await git("fetch", "-q", "origin", ...[BASE, "online", "main", ...pulls.map((p) => p.branch)].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
@@ -262,16 +286,15 @@ export async function gather(repo, site, pulls, tell, made = null) {
     await git("worktree", "prune");
     await git("worktree", "add", "-q", "--detach", site, first);
   }
-  const options = mergeOptions(join(site, "..", "unions"), true), less = [];
+  const options = mergeOptions(join(site, "..", "unions"), true), less = [], lost = (branch, files) => { const p = pulls.find((x) => `origin/${x.branch}` === branch); if (p) less.push({ n: p.n, title: p.title, files }); };
   if (await inObjects(repo)) {
-    const joinedUp = await together(site, first, branches, options, { known: join(site, "..", "merges.json"), tell: (i) => tell("Putting the branches together", `${i} of ${branches.length}`),
-      lost: (branch, files) => { const p = pulls.find((x) => `origin/${x.branch}` === branch); if (p) less.push({ n: p.n, title: p.title, files }); } });
+    const joinedUp = await together(site, first, branches, options, { known: join(site, "..", "merges.json"), tell: (i) => tell("Putting the branches together", `${i} of ${branches.length}`), lost });
     tell("Putting the files in place");
     // Only what is new is written. A file that stays as it is keeps its date, so that the next build can take it over.
     await there("checkout", "-q", "--detach", "-f", joinedUp);
   } else {
     await there("checkout", "-q", "--detach", "-f", first);
-    await oneByOne(site, there, branches, options, tell);
+    await oneByOne(site, there, branches, options, tell, lost);
   }
   const order = join(site, "docs/proposals/levels/order.yaml");
   writeFileSync(order, onceEach(readFileSync(order, "utf8")));

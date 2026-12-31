@@ -40,7 +40,8 @@ export function register(found, kept) {
   const elsewhere = new Set(); // reviews whose faults are in something that is not online
   for (const [name, m] of Object.entries(kept.matters ?? {})) for (const id of m.texts ?? []) {
     if (m.elsewhere && m.reviews?.[id]) elsewhere.add(`${id} ${m.reviews[id]}`); // a later review counts again
-    if (m.say && kept.wishes?.[`matter.${name}`]?.wish !== "settled") about.set(id, [...(about.get(id) ?? []), { name, say: m.say }]);
+    const wish = kept.wishes?.[`matter.${name}`];
+    if (m.say && !(wish?.wish === "settled" && wish.about === m.say)) about.set(id, [...(about.get(id) ?? []), { name, say: m.say }]);
   }
   const judged = (row, id, own) => ({ ...row, matters: about.get(id) ?? [], astra: row.astra === "known" && elsewhere.has(`${id} ${row.said ?? own}`) ? "settled" : row.astra });
   const texts = found.texts.map(({ then, ...own }) => {

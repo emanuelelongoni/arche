@@ -1,0 +1,300 @@
+/* The same forest and orange as the desk, so that nobody takes an editor's comment for a private note. */
+.over {
+  position: fixed;
+  inset: 0 auto auto 0;
+  --left: 18px;
+  --up: max(18px, env(safe-area-inset-bottom));
+  z-index: 1001;
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--ink);
+  font: 400 17px/1.45 var(--font-body);
+}
+.over :focus-visible,
+.pins :focus-visible {
+  outline: 2px solid var(--fruit);
+  outline-offset: 2px;
+}
+.bar,
+.chip {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  border-radius: 27px;
+  background: #1b3a2b;
+  color: #fafcf7;
+  box-shadow: 0 18px 44px -16px rgb(21 36 27 / 54%), 0 0 0 1px rgb(250 252 247 / 8%);
+}
+.bar {
+  left: var(--left);
+  bottom: var(--up);
+  flex-direction: column;
+  padding: 4px;
+}
+.bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bar button:hover {
+  background: rgb(250 252 247 / 12%);
+}
+.bar button[aria-pressed="true"],
+.bar button[aria-expanded="true"] {
+  background: #dde7cd;
+  color: #1b3a2b;
+}
+.bar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bar i {
+  font-style: normal;
+  color: #edb262;
+}
+.bar [aria-expanded="true"] i {
+  color: inherit;
+}
+.chip {
+  z-index: 1;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.panel {
+  position: fixed;
+  left: var(--left);
+  bottom: calc(var(--up) + 108px);
+  width: min(390px, calc(100vw - 36px));
+  max-height: min(calc(100dvh - var(--up) - 130px), 640px);
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 22px;
+  border-radius: 22px;
+  background: var(--air);
+  box-shadow: 0 30px 80px -24px rgb(21 36 27 / 50%), 0 0 0 1px var(--rule);
+}
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.panel h2 {
+  margin: 0 0 6px;
+  font: italic 400 24px/1.2 var(--font-display);
+}
+.panel p {
+  margin: 0;
+}
+.panel textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  max-height: 40vh;
+  box-sizing: border-box;
+  padding: 11px 15px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  background: var(--air-2);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+  field-sizing: content;
+}
+.one,
+.settled {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.settled {
+  color: var(--ink-3);
+}
+.panel .spot {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0 0 0 11px;
+  border: 0;
+  border-left: 2px solid var(--fruit);
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+/* A quotation runs on in its line. */
+.spot :is(p, div) {
+  display: inline;
+}
+button.spot {
+  cursor: pointer;
+}
+.settled .spot {
+  border-color: var(--moss);
+}
+.reply {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--canopy-tint);
+}
+.panel .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+.panel .last {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.small {
+  font-size: 15px;
+  color: var(--ink-3);
+}
+.plain {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.go {
+  min-height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #1b3a2b;
+  color: #fafcf7;
+  font: inherit;
+  cursor: pointer;
+}
+.go:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cover {
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+}
+.cover p,
+.told {
+  position: fixed;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 20px 10px;
+  border-radius: 22px;
+  background: #1b3a2b;
+  color: #fafcf7;
+  transform: translateX(-50%);
+  width: max-content;
+}
+.cover p {
+  top: 18px;
+}
+.told {
+  bottom: 90px;
+  z-index: 2;
+}
+.hidden {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ring {
+  position: fixed;
+  border: 2px solid var(--fruit);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fruit) 9%, transparent);
+  pointer-events: none;
+}
+.pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 0;
+  height: 0;
+}
+.pins button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--fruit);
+  color: #15241b;
+  font: 400 15px/25px var(--font-body);
+  box-shadow: 0 4px 12px -4px rgb(21 36 27 / 60%);
+  cursor: pointer;
+}
+.pins button[data-settled] {
+  background: #98b57f;
+}
+.pins button[hidden] {
+  display: none;
+}
+/* The way between texts has the middle of the bottom edge. The pencil case takes all of it on a narrow window, and the
+   levels of the crown do. */
+@media (max-width: 760px) {
+  .over {
+    --left: 10px;
+  }
+  .panel {
+    width: calc(100vw - 20px);
+  }
+  :global(body:has(.crown)) .over {
+    --up: 68px;
+  }
+  :global(body:has(.case:not(.case--shut))) .over {
+    --up: 140px;
+  }
+}
+@media print {
+  .over,
+  .pins {
+    display: none;
+  }
+}

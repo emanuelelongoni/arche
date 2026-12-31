@@ -1,0 +1,19 @@
+id: grp.fusion.thompson-transfer
+kind: statement
+cluster: grp-fusion
+status: draft
+title: An involution that cannot be moved into half of a Sylow subgroup
+gist: It gives a normal subgroup of index two as soon as one involution keeps away from one large subgroup of a
+  Sylow subgroup.
+body: |-
+  (Thompson) Let $G$ be a finite group, $S$ a Sylow $2$-subgroup of $G$, and $M$ a subgroup of index $2$ in $S$. Let $t\in G$ be an involution, that is, an element of order $2$. If no conjugate of $t$ in $G$ lies in $M$, then $G$ has a normal subgroup of index $2$ that does not contain $t$.
+
+  So in a nonabelian finite simple group every involution has a conjugate in every such $M$.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.sylow.containment
+  capability: read
+  reason: Every involution has a conjugate in $S$. The question is whether it has one in $M$.

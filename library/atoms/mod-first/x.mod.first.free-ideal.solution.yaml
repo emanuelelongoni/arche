@@ -2,9 +2,8 @@ id: x.mod.first.free-ideal.solution
 kind: solution
 cluster: mod-first
 status: draft
-title: Two elements of an ideal are never independent
-gist: In a commutative ring any two elements a and b satisfy the relation ba − ab = 0, so a basis of an ideal has
-  at most one element.
+title: Over a commutative ring with 1 ≠ 0, a basis of an ideal has at most one element
+gist: In a commutative ring with 1 ≠ 0 the relation ba − ab = 0 would force the members a and b of a basis at two different places to be 0, which no member is. So a basis of an ideal has at most one element.
 body: |-
   *The answer*
 
@@ -12,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A basis of an ideal $I$ has at most one element. If $a$ and $b$ are members of a basis at two different places, then $b\cdot a+(-a)\cdot b=0$ is a relation. So $a=b=0$ by linear independence. But then $1\cdot a=0$ is a relation with the coefficient $1\ne0$, a contradiction.
+  *Step 1.* Over a commutative ring with $1\ne0$ a basis of an ideal $I$ has at most one element. If $a$ and $b$ are members of a basis at two different places, then $b\cdot a+(-a)\cdot b=0$ is a relation. So $a=b=0$ by linear independence. But then $1\cdot a=0$ is a relation with the coefficient $1\ne0$, a contradiction.
 
   *Step 2.* An ideal $I\ne0$ is free exactly if $I=(a)$ with an element $a$ such that $ra=0$ only for $r=0$. If $I$ is free, its basis is not empty, since $I\ne0$. By Step 1 it has exactly one element $a$. This element generates $I$, and its linear independence says that $ra=0$ only for $r=0$. Conversely, such an $a$ is a basis of $(a)$.
 
@@ -33,7 +32,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: A basis of an ideal $I$ has at most one element.
+  output: Over a commutative ring with $1\ne0$ a basis of an ideal $I$ has at most one element.
   title: At most one basis element
 - id: s2
   output: An ideal $I\ne0$ is free exactly if $I=(a)$ with an element $a$ such that $ra=0$ only for $r=0$.

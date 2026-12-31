@@ -1,0 +1,31 @@
+id: ana.fourier-pointwise.first-arch
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: How high sums of sines can rise
+gist: However many waves are added with the weights one, a half, a third and so on, the sum stays below the area of the
+  first arch of one curve, and no smaller bound will do.
+body: |-
+  Let $S=\int_0^\pi\frac{\sin u}u\,du$, where the function has the value $1$ at $u=0$. For $n\ge1$ and real $x$ let
+  $$s_n(x)=\sum_{k=1}^n\frac{\sin2\pi kx}k.$$
+
+  (a) $|s_n(x)|<S$ for all $n$ and $x$.
+
+  (b) $s_n\bigl(\frac1{2(n+1)}\bigr)\to S$ for $n\to\infty$. So $S$ is the least number that is a bound for all these sums.
+
+  (c) $1.851<S<1.853$.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know the bound for the same sums that is less sharp.
+relations:
+- relation: generalises
+  target: ana.fourier-pointwise.kernel
+  reason: Part (d) there gives the bound $\pi$ for the same sums.
+- relation: same-idea-as
+  target: ana.fourier-pointwise.gibbs
+  reason: The number that long sums reach next to the jump is the same, divided by $\pi$.

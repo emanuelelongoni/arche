@@ -1,6 +1,7 @@
 import Arche.Lessons.Catalogue.Sylow.SharedS04
 
-/-! Groups of order 12: one Sylow number is 1, and otherwise the group is `A₄`. -/
+/-! Groups of order 12: at least one Sylow number is 1, and if there is more than one Sylow `3`-subgroup, the group is
+isomorphic to `A₄`. -/
 
 namespace Arche.Lessons.Catalogue.Sylow.OrderTwelve
 

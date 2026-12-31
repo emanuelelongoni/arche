@@ -144,8 +144,9 @@ theorem numbering (x : ℝ) (f : ℕ → Place) (hf : Function.Injective f) (h :
     Infinite.of_injective (fun i => ⟨f i, h i⟩) fun i j hij => hf (congrArg Subtype.val hij)
   exact nonempty_equiv_of_countable
 
-/-- The order of the solution: two entries `2`, one entry `-1`, one empty place, again and again.
-Every place has its turn exactly once. -/
+/-- An order with the pattern of values of the solution: two entries `2`, one entry `-1`, one empty place,
+again and again. Every place has its turn exactly once. The solution also says in which order the places
+of one value come; here it is only used that they can be numbered. -/
 theorem order : ∃ σ : ℕ ≃ Place, ∀ i, entry (σ (4 * i)) = 2 ∧ entry (σ (4 * i + 1)) = 2 ∧
     entry (σ (4 * i + 2)) = -1 ∧ entry (σ (4 * i + 3)) = 0 := by
   obtain ⟨d⟩ := numbering 2 (fun i => ⟨(i + 1, i + 1), by omega, by omega⟩)

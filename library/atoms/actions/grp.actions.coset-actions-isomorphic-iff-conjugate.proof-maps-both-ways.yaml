@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of [[grp.actions.coset-actions-isomorphic-for-conjugate-subgroups]] (part 1 of [[grp.actions.coset-actions-isomorphic-iff-conjugate]]): an isomorphism is a map each way, and each map gives an inclusion.**
 
-  *Idea.* An equivariant map $G/H \to G/K$ exists only when a conjugate of $H$ lies in $K$; an isomorphism gives maps both ways, hence inclusions both ways, and two inclusions between conjugates make an equality.
+  *Idea.* An equivariant map $G/H \to G/K$ exists only when a conjugate of $H$ lies in $K$; an isomorphism and its inverse give inclusions both ways. Because the two maps are inverse to each other, both inclusions are between the same two subgroups, $a^{-1}Ha$ and $K$, so these are equal. Two maps that are not inverse to each other would not be enough: in an infinite group a conjugate of $H$ can lie in $K$ and a conjugate of $K$ in $H$ without $H$ and $K$ being conjugate.
 
   Suppose $f \colon G/H \to G/K$ is an isomorphism. By part 3 of [[grp.actions.maps-between-coset-spaces]], $f(gH) = gaK$ for some $a$ with $a^{-1}Ha \le K$, and the inverse $f^{-1}$, which is equivariant, is $f^{-1}(gK) = gbH$ for some $b$ with $b^{-1}Kb \le H$. Then $H = f^{-1}(f(H)) = f^{-1}(aK) = abH$, so $c = ab$ lies in $H$, and $b = a^{-1}c$. Now $b^{-1}Kb \le H$ gives $K \le bHb^{-1} = a^{-1}cHc^{-1}a = a^{-1}Ha$, because $cHc^{-1} = H$ for $c \in H$. Together with $a^{-1}Ha \le K$ this gives $K = a^{-1}Ha$.
 

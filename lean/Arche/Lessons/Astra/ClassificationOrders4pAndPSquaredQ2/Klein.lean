@@ -106,7 +106,7 @@ theorem classify {G : Type*} [Group G] [Finite G] (hp : 5 ≤ p) (hc : Nat.card 
   obtain ⟨e,_⟩ := (recognise (by omega) (by omega) rho os inv).2
   exact ⟨e⟩
 
-/-- The identity labels the trivial character. A nonidentity element labels
+/-- The identity labels the trivial character. If `1 ≠ -1` modulo `p`, a nonidentity element labels
 the character with that one nonidentity element in its kernel. -/
 def character (p : ℕ) (k : K) : K →* (ZMod p)ˣ where
   toFun x := if k = 1 ∨ x = 1 ∨ x = k then 1 else -1

@@ -21,23 +21,25 @@ theorem not_prime {R : Type*} [CommRing R] [IsDomain R] {p a b : R} (hp : Irredu
   have h2 : ¬ p ∣ b := fun h => hpb (hp.associated_of_dvd hb h)
   exact ⟨h1, h2, fun hq => (hq.dvd_or_dvd h).elim h1 h2⟩
 
-/-- `sin t` divides `(cos t + sin t - 1)(cos t + sin t + 1)` in `T` and neither factor: the first has
-the value `-2` at `π`, the second the value `2` at `0`. So `sin t` is irreducible and not prime. None
+/-- `sin t` has degree 1. It divides `(cos t + sin t - 1)(cos t + sin t + 1)` in `T` and neither factor: the first has
+the value `-2` at `π`, the second the value `2` at `0`. Degree one gives irreducibility. The two values
+rule out primality. None
 of the six factors `sin t`, `cos t`, `cos t + sin t - 1`, `cos t + sin t + 1`, `1 + cos t - sin t`,
 `1 - cos t + sin t` is prime in `T`: each of them divides a product of two others and neither of
 these two. -/
 theorem certificate :
     IsRing ∧
+    deg (sin 1) = 1 ∧
     (sin 1 ∣ (cos 1 + sin 1 - 1) * (cos 1 + sin 1 + 1) ∧ ¬ sin 1 ∣ cos 1 + sin 1 - 1 ∧
       ¬ sin 1 ∣ cos 1 + sin 1 + 1 ∧ Irreducible (sin 1) ∧ ¬ Prime (sin 1)) ∧
     (fn (cos 1 + sin 1 - 1) Real.pi = -2 ∧ fn (cos 1 + sin 1 + 1) 0 = 2) ∧
     six = ![sin 1, cos 1, cos 1 + sin 1 - 1, cos 1 + sin 1 + 1, 1 + cos 1 - sin 1,
       1 - cos 1 + sin 1] ∧
     ∀ i, ¬ Prime (six i) ∧ ∃ j k, six i ∣ six j * six k ∧ ¬ six i ∣ six j ∧ ¬ six i ∣ six k := by
-  obtain ⟨-, s1, -, s2, s3, s4, s5⟩ := Degree.sine
+  obtain ⟨s0, s1, -, s2, s3, s4, s5⟩ := Degree.sine
   obtain ⟨-, -, h1, -, -, h3⟩ := double_angle
   obtain ⟨-, p2, p3⟩ := products
-  refine ⟨isRing, ⟨s2, s3, s4, s1, s5⟩, ⟨?_, ?_⟩, rfl, fun i => ?_⟩
+  refine ⟨isRing, s0, ⟨s2, s3, s4, s1, s5⟩, ⟨?_, ?_⟩, rfl, fun i => ?_⟩
   · simp [fn_cos_one, fn_sin_one]
     norm_num
   · simp [fn_cos_one, fn_sin_one]

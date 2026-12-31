@@ -52,7 +52,7 @@ for (const width of [390, 1280]) {
     await page.getByRole("link", { name: "Archē, to the front page" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("#main h1")).toHaveText("What do you want to understand?");
-    await expect(page.locator("#main canvas")).toBeVisible();
+    await expect(page.locator("#main canvas[role]")).toBeVisible();
     await expect(page.locator("main.front, #top nav, #tabs")).toHaveCount(0);
     await expect(page.getByText("Your journey", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Look around" })).toBeVisible();

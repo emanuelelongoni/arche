@@ -3,7 +3,7 @@ kind: definition
 cluster: ana-exchange
 status: draft
 title: Pointwise and uniform convergence
-gist: A sequence of maps can settle at each point at its own pace, or everywhere at one pace.
+gist: A sequence of maps can converge to a map at each point at its own pace, or everywhere at one pace.
 body: |-
   Let $S$ be a set, let $Y$ be a metric space, and let $f_1,f_2,\ldots$ and $f$ be maps from $S$ to $Y$.
 
@@ -12,11 +12,11 @@ body: |-
 
   *As a distance between maps*
 
-  Uniform convergence says that the numbers $\sup_{s\in S}d(f_n(s),f(s))$, which may be $\infty$ for the first few $n$, tend to $0$. In a picture with $Y=\mathbb R$ the graphs of all late $f_n$ lie in the strip of height $2\varepsilon$ around the graph of $f$.
+  Uniform convergence says that the numbers $\sup_{s\in S}d(f_n(s),f(s))$, which may be $\infty$ for the first few $n$ (and are $0$ if $S$ is empty), tend to $0$. In a picture with $Y=\mathbb R$ the graphs of all late $f_n$ lie in the strip of height $2\varepsilon$ around the graph of $f$.
 
   *What it is for*
 
-  The order of two phrases is exchanged, "for every $s$ there is an $N$" against "there is one $N$ that serves for all $s$". This is what a proof needs in which $n$ is chosen first and $s$ still moves.
+  The order of two phrases is exchanged, "for every $s$ there is an $N$" against "there is one $N$ that serves for all $s$". This allows a proof to choose $n$ first, while $s$ still moves.
 source:
   path: docs/commissions/first-words/README.md
   original: true

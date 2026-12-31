@@ -7,13 +7,13 @@ gist: Just above the exponent one the sum becomes finite.
 body: |-
   *The series with exponent s*
 
-  Let $s>0$ and $a_n=n^{-s}$. The terms decrease. By [[ana.series.condensation]] the series behaves like
+  Let $s>0$ and $a_n=n^{-s}$. The terms decrease. By [[ana.series.condensation]] the series converges if and only if the following one does,
   $$\sum_k2^k\cdot2^{-ks}=\sum_k\bigl(2^{1-s}\bigr)^k.$$
   This is a geometric series. It converges exactly for $2^{1-s}<1$, that is, for $s>1$. So $\sum\frac1{n^{1.01}}$ converges and $\sum\frac1n$ diverges.
 
   *A finer distinction*
 
-  Let $a_n=\frac1{n\log_2n}$ for $n\ge2$. The condensed series is $\sum\frac{2^k}{2^kk}=\sum\frac1k$, which diverges. For $\frac1{n(\log_2n)^2}$ the condensed series is $\sum\frac1{k^2}$, which converges. No power of $n$ separates the convergent series from the divergent ones exactly.
+  Let $a_n=\frac1{n\log_2n}$ for $n\ge2$ and $a_1=a_2$. The terms decrease. For $k\ge1$ the terms of the condensed series are $\frac{2^k}{2^kk}=\frac1k$, so it diverges. For $\frac1{n(\log_2n)^2}$ the terms are $\frac1{k^2}$ in the same way, and the series converges. So no power of $n$ separates the convergent series from the divergent ones exactly. For $s\le1$ the divergent series with the terms $\frac1{n\log_2n}$ has smaller terms than $n^{-s}$ for all $n>2$. For $s>1$ the convergent series with the exponent $\frac{1+s}2$ has larger terms than $n^{-s}$ for all $n>1$.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

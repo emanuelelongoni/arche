@@ -1,0 +1,27 @@
+id: prob.sharing.long-shares
+kind: statement
+cluster: prob-sharing
+status: draft
+title: Rules that need long shares
+gist: For some rules somebody must keep a share that is longer than the secret by a factor of about n over log n.
+body: |-
+  (a) Let $k\ge1$ and $n\ge k+2^k-1$. There is a rule for $n$ people such that in each method for it some person $p$ has a share with
+  $$H(X_p)\ge\frac{2^k-1}k\,H(S).$$
+
+  (b) For each $n\ge2$ there is a rule for $n$ people such that in each method for it some person $p$ has a share with
+  $$H(X_p)\ge\frac n{4\log_2n}\,H(S).$$
+
+  The person $p$ may depend on the method.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.sharing.scheme
+  capability: read
+  reason: Know rules, methods and the entropy of a share.
+relations:
+- relation: contrasts-with
+  target: prob.sharing.every-rule
+  reason: There each rule gets a method, with shares that may be exponentially long. Between this and the bound here
+    there is a wide gap.

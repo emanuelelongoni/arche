@@ -24,10 +24,10 @@ on `n`, and the zigzags from the number `n` on are `0` at both ends. So the slop
 `T` change by exactly `1` from `n` to `n + 1`, and they cannot converge.
 -/
 
-/-- The distance from `x` to the nearest whole number (see `s_isLeast`). -/
+/-- The distance from `x` to the nearest integer, positive, negative or `0` (see `s_isLeast`). -/
 noncomputable def s (x : ℝ) : ℝ := |x - round x|
 
-/-- `s x` is the least of all distances from `x` to a whole number. -/
+/-- `s x` is the least of all distances from `x` to an integer. -/
 theorem s_isLeast (x : ℝ) : IsLeast (Set.range fun z : ℤ => |x - z|) (s x) :=
   ⟨⟨round x, rfl⟩, by rintro _ ⟨z, rfl⟩; exact round_le x z⟩
 
@@ -35,7 +35,7 @@ theorem s_nonneg (x : ℝ) : 0 ≤ s x := abs_nonneg _
 
 theorem s_le (x : ℝ) : s x ≤ 1 / 2 := abs_sub_round x
 
-/-- A whole number at a distance of at most `1/2` is a nearest one. -/
+/-- An integer at a distance of at most `1/2` is a nearest one. -/
 theorem s_eq {x : ℝ} {i : ℤ} (h : |x - i| ≤ 1 / 2) : s x = |x - i| := by
   refine le_antisymm (round_le x i) ?_
   by_cases e : round x = i
@@ -120,7 +120,7 @@ theorem T_uniform : TendstoUniformly (fun n x => ∑ k ∈ range n, zigzag k x) 
 theorem zigzag_continuous (k : ℕ) : Continuous (zigzag k) :=
   (s_continuous.comp (continuous_const.mul continuous_id)).div_const _
 
-/-- At `m/2^n` only the first `n` zigzags are not `0`. -/
+/-- At `m/2^n` all zigzags from the number `n` on are `0`. (Earlier ones may be `0` too.) -/
 theorem T_dyadic (m : ℤ) (n : ℕ) :
     T (m / 2 ^ n) = ∑ k ∈ range n, zigzag k (m / 2 ^ n) := by
   refine tsum_eq_sum fun k hk => ?_
@@ -131,7 +131,8 @@ theorem T_dyadic (m : ℤ) (n : ℕ) :
     field_simp
   rw [zigzag, e, s_int, zero_div]
 
-/-- The slope at `x` of the first `n` zigzags together. -/
+/-- The slope of the first `n` zigzags together on the interval from `⌊2^n x⌋/2^n` to the next such
+number. (At such a number itself it is the slope to the right.) -/
 noncomputable def chord (x : ℝ) (n : ℕ) : ℝ := ∑ k ∈ range n, sign ⌊2 ^ (k + 1) * x⌋
 
 /-- The difference of `T` between the two dyadic neighbours of `x`. -/
@@ -145,7 +146,7 @@ theorem T_chord (x : ℝ) (n : ℕ) :
   have p : (0 : ℝ) < 2 ^ i := by positivity
   have q : (0 : ℝ) < 2 ^ k := by positivity
   have hx : (2 : ℝ) ^ (k + i + 1) * x = 2 ^ i * (2 ^ (k + 1) * x) := by ring
-  -- `m` lies between `2^i j` and `2^i (j + 1)`, in whole numbers
+  -- `m` lies between `2^i j` and `2^i (j + 1)`, in integers
   have h1 : 2 ^ i * j ≤ m := by
     refine Int.le_floor.2 ?_
     push_cast
@@ -226,7 +227,7 @@ theorem certificate :
         TendstoUniformly (fun n x => ∑ k ∈ range n, f k x) F atTop ∧
         -- and the sum is continuous if `S` is a metric space and all `f k` are continuous
         (∀ [MetricSpace S], (∀ k, Continuous (f k)) → Continuous F)) ∧
-    -- `s x` is the least distance from `x` to a whole number, and lies between `0` and `1/2`
+    -- `s x` is the least distance from `x` to an integer, and lies between `0` and `1/2`
     (∀ x : ℝ, IsLeast (Set.range fun z : ℤ => |x - z|) (s x) ∧ 0 ≤ s x ∧ s x ≤ 1 / 2) ∧
     -- `T` is the sum of all `s(2^k x)/2^k`, the partial sums converge uniformly,
     (∀ x, ConvergesTo (fun k : ℕ => s (2 ^ k * x) / 2 ^ k) (T x)) ∧

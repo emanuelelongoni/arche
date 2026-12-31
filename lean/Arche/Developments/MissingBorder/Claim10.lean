@@ -66,7 +66,7 @@ theorem only (t : ℝ) : (∀ n, t ∈ I n) ↔ t = √2 := by
     nlinarith [Real.sqrt_nonneg 2]
   constructor
   · intro h
-    -- the lengths tend to 0
+    -- the length after `n` steps is at most `1/2^n`, and this is used for one large `n`
     by_contra ne
     have d : 0 < |t - √2| := abs_pos.2 (sub_ne_zero.2 ne)
     obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (1 / |t - √2|) (one_lt_two : (1 : ℝ) < 2)

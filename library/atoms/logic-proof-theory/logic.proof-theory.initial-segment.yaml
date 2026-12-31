@@ -1,0 +1,33 @@
+id: logic.proof-theory.initial-segment
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: A sequence whose members look alike from below
+gist: If no simple relation can tell later members of a sequence apart, with smaller numbers as parameters, the numbers
+  below the sequence form a model of arithmetic.
+body: |-
+  Let $M$ be a structure for the language of $\mathrm{PA}$ in which every sentence is true that is true in $\mathbb N$. Let $h_0<h_1<h_2<\cdots$ be elements of $M$ with $h_0\ge2$ and the following property.
+
+  For every function symbol $g(u,z_1,\ldots,z_n)$ with $n\ge0$, all indices $i<i_1<\cdots<i_n$ and $i<j_1<\cdots<j_n$ and every $u\in M$ with $u<h_i$:
+  $$g(u,h_{i_1},\ldots,h_{i_n})=0\quad\text{exactly if}\quad g(u,h_{j_1},\ldots,h_{j_n})=0.$$
+
+  Let $I$ be the set of all $x\in M$ for which there is $i$ with $x<h_i$.
+
+  (a) For every function symbol $f$ and all $x_1,\ldots,x_l\in I$ the element $f(x_1,\ldots,x_l)$ belongs to $I$.
+
+  (b) With the functions of $M$, restricted to $I$, the set $I$ is a model of $\mathrm{PA}$.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the language with its function symbols, and the axioms.
+- atom: logic.models.structure
+  capability: read
+  reason: Know structures and models.
+relations:
+- relation: same-idea-as
+  target: logic.types.indiscernibles
+  reason: There no formula can tell apart the finite parts of a sequence that are arranged alike.

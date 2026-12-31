@@ -1,0 +1,21 @@
+id: geo.polytopes.same-pattern
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: One pattern for each pair of numbers
+gist: If all sides of a solid have the same number of corners and all corners lie on the same number of sides, these
+  two numbers determine how everything fits together.
+body: |-
+  Let $p,q\ge3$ be integers. Let $P$ and $P'$ be polytopes of dimension $3$ such that in both every facet has $p$ vertices and every vertex lies on $q$ facets. Let $(v,e,F)$ be a flag of $P$ and $(v',e',F')$ a flag of $P'$, in the sense of [[geo.polytopes.flags]].
+
+  Then there is exactly one bijection $\varphi$ from the vertices of $P$ to those of $P'$ with the following two properties. A set of vertices of $P$ is the set of the vertices of an edge or a facet of $P$ if and only if its image is this for an edge or a facet of $P'$, respectively. And $\varphi$ takes $v$, $e$ and $F$ to $v'$, $e'$ and $F'$.
+
+  With $P'=P$ this says that the network of $P$ has as many symmetries as $P$ has flags.
+source:
+  path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.flags
+  capability: read
+  reason: Know the flags of a solid and the three exchanges.

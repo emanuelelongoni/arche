@@ -7,7 +7,7 @@ gist: One signed product for every way to choose an entry from each row and each
 body: |-
   Let $R$ be a commutative ring and $n\ge0$. The *determinant* of an $n$ by $n$ matrix $A=(a_{ij})$ over $R$ is
   $$\det A=\sum_{\sigma}\operatorname{sgn}(\sigma)\,a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n},$$
-  where $\sigma$ runs through the permutations of $\{1,\ldots,n\}$. For $n=0$ it is $1$. A matrix and its transpose have the same determinant, because $\sigma$ and $\sigma^{-1}$ have the same sign.
+  where $\sigma$ runs through the permutations of $\{1,\ldots,n\}$. For $n=0$ it is $1$. A matrix and its transpose have the same determinant, for if the factors of $\prod_ja_{j\sigma(j)}$ are ordered by $i=\sigma(j)$, it becomes $\prod_ia_{\sigma^{-1}(i)i}$. Here $\sigma^{-1}$ runs through all permutations as $\sigma$ does, and it has the same sign.
 
   A function $f$ of $n$ columns with values in an $R$-module is *multilinear* if it is linear in each column when the others are fixed. It is *alternating* if it is $0$ whenever two columns are equal. An alternating multilinear function changes its sign when two columns are exchanged: expand $f(\ldots,x+y,\ldots,x+y,\ldots)=0$.
 source:

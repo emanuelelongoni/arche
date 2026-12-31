@@ -119,7 +119,7 @@ theorem past_every_bound :
     -- of these, `1/2^n` is missing to 1 after `n` terms, so the third stays below 1
     (∀ n, 1 - S (fun n => 1 / (2 : ℝ) ^ n) n = 1 / 2 ^ n) ∧
     (∀ n, S (fun n => 1 / (3 : ℝ) ^ n) n < 1) ∧
-    -- the fourth stays below `1/9`
+    -- every partial sum of the fourth is below `1/9`
     (∀ n, S (fun n => 1 / (10 : ℝ) ^ n) n < 1 / 9) := by
   have h1 : ∀ n : ℕ, 1 ≤ n → 1 / 2 * (1 / (n : ℝ)) ≤ 1 / (2 * (n : ℝ) - 1) := by
     intro n hn
@@ -178,8 +178,8 @@ theorem S_add_block (a : ℕ → ℝ) {m k : ℕ} (h : m ≤ k) : S a k = S a m 
 
 /-- `long-blocks`: yes. No term is negative, and after every place `m` there is a block worth at
 least `1/10`; then `j` blocks are worth at least `j/10`, ten blocks at least 1 and `10N` blocks at
-least `N`, and the sum passes every bound. The blocks are asked for only from `m = 1` on, which is
-the weaker hypothesis. The sum of all `1/n` meets the hypotheses, with the block from `m + 1` to
+least `N`, and the sum passes every bound. The blocks are asked for only from `m = 1` on.
+Because no term is negative, this comes to the same as from `m = 0` on. The sum of all `1/n` meets the hypotheses, with the block from `m + 1` to
 `2m`, so with longer and longer blocks. -/
 theorem long_blocks :
     (∀ a : ℕ → ℝ, (∀ n ≥ 1, 0 ≤ a n) →

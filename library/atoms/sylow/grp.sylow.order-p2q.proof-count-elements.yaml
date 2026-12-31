@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on order $p^2 q$: count the elements of order $q$.**
 
-  *Idea.* When the larger prime $q$ has as many Sylow subgroups as the arithmetic allows, their elements of order $q$ leave exactly $p^2$ others, which is room for one Sylow $p$-subgroup and no more.
+  *Idea.* When $q$ is the larger prime and there are $p^2$ Sylow $q$-subgroups, the most that divisibility allows, their elements of order $q$ leave exactly $p^2$ others, which is room for one Sylow $p$-subgroup and no more.
 
   *(a)* Let $p > q$. Then $|G| = q p^2$ with $q < p$, and [[grp.sylow.order-p-times-q-power]] (with the two primes named the other way round) gives $n_p = 1$. Directly: $n_p$ divides $q$ and is $1$ modulo $p$, and $q$ is not $1$ modulo $p$ because $2 \le q < p$.
 
@@ -13,7 +13,9 @@ body: |-
 
   $$p^2 (q - 1) = p^2 q - p^2 = |G| - p^2$$
 
-  elements whose order is not a power of $p$. By [[grp.sylow.no-room-for-a-second-sylow]], $n_p = 1$. $\blacksquare$
+  elements whose order is not a power of $p$. By [[grp.sylow.no-room-for-a-second-sylow]], $n_p = 1$.
+
+  In each case there is only one Sylow subgroup for one of the two primes. It is normal ([[grp.sylow.normal-iff-unique]]), and its order, $p^2$ or $q$, is neither $1$ nor $|G|$. So $G$ is not simple. $\blacksquare$
 source:
   path: lessons/groups/sylow/08-counting-elements.md
   first: 247
@@ -33,6 +35,7 @@ references:
 - grp.sylow.counting
 - grp.sylow.elements-of-order-p
 - grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.normal-iff-unique
 - grp.sylow.order-p-times-q-power
 annotations:
   uses_note:
@@ -54,7 +57,7 @@ requires:
   reason: When q is larger, its Sylow count is one or p squared by the divisor and congruence constraints.
 - atom: grp.sylow.elements-of-order-p
   capability: apply
-  reason: In the second case the q-subgroups account for exactly p squared times q-1 elements.
+  reason: When there are p squared Sylow q-subgroups, exactly p squared times q-1 elements have order q.
 - atom: grp.sylow.no-room-for-a-second-sylow
   capability: apply
   reason: The complement of those elements has room for only one Sylow p-subgroup.

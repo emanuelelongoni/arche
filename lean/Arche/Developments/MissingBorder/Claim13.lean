@@ -12,7 +12,8 @@ the problem "Every cut has a border".
 -/
 
 /-- Every number is in one of the two crowds `L` and `U`, neither is empty, and each number of `L` is
-smaller than each number of `U`. (So no number is in both.) -/
+smaller than each number of `U`. (In an ordered field no number is smaller than itself, so there no
+number is in both.) -/
 def Cut {K : Type*} [LT K] (L U : Set K) : Prop :=
   L.Nonempty ∧ U.Nonempty ∧ L ∪ U = Set.univ ∧ ∀ l ∈ L, ∀ u ∈ U, l < u
 

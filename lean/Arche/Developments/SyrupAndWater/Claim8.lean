@@ -73,7 +73,7 @@ theorem certificate :
   refine ⟨fun f g hg h s x hx => moving_point h hg.continuousAt hx,
     ⟨fun x => tent_tendsto x.2.1, tendsto_const_div_atTop_nhds_zero_nat 1, fun n => tent_top⟩,
     fun f g hg h => uniform_of_moving hg h, fun s x hx => ?_, fun h => ?_⟩
-  · -- the limit is positive, and from some place on the tent has passed by all points
+  · -- the limit is positive, and from some place on the tent number `n` has passed by the point `x n`
     have ps : (0 : ℝ) < s := s.2.1
     have near : ∀ᶠ n in atTop, (s : ℝ) / 2 < x n :=
       ((continuous_subtypeVal.tendsto s).comp hx).eventually (lt_mem_nhds (half_lt_self ps))

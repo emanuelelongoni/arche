@@ -1,0 +1,32 @@
+id: grp.letters.falling-rules
+kind: statement
+cluster: grp-letters
+status: draft
+title: Every rule by which a picture may fall has its cord
+gist: Say which sets of nails bring the picture down, and if a set does, every larger one must too. Nothing else is needed
+  for a cord that obeys.
+body: |-
+  Let $N=\{1,\ldots,n\}$ with $n\ge1$, and let $F_n$ be the free group on $x_1,\ldots,x_n$. For $A\subseteq N$ let $\kappa_A:F_n\to F_n$ be the homomorphism that sends $x_i$ to $e$ for $i\in A$ and leaves the other letters as they are. For $w\in F_n$ let
+  $$\operatorname{Fall}(w)=\{A\subseteq N:\kappa_A(w)=e\}.$$
+  These are the sets of nails that bring the picture down if all of them are taken out.
+
+  (a) If $w\ne e$, the family $\mathcal F=\operatorname{Fall}(w)$ has three properties: $\emptyset\notin\mathcal F$, $N\in\mathcal F$, and if $A\in\mathcal F$ and $A\subseteq B\subseteq N$, then $B\in\mathcal F$.
+
+  (b) For every family $\mathcal F$ of subsets of $N$ with these three properties there is $w\in F_n$ with $\operatorname{Fall}(w)=\mathcal F$.
+
+  (c) One such $w$ is found as follows. Let $M_1,\ldots,M_k$ be the largest sets that do not bring the picture down, that is, the sets not in $\mathcal F$ that are contained in no other set outside $\mathcal F$. For each $i$ let $u_i$ be the word of [[grp.letters.nails]] in the letters $x_j$ with $j\in N\setminus M_i$. Then $w=u_1u_2\cdots u_k$.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.letters.nails
+  capability: read
+  reason: A word that disappears with every one of its letters.
+- atom: grp.free.homs-from-a-free-group
+  capability: read
+  reason: A homomorphism may send the letters anywhere.
+relations:
+- relation: generalises
+  target: grp.letters.nails
+  reason: There the rule is that every single nail brings the picture down.

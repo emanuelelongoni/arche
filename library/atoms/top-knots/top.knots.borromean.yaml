@@ -1,0 +1,30 @@
+id: top.knots.borromean
+kind: statement
+cluster: top-knots
+status: draft
+title: The three rings of the Borromei
+gist: The first ring lies on the second, the second on the third and the third on the first, and their diagram is not
+  split, although any two of them are.
+body: |-
+  Let $C_1,C_2,C_3$ be three circles in the plane with the same radius $R$, whose centres are the corners of an equilateral triangle with the side $d$, where $0<d<\sqrt3\,R$. Any two of them meet in two points, and all six points are different. Draw them such that $C_1$ lies above $C_2$ at both of their crossings, $C_2$ above $C_3$, and $C_3$ above $C_1$. This is the diagram of the *Borromean rings*. (If polygons are wanted, as in [[top.knots.diagram]], take regular polygons with many sides, close to the circles.)
+
+  (a) If one of the three components is left out, the diagram of the other two is equivalent to two circles that lie side by side.
+
+  (b) For each odd $n\ge3$ the diagram has only the $n$ constant $n$-colourings.
+
+  (c) The link is not split. So no equivalent diagram contains a closed curve that separates one ring from the others without meeting them.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Diagrams, Reidemeister's moves and split links.
+- atom: top.knots.colouring
+  capability: read
+  reason: Colourings, whose number does not change under the moves.
+relations:
+- relation: contrasts-with
+  target: top.knots.false-linking
+  reason: There two components with the linking number zero cannot be separated. Here any two can.

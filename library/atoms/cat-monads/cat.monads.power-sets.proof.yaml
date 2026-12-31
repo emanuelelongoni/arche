@@ -3,8 +3,8 @@ kind: proof
 cluster: cat-monads
 status: draft
 title: The order is contained in the suprema of pairs
-gist: Define the order by saying that the supremum of two elements is the larger one, and check that the given rule
-  is a supremum for it.
+gist: Say that x comes before y if the given rule assigns y to the set of the two, and check that this is an order
+  for which the rule gives the supremum of every subset.
 body: |-
   *The idea*
 
@@ -46,4 +46,5 @@ lean:
   declaration: Arche.Lessons.Monads.PowerSets.certificate
   scope: Checks direct image, singleton and union laws and recovers the order from pairs, including the empty supremum.
     The concrete isomorphism is expressed by inverse structure assignments on each carrier and identical morphism
-    predicates, without bundled category objects.
+    predicates, without bundled category objects. The laws of the monad are checked for sets with at least one element.
+    For the empty set only the correspondence of the structures is checked.

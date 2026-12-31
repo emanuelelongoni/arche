@@ -7,17 +7,17 @@ gist: The fractions are the same in both fields, and least upper bounds extend t
 body: |-
   *The idea*
 
-  Both fields contain the fractions, and between any two elements there is a fraction. So an element is determined by the fractions below it. Send it to the least upper bound of the same fractions in the other field.
+  Both fields contain the fractions, and between any two different elements there is a fraction. So an element is determined by the fractions below it. Send it to the least upper bound of the same fractions in the other field.
 
   *The argument*
 
   *Step 1.* Both fields contain a copy of $\mathbb Q$ with its usual order, and between any two different elements there is a rational number. In an ordered field $1>0$, so $n=1+\cdots+1$ is never $0$ for $n\ge1$. So the fractions form a copy of $\mathbb Q$. By [[ana.line.equivalent-forms]] complete ordered fields are Archimedean. For $x<y$ choose $n$ with $\frac1n<y-x$ and the least integer $m$ with $m>nx$. Then $x<\frac mn<y$.
 
-  *Step 2.* The map $\varphi(x)=\sup\{r\in\mathbb Q:r<x\}$, with the supremum taken in $L$, is a bijection from $K$ to $L$ that preserves the order and is the identity on $\mathbb Q$. The set is not empty and is bounded, because $K$ is Archimedean. If $x<y$, there are rational numbers $r<r'$ between them, and $\varphi(x)\le r<r'\le\varphi(y)$. For $x\in\mathbb Q$ the supremum is $x$ by the first step. For $r\in\mathbb Q$ this shows that $r<x$ if and only if $r<\varphi(x)$. Let $\psi:L\to K$ be defined in the same way. Then $x$ and $\psi(\varphi(x))$ have the same rational numbers below them. By the first step they are equal. The same holds for $\varphi(\psi(y))$.
+  *Step 2.* The map $\varphi(x)=\sup\{r\in\mathbb Q:r<x\}$, with the supremum taken in $L$, is a bijection from $K$ to $L$ that preserves the order and is the identity on $\mathbb Q$. Since $K$ is Archimedean, there are integers $m<x<n$. So the set contains $m$ and has the upper bound $n$ in $L$. If $x<y$, there are rational numbers $r<r'$ between them, and $\varphi(x)\le r<r'\le\varphi(y)$. For $x\in\mathbb Q$ the supremum is $x$ by the first step. For $r\in\mathbb Q$ this shows that $r<x$ if and only if $r<\varphi(x)$. Let $\psi:L\to K$ be defined in the same way. Then $x$ and $\psi(\varphi(x))$ have the same rational numbers below them. By the first step they are equal. The same holds for $\varphi(\psi(y))$.
 
-  *Step 3.* The map $\varphi$ respects sums and products. A rational number $r$ is less than $x+y$ if and only if $r=s+t$ with rational $s<x$ and $t<y$: given $r<x+y$, choose a rational $s$ with $r-y<s<x$. This condition is the same for $\varphi(x)$ and $\varphi(y)$. So $x+y$ and $\varphi(x)+\varphi(y)$ have the same rational numbers below them. For $x,y>0$ a positive rational $r$ is less than $xy$ if and only if $r=st$ with positive rational $s<x$ and $t<y$: choose $s$ with $\frac ry<s<x$. So $\varphi(xy)=\varphi(x)\varphi(y)$. The other signs follow from $\varphi(-x)=-\varphi(x)$.
+  *Step 3.* The map $\varphi$ respects sums and products. A rational number $r$ is less than $x+y$ if and only if $r=s+t$ with rational $s<x$ and $t<y$: given $r<x+y$, choose a rational $s$ with $r-y<s<x$ and put $t=r-s$. This condition is the same for $\varphi(x)$ and $\varphi(y)$ in $L$. So the rational numbers below $\varphi(x+y)$, which are those below $x+y$, are also those below $\varphi(x)+\varphi(y)$. By the first step $\varphi(x+y)=\varphi(x)+\varphi(y)$. In particular $\varphi(-x)=-\varphi(x)$, because $\varphi(0)=0$. For $x,y>0$ a positive rational $r$ is less than $xy$ if and only if $r=st$ with positive rational $s<x$ and $t<y$: choose $s$ with $\frac ry<s<x$ and put $t=\frac rs$. The rational numbers $r\le0$ lie below both products. So $\varphi(xy)=\varphi(x)\varphi(y)$ as before. If a factor is $0$, both sides are $0$, and negative factors follow from $\varphi(-x)=-\varphi(x)$.
 
-  *Step 4.* There is no other such map. Let $\theta:K\to L$ be bijective and respect sums and products. Then $\theta(1)=1$, so $\theta(r)=r$ for all rational $r$. If $x>0$, then $x=z^2$ with $z\ne0$, because $K$ is complete, and $\theta(x)=\theta(z)^2>0$. So $\theta$ preserves the order. Then $r<x$ if and only if $r<\theta(x)$ for all rational $r$, and $\theta(x)=\varphi(x)$. $\blacksquare$
+  *Step 4.* There is no other such map. Let $\theta:K\to L$ be bijective and respect sums and products. Then $\theta(0)=0$, and $\theta(1)\theta(x)=\theta(x)$ for all $x$. Since every element of $L$ is some $\theta(x)$, this gives $\theta(1)=1$, and so $\theta(r)=r$ for all rational $r$. If $x>0$, then $x=z^2$ with some $z\ne0$. For the argument in [[ana.line.square-root.proof]] uses only the laws of an ordered field and least upper bounds, so it holds in $K$. Hence $\theta(x)=\theta(z)^2>0$. So $\theta$ preserves the order. Then $r<x$ if and only if $r<\theta(x)$ for all rational $r$, and $\theta(x)=\varphi(x)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -33,6 +33,9 @@ requires:
 - atom: ana.line.equivalent-forms
   capability: apply
   reason: Know that complete ordered fields are Archimedean.
+- atom: ana.line.square-root.proof
+  capability: apply
+  reason: Take square roots of positive elements in a complete ordered field.
 parts:
 - id: idea
   title: The idea

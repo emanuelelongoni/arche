@@ -15,9 +15,9 @@ open scoped Pointwise
 
 /-! Certificates for the drills of
 `library/drills/dev.grp.classification.order-4p.twenty-and-twenty-eight.yaml`. Residues are elements
-of `ZMod n`, and `Multiplicative (ZMod n)` is the cyclic group with `n` elements. `DihedralGroup n`
-is the group of the `2n` symmetries of a regular polygon with `n` corners. `QuaternionGroup p` is
-the dicyclic group with `4p` elements. -/
+of `ZMod n`, and `Multiplicative (ZMod n)` is the cyclic group with `n` elements for `n > 0`. `DihedralGroup n`
+is the group of the `2n` symmetries of a regular polygon with `n` corners for `n ≥ 3`.
+`QuaternionGroup p` is the dicyclic group with `4p` elements for `p > 0`. -/
 
 /-! ### Recognising a group by its actions -/
 
@@ -85,7 +85,8 @@ theorem Split.iso (h : Split α k f s) (h' : Split α k f' s') : Nonempty (G ≃
   · obtain ⟨x, n, rfl⟩ := h'.surj y
     exact ⟨f x * s ^ n, rule x n⟩
 
-/-- Every element is a product `a sⁱ` as soon as there are enough elements. -/
+/-- Every element is a product `a sⁱ` if the embedded `A` and the powers of `s` share only the
+identity and a finite `G` has `|A| k` elements. -/
 theorem surj_of_card [Finite G] (hi : Function.Injective f) (ho : orderOf s = k)
     (hd : ∀ a, f a ∈ Subgroup.zpowers s → a = 1) (hc : Nat.card G = Nat.card A * k) (g : G) :
     ∃ a, ∃ i : ℕ, g = f a * s ^ i := by
@@ -98,7 +99,8 @@ theorem surj_of_card [Finite G] (hi : Function.Injective f) (ho : orderOf s = k)
   obtain ⟨p, hp⟩ := this.2 g
   exact ⟨p.1, p.2, hp.symm⟩
 
-/-- Every element is a product `a sⁱ` as soon as `A` and `s` generate the group. -/
+/-- Every element is a product `a sⁱ` if `A` and `s` generate the group, `s` has finite order and
+conjugation by `s` maps the embedded `A` to itself. -/
 theorem surj_of_closure (ho : 0 < orderOf s) (hc : ∀ a, s * f a * s⁻¹ = f (α a))
     (hg : Subgroup.closure (Set.range f ∪ {s}) = ⊤) (g : G) :
     ∃ a, ∃ i : ℕ, g = f a * s ^ i := by
@@ -246,8 +248,8 @@ theorem twist_pow {a g : G} {t n : ℕ} (ha : orderOf a = p) (h : g * a * g⁻¹
   rw [ha, ← ZMod.natCast_eq_natCast_iff] at this
   simpa using this.symm
 
-/-- If `4` does not divide `p - 1`, then every element of a group with `4p` elements commutes with
-`a` or inverts `a`. -/
+/-- Let `p` be a prime that leaves the remainder `3` on division by `4`, let a group have `4p`
+elements and let `a` have order `p`. If `g` conjugates `a` to a power of `a`, then `g` commutes with `a` or inverts `a`. -/
 theorem commute_or_invert (hp : p.Prime) (h3 : p % 4 = 3) (hG : Nat.card G = 4 * p) {a g : G}
     {t : ℕ} (ha : orderOf a = p) (h : g * a * g⁻¹ = a ^ t) :
     g * a * g⁻¹ = a ∨ g * a * g⁻¹ = a⁻¹ := by
@@ -280,7 +282,8 @@ theorem generator_sq : (Multiplicative.ofAdd (1 : ZMod 2)) ^ 2 = 1 := by decide
 
 theorem generator_ne : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1 := by decide
 
-/-- The data of `C₂ₚ × C₂`: the first factor, and the generator of the second. -/
+/-- The data of `Cₙ × C₂` for `n > 0`, used for `n = 2p`: the first factor, and the generator of the
+second. -/
 theorem split_prod (n : ℕ) [NeZero n] :
     Split (fun x : Multiplicative (ZMod n) => x) 2
       (MonoidHom.inl (Multiplicative (ZMod n)) (Multiplicative (ZMod 2)))
@@ -296,14 +299,14 @@ theorem split_prod (n : ℕ) [NeZero n] :
     fun a h => generator_ne (congrArg Prod.snd h).symm
   exact ⟨fun a => by simp, hi, ho, hd, surj_of_card hi ho hd (by simp)⟩
 
-/-- The rotations of a regular polygon. -/
+/-- The rotations in the dihedral group, for `n ≥ 3` those of a regular polygon. -/
 def rotations (n : ℕ) : Multiplicative (ZMod n) →* DihedralGroup n :=
   MonoidHom.mk' (fun x => .r x.toAdd) fun x y => by simp
 
 theorem rotations_apply (n : ℕ) (x : Multiplicative (ZMod n)) :
     rotations n x = .r x.toAdd := rfl
 
-/-- The data of the symmetries of a regular polygon: the rotations and one reflection. -/
+/-- The data of the dihedral group: the rotations and one reflection. -/
 theorem split_dihedral (n : ℕ) [NeZero n] :
     Split (fun x : Multiplicative (ZMod n) => x⁻¹) 2 (rotations n) (.sr 0) := by
   have hi : Function.Injective (rotations n) := fun x y h =>
@@ -446,10 +449,10 @@ end FourP
 
 section Counting
 
-/-- The number of elements of order `n`. -/
+/-- The number of elements of order `n`, for a finite group. (For infinitely many it gives `0`.) -/
 noncomputable def count (G : Type*) [Group G] (n : ℕ) : ℕ := Nat.card {g : G // orderOf g = n}
 
-/-- The largest order of an element. (It is attained if the group is finite.) -/
+/-- The largest order of an element of a finite group, where it is attained. -/
 noncomputable def largest (G : Type*) [Group G] : ℕ := sSup (Set.range (orderOf : G → ℕ))
 
 /-- The group is commutative. -/
@@ -502,7 +505,7 @@ theorem order_pair (n m : ℕ) [NeZero n] [NeZero m]
     orderOf x = (n / n.gcd x.1.toAdd.val).lcm (m / m.gcd x.2.toAdd.val) := by
   rw [Prod.orderOf, order_cyclic, order_cyclic]
 
-/-- The orders in the symmetry group of a regular polygon. -/
+/-- The orders in the dihedral group, for `n > 0`. -/
 def orderDihedral (n : ℕ) : DihedralGroup n → ℕ
   | .r i => n / n.gcd i.val
   | .sr _ => 2
@@ -1033,8 +1036,8 @@ theorem Split.sq (h : Split α 2 f s) (a : A) : (f a * s) ^ 2 = f (a * α a) := 
     orderOf_dvd_iff_pow_eq_one.1 (dvd_of_eq h.ord), mul_one] at e
   rw [pow_two, e]
 
-/-- If `s` has order `2` and `A` has an odd number of elements, then the elements of order `2` are
-the `a s` with `α(a) = a⁻¹`. -/
+/-- Let `G` be put together from `A` and an element `s` of order `2` that acts by `α`. If `A` has an
+odd number of elements, then the elements of order `2` are the `a s` with `α(a) = a⁻¹`. -/
 theorem Split.involution_iff (h : Split α 2 f s) (hA : Odd (Nat.card A)) (g : G) :
     orderOf g = 2 ↔ ∃ a, α a = a⁻¹ ∧ g = f a * s := by
   have hs : s ^ 2 = 1 := orderOf_dvd_iff_pow_eq_one.1 (dvd_of_eq h.ord)
@@ -1070,7 +1073,8 @@ theorem Split.count_two (h : Split α 2 f s) (hA : Odd (Nat.card A)) :
     obtain ⟨a, ha, rfl⟩ := (h.involution_iff hA g).1 hg
     exact ⟨⟨a, ha⟩, rfl⟩
 
-/-- If `a⁵ = e` for all `a` in `A`, there is no element of order `25`. -/
+/-- If `G` is put together in this way and `a⁵ = e` for all `a` in `A`, there is no element of
+order `25`. -/
 theorem Split.count_big (h : Split α 2 f s) (h5 : ∀ a : A, a ^ 5 = 1) : count G 25 = 0 := by
   have hs : s ^ 2 = 1 := orderOf_dvd_iff_pow_eq_one.1 (dvd_of_eq h.ord)
   rw [count, Nat.card_eq_zero]

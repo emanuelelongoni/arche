@@ -3,21 +3,21 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Expanding the power
-gist: Each term of the binomial expansion approaches a reciprocal factorial from below.
+gist: Each term of the binomial expansion is at most a reciprocal factorial and tends to it.
 body: |-
   *The idea*
 
-  By the binomial theorem the $k$-th term of $\bigl(1+\frac1n\bigr)^n$ is $\frac1{k!}$ times a product of $k$ factors that are at most $1$ and tend to $1$.
+  By the binomial theorem the $k$-th term of $\bigl(1+\frac1n\bigr)^n$ is $\frac1{k!}$ times the product of the $k$ factors $1-\frac jn$ with $0\le j<k$. They are at most $1$ and tend to $1$.
 
   *The argument*
 
   Let $x$ be the limit on the left, and let $s_m=\sum_{k=0}^m\frac1{k!}$. For $k\ge1$ we have $k!\ge2^{k-1}$, so $s_m\le3$, and the series converges to a number $s$.
 
-  *Step 1.* We have $\bigl(1+\frac1n\bigr)^n=\sum_{k=0}^n\frac1{k!}\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\cdots\bigl(1-\frac{k-1}n\bigr)$. The term $\binom nk\frac1{n^k}$ is $\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$.
+  *Step 1.* We have $\bigl(1+\frac1n\bigr)^n=\sum_{k=0}^n\frac1{k!}\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\cdots\bigl(1-\frac{k-1}n\bigr)$. The term $\binom nk\frac1{n^k}$ is $\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$. The factor $\frac nn=1$ is left out, so for $k=0$ and $k=1$ no factor stands behind $\frac1{k!}$, and the product is $1$.
 
   *Step 2.* We have $x\le s$. All factors in the first step lie between $0$ and $1$, so $\bigl(1+\frac1n\bigr)^n\le s_n\le s$.
 
-  *Step 3.* We have $x\ge s$. Fix $m$. For $n\ge m$ leave out the terms with $k>m$, which are not negative. As $n\to\infty$, the remaining $m+1$ terms tend to $\frac1{k!}$. So $x\ge s_m$ for every $m$. $\blacksquare$
+  *Step 3.* We have $x\ge s$. Fix $m$. For $n\ge m$ leave out the terms with $k>m$, which are not negative. As $n\to\infty$, the remaining $m+1$ terms tend to $\frac1{k!}$. So $x\ge s_m$ for every $m$. The $s_m$ tend to $s$, and so $x\ge s$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -25,7 +25,7 @@ references: []
 proves: ana.series.e-limit
 techniques:
 - atom: tech.exchange-the-order
-  citation: The power $(1+\frac1n)^n$ is a sum whose $k$-th term rises to $\frac1{k!}$. The sum is cut at a fixed
+  citation: The power $(1+\frac1n)^n$ is a sum whose $k$-th term is at most $\frac1{k!}$ and tends to it. The sum is cut at a fixed
     $m$, so that $n$ can go to infinity in each term first and $m$ afterwards.
   distance: 2
   span: whole

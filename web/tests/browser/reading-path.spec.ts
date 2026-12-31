@@ -281,7 +281,8 @@ test("the account overview locates a stage without leaving a combined journey", 
   const buds = tree.locator(".mini [role=button]");
   await expect(buds).toHaveCount(number);
   const bud = tree.locator(".mini [tabindex='0']");
-  await expect(bud).toHaveAccessibleName(title);
+  // Its name also says how far one has come.
+  await expect(bud).toHaveAccessibleName(`${title}, next`);
   await bud.hover();
   await expect(page.getByRole("tooltip")).toHaveText(title);
   await bud.click();

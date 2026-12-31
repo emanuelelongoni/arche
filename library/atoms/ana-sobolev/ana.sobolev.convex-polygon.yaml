@@ -1,0 +1,27 @@
+id: ana.sobolev.convex-polygon
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Corners that point outwards do no harm
+gist: On a convex polygon the weak solution of the equation of a loaded membrane has square integrable second derivatives,
+  right up to the corners.
+body: |-
+  Let $U\subset\mathbb R^2$ be the interior of a convex polygon, let $F\in L^2(U)$ be real, and let $u\in H^1_0(U)$ be the weak solution of $-\Delta u=F$, as in [[ana.sobolev.dirichlet]]. Then $u\in H^2(U)$, and
+  $$\int_U\Bigl(\Bigl(\frac{\partial^2u}{\partial x^2}\Bigr)^2+2\Bigl(\frac{\partial^2u}{\partial x\,\partial y}\Bigr)^2+\Bigl(\frac{\partial^2u}{\partial y^2}\Bigr)^2\Bigr)d\lambda=\int_UF^2\,d\lambda.$$
+
+  So all second derivatives together are controlled by the one combination $\Delta u$, with the constant $1$, whatever the shape of the convex polygon.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ana.sobolev.interior-regularity
+  reason: That theorem gives two derivatives inside only, and here they are square integrable up to the border.
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: read
+  reason: Know the weak solution.
+- atom: ana.sobolev.higher
+  capability: read
+  reason: Know the space of functions with two square integrable derivatives.

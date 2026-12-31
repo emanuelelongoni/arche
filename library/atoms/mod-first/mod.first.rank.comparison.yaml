@@ -3,13 +3,13 @@ kind: comparison
 cluster: mod-first
 status: draft
 title: Leave the ring or stay in it
-gist: One proof replaces the ring by a field, the other uses a theorem on maps of a free module to itself.
+gist: One proof replaces the ring by a field. The other uses that over a commutative ring a surjective linear map from R^n to itself is injective.
 body: |-
-  The proof [[mod.first.rank.proof-by-a-maximal-ideal]] transports the question. Over the field $R/P$ the dimension answers it. The method carries over to other questions about surjective maps, but it needs a maximal ideal, and for general commutative rings the existence of one uses Zorn's lemma.
+  The proof [[mod.first.rank.proof-by-a-maximal-ideal]] transports the question for parts (a) and (b). Over the field $R/P$ the dimension answers it. It needs a maximal ideal of the ring, which has $1\ne0$, and for general commutative rings the existence of one uses Zorn's lemma. If some ring homomorphism to a field is known, such as $\mathbb Z\to\mathbb Q$, one needs no maximal ideal. If the columns of a matrix $A$ generate $R^n$, then $AB=I$ for some $B$. The images satisfy $\varphi(A)\varphi(B)=I$, so the columns of $\varphi(A)$ generate the columns over the field.
 
-  The proof [[mod.first.rank.proof-by-surjections]] uses no choice. All the work is in [[lin.exterior.surjective-injective]], which rests on the determinant, either directly or through a polynomial that the map satisfies.
+  The proof [[mod.first.rank.proof-by-surjections]] needs no axiom of choice, since only finitely many elements are chosen. For (a) and (b) the main work is in [[lin.exterior.surjective-injective]], which rests on the determinant, either directly or through a polynomial that the map satisfies.
 
-  For parts (a) and (b) both use that $R$ is commutative, at different places. The first needs that $R/P$ is a field, and the second needs the theorem on surjective maps. By [[mod.first.eg-no-rank]] these two parts are false for some rings that are not commutative.
+  For parts (a) and (b) both use that $R$ is commutative, at different places. The first needs that $R/P$ is a field, and the second needs that a surjective linear map from $R^n$ to itself is injective. Part (c), that all bases are finite, both show in the same way, with finitely many members of a basis, and there $R$ need not be commutative. By [[mod.first.eg-no-rank]] these two parts are false for some rings that are not commutative.
 source:
   path: docs/commissions/first-words/README.md
   original: true

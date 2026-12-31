@@ -226,8 +226,8 @@ theorem certificate :
       ∀ m : ℕ, 2 ^ m * (1 - ∑ k ∈ range m, 1 / (2 : ℝ) ^ (k + 1)) = 1 ∧
         2 ^ m * ∑' k : ℕ, 1 / (2 : ℝ) ^ (k + m + 1) = 1) ∧
     -- 4. the sum of `10^(-k!)` for `k ≥ 1`: the bounds of the text, for the first `k` digits 1;
-    -- the number is not a fraction, and it is not a root of a polynomial with whole coefficients
-    -- that are not all 0
+    -- the number is not a fraction, and it is not a root of a polynomial with integer
+    -- coefficients, positive or negative, that are not all 0
     (Summable (fun k : ℕ => 1 / (10 : ℝ) ^ (k + 1)!) ∧
       (∀ k : ℕ, 0 < cleverRest k ∧ cleverRest k < 2 / 10 ^ (k + 1)!) ∧
       (∀ q k : ℕ, 1 ≤ q → 2 ≤ k → q < 10 ^ k ! →

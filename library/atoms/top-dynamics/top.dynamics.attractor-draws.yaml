@@ -1,0 +1,31 @@
+id: top.dynamics.attractor-draws
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Sets walk to the attractor too
+gist: Any compact set that is mapped again and again by several contractions tends to their attractor, and one step
+  already tells how far it still is.
+body: |-
+  Let $X$ be a nonempty complete metric space, $k\ge1$ and $0\le q<1$, and let $f_1,\ldots,f_k:X\to X$ satisfy $d(f_ix,f_iy)\le q\,d(x,y)$. Let $K$ be their attractor. For a set $A\subseteq X$ let $F(A)=f_1(A)\cup\cdots\cup f_k(A)$.
+
+  For nonempty compact sets $A,B\subseteq X$ let $D(A,B)$ be the least number $r\ge0$ such that every point of $A$ has a distance of at most $r$ from some point of $B$, and every point of $B$ has a distance of at most $r$ from some point of $A$.
+
+  (a) The number $D(A,B)$ exists, and $D$ is a distance on the set of all nonempty compact subsets of $X$.
+
+  (b) $D(F(A),F(B))\le q\,D(A,B)$.
+
+  (c) $D(F^n(A),K)\le q^nD(A,K)$ for $n\ge0$. So the sets $F^n(A)$ tend to $K$, for every start $A$.
+
+  (d) $\displaystyle D(A,K)\le\frac1{1-q}\,D(A,F(A))$. So a set that is hardly changed by one step is near the attractor.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.hutchinson
+  capability: read
+  reason: Know the attractor of several contractions.
+relations:
+- relation: generalises
+  target: ana.contract.banach
+  reason: A single point is a set, and for one contraction the attractor is the fixed point.

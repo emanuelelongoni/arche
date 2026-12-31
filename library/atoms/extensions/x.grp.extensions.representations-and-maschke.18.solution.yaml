@@ -7,7 +7,7 @@ body: |-
 
   An inner product preserved by $H$: add up the dot product moved by the six elements, $\langle u, v \rangle = \sum_{g \in H} (gu) \cdot (gv) = u^{\mathsf{T}}\big(\sum_{g \in H} g^{\mathsf{T}}g\big)v$. The six matrices $g^{\mathsf{T}}g$ are $I$, $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$, $\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$ for $g = I, M, M^2$, and the same three again for $g = T, MT, M^2T$ in the order $I$, $\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$, $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. Their sum is $\begin{pmatrix} 8 & -4 \\ -4 & 8 \end{pmatrix}$. Dividing by $4$, which changes nothing essential,
 
-  $$\langle u, v \rangle = 2u_1v_1 - u_1v_2 - u_2v_1 + 2u_2v_2 , \qquad \langle v, v \rangle = v_1^2 + v_2^2 + (v_1 - v_2)^2 > 0 \ \text{ for } v \ne 0 .$$
+  $$\begin{aligned}\langle u, v \rangle &= 2u_1v_1 - u_1v_2 - u_2v_1 + 2u_2v_2 ,\\ \langle v, v \rangle &= v_1^2 + v_2^2 + (v_1 - v_2)^2 > 0 \ \text{ for } v \ne 0 .\end{aligned}$$
 
   It is preserved by $T$, because exchanging the two coordinates of both vectors does not change the formula, and by $M$, because $M^{\mathsf{T}}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}M = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$; so it is preserved by the group they generate.
 

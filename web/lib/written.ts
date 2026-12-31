@@ -5,13 +5,15 @@ import { blocks, parse, type Text } from "../inquiry/parse.js";
 import { developments } from "./developments";
 import { inline, md, plainText } from "./render";
 import { hasAtom, ROOT } from "./repo";
+import { saidOfPiece, wordsOf } from "./said";
 import { signsIn } from "./study/words";
 
 export type View =
   | { type: "text" | "found"; html: string }
   | { type: "h2"; id: string; html: string }
   | { type: "law"; title: string; html: string }
-  | { type: "piece"; name: string }
+  /** `said`: what its own words, and those of its chapter, say of its colours (lib/said.ts). */
+  | { type: "piece"; name: string; said: string }
   | { type: "read"; title: string; html: string }
   /** `title` is the name under which the reader's own text is listed. */
   | { type: "try"; id: string; name: string; title: string; signs: string[]; html: string; more: { label: string; html: string }[] }
@@ -56,9 +58,17 @@ const links = (s: string) => s.replace(/\[([^\]]+)\]\(([RQA]):([^)\s]+)\)/g, (_,
 const html = (s: string) => md(links(s));
 const slug = (s: string) => plainText(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** The code of each piece of an inquiry: the methods of `pieces` in its script. */
+function codeOf(name: string): Map<string, string> {
+  const file = path.join(ROOT, "library/inquiries", name, "pieces.js");
+  const parts = existsSync(file) ? readFileSync(file, "utf8").split(/^  (?:async )?"?([\w-]+)"?(?:\(|: )/m).slice(1) : [];
+  return new Map(parts.flatMap((p, i) => (i % 2 ? [] : [[p, parts[i + 1]] as const])));
+}
+
 function chapter(name: string, text: Text, c: Text["chapters"][number]): Chapter {
   const plain = plainText(c.title);
   const question = plainText(text.question);
+  const code = codeOf(name);
   return {
     title: inline(c.title),
     ask: inline(c.ask),
@@ -69,7 +79,7 @@ function chapter(name: string, text: Text, c: Text["chapters"][number]): Chapter
       const [first, ...more] = b.parts;
       switch (b.kind) {
         case "piece":
-          return [{ type: "piece", name: b.arg }];
+          return [{ type: "piece", name: b.arg, said: saidOfPiece(`${c.body} ${wordsOf(code.get(b.arg) ?? "")}`) }];
         case "law":
           return [{ type: "law", title: inline(b.arg), html: html(first.text) }];
         case "read": {

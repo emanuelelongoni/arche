@@ -3,8 +3,8 @@ kind: proof
 cluster: permutations
 status: draft
 title: Leave the boxes open
-gist: In an easier game, where opened boxes stay open, every plan produces each order of the slips exactly once,
-  so all plans are equally good there, and the loops lose nothing by the change.
+gist: In an easier game, where opened boxes stay open and each turn goes on just until the own slip is visible, every plan
+  produces each order of the slips exactly once, so all plans are equally good there, and the loops lose nothing by the change.
 body: |-
   *The idea*
 
@@ -14,17 +14,17 @@ body: |-
 
   Fix a plan. In the *open game* the boxes stay open once they have been opened. In each turn the person with the smallest number whose slip is not yet visible opens closed boxes, one after another, until the own slip appears. Then the turn is over, and the next one begins, until all boxes are open. Which box is opened is told by the plan: the person goes through the boxes of the plan, and if one of them is open already, only looks into it. If the plan comes to its end before the own slip has appeared, the person opens the closed box with the smallest number, again and again, until it appears.
 
-  *Step 1.* If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the open game. What the plan tells a person depends only on the slips in the boxes that the plan has named to this person, and these slips are the same in both games. So in the open game each person goes through the same boxes as in the real one. As the team wins, the slip that the person looks for lies in one of these at most $m$ boxes. So the person opens no box outside the plan, and at most $m$ in all.
+  *Step 1.* If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the open game. What the plan tells a person depends only on the slips in the boxes that the plan has named to this person, and these slips are the same in both games. Whoever sees the own slip before the turn begins opens nothing. Everybody else goes through the same boxes as in the real game, up to the one with the own slip. As the team wins, this is one of the at most $m$ boxes that the plan names. So the person opens no box outside the plan, and at most $m$ in all, since boxes that are open already do not count.
 
   *Step 2.* Let $t_1,t_2,\ldots,t_n$ be the slips in the order in which they become visible in the open game. For a fixed plan, $s\mapsto(t_1,\ldots,t_n)$ is a bijection from the permutations onto all orders of $1,\ldots,n$. The plan alone tells which box $b_1$ is opened first, and $t_1$ tells what it contains. If the boxes $b_1,\ldots,b_j$ and the slips $t_1,\ldots,t_j$ in them are known, the rules tell whose turn it is and which box $b_{j+1}$ is opened next, and $t_{j+1}$ is its content. So the order $t$ determines $b_1,\ldots,b_n$, and with them $s$. The map is injective, and there are $n!$ permutations and $n!$ orders.
 
   *Step 3.* Part (b) holds with the number $N$ in place of the number of permutations without a cycle longer than $m$, where $N$ is the number of orders $t$ in which every turn has at most $m$ slips. The turns can be read from $t$ alone. The first one ends with the slip $1$. Each later one ends with the smallest number that was not visible when it began. So $N$ does not depend on the plan. By Step 1 every winning $s$ gives such an order, and by Step 2 different $s$ give different orders.
 
-  *Step 4.* Part (a) holds. With the plan of the loops person $p$ sees the slips $s(p),s^2(p),\ldots$, and $p$ appears first as $s^l(p)$, where $l$ is the length of the cycle through $p$. So $p$ needs exactly $l$ boxes.
+  *Step 4.* Part (a) holds. If person $p$ followed the loop without a limit, the slips would be $s(p),s^2(p),\ldots$, and $p$ would appear first as $s^l(p)$, where $l$ is the length of the cycle through $p$. So $p$ sees the own slip within $m$ boxes exactly if $l\le m$.
 
   *Step 5.* $N$ is the number of permutations without a cycle longer than $m$. Take the plan of the loops. If $s$ has no cycle longer than $m$, the team wins by Step 4, and by Step 1 every turn has at most $m$ slips. Now let every turn have at most $m$ slips. We show that each turn opens exactly the boxes of one cycle. Suppose that this holds for the turns before, and let $p$ be the next person. The open boxes form whole cycles, and box $s^{-1}(p)$ is closed, because the slip $p$ is not visible. So all boxes of the cycle through $p$ are closed. The plan leads $p$ to $p,s(p),s^2(p),\ldots$ for at most $m$ boxes. If the slip $p$ were not among them, the turn would have more than $m$ slips. So the turn ends where the cycle closes. At the end all boxes are open, so each cycle was one turn and has at most $m$ boxes. By Step 2 the number of these $s$ is $N$. With Step 3 this proves (b).
 
-  *Step 6.* Part (c) holds. When chance has decided, one plan is left, and because $s$ does not depend on this decision, all permutations are still equally likely. So for each outcome the team wins with a probability that is at most the share in (b). The probability of winning is an average of such numbers. The last claim is [[grp.permutations.no-long-cycle]]. $\blacksquare$
+  *Step 6.* Part (c) holds. Let all random choices be made in advance, one for every decision that might come up, also for those that are never reached. Each complete list of outcomes leaves one plan without chance, and because the list does not depend on $s$, all permutations are still equally likely. So for each list the team wins with a probability that is at most the share in (b). The probability of winning is the average of these numbers. The last claim is [[grp.permutations.no-long-cycle]]. $\blacksquare$
 
   *Remarks*
 
@@ -79,18 +79,21 @@ steps:
   - s4
 - id: s6
   title: Plans with chance
-  output: A plan in which chance takes part is an average of plans without chance.
+  output: The probability of winning is the average of the probabilities of winning with the plans without chance that
+    are left when all random choices are fixed, independently of $s$.
   after:
   - s3
   - s5
 hypotheses:
 - hypothesis: All $n!$ permutations are equally likely
   used_in:
-  - s3
   - s6
+  note: The steps before s6 compare numbers of permutations. Only here do these numbers become probabilities.
 - hypothesis: A person learns nothing except the slips in the boxes that they open
   used_in:
   - s1
+  - s2
+  note: In s2 it is what lets the slips seen so far determine the next box.
 - hypothesis: Each person opens at most $m$ boxes
   used_in:
   - s1

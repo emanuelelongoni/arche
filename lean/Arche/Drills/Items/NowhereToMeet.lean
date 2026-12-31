@@ -39,7 +39,7 @@ theorem eventually_eq_of_ne_zero {x : ℕ → ℝ} (hx : ∀ n, x n ∈ fraction
     (hp : p ≠ 0) (h : Tendsto x atTop (𝓝 p)) : ∀ᶠ n in atTop, x n = p := by
   obtain ⟨M, hM⟩ := exists_nat_gt (2 / |p|)
   have pos : 0 < |p| := abs_pos.2 hp
-  -- the finitely many terms `1, 1/2, …, 1/M`, without `p`
+  -- the finitely many numbers `0, 1, 1/2, …, 1/M`, without `p` (for `n = 0` Lean has `1/0 = 0`)
   let F : Set ℝ := ((fun n : ℕ => 1 / (n : ℝ)) '' Iic M) \ {p}
   have hF : IsClosed F := (((finite_Iic M).image _).subset sdiff_subset).isClosed
   have h1 : ∀ᶠ n in atTop, x n ∉ F := h.eventually (hF.isOpen_compl.mem_nhds fun h => h.2 rfl)
@@ -115,7 +115,7 @@ open Arche.Lessons.First.W5Near MissingFunction in
 `∫₀¹ |f(x) - g(x)| dx` between two continuous curves. For this distance the curves of `xⁿ` converge to a
 continuous curve, namely to the curve `0` and to no other: their area is `1/(n + 1)`. At `1` they all
 have the value `1`, and at each other `x` the values go to `0`. So there is no continuous curve to which
-the values converge at every `x`. A curve that is `0` except at the point `1` encloses no area. -/
+the values converge at every `x`. The curve with the value `1` at the point `1` and `0` elsewhere encloses no area. -/
 theorem powers_and_area :
     (∃ f : C(I, ℝ), Tendsto (fun n => intNorm (power n - f)) atTop (𝓝 0)) ∧
     (∀ f : C(I, ℝ), Tendsto (fun n => intNorm (power n - f)) atTop (𝓝 0) ↔ f = 0) ∧
@@ -291,8 +291,7 @@ theorem crawl_formula (k : ℕ) : crawl (2 * k) = (5 * (-1 / 4) ^ k, 0) ∧
 
 /-- Drill `dev.ana.near.nested.nowhere-to-meet/turn-left`. The corners of the way converge to `(4, 2)`
 and to no other point, and so do all points of the way: if `y n` is on the way between the corners `n`
-and `n + 1`, then `y n` converges to `(4, 2)`. A turn makes a right angle to the left and halves the
-length. The `n`-th step has the length `5/2ⁿ`, and the sum of the lengths is `10`. The first coordinate
+and `n + 1`, then `y n` converges to `(4, 2)`. A turn makes a right angle to the left and halves the length. The step number `n`, counted from `0`, has the length `5/2ⁿ`, and the sum of the lengths is `10`. The first coordinate
 changes in every second step, by `5·(-1/4)ᵏ`, with the sum `4`, and the second in the others, by
 `5/2·(-1/4)ᵏ`, with the sum `2`. -/
 theorem turn_left :
@@ -530,8 +529,8 @@ theorem comb_eq (s t : ℝ) : s • b₁ + t • b₂ = !₂[s + 3 * t, 4 * t] :
 `t₁b₁ + t₂b₂` of length at most `8` the largest `|t₁|` is `10` and the largest `|t₂|` is `2`. The
 distance of `b₂` from the line of the multiples of `b₁` is `4`, and that of `b₁` from the line of the
 multiples of `b₂`, which consists of the points with `4x = 3y`, is `4/5`. So `4|t₂|` and `4/5·|t₁|` are at
-most the length of `t₁b₁ + t₂b₂`. A vector of length `8` at a right angle to the line reaches the value,
-for both lines. -/
+most the length of `t₁b₁ + t₂b₂`. A vector of length `8` at a right angle to the line reaches the value. This is so for each of the two
+lines, with different vectors. -/
 theorem how_large_a_coordinate :
     (IsGreatest {r : ℝ | ∃ t₁ t₂ : ℝ, ‖t₁ • b₁ + t₂ • b₂‖ ≤ 8 ∧ r = |t₁|} 10 ∧
       IsGreatest {r : ℝ | ∃ t₁ t₂ : ℝ, ‖t₁ • b₁ + t₂ • b₂‖ ≤ 8 ∧ r = |t₂|} 2) ∧
@@ -603,7 +602,7 @@ theorem how_large_a_coordinate :
 
 open Arche.Lessons.First.W5Near.SameLimits
 
-/-- The distance of `x` and `y` measured on the image of the line under `f`. -/
+/-- The distance of `f x` and `f y`. For an injective `f` this is a distance on the line. -/
 def onImage (f : ℝ → ℝ) (x y : ℝ) : ℝ := |f x - f y|
 
 theorem onImage_distance {f : ℝ → ℝ} (hf : Function.Injective f) : IsDistance (onImage f) where
@@ -630,7 +629,8 @@ theorem onImage_limits {f : ℝ → ℝ} (hm : StrictMono f) (hc : Continuous f)
   rw [lim_line, lim_onImage]
   exact (hm.isEmbedding_of_ordConnected ho).tendsto_nhds_iff
 
-/-- If the image is the whole line, nothing is missing. Only this is used of `f`. -/
+/-- If the image is the whole line, every Cauchy sequence has a limit. Only this is used of `f`. (That it
+is a distance needs an injective `f`, see `onImage_distance`.) -/
 theorem onImage_complete {f : ℝ → ℝ} (hf : Function.Surjective f) : Complete (onImage f) := by
   intro x hx
   obtain ⟨q, hq⟩ := cauchySeq_tendsto_of_complete (cauchy_onImage.1 hx)

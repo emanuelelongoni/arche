@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on $\operatorname{Aut}(C_n)$: pick out the bijective power maps.**
 
-  *Idea.* The endomorphisms of $C_n$ are already known to be the power maps, composing by multiplication of exponents. A power map with exponent coprime to $n$ has an inverse power map, by Bezout; one with a common factor has a kernel.
+  *Idea.* The endomorphisms of $C_n$ are already known to be the power maps, composing by multiplication of exponents. A power map with exponent coprime to $n$ has an inverse power map, by Bezout; one whose exponent has a common factor $d > 1$ with $n$ has a non-trivial kernel.
 
   By [[grp.homs.homs-between-cyclic]], the endomorphisms of $C_n$ are the $n$ maps $p_k$ with $0 \le k < n$, these are distinct, and $p_k \circ p_l = p_{kl}$. For any integer $k$, $p_k$ depends only on $k$ modulo $n$: if $k = k' + tn$ then $x^k = x^{k'} (x^n)^t = x^{k'}$, since the order of $x$ divides $n$ ([[grp.cosets.order-of-element-divides]]). So the endomorphisms are the $p_k$ for $k \in \mathbb{Z}$, with $p_k = p_l$ exactly when $k \equiv l \pmod n$, and the rule $p_k \circ p_l = p_{kl}$ holds for all integers $k, l$.
 

@@ -8,7 +8,9 @@ open Finset
 
 /-!
 Certificate for the claim `m9` of `dev.ana.series.blocks.over-the-edge`, the problem "The ant on the
-rope". All lengths are in centimetres, and the first minute is minute 1.
+rope". All lengths are in centimetres, and the first minute is minute 1. The walk is calculated by the
+same rule even after the ant has arrived. So `part n` may be larger than 1, and the ant arrives in the
+first minute with `1 ≤ part n`.
 -/
 
 /-- The length of the rope during minute `n`. -/
@@ -23,7 +25,8 @@ noncomputable def ant : ℕ → ℝ
   | 1 => 1
   | n + 2 => ant (n + 1) * (((n : ℝ) + 2) / ((n : ℝ) + 1)) + 1
 
-/-- The part of the rope that lies behind the ant after its walk in minute `n`. -/
+/-- The part of the rope that lies behind the ant after its walk in minute `n`, as long as the ant has
+not passed the end. -/
 noncomputable def part (n : ℕ) : ℝ := ant n / rope n
 
 /-- `H_n = 1 + 1/2 + ... + 1/n`. -/

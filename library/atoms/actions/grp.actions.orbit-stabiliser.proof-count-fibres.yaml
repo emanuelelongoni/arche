@@ -59,7 +59,7 @@ hypotheses:
 - hypothesis: G is finite
   used_in:
   - count
-  note: So that the sizes of the piles are numbers that can be added. Steps partition and fibres hold for any group; only count needs G finite.
+  note: So that the count is a finite sum of natural numbers. Steps partition and fibres hold for any group; only count needs G finite.
 - hypothesis: G acts on X on the left
   used_in:
   - fibres
@@ -67,8 +67,7 @@ hypotheses:
 - hypothesis: G is a group (h has an inverse)
   used_in:
   - fibres
-  note: 'Twice: inside the lemma, and to cancel h from hk = hk'', which makes k ↦ hk injective. Both fail for
-    a monoid (grp.actions.false-monoid-orbit-stabiliser.witness).'
+  note: 'Twice: inside the lemma, and to cancel h from hk = hk'', which makes k ↦ hk injective. Each of the two can fail when a monoid acts that is not a group (grp.actions.false-monoid-orbit-stabiliser.witness).'
 - hypothesis: X finite
   used_in: []
   note: Not assumed. The orbit is finite because G is.

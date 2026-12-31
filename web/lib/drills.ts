@@ -1,10 +1,11 @@
 // The drills of library/drills, set for a page. The format is in library/drills/README.md.
+import { marked } from "./said";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { isBrief, keyOf, writtenOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
 import { escapeHtml, inline, md } from "./render";
-import { ROOT, listDir, type LeanRecord } from "./repo";
+import { ROOT, fromPack, listDir, type LeanRecord } from "./repo";
 import { signOf, type Signs } from "./study/signs";
 import { onSite } from "./subjectKeys";
 
@@ -35,6 +36,21 @@ export interface RawPile {
   items: ((Partial<RawDrill> & { use?: undefined }) | { use: string } | { check: string } | { family: string })[];
 }
 
+export const DRILLS = "drills.json";
+interface DrillPack {
+  piles: [string, RawPile][];
+  drills: [string, RawDrill][];
+  mistakes: RawMistake[];
+}
+/** What `npm run build` puts into the pack. A drill that stands in its pile unchanged is not written twice. */
+export function packedDrills(): DrillPack {
+  const { piles, drills } = read();
+  const there = new Set<unknown>([...piles.values()].flatMap((p) => p.items));
+  return { piles: [...piles], drills: [...drills].filter(([, d]) => !there.has(d)), mistakes: mistakes() };
+}
+let kept: DrillPack | null | undefined;
+const packed = () => (kept === undefined ? (kept = fromPack<DrillPack>(DRILLS)) : kept);
+
 const g = globalThis as typeof globalThis & { __archeDrills?: { piles: Map<string, RawPile>; drills: Map<string, RawDrill> } };
 
 /** Every pile as `<owner>#<name>`, and every fixed drill by its id. */
@@ -42,6 +58,15 @@ function read() {
   if (g.__archeDrills) return g.__archeDrills;
   const piles = new Map<string, RawPile>();
   const drills = new Map<string, RawDrill>();
+  const all = packed();
+  if (all) {
+    for (const [name, p] of all.piles) {
+      piles.set(name, p);
+      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, i as RawDrill);
+    }
+    for (const [id, d] of all.drills) drills.set(id, d);
+    return (g.__archeDrills = { piles, drills });
+  }
   for (const f of existsSync(DIR) ? listDir("library/drills") : []) {
     if (!f.endsWith(".yaml") || f === "background.yaml" || !onSite(f)) continue;
     const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; tools?: string[]; piles?: RawPile[] };
@@ -65,7 +90,7 @@ interface RawMistake {
 const m = globalThis as typeof globalThis & { __archeMistakes?: RawMistake[]; __archeSigns?: Map<string, Signs[]> };
 /** The mistakes of library/mistakes, in their order. */
 export const mistakes = () =>
-  (m.__archeMistakes ??= listDir("library/mistakes").flatMap((f) =>
+  (m.__archeMistakes ??= packed()?.mistakes ?? listDir("library/mistakes").flatMap((f) =>
     f.endsWith(".yaml") ? (parse(readFileSync(path.join(ROOT, "library", "mistakes", f), "utf8")) as { mistakes: RawMistake[] }).mistakes : [],
   ));
 /** For each drill, which wrong answers show which mistake. */
@@ -76,10 +101,11 @@ function signs() {
   return (m.__archeSigns = out);
 }
 
-export type Figure = (name: string) => string | null;
-export const drillFigure: Figure = (name) => {
+/** A figure by its name, with the marks for what `caption` says of its colours (lib/said.ts). */
+export type Figure = (name: string, caption?: string) => string | null;
+export const drillFigure: Figure = (name, caption = "") => {
   const file = path.join(DIR, "figures", `${name}.svg`);
-  return existsSync(file) ? readFileSync(file, "utf8") : null;
+  return existsSync(file) ? marked(readFileSync(file, "utf8"), caption) : null;
 };
 
 const FIG = /^!\[([\w-]+)\]\s*$/m;
@@ -90,7 +116,7 @@ export function noteHtml(text: string, figure: Figure): string {
   const flat = (html: string) => html.replace(/<p>/g, '<span class="aside__p">').replace(/<\/p>/g, "</span>");
   return text
     .split(FIG)
-    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
+    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p, text) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
     .join("");
 }
 /** A note of the teacher, which hangs on no phrase. */

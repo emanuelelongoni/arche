@@ -6,7 +6,8 @@ import Mathlib.Data.Nat.Pairing
 
 Certificate for `ana.exchange.double-sum.proof`. Rows and columns are numbered from `0`. The table is
 a map `b` on `ℕ × ℕ`; `double_sum` states the result for `a j k`, and `double_sum_pairs` for `b`.
-Steps 1 and 2 use only the finite sets of indices, and are written for any index type.
+Steps 1 and 2 use only the finite sets of indices. Step 1 is written for any index type, and Step 2 for any
+two enumerations of an index type.
 -/
 
 namespace Arche.Lessons.First.W5Exchange.DoubleSum

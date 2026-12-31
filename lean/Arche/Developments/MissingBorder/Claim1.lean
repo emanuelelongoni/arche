@@ -19,7 +19,8 @@ theorem certificate :
     -- half a sheet of `p` by `q` has the sides `q` and `p/2`; `q` is the longer one, and the ratio
     -- `r = p/q` has become `2/r`
     (∀ p q : ℝ, 0 < q → q < p → p < 2 * q → 0 < p / 2 ∧ p / 2 < q ∧ q / (p / 2) = 2 / (p / q)) ∧
-    -- the shape is kept only on the border, and otherwise the half is on the other side
+    -- the numbers `r` and `2/r` are equal only on the border, and otherwise on different sides of it.
+    -- (For `1 ≤ r ≤ 2` the number `2/r` is the ratio of the long side of the half to its short side.)
     (∀ r : ℝ, 0 < r →
       (r = 2 / r ↔ r ^ 2 = 2) ∧ (r ^ 2 > 2 ↔ (2 / r) ^ 2 < 2) ∧ (r ^ 2 < 2 ↔ (2 / r) ^ 2 > 2)) := by
   refine ⟨by norm_num, ?_, ?_⟩

@@ -36,3 +36,17 @@ test("names what is left of the way to an entry of the library", async () => {
   assert.ok(text.includes(`Their aim is “${endingOf(id)!.plain}”`));
   assert.match(text, /After these readings entries of the library are left, about \d+ minutes, in order:\n- /);
 });
+
+test("the reader's own comments and highlights are not told", () => {
+  const now = Date.UTC(2026, 11, 28, 12);
+  const anchor = { kind: "Words", quote: "a marked passage", before: "", after: "", way: "body", heading: null };
+  const mark = (id: string, more: object) => ({ id, at: "", quote: "beside this", x: 0, y: 0, type: "mark", ink: "canopy", source: "a private word", hand: null, ...more }) as Paper["things"][number];
+  const note = { id: "n", at: "", x: 0, y: 0, type: "text", source: "a note", hand: null } as Paper["things"][number];
+  const text = told([paper("page:/a", "A page", { things: [mark("m1", { anchor }), mark("m2", {}), note] })], now);
+  assert.match(text, /a note/);
+  assert.doesNotMatch(text, /private word|marked passage|beside this/);
+  // A page with nothing else on it is not named either.
+  const drawn = { id: "s", at: "", tool: "marker", ink: "canopy", size: 2, pts: [[0, 0, 0.5], [9, 0, 0.5]] } as Paper["strokes"][number];
+  assert.doesNotMatch(told([paper("page:/c", "Only highlighted", { strokes: [drawn] })], now), /Only highlighted|handwriting/);
+  assert.doesNotMatch(told([paper("page:/b", "Only marked", { things: [mark("m3", { anchor })] })], now), /Only marked/);
+});

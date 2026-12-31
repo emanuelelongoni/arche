@@ -9,7 +9,7 @@ two proofs and in the note there.
 
 The field is `ℂ_[2]`. It begins with the 2-adic size of the fractions, for which `4^n/3` is small.
 What is missing is added (`ℚ_[2]`), then all roots of polynomials (`PadicAlgCl 2`), and then again
-what is missing. The sequence consists of roots of 1, of the orders 3, 9, 27, …: any two of these
+what is missing. The sequence consists of roots of 1, one of each exact order 3, 9, 27, …: any two of these
 numbers have a distance of at least 1.
 -/
 
@@ -67,7 +67,7 @@ theorem far {a : ℂ_[2]} {k : ℕ} (ha : a ^ 3 ^ k = 1) (h1 : a ≠ 1) : 1 ≤ 
   rw [← norm_three_pow k, ← norm_neg, ← e]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun i _ => pow_le i
 
-/-- Roots of 1 of the orders 3, 9, 27, …: they have the size 1, and any two are at least 1 apart. -/
+/-- Roots of 1, one of each exact order 3, 9, 27, …: they have the size 1, and any two are at least 1 apart. -/
 theorem roots : ∃ z : ℕ → ℂ_[2], (∀ k, ‖z k‖ = 1) ∧ ∀ j k, j < k → 1 ≤ dist (z j) (z k) := by
   have ex : ∀ k : ℕ, ∃ a : ℂ_[2], IsPrimitiveRoot a (3 ^ (k + 1)) := fun k => by
     have : NeZero (3 ^ (k + 1)) := ⟨pow_ne_zero _ three_ne_zero⟩

@@ -3,17 +3,21 @@ kind: proof
 cluster: lin-exterior
 status: draft
 title: A right inverse makes the determinant invertible
-gist: Reaching the unit columns gives a right inverse, and the determinant turns it into a two-sided one.
+gist: Reaching the unit columns gives a right inverse, so the determinant is invertible. Then the adjugate, divided by the determinant, gives a left inverse.
 body: |-
   *The idea*
 
-  Surjectivity says that $AB=I$ for some $B$. For determinants there is no difference between left and right.
+  Surjectivity says that $AB=I$ for some $B$. So $\det A$ is invertible, and with the adjugate one finds a matrix that undoes $A$ from the left.
 
   *The argument*
 
   *Step 1.* The element $\det A$ is invertible in $R$. Choose $b_j$ with $Ab_j=e_j$ and let $B$ have the columns $b_j$. Then $AB=I$, so $\det A\det B=1$ by [[lin.exterior.multiplicative]].
 
-  *Step 2.* If $Ax=0$, then $x=0$. For $n=0$ this is clear. For $n\ge1$ [[lin.exterior.adjugate]] gives $(\det A)x=\operatorname{adj}(A)Ax=0$. Multiply by the inverse of $\det A$. $\blacksquare$
+  *Step 2.* If $Ax=0$, then $x=0$. For $n=0$ this is clear. For $n\ge1$ [[lin.exterior.adjugate]] gives $(\det A)x=\operatorname{adj}(A)Ax=0$. Multiply by the inverse of $\det A$. If now $Ax=Ay$, then $A(x-y)=0$, so $x=y$, and the map is injective. $\blacksquare$
+
+  *Remarks*
+
+  For $n\ge1$ the matrix $C=(\det A)^{-1}\operatorname{adj}(A)$ satisfies $CA=I$. So $C=C(AB)=(CA)B=B$, and $BA=I$. The right inverse is a two-sided one.
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
@@ -38,6 +42,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: The element $\det A$ is invertible in $R$.

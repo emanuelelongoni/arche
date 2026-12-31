@@ -125,8 +125,8 @@ theorem har_add (n m : ℕ) : har (n + m) = har n + ∑ i ∈ range m, 1 / ((n :
   push_cast
   rfl
 
-/-- The first `J + m` entries of the row `J`: what remains is `1/J + 1/(2J)`, and with a minus the
-`2J` terms from `1/(m + 1)` to `1/(m + 2J)`. -/
+/-- The first `J + m` entries of the row `J` add up to `-1/(2J)` times a bracket. In the bracket remain
+`1/J + 1/(2J)`, and with a minus the `2J` terms from `1/(m + 1)` to `1/(m + 2J)`. -/
 theorem partial_row (j m : ℕ) :
     ∑ k ∈ range (j + 1 + m), entry (j + 1) (k + 1) =
       -(1 / (2 * ((j : ℝ) + 1)) * (3 / (2 * ((j : ℝ) + 1)) - rest (j + 1) m)) := by

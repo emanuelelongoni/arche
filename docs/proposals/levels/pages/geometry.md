@@ -831,6 +831,38 @@ Almost everything. The record of the steering wheel gives back the whole road, u
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
 4. **What does the total curvature know?** 4 atoms.
    - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
+   - *Needs, traced:* [How often is a point covered?](topology.md#degree) · [How is bending measured?](#inside-surface)
+
+<a id="rippled"></a>
+
+### What can a surface do that has only a tangent plane?
+
+Almost everything that lengths allow. A smooth closed surface is bent somewhere like a ball, and lengths inside it know this. If only the first derivative has to be continuous, then every ring that is too short can be given exactly the prescribed lengths, by ripples upon ripples, and it need hardly move. So a flat sheet becomes a ring in a ball as small as one likes.
+
+*What belongs here.* A reading belongs if it is about maps with one continuous derivative whose lengths are prescribed. What lengths say about a smooth surface belongs to *How can someone inside a surface know that it is curved?*
+
+1. **Can a flat sheet be a ring?** **Exists:** `dev.geo.ripples.flat-ring.paper-ring`. 7 atoms.
+   - *Answer:* Not as a smooth surface, since such a surface has a point where it is bent like a ball. But there is a ring with a tangent plane everywhere that turns without jumps and with all lengths of the sheet. One begins with a tiny tyre and adds ripples in three directions, round after round, each time only a share of what is missing. The derivative changes by about the root of the share, and the roots have a finite sum.
+   - *Opening:* In some old video games a ship that leaves the screen on the right comes back on the left. The screen is a square, but the ship lives on a ring, and everything on it is flat. Can this world be built in space?
+   - *Afterwards the reader can* explain why no smooth ring in space has the lengths of a flat sheet, and where the argument uses more than one derivative
+   - *Afterwards the reader can* make a closed curve longer without moving its points far, and say what does not become small
+   - *Afterwards the reader can* write what is missing as a sum of squares with positive coefficients
+   - *Afterwards the reader can* explain why only a share is added in each round, and why the derivatives converge
+   - *Needs* [What takes the place of the slope?](analysis.md#best-linear): The derivative of a map of the plane into space, and what it does to small arrows.
+   - *Needs* [May one differentiate a limit?](analysis.md#exchange): If the derivatives converge at one pace, the limit has the expected derivative.
+   - *Helped by* [What does not change when a surface is bent?](#inside-surface): The curvature of a smooth surface can be computed from lengths inside it.
+   - *Leads to* [Which lengths can one prescribe for a ring?](#rippled): Only the choice of the three directions used that the wanted lengths are flat.
+   - *For the writer:* The wrong turn is to look for a clever shape of the tyre. The farthest point ends all of these attempts at once, and then the question is what the argument needs. Begin the construction with a wire in the plane, because everything is there except the three directions. The reader must see that more ripples bring the points nearer and leave the swing as it is. The second surprise is that one must not add everything at once. The root is the centre of the page: it makes the sum of the changes finite, and it makes each change small enough that no crossing appears.
+2. **Which lengths can one prescribe for a ring?** 4 atoms.
+   - *Answer:* All that change smoothly from point to point, as soon as they are greater than those of some smooth ring in every direction. That can always be had, since a ring can be made tiny. What is missing then need not look like the identity, but finitely many directions are enough for a compact set of cases, with strengths that change smoothly and stay positive.
+   - *Opening:* Cut a parallelogram out of paper instead of a square, and glue its opposite sides. The pilot of this world finds other round trips, some of them shorter. Is there a ring in space for it as well?
+   - *Afterwards the reader can* prescribe the lengths of a slanted sheet on the square
+   - *Afterwards the reader can* choose directions for a given positive definite matrix
+   - *Afterwards the reader can* glue the choices for finitely many matrices without losing a positive coefficient
+   - *Afterwards the reader can* find the place where the proof needs that the first ring is too short everywhere
+   - *Needs* [Can a flat sheet be a ring?](#rippled): Ripples in three directions, a share in each round, and the limit.
+   - *Needs* [Is there one margin for all points?](topology.md#compact): Choices near each point become finitely many choices.
+   - *For the writer:* The wrong turn is a partition of unity alone. It gives coefficients that are zero in places, and there the width of the swing is not smooth. So put a little of every square aside first. Close with the slanted sheet, x.geo.ripples.slanted. Say that only rings are treated. For a sphere one needs charts, and the strengths must vanish at their rims.
 
 <a id="riemannian"></a>
 
@@ -1106,9 +1138,84 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
 
 ### How tightly can balls be packed?
 
-1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
-2. **Which lattices are best?** 5 atoms.
+Coins lie best as in a honeycomb, and six of them hold a seventh. From three dimensions on, balls leave gaps that cannot be closed, and the question splits into three. How many balls can touch one? There one polynomial speaks about all arrangements at once, exactly in dimension eight and almost in space. Which part of the whole space can be filled? Above there are bounds from volume, below there are lattices. And which lattices are best? In space it is the pile of oranges, and in dimensions eight and twenty-four there are lattices so even that nothing nearby can compete.
+
+*What belongs here.* A reading belongs if it is about equal balls that do not overlap, their number round one ball or their density in space. The reduction of lattices and the theorem of Minkowski belong to the geometry of numbers, and the theta series of lattices to modular forms.
+
+1. **How many balls can touch one ball?** **Exists:** `dev.geo.packing.touching.a-thirteenth-ball`. 7 atoms.
+   - *Answer:* Six coins, twelve balls in space, and 240 in dimension eight. A polynomial gives every pair of balls a score, and the sum of the scores is large for every arrangement and small if no two overlap. In dimension eight the two estimates meet, and then only four angles are possible and the arrangement is determined. In space twelve balls can still be moved, so the estimates cannot meet, and one has to look at how few balls can lie on the far side of a ball.
+   - *Opening:* Six coins fit round a coin and hold each other. Twelve balls fit round a ball and can be rolled about. Is there room for a thirteenth?
+   - *Afterwards the reader can* decide by a scalar product whether two balls that touch a third overlap
+   - *Afterwards the reader can* prove an upper bound for the number of points on a sphere from one polynomial
+   - *Afterwards the reader can* read from equality in a bound which angles can occur
+   - *Afterwards the reader can* say why the bound cannot be exact for twelve balls in space, and how the proof gets round this
+   - *Leads to* [Which lattices are best?](#packing): The 240 directions are the shortest vectors of a lattice. Which lattices give the densest packings?
+   - *Leads to* [How is a packing bounded from above?](#packing): How much of the whole space can balls fill?
+   - *For the writer:* The reader takes twelve balls in hand and rolls them, pushes thirteen about, and sees both arrangements again with the scores of the proof. The polynomial for space is of degree nine, and its signs are checked in the library and not on the page. The last step in dimension eight uses the classification of root systems, which is named and linked.
+2. **How is a packing bounded from above?** 2 atoms.
+   - *Answer:* Replace each ball by a larger cloud whose density falls towards the border, so that the clouds together are nowhere denser than one. Then the volume of the clouds bounds the number of balls. In the plane a sharper look at the triangles between the centres gives the exact answer, the honeycomb. In every dimension the share that is filled falls exponentially with the dimension.
+   - *Opening:* Equal coins cover at most nine tenths of a large table, or a little more. How can one know this without trying all ways to lay them?
+   - *Afterwards the reader can* compute the density of a lattice packing from its shortest vector and its covolume
+   - *Afterwards the reader can* explain why larger balls that overlap can bound the density of smaller ones
+   - *Afterwards the reader can* prove that the honeycomb is the densest packing of discs
+   - *Leads to* [Which lattices are best?](#packing): The bounds say what cannot be. What can be reached?
+3. **Which lattices are best?** 5 atoms.
+   - *Answer:* Among lattices in space, the pile of oranges, and other packings that are not lattices reach the same density. A packing to which no ball can be added fills at least the share $2^{-n}$, and an average over all lattices does a little better without showing a single one. Two lattices stand out, in dimensions eight and twenty-four, and the second is built from a code that corrects errors.
+   - *Opening:* Stack oranges as a grocer does. Is there a better lattice? And what does better mean in twenty-four dimensions, where nobody can stack anything?
+   - *Afterwards the reader can* prove that a packing that cannot be extended fills at least the share $2^{-n}$
+   - *Afterwards the reader can* explain how an average over lattices shows that a good one exists
+   - *Afterwards the reader can* build the lattice in dimension eight and count its shortest vectors
+   - *Helped by* [How is a packing bounded from above?](#packing): The density of a packing, and what cannot be reached.
+
+<a id="nothing-better"></a>
+
+### How can one know that nobody will ever find a denser packing?
+
+By a function of the distance. If it has the right signs, it bounds all packings at once, without looking at a single one. In eight dimensions there is a function that leaves nothing over, and one can describe it before one has it. It must vanish at all lengths of the lattice, and so must its Fourier transform. It is put together from two functions that the transform keeps, up to a sign. These come from integrals along four paths that the transform permutes. That the last sign is right follows from a quotient that only falls.
+
+*What belongs here.* A reading belongs if it says how one function of the distance bounds all packings, or how such a function is found and checked. How a lattice packing is improved step by step, and which lattices are good, belongs with how tightly balls can be packed. Codes and points on a sphere, where polynomials take the place of these functions, belong there too.
+
+1. **How can one function judge every packing?** **Exists:** `dev.geo.eight.bound.counted-twice`. 3 atoms.
+   - *Answer:* Add it up over all pairs of centres, and do so twice. Pair by pair nothing but the pairs of a centre with itself can count, if the function is nowhere positive beyond the smallest distance. Wave by wave nothing is negative, if the function is a mixture of waves with shares that are not negative, and the constant wave alone gives a large sum when there are many centres. The two together bound the number of centres.
+   - *Opening:* Cars of the length $1$ stand on a ring road of the length $6$. Seven do not fit. Of course not. But show it in a way that would also work for balls in space, where there is no next car and no gap that one can measure along the road.
+   - *Afterwards the reader can* bound the number of cars on a ring by counting overlaps in two ways
+   - *Afterwards the reader can* say which two conditions on signs a function must satisfy, and which step uses which
+   - *Afterwards the reader can* explain why the overlap of two balls gives no better bound than the volume
+   - *Helped by* [How much of each wave is in a function?](analysis.md#fourier-series): A function on a circle as a mixture of waves.
+   - *Leads to* [What must the function do if nothing is to be lost?](#nothing-better): When is nothing lost in the two counts?
+   - *Leads to* [How is a packing bounded from above?](#packing): On a sphere the same idea works with polynomials, and gives the kissing number in eight dimensions.
+   - *For the writer:* The ring makes the second count elementary. The sum of the overlaps is the integral of the square of the number of cars above a place, and a mean of squares is at least the square of the mean. Do this first, and only then say that the tent is a mixture of waves. The wrong turn is to use the overlap of two balls in space. It gives the bound $1$, in every dimension. So the function must be allowed to go on beyond the smallest distance, with negative values. Close with x.geo.eight.line.
+2. **What must the function do if nothing is to be lost?** **Exists:** `dev.geo.eight.perfect.nothing-lost`. 3 atoms.
+   - *Answer:* If a lattice reaches the bound, the function vanishes at all its vectors other than $0$, and its transform vanishes at those of the dual lattice. For $E_8$ these are the same lengths, the square roots of all even numbers. One may split the function into a part that the transform keeps and a part whose sign it changes. Neither part can do the work alone.
+   - *Opening:* Somebody has left the scene, and one draws a picture from what the witnesses say. In 2003 there was good reason to believe that a function exists which proves that no packing in eight dimensions is denser than $E_8$, and nobody had it. How much can one say about it all the same?
+   - *Afterwards the reader can* read off from a lattice where a perfect function and its transform must vanish
+   - *Afterwards the reader can* tell a simple zero from a double one by the signs beside it
+   - *Afterwards the reader can* split a function into its two eigenparts under the Fourier transform
+   - *Needs* [How can one function judge every packing?](#nothing-better): The bound, and the two counts of its proof.
+   - *Helped by* [How much of such a function decides all of it?](analysis.md#holomorphic): A power series that vanishes on an interval is zero. It decides why one part is not enough.
+   - *Leads to* [Where does one find a function that is its own transform?](#nothing-better): Two functions are wanted that the transform keeps up to a sign, with zeros at given places.
+   - *For the writer:* Begin on the line with the tent and the grid with the spacing $D$, where one sees both sums. The wrong turn is to hope for one function that is its own transform. Then the two conditions on signs speak of the same function and leave nothing of it outside of a ball. Say plainly at the end that the bound does not say that only the lattice reaches it, since one may take a ball away.
+3. **Where does one find a function that is its own transform?** **Exists:** `dev.geo.eight.paths.four-ways-to-i`. 5 atoms.
+   - *Answer:* Among mixtures of Gaussian functions. The transform moves the width of each by $z\mapsto-\frac1z$. The factor $\sin^2$ that forces the zeros turns one path into three. Led through the point $i$ they become four pieces, and the transform exchanges these in pairs. What is left is a functional equation for the weight, and modular forms solve it, one for each sign. The defect of $E_2$, which is a nuisance elsewhere, is what makes it work.
+   - *Opening:* The function $e^{-\pi|x|^2}$ is its own Fourier transform. A narrower bell becomes a wider one. So a narrow bell and its wide partner together are their own transform again, and one can mix as many such pairs as one likes. But a mixture of bells is positive everywhere, and we need a function with a zero at each of the lengths $\sqrt2,2,\sqrt6,\ldots$
+   - *Afterwards the reader can* follow the four paths under $z\mapsto-\frac1z$
+   - *Afterwards the reader can* derive the two conditions on the weight from the four paths
+   - *Afterwards the reader can* check that a quadratic polynomial in $z$ with periodic coefficients has the right second difference
+   - *Needs* [What must the function do if nothing is to be lost?](#nothing-better): The two functions that are wanted, and where they must vanish.
+   - *Needs* [When does a round trip cost nothing?](analysis.md#holomorphic): A path of integration may be moved if nothing is in the way.
+   - *Helped by* [What do four squares know about divisors?](numbers.md#sums-squares): The numbers of ways to write $n$ as four squares, which are coefficients here.
+   - *Leads to* [Why is one of the two always larger?](#nothing-better): The two functions are there. Which mixture has the right signs?
+   - *Leads to* [What are all modular forms?](numbers.md#modular-forms): What are the functions that behave so well under $z\mapsto-\frac1z$ and $z\mapsto z+1$?
+   - *For the writer:* The conditions on the weight should come out of the paths, and the theorem after them. The wrong turn is to transform the three rays as they stand. The rays above $-1$ and $1$ then become half circles that fit nothing. The remedy is the point that $z\mapsto-\frac1z$ leaves alone. Say where the bound on the weight is needed, namely at the real points $-1,0,1$. The large picture shows the three rays and the four paths.
+4. **Why is one of the two always larger?** **Exists:** `dev.geo.eight.sign.it-only-falls`. 4 atoms.
+   - *Answer:* Because their quotient falls along the whole imaginary axis, and the constant of the mixture is its limit at the top. The constant is forced, since for any other the transform changes its sign at $\sqrt2$. So there is no room at one end, and no estimate can be enough by itself. The derivative of the quotient is a product of factors whose signs one can see.
+   - *Opening:* Two functions $f_+$ and $f_-$ are ready, and we may still choose one number $c$. Is there a $c$ for which $f_+-cf_-$ is nowhere positive beyond $\sqrt2$, and its transform $f_++cf_-$ nowhere negative at all?
+   - *Afterwards the reader can* read the sign of a function from an integral with a square in front
+   - *Afterwards the reader can* say why only one constant is possible
+   - *Afterwards the reader can* prove an inequality between two functions by the derivative of their quotient
+   - *Needs* [Where does one find a function that is its own transform?](#nothing-better): The two functions, their integrals and what is under them.
+   - *Leads to* [Which lattices are best?](#packing): In $24$ dimensions the Leech lattice plays the part of $E_8$, by a proof of the same kind.
+   - *For the writer:* Let the reader move the constant first and see the sign change jump from one side of $\sqrt2$ to the other. The wrong turn is to compute both functions with many digits. That works for all $t$ except near the end where the quotient reaches its limit. Show the factorisation with its steps, since it is the reason. Then the values at $0$ and the theorem in one line. Close with x.geo.eight.zeros.
 
 ## Equations
 
@@ -1148,6 +1255,36 @@ Shapes given by polynomials.
    - Joins: [Which functions repeat in two directions?](analysis.md#elliptic-functions)
 3. **Which curves can be drawn by a formula?** *(tangent)* 3 atoms.
    - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
+
+<a id="solid-net"></a>
+
+### Why does the net of a solid have the solid's three numbers?
+
+Because both are found in one point. Write the rotations of a solid as complex matrices and glue together the points of the complex plane that they exchange. A surface arises that has one bad point. If one first keeps the directions, only one corner is left for each kind of axis, and an axis about which the solid comes back n times leaves a corner that hides a chain of n − 1 lines. All chains hang on one line in the middle. An invariant polynomial gives a weight to each line. With one more knot for its curve the weights balance, and they are the dimensions in McKay's net.
+
+*What belongs here.* A reading belongs if it is about the surface of the orbits of a finite group of matrices with determinant 1, its equation, or the lines over its bad point. The groups themselves belong with the rotations of the sphere, the diagrams with mirrors and with the classification of Lie algebras, and the smallest linear actions with characters.
+
+1. **Where do the three arms come from?** **Exists:** `dev.geo.quotient-surfaces.net.three-arms`. 7 atoms.
+   - *Answer:* From the three kinds of axes. A turn about one axis makes a corner, and the corner is repaired by a chain of n − 1 lines, one for each quotient of powers. For a solid one keeps the directions first. Then nothing is left alone except the poles, so there are three corners, and their chains hang on the sphere of directions. Along the arms stand the powers of one matrix, and the orders of an invariant rise in equal steps. The balance with one missing knot leads to McKay's net.
+   - *Opening:* A cube comes back to itself twice, three times and four times in a full turn about its axes. A net that was made from matrices has arms with two, three and four knots.
+   - *Afterwards the reader can* find the lines over the bad point, and how they cross, from the numbers of the poles
+   - *Afterwards the reader can* say why a corner of order n hides n − 1 lines and not n
+   - *Afterwards the reader can* compute the orders of a homogeneous invariant along the lines and find where its curve meets them
+   - *Afterwards the reader can* match the lines with the conjugacy classes of the group
+   - *Helped by* [Which regular solids are there, and why no others?](#plane-motions): The regular solids and their numbers of corners, edges and faces.
+   - *Helped by* [Which finite groups turn a sphere?](groups.md#rotations): The three kinds of poles, and the equation for their numbers.
+   - *Leads to* [How can one write down the orbits of a solid as one equation?](#solid-net): The equations of the five surfaces are quoted here. Where do they come from?
+   - *Leads to* [Which mirrors can meet if whole numbers must stay whole?](groups.md#reflections): The same nets appear as arrangements of mirrors.
+   - *For the writer:* The cube is the example from beginning to end. The repair is made by blowing up the origin of the plane and dividing afterwards, not by blowing up the surface in space. That it is the smallest resolution is not said, because the library does not prove it. The two nets are compared as nets with weights. No action is assigned to a line. That the determinant must be 1 is shown by scalar matrices of order 3, geo.quotient-surfaces.false-factor-two; a line of the text and a drill stand for it.
+2. **How can one write down the orbits of a solid as one equation?** *(tangent)* 3 atoms.
+   - *Answer:* Each kind of poles is the set of zeros of one form. Three powers of these forms have one degree and change by the same factor, and the space they span has only two dimensions, so there is one equation between them. The products that do not change are generated by three, and these see every orbit and every direction.
+   - *Opening:* The square of a polynomial of degree 30, the cube of one of degree 20 and the fifth power of one of degree 12 add up to zero. The first is zero at the edges of an icosahedron, the others at its faces and at its corners.
+   - *Afterwards the reader can* find the invariant products of the three forms from the factors by which they change
+   - *Afterwards the reader can* derive the equations of the five kinds of surfaces
+   - *Afterwards the reader can* find the singular points of a surface given by an equation
+   - *Needs* [Where do the three arms come from?](#solid-net): The poles, their numbers, and what the surface is for.
+   - *Leads to* [What does one complex coordinate force on a surface?](#riemann-surfaces): The quotient of two of the powers folds the sphere to a sphere.
+   - *For the writer:* Begin with the zeros on the sphere and not with a formula. The factors by which the forms change should be found by the reader for the cube. Long calculations with coefficients are not needed anywhere.
 
 <a id="riemann-surfaces"></a>
 

@@ -7,7 +7,7 @@ gist: If the convergence is not uniform, there are infinitely many indices with 
 body: |-
   *The idea*
 
-  A sequence $s_1,s_2,\ldots$ may choose for each $n$ a point where the error of $f_n$ is large. If the error tends to $0$ even then, it does so at one pace.
+  If the convergence is not uniform, there are a fixed $\varepsilon>0$ and infinitely many $n$ for which the error of $f_n$ is at least $\varepsilon$ at some point. Choose one such point for each of these $n$. A sequence $s_1,s_2,\ldots$ can have the chosen points at these places.
 
   *The argument*
 
@@ -47,6 +47,9 @@ hypotheses:
 - hypothesis: The convergence is uniform, in one direction of (a) and in (b)
   used_in:
   - s1
+  - s3
+- hypothesis: $s_n\to s$, in (b)
+  used_in:
   - s3
 - hypothesis: $f$ is continuous at $s$, in (b)
   used_in:

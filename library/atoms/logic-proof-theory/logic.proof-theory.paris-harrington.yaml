@@ -1,0 +1,40 @@
+id: logic.proof-theory.paris-harrington
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: The theorem of Paris and Harrington
+gist: A true statement on colourings of finite sets has no proof from the axioms of Peano arithmetic.
+body: |-
+  For $1\le r\le m$ and $c\ge1$ let $P(r,c,m,N)=0$ say: for every colouring of the subsets with $r$ elements of $\{1,\ldots,N\}$ with $c$ colours there is a set $Y\subseteq\{1,\ldots,N\}$ with at least $m$ elements and at least $\min Y$ elements whose subsets with $r$ elements all have the same colour. Here $P$ is a function symbol of $\mathrm{PA}$. There is one, because for given numbers only finitely many cases have to be tested. Let $\mathrm{PH}$ be the sentence
+  $$\forall r\,\forall c\,\forall m\ \bigl(1\le r\le m\land1\le c\to\exists N\ P(r,c,m,N)=0\bigr).$$
+
+  (a) $\mathrm{PH}$ is true in $\mathbb N$.
+
+  (b) For all single numbers $r,c,m$ with $1\le r\le m$ and $c\ge1$ the sentence $\exists N\ P(\overline r,\overline c,\overline m,N)=0$ can be proved in $\mathrm{PA}$.
+
+  (c) (Paris and Harrington, 1977) $\mathrm{PH}$ cannot be proved in $\mathrm{PA}$.
+
+  *In the usual language*
+
+  Let $\pi(r,c,m,N)$ be a formula with the symbols $0,S,+,\cdot$ only, such that $\mathrm{PA}$ proves that $\pi(r,c,m,N)$ and $P(r,c,m,N)=0$ are equivalent. Then the sentence that arises from $\mathrm{PH}$ by replacing $P(r,c,m,N)=0$ with $\pi(r,c,m,N)$, and $\le$ by its usual definition with $+$, cannot be proved from the usual axioms, which speak only of $0,S,+,\cdot$. For these axioms are among those of $\mathrm{PA}$, and so a proof from them would give a proof of $\mathrm{PH}$ in $\mathrm{PA}$.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory, its symbols and numerals.
+- atom: comb.disorder.large-sets
+  capability: read
+  reason: Know the statement on colourings, which is part (a).
+parts:
+- id: in-the-usual-language
+  title: In the usual language
+relations:
+- relation: same-idea-as
+  target: logic.proof-theory.goodstein-unprovable
+  reason: Another true statement on finite objects that arithmetic does not prove.
+- relation: illuminates
+  target: logic.diagonal.incompleteness
+  reason: There a true sentence without a proof is built from the notion of proof. Here it speaks of colourings.

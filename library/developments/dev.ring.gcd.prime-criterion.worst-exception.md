@@ -132,9 +132,9 @@ Let $R$ be an integral domain. Factorisation into irreducible elements exists an
 One direction is short.
 
 :::pause
-Let factorisation be unique, and let $P \ne \{0\}$ be a prime ideal. Find a prime element in $P$.
+Suppose that factorisation into irreducible elements exists and is unique, and let $P \ne \{0\}$ be a prime ideal. Find a prime element in $P$.
 +++
-Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. If factorisation is unique, [irreducible elements are prime][^irr]. So this one is a prime element in $P$.
+Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. As factorisation is unique, [irreducible elements are prime][^irr]. So this one is a prime element in $P$.
 :::
 
 [^irr]: Let an irreducible $q$ divide $ab$. If $a$ or $b$ is $0$ or a unit, $q$ divides $a$ or $b$. Otherwise write $ab = qc$, and factor $a$, $b$ and, if it is not a unit, $c$. As $ab$ has only one factorisation, $q$ is up to a unit one of the factors of $a$ or of $b$.

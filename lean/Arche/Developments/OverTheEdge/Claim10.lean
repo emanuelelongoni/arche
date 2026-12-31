@@ -12,7 +12,8 @@ Certificate for the claim `m10` of `dev.ana.series.blocks.over-the-edge`, the pr
 nine". `Nat.digits 10 n` is the list of the decimal digits of `n`.
 -/
 
-/-- The numbers with `d` decimal digits. -/
+/-- The numbers with `d` decimal digits, for `d ≥ 1` the positive ones. (The number 0 has the empty
+list of digits here.) -/
 def long (d : ℕ) : Set ℕ := {n | (Nat.digits 10 n).length = d}
 
 /-- The numbers with `d` decimal digits, none of which is 9. -/

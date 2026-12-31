@@ -1,0 +1,26 @@
+id: lin.dimension.two-periods
+kind: statement
+cluster: lin-dimension
+status: draft
+title: Two repeating sequences that agree for long enough
+gist: Two different periods can be mistaken for each other only on a short stretch, and the length of that stretch
+  is known exactly.
+body: |-
+  Let $X$ be a set, and let $p,q\ge1$ be integers with the greatest common divisor $d$. A sequence $a_0,a_1,a_2,\ldots$ in $X$ *has the period* $p$ if $a_{n+p}=a_n$ for all $n\ge0$. So $p$ need not be the smallest number with this property.
+
+  (a) (Fine and Wilf) Let $a$ have the period $p$ and $b$ the period $q$. If $a_n=b_n$ for $p+q-d$ consecutive numbers $n$, then $a=b$, and this sequence has the period $d$.
+
+  (b) One place less is not enough. If $X$ has at least two elements, there are sequences $a\ne b$ with the periods $p$ and $q$ that agree at the first $p+q-d-1$ places.
+
+  For $p=3$ and $q=5$ the numbers of places are $7$ and $6$. The sequences
+  $$010\;010\;0\ldots\qquad\text{and}\qquad01001\;01\ldots$$
+  agree at the first $6$ places and differ at the next one.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: lin.dimension.grassmann
+  reason: The number $p+q-d$ is the dimension of the sum of two spaces of dimensions $p$ and $q$ that meet in a
+    space of dimension $d$.

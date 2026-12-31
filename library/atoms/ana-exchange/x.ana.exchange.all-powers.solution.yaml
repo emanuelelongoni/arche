@@ -13,7 +13,7 @@ body: |-
 
   (a) The sum is $\sum_{s\ge2}\sum_{j\ge2}\frac1{j^s}$. For a fixed $j\ge2$ the geometric series gives
   $$\sum_{s\ge2}\frac1{j^s}=\frac1{j^2}\cdot\frac1{1-\frac1j}=\frac1{j(j-1)}=\frac1{j-1}-\frac1j.$$
-  The sum of these numbers for $2\le j\le J$ is $1-\frac1J$. So every finite part of the table has a sum of at most $1$. By [[ana.exchange.double-sum]] the order may be exchanged, and the total is $\lim_J(1-\frac1J)=1$.
+  The sum of these numbers for $2\le j\le J$ is $1-\frac1J$. No entry is negative, and every finite part of the table lies in the bases from $2$ to some $J$. So every finite part has a sum of at most $1$. In particular each $\zeta(s)$ with $s\ge2$ is finite. By [[ana.exchange.double-sum]] the order may be exchanged, and the total is $\lim_J(1-\frac1J)=1$.
 
   (b) The absolute values are the entries of (a), so the order may be exchanged here too. For a fixed $j$
   $$\sum_{s\ge2}\frac{(-1)^s}{j^s}=\frac1{j^2}\cdot\frac1{1+\frac1j}=\frac1{j(j+1)}=\frac1j-\frac1{j+1}.$$
@@ -35,7 +35,6 @@ parts:
 lean:
   path: lean/Arche/Lessons/First/W5Exchange/AllPowers.lean
   declaration: Arche.Lessons.First.W5Exchange.AllPowers.all_powers
-  scope: Both values, 1 and 1/2, with ζ(s) as the sum of its series for each integer s ≥ 2. The rows are summed
-    by the geometric series, their sums telescope, every finite part of the table is at most 1, and the certified
-    theorem on double sums exchanges the order. The base j ≥ 2 and the exponent s ≥ 2 are written j+2 and s+2 with
+  scope: Both values, 1 and 1/2, with ζ(s) as the sum of its series for each integer s ≥ 2. The powers of one base
+    are summed by the geometric series, these sums telescope, every finite part of the table is at most 1, and the certified theorem on double sums exchanges the order. The rows of the table there fix the base. The base j ≥ 2 and the exponent s ≥ 2 are written j+2 and s+2 with
     j, s ≥ 0.

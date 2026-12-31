@@ -3,12 +3,11 @@ kind: proof
 cluster: mod-first
 status: draft
 title: A map onto itself that loses a coordinate
-gist: If few elements could generate a larger free module, one could build a surjective map of a free module to
-  itself that kills a basis vector.
+gist: Let R be a commutative ring with 1 ≠ 0. If fewer than n elements could generate R^n, one could build a surjective linear map from R^n to itself that sends a basis vector to 0, and such a map is injective.
 body: |-
   *The idea*
 
-  Stay with the ring $R$. Suppose that $R^m$ could be mapped onto $R^n$ with $m<n$. Then $R^n$ could be mapped onto itself through the smaller $R^m$, and on the way something would be lost.
+  Stay with the ring $R$. Suppose that there is a surjective linear map $R^m\to R^n$ with $m<n$. Before it put the map that keeps the first $m$ entries of a column. This gives a surjective linear map from $R^n$ to itself that sends the basis vector $e_n$ to $0$. As $R$ is commutative and $1\ne0$, this cannot happen.
 
   *The argument*
 
@@ -24,15 +23,14 @@ references: []
 proves: mod.first.rank
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: A surjective linear map from $R^n$ to itself is also injective, as for a finite set. If $m<n$, going
-    through $R^m$ would give a surjective map that sends $e_n\ne0$ to $0$.
+  citation: Over a commutative ring a surjective linear map from $R^n$ to itself is also injective, as for a finite set. If $m<n$, going through $R^m$ would give a surjective linear map that sends $e_n\ne0$ to $0$.
   distance: 3
   span:
   - s1
 requires:
 - atom: lin.exterior.surjective-injective
   capability: apply
-  reason: A surjective linear map from a finitely generated free module to itself is injective.
+  reason: Over a commutative ring a surjective linear map from $R^n$ to itself is injective.
 - atom: mod.free.matrix
   capability: apply
   reason: Write a linear map between finite powers of the ring as a matrix.

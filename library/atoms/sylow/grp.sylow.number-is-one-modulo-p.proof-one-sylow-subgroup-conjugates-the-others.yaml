@@ -3,13 +3,13 @@ kind: proof
 cluster: sylow
 status: draft
 proves: grp.sylow.number-is-one-modulo-p
-title: Proof by letting one Sylow subgroup conjugate them all
+title: Proof by letting one Sylow p-subgroup conjugate them all
 gist: The fixed points of S on the set of Sylow p-subgroups are those that S normalises, and S normalises
   none but itself.
 body: |-
   *The idea*
 
-  Let one Sylow $p$-subgroup $S$ act by conjugation on the set of all of them. It has exactly one fixed point, itself, hence $n_p \equiv 1$.
+  Let one Sylow $p$-subgroup $S$ act by conjugation on the set of all of them. It has exactly one fixed point, itself, hence $n_p \equiv 1 \pmod p$.
 
   *The argument*
 
@@ -142,4 +142,4 @@ relations:
 lean:
   path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
   declaration: Arche.Lessons.Sylow.ConjugateAndCounted.oneMod
-  scope: "For every Sylow subgroup its fixed set on all Sylow subgroups is the singleton consisting of itself, by normalisation, absorption and maximality. Choosing one and applying the fixed point congruence gives the residue without transitivity."
+  scope: "For every Sylow p-subgroup its fixed set on the Sylow p-subgroups is the singleton consisting of itself, by normalisation, absorption and maximality. Choosing one and applying the fixed point congruence gives the residue without transitivity."

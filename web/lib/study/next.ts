@@ -1,5 +1,6 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
+import { begin } from "../diagnostics/probe.ts";
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
 import { below, endingTo, EVERYTHING, HAVE, legs, READ, wayOf, wayTo, type Ending, type Entry, type Stop, type Way } from "./way.ts";
@@ -158,10 +159,13 @@ export function say(change: (s: Said) => void): Said {
   const before = said();
   change(s);
   for (const f of Object.keys(s) as (keyof Said)[]) if (f !== "v" && f !== "set" && JSON.stringify(s[f]) !== JSON.stringify(before[f])) s.set[f] = Date.now();
+  const end = begin("progress");
   try {
     localStorage.setItem(saidAt(), JSON.stringify(s));
+    end?.("ok");
     toldKept();
   } catch {
+    end?.("failed");
     // Nothing can be kept here; the page works until it is closed.
   }
   return s;
@@ -240,6 +244,7 @@ export interface Scope extends Asking {
   among: boolean[];
   /** The subjects it speaks of, by their places. */
   trees: number[];
+  first?: boolean[];
 }
 /**
  * An assessment by its name.
@@ -261,7 +266,9 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
     return { among: all.map((i) => set.has(i)), trees: [...new Set([...set].map((i) => d.readings[i].tree))], fewest, most };
   };
   const inTree = all.filter((i) => d.readings[i].tree === tree);
-  if (kind === "tree") return of(below(d, inTree), 5, 12);
+  const come = (k: number) => farOf(d, s)[k] ?? 0;
+  const begin = (trees: number[]) => (trees.length ? { first: d.readings.map((r) => trees.includes(r.tree)) } : {});
+  if (kind === "tree") return { ...of(below(d, inTree), 5, 12), ...begin(come(tree) ? [tree] : []) };
   if (kind === "before") {
     const first = inTree.filter((i) => d.readings[i].needs.every((j) => d.readings[j].tree !== tree));
     return of(below(d, first), 2, 6);
@@ -279,7 +286,13 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
     return of([...had, ...inTree.filter((i) => d.readings[i].needs.some((j) => had.includes(j)))], 2, 6);
   }
   const some = d.subjects.flatMap(({ id }, k) => ((farOf(d, s)[k] ?? 0) > 0 || s.focus.includes(id) ? [k] : []));
-  return of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length)));
+  // The first question comes from a subject in which they have come somewhere: one they want to study, or else where they are farthest.
+  const rank = (k: number) => (come(k) ? come(k) + (s.focus.includes(d.subjects[k].id) ? 1 : 0) : 0);
+  const best = Math.max(0, ...some.map(rank));
+  return {
+    ...of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length))),
+    ...begin(best ? some.filter((k) => rank(k) === best) : []),
+  };
 }
 
 /** Whether a reading counts as had on the reader's way. */

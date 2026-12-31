@@ -3,6 +3,11 @@
 # Atoms still to be written
 
 331 atoms that the proposed readings need and the library does not hold: 316 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+330 atoms that the proposed readings need and the library does not hold: 315 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+106 atoms that the proposed readings need and the library does not hold: 93 statement, 6 definition, 1 example, 5 proof, 1 construction.
+330 atoms that the proposed readings need and the library does not hold: 315 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+326 atoms that the proposed readings need and the library does not hold: 311 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+334 atoms that the proposed readings need and the library does not hold: 320 statement, 5 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -26,6 +31,11 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 ## Later
 
 328 atoms.
+327 atoms.
+101 atoms.
+327 atoms.
+323 atoms.
+331 atoms.
 
 ### Groups
 
@@ -108,10 +118,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them | What is a best point on a surface? | The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$. |
-| statement | Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region | What does a walk round a field know about its inside? | The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake. |
-| example | The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line | What does a walk round a field know about its inside? | The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor. |
-| statement | Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀) | How do four laws about edges give a wave? | The library holds Maxwell's equations as forms with all constants 1, without the wave. |
-| statement | For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it | How do four laws about edges give a wave? | The page reads the laws as statements about edges, and the library has only the differential form. |
 | statement | Let $U$ be an open set of a normed space, $f:U\to\mathbb R$ differentiable, and let $Df$ be differentiable at $a$. Then $f(a+h)=f(a)+Df(a)h+\frac12D^2f(a)(h,h)+r(h)$ with $\frac{r(h)}{\|h\|^2}\to0$ as $h\to0$ | What does the second derivative decide? | The library has the formula in one variable and the symmetry of the second derivative, but not this step between them. |
 | statement | Let $f$ be a differentiable function on an open set of $n$-space with $Df(a)=0$, and let $Df$ be differentiable at $a$. If $D^2f(a)(h,h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. If it is negative for all $h\ne0$, a strict local maximum, and if it takes both signs, neither | What does the second derivative decide? | The test by the matrix of second derivatives is in every first course on several variables. |
 | refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
@@ -120,6 +126,8 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |
+| statement | For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle | Which way leads through the pass? | The method of steepest descent joins the two methods before it. |
+| statement | A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error | What does a fast wave do in a medium that changes slowly? | The WKB method away from turning points. |
 | statement | For the linear problem with a small positive coefficient before the second derivative and a coefficient of the first derivative that is bounded below by a positive number, the solution is close to the reduced solution outside a thin layer at one end, and the layer has the width of the small coefficient | Where does the solution hurry? | The simplest boundary layer that can be proved in full. |
 | statement | Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices | What do prices prove about the cheapest plan? | The infinite form of the duality of linear programs. |
 | statement | On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws | How far apart are two heaps? | It gives the space of probability measures a geometry. |
@@ -165,13 +173,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
 | statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The outline asks for it. This lane has left it out, and it can become a page of its own after this one. |
-| statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
-| statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
-| statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |
-| statement | Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence | What must be proved besides exactness? | The principle of uniform boundedness at work. |
-| statement | An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit | How fast must a grid pass on the news? | The condition of Courant, Friedrichs and Lewy. |
-| statement | Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace | Why is the calculated answer nearly the best one? | It turns an equation into a question of approximation. |
-| statement | For piecewise linear functions on triangulations of a convex polygon without thin angles, the energy error for Poisson's equation is at most a constant times the mesh width | How does the error fall when the pieces shrink? | The first error estimate of the finite element method. |
 
 ### Mathematics of nature
 

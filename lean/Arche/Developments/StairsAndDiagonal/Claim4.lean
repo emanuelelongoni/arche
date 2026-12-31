@@ -21,7 +21,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-- The difference quotient of `f` for the step from `c` to `x`. -/
 noncomputable def quotient (f : ℝ → V) (c x : ℝ) : V := (x - c)⁻¹ • (f x - f c)
 
-/-- The number `r_{mn}` of the text: the least upper bound of all `‖fₘ'(x) - fₙ'(x)‖`. -/
+/-- The number `r_{mn}` of the text: the least upper bound of all `‖fₘ'(x) - fₙ'(x)‖`, for pairs `m`, `n`
+where these numbers have a bound. This is so for all large `m` and `n`. -/
 noncomputable def r (I : Set ℝ) (f' : ℕ → ℝ → V) (m n : ℕ) : ℝ :=
   sSup ((fun x => ‖f' m x - f' n x‖) '' I)
 

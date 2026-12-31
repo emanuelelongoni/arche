@@ -1,0 +1,30 @@
+id: top.dynamics.chaos-game
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The chaos game
+gist: Move one point again and again by a contraction chosen by chance, and with probability one it draws the whole
+  attractor.
+body: |-
+  Let $X$ be a nonempty complete metric space, $k\ge1$ and $0\le q<1$, and let $f_1,\ldots,f_k:X\to X$ satisfy $d(f_ix,f_iy)\le q\,d(x,y)$. Let $K$ be their attractor. Let $i_1,i_2,\ldots$ be a sequence in $\{1,\ldots,k\}$, let $x_0\in X$, and let $x_n=f_{i_n}(x_{n-1})$ for $n\ge1$. Write $\operatorname{dist}(x,K)$ for the least distance of $x$ from a point of $K$.
+
+  (a) For every choice of the sequence $\operatorname{dist}(x_n,K)\le q^n\operatorname{dist}(x_0,K)$.
+
+  (b) Suppose that every finite word in the letters $1,\ldots,k$ occurs somewhere in $i_1,i_2,\ldots$ Then $K$ is exactly the set of the limits of convergent subsequences of $x_0,x_1,x_2,\ldots$ In particular the walk comes as near as one likes to every point of $K$.
+
+  (c) Let the $i_n$ be chosen by chance, independently of each other, and let $i_n=i$ have a probability $p_i>0$ that is the same for all $n$. Then with probability $1$ every finite word occurs. So with probability $1$ the conclusion of (b) holds, for all starts $x_0$ at once.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.hutchinson
+  capability: read
+  reason: Know the attractor and its pieces.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent events.
+relations:
+- relation: illuminates
+  target: top.dynamics.hutchinson
+  reason: The attractor appears from the walk of a single point.

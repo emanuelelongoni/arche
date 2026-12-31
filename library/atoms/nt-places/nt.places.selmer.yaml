@@ -10,7 +10,7 @@ body: |-
   $$3x^3+4y^3+5z^3=0$$
   is solvable everywhere locally: for every place $v$ it has a solution $(x,y,z)\ne(0,0,0)$ in $\mathbb Q_v$.
 
-  Selmer proved that it has no rational solution except $(0,0,0)$ (*The Diophantine equation $ax^3+by^3+cz^3=0$*, Acta Mathematica 85 (1951), 203–362). His proof is not given here, and this part is not claimed as proved.
+  Selmer proved that it has no rational solution except $(0,0,0)$ (*The Diophantine equation $ax^3+by^3+cz^3=0$*, Acta Mathematica 85 (1951), 203–362). A proof belongs to [[nt.places.selmer-global]].
 source:
   path: docs/proposals/levels/designs/hasse.yaml
   original: true
@@ -19,3 +19,7 @@ requires:
 - atom: nt.places.everywhere
   capability: read
   reason: It says what it means to be solvable everywhere locally.
+relations:
+- relation: contrasts-with
+  target: nt.places.selmer-global
+  reason: The equation can be solved at every place, but not in rational numbers.

@@ -1,0 +1,35 @@
+id: ana.fourier.powers-determine
+kind: statement
+cluster: ana-fourier
+status: draft
+title: On the circle the means of the powers determine the distribution
+gist: If two random points of the unit circle have the same mean, and so have their squares, their cubes and all
+  higher powers, then they are spread in the same way.
+body: |-
+  Let $S=\{z\in\mathbb C:|z|=1\}$. All measures here are measures on the Borel sets of $S$ with total mass $1$.
+
+  (a) Let $\mu$ and $\nu$ be such measures with
+  $$\int_Sz^k\,d\mu(z)=\int_Sz^k\,d\nu(z)\qquad\text{for all integers }k\ge1.$$
+  Then $\mu=\nu$.
+
+  (b) Let $\mu,\mu_1,\mu_2,\ldots$ be such measures, and let $\int_Sz^k\,d\mu_n\to\int_Sz^k\,d\mu$ for $n\to\infty$, for every integer $k\ge1$. Then $\int_Sf\,d\mu_n\to\int_Sf\,d\mu$ for every continuous function $f:S\to\mathbb C$.
+
+  (c) Let $\int_Sz^k\,d\mu=0$ for all integers $k\ge1$. Then $\mu$ is the uniform distribution: the measure of each arc is its length divided by $2\pi$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know Borel sets, measures and integrals.
+relations:
+- relation: contrasts-with
+  target: ana.orthogonal.false-determinate
+  reason: On the line the means of all powers need not determine the distribution.
+- relation: generalises
+  target: ana.fourier.unique
+  reason: There two continuous functions are compared, here two measures.
+- relation: same-idea-as
+  target: ana.fourier.weyl
+  reason: Part (b) is Weyl's criterion with measures in place of long sequences.

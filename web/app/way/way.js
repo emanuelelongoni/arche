@@ -106,6 +106,16 @@ const Way = {};
         lv[k] = y;
         on[y] = (on[y] ?? 0) + 1;
       });
+      // Then each goes up to where it is first wanted, as far as a row has room, so that lines stay short.
+      for (let k = n - 1; k >= 0; k--) {
+        const over = needs.flatMap((l, i) => (l.includes(k) ? [lv[i]] : []));
+        if (!over.length) continue;
+        let y = Math.min(...over) - 1;
+        while (y > lv[k] && on[y] >= most) y--;
+        if (y > lv[k]) (on[lv[k]]--, (on[y] = (on[y] ?? 0) + 1), (lv[k] = y));
+      }
+      const used = [...new Set(lv)].sort((a, b) => a - b);
+      lv.forEach((y, k) => (lv[k] = used.indexOf(y)));
     }
     // A stage that nothing below it holds goes up to where it is wanted, so that lines stay short.
     const over = needs.map((_, k) => needs.flatMap((l, i) => (l.includes(k) ? [i] : [])));

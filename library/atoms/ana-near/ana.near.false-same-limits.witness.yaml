@@ -3,9 +3,9 @@ kind: witness
 cluster: ana-near
 status: draft
 title: The line squeezed into an interval
-gist: Measured after a map onto an open interval, the line has the same limits and lacks its two ends.
+gist: Measured by the images under a continuous one-to-one map onto the numbers between -1 and 1, with continuous inverse, the line has the same limits, but it is not complete.
 body: |-
-  Let $X=\mathbb R$ with $d(x,y)=|x-y|$. Let $h(x)=\frac x{1+|x|}$. This is a strictly increasing continuous function from $\mathbb R$ onto the open interval of all $u$ with $|u|<1$, and its inverse $u\mapsto\frac u{1-|u|}$ is continuous. Let $d'(x,y)=|h(x)-h(y)|$. This is a distance, because $h$ is injective.
+  Let $X=\mathbb R$ with $d(x,y)=|x-y|$. Let $h(x)=\frac x{1+|x|}$. This is a strictly increasing continuous function from $\mathbb R$ onto the open interval of all $u$ with $|u|<1$, and its inverse $u\mapsto\frac u{1-|u|}$ is continuous. Let $d'(x,y)=|h(x)-h(y)|$. This is a distance: it is the usual distance of the images, and $h$ is injective, so different points have a positive distance.
 
   *The same limits*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Where the argument breaks*
 
-  Which sequences have a limit is the same for both distances. Which sequences ought to have one, the Cauchy sequences, is not. The distance $d'$ brings the large numbers together without giving them a point to settle on.
+  Which sequences have a limit is the same for both distances. Which sequences ought to have one, the Cauchy sequences, is not. The distance $d'$ brings the large positive numbers together, and the large negative ones, without giving them a point to settle on.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -29,7 +29,7 @@ requires:
   reason: Find a second distance on a complete space.
 - atom: ana.near.same-limits
   capability: explain
-  reason: Two distances may agree about limits and not about Cauchy sequences.
+  reason: Know when two distances agree about limits.
 parts:
 - id: the-same-limits
   title: The same limits

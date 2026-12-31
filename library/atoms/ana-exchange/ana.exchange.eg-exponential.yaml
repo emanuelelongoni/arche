@@ -10,9 +10,9 @@ body: |-
 
   *The table*
 
-  By the binomial theorem $(1+\frac xn)^n=\sum_{k=0}^\infty a_{nk}$ with
+  Let $n\ge1$. By the binomial theorem $(1+\frac xn)^n=\sum_{k=0}^\infty a_{nk}$ with
   $$a_{nk}=\binom nk\frac{x^k}{n^k}=\frac{x^k}{k!}\cdot\frac nn\cdot\frac{n-1}n\cdots\frac{n-k+1}n,$$
-  where $a_{nk}=0$ for $k>n$.
+  where $a_{nk}=0$ for $k>n$, and for $k=0$ there are no factors and $a_{n0}=1$.
 
   *Each column*
 
@@ -20,11 +20,11 @@ body: |-
 
   *One bound*
 
-  The factors lie between $0$ and $1$ for $k\le n$. So $|a_{nk}|\le\frac{|x|^k}{k!}=M_k$ for all $n$ and $k$, and $\sum M_k$ converges, since from some $k$ on each term is at most half of the one before.
+  The factors lie between $0$ and $1$ for $k\le n$. So $|a_{nk}|\le\frac{|x|^k}{k!}=M_k$ for all $n$ and $k$. We have $M_{k+1}=\frac{|x|}{k+1}M_k$, so $M_{k+1}\le\frac12M_k$ for $k+1\ge2|x|$, and $\sum M_k$ converges.
 
   *The conclusion*
 
-  By [[ana.exchange.termwise-limit]] the limit may be taken in each term. The number of terms grows with $n$, and so it would not be enough to say that each term converges.
+  By [[ana.exchange.termwise-limit]] the limit may be taken in each term. (That the terms are numbered from $0$ here makes no difference.) The binomial theorem gives $n+1$ terms, more and more as $n$ grows, and so it would not be enough to say that each term converges.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -36,7 +36,7 @@ requires:
 relations:
 - relation: illuminates
   target: ana.series.e-limit
-  reason: The same limit, found by a general theorem.
+  reason: For x = 1 it is the same limit, found by a general theorem.
 parts:
 - id: the-table
   title: The table

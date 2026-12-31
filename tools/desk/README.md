@@ -6,15 +6,25 @@ A set of tools for the owner of the library, on their own computer: read what is
 node tools/desk/desk.mjs        # or a double click on tools/desk/Desk.command
 ```
 
-It opens http://localhost:4600/_desk/. The first start takes about five minutes, later ones a few seconds. It needs git, Node 22 or later, Python 3.10 or later, about 9 GB of disk, and GitHub's command line, signed in (`gh auth login`).
+It opens http://localhost:4600/_desk/. The first start takes about five minutes, later ones a few seconds. A newer desk reaches your computer only with `git pull` in the checkout it was started from; Today says when one is merged. It needs a Mac, Linux or WSL, git 2.43 (an older one works, more slowly), Node 22 or later, Python 3.10 or later, about 9 GB of disk, and GitHub's command line, signed in (`gh auth login`).
 
 ## What it does
 
-- **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request, drafts too, into a throwaway checkout and builds the site there. Astra's `codex/` branches come in once they are merged. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
+- **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request, drafts too, into a throwaway checkout and builds the site there. Astra's `codex/` branches come in once they are merged, and pull requests that only show one text to Astra (base `claude/review-…`) stay out; `single.py` reads the reviews posted on them. The merging happens inside git's own store, and what was merged before is remembered (`merges.json`), so only files that differ are written. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
 - **Keeps itself up to date.** While the desk or a page is open, it looks every ten minutes for what was pushed. The new site is built in a second copy, with low priority, and takes the place of the first when it answers, so reading never pauses. "Fetched …" at the top fetches at once, or turns this off. The desk sees only what is pushed to an open pull request.
+- **Joins what many change at once.** Where two sides change the same lines, a text counts as its pull request has it, and in the code that the whole site shares the working branch counts. Review names the pull requests that lost lines in this way, since their pages may look different here. `imports.mjs` does this for modules; it also puts back an import that a merge lost and drops a function that only the merge doubled.
 - **Leaves out what does not build.** If the build fails, the pull requests that hold a file named in the error wait outside until one of them is pushed again or the desk is started anew, and Review names them.
 - **Serves the real site**, with all links, drills and scenes, and lays a bar over each page (`ui/bar.js`). Stories of the next nine days come from a second server whose clock is ahead (`later.cjs`).
 - **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. The folder stands beside the main checkout, also when the desk is started from a worktree, and git ignores it. **The repository is public, so none of it belongs in a commit.**
+
+- **Knows what is still to verify.** `verify.py` goes through every text that is online and every entry of the library, and `gaps.mjs` says what each lacks: Astra's review, or its review of the present wording; faults that are known and not mended online; certificates; answers of drills; what is taken on trust; recent papers. It runs by itself after each fetching. The first run takes about two minutes, later ones less. It also says which gaps close with the next release. The result stays in `.desk/`; **never commit it**.
+
+## Finding your way
+
+- "Still to verify" lists those texts, the gravest first, with a search and filters. "Ask Claude to do these first" and "This is settled" go into the hand-off.
+- On the page of a text that is online, "Online" in the bar shows what that text still lacks.
+- ⌘K, or Ctrl K, finds any text, assignment or view. `/` goes to the search field of the view.
+- Changes to a text, levels and entries are loaded when you come to them, so that the desk opens at once.
 
 ## Rules (`store.mjs`)
 
@@ -45,11 +55,12 @@ The editor pastes what "Hand to Claude" copies. To give something back, write a 
                           "texts": ["story:Pair"], "steps": ["…"], "links": [{ "name": "…", "url": "https://…" }],
                           "options": [{ "label": "…", "says": "…" }], "ask": "…" } },
   "replies": { "<name of the comment>": { "words": "…", "settles": true, "at": "2026-12-27T09:00:00Z" } },
+  "matters": { "<any name>": { "texts": ["reading:…"], "say": "What no record says, in one or two sentences." } },
   "board": { "board": { "thread": "https://…", "dates": [{ "day": "…", "what": "…" }], "costs": [{ "what": "…", "much": "…" }], "note": "…" } }
 }
 ```
 
-`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
+`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. An assignment whose `texts` are all being reworked rests until one of them is finished; one with `after`, a list of texts, rests until none of those is being reworked. A matter appears in "Still to verify" at each text it names until the editor settles it; with `"elsewhere": true` instead of `say`, it states that the faults on record concern something that is not online; `"reviews": { "reading:…": "<address of the review>" }` names the review, and a later one counts again. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
 
 A finished text that nobody is asked to read, and that no batch carries, goes online only once the editor approves it, in "Review", under "Passing without you".
 

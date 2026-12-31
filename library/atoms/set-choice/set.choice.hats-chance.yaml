@@ -1,0 +1,22 @@
+id: set.choice.hats-chance
+kind: statement
+cluster: set-choice
+status: draft
+title: Being right has no chance
+gist: If a plan for the hats makes only finitely many people wrong, then for almost everybody the event of being right
+  has no probability.
+body: |-
+  Let $\Omega$ be the set of all sequences $u=(u_0,u_1,\ldots)$ of zeros and ones, with the probability $P$ of independent throws of a fair coin, see [[prob.chance.endless]]. Let $G_n:\Omega\to\{0,1\}$ for $n\in\mathbb N$ be maps such that $G_n(u)$ does not depend on $u_n$, and such that for every $u$ only finitely many $n$ satisfy $G_n(u)\ne u_n$.
+
+  Then the event $E_n=\{u:G_n(u)=u_n\}$ that person $n$ is right has a probability for at most finitely many $n$. For every such $n$ it is $\frac12$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.endless
+  capability: read
+  reason: Know the probability for endless throws of a coin, and that not every set is an event.
+- atom: set.size.hats
+  capability: read
+  reason: Know the plan and what it achieves.

@@ -3,9 +3,9 @@ kind: witness
 cluster: ana-exchange
 status: draft
 title: A tent that moves to the edge
-gist: Tents of height one stand closer and closer to zero, and every point is passed once and for all.
+gist: Tents of height one stand closer and closer to zero, and every point to the right of zero is passed once and for all.
 body: |-
-  For $n\ge1$ let $f_n(x)=nx$ for $0\le x\le\frac1n$, $f_n(x)=2-nx$ for $\frac1n\le x\le\frac2n$, and $f_n(x)=0$ for $\frac2n\le x$, always with $x\in[0,1]$. These functions are continuous.
+  For $n\ge1$ let $f_n(x)=nx$ for $0\le x\le\frac1n$, $f_n(x)=2-nx$ for $\frac1n\le x\le\frac2n$, and $f_n(x)=0$ for $\frac2n\le x$, always with $x\in[0,1]$. These functions are continuous, since the formulas agree at $\frac1n$ and at $\frac2n$, and their values lie between $0$ and $1$.
 
   *The limit*
 
@@ -17,11 +17,11 @@ body: |-
 
   *Areas*
 
-  For $n\ge2$ the tent has the area $\frac1n$. The functions $nf_n$ also tend to $0$ at each point, but the area under each of them is $1$ for $n\ge2$. So a pointwise limit need not pass through an integral.
+  For $n\ge2$ the whole base of the tent, of length $\frac2n$, lies in $[0,1]$, so the tent has the area $\frac1n$. The functions $nf_n$ also tend to $0$ at each point, but the area under each of them is $1$ for $n\ge2$. So a pointwise limit need not pass through an integral.
 
   *What is true*
 
-  By [[top.compact.dini]] the claim holds on a closed interval if in addition $f_1(x)\ge f_2(x)\ge\cdots$ for each $x$. Here $f_n(\frac1n)=1$ is larger than $f_m(\frac1n)=\frac mn$ for $m<n$.
+  By [[top.compact.dini]], used for the functions $-f_n$, the claim holds on $[0,1]$ if in addition $f_1(x)\ge f_2(x)\ge\cdots$ for each $x$. Here $f_n(\frac1n)=1$ is larger than $f_m(\frac1n)=\frac mn$ for $m<n$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -34,7 +34,7 @@ requires:
 relations:
 - relation: contrasts-with
   target: top.compact.dini
-  reason: If the values at each point only decrease, the claim holds.
+  reason: On a closed bounded interval the claim holds if the values at each point only decrease.
 parts:
 - id: the-limit
   title: The limit
@@ -47,6 +47,6 @@ parts:
 lean:
   path: lean/Arche/Lessons/First/W5Exchange/FalseLimits.lean
   declaration: Arche.Lessons.First.W5Exchange.FalseLimits.continuous_limit_not_uniform
-  scope: 'The claim is stated as a proposition and refuted by the tents: continuous for n ≥ 1, zero at x for n ≥
+  scope: 'The claim is stated as a proposition and refuted by the tents: continuous for n ≥ 1, zero at x = 0, and at x > 0 for n ≥
     2/x, with largest error exactly 1. The areas 1/n and 1 for n ≥ 2 are in areas, the claim for decreasing sequences
     in decreasing_uniform (from the certified theorem of Dini), and the comparison at 1/n in tent_not_decreasing.'

@@ -1,0 +1,21 @@
+id: grp.letters.long-cords
+kind: statement
+cluster: grp-letters
+status: draft
+title: Some rules need very long cords
+gist: There are far more rules than short words, so for forty nails some rule needs more than twenty thousand million
+  turns.
+body: |-
+  Let $n\ge2$ and $k=\lfloor n/2\rfloor$. There is a family $\mathcal F$ of subsets of $\{1,\ldots,n\}$ with the three properties in [[grp.letters.falling-rules]] such that every word $w$ in the letters $x_1^{\pm1},\ldots,x_n^{\pm1}$ with $\operatorname{Fall}(w)=\mathcal F$ has at least
+  $$\frac1{\log_2(2n+1)}\binom nk$$
+  letters.
+
+  For $n=40$ this is more than $2\cdot10^{10}$.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.letters.falling-rules
+  capability: read
+  reason: The rules, and the words that obey them.

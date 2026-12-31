@@ -1,5 +1,5 @@
 import { Way } from "./way.js";
-import { nodeTitle, treeTools, watchTitles } from "./tree.js";
+import { nodeTitle, showWay, treeTools, watchTitles, watchWays } from "./tree.js";
 import { Plan } from "./plan.js";
 import { Ref } from "./ref.js";
 import { KINDS } from "./reference.js";
@@ -39,8 +39,9 @@ export function mountWay(root) {
     placement,
     from = null;
   let S, topics, has, keep, restore, goal, planOf, plan;
-  let left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
+  let rests, left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
   const titles = watchTitles(root, signal);
+  watchWays(root, signal);
   function mark(indices, value) {
     const at = Date.now();
     say((s) => {
@@ -172,9 +173,10 @@ export function mountWay(root) {
     const chapters = Map.groupBy([...own].filter((i) => D.readings[i]), (i) => R[i].q);
     mount.walked = (q) => (chapters.get(q) ?? []).every(has);
     mount.show({
-      goals: l.map((x) => ({ want: new Set([...x.want].filter((i) => D.readings[i])), ink: ink(x.id) })),
+      goals: l.map((x) => ({ want: new Set([...x.want].filter((i) => D.readings[i])), ink: ink(x.id), subject: D.subjects.findIndex((t) => `subject-${t.id}` === x.id) })),
       had: has,
       next: i === undefined ? [] : [{ i, ink: [28, 52, 38] }],
+      order: (ways ? left(ways[0]) : p.order).map((i) => R[i].q),
     });
   };
   const close = () => {
@@ -303,7 +305,7 @@ export function mountWay(root) {
     const list = s.read.map((i) => `<li class="${has(i) ? "has" : i === nx ? "now" : ""}">${LEAF(has(i) ? "has" : i === nx ? "now" : "")}${linkTo(i)}<span>${duration(i)}</span></li>`);
     const all = s.read.every(has);
     return `<div class="about"><small>${info(s.read[0])}</small><h2>${name(s)}</h2>${question && question !== s.h ? `<p>${question}</p>` : ""}${topic}<ul class="reads">${list.join("")}</ul>
-      <button type="button" class="link" data-stage="${s.read.join()}">${all ? "Mark stage incomplete" : "Mark stage complete"}</button></div>`;
+      <button type="button" class="link" data-stage="${s.read.join()}">${all ? "Mark stage incomplete" : "Mark stage complete"}</button>${rests(o, k)}</div>`;
   }
   /** The next reading of a plan with several goals, for whom it is, and what comes next for each of the others. */
   function turn(p) {
@@ -363,7 +365,7 @@ export function mountWay(root) {
   function journeys() {
     if (shown !== "all") ((chosen = null), (shape = null), (shown = "all"));
     const p = plan(),
-      how = shape === "strands" ? "strands" : "tree",
+      how = shape === "strands" || shape === "whole" ? shape : "tree",
       total = new Set(p.lanes.filter((l) => l.state !== "rest").flatMap((l) => l.order)),
       d = [...total].filter(has).length;
     const says = {
@@ -394,6 +396,7 @@ export function mountWay(root) {
             p.order.length
               ? `<span role="group" aria-label="Show as">${[
                   ["tree", "Tree"],
+                  ["whole", "Overview"],
                   ["strands", "Strands"],
                 ]
                   .map(([k, t]) => `<button type="button" data-shape="${k}" aria-pressed="${k === how}">${t}</button>`)
@@ -410,9 +413,9 @@ export function mountWay(root) {
       const u = united(p);
       if (!u.stages[chosen]) chosen = null;
       pane.innerHTML = tree(u, { chosen, room: pane.clientWidth });
-      lit(u, chosen);
+      if (chosen !== null) showWay($(".tree"), chosen, "chosen");
       placeTree(pane, u);
-    } else pane.innerHTML = strands(p);
+    } else pane.innerHTML = how === "whole" ? overview(united(p)) : strands(p);
   }
   let chosen = null,
     shape = null,
@@ -425,7 +428,7 @@ export function mountWay(root) {
     const l = left(o),
       d = o.order.length - l.length,
       nx = next(o);
-    const how = shape === "list" ? "list" : "tree";
+    const how = shape === "list" || shape === "whole" ? shape : "tree";
     if (chosen !== null && !o.stages[chosen]) chosen = null;
     const side = draft
       ? `<div class="next preview-actions">
@@ -435,8 +438,9 @@ export function mountWay(root) {
         </div>`
       : card(o);
     main.innerHTML = `<div class="journey${draft ? " preview" : ""}"><section class="scene"><div class="on"><aside class="card"><header><div><small>${draft ? "Journey preview" : "Your journey"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} steps done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} steps${l.length ? ` · ${hours(l)} left` : ""}</div></header>${side}${warning(o)}${how === "tree" ? UP : ""}${!draft ? `<div class="others"><a href="#subjects">Add a subject</a><a href="#more">Look around</a><details><summary>Manage</summary><button type="button" class="link" data-drop="${g}">Leave this journey</button></details></div>` : ""}</aside></div>${country()}</section><section class="view">${
-      `<div class="shape" role="group" aria-label="Show as"><span class="hint">${how === "tree" ? "Choose a stage to see its texts" : "From the beginning"}</span>${[
+      `<div class="shape" role="group" aria-label="Show as"><span class="hint">${how === "tree" ? "Choose a stage to see its texts" : how === "whole" ? "Each leaf is a stage. Choose one to go there" : "From the beginning"}</span>${[
             ["tree", "Tree"],
+                  ["whole", "Overview"],
             ["list", "List"],
           ]
             .map(([k, t]) => `<button type="button" data-shape="${k}" aria-pressed="${k === how}">${t}</button>`)
@@ -445,13 +449,23 @@ export function mountWay(root) {
     picture([o]);
     const pane = $("#pane");
     pane.classList.toggle("tree-pane", how === "tree");
-    pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : rails(o, chosen);
+    pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : how === "whole" ? overview(o) : rails(o, chosen);
     if (how === "tree") {
-      lit(o, chosen);
+      if (chosen !== null) showWay($(".tree"), chosen, "chosen");
       placeTree(pane, o);
     }
   }
-  /** The mountain, and beside or beneath it the texts of the stage that was chosen. */
+  /** The whole poset in one look, without names. A leaf leads to its card. */
+  const overview = (o) => `<div class="whole">${tree(o, { small: true, compact: "page" })}</div>`;
+  function toCard(k) {
+    chosen = +k;
+    shape = "tree";
+    again();
+    const node = $(`button[data-k="${k}"]`);
+    node?.scrollIntoView({ block: innerWidth < 860 ? "start" : "center" });
+    node?.focus({ preventScroll: true });
+  }
+  /** The poset, and beside or beneath it the texts of the stage that was chosen. */
   function placeTree(pane, o) {
     if (!o.stages[chosen]) return;
     pane.insertAdjacentHTML("afterend", stage(o, chosen));
@@ -463,19 +477,6 @@ export function mountWay(root) {
     about.addEventListener("keydown", (e) => e.key === "Escape" && $("[data-close-stage]").click());
     about.insertAdjacentHTML("afterbegin", `<button type="button" class="close close-stage" data-close-stage aria-label="Close stage">×</button>`);
   }
-  /** What the chosen stage stands on, and what stands on it, in a stronger line. */
-  function lit(o, k) {
-    if (k === null || k < 0) return;
-    const on = new Set(),
-      up = new Set();
-    const down = (j) => o.needs[j].forEach((i) => (on.add(`${i}-${j}`), down(i)));
-    down(k);
-    on.forEach((e) => $(`[data-e="${e}"]`)?.classList.add("lit"));
-    const keepS = new Set([k, ...[...on].flatMap((e) => e.split("-").map(Number))]);
-    $$(".stage").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.k)));
-    $$(".grown").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.i)));
-  }
-
   /** The same journey from the first stage to the goal, with a rail for each line that is still open. */
   function rails(o, k0) {
     const nx = next(o),
@@ -692,12 +693,29 @@ export function mountWay(root) {
       again();
     }
   });
+  root.addEventListener("keydown", (e) => {
+    const bud = e.target.closest(".whole [data-k]");
+    if (!bud) return;
+    const i = +bud.dataset.k,
+      to = $(`.whole [data-k="${{ ArrowUp: i + 1, ArrowRight: i + 1, ArrowDown: i - 1, ArrowLeft: i - 1, Home: 0, End: $$(".whole [data-k]").length - 1 }[e.key]}"]`);
+    if (e.key === "Enter" || e.key === " ") (e.preventDefault(), toCard(i));
+    else if (to) (e.preventDefault(), (bud.tabIndex = -1), (to.tabIndex = 0), to.focus());
+  });
   root.addEventListener("click", (e) => {
     const jump = e.target.closest('a[href^="#"]');
     if (jump && referenceRoute(jump.hash)) jump.focus({ preventScroll: true });
     if (jump && jump.hash === location.hash) {
       if (jump.hash === "#subjects" || jump.hash === "#more") $(jump.hash)?.scrollIntoView();
       else if (jump.hash === "#start" || jump.hash === "#journey") scrollTo(0, 0);
+    }
+    // The leaves are small on a phone, so the nearest one counts.
+    if (e.target.closest(".whole .mini")) {
+      const far = (el) => {
+          const r = el.getBoundingClientRect();
+          return Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+        },
+        bud = e.target.closest("[data-k]") ?? $$(".whole [data-k]").reduce((a, b) => (far(b) < far(a) ? b : a));
+      return far(bud) < 32 ? toCard(bud.dataset.k) : undefined;
     }
     const b = e.target.closest("button");
     if (!b) return;
@@ -819,7 +837,7 @@ export function mountWay(root) {
       if (signal.aborted) return;
       const journey = makeJourney(D, placement);
       ({ S, R, topics, has, keep, restore, goal, planOf, plan } = journey);
-      ({ left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
+      ({ rests, left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
       Ref.made = Ref.sizes = null;
       clear();
       const e = (w) => D.entries.findIndex((x) => x[4] && w.test(x[1]));

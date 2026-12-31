@@ -37,8 +37,8 @@ relations:
   reason: That statement is part 2 alone, separated because it does not use conjugacy.
 - relation: uses
   target: grp.sylow.conjugacy
-  reason: Parts 1 and 3 count the orbit of S under conjugation, and conjugacy says that this orbit is
-    every Sylow p-subgroup.
+  reason: Parts 1 and 3 count the orbit of S under conjugation, and conjugacy says that this orbit is the set
+    of all Sylow p-subgroups.
 - relation: uses
   target: grp.sylow.maximal-has-full-order
   reason: It gives |S| = p^n, hence [G:S] = m in part 3.
@@ -49,11 +49,11 @@ requires:
 - atom: grp.cosets.normaliser
   capability: read
   reason: Parts 1 and 3 are stated with the normaliser of S and its index.
-title: The number of Sylow p-subgroups
-gist: The Sylow p-subgroups number the index of the normaliser of one of them, which is 1 modulo p and divides m, the largest divisor of the order of the group that p does not divide.
+title: The number of Sylow subgroups
+gist: The Sylow p-subgroups number the index of the normaliser of one of them, which divides the part of the group order that is prime to p and is 1 modulo p.
 parts:
 - id: statement
   title: The statement
 - id: needs
-  title: How each part is proved
-  reason: The congruence has a proof that does not use conjugacy, and the formula for the number as an index is equivalent to conjugacy, which is why the congruence is stated apart.
+  title: What each part needs
+  reason: The congruence is proved without conjugacy, and the two index statements are proved with it, which is why the congruence has its own atom.

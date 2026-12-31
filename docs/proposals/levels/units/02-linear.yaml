@@ -1,179 +1,178 @@
 id: linear
 title: Linear algebra
-shape: 'A wheel. The hub is one map between two spaces; each spoke changes what one may choose: both bases, one basis, a length,
-  a sign, an order.'
+shape: 'A wheel. The hub is one map between two spaces; each spoke changes what one may choose: both bases, one basis, a length, a sign, an order.'
 treatises:
-  - id: spaces
-    title: Spaces and maps
-    about: What a basis allows one to say, and what it hides.
-    inquiries:
-      - id: adding-scaling
-      - id: basis
-      - id: dimension
-      - id: dual
-  - id: elimination-t
-    title: Elimination and rank
-    about: One procedure, and what stays the same while it runs.
-    inquiries:
-      - id: elimination
-      - id: rank
-      - id: determinant
-  - id: one-operator
-    title: One operator
-    about: What an operator keeps, and the few numbers that name it.
-    inquiries:
-      - id: invariant
-      - id: annihilate
-      - id: canonical
-      - id: several
-        question: When can several operators be made simple at once?
-        readings:
-          - id: what-commuting-operators-share
-            question: What do commuting operators share?
-            role: spine
-            atoms:
-              - lin.operator.simultaneous
-              - lin.second.flag
-              - lin.spectral.commuting
-              - lin.spectral.normal-commuting
-          - id: how-large-can-commuting-family
-            question: How large can a commuting family be?
-            role: tangent
-            atoms:
-              - lin.operator.commutant
-              - lin.further.commuting-bound
-      - id: exponential
-  - id: lengths
-    title: Lengths and angles
-    about: 'What an inner product adds: a nearest point, an adjoint, a spectrum.'
-    inquiries:
-      - id: nearest
-      - id: spectral
-      - id: svd
-      - id: perturb
-        question: How far can eigenvalues move when a matrix moves?
-        readings:
-          - id: how-extremal-principle-find-eigenvalue
-            question: How does an extremal principle find an eigenvalue?
-            role: spine
-            atoms:
-              - lin.spectral.courant-fischer
-              - lin.spectral.interlacing
-              - lin.inequalities.ky-fan
-              - lin.inequalities.weyl
-          - id: which-diagonals-can-symmetric-matrix
-            question: Which diagonals can a symmetric matrix have?
-            role: spine
-            atoms:
-              - lin.inequalities.schur-horn
-              - lin.inequalities.majorisation
-              - lin.inequalities.trace
-          - id: where-must-eigenvalues-lie
-            question: Where must the eigenvalues lie?
-            role: spine
-            atoms:
-              - lin.positive.gershgorin
-              - lin.positive.dominant
-              - lin.inequalities.hoffman-wielandt
-              - lin.inequalities.numerical-range
-  - id: forms
-    title: Forms
-    about: 'Pairings without length: squares, signs and symplectic pairs.'
-    inquiries:
-      - id: quadratic
-      - id: witt
-        question: What remains of a form when its trivial planes are removed?
-        readings:
-          - id: when-may-part-cancelled
-            question: When may a part be cancelled?
-            role: spine
-            atoms:
-              - lin.forms.cancellation
-              - lin.forms.extension
-              - lin.forms.reflections-move
-              - lin.second.witt
-              - lin.witt.decomposition
-              - lin.witt.ring-laws
-      - id: symplectic
-      - id: form-symmetries
-        question: What are the symmetries of a form made of?
-        readings:
-          - id: how-many-mirrors-symmetry-need
-            question: How many mirrors does a symmetry need?
-            role: spine
-            atoms:
-              - lin.forms.reflections-generate
-              - lin.second.reflections
-              - grp.reflections.at-most-n
-              - grp.linear.reflections-generate-orthogonal-groups
-          - id: what-algebra-quadratic-form-generate
-            question: In which algebra does a vector square to its own length?
-            role: bridge
-            joins:
-              - clifford
-              - circles
-            atoms:
-              - ring.clifford.universal
-              - ring.clifford.graded
-              - ring.clifford.modules
-              - ring.clifford.small
-              - geo.inversion.touching
-  - id: many-factors
-    title: Several factors
-    about: Tensors, exterior powers and the space of subspaces.
-    inquiries:
-      - id: tensors
-      - id: grassmann
-      - id: tensor-symmetry
-        question: How do the symmetries of a space act on its tensors?
-        readings:
-          - id: what-permutations-factors-see
-            question: What do permutations of the factors see?
-            role: bridge
-            joins:
-              - symmetric-reps
-              - tableaux
-            atoms:
-              - grp.symmetric.schur-weyl
-              - comb.tableaux.schur
-              - lin.multilinear.schur-dimension
-  - id: order-positivity
-    title: Inequalities and positivity
-    about: Linear algebra over an ordered field.
-    inquiries:
-      - id: inequalities
-        question: When does a system of linear inequalities have a solution?
-        readings:
-          - id: what-certifies-there-none
-            question: What certifies that there is none?
-            role: spine
-            atoms:
-              - geo.convex.farkas
-              - geo.convex.infeasible
-              - geo.convex.cone-closed
-          - id: what-best-value-linear-function
-            question: What is the best value of a linear function?
-            role: spine
-            atoms:
-              - geo.convex.duality
-              - geo.convex.minimax
-              - ana.optimisation.simplex
-              - ana.optimisation.ellipsoid
-          - id: how-often-best-value-certified
-            question: How often is a best value certified by a wall?
-            role: bridge
-            joins:
-              - helly
-              - network
-              - matching-c
-              - banach
-              - together-c
-            atoms:
-              - geo.convex.separation
-              - geo.convex.farkas
-              - geo.convex.duality
-              - comb.order.max-flow
-              - comb.order.hall
-              - ana.duality.separation
-              - comb.cooperation.core
-      - id: positive-matrices
+- id: spaces
+  title: Spaces and maps
+  about: What a basis allows one to say, and what it hides.
+  inquiries:
+  - id: adding-scaling
+  - id: basis
+  - id: dimension
+  - id: dual
+- id: elimination-t
+  title: Elimination and rank
+  about: One procedure, and what stays the same while it runs.
+  inquiries:
+  - id: elimination
+  - id: rank
+  - id: determinant
+- id: one-operator
+  title: One operator
+  about: What an operator keeps, and the few numbers that name it.
+  inquiries:
+  - id: invariant
+  - id: annihilate
+  - id: canonical
+  - id: several
+    question: When can several operators be made simple at once?
+    readings:
+    - id: what-commuting-operators-share
+      question: What do commuting operators share?
+      role: spine
+      atoms:
+      - lin.operator.simultaneous
+      - lin.second.flag
+      - lin.spectral.commuting
+      - lin.spectral.normal-commuting
+    - id: how-large-can-commuting-family
+      question: How large can a commuting family be?
+      role: tangent
+      atoms:
+      - lin.operator.commutant
+      - lin.further.commuting-bound
+  - id: exponential
+- id: lengths
+  title: Lengths and angles
+  about: 'What an inner product adds: a nearest point, an adjoint, a spectrum.'
+  inquiries:
+  - id: nearest
+  - id: spectral
+  - id: svd
+  - id: perturb
+    question: How far can eigenvalues move when a matrix moves?
+    readings:
+    - id: how-extremal-principle-find-eigenvalue
+      question: How does an extremal principle find an eigenvalue?
+      role: spine
+      atoms:
+      - lin.spectral.courant-fischer
+      - lin.spectral.interlacing
+      - lin.inequalities.ky-fan
+      - lin.inequalities.weyl
+    - id: which-diagonals-can-symmetric-matrix
+      question: Which diagonals can a symmetric matrix have?
+      role: spine
+      atoms:
+      - lin.inequalities.schur-horn
+      - lin.inequalities.majorisation
+      - lin.inequalities.trace
+    - id: where-must-eigenvalues-lie
+      question: Where must the eigenvalues lie?
+      role: spine
+      atoms:
+      - lin.positive.gershgorin
+      - lin.positive.dominant
+      - lin.inequalities.hoffman-wielandt
+      - lin.inequalities.numerical-range
+- id: forms
+  title: Forms
+  about: 'Pairings without length: squares, signs and symplectic pairs.'
+  inquiries:
+  - id: quadratic
+  - id: witt
+    question: What remains of a form when its trivial planes are removed?
+    readings:
+    - id: when-may-part-cancelled
+      question: When may a part be cancelled?
+      role: spine
+      atoms:
+      - lin.forms.cancellation
+      - lin.forms.extension
+      - lin.forms.reflections-move
+      - lin.second.witt
+      - lin.witt.decomposition
+      - lin.witt.ring-laws
+  - id: symplectic
+  - id: form-symmetries
+    question: What are the symmetries of a form made of?
+    readings:
+    - id: how-many-mirrors-symmetry-need
+      question: How many mirrors does a symmetry need?
+      role: spine
+      atoms:
+      - lin.forms.reflections-generate
+      - lin.second.reflections
+      - grp.reflections.at-most-n
+      - grp.linear.reflections-generate-orthogonal-groups
+    - id: what-algebra-quadratic-form-generate
+      question: In which algebra does a vector square to its own length?
+      role: bridge
+      joins:
+      - clifford
+      - circles
+      atoms:
+      - ring.clifford.universal
+      - ring.clifford.graded
+      - ring.clifford.modules
+      - ring.clifford.small
+      - geo.inversion.touching
+- id: many-factors
+  title: Several factors
+  about: Tensors, exterior powers and the space of subspaces.
+  inquiries:
+  - id: tensors
+  - id: grassmann
+  - id: tensor-symmetry
+    question: How do the symmetries of a space act on its tensors?
+    readings:
+    - id: what-permutations-factors-see
+      question: What do permutations of the factors see?
+      role: bridge
+      joins:
+      - symmetric-reps
+      - tableaux
+      atoms:
+      - grp.symmetric.schur-weyl
+      - comb.tableaux.schur
+      - lin.multilinear.schur-dimension
+- id: order-positivity
+  title: Inequalities and positivity
+  about: Linear algebra over an ordered field.
+  inquiries:
+  - id: inequalities
+    question: When does a system of linear inequalities have a solution?
+    readings:
+    - id: what-certifies-there-none
+      question: What certifies that there is none?
+      role: spine
+      atoms:
+      - geo.convex.farkas
+      - geo.convex.infeasible
+      - geo.convex.cone-closed
+    - id: what-best-value-linear-function
+      question: What is the best value of a linear function?
+      role: spine
+      atoms:
+      - geo.convex.duality
+      - geo.convex.minimax
+      - ana.optimisation.simplex
+      - ana.optimisation.ellipsoid
+    - id: how-often-best-value-certified
+      question: How often is a best value certified by a wall?
+      role: bridge
+      joins:
+      - helly
+      - network
+      - matching-c
+      - banach
+      - together-c
+      atoms:
+      - geo.convex.separation
+      - geo.convex.farkas
+      - geo.convex.duality
+      - comb.order.max-flow
+      - comb.order.hall
+      - ana.duality.separation
+      - comb.cooperation.core
+  - id: positive-matrices

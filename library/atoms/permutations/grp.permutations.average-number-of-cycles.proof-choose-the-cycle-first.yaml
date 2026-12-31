@@ -62,8 +62,8 @@ parts:
 steps:
 - id: pairs
   title: The pairs
-  output: A k-cycle γ is a cycle of σ exactly when σ agrees with γ on the support of γ, so the sum of
-    c_k over S_n counts the pairs (σ, γ) with this property; for k = 1 it counts the pairs (σ, x) with
+  output: For k at least 2, a k-cycle γ is a cycle of σ exactly when σ agrees with γ on the support of γ, so
+    the sum of c_k over S_n counts the pairs (σ, γ) with this property; for k = 1 it counts the pairs (σ, x) with
     σ(x) = x
 - id: completions
   title: The permutations with a prescribed part
@@ -109,7 +109,7 @@ requires:
     points, which identifies a k-cycle agreeing with the permutation on its support as one of its cycles.
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
-  reason: The number of k-cycles in S_n is n!/(k (n-k)!).
+  reason: For k at least 2, the number of k-cycles in S_n is n!/(k (n-k)!).
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: The n - k points outside the chosen cycle have (n-k)! permutations.

@@ -2,523 +2,522 @@ id: topology
 title: Topology
 shape: 'A trellis: methods grow upwards, dimensions run across.'
 treatises:
-  - id: open-sets
-    title: Open sets
-    about: What is left of distance.
-    inquiries:
-      - id: opens
-      - id: without-distance
-      - id: gluing-spaces
-      - id: convergence
-      - id: compact
-      - id: connected
-      - id: functions-enough
-      - id: function-spaces
-      - id: baire
-      - id: recognise
-        question: How is a familiar space recognised among strangers?
-        readings:
-          - id: what-cantor-space
-            question: What is the Cantor space?
-            role: spine
-            atoms:
-              - top.characterisations.cantor
-              - top.characterisations.partition
-              - top.characterisations.irrationals
-              - top.compact.cantor
-              - ana.measure.cantor-set
-          - id: what-interval-line-rationals
-            question: What are the interval, the line and the rationals?
-            role: spine
-            atoms:
-              - top.characterisations.interval
-              - top.characterisations.line
-              - top.characterisations.non-cut
-              - top.characterisations.rationals
-          - id: how-strange-can-continuum
-            question: How strange can a continuum be?
-            role: tangent
-            atoms:
-              - top.characterisations.indecomposable
-              - top.characterisations.sorgenfrey
-              - top.characterisations.universal
-              - top.metrisation.hahn-mazurkiewicz
-              - top.metrisation.small-paths
-      - id: dimension-top
-        question: What is the dimension of a space?
-        readings:
-          - id: why-cube-not-square
-            question: Why is a cube not a square?
-            role: spine
-            atoms:
-              - top.dimension.common-point
-              - top.dimension.lebesgue
-              - top.dimension.invariance
-              - top.dimension.walls
-          - id: all-definitions-agree
-            question: Do all definitions agree?
-            role: spine
-            atoms:
-              - top.dimension.inductive
-              - top.dimension.zero
-              - top.dimension.separation
-              - top.dimension.shrinking
-              - top.dimension.maps
-          - id: how-dimension-add
-            question: How does dimension add?
-            role: spine
-            atoms:
-              - top.dimension.product
-              - top.dimension.subspace
-              - top.dimension.sum
-              - top.dimension.closed
-          - id: where-space-dimension-n-fit
-            question: Where does a space of dimension $n$ fit?
-            role: spine
-            atoms:
-              - top.dimension.embedding
-              - geo.manifolds.whitney
-  - id: loops
-    title: Loops and coverings
-    about: One-dimensional probes.
-    inquiries:
-      - id: loops-first
-      - id: van-kampen
-        question: How do the loops of the pieces determine the loops of the whole?
-        readings:
-          - id: what-group-union
-            question: What is the group of a union?
-            role: spine
-            atoms:
-              - top.loops.pointed
-              - top.loops.chart
-              - top.loops.drum.maps
-              - top.loops.free
-              - top.loops.tracks.maps
-              - top.surfaces.van-kampen
-            nearby:
-              - top.loops.interval
-              - top.loops.slide
-          - id: what-if-overlap-two-pieces
-            question: What if the overlap is in two pieces?
-            role: spine
-            atoms:
-              - top.loops.groupoid
-              - top.loops.circle
-              - top.loops.prediction
-              - top.loops.turn
-      - id: coverings
-      - id: interchange
-        question: Why do higher loops commute?
-        readings:
-          - id: what-happens-when-two-compositions
-            question: What happens when two compositions share a unit?
-            role: spine
-            atoms:
-              - top.interchange.cuts
-              - top.interchange.double
-              - top.interchange.laws
-              - top.interchange.unit
-              - top.interchange.units-agree
-              - top.loops.topological-group
-            nearby:
-              - top.interchange.descent
-              - top.interchange.paths
-          - id: what-higher-groups-loops
-            question: What are the higher groups of loops?
-            role: spine
-            atoms:
-              - top.interchange.higher
-              - top.interchange.sphere
-              - top.interchange.shift
-  - id: counting-holes
-    title: Counting holes
-    about: Algebra from pieces.
-    inquiries:
-      - id: homology
-      - id: euler
-        question: What does an alternating sum know about a space?
-        readings:
-          - id: why-count-not-depend-on
-            question: Why does the count not depend on the cutting?
-            role: spine
-            atoms:
-              - top.simplicial.euler
-              - top.simplicial.hall
-              - geo.polytopes.euler
-              - comb.graphs.genus
-          - id: when-must-map-have-fixed
-            question: When must a map have a fixed point?
-            role: spine
-            atoms:
-              - top.simplicial.lefschetz
-              - top.simplicial.brouwer
-              - top.degree.compact-maps
-              - top.degree.kakutani
-          - id: why-trace-count-fixed-points
-            question: Why does a trace count fixed points?
-            role: bridge
-            joins:
-              - orbit-counting
-              - spectra
-              - hyperbolic-dyn
-              - characters
-              - remainders
-            atoms:
-              - top.simplicial.lefschetz
-              - grp.actions.orbit-counting
-              - comb.spectra.walks
-              - top.hyperbolic-dynamics.zeta
-              - grp.chars.count-products
-              - nt.finite-equations.zeta
-      - id: cohomology
-        question: What is gained by measuring cycles instead of counting them?
-        readings:
-          - id: what-can-multiplied
-            question: What can be multiplied?
-            role: spine
-            atoms:
-              - top.cohomology.cup
-              - top.cohomology.torus
-              - top.cohomology.circle
-              - top.cohomology.universal
-          - id: why-closed-manifold-look-same
-            question: Why does a closed manifold look the same from both ends of its dimensions?
-            role: spine
-            atoms:
-              - top.cohomology.duality
-              - top.cohomology.alexander
-              - top.cohomology.duality-all-dimensions
-          - id: what-can-integrals-differential-forms
-            question: What can integrals of differential forms detect?
-            role: bridge
-            atoms:
-              - ana.forms.homotopy
-              - ana.forms.poincare
-              - ana.forms.stokes
-              - ana.forms.winding
-              - geo.manifolds.de-rham
-            nearby:
-              - ana.forms.derivative
-              - ana.forms.green
-              - ana.forms.vector-fields
-      - id: sheaves
-      - id: degree
-        question: How often must two things meet?
-        readings:
-          - id: how-often-map-cover-sphere
-            question: How often does a map cover a sphere?
-            role: spine
-            atoms:
-              - top.degree.degree
-              - top.degree.essential
-              - top.degree.hairy-ball
-              - top.intersections.sphere-count
-              - geo.manifolds.degree-two
-              - geo.manifolds.records
-          - id: what-zeros-vector-field-add
-            question: What do zeros of a vector field add up to?
-            role: spine
-            atoms:
-              - top.intersections.index
-              - top.intersections.poincare-hopf
-              - top.intersections.rotation-sum
-              - top.intersections.gauss-map
-          - id: when-two-curves-linked
-            question: When are two curves linked?
-            role: spine
-            atoms:
-              - top.intersections.linking
-              - top.intersections.mod-two
-              - top.intersections.hopf-invariant
-              - top.knots.linking
-          - id: what-combinatorial-coverings-sphere-prove
-            question: What do combinatorial coverings of a sphere prove?
-            role: bridge
-            joins:
-              - colouring
-            atoms:
-              - comb.topological.antipodal
-              - comb.topological.gale
-              - comb.topological.sphere-bound
-              - comb.topological.schrijver
-              - geo.discrete.borsuk-ulam
-              - geo.discrete.ham-sandwich
-              - geo.discrete.tucker
-              - geo.discrete.kneser
-            nearby:
-              - comb.topological.radon
-              - geo.discrete.necklace
-      - id: fixed-hex
-        question: Why can a game not end in a draw?
-        readings:
-          - id: what-has-hex-with-fixed
-            question: What has Hex to do with fixed points?
-            role: spine
-            atoms:
-              - top.second-proofs.crossing
-              - top.second-proofs.hex
-              - top.second-proofs.hex-one-winner
-              - top.loops.brouwer
-              - top.loops.three-colours
-          - id: what-closed-curve-plane
-            question: What does a closed curve do to the plane?
-            role: spine
-            atoms:
-              - top.second-proofs.arc
-              - top.second-proofs.even
-              - top.second-proofs.jordan
-              - top.second-proofs.polygon
-              - top.second-proofs.triangulation
-              - top.second-proofs.wells
-          - id: what-can-shared-without-envy
-            question: What can be shared without envy?
-            role: tangent
-            atoms:
-              - top.simplicial.fair-division
-              - top.simplicial.nash
-              - comb.cooperation.envy-free
-  - id: shapes
-    title: Shapes
-    about: Surfaces, manifolds, knots and bundles.
-    inquiries:
-      - id: surfaces
-        question: Which closed surfaces are there?
-        readings:
-          - id: how-surface-cut-open-sewn
-            question: How is a surface cut open and sewn up?
-            role: spine
-            atoms:
-              - top.surfaces.words
-              - top.surfaces.moves
-              - top.surfaces.normal-form
-          - id: how-one-tell-two-surfaces
-            question: How does one tell two surfaces apart?
-            role: spine
-            atoms:
-              - top.surfaces.classification
-              - top.surfaces.coverings
-              - top.surfaces.few-vertices
-              - top.surfaces.symmetries
-      - id: morse
-        question: What do the critical points of a function say about its domain?
-        readings:
-          - id: what-pass-look-like
-            question: What does a pass look like?
-            role: spine
-            atoms:
-              - top.morse.lemma
-              - top.morse.generic
-              - top.morse.sard
-              - top.morse.heights
-          - id: how-many-critical-points-must
-            question: How many critical points must there be?
-            role: spine
-            atoms:
-              - top.morse.inequalities
-              - top.morse.building
-              - top.morse.forman
-              - top.morse.surfaces
-            nearby:
-              - top.simplicial.collapse
-          - id: what-happens-when-height-passed
-            question: What happens to the shape when a critical height is passed?
-            role: spine
-            atoms:
-              - top.morse.handle
-      - id: manifolds
-        question: What is a smooth space?
-        readings:
-          - id: what-charts-for
-            question: What are the charts for?
-            role: spine
-            atoms:
-              - geo.manifolds.local-form
-              - geo.manifolds.regular-value
-              - geo.manifolds.one-manifolds
-              - geo.manifolds.one-manifolds-boundary
-              - geo.manifolds.partition
-          - id: how-vector-field-move-points
-            question: How does a vector field move points?
-            role: spine
-            atoms:
-              - geo.manifolds.flow
-              - geo.manifolds.flow-smooth
-              - geo.manifolds.commuting
-              - geo.manifolds.frobenius
-            nearby:
-              - geo.mechanics.flow-derivative
-          - id: what-true-almost-every-value
-            question: What is true of almost every value?
-            role: spine
-            atoms:
-              - geo.manifolds.sard
-              - geo.manifolds.flat-points
-              - geo.manifolds.transversal
-              - geo.manifolds.ehresmann
-              - geo.manifolds.records
-          - id: what-can-be-integrated
-            question: What can be integrated over a smooth space?
-            role: spine
-            atoms:
-              - geo.manifolds.tangent-bundle
-              - geo.manifolds.forms
-              - geo.manifolds.stokes
-      - id: bundles
-        question: How twisted can a family of vector spaces be?
-        readings:
-          - id: what-clutching-map-glue
-            question: What does a clutching map glue?
-            role: spine
-            atoms:
-              - top.bundles.cocycles
-              - top.bundles.clutching
-              - top.bundles.tangent
-              - top.bundles.homotopy
-          - id: where-all-bundles-come-from
-            question: Where do all bundles come from?
-            role: spine
-            atoms:
-              - top.bundles.classifying
-              - top.bundles.complement
-              - top.bundles.projections
-              - top.bundles.stiefel-whitney
-              - top.bundles.swan
-          - id: how-twist-measured
-            question: How is a twist measured?
-            role: spine
-            atoms:
-              - top.bundles.line-classes
-              - top.bundles.projective-bundle
-              - top.bundles.characteristic-classes
-              - top.bundles.bott
-      - id: fibrations
-        question: How does a map come apart into a base and a fibre?
-        readings:
-          - id: what-hopf-map-show
-            question: What does the Hopf map show?
-            role: spine
-            atoms:
-              - top.fibrations.hopf
-              - top.fibrations.linked
-              - geo.quaternions.hopf
-              - top.intersections.hopf-invariant
-          - id: what-long-sequence-compute
-            question: What does the long sequence compute?
-            role: spine
-            atoms:
-              - top.fibrations.bundles
-              - top.fibrations.sequence
-              - top.fibrations.coverings
-              - top.fibrations.pi-three
-              - top.fibrations.rotation-groups
-          - id: what-maps-between-spheres-count
-            question: What do maps between spheres count?
-            role: spine
-            atoms:
-              - top.fibrations.low-spheres
-              - top.fibrations.pi-n
-          - id: what-homotopy-groups-know
-            question: What do all the homotopy groups together know about a space?
-            role: spine
-            atoms:
-              - top.cells.complex
-              - top.cells.homology
-              - top.cells.whitehead
-              - top.cells.hurewicz
-      - id: knots
-        question: How does one prove that a knot cannot be undone?
-        readings:
-          - id: what-colouring-diagram-prove
-            question: What does colouring a diagram prove?
-            role: spine
-            atoms:
-              - top.knots.colouring
-              - top.knots.trefoil
-              - top.knots.group
-          - id: what-polynomial-attached-knot-detect
-            question: What does a polynomial attached to a knot detect?
-            role: spine
-            atoms:
-              - top.knots.bracket
-              - top.knots.jones
-              - top.knots.two-trefoils
-              - top.knots.alternating
-          - id: how-many-crossings-must-changed
-            question: How many crossings must be changed?
-            role: tangent
-            atoms:
-              - top.knots.unknotting
-              - top.knots.linking
-              - top.knots.alexander
-              - top.knots.seifert
-              - top.knots.genus-additive
-          - id: why-have-two-presentations-trefoil
-            question: Why have the two presentations of the trefoil the same group?
-            role: bridge
-            atoms:
-              - grp.free.trefoil-presentation-isomorphism
-              - grp.free.trefoil-quotients-and-abelianisation
-              - grp.free.trefoil-two-presentations
-  - id: more-spaces
-    title: Shapes in data, in dimension three, and after suspending
-    about: Three subjects of a master's course that begin with homology.
-    inquiries:
-      - id: persist
-        question: Which holes in a cloud of points are real?
-        readings:
-          - id: what-lasts
-            question: What does it mean that a hole lasts?
-            role: spine
-            atoms:
-              - mod.pid.structure
-              - top.simplicial.nerve
-            missing:
-              - kind: statement
-                what: A filtered finite complex has, over a field, a homology that splits into intervals in one way
-                why: The structure theorem over a principal ideal domain, read as a bar code.
-              - kind: statement
-                what: The bar codes of two functions on a finite complex are no further apart than the functions
-                why: Stability makes the picture usable for data with errors.
-      - id: three-dim
-        question: Along which surfaces does a three-dimensional space come apart?
-        readings:
-          - id: two-handlebodies
-            question: Why can every closed three-dimensional space be cut into two simple halves?
-            role: spine
-            atoms:
-              - top.morse.handle
-            missing:
-              - kind: statement
-                what: Every closed orientable triangulated three-manifold has a Heegaard splitting
-                why: The first general statement about three-manifolds.
-          - id: along-spheres
-            question: What are the prime pieces?
-            role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one
-                  way up to order (Milnor)
-                why: May have to be quoted in part.
-      - id: suspend-for-ever
-        question: What remains after suspending for ever?
-        readings:
-          - id: stable-groups
-            question: When do homotopy groups stop changing?
-            role: spine
-            atoms:
-              - top.cells.hurewicz
-            missing:
-              - kind: statement
-                what: Freudenthal's suspension theorem
-                why: It makes the stable groups possible.
-          - id: operations
-            question: What does cohomology know beyond its product?
-            role: spine
-            atoms:
-              - top.cohomology.cup
-            missing:
-              - kind: statement
-                what: 'The Steenrod squares: existence and the rules that determine them'
-                why: They show that some maps of spheres are essential after every suspension.
+- id: open-sets
+  title: Open sets
+  about: What is left of distance.
+  inquiries:
+  - id: opens
+  - id: without-distance
+  - id: gluing-spaces
+  - id: convergence
+  - id: compact
+  - id: connected
+  - id: functions-enough
+  - id: function-spaces
+  - id: baire
+  - id: recognise
+    question: How is a familiar space recognised among strangers?
+    readings:
+    - id: what-cantor-space
+      question: What is the Cantor space?
+      role: spine
+      atoms:
+      - top.characterisations.cantor
+      - top.characterisations.partition
+      - top.characterisations.irrationals
+      - top.compact.cantor
+      - ana.measure.cantor-set
+    - id: what-interval-line-rationals
+      question: What are the interval, the line and the rationals?
+      role: spine
+      atoms:
+      - top.characterisations.interval
+      - top.characterisations.line
+      - top.characterisations.non-cut
+      - top.characterisations.rationals
+    - id: how-strange-can-continuum
+      question: How strange can a continuum be?
+      role: tangent
+      atoms:
+      - top.characterisations.indecomposable
+      - top.characterisations.sorgenfrey
+      - top.characterisations.universal
+      - top.metrisation.hahn-mazurkiewicz
+      - top.metrisation.small-paths
+  - id: dimension-top
+    question: What is the dimension of a space?
+    readings:
+    - id: why-cube-not-square
+      question: Why is a cube not a square?
+      role: spine
+      atoms:
+      - top.dimension.common-point
+      - top.dimension.lebesgue
+      - top.dimension.invariance
+      - top.dimension.walls
+    - id: all-definitions-agree
+      question: Do all definitions agree?
+      role: spine
+      atoms:
+      - top.dimension.inductive
+      - top.dimension.zero
+      - top.dimension.separation
+      - top.dimension.shrinking
+      - top.dimension.maps
+    - id: how-dimension-add
+      question: How does dimension add?
+      role: spine
+      atoms:
+      - top.dimension.product
+      - top.dimension.subspace
+      - top.dimension.sum
+      - top.dimension.closed
+    - id: where-space-dimension-n-fit
+      question: Where does a space of dimension $n$ fit?
+      role: spine
+      atoms:
+      - top.dimension.embedding
+      - geo.manifolds.whitney
+- id: loops
+  title: Loops and coverings
+  about: One-dimensional probes.
+  inquiries:
+  - id: loops-first
+  - id: van-kampen
+    question: How do the loops of the pieces determine the loops of the whole?
+    readings:
+    - id: what-group-union
+      question: What is the group of a union?
+      role: spine
+      atoms:
+      - top.loops.pointed
+      - top.loops.chart
+      - top.loops.drum.maps
+      - top.loops.free
+      - top.loops.tracks.maps
+      - top.surfaces.van-kampen
+      nearby:
+      - top.loops.interval
+      - top.loops.slide
+    - id: what-if-overlap-two-pieces
+      question: What if the overlap is in two pieces?
+      role: spine
+      atoms:
+      - top.loops.groupoid
+      - top.loops.circle
+      - top.loops.prediction
+      - top.loops.turn
+  - id: coverings
+  - id: interchange
+    question: Why do higher loops commute?
+    readings:
+    - id: what-happens-when-two-compositions
+      question: What happens when two compositions share a unit?
+      role: spine
+      atoms:
+      - top.interchange.cuts
+      - top.interchange.double
+      - top.interchange.laws
+      - top.interchange.unit
+      - top.interchange.units-agree
+      - top.loops.topological-group
+      nearby:
+      - top.interchange.descent
+      - top.interchange.paths
+    - id: what-higher-groups-loops
+      question: What are the higher groups of loops?
+      role: spine
+      atoms:
+      - top.interchange.higher
+      - top.interchange.sphere
+      - top.interchange.shift
+- id: counting-holes
+  title: Counting holes
+  about: Algebra from pieces.
+  inquiries:
+  - id: homology
+  - id: euler
+    question: What does an alternating sum know about a space?
+    readings:
+    - id: why-count-not-depend-on
+      question: Why does the count not depend on the cutting?
+      role: spine
+      atoms:
+      - top.simplicial.euler
+      - top.simplicial.hall
+      - geo.polytopes.euler
+      - comb.graphs.genus
+    - id: when-must-map-have-fixed
+      question: When must a map have a fixed point?
+      role: spine
+      atoms:
+      - top.simplicial.lefschetz
+      - top.simplicial.brouwer
+      - top.degree.compact-maps
+      - top.degree.kakutani
+    - id: why-trace-count-fixed-points
+      question: Why does a trace count fixed points?
+      role: bridge
+      joins:
+      - orbit-counting
+      - spectra
+      - hyperbolic-dyn
+      - characters
+      - remainders
+      atoms:
+      - top.simplicial.lefschetz
+      - grp.actions.orbit-counting
+      - comb.spectra.walks
+      - top.hyperbolic-dynamics.zeta
+      - grp.chars.count-products
+      - nt.finite-equations.zeta
+  - id: cohomology
+    question: What is gained by measuring cycles instead of counting them?
+    readings:
+    - id: what-can-multiplied
+      question: What can be multiplied?
+      role: spine
+      atoms:
+      - top.cohomology.cup
+      - top.cohomology.torus
+      - top.cohomology.circle
+      - top.cohomology.universal
+    - id: why-closed-manifold-look-same
+      question: Why does a closed manifold look the same from both ends of its dimensions?
+      role: spine
+      atoms:
+      - top.cohomology.duality
+      - top.cohomology.alexander
+      - top.cohomology.duality-all-dimensions
+    - id: what-can-integrals-differential-forms
+      question: What can integrals of differential forms detect?
+      role: bridge
+      atoms:
+      - ana.forms.homotopy
+      - ana.forms.poincare
+      - ana.forms.stokes
+      - ana.forms.winding
+      - geo.manifolds.de-rham
+      nearby:
+      - ana.forms.derivative
+      - ana.forms.green
+      - ana.forms.vector-fields
+  - id: sheaves
+  - id: degree
+    question: How often must two things meet?
+    readings:
+    - id: how-often-map-cover-sphere
+      question: How often does a map cover a sphere?
+      role: spine
+      atoms:
+      - top.degree.degree
+      - top.degree.essential
+      - top.degree.hairy-ball
+      - top.intersections.sphere-count
+      - geo.manifolds.degree-two
+      - geo.manifolds.records
+    - id: what-zeros-vector-field-add
+      question: What do zeros of a vector field add up to?
+      role: spine
+      atoms:
+      - top.intersections.index
+      - top.intersections.poincare-hopf
+      - top.intersections.rotation-sum
+      - top.intersections.gauss-map
+    - id: when-two-curves-linked
+      question: When are two curves linked?
+      role: spine
+      atoms:
+      - top.intersections.linking
+      - top.intersections.mod-two
+      - top.intersections.hopf-invariant
+      - top.knots.linking
+    - id: what-combinatorial-coverings-sphere-prove
+      question: What do combinatorial coverings of a sphere prove?
+      role: bridge
+      joins:
+      - colouring
+      atoms:
+      - comb.topological.antipodal
+      - comb.topological.gale
+      - comb.topological.sphere-bound
+      - comb.topological.schrijver
+      - geo.discrete.borsuk-ulam
+      - geo.discrete.ham-sandwich
+      - geo.discrete.tucker
+      - geo.discrete.kneser
+      nearby:
+      - comb.topological.radon
+      - geo.discrete.necklace
+  - id: fixed-hex
+    question: Why can a game not end in a draw?
+    readings:
+    - id: what-has-hex-with-fixed
+      question: What has Hex to do with fixed points?
+      role: spine
+      atoms:
+      - top.second-proofs.crossing
+      - top.second-proofs.hex
+      - top.second-proofs.hex-one-winner
+      - top.loops.brouwer
+      - top.loops.three-colours
+    - id: what-closed-curve-plane
+      question: What does a closed curve do to the plane?
+      role: spine
+      atoms:
+      - top.second-proofs.arc
+      - top.second-proofs.even
+      - top.second-proofs.jordan
+      - top.second-proofs.polygon
+      - top.second-proofs.triangulation
+      - top.second-proofs.wells
+    - id: what-can-shared-without-envy
+      question: What can be shared without envy?
+      role: tangent
+      atoms:
+      - top.simplicial.fair-division
+      - top.simplicial.nash
+      - comb.cooperation.envy-free
+- id: shapes
+  title: Shapes
+  about: Surfaces, manifolds, knots and bundles.
+  inquiries:
+  - id: surfaces
+    question: Which closed surfaces are there?
+    readings:
+    - id: how-surface-cut-open-sewn
+      question: How is a surface cut open and sewn up?
+      role: spine
+      atoms:
+      - top.surfaces.words
+      - top.surfaces.moves
+      - top.surfaces.normal-form
+    - id: how-one-tell-two-surfaces
+      question: How does one tell two surfaces apart?
+      role: spine
+      atoms:
+      - top.surfaces.classification
+      - top.surfaces.coverings
+      - top.surfaces.few-vertices
+      - top.surfaces.symmetries
+  - id: morse
+    question: What do the critical points of a function say about its domain?
+    readings:
+    - id: what-pass-look-like
+      question: What does a pass look like?
+      role: spine
+      atoms:
+      - top.morse.lemma
+      - top.morse.generic
+      - top.morse.sard
+      - top.morse.heights
+    - id: how-many-critical-points-must
+      question: How many critical points must there be?
+      role: spine
+      atoms:
+      - top.morse.inequalities
+      - top.morse.building
+      - top.morse.forman
+      - top.morse.surfaces
+      nearby:
+      - top.simplicial.collapse
+    - id: what-happens-when-height-passed
+      question: What happens to the shape when a critical height is passed?
+      role: spine
+      atoms:
+      - top.morse.handle
+  - id: manifolds
+    question: What is a smooth space?
+    readings:
+    - id: what-charts-for
+      question: What are the charts for?
+      role: spine
+      atoms:
+      - geo.manifolds.local-form
+      - geo.manifolds.regular-value
+      - geo.manifolds.one-manifolds
+      - geo.manifolds.one-manifolds-boundary
+      - geo.manifolds.partition
+    - id: how-vector-field-move-points
+      question: How does a vector field move points?
+      role: spine
+      atoms:
+      - geo.manifolds.flow
+      - geo.manifolds.flow-smooth
+      - geo.manifolds.commuting
+      - geo.manifolds.frobenius
+      nearby:
+      - geo.mechanics.flow-derivative
+    - id: what-true-almost-every-value
+      question: What is true of almost every value?
+      role: spine
+      atoms:
+      - geo.manifolds.sard
+      - geo.manifolds.flat-points
+      - geo.manifolds.transversal
+      - geo.manifolds.ehresmann
+      - geo.manifolds.records
+    - id: what-can-be-integrated
+      question: What can be integrated over a smooth space?
+      role: spine
+      atoms:
+      - geo.manifolds.tangent-bundle
+      - geo.manifolds.forms
+      - geo.manifolds.stokes
+  - id: bundles
+    question: How twisted can a family of vector spaces be?
+    readings:
+    - id: what-clutching-map-glue
+      question: What does a clutching map glue?
+      role: spine
+      atoms:
+      - top.bundles.cocycles
+      - top.bundles.clutching
+      - top.bundles.tangent
+      - top.bundles.homotopy
+    - id: where-all-bundles-come-from
+      question: Where do all bundles come from?
+      role: spine
+      atoms:
+      - top.bundles.classifying
+      - top.bundles.complement
+      - top.bundles.projections
+      - top.bundles.stiefel-whitney
+      - top.bundles.swan
+    - id: how-twist-measured
+      question: How is a twist measured?
+      role: spine
+      atoms:
+      - top.bundles.line-classes
+      - top.bundles.projective-bundle
+      - top.bundles.characteristic-classes
+      - top.bundles.bott
+  - id: fibrations
+    question: How does a map come apart into a base and a fibre?
+    readings:
+    - id: what-hopf-map-show
+      question: What does the Hopf map show?
+      role: spine
+      atoms:
+      - top.fibrations.hopf
+      - top.fibrations.linked
+      - geo.quaternions.hopf
+      - top.intersections.hopf-invariant
+    - id: what-long-sequence-compute
+      question: What does the long sequence compute?
+      role: spine
+      atoms:
+      - top.fibrations.bundles
+      - top.fibrations.sequence
+      - top.fibrations.coverings
+      - top.fibrations.pi-three
+      - top.fibrations.rotation-groups
+    - id: what-maps-between-spheres-count
+      question: What do maps between spheres count?
+      role: spine
+      atoms:
+      - top.fibrations.low-spheres
+      - top.fibrations.pi-n
+    - id: what-homotopy-groups-know
+      question: What do all the homotopy groups together know about a space?
+      role: spine
+      atoms:
+      - top.cells.complex
+      - top.cells.homology
+      - top.cells.whitehead
+      - top.cells.hurewicz
+  - id: knots
+    question: How does one prove that a knot cannot be undone?
+    readings:
+    - id: what-colouring-diagram-prove
+      question: What does colouring a diagram prove?
+      role: spine
+      atoms:
+      - top.knots.colouring
+      - top.knots.trefoil
+      - top.knots.group
+    - id: what-polynomial-attached-knot-detect
+      question: What does a polynomial attached to a knot detect?
+      role: spine
+      atoms:
+      - top.knots.bracket
+      - top.knots.jones
+      - top.knots.two-trefoils
+      - top.knots.alternating
+    - id: how-many-crossings-must-changed
+      question: How many crossings must be changed?
+      role: tangent
+      atoms:
+      - top.knots.unknotting
+      - top.knots.linking
+      - top.knots.alexander
+      - top.knots.seifert
+      - top.knots.genus-additive
+    - id: why-have-two-presentations-trefoil
+      question: Why have the two presentations of the trefoil the same group?
+      role: bridge
+      atoms:
+      - grp.free.trefoil-presentation-isomorphism
+      - grp.free.trefoil-quotients-and-abelianisation
+      - grp.free.trefoil-two-presentations
+- id: more-spaces
+  title: Shapes in data, in dimension three, and after suspending
+  about: Three subjects of a master's course that begin with homology.
+  inquiries:
+  - id: persist
+    question: Which holes in a cloud of points are real?
+    readings:
+    - id: what-lasts
+      question: What does it mean that a hole lasts?
+      role: spine
+      atoms:
+      - mod.pid.structure
+      - top.simplicial.nerve
+      missing:
+      - kind: statement
+        what: A filtered finite complex has, over a field, a homology that splits into intervals in one way
+        why: The structure theorem over a principal ideal domain, read as a bar code.
+      - kind: statement
+        what: The bar codes of two functions on a finite complex are no further apart than the functions
+        why: Stability makes the picture usable for data with errors.
+  - id: three-dim
+    question: Along which surfaces does a three-dimensional space come apart?
+    readings:
+    - id: two-handlebodies
+      question: Why can every closed three-dimensional space be cut into two simple halves?
+      role: spine
+      atoms:
+      - top.morse.handle
+      missing:
+      - kind: statement
+        what: Every closed orientable triangulated three-manifold has a Heegaard splitting
+        why: The first general statement about three-manifolds.
+    - id: along-spheres
+      question: What are the prime pieces?
+      role: spine
+      atoms: []
+      missing:
+      - kind: statement
+        what: Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one way up to order (Milnor)
+        why: May have to be quoted in part.
+  - id: suspend-for-ever
+    question: What remains after suspending for ever?
+    readings:
+    - id: stable-groups
+      question: When do homotopy groups stop changing?
+      role: spine
+      atoms:
+      - top.cells.hurewicz
+      missing:
+      - kind: statement
+        what: Freudenthal's suspension theorem
+        why: It makes the stable groups possible.
+    - id: operations
+      question: What does cohomology know beyond its product?
+      role: spine
+      atoms:
+      - top.cohomology.cup
+      missing:
+      - kind: statement
+        what: 'The Steenrod squares: existence and the rules that determine them'
+        why: They show that some maps of spheres are essential after every suspension.

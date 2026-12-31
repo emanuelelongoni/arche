@@ -1,0 +1,21 @@
+id: grp.classification.cyclic-orders-rare
+kind: statement
+cluster: classification
+status: draft
+title: The orders with only one group become rare
+gist: The share of the numbers n for which every group of order n is cyclic tends to zero.
+body: |-
+  For real $x\ge1$ let $C(x)$ be the number of integers $n$ with $1\le n\le x$ for which every group of order $n$ is cyclic. Then
+  $$\frac{C(x)}x\to0\qquad\text{for }x\to\infty.$$
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: read
+  reason: Which orders these are.
+relations:
+- relation: contrasts-with
+  target: nt.functions.squarefree-density
+  reason: All these orders are squarefree, but the squarefree numbers keep a positive share.

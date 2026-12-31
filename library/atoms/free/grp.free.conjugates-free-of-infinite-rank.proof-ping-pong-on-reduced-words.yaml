@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on conjugates: ping-pong on the reduced words.**
 
-  *Idea.* Let $F$ act on itself by left multiplication, and let $X_n$ be the set of reduced words that begin with $b^n$ followed by $a$ or $a^{-1}$. A non-zero power of $c_n = b^n a b^{-n}$, applied to a word of $X_m$ with $m \ne n$, undoes $b^m$ only in part and leaves a word that begins $b^n a^{\pm 1}$.
+  *Idea.* Let $F$ act on itself by left multiplication, and let $X_n$ be the set of reduced words that begin with $b^n$ followed by $a$ or $a^{-1}$. A non-zero power of $c_n = b^n a b^{-n}$, applied to a word of $X_m$ with $m \ne n$, brings $b^{-n}$ next to $b^m$. Together they are $b^{m - n}$, which is not empty, so nothing else cancels, and the result begins with $b^n a^{\pm 1}$.
 
   *The action and the sets.* $F$ acts on the set $\Omega = F$ of reduced words by $g \cdot r = gr$, the product in $F$ ([[grp.free.paths-in-the-tree]], statement 1). For $n \in \mathbb{Z}$ let $X_n$ be the set of reduced words of the form $b^n a^{\epsilon} r'$, with $\epsilon \in \lbrace 1, -1 \rbrace$, where for $n = 0$ the block $b^0$ is empty. So a reduced word lies in $X_n$ exactly when it contains a letter $a^{\pm 1}$ and the letters before the first such letter form the block $b^n$. That block is determined by the word, so the sets $X_n$ are pairwise disjoint. They are non-empty: $b^n a \in X_n$.
 
@@ -73,7 +73,7 @@ requires:
     word.
 - atom: grp.free.ping-pong
   capability: apply
-  reason: Use the family version with the empty word outside every designated subset.
+  reason: Use statement 2, the version for a family, with the sets of words that begin with bⁿ and then a or a⁻¹, which are not empty and pairwise disjoint.
 - atom: grp.free.basis-criterion
   capability: apply
   reason: Test reduced words on every subfamily of the free generators.

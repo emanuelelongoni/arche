@@ -3,21 +3,21 @@ kind: proof
 cluster: ana-derivative
 status: draft
 title: Slopes that keep changing by one
-gist: On ever shorter dyadic intervals around the point the chord slope changes by one each time.
+gist: Halve a dyadic interval that contains the point again and again, and keep the half that contains it. Each time the slope of the chord changes by exactly one.
 body: |-
   *The idea*
 
-  The $k$-th zigzag $2^{-k}s(2^kx)$ has slopes $1$ and $-1$ only. On an interval from $\frac j{2^n}$ to $\frac{j+1}{2^n}$ the first $n$ zigzags are straight, and all later ones vanish at both ends. So the slope of the chord is a sum of $n$ numbers $\pm1$. As $n$ grows, it changes by $1$ each time and cannot converge.
+  The $k$-th zigzag $2^{-k}s(2^kx)$ has slopes $1$ and $-1$ only. On an interval from $\frac j{2^n}$ to $\frac{j+1}{2^n}$ the first $n$ zigzags are straight, and all later ones vanish at both ends. So the slope of the chord is a sum of $n$ numbers $\pm1$. Take for each $n$ the interval of this kind with $\frac j{2^n}\le x<\frac{j+1}{2^n}$, where $x$ is the point. Each of these intervals lies in the one before. From $n$ to $n+1$ the slope changes by $1$, and so it cannot converge.
 
   *The argument*
 
-  We have $0\le s(u)\le\frac12$ and $|s(u)-s(v)|\le|u-v|$. So the series converges by [[ana.series.comparison-test]].
+  We have $0\le s(u)\le\frac12$. If $z$ is an integer nearest to $v$, then $s(u)\le|u-z|\le|u-v|+s(v)$. The same holds with $u$ and $v$ exchanged, so $|s(u)-s(v)|\le|u-v|$. By the first estimate the series converges by [[ana.series.comparison-test]].
 
   *Step 1.* The function $T$ is continuous. Let $\varepsilon>0$ and choose $N\ge1$ with $2^{-N}<\varepsilon$. The terms with $k\ge N$ have a sum between $0$ and $2^{-N}$. Each of the first $N$ terms changes by at most $|x-y|$ when $x$ is replaced by $y$. So $|T(x)-T(y)|\le N|x-y|+2^{-N}$, and this is less than $\varepsilon$ if $|x-y|$ is small enough.
 
   *Step 2.* If a function $f$ is differentiable at $x$, and $a_n\le x\le b_n$ with $a_n<b_n$ and $b_n-a_n\to0$, then $\frac{f(b_n)-f(a_n)}{b_n-a_n}\to f'(x)$. Let $\varepsilon>0$. For large $n$ we have $|f(y)-f(x)-f'(x)(y-x)|\le\varepsilon|y-x|$ for $y=a_n$ and $y=b_n$. Subtract. The difference $f(b_n)-f(a_n)-f'(x)(b_n-a_n)$ has absolute value at most $\varepsilon(b_n-x)+\varepsilon(x-a_n)=\varepsilon(b_n-a_n)$.
 
-  *Step 3.* For $x\in\mathbb R$ let $a_n=\frac j{2^n}$ and $b_n=\frac{j+1}{2^n}$ with the integer $j$ for which $a_n\le x<b_n$, and let $D_n=\frac{T(b_n)-T(a_n)}{b_n-a_n}$; then $D_{n+1}=D_n+1$ or $D_{n+1}=D_n-1$. For $k\ge n$ the numbers $2^ka_n$ and $2^kb_n$ are integers, so the $k$-th term is $0$ at both ends. For $k<n$ no multiple of $\frac12$ lies strictly between $2^ka_n$ and $2^kb_n$. So on $[a_n,b_n]$ the function $s(2^kx)$ is linear with slope $2^k$ or $-2^k$, and the $k$-th term has a slope $e_k=\pm1$. Hence $D_n=e_0+\cdots+e_{n-1}$. The interval for $n+1$ lies in the interval for $n$, so $e_0,\ldots,e_{n-1}$ stay the same, and $D_{n+1}=D_n+e_n$.
+  *Step 3.* For $x\in\mathbb R$ let $a_n=\frac j{2^n}$ and $b_n=\frac{j+1}{2^n}$ with the integer $j$ for which $a_n\le x<b_n$, and let $D_n=\frac{T(b_n)-T(a_n)}{b_n-a_n}$; then $D_{n+1}=D_n+1$ or $D_{n+1}=D_n-1$. For $k\ge n$ the numbers $2^ka_n$ and $2^kb_n$ are integers, so the $k$-th term is $0$ at both ends. For $k<n$ no multiple of $\frac12$ lies strictly between $2^ka_n$ and $2^kb_n$. So on $[a_n,b_n]$ the function $u\mapsto s(2^ku)$ is affine with slope $2^k$ or $-2^k$, and the $k$-th term has a slope $e_k=\pm1$. Hence $D_n=e_0+\cdots+e_{n-1}$. The interval for $n+1$ lies in the interval for $n$, so $e_0,\ldots,e_{n-1}$ stay the same, and $D_{n+1}=D_n+e_n$.
 
   *Step 4.* The function $T$ is not differentiable at $x$. Otherwise $D_n$ would converge to $T'(x)$ by the second step. But $|D_{n+1}-D_n|=1$ for all $n$ by the third step. $\blacksquare$
 source:
@@ -53,7 +53,7 @@ steps:
   - s2
   - s3
 hypotheses:
-- hypothesis: The intervals shrink to the point.
+- hypothesis: The function $f$ is differentiable at $x$, and $a_n\le x\le b_n$ with $a_n<b_n$ and $b_n-a_n\to0$.
   used_in:
   - s2
   - s4

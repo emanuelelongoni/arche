@@ -11,6 +11,12 @@ export interface FoundPlace extends Place {
   says: string;
   /** Its family and subject. */
   where: string;
+  /** What stands before the name of something that is not true. */
+  lead?: string;
+  /** What is claimed falsely, as HTML, where the name does not say it. */
+  claim?: string;
+  /** What stands before the claim: "Not true:", or that these are only its first words. */
+  before?: string;
 }
 export interface Found {
   places: FoundPlace[];

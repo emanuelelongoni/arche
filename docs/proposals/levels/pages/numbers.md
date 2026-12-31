@@ -561,6 +561,18 @@ There is no method for all of them, and this is a theorem. But a few ideas settl
    - *Leads to* [What does it take for a series of $p$-adic numbers to converge?](#padic-analysis): The zeros of every sequence with such a rule are, up to finitely many, whole progressions of places. The proof does with power series what is done here by hand.
    - *Leads to* [Which sets of numbers can one equation describe?](logic.md#undecidable-math): Each idea of this inquiry settled some equations and failed at others. There one sees that no single method decides all equations.
    - *For the writer:* The wrong turn is "find a modulus that excludes the rest". First one shows that for odd $m>1$ the value $1$ does not occur. The odd places with the value $-1$ then lie in the classes of $3$, $5$ and $13$ modulo $42$. For an odd modulus the sequence is periodic from the start. So beside the true solutions $3,5,13$ infinitely many other places have the value $-1$, and no odd modulus excludes them. Do not claim this for even moduli. A search by computer found an even number of $15$ digits that does exclude the rest. The step that helps compares two solutions in one class. If their places differ by $d\ne0$, then a higher power of $7$ divides $d$ than divides $d$. This is the fifth step of the proof of Nagell's theorem, and it teaches most. Begin with nt.equations.seven-sequence, because then the reader can calculate places and guess. The picture is the strip of $u_1,\dots,u_{14}$ with the five places marked, over a wheel of $42$ places with the three classes. Problem: for which $m$ from $1$ to $14$ is $u_m$ divisible by $7$, and why is $2^{m+2}$ then a square modulo $343$? The answer is $m=7$ and $m=14$, with $13^2=2^9-343$ in the first case.
+9. **Why does the list end at 163?** *(tangent)* **Exists:** `dev.nt.class-one.nine.five-places`. 6 atoms.
+   - *Answer:* Because each further ring would leave an integer point on one curve, and the curve has too few of them. If all ideals in the ring of integers of $\mathbb Q(\sqrt{-p})$ have one shape, the number $j$ of this shape is the cube of an integer $\gamma$, and a certain twelfth root lies in a cubic field. Its equation gives integers $u,y$ with $y^2=2u(u^3+1)$. There are six such points, five of them with $\gamma\ne0$, and five rings are known.
+   - *Opening:* A calculator says that $e^{\pi\sqrt{163}}$ is an integer up to $10^{-12}$. The numbers $n^2+n+41$ are prime for $n=0,\ldots,39$, and $4\cdot41-1=163$. Both come from a ring in which every number has only one factorisation. Nine such rings are known among those with the square root of a negative number. One can look for a tenth as long as one likes. How can one know that there is none?
+   - *Afterwards the reader can* say why all ideals of such a ring are principal exactly if they have one shape as lattices
+   - *Afterwards the reader can* apply a symmetry of the algebraic numbers to a lattice, by applying it to an equation
+   - *Afterwards the reader can* explain why symmetries that are multiplications cannot choose couples and signs freely
+   - *Afterwards the reader can* finish a proof by comparing a bound with a list
+   - *Needs* [What if an equation does not factor over the integers?](#diophantine): Coprime factors whose product is a square or a cube, also in $\mathbb Z[\sqrt{-2}]$.
+   - *Needs* [What does a prime split into if there is no number to divide it?](#whole-numbers): Ideals of a quadratic ring, their norm, and what becomes of the prime 2.
+   - *Leads to* [How many classes of ideals are there?](#ideals): The number of shapes for other fields.
+   - *Leads to* [What are the points of finite order?](#elliptic-curves): The points of order three and eight are points of a curve, and the symmetries act on them.
+   - *For the writer:* The steps that teach most are three. A symmetry cannot be applied to a lattice, but it can be applied to the equation that a multiplication satisfies. Multiplications can be exchanged with each other, so symmetries that are multiplications respect whatever another multiplication has divided. And the end is a count. Do not hide that the proof would fail if the curve had one more point. The calculation with the signs at the points of order eight stays in the atom.
 
 <a id="hasse"></a>
 
@@ -1185,8 +1197,29 @@ Every number is built from primes, and one knows how many numbers there are. Thi
    - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [What are the three theorems?](analysis.md#limit-integral) · [What does the zeta function know?](#pnt) · [How many primes are there up to $x$?](#primes-first)
 3. **Can it be done without complex numbers?** *(tangent)* 3 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many primes are there up to $x$?](#primes-first)
-4. **What does the best known remainder say?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [When does a round trip cost nothing?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
+4. **What does the best known remainder say?** *(tangent)* 6 atoms.
+   - *Needs, traced:* [What does Möbius undo?](#arithmetic-functions) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [When does a round trip cost nothing?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt)
+
+<a id="behind-for-so-long"></a>
+
+### Why does a table of the primes not show what happens in the end?
+
+Because it sees only the logarithm of its last number. On the scale of the square root the count of the primes is a drift of minus one and a sum of waves in the logarithm, one for each pair of zeros. The first twenty waves together cannot make up for the drift. More of them can, and near the start they do, since the trivial zeros force it. What finitely many waves did once they do again, but only after a wait that is long beyond any table. If a zero lies off the middle line, the waves are larger still.
+
+*What belongs here.* A reading belongs if it says how the zeros of zeta make the error in the count of the primes change its sign, or how large it must be again and again. Upper bounds for the error, and the proof that the count is asymptotic to the integral, belong with the question why the prime number theorem is true. Races between two classes of primes would belong here too, but have no entries yet.
+
+1. **Why would no table have shown it?** **Exists:** `dev.nt.oscillation.littlewood.no-table`. 6 atoms.
+   - *Answer:* The drift comes from the squares of the primes, and each wave is feeble against it. Near the time zero all waves are in step, and enough of them climb above any height. A mean with a nonnegative weight carries this to late times, and hears only finitely many waves. So no bound on one side can hold. A bound on one side would also put all zeros on the middle line, so the other case needs no waves at all.
+   - *Opening:* From two to ten million million million the number of primes is smaller than the logarithmic integral, without an exception. And yet the primes overtake it, again and again. What keeps them behind for so long?
+   - *Afterwards the reader can* say where the drift in the count of the primes comes from
+   - *Afterwards the reader can* explain why finitely many waves return nearly to an earlier position, and how long that may take
+   - *Afterwards the reader can* use a nonnegative sum of waves as a weight that hears only some frequencies
+   - *Afterwards the reader can* conclude from a bound on one side how far a transform converges
+   - *Helped by* [What does the zeta function know?](#pnt): The zeta function, its product over the primes and its zeros.
+   - *Helped by* [What does the best known remainder say?](#pnt): The formula with one term for each zero, for the weighted count.
+   - *Helped by* [Can one denominator serve several numbers at once?](#continued): Several numbers that are nearly whole at the same time.
+   - *Leads to* [What does the best known remainder say?](#pnt): How large can the error be at most?
+   - *For the writer:* Begin with the table and take its side. The wrong turn is to look for one late moment at which the first waves are in step, and to forget the rest, whose heights have an infinite sum. The weight is the remedy. Say plainly that the start has nothing to do with primes. The reader adds waves near zero, and then waits for their return. Close with x.nt.oscillation.mobius.
 
 <a id="progressions"></a>
 
@@ -1194,8 +1227,10 @@ Every number is built from primes, and one knows how many numbers there are. Thi
 
 1. **What is a character for?** 3 atoms.
    - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
-2. **Why is there no zero at one?** 3 atoms.
-   - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [If the count of the primes follows a rule, which one can it be?](#primes-first) · [What is a character for?](#progressions)
+2. **Why is there no zero at one?** 4 atoms.
+   - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [How many primes are there up to $x$?](#primes-first) · [If the count of the primes follows a rule, which one can it be?](#primes-first) · [What is a character for?](#progressions) · [May the terms of an infinite sum be moved?](analysis.md#series)
+3. **Does each class get its share?** 3 atoms.
+   - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic) · [How does analysis return to counting?](#pnt) · [What does the zeta function know?](#pnt) · [How many primes are there up to $x$?](#primes-first) · [What is a character for?](#progressions) · [Why is there no zero at one?](#progressions)
 
 <a id="sieves"></a>
 

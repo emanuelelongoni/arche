@@ -309,11 +309,65 @@ A sequence taken as one series can undergo operations that make no sense for its
 
 ### How many ways are there to tile a region?
 
+None, if a colouring or a wave finds an imbalance. If there are some, a determinant can count them: for dominoes in a region without holes because all its terms agree, for lozenges in a hexagon because everything unwanted cancels. In a region without holes the domino tilings are joined by small moves, for they are landscapes over the region with a fixed border. And nearly all lozenge tilings of a large regular hexagon look alike: they are frozen near the corners and mixed in the inscribed circle.
+
+*What belongs here.* A reading belongs if it is about covering a region with pieces without overlap: whether one can, in how many ways, how the ways are related, and what most of them look like. Pairs in general graphs belong to *When can everyone be matched?* Tableaux and the hook formula belong to the inquiry on tableaux. Tiles that are moved about by a group belong to geometry.
+
 1. **When is there none?** 4 atoms.
+   - *Answer:* If one can give each square a value such that every piece gets the total nought and the region does not. A colouring with two colours is the simplest case, one with roots of unity the most useful. It is a reason against a tiling and never a reason for one, and equal numbers of colours are not enough. Sometimes the obstacles are complete: a rectangle can be covered with bars of length k only if k divides a side, and then one sees how.
+   - *Opening:* From a chessboard two opposite corners are cut off. There remain 62 squares, and 31 dominoes cover 62 squares. Somebody has tried for an hour. Should they go on?
+   - *Afterwards the reader can* find a colouring that shows that a given region cannot be covered
+   - *Afterwards the reader can* say what a colouring proves and what it does not prove
+   - *Afterwards the reader can* decide whether a rectangle can be covered with bars of a given length
+   - *Afterwards the reader can* prove from an integral that a rectangle made of rectangles with an integer side has one itself
+   - *Needs* [What does one learn by counting the same thing twice?](#counting-means): Counting the same thing in two ways.
+   - *Helped by* [What can one still do when only remainders are kept?](numbers.md#division): The colours of the bars are remainders.
+   - *Helped by* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c): The exact condition for dominoes. A set of squares with too few neighbours is the only obstacle.
+   - *Leads to* [How does a determinant count tilings?](#tilings): Black and white squares that are paired. If it can be done at all, in how many ways?
+   - *For the writer:* The wrong turn is to believe that equally many squares of both colours are enough. Cut off the two neighbours of a corner and two squares of the other colour far away. Then come the corner pieces, so that the reader meets a region where nothing stands in the way and an induction builds the tiling. For the bars show the proof by colours first and let the reader look for the colour that occurs too often. The proof by roots of unity is then the same colouring, and one need not look any more. The integral is that sum on a rectangle whose sides need not be whole numbers. Two proofs of one statement need a map of proofs, here for the bars.
 2. **How does a determinant count tilings?** 7 atoms.
-   - *Needs, traced:* [How many tableaux are there?](#tableaux)
+   - *Answer:* A determinant is a sum over all pairings with signs. If the signs can be arranged so that all tilings count alike, its absolute value is their number. For dominoes in a region without holes the entry i for upright neighbours does it. For walks that must not meet the signs do the opposite work, and all families with a meeting cancel. So the dominoes on a chessboard, the Aztec diamond and the boxes full of cubes are counted by products.
+   - *Opening:* A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. One can hardly write them all down. How could one know the number without a list?
+   - *Afterwards the reader can* write down a matrix whose determinant is the number of domino tilings of a small region, and explain why no two terms cancel
+   - *Afterwards the reader can* turn a tiling into walks that do not meet, and count these with a determinant
+   - *Afterwards the reader can* explain why families of walks with a meeting cancel
+   - *Afterwards the reader can* calculate the number of piles of cubes in a small box
+   - *Needs* [Why are all volumes multiples of one?](linear.md#determinant): The determinant as a sum over permutations with signs.
+   - *Needs* [When is there none?](#tilings): Black and white squares, and tilings as pairings of them.
+   - *Helped by* [How are two tilings joined?](#tilings): Two tilings of a region without holes are joined by flips. The proof for dominoes uses it, and it can be quoted here.
+   - *Helped by* [How often is the winner ahead all the time?](#count-first): Words that never go below a line, counted without a list. Two walkers who must not meet are the next case.
+   - *Helped by* [What if all the signs are plus?](linear.md#determinant): The sum without signs, for which no fast way is known in general.
+   - *Leads to* [What does a tiling look like that nobody has arranged?](#tilings): The piles of cubes in a box are the lozenge tilings of a hexagon. What does one of them look like if it is drawn by lot?
+   - *Leads to* [How many tableaux are there?](#tableaux): The same lemma on walks that do not meet counts tableaux.
+   - *For the writer:* The wrong turn is to count each walk alone and to multiply, and then to subtract the meetings one by one. Let the reader do it for two walks and find the exchange. The two uses of signs must be told apart. For the dominoes one chooses the entries such that nothing cancels, and for the walks everything cancels that is not wanted. In the Aztec diamond the walks are those of Schröder, and the determinant is known because of the case of one size less. Walls and Catalan numbers are the exercise in between, where one can still draw everything.
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
+   - *Answer:* By flips of two dominoes that lie side by side, if the region has no holes. For a tiling is a landscape: each corner of the grid gets a height, on the border all tilings have the same, and a flip raises or lowers one corner. So one can walk from any landscape to any other. A hole can stop this: a path from the border to the hole can count what no flip changes. Another quantity, which adds up over the pieces, shows which rectangles can be divided into finitely many squares.
+   - *Opening:* Two friends have covered the same floor with dominoes. One of them may take up two dominoes that form a square and lay them down the other way round, again and again. Can they reach the floor of the other one?
+   - *Afterwards the reader can* find the heights of a tiling and read off where a flip is possible
+   - *Afterwards the reader can* join two given tilings by flips, and say why this always works without holes
+   - *Afterwards the reader can* give two tilings of a region with a hole that no flips join, and a number that proves it
+   - *Afterwards the reader can* show that a rectangle cut into squares has sides with a rational ratio
+   - *Needs* [When is there none?](#tilings): Dominoes on black and white squares.
+   - *Needs* [When do differences come from heights?](#graph-means): Differences along lines come from heights exactly if they cancel around every loop.
+   - *Helped by* [How much must two subspaces share?](linear.md#dimension): A subspace has a complement. For the rectangles one needs an additive function with prescribed values at two numbers.
+   - *Leads to* [How does a determinant count tilings?](#tilings): All terms of the determinant that are not nought are equal, because a flip does not change its term.
+   - *Leads to* [What does a tiling look like that nobody has arranged?](#tilings): The landscapes over a large hexagon. Nearly all of them have the same shape.
+   - *For the writer:* The wrong turn is to look for a flip that brings the two floors nearer at every place. Take the highest corner among those where one landscape lies above the other. There a flip is possible, and it lowers. Let the reader try the ring of eight squares first and see that nothing can be moved. The heights should come from the attempt to say what a flip changes. The rectangles made of squares stand at the end as a different kind of invariant, with an additive function in place of a height.
+4. **What does a tiling look like that nobody has arranged?** **Exists:** `dev.comb.lozenges.triangle.no-one-arranged`. 9 atoms.
+   - *Answer:* In a large regular hexagon nearly every tiling by lozenges is frozen near the corners and mixed in the inscribed circle. Near each point the proportions of the three kinds are the angles of a triangle. The squares of its sides are the products of the distances from the three pairs of opposite sides, and on the circle the triangle becomes flat. This holds for nearly all tilings and not for all.
+   - *Opening:* The tilings of a regular hexagon with the side 20 by lozenges, a number with 137 digits, are put into an urn, and one is drawn. Nobody has arranged it. And yet the corners are in order, as if somebody had laid them.
+   - *Afterwards the reader can* turn a lozenge tiling into walkers who do not meet, and say what all tilings have in common on a vertical line
+   - *Afterwards the reader can* explain how a product of squared differences becomes the sum of the squares of the lowest eigenvectors at one place
+   - *Afterwards the reader can* find the proportions of the three kinds near a point from its distances to the sides
+   - *Afterwards the reader can* prove that the border is a circle, or an ellipse if the sides are different
+   - *Afterwards the reader can* say what holds for nearly all tilings, why an average alone does not show it, and which tiling breaks the rule
+   - *Needs* [Why are all volumes multiples of one?](linear.md#determinant): Determinants and what happens to them if rows are combined.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): A symmetric matrix has an orthonormal basis of eigenvectors.
+   - *Helped by* [How does a determinant count tilings?](#tilings): Walks that do not meet are counted with a determinant.
+   - *Helped by* [What does a variance promise?](probability.md#averages-settle): A small variance says that a single draw is near the average.
+   - *Helped by* [How is the shadow of a vector computed?](linear.md#nearest): The part of a vector that lies in a space.
+   - *Leads to* [What does a variance promise?](probability.md#averages-settle): The number of walkers in a set of places behaves like a sum of independent coins, although the walkers avoid each other.
+   - *For the writer:* The wrong turn is to expect that the mixture is the same everywhere, because all tilings have the same chance. Show the drawn tiling without the circle, and let the reader guess the shape of the border. The law on one line must be tried on the hexagon with twenty tilings before it is used. The heart is the closed walk: a short one does not see that the matrix changes. Do not name the circle before the triangle is flat. In the end keep the chance of a single segment apart from the look of a whole tiling, and show the empty room.
 
 <a id="closed-forms"></a>
 
@@ -628,6 +682,49 @@ A finite set with a relation that is symmetric and never holds between a point a
    - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): On a tower where all four signs say $4$ steps up, heights fit at every corner and not all around. In the same way a holomorphic function without zeros has a logarithm near each point, but perhaps none on the whole region.
    - *For the writer:* Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole. Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.
 
+<a id="sliding"></a>
+
+### What can be reached by sliding?
+
+On a finite net with one tile less than places, the walks of the empty place that come home form a group of permutations of the tiles. If the net is a single ring, the tiles only follow one another. If a single place separates it, no tile gets through. If two colours are enough for the places, only even permutations are possible. Apart from this everything can be reached, with one exception: a net with seven places on which the tiles keep a cross-ratio.
+
+*What belongs here.* A reading belongs if it is about what moves of one empty place can do. The sign of a permutation and the generators of the symmetric groups belong to *cycles*, graphs in general to *graph-means*, and Jordan's theorem to the inquiries on permutation groups.
+
+1. **What can sliding do to the tiles?** **Exists:** `dev.comb.nets.group.follow-the-hole`. 1 atoms.
+   - *Answer:* One follows the hole. Its walks from a place back to it form a group of permutations of the other places, and the number of all orders divided by the size of this group is the number of classes of positions. A line that cuts off a triangle from a ring lets everything be reached. A line that makes two squares lets one reach half, because two colours are enough for the places.
+   - *Opening:* Five tiles on a ring of six places. Two of them shall change places. It cannot be done, since the tiles only follow one another. Now one more line may be drawn. Does it matter which one?
+   - *Afterwards the reader can* give the permutation that a round of the hole makes
+   - *Afterwards the reader can* find the number of classes of positions from the group of the walks
+   - *Afterwards the reader can* decide from two colours whether an odd permutation is possible
+   - *Afterwards the reader can* find the places that separate a net
+   - *Needs* [What is the sign of a permutation?](groups.md#cycles): The sign of a permutation, and that an exchange changes it.
+   - *Helped by* [How few colours keep neighbours apart?](#graph-means): When two colours are enough for a graph.
+   - *Helped by* [When can one get from every point to every other?](#graph-means): What it means that nothing separates the points.
+   - *Leads to* [How can one move only three tiles?](#sliding): Three obstacles are known. That there is hardly another one is much harder to show.
+   - *For the writer:* The reader draws a net and sees the number of orders and classes, found by going through all positions. The numbers in the text are proved by hand.
+2. **How can one move only three tiles?** **Exists:** `dev.comb.nets.wilson.undo-in-the-wrong-order`. 3 atoms.
+   - *Answer:* One does two rounds that share a single place, and undoes them in the wrong order. Then exactly three tiles have gone round. If the rounds share more, two exchanges are left, and a second trick makes a round of three out of them. Since the walks allow no faithful division of the places into groups, Jordan's theorem gives all even permutations. A net without a gate grows from a ring by ears, and the argument grows with it.
+   - *Opening:* Two rings of six places with one common line. Every round moves five tiles, and everything is made of rounds. How can three tiles move and six stay?
+   - *Afterwards the reader can* find the points that a commutator moves
+   - *Afterwards the reader can* delete a part of a permutation by a power
+   - *Afterwards the reader can* say on a given net which orders can be reached
+   - *Needs* [What can sliding do to the tiles?](#sliding): The group of the walks, and the obstacles.
+   - *Helped by* [What is the sign of a permutation?](groups.md#cycles): Cycles of length three are even.
+   - *Leads to* [Why do seven places refuse?](#sliding): One net with three ways refuses, and the proof does not say why.
+   - *For the writer:* Needs that no single place separates the net. The case of small nets, in which there is no room for the shift, is not shown but linked. Jordan's theorem is told with its idea; its proof is an atom of its own.
+3. **Why do seven places refuse?** **Exists:** `dev.comb.nets.seven.the-net-that-refuses`. 3 atoms.
+   - *Answer:* The six places beside the hole are the points of a projective line over the field with five elements. Both rounds are fractions $\frac{\alpha z+\beta}{\gamma z+\delta}$ there. Such a map is determined by three points, so there are only $120$, and four tiles keep their cross-ratio. The six classes of positions are permuted by the permutations of the six tiles, and this is the exceptional second action of the symmetric group on six things.
+   - *Opening:* Seven places, eight lines, six tiles. None of the known obstacles is there, and still only every sixth order can be reached.
+   - *Afterwards the reader can* calculate with fractions modulo five and a point at infinity
+   - *Afterwards the reader can* find a map from the images of three points
+   - *Afterwards the reader can* show with a cross-ratio that a position cannot be reached
+   - *Needs* [What can sliding do to the tiles?](#sliding): The group of the walks and the classes.
+   - *Needs* [What can one still do when only remainders are kept?](numbers.md#division): Division modulo a prime.
+   - *Helped by* [How can one move only three tiles?](#sliding): Why this net is the only exception.
+   - *Helped by* [What does a photograph of a plane keep?](geometry.md#projective): The cross-ratio on a line over the real numbers.
+   - *Leads to* [Can two spaces have the same loops and still be different?](topology.md#lens): Again a number that is known only up to multiples of five decides between yes and no.
+   - *For the writer:* Let the reader number the places before the formula is shown. The formula for the short round is found from three values and tested on the three others.
+
 <a id="graphs-first"></a>
 
 ### What does one know of a graph from its degrees?
@@ -691,7 +788,17 @@ Someone tells for every point only how many neighbours it has. For trees this le
    - *Needs* [How many friends must everybody have so that all can sit in one round?](#graphs-first): The turn, and that a missing line between two points whose degrees have at least the sum $n$ can be added without changing the answer.
    - *Helped by* [Six people each say how many of the others they know. Can they all be telling the truth?](#graphs-first): Which lists occur at all.
    - *For the writer:* Begin with the graph that has no round, since it explains the test. Take $i$ points away from a round, and at most $i$ pieces are left. So a graph has no round if $i$ points hold together $i+1$ pieces. Make everything else as large as possible, with $i$ points that are joined to all, $i$ single points, and one piece in which all are joined. Its degrees are the staircase that a list must exceed somewhere. For $n=5$ and $i=2$ it is $2,2,2,4,4$. The wrong turn is that a list which fails belongs to a graph without a round. The list $2,2,2,2,2$ fails and belongs only to a round. What is true speaks of lists that are at least as large at every place. The theorem of Dirac is the case in which no $i$ has to be tested. The heart of the proof is to add lines as long as there is no round, and then to choose the missing line whose ends have the most neighbours. Everybody who is not joined to one end has few neighbours, and there are too many such people. It uses the turn in the form of the older proof, comb.graphs.ore.proof, where one line is missing. Show that as a remark after the method. The picture is the staircase for $n=9$ and $i=3$, with the graph beside it. Close by letting the reader find the list with the fewest lines that passes for six points although at least two of them have only two neighbours. It is $2,2,2,4,4,4$, with nine lines.
-6. **If any two people have exactly one common friend, does somebody know everybody?** 2 atoms.
+6. **How far is it to the second round trip?** *(tangent)* **Exists:** `dev.comb.corridors.long.the-second-round`. 3 atoms.
+   - *Answer:* If every point has exactly three neighbours, the round trips through all points over a given line come in pairs. For bend the end of a path through all points, again and again. Each path has two ways to be bent, or one if it closes to a round trip. So the bendings form corridors, and each corridor that ends somewhere has two ends. The corridor can be very long. There are graphs with $6n+4$ points in which it has at least $2^n$ steps.
+   - *Opening:* In a country three roads meet in every town, and a traveller knows one round trip through all towns. Is there a second one over the same first road? And if one can walk to it without ever having to choose, how long is the walk?
+   - *Afterwards the reader can* bend the end of a path through all points, and undo it
+   - *Afterwards the reader can* show by counting ends that a second round trip exists
+   - *Afterwards the reader can* replace a point by a piece that behaves like a point, and say what the walk pays for it
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): Graphs and degrees.
+   - *Helped by* [How many friends must everybody have so that all can sit in one round?](#graphs-first): There a round trip is made by turning a part of a path, for people with many friends.
+   - *Leads to* [How near are easy and hard problems to each other?](computation.md#hard): To say whether there is a round trip at all is as hard as anything in NP. Here one is given, and a second one is certain, but nobody knows a fast way to it for every graph.
+   - *For the writer:* Let the reader bend the path by hand before the word corridor falls. The wrong turn is that a proof which never asks for a choice must be a good method. The heart is the piece with seven points and exactly one way through between any two of its ports. What is proved about it must be strong enough to be used again inside, so the lemma speaks of the walk and not only of the round trips. Say that only the walk is long, and that the second round trip in these graphs is easily written down. Close with x.comb.corridors.odd-degrees.
+7. **If any two people have exactly one common friend, does somebody know everybody?** 2 atoms.
    - *Answer:* Yes, in every finite group. Otherwise all would have the same number $d\ge3$ of friends, and there would be $d(d-1)+1$ people. Now count walks along friendships that return after $p$ steps, where $p$ is a prime number that divides $d-1$. They can be turned, so their number is divisible by $p$. But a direct count leaves the remainder $1$.
    - *Opening:* Anna comes with two couples, and she knows all four. Any two of the five have exactly one common friend. Try to find another group of this kind in which nobody knows everybody. If everybody had three friends, there would have to be seven people, namely one person, the three friends, and one more friend for each of these. Why can seven people not have three friends each?
    - *Afterwards the reader can* show that a rule about pairs forces all degrees to be equal, unless somebody knows everybody
@@ -705,7 +812,7 @@ Someone tells for every point only how many neighbours it has. For trees this le
    - *Leads to* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points): The group of the turns acts on walks here and on words there, and the same congruence is used. There it finds an element, and here it forbids a graph.
    - *Leads to* [When does a plane made only of points and lines have coordinates?](geometry.md#projective): The sets of friends would be the lines of a finite plane. Such planes exist for many $d$, but none of them can come from a friendship.
    - *For the writer:* Seven people with three friends each would have $21$ ends of lines, an odd number. So the first lemma on graphs settles $d=3$. For $d=4$ there would be $26$ lines, and each would lie in exactly one triangle, but $26$ is not divisible by $3$. For $d=6$ both tests pass, with $93$ lines and $31$ triangles. Here the wrong turn ends, that each case dies by a small count of its own. Now look back. A line is a walk that returns after two steps, and a triangle one that returns after three. The numbers $2$ and $3$ divide $d-1$ for $d=3$ and $d=4$. For $d=6$ the next try is $5$, and there are $7626$ walks that return after five steps, one more than a multiple of $5$. So the first lemma on graphs was the case $p=2$ of the general proof, and this should come as a surprise at the end. Before it comes the lemma that all have equally many friends. Match the friends of two strangers. Then show where finiteness is used, with a group of infinitely many people that grows by one new friend for each pair without a common one. The picture is the windmill of Anna and the couples, and beside it a walk of length five drawn as a ring with its five beginnings. Close with x.comb.degrees.twelve-friends.
-7. **Everybody has $d$ friends, friends of a person are never friends of each other, and nobody shares two friends with anybody. How few people are possible?** *(tangent)* 1 atoms.
+8. **Everybody has $d$ friends, friends of a person are never friends of each other, and nobody shares two friends with anybody. How few people are possible?** *(tangent)* 1 atoms.
    - *Answer:* For $d\ge2$ at least $d^2+1$. This can be reached for $2$, $3$ and $7$ friends, and perhaps for $57$, and for no other number. That is a statement on eigenvalues. If the bound is reached, any two people who are not friends have exactly one common friend. This says what the square of the matrix of friendships is. So there are only three eigenvalues, and they must occur a whole number of times.
    - *Opening:* Everybody in a group has three friends. No two friends of a person know each other, and two people never have two common friends. Begin at one person and draw friends and friends of friends. How many people are there at least? Can you join them so that nobody else is needed? Then try it with four friends each.
    - *Afterwards the reader can* find by a tree a lower bound for the number of points, if there are no circles of three or four

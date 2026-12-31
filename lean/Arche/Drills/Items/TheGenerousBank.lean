@@ -30,7 +30,7 @@ theorem greatest {n : ℕ} (hn : 1 ≤ n) {T : ℝ} (hT : 0 < T) :
   · rintro _ ⟨a, ha, rfl, rfl⟩
     exact (Claim1.means hn a ha).1
 
-/-- With a fixed sum the product of positive numbers is largest exactly if they are all equal. For
+/-- For `n` positive numbers with a fixed sum the product is largest exactly if they are all equal. For
 ten positive numbers with the sum 20 the largest product is 1024, for three with the sum 12 it
 is 64. -/
 theorem largest_product :
@@ -286,7 +286,7 @@ theorem how_many_terms :
     norm_num [Nat.factorial] at h
     linarith
 
-/-- The value is a fraction of two whole numbers. -/
+/-- The value is a fraction of two integers, and the second is not 0. -/
 def IsFraction (v : ℝ) : Prop := ∃ p q : ℤ, q ≠ 0 ∧ v = p / q
 
 /-- `e` is not a fraction: `q!` times what is missing after the term `1/q!` would be a whole number
@@ -337,7 +337,8 @@ theorem valueIs_of_hasSum {f : ℕ → ℝ} {v : ℝ} (h : HasSum f v) : ValueIs
   ring
 
 /-- The first sum has the value `3 (e - 1)` and the last `e - 1 - 1 - 1/2`; neither is a fraction.
-The second and the third both have the value 1, because everything cancels but the first 1. -/
+The second and the third both have the value 1, because in the partial sums everything
+cancels but the first 1 and a last term that goes to 0. -/
 theorem which_are_fractions :
     ((∀ v, ValueIs (fun k => 3 / k.factorial) v → ¬ IsFraction v) ∧
       (∀ v, ValueIs (fun k => 1 / (k * (k + 1))) v → IsFraction v) ∧

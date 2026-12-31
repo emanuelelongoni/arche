@@ -122,8 +122,8 @@ theorem chances {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → 
     rw [pattern h (fun _ => false) k, one_div, ENNReal.inv_pow]
   rw [tsum_congr e, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
 
-/-- The number of throws up to the first head is the sum over `k` of `1` or `0`, depending on whether
-the throw `k + 1` takes place. So its expectation is the sum of the chances for this. -/
+/-- Almost surely the number of throws up to the first head is the sum over `k` of `1` or `0`, depending on
+whether the throw `k + 1` takes place. (If no head ever comes, `N` may have any value.) So its expectation is the sum of the chances for this. -/
 theorem average {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → Bool}
     (h : FairThrows P X) (N : Ω → ENNReal)
     (hN : ∀ ω n, (∀ i < n, X i ω = false) → X n ω = true → N ω = n + 1) :
@@ -175,8 +175,8 @@ theorem certificate :
       P {ω | ∀ i, X i ω = false} = 0 ∧
       -- the chances that the throw `k ≥ 1` takes place add up to `2`
       ∑' k, P {ω | ∀ i < k, X i ω = false} = 2 ∧
-      -- and `2` is the expectation of the number `N` of throws up to the first head, whatever value
-      -- `N` is given if no head ever comes
+      -- and `2` is the expectation of the number `N` of throws up to the first head, whatever values
+      -- `N` is given on the outcomes in which no head ever comes (these have the chance `0`)
       ∀ N : Ω → ENNReal, (∀ ω n, (∀ i < n, X i ω = false) → X n ω = true → N ω = n + 1) →
         ∫⁻ ω, N ω ∂P = 2) ∧
     -- and such throws exist

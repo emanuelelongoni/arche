@@ -3,8 +3,7 @@ kind: definition
 cluster: set-numbers
 status: draft
 title: Real numbers from sequences of fractions
-gist: A real number is what a sequence of rational numbers approaches when its members come arbitrarily close to
-  each other.
+gist: A real number is a class of sequences of rational numbers whose late members are all as close to each other as one likes.
 body: |-
   A sequence $x=(x_1,x_2,\ldots)$ of rational numbers is a *Cauchy sequence* if for every rational $\varepsilon>0$ there is $N$ such that $|x_m-x_n|<\varepsilon$ for all $m,n\ge N$. It is a *null sequence* if for every rational $\varepsilon>0$ there is $N$ such that $|x_n|<\varepsilon$ for all $n\ge N$.
 
@@ -12,7 +11,7 @@ body: |-
   $$[x]+[y]=[(x_n+y_n)_n],\qquad[x]\cdot[y]=[(x_ny_n)_n].$$
   Let $[x]<[y]$ mean that there are a rational $\delta>0$ and an $N$ such that $x_n+\delta\le y_n$ for all $n\ge N$, and let $[x]\le[y]$ mean that $[x]<[y]$ or $[x]=[y]$. A rational number $r$ is identified with the class of the constant sequence $r,r,r,\ldots$
 
-  *Why this definition.* The sequence $1,\ 1.4,\ 1.41,\ 1.414,\ \ldots$ of the decimals of $\sqrt2$ is a Cauchy sequence, and no rational number is its limit. One cannot say that the sequence approaches $\sqrt2$ before there is such a number. So the sequence itself is taken as the number, and sequences that should have the same limit are identified.
+  *Why this definition.* Let $x_n$ be the largest decimal fraction with $n-1$ digits after the point whose square is less than $2$. The sequence $1,\ 1.4,\ 1.41,\ 1.414,\ \ldots$ is a Cauchy sequence, since $x_n\le x_m<x_n+10^{1-n}$ for all $m\ge n$. No rational number is its limit. For put $h_n=10^{1-n}$. Then $x_n^2<2\le(x_n+h_n)^2$, and so $0<2-x_n^2\le h_n(2x_n+h_n)\le5h_n$. If the $x_n$ came as close as one likes to a rational number $r$, then the $x_n^2$ would come as close as one likes to $r^2$, because $|x_n^2-r^2|\le(2+|r|)\,|x_n-r|$. So $r^2$ would be $2$, and this is impossible for a rational number [[nt.approx.root-two.proof-by-parity]]. One cannot say that the sequence approaches $\sqrt2$ before there is such a number. So the sequence takes the place of the missing limit, and sequences whose differences tend to $0$ count as the same number.
 
   That this is a complete ordered field is shown in [[set.numbers.reals-work]].
 source:

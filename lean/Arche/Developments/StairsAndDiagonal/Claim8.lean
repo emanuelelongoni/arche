@@ -105,7 +105,7 @@ theorem le_chord (hf : HasContinuousSlope f) {u v ε : ℝ} (hu : 0 ≤ u) (huv 
   rw [c]
   linarith
 
-/-- For every `ε > 0` some way in chords is longer than `L f - ε`: take `n` equal parts. -/
+/-- For every `ε > 0` some way in chords has at least the length `L f - ε`: take `n` equal parts. -/
 theorem exists_way (hf : HasContinuousSlope f) {ε : ℝ} (hε : 0 < ε) :
     ∃ n u, IsWay n u ∧ L f ≤ chords f n u + ε := by
   obtain ⟨δ, hδ, H⟩ := Metric.uniformContinuousOn_iff.1

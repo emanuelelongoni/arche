@@ -38,4 +38,5 @@ import Arche.Lessons.Sol.L2.B6
 import Arche.Lessons.Sol.L2.B7
 import Arche.Lessons.Sol.L2.B8
 import Arche.Lessons.Sol.L2.B9
+
 /-! Certificates of solutions and witnesses, lane 2. `tools/lean_accept.py --attach Sol2` adds the imports. -/

@@ -93,8 +93,8 @@ theorem joint_limit {a : ℕ → ℕ → ℝ} {b : ℕ → ℝ} {c : ℝ} (h : U
     _ = ε := add_halves ε
 
 /-- x.ana.exchange.table.solution. (a) Both iterated limits are `0`. (b) No `N` works for
-`ε = 1/2`. (c) The limit `n → ∞` is not uniform in `m`. (d) If one limit is uniform, the joint
-limit exists. -/
+`ε = 1/2`. (c) The limit `n → ∞` is not uniform in `m`. (d) If `a m n → b m` uniformly in `m` and
+`b m → c`, the joint limit is `c`. -/
 theorem solution :
     ((∀ n, 1 ≤ n → Tendsto (fun m => entry m n) atTop (𝓝 0)) ∧
       (∀ m, 1 ≤ m → Tendsto (fun n => entry m n) atTop (𝓝 0)) ∧

@@ -1,0 +1,23 @@
+id: nt.remainders.pairing
+kind: statement
+cluster: nt-remainders
+status: draft
+title: Only two quadratic polynomials number all pairs
+gist: Among the polynomials of degree at most two, Cantor's formula and its mirror image are the only ones that give
+  each pair of natural numbers its own number and miss none.
+body: |-
+  Let $\mathbb N=\{0,1,2,\ldots\}$. Let $P$ be a polynomial of degree at most $2$ in two variables with real coefficients, and suppose that $(x,y)\mapsto P(x,y)$ is a bijection from $\mathbb N^2$ to $\mathbb N$. Then $P$ is one of the two polynomials
+  $$\frac{(x+y)(x+y+1)}2+x,\qquad\frac{(x+y)(x+y+1)}2+y.$$
+
+  Both of them are such bijections, by [[cat.pairing.cantor]].
+
+  R. Fueter and G. Pólya proved this in 1923.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: cat.pairing.cantor
+  capability: read
+  reason: Cantor's polynomial numbers the pairs along the diagonals, and exchanging the variables gives the other
+    one.

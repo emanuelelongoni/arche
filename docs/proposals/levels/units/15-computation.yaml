@@ -36,31 +36,27 @@ treatises:
     - id: do-small-errors-stay-small
       question: Do many small errors stay small?
       role: spine
+      exists: dev.ana.steps.order.two-and-a-half
       atoms:
       - ana.approx.euler-method
-      missing:
-      - kind: statement
-        what: A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval
-        why: Euler, Runge and Kutta in one theorem.
-      exists: dev.ana.steps.order.two-and-a-half
+      - ana.steps.one-step
+      - ana.steps.midpoint
+      - ana.steps.stages
     - id: why-more-memory-can-hurt
       question: Why can a more exact rule give nonsense?
       role: spine
-      atoms: []
-      missing:
-      - kind: statement
-        what: 'Dahlquist''s equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition'
-        why: The first place where accuracy and stability part.
       exists: dev.ana.steps.memory.minus-five
+      atoms:
+      - ana.steps.dahlquist
+      - ana.steps.recursion-bounded
     - id: when-steps-must-be-tiny
       question: Why must some steps be tiny although nothing happens?
       role: spine
-      atoms: []
-      missing:
-      - kind: statement
-        what: No explicit Runge–Kutta method is stable in the whole left half-plane
-        why: Stiff equations force implicit methods.
       exists: dev.ana.steps.stiff.hasty-thermometer
+      atoms:
+      - ana.steps.no-explicit
+      - ana.steps.implicit
+      - ana.steps.trapezium
     - id: what-must-step-keep
       question: What must a step not lose?
       role: spine

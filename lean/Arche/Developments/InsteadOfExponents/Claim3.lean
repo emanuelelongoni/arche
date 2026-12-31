@@ -12,7 +12,8 @@ namespace Arche.Developments.InsteadOfExponents.Claim3
 /-!
 Certificate for the claim `m3` of `dev.ring.free.monoid.instead-of-exponents`, stated in the section "Maps out".
 `R[M]` is `MonoidAlgebra R M`, and `single m r` is the single term `r m`. Neither `R`, `M` nor `S` is assumed to be
-commutative. A monoid whose operation is addition is written with `Multiplicative`; there `ofAdd 1` is `X`.
+commutative. A monoid whose operation is addition is written with `Multiplicative`. For `ℕ` and `ℤ`
+the element `ofAdd 1` is `X`, and for pairs `ofAdd (1, 0)` is `X` and `ofAdd (0, 1)` is `Y`.
 -/
 
 open MonoidAlgebra Multiplicative
@@ -30,8 +31,8 @@ theorem describe {M S T : Type*} [Monoid M] [Monoid S] (key : (M → S) → T) (
   · obtain ⟨μ, h⟩ := h3 p hp
     exact ⟨μ, ⟨map_mul μ, map_one μ⟩, h⟩
 
-/-- The ring homomorphisms from `R[M]` that are `φ` on `R` are the maps `μ` that respect products and `1` and
-whose values commute with those of `φ`. -/
+/-- Sending `Φ` to `m ↦ Φ (1 m)` is a bijection from the ring homomorphisms from `R[M]` that are `φ` on `R` to the
+maps `μ` that respect products and `1` and whose values commute with those of `φ`. -/
 theorem maps_out {R M S : Type*} [Ring R] [Monoid M] [Ring S] (φ : R →+* S) :
     Set.BijOn (fun (Φ : MonoidAlgebra R M →+* S) (m : M) => Φ (single m 1))
       {Φ | ∀ r, Φ (single 1 r) = φ r} {μ | Respects μ ∧ ∀ r m, φ r * μ m = μ m * φ r} := by

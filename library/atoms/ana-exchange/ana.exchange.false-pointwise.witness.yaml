@@ -3,17 +3,17 @@ kind: witness
 cluster: ana-exchange
 status: draft
 title: Powers on the unit interval
-gist: The powers of a number below one die out, and the powers of one do not.
+gist: The powers of a number from zero up to one, but not one itself, tend to zero, and the powers of one do not.
 body: |-
-  Let $f_n(x)=x^n$ for $0\le x\le1$. For $x<1$ we have $x^n\to0$, and $1^n=1$. So the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. It is not continuous at $1$.
+  Let $f_n(x)=x^n$ for $0\le x\le1$. For $0\le x<1$ we have $x^n\to0$, and $1^n=1$. So the limit is $f(x)=0$ for $x<1$ and $f(1)=1$. It is not continuous at $1$.
 
   *Two limits in two orders*
 
-  For fixed $n$ let $x\to1$ from below. Then $x^n\to1$. So $\lim_n\lim_{x\to1}x^n=1$, but $\lim_{x\to1}\lim_nx^n=0$.
+  For fixed $n$ let $x\to1$ from below. Then $x^n\to1$. So $\lim_n\lim_{x\to1^-}x^n=1$. But $\lim_nx^n=0$ for each $x$ with $0\le x<1$, and so $\lim_{x\to1^-}\lim_nx^n=0$.
 
   *Where the argument breaks*
 
-  One wants to compare $f(x)$ with $f(1)$ through $f_n(x)$ and $f_n(1)$. The step from $f(x)$ to $f_n(x)$ is short only if $x^n$ is small, and for $x$ near $1$ this needs a very large $n$. For such an $n$ the function $x^n$ falls steeply just below $1$, and then $x$ must be even closer to $1$ to make the step from $f_n(x)$ to $f_n(1)$ short.
+  One wants to compare $f(x)$ with $f(1)$ through $f_n(x)$ and $f_n(1)$. For $x<1$ the step from $f(x)$ to $f_n(x)$ has the length $x^n$, and for $x$ near $1$ this is small only if $n$ is very large. For such an $n$ the function $x^n$ rises steeply just before $1$, where its slope is $n$, and then $x$ must be even closer to $1$ to make the step from $f_n(x)$ to $f_n(1)$ short.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -22,7 +22,7 @@ refutes: ana.exchange.false-pointwise
 requires:
 - atom: ana.exchange.false-pointwise
   capability: read
-  reason: Find continuous functions with a limit that jumps.
+  reason: Find continuous functions with a limit that is not continuous.
 relations:
 - relation: contrasts-with
   target: ana.exchange.continuous
@@ -35,6 +35,6 @@ parts:
 lean:
   path: lean/Arche/Lessons/First/W5Exchange/FalseLimits.lean
   declaration: Arche.Lessons.First.W5Exchange.FalseLimits.pointwise_limit_not_continuous
-  scope: 'The claim for functions on [0,1] is stated as a proposition and refuted by the powers, whose limit jumps
-    at 1. The two orders of limits are in two_orders. The last paragraph is made precise in pointwise_break: near
+  scope: 'The claim for functions on [0,1] is stated as a proposition and refuted by the powers, whose limit is not
+    continuous at 1. The two orders of limits are in two_orders. The last paragraph is made precise in pointwise_break: near
     1 a small value needs a large n, the slope of x^n at 1 is n, and x^n and 1 - x^n are never both less than 1/2.'

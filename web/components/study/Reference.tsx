@@ -105,7 +105,7 @@ export function useReference({ route, browse, standalone = false, fallback }: {
         node.focus({ preventScroll: true });
         jump.current = false;
       } else if (backTo.current !== null) {
-        const dialog = node.closest("dialog");
+        const dialog = node.closest(".going");
         if (dialog && !dialog.querySelector("input")?.value) {
           dialog.scrollTop = backTo.current;
           backTo.current = null;

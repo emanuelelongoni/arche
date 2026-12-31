@@ -2,22 +2,22 @@ id: ana.integral.rules.proof
 kind: proof
 cluster: ana-integral
 status: draft
-title: Everything holds for sums of rectangles
-gist: Each rule is an inequality between lower and upper sums for a partition that is fine enough.
+title: Compare lower and upper sums
+gist: Compare lower and upper sums, and refine partitions where needed. Making the gaps as small as one likes gives the rules.
 body: |-
   *The idea*
 
-  For one partition the rules are rules for finite sums. An integral is a number that is enclosed by such sums as tightly as one likes.
+  For one partition the lower and the upper sums obey inequalities. An integral is enclosed by such sums as tightly as one likes. So inequalities between the sums are enough, even for an equality of integrals.
 
   *The argument*
 
   *Step 1.* Part (a) holds. On each piece the greatest lower bound of $f+g$ is at least the sum of those of $f$ and $g$, and the least upper bound is at most the sum. So
   $$L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).$$
-  For $\varepsilon>0$ choose $P$ such that the outer numbers differ by less than $\varepsilon$; a common refinement of two partitions serves for $f$ and $g$. Both $\int f+\int g$ and the integral of $f+g$ lie between them. For $c\ge0$ all sums are multiplied by $c$. For $c=-1$ the lower sums of $-f$ are the negatives of the upper sums of $f$.
+  For $\varepsilon>0$ choose $P$ such that the outer numbers differ by less than $\varepsilon$; for this take a common refinement of a partition for $f$ and one for $g$, each with a difference of less than $\frac\varepsilon2$. Then $U(f+g,P)-L(f+g,P)<\varepsilon$. So $f+g$ is integrable. Both $\int f+\int g$ and $\int(f+g)$ lie between the outer numbers, so they differ by less than $\varepsilon$, for every $\varepsilon>0$. Hence they are equal. For $c\ge0$ all sums are multiplied by $c$. For $c=-1$ the lower sums of $-f$ are the negatives of the upper sums of $f$, and the upper sums the negatives of the lower ones. For other $c<0$ multiply first by $-c$ and then by $-1$. In all cases $U(cf,P)-L(cf,P)=|c|\bigl(U(f,P)-L(f,P)\bigr)$, and this is as small as one likes.
 
   *Step 2.* Part (b) holds. If $f\le g$, then $L(f,P)\le L(g,P)$ for every $P$. For $|f|$ note that $\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|$. So on each piece the difference of the bounds for $|f|$ is at most that for $f$, and $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$. Finally $-|f|\le f\le|f|$.
 
-  *Step 3.* Part (c) holds. By adding the point $d$ to a partition of $[a,b]$ one gets partitions of the two parts, and the lower and upper sums add. So $U-L$ for the whole is the sum of the two differences for the parts. It is small if and only if both are small, and then the integrals add. $\blacksquare$
+  *Step 3.* Part (c) holds. Let $P$ be a partition of $[a,b]$ that contains $d$. It consists of a partition of $[a,d]$ and one of $[d,b]$, and the lower and the upper sums of the parts add up to those of the whole. So $U-L$ for the whole is the sum of the differences for the two parts, and none of these is negative. Let $\varepsilon>0$. If $f$ is integrable on $[a,b]$, take a partition with $U-L<\varepsilon$ and add the point $d$. This does not increase $U-L$, so the difference for each part is less than $\varepsilon$ too. Conversely, join partitions of the two parts whose differences are less than $\frac\varepsilon2$. Then $U-L<\varepsilon$ for the whole. The integral over $[a,b]$ and the sum of the two integrals both lie between these two sums. So they differ by less than $\varepsilon$, for every $\varepsilon>0$, and are equal. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

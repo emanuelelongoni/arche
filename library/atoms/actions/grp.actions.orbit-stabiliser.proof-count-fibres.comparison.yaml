@@ -9,11 +9,11 @@ body: |-
 
   *What the bijection remembers*
 
-  The coset-bijection proof gives a bijection ([[grp.actions.orbit-stabiliser-bijection]]), so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action ($\varphi(k \cdot gH) = k \cdot \varphi(gH)$ where $G$ acts on cosets by $k \cdot gH = kgH$), which is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders, [[grp.actions.orbit-stabiliser-finite-count]], it needs Lagrange's theorem ([[grp.cosets.lagrange]]).
+  The coset-bijection proof gives a bijection ([[grp.actions.orbit-stabiliser-bijection]]), so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action. Where $G$ acts on cosets by $k \cdot gH = kgH$, one has $\varphi(k \cdot gH) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot \varphi(gH)$. This is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders, [[grp.actions.orbit-stabiliser-finite-count]], it is combined with Lagrange's theorem ([[grp.cosets.lagrange]]), that is, with the count of $G$ by cosets of equal size.
 
   *What counting avoids*
 
-  The fibre-counting proof needs $G$ to be finite and gives only the count, but it is self-contained. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so the fibre-counting proof proves Lagrange's theorem again instead of using it.
+  The fibre-counting proof needs $G$ to be finite for its last step. It counts $G$ directly, by bijections from $G_x$ to the fibres, and does not assume Lagrange's theorem. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so the fibre-counting proof proves Lagrange's theorem again instead of using it.
 
   This use of the independent count is the argument of [[grp.cosets.lagrange.proof-action-on-the-coset-space]].
 source:
@@ -61,4 +61,4 @@ requires:
 relations:
 - relation: illuminates
   target: grp.cosets.lagrange.proof-action-on-the-coset-space
-  reason: That proof is the fibre count applied to the action on the cosets of a subgroup, which this comparison names as what the fibre count can do and the bijection cannot.
+  reason: That proof is the fibre count applied to the action on the cosets of a subgroup, which this comparison names as what the fibre count gives without assuming Lagrange's theorem.

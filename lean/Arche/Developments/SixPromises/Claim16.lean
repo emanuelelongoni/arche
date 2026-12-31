@@ -27,7 +27,8 @@ theorem reps (a : ℕ → Hyperreal) : ∃ f : ℕ → ℕ → ℝ, ∀ n, a n =
 
 /-- If every `a i` is at most every `b j`, there is an element between them. At the place `k` take
 the largest `n ≤ k` such that the first `n + 1` of the `a i` and of the `b j` are in the right order
-at this place, and there the largest of these `a i`. -/
+at this place, or `n = 0` if there is none, and there the largest of these `a i`. For each fixed `m`
+the first `m + 1` are in the right order at almost all places of the ultrafilter. -/
 theorem between {a b : ℕ → Hyperreal} (h : ∀ i j, a i ≤ b j) : ∃ s, ∀ n, a n ≤ s ∧ s ≤ b n := by
   classical
   obtain ⟨f, hf⟩ := reps a

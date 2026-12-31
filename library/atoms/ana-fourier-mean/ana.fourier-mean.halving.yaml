@@ -1,0 +1,22 @@
+id: ana.fourier-mean.halving
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: The largest partial sum of orthogonal functions
+gist: A bound for the largest partial sum of orthogonal functions costs only a logarithm, since every beginning is made
+  of few blocks from a fixed stock.
+body: |-
+  Let $\mu$ be a measure on a set $X$, let $k\ge0$ be an integer and $M=2^k$. Let $g_0,\dots,g_{M-1}:X\to\mathbb C$ be measurable functions with $\int|g_n|^2\,d\mu<\infty$ and $\int g_m\bar g_n\,d\mu=0$ for $m\ne n$. For $0\le N\le M$ let $s_N=\sum_{0\le n<N}g_n$. Then
+  $$\int\max_{0\le N\le M}|s_N|^2\,d\mu\le(k+1)^2\sum_{n=0}^{M-1}\int|g_n|^2\,d\mu.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and integrals of nonnegative functions.
+relations:
+- relation: illuminates
+  target: ana.fourier-mean.largest
+  reason: There the logarithm disappears for the waves, with much more work.

@@ -106,7 +106,8 @@ lemma fade (up : Tendsto b atTop atTop) (k : ℕ) :
   · exact tendsto_const_nhds.congr fun n => (ite_eq_right fun h => hk h.1).symm
 
 include mono in
-/-- The weighted average of the quotients is `a n / b n`. -/
+/-- The weighted average of the quotients is `a n / b n`. This is an average for `n ≥ 1`. (For `n = 0` all
+weights are `0`, and in Lean `0 / 0 = 0`.) -/
 lemma quotient (a : ℕ → K) (ha : a 0 = 0) (n : ℕ) :
     ∑' k, (weight b n k : K) * ((a k - a (k - 1)) / ((b k - b (k - 1) : ℝ) : K)) =
       a n / (b n : K) := by
@@ -138,7 +139,7 @@ lemma rootMono : StrictMono (fun n : ℕ => √(n : ℝ)) := fun m n h =>
 lemma rootUp : Tendsto (fun n : ℕ => √(n : ℝ)) atTop atTop :=
   Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
 
-/-- The quotient of the differences for the sum of the roots. -/
+/-- The quotient of the differences for the sum of the numbers `1/√k`. -/
 lemma step {k : ℕ} (hk : 1 ≤ k) :
     (roots k - roots (k - 1)) / (√(k : ℝ) - √((k - 1 : ℕ) : ℝ)) = 1 + √(1 - 1 / k) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hk
@@ -167,7 +168,7 @@ lemma rootLimit : Tendsto (fun n : ℕ => roots n / √n) atTop (𝓝 2) := by
   filter_upwards [eventually_ge_atTop 1] with k hk
   exact (step hk).symm
 
-/-- `2 √(n+1) - 2 ≤ 1 + 1/√2 + ... + 1/√n ≤ 2 √n - 1`. -/
+/-- `2 √(n+1) - 2 ≤ 1 + 1/√2 + ... + 1/√n ≤ 2 √n - 1` for `n ≥ 1`. -/
 lemma bounds (n : ℕ) (hn : 1 ≤ n) :
     2 * √((n : ℝ) + 1) - 2 ≤ roots n ∧ roots n ≤ 2 * √n - 1 := by
   have one : √(1 : ℝ) = 1 := Real.sqrt_one
@@ -215,10 +216,10 @@ theorem certificate :
           a n / (b n : K)) ∧
         (Tendsto (fun k => (a k - a (k - 1)) / ((b k - b (k - 1) : ℝ) : K)) atTop (𝓝 L) →
           Tendsto (fun n => a n / (b n : K)) atTop (𝓝 L))) ∧
-    -- the quotients for the sum of the roots
+    -- the quotients for the sum of the numbers `1/√k`
     (∀ k : ℕ, 1 ≤ k →
       (roots k - roots (k - 1)) / (√(k : ℝ) - √((k - 1 : ℕ) : ℝ)) = 1 + √(1 - 1 / k)) ∧
-    -- the sum of the roots, divided by `√n`, goes to 2
+    -- the sum `1 + 1/√2 + ... + 1/√n`, divided by `√n`, goes to 2
     Tendsto (fun n : ℕ => roots n / √n) atTop (𝓝 2) ∧
     -- the sum for `n = 10000`
     198 < roots 10000 ∧ roots 10000 < 200 := by

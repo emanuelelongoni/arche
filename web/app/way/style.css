@@ -1,18 +1,10 @@
 :host {
   display: block;
-  color-scheme: light;
-  --air: #fafcf7;
-  --air-3: #f0f4ea;
-  --ink: #15241b;
-  --ink-3: #4a6253;
-  --sign: #1b3a2b;
-  --fruit: #db8a2a;
-  --fruit-ink: #8a4f0c;
-  --moss: #80a26b;
-  --soft: #dce8cc;
-  --canopy: #4a6b3f;
-  --deep: #2f4527;
-  --rule: rgba(33, 51, 40, 0.16);
+  /* The colours come from design/tokens.css and design/lights.css. Only names of this sheet are given here. */
+  --fruit-ink: color-mix(in oklab, var(--read) 52%, var(--ink));
+  --soft: var(--moss-soft);
+  --deep: var(--canopy-deep);
+  --rule: color-mix(in srgb, var(--ink-2) 16%, transparent);
 }
 * {
   box-sizing: border-box;
@@ -109,7 +101,7 @@ main > section {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
-  background: linear-gradient(#eef4e5, var(--air));
+  background: linear-gradient(var(--air-3), var(--air));
   padding-bottom: 28px !important;
 }
 .hero figure {
@@ -144,7 +136,7 @@ figcaption span {
 }
 .mini .lines path {
   fill: none;
-  stroke: #b9c9a9;
+  stroke: color-mix(in srgb, var(--moss) 55%, var(--air));
   stroke-linecap: round;
 }
 .mini .lines path.has {
@@ -154,7 +146,7 @@ figcaption span {
   stroke: var(--fruit);
 }
 .leaf {
-  fill: #fff;
+  fill: var(--air-2);
   stroke: var(--moss);
   stroke-width: 1.3;
 }
@@ -176,7 +168,7 @@ figcaption span {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #fff;
+  background: var(--air-2);
   border: 1.5px solid var(--canopy);
   border-radius: 14px;
   padding: 4px 18px;
@@ -244,7 +236,7 @@ a.ask:hover {
 .tries button,
 .shape button {
   border: 1px solid var(--rule);
-  background: #fff;
+  background: var(--air-2);
   border-radius: 99px;
   padding: 8px 15px;
   margin: 4px 2px;
@@ -258,7 +250,7 @@ a.ask:hover {
 .btn {
   display: inline-block;
   border: 1px solid var(--canopy);
-  background: #fff;
+  background: var(--air-2);
   border-radius: 99px;
   padding: 9px 20px;
   text-decoration: none;
@@ -270,7 +262,7 @@ a.ask:hover {
 }
 .btn--go {
   background: var(--deep);
-  color: #fff;
+  color: var(--canopy-fg);
   border-color: var(--deep);
   padding: 12px 26px;
   font-size: 19px;
@@ -294,7 +286,7 @@ a.ask:hover {
   font-size: 16px;
   text-decoration: none;
   border: 1px solid var(--rule);
-  background: #fff;
+  background: var(--air-2);
   border-radius: 99px;
   padding: 7px 15px;
 }
@@ -345,7 +337,7 @@ ol {
   font-size: 1px;
 }
 .next {
-  background: #fff;
+  background: var(--air-2);
   border: 1px solid var(--rule);
   border-radius: 16px;
   padding: 22px 24px;
@@ -538,7 +530,7 @@ math {
 }
 .rails > li > svg path {
   fill: none;
-  stroke: #b9c9a9;
+  stroke: color-mix(in srgb, var(--moss) 55%, var(--air));
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
@@ -552,7 +544,7 @@ math {
   height: 13px;
   border-radius: 50%;
   translate: -50% 0;
-  background: #fff;
+  background: var(--air-2);
   border: 2px solid var(--moss);
 }
 .has > .knot {
@@ -657,7 +649,7 @@ math {
 .sheet {
   margin: 28px 0;
   padding: 46px 30px;
-  background: #fff;
+  background: var(--air-2);
   border: 1px dashed var(--moss);
   border-radius: 14px;
   text-align: center;
@@ -791,7 +783,7 @@ details > summary {
 }
 .plus[aria-pressed="true"] {
   background: var(--deep);
-  color: #fff;
+  color: var(--canopy-fg);
   border: 1px solid var(--deep);
 }
 #tray {
@@ -805,11 +797,11 @@ details > summary {
   gap: 20px;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
+  background: var(--air-2);
   border: 1px solid var(--moss);
   border-radius: 18px;
   padding: 12px 18px 12px 24px;
-  box-shadow: 0 10px 40px rgba(27, 58, 43, 0.16);
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--shade) 16%, transparent);
 }
 #tray p {
   margin: 0;
@@ -911,7 +903,7 @@ details > summary {
   height: 15px;
   margin-left: -7.5px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--air-2);
   border: 3px solid;
 }
 .tie {
@@ -919,7 +911,7 @@ details > summary {
   top: 17px;
   height: 19px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--air-2);
   border: 1.5px solid var(--ink-3);
 }
 .now > .knob {
@@ -1038,7 +1030,7 @@ details > summary {
 .pill,
 .shelf select {
   border: 1px solid var(--rule);
-  background: #fff;
+  background: var(--air-2);
   border-radius: 99px;
   padding: 9px 18px;
   text-decoration: none;
@@ -1054,7 +1046,7 @@ details > summary {
 }
 .pill[aria-current] {
   background: var(--deep);
-  color: #fff;
+  color: var(--canopy-fg);
   border-color: var(--deep);
 }
 .shelf .ask {
@@ -1085,7 +1077,7 @@ details > summary {
   background: var(--soft);
 }
 .az span {
-  color: #a9b7a2;
+  color: var(--ink-5);
 }
 .az [aria-current] {
   background: var(--fruit);
@@ -1339,6 +1331,37 @@ details > summary {
   }
 }
 
+/* The whole journey in one look. */
+.whole .mini {
+  height: auto;
+  max-height: min(74svh, 760px);
+  margin: 0;
+}
+.whole [role="button"] {
+  cursor: pointer;
+}
+.whole [role="button"]:focus-visible {
+  outline: 0;
+}
+.whole [role="button"]:focus-visible circle:first-child {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.mini .lines path {
+  transition: opacity 0.2s;
+}
+.mini.shown .lines > path {
+  opacity: 0.2;
+}
+.mini.shown .dim {
+  opacity: 0.4;
+}
+.mini .over path {
+  animation: none;
+}
+.mini .lit:not(.has) {
+  stroke: var(--canopy);
+}
 .mini [data-node-title]:hover :is(.fruit, .leaf) {
   stroke: var(--sign);
   stroke-width: 2;
@@ -1359,13 +1382,8 @@ details > summary {
   border-radius: 14px;
   overscroll-behavior: contain;
 }
-.pocket .stage {
-  padding: 5px 4px;
-  scroll-margin: 12px;
-}
 .pocket .stage b {
   font-size: 16px;
-  hyphens: auto;
 }
 .pocket .stage.here:not(.now) {
   border: 2px solid var(--canopy);
@@ -1512,7 +1530,7 @@ main > section.scene,
   isolation: isolate;
   padding: 0;
   overflow: hidden;
-  background: #cfe6dc;
+  background: var(--scene-sea);
 }
 .scene .wood {
   position: absolute;
@@ -1521,12 +1539,93 @@ main > section.scene,
   margin: 0;
 }
 .scene canvas {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   cursor: grab;
   touch-action: pan-y;
   font-family: inherit;
+}
+/* The land lies lowest, then the clouds, then the names. */
+.scene .ground {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.scene.deep .sky {
+  opacity: 0;
+}
+.sky svg {
+  position: absolute;
+  left: 0;
+  width: var(--w);
+  top: var(--y);
+  fill: var(--scene-cloud);
+  opacity: 0.8;
+  transform: translateX(var(--x));
+}
+.sky .under {
+  fill: var(--shade);
+  opacity: 0.09;
+}
+.sky svg:nth-child(1) { --w: 210px; --y: 9%; --x: 4vw; --t: 210s; }
+.sky svg:nth-child(2) { --w: 150px; --y: 74%; --x: 70vw; --t: 260s; }
+.sky svg:nth-child(3) { --w: 190px; --y: 3%; --x: 48vw; --t: 180s; }
+.sky svg:nth-child(4) { --w: 240px; --y: 84%; --x: 30vw; --t: 230s; }
+.pennant {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: #e07a1f;
+  stroke: #fffdf4;
+  stroke-width: 1.6;
+}
+.pennant[hidden] {
+  display: none;
+}
+.pennant .pole {
+  stroke: #3b2a1c;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+.pennant .pole--edge {
+  stroke: #fffdf4;
+  stroke-width: 4.6;
+}
+@media (max-width: 559px) {
+  .sky svg {
+    width: calc(var(--w) * 0.56);
+  }
+  .sky svg:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky svg {
+    animation: drift var(--t) linear infinite;
+    animation-delay: calc(var(--t) * var(--s));
+    animation-play-state: var(--drift, running);
+  }
+  .sky svg:nth-child(1) { --s: -0.2; }
+  .sky svg:nth-child(2) { --s: -0.7; }
+  .sky svg:nth-child(3) { --s: -0.5; }
+  .sky svg:nth-child(4) { --s: -0.35; }
+  @keyframes drift {
+    from { transform: translateX(-260px); }
+    to { transform: translateX(105vw); }
+  }
 }
 .scene canvas:focus-visible {
   outline-offset: -4px;
@@ -1567,9 +1666,9 @@ main > section.scene,
   margin: 0.5em 0 0.8em;
   font-size: 19px;
 }
-.scene[data-sun="night"] .on > :not(.card, .ask),
-.scene[data-sun="night"] .tries > span {
-  color: #faf3da;
+.scene .on > :not(.card, .ask, .btn),
+.scene .tries > span {
+  color: var(--scene-ink);
 }
 .scene .ask {
   margin: 0;
@@ -1579,11 +1678,11 @@ main > section.scene,
 }
 .card {
   position: relative;
-  background: #fdfef9;
+  background: var(--air-2);
   color: var(--ink);
   border-radius: 18px;
   padding: 18px 20px;
-  box-shadow: 0 14px 34px rgb(20 50 40 / 0.22);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--shade) 22%, transparent);
 }
 .card h1 {
   font-size: clamp(27px, 7vw, 36px);
@@ -1625,8 +1724,8 @@ main > section.scene,
   margin: auto;
   padding: 5px 6px 5px 4px;
   border-radius: 99px;
-  background: #fdfef9;
-  box-shadow: 0 8px 24px rgb(20 50 40 / 0.2);
+  background: var(--air-2);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shade) 20%, transparent);
   line-height: 1.15;
 }
 .where:empty {
@@ -1663,41 +1762,6 @@ main > section.scene,
   padding: 10px 18px;
   font-size: 17px;
 }
-.sun {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  display: flex;
-  padding: 2px;
-  border-radius: 99px;
-  background: rgb(253 254 249 / 0.86);
-}
-.sun button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-}
-.sun i {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-}
-.sun [aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-.scene--find .sun {
-  top: auto;
-  bottom: 10px;
-}
-.scene.deep .sun,
-.scene:has(#held:not([hidden])) .sun {
-  display: none;
-}
 /* The next step stands on the card without a frame of its own. */
 .card .next {
   padding: 0;
@@ -1718,14 +1782,10 @@ main > section.scene,
 .under .lanes {
   margin-bottom: 18px;
 }
-/* The mountain. Its sky begins above the summit, and it is as wide as the window. */
+/* The poset: cards on the page itself, joined by lines that grow thinner towards the goal. */
 .view,
 main > section.view {
   padding: 0;
-  background: linear-gradient(#cfe5e6, #eaf3ea 260px, #f7f3df 700px);
-}
-.view:has(.rails, .strands) {
-  background: none;
 }
 .under + .view {
   margin-top: 40px;
@@ -1753,46 +1813,74 @@ main > section.view {
 .tree {
   position: relative;
   margin: 0 auto;
-  overflow: hidden;
 }
 .tree > svg {
   position: absolute;
   inset: 0;
 }
-.tree .ways path {
+.rise-foot {
+  stop-color: color-mix(in oklab, var(--canopy) 82%, var(--air));
+}
+.rise-top {
+  stop-color: color-mix(in oklab, var(--canopy) 70%, var(--air));
+}
+.ways circle {
+  fill: color-mix(in oklab, var(--canopy) 72%, var(--air));
+}
+.ways :is(path, circle) {
+  transition: opacity 0.2s;
+}
+.ways path {
+  fill: var(--rise);
+}
+.ways .gap {
   fill: none;
-  stroke-linecap: round;
+  stroke: var(--air);
 }
-.tree .ways .far {
-  opacity: 0.3;
+.ways .has {
+  fill: color-mix(in oklab, var(--read) 20%, var(--read-edge));
 }
-.tree .ways path.lit {
-  stroke: #ffcf7d;
-  stroke-width: 6;
+.ways .far {
+  opacity: 0;
+}
+/* With a stage chosen, or under the pointer, only its own way stands out, and all of it is seen: showWay in tree.js. */
+:is(.tree.chosen, .tree.shown) .ways > :is(path, circle) {
+  opacity: 0.16;
+}
+:is(.tree.chosen, .tree.shown) .ways > :is(.far, .gap) {
+  opacity: 0;
+}
+.ways .over path {
   opacity: 1;
+}
+.ways .lit:not(.has) {
+  fill: var(--canopy);
+}
+.ways .leads:not(.has) {
+  fill: var(--moss);
 }
 .stage {
   position: absolute;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   margin: 0;
-  padding: 0 0 6px;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  color: #15281e;
+  padding: 8px 9px;
+  border: 1.3px solid color-mix(in oklab, var(--moss) 62%, var(--air-2));
+  border-radius: 15px;
+  background: var(--air-2);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 7%, transparent), 0 7px 18px -8px color-mix(in srgb, var(--shade) 20%, transparent);
+  color: var(--ink);
   text-align: center;
-  line-height: 1.06;
-  -webkit-text-stroke: 5px rgb(253 253 240 / 0.84);
-  paint-order: stroke;
-  transition: opacity 0.25s;
+  line-height: 1.1;
+  transition: opacity 0.2s, border-color 0.2s;
 }
 .stage b {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  padding: 3px 3px 4px;
-  margin: -3px -3px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-bottom: 1px;
   font-weight: 400;
   font-style: italic;
   font-size: 17px;
@@ -1808,33 +1896,75 @@ main > section.view {
   text-transform: capitalize;
   color: inherit;
 }
-.stage.now b {
-  color: var(--fruit-ink);
+.stage .leaves {
+  justify-content: center;
+  gap: 2px 3px;
+}
+.stage svg.leaf {
+  width: 7px;
+  height: 11px;
+}
+.stage .dots2 {
+  margin: 0;
+}
+.stage:hover {
+  border-color: var(--canopy);
+}
+.stage.part {
+  border-color: color-mix(in srgb, var(--read) 50%, var(--air-2));
+}
+.stage.has {
+  border-color: var(--read);
+  background: color-mix(in srgb, var(--read-soft) 50%, var(--air-2));
+}
+.stage.now {
+  border: 2px solid var(--read);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--read) 20%, transparent), 0 10px 26px -8px color-mix(in srgb, var(--read) 50%, transparent);
+}
+/* A goal hangs at the top as a ripe fruit, in its own colour. */
+.stage.goal {
+  --own: var(--fruit);
+  padding: 8px 14px;
+  border: 2px solid var(--own);
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--own) 17%, var(--air-2));
+}
+.tree--slim .stage[aria-pressed="true"] {
+  outline-offset: 1px;
+}
+.tree--slim .stage:not(.goal) {
+  padding: 8px 5px;
+}
+.tree--slim .stage:not(.goal) b {
+  font-size: 16px;
+}
+.tree--slim .stage.goal {
+  padding: 8px;
+}
+.stage.goal--long {
+  border-radius: 24px;
+}
+.stage.goal.has {
+  background: color-mix(in oklab, var(--own) 38%, var(--air-2));
 }
 .stage.goal b {
   font-size: 19px;
 }
-.stage:hover b,
-.stage[aria-pressed="true"] b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+.stage[aria-pressed="true"] {
+  outline: 2px solid var(--canopy);
+  outline-offset: 4px;
 }
-.stage .dots2 {
-  margin-top: 3px;
+/* A card stays opaque, or the lines behind it would run through its name. */
+.stage.dim {
+  border-color: color-mix(in oklab, var(--moss) 22%, var(--air-2));
+  box-shadow: none;
 }
-.grown {
-  transition: opacity 0.25s;
-}
-.dim {
-  opacity: 0.24;
+.stage.dim > * {
+  opacity: 0.5;
 }
 .cloth {
   transform-box: fill-box;
   transform-origin: left;
-}
-.cloth--left {
-  transform-origin: right;
 }
 @media (prefers-reduced-motion: no-preference) {
   .cloth {
@@ -1846,7 +1976,7 @@ main > section.view {
     }
   }
 }
-/* The texts of a stage, over the mountain. */
+/* The texts of a stage, over the poset. */
 .sheet-over {
   position: fixed;
   z-index: 7;
@@ -1856,8 +1986,8 @@ main > section.view {
   overscroll-behavior: contain;
   padding: 20px 20px max(20px, env(safe-area-inset-bottom));
   border-radius: 20px 20px 0 0;
-  background: #fdfef9;
-  box-shadow: 0 -10px 40px rgb(20 50 40 / 0.24);
+  background: var(--air-2);
+  box-shadow: 0 -10px 40px color-mix(in srgb, var(--shade) 24%, transparent);
 }
 .sheet-over h2 {
   padding-right: 40px;
@@ -1867,34 +1997,34 @@ main > section.view {
   outline: 0;
 }
 .reads .leaf.has {
-  fill: #dd8420;
-  stroke: #dd8420;
+  fill: var(--read);
+  stroke: var(--read);
 }
 /* What has been read is gold everywhere. */
 .leaf.has {
-  fill: #dd8420;
-  stroke: #c06f14;
+  fill: var(--read);
+  stroke: var(--read-edge);
 }
 .leaf.now {
-  fill: #ffe9bd;
-  stroke: #dd8420;
+  fill: var(--read-soft);
+  stroke: var(--read);
 }
 .mini .lines path.has {
-  stroke: #dd8420;
+  stroke: var(--read);
 }
 .has > .knot {
-  background: #dd8420;
-  border-color: #dd8420;
+  background: var(--read);
+  border-color: var(--read);
 }
 .now > .knot {
-  background: #ffe9bd;
-  border-color: #dd8420;
+  background: var(--read-soft);
+  border-color: var(--read);
 }
 .rails > li > svg path.has {
-  stroke: #dd8420;
+  stroke: var(--read);
 }
 .bar i {
-  background: #dd8420;
+  background: var(--read);
 }
 @media (min-width: 860px), (min-width: 600px) and (max-height: 500px) {
   main > section.scene,
@@ -1918,13 +2048,6 @@ main > section.view {
   .scene:has(#held:not([hidden])) :is(.lead, .wander) {
     display: none;
   }
-  .scene--find .sun {
-    top: 10px;
-    bottom: auto;
-  }
-  .scene:has(#held:not([hidden])) .sun {
-    display: flex;
-  }
   .sheet-over {
     inset: auto max(28px, calc((100vw - 1240px) / 2)) 28px auto;
     width: 400px;
@@ -1936,25 +2059,17 @@ main > section.view {
     left: max(28px, calc((100vw - 1240px) / 2));
   }
 }
-/* The same mountain beside a text, in a window of its own. */
+/* The same poset beside a text, in a window of its own. */
 .pocket .tree-pane {
   flex: 1;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   border-radius: 14px;
-  background: linear-gradient(#cfe5e6, #f7f3df 400px);
+  background: var(--air);
 }
 .pocket .stage {
   scroll-margin: 12px;
-}
-.pocket .stage b {
-  font-size: 16px;
-  hyphens: auto;
-}
-.pocket .stage.here b {
-  text-decoration: underline 2px;
-  text-underline-offset: 3px;
 }
 #held small {
   display: block;
@@ -1973,10 +2088,6 @@ main > section.view {
   padding: 22px 20px 0;
   margin-bottom: 56svh;
 }
-.scene--yours .sun {
-  top: auto;
-  bottom: 10px;
-}
 .scene--yours h2 {
   font-size: clamp(38px, 10.4vw, 60px);
 }
@@ -1987,7 +2098,7 @@ section.scene--yours {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #cfe6dc;
+  background: var(--scene-sea);
 }
 .own {
   display: grid;
@@ -2009,6 +2120,11 @@ section.scene--yours {
   text-decoration: underline;
   text-decoration-color: var(--moss);
 }
+.own__ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px 44px;
+}
 .own__ways a {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -2020,11 +2136,10 @@ section.scene--yours {
 .own__ways small {
   font-style: normal;
 }
-.own__ways svg {
+.own__ways .mini {
   grid-column: 1 / -1;
-  width: 100%;
-  height: 30px;
-  border-bottom: 2px solid #a9c08c;
+  height: 190px;
+  margin: 8px 0 0;
 }
 .own__words {
   display: grid;
@@ -2059,10 +2174,6 @@ section.scene--yours {
     min-height: max(320px, min(74svh, 760px));
     padding: 28px 0 28px max(28px, calc((100vw - 1240px) / 2));
   }
-  .scene--yours .sun {
-    top: 10px;
-    bottom: auto;
-  }
   .scene--yours .on {
     margin: 0;
     padding: 0;
@@ -2071,5 +2182,11 @@ section.scene--yours {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 56px;
     padding: 44px 28px 8px;
+  }
+}
+
+@media print {
+  .tree {
+    zoom: 0.5;
   }
 }

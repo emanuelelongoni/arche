@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Comparison with a geometric series
-gist: Both conditions bound the terms by a constant times a power of q.
+gist: From some place on, both conditions bound the absolute values of the terms by a constant times a power of q.
 body: |-
   *The idea*
 
-  The condition on the ratios says that each term is at most $q$ times the one before. So the terms are at most as large as those of a geometric series.
+  The condition on the ratios says that from some place on the absolute value of each term is at most $q$ times that of the one before. So from there on the absolute values are at most those of a geometric series.
 
   *The argument*
 
@@ -23,8 +23,8 @@ references: []
 proves: ana.series.ratio-root
 techniques:
 - atom: tech.compare-with-a-known-one
-  citation: Both conditions say that for large $n$ the terms are at most a constant times $q^n$ with $q<1$. The
-    geometric series is known to converge.
+  citation: Let $0\le q<1$. If $|a_{n+1}|\le q|a_n|$ for all $n\ge N$, then $|a_n|\le|a_N|q^{n-N}$ for these $n$. If $\sqrt[n]{|a_n|}\le q$ for
+    all large $n$, then $|a_n|\le q^n$ for these $n$. The geometric series is known to converge.
   distance: 1
   span:
   - s1

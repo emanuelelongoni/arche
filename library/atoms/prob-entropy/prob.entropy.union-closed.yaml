@@ -1,0 +1,21 @@
+id: prob.entropy.union-closed
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Lists of sets that contain all unions
+gist: If the union of any two sets on a finite list is on the list too, some element lies in more than thirty-eight of
+  a hundred sets.
+body: |-
+  Let $\mathcal F$ be a finite set of finite sets, with at least one member that is not empty. Suppose that $A\cup B\in\mathcal F$ for all $A,B\in\mathcal F$. Then some element lies in at least
+  $$\frac{3-\sqrt5}2\,|\mathcal F|$$
+  of the sets in $\mathcal F$. Here $\frac{3-\sqrt5}2=0.3819\ldots$
+
+  The conjecture ascribed to Péter Frankl says that $\frac12$ can stand in place of $\frac{3-\sqrt5}2$. For the list of all subsets of a finite set $E\ne\emptyset$ every element of $E$ lies in exactly half of them, so more than $\frac12$ cannot be true.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: The proof counts the list by the entropy of a set drawn from it.

@@ -3,15 +3,15 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Halving angles
-gist: One identity for the sine, used again and again, turns the number one into a sum of many reciprocal squares.
+gist: One identity for the sine, used again and again, turns the number one into a sum of many terms that are close to reciprocal squares.
 body: |-
   *The idea*
 
-  For small $x$ the numbers $\frac1{\sin^2x}$ and $\frac1{x^2}$ are almost equal. Write $1=\frac1{\sin^2(\pi/2)}$ as a sum of $2^n$ terms $\frac1{\sin^2}$ at odd multiples of a small angle. Replacing the sine by the angle gives the sum of the reciprocals of the odd squares.
+  For $0<x<\frac\pi2$ the numbers $\frac1{\sin^2x}$ and $\frac1{x^2}$ differ by less than $1$. Write $1=\frac1{\sin^2(\pi/2)}$ as $\frac1{4^n}$ times a sum of $2^n$ terms $\frac1{\sin^2x}$, where $x$ runs through odd multiples of a small angle. By symmetry the angles below $\frac\pi2$ are enough. There, replacing the sine by the angle changes the result by less than $\frac1{2^n}$ and gives the reciprocals of the odd squares.
 
   *The argument*
 
-  *Step 1.* For every $n\ge0$ we have $1=\frac1{4^n}\sum_{k=0}^{2^n-1}\frac1{\sin^2x_k}$ with $x_k=\frac{(2k+1)\pi}{2^{n+1}}$. For $n=0$ the only angle is $\frac\pi2$. From $\sin x=2\sin\frac x2\cos\frac x2$ and $\cos\frac x2=\sin\frac{x+\pi}2$ we get
+  *Step 1.* For every $n\ge0$ we have $1=\frac1{4^n}\sum_{k=0}^{2^n-1}\frac1{\sin^2x_k}$ with $x_k=\frac{(2k+1)\pi}{2^{n+1}}$. For $n=0$ the only angle is $\frac\pi2$. All angles $x$ here lie between $0$ and $\pi$, so no denominator is $0$. From $\sin x=2\sin\frac x2\cos\frac x2$ and $\cos\frac x2=\sin\frac{x+\pi}2$ we get
   $$\frac1{\sin^2x}=\frac{\sin^2\frac x2+\cos^2\frac x2}{4\sin^2\frac x2\cos^2\frac x2}=\frac14\Bigl(\frac1{\sin^2\frac x2}+\frac1{\sin^2\frac{x+\pi}2}\Bigr).$$
   For $x=\frac{(2k+1)\pi}{2^{n+1}}$ the two new angles are $\frac{(2k+1)\pi}{2^{n+2}}$ and $\frac{(2(k+2^n)+1)\pi}{2^{n+2}}$. So the terms for $n$ become the terms for $n+1$.
 
@@ -19,9 +19,9 @@ body: |-
 
   *Step 3.* We have $\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$. For $0<x<\frac\pi2$ we have $\sin x<x<\tan x$, so $\frac1{\sin^2x}-1=\frac1{\tan^2x}<\frac1{x^2}<\frac1{\sin^2x}$. Apply this to the $2^{n-1}$ angles of the second step and multiply by $\frac2{4^n}$. Since $\frac2{4^n}\cdot\frac1{x_k^2}=\frac8{\pi^2(2k+1)^2}$,
   $$1-\frac1{2^n}<\frac8{\pi^2}\sum_{k=0}^{2^{n-1}-1}\frac1{(2k+1)^2}<1.$$
-  Let $n\to\infty$.
+  Let $n\to\infty$. The partial sums increase, so it is enough to know them for the numbers $2^{n-1}$ of terms.
 
-  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges, and so do its even and odd parts by [[ana.series.comparison-test]]. The even terms are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$. $\blacksquare$
+  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges by [[ana.series.eg-powers]], and so do its even and odd parts by [[ana.series.comparison-test]], since no term is negative. The even terms are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -37,7 +37,10 @@ techniques:
 requires:
 - atom: ana.series.comparison-test
   capability: apply
-  reason: Split a convergent series into even and odd terms.
+  reason: Split a convergent series without negative terms into even and odd terms.
+- atom: ana.series.eg-powers
+  capability: apply
+  reason: Know that the sum of the reciprocal squares converges.
 parts:
 - id: idea
   title: The idea

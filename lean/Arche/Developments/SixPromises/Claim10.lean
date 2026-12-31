@@ -24,7 +24,7 @@ def ListsFractions (q : ℕ → ℝ) : Prop := range q = {x | x ∈ Icc (0 : ℝ
 
 theorem width_pos (n : ℕ) : 0 < width n := by unfold width; positivity
 
-/-- All umbrellas together are 2 millimetres wide. -/
+/-- The sum of the widths of all umbrellas is 2 millimetres. -/
 theorem width_sum : HasSum width (2 / 1000) := hasSum_geometric_two.div_const 1000
 
 theorem mem_umbrella (q : ℕ → ℝ) (n : ℕ) : q n ∈ umbrella q n := by

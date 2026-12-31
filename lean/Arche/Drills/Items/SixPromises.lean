@@ -77,8 +77,8 @@ private lemma cut_close {n m k : ℕ} (hm : n ≤ m) (hk : n ≤ k) : |cut m - c
   exact this
 
 /-- `…/decimals-of-a-root`: the cut-off decimals of `√2` are fractions that rise (from one to the next
-they may also stay equal, and they do so from the 12th to the 13th place) and are less than `2`. From
-the `n`th place on they differ by less than `1/10^n`. Neither they nor any selected part of them
+they may also stay equal, and those with 12 and with 13 places are equal) and are less than `2`. Those
+with at least `n` places differ by less than `1/10^n`. Neither they nor any selected part of them
 converges to a fraction, and they have no least upper bound among the fractions. In the real numbers
 a limit of a selected part, and the least upper bound, have the square `2`. -/
 theorem decimals_of_a_root :
@@ -188,12 +188,12 @@ theorem passed_to_a_half (a b m : ℝ) (hab : a < b) (hm : m = (a + b) / 2) :
 
 /-! ### Every tenth term -/
 
-/-- Every place `n ≥ 1` is followed, after at most nine steps, by a place `10(k+1)`. -/
+/-- For every place `n ≥ 1` one of the places `n, n + 1, …, n + 9` has the form `10(k+1)`. -/
 private lemma next_ten (n : ℕ) (h : 1 ≤ n) :
     ∃ k j, j ≤ 9 ∧ n + j = 10 * (k + 1) ∧ n ≤ 10 * (k + 1) :=
   ⟨(n - 1) / 10, 10 * ((n - 1) / 10 + 1) - n, by omega, by omega, by omega⟩
 
-/-- `…/every-tenth-term`: the terms of the sequence are `x 1, x 2, …` (`x 0` is not used), and the
+/-- `…/every-tenth-term`: the terms of the sequence are `x 1, x 2, …` (`x 0` has no influence on the limit), and the
 terms `x 10, x 20, …` converge to `7`. If the sequence rises, or if its terms settle among
 themselves, or if the distance between neighbours goes to `0`, then all of it converges to `7`. That
 all terms lie between two bounds is not enough: with `7` at the places `10, 20, …` and `0` elsewhere

@@ -1,0 +1,22 @@
+id: prob.sharing.staircase
+kind: statement
+cluster: prob-sharing
+status: draft
+title: A staircase of groups
+gist: If a group can be cut down again and again while others come in, its shares together must weigh as much as many
+  secrets.
+body: |-
+  Let $\Gamma$ be a rule, $A$ an allowed group, and let $b_1,\ldots,b_m$ be different people who are not in $A$. Let $B_i=\{b_1,\ldots,b_i\}$ and $B_0=\varnothing$. Suppose that there are $A_1,\ldots,A_m\subseteq A$ such that for $1\le i\le m$
+
+  - the group $A_i\cup B_i$ is allowed,
+  - the group $A_i\cup B_{i-1}$ is not allowed.
+
+  Then for each method $f(A)\ge m$. If $B_m$ is not allowed, even $f(A)\ge m+1$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.sharing.gain
+  capability: read
+  reason: Know what f means and how it behaves.

@@ -11,6 +11,7 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 | Group theory atoms | Current | `library/atoms/` | [library/README.md](library/README.md), [library/CONTRACT.md](library/CONTRACT.md) (the form of a new or edited atom), the skill for your role (below) |
 | Readings, called developments in IDs and paths (exposition built from atoms, with checks) | Current, by ticket | `library/developments/` | [library/developments/README.md](library/developments/README.md), which has its own rules for base branch, Lean and review |
 | Pages that teach one atom | By ticket or task | `library/pages/`, drills in `library/drills/` | [library/pages/README.md](library/pages/README.md) |
+| Findings from the live site (errors, slowness) | Each day, by the one thread that has this round | `web/` | [docs/agents/live-findings.md](docs/agents/live-findings.md) |
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 
@@ -23,6 +24,7 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
 | Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in cloud sessions started by the owner | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
+| Editors' comments | Opus 5.6 sorts them and does the larger work, Sonnet 5.6 the smaller | Claude Code in the cloud, twice a day | Works on what editors write on the live site, by [docs/agents/editorial.md](docs/agents/editorial.md). |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.

@@ -19,7 +19,8 @@ the partial sums with the weights `(1 - x) x^n`, and the theorem on fading weigh
 /-- The partial sum `a 0 + ... + a n`. -/
 def partialSum (a : ℕ → ℂ) (n : ℕ) : ℂ := ∑ i ∈ range (n + 1), a i
 
-/-- The value of the power series at `x`. -/
+/-- The value of the power series at `x`, if it has one. (In Lean the infinite sum is `0` if the terms are
+not summable. It is used here for `0 ≤ x < 1` and bounded terms, and there they are.) -/
 noncomputable def f (a : ℕ → ℂ) (x : ℝ) : ℂ := ∑' n, a n * (x : ℂ) ^ n
 
 /-- The theorem on fading weights (the claim `m3`): weights that are not negative, add up to `1` and
@@ -64,7 +65,7 @@ lemma fading (w : ℕ → ℕ → ℝ) (nonneg : ∀ n k, 0 ≤ w n k) (one : �
   · rw [zero_add]
     exact mul_le_mul_of_nonneg_left (hK k (by simpa using hk)).le p
 
-/-- Bounded numbers, multiplied by `x^n`, have a sum that converges absolutely. -/
+/-- For `0 ≤ x < 1` bounded numbers, multiplied by `x^n`, have a sum that converges absolutely. -/
 lemma absolute_of_bounded {u : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖u n‖ ≤ C) {x : ℝ} (h0 : 0 ≤ x)
     (h1 : x < 1) : Summable (fun n => ‖u n * (x : ℂ) ^ n‖) := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ?_)
@@ -72,7 +73,7 @@ lemma absolute_of_bounded {u : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖u n‖ ≤
   rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg h0]
   exact mul_le_mul_of_nonneg_right (hC n) (pow_nonneg h0 n)
 
-/-- Numbers with a limit, multiplied by `x^n`, have a sum that converges absolutely. -/
+/-- For `0 ≤ x < 1` numbers with a limit, multiplied by `x^n`, have a sum that converges absolutely. -/
 lemma absolute {u : ℕ → ℂ} {l : ℂ} (h : Tendsto u atTop (𝓝 l)) {x : ℝ} (h0 : 0 ≤ x)
     (h1 : x < 1) : Summable (fun n => ‖u n * (x : ℂ) ^ n‖) := by
   obtain ⟨C, hC⟩ := h.norm.bddAbove_range
@@ -102,7 +103,7 @@ lemma terms {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 
   refine this.congr (fun n => ?_)
   rw [partialSum, partialSum, sum_range_succ _ (n + 1), add_sub_cancel_left]
 
-/-- `f(x) = (1 - x) (s_0 + s_1 x + s_2 x² + ...)`, if the partial sums are bounded. -/
+/-- `f(x) = (1 - x) (s_0 + s_1 x + s_2 x² + ...)` for `0 ≤ x < 1`, if the partial sums are bounded. -/
 lemma average_of_bounded {a : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖partialSum a n‖ ≤ C) {x : ℝ}
     (h0 : 0 ≤ x) (h1 : x < 1) :
     f a x = (1 - (x : ℂ)) * ∑' n, partialSum a n * (x : ℂ) ^ n := by
@@ -149,7 +150,7 @@ lemma lamp_bounded (n : ℕ) : ‖partialSum (fun k => (-1) ^ k) n‖ ≤ 1 := b
   rw [lamp]
   split_ifs <;> simp
 
-/-- The average of the lamp with the weights `(1 - x) x^n` is `1/(1 + x)`. -/
+/-- The average of the lamp with the weights `(1 - x) x^n` is `1/(1 + x)`, for `0 ≤ x < 1`. -/
 lemma lamp_average {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
     HasSum (fun n => (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
       (1 / (1 + (x : ℂ))) := by
@@ -166,7 +167,7 @@ lemma lamp_average {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
   push_cast
   ring
 
-/-- These averages go to `1/2`. -/
+/-- These averages go to `1/2` for `x → 1` from below. -/
 lemma lamp_half : Tendsto
     (fun x : ℝ => ∑' n, (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
     (𝓝[<] 1) (𝓝 (1 / 2)) := by
@@ -193,7 +194,8 @@ lemma fade (n : ℕ) : Tendsto (fun x : ℝ => (1 - x) * x ^ n) (𝓝[<] 1) (�
   have h : Continuous (fun x : ℝ => (1 - x) * x ^ n) := by fun_prop
   simpa using (h.tendsto 1).mono_left (nhdsWithin_le_nhds (s := Set.Iio 1))
 
-/-- Abel's theorem, from the theorem on fading weights along every sequence that goes to 1. -/
+/-- Abel's theorem, from the theorem on fading weights along every sequence that goes to 1
+from below. From some place on its members lie between 0 and 1, and only these are used. -/
 lemma abel {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 s)) :
     Tendsto (f a) (𝓝[<] 1) (𝓝 s) := by
   refine tendsto_of_seq_tendsto (fun x hx => ?_)

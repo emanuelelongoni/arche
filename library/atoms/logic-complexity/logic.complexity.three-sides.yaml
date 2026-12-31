@@ -1,0 +1,23 @@
+id: logic.complexity.three-sides
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Matching three sides
+gist: Pairs can be matched quickly, but to match pilots, planes and routes in triples is as hard as every problem in
+  NP.
+body: |-
+  (a) Let finite sets $X,Y,Z$ with the same number of elements and a list $T\subseteq X\times Y\times Z$ of triples be given. The problem whether there is $M\subseteq T$ such that each element of $X$, of $Y$ and of $Z$ occurs in exactly one triple of $M$ is NP-complete.
+
+  (b) Let a finite set $E$ and a list of subsets of $E$ with three elements each be given. The problem whether $E$ is the disjoint union of some of these subsets is NP-complete.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Know what NP-complete means.
+relations:
+- relation: contrasts-with
+  target: comb.order.hall
+  reason: For two sides there is a condition that decides the question, and a matching is found quickly.

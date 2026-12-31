@@ -15,40 +15,40 @@ body: |-
 
   *The action is a circle.* The automorphism $\kappa$ permutes $u_1, u_2, u_3$. A permutation of three things whose cube is the identity and which is not the identity moves them in a circle. Renumbering, $a u_1 a^{-1} = u_2$, $a u_2 a^{-1} = u_3$ and $a u_3 a^{-1} = u_1$.
 
-  *The same data in $A_4$.* In $A_4$ let $V' = \lbrace e, u_1', u_2', u_3' \rbrace$ with $u_1' = (1\,2)(3\,4)$, $u_2' = (1\,4)(2\,3)$, $u_3' = (1\,3)(2\,4)$, and let $a' = (1\,2\,3)$ and $H' = \langle a' \rangle$. The opening pair showed that $V'$ is a normal subgroup of $A_4$ and that $a' u_1' a'^{-1} = u_2'$, $a' u_2' a'^{-1} = u_3'$, $a' u_3' a'^{-1} = u_1'$. Also $V' \cap H' = \lbrace e \rbrace$ and $V'H'$ has $12$ elements, so $V'H' = A_4$.
+  *The same data in $A_4$.* In $A_4$ let $V' = \lbrace e, u_1', u_2', u_3' \rbrace$ with $u_1' = (1\,2)(3\,4)$, $u_2' = (1\,4)(2\,3)$, $u_3' = (1\,3)(2\,4)$, and let $a' = (1\,2\,3)$ and $H' = \langle a' \rangle$. Conjugating a permutation by $a'$ replaces each letter by its image under $a'$, so $a' u_1' a'^{-1} = (2\,3)(1\,4) = u_2'$, $a' u_2' a'^{-1} = (2\,4)(3\,1) = u_3'$ and $a' u_3' a'^{-1} = (2\,1)(3\,4) = u_1'$. In the same way conjugation by any permutation keeps the set $V'$ of $e$ and the products of two disjoint transpositions, and $V'$ is a subgroup, since each $u_i'$ squares to $e$ and the product of two different ones is the third. So $V'$ is normal in $A_4$. Also $V' \cap H' = \lbrace e \rbrace$ and $V'H'$ has $12$ elements, so $V'H' = A_4$.
 
-  Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphism, because in both groups each non-identity element squares to $e$ and the product of two different non-identity elements is the third. Let $\psi : H \to H'$ send $a^i$ to $a'^i$. Condition $(\dagger)$ for $h = a$ reads $\varphi(a u_i a^{-1}) = a' u_i' a'^{-1}$ for $i = 1, 2, 3$, and both sides are $u_{i+1}'$ (with $u_4' = u_1'$). Since $a$ generates $H$, the lemma [[grp.classification.split-data-determine-group]] gives $G \cong A_4$. $\blacksquare$
+  Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphism, because in both groups each non-identity element squares to $e$ and the product of two different non-identity elements is the third. Let $\psi : H \to H'$ send $a^i$ to $a'^i$. Condition $(\dagger)$ for $h = a$ reads $\varphi(a u_i a^{-1}) = a' u_i' a'^{-1}$ for $i = 1, 2, 3$, and both sides are $u_{i+1}'$ (with $u_4' = u_1'$). For $e$ both sides are $e$. Since $a$ generates $H$, the lemma [[grp.classification.split-data-determine-group]] gives $G \cong A_4$. $\blacksquare$
 source:
   path: lessons/groups/classification/06-order-12-completeness.md
   first: 333
   last: 359
 cited_uses:
 - atom: grp.classification.order-up-to-7
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: grp.classification.split-data-determine-group
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: grp.cosets.product-formula
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: grp.sylow.normal-iff-unique
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: grp.zoo.v4
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 - atom: tech.recognise-a-product-from-inside
-  citation: 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  citation: '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
 proves: grp.classification.order-12-normal-sylow
@@ -64,15 +64,15 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   uses_note:
-  - 'Steps 1 and 2 of the four-subgroups proof; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
+  - '[[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]]; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]]. Techniques:
     [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
   packaging:
   - Direct; one step by contradiction (the action is not trivial).
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: An element of order $3$ acts by conjugation on the normal subgroup $V$ of order $4$, and not trivially.
-    $C_4$ has no automorphism of order $3$, so $V$ is $V_4$ and its three involutions move in a circle.
+  citation: When $n_3 = 4$, an element of order $3$ acts by conjugation on the normal subgroup $V$ of order $4$, and not
+    trivially, since otherwise the subgroup that it generates would be normal. $C_4$ has no automorphism of order $3$, so $V$ is $V_4$ and its three involutions move in a circle.
   distance: 2
   span: whole
 requires:

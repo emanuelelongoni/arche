@@ -1,0 +1,20 @@
+id: grp.classification.many-groups
+kind: statement
+cluster: classification
+status: draft
+title: Almost every order has many groups
+gist: For every k the numbers n with at most k different groups of order n have share zero.
+body: |-
+  For $n\ge1$ let $\operatorname{gnu}(n)$ be the number of groups of order $n$ up to isomorphism. Let $k\ge1$ be an integer. The number of integers $n$ with $1\le n\le x$ and $\operatorname{gnu}(n)\le k$, divided by $x$, tends to $0$ for $x\to\infty$.
+source:
+  path: docs/commissions/trust-2026-12/10-chance-and-nets.md
+  original: true
+references: []
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: read
+  reason: The numbers with exactly one group.
+relations:
+- relation: generalises
+  target: grp.classification.cyclic-orders-rare
+  reason: For k = 1 these are the orders for which every group is cyclic.

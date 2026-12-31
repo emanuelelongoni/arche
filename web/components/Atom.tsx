@@ -2,19 +2,17 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { isUntitled, labelHtml, titleHtml } from "../lib/render";
 import { kindName, loadAtom, type LeanRecord } from "../lib/repo";
+import { fileAt } from "../lib/site";
+import { Certificate } from "./Certificate";
 import { Html } from "./Html";
 
 export function Lean({ lean }: { lean?: LeanRecord }) {
   // Only a record that names a declaration is a certificate; one that says it is not certified is not mentioned.
   if (!lean?.declaration || (lean.status && lean.status !== "certified")) return null;
   return (
-    <details className="lean">
-      <summary>Lean certificate</summary>
+    <Certificate name={lean.declaration} path={lean.path} at={lean.path && fileAt(lean.path)}>
       <p>{lean.scope}</p>
-      <p>
-        <code>{lean.declaration}</code>
-      </p>
-    </details>
+    </Certificate>
   );
 }
 

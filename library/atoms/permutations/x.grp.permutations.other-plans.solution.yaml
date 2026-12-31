@@ -12,7 +12,7 @@ body: |-
 
   (b) It is $1-\frac1n$.
 
-  (c) Person $p$ needs as many boxes as the cycle of $s\circ\pi$ through $p$ has points.
+  (c) Person $p$ finds the own slip exactly if the cycle of $s\circ\pi$ through $p$ has at most $m$ points.
 
   *The argument*
 
@@ -20,7 +20,7 @@ body: |-
 
   *Step 2.* We show (b). A cycle longer than $n-1$ contains all points. By [[grp.permutations.cycle-of-a-point-has-uniform-length]], with $k=n$, there are $(n-1)!$ such permutations. So the share of the others is $1-\frac{(n-1)!}{n!}=1-\frac1n$.
 
-  *Step 3.* We show (c). The first slip that $p$ finds is $s(\pi(p))$, the second one $s(\pi(s(\pi(p))))$, and so on. These are the images of $p$ under the powers of $u=s\circ\pi$. So $p$ finds the own slip in the box whose place in the row is the length of the cycle of $u$ through $p$, and the team wins exactly if $u$ has no cycle longer than $m$. As $s$ runs through all permutations, so does $s\circ\pi$, each once. So the chance is the share of the permutations without a cycle longer than $m$, and by [[grp.permutations.best-plan]] no plan has a greater one. So this plan has the greatest possible chance for every $m$. $\blacksquare$
+  *Step 3.* We show (c). Suppose that $p$ went on without a limit. Then the first slip would be $s(\pi(p))$, the second one $s(\pi(s(\pi(p))))$, and so on. These are the images of $p$ under the powers of $u=s\circ\pi$. The slip $p$ would appear for the first time after $l$ boxes, where $l$ is the length of the cycle of $u$ through $p$. So with $m$ boxes $p$ finds the own slip exactly if $l\le m$, and the team wins exactly if $u$ has no cycle longer than $m$. As $s$ runs through all permutations, so does $s\circ\pi$, each once. So the chance is the share of the permutations without a cycle longer than $m$, and by [[grp.permutations.best-plan]] no plan has a greater one. So this plan has the greatest possible chance for every $m$. $\blacksquare$
 source:
   path: docs/commissions/trust/boxes-and-nails.md
   original: true

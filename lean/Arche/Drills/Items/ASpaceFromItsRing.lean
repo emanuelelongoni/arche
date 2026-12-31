@@ -178,7 +178,7 @@ def DescribesIdeal {R : Type*} [CommRing R] (p : R → Prop) : Prop := ∃ J : I
 def DescribesMaximal {R : Type*} [CommRing R] (p : R → Prop) : Prop :=
   ∃ J : Ideal R, (∀ f, f ∈ J ↔ p f) ∧ J.IsMaximal
 
-/-- The integral from `0` to `1` of a function on the interval. (`projIcc 0 1 _ t` is `t` as a point of the interval.) -/
+/-- The integral from `0` to `1` of a function on the interval. (`projIcc 0 1 _ t` is `t` as a point of the interval if `0 ≤ t ≤ 1`, and otherwise the nearer end.) -/
 noncomputable def integral (f : C(Icc (0 : ℝ) 1, ℝ)) : ℝ := ∫ t in (0 : ℝ)..1, f (projIcc 0 1 zero_le_one t)
 
 /-- The integral of a function that is given by a formula. -/

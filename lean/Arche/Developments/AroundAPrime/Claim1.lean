@@ -33,7 +33,8 @@ def seen (A : Set ℕ) (hA : ∀ p ∈ A, p.Prime) : Subring ℚ where
 
 theorem mem_seen {A : Set ℕ} {hA : ∀ p ∈ A, p.Prime} {q : ℚ} : q ∈ seen A hA ↔ ∀ p ∈ A, ¬ p ∣ q.den := Iff.rfl
 
-/-- A fraction whose denominator is divisible by no element of `A` lies in the ring, in lowest terms or not. -/
+/-- A fraction whose denominator is divisible by no element of `A` lies in the ring, in lowest terms or not. (If `A` is
+empty, `b = 0` is allowed too, and `a / 0 = 0` in Lean.) -/
 theorem div_mem {A : Set ℕ} {hA : ∀ p ∈ A, p.Prime} (a b : ℤ) (hb : ∀ p ∈ A, ¬ (p : ℤ) ∣ b) :
     (a / b : ℚ) ∈ seen A hA := by
   intro p hp h

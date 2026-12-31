@@ -21,7 +21,7 @@ body: |-
 
   *Case 1: every element of $P$ fixes $a$.* Then $a$ commutes with every element of $P$, and $P$ is abelian, so any two elements $a^i g$ and $a^j h$ of $G = \langle a \rangle P$ commute: $G$ is abelian. In an abelian group every subgroup is normal, so $\langle a \rangle$ and $P$ are normal subgroups with trivial intersection and product $G$, and $G \cong \langle a \rangle \times P$ ([[grp.products.internal-direct-product]]). If $P \cong C_4$ this is $C_3 \times C_4 \cong C_{12}$, and if $P \cong V_4$ it is $C_3 \times C_2 \times C_2 \cong C_6 \times C_2$ ([[grp.products.crt]], twice). These are rows 2 and 4 of the table.
 
-  *Case 2: $P = \langle b \rangle$ is cyclic and some element of $P$ inverts $a$.* If $b$ fixed $a$, every power of $b$ would. So $b$ inverts $a$: $b a b^{-1} = a^2$. Apply [[grp.classification.split-data-determine-group]] with $N = \langle a \rangle$, $H = \langle b \rangle$ and, in $\mathrm{Dic}_3$, $N' = \langle x \rangle$, $H' = \langle y \rangle$. In $\mathrm{Dic}_3$ the subgroup $\langle x \rangle$ is carried to itself by $x$ and by $y$, which generate, so it is normal; it meets $\langle y \rangle$ only in $e$, by the orders $3$ and $4$; and the product has $12$ elements, so it is $\mathrm{Dic}_3$. Let $\varphi(a^i) = x^i$ and $\psi(b^j) = y^j$, isomorphisms between cyclic groups of equal orders. Condition $(\dagger)$ on the generators is
+  *Case 2: $P = \langle b \rangle$ is cyclic and some element of $P$ inverts $a$.* If $b$ fixed $a$, every power of $b$ would. So $b$ inverts $a$: $b a b^{-1} = a^2$. Apply [[grp.classification.split-data-determine-group]] with $N = \langle a \rangle$, $H = \langle b \rangle$ and, in $\mathrm{Dic}_3$, $N' = \langle x \rangle$, $H' = \langle y \rangle$. Here $x$ of order $3$ and $y$ of order $4$ with $y x y^{-1} = x^{-1}$ are the generators of the second presentation in [[grp.classification.dic3-two-presentations]]. In $\mathrm{Dic}_3$ the subgroup $\langle x \rangle$ is carried to itself by $x$ and by $y$, which generate, so it is normal; it meets $\langle y \rangle$ only in $e$, by the orders $3$ and $4$; and the product has $12$ elements, so it is $\mathrm{Dic}_3$. Let $\varphi(a^i) = x^i$ and $\psi(b^j) = y^j$, isomorphisms between cyclic groups of equal orders. Condition $(\dagger)$ on the generators is
 
   $$\varphi(b a b^{-1}) = \varphi(a^2) = x^2 = y x y^{-1} = \psi(b)\varphi(a)\psi(b)^{-1} .$$
 
@@ -43,10 +43,10 @@ body: |-
 
   *At most one.* The three entries of a row (the number of subgroups of order $3$, whether a Sylow $2$-subgroup is cyclic, whether the group is abelian) are the same for isomorphic groups, since an isomorphism carries subgroups of order $3$ to subgroups of order $3$ and Sylow $2$-subgroups to Sylow $2$-subgroups. So two of the named groups that fall under different rows are not isomorphic. The five named groups fall under five different rows:
 
-  - $A_4$ has four subgroups of order $3$ (the opening pair).
+  - $A_4$ has four subgroups of order $3$: its eight $3$-cycles lie in pairs in them, one for each letter that stays fixed.
   - $C_{12}$ is abelian and its subgroup of order $4$ is cyclic.
   - $C_6 \times C_2$ is abelian and has no element of order $4$, since the sixth power of each of its elements is the identity.
-  - $D_6$ is not abelian, has one subgroup of order $3$ and has the non-cyclic subgroup $\lbrace e, r^3, s, r^3 s \rbrace$ of order $4$ (the opening pair).
+  - $D_6$ is not abelian. Its only elements of order $3$ are $r^2$ and $r^4$, so it has one subgroup of order $3$. As $r^3$ commutes with $s$, it has the non-cyclic subgroup $\lbrace e, r^3, s, r^3 s \rbrace$ of order $4$.
   - $\mathrm{Dic}_3$ is not abelian, its subgroup $\langle x \rangle$ of order $3$ is normal and so is the only one, and its subgroup $\langle y \rangle$ of order $4$ is cyclic.
 
   So no two of the five are isomorphic, and $G$ is isomorphic to exactly one of them. $\blacksquare$
@@ -148,6 +148,7 @@ cited_uses:
 proves: grp.classification.order-12
 scope_review: reconciled
 references:
+- grp.classification.dic3-two-presentations
 - grp.classification.dihedral-from-inverting-involution
 - grp.classification.order-12-normal-sylow
 - grp.classification.order-up-to-7

@@ -21,16 +21,17 @@ derived from them.
 /-- The partial sum `a 0 + ... + a N`. -/
 def partialSum (a : ℕ → ℂ) (N : ℕ) : ℂ := ∑ n ∈ range (N + 1), a n
 
-/-- The value of the power series at `x`. -/
+/-- The value of the power series at `x`, if it has one. It is used here for `0 ≤ x < 1` and `n a_n → 0`,
+and there the series converges absolutely. -/
 noncomputable def f (a : ℕ → ℂ) (x : ℝ) : ℂ := ∑' n, a n * (x : ℂ) ^ n
 
-/-- The place `1 - 1/N`. -/
+/-- The place `1 - 1/N`, for `N ≥ 1`. -/
 noncomputable def place (N : ℕ) : ℝ := 1 - 1 / N
 
 /-- The sum of `|a n| (1 - x^n)` for `n = 1, ..., N`. -/
 noncomputable def head (a : ℕ → ℂ) (N : ℕ) (x : ℝ) : ℝ := ∑ n ∈ Icc 1 N, ‖a n‖ * (1 - x ^ n)
 
-/-- The sum of `|a n| x^n` for all `n > N`. -/
+/-- The sum of `|a n| x^n` for all `n > N`, if it is finite. -/
 noncomputable def tail (a : ℕ → ℂ) (N : ℕ) (x : ℝ) : ℝ := ∑' i, ‖a (i + (N + 1))‖ * x ^ (i + (N + 1))
 
 lemma place_mem {N : ℕ} (hN : 1 ≤ N) : 0 ≤ place N ∧ place N < 1 := by

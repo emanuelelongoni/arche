@@ -1,0 +1,38 @@
+id: set.choice.overlook
+kind: statement
+cluster: set-choice
+status: draft
+title: If every set overlooks something
+gist: Suppose that for all sets of sequences there is a sequence at which each of them overlooks changes in almost all
+  places. Then there is no lamp with endless switches, no plan for the hats and no free ultrafilter.
+body: |-
+  All of this is proved without the axiom of choice. Let $\Omega$ be the set of all sequences $u=(u_0,u_1,\ldots)$ of zeros and ones. A set $A\subseteq\Omega$ *overlooks* at $u$ the places outside a finite set $K\subseteq\mathbb N$ if for every $u'\in\Omega$ that differs from $u$ in only finitely many places, none of them in $K$, we have $u'\in A$ exactly if $u\in A$. Consider the sentence
+
+  (O) For every sequence $A_0,A_1,\ldots$ of subsets of $\Omega$ there is $u\in\Omega$ such that each $A_k$ overlooks at $u$ the places outside some finite set $K_k$.
+
+  If (O) is true, then the following four things do not exist.
+
+  (a) A *lamp with endless switches*: a map $L:\Omega\to\{0,1\}$ such that $L(u)\ne L(u')$ whenever $u$ and $u'$ differ in exactly one place.
+
+  (b) A *plan for the hats*: maps $G_n:\Omega\to\{0,1\}$ for $n\in\mathbb N$ such that $G_n(u)$ does not depend on $u_n$, and for every $u\in\Omega$ only finitely many $n$ satisfy $G_n(u)\ne u_n$.
+
+  (c) A *transversal*: a set $T\subseteq\Omega$ that contains, for every $u\in\Omega$, exactly one sequence that differs from $u$ in only finitely many places.
+
+  (d) A *free ultrafilter* on $\mathbb N$: a family $\mathcal U$ of subsets of $\mathbb N$ that contains no finite set, contains with two sets their intersection and with a set all larger ones, and contains for each $B\subseteq\mathbb N$ either $B$ or $\mathbb N\setminus B$.
+
+  Since the axiom of choice gives all four, (O) contradicts the axiom of choice.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Know the axiom that the sentence contradicts.
+relations:
+- relation: contrasts-with
+  target: set.size.hats
+  reason: With the axiom of choice there is a plan for the hats. The sentence here excludes one.
+- relation: illuminates
+  target: top.compact.ultrafilter
+  reason: An ultrafilter without finite sets gives a lamp with endless switches.

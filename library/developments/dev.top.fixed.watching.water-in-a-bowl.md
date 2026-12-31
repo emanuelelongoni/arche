@@ -26,16 +26,22 @@ Compute the derivatives of both steps at the origin and their eigenvalues. What 
 The terms with $s$ are of the third order, so for both steps the derivative is $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, a quarter turn. Its eigenvalues are $i$ and $-i$, both of the absolute value $1$. [In this case they need not decide](/read/dev.top.fixed.eigenvalues.beyond-a-million). And as they are the same for both steps, they cannot tell the two apart.
 :::
 
-So look at the steps themselves. The first one is $(1 - s)\,(-y, x)$: a quarter turn, and then the distance from the origin is multiplied by $1 - s$. The second one multiplies it by $1 + s$. So we do not need the place of the point. We only need its distance.
+So look at the steps themselves. The first one is $(1 - s)\,(-y, x)$: a quarter turn, and the distance from the origin is multiplied by $|1 - s|$. Our point starts inside the unit disc and stays there, so for it this is $1 - s$. The second one multiplies the distance by $1 + s$. So we do not need the place of the point. We only need its distance.
 
-- For the first step the distance falls, as long as the point is not the origin and $s < 1$. Slowly: after a thousand steps from $(0.1, 0)$ it is still $0.022$. But it falls to $0$.
-- For the second step it grows, from $0.1$ to $0.47$ after fifty steps, and five steps later the point is far away.
+- For the first step the distance falls, as long as the point is not the origin and $s < 1$. Slowly: after a thousand steps from $(0.1, 0)$ it is still $0.022$. But [it falls to $0$][^limits].
+- For the second step it grows, from $0.1$ to $0.47$ after fifty steps, and five steps later the point is far away. It leaves every disc.
+
+[^last]: Let $L$ be a Lipschitz constant and $R \ge 1$. If a solution is no further than $R$ from $(0, 0)$ at some time, the speed is at most $2LR$ in the ball of the radius $R$ round this place. So the theorem gives a further piece of the length $\frac1{2L}$, which does not depend on $R$.
+
+[^future]: Let $T$ be continuous, let $K$ be a compact set that contains a ball around the fixed point $p$, and let the distance of $T^n(x)$ from $p$ tend to $0$ uniformly for $x \in K$. Let $a_j(x)$ be the greatest distance from $p$ among the points $T^n(x)$ with $n \ge j$. By the uniform convergence $a_j$ is a uniform limit of greatest values of finitely many continuous functions, so it is continuous. Then $V = \sum_{j \ge 0}2^{-j-1}a_j$ converges uniformly, since $a_j \le a_0$ and $a_0$ is bounded on $K$. It is $0$ only at $p$. If $x \ne p$ and $T(x) \in K$, then $a_j(T(x)) = a_{j+1}(x) \le a_j(x)$. Equality for all $j$ is impossible, because the $a_j(x)$ tend to $0$ and $a_0(x) > 0$. So $V(T(x)) < V(x)$.
+
+[^limits]: Let $r_n$ be the distance after $n$ steps. For the first step the $r_n$ fall, so they tend to some $L \ge 0$. From $r_{n+1} = r_n(1 - r_n^2)$ we get $L = L(1 - L^2)$, so $L = 0$. For the second step $r_n \ge 0.1$ always, so each step multiplies by at least $1.01$, and $r_n \ge 0.1 \cdot 1.01^n$.
 
 :::recall guess
 This was your guess about the two steps. Compare:
 :::
 
-The first one tends to the origin, the second one leaves every disc. And the thing to watch is $x^2 + y^2$. The place jumps from side to side, but this one number only falls or only grows.
+The first one tends to the origin, the second one leaves every disc. And the thing to watch is $x^2 + y^2$. The place jumps from side to side, but along these two orbits this one number only falls or only grows.
 
 ::live top-fixed/turning
 
@@ -51,7 +57,7 @@ We want to show that $p$ is stable. So somebody gives us a small distance $\vare
 :::pause rim
 In the plane take the circle of the radius $\varepsilon$ around $p$ as the rim. Why is there a height $m > 0$ such that all points of the rim are at least at the height $m$? Who then starts "under water"?
 +++
-The circle is [compact](/read/dev.top.compact.three-forms.one-more-axis), and $V$ is continuous and positive on it. So $V$ has [a least value $m$ there](/read/dev.ana.cont.extreme.fastest-kilometre), and $m > 0$. As $V(p) = 0$ and $V$ is continuous, all points close enough to $p$ have a height less than $m$. They start under water.
+The circle is [compact](/read/dev.top.compact.three-forms.one-more-axis) and not empty, and $V$ is continuous and positive on it. So $-V$ has [a greatest value there](/atom/top.trace.extrema), and this means that $V$ has a least value $m$, and $m > 0$. As $V(p) = 0$ and $V$ is continuous, all points close enough to $p$ have a height less than $m$. They start under water.
 :::
 
 For a motion without steps this is almost the end. Whoever starts under water cannot get out: to leave the disc one would have to cross the rim, and there one would have to be at least at the height $m$. But the height never rises.
@@ -59,7 +65,7 @@ For a motion without steps this is almost the end. Whoever starts under water ca
 For a step there is a trap. *A step does not cross the rim. It can jump over it.* The point may land outside the disc at a low height, for we have said nothing about $V$ out there.
 
 :::write trap proof | Nobody jumps over the rim
-Let $T$ be a continuous step with $T(p) = p$, and let $V(T(x)) \le V(x)$ for all $x$ in the closed disc of the radius $\varepsilon$ around $p$ for which $T(x)$ is in this disc too. Find a place for the rim such that whoever is inside and under water is so after the step as well.
+Let $T$ be a continuous step in the plane with $T(p) = p$, and let $V(T(x)) \le V(x)$ for all $x$ in the closed disc of the radius $\varepsilon$ around $p$ for which $T(x)$ is in this disc too. Find a place for the rim such that whoever is inside and under water is so after the step as well.
 +++ hint
 $T$ is continuous at $p$. So there is $\varepsilon' \le \varepsilon$ such that points closer than $\varepsilon'$ are not carried further than $\varepsilon$. Let the rim be broad: all points with a distance from $\varepsilon'$ to $\varepsilon$.
 +++
@@ -68,7 +74,7 @@ Take $\varepsilon'$ as in the hint, with $0 < \varepsilon' < \varepsilon$. The b
 Let $x$ be closer than $\varepsilon'$ to $p$ with $V(x) < m$. Then $T(x)$ is closer than $\varepsilon$, so it has not jumped over the broad rim. Its height is at most $V(x) < m$, so it is not in $S$ either. So $T(x)$ is again closer than $\varepsilon'$ and under water. This goes on for ever. And all points near enough to $p$ satisfy both conditions.
 :::
 
-So the point holds what is near, and we have not calculated a single orbit. If moreover each step from another point really *lowers* the height, then $p$ even attracts. For let $c$ be the limit of the heights along an orbit that stays in the bowl. If the orbit does not tend to $p$, then by compactness it comes near to some other point $y$ again and again. By continuity $y$ has the height $c$, and the point $T(y)$ too. But a step from $y$ should have lowered the height.
+So the point holds what is near, and we have not calculated a single orbit. In another space the broad rim can be empty. Then nobody can be on it, and every $m > 0$ will do. If moreover each step from another point really *lowers* the height, then $p$ even attracts. For let $c$ be the limit of the heights along an orbit that stays in the bowl. If the orbit does not tend to $p$, then by compactness it comes near to some other point $y$ again and again. By continuity $y$ has the height $c$, and the point $T(y)$ too. But a step from $y$ should have lowered the height.
 
 :::atom top.fixed.watching | Watch a height
 (Lyapunov, for maps) Let $T$ be a continuous map of a metric space to itself with the fixed point $p$. Let $K$ be a compact set that contains a ball around $p$, and let $V : K \to \mathbb R$ be continuous with $V(p) = 0$ and $V(x) > 0$ for all other $x \in K$.
@@ -82,7 +88,7 @@ If $V(T(x)) < V(x)$ for all these $x$ except $p$, then $p$ is asymptotically sta
 
 ## Without steps
 
-For a law $x' = f(x)$ one does not even need the solutions in order to know whether the height falls. Along a solution the chain rule gives
+For a law $x' = f(x)$ and a height $V$ that is continuously differentiable one does not even need the solutions in order to know whether the height falls. Along a solution the chain rule gives
 $$\frac d{dt}V(x(t)) = \langle\nabla V(x(t)), f(x(t))\rangle ,$$
 and the right side can be calculated at each point from $V$ and $f$.
 
@@ -100,7 +106,7 @@ Is $V$ a bowl near $(0, 0)$? Calculate $\dot V$. What follows for $k = 0$, and w
 +++
 Near $(0, 0)$ we have $1 - \cos x > 0$ for $x \ne 0$, so $V$ is a bowl. And
 $$\dot V = \sin x\cdot y + y\,(-\sin x - ky) = -ky^2 .$$
-Without friction the energy is constant. The eigenvalues $\pm i$ were silent, but the height says that the hanging pendulum is stable. With friction $\dot V \le 0$, so it is stable too. That it attracts does not follow: $\dot V = 0$ whenever $y = 0$, at each turning point of the swing.
+Without friction the energy is constant. The eigenvalues $\pm i$ were silent, but the height says that the hanging pendulum is stable. It does not attract: a start near $(0, 0)$ other than this point has a positive energy and keeps it, while the energy near $(0, 0)$ is nearly $0$. With the friction $k = \frac12$ we have $\dot V \le 0$, so it is stable too. That it attracts does not follow from the theorem: $\dot V = 0$ whenever $y = 0$, at each turning point of the swing.
 :::
 
 At a turning point the energy stands still for a moment, although the pendulum is not at rest. One feels that a moment should not matter. Here is a way to make this a proof.
@@ -112,7 +118,7 @@ $V(\varphi_1(z)) - V(z) = -k\int_0^1y(t)^2\,dt$. When can this be $0$?
 +++
 The integral is $0$ only if $y(t) = 0$ during the whole second. Then $x$ is constant, and $0 = y' = -\sin x$. For $|x| < \pi$ this means $x = 0$. So the height really falls from each look to the next, for each start near $(0, 0)$ other than this point itself.
 
-Now use the theorem for the map $\varphi_1$, with a small closed disc as $K$. It is asymptotically stable for $\varphi_1$, and so [for the flow as well](/read/dev.top.fixed.equilibrium.standing-pendulum).
+The right side of the law satisfies a Lipschitz condition in the whole plane, since $|\sin a - \sin b| \le |a - b|$. So by [the theorem of Picard and Lindelöf](/atom/ana.contract.picard) the solutions exist, and [they last for all times][^last]. They [depend continuously on the start](/atom/ana.contract.dependence). Hence $\varphi_1$ is a continuous map of the plane to itself that fixes $(0, 0)$. Now use the theorem for $\varphi_1$, with a small closed disc as $K$. The point $(0, 0)$ is asymptotically stable for $\varphi_1$, and so [for the flow as well](/read/dev.top.fixed.equilibrium.standing-pendulum).
 :::
 
 *The map sees what the law at a single moment does not show.*
@@ -123,9 +129,9 @@ Now use the theorem for the map $\varphi_1$, with a small closed disc as $K$. It
 
 If a height never rises, must the motion come to rest at the bottom? No. The step $(x, y) \mapsto (-y, x)$ keeps all distances, and each point except the origin runs round for ever, on a cycle with four points. So part one of the theorem gives stability and no more.
 
-What can one still say? The heights along an orbit fall to some limit $c$. By continuity [all points of the limit set have the same height $c$](/read/dev.top.orbits.watched-quantity.kept-and-falling), and the step keeps the limit set. So the orbit ends in a part where the height stands still *for ever*, not only for a moment. This is often a small set, and then one knows the end. The closing problem is of this kind.
+What can one still say? Take an orbit that stays in the compact bowl $K$. Its heights never rise, so they tend to some limit $c$. By continuity [all points of the limit set have the same height $c$](/read/dev.top.orbits.watched-quantity.kept-and-falling), and the step keeps the limit set. So the orbit comes nearer and nearer to a part of $K$ where the height stands still *for ever*, not only for a moment. This is often a small set, and then one knows the end. The closing problem is of this kind.
 
-And how does one find a height? There is no general method. One tries what has a meaning: a distance, an energy, a total amount. If the eigenvalues lie inside the unit circle, [the ruler that fits the matrix](/read/dev.top.fixed.eigenvalues.beyond-a-million) is a height near the point. It pays to look for one just where the eigenvalues are silent.
+And how does one find a height? If all orbits near $p$ tend to $p$ uniformly, [one can build a height from the whole future of each point][^future]. But this is of little use as long as one does not know the orbits. So one tries what has a meaning: a distance, an energy, a total amount. If the eigenvalues lie inside the unit circle, [the ruler that fits the matrix](/read/dev.top.fixed.eigenvalues.beyond-a-million) is a height near the point. It pays to look for one just where the eigenvalues are silent.
 
 ## What to take with you
 
@@ -133,9 +139,9 @@ And how does one find a height? There is no general method. One tries what has a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - One number that never rises can replace the knowledge of all orbits.
-- The bowl: the rim is compact, so its lowest point is above the bottom. Whoever starts lower cannot get out.
+- The bowl: if the compact rim is not empty, its lowest point is above the bottom. Whoever starts lower and inside the rim cannot get out. If the rim is empty, nobody can be on it, and every height above the bottom will do.
 - A step could jump over the rim. Continuity at the resting point forbids it, if one makes the rim broad enough.
-- To attract, the height must really fall. If it stands still for moments only, look once a second.
+- If each step from another point really lowers the height, the point even attracts. If the height may stand still for a moment or for one step, look at a longer step.
 :::
 
 ## Problems

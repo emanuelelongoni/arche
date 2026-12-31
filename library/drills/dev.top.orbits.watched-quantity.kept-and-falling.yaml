@@ -4,7 +4,7 @@ piles:
   title: Kept and falling
   show: 2
   place: after the statement on two means
-  note: '*Two jobs.* What is kept chooses the end. What falls shows that one gets there.'
+  note: '*Two jobs.* What is kept can narrow down the possible ends. What falls can help to show that one gets there.'
   items:
   - id: dev.top.orbits.watched-quantity.kept-and-falling/another-start
     marks:
@@ -17,11 +17,10 @@ piles:
       load: 1
       belief: The limit is the mean of the two numbers.
     form: numbers
-    question: Begin with $3$ and $12$, and replace the pair again and again by its ordinary and its harmonic mean. To which number do both tend? And what
-      is the harmonic mean after the first step?
+    question: Begin with $3$ and $12$, and replace the pair again and again by its ordinary and its harmonic mean. To which number do both tend? And what is the second number of the pair after the first step?
     rows:
     - limit
-    - harmonic mean
+    - second number
     answer:
     - 6
     - 24/5
@@ -107,7 +106,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: For $-x$ the square does not change, and the points move. For $x^3$ the square falls unless $x$ is $0$, $1$ or $-1$, and these are fixed.
+    explanation: For $-\frac x2$ the square becomes $\frac{x^2}4$, which is smaller unless $x = 0$, and $0$ is fixed. For $-x$ the square does not change, and every point except $0$ moves. For $x^3$ the square falls unless $x$ is $0$, $1$ or $-1$, and these are fixed.
       For $\frac{x + 1}2$ the point $0$ goes to $\frac12$, and the square rises.
     lean:
       status: open
@@ -126,7 +125,7 @@ piles:
     question: Along an orbit in a compact space a continuous quantity $V \ge 0$ falls at every step. Must it tend to $0$?
     answer: false
     explanation: It converges, but to the value that it has on the limit set. For the step $x \mapsto \frac{x + 1}2$ on the interval from $0$ to $1$ take
-      $V(x) = 6 - x$. From $0$ it falls from $6$ towards $5$. A lower bound is not a limit.
+      $V(x) = 6 - x$. From $0$ it falls from $6$ towards $5$. A lower bound need not be the limit. Here $0$ is one, but the limit is $5$.
     lean:
       status: open
       scope: To be written.
@@ -149,7 +148,7 @@ piles:
     notes:
     - Is there a fixed point?
     - ''
-    - Can numbers that rise come back?
+    - If a part of this rising orbit had a limit, what would the whole orbit do? Could the limit be a fixed point of this step?
     answer: 1
     explanation: If the orbit had a limit, it would be a fixed point, and there is none. The numbers rise, so they grow beyond every bound. The space is
       not compact, and the limit set is empty. The first half of the theorem is still true, but it speaks about an empty set.

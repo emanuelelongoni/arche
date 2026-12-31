@@ -10,7 +10,7 @@ const STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100, 200, 500, 1000, 500
 const at = (s: number, a: number) => [230 + 165 * Math.sin(2 * Math.PI * a), 330 - 235 * s + 42 * Math.cos(2 * Math.PI * a)];
 const ring = (s: number) => `M${at(s, 0).map(round).join(" ")}${Array.from({ length: 72 }, (_, i) => `L${at(s, (i + 1) / 72).map(round).join(" ")}`).join("")}`;
 
-/** A point sinks to the rim of a cylinder and is carried round it by shorter and shorter steps. */
+/** A point sinks towards the rim of a cylinder and is carried round by smaller and smaller parts of a turn. The lengths of its steps tend to zero. */
 export default function Cylinder() {
   const [i, setI] = useState(3);
   const n = STEPS[i];
@@ -36,7 +36,8 @@ export default function Cylinder() {
           <p>
             The point is at the height {n < 1000 ? dec(1 / (n + 1), 3) : (1 / (n + 1)).toFixed(6)}. It has been carried round {dec(h, 2)} times.
           </p>
-          <p>{h < 4 ? "Will it come round again? Go on." : h < 9 ? "How many steps does each new round cost? Compare the last rounds." : "Each round costs nearly three times as many steps as the round before. But no round is the last."}</p>
+          <p>{h < 4 ? "Will it come round again? Go on." : h < 9 ? "How many steps does each new round cost? Compare the last rounds." : "The seventh, the eighth and the ninth round took 389, 1,058 and 2,876 steps. The ratios 1,058/389 and 2,876/1,058 both round to 2.72. But no round is the last."}</p>
+          <p>All heights and parts of a turn shown here are rounded.</p>
           <p className="hands__acts">
             <Act on={() => setI(STEPS.length - 1)}>Jump far ahead</Act>
           </p>

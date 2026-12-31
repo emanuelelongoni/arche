@@ -89,7 +89,7 @@ piles:
   title: May one do this?
   show: 2
   place: after the function that trembles
-  note: '*A small error stays small if one adds, multiplies or integrates.*'
+  note: '*A small error stays small if one adds or multiplies.* Let $F$ be continuous with $c_0 = c_1 = 0$. If the error of a partial sum is at most $Cs^{-N}$ with $N \ge 2$, then after integration from $\lambda$ to infinity it is at most $\frac C{N - 1}\lambda^{1 - N}$.'
   items:
   - id: dev.ana.asymptotics.borel.what-falls-too-fast/allowed
     marks:
@@ -117,7 +117,7 @@ piles:
     answer:
     - 0
     - 1
-    explanation: Squares and integrals keep small errors small. A derivative may be large although the function is tiny.
+    explanation: Squares keep small errors small. So do integrals to infinity here, since the expansion begins with $\lambda^{-2}$ and $F$ is continuous. A derivative may be large although the function is tiny.
     lean:
       status: open
       scope: To be written.
@@ -165,7 +165,7 @@ piles:
     - ''
     - Try $e^{-\lambda}\sin(e^\lambda)$.
     answer: 1
-    explanation: To be small says nothing about how fast a function changes. $e^{-\lambda}\sin(e^\lambda)$ is flat, and its derivative comes back to $1$
+    explanation: Even a smooth flat function can have a derivative that does not tend to $0$. The function $e^{-\lambda}\sin(e^\lambda)$ is flat, and its derivative comes back to $1$
       again and again.
     lean:
       status: open
@@ -185,7 +185,7 @@ piles:
     question: $F(\lambda) \sim 1 + \frac2\lambda + \cdots$, and we know that $F'$ is continuous and has *some* expansion in powers of $\frac1\lambda$. Must
       it begin with $-\frac2{\lambda^2}$?
     answer: true
-    explanation: Let $F' \sim d_0 + \frac{d_1}\lambda + \frac{d_2}{\lambda^2} + \cdots$. As $F$ has a limit, $d_0 = d_1 = 0$. Integrating from $\lambda$
+    explanation: Let $F' \sim d_0 + \frac{d_1}\lambda + \frac{d_2}{\lambda^2} + \cdots$. Integrating from $\lambda$ to $2\lambda$ gives $F(2\lambda) - F(\lambda) = d_0\lambda + d_1\ln2 + O(\frac1\lambda)$. As $F$ has a limit, the left side tends to $0$, so $d_0 = 0$ and then $d_1 = 0$. Now integrating from $\lambda$
       to $\infty$ gives $1 - F(\lambda) \sim \frac{d_2}\lambda + \cdots$, so $d_2 = -2$.
     lean:
       status: open

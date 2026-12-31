@@ -34,7 +34,7 @@ The condition is $1 + 4c = mc$, so $c = \frac1{m - 4}$ for $m \ne 4$. In each st
 
 ::live top-fixed/absorb
 
-One says that there is a *resonance*: $4 = 2^2$, one eigenvalue is a product of others. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates can do it that has two continuous derivatives and an invertible derivative at $0$. So it seems that this map is really different from its linear part.
+One says that there is a *resonance*: $4 = 2^2$, an eigenvalue is a product of at least two eigenvalues. A factor may be repeated, and the eigenvalue itself may be among the factors, as in $2 = 2^2 \cdot \frac12$. Would another formula help, a cube or a sine? The closing problem shows that no change of coordinates can do it that has two continuous derivatives and an invertible derivative at $0$. So it seems that this map is really different from its linear part.
 
 But we have learned that [a continuous change of names sees much less](/read/dev.top.fixed.one-step-decides.half-and-sine) than a smooth one. It does not even see the speed. Does it see this term?
 
@@ -91,16 +91,18 @@ This is an equation for the unknown function $u$. It connects the values at $x$ 
 :::write directions proof | Forwards and backwards
 Suppose first that $A$ only shrinks, $|Av| \le \lambda|v|$ with $\lambda < 1$, and that $f$ is a homeomorphism. Show that there is exactly one bounded $u$. Then suppose that $A$ only enlarges, $|A^{-1}v| \le \lambda|v|$, and do the same.
 +++ hint
-Solve the equation for one of the two values of $u$, in such a way that $u$ is a fixed point of a contraction. The space of bounded functions with the largest distance is complete.
+Solve the equation for one of the two values of $u$, in such a way that $u$ is a fixed point of a contraction. Take $\sup_x|u(x) - w(x)|$ as the distance of two bounded functions.
 +++
 If $A$ shrinks, compute $u$ at $f(x)$ from $u$ at $x$. With $y = f(x)$,
 $$u(y) = A\,u(f^{-1}(y)) - \varphi(f^{-1}(y)) .$$
-The right side is a map $u \mapsto Tu$ of bounded functions. For two functions $u$ and $w$ the values of $Tu$ and $Tw$ differ by at most $\lambda\,\sup|u - w|$. So [there is exactly one fixed point](/read/dev.ana.contract.banach.repeating-a-step).
+The right side is a map $u \mapsto Tu$ of bounded functions. For two functions $u$ and $w$ the values of $Tu$ and $Tw$ differ by at most $\lambda\,\sup|u - w|$. The space of bounded functions is [complete][^complete]. So [there is exactly one fixed point](/read/dev.ana.contract.banach.repeating-a-step).
 
 If $A$ enlarges, go the other way and compute $u$ at $x$ from $u$ at $f(x)$:
 $$u(x) = A^{-1}\bigl(u(f(x)) + \varphi(x)\bigr) .$$
 Again two functions come closer by the factor $\lambda$.
 :::
+
+[^complete]: Let $u_1, u_2, \dots$ be a Cauchy sequence for this distance. At each $x$ the values $u_j(x)$ form a Cauchy sequence in $\mathbb R^n$, so they have a limit $u(x)$. If $|u_i(x) - u_j(x)| \le \delta$ for all $x$ and all large $i$ and $j$, let $i$ grow: then $|u(x) - u_j(x)| \le \delta$ for all $x$. So $u$ is bounded, and the $u_j$ tend to $u$ uniformly. If all $u_j$ are continuous, $u$ is continuous too.
 
 *What shrinks is computed forwards, what grows is computed backwards.* For a hyperbolic matrix one does the first with the part of $u$ in $E^s$ and the second with the part in $E^u$, both at the same time. This is why no eigenvalue may lie on the unit circle: there neither direction is a contraction.
 
@@ -120,7 +122,7 @@ $$h \circ f = g \circ h .$$
 This $h$ is a homeomorphism.
 :::
 
-The theorem of Hartman and Grobman is the case $\psi = 0$, seen in a small ball. And the general case says something about the world outside of mathematics: whoever knows a law only approximately, but knows that it is hyperbolic, knows the motion near the resting point up to the names.
+The theorem of Hartman and Grobman is the case $\psi = 0$, seen in a small ball. And the general case says something about the world outside of mathematics. Suppose that one knows a law only approximately, but knows that it differs from a hyperbolic linear map $A$ by a bounded map that changes slowly, as in the theorem. Then one knows the motion up to the names. That the values are nearly right is not enough: $\frac x2$ and $\frac x2 + \delta\sin\frac x\delta$ differ by at most $\delta$, but $0$ attracts for the first and is not stable for the second, with the multiplier $\frac32$.
 
 ::drills proof
 
@@ -128,9 +130,11 @@ The theorem of Hartman and Grobman is the case $\psi = 0$, seen in a small ball.
 
 The dictionary is continuous. Can it be chosen so that it has derivatives? [If it has an invertible derivative at $0$](/read/dev.top.fixed.one-step-decides.half-and-sine), it keeps the eigenvalues, and that would be a good sign here, since $F$ and $A$ have the same ones.
 
-But the resonance has not disappeared. In our example two continuous derivatives are impossible, and one is possible. In three dimensions even one is too many: for $(4x,\ 2y + 2xz,\ \frac z2)$, where $4 \cdot \frac12 = 2$, [no continuously differentiable change of names with an invertible derivative at $0$](/atom/top.hyperbolic-dynamics.false-smooth) makes the map linear.
+But the resonance has not disappeared. In our example a change of names with an invertible derivative at $0$ can have one continuous derivative, but not two. In three dimensions even one is too many: for $(4x,\ 2y + 2xz,\ \frac z2)$, where $4 \cdot \frac12 = 2$, [no continuously differentiable change of names with an invertible derivative at $0$](/atom/top.hyperbolic-dynamics.false-smooth) makes the map linear.
 
-So there is a ladder. *Continuous* names absorb everything if the map is continuously differentiable and the matrix hyperbolic. *Smooth* names feel the terms that keep step. And with a complex derivative in one variable no term can keep step any more, and the best thing happens: [the map becomes exactly a multiplication](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
+So there is a ladder. *Continuous* names absorb everything if the map is continuously differentiable and the matrix hyperbolic. For *smooth* names a term that keeps step can be an obstacle, as in the two examples above. But [it need not be one][^need]. And take a function of one complex variable that is holomorphic near $0$ and keeps $0$, with a multiplier $\lambda$ for which $0 < |\lambda| \ne 1$. Then no power $\lambda^k$ with $k \ge 2$ equals $\lambda$, so no term keeps step, and the best thing happens: [in a holomorphic coordinate near $0$ the map becomes exactly the multiplication by $\lambda$](/read/dev.ana.complex-dynamics.koenigs.where-is-the-circle).
+
+[^need]: Take $F(x, y, z) = (2x,\ 3y - x^2,\ 8z + 2xy + 2x^3)$. The term $2x^3$ keeps step with $z$, since $2^3 = 8$. Let $v = y + x^2$ and $w = z + xy$. In a step $v$ becomes $3y - x^2 + 4x^2 = 3v$, and $w$ becomes $8z + 2xy + 2x^3 + 2x\,(3y - x^2) = 8w$. So the new names $(x, v, w)$ make this step linear, and they are smooth in both directions. The change that removes the terms of degree two takes the cube away as well.
 
 ::drills resonance
 
@@ -152,7 +156,11 @@ Let $F(x, y) = (2x,\ \frac y2 + xy)$. Look for new coordinates $x$ and $v = y\,(
 +++ hint
 $v$ becomes $\bigl(\frac y2 + xy\bigr)(1 + 2cx)$. Compare the coefficient of $xy$ with that of $\frac v2$.
 +++
-The new value is $\frac y2 + xy + cxy + 2cx^2y$, and $\frac v2 = \frac y2 + \frac c2xy$. The terms with $xy$ agree if $1 + c = \frac c2$, so $c = -2$. Then the new value is $\frac v2 - 4x^2y$. A term with $x^2y$ is left. In a step $x^2y$ is multiplied by $4 \cdot \frac12 = 2$, not by $\frac12$, so it does not keep step with $y$, and one can remove it in the same way with a further term. No power $x^ky$ with $k \ge 1$ keeps step, since $2^k \cdot \frac12 \ne \frac12$. So each term can be removed in its turn. (That these infinitely many corrections together give a function has to be shown separately.)
+The new value is $\frac y2 + xy + cxy + 2cx^2y$, and $\frac v2 = \frac y2 + \frac c2xy$. The terms with $xy$ agree if $1 + c = \frac c2$, so $c = -2$. Then the new value is $\frac v2 - 4x^2y$. A term with $x^2y$ is left.
+
+The linear part multiplies $x^ky$ by $2^k \cdot \frac12$. This is not $\frac12$ for $k \ge 1$, so none of these terms keeps step with $y$. If one adds $a\,x^ky$ to the coordinate, the difference between its new value and half its old one changes by
+$$a\bigl(2^{k-1} - \tfrac12\bigr)x^ky + 2^ka\,x^{k+1}y .$$
+For $k = 2$ the first part is $\frac32a\,x^2y$, and $a = \frac83$ cancels $-4x^2y$. A term with $x^3y$ comes in its place, which one removes with $k = 3$, and so on, one degree at a time. (That these infinitely many corrections together give a function has to be shown separately.)
 :::
 
 :::write shift proof | One dictionary by hand
@@ -170,7 +178,7 @@ Let $A$ be a real $n \times n$ matrix that has the eigenvalue $1$. Show that the
 +++ hint
 $A$ has fixed points other than $0$ in every ball. Take $F(x) = A(x) + $ something small that moves them all.
 +++
-Let $Aw = w$ with $w \ne 0$. The fixed points of $A$ form a subspace $U \ne \{0\}$. Choose a vector $e \ne 0$ that lies not in the image of $A - 1$; there is one, because $A - 1$ is not invertible. Let $F(x) = Ax + |x|^2e$. If $F(x) = x$, then $(A - 1)x = -|x|^2e$, and as $e$ is not in the image, this forces $x = 0$. So $F$ has $0$ as its only fixed point, and $A$ has others in every ball around $0$. A homeomorphism that translates $F$ into $A$ near $0$ would carry fixed points to fixed points, in both directions.
+Let $Aw = w$ with $w \ne 0$. The fixed points of $A$ form a subspace $U \ne \{0\}$. Choose a vector $e \ne 0$ that lies not in the image of $A - 1$; there is one, because $A - 1$ is not invertible. Let $q(x) = x_1^2 + \dots + x_n^2$ and $F(x) = Ax + q(x)\,e$. This is a polynomial in each coordinate, and $DF(0) = A$. If $F(x) = x$, then $(A - 1)x = -q(x)\,e$, and as $e$ is not in the image, this forces $q(x) = 0$ and $x = 0$. So $F$ has $0$ as its only fixed point, and $A$ has others in every ball around $0$. A homeomorphism that translates $F$ into $A$ near $0$ would carry fixed points to fixed points, in both directions.
 :::
 
 ::problem x.top.fixed.in-step

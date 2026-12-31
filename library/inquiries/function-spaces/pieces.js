@@ -29,7 +29,7 @@ export const pieces = {
     const draw = () => {
       copy.setAttribute("d", join(X.teeth(n, h, p).map(at)));
       const r = X.toothed(n, h, p), m = X.moods(r);
-      [r.gap.toFixed(2), r.area.toFixed(3), r.length.toFixed(2)].forEach((v, i) => {
+      X.judgeNumbers(r).forEach((v, i) => {
         card[i].querySelector("b").textContent = v;
         card[i].querySelector("i").textContent = mood[m[i]];
         card[i].dataset.mood = m[i];
@@ -136,12 +136,12 @@ export const pieces = {
       if (pos[0]) (turns++, course.push([pos[0] / 200, pos[1]]));
       draw();
     };
-    box.append(side(buttons([["Sail a little", go(8)], ["Sail to the bank", go(200)], ["Turn", turn], ["Begin again", again]]), says, choice(Object.entries(X.channels).map(([k, v]) => [k, v.name]), name, (n) => ((name = n), again()))));
+    box.append(side(buttons([["Sail a little", go(8)], ["Sail on as far as you can", go(200)], ["Turn", turn], ["Begin again", again]]), says, choice(Object.entries(X.channels).map(([k, v]) => [k, v.name]), name, (n) => ((name = n), again()))));
     draw();
   },
 
   forest(box) {
-    const svg = picture(box, "0 0 640 380", "A walk with five points, and the narrowest strip into which it fits"), says = line(), U = 200;
+    const svg = picture(box, "0 0 640 380", "A walk with five points, between two parallel lines at its least width"), says = line(), U = 200;
     let P = [[0.5, 0.75], [1.05, 1.15], [1.6, 0.8], [2.1, 1.2], [2.65, 0.85]];
     const at = ([x, y]) => [U * x, U * y], strip = S("path", { class: "forest__strip" }, svg), edges = S("path", { class: "forest__edges" }, svg), way = S("path", { class: "forest__way" }, svg);
     const hands = P.map((_, i) => grip(svg, { label: () => `Point ${i + 1} of 5`, cls: "forest__hand", step: 4, at: () => at(P[i]), to: ([x, y]) => ((P[i] = [clamp(x / U, 0.1, 3.1), clamp(y / U, 0.1, 1.8)]), draw()) }));
@@ -186,7 +186,7 @@ export const pieces = {
   },
 
   clocks(box) {
-    const svg = picture(box, "0 0 420 210", "The hour hands of the two clocks at the end of the time"), says = line();
+    const svg = picture(box, "0 0 420 210", "The hour hands of the two clocks at the end of the time, turned so that the right one points to twelve"), says = line();
     let rate = 10, T = 100, allowed = 0.1;
     const R = 80, C = [210, 105], tip = (a) => [C[0] + R * Math.sin(a), C[1] - R * Math.cos(a)];
     S("circle", { cx: C[0], cy: C[1], r: 96, class: "clocks__dial" }, svg);
@@ -223,7 +223,7 @@ export const pieces = {
       mark.setAttribute("d", join([at([time, 0]), at([time, 2])]));
       move(end, at([time, g]));
       [g, f.upTo(z, 10), f.ever()].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
-      says.textContent = `The screw stands at z = ${+z.toPrecision(2)}. Your time is ${time.toFixed(1)}.`;
+      says.textContent = `The screw stands at z = ${z}. Your time is ${time.toFixed(1)}.`;
     };
     box.append(side(cards, says, slider("Screw, towards 0", 0, 3, 0.05, v, (x) => ((v = x), draw())), slider("Your time", 0, 10, 0.1, time, (x) => ((time = x), draw())), choice(Object.entries(X.families).map(([k, f]) => [k, f.name]), name, (n) => ((name = n), draw()))));
     draw();

@@ -16,6 +16,10 @@ assert.deepEqual(X.moods(X.toothed(3, 0.2, 0.9)), [1, 1, 1]);
 assert.deepEqual(X.moods(X.toothed(40, 0.05, 1)), [0, 0, 2]);
 assert.deepEqual(X.moods(X.toothed(1, 1, 0.02)), [2, 0, 2]);
 
+// the numbers on the cards stand on the right side of the bounds
+assert.deepEqual([X.judgeNumbers(X.toothed(1, 0.06, 0.02))[2], X.judgeNumbers(X.toothed(1, 0.57, 0.15))[2]].map(Number).map((v) => v > 1.1 && v < 2), [true, true]);
+assert(+X.judgeNumbers(X.toothed(1, 0.11, 0.91))[1] > 0.05);
+
 // the leash: the dog that turns back needs 1/2; ways for stones; the piece
 const straight = { person: [[0, 0], [3, 0]], dog: [[0, 0], [2, 0], [1, 0], [3, 0]] };
 close(X.shortest(straight), 0.5, 0.03);
@@ -125,6 +129,14 @@ for (let a = 0; a <= 5.56; a += 0.02) for (let b = -6; b <= 2; b += 0.05) for (c
 }
 assert(!X.leashWords([0.997, 1], 1.7).includes("too much"));
 assert(X.leashWords([1, 1], 1.7).includes("arrived") && !X.leashWords([0.9995, 0.9995], 1.7).includes("arrived"));
+assert(!X.leashWords([1 - 5e-10, 1], 1.7).includes("arrived"));
+{
+  // whoever pulls to the corner arrives at it exactly
+  const steps = [];
+  let at = [0.9, 0.9];
+  for (let k = 0; k < 40; k++) at = X.pull(at, [1.2, 1.2], 2.6, steps);
+  assert.deepEqual(at, [1, 1]);
+}
 // a step past a corner of a line is tested at the corner too
 assert(X.apart(0.782, 0.878) < 1.7 && X.apart(0.786, 0.878) < 1.7 && !X.allows([0.782, 0.878], [0.786, 0.878], 1.7));
 for (let k = 0; k < 4000; k++) {
@@ -136,6 +148,10 @@ for (let k = 0; k < 4000; k++) {
 assert.equal(X.moods(X.toothed(1, 0.1, 0.15))[2], 0), assert.equal(X.moods(X.toothed(5, 0.12, 0.22))[2], 2);
 // a narrow walk is not a flat one
 assert(X.forestWords([[0.5, 0.75], [1, 0.76], [1.5, 0.75], [2, 0.76], [2.5, 0.75]]).includes("very narrow") && X.forestWords(range(5).map((i) => [0.5 + i / 2, 0.75])).includes("one line"));
+// the numbers that are said lead to the verdict that is said
+assert(X.clockWords(10 ** 1.05, 100, 0.16).startsWith("Slow by about 11.2") && X.clockWords(10 ** 1.05, 100, 0.16).includes("Make the clock better"));
+for (let a = 0; a <= 5.56; a += 0.04) for (let b = -6; b <= 2; b += 0.05) for (const allowed of [0.05, 0.16, 0.7]) assert(X.clockDigits(10 ** b, 10 ** a, allowed) < 15);
+assert.equal(X.gapWords(X.families.outing.gap(X.screwAt(0.45), 0.7)), "0");
 // the screw
 for (const [k, f] of Object.entries(X.families)) for (const z of [1, 0.3, 0.02, 0.001]) for (const T of [0.5, 10]) {
   const place = k === "clock" ? (z, t) => [Math.cos((1 - z) * t), Math.sin((1 - z) * t)] : (z, t) => [z ? (t <= z ? t / z : Math.max(0, 2 - t / z)) : 0, 0];

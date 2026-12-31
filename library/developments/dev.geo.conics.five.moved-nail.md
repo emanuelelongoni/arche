@@ -47,7 +47,7 @@ Let a line contain three points of a curve of degree two. Show that it contains 
 Go along the line with $(x, y) = (p + tr, \, q + ts)$. Put this into the equation. One gets a polynomial in $t$ of degree at most two. If it has three zeros, all its coefficients are zero. So the equation holds on the whole line.
 :::
 
-And if the whole line belongs to the curve, its equation $\ell$ is a factor of the polynomial, and the curve consists of this line and another one. So for five points of which four are on one line there are many curves: the line, together with *any* line through the fifth point.
+And if the whole line belongs to the curve, its equation $\ell$ is a factor of the polynomial, and the other factor $m$ is linear, too. So the curve consists of this line and the line $m = 0$, which may be the same line once more. So for five points of which four are on one line there are many curves: the line, together with *any* line through the fifth point.
 
 It is best to work in the [projective plane](/read/dev.geo.infinity.height.two-rails) from here on, over any field. Then the polynomial is homogeneous in three variables, a product of two linear forms is a pair of lines, and the line at infinity is a line like the others. [Three zeros on a line are still enough][^three] for the line to be a factor.
 
@@ -62,7 +62,7 @@ Suppose there were two, $Q$ and $Q'$, and neither a multiple of the other. How c
 :::pause
 Let no three of the five points be on one line. Spend the wish: choose a point $r$ and a combination $R = \lambda Q + \mu Q'$, not zero, that is zero at $r$, too. Where should $r$ lie so that a contradiction comes out?
 +++
-On the line through $p_1$ and $p_2$. Then $R$ has three zeros on this line, so the line is a factor: $R = \ell m$. The points $p_3, p_4, p_5$ are not on it, so all three are on the line $m = 0$. But no three points are on one line.
+On the line through $p_1$ and $p_2$, but at neither of these two points. Then $R$ has three different zeros on this line, so the line is a factor: $R = \ell m$. The points $p_3, p_4, p_5$ are not on it, so all three are on the line $m = 0$. But no three points are on one line.
 :::
 
 [^family]: ![family]
@@ -166,9 +166,9 @@ A hyperbola passes through the five nails, and its two branches share them. Five
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Count the coefficients and not the shapes. Homogeneous linear equations always have a solution other than zero, if there are fewer equations than unknowns.
-- That there is only one solution needs a proof. Two solutions can be combined, and this gives a free wish. Spend it on a third point of a line.
+- That there is only one solution up to a factor needs a proof. If there were two that are not proportional, one could combine them and would have a free wish: one more zero, and still not the zero polynomial. If no three of the points are on one line, spend it on a third point of the line through two of them.
 - Two conics without a common line have at most four common points. If a curve shares five points with a conic, no four of them on one line, it can be no other conic. One point in which the two differ then shows that it is none at all.
-- If one point of a conic is known, and the conic is no pair of lines, the lines through this point find all others.
+- If one smooth point of a conic is known, and the conic is no pair of lines, the lines through this point find all others.
 :::
 
 ## Problems

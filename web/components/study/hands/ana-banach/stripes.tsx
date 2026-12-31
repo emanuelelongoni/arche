@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Scrub } from "../kit";
-import { Said, round } from "../ana-shared/plot";
+import { Said } from "../ana-shared/plot";
 import { dec } from "../numbers";
 import { piled, white } from "./near";
 
@@ -26,12 +26,12 @@ export default function Stripes() {
       <div className="duo">
         <svg viewBox="0 0 460 250" className="art art--square" role="img" aria-label={`On day ${n} the instrument reports ${says}.`}>
           <text className="rl-left" x="10" y="18">today</text>
-          {pile.map((_, i) => (i % 2 ? null : <rect key={i} className="rl-dot--ink" x={round(X(0) + i * wide)} y="30" width={round(wide)} height="76" />))}
+          {pile.map((_, i) => (i % 2 ? null : <rect key={i} className="rl-dot--ink" x={X(0) + i * wide} y="30" width={wide} height="76" />))}
           <path className="axis" d="M10 30H450V106H10Z" />
           <rect x={X(from / 100)} y="24" width={4.4 * w} height="88" style={{ fill: "none", stroke: "var(--other)", strokeWidth: 3 }} />
           <text className="rl-left" x="10" y="148">average of all days so far</text>
           {pile.map((v, i) => (
-            <rect key={i} className="rl-dot--ink" style={{ fillOpacity: 1 - v }} x={round(X(0) + i * wide)} y="160" width={round(wide)} height="76" />
+            <rect key={i} className="rl-dot--ink" style={{ fillOpacity: 1 - v }} x={X(0) + i * wide} y="160" width={wide} height="76" />
           ))}
           <path className="axis" d="M10 160H450V236H10Z" />
         </svg>

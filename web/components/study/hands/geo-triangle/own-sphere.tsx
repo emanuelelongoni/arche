@@ -54,6 +54,8 @@ export default function OwnSphere() {
   const whole = x.map((q) => Math.round(16 * q));
   const least = whole.reduce(common) || 1;
   const flat = s && Math.abs(s.height) < 1e-9;
+  // Three corners in quarters never form an equilateral triangle, so a pole is not reached. The rounded height must not say so.
+  const height = !s ? "" : flat ? "0" : Math.abs(s.height) >= 0.9995 ? (s.height > 0 ? "between 0.999 and 1" : "between −1 and −0.999") : `about ${dec(s.height, 3)}`;
   const together = sides(t).findIndex((l) => l < 1e-9);
   const big = angles.findIndex((d) => d < -1e-9);
   const right = angles.findIndex((d) => Math.abs(d) < 1e-9);
@@ -90,7 +92,7 @@ export default function OwnSphere() {
           <Dial id="sphere-turn" label="Turn the sphere" value={turn} min={0} max={360} step={5} on={spin} says={`${turn} degrees`} />
           <div aria-live="polite">
             <p>{says}</p>
-            {s && <p>Height {dec(s.height, 3)}. The squares of the sides opposite to a, b, c are to each other as {whole.map((q) => q / least).join(" to ")}.{spot && !spot.front ? " The place is on the far side of the sphere." : ""}</p>}
+            {s && <p>Height {height}. The squares of the sides opposite to a, b, c are to each other as {whole.map((q) => q / least).join(" to ")}.{spot && !spot.front ? " The place is on the far side of the sphere." : ""}</p>}
           </div>
         </div>
       </div>

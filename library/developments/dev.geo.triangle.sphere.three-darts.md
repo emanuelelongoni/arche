@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.geo.triangle.parts.two-that-run-round, dev.geo.motions.right-angle.squared-paper]
 ---
 
-Throw three darts at a wall. You always aim at the same point, and no throw has an influence on another. Measured from the aim, the two coordinates of each hole are independent and have the normal law, with the same spread. The three holes are the corners of a triangle.
+Throw three darts at a wall. You always aim at the same point, and no throw has an influence on another. Measured from the aim, all six coordinates of the holes are independent and have the normal law, with the mean $0$ and the same variance. The three holes are the corners of a triangle.
 
 *How often does it have an obtuse angle?*
 
@@ -23,7 +23,7 @@ In exactly three quarters of all cases, a quarter for each corner. That is a str
 
 "A random triangle" has no meaning until one says how it is chosen. One might like to choose each corner anywhere in the plane, so that all places are equally likely. This is impossible: the plane consists of infinitely many equal squares. If each had the same chance, and this were not $0$, the chances would add up to more than $1$. If it were $0$, they would add up to $0$.
 
-So we use the law of a good dart player. The three throws are independent. The two coordinates of a dart are independent, too, and each has the [normal law][^normal] with the mean $0$ and the variance $1$. We need only two facts:
+So we use the law of a good dart player. The three throws are independent. The two coordinates of a dart are independent, too, and each has the [normal law][^normal] with the mean $0$ and the variance $1$. (Another variance is only another unit of length, and this changes no angle.) We need only two facts:
 
 - Let some numbers be independent, each with the normal law of mean $0$ and variance $1$. If one applies an orthogonal matrix to them, the new numbers are again independent, with the same law. ([This](/atom/prob.gaussian.maxwell) holds for any number of coordinates.)
 - The distance of a dart from the aim is larger than $\sqrt t$ with the probability $e^{-t/2}$.
@@ -98,7 +98,7 @@ Where are the triangles with two equal sides? Compare $y$ and $z$. They have for
 $y = z$ holds exactly if $\zeta$ is real, because turned forwards and backwards by a third of a turn a number has the same real part only if it is real. So these shapes form a circle through both poles, and through the point of the equator where $b = c$. For the two other pairs of sides one gets two more such circles.
 :::
 
-These three circles and the equator cut the sphere into *twelve* equal triangles. In each of them the sides have a fixed order of length and the corners a fixed sense of turning, and $6 \cdot 2 = 12$. If one forgets the names and the mirror image, one twelfth of the sphere is enough for all shapes.
+These three circles and the equator cut the sphere into *twelve* equal triangles. In the inside of each of them the sides have a fixed order of length and the corners a fixed sense of turning, and $6 \cdot 2 = 12$. If one forgets the names and the mirror image, one twelfth of the sphere is enough for all shapes.
 
 ::drills places
 
@@ -141,7 +141,9 @@ $$\int_0^\infty \tfrac12e^{-t/2}\,e^{-mt/2}\,dt = \frac1{1 + m} = \frac{1 - k}2 
 The part of the sphere above the height $k$ has the thickness $1 - k$. So by Archimedes its area is $2\pi(1 - k)$, and this is the same part $\frac{1 - k}2$ of $4\pi$.
 :::
 
-So the height is spread as the area is. And the direction of $\zeta$ is the direction of $Q$ minus that of $P$. These two are uniform, and they are independent of each other and of the sizes. So the difference is uniform, too, and independent of the height. *Each piece between two heights and two directions gets the probability of its area.* All other regions can be made from such pieces, in the limit.
+So the height is spread as the area is. And the direction of $\zeta$ is the direction of $Q$ minus that of $P$. These two are uniform, and they are independent of each other and of the sizes. So the difference is uniform, too, and independent of the height. *Each piece between two heights and two directions gets the probability of its area.* The two poles have the probability $0$ and the area $0$. Without them such pieces generate all regions for which one can speak of area (the Borel sets). And two finite measures that agree on all these pieces agree on [all these regions][^borel].
+
+[^borel]: This is the theorem on the uniqueness of measures. It applies because two pieces have a piece or nothing in common, and because the whole sphere without the poles is a piece, too.
 
 ::drills caps
 
@@ -173,7 +175,7 @@ It is $\frac34$, for this way of throwing. Was your reason one that speaks of th
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "At random" is only a question if one says how. Another law may give another number.
-- In a triangle one comparison of lengths, the median from $a$ with half the side $bc$, decides whether the angle at $a$ is acute, right or obtuse.
+- For three points that are not on one line one comparison of lengths, the median from $a$ with half the side $bc$, decides whether the angle at $a$ is acute, right or obtuse.
 - To see all shapes at once, divide by what does not count. The pairs of complex numbers other than $(0, 0)$, up to a common factor, form a sphere.
 - If a probability is a strikingly simple fraction, look for the space in which it is an area.
 :::

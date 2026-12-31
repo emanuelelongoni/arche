@@ -32,6 +32,8 @@ Statements of the atoms were read. Their certificates were not looked at.
 | The multiplier | `top.fixed.multiplier`. The text proves the first part itself |
 | The multiplier is kept by good names | `top.fixed.derivative-kept`. The text proves the case of the line |
 | The eigenvalues | `top.fixed.eigenvalues` |
+| The eigenvalues of a linear motion, looked at once in each unit of time | `top.fixed.flow-by-steps` (c) |
+| The distance of a level curve depends smoothly on the direction | `ana.contract.implicit-plane` |
 | Who comes in to a saddle | `top.hyperbolic-dynamics.stable`. That all other points of a small ball leave it is its definition of $W$ |
 | A height that cannot rise | `top.fixed.watching`, for flows `ana.plane-flows.lyapunov` |
 | Good names near a point whose multiplier is neither 0 nor of absolute value 1 | `ana.complex-dynamics.koenigs`, by the linked reading |
@@ -43,7 +45,7 @@ The other claims of the text are listed in `mathematics.yaml`, all without a cer
 
 ## Neighbours
 
-- The readings use the cosine key, the sine key, a race track, a pendulum and a bowl. None of these occurs here. The strip, the golden ratio as a multiplier, the friends in the field, Muller's rule and the lizards occur in no other text of the library (searched on 30 December in the inquiries, treatises, readings and pages, and in the inquiries and treatises of 150 branches).
+- The readings use the cosine key, the sine key, a race track, a pendulum and a bowl. The page only links to them, and the assignment `hurry-up` uses the two keys again. The main examples here are others. The strip, the golden ratio as a multiplier, the friends in the field, Muller's rule and the lizards occur in no other text of the library (searched on 30 December in the inquiries, treatises, readings and pages, and in the inquiries and treatises of 150 branches).
 - `x.ana.finfourier.midpoints` asks the opposite question about midpoints.
 - `dev.comb.genfun.solutions.recurrence-knows` proves Binet's formula by writing the sequence as a sum of two geometric ones. Here it falls out of the new names.
 - `contraction` asks when repeating finds a solution. Here the point is known.

@@ -53,6 +53,14 @@ for (let i = 0; i < 300; i++) {
   words(X.millWords(a, [x, X.mill(a, x)])), words(X.millWords(b, [x])), words(X.millWords(2, [0, Infinity]));
 }
 assert.match(X.millWords(1, [2, 0.5, -1, 2]), /After 3 steps the walk was back/);
+{ // near the edges of what is shown: no false 0, 1 or ∞
+  let y = 2;
+  for (let k = 0; k < 17; k++) y = X.mill(-0.3, y);
+  assert.match(words(X.millWords(-0.3, [2, y])), /a positive number less than/);
+  assert.match(X.millWords(1, [2, 1e10]), /a positive number more than/), assert.match(X.millWords(1, [1, 0]), /: \$0\.000\$/);
+  assert.match(words(X.stripWords([0.5, 2 ** -18], 1, 3)), /not on it/), assert.match(words(X.stripWords([0.5, 1 - 2 ** -18], 1, 3)), /right edge/);
+  assert.match(words(X.gameWords([[0.0002, 0.0002, 0.9996]], false)), /scissors more than/);
+}
 
 // the field: split, factors, the form, four friends
 for (let i = 0; i < 100; i++) {
@@ -113,7 +121,8 @@ close(X.near(2, 0.5), 1, 1e-12), assert(X.near(2, 0.49) < 1 && X.near(2, 0.51) >
 // the disc
 for (const k of Object.keys(X.angles)) for (let r = 2; r <= 45; r++) {
   const s = X.spin(X.angles[k], r / 100);
-  words(X.discWords(s));
+  const told = words(X.discWords(s)), d = s.way.map(([x, y]) => Math.hypot(x, y));
+  if (!s.gone) { const [, a, b] = told.match(/between \$([\d.]+)\$ and \$([\d.]+)\$/).map(Number); assert(a <= Math.min(...d) && b >= Math.max(...d) && b - a < Math.max(...d) - Math.min(...d) + 0.0021); }
   if (k === "golden" && r <= 30) assert(!s.gone && Math.min(...s.way.map(([x, y]) => Math.hypot(x, y))) > 0.6 * (r / 100));
 }
 for (let q = 1; q < 2000; q++) { const e = Math.abs(q * PHI - Math.round(q * PHI)); assert(e >= 1 / (4 * q)); }

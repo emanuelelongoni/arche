@@ -15,12 +15,14 @@ export function rowOf(p, n) {
   } while (q !== p);
   return row;
 }
+/** A mark in five decimals. After foldings it is never at an edge, so a rounded 0 or 1 is told by a bound. */
+const markAt = (x) => (x < 5e-6 ? "less than $0.00001$ from the left edge, but not on it" : x > 1 - 5e-6 ? "less than $0.00001$ from the right edge, but not on it" : `at ${Number(x.toFixed(5)) === x ? "" : "about "}$${x.toFixed(5)}$`);
 export function stripWords(way, p, n) {
   const e = way.map((x) => Math.abs(x - p / n)), k = way.length - 1;
   // a distance of less than 5e-16 is an exact hit, up to the rounding of the computer
   const far = (d) => (d < 5e-16 || d >= 5e-6 ? `it is $${d.toFixed(5)}$ away` : "it is less than $0.00001$ away");
-  if (!k) return `The mark is at $${way[0].toFixed(5)}$. From $\\frac{${p}}{${n}}$ ${far(e[0])}.`;
-  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is at $${way[k].toFixed(5)}$. From $\\frac{${p}}{${n}}$ ${far(e[k])}.`;
+  if (!k) return `The mark is ${markAt(way[0])}. From $\\frac{${p}}{${n}}$ ${far(e[0])}.`;
+  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is ${markAt(way[k])}. From $\\frac{${p}}{${n}}$ ${far(e[k])}.`;
 }
 
 // ladder: x → 1 + 1/x
@@ -51,8 +53,10 @@ export function name(a, x) {
   const p = (a + Math.sqrt(a * a - 4)) / 2;
   return x === Infinity ? 1 : (x - p) / (x - 1 / p);
 }
+/** The number in the mill. Only a true 0 is shown as 0, and only a true ∞ as ∞. */
+const number = (x) => (x === Infinity ? "∞" : x && Math.abs(x) < 0.0005 ? `a ${x > 0 ? "positive" : "negative"} number less than $0.001$ away from $0$` : Math.abs(x) >= 1e6 ? `a ${x > 0 ? "positive" : "negative"} number more than $999999$ away from $0$` : `$${show(x, 3)}$`);
 export function millWords(a, way) {
-  const n = way.length - 1, x = way[n], at = `After ${n === 1 ? "one step" : `${n} steps`}: ${x === Infinity ? "∞" : `$${show(x, 3)}$`}. `;
+  const n = way.length - 1, x = way[n], at = `After ${n === 1 ? "one step" : `${n} steps`}: ${number(x)}. `;
   const back = n && way.findIndex((y, i) => i && (y === way[0] || Math.abs(angle(y) - angle(way[0])) < 1e-9));
   if (a < 2) return at + (back > 0 ? `After ${back} steps the walk was back at its beginning.` : `In the new names each step turns by $${show((2 * Math.acos(a / 2) * 180) / Math.PI, 1)}°$.`);
   if (a === 2) return at + "In the new names each step goes one to the right.";
@@ -135,7 +139,7 @@ export const product = ([x, y, z]) => x * y * z;
 export const near = (w, h) => { const k = h / (3 + h * (w - 1)); return 1 - k * (w - 1) + k * k * (w * w + w + 1); };
 export function gameWords(way, more) {
   const n = way.length - 1, p = way[n], v = 27 * product(p), low = Math.min(...p), names = ["rock", "paper", "scissors"];
-  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} ${x < 0.0005 ? "less than $0.001$" : `$${x.toFixed(3)}$`}`).join(", ")}.`;
+  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} ${x < 0.0005 ? "less than $0.001$" : x >= 0.9995 ? "more than $0.999$, but less than $1$" : `$${x.toFixed(3)}$`}`).join(", ")}.`;
   const t = more ? ` The product is ${v < 0.0005 ? "less than $0.0005$" : `$${v.toFixed(4)}$`} times its largest value.` : "";
   return s + t + (more && v > 0.99995 ? " As far as one can see, the population is in balance." : low < 0.0005 ? ` There is hardly any ${names[p.indexOf(low)]} left.` : "");
 }
@@ -153,6 +157,6 @@ export function spin(alpha, r, n = 2000) {
 }
 export function discWords({ way, gone }) {
   if (gone) return `After ${gone} ${gone === 1 ? "step" : "steps"} the walk is more than $2$ away from $0$, and it does not come back.`;
-  const d = way.map(([x, y]) => Math.hypot(x, y)), all = [Math.min(...d), Math.max(...d)];
-  return `In ${way.length - 1} steps the distance from $0$ lay between $${all[0].toFixed(3)}$ and $${all[1].toFixed(3)}$. At the end it is $${d.at(-1).toFixed(3)}$.`;
+  const d = way.map(([x, y]) => Math.hypot(x, y)), low = Math.floor(1000 * Math.min(...d)) / 1000, high = Math.ceil(1000 * Math.max(...d)) / 1000;
+  return `In ${way.length - 1} steps the distance from $0$ lay between $${low.toFixed(3)}$ and $${high.toFixed(3)}$. At the end it is about $${d.at(-1).toFixed(3)}$.`;
 }

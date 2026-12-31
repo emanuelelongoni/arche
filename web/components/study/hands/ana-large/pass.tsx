@@ -33,7 +33,7 @@ export default function Pass() {
         <Said tall="14em">
           <p className="big">The average is {dec(mean, 4)}, and the largest value is {nice(top)}.</p>
           <p>The curve shows the real part once round the circle, with the positive real axis in the middle. The dashed curves are plus and minus the size. The straight line is the average.</p>
-          <p>{at === 0 ? "On this circle hardly anything has to cancel. What remains is one hill." : "The average is the same on every circle. Look for the one where the largest value is smallest."}</p>
+          <p>{at === 0 ? "On this circle the hill in the middle has the height 1. Outside the middle two thirds of the circle the size is at most 1 divided by 3 to the power n. For even n nothing is negative there, and for odd n nothing is positive." : "The average is the same on every circle. Look for the one where the largest value is smallest."}</p>
           <p>The picture is always drawn to the same height.</p>
         </Said>
       </div>

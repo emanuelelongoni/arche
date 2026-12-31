@@ -53,7 +53,7 @@ A row gives each lamp one of the values $0$ and $1$. A **rule** with $k$ places,
 If a rule keeps every card of a puzzle, it makes a solution from any solutions of the puzzle.
 :::
 
-There is nothing to prove, but there is something to win. The rule does not know the puzzle. It only knows which *kinds* of cards occur in it. Two cards are of the same kind if they say the same about different lamps, such as "$a$ or $b$ burns" and "$c$ or $d$ burns". A **box** holds certain kinds, and each of its cards may be used as often as one likes, for any lamps. So the rule works for every puzzle with cards of these kinds, with six lamps or with a million.
+There is nothing to prove, but there is something to win. The rule does not know the puzzle. It only knows which *kinds* of cards occur in it. Two cards are of the same kind if they say the same about different lamps, such as "$a$ or $b$ burns" and "$c$ or $d$ burns". A **box** holds certain kinds, and each of its cards may be used as often as one likes, for any lamps. So test the rule on one card of each kind that names different lamps, one for each place. If the rule keeps these, it keeps every card of these kinds, also one that names a lamp twice. For from equal columns the rule makes equal values. Then it works for every puzzle from the box, with six lamps or with a million.
 
 Now let some of the lamps stand behind a curtain. We see only the others. Which rows can one see when all cards are content? This is a condition on the lamps in front, and it may be one that stands on no card. We say that it can be **made** from the kinds of cards that were used. For example, take the lamps $a$, $x$, $b$, with $x$ behind the curtain, and the cards "$a$ and $x$ differ" and "$x$ and $b$ differ". In front one sees: $a$ and $b$ are alike.
 
@@ -168,7 +168,7 @@ Let $b$ be the middle one of the $b_i$. At least two of the $b_i$ are at most $b
 A wish consists of one or two sentences of the form $a - b \le d$ or $b - a \le e$. So the rule "the middle one" keeps each wish.
 :::
 
-From now on we allow quantities with any finite number of values. A **vote** is a rule $m$ with three places such that $m(x, x, y)$, $m(x, y, x)$ and $m(y, x, x)$ are always $x$. What it does with three different values does not matter to us. On two values there is only one vote, and "the middle one" is a vote for numbers.
+From now on we allow quantities with any finite number of values. A **vote** is a rule $m$ with three places such that $m(x, x, y)$, $m(x, y, x)$ and $m(y, x, x)$ are always $x$. What it does with three different values is left open here. But whether a vote keeps a card can depend on it, so one has to test the vote that one has chosen. On two values there is only one vote, and "the middle one" is a vote for numbers.
 
 :::piece regret
 :::
@@ -213,7 +213,7 @@ Let a puzzle have at least two quantities, let each card speak of at most two of
 
 (The first value is to occur in some allowed pair.) This is a fast method if the number $q$ of values is fixed. With $n$ quantities there are at most $n^2q^2$ pairs to strike out, and to find the next one takes at most about $n^3q^3$ steps.
 
-What about cards with more than two quantities? If a vote keeps such a card, it can be [replaced by cards about two](A:alg.corners.pairs) of its quantities each. For let a row look right at any two places. As before one goes from two places to three, to four and so on. At each step one has three rows that please the card, and each of them agrees with the given one except perhaps at one place, for each row another place. The vote of the three is the given row. So the law covers these cards too.
+What about cards with more than two quantities? If a vote keeps such a card, it can be [replaced by cards about two](A:alg.corners.pairs) of its quantities each. For let a row be given, and for any two places let some row please the card and agree with the given one there. We show the same for any $r$ places, first for $r = 3$, then for $4$, and so on. Choose three of the $r$ places, and leave out one of them each time. For the $r - 1$ others the step before gives a row that pleases the card and agrees with the given one there. At each of the $r$ places at least two of these three rows are right. So their vote pleases the card and agrees with the given row at all $r$ places. If these are all places of the card, the vote is the given row. So the law covers these cards too.
 
 :::try ways
 What does striking out mean for the wishes? The hours are whole numbers, and so are the bounds. Let $d_{ij}$ be the bound in $t_j - t_i \le d_{ij}$. Which new bound follows from $d_{ik}$ and $d_{kj}$? Think of $d_{ij}$ as the length of a road from $i$ to $j$.
@@ -365,6 +365,8 @@ Let $R$ be a condition on finitely many lamps that at least one row pleases, and
 
 So if the box holds finitely many kinds of cards, each question of this kind has a finite proof, whatever the answer is: a puzzle, or a rule and some rows. (Whether a rule keeps the box can then be tested on finitely many rows.) In algebra the same thought is at work in [the free algebra](R:dev.alg.laws.free-unique.nothing-equal-without-reason). Its elements are the terms, and two count as one if the laws make them equal. Here the solutions are the rules. *The rules know everything about what a box can do.* The more rules keep it, the less one can make from it.
 
+The law leaves out the condition that no row pleases. Here only the rules "always off" and "always on" count. If one of them keeps the box, all lamps off or all lamps on solve every puzzle from it, so there is no puzzle without a solution. If neither does, some card with $r$ places forbids that all its lamps are off, and some card with $s$ places forbids that all are on. Take $r + s - 1$ lamps. Lay the first card on any $r$ of them and the second on any $s$. In each row at least $r$ lamps are off or at least $s$ are on. So no row pleases all these cards.
+
 :::try tools
 The box holds only the card "exactly one of $a, b, c$ burns", and a card may name the same lamp twice. Make from it: "$a$ is off", "$a$ and $b$ differ", "$a$ or $b$ is off".
 +++ A hint
@@ -462,7 +464,7 @@ Divide the places into three groups. What does the card say directly?
 +++ Ours
 Let $f$ keep the card. If one divides the places into three groups $A, B, C$, then exactly one of $f(A), f(B), f(C)$ is $1$. For in each place one has the row in which only the lamp of its group burns. This is the statement of the task about three groups. With $A$ the set of all places and two empty groups it gives $f(\varnothing) = 0$ and $f(\text{all}) = 1$, for otherwise the number of ones would be $0$, $2$ or $3$. With $A$, $A'$ and the empty set it gives that exactly one of $A$ and $A'$ is strong. The last proof used nothing else. So one place decides.
 
-Such a rule keeps *every* condition. By the law "Made or prevented" one can make every condition that some row pleases from this card alone.
+Such a rule keeps *every* condition. By the law "Made or prevented" one can make every condition that some row pleases from this card alone. One can also make the condition that no row pleases. Lay the card on any three of four lamps. These are four cards, and they demand $4$ burning lamps in all, if one counts card by card. But each burning lamp is counted three times, and $4$ is not divisible by $3$.
 :::
 
 A single card, "exactly one of three", contains all others. A rule that keeps this card only gives back one of the solutions that one had already. And for the same reason *every* puzzle about lamps can be turned into one of these: replace each card by a small puzzle that makes it.
@@ -535,7 +537,7 @@ Replace each card $R$ of a puzzle by $R^*$, always with the same lamp $s$. If th
 (Thomas Schaefer, 1978) Take a box with finitely many kinds of cards about lamps. If one of the six good rules keeps it, there is a fast method for all puzzles from the box. If none does, every puzzle whose cards speak of at most three lamps each can be translated by a fast method into one from this box: the one has a solution exactly if the other has.
 :::
 
-For "always off" and "always on" one only looks whether the cards are content with this one row. For the other four rules we found the methods. In the second case there are only finitely many kinds of cards about at most three lamps. Each of them has to be made only once, and then each single card is replaced by a fixed small puzzle. So the law is proved. Three lamps are no real limit. A card about more lamps says the same as several cards that exclude one row each: "at least one lamp is different from this row". And such a card can be [cut into cards about three](A:logic.complexity.three-sat), with further lamps behind the curtain.
+For "always off" and "always on" one only looks whether the cards are content with this one row. For the other four rules we found the methods. In the second case there are only finitely many kinds of cards about at most three lamps. For each kind $R$ one prepares once a small puzzle that makes $R$, or one that makes $R^*$ if swapping keeps the box. Then each single card is replaced by a copy of it. Each copy gets hidden lamps of its own, but the lamp $s$ is the same one in all copies. So the law is proved. Three lamps are no real limit. A card about more lamps says the same as several cards that exclude one row each: "at least one lamp is different from this row". And such a card can be [cut into cards about three](A:logic.complexity.three-sat), with further lamps behind the curtain.
 
 If there were a fast method for a single box of the second kind, there would be one for all puzzles whose cards speak of at most three lamps, and [for thousands of other problems](A:logic.complexity.np-facts) that seem to have nothing to do with lamps. Nobody has found one, and nobody has proved that there is none.
 
@@ -555,7 +557,7 @@ Four quantities have one of the values $R$, $P$, $S$ each. We know three solutio
 
 *Mix two rows at a time, and make the row that is wanted.* What you have made you may use again.
 
-One has to think about the order, for here brackets matter: $(RP)S = PS = S$, but $R(PS) = RS = R$. So "mix all solutions" makes no sense, and the way to the darkest solution is blocked. The rule seems weak. And yet there is [a fast method](https://arxiv.org/abs/1104.4993) for all puzzles whose cards it keeps. Andrei Bulatov found it.
+One has to think about the order, for here brackets matter: $(RP)S = PS = S$, but $R(PS) = RS = R$. So "mix all solutions" makes no sense, and the way to the darkest solution is blocked. The rule seems weak. And yet for each box with finitely many kinds of cards that it keeps there is [a fast method](https://arxiv.org/abs/1104.4993). Andrei Bulatov found it.
 
 With three colours it is different. A map is to be coloured so that neighbouring countries differ. This is a puzzle with three values and with a single kind of card, "$x$ and $y$ are different". One lays such a card for any two neighbouring countries.
 
@@ -607,7 +609,7 @@ Suppose that $w$ keeps the card. Then two rows that differ at every place have d
 
 For lamps this is only another way to say what we know. But the sentence makes sense for any number of values. Tomás Feder and Moshe Vardi conjectured that also there nothing is in between, and algebraists found out where the border should lie: at the impartial rules. *Take a box with finitely many kinds of cards about quantities with finitely many values, and let it contain for each value $v$ the card "this quantity has the value $v$". If an impartial rule keeps the box, there is a fast method for all its puzzles. If none does, every puzzle whose cards speak of at most three lamps can be translated into one of its puzzles by a fast method.* The second half was known for some time. The first half was proved in 2017 by [Andrei Bulatov](https://arxiv.org/abs/1703.03021) and [Dmitriy Zhuk](https://arxiv.org/abs/1704.01914), independently of each other. We do not use this theorem, and its proof is long.
 
-Look at what decides. No picture, no size, no clever trick for the single case, but the question whether certain equations have a solution, and the unknown is an operation. *Equations divide the boxes: on the one side each box has a fast method, and on the other side a fast method for a single box would give one for all those problems for which nobody has found one.*
+Look at what decides. No picture, no size, no clever trick for the single case, but the question whether certain equations have a solution, and the unknown is an operation. *Equations divide the boxes: on the one side each box has a fast method, and on the other side a fast method for a single box would give one for every question for which a "yes" has a short text that can be checked quickly.* [These questions](A:logic.complexity.np-facts) are called NP.
 
 Two things the rules do not know. They speak of a box and not of a single puzzle. A map can be easy to colour, although the card "different" with three colours is kept by no impartial rule at all. And they need finitely many values. With the whole numbers and the cards "$x + y = z$", "$xy = z$" and "$x = 1$" one can write down every equation between whole numbers, and [for these there is no method at all](A:logic.diagonal.mrdp), neither a fast one nor a slow one.
 
@@ -668,18 +670,18 @@ So nobody's vote counts for anything, and still the votes decide. Such rules exi
 
 ## Still open
 
-**Fast or not?** Is there a fast method for puzzles with the card "exactly one of three burns"? Then there would be one for each box with finitely many kinds of cards about lamps. This is the question whether P equals NP.
+**Fast or not?** Is there a fast method for puzzles with the card "exactly one of three burns"? Then there would be one for each box with finitely many kinds of cards about lamps, and for every question in NP. The other way round, whether a given row solves a puzzle can be checked quickly. So if P equals NP, a fast method tells whether there is a solution, also if some lamps are fixed. Then one fixes one lamp after another, each time so that there is still a solution, and finds one. So this is the question whether P equals NP.
 
-**Six colours.** Somebody promises that a map of countries and borders, not necessarily a flat one, can be coloured with three colours. But they do not say how. You may use more colours. With $5$ colours it is still hard. [Libor Barto, Jakub Bulín, Andrei Krokhin and Jakub Opršal](https://arxiv.org/abs/1811.00970) proved: if a fast method could tell the maps that can be coloured with three colours from those that cannot be coloured even with five, there would be a fast method for all boxes about lamps too. And whoever could always find the five colours in time could tell these maps apart: let the method run as long as it may, and look whether what it gives is a colouring. The proof looks at the rules that lead from colourings with three colours to colourings with five. For $6$ colours the same was [not known in February 2026](https://arxiv.org/abs/2602.05904), if one assumes only that P is not NP.
+**Six colours.** Somebody promises that a map of countries and borders, not necessarily a flat one, can be coloured with three colours. But they do not say how. You may use more colours. With $5$ colours it is still hard. [Libor Barto, Jakub Bulín, Andrei Krokhin and Jakub Opršal](https://arxiv.org/abs/1811.00970) proved: if a fast method could tell the maps that can be coloured with three colours from those that cannot be coloured even with five, there would be a fast method for each box with finitely many kinds of cards about lamps too. And whoever could always find the five colours in time could tell these maps apart: let the method run as long as it may, and look whether what it gives is a colouring. The proof looks at the rules that lead from colourings with three colours to colourings with five. For $6$ colours the same was [not known in February 2026](https://arxiv.org/abs/2602.05904), if one assumes only that P is not NP.
 
 :::answer 3
-**What does a puzzle betray when one mixes its solutions?** Answer for the last time. What do the rules say about a box, what do they buy, and what does it mean if there are none?
+**What does a puzzle betray when one mixes its solutions?** Answer for the last time. What do the rules say about a box, what do they buy, and what does it mean if none of the six good ones keeps it?
 :::
 
 :::ours
-**Our answer.** If a mix of solutions is no solution, the rule does not keep some card. If every mix is a solution again, the rule keeps the set of all solutions, though perhaps not each single card. So for a box one tests the rules on each kind of card by itself, and the rules know everything that can be made from the box. If a condition that some row pleases cannot be made from the cards, a rule shows it, with a few rows. If no rule shows it, one can make it, by the puzzle whose solutions are the rules themselves.
+**Our answer.** If a mix of solutions is no solution, the rule does not keep some card. If every mix is a solution again, the rule keeps the set of all solutions, though perhaps not each single card. So for a box one tests the rules on each kind of card by itself, and the rules know everything that can be made from the box. If neither "always off" nor "always on" keeps it, one can make a puzzle without a solution. If a condition that some row pleases cannot be made from the cards, a rule shows it, with a few rows. If no rule shows it, one can make it, by the puzzle whose solutions are the rules themselves.
 
-Rules are also methods. If "both" keeps the cards, one switches on what must burn. If a vote does, one never regrets anything. If $x + y + z$ does, a short list knows all solutions. For lamps, if any rule helps, then one of these does, or the mirror image of "both", or one of the two that ask nobody. Otherwise a single place decides alone. Then every puzzle whose cards speak of at most three lamps can be translated into one from this box, and nobody knows a fast method.
+Rules are also methods. If "both" keeps the cards, one switches on what must burn. If a vote does, one never regrets anything. If $x + y + z$ does, a short list knows all solutions. For lamps, if any rule helps, then one of these does, or the mirror image of "both", or one of the two that ask nobody. Otherwise each rule that keeps the box gives back the value of a single place, or this value swapped. Then every puzzle whose cards speak of at most three lamps can be translated into one from this box, and nobody knows a fast method.
 
 The proof that a rule for the country with our three demands only follows one voter, and the proof that mixing does not help with "exactly one of three", are the same proof: divide the voters into three groups, and exactly one of them is strong.
 :::

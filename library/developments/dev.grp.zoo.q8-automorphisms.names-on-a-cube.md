@@ -117,7 +117,7 @@ $$xy = (1\,3\,4\,2) \quad\text{and}\quad x'y' = (3\,4) .$$
 The first has order four, the second order two.
 :::
 
-*The product tells.* A symmetry carries $xy$ to $x'y'$, so these must have the same order as well, and the same holds for every other expression in $x$ and $y$. In $S_4$ there are $8$ circles of three and $6$ circles of four, so $48$ pairs, and each pair generates $S_4$, [by the same argument as for these two](/atom/grp.self.false-orders-suffice). But one symmetry can carry a given pair only to one other pair. If all $48$ could be reached, there would be at least $48$ symmetries. [There are only $24$](/atom/grp.permutations.aut-of-sn).
+*The product tells.* A symmetry carries $xy$ to $x'y'$, so these must have the same order as well, and the same holds for every other expression in $x$ and $y$. In $S_4$ there are $8$ circles of three and $6$ circles of four, so $48$ pairs, and each pair generates $S_4$, [by the same argument as for these two](/atom/grp.self.false-orders-suffice). But one symmetry carries a given pair to exactly one pair, possibly to itself. If all $48$ could be reached, there would be at least $48$ symmetries. [There are only $24$](/atom/grp.permutations.aut-of-sn).
 
 ::drills no-symmetry
 

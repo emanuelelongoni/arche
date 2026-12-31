@@ -55,7 +55,7 @@ Now let there be many equations. Or, in the language of rings, let $A\ne0$ be a 
 :::pause
 What should one do if no equation holds between $x_1,\dots,x_n$? And if there is one, $f(x_1,\dots,x_n)=0$?
 +++
-In the first case take the $x_i$ themselves. In the second case turn: with $u_i=x_i-c_ix_n$ for $i<n$ and good $c_i$, the element $x_n$ is integral over $K[u_1,\dots,u_{n-1}]$. So $A$ is integral over the smaller ring $B=K[u_1,\dots,u_{n-1}]$. This ring has only $n-1$ generators. Ask the same question about $B$.
+In the first case take the $x_i$ themselves. In the second case turn: with $u_i=x_i-c_ix_n$ for $i<n$ and good $c_i$, the element $x_n$ is integral over $K[u_1,\dots,u_{n-1}]$. So $A=B[x_n]$ is integral over the ring $B=K[u_1,\dots,u_{n-1}]$ inside it. Perhaps $B=A$, but the list of generators has become shorter: it has $n-1$ members. Ask the same question about $B$ and this list.
 :::
 
 After at most $n$ rounds this ends. Let us do it once by hand.
@@ -78,7 +78,7 @@ It is monic in $z$ of degree $3$. So $z$ is integral over $\mathbb C[u]$, and th
 3. One, namely $u=x-y$. From $z=0$, $z=1-u$ and $z=1+u$ one gets three lines: the points $(u,0,0)$, the points $(1,\,1-u,\,1-u)$ and the points $(-1,\,-1-u,\,1+u)$. These are all solutions, for $x\cdot xy=y$ means $(x^2-1)\,y=0$. Over each $u$ lies one point of each line. These are three different points, except for $u=1$ and $u=-1$. There two of them are equal, and two points are left. For $x$ itself this would be wrong: over $x=1$ lies a whole line.
 :::
 
-In general one goes on in the same way with the smaller ring. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
+In general one goes on in the same way with $B$ and the shorter list. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
 
 :::atom ring.comm.normalisation | Noether's normalisation lemma
 Let $K$ be a field, and let the commutative ring $A\ne0$ contain $K$ and be generated over $K$ by $x_1,\dots,x_n$. Then there are $d\le n$ and elements $y_1,\dots,y_d\in A$ that satisfy no polynomial equation with coefficients in $K$ except the trivial one, such that $A$ is integral over $K[y_1,\dots,y_d]$.
@@ -123,7 +123,7 @@ So among the highest powers that the terms bring there is one that is the larges
 
 ::live ring-zeros/weights
 
-With more unknowns one takes $u_i=x_i-x_n^{e^i}$, and numbers with $n$ digits. This works over every field. The price is a higher degree, so there may be more points above each point.
+With more unknowns one takes $u_i=x_i-x_n^{e^i}$, and numbers with $n$ digits. This works over every field. But the degree in $x_n$ can become higher than after a turn, and then the bound for the number of points above a point is higher too.
 
 :::pause
 Do it for $xy(x+y)=1$ over $\mathbb F_2$. Is $e=2$ enough, although the exponent $2$ occurs? Which equation do you get for $y$?

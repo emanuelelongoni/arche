@@ -1,0 +1,25 @@
+id: x.ana.fractals.climb
+kind: problem
+cluster: ana-fractals
+status: draft
+title: How much one climbs on the way
+gist: Compute exactly how many metres one goes up and down on a polygon with a power of two many sides.
+body: |-
+  Let $f(x)=\sum_{n\ge0}\frac{s(2^nx)}{2^n}$, where $s(u)$ is the distance from $u$ to the nearest integer. Divide $[0,1]$ into $2^{2q}$ equal parts, $q\ge1$, and let $H_q$ be the sum of the numbers $|f(x_i)-f(x_{i-1})|$ over neighbouring points of division. Show that
+  $$H_q=\sum_{j=0}^{q-1}\binom{2j}j\frac1{4^j}=\frac{2q}{4^q}\binom{2q}q,$$
+  and conclude that $H_q\ge\sqrt q$. What are $H_1$, $H_2$ and $H_3$?
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.roofs
+  capability: read
+  reason: Know the function and what a halving does to a chord.
+exercises:
+- atom: ana.fractals.roofs
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

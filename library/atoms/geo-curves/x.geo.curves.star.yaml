@@ -1,0 +1,23 @@
+id: x.geo.curves.star
+kind: problem
+cluster: geo-curves
+status: draft
+title: The area of a star with four points
+gist: Find an area from the curve around it, and decide on which side the inside lies without looking at a picture.
+body: The *astroid* is the curve $\gamma(t)=(\cos^3t,\sin^3t)$ for $0\le t\le2\pi$. Show that it has no crossings, and find
+  the area inside. Decide from your calculation whether the curve keeps its inside on the left. Then find the area inside
+  the ellipse $(a\cos t,b\sin t)$ with $a,b>0$ in the same way.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.inside-once
+  capability: read
+  reason: Know how an integral along the curve gives the area.
+exercises:
+- atom: geo.curves.inside-once
+  capability: apply
+cue: unnamed
+difficulty:
+- length

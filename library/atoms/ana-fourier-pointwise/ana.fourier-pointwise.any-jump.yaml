@@ -1,0 +1,34 @@
+id: ana.fourier-pointwise.any-jump
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: The same overshoot at every jump
+gist: 'A function may be as irregular as it likes elsewhere: beside a jump between two gently changing pieces its partial
+  sums overshoot by the fixed share of the jump.'
+body: |-
+  Let $f$ be periodic and integrable, let $c\in\mathbb R$, $0<\delta\le\frac12$ and $L\ge0$, and suppose that $|f(x)-f(y)|\le L|x-y|$ whenever $x$ and $y$ both lie in $(c-\delta,c)$ or both lie in $(c,c+\delta)$. This holds, for example, if $f$ has a derivative on each side of $c$ that stays bounded near $c$. Then the limits $f(c-)$ from the left and $f(c+)$ from the right exist. Let $J=f(c+)-f(c-)$ be the jump, and let $G=\frac1\pi\int_0^\pi\frac{\sin v}v\,dv$ be the number in [[ana.fourier-pointwise.gibbs]].
+
+  (a) For every real $u$
+  $$S_Nf\Bigl(c+\frac u{2N+1}\Bigr)\to\frac{f(c-)+f(c+)}2+\frac J\pi\int_0^{\pi u}\frac{\sin v}v\,dv.$$
+  For $u=1$ the limit is $f(c+)+\bigl(G-\frac12\bigr)J$.
+
+  (b) Let $f$ be real and $J>0$. For every $\varepsilon>0$ there is $\eta_0\in(0,\delta)$ such that for every $\eta\in(0,\eta_0]$ and all sufficiently large $N$ the largest value of $S_Nf$ on $[c-\eta,c+\eta]$ differs from $f(c+)+\bigl(G-\frac12\bigr)J$ by at most $\varepsilon$, and the least value from $f(c-)-\bigl(G-\frac12\bigr)J$ by at most $\varepsilon$.
+
+  (c) Let $0<\eta<\frac\delta2$. Then $S_Nf\to f$ uniformly on the set of all $x$ with $\eta\le|x-c|\le\delta-\eta$.
+
+  So near the jump the sums rise too high by the share $G-\frac12$ of the jump, which is between $0.08$ and $0.09$. This excess does not become smaller for large $N$. Only its place moves to $c$. The value $f(c)$ plays no part, nor does the behaviour of $f$ far from $c$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know the partial sums of an integrable function and their kernel.
+- atom: ana.fourier-pointwise.gibbs
+  capability: read
+  reason: Know the overshoot of the sawtooth function.
+relations:
+- relation: generalises
+  target: ana.fourier-pointwise.gibbs
+  reason: There the function is one sawtooth. Here it is any function that changes gently on both sides of the jump.

@@ -172,9 +172,10 @@ export function mountWay(root) {
     const chapters = Map.groupBy([...own].filter((i) => D.readings[i]), (i) => R[i].q);
     mount.walked = (q) => (chapters.get(q) ?? []).every(has);
     mount.show({
-      goals: l.map((x) => ({ want: new Set([...x.want].filter((i) => D.readings[i])), ink: ink(x.id) })),
+      goals: l.map((x) => ({ want: new Set([...x.want].filter((i) => D.readings[i])), ink: ink(x.id), subject: D.subjects.findIndex((t) => `subject-${t.id}` === x.id) })),
       had: has,
       next: i === undefined ? [] : [{ i, ink: [28, 52, 38] }],
+      order: (ways ? left(ways[0]) : p.order).map((i) => R[i].q),
     });
   };
   const close = () => {

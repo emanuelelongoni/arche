@@ -6,7 +6,7 @@ import { Scene, Signs } from "./Scene";
 /** A page of the higher levels: one argument, or one history, beside one scene that the text moves. */
 export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" | "arc" | "turn" }) {
   return (
-    <div className="treatise" data-style={t.name}>
+    <div className="treatise light-day" data-style={t.name}>
       <Header immersive />
       <main>
         <Signs>

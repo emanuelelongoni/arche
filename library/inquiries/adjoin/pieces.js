@@ -16,17 +16,17 @@ const say = (node, words) => (node.innerHTML = inline(words));
 
 export const pieces = {
   keys(box) {
-    let now = X.zero, past = [], got = new Set(), best = [Infinity, X.zero], goal = 0, presses = 0;
+    let now = X.zero, past = [], got = new Set(), best = X.gap(X.zero), goal = 0, presses = 0;
     const shown = el('<div class="keys__shown" aria-live="polite"></div>'), says = line();
     const draw = (note = "") => {
-      const v = X.value(now), t = X.targets[goal], hit = X.targets.findIndex((u) => u.at && X.same(u.at, now));
+      const t = X.targets[goal], hit = X.targets.findIndex((u) => u.at && X.same(u.at, now));
       if (hit >= 0) got.add(hit);
-      const far = Math.abs(v - Math.sqrt(3));
-      if (far < best[0]) best = [far, now];
+      const far = X.gap(now);
+      if (far < best) best = far;
       const b = el("<b></b>"), digits = el("<span></span>");
       say(b, `$${X.exact(now)}$`), (digits.textContent = X.digits(now)), shown.replaceChildren(b, digits);
       goals.childNodes.forEach((b, i) => b.classList.toggle("keys__got", got.has(i)));
-      say(says, note || (hit >= 0 ? `This is $${X.targets[hit].name}$, after ${X.many(presses, "press", "presses")}.` : t.at ? `Wanted: $${t.name}$, rounded ${X.digits(t.at)}.` : `Wanted: $\\sqrt3$, rounded 1.73205081. The nearest number so far is ${best[0] < 1e-8 ? "less than 0.00000001" : best[0].toFixed(8)} away.`));
+      say(says, note || (hit >= 0 ? `This is $${X.targets[hit].name}$, after ${X.many(presses, "press", "presses")}.` : t.at ? `Wanted: $${t.name}$, rounded ${X.digits(t.at)}.` : `Wanted: $\\sqrt3$, rounded 1.73205081. The nearest number so far is ${X.gapWords(best)} away.`));
       act.children[4].disabled = !past.length;
     };
     const go = (k) => () => {
@@ -124,9 +124,9 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       seg(svg, [[-205, 0], [205, 0]], "bill__axis"), seg(svg, [[0, -205], [0, 205]], "bill__axis");
-      const free = X.owned(G, bought), K = 185 / e.view, n = e.roots.length, [far, size] = X.marks(e.roots, K);
-      e.roots.forEach(([x, y], i) => {
-        const g = S("g", {}, svg), p = [x * K, -y * K], mine = bought.includes(i), gift = !mine && free.includes(i);
+      const free = X.owned(G, bought), K = 185 / e.view, n = e.roots.length, places = e.roots.map((z) => X.place(z, K)), [far, size] = X.marks(places);
+      places.forEach((p, i) => {
+        const g = S("g", {}, svg), mine = bought.includes(i), gift = !mine && free.includes(i);
         dot(g, p, far, "bill__far"), dot(g, p, size, mine ? "bill__root bill__root--mine" : gift ? "bill__root bill__root--free" : "bill__root");
         if (mine) text(g, [p[0], p[1] + 6], "bill__num", bought.indexOf(i) + 1);
         press(g, `Root ${i + 1}`, () => {

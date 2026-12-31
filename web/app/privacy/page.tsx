@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
           <h2>If you have an account</h2>
           <p>
-            We keep your email address, to sign you in, and what you write, answer and keep, so that you have it on all your devices. One cookie remembers that you are signed in. We need these to give you the account, and you are free not to have one. The people who run the site can technically reach the database, and look at what you wrote only if you ask for help or something is broken.
+            We keep your email address, to sign you in, and what you write, answer and keep, so that you have it on all your devices. One cookie remembers that you are signed in. We need these to give you the account, and you are free not to have one. The people who run the site can technically reach the database, and look at what you wrote only if you ask for help or something is broken. That holds for your comments and highlights too: no other reader sees them, and neither do those who edit the texts, unless they also run the site.
           </p>
           <p>It stays until you delete it. Every night a copy of all accounts is put away in case of an accident, and each copy is thrown away after 30 days, so what you delete is gone from those too by then. If you delete only what you wrote, a list of which pages and whiteboards there were stays with the account, without what was on them, so that your other devices delete them too.</p>
 
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
 
           <h2>If you let an assistant see your study</h2>
           <p>
-            Only if you connect an assistant of your choice, such as Claude, and allow it, does it get what you did here when it asks: your answers and when you gave them, what is proposed to you, your aim, what you seem to know, the last things you wrote, and what reviews said. We do not give it your name or address. We keep which assistants you let in, since when, and when each last asked. What it gets goes to the company behind it, which is then responsible for it under its own terms. You can end the access at any time in <Link href="/account">your account</Link>, but what the assistant has already seen stays with that company.
+            Only if you connect an assistant of your choice, such as Claude, and allow it, does it get what you did here when it asks: your answers and when you gave them, what is proposed to you, your aim, what you seem to know, the last things you wrote, and what reviews said. It does not get your comments and highlights on a page. We do not give it your name or address. We keep which assistants you let in, since when, and when each last asked. What it gets goes to the company behind it, which is then responsible for it under its own terms. You can end the access at any time in <Link href="/account">your account</Link>, but what the assistant has already seen stays with that company.
           </p>
 
           <h2>If you report a mistake</h2>

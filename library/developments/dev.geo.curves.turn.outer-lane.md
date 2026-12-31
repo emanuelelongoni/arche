@@ -89,7 +89,7 @@ All pairs $0 \le s \le t \le L$ form a triangle. On its long side, where $s = t$
 [^corner]: *Near the long side* divide $\gamma(t) - \gamma(s)$ by $t - s$. This is the mean of $T$ between $s$ and $t$, and it tends to $T(s_0)$ if both places tend to $s_0$. *Near the corner* $s$ is a little after the start and $t$ a little before the end. The way from $\gamma(t)$ over the start to $\gamma(s)$ has the length $s + L - t$. If one divides $\gamma(t) - \gamma(s)$ by this length, one gets minus the mean of $T$ on this way, and it tends to $-T(0)$. The limits have the length $1$, so they are also the limits of the directions.
 
 :::figure triangle
-Each point of the triangle is a pair of places on the road, and it carries the direction of a chord. On the long side there are the directions of the road itself, and in the corner $(0, L)$ there is $-T(0)$. Instead of the long side one can go along the two others.
+Each point of the triangle is a pair of places on the road. Inside and on the two short sides, except at the corners, it carries the direction of a chord. On the long side there are the directions of the road itself, and in the corner $(0, L)$ there is $-T(0)$: these are the limits. Instead of the long side one can go along the two others.
 :::
 
 [On a triangle one can choose the angle of a continuous direction continuously](/read/dev.top.loops.degree-homotopy.four-bearings), as on a square. So from the corner $(0, 0)$ to the corner $(L, L)$ this angle changes by the same amount, whichever way one takes. Along the long side the change is $\theta(L) - \theta(0) = 2\pi m$. We go along the other two sides and count there.
@@ -159,7 +159,7 @@ Two closed roads in the plane, with crossings allowed, can be changed into each 
 
 ::drills wire
 
-In space neither lanes nor left and right are left. [What a closed way in space still has to do](/read/dev.geo.curves.knots.two-full-turns) is a question of its own.
+In space the direction of the road alone no longer says where left and right are. For a lane one has to choose a direction across the road at each place. [What a closed way in space still has to do](/read/dev.geo.curves.knots.two-full-turns) is a question of its own.
 
 ## What to take with you
 

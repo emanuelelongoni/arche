@@ -24,6 +24,8 @@ Titles and statements of the atoms were read. Their certificates were not looked
 
 | Claim | Atom |
 |---|---|
+| With finitely many situations one walks along a tail and then goes round a ring, and both together are at most as long as the number of situations | `top.orbits.tail-and-cycle` (c) |
+| Each raisin has a late place, and the fold takes late places to late places | `top.orbits.limit-set-basics` (a) and (c). The text also proves it for the strip |
 | Near every place there is a raisin that comes near to every place | `top.orbits.one-orbit-everywhere` |
 | A finite limit set is a single ring, for continuous steps in compact metric spaces | `top.orbits.finite-limit-set` |
 | The share of a letter tends to one half with probability $1$ | `prob.limits.normal-numbers`. If the place is not a fraction with a power of $2$ as denominator, and the digit number $0$ is taken to be $0$, the letter number $n + 1$ is $L$ exactly if the binary digits $n$ and $n + 1$ agree. The places left out are countably many and have the chance $0$. So the share follows from the shares of the blocks of two digits |
@@ -34,7 +36,7 @@ Titles and statements of the atoms were read. Their certificates were not looked
 | One program runs all programs | `logic.diagonal.universal`, cited and not proved in the text |
 | No program decides whether programs stop | `logic.diagonal.halting` |
 
-The other claims of the text are listed in `mathematics.yaml`, all without a certificate.
+The claims that were chosen to be formalised by themselves are in `mathematics.yaml`. None of them has a certificate yet.
 
 ## Neighbours
 

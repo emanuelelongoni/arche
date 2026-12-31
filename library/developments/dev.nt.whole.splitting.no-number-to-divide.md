@@ -101,10 +101,8 @@ We [use this without its proof][^conjugate]. It shows once more why $P$ does not
 [^conjugate]: [The whole argument](/atom/nt.ideals.norm). For $P$ we have just checked the first formula by hand.
 
 :::note
-*What $s$ does to $P$.* Each element of $P$ is $3x + (-1 + s)y$ with exactly one pair of integers $x, y$. Multiplication by $s$ sends $3$ to $1 \cdot 3 + 3(-1 + s)$, and it sends $-1 + s$ to $-2 \cdot 3 - (-1 + s)$. So it is the integer matrix $\begin{pmatrix}1&-2\\3&-1\end{pmatrix}$, and the square of this matrix is $-5$. If $P$ consisted of the multiples of one number $\alpha$, then in the basis $\alpha$, $s\alpha$ the matrix would be $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$. [Up to an integer change of basis][^matrices] there are exactly two integer matrices of size two with the square $-5$. As $P$ does not consist of the multiples of one number, ours is not the second one in another basis. So it belongs to the other class.
+*What $s$ does to $P$.* Each element of $P$ is $3x + (-1 + s)y$ with exactly one pair of integers $x, y$. Multiplication by $s$ sends $3$ to $1 \cdot 3 + 3(-1 + s)$, and it sends $-1 + s$ to $-2 \cdot 3 - (-1 + s)$. So it is the integer matrix $\begin{pmatrix}1&-2\\3&-1\end{pmatrix}$, and the square of this matrix is $-5$. If $P$ consisted of the multiples of one number $\alpha$, then in the basis $\alpha$, $s\alpha$ the matrix would be $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$. Up to an integer change of basis there are [exactly two integer matrices of size two with the square $-5$](/atom/mod.grid.minus-five). As $P$ does not consist of the multiples of one number, ours is not the second one in another basis. So it belongs to the other class.
 :::
-
-[^matrices]: [Both matrices, and why there is no third class](/atom/mod.grid.minus-five).
 
 When can an ideal not be split any more? For numbers there were two answers, and the strong one was called *prime*. We take the same word: an ideal $J$ other than $0$ and $\mathcal O$ is [a prime ideal][^prime] if it contains a product only if it contains one of the factors.
 

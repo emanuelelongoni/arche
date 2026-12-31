@@ -19,7 +19,7 @@ Now begin with a bead of another size, somewhere else in the ring. Again exactly
 In a *chain* each bead touches the one before from outside, and it is not the one before the last. So one begins with a bead, chooses one of its two neighbours, and then the rest is fixed. Beads that are not neighbours in the chain may overlap.
 
 :::write guess line | Write your guess
-For which rings and coins does the last bead touch the first one? Does it matter where one begins? What could one look at to decide it?
+For which rings and coins does the chain ever come back to its first bead? Does it matter where one begins? What could one look at to decide it?
 :::
 
 ::live geo-circles/own-beads
@@ -40,7 +40,7 @@ So a bead has two neighbours, and one gets them by a turn by $2\alpha$ in the on
 
 $$\sin\frac{\pi q}n = \frac{R - r}{R + r} \qquad\text{for a whole number } q \text{ with } 0 < q < \tfrac n2 .$$
 
-Here $q$ is the number of times that the chain goes round in these $n$ steps. If $q$ and $n$ have a common divisor, it was home earlier: for the first time after $\frac n{\gcd(n, q)}$ steps. For a coin out of the middle we count the rounds in the same way, after both circles have been given one centre.
+Here $q$ is the number of times that the chain goes round in these $n$ steps. It was home for the first time after $\frac n{\gcd(n, q)}$ steps. So it was home earlier exactly if $q$ and $n$ have a common divisor greater than $1$. For a coin out of the middle we count the rounds in the same way, after both circles have been given one centre.
 
 :::pause
 Four beads that go round once: what is $R : r$? And why does nothing close with four beads for $R = 6$ and $r = 1$?
@@ -148,7 +148,7 @@ Since $z'$ lies outside the ring, the inside of the ring goes to the inside of i
 :::
 
 :::recall guess
-It depends only on the two circles and not on the first bead. One looks at them after an inversion that gives them one centre: a chain comes back to its first bead exactly if the angle from bead to bead is a rational part of a full turn. This was your guess:
+It depends only on the two circles and not on the first bead. If the coin touches the ring, an inversion makes them two parallel walls, and no chain comes back. Otherwise there is an inversion that gives them one centre, or they have one already. In this picture a chain comes back to its first bead exactly if the angle from bead to bead is a rational part of a full turn. This was your guess:
 :::
 
 There is one thing that we cannot do yet. To see how many beads fit, must one always carry out the inversion? The numbers $6$, $1$, $1$ should be enough. [They are](/read/dev.geo.circles.number.six-beads-twice).
@@ -161,7 +161,7 @@ For polygons between two conics [something very similar is true](/read/dev.geo.c
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A figure closes for every beginning or for none if all beginnings can be carried into each other by a symmetry that keeps the rest. If one does not see the symmetry, move the figure until it is a turn.
-- To move something to a good place, say what you want in words that the move respects. "Centre" is not such a word, but "mirror image of infinity" is.
+- To move something to a good place, say what you want in words that the move respects. "Centre" is not such a word, but "mirror images of each other" is, if both points move along. If one of the two goes to infinity, the other becomes the centre.
 - Two equations of mirror images give a sum and a product, and so a quadratic equation.
 - If the two circles touch, the good place is a pair of walls, and nothing closes.
 :::

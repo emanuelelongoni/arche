@@ -1,0 +1,25 @@
+id: geo.packing.delsarte-space
+kind: statement
+cluster: geo-packing
+status: draft
+title: "What Delsarte's bound can do in space"
+gist: "For touching balls in dimension three the bound gives thirteen, and no choice of the polynomial can make it smaller."
+body: |-
+  Let $P_k$ be the polynomials of Legendre. Call a polynomial $f=\sum_{k=0}^mc_kP_k$ *admissible* if $c_0>0$, all $c_k\ge0$, and $f(t)\le0$ for $-1\le t\le\frac12$. These are the polynomials that [[geo.packing.delsarte]] (a) admits for $n=3$ and $s=\frac12$. It says that at most $\frac{f(1)}{c_0}$ balls touch one in space.
+
+  (a) The polynomial $f=(2t-1)(3t+1)^2(9t+8)^2$ is admissible, and $\frac{f(1)}{c_0}=\frac{1156}{87}<14$. So at most $13$ balls touch one.
+
+  (b) Every admissible polynomial satisfies $\frac{f(1)}{c_0}\ge\frac{521}{40}>13$.
+
+  So this method alone cannot exclude a thirteenth ball.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.delsarte
+  capability: read
+  reason: "Know the bound and what is asked of the polynomial."
+- atom: ana.approx.legendre
+  capability: read
+  reason: "Know the polynomials for dimension three."

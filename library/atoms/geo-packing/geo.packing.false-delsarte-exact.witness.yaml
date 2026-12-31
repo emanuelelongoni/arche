@@ -1,0 +1,47 @@
+id: geo.packing.false-delsarte-exact.witness
+kind: witness
+cluster: geo-packing
+status: draft
+title: Points that can be moved
+gist: If the bound were exact in space, every position of twelve points would have to use only zeros of one polynomial,
+  but one of the points can be moved.
+body: |-
+  Let $n=3$ and $s=\frac12$. By [[geo.packing.twelve-in-space]] the greatest number is $N=12$. Suppose that $f$ is a polynomial as in the claim, with $f(1)=12c_0$. Let $x_1,\ldots,x_{12}$ be any twelve unit vectors with scalar products at most $\frac12$ for different ones. By [[geo.packing.positive-polynomials]]
+  $$144c_0\le\sum_{i,j}f(\langle x_i,x_j\rangle)=12f(1)+\sum_{i\ne j}f(\langle x_i,x_j\rangle)\le12f(1)=144c_0 .$$
+  So $f(\langle x_i,x_j\rangle)=0$ for all $i\ne j$.
+
+  Now take the corners of an icosahedron, as unit vectors. By [[geo.packing.false-twelve-one-way.witness]] all scalar products of different corners are at most $\frac1{\sqrt5}<\frac12$. Move $x_1$ a little towards a neighbour $x_2$ and leave the others. If the way is short, all scalar products remain less than $\frac12$. So $f$ vanishes at $\langle x_1,x_2\rangle$ during the whole motion. This number takes all values in some interval. A polynomial that is $0$ on an interval is $0$ everywhere. But $c_0>0$. This is a contradiction.
+
+  *What is true*
+
+  For $n=3$ and $s=\frac12$ the bound does not even come near to $12$: by [[geo.packing.delsarte-space]] every such polynomial has $\frac{f(1)}{c_0}>13$. The argument here needs no calculation. It shows that the bound can be exact only if the scalar products in all fullest arrangements belong to a finite set.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+refutes: geo.packing.false-delsarte-exact
+requires:
+- atom: geo.packing.false-delsarte-exact
+  capability: read
+  reason: Test the claim in space.
+- atom: geo.packing.twelve-in-space
+  capability: apply
+  reason: Know the greatest number.
+- atom: geo.packing.positive-polynomials
+  capability: apply
+  reason: Bound the double sum from below.
+- atom: geo.packing.false-twelve-one-way.witness
+  capability: apply
+  reason: Take twelve points with room between them.
+- atom: geo.packing.delsarte-space
+  capability: read
+  reason: Compare with the bound for all polynomials in space.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls2/Delsarte.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls2.Delsarte.certificate
+  scope: In dimension three at separation parameter one half the maximum is twelve and no admissible polynomial
+    has ratio twelve. Includes the kissing number upper bound and the general finite-root obstruction. Does not
+    reprove the separately cited quantitative bound above thirteen.

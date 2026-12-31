@@ -1,0 +1,16 @@
+id: geo.packing.false-delsarte-exact
+kind: refuted-claim
+cluster: geo-packing
+status: draft
+title: "Delsarte's bound is always exact"
+gist: "Perhaps some polynomial always gives the greatest number itself, as it does for touching balls in dimension eight."
+body: |-
+  Let $n\ge3$ and $-1\le s<1$, and let $N$ be the greatest number of points on the unit sphere of $\mathbb R^n$ whose scalar products are at most $s$ for any two different ones. Then there is a polynomial $f=\sum_{k=0}^mc_kP_k$ with $c_0>0$, $c_k\ge0$ and $f(t)\le0$ for $-1\le t\le s$ such that $\frac{f(1)}{c_0}=N$.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.delsarte
+  capability: read
+  reason: "Know the bound and the case in which it is exact."

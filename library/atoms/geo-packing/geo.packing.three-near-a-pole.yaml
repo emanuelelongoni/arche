@@ -1,0 +1,28 @@
+id: geo.packing.three-near-a-pole
+kind: statement
+cluster: geo-packing
+status: draft
+title: "Few points near a pole"
+gist: "Unit vectors that are at least sixty degrees apart and at most forty-five degrees from one direction obey a single quadratic inequality."
+body: |-
+  Let $p$ be a unit vector in $\mathbb R^n$ with $n\ge2$. Let $y_1,\ldots,y_m$ be unit vectors with $\langle y_i,y_j\rangle\le\frac12$ for $i\ne j$, and suppose that the numbers $a_i=\langle p,y_i\rangle$ are all at least $\frac1{\sqrt2}$. Let $S=a_1+\cdots+a_m$.
+
+  (a) If $n\le3$ and all $a_i>\frac1{\sqrt2}$, then $m\le3$.
+
+  (b) If $1\le m\le3$, then
+  $$a_1^2+\cdots+a_m^2\le\frac12+\frac{S^2}{m+1}\qquad\text{and}\qquad S^2\le\frac{m(m+1)}2 .$$
+
+  (c) Let $q(a)=\alpha a^2+\beta a+\gamma$ with $\alpha\ge0$. For $m=2$ the sum $q(a_1)+q(a_2)$ is at most the greatest of its values for the pairs
+  $$\Bigl(\tfrac1{\sqrt2},\tfrac1{\sqrt2}\Bigr),\qquad\Bigl(\tfrac{\sqrt6+\sqrt2}4,\tfrac1{\sqrt2}\Bigr),\qquad\Bigl(\tfrac{\sqrt3}2,\tfrac{\sqrt3}2\Bigr).$$
+  For $m=3$ the sum $q(a_1)+q(a_2)+q(a_3)$ is at most the greatest of its values for the triples
+  $$\Bigl(\tfrac1{\sqrt2},\tfrac1{\sqrt2},\tfrac1{\sqrt2}\Bigr),\qquad\Bigl(\tfrac{2\sqrt2}3,\tfrac1{\sqrt2},\tfrac1{\sqrt2}\Bigr),\qquad\Bigl(\sqrt{\tfrac23},\sqrt{\tfrac23},\sqrt{\tfrac23}\Bigr).$$
+
+  The angle between $p$ and $y_i$ is at most $45^\circ$, and the angle between two of the $y_i$ is at least $60^\circ$. The second pair stands for the angles $15^\circ$ and $45^\circ$, and the third for $30^\circ$ and $30^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: "Know inner products, lengths and the inequality of Cauchy and Schwarz in Euclidean space."

@@ -129,7 +129,7 @@ In 1659 Christiaan Huygens looked for a pendulum whose swings all take the same 
 First forget the thread. On which curve does a bead slide down in the same time, wherever it starts? Let $s$ be the length along the curve from the lowest point, counted negative on the left side, and $y$ the height above this point. Without friction the bead has the acceleration $s'' = -g\frac{dy}{ds}$ along the curve.
 
 :::pause
-For which heights $y(s)$ is this the law $s'' = -\omega^2s$? What is known about its solutions?
+For which heights $y(s)$ is this the law $s'' = -\omega^2s$? What is known about its solutions? (Let $\omega > 0$.)
 +++
 It means $g\frac{dy}{ds} = \omega^2s$, so $y = \frac{\omega^2}{2g}s^2$. Then $s = s_0\cos\omega t$ [for a start at rest](/read/dev.ana.ode.exponential.ball-on-the-ice), and the bead is at the bottom at the time $\frac\pi{2\omega}$. *The start $s_0 \ne 0$ does not occur in it.*
 :::
@@ -160,7 +160,7 @@ Two half arches of a cycloid meet in a tip. Hang a thread of the length $4r$ fro
 The thread lies down along the cheeks, and the bob moves on a cycloid.
 :::
 
-The thread pulls the bob always at a right angle to its way, and so it changes nothing in the law of motion along the curve. This is physics, and we take it from there. Huygens published clock and theorem in 1673, and the evolute was invented for this purpose.
+While $|\varphi| < \pi$, the free part of the thread is at a right angle to the way of the bob, and so it changes nothing in the law of motion along the curve. (At full height, $|\varphi| = \pi$, the whole thread lies on a cheek and has no free part. So a start there is meant only as the limit of lower ones.) This is physics, and we take it from there. Huygens published clock and theorem in 1673, and the evolute was invented for this purpose.
 
 ::drills clock
 
@@ -177,7 +177,7 @@ So the whole disc at $t$ lies in the open disc at $s$.
 :::
 
 :::recall guess
-Up to the smallest radius of curvature of the border a lane inside stops nowhere. Beyond this it gets sharp points, until the distance reaches the largest radius. All sharp points lie on the way of the centres, and from this way one can get the border back with a string. This was your guess:
+As long as the distance is less than the smallest radius of curvature of the border, a lane stops nowhere. Between the smallest and the largest radius it turns back, for the park at four sharp points. At these two radii themselves the lane of the park only stops at two places, without a sharp point, and beyond the largest one it stops nowhere again. All sharp points lie on the way of the centres, and from this way one can get the border back with a string. This was your guess:
 :::
 
 ## What to take with you
@@ -185,7 +185,7 @@ Up to the smallest radius of curvature of the border a lane inside stops nowhere
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look for the place where a velocity becomes $0$. There the curves of a smooth family can get sharp points, and the places where this happens form a curve of their own.
+- Look for the places where a velocity becomes $0$. Only there can a smooth curve get a sharp point. For the lanes of a road all these places together are the way of the centres.
 - If terms cancel in a derivative, read what is left as a sentence. Here it was "the centre moves along the normal, as fast as the radius changes".
 - A way that is not straight is longer than the distance of its ends. This simple sentence can separate things that seem to touch.
 - To build a curve with a property, look for a second curve that produces it.
@@ -212,7 +212,7 @@ In which direction does the end of a string move that is unwound?
 
 (b) Let the curve bend to the left with the curvature $K > 0$ and the left normal $n$, so $t' = Kn$, and let $L = u - k$. Then $p' = -LKn$. So the road of the point has the direction $-n$ and the speed $LK$, and its left normal is $t$. As $(-n)' = Kt$, its curvature is $\frac K{LK} = \frac1L$. So its centre of curvature is $p + Lt = c(u)$. *The given curve is the evolute of the road of every marked point.* There is not one road, but one for each length of the string, and they are lanes of each other. (If the curve bends to the right, look at it in a mirror.)
 
-This fits the park. All its lanes have the same star, as far as they do not stop.
+This fits the park. All its lanes have the same star, on each piece on which they do not stop. For if $\varrho$ is the radius of the border and $\theta$ the angle of its direction, the lane has the velocity $(\varrho - d)T$ by $\theta$. Where $\varrho > d$ its left normal is $N$ and its radius $\varrho - d$. Where $\varrho < d$ it runs backwards, its left normal is $-N$, and its radius is $d - \varrho$. In both cases the centre is $\gamma + dN + (\varrho - d)N = \gamma + \varrho N$.
 :::
 
 :::write euler-spiral proof | A steady hand
@@ -230,5 +230,5 @@ In (b) use the circles of curvature.
 
 (b) For $s > 0$ we have $\kappa > 0$ and $\kappa' = 1 > 0$. For $t > s$ the point $\gamma(t)$ lies on its circle of curvature, and this lies in the circle of curvature at $s$, whose radius is $\frac1s$.
 
-(c) By (b) the length $100$ is enough. Then $\theta = 5000$, and $\frac{5000}{2\pi} \approx 795.8$. So $795$ full turns are completed, and most of the next one. *The end comes near to one point, but the driver never arrives.*
+(c) By (b) the length $100$ is enough. Then $\theta = 5000$, and $\frac{5000}{2\pi} \approx 795.8$. So $795$ full turns are completed, and most of the next one. *The end comes near to one point, but the driver never arrives.* For $s > 0$ we have seen this above. At the start there is no circle of curvature. But let $x$ be a point of the closed disc at some $t > 0$. For $0 < u < t$ this disc lies in the one at $u$, so $x$ is on the left of the tangent at $u$. If $u$ goes to $0$, it follows that no point of the disc at $t$ is on the right of the tangent at the start. The limit point lies inside this disc, and not on its border, so it is truly on the left of this tangent, and so it is not $\gamma(0)$.
 :::

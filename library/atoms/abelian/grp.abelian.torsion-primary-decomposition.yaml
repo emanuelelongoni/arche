@@ -17,6 +17,19 @@ source:
   last: 234
 references:
 - grp.abelian.primary-decomposition
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The theorem is about torsion groups, and part 4 about the torsion subgroup $T(D)$.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The summands in the decomposition are the primary components $A_p$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The claim is that $A$ is the internal direct sum of the subgroups $A_p$, which gives each element its component in every $A_p$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Parts 3 and 4 are about when $A$, $A_p$ and $T(D)$ are divisible.
 relations:
 - relation: equivalent-to
   target: grp.abelian.primary-decomposition

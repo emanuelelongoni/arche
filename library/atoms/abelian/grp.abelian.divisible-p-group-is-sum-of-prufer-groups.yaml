@@ -12,3 +12,25 @@ source:
   last: 249
 references:
 - grp.abelian.prufer-group-from-a-chain-of-roots
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The hypothesis that $A$ is $p$-primary means that every element has order a power of $p$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: '$A$ is divisible, which is what allows chains of $p$-th roots above each basis element $b$.'
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The basis $B$ is taken in the subgroup $A[p]$ of elements killed by $p$.
+- atom: lin.coords.basis
+  capability: read
+  reason: '$B$ is a basis of $A[p]$ as a vector space over $\mathbb F_p$.'
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: Each summand $P_b$ is a copy of the Prüfer group $\mathbb Z(p^\infty)$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The formula $A=\bigoplus_{b\in B}P_b$ is a direct sum of possibly infinitely many subgroups of $A$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: '$\mathbb Z(p^\infty)^{(B)}$ is the direct sum of copies indexed by $B$, with only finitely many non-zero entries in each element.'

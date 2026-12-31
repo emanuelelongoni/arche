@@ -23,6 +23,25 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The whole calculation takes place in $\mathbb Z/p$, where the differences $a-a'$ of distinct elements must be invertible.
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Step 1 writes a polynomial $g$ of degree less than $k$ through its values on $A$ and compares the coefficients of $x^{k-1}$.
+- atom: ring.seq.variables
+  capability: read
+  reason: The auxiliary $h(x,y)$ is a polynomial in two variables, and the argument works with its monomials $x^iy^j$ and its total degree.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expanding $(x+y)^{k+l-2}$ gives the coefficient of $x^{k-1}y^{l-1}$ in $h$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The factorial form of $\binom{k+l-2}{k-1}$ shows that it divides $(k+l-2)!$, whose factors are all smaller than $p$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma shows that the prime $p$ cannot divide a product of positive integers smaller than $p$, so the binomial coefficient is not $0$ in $\mathbb Z/p$.
 proves: ana.finfourier.cauchy-davenport
 parts:
 - id: idea

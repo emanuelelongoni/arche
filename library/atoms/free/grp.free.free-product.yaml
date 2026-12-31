@@ -30,6 +30,16 @@ references:
 - grp.free.free-product-unique
 - grp.free.rewriting-system
 - grp.free.words-over-an-alphabet
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The canonical maps $j_i$ and the induced map $f$ in the universal property are homomorphisms.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: A sequence is defined as a word over the alphabet of all letters $(i, g)$, with concatenation $uv$.
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The notation $w \to^\ast v$ for finitely many deletion and merging steps comes from rewriting systems.
 relations:
 - relation: contrasts-with
   target: grp.products.direct-product

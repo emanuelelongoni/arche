@@ -12,3 +12,16 @@ source:
   last: 440
 refutes: grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: You must see that the translations $T$ form a minimal normal subgroup.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: '$T$ is the kernel of the homomorphism that reads off $a$, hence normal.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: No translation $t_b$ with $b \ne 0$ has finite order, since $t_b^n = t_{nb}$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: You need what elementary abelian means, with $px = 0$ for one prime $p$, to see that $T \cong \mathbb{Q}$ is not.

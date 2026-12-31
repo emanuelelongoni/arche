@@ -16,6 +16,19 @@ references:
 - grp.foundations.totient-multiplicative
 - grp.foundations.units-mod-n-form-a-group
 - grp.homs.aut-of-cyclic
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The theorem concerns the groups $U(k)$ of invertible classes modulo $k$ under multiplication.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim splits $U(mn)$ as the direct product $U(m) \times U(n)$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The map $x \mapsto (x \bmod m, x \bmod n)$ is asserted to be an isomorphism.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: One consequence stated is a splitting of $\operatorname{Aut}(C_{mn})$, so you need the group of automorphisms.
 relations:
 - relation: uses
   target: grp.homs.aut-of-cyclic

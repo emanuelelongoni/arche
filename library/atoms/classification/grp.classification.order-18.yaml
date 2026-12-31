@@ -23,6 +23,31 @@ source:
   first: 231
   last: 247
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral group $D_9$ is one of the five groups listed.
+- atom: grp.classification.dih-cp-cp
+  capability: read
+  reason: The list contains $\mathrm{Dih}(C_3 \times C_3)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_6 \times C_3$ and $S_3 \times C_3$ are direct products.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: One column of the table records the Sylow $3$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem asserts that the subgroup $P$ of order $9$ is normal.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An involution $b$ acts on $P$ by an automorphism whose square is the identity.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The table counts involutions and describes how one of them acts on $P$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: One invariant separating the five groups is the order of the centre.
 relations:
 - relation: specialises
   target: grp.classification.order-p-squared-q-scheme

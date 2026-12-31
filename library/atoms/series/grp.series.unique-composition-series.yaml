@@ -19,6 +19,16 @@ source:
   first: 232
   last: 244
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem characterises the finite groups that have exactly one composition series.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Condition (b) and the descent $M_0 > M_1 > \cdots$ are stated through maximal normal subgroups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Condition (c) says that the subnormal subgroups of $G$ are totally ordered by inclusion.
 relations:
 - relation: contrasts-with
   target: grp.homs.unique-maximal-subgroup

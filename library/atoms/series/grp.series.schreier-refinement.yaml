@@ -17,6 +17,13 @@ source:
   last: 192
 references:
 - grp.series.false-grid-refinements-have-no-repetitions
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The two series that are compared are subnormal series of $G$, possibly with repeated terms.
+- atom: grp.series.refinement
+  capability: read
+  reason: The theorem says that two series have refinements that are equivalent, and both words have exact meanings used here.
 relations:
 - relation: uses
   target: grp.homs.butterfly

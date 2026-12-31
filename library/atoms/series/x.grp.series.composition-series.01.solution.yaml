@@ -27,6 +27,19 @@ references:
 - grp.homs.simple-abelian
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.counting-composition-series
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first computation lists the composition series of $V_4 = \lbrace e, x, y, z \rbrace$ and its three subgroups of order $2$.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: Each series is found by requiring normal terms with simple factors and no repeated term.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It shows which abelian quotients are simple, so that the second term of a series of $V_4$ has order $2$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: The six series of $C_{30}$ correspond to the orderings of the primes $2$, $3$ and $5$.
 annotations:
   technique_note:
   - None from the registry. The answer for $V_4$ is read off from the definition, and the one for $C_{30}$

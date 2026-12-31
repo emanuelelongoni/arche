@@ -31,3 +31,22 @@ source:
   last: 125
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It gives that $V_4$ is normal in $S_4$, since it consists of $e$ and all permutations of type $2+2$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The $24$ different products $hn$ fill $S_4$ because $S_4$ has $24$ elements.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Both cases form the set $HN$ of products, written $H + N$ in the integers.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The things compared are quotient groups such as $S_4/V_4$ and $2\mathbb{Z}/6\mathbb{Z}$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two elements $h, h'$ of $H$ lie in the same coset of $N$ exactly when $h^{-1}h' \in N$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The bijections between the quotients respect the operation, so the quotients are isomorphic.

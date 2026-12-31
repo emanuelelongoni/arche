@@ -16,6 +16,16 @@ source:
   last: 231
 references:
 - grp.series.eg-which-groups-satisfy-max-and-min
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: All three claims are about whether a group satisfies Max and Min on its subgroups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part 2 is about the Prüfer group $\mathbb{Z}(p^\infty)$, the example with Min but without Max.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 concludes that every element of a group with Min has finite order.
 relations:
 - relation: same-idea-as
   target: grp.order.false-acc-implies-dcc

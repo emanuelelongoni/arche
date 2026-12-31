@@ -14,3 +14,13 @@ source:
   last: 464
 refutes: grp.nilpotent.false-maximal-abelian-subgroup-normal
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness $\lbrace e, r^4, s, r^4 s \rbrace$ lives in $D_8$ and is conjugated using the relations between $r$ and $s$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: The centraliser of the reflection $s$ in $D_8$ is exactly $\lbrace e, r^4, s, r^4 s \rbrace$.
+- atom: grp.cosets.maximal-abelian-self-centralising
+  capability: apply
+  reason: An abelian subgroup with $C_G(A) = A$ is contained in no larger abelian subgroup.

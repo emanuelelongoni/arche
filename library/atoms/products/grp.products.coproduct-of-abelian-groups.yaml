@@ -20,6 +20,19 @@ references:
 - grp.products.direct-sum
 - grp.products.false-map-out-of-product-determined-by-factors
 - grp.products.product-universal-property-family
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The theorem is about maps out of $\bigoplus_i A_i$, so you need its elements, their supports and the embeddings $\iota_i$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that each family of homomorphisms $\varphi_i$ comes from exactly one homomorphism $\varphi$ on the sum.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The target of $\Phi$ is the product group $\prod_{i} \operatorname{Hom}(A_i, B)$ with componentwise operation.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The second claim says that $\Phi$ is an isomorphism of groups.
 relations:
 - relation: contrasts-with
   target: grp.free.free-product

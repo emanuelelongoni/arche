@@ -33,3 +33,10 @@ references:
 - grp.foundations.subgroup
 - grp.order.generated-equivalence
 - grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed
+requires:
+- atom: grp.order.intersection-structure
+  capability: read
+  reason: Statement 1 says that the $\mathcal{R}$-closed sets form an intersection-closed family.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The set $c(A)$ that is built by stages is the value of the closure operator of that family.

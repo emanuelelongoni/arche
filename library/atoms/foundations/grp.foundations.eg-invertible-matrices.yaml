@@ -14,6 +14,22 @@ source:
   last: 315
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Matrix multiplication is associative with neutral element $I$ because it corresponds to composing linear maps, so $M_n(\mathbb{R})$ is a monoid.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Membership in $GL_n(\mathbb{R})$ is tested by computing determinants, for instance of $A$, $B$ and the matrix with rows $(1, 2)$ and $(2, 4)$.
+- atom: lin.volume.invertible
+  capability: apply
+  reason: The example takes from linear algebra that a real matrix has a two-sided inverse exactly when its determinant is not zero.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: It gives that the invertible matrices form a group, the general linear group $GL_n(\mathbb{R})$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The products $AB$ and $BA$ are computed to show that $GL_2(\mathbb{R})$ is not abelian.
 relations:
 - relation: specialises
   target: grp.foundations.units-of-a-monoid

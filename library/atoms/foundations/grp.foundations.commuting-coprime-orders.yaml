@@ -17,6 +17,19 @@ source:
 references:
 - grp.foundations.false-coprime-orders-without-commuting
 - grp.foundations.false-factorisation-without-coprimality
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses and the conclusion $|ab| = mn$ concern the orders of $a$, $b$ and $ab$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The theorem assumes $ab = ba$, that is, that $a$ and $b$ commute.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Parts 2 and 3 compare the subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle a, b \rangle$ and $\langle ab \rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 concludes that $\langle a, b \rangle$ is a cyclic group of order $mn$.
 relations:
 - relation: specialises
   target: grp.foundations.order-of-commuting-product

@@ -15,6 +15,16 @@ source:
   first: 137
   last: 145
 references: []
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: It defines the left and right translation maps $\lambda$ and $\rho$ into $\mathrm{Sym}(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts 2 and 3 identify the centraliser of each group of translations in $\mathrm{Sym}(G)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The theorem concludes that $\lambda(G)$ and $\rho(G)$ are conjugate subgroups.
 relations:
 - relation: illuminates
   target: grp.products.holomorph-as-normaliser

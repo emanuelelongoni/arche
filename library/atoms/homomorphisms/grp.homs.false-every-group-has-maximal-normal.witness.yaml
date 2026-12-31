@@ -14,3 +14,16 @@ refutes: grp.homs.false-every-group-has-maximal-normal
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.homs.simple-abelian
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: A maximal normal subgroup $M$ of $\mathbb{Q}$ would give a simple quotient $\mathbb{Q}/M$, which is where the contradiction starts.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Since $\mathbb{Q}/M$ is simple and abelian, it must be cyclic of some prime order $p$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element $y$ of the quotient of order $p$ satisfies $p \cdot y = 0$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument computes with cosets $x + M$ to show that $x + M = p \cdot (x/p + M)$ is zero.

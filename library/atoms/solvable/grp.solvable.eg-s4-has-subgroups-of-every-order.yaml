@@ -19,3 +19,16 @@ references:
 - grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
 - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
 - grp.solvable.supersolvable-closure
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The second half of the claim is that $S_4$ is not supersolvable.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It lists the normal subgroups of $S_4$, so the only chief series is $S_4 > A_4 > V_4 > 1$.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: A chief factor $V_4$ of order $4$, not a prime, shows that $S_4$ is not supersolvable.
+- atom: grp.zoo.dn
+  capability: recognise
+  reason: You must see that the subgroup of order $8$ is a copy of $D_4$, the symmetries of a square.

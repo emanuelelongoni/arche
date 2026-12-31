@@ -31,3 +31,28 @@ source:
   last: 407
 references:
 - grp.zoo.dicn
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Each row finds the Frattini subgroup from $\Phi(G) = G^p G'$, or from $\Phi(G) = G^2$ when $p = 2$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The column $d(G)$ is the rank, read off from the order of $G/\Phi(G)$.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It gives the number $(p^d - 1)/(p - 1)$ of maximal subgroups entered in the last column.
+- atom: grp.pgroups.pair-d4-and-c4-times-c2
+  capability: apply
+  reason: The rows for $C_4 \times C_2$ and $D_4$ are taken from the computations made there.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The rows for $D_4$ and $D_8$ compute with rotations and reflections of dihedral groups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The row for $Q_8$ uses the squares of $i$, $j$ and $k$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The group $Q_{16}$ is handled with the standard pair $(a, b)$ of a generalised quaternion group.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The last row computes powers and a commutator in the Heisenberg group with $p = 3$.

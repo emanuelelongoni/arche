@@ -24,6 +24,19 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.solvable.schur-zassenhaus
 - grp.sylow.order-p2q
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The scheme splits a group of order $p^2 q$ into a normal Sylow subgroup $N$ and a Sylow subgroup $H$ for the other prime.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One of the two Sylow subgroups, the one called $N$, is required to be normal in $G$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: 'The groups of order $p^2 q$ are listed as products $N \rtimes_\varphi H$, so you must know how $\varphi : H \to \mathrm{Aut}(N)$ defines the multiplication.'
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The equivalence of $\varphi$ and $\psi$ composes automorphisms $\alpha$ of $N$ and $\beta$ of $H$ inside $\mathrm{Aut}(N)$ and $\mathrm{Aut}(H)$.
 relations:
 - relation: specialises
   target: grp.products.semidirect-isomorphism-converse

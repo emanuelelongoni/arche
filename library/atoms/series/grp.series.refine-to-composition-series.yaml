@@ -15,3 +15,13 @@ source:
   last: 203
 references:
 - grp.series.false-subgroups-inherit-composition-series
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem assumes a composition series of length $n$ and concludes that other series refine to composition series.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part 1 says that a subnormal series without repeated terms has a refinement that is a composition series.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim concerns subnormal series of $G$ and, in part 2, its subnormal subgroups.

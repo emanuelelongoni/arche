@@ -4,7 +4,7 @@ piles:
   title: A beginning
   show: 2
   place: before "A rule for four"
-  note: '*Two lists that are too long* must have something in common.'
+  note: '*Two lists of different remainders* that have together more than $p$ entries must have one in common.'
   items:
   - id: dev.nt.squares.four.the-bad-case/begin-19
     marks:
@@ -27,7 +27,8 @@ piles:
     - 1
     - 6
     - 2
-    explanation: With $a = 0$ one would need $b^2 \equiv -1$, and there is no such $b$, since $19 \equiv 3$ modulo $4$. With $a = 1$ one needs $b^2 \equiv
+    explanation: With $a = 0$ one would need $b^2 \equiv -1$, and there is no such $b$. For the prime $19$ is $3$ modulo $4$, so if it divided $b^2 + 1^2$, it
+      would divide both $b$ and $1$. With $a = 1$ one needs $b^2 \equiv
       -2 \equiv 17$, and $36 \equiv 17$. So $1 + 36 + 1 = 38 = 2 \cdot 19$.
     lean:
       status: open
@@ -102,20 +103,21 @@ piles:
       load: 3
       belief: The bad case happens for every even m.
     form: choice
-    question: When could the new multiple $m'$ be equal to $m$?
+    question: Let $m \ge 2$ and $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$, where $p$ need not be a prime. Take remainders $u_j$ of the $x_j$ modulo $m$ with
+      $|u_j| \le \frac m2$. When is the new multiple $m'$ equal to $m$?
     options:
-    - Only if all four remainders are $\pm\frac m2$.
-    - For every even $m$.
-    - If one of the four numbers is divisible by $m$.
-    - If the four numbers are equal.
+    - Exactly if all four remainders are $\pm\frac m2$.
+    - Always if $m$ is even.
+    - Always if one of the four numbers is divisible by $m$.
+    - Always if the four numbers are equal.
     notes:
     - ''
     - For $m = 2$ and $5, 4, 2, 1$ the remainders are $1, 0, 0, 1$, and the new multiple is $1$.
     - Then one remainder is $0$, and the sum is at most $\frac34m^2$.
-    - Then the remainders are equal, but they may be small.
+    - Then the remainders have the same size, but this may be small. For $m = 4$ and $4, 4, 4, 4$ all are $0$.
     answer: 0
     explanation: Each square is at most $\frac{m^2}4$. The sum is $m^2$ only if all four are as large as possible. So the four numbers are odd multiples
-      of $\frac m2$, and then $m$ would divide $p$.
+      of $\frac m2$, and then $m$ divides $p$. For a prime $p$ and $1 < m < p$ this cannot be.
     lean:
       status: open
   - id: dev.nt.squares.four.the-bad-case/odd-m-fault

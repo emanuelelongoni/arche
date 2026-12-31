@@ -21,7 +21,7 @@ Looked up on 30 December 2026. "Search" means that only the summary of a search 
 
 ## On trust
 
-Nothing in the main line. Told as history or as news, and no argument leans on it: the count $4^n - 2^n$ (tested by numbers for $n \le 4$), the feet of the bisectors for all triangles, everything under "Still open" but its task.
+Nothing in the main line. Told as history or as news, and no argument leans on it: the feet of the bisectors for all triangles, everything under "Still open" but its task.
 
 ## Theorems
 
@@ -31,7 +31,7 @@ Nothing in the main line. Told as history or as news, and no argument leans on i
 | The sphere of shapes and its height | `geo.shapes.sphere` |
 | Morley's theorem, and the angles of the triangles beside the inner one | `geo.plane.morley`, `geo.plane.morley.proof-from-the-inside` |
 
-Everything else that the text states and proves is in `mathematics.yaml`, without a certificate.
+`mathematics.yaml` lists the main further claims, without certificates. The text also proves consequences that are not listed there, for example that the shapes that return and the shapes that end with a right angle come close to every shape.
 
 ## Neighbours
 

@@ -1,7 +1,8 @@
 /* Pairs of roots of two polynomials, sorted by the rational equations that they satisfy.
    All roots lie in the field of t and z, where t is the positive number with t^12 = 2 and z = cos 15° + i sin 15°.
    A root is t^k · √3^e · z^j. An automorphism sends t to z^(2a) t and z to z^b with b odd and not divisible by 3.
-   Since t^6 = √2 = z^3 + z^-3, the parity of a is given by b. The field has degree 48, and there are 48 such pairs (a, b). */
+   Since t^6 = √2 = z^3 + z^-3, the parity of a is given by b. So there are at most 48 automorphisms. The field has degree 48 and is a
+   splitting field, so there are 48, and every such pair (a, b) occurs (claim m9 in mathematics.yaml of the reading gives the reasons). */
 export type Root = { k: number; e: 0 | 1; j: number };
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;

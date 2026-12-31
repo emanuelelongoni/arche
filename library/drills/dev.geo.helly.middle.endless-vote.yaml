@@ -8,8 +8,8 @@ piles:
   - id: dev.geo.helly.middle.endless-vote/count-the-worst
     marks: {purpose: worst-half-plane, capability: apply, about: [geo.helly.middle], needs: [], world: points of the plane, load: 1}
     form: numbers
-    question: A place is judged by the smallest number of crumbs in a closed half-plane that contains it. Crumbs lie at the four corners of a square and
-      one in its middle. Which number belongs to each of these places?
+    question: A place is judged by the smallest number of crumbs in a closed half-plane that contains it. One crumb lies at each of the four corners of a
+      square, and one in its middle. Which number belongs to each of these places?
     rows:
     - the middle of the square
     - a corner of the square
@@ -18,8 +18,8 @@ piles:
     - 3
     - 1
     - 0
-    explanation: Through the middle there is always a line with at most two corners on one closed side. If it hits no corner, each side contains two of
-      them and the crumb in the middle. If it is a diagonal, there are more. So the number is $3$. At a corner a line can touch the square, so only this
+    explanation: The middle of the square is halfway between two opposite corners. So a closed half-plane that contains it contains at least one corner of each of the two
+      opposite pairs, and also the crumb in the middle. That makes at least $3$. A line through the middle parallel to a side has exactly $3$ crumbs on each closed side. So the number is $3$. At a corner a line can touch the square, so only this
       corner is in the half-plane. A point outside has a wall between itself and all crumbs.
     lean:
       status: open
@@ -84,6 +84,8 @@ piles:
     answer: 0
     explanation: If a closed half-plane contained $c$ and at most two crumbs, at least seven crumbs would lie outside of it. Their hull would lie outside,
       too, and $c$ would not be in the hull of any seven of them. So each contains at least three.
+      One cannot say more. Put three crumbs at each corner of a triangle. Any seven of them occupy all three corners, so a corner can be $c$, and a
+      half-plane can touch the triangle there and contain only three crumbs.
     lean:
       status: open
       scope: To be written.

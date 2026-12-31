@@ -1,19 +1,25 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: sum-over-multiples
   place: The same number, counted twice
-  claim: $\sum_{n=1}^N r(n) = 4\sum_{d \text{ odd}} \chi(d)\lfloor N/d\rfloor$. For $N = 100$ both sides are $316$.
+  claim: For each integer $N \ge 1$ one has $\sum_{n=1}^N r(n) = 4\sum_{1 \le d \le N,\ d \text{ odd}} \chi(d)\lfloor N/d\rfloor$. For $N = 100$ both sides are $316$.
   lean:
     status: open
     scope: To be written.
 - id: disc
   place: The left side is an area
-  claim: The number $N(r)$ of integer points with $x^2+y^2\le r^2$ satisfies $|N(r)-\pi r^2| \le \sqrt2\pi r+\frac\pi2$.
+  claim: For each real $r \ge 0$ the number $N(r)$ of integer points with $x^2+y^2\le r^2$ satisfies $|N(r)-\pi r^2| \le \sqrt2\pi r+\frac\pi2$.
   lean:
     status: open
     scope: To be written.
 - id: alternating
   place: The right side is a series
   claim: If $c_1\ge c_2\ge\cdots\ge0$ and $c_n \to 0$, the sum $c_1-c_2+c_3-\cdots$ converges and lies between $0$ and $c_1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: rounding-errors
+  place: The right side is a series
+  claim: For each integer $N \ge 1$ the sum of $\frac Nd - \lfloor\frac Nd\rfloor$ over the odd $d$ with $1 \le d \le N$ is at least $\frac N{24} - \frac12$.
   lean:
     status: open
     scope: To be written.
@@ -32,7 +38,8 @@
     scope: To be written.
 - id: divisors-average
   place: Problem "The number of divisors on average"
-  claim: $\sum_{n\le N}\tau(n)$ differs from $N\sum_{d\le N}\frac1d$ by at most $N$.
+  claim: For each integer $N \ge 1$ the sum $\sum_{n\le N}\tau(n)$ differs from $N\sum_{d\le N}\frac1d$ by at most $N$. For $N \ge 4$ the terms $\lfloor N/d\rfloor$
+    with $\sqrt N < d \le N$ make up at least a quarter of $\sum_{d\le N}\lfloor N/d\rfloor$.
   lean:
     status: open
     scope: To be written.

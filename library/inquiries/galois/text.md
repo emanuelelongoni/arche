@@ -35,7 +35,7 @@ Make a picture that shows $1$ where $p$ shows $a_1$, and $0$ everywhere else.
 +++ Another hint
 Multiply all $p - a_j$ with $j \ne 1$.
 +++ Ours
-Let $e_1 = \prod_{j \ne 1} \frac{p - a_j}{a_1 - a_j}$. Where $p$ shows $a_1$, every factor is $1$. Where $p$ shows another $a_j$, one factor is $0$. So $e_1$ shows $1$ where $p$ shows $a_1$, and $0$ elsewhere. In the same way make $e_2, \dots, e_k$. A picture that shows $b_i$ wherever $p$ shows $a_i$ is $b_1e_1 + \dots + b_ke_k$.
+Let $e_1 = \prod_{j \ne 1} \frac{p - a_j}{a_1 - a_j}$. Where $p$ shows $a_1$, every factor is $1$. Where $p$ shows another $a_j$, one factor is $0$. So $e_1$ shows $1$ where $p$ shows $a_1$, and $0$ elsewhere. In the same way make $e_2, \dots, e_k$. A picture that shows $b_i$ wherever $p$ shows $a_i$ is $b_1e_1 + \dots + b_ke_k$. (If there are no places at all, there is only one picture. It is constant, and nothing is to be done.)
 :::
 
 For $k = 1$ there is nothing to multiply, and $e_1$ is the constant picture $1$. So one picture is enough to reach everything that it does not forbid. What about a world in which no single picture is given to us that shows all differences at once?
@@ -74,7 +74,7 @@ Three places: all in one class, $1$; two and one, $3$; all separate, $1$. Togeth
 Four places: all in one class, $1$; three and one, $4$; two and two, $3$; two and one and one, $6$; all separate, $1$. Together $15$.
 :::
 
-On five places there are $52$, on six $203$. If the numbers come from an infinite field, each world contains infinitely many pictures. And yet there are only finitely many worlds.
+On five places there are $52$, on six $203$. If the numbers come from an infinite field and there is at least one place, each world contains infinitely many pictures, for the constant ones are already infinitely many. And yet there are only finitely many worlds.
 
 :::found
 - Whoever may add, multiply and use constants reaches all that is not forbidden by look-alikes
@@ -213,9 +213,9 @@ Let $G$ be a finite group of automorphisms of a field $L$, and let $K$ be the fi
 Independent numbers have independent pictures, so there are at most $|G|$ of them. Take a basis $a_1, \dots, a_m$ of $L$ over $K$. The pictures of all numbers are sums of $\hat a_1, \dots, \hat a_m$ with coefficients in $K$. As the pictures of numbers with constants from $L$ give all pictures, these $m$ span everything, and $m = |G|$.
 
 :::found
-- A number is the picture of its values under all automorphisms
-- With numbers from $L$ as constants, the pictures of numbers give all pictures
-- The degree is the number of places
+- For a finite group $G$ of automorphisms of $L$ the picture of a number $a$ shows all $\sigma(a)$ with $\sigma$ in $G$
+- With numbers from $L$ as constants, the pictures of numbers give all pictures on $G$
+- The degree of $L$ over the field that $G$ leaves unchanged is $|G|$
 :::
 
 # Forced likeness
@@ -261,7 +261,7 @@ For $\sigma(m) = \tau(m)$ for all $m$ in $M$ says that $\sigma^{-1}\tau$ leaves 
 # Nothing is lost
 @ Can two fields have the same look-alikes?
 
-Every field in between has its partition. It could be that two different fields have the same one. It could also be that an allowed partition belongs to no field. With the lamps neither could happen, but there the pictures were free. Numbers are more rigid.
+Every field in between has its partition. It could be that two different fields have the same one. It could also be that an allowed partition belongs to no field. With the lamps neither could happen, but there the pictures were free. With more than one place the pictures of numbers are not: the number at the identity determines all the others.
 
 The way to the answer is to let the constants from $L$ in once more. Let $M$ be a field between $K$ and $L$, and let $H$ be the group of the elements of $G$ that leave $M$ unchanged.
 
@@ -312,7 +312,7 @@ The sums $S(a)$ from the last proof now produce numbers of a field that one know
 :::piece values
 :::
 
-*Move the sliders.* You see the six values of $a\sqrt[3]2 + b\omega\sqrt[3]2 + c\omega$ in the complex plane. Values that coincide are counted. How many different values can you get?
+*Move the sliders.* You see the six values of $a\sqrt[3]2 + b\omega\sqrt[3]2 + c\omega$ in the complex plane. The number at a point says how many of the six values lie there. How many different values can you get?
 
 :::try sixplaces
 Which numbers of values can occur for elements of this $L$? For each number that occurs, how many fields of that degree over $\mathbb{Q}$ lie between $\mathbb{Q}$ and $L$?
@@ -336,11 +336,11 @@ Let $H$ belong to $M$ and $H_a$ to $K(a)$. The elements of $H_a$ are those that 
 For two different classes $\sigma H$ and $\tau H$ the $a$ in $M$ with $\sigma(a) = \tau(a)$ form a vector space over $K$. It is not all of $M$, for the two do not look alike for $M$. There are finitely many pairs of classes. Over an infinite field a vector space is [not the union of finitely many proper subspaces](A:lin.dimension.union). So some $a$ separates all classes.
 :::
 
-So one number is enough, and almost any will do. (For a finite field $K$ it is also true, [for another reason](A:fld.galois.primitive).) This is the lamp row from the beginning: one picture that shows all differences.
+So one number is enough. If $K$ is infinite, almost any will do: all numbers of $M$ outside finitely many proper subspaces. If $K$ is finite, there is still one number that generates $M$, [for another reason](A:fld.galois.primitive), but it can be far from true that almost any will do. Of the four numbers in the field with four elements only two generate it over $\mathbb{F}_2$. This is the lamp row from the beginning: one picture that shows all differences.
 
 ## From the other side
 
-Likeness spreads from the left: with $\sigma$ and $\tau$ also $\rho\sigma$ and $\rho\tau$ look alike. On the clock of the twelve notes left and right were the same. Here they are not. Does likeness spread from the right too, from $\sigma$ and $\tau$ to $\sigma\rho$ and $\tau\rho$?
+Likeness spreads from the left: with $\sigma$ and $\tau$ also $\rho\sigma$ and $\rho\tau$ look alike. On the clock of the twelve notes left and right were the same, and so they are in every abelian group. In the triangle $rs$ and $sr$ are different. Does likeness spread from the right too, from $\sigma$ and $\tau$ to $\sigma\rho$ and $\tau\rho$?
 
 :::piece sides
 :::
@@ -441,10 +441,10 @@ For a symmetry $\sigma$ we have $\sigma(h(r)) = h(\sigma(r))$. As the symmetries
 Let $v_1, \dots, v_m$ be the different values. The symmetries permute them, so the coefficients of $g = (y - v_1) \cdots (y - v_m)$ remain unchanged and are in $K$. A factor of $g$ over $K$ that has the root $v_1$ also has the roots $\sigma(v_1)$, so all $v_i$. So $g$ is irreducible.
 :::
 
-So if $h$ takes $m$ different values, then $y = h(x)$ satisfies an equation of degree $m$ over $K$. And for each solution $y$ the $\frac nm$ roots with this value are the common roots of $f(x)$ and $h(x) - y$. They satisfy an equation of degree $\frac nm$ over $K(y)$. *A helper $y = h(x)$ with fewer values belongs to roots that look alike.*
+So if $h$ takes $m$ different values, then $y = h(x)$ satisfies an equation of degree $m$ over $K$. And for each solution $y$ the $\frac nm$ roots with this value are the common roots of $f(x)$ and $h(x) - y$. These two polynomials have coefficients in $K(y)$, and so has their greatest common divisor. Its roots are exactly the common roots, and each is simple, because it divides $f$. So the common roots satisfy an equation of degree $\frac nm$ over $K(y)$. *A helper $y = h(x)$ with fewer values belongs to roots that look alike.*
 
 :::law Fields under one root
-Let $f$ be irreducible over $K$ with $n$ different roots, let $L$ be generated by all of them, and let $a$ be one of them. The fields between $K$ and $K(a)$ correspond to those partitions of the roots that every symmetry of $L$ over $K$ respects: if $r$ and $s$ are in one class, then so are $\sigma(r)$ and $\sigma(s)$. For a field $M$ the roots $\sigma(a)$ and $\tau(a)$ are in one class exactly if $\sigma$ and $\tau$ agree on $M$. The degree of $M$ over $K$ is the number of classes.
+Let $f$ be an irreducible polynomial of degree $n$ over $K$ with $n$ different roots, let $L$ be generated over $K$ by all of them, and let $a$ be one of them. The fields between $K$ and $K(a)$ correspond to those partitions of the roots that every symmetry of $L$ over $K$ respects: if $r$ and $s$ are in one class, then so are $\sigma(r)$ and $\sigma(s)$. For a field $M$ the roots $\sigma(a)$ and $\tau(a)$ are in one class exactly if $\sigma$ and $\tau$ agree on $M$. The degree of $M$ over $K$ is the number of classes.
 :::
 
 :::try under
@@ -484,8 +484,24 @@ Does this settle whether an equation can be solved in two steps? Not yet. We onl
 For $x^5 - x - 1$ [all $120$ permutations of the five roots $r_1, \dots, r_5$ are symmetries](A:fld.equation.eg-all-permutations). The ten sums $r_i + r_j$ with $i < j$ are the roots of
 $$x^{10} + 3x^6 + 11x^5 - 4x^2 + 4x - 1 .$$
 
+:::try tensums
+Show this: each sum of two different roots of $x^5 - x - 1$ is a root of the polynomial of degree $10$, and the ten sums are different.
++++ A hint
+Let $s$ be the sum and $t$ the product of two different roots. Then $x^2 - sx + t$ divides $x^5 - x - 1$. What is the remainder of the division?
++++ Another hint
+Suppose that two of the sums are equal. Which root can one exchange with another so that only one side changes?
++++ Ours
+Divide $x^5 - x - 1$ by $x^2 - sx + t$. The remainder is $Ax + B$ with
+$$A = s^4 - 3s^2t + t^2 - 1, \qquad B = -s^3t + 2st^2 - 1 .$$
+As the two roots are different, $x^2 - sx + t$ divides $x^5 - x - 1$, so $A = B = 0$. In $B - 2sA = 0$ the terms with $t^2$ cancel, and $5s^3t = 2s^5 - 2s + 1$ remains. Put this into $25s^6A = 0$:
+$$25s^{10} - 15s^5(2s^5 - 2s + 1) + (2s^5 - 2s + 1)^2 - 25s^6 = 0 .$$
+Multiplied out, the left side is $-(s^{10} + 3s^6 + 11s^5 - 4s^2 + 4s - 1)$.
+
+If two pairs have one root in common, their sums are different, because the other two roots are. Suppose that two pairs without a common root had equal sums, say $r_1 + r_2 = r_3 + r_4$. The symmetry that exchanges $r_4$ and $r_5$ gives $r_1 + r_2 = r_3 + r_5$. So $r_4 = r_5$, and this is false. So there are ten different sums, and a polynomial of degree $10$ has no other roots.
+:::
+
 :::try outside
-You may use that the ten sums are different. Show that this polynomial is irreducible over $\mathbb{Q}$, and that no $h(x)$ with rational coefficients takes more than one but fewer than ten values at its roots. Then find one of its roots in two steps, by an equation of degree $5$ and one of degree $4$.
+Show that this polynomial is irreducible over $\mathbb{Q}$, and that no $h(x)$ with rational coefficients takes more than one but fewer than ten values at its roots. Then find one of its roots in two steps, by an equation of degree $5$ and one of degree $4$.
 +++ A hint
 The places are the ten pairs $\{i, j\}$. Suppose that $\{1,2\}$ and $\{1,3\}$ are in one class.
 +++ Another hint
@@ -493,7 +509,7 @@ If two pairs without a common number are in one class, exchange two numbers so t
 +++ Another hint
 For the two steps: what is known when one knows $r_1$?
 +++ Ours
-The permutations carry each pair to every other one. So any factor over $\mathbb{Q}$ with one of the ten sums as a root has all of them, and as they are different, the polynomial is irreducible.
+The permutations carry each pair to every other one. So any factor over $\mathbb{Q}$ with one of the ten sums as a root has all of them. As they are ten different numbers, the polynomial is irreducible.
 
 Suppose that two different pairs are in one class, and that the symmetries respect the partition. If the two pairs have a number in common, then by a permutation *any* two pairs with a common number are in one class. From $\{1,2\}$ one gets by $\{2,3\}$ to $\{3,4\}$, and in the same way from each pair to each other one. So there is only one class. If the two pairs have no number in common, let them be $\{1,2\}$ and $\{3,4\}$. The permutation that exchanges $4$ and $5$ shows that $\{1,2\}$ and $\{3,5\}$ are in one class too. So $\{3,4\}$ and $\{3,5\}$ are in one class, and they have a number in common. Again there is only one class. So no $h$ takes more than one and fewer than ten values.
 
@@ -514,7 +530,7 @@ The number $r_1$ is not in the field that $r_1 + r_2$ generates, for the exchang
 
 Everything so far needed two things: enough places, and not infinitely many of them.
 
-*Too few.* The field $\mathbb{Q}(\sqrt[3]2)$ has only one automorphism, since it contains only one cube root of $2$. All its numbers have a picture with one place, and nothing separates $\sqrt[3]2$ from the rational numbers. The remedy was to go to a larger field. There the three roots are three places.
+*Too few.* The field $\mathbb{Q}(\sqrt[3]2)$ has only one automorphism, since it contains only one cube root of $2$. All its numbers have a picture with one place, and every such picture is constant. So that a picture is constant no longer says that the number is rational. The remedy was to go to a larger field. There the three roots are three places.
 
 :::try nowhere
 Let $K = \mathbb{F}_p(t)$ be the field of all fractions in $t$ modulo $p$, and let $a$ be a root of $x^p - t$. Show that no larger field helps here: in each field that contains $K$ there is at most one root of $x^p - t$. What does the picture of $a$ on the roots look like?
@@ -537,7 +553,7 @@ It helps to allow one more step. Call a world *closed* if it also contains each 
 :::piece limit
 :::
 
-*Everything here is calculated from the one function $\cos x$, on the interval from $0$ to $2\pi$.* The number $n$ says how high the powers of $\cos x$ may be. Choose a goal and let $n$ grow. Which goals can be reached, and which one stays away?
+*The thin curve is calculated from the one function $\cos x$, on the interval from $0$ to $2\pi$.* It is a polynomial in $\cos x$, and the number $n$ says how high the powers may be. The broad curve is the goal. Choose one and let $n$ grow. Which goals can be reached, and which one stays away?
 
 :::try cosine
 Which points of the interval from $0$ to $2\pi$ look alike to $\cos x$? Show that the smallest closed world that contains $\cos x$ consists of *all* continuous functions $f$ with $f(2\pi - x) = f(x)$. You may use that each continuous function on an interval from $-1$ to $1$ [can be approximated by polynomials](A:ana.integral.weierstrass).
@@ -549,7 +565,7 @@ $\cos x = \cos y$ for $x, y$ between $0$ and $2\pi$ exactly if $y = x$ or $y = 2
 Let $f$ be continuous with $f(2\pi - x) = f(x)$. For $u$ between $-1$ and $1$ let $F(u) = f(\arccos u)$. This is continuous. For $x \le \pi$ we have $\arccos(\cos x) = x$, so $F(\cos x) = f(x)$, and for $x > \pi$ it follows with $2\pi - x$. For $\varepsilon > 0$ there is a polynomial $P$ with $|F(u) - P(u)| \le \varepsilon$ for all $u$. So $|f(x) - P(\cos x)| \le \varepsilon$ for all $x$. And $P(\cos x)$ is calculated from $\cos x$ and constants.
 :::
 
-This is no accident. For every compact space of places and continuous real pictures it holds that a closed world contains every continuous function that shows equal numbers at look-alike places. If no two places look alike, this is [the theorem of Stone and Weierstrass](A:top.compact.stone-weierstrass). Otherwise one makes a single point out of each class, and uses the theorem for the new space. *Finitely many places, such as the five lamps, are the simplest case.*
+This is no accident. For every compact space of places and continuous real pictures it holds that a closed world contains every continuous function that shows equal numbers at look-alike places. If no two places look alike, this is [the theorem of Stone and Weierstrass](A:top.compact.stone-weierstrass). Otherwise one makes a single point out of each class. A set of classes counts as open if the points in these classes form an open set. The new space is compact, since it is the image of a compact space under a continuous map. The functions of the world become continuous functions on it, and they separate its points. So one can use the theorem there. The errors remain the same when one goes back. *Finitely many places, such as the five lamps, are the simplest case.*
 
 With complex numbers something is missing. Let the places be the points of the unit circle and the pictures continuous functions with complex values. The function $z$ separates all points.
 
@@ -563,7 +579,7 @@ The mean of $z^k$ over the circle is $\frac1{2\pi}\int_0^{2\pi} e^{ikx}\,dx = 0$
 
 So here a balance remains hidden that is not a likeness, although one may multiply. If the world contains with each function also the conjugate one, the theorem holds again. For finitely many places nobody needed this.
 
-And infinite groups of symmetries? In an infinite Galois extension every field in between still comes back, [but not every subgroup](A:fld.infinite-galois.false-index). One has to say which subgroups are closed, just as here one had to say which worlds are.
+And infinite groups of symmetries? In an infinite Galois extension every field in between still comes back, and [a subgroup comes back enlarged to its closure](A:fld.infinite-galois.krull). [This can be a larger group](A:fld.infinite-galois.false-index). So one has to say which subgroups are closed, just as here one had to say which worlds are.
 
 ## Your own choice
 
@@ -622,9 +638,9 @@ The theorem begins with a group of symmetries and finds the fields. Turn the que
 :::ours
 **Our answer.** Everything, except what would tell the look-alikes apart. This is always true if one may add and multiply, if constants are free, and if there are only finitely many places. Whoever may only add can meet other obstacles.
 
-What may look alike depends on who moves the places. If nobody does, every partition is possible. If a group moves them, likeness spreads, and for the elements of the group itself only the classes $\sigma H$ of its subgroups remain.
+What may look alike depends on who moves the places. If nobody does, every partition is possible. If a group moves them and the world contains every shifted picture too, likeness spreads. If the places are the elements of a finite group itself, moved from the left, only the classes $\sigma H$ of its subgroups remain.
 
-A number is a picture of its values under all symmetries. It is not a free picture, but with numbers from the large field as constants the pictures of a field in between become a full world, and its dimension is the degree. So a field in between is known when one knows its look-alikes, and each subgroup occurs. For an irreducible equation $f(x) = 0$ with different roots it means: some $y = h(x)$ satisfies an equation of smaller degree, but not of degree $1$, exactly if the symmetries respect a partition of the roots into classes that are neither single roots nor everything.
+Let $G$ be a finite group of automorphisms of a field $L$, and $K$ the field that it leaves unchanged. The picture of a number $a$ in $L$ shows all $\sigma(a)$ with $\sigma$ in $G$. If $G$ has more than one element, it is not a free picture, for the number at the identity determines all the others. But let $M$ be a field between $K$ and $L$. With numbers from $L$ as constants the pictures of the numbers in $M$ become a full world, and its dimension is $[M:K]$. So $M$ is known when one knows its look-alikes, and each subgroup of $G$ belongs to one such field. For an irreducible polynomial $f$ of degree $n$ over $K$ with $n$ different roots and a root $a$ it means: there is a polynomial $h$ over $K$ such that the degree of $h(a)$ over $K$ lies strictly between $1$ and $n$, exactly if the symmetries over $K$ respect a partition of the roots into classes that are neither single roots nor everything.
 
-If there are infinitely many places, one must allow limits, and with complex numbers also conjugates. If there are too few, as for the $p$th root of $t$ modulo $p$, then the pictures no longer show everything that is there.
+If the places form a compact space and the pictures are continuous functions with real values, a world that also contains its uniform limits has every continuous function that is constant on its classes. With complex values one also allows conjugates. If there are too few places, as for the $p$th root of $t$ modulo $p$, then the pictures no longer show everything that is there.
 :::

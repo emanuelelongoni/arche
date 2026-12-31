@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Here are two matrices of whole numbers:
+Here are two matrices of whole numbers (here and below negative numbers and zero count as whole numbers, too):
 
 $$A = \begin{pmatrix} 0 & -5 \\ 1 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & -3 \\ 2 & -1 \end{pmatrix} .$$
 
@@ -23,7 +23,7 @@ Is there a matrix $P$ of rational numbers with $PAP^{-1} = B$? And is there one 
 
 ## What does not change
 
-Two numbers can be read off from a matrix in any basis: the trace and the determinant. [The determinant is multiplicative](/read/dev.lin.det.maps.same-factor), so $\det(PgP^{-1}) = \det g$. And for all matrices $X, Y$ of the same size $\operatorname{tr}(XY) = \operatorname{tr}(YX)$. So $\operatorname{tr}(P \cdot gP^{-1}) = \operatorname{tr}(gP^{-1} \cdot P) = \operatorname{tr} g$.
+Two numbers can be read off from a matrix in any basis: the trace and the determinant. [The determinant is multiplicative](/read/dev.lin.det.maps.same-factor), so $\det(PgP^{-1}) = \det g$. And for square matrices $X, Y$ of the same size $\operatorname{tr}(XY) = \operatorname{tr}(YX)$, because both are the sum of all $X_{ij}Y_{ji}$. So $\operatorname{tr}(P \cdot gP^{-1}) = \operatorname{tr}(gP^{-1} \cdot P) = \operatorname{tr} g$.
 
 Our matrices pass this test. Both have the trace $0$ and the determinant $5$. Is that enough?
 
@@ -102,7 +102,7 @@ A class of matrices that are not scalar is a pair of a trace and a determinant. 
 $$q(q - 1) + (q - 1) = (q - 1)(q + 1) = q^2 - 1 .$$
 :::
 
-For $q = 2$ these are the $3$ classes of the group with six elements. The types come in afterwards, if one asks how many lines the matrix keeps. A line is kept if a vector on it is multiplied by a number $\lambda$, and then [$\lambda^2 - s\lambda + \delta = 0$](/read/dev.lin.invariant.lines.ten-times).
+For $q = 2$ these are the $3$ classes of the group with six elements. The types come in afterwards, if one asks how many lines the matrix keeps. A line through $0$ is kept exactly if a vector on it other than $0$ is multiplied by a number $\lambda$, and then [$\lambda^2 - s\lambda + \delta = 0$](/read/dev.lin.invariant.lines.ten-times).
 
 :::atom grp.linear.conjugacy-classes-of-gl2 | The classes of invertible matrices of size two
 Let $F$ be a field with $q$ elements. The group $GL_2(F)$ has $q^2 - 1$ conjugacy classes.

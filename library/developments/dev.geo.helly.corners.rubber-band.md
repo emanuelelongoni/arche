@@ -40,9 +40,11 @@ The last two examples have no corners for different reasons. One of the sets is 
 A point $e$ of a convex set $C$ is *extreme* if $e = \frac12(x + y)$ with $x, y \in C$ implies $x = y = e$. Every compact convex set in $\mathbb{R}^n$ is the convex hull of its extreme points.
 :::
 
-Hermann Minkowski found this for the space around us. In spaces of infinite dimension one has to add limits of averages, and then it is the theorem of Krein and Milman.
+Hermann Minkowski found this for the space around us. The theorem of Krein and Milman carries it over to normed spaces of any dimension: a compact convex set is the smallest *closed* convex set that contains its corners. If the dimension is infinite, one may have to add [limits of averages][^box].
 
-How does one find a corner? With a wall. Push a straight wall towards the set until it touches. If it touches in a single point, this is a corner. In general it touches in more.
+[^box]: Take the sequences with $0 \le x_j \le 2^{-j}$ for $j = 1, 2, 3, \dots$, in the space of the sequences whose squares have a finite sum. They form a compact convex set, a box with infinitely many sides that become short quickly. At a corner each $x_j$ is $0$ or $2^{-j}$, for otherwise one could move this entry both ways. In an average of finitely many corners each number $2^jx_j$ is a sum of some of the weights. There are finitely many weights, so $2^jx_j$ takes only finitely many values. But for the point with $x_j = \frac{2^{-j}}{j + 1}$ it takes the values $\frac12, \frac13, \frac14, \dots$ So this point of the box is no average of corners, only a limit of averages.
+
+How does one find a corner? With a wall. Push a straight wall towards the set until it touches. If it touches in a single point, this is a corner. But it can also touch in more, as a level wall does at the rubber band.
 
 ## Walls that touch
 
@@ -59,7 +61,7 @@ If there were a point $y$ of $C$ on the near side of the wall, one could go from
 :::pause
 Now let $x$ be in $C$, but at its edge: there are points outside of $C$ as near to $x$ as one likes. How do you get a wall through $x$ itself that has all of $C$ on one side?
 +++
-Take points $x_1, x_2, \dots$ outside of $C$ that tend to $x$. For each there is a direction $u_k$ of length $1$ with $u_k \cdot y < u_k \cdot x_k$ for all $y \in C$. The directions form a compact set. So some of them, infinitely many, tend to a direction $u$. In the limit $u \cdot y \le u \cdot x$ for all $y \in C$.
+Take points $x_1, x_2, \dots$ outside of $C$ that tend to $x$. For each there is a direction $u_k$ of length $1$ with $u_k \cdot y < u_k \cdot x_k$ for all $y \in C$. All directions of length $1$ together form a sphere, and this is compact. So some of the $u_k$, infinitely many, tend to a $u$ of length $1$. Along these we get in the limit $u \cdot y \le u \cdot x$ for all $y \in C$.
 :::
 
 :::atom geo.convex.separation | A wall beside a convex set, and one that touches it
@@ -95,7 +97,7 @@ Let a wall touch the convex set $C$, and let $F$ be the part of $C$ in the wall.
 +++
 Let $u \cdot y \le c$ on $C$, with $F$ the part where $u \cdot y = c$. Let $e$ be a corner of $F$, and suppose that $e = \frac12(x + y)$ with $x, y \in C$. Then $c = \frac12(u \cdot x + u \cdot y)$, and both terms are at most $c$. So both are equal to $c$, and $x$ and $y$ lie in $F$. As $e$ is a corner of $F$, we get $x = y = e$.
 
-*An average of numbers that are at most $c$ is $c$ only if all of them are.*
+*An average, with positive weights, of numbers that are at most $c$ is $c$ only if all of them are.*
 :::
 
 Now the theorem can be proved, by going down with the dimension. A cube [shows the way][^cube]: a wall touches it in a face, a wall inside the face touches an edge, and a wall inside the edge touches a corner.
@@ -130,8 +132,10 @@ A function $f$ on a convex set is *convex* if on every segment it stays below it
 :::pause
 Let $f$ be convex and continuous on a compact convex set $C$ that is not empty. Show that some corner has the greatest value of $f$.
 +++
-Let $x$ be a point with the greatest value $m$. Write $x = \sum t_ie_i$ with corners $e_i$ and $t_i > 0$. Then $m = f(x) \le \sum t_if(e_i) \le m$, since no value is greater than $m$. So all the $f(e_i)$ are equal to $m$.
+Let $x$ be a point with the greatest value $m$. Write $x = \sum t_ie_i$ with corners $e_i$ and $t_i > 0$. Then [$f(x) \le \sum t_if(e_i)$][^many], and so $m = f(x) \le \sum t_if(e_i) \le m$, since no value is greater than $m$. So all the $f(e_i)$ are equal to $m$.
 :::
+
+[^many]: For two terms this is the definition. For more, write $x = t_1e_1 + (1 - t_1)w$, where $w$ is the average of the other $e_i$ with the weights $\frac{t_i}{1 - t_1}$. Then $f(x) \le t_1f(e_1) + (1 - t_1)f(w)$, and $w$ has one term less.
 
 :::atom geo.helly.max-at-corner | A convex function is largest at a corner
 Let $C \subseteq \mathbb{R}^n$ be compact, convex and not empty, and let $f \colon C \to \mathbb{R}$ be continuous and convex. Then $f$ takes its greatest value on $C$ at an extreme point of $C$.
@@ -150,9 +154,9 @@ The extreme points of a compact convex set in $\mathbb{R}^n$ form a closed set.
 
 ## The farthest point
 
-Some corners do have a wall of their own. Choose any place $z$, and look for the point $e$ of $C$ that is farthest from $z$. Then all of $C$ lies in a ball around $z$ with $e$ at its edge. The tangent wall of the ball at $e$ touches the ball only there. So it touches $C$ only there as well.
+Some corners do have a wall of their own. Let the dimension $n$ be at least $1$, so that there are walls. Choose any place $z$, and look for a point $e$ of $C$ that is farthest from $z$. If $e = z$, then $C$ has no other point, and every wall through $e$ will do. Let $e \ne z$. Then all of $C$ lies in a ball around $z$ with $e$ at its edge. The tangent wall of the ball at $e$ touches the ball only there. So it touches $C$ only there as well.
 
-:::atom geo.helly.farthest | A farthest point has a wall of its own
+:::atom geo.helly.farthest | A farthest point is a corner
 Let $C \subseteq \mathbb{R}^n$ be convex, let $z \in \mathbb{R}^n$, and let $e \in C$ be a point with $|y - z| \le |e - z|$ for all $y \in C$. Put $u = e - z$. Then $u \cdot y < u \cdot e$ for all $y \in C$ with $y \ne e$, and $e$ is an extreme point of $C$.
 
 If $C$ is compact and not empty, there is such an $e$ for every $z$.
@@ -163,7 +167,13 @@ Is the point $(1, 1)$ of the rubber band farthest from some place, perhaps from 
 +++
 From no place at all. Otherwise it would have a wall of its own, and we have seen that it has none.
 
-One can also see it directly. From $z = (0, -h)$ the points $(1, 1)$ and $(-1, 1)$ are equally far. But the points of the coin a little to the right of $(1, 1)$ are farther away. The larger $h$ is, the closer the farthest point comes to $(1, 1)$. It never arrives.
+One can also see it directly. The point of a coin that is farthest from $z$ lies on the line through $z$ and the centre of the coin. (If $z$ is the centre, all points of the circle are equally far.) So if $(1, 1)$ is farthest on its own coin, $z$ lies on the vertical line through $(1, 0)$. But from there $(-1, 1)$ is farther away.
+
+From $z = (0, -h)$ with $h > 0$ there are two farthest points,
+
+$$\left(\pm\left(1 + \tfrac1{\sqrt{1 + h^2}}\right),\ \tfrac h{\sqrt{1 + h^2}}\right) .$$
+
+The larger $h$ is, the closer they come to $(1, 1)$ and $(-1, 1)$. They never arrive.
 :::
 
 ::drills walls
@@ -178,8 +188,8 @@ At these four points there is no such line. Each is a corner of the set, and yet
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A corner is a point that is not in the middle of two others. A compact convex set in $\mathbb{R}^n$ is known from its corners.
-- If an average has the greatest possible value, all its terms have it. This one remark shows that corners in a wall are corners, and that a convex function is largest at a corner.
-- A wall need not hit a corner at once. It leads to something flatter, and there one goes on.
+- If an average with positive weights has the greatest possible value, all its terms have it. This one remark shows that corners in a wall are corners, and that a continuous convex function on a compact convex set in $\mathbb{R}^n$, not empty, takes its greatest value at some corner.
+- A wall that touches may touch in more than a corner. Work in the smallest flat that contains the set. Then the part in the wall is flatter, and there one goes on.
 - To find a point with special properties, look for a farthest one.
 :::
 
@@ -194,7 +204,7 @@ Let $A$, $B$, $C$ be points of $P$ whose triangle has the greatest area. Such po
 
 Hold $A$ and $B$ fixed. The area for a third corner $X$ is $\frac12|\det(B - A,\ X - A)|$. The determinant is an affine function of $X$, and the absolute value of an affine function is convex: $|t\alpha + (1 - t)\beta| \le t|\alpha| + (1 - t)|\beta|$. So the area takes its greatest value over $X \in P$ at a corner $C'$ of $P$. Replace $C$ by $C'$. The area has not become smaller, so it is still the greatest one.
 
-In the same way replace $B$, and then $A$. *One moves one point at a time, and each time a function of this one point is convex. The area as a function of all three points together need not be convex, and nobody asked for it.*
+In the same way replace $B$, and then $A$. *One moves one point at a time, and each time a function of this one point is convex. The area as a function of all three points together need not be convex, and nobody asked for it.* For example, let $0 \le t \le 1$, and let the corners be $(0, 0)$, $(t, 0)$ and $(0, 1 - t)$, all in one square. The area is $\frac{t(1 - t)}2$. For $t = \frac14$ and $t = \frac34$ it is $\frac3{32}$, but halfway, for $t = \frac12$, it is $\frac18$.
 :::
 
 :::write farthest-points proof | The farthest points are nearly enough

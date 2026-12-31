@@ -126,7 +126,7 @@ def middle():
         for j in (0, 1):
             out += [path("h" if (i, j) == (0, 0) else "l", at(i, j, 0), at(i, j, 1)), path("h" if (i, j) == (0, 1) else "l", at(i, 0, j), at(i, 1, j)), path("h" if (i, j) == (0, 1) else "l", at(0, i, j), at(1, i, j))]
     out += [path("h", at(0, 0, 0), at(0.5, 0.5, 0.5)), dot("b", *at(0.5, 0.5, 0.5), 5)]
-    out += [text(a[0] + b / 2, 162, "0.707", size=14), text(194, 162, "0.866", size=14)]
+    out += [text(a[0] + b / 2, 162, "≈ 0.707", size=14), text(194, 162, "≈ 0.866", size=14)]
     save(ME + "halves.one-single-point", "middle", 170, out)
 
 

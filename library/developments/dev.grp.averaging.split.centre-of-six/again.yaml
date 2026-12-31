@@ -3,8 +3,8 @@
   ask: Why can the lists of two numbers modulo $2$ not be split under the exchange of the places?
   say: A kept complement of the lists with the sum zero would contain a list with the sum one that does not move. Its entries are equal, and $a + a = 0$.
 - part: The centre of six points
-  ask: How does one get a splitting that the group keeps?
-  say: Take any splitting, all its images under the group, and their average. The group only changes the order of the images.
+  ask: How does one get a splitting that a finite group keeps?
+  say: Let $W$ be the subspace that the group keeps. Take the projection onto $W$ along any complement, all its images under the group, and their average, if one may divide by their number. The group only changes the order of the images, so the kernel of the average is a kept complement.
 - part: The same for every group
   ask: Where in Maschke's proof does one divide, and what goes wrong otherwise?
   say: One divides the sum of $|G|$ projections by $|G|$. Without this the sum sends $w \in W$ to $|G|\,w$, and this may be zero.
@@ -13,12 +13,12 @@
   say: If $|G|$ is not zero in the field, a space of finite dimension on which $G$ acts is a direct sum of kept subspaces that contain no smaller kept subspace
     besides zero.
 - part: If one may not divide
-  ask: Which space cannot be split if $|G|$ is zero in the field?
-  say: The lists with one place for each element of $G$. The lists with the sum zero have no kept complement.
+  ask: Which kept subspace has no kept complement if $|G|$ is zero in the field?
+  say: Take the lists with one place for each element of $G$, and in this space the lists with the sum zero.
 - part: Right angles instead of division
   ask: What does one gain from averaging a scalar product?
-  say: A scalar product that the finite group keeps. So the vectors at right angles to a kept subspace are kept, and in a suitable basis the group consists
-    of orthogonal matrices.
+  say: A scalar product that the finite group keeps. So the vectors at right angles to a kept subspace are kept. In a basis of vectors of length one at
+    right angles to each other the group consists of orthogonal matrices over the real numbers and of unitary ones over the complex numbers.
 - part: Not the only one
   ask: When does a group say nothing about the complement?
   say: For example, if each element acts as a number. Then all subspaces are kept, and all complements are.

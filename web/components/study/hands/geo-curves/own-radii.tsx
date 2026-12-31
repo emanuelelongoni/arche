@@ -36,11 +36,11 @@ export default function OwnRadii() {
           <circle className="crumb" cx={v.x(end)} cy={v.y(end)} r={5} />
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <svg viewBox="0 0 440 130" role="img" aria-label="The radius over all directions from 0 to 360 degrees" className="art">
+          <svg viewBox="0 -10 440 160" role="img" aria-label="The radius over all directions from 0 to 360 degrees" className="art">
             <path className="hair" d="M20 120H420" />
             <path className="with" d={curve} />
           </svg>
-          {least <= 0 ? <p>In some direction the radius is not positive any more. This is no road of the kind that we look for.</p> : (
+          {least <= 1e-9 ? <p>In some direction the radius is not positive any more. This is no road of the kind that we look for.</p> : (
             <p>In one full turn the radius changes {n} times between rising and falling. {gap < 0.01 ? "The road closes." : `At the end ${dec(gap, 2)} is missing.`}</p>
           )}
         </div>

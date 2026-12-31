@@ -3,7 +3,7 @@ piles:
 - name: functions
   title: Prizes that keep their shape
   show: 2
-  note: '*Take the average one step later.* If the same function comes out, times a number, it is a memory.'
+  note: '*Take the average one step later.* If the same function comes out, times a number, and it is not constant, it is a memory.'
   items:
   - id: dev.prob.chains.slowest.last-memory/two-rooms
     marks: {purpose: find-an-eigenvalue, capability: apply, about: [lin.positive.eg-two-states], needs: [], world: two rooms, load: 1}
@@ -17,8 +17,9 @@ piles:
     - 0.25
     - 1/16
     explanation: 'From the first room the average is $\frac34 \cdot 1 + \frac14 \cdot (-2) = \frac14$. From the second it is $\frac12 \cdot 1 + \frac12
-      \cdot (-2) = -\frac12 = \frac14 \cdot (-2)$. So the number is $\frac14$, and after two steps it is $\frac1{16}$. The number is $1 - \frac14 - \frac12$:
-      the more willing one is to change, the smaller is what remains. If one changes with a chance of more than $\frac12$ on average, it becomes negative.'
+      \cdot (-2) = -\frac12 = \frac14 \cdot (-2)$. So the number is $\frac14$, and after two steps it is $\frac1{16}$. The number is $1 - \frac14 - \frac12$.
+      For any chances $a$ and $b$ to change and any prize, the *difference* between the average prizes from the two rooms is multiplied by $1 - a - b$ in each step. (The prize $1$ and $-2$ itself is multiplied by this number only if $b = 2a$, as here.) For $a + b = 1$ it is $0$, and nothing is remembered after one step. For larger
+      $a + b$ it is negative, and its absolute value grows again. For $a = b = 1$ one changes always, and nothing is forgotten.'
     lean:
       status: open
       scope: To be written.
@@ -38,8 +39,8 @@ piles:
     - Balance is not needed. The argument uses only that the distribution is stationary.
     answer: 0
     explanation: The average after one step is the same as before, since the distribution stays. On the other hand it is half as large. A number that is
-      equal to its half is $0$. So every memory of this kind has positive and negative values, and in the long run they cancel. This is why the difference
-      from $0$ measures what is still known of the start.
+      equal to its half is $0$. From a known start $x$ the average after $t$ steps is $\frac1{2^t}f(x)$. The difference
+      from $0$ shows the part of the memory that this prize can see. If $f(x) = 0$, this prize sees nothing, although another prize may still tell the start.
     lean:
       status: open
       scope: To be written.
@@ -86,8 +87,8 @@ piles:
     - thousands of steps
     answer:
     - 7650
-    explanation: Three times as many places need about $3^2 = 9$ times as many steps, so about $7\,650\,000$. The number $1 - \cos\frac\pi n$ is about $\frac{\pi^2}{2n^2}$,
-      and the time is a constant divided by it. One is tempted to take three times as many steps. But steps to the left and to the right cancel, and so
+    explanation: Both rings are odd and large. Three times as many places need about $3^2 = 9$ times as many steps, so about $7\,650\,000$. The number
+      $1 - \cos\frac\pi n$ is about $\frac{\pi^2}{2n^2}$, and for a fixed small error the time is about a constant divided by it. One is tempted to take three times as many steps. But steps to the left and to the right cancel, and so
       a way that is three times as long takes nine times as long.
     lean:
       status: open
@@ -116,12 +117,12 @@ piles:
 - name: together
   title: All at once
   show: 2
-  note: '*Each part fades at its own rate.* The slowest one decides in the long run.'
+  note: '*Each part is multiplied by its own number.* If all of them fade, the slowest one decides for the worst start in the long run.'
   items:
   - id: dev.prob.chains.slowest.last-memory/trace
     marks: {purpose: use-all-eigenvalues, capability: apply, about: [prob.chains.reversible], needs: [], world: a walk on four places, load: 2}
     form: numbers
-    question: On four places, each joined to each, a walker goes in every step to one of the three other places. The numbers $\lambda$ are $1, -\frac13,
+    question: On four places, each joined to each, a walker goes in every step to one of the three other places, to each with the chance $\frac13$. The numbers $\lambda$ are $1, -\frac13,
       -\frac13, -\frac13$. What is the chance to be back at the start after $2$ steps, and after $3$ steps?
     rows:
     - after 2 steps
@@ -150,9 +151,10 @@ piles:
     - They depend only on $P$. The inner product decides which functions are perpendicular.
     - Negative eigenvalues remain, as for the knight.
     answer: 0
-    explanation: For a walk on a graph with different numbers of streets, $p_{xy} = \frac1{d(x)}$ and $p_{yx} = \frac1{d(y)}$ are different. The balance
+    explanation: Let a walker choose among the streets of a town with equal chances. Each street joins two different places, and no two streets join the same two. If a street joins places $x$ and $y$ with different numbers of streets $d(x)$ and
+      $d(y)$, then $p_{xy} = \frac1{d(x)}$ and $p_{yx} = \frac1{d(y)}$ are different. The balance
       $\pi_xp_{xy} = \pi_yp_{yx}$ says that the table becomes symmetric after multiplying each row by its weight. So the right inner product is the one
-      in which each place counts as much as it is visited. Then the theorem on symmetric operators can be used.
+      in which each place counts as much as it is visited. If all weights are positive, the theorem on symmetric operators can be used.
     lean:
       status: open
       scope: To be written.
@@ -162,9 +164,11 @@ piles:
     question: Two chains in balance have the same stationary distribution. For the first one the second largest absolute value of an eigenvalue is $0.9$,
       for the second one $0.99$. Is the first one nearer to the stationary distribution after every number of steps, for every start?
     answer: false
-    explanation: In the long run the first one wins, since $0.9^t$ falls much faster than $0.99^t$. But for small $t$ the other eigenvalues count as well,
-      and they are not mentioned. The second chain may have only one slow memory, and a start can be chosen for which this memory is $0$. The number $\lambda$
-      decides about the worst start and a long time, and not about each start and each time.
+    explanation: Compare the worst starts. Then the first one wins in the long run, since $0.9^t$ falls much faster than $0.99^t$. But for a single start it can
+      be different. Take three rooms and $\pi = (0.495, 0.495, 0.01)$. In the second chain one stays in room $1$ or $2$ with the chance $0.99$ and goes to
+      room $3$ otherwise, and from room $3$ one goes to a room that is drawn by $\pi$. Its numbers are $1$, $0.99$ and $0$. In the first chain one stays
+      with the chance $0.9$ in every room and otherwise draws a room by $\pi$. Its numbers are $1$, $0.9$ and $0.9$. From room $3$ the second chain
+      has reached $\pi$ exactly after one step, and the first one never does.
     lean:
       status: open
       scope: To be written.

@@ -83,7 +83,7 @@ piles:
     notes:
     - ''
     - This is the value at $c$.
-    - The square of $5 + 2$ belongs to a single point on the far side.
+    - This would be the square for a point exactly on the other side of $c$. There need not be one, and it would be only one of three.
     - The single distances do. Does the mean of their squares?
     answer: 0
     explanation: $|x - c|^2 + R^2 = 4 + 25 = 29$. The mixed terms cancel in the mean, and so the direction does not matter.
@@ -116,7 +116,8 @@ piles:
     - 2
     - 3
     explanation: In the plane the bound is $\frac2{\sqrt3} = 1.154\dots$, which is less than $1.2$ and more than $1$. In any dimension it is less than $\frac2{\sqrt2}
-      = 1.414\dots$ On a line the set lies between its smallest and its largest point.
+      = 1.414\dots$ On a line a set that is not empty lies between its smallest and its largest point.
+      (The empty set fits everywhere.)
     lean:
       status: open
       scope: To be written.
@@ -145,8 +146,8 @@ piles:
   - id: dev.geo.helly.smallest.five-seventy-eight/fault-in-jung
     marks: {purpose: add-over-all-points, capability: explain, about: [geo.helly.jung.proof], needs: [], world: any dimension, load: 3}
     form: fault
-    question: Points $s_1, \dots, s_k$ hold the smallest ball, with the centre $c = \sum t_is_i$, the radius $R$ and $t_i > 0$. All distances between them
-      are at most $d$. Which is the first line that does not follow?
+    question: Points $s_1, \dots, s_k$ at the edge hold the smallest ball, with the radius $R$ and the centre $c = \sum t_is_i$, where $t_i > 0$ and
+      $\sum t_i = 1$. All distances between them are at most $d$, and $d > 0$. Which is the first line that does not follow?
     lines:
     - $\sum_i t_i|s_j - s_i|^2 = 2R^2$ for each $j$.
     - So $2R^2 \le (1 - t_j)\,d^2$ for each $j$.
